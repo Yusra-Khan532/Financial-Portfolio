@@ -1,0 +1,244 @@
+# Task #748 checklist (Step 0, word for word)
+
+Status key: [ ] open, [x] done and proven (evidence and PR named on the line). Phases ship as separate pull requests; this file is updated in each.
+
+`[x]` done and proven; `[~]` partly done (the note says which part and which phase does the rest); `[ ]` not yet.
+
+## A. The task checklist on the workspace (Pranjal Jain, 16 Dec 2026)
+
+A1. [x] Tokens + dark/light switch: every colour on tokens, html[data-theme], sun/moon button, no flash (03)  _(P1)_
+A2. [ ] Data/API fixes D-01 to D-12: Sensex history, duplicate Sensex, member lists, BSE-code names, held vs followed ETFs, feeds (05-B)
+A3. [x] Page frame: two-row top box, five figures, section bar card + All sections panel (01 §1)  _(P1)_
+A4. [x] Side panel with search + groups, (i) popover, See-all button components (01 §0)  _(P1)_
+A5. [ ] 01 Your money: summary bar, portfolio picker above table, All table (no score/trend columns) (01 §2)
+A6. [ ] 01 Your money tabs: Equity search + filters, Mutual funds weekly checks, ETFs, Watchlist, signal chips, movers
+A7. [ ] 02 Alerts: summary bar, ranked list 5 rows + panel, order Biggest holding / Newest, industries table
+A8. [ ] 03 Week ahead + 04 News: equal-height columns, 3 rows each + See all, phone tabs
+A9. [ ] 05 Market brief: timeline, What it means for you panel, tiles
+A10. [ ] 06 The market: chart modes (Nifty/Sensex, D/W, Candles/Bars/Line, 1M–5Y, OHLC hover), breadth with all 114 scopes, readings panel, verdict bar (07)
+A11. [ ] 07 Sectors (fill-height list, Your sectors table) + 08 Dividends full width
+A12. [ ] 09 FII/DII + 10 Global (equal height, stale feeds greyed)
+A13. [ ] 11 Heatmap: all 115 scopes, 4 sorts, Grid/List (12 rows + See all), held ring, 9 colour steps (07)
+A14. [ ] All i texts and FAQ word for word (02)
+A15. [ ] Phone rules, Compact density, dark-mode pass, FAQ + footer
+A16. [ ] Acceptance checklist passed at 1440 / 1024 / 390, light + dark, Detailed + Compact (06)
+
+## B. Task description key points
+
+B1. [ ] Lists never make the page longer: top few + 'See all N →' in the side panel (limits in 01 §0); nothing expands in place.
+B2. [~] Watchlist and 'Your funds this week' are no longer sections (now tabs in Your money).  _(P1: 'Your funds this week' is the top strip of the Mutual funds tab; the Watchlist tab comes in P2)_
+B3. [ ] Company names, never BSE codes; true minus; Indian grouping; a date on every non-live figure.
+B4. [ ] Every colour from tokens; all text passes WCAG AA in light and dark.
+B5. [ ] Plain words, no buy/sell wording.
+B6. [ ] Preview only (do not build): 'Preview a busy results week' switch and striped bar, 'would open…' toasts, sample portfolio names and the 15 Dec snapshot numbers.
+
+## C. Spec 01, every numbered rule and section (copied)
+
+
+**01 · Dashboard page spec (desktop + phone)**
+
+**0. Page rules that apply everywhere**
+C1. [ ] 1. **One rule for every list: summary → top few ranked → "See all N →" in the side panel.** The page never gets longer when data grows. Limits: alerts 5 (phone 4), industry changes 4 (phone 3), each column list in Week ahead / News 3, holdings tables 6, Your sectors 6 (phone 5), dividends Coming up 3, heatmap List view 12. The side panel has a search box when it holds more than 8 items and groups rows (by day, by holding size, Rising/Falling…).
+C2. [ ] 2. **No section expands in place.** Every "See all", "Show the six readings", "Recently passed", "sectors in between" opens the side panel (`#drawer`, right side, 430 px desktop / full width phone). Tabs and filters may change a section's height; nothing else may.
+C3. [ ] 3. **Company names, never BSE codes.** When a holding only has a BSE code (e.g. 526443, 505890, 544937), show the short company name (see `reference/source/app1.js → CODE_NAMES` for the map used in the preview; the live site must use the company master).
+C4. [ ] 4. **Numbers:** Indian grouping (₹2,03,16,326), true minus sign "−" (U+2212), "+" on gains, % to 2 dp in tables (1 dp for 1-year returns), "—" for missing. Positive = green token, negative = red token, |x| < 0.005 = neutral.
+C5. [ ] 5. **Every figure carries its time** where it is not live: "NAV 14 Dec", "Close of 14 Dec", "NSE provisional · 14 Dec", "Sector Pulse · 11 Dec".
+C6. [x] 6. **Info dots (i):** 17 px circle, surface background, 1 px gold border, italic serif "i". Hover (desktop) or tap (phone) opens a light popover (title in small gold caps + text). Same component as the portfolio pages. All texts: `02_i_button_texts.md`.  _(P1)_
+C7. [ ] 7. **No buy/sell wording anywhere.** Footer and FAQ say: information only, not investment advice; FinLit is not a SEBI-registered research analyst.
+C8. [~] 8. **Tap targets** at least 28 px tall for text links, 36 px for buttons, 44 px for FAQ rows. Keyboard focus shows a 2 px gold ring (light) / purple (dark).  _(P1: 28 px links, 36 px buttons and See all, gold/purple focus ring; the 44 px FAQ rows come in P7)_
+C9. [x] 9. **Sticky:** site header (58 px) and the section bar under it. Scroll-spy highlights the current section and scrolls only the bar, never the page.  _(P1)_
+
+**1. Above the sections**
+
+**1.1 Ticker (dark tape, 30 px)**
+C10. [x] "● LIVE · 10:25 IST" label on the left sits above the moving track (the track must never show under the label). Items: index name, level, ▲/▼ and %. Colour of the tape stays dark in both themes.  _(P1)_
+
+**1.2 Banner (dismissable)**
+C11. [ ] Extension promo with "Add to Chrome" and ×. Dismiss is remembered.
+
+**1.3 Top box (two rows, 117 px desktop, 107 px compact)**
+C12. [x] - Row 1 left: **Good morning** (serif 30 px, semibold) + "● Market open" pill (green dot with soft pulse; no pulse when the user prefers reduced motion).  _(P1)_
+C13. [x] - Row 1 right (one group, all 34 px tall): **Layout · My own layout ▾** (presets: My own layout, Long-term investor, Mutual fund investor, Active trader), **Compact | Detailed**, **Customise**.  _(P1)_
+C14. [x] - Row 2 (fine divider above): `Tue, 15 Dec · Live 10:25 IST · 114 shares · 7 funds · 4 ETFs · 2 followed` (numbers bold, dot separators). Right side: "▶ 30-second tour" text button and the setup chip "Setup 2/5 ▬ Continue ×".  _(P1)_
+C15. [x] - Phone: title + pill; then Layout picker (full width) + Customise icon; then Compact | Detailed full width; then the counts line (date dropped, "followed" dropped) with tour and setup side by side.  _(P1)_
+
+**1.4 Today in five figures (KPI cards)**
+C16. [x] Your money today (with i) · Nifty 50 live (sparkline) · Alerts ("0 new" / "5 this month · 0 set by you") · Results and IPOs · FII · DII (mini bars). Each card jumps to its section. Phone: first card full width, others 2 per row.  _(P1; written "Results and IPO": the site writes IPO, never IPOs, task #544)_
+
+**1.5 Section bar (sticky, inside its own card)**
+C17. [x] White card, 1 px border, 16 px radius, 5 px padding. First item **All sections** opens the panel listing every section with its current one-line summary, plus Fold all / Open all / Customise. Then numbered pills `1 Your money … 11 Heatmap`. When the bar overflows: edge fades + round ‹ › arrows (desktop only). Active pill: dark fill (light theme) / cream fill (dark theme).  _(P1)_
+
+**2. Sections (order, number, title)**
+C18. [~] | 01 | money | Your money | expand (desktop) |  _(order, number and title done in P1; its header tools come with its own phase)_
+C19. [~] | 02 | alerts | Alerts | Create an alert · All alerts → |  _(order, number and title done in P1; its header tools come with its own phase)_
+C20. [~] | 03 | week | Your week ahead | date chip 15 to 21 Dec |  _(order, number and title done in P1; its header tools come with its own phase)_
+C21. [~] | 04 | news | News, results and IPOs | Your stocks / Whole market |  _(order, number and title done in P1; its header tools come with its own phase)_
+C22. [~] | 05 | brief | Market brief | Updated 10:25 IST · expand |  _(order, number and title done in P1; its header tools come with its own phase)_
+C23. [~] | 06 | market | The market | All 279 indices → · expand |  _(order, number and title done in P1; its header tools come with its own phase)_
+C24. [~] | 07 | sectors | Sectors and industries | Sector Pulse · 11 Dec |  _(order, number and title done in P1; its header tools come with its own phase)_
+C25. [~] | 08 | divs | Dividends | To 15 Dec |  _(order, number and title done in P1; its header tools come with its own phase)_
+C26. [~] | 09 | flows | FII / DII flows | NSE provisional · 14 Dec |  _(order, number and title done in P1; its header tools come with its own phase)_
+C27. [~] | 10 | global | Global markets | 10:25 IST |  _(order, number and title done in P1; its header tools come with its own phase)_
+C28. [~] | 11 | heat | Heatmap | scope ▾ · sort ▾ · Grid/List · expand |  _(order, number and title done in P1; its header tools come with its own phase)_
+C29. [ ] Removed from the old page: AI summary, separate Watchlist section (now a tab in 01), separate "Your funds this week" section (now the top strip of the Mutual funds tab in 01).
+C30. [ ] Every section header: number in gold serif, title serif, one-line subtitle (hidden in Compact), fold chevron. Folding is remembered (key `collapsed2`). Phone hides the expand buttons.
+
+**01 Your money**
+C31. [ ] 1. **Summary bar** (4 cells, bordered, first cell cream): VALUE ₹2,03,16,326 + portfolio name · TODAY −₹1,25,382 + "−0.61% · 49 up · 76 down" · 1 YEAR +18.3% + "Nifty 50 −0.7%" · HOLDINGS 125 + "114 shares · 7 funds · 4 ETFs". Followed (not held) ETFs are **not** counted as holdings. Phone: 2 × 2.
+C32. [ ] 2. **Tab row:** tabs `All 125 | Equity 114 | Mutual funds 7 | ETFs 5 | Watchlist 4` on the left; **All portfolios ▾** and **Hide amounts** on the right, directly above the table (phone: picker full width above the tabs, Hide amounts becomes an eye icon). Tabs scroll sideways on phone; "Mutual funds" shortens to "Funds".
+C33. [ ] 3. **All tab table:** Investments | Value | Today (₹ and %) | Up or down today (green/red split bar + "43 up · 71 down") | Biggest move today (name + ₹) | 1 year | Share of total (bar in the row colour) | ›. Rows Equity, Mutual funds, ETFs, Total. A row click opens that tab. No score or trend columns here.
+C34. [ ] 4. **Equity tab:** toolbar = search (name, symbol or industry, live filter) · All scores ▾ · Any trend ▾ (short-term rising / sideways / falling) · All sectors ▾ (sectors present in holdings) · All / Up today / Down today · counter "7 of 114 · Clear" when any filter is on. Table: Stock (name + company · industry) | Qty | Value | Today (% and ₹) | Fundamental score pill | Short-term | Long-term; sortable headers. 6 rows, then "See all 114 shares →" (opens the expanded table) and "Open Equity portfolio →".
+C35. [ ] 5. **Mutual funds tab:** strip "THIS WEEK · 15 TO 21 DEC" with SIP debits / Manager changes / Slipped in category (icons, i on two). Table: Fund (category under; "2nd folio" in the category line) | Value | Today | 1 year | Share | Mutual Fund Score. Note: NAVs of 14 Dec. Phone: score pill under the name.
+C36. [ ] 6. **ETFs tab:** ETF | Tracks | Value (or "Followed") | Today | 1 year | Share.
+C37. [ ] 7. **Watchlist tab:** search · My watchlist 4 / With holdings 116 · + Add a stock; score distribution bar; table (Stock, Held tag, Price, Today, Fundamental score, Short-term, Long-term, Peer label with i), 6 rows + See all; strip "Strong on fundamentals and value" + Open in screener.
+C38. [ ] 8. **What your stocks say** (All/Equity/MF/ETF tabs only): one line with two signal chips — "● Profit grew at 90 of 112 ⓘ" and "● 47 lead their peers, 19 lag ⓘ". Hover/tap opens the popover with tag, explanation, split bar, legend and the button (See the 22 that fell → / See the names →).
+C39. [ ] 9. **Moved most today:** 4 cards (2 biggest gains, 2 biggest falls): name, %, company · industry, S/L trend.
+C40. [ ] 10. Links: All my investments · Equity portfolio · MF portfolio · ETF portfolio.
+
+**02 Alerts**
+C41. [ ] 1. **Summary bar** (4 cells): RESULTS n + green/red bar "x profit up · y down" · INDUSTRY MOVES n · SET BY YOU n (or "Create one") · NEWEST date + "n today" / "nothing new since your last visit".
+C42. [ ] 2. Filter `All · 5 | Results · 4 | Industry moves · 1 | Set by you · 0` and **Order: Biggest holding | Newest** (remembered).
+C43. [ ] 3. **Ranked list** (no tiles): Type tag | Stock (name + company) | What happened ("Profit +94% · revenue +35%" — profit coloured by sign — and the note "Sep quarter, year on year · 2 alerts") | What you hold (₹ + "you hold", or "Following") | Date | ›. Biggest holding order = held value desc, then newest. 5 rows (phone 4), then "See all N alerts →" + "n more · search and filter in the panel". Panel: search, groups "Holdings over ₹3 lakh / ₹1–3 lakh / under ₹1 lakh / Stocks you follow" (or by date when ordered by Newest). Clicking an alert opens its detail in the panel with "← All alerts".
+C44. [ ] 4. **Your industries that changed state · week to 11 Dec:** table Industry | Your share | Last week tag → This week tag | Read (▲ Improved / ▼ Weakened / ● Mixed). Sorted by your share. 4 rows + See all. Phone: tags under the name.
+C45. [ ] 5. Footnote: information, not advice.
+
+**03 Your week ahead**
+C46. [ ] Optional one-line summary when results are due: "30 of your companies report results this week · busiest day Mon 15 Dec with 9 · 18 record dates · 22 meets".
+C47. [ ] Three equal-height columns (cards): **Results due** (sorted soonest first, then biggest holding) · **Analyst and investor meets** · **Record dates, AGMs, bonus and splits** (+ footer "Recently passed · 4 →"). Each: icon, title, count badge, subtitle, link (Results → / Filings → / Corporate actions →), 3 rows (symbol, what, date box, "filed"), "See all N →". Empty column: centred icon + title + one line. Phone: tabs `Results · n | Meets · n | Record dates · n`, one column at a time.
+
+**04 News, results and IPOs**
+C48. [ ] Header toggle Your stocks / Whole market. Columns: **Results this week** (3 rows; when only one, a quiet note fills the space) · **IPO open now** (closing today first, then by subscription; pill "Closes today" / "Closes 17 Dec", "11.19× subscribed"; note "The offer document is the final word on every issue.") · **Latest filings** (Yours tag, 2-line clamp, Today/Yesterday). 3 rows each + See all (panel groups by day / Closes today–later). Phone: tabs.
+
+**05 Market brief**
+C49. [ ] Timeline `Before open 07:43 | At the open 09:15 | Now 10:25 | After close from 15:30` (height kept steady when switching on desktop). Lead sentence (serif), one plain line. **What it means for you** panel: left block "Your money today −0.61% / −₹1,25,382 / Nifty 50 −0.28% · slightly weaker" (click → Your money); right rows DRAGGING (chips SILVERBEES −₹59,081 …), LIFTING, WATCH (INFY −1.64% + note), TODAY (3 IPOs close · no results this week). Chips open the company. Four tiles: Nifty 50 now · Asia now · US last night · FII · DII on Monday (each with i). Phone: tiles become a swipe row. Read the full brief →.
+
+**06 The market**
+C50. [ ] - Toolbar: **Nifty 50 | Sensex** · **D | W** · **Candles | Bars | Line** · **1M 3M 6M 1Y 3Y 5Y** (Sensex: 3Y/5Y disabled with tip "FinLit's stored Sensex history starts on 26 Dec 2024"; switching to Sensex on 3Y/5Y falls back to 1Y). Phone: toolbar is one sideways-scrolling row.
+C51. [ ] - Head: "Nifty 50 · live 10:25 IST", level, change % and points; returns 1M / 6M / 1Y and P/E.
+C52. [ ] - OHLC readout line (cream strip): default = today; on hover/drag shows that bar's date (or "Week to …"), O H L C and % change vs previous bar; crosshair lines.
+C53. [ ] - Legend: 50-day average (amber), 200-day average (blue) — daily only; previous close dashed line; price tag at the right axis (green/red).
+C54. [ ] - Candles: green up / red down, wick 1 px, body width ≤ 10 px; Bars: OHLC ticks; Line: close with soft area. Weekly bars aggregate Mon–Fri. Today's live bar is appended to stored history.
+C55. [ ] - Stats: Period high · Period low · From the low · {period} change · From the high (i).
+C56. [ ] Right column: index table (Nifty 50, Sensex, Nifty Bank, Nifty Midcap 100, Nifty Smallcap 100, Nifty IT, India VIX; VIX change neutral colour; phone shows first 4) and **Breadth of [scope ▾]** card (split bar rising/unchanged/falling, counts, plain sentence, size-weighted and typical stock). Scope options: `07_market_breadth_and_heatmap_options.md`.
+C57. [ ] Below: "WHAT THE MARKET ADDS UP TO" + Show the six readings → (panel) and the verdict bar: cream panel, 4 px left edge coloured by the overall reading (gold = mixed, green = good, red = warning), "TODAY, SO FAR" label, three tags (1 good sign / 3 mixed / 2 warnings), one sentence.
+C58. [ ] Phone: tabs `Chart | Indices and breadth`.
+
+**07 Sectors and industries**
+C59. [ ] Left: **Today's move · 22 sectors** (3 up · 19 down): diverging bars around a centre line, top 6 + dashed "10 sectors in between · See all 22 →" + bottom 6; footnote on weighting. When the right card is taller, the left list adds rows to fill (never leaves a gap).
+C60. [ ] Right: **Your sectors, by share of your shares** (17 sectors), sentence "63% of your shares sit in sectors that are below trend on Sector Pulse.", table Sector (industries count) | Shares | Share of yours (bar + %) | Sector Pulse tag (i explains the five states). 6 rows + "See all 17 of your sectors →".
+C61. [ ] Phone: tabs `Today's move | Your sectors · 17`. Links: Open Sector Pulse → · Sector Rotation →.
+
+**08 Dividends (full width)**
+C62. [ ] Left 38 %: two stat boxes (Received since 1 Apr ₹1,05,575 before tax, with i · Payouts 122 from 94 of your 114 companies) and **Coming up** (record dates: symbol, "₹x a share", date box, "≈ ₹ you receive"; 3 rows + See all; empty text when none). Right 62 %: Payouts by month bar chart (Apr–Dec, value labels) + note about missing buy dates (i).
+
+**09 FII / DII flows and 10 Global markets (side by side, equal height)**
+C63. [ ] 09: FII / FPI net and DII net boxes (▲/▼, streak), legend, 10 / 30 sessions switch, bar chart (FII blue, DII amber), last-30 totals (i), link.
+C64. [ ] 10: tabs `US −1.1% | Europe −0.1% | Asia +0.8% | Commodities | Currency & yields` (region average in the tab), table Name (date under) | Last | 1 day | 1 week | 1 month. Stale feeds are greyed (e.g. Brent, WTI last updated 8 Dec).
+
+**11 Heatmap**
+C65. [ ] Header: scope picker (Yours: My shares, My watchlist · 33 indices · 22 sectors · 58 industries), sort (Biggest gain first · Biggest fall first · A to Z · Market value), Grid | List, expand. Options: `07_…options.md`.
+C66. [ ] Grid: tiles sized to fit (min 98 px desktop / 64 px phone; compact 86 / 58), name + %, colour by move (9 steps, tokens `--hm1…9`), held stocks get a dark ring and dot. Big scopes show the first 120 (sectors/industries the 100 largest) with the expanded view for all. List: 12 rows + See all. Footer: "Nifty 50 · 18 up · 32 down · size-weighted −0.27% · ▢ you hold it" + colour legend −1.5 % … +1.5 %. Phone: scope full width, sort + Grid/List on the second row.
+
+**FAQ and footer**
+C67. [ ] FAQ: 9 questions in 2 columns (1 on phone), rows 44 px, + to open (answers in `02_i_button_texts.md`). Footer: dark slate in both themes, 4 link columns, © and disclaimer.
+
+**3. Density**
+C68. [ ] **Detailed** (default) and **Compact** (remembered, key `density`). Compact: card padding 14/16 px, table cells 5 px vertical, section subtitles and explanatory notes hidden, charts shorter (market 200 px, dividends 130, flows 150), heatmap tiles 42 px, top box 107 px. Same data, nothing removed. Page height: Detailed 7,350 px → Compact ≈ 5,850 px at 1440.
+
+**4. Themes**
+C69. [ ] Light (default, or the device setting on first visit) and Dark (live FinLit dark palette). Switch: sun/moon button in the header, remembered (key `theme`), applied before first paint (no flash) via `html[data-theme]`. All colours are tokens — see `03_colours_and_styles.md`. Charts, heatmap, pills and tags all switch.
+
+**5. Layout presets ("Set up for")**
+C70. [ ] My own layout · Long-term investor (opens money, alerts, sectors, dividends; folds flows, global, heat) · Mutual fund investor (opens money, dividends, brief; folds flows, global, heat, sectors) · Active trader (opens market, brief, heat, flows, global, sectors; folds dividends). Customise panel: on/off per section, starts open/folded, Reset.
+
+**6. Preview-only (do not build)**
+C71. [ ] - "Preview a busy results week" switch in Customise and the striped sample bar — sample data to show how lists stay short.
+C72. [ ] - Toasts that say "would open …" for links.
+C73. [ ] - Sample numbers and portfolio names ("Portfolio A · Upstox").
+
+## D. Problems U-01 to U-20 and data fixes D-01 to D-12 (05)
+
+U-01. [x] AI summary box at the top adds length and repeats other sections -> Removed  _(P1)_
+U-02. [ ] Your money has no portfolio choice -> "All portfolios ▾" picker next to the tabs, directly above the table; summary, table and movers follow it
+U-03. [ ] Watchlist box too big and overlapping; separate section -> Watchlist is a tab in Your money with search, compact table, 6 rows + See all
+U-04. [ ] Alerts are large text-heavy tiles; 30 results would mean 30 boxes -> Summary bar + ranked list (5 rows) + See all panel with search and grouping
+U-05. [ ] Market breadth and heatmap do not offer every index, sector and industry -> 114 breadth choices, 115 heatmap choices (07)
+U-06. [ ] Market brief is thin -> Timeline, lead sentence, "What it means for you" panel (dragging / lifting / watch / today), 4 tiles
+U-07. [x] Page gets stuck while scrolling -> Scroll-spy must only scroll the section bar, never call `scrollIntoView` on the page during scroll; no `backdrop-filter` on large sticky areas in light mode; one rAF-throttled scroll handler  _(P1)_
+U-08. [ ] BSE codes shown as company names (526443 etc.) -> Always the short company name
+U-09. [ ] Big empty spaces next to short boxes -> Equal-height columns, lists that fill spare height, Dividends full width, controls moved into headers
+U-10. [ ] Lists grow the page when opened ("show all" in place) -> Every "See all" opens the side panel; page height never changes (checked: opening every control left the page at the same height)
+U-11. [x] "Your funds this week" repeats the Mutual funds table -> Section removed; its weekly checks are the top strip of the Mutual funds tab  _(P1)_
+U-12. [ ] Market chart modes must not be lost in the rework -> Keep live's Nifty 50 / Sensex, D / W, Candles / Bars / Line, 1M–5Y and OHLC on hover; add 50/200-day averages, previous-close line, returns row and the stats row
+U-13. [~] Explanations written as paragraphs inside cards -> (i) dots with popovers, same component as the portfolio pages  _(P1: the (i) component and its popover; each section moves its explanations to (i) in its own phase)_
+U-14. [~] Hard-coded colours break dark mode -> Every colour is a token; light and dark values in 03; all text passes WCAG AA  _(P1: every colour of the dashboard is a token (light and dark, the pack 03 values); the WCAG run is P7)_
+U-15. [~] Small tap targets (20 px text links), no focus ring -> 28 px links, 36 px buttons, 44 px FAQ rows, visible focus ring  _(P1: as C8)_
+U-16. [x] "All sections" did nothing when already at the top -> Opens the sections panel (jump list with live summaries, Fold all / Open all)  _(P1)_
+U-17. [x] Holdings count includes a followed ETF (126 instead of 125) -> Held ETFs only  _(P1)_
+U-18. [x] Alerts KPI "7 automatic" while the section shows 5 -> Both count alert groups ("5 this month")  _(P1)_
+U-19. [ ] Heatmap List view adds ~1,870 px of rows -> 12 rows + See all
+U-20. [x] Ticker text slides under the "LIVE" label ("ISTNifty 50") -> Label sits above the moving track  _(P1)_
+D-01. [ ] `/api/indices` has BSE SENSEX twice -> One row per index; the preview hides the duplicate
+D-02. [ ] Sensex history `/api/indices/SNSXSENSEX/history` starts 26 Dec 2024, has no rows for 8–14 Dec and the last rows are weekly -> Daily OHLC back to at least Dec 2021 like Nifty 50 (1,232 rows); until then 3Y/5Y stay disabled for Sensex and the chart shows "History to 7 Dec"
+D-03. [ ] Brent and WTI last updated 8 Dec -> Fix the feed; keep greying any figure older than its normal update time
+D-04. [ ] US indices show the 14 Dec close at 10:25 IST -> Correct, but every row must carry its close date (done in the design)
+D-05. [ ] Some holdings have only a BSE code (526443, 505890, 544937) -> Map to the company master's short name everywhere (tables, movers, alerts, heatmap)
+D-06. [ ] Followed ETFs come back inside holdings -> Flag held vs followed in `/api/me/*`
+D-07. [ ] Only 33 of 279 indices have member lists in `/api/markets/members` -> Member lists for the remaining 246 so they can be offered in breadth and heatmap
+D-08. [ ] Mutual funds sit in separate fund books, so picking one equity portfolio shows no funds -> Link fund books to portfolios, or keep the note "Mutual funds are kept in separate fund books…"
+D-09. [ ] Sector Pulse is weekly (11 Dec) -> Daily update (the header chip shows the date either way)
+D-10. [ ] Holdings have no buy dates -> Buy dates on the Equity portfolio for exact dividends and SIP detection; until then show the notes in the design
+D-11. [ ] Results / filings / corporate-actions feeds -> Need: results board-meeting dates for the coming week, meet schedules, record dates with amount per share, and "Recently passed" (30 days) per company
+D-12. [ ] Alerts -> Need per alert: stock, type, date, figures (profit %, revenue %), note, and a "seen" flag for "n new since your last visit"
+
+## E. Acceptance checklist (06)
+
+
+**Layout and look**
+E1. [ ] Section order, numbers and titles exactly as 01 §2 (11 sections; no Watchlist or Your funds sections).
+E2. [ ] Top box is two rows (≈117 px desktop); controls one group, all 34 px tall.
+E3. [ ] Section bar is its own card; edge fades + arrows when it overflows; "All sections" opens the sections panel.
+E4. [ ] Nothing runs outside its box at any width (no sideways scroll on phone except the intended swipe rows: tabs, section bar, brief tiles, chart toolbar, heatmap scope).
+E5. [ ] Paired boxes end on the same line (Market chart / index column, Sectors left / right, FII-DII / Global, the three columns in Week ahead and News).
+E6. [ ] Fonts, sizes, radii, paddings as 03; all colours from tokens (no raw hex in components).
+
+**Lists stay short (core rule)**
+E7. [ ] Alerts 5 rows (phone 4), industries 4 (phone 3), week/news columns 3, holdings tables 6, Your sectors 6 (phone 5), dividends Coming up 3, heatmap List 12.
+E8. [ ] Every "See all", "Recently passed", "sectors in between" and "Show the six readings" opens the side panel; the page height does not change.
+E9. [ ] Panels with more than 8 items have a search box and grouped rows.
+E10. [ ] With 30 results, 46 market results, 12 IPOs, 40 filings and 18 record dates, the desktop page grows by no more than about 5 %.
+
+**Your money**
+E11. [ ] Summary bar: Value, Today (with up/down counts), 1 year (with Nifty), Holdings (held ETFs only).
+E12. [ ] Portfolio picker + Hide amounts sit right above the table; picking a portfolio updates summary, table and movers; Hide amounts stays correct across tabs.
+E13. [ ] All table has no score/trend columns; rows open their tab.
+E14. [ ] Equity: search filters as you type (focus stays in the box), score / trend / sector / up-down filters combine, counter and Clear work, headers sort.
+E15. [ ] Mutual funds: weekly checks strip + aligned table. Watchlist tab complete.
+E16. [ ] "What your stocks say" = two chips; popovers open on hover (desktop) / tap (phone) and close on outside tap.
+
+**Charts and pickers**
+E17. [ ] Market chart: Nifty 50 / Sensex, D / W, Candles / Bars / Line, 1M–5Y; Sensex 3Y/5Y disabled with tip; OHLC readout follows the mouse/finger; 50/200-day lines on daily only; price tag at the right axis.
+E18. [ ] Breadth scope has all 114 choices (07) and the sentence and counts change with it.
+E19. [ ] Heatmap scope has all 115 choices, 4 sorts, Grid/List; held stocks ringed; colours match the 9 steps in both themes.
+
+**Text and data**
+E20. [ ] Every i text, popover and FAQ answer word-for-word as 02.
+E21. [ ] No BSE codes as names; true minus; Indian grouping; "—" for missing; every non-live figure shows its date.
+E22. [ ] Data fixes D-01…D-12 done or their fallback notes shown.
+
+**Access and behaviour**
+E23. [ ] All text passes WCAG AA in both themes (run `reference/tests/contrast.py` against the build).
+E24. [ ] Text links ≥ 28 px tall, buttons ≥ 36 px, FAQ rows ≥ 44 px; focus ring visible; icon-only buttons have names.
+E25. [ ] Theme switch remembered and applied before first paint (no flash); density, layout, folds, alert order remembered.
+E26. [ ] Scrolling never jumps or sticks (no backward jumps; scroll handler < 16 ms).
+E27. [ ] Every clickable element does something (run `reference/tests/crawl.py`).
+
+## F. Standing rules
+
+F1. [ ] Numbers correct and current, and every blank says why.
+F2. [ ] Describe, never advise (no buy, sell, hold, target, "best").
+F3. [ ] The disclaimer stays.
+F4. [ ] Each plan sees what it allows (Free, MF+ETF, Equity, combined, Gold, Platinum; task #410).
+F5. [ ] Desktop and phone, light and dark.
+F6. [x] No job is stopped or weakened.  _(P1)_
+F7. [ ] i texts and FAQ word for word as 02.

@@ -204,8 +204,9 @@ describe("the All tab and the tabs (qa: tabs switch with counts; All rows open a
 
 describe("rules", () => {
   const css = readFileSync(resolve(__dirname, "fd.css"), "utf8"), tsx = readFileSync(resolve(__dirname, "Money.tsx"), "utf8");
-  it("the new styles keep to the site's colours (the class names are checked in fd616.test.tsx)", () => {
-    expect(css.replace(/\/\*[\s\S]*?\*\//g, "").match(/#[0-9a-f]{3,8}\b/gi)?.filter((h) => !/^#000/i.test(h)) ?? []).toEqual([]);
+  it("the styles write no colour outside the pack's token blocks (task #748: .fd-tok, light and dark)", () => {
+    const body = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\n)(:root\[data-theme="dark"\] )?\.fd-tok \{[\s\S]*?\n\}/g, "");
+    expect(body.match(/#[0-9a-f]{3,8}\b/gi) ?? []).toEqual([]);
   });
   it("describes, never advises", () => {
     expect(tsx.replace(/\.target\b/g, "")).not.toMatch(/\b(buy|sell|targets?|best)\b/i);

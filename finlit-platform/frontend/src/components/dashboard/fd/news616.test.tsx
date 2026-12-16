@@ -209,8 +209,7 @@ describe("fix to part 00: the five figures never break the page", () => {
   it("an index or flows answer without its lists leaves a blank tile instead of 'Something went wrong'", () => {
     const f = read("components/dashboard/fd/Frame.tsx");
     expect(f).toMatch(/const n50 = idx\.data\?\.items\?\.find\(/);
-    expect(f).toMatch(/useIndices\(\)\.data\?\.items\?\.find\(/);
-    expect(f).toMatch(/run = f\?\.streaks\?\.fii, ten = \(f\?\.days \|\| \[\]\)\.slice\(-10\)\.map\(\(d\) => d\.fii\?\.net \?\? 0\)/);
+    expect(f).toMatch(/bars = \(f\?\.days \|\| \[\]\)\.slice\(-12\)\.map\(\(d\) => d\.fii\?\.net \?\? 0\)/);   // task #748: the last 12 sessions of FII (pack 01 §1.4)
     expect(f).not.toMatch(/\.items\.find\(/);
   });
 });

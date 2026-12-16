@@ -144,10 +144,10 @@ describe("task #616 pack 05 · the card", () => {
 describe("task #616 pack 05 · wiring and styles", () => {
   it("is a half section drawn by its own card, with the note and menu on the dashboard", () => {
     expect(FD_OWN.income).toBeTruthy();
-    expect(FD_BY.income).toMatchObject({ title: "Dividends", half: true });
+    expect(FD_BY.income).toMatchObject({ title: "Dividends", half: false });   // task #748: a full section (08); only 09 and 10 are halves
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toContain('{r.id === "income" && <IncomeBody d={income} />}');
-    expect(dash).toContain("What your shares paid this financial year, and what is coming up");
+    expect(read("lib/fdLayout.ts")).toContain("What your shares paid this financial year, and what is coming up");   // task #748: the subtitles sit in FD_BLOCKS
     expect(dash).toMatch(/Open Dividends on Equity portfolio/);
   });
   it("its classes are scoped under .fd and new ones are fd- prefixed", () => {

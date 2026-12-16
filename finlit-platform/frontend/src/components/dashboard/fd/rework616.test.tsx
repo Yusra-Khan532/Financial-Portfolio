@@ -25,7 +25,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
 const M: TileMoney = { today: -57081, todayPct: -0.4, rose: 52, shares: 114, known: 113, loading: false };
 
-function drawTiles(money: TileMoney, alerts = { nNew: 0, own: 3, ready: true, failed: false }) {
+function drawTiles(money: TileMoney, alerts = { nNew: 0, own: 3, month: 0, ready: true, failed: false }) {
   vi.stubGlobal("fetch", vi.fn(() => new Promise(() => undefined)));    // the other tiles stay on their own loading line
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(<QueryClientProvider client={qc}><MemoryRouter><FiveFigures money={money} alerts={alerts} follow={[]} shown={() => true} onGo={() => undefined} /></MemoryRouter></QueryClientProvider>);
@@ -37,7 +37,7 @@ describe("(1) the money tile is section 01's figure", () => {
     const tile = screen.getByText("Your money today").closest("a, button, div")!;
     expect(tile.textContent).toContain("57,081");
     expect(tile.textContent).toContain("0.40%");
-    expect(tile.textContent).toContain("52 of your 114 shares rose · 1 without a figure today");
+    expect(tile.textContent).toContain("52 of your 114 shares are up · 1 without a figure today");
     expect(screen.queryByText("Your shares today")).toBeNull();
   });
   it("says why when there is no figure", () => {
@@ -45,7 +45,7 @@ describe("(1) the money tile is section 01's figure", () => {
     expect(moneySub({ ...M, shares: 0, today: 120 })).toBe("Your funds and ETFs");
     expect(moneySub({ ...M, known: 0, loading: true })).toBe("Loading prices…");
     expect(moneySub({ ...M, known: 0 })).toBe("No price for your shares yet");
-    expect(moneySub({ ...M, rose: 1, shares: 1, known: 1 })).toBe("1 of your 1 share rose");
+    expect(moneySub({ ...M, rose: 1, shares: 1, known: 1 })).toBe("1 of your 1 share is up");   // task #748: the pack's words ("43 of your 114 shares are up")
   });
   it("is fed from section 01's own rows on the page, not from a second price list", () => {
     const dash = read("pages/Dashboard.tsx"), frame = read("components/dashboard/fd/Frame.tsx");
@@ -86,14 +86,14 @@ describe("(3) the alerts tile and section 03 count the same alerts", () => {
     const lib = read("lib/alerts.ts"), sec = read("components/dashboard/fd/Alerts.tsx");
     expect(lib).toMatch(/\/api\/notifications\?limit=50&kind=alert/);
     expect(sec).toMatch(/const notes = useAlertNotices\(\)/);
-    expect(read("pages/Dashboard.tsx")).toMatch(/alerts=\{\{ nNew: al\.nNew, own: al\.own, ready: al\.ready, failed: al\.failed \}\}/);
+    expect(read("pages/Dashboard.tsx")).toMatch(/alerts=\{\{ nNew: al\.nNew, own: al\.own, month: alMonth, ready: al\.ready, failed: al\.failed \}\}/);
   });
   it("shows section 03's number on the tile and says when it could not be loaded", () => {
-    drawTiles(M, { nNew: 0, own: 3, ready: true, failed: false });
+    drawTiles(M, { nNew: 0, own: 3, month: 4, ready: true, failed: false });
     expect(screen.getByText("Alerts").closest("a, button, div")!.textContent).toContain("0 new");
-    expect(screen.getByText("3 alerts set")).toBeTruthy();                // as before; "Set by you" is 03's filter of triggered alerts
+    expect(screen.getByText("4 this month · 3 set by you")).toBeTruthy();   // task #748 (pack 01 §1.4): this month's alert groups, and the alerts the member set
     cleanup();
-    drawTiles(M, { nNew: 0, own: 3, ready: true, failed: true });
+    drawTiles(M, { nNew: 0, own: 3, month: 4, ready: true, failed: true });
     expect(screen.getByText("Could not be loaded")).toBeTruthy();
   });
   it("says so in the section when the triggered alerts could not be loaded", () => {

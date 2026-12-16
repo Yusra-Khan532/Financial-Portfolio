@@ -140,7 +140,7 @@ describe("Your week ahead (README, qa)", () => {
     expect(FD_OWN.week).toBeTruthy();
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toMatch(/\{r\.id === "week" && <WeekBody w=\{week\} watch=\{watchOnly\} \/>\}/);
-    expect(dash).toMatch(/r\.id === "week" \? weekLine\(week\)/);
+    expect(dash).toMatch(/week: weekLine\(week\)/);   // task #748: the line shows on the folded section (sums)
   });
   it("describes dates, never advises", () => {
     draw();

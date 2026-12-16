@@ -182,7 +182,7 @@ describe("task #616 pack 08 · wiring and styles", () => {
     expect([...FD_OWN.sectors!]).toEqual(["sectors"]);
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toContain('{r.id === "sectors" && <SectorsBody rows={rows}');
-    expect(dash).toContain('r.id === "sectors" ? SECTORS_NOTE');
+    expect(dash).toContain('sectors: SECTORS_NOTE');   // task #748: the line shows on the folded section (sums)
     expect(dash).toContain("Open Sector Rotation");
   });
   it("its rules sit under .fd and its classes are fd-sc- prefixed", () => {
