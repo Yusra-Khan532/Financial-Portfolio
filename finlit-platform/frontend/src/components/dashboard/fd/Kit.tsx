@@ -79,7 +79,8 @@ export function FdDrawer({ title, onClose, children }: { title: string; onClose:
     return () => { cancelAnimationFrame(t); document.removeEventListener("keydown", key); };
   }, [onClose]);
   return createPortal(
-    <div className="fd-tok fd-drw-w" data-testid="fd-drawer">
+    // task #748: "fd" too, so the section rules (.fd .fd-tbl, .fd .fd-tag, the fund checks...) style what a section shows in the panel
+    <div className="fd fd-tok fd-drw-w" data-testid="fd-drawer">
       <div className="fd-drw-scrim" onClick={onClose} />
       <aside className="fd-drw" id="drawer" role="dialog" aria-modal="true" aria-labelledby={hid} ref={box}>
         <div className="fd-drw-h"><h3 id={hid} className="fd-serif">{title}</h3><button type="button" className="fd-btn fd-sm" onClick={onClose}>Close <span aria-hidden="true">✕</span></button></div>
