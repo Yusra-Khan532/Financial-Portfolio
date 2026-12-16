@@ -1,4 +1,7 @@
-// Task #616 (pack 04): 04 News, results and IPOs. A switch Your stocks · Whole market and three panels of equal height, each with icon, title, count
+// Task #748 P3 (the Dashboard developer pack of 16 Dec, 01 spec §04): Results this week (in both scopes; when only one, a quiet note fills the space),
+// IPO open now (closing today first, then by subscription), Latest filings (a "Yours" tag, two lines at most, Today / Yesterday); 3 rows each, then
+// "See all N →" opens the side panel (grouped by day, or Closes today / later). Phone: tabs Results · IPO · Filings.
+// Before: Task #616 (pack 04): 04 News, results and IPOs. A switch Your stocks · Whole market and three panels of equal height, each with icon, title, count
 // and link: Just reported (profit YoY pill, "profit, YoY"; for the whole market, Results this week: board meetings due and the latest filed),
 // IPO open now (board, price band, size; "Closes today/tomorrow" pill; "× subscribed"; never a grey-market premium), Filings (the latest; says when none
 // are from the member's stocks). Rows share one minimum height so the panels line up. Phone: a switch Just reported · IPOs · Filings.
@@ -11,7 +14,8 @@ import { useIpos, type Ipo } from "../../../lib/ipo";
 import { dedupeFilings, filingLine, istToday, resultLines, titleCase, yoyLabel, type ResultLine } from "../../../lib/dashboard";
 import { Icon } from "../../../lib/icons";
 import { SentimentChip } from "../../SentimentChip";
-import { codeLabel, dm, pill } from "../../../lib/fdWeek";
+import { DrawerList, SeeAll, useFdDrawer, type DrawerRow } from "./Kit";
+import { codeLabel, dm, pill, type CalRow } from "../../../lib/fdWeek";
 import { agoWord, closesPill, reportedWord, filingsSub, ipoLine, ipoLists, ipoSub, NEWS_PANELS, NEWS_SHOWN, reported, subscribed, type NewsPanel } from "../../../lib/fdNews";
 import type { WeekData } from "./Week";
 import { financialsOf } from "../../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
@@ -51,8 +55,14 @@ function Head({ icon, title, n, sub, link }: { icon: string; title: string; n?: 
   );
 }
 const Go = ({ to, children }: { to: string; children: ReactNode }) => <Link className="fd-wgo" to={to}>{children} <span aria-hidden="true">→</span></Link>;
-const More = ({ n, all, onAll }: { n: number; all: boolean; onAll: () => void }) =>
-  n > NEWS_SHOWN ? <button type="button" className="fd-more" aria-expanded={all} onClick={onAll}>{all ? "Show fewer ▴" : `Show all ${n} ▾`}</button> : null;
+/** "See all N →": the column's every row in the side panel, in groups. */
+function More({ n, title, rows }: { n: number; title: string; rows: DrawerRow[] }) {
+  const drw = useFdDrawer();
+  return n > NEWS_SHOWN ? <SeeAll label={`See all ${n}`} onClick={() => drw.open({ title, body: <DrawerList rows={rows} placeholder={`Search ${title.toLowerCase()}`} noun="rows" /> })} /> : null;
+}
+const asList = (node: ReactNode) => <ul className="fd-wl">{node}</ul>;
+/** The quiet line that fills a column holding a single row (01 §04). */
+const Fill = ({ icon, children }: { icon: string; children: ReactNode }) => <div className="fd-nfill"><Icon name={icon} size={16} /><span>{children}</span></div>;
 
 /** Profit YoY of each company's latest quarter, from the same figures as Your money's "Latest quarter" columns (shared cache). */
 function useProfit(syms: readonly string[]) {
@@ -81,43 +91,49 @@ function FiledRow({ l, today, p }: { l: ResultLine; today: string; p: ReturnType
   );
 }
 
-function Reported({ scope, symbols, week, today }: { scope: Scope; symbols: readonly string[]; week: WeekData; today: string }) {
-  const [all, setAll] = useState(false);
+function DueRow({ r, today }: { r: CalRow; today: string }) {
+  const pl = pill(r.date, today);
+  return <li><Link to="/results"><span className="fd-wn"><b>{r.name}</b><small>{pl.past ? "Board met on results · figures not filed yet" : "Board meets on results"}</small></span>
+    <em className={"fd-dbox" + (pl.hot ? " fd-hot" : "") + (pl.past ? " fd-past" : "")}>{pl.label}</em></Link></li>;
+}
+
+type RepArgs = { scope: Scope; symbols: readonly string[]; week: WeekData; today: string };
+/** Results this week, in both scopes: the board meetings still to come first (today, then the next days), those already held this week after them, then
+ *  the results filed lately (your stocks: the last two weeks; the whole market: the last three days), each with its profit change. The side panel
+ *  reads the same (cached) answers, so a profit figure that arrives after it opened still shows there. */
+function useReported({ scope, symbols, week, today }: RepArgs) {
   const mineQ = useFeed("result", { scoped: true, symbols: scope === "mine" ? [...symbols] : [], limit: 100, from: back(today, 14), to: today, filed: true });
   const mktQ = useFeed("result", { limit: 100, from: back(today, 3), to: today, filed: true });
   const mine = reported(resultLines(mineQ.data || []), today, 14), mkt = reported(resultLines(mktQ.data || []), today, 3);
-  const filed = scope === "mine" ? mine : mkt;
+  const isMine = scope === "mine", filed = isMine ? mine : mkt, q = isMine ? mineQ : mktQ;
+  const cal = isMine ? week.mine : week.market, calState = isMine ? week.mineState : week.marketState, calN = isMine ? week.mineN : week.marketN;
   const p = useProfit([...new Set(filed.slice(0, 10).map((l) => l.symbol).filter((s): s is string => !!s))]);
-  if (scope === "mine") {
-    const rows = all ? mine.slice(0, 10) : mine.slice(0, NEWS_SHOWN);
-    return (
-      <section className="fd-wp" data-p="rep" aria-label="Just reported">
-        <Head icon="calculator" title="Just reported" n={mineQ.isLoading ? null : mine.length} sub="Companies you hold and follow · the last two weeks" link={<Go to="/results">Results</Go>} />
-        {mineQ.isLoading ? <Waiting className="fd-wnone">Loading your companies' results…</Waiting>
-          : mineQ.isError ? <p className="fd-wnone">Results could not be loaded. <RetryButton /></p>
-            : mine.length ? <><ul className="fd-wl">{rows.map((l) => <FiledRow key={l.key} l={l} today={today} p={p} />)}</ul><More n={Math.min(mine.length, 10)} all={all} onAll={() => setAll(!all)} /></>
-              : <p className="fd-wnone">None of your companies filed results in the last two weeks.{week.mine.length ? ` Next: ${week.mine[0].name} on ${dm(week.mine[0].date)}.` : ""}</p>}
-      </section>
-    );
-  }
-  // board meetings still to come first (today, then the next days), those already held this week after them; then the results filed lately
-  const due = week.market.filter((r) => !r.more).map((r) => ({ r, p: pill(r.date, today) })).sort((a, b) => Number(a.p.past) - Number(b.p.past) || a.r.date.localeCompare(b.r.date));
-  const dueShown = all ? due : due.slice(0, NEWS_SHOWN - Math.min(1, mkt.length)), filedShown = all ? mkt.slice(0, 10) : mkt.slice(0, NEWS_SHOWN - dueShown.length);
-  const n = week.marketN + mkt.length;
+  const due = cal.filter((r) => !r.more).map((r) => ({ r, past: pill(r.date, today).past })).sort((a, b) => Number(a.past) - Number(b.past) || a.r.date.localeCompare(b.r.date)).map((x) => x.r);
+  const items: { key: string; group: string; search: string; node: ReactNode }[] = [
+    ...due.map((r) => ({ key: "d" + r.key, group: dm(r.date), search: r.name, node: <DueRow key={"d" + r.key} r={r} today={today} /> })),
+    ...filed.slice(0, 10).map((l) => ({ key: "f" + l.key, group: reportedWord(l.date, today), search: `${l.symbol ?? ""} ${l.company ?? ""}`, node: <FiledRow key={"f" + l.key} l={l} today={today} p={p} /> })),
+  ];
+  return { items, isMine, q, calState, n: calN + Math.min(filed.length, 10), loading: calState === "loading" || q.isLoading };
+}
+function ReportedAll(a: RepArgs) {
+  const { items } = useReported(a);
+  return <DrawerList rows={items.map((x) => ({ key: x.key, group: x.group, search: x.search, node: asList(x.node) }))} placeholder="Search results this week" noun="rows" />;
+}
+
+function Reported(a: RepArgs) {
+  const { symbols } = a, { items, isMine, q, calState, n, loading } = useReported(a), drw = useFdDrawer();
   return (
     <section className="fd-wp" data-p="rep" aria-label="Results this week">
-      <Head icon="calculator" title="Results this week" n={week.marketState === "ok" && !mktQ.isLoading ? n : null} sub="Board meetings due and the latest filed" link={<Go to="/results">Results</Go>} />
-      {week.marketState === "loading" ? <Waiting className="fd-wnone">Loading the results calendar…</Waiting>
-        : week.marketState === "failed" ? <p className="fd-wnone">The results calendar could not be loaded just now. This tries again by itself every 30 seconds.</p>
-          : !due.length && !mkt.length ? <p className="fd-wnone">No company has a results date this week, and none filed results in the last three days.</p> : <>
-            <ul className="fd-wl">
-              {dueShown.map(({ r, p: pl }) => (
-                <li key={r.key}><Link to="/results"><span className="fd-wn"><b>{r.name}</b><small>{pl.past ? "Board met on results" : "Board meets on results"}</small></span>
-                  <em className={"fd-pill" + (pl.hot ? " fd-hot" : "") + (pl.past ? " fd-past" : "")}>{pl.label}</em></Link></li>))}
-              {filedShown.map((l) => <FiledRow key={l.key} l={l} today={today} p={p} />)}
-            </ul>
-            <More n={due.length + Math.min(mkt.length, 10)} all={all} onAll={() => setAll(!all)} />
-          </>}
+      <Head icon="calculator" title="Results this week" n={loading ? null : n} sub={isMine ? "Your companies: board meetings due and results filed in the last two weeks" : "Board meetings due and the latest filed"} link={<Go to="/results">Results</Go>} />
+      {isMine && !symbols.length ? <p className="fd-wnone">Add shares or follow companies to see their results here.</p>
+        : loading ? <Waiting className="fd-wnone">Loading results…</Waiting>
+          : calState === "failed" && q.isError ? <p className="fd-wnone">Results could not be loaded just now. <RetryButton /></p>
+            : !items.length ? <div className="fd-wempty"><span className="fd-wi" aria-hidden="true"><Icon name="calendar" size={18} /></span><b>{isMine ? "Nothing from your companies" : "No results this week"}</b>
+              <span>{isMine ? "None of your companies reported or meets on results this week." : "No company has a results date this week, and none filed results in the last three days."}</span></div> : <>
+              {asList(items.slice(0, NEWS_SHOWN).map((x) => x.node))}
+              {items.length === 1 && <Fill icon="calendar">{isMine ? "No other results from your companies this week. New dates show here as they file them." : "No other board meetings on results this week. New dates show here as companies file them."}</Fill>}
+              {n > NEWS_SHOWN && <SeeAll label={`See all ${n}`} onClick={() => drw.open({ title: "Results this week", body: <ReportedAll {...a} /> })} />}
+            </>}
     </section>
   );
 }
@@ -132,18 +148,18 @@ function IpoRow({ i, today }: { i: Ipo; today: string }) {
 }
 
 function Ipos({ today }: { today: string }) {
-  const [all, setAll] = useState(false);
-  const q = useIpos(), { open, next } = ipoLists(q.data || []);
+  const q = useIpos(), { open, next } = ipoLists(q.data || [], today);
   const list = open.length ? open : next;
+  const group = (i: Ipo) => (i.status !== "open" ? "Opening next" : i.closeDate <= today ? "Closes today" : "Closes later");
   return (
     <section className="fd-wp" data-p="ipo" aria-label="IPO open now">
       <Head icon="rupee" title="IPO open now" n={q.data ? open.length : null} sub={q.data ? ipoSub(next, today) : "Mainboard and SME issues"} link={<Go to="/ipo">IPO calendar</Go>} />
       {q.isLoading ? <Waiting className="fd-wnone">Loading IPO details…</Waiting>
         : q.isError ? <p className="fd-wnone">IPO details could not be loaded. <RetryButton /></p>
-          : !list.length ? <p className="fd-wnone">No IPO is open or announced right now.</p> : <>
+          : !list.length ? <div className="fd-wempty"><span className="fd-wi" aria-hidden="true"><Icon name="rupee" size={18} /></span><b>No IPO open</b><span>No IPO is open or announced right now.</span></div> : <>
             {!open.length && <p className="fd-wnone">No IPO is open right now. Opening next:</p>}
-            <ul className="fd-wl">{(all ? list : list.slice(0, NEWS_SHOWN)).map((i) => <IpoRow key={i.id} i={i} today={today} />)}</ul>
-            <More n={list.length} all={all} onAll={() => setAll(!all)} />
+            {asList(list.slice(0, NEWS_SHOWN).map((i) => <IpoRow key={i.id} i={i} today={today} />))}
+            <More n={list.length} title="IPO open now" rows={list.map((i) => ({ key: String(i.id), group: group(i), search: `${i.name} ${i.kind}`, node: asList(<IpoRow i={i} today={today} />) }))} />
           </>}
       <p className="fd-wfine">The offer document is the final word on every issue.</p>
     </section>
@@ -151,24 +167,25 @@ function Ipos({ today }: { today: string }) {
 }
 
 function Filings({ scope, symbols, today }: { scope: Scope; symbols: readonly string[]; today: string }) {
-  const [all, setAll] = useState(false);
   const mineQ = useFeed("news", { scoped: true, symbols: scope === "mine" ? [...symbols] : [], limit: 20 });
   const mktQ = useFeed("news", { limit: 20 });
   const mine = dedupeFilings(mineQ.data || []), mkt = dedupeFilings(mktQ.data || []);
   const s = filingsSub(scope, mine[0]?.date ?? null, today);
-  const q = scope === "mine" && !s.fallBack ? mineQ : mktQ, list = scope === "mine" && !s.fallBack ? mine : mkt;
+  const q = scope === "mine" && !s.fallBack ? mineQ : mktQ, list = (scope === "mine" && !s.fallBack ? mine : mkt).slice(0, 12);
   const loading = q.isLoading || (scope === "mine" && mineQ.isLoading);
+  const yours = new Set(symbols.map((x) => x.toUpperCase()));
+  const row = (x: (typeof list)[number]) => (
+    <li key={x.id}><Link to="/news" title={filingLine(x)}>
+      <span className="fd-wn"><b>{who(x) || "Market"}{x.symbol && yours.has(x.symbol.toUpperCase()) && <span className="fd-tag">Yours</span>}</b><small className="fd-n2">{filingLine(x)}</small></span>
+      <span className="fd-nr"><em className="fd-when">{agoWord(x.date, today)}</em>{x.sentiment ? <SentimentChip s={x.sentiment} word={false} /> : null}</span></Link></li>);
   return (
-    <section className="fd-wp" data-p="fil" aria-label="Filings">
-      <Head icon="book" title={scope === "mine" ? "Filings" : "Latest filings"} sub={loading ? "Exchange filings" : s.line} link={<Go to="/news">News &amp; filings</Go>} />
+    <section className="fd-wp" data-p="fil" aria-label="Latest filings">
+      <Head icon="book" title="Latest filings" n={loading ? null : list.length} sub={loading ? "Exchange filings" : s.line} link={<Go to="/news">News &amp; filings</Go>} />
       {loading ? <Waiting className="fd-wnone">Loading filings…</Waiting>
         : q.isError ? <p className="fd-wnone">Filings could not be loaded. <RetryButton /></p>
-          : !list.length ? <p className="fd-wnone">No new exchange filings yet.</p> : <>
-            <ul className="fd-wl">{(all ? list.slice(0, 12) : list.slice(0, NEWS_SHOWN)).map((x) => (
-              <li key={x.id}><Link to="/news" title={filingLine(x)}>
-                <span className="fd-wn"><b>{who(x) || "Market"}</b><small className="fd-n1">{filingLine(x)}</small></span>
-                <span className="fd-nr"><em className="fd-when">{agoWord(x.date, today)}</em>{x.sentiment ? <SentimentChip s={x.sentiment} word={false} /> : null}</span></Link></li>))}</ul>
-            <More n={Math.min(list.length, 12)} all={all} onAll={() => setAll(!all)} />
+          : !list.length ? <div className="fd-wempty"><span className="fd-wi" aria-hidden="true"><Icon name="book" size={18} /></span><b>No new filings</b><span>No new exchange filings yet.</span></div> : <>
+            {asList(list.slice(0, NEWS_SHOWN).map(row))}
+            <More n={list.length} title="Latest filings" rows={list.map((x) => ({ key: String(x.id), group: agoWord(x.date, today), search: `${who(x)} ${filingLine(x)}`, node: asList(row(x)) }))} />
           </>}
     </section>
   );
