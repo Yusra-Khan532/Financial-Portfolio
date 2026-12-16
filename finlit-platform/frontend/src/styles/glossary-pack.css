@@ -36,6 +36,8 @@
 /* topics on the left, the letter's terms on the right */
 .gp-cols { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; align-items: start; margin-bottom: 18px; }
 .gp-side { position: sticky; top: 76px; padding: 14px 10px; border: 1px solid var(--sp-line); border-radius: var(--r-ctl); background: var(--sp-panel); }
+/* task #748: the side column also holds Your bookmark, so on a short window it scrolls by itself instead of running past the screen */
+.gp-side { max-height: calc(100vh - 92px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .gp-k { display: block; margin: 0 0 6px; font: 700 var(--fs-12) var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--sp-mute); }
 .gp-side .gp-k { padding: 0 8px; }
 .gp-topsel { display: none; }
@@ -79,7 +81,7 @@
 .gp-other button b { color: var(--sp-ink); } .gp-other button:hover { border-color: var(--sp-ink); }
 .gp-foot { margin: 14px 0 0; font-size: var(--fs-13); color: var(--sp-mute); }
 
-@media (max-width: 900px) { .gp-cols { grid-template-columns: minmax(0, 1fr); } .gp-side { position: static; } .gp-side ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .gp-cols { grid-template-columns: minmax(0, 1fr); } .gp-side { position: static; max-height: none; overflow: visible; } .gp-side ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .gp-head { margin-top: 8px; } .gp-head .gp-desc { font-size: var(--fs-14); line-height: var(--lh-14); }   /* the one-line description at the site's body size on a phone, so a header there is no taller than in the approved preview */
   .gp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gp-tile b { font-size: var(--fs-24); }
