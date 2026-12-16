@@ -424,7 +424,7 @@ function WatchTab({ d }: { d: MoneyData }) {
       {rows.length > 6 && <div className="fd-morerow"><SeeAll label={`See all ${rows.length}`} onClick={all} /></div>}
     </>}
     {prismOn && sv.length > 0 && <>
-      <div className="fd-lblrow"><span className="fd-lbl">Strong on fundamentals and value <FdInfo about="Strong on fundamentals and value" text="Stocks you follow or hold whose FinLit Prism and its valuation part both read 65 or more today. A starting point to read the company report, not a recommendation." /></span>
+      <div className="fd-lblrow"><span className="fd-lbl">Strong on fundamentals and value <FdInfo about="Strong on fundamentals and value" text="Stocks you follow whose fundamental score and price check both read well today. A starting point to read the company report, not a recommendation." /></span>
         <Link className="fd-go" to="/screener">Open in screener →</Link></div>
       <div className="fd-strip">{sv.map((r) => <Link key={r.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(r.sym)}`}><span className="fd-kt"><span>{lab(r.sym, r.name)}</span><PrismBadge score={r.prism as number} label={r.band ?? ""} size="sm" /></span><span className="fd-ki">{r.name ?? ""}</span></Link>)}</div>
     </>}

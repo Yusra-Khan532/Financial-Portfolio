@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { chip, cr, lastN, readout, runWords, things, totals } from "../../../lib/fdFlows";
 import { FD_BY, FD_OWN } from "../../../lib/fdLayout";
 import type { FlowDay, Flows } from "../../../lib/flows";
+import { FdDrawerProvider } from "./Kit";
 
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
 // 32 weekday sessions to 4 Dec 2026: FII buys 5,000 a day, then sells 1,096 on 3 Dec and 456 on 4 Dec; DII sells 1,500 a day, then buys 600 and 743.
@@ -29,7 +30,7 @@ vi.mock("../../../lib/api", async (orig) => ({ ...(await orig<typeof import("../
   apiGet: async (url: string) => { if (url !== "/api/flows") throw new Error("unexpected " + url); if (answer instanceof Error) throw answer; return answer; } }));
 const { FlowsBody, FlowsTools, FLOWS_NOTE } = await import("./Flows");
 const show = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter>
-  <section id="fd-flows"><FlowsTools menu={<a href="/fii-dii">Open</a>} /><FlowsBody /></section></MemoryRouter></QueryClientProvider>);
+  <FdDrawerProvider><section id="fd-flows"><FlowsTools menu={<a href="/fii-dii">Open</a>} /><FlowsBody /></section></FdDrawerProvider></MemoryRouter></QueryClientProvider>);
 
 beforeEach(() => { answer = FLOWS(); });
 afterEach(cleanup);
@@ -100,7 +101,8 @@ describe("task #616 pack 09 · the section", () => {
   it("the things to know open from the pill", async () => {
     show();
     fireEvent.click(await screen.findByRole("button", { name: /2 things to know/ }));
-    expect(screen.getByText("The last two days turned to foreign selling")).toBeTruthy();
+    // task 748 P7: the cards open in the side panel, not in place
+    expect(screen.getByRole("dialog", { name: "Things to know · 2" }).textContent).toContain("The last two days turned to foreign selling");
   });
   it("a day without a DII figure says why; a failed load says so and links to the page", async () => {
     answer = FLOWS({ latest: { ...FLOWS().latest!, dii: null } });

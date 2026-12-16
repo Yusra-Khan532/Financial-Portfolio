@@ -119,6 +119,7 @@ const Go = ({ to, children }: { to: string; children: ReactNode }) => <Link clas
  *  answer (POST /api/me/week-ahead) only holds the two filings columns, each saying so (task #616 rework). */
 export function WeekBody({ w, h }: { w: WeekData; watch?: ReadonlySet<string>; h?: Held }) {
   const [ph, setPh] = useState<WeekPanel>("res");
+  const drw = useFdDrawer();
   const d = w.loading || w.failed ? undefined : w.d, today = d?.today ?? istToday();
   // Results due: soonest first, then the biggest holding (the calendar names companies; their value comes from Your money by name)
   const byName = new Map<string, number>();
@@ -150,7 +151,7 @@ export function WeekBody({ w, h }: { w: WeekData; watch?: ReadonlySet<string>; h
           foot={d && d.resched.length > 0 ? <p className="fd-wfine">{reschedLine(d.resched)}</p> : undefined} />
         <Col p="rec" icon="book" title="Record dates, AGMs, bonus and splits" n={d ? records.length : null} sub={d ? `Announced for the next ${d.ahead === 14 ? "two weeks" : `${d.ahead} days`}` : "From your companies' exchange filings"}
           link={<Go to="/news">Corporate actions</Go>} rows={records} state={d ? undefined : wait()} empty={["Nothing announced yet", "Record dates show here with the amount per share."]}
-          foot={recent.length ? <details className="fd-wrecent"><summary>Recently passed · {recent.length}</summary><ul className="fd-wl">{recent.map((r) => <Row key={r.key} r={r} />)}</ul></details> : undefined} />
+          foot={recent.length ? <button type="button" className="fd-wrecent" aria-haspopup="dialog" onClick={() => drw.open({ title: `Recently passed · ${recent.length}`, body: <DrawerList noun="dates" placeholder="Search name or what" rows={recent.map((r) => ({ key: r.key, search: `${r.sym ?? ""} ${r.title} ${r.what}`, node: <ul className="fd-wl"><Row r={r} /></ul> }))} /> })}>Recently passed · {recent.length} <span aria-hidden="true">→</span></button> : undefined} />
       </div>
       {d && !d.filedTo && <p className="fd-wfine">No exchange filings are held for the last 30 days, so the meets and record dates may be missing; the filings job may not have run.</p>}
     </>

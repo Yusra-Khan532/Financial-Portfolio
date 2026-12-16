@@ -1072,3 +1072,39 @@
   .fd .fd-ht-grid .fd-ht-tile b, .fd .fd-ht-grid .fd-ht-tile em { font-size: var(--ui-fs-11); }
   .fd .fd-ht.fd-ht-c .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
 }
+
+/* ---------- Task #616 (pack 12): FAQ, task 748 P7 (01 "FAQ and footer": nine questions, two columns, one on a phone, rows 44 px, + to open) ---------- */
+.fd .fd-faq { margin-top: var(--fd-gap); background: var(--fd-card); border: 1px solid var(--fd-line); border-radius: var(--r-card); padding: var(--fd-pad); }
+.fd .fd-faq-h { margin: 0 0 10px; font-family: var(--font-serif); font-size: var(--ui-fs-h2); font-weight: 600; color: var(--text); }
+.fd .fd-faq-g { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+.fd .fd-faq-r { border-top: 1px solid var(--fd-line); }
+.fd .fd-faq-r h3 { margin: 0; font: inherit; }
+.fd .fd-faq-r button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 10px 2px; background: none; border: 0;
+  color: var(--text); font: inherit; font-size: var(--ui-fs-14-5); font-weight: 600; text-align: left; cursor: pointer; }
+.fd .fd-faq-r button i { font-style: normal; color: var(--gold); font-size: var(--ui-fs-15); flex: none; width: 18px; text-align: center; }
+.fd .fd-faq-r p { margin: 0 2px 12px; color: var(--muted); font-size: var(--fs-14); line-height: 1.55; }
+@media (max-width: 760px) {
+  .fd .fd-faq-g { grid-template-columns: 1fr; }
+}
+
+/* ---------- Task #616 (pack 13): tap targets and contrast, task 748 P7 (01 §0 rule 8: text links 28 px, buttons 28 px inside a group, the header group stays 34 px) ---------- */
+.fd .fd-seg button { min-height: 28px; min-width: 28px; }
+.fd .fd-seg.fd-dens, .fd #fd-head .fd-seg { padding: 2px; }
+.fd .fd-wgo, .fd .fd-go { display: inline-flex; align-items: center; min-height: 28px; padding-top: 0; }
+.fd .fd-fchip { min-height: 28px; }
+.fd .fd-tag.a { color: color-mix(in srgb, var(--amber) 88%, var(--ink)); }
+.fd .fd-sc-mv li { padding: 0; }
+.fd .fd-sc-mv a { display: flex; align-items: center; min-height: 28px; }
+.fd .fd-ft { margin-top: 10px; }
+.fd .fd-ft a { display: inline-flex; align-items: center; min-height: 28px; }
+.fd .fd-mk-attr a, .fd section[aria-label="Disclaimer"] a { display: inline-block; padding-block: 6px; margin-block: -6px; }   /* 28 px tap height, the line does not move */
+.fd .fd-mk-seg button { min-width: 28px; min-height: 28px; }
+.fd button.fd-wrecent { appearance: none; display: flex; align-items: center; gap: 4px; width: 100%; min-height: 36px; background: transparent; border: 0; border-top: 1px solid var(--fd-line); color: var(--gold); font: inherit; font-size: var(--fs-13); font-weight: 600; text-align: left; cursor: pointer; }
+.fd button.fd-wrecent:hover { text-decoration: underline; }
+.fd .fd-h-act > :not(.fd-tourb) { height: 28px; min-height: 28px; }   /* the setup chip: the top box stays two rows, about 117 px (06 E2) */
+.fd .fd-mk-bph { display: flex; align-items: center; gap: 6px; }
+.fd .fd-mk-bph .fd-mk-bp { flex: 1 1 auto; min-width: 0; }
+.fd .fd-mk-g { align-items: stretch; }   /* 06 E5: the chart card and the index column end on one line */
+.fd .fd-mk-c { display: flex; flex-direction: column; }
+.fd .fd-mk-c > .fd-mk-st { margin-top: auto; }
+.fd .fd-mk-c > .fd-mk-attr { margin-bottom: 12px; }

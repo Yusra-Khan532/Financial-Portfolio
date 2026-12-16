@@ -102,8 +102,13 @@ describe("03 Your week ahead (task #748 P3: the Dashboard developer pack of 16 D
     draw2();
     let p = screen.getByRole("region", { name: "Record dates, AGMs, bonus and splits" });
     expect(p.querySelector(".fd-wempty")!.textContent).toBe("Nothing announced yetRecord dates show here with the amount per share.");
-    expect(p.querySelector(".fd-wrecent summary")!.textContent).toBe("Recently passed · 2");
-    expect([...p.querySelectorAll(".fd-wrecent li")].map((li) => li.textContent)).toEqual(["ASHOKLEYDividend record date20 Nov", "VENUSPIPESDividend record date20 Nov"]);
+    // task 748 P7: "Recently passed" opens the side panel (01 §0 rule 2), the page does not grow
+    const rp = p.querySelector<HTMLButtonElement>("button.fd-wrecent")!;
+    expect(rp.textContent).toBe("Recently passed · 2 →");
+    expect(p.querySelectorAll("li")).toHaveLength(0);
+    fireEvent.click(rp);
+    const panel = screen.getByRole("dialog", { name: "Recently passed · 2" });
+    expect([...panel.querySelectorAll("li")].map((li) => li.textContent)).toEqual(["ASHOKLEYDividend record date20 Nov", "VENUSPIPESDividend record date20 Nov"]);
     cleanup();
     draw2({ ...DATA, d: { ...ANSWER, records: [{ symbol: "BOSCHLTD", company: "Bosch", what: "Record date · bonus", on: "2026-12-23", filed: "2026-11-27", link: null }] } });
     expect(lis("Record dates, AGMs, bonus and splits")).toEqual(["BOSCHLTDBonus record date23 Dec"]);

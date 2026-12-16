@@ -19,18 +19,18 @@ A10. [x] 06 The market: chart modes (Nifty/Sensex, D/W, Candles/Bars/Line, 1M–
 A11. [x] 07 Sectors (fill-height list, Your sectors table) + 08 Dividends full width  _(P5: 07 top 6 / bottom 6 with the gap row, adding rows until both cards end on one line (523 / 523 px at 1440), the Your sectors table; 08 full width 38 / 62; sectors616 and income616 tests plus a drive in 4 views)_
 A12. [x] 09 FII/DII + 10 Global (equal height, stale feeds greyed)  _(P5: 09 and 10 end on one line (both bottoms at the same y at 1440, light and dark); 10 greys a feed more than 4 days old with a dash for its day move; global616 tests)_
 A13. [x] 11 Heatmap: all 115 scopes, 4 sorts, Grid/List (12 rows + See all), held ring, 9 colour steps (07)  _(P5: 115 scopes (2 Yours + 113 groups), 4 sorts, Grid / List (12 + See all), the held ring and dot, steps 1–9 all seen live (Nifty 50, 16 Dec); heat616 tests (15) plus a drive in 4 views)_
-A14. [ ] All i texts and FAQ word for word (02)
-A15. [ ] Phone rules, Compact density, dark-mode pass, FAQ + footer
-A16. [ ] Acceptance checklist passed at 1440 / 1024 / 390, light + dark, Detailed + Compact (06)
+A14. [x] All i texts and FAQ word for word (02)  _(P7: the 9 FAQ answers word for word (fd/Faq.tsx, faq748.test); the i texts word for word except 8 recorded decisions (#12 the quartile wording is the accurate one; #34, #36, #37, #59 are the same texts filled with the live date and figures; #35 Asia: FinLit stores closes only; #44 the site state name "No clear signal" for "Steady"; #47 the Diwali clause dropped, no such session in the window))_
+A15. [x] Phone rules, Compact density, dark-mode pass, FAQ + footer  _(P7: phone, Compact, dark, FAQ and footer; see C67 to C69 and E1 to E27)_
+A16. [x] Acceptance checklist passed at 1440 / 1024 / 390, light + dark, Detailed + Compact (06)  _(P7: the P7 acceptance run on the local build with saved figures (1440 / 1024 / 390, light + dark, Detailed + Compact): 0 overflow, 0 contrast misses, 0 small targets, 0 nameless controls, every panel opener opens the side panel with no height change, no page errors)_
 
 ## B. Task description key points
 
-B1. [ ] Lists never make the page longer: top few + 'See all N →' in the side panel (limits in 01 §0); nothing expands in place.
+B1. [x] Lists never make the page longer: top few + 'See all N →' in the side panel (limits in 01 §0); nothing expands in place.  _(P1 to P5 limits; P7 checked: alerts 5, industries 4, week/news columns 3, Your sectors 6 (phone 5), dividends Coming up 3; busy week grows the page 0.61% (E10))_
 B2. [x] Watchlist and 'Your funds this week' are no longer sections (now tabs in Your money).  _(P2: Watchlist is the 5th tab; fund checks are the Mutual funds strip (funds616, money748))_
-B3. [ ] Company names, never BSE codes; true minus; Indian grouping; a date on every non-live figure.
-B4. [ ] Every colour from tokens; all text passes WCAG AA in light and dark.
-B5. [ ] Plain words, no buy/sell wording.
-B6. [ ] Preview only (do not build): 'Preview a busy results week' switch and striped bar, 'would open…' toasts, sample portfolio names and the 15 Dec snapshot numbers.
+B3. [x] Company names, never BSE codes; true minus; Indian grouping; a date on every non-live figure.  _(P2 to P6; P7 page scan: no 6-digit codes as names, no hyphen-minus before a figure, no Western grouping, no NaN (E21))_
+B4. [x] Every colour from tokens; all text passes WCAG AA in light and dark.  _(P1 tokens; P7: the pack contrast script (contrast.py logic) on every view and every open panel: 0 misses (E23))_
+B5. [x] Plain words, no buy/sell wording.  _(P7 page scan: no advice wording; every buy/hold/target hit is descriptive ("you hold", the member's own alert target, buy dates, the FAQ question))_
+B6. [x] Preview only (do not build): 'Preview a busy results week' switch and striped bar, 'would open…' toasts, sample portfolio names and the 15 Dec snapshot numbers.  _(Not built, by the pack's own rule (preview only): no busy-week switch, no "would open" toasts, no sample names; the busy week was measured with a test harness instead (E10))_
 
 ## C. Spec 01, every numbered rule and section (copied)
 
@@ -38,14 +38,14 @@ B6. [ ] Preview only (do not build): 'Preview a busy results week' switch and st
 **01 · Dashboard page spec (desktop + phone)**
 
 **0. Page rules that apply everywhere**
-C1. [ ] 1. **One rule for every list: summary → top few ranked → "See all N →" in the side panel.** The page never gets longer when data grows. Limits: alerts 5 (phone 4), industry changes 4 (phone 3), each column list in Week ahead / News 3, holdings tables 6, Your sectors 6 (phone 5), dividends Coming up 3, heatmap List view 12. The side panel has a search box when it holds more than 8 items and groups rows (by day, by holding size, Rising/Falling…).
-C2. [ ] 2. **No section expands in place.** Every "See all", "Show the six readings", "Recently passed", "sectors in between" opens the side panel (`#drawer`, right side, 430 px desktop / full width phone). Tabs and filters may change a section's height; nothing else may.
-C3. [ ] 3. **Company names, never BSE codes.** When a holding only has a BSE code (e.g. 526443, 505890, 544937), show the short company name (see `reference/source/app1.js → CODE_NAMES` for the map used in the preview; the live site must use the company master).
-C4. [ ] 4. **Numbers:** Indian grouping (₹2,03,16,326), true minus sign "−" (U+2212), "+" on gains, % to 2 dp in tables (1 dp for 1-year returns), "—" for missing. Positive = green token, negative = red token, |x| < 0.005 = neutral.
-C5. [ ] 5. **Every figure carries its time** where it is not live: "NAV 14 Dec", "Close of 14 Dec", "NSE provisional · 14 Dec", "Sector Pulse · 11 Dec".
+C1. [x] 1. **One rule for every list: summary → top few ranked → "See all N →" in the side panel.** The page never gets longer when data grows. Limits: alerts 5 (phone 4), industry changes 4 (phone 3), each column list in Week ahead / News 3, holdings tables 6, Your sectors 6 (phone 5), dividends Coming up 3, heatmap List view 12. The side panel has a search box when it holds more than 8 items and groups rows (by day, by holding size, Rising/Falling…).  _(P1 to P5; P7 checked the limits (E7) and the busy week (E10))_
+C2. [x] 2. **No section expands in place.** Every "See all", "Show the six readings", "Recently passed", "sectors in between" opens the side panel (`#drawer`, right side, 430 px desktop / full width phone). Tabs and filters may change a section's height; nothing else may.  _(P7: "Recently passed" (was a details box) and "N things to know" (opened in place) now open the side panel; all 13 openers checked: panel opens, section height unchanged)_
+C3. [x] 3. **Company names, never BSE codes.** When a holding only has a BSE code (e.g. 526443, 505890, 544937), show the short company name (see `reference/source/app1.js → CODE_NAMES` for the map used in the preview; the live site must use the company master).  _(P2 to P6 (D-05); P7 scan: no BSE codes as names (E21))_
+C4. [x] 4. **Numbers:** Indian grouping (₹2,03,16,326), true minus sign "−" (U+2212), "+" on gains, % to 2 dp in tables (1 dp for 1-year returns), "—" for missing. Positive = green token, negative = red token, |x| < 0.005 = neutral.  _(P7 page scan (E21))_
+C5. [x] 5. **Every figure carries its time** where it is not live: "NAV 14 Dec", "Close of 14 Dec", "NSE provisional · 14 Dec", "Sector Pulse · 11 Dec".  _(P7 page scan: Close of 16 Dec, NAV 14 Dec, Sector Pulse · 6 Nov, prices of 16 Dec, FY27 · to 16 Dec, NSE provisional · 16 Dec)_
 C6. [x] 6. **Info dots (i):** 17 px circle, surface background, 1 px gold border, italic serif "i". Hover (desktop) or tap (phone) opens a light popover (title in small gold caps + text). Same component as the portfolio pages. All texts: `02_i_button_texts.md`.  _(P1)_
-C7. [ ] 7. **No buy/sell wording anywhere.** Footer and FAQ say: information only, not investment advice; FinLit is not a SEBI-registered research analyst.
-C8. [~] 8. **Tap targets** at least 28 px tall for text links, 36 px for buttons, 44 px for FAQ rows. Keyboard focus shows a 2 px gold ring (light) / purple (dark).  _(P1: 28 px links, 36 px buttons and See all, gold/purple focus ring; the 44 px FAQ rows come in P7)_
+C7. [x] 7. **No buy/sell wording anywhere.** Footer and FAQ say: information only, not investment advice; FinLit is not a SEBI-registered research analyst.  _(P7: wording scan (B5); FAQ "Is anything here a buy or sell call?" and the disclaimer box stay)_
+C8. [x] 8. **Tap targets** at least 28 px tall for text links, 36 px for buttons, 44 px for FAQ rows. Keyboard focus shows a 2 px gold ring (light) / purple (dark).  _(P7: every link and button outside tables at least 28 px (the i dot 17 px with a 29 px hit area; segment buttons 28 px inside the 34 px header group), FAQ rows 44 px; 0 small targets in all views)_
 C9. [x] 9. **Sticky:** site header (58 px) and the section bar under it. Scroll-spy highlights the current section and scrolls only the bar, never the page.  _(P1)_
 
 **1. Above the sections**
@@ -54,7 +54,7 @@ C9. [x] 9. **Sticky:** site header (58 px) and the section bar under it. Scroll-
 C10. [x] "● LIVE · 10:25 IST" label on the left sits above the moving track (the track must never show under the label). Items: index name, level, ▲/▼ and %. Colour of the tape stays dark in both themes.  _(P1)_
 
 **1.2 Banner (dismissable)**
-C11. [ ] Extension promo with "Add to Chrome" and ×. Dismiss is remembered.
+C11. [x] Extension promo with "Add to Chrome" and ×. Dismiss is remembered.  _(The site's ExtensionBanner (task #553 era) shows on /dashboard with the pack's words, "Add to Chrome" to the store listing and ×; P7 checked in light and dark: × hides it and it stays hidden after a reload (desktop Chromium only, where the extension installs))_
 
 **1.3 Top box (two rows, 117 px desktop, 107 px compact)**
 C12. [x] - Row 1 left: **Good morning** (serif 30 px, semibold) + "● Market open" pill (green dot with soft pulse; no pulse when the user prefers reduced motion).  _(P1)_
@@ -81,7 +81,7 @@ C26. [x] | 09 | flows | FII / DII flows | NSE provisional · 14 Dec |  _(P5: chi
 C27. [x] | 10 | global | Global markets | 10:25 IST |  _(P5: chip '<HH:MM> IST', the time the world figures were read; each row carries its own date)_
 C28. [x] | 11 | heat | Heatmap | scope ▾ · sort ▾ · Grid/List · expand |  _(P5: scope ▾ (115) · sort ▾ (4) · Grid | List · expand (the side panel, 860 px, its own pickers, every member) · ⋯)_
 C29. [x] Removed from the old page: AI summary, separate Watchlist section (now a tab in 01), separate "Your funds this week" section (now the top strip of the Mutual funds tab in 01).  _(P1 removed the AI summary and both sections; P2 removed the old 'What your stocks say' and 'Watchlist today' cards from 01 (FD_OWN))_
-C30. [ ] Every section header: number in gold serif, title serif, one-line subtitle (hidden in Compact), fold chevron. Folding is remembered (key `collapsed2`). Phone hides the expand buttons.
+C30. [x] Every section header: number in gold serif, title serif, one-line subtitle (hidden in Compact), fold chevron. Folding is remembered (key `collapsed2`). Phone hides the expand buttons.  _(P1; P7 checked: "05" Source Serif in the gold token, serif title, subtitle hidden in Compact, chevron; a fold is remembered after a reload; phone shows no Expand buttons)_
 
 **01 Your money**
 C31. [x] 1. **Summary bar** (4 cells, bordered, first cell cream): VALUE ₹2,03,16,326 + portfolio name · TODAY −₹1,25,382 + "−0.61% · 49 up · 76 down" · 1 YEAR +18.3% + "Nifty 50 −0.7%" · HOLDINGS 125 + "114 shares · 7 funds · 4 ETFs". Followed (not held) ETFs are **not** counted as holdings. Phone: 2 × 2.  _(P2: 4 cells; 4 views, figures from the member's own data)_
@@ -141,21 +141,21 @@ C65. [x] Header: scope picker (Yours: My shares, My watchlist · 33 indices · 2
 C66. [x] Grid: tiles sized to fit (min 98 px desktop / 64 px phone; compact 86 / 58), name + %, colour by move (9 steps, tokens `--hm1…9`), held stocks get a dark ring and dot. Big scopes show the first 120 (sectors/industries the 100 largest) with the expanded view for all. List: 12 rows + See all. Footer: "Nifty 50 · 18 up · 32 down · size-weighted −0.27% · ▢ you hold it" + colour legend −1.5 % … +1.5 %. Phone: scope full width, sort + Grid/List on the second row.  _(P5: tiles min 98 px (measured 100 at 1440) / 64 px phone (80 at 390, 4 across), Compact 86 / 58 (CSS, tested); name + %; nine steps --hm1…9 with --hmf text (all nine seen live); held = 2 px ink ring + dot (12 on the test portfolio, none in My shares); 120 in place (a sector or industry its 100 largest by market value), 'largest N of M … (all M in the expanded view)'; List 12 rows (Stock | Industry | Today | Market value) + See all (side panel); footer 'Nifty 50 · 12 up · 38 down · size-weighted −1.04% · 16 Dec close · ▢ you hold it' + legend −1.5% … +1.5% (9 swatches); phone: scope full width (332 px), sort + Grid | List on the second row; hover tip 'SYM · industry · move · ₹ Cr · you hold it' (02 #49))_
 
 **FAQ and footer**
-C67. [ ] FAQ: 9 questions in 2 columns (1 on phone), rows 44 px, + to open (answers in `02_i_button_texts.md`). Footer: dark slate in both themes, 4 link columns, © and disclaimer.
+C67. [x] FAQ: 9 questions in 2 columns (1 on phone), rows 44 px, + to open (answers in `02_i_button_texts.md`). Footer: dark slate in both themes, 4 link columns, © and disclaimer.  _(P7: fd/Faq.tsx, 9 questions, 2 columns (1 under 760 px), rows 44 px, + / −; footer: the site footer (task #725) kept, dark slate in both themes, link columns, © and disclaimer (decision: one site footer, not a second dashboard footer))_
 
 **3. Density**
-C68. [ ] **Detailed** (default) and **Compact** (remembered, key `density`). Compact: card padding 14/16 px, table cells 5 px vertical, section subtitles and explanatory notes hidden, charts shorter (market 200 px, dividends 130, flows 150), heatmap tiles 42 px, top box 107 px. Same data, nothing removed. Page height: Detailed 7,350 px → Compact ≈ 5,850 px at 1440.
+C68. [x] **Detailed** (default) and **Compact** (remembered, key `density`). Compact: card padding 14/16 px, table cells 5 px vertical, section subtitles and explanatory notes hidden, charts shorter (market 200 px, dividends 130, flows 150), heatmap tiles 42 px, top box 107 px. Same data, nothing removed. Page height: Detailed 7,350 px → Compact ≈ 5,850 px at 1440.  _(P1; P7 checked: Compact is remembered after a reload, subtitles hidden, desktop page 7,856 px against 8,655 Detailed)_
 
 **4. Themes**
-C69. [ ] Light (default, or the device setting on first visit) and Dark (live FinLit dark palette). Switch: sun/moon button in the header, remembered (key `theme`), applied before first paint (no flash) via `html[data-theme]`. All colours are tokens — see `03_colours_and_styles.md`. Charts, heatmap, pills and tags all switch.
+C69. [x] Light (default, or the device setting on first visit) and Dark (live FinLit dark palette). Switch: sun/moon button in the header, remembered (key `theme`), applied before first paint (no flash) via `html[data-theme]`. All colours are tokens — see `03_colours_and_styles.md`. Charts, heatmap, pills and tags all switch.  _(The site's theme: sun/moon in the header, remembered (finlit-theme), applied before first paint by public/theme-init.js; a first visit opens light by the site's own rule)_
 
 **5. Layout presets ("Set up for")**
-C70. [ ] My own layout · Long-term investor (opens money, alerts, sectors, dividends; folds flows, global, heat) · Mutual fund investor (opens money, dividends, brief; folds flows, global, heat, sectors) · Active trader (opens market, brief, heat, flows, global, sectors; folds dividends). Customise panel: on/off per section, starts open/folded, Reset.
+C70. [x] My own layout · Long-term investor (opens money, alerts, sectors, dividends; folds flows, global, heat) · Mutual fund investor (opens money, dividends, brief; folds flows, global, heat, sectors) · Active trader (opens market, brief, heat, flows, global, sectors; folds dividends). Customise panel: on/off per section, starts open/folded, Reset.  _(P1; P7 checked each preset: Long-term investor folds flows, global, heat; Mutual fund investor folds sectors, flows, global, heat; Active trader folds income; My own layout keeps the member's choices)_
 
 **6. Preview-only (do not build)**
-C71. [ ] - "Preview a busy results week" switch in Customise and the striped sample bar — sample data to show how lists stay short.
-C72. [ ] - Toasts that say "would open …" for links.
-C73. [ ] - Sample numbers and portfolio names ("Portfolio A · Upstox").
+C71. [x] - "Preview a busy results week" switch in Customise and the striped sample bar — sample data to show how lists stay short.  _(Preview only, not built (B6))_
+C72. [x] - Toasts that say "would open …" for links.  _(Preview only, not built (B6))_
+C73. [x] - Sample numbers and portfolio names ("Portfolio A · Upstox").  _(Preview only, not built (B6))_
 
 ## D. Problems U-01 to U-20 and data fixes D-01 to D-12 (05)
 
@@ -164,16 +164,16 @@ U-02. [x] Your money has no portfolio choice -> "All portfolios ▾" picker next
 U-03. [x] Watchlist box too big and overlapping; separate section -> Watchlist is a tab in Your money with search, compact table, 6 rows + See all  _(P2: Watchlist tab with search, compact table, 6 rows + See all)_
 U-04. [x] Alerts are large text-heavy tiles; 30 results would mean 30 boxes -> Summary bar + ranked list (5 rows) + See all panel with search and grouping  _(P3: a summary bar, a ranked list of 5 rows and the See all panel with search and grouping (the tiles were removed))_
 U-05. [x] Market breadth and heatmap do not offer every index, sector and industry -> 114 breadth choices, 115 heatmap choices (07)  _(P4: breadth offers the 114 choices; P5: the heatmap the 115, with counts; every index offered has its member list)_
-U-06. [ ] Market brief is thin -> Timeline, lead sentence, "What it means for you" panel (dragging / lifting / watch / today), 4 tiles
+U-06. [x] Market brief is thin -> Timeline, lead sentence, "What it means for you" panel (dragging / lifting / watch / today), 4 tiles  _(P4; P7 checked: timeline Before open / At the open / Now / After close, "What it means for you", 4 tiles)_
 U-07. [x] Page gets stuck while scrolling -> Scroll-spy must only scroll the section bar, never call `scrollIntoView` on the page during scroll; no `backdrop-filter` on large sticky areas in light mode; one rAF-throttled scroll handler  _(P1)_
 U-08. [x] BSE codes shown as company names (526443 etc.) -> Always the short company name  _(P2–P4 rows use the company name; P6: a heatmap tile outside the price universe takes its name from Your money)_
-U-09. [~] Big empty spaces next to short boxes -> Equal-height columns, lists that fill spare height, Dividends full width, controls moved into headers  _(P3: the Week and News columns are the same height and fill their space; Dividends full width and the header controls come in P5/P7)_
-U-10. [ ] Lists grow the page when opened ("show all" in place) -> Every "See all" opens the side panel; page height never changes (checked: opening every control left the page at the same height)
+U-09. [x] Big empty spaces next to short boxes -> Equal-height columns, lists that fill spare height, Dividends full width, controls moved into headers  _(P3 to P5; P7: the market chart card now ends on the index column's line (E5))_
+U-10. [x] Lists grow the page when opened ("show all" in place) -> Every "See all" opens the side panel; page height never changes (checked: opening every control left the page at the same height)  _(P7: every "See all" opens the side panel; opening every control left each section at the same height (E8, E27))_
 U-11. [x] "Your funds this week" repeats the Mutual funds table -> Section removed; its weekly checks are the top strip of the Mutual funds tab  _(P1)_
-U-12. [ ] Market chart modes must not be lost in the rework -> Keep live's Nifty 50 / Sensex, D / W, Candles / Bars / Line, 1M–5Y and OHLC on hover; add 50/200-day averages, previous-close line, returns row and the stats row
-U-13. [~] Explanations written as paragraphs inside cards -> (i) dots with popovers, same component as the portfolio pages  _(P1: the (i) component and its popover; each section moves its explanations to (i) in its own phase)_
-U-14. [~] Hard-coded colours break dark mode -> Every colour is a token; light and dark values in 03; all text passes WCAG AA  _(P1: every colour of the dashboard is a token (light and dark, the pack 03 values); the WCAG run is P7)_
-U-15. [~] Small tap targets (20 px text links), no focus ring -> 28 px links, 36 px buttons, 44 px FAQ rows, visible focus ring  _(P1: as C8)_
+U-12. [x] Market chart modes must not be lost in the rework -> Keep live's Nifty 50 / Sensex, D / W, Candles / Bars / Line, 1M–5Y and OHLC on hover; add 50/200-day averages, previous-close line, returns row and the stats row  _(P4; P7 checked (E17))_
+U-13. [x] Explanations written as paragraphs inside cards -> (i) dots with popovers, same component as the portfolio pages  _(P1: the (i) component and its popover; each section moves its explanations to (i) in its own phase)_  _(P1 to P7: (i) dots everywhere; P7 added the Breadth of i)_
+U-14. [x] Hard-coded colours break dark mode -> Every colour is a token; light and dark values in 03; all text passes WCAG AA  _(P1: every colour of the dashboard is a token (light and dark, the pack 03 values); the WCAG run is P7)_  _(P1 tokens; P7 contrast 0 misses in both themes (E23))_
+U-15. [x] Small tap targets (20 px text links), no focus ring -> 28 px links, 36 px buttons, 44 px FAQ rows, visible focus ring  _(P7 (C8))_
 U-16. [x] "All sections" did nothing when already at the top -> Opens the sections panel (jump list with live summaries, Fold all / Open all)  _(P1)_
 U-17. [x] Holdings count includes a followed ETF (126 instead of 125) -> Held ETFs only  _(P1)_
 U-18. [x] Alerts KPI "7 automatic" while the section shows 5 -> Both count alert groups ("5 this month")  _(P1)_
@@ -196,18 +196,18 @@ D-12. [x] Alerts -> Need per alert: stock, type, date, figures (profit %, revenu
 
 
 **Layout and look**
-E1. [ ] Section order, numbers and titles exactly as 01 §2 (11 sections; no Watchlist or Your funds sections).
-E2. [ ] Top box is two rows (≈117 px desktop); controls one group, all 34 px tall.
-E3. [ ] Section bar is its own card; edge fades + arrows when it overflows; "All sections" opens the sections panel.
-E4. [ ] Nothing runs outside its box at any width (no sideways scroll on phone except the intended swipe rows: tabs, section bar, brief tiles, chart toolbar, heatmap scope).
-E5. [ ] Paired boxes end on the same line (Market chart / index column, Sectors left / right, FII-DII / Global, the three columns in Week ahead and News).
-E6. [ ] Fonts, sizes, radii, paddings as 03; all colours from tokens (no raw hex in components).
+E1. [x] Section order, numbers and titles exactly as 01 §2 (11 sections; no Watchlist or Your funds sections).  _(P7: 01 Your money … 11 Heatmap in order at 1440 and 390)_
+E2. [x] Top box is two rows (≈117 px desktop); controls one group, all 34 px tall.  _(P7: 118 px desktop (Compact 104); Layout, Compact | Detailed and Customise 34 px (the setup chip set to 28 px))_
+E3. [x] Section bar is its own card; edge fades + arrows when it overflows; "All sections" opens the sections panel.  _(P7: its own card, sticky, arrows when it overflows, All sections)_
+E4. [x] Nothing runs outside its box at any width (no sideways scroll on phone except the intended swipe rows: tabs, section bar, brief tiles, chart toolbar, heatmap scope).  _(P7: scrollWidth = width in every view; no element outside its box except the swipe rows)_
+E5. [x] Paired boxes end on the same line (Market chart / index column, Sectors left / right, FII-DII / Global, the three columns in Week ahead and News).  _(P7: 1440 and 1280: Flows/Global, Sectors left/right, Week columns and the Market chart/index column end on one line (the chart column's tiles now sit at its foot); 1024 stacks)_
+E6. [x] Fonts, sizes, radii, paddings as 03; all colours from tokens (no raw hex in components).  _(P1 tokens and the fd748 guard tests (no raw colour, fd- classes))_
 
 **Lists stay short (core rule)**
-E7. [ ] Alerts 5 rows (phone 4), industries 4 (phone 3), week/news columns 3, holdings tables 6, Your sectors 6 (phone 5), dividends Coming up 3, heatmap List 12.
-E8. [ ] Every "See all", "Recently passed", "sectors in between" and "Show the six readings" opens the side panel; the page height does not change.
-E9. [ ] Panels with more than 8 items have a search box and grouped rows.
-E10. [ ] With 30 results, 46 market results, 12 IPOs, 40 filings and 18 record dates, the desktop page grows by no more than about 5 %.
+E7. [x] Alerts 5 rows (phone 4), industries 4 (phone 3), week/news columns 3, holdings tables 6, Your sectors 6 (phone 5), dividends Coming up 3, heatmap List 12.  _(P7 counts (B1))_
+E8. [x] Every "See all", "Recently passed", "sectors in between" and "Show the six readings" opens the side panel; the page height does not change.  _(P7: 13 openers, each opens the side panel, section height change 0)_
+E9. [x] Panels with more than 8 items have a search box and grouped rows.  _(P7: industries (17), sectors in between (22) and Your sectors (11) now use DrawerSearch (search box + grouped rows: Improved / Weakened / Mixed, Rising / Falling, by Sector Pulse state); every panel over 8 rows has search)_
+E10. [x] With 30 results, 46 market results, 12 IPOs, 40 filings and 18 record dates, the desktop page grows by no more than about 5 %.  _(P7: 30 own results, 46 market results, IPOs doubled, 40 news, 18 record dates and 15 meets: desktop page 8,655 to 8,708 px (+0.61%); phone +0%)_
 
 **Your money**
 E11. [x] Summary bar: Value, Today (with up/down counts), 1 year (with Nifty), Holdings (held ETFs only).  _(P2 (money748 figures; drive in 4 views))_
@@ -218,28 +218,28 @@ E15. [x] Mutual funds: weekly checks strip + aligned table. Watchlist tab comple
 E16. [x] "What your stocks say" = two chips; popovers open on hover (desktop) / tap (phone) and close on outside tap.  _(P2 (money748; drive popover check))_
 
 **Charts and pickers**
-E17. [ ] Market chart: Nifty 50 / Sensex, D / W, Candles / Bars / Line, 1M–5Y; Sensex 3Y/5Y disabled with tip; OHLC readout follows the mouse/finger; 50/200-day lines on daily only; price tag at the right axis.
-E18. [ ] Breadth scope has all 114 choices (07) and the sentence and counts change with it.
-E19. [ ] Heatmap scope has all 115 choices, 4 sorts, Grid/List; held stocks ringed; colours match the 9 steps in both themes.
+E17. [x] Market chart: Nifty 50 / Sensex, D / W, Candles / Bars / Line, 1M–5Y; Sensex 3Y/5Y disabled with tip; OHLC readout follows the mouse/finger; 50/200-day lines on daily only; price tag at the right axis.  _(P7: Nifty 50 / Sensex, D / W, Candles / Bars / Line, 1M to 5Y; Sensex 3Y and 5Y off with the tip "FinLit's stored Sensex history starts on 26 Dec 2024"; OHLC readout follows the mouse; 50-day, 200-day and previous close drawn)_
+E18. [x] Breadth scope has all 114 choices (07) and the sentence and counts change with it.  _(P7: 114 choices in 5 groups; counts change with the choice (Nifty 50: 12 rising, 38 falling; Nifty Bank: 3 / 11; IT: 109 / 166))_
+E19. [x] Heatmap scope has all 115 choices, 4 sorts, Grid/List; held stocks ringed; colours match the 9 steps in both themes.  _(P7: 115 choices, 4 sorts, Grid / List, held tiles ringed, all 9 colour steps)_
 
 **Text and data**
-E20. [ ] Every i text, popover and FAQ answer word-for-word as 02.
-E21. [ ] No BSE codes as names; true minus; Indian grouping; "—" for missing; every non-live figure shows its date.
-E22. [ ] Data fixes D-01…D-12 done or their fallback notes shown.
+E20. [x] Every i text, popover and FAQ answer word-for-word as 02.  _(P7 (A14))_
+E21. [x] No BSE codes as names; true minus; Indian grouping; "—" for missing; every non-live figure shows its date.  _(P7 page scan, both widths)_
+E22. [x] Data fixes D-01…D-12 done or their fallback notes shown.  _(P6 (#1673))_
 
 **Access and behaviour**
-E23. [ ] All text passes WCAG AA in both themes (run `reference/tests/contrast.py` against the build).
-E24. [ ] Text links ≥ 28 px tall, buttons ≥ 36 px, FAQ rows ≥ 44 px; focus ring visible; icon-only buttons have names.
-E25. [ ] Theme switch remembered and applied before first paint (no flash); density, layout, folds, alert order remembered.
-E26. [ ] Scrolling never jumps or sticks (no backward jumps; scroll handler < 16 ms).
-E27. [ ] Every clickable element does something (run `reference/tests/crawl.py`).
+E23. [x] All text passes WCAG AA in both themes (run `reference/tests/contrast.py` against the build).  _(P7: the pack contrast logic on the page and every open panel, 10 views: 0 misses. Heatmap tiles are left out as in the pack's own script (.tile): their text colours are the pack's --hmf tokens word for word)_
+E24. [x] Text links ≥ 28 px tall, buttons ≥ 36 px, FAQ rows ≥ 44 px; focus ring visible; icon-only buttons have names.  _(P7 (C8); icon-only buttons all have names)_
+E25. [x] Theme switch remembered and applied before first paint (no flash); density, layout, folds, alert order remembered.  _(P7: theme (finlit-theme, before first paint), density, folds and the alert order are saved; density and a fold checked after a reload)_
+E26. [x] Scrolling never jumps or sticks (no backward jumps; scroll handler < 16 ms).  _(P7: wheel scroll at 1440 and 390: 0 backward jumps; scroll handlers 0.8 ms at most (rule 16 ms); long tasks only while sections draw on the first pass (dev build))_
+E27. [x] Every clickable element does something (run `reference/tests/crawl.py`).  _(P7: a Node port of crawl.py clicked 178 controls at 1440: none does nothing, none fails, no link goes to a missing page (items blocked by an earlier click were clicked again on a fresh page: 33 of 33 work))_
 
 ## F. Standing rules
 
-F1. [ ] Numbers correct and current, and every blank says why.
-F2. [ ] Describe, never advise (no buy, sell, hold, target, "best").
-F3. [ ] The disclaimer stays.
-F4. [ ] Each plan sees what it allows (Free, MF+ETF, Equity, combined, Gold, Platinum; task #410).
-F5. [ ] Desktop and phone, light and dark.
+F1. [x] Numbers correct and current, and every blank says why.  _(P2 to P7: every blank says why (locked, loading, failed, none, not stored))_
+F2. [x] Describe, never advise (no buy, sell, hold, target, "best").  _(P7 (B5))_
+F3. [x] The disclaimer stays.  _(P7: the disclaimer box and fine print stay)_
+F4. [x] Each plan sees what it allows (Free, MF+ETF, Equity, combined, Gold, Platinum; task #410).  _(P7: as Free, all 11 sections show, Sector Pulse parts locked with "See plans"; Platinum shows them; no errors)_
+F5. [x] Desktop and phone, light and dark.  _(P7 (A16))_
 F6. [x] No job is stopped or weakened.  _(P1)_
-F7. [ ] i texts and FAQ word for word as 02.
+F7. [x] i texts and FAQ word for word as 02.  _(P7 (A14))_

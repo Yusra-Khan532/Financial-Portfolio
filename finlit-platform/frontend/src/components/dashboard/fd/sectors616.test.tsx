@@ -130,7 +130,11 @@ describe("task #748 §07 · the section", () => {
     fireEvent.click(gap);
     const d = await screen.findByTestId("fd-drawer");
     expect(d.querySelectorAll(".fd-sc-mv li")).toHaveLength(22);
-    expect(within(d).getByRole("heading").textContent).toBe("Today's move · 22 sectors");
+    expect(within(d).getByRole("heading", { level: 3 }).textContent).toBe("Today's move · 22 sectors");
+    // task 748 P7 (06 E9): more than 8 rows, so a search box and the rows in groups
+    expect([...d.querySelectorAll(".fd-dl-g h4")].map((h) => h.textContent!.replace(/ \d+$/, ""))).toEqual(expect.arrayContaining(["Rising", "Falling"]));
+    fireEvent.change(within(d).getByRole("searchbox"), { target: { value: "power" } });
+    expect([...d.querySelectorAll(".fd-sc-mv li a")].map((a) => a.textContent)).toEqual(["Power"]);
   });
   it("right: Your sectors, by share of your shares; the below-trend sentence; the table with shares, share bar and the Sector Pulse tag", async () => {
     show();

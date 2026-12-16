@@ -92,6 +92,27 @@ export function FdDrawer({ title, onClose, children, wide = false }: { title: st
 export type DrawerRow = { key: string; group?: string; search?: string; node: ReactNode };
 /** The panel's list: a search box once it holds more than 8 rows (searching every row's `search` words), and the rows under their group headings in
  *  the order the groups first appear. "No match" says what was searched. */
+/** The same rule for a panel drawn as a table or a list of its own: a search box once it holds more than 8 items (searching `text`), then each group
+ *  under its heading (in the order the groups first appear), drawn by `render`. 01 §0 rule 1 and 06 E9. */
+export function DrawerSearch<T>({ items, text, group, render, placeholder = "Search", noun = "rows", intro }: { items: readonly T[]; text: (x: T) => string; group?: (x: T) => string;
+  render: (xs: T[]) => ReactNode; placeholder?: string; noun?: string; intro?: ReactNode }) {
+  const [q, setQ] = useState("");
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = words.length ? items.filter((x) => { const s = text(x).toLowerCase(); return words.every((w) => s.includes(w)); }) : [...items];
+  const groups: { name: string; xs: T[] }[] = [];
+  for (const x of shown) { const g = group ? group(x) : ""; let y = groups.find((z) => z.name === g); if (!y) { y = { name: g, xs: [] }; groups.push(y); } y.xs.push(x); }
+  return (
+    <div className="fd-dl">
+      {intro && <p className="fd-dl-i">{intro}</p>}
+      {items.length > 8 && <label className="fd-dl-q"><span className="fd-vh">{placeholder}</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} data-fd-first="" autoComplete="off" /></label>}
+      {words.length > 0 && <p className="fd-dl-n" role="status">{shown.length} of {items.length} {noun}</p>}
+      {groups.map((g) => <div key={g.name || "_"} className="fd-dl-g">{g.name && <h4>{g.name} <small>{g.xs.length}</small></h4>}{render(g.xs)}</div>)}
+      {!shown.length && <p className="fd-dl-e">Nothing matches “{q.trim()}”.</p>}
+    </div>
+  );
+}
+
 export function DrawerList({ rows, intro, placeholder = "Search", noun = "rows" }: { rows: readonly DrawerRow[]; intro?: ReactNode; placeholder?: string; noun?: string }) {
   const [q, setQ] = useState("");
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);

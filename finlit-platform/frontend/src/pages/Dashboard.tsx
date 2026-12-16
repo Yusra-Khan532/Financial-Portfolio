@@ -64,7 +64,7 @@ import { SetupChip, useSetup } from "../components/dashboard/Setup";
 import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ShowingBar } from "../components/dashboard/ShowingBar";
 import { useDashPick, type PickKind } from "../lib/dashPick";
-import { PageFaqs } from "../components/PageFaqs";
+import { FdFaq } from "../components/dashboard/fd/Faq";
 import { PageDisclaimer } from "../components/PageDisclaimer";
 import "../styles/sectors-pack.css";
 import "../styles/dashboard.css";
@@ -350,7 +350,7 @@ export function Dashboard() {
           onFoldAll={(v) => { setL({ ...L, collapsed: v ? [...FD_IDS] : [] }); setPanel(null); }} /></FdDrawer>}
       {panel === "cust" && <FdDrawer title="Customise your dashboard" onClose={() => { setPanel(null); if (params.has("edit")) setParams({}, { replace: true }); }}>
         <FdCustomise layout={L} onChange={setL} onDone={() => { setPanel(null); if (params.has("edit")) setParams({}, { replace: true }); }} /></FdDrawer>}
-      <PageFaqs inline />
+      <FdFaq navOn={money.navOn} />{/* task #748 P7: the pack's nine questions, two columns (01 "FAQ and footer", 02 "FAQ (9)") */}
       <PageDisclaimer inline />{/* task #607: the Disclaimer box straight under the questions, then the sources line, as on the Mutual fund pages */}
       <p className="dsh-fine">Describes prices, flows and company health from filings and prices; not a recommendation. Information only, not investment advice.</p>
     </div>
