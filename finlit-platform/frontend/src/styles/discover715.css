@@ -133,7 +133,7 @@
 .d715 .d7-gn-l { font-size: var(--fs-13); font-weight: 700; color: var(--ui-d715-go); text-decoration: none; white-space: nowrap; }
 
 /* 5. tab box: sticky under the site header */
-.d715 .d7-tabs { position: sticky; top: var(--dw-top, 64px); z-index: 40; background: var(--d-card); border: 1px solid var(--ui-d715-tabedge); border-radius: var(--r-ctl); padding: 4px; }
+.d715 .d7-tabs { position: sticky; top: var(--dw-top, 64px); z-index: 30;   /* a page sticky bar: under the header and its menus (task #715 reopen) */ background: var(--d-card); border: 1px solid var(--ui-d715-tabedge); border-radius: var(--r-ctl); padding: 4px; }
 .d715 .d7-tabs nav { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .d715 .d7-tcap { font-size: var(--ui-fs-11); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--d-mut); padding: 0 8px 0 6px; white-space: nowrap; }
 .d715 .d7-tsep { width: 1px; align-self: stretch; margin: 4px 6px; background: var(--d-line); }
