@@ -45,3 +45,17 @@ export const badge = (nNew: number) => `${nNew} new`;
 
 export const SHOWN = 4;
 export type AlertPanel = "fired" | "inds";
+
+/** Task #748 (U-18): alerts counted as groups, one per stock and kind ("2 alerts" on one row), as section 02 lists them; `month` keeps this
+ *  month's (India time) only. The five-figures tile and the section use this same count, so they never disagree. */
+export function alertGroups(list: readonly Fired[], month?: string): { key: string; items: Fired[] }[] {
+  const out = new Map<string, Fired[]>();
+  for (const f of list) {
+    if (month && istMonth(f.at) !== month) continue;
+    const k = `${f.symbol ?? f.title}|${f.tag}`;
+    out.set(k, [...(out.get(k) ?? []), f]);
+  }
+  return [...out].map(([key, items]) => ({ key, items }));
+}
+/** "2026-12" for a time stamp, in India time. */
+export const istMonth = (at: string | Date) => new Date(at).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).slice(0, 7);

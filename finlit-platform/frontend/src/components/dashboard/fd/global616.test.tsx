@@ -158,7 +158,7 @@ describe("task #616 pack 10 · wiring and styles", () => {
     expect([...FD_OWN.global!]).toEqual(["globalmarkets"]);
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toContain('{r.id === "global" && <GlobalBody compact={L.density === "compact"} />}');
-    expect(dash).toContain('r.id === "global" ? globalNote');
+    expect(dash).toContain('global: globalNote');   // task #748: the line shows on the folded section (sums)
     expect(dash).toContain("const globalNote = useGlobalNote();");
   });
   it("its rules sit under .fd and its classes are fd-gm- prefixed, with no raw colours", () => {

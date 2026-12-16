@@ -126,15 +126,12 @@ describe("task #616 pack 06 · the card", () => {
 });
 
 describe("task #616 pack 06 · wiring and styles", () => {
-  it("a half section drawn by its own card, beside Dividends in the default layout", () => {
-    expect(FD_OWN.funds).toBeTruthy();
-    expect(FD_BY.funds).toMatchObject({ title: "Your funds this week", half: true });   // the pack's title (part 00 had "Your mutual funds this week")
-    const rows = fdRows(fdPreset("long"), () => true), i = rows.findIndex((r) => r.id === "income");
-    expect(rows[i + 1]).toMatchObject({ id: "funds", w: "half" });
-    expect(rows[i]).toMatchObject({ w: "half" });
+  it("task #748: no longer a section; the weekly fund checks sit at the top of Your money's Mutual funds tab", () => {
+    expect((FD_OWN as Record<string, unknown>).funds).toBeUndefined();
+    expect((FD_BY as Record<string, unknown>).funds).toBeUndefined();
+    expect(fdRows(fdPreset("funds"), () => true).map((r) => r.id)).not.toContain("funds");
     const dash = read("pages/Dashboard.tsx");
-    expect(dash).toContain('{r.id === "funds" && <FundsBody d={funds} />}');
-    expect(dash).toContain("SIP debits, fund manager changes and funds that slipped in their category");
+    expect(dash).toContain('{mTab === "mf" && has(PLAN_FOR_PORTFOLIO) && <div className="fd-mfweek"><FundsBody d={funds} /></div>}');
   });
   it("its rules sit under .fd and its classes are fd- prefixed", () => {
     const css = read("components/dashboard/fd/fd.css"), block = css.slice(css.indexOf("(pack 06): Your funds this week"));

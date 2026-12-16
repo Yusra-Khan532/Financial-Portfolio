@@ -122,7 +122,7 @@ export const MENU: MenuGroup[] = [
     i("/glossary", "Glossary", "Terms in plain words, with formulas", "book"),
     // MarketPulse ideas, item 6 (founder, 26 Nov 2026): lessons with quizzes, inside Learn; open to everyone like the rest of Learn
     i("/learn/fno-academy", "F&O Academy", "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator", "book", { added: "2026-11-29" }),
-    i("/dashboard#dsh-learn", "Your bookmark", "The words you bookmarked from Word of the Day, on your dashboard", "book"),   // task #315 (the team's name)
+    i("/glossary#your-bookmarks", "Your bookmark", "The words you bookmarked from Word of the Day, beside the glossary", "book"),   // task #315 (the team's name); task #748 moved it to the glossary
     // founder, 25 Nov 2026: the two Sector Pulse and Sector Rotation guides are off the Learn menu (and Find a page); they stay at their
     // addresses and open from the "full guide" link on Sector Pulse and Sector Rotation
     i("/blog", "Insights & blog", "Research notes and explainers", "spark"),

@@ -111,7 +111,7 @@ describe("task #616 pack 09 · wiring and styles", () => {
     expect([...FD_OWN.flows!]).toEqual(["flows"]);
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toContain('{r.id === "flows" && <FlowsBody />}');
-    expect(dash).toContain('r.id === "flows" ? FLOWS_NOTE');
+    expect(dash).toContain('flows: FLOWS_NOTE');   // task #748: the line shows on the folded section (sums)
   });
   it("its rules sit under .fd and its classes are fd-fl- prefixed, with the theme's chart colours", () => {
     const css = read("components/dashboard/fd/fd.css"), from = css.indexOf("(pack 09): FII / DII flows"), next = css.indexOf("/* ---------- Task #616 (pack", from), block = css.slice(from, next < 0 ? undefined : next);

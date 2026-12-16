@@ -450,8 +450,8 @@
           "order": 3,
           "id": "bookmark",
           "name": "Your bookmark",
-          "link": "/dashboard#dsh-learn",
-          "info": "The words you bookmarked from Word of the Day, on your dashboard",
+          "link": "/glossary#your-bookmarks",
+          "info": "The words you bookmarked from Word of the Day, beside the glossary",
           "badge": null
         },
         {

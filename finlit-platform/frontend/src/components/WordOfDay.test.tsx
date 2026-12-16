@@ -102,7 +102,7 @@ describe("the panel (checklists 2 and 3)", () => {
     render(<MemoryRouter><WordPanel term={withFormula} onClose={() => undefined} /></MemoryRouter>);
     const dlg = screen.getByRole("dialog", { name: "FinLit Word of the Day" });
     expect(dlg.textContent).not.toContain("Open in the glossary");
-    expect([...dlg.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/dashboard#dsh-learn"]);
+    expect([...dlg.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/glossary#your-bookmarks"]);   // task #748: Your bookmark moved to the glossary with the dashboard's Learn section
     expect(within(dlg).getByRole("button", { name: "Bookmark this word" })).toBeTruthy();
   });
   it("leaves the formula box out for a word without a formula", () => {
@@ -112,7 +112,7 @@ describe("the panel (checklists 2 and 3)", () => {
   });
   it("a visitor is told the bookmarks stay in this browser until sign-in", () => {
     render(<MemoryRouter><WordPanel term={noFormula} onClose={() => undefined} /></MemoryRouter>);
-    expect(document.querySelector(".wod-note")!.textContent).toBe("Your bookmarks are kept in this browser until you sign in; then they are on your dashboard, under Learn → Your bookmark.");
+    expect(document.querySelector(".wod-note")!.textContent).toBe("Your bookmarks are kept in this browser until you sign in; they are in the glossary, under Your bookmark.");
   });
 });
 

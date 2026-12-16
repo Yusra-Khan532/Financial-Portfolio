@@ -156,7 +156,7 @@ describe("task #616 pack 11 · wiring and styles", () => {
     expect([...FD_OWN.heat!]).toEqual(["heatmap"]);
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toContain('{r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={priceOn} compact={L.density === "compact"} />}');
-    expect(dash).toContain('r.id === "heat" ? heatNote(heat.label, heat.cells.length || null)');
+    expect(dash).toContain('heat: heatNote(heat.label, heat.cells.length || null)');   // task #748: the line shows on the folded section (sums)
     expect(dash.indexOf("const heat = useHeat(rows);")).toBeLessThan(dash.indexOf("if (!ready) return"));
   });
   it("its rules sit under .fd and its classes are fd-ht- prefixed (the tiles reuse the site's .hmx tile), with no raw colours", () => {

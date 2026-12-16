@@ -381,15 +381,18 @@ class DashUi(BaseModel):
 # task #616 (dashboard packs of 8 Dec 2026, pack 00): the dashboard's 14 numbered sections in the member's order, which are hidden, which half sections
 # are made full width, the "Set up for" persona ("own" once changed by hand), Compact / Detailed, "In plain words", the tab Your money opens on and
 # whether the first-visit tour was seen. The frontend uses the same names (lib/fdLayout.ts).
-FdId = Literal["money", "alerts", "news", "market", "sectors", "flows", "global", "heat", "week", "funds", "income", "screens", "learn", "tools"]
+# task #748: "brief" (05 Market brief) joins; "funds", "screens", "learn" and "tools" stay accepted so a layout saved before task #748 still saves
+FdId = Literal["money", "alerts", "news", "market", "sectors", "flows", "global", "heat", "week", "funds", "income", "screens", "learn", "tools", "brief"]
 
 
 class DashLayout(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    person: Literal["start", "long", "daily", "funds", "research", "income", "own"] = "long"
-    order: List[FdId] = Field(default_factory=list, max_length=14)
-    hidden: List[FdId] = Field(default_factory=list, max_length=14)
-    wide: List[FdId] = Field(default_factory=list, max_length=14)
+    v: int = Field(default=0, ge=0, le=99)   # task #748: the layout version (2 = the 16 Dec 2026 pack); an older layout is moved once by the page
+    person: Literal["start", "long", "daily", "funds", "research", "income", "own", "active"] = "own"   # task #748: "active" = Active trader
+    order: List[FdId] = Field(default_factory=list, max_length=15)
+    hidden: List[FdId] = Field(default_factory=list, max_length=15)
+    collapsed: List[FdId] = Field(default_factory=list, max_length=15)   # task #748: sections folded (the pack's "collapsed2")
+    wide: List[FdId] = Field(default_factory=list, max_length=15)
     density: Literal["compact", "detailed"] = "detailed"
     explain: bool = False
     tab: Literal["all", "eq", "mf", "etf", "watch"] = "all"

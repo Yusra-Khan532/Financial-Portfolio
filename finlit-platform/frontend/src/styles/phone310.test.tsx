@@ -175,7 +175,7 @@ describe("fix 6: long pages open on tap", () => {
     // ("All sections" or one numbered section alone) keeps the page short instead of folded rows
     const dash = read("pages/Dashboard.tsx");
     expect(dash).not.toContain("<PhoneFold");
-    expect(dash).toContain("<SectionBar list={rowsFd} only={only}");
+    expect(dash).toContain("<SectionBar list={rowsFd} onJump={jump}");   // task #748: a pill jumps to its section; All sections opens the jump list
     // task #448 (01 §1) replaces Sector Pulse's phone folds: the step bar shows one section at a time; in All sections every section after the first folds
     // behind the site's fold row (PhoneFold), its line cut at 90 characters
     const sp = read("pages/SectorPulse.tsx"), steps = read("components/sectors/pack/Steps.tsx");

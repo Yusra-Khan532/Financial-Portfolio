@@ -44,7 +44,7 @@ describe("site map", () => {
   });
   it("founder, 25 Nov 2026: How to use Sector Pulse and How to use Sector Rotation are off the Learn menu and Find a page", () => {
     const learn = MENU.find((g) => g.id === "learn")!.items.map((i) => i.to);
-    expect(learn).toEqual(["/learn", "/glossary", "/learn/fno-academy", "/dashboard#dsh-learn", "/blog", "/forum"]);
+    expect(learn).toEqual(["/learn", "/glossary", "/learn/fno-academy", "/glossary#your-bookmarks", "/blog", "/forum"]);
     const all = [DASHBOARD, ...MENU.flatMap((g) => g.items)].map((i) => i.to);
     expect(all).not.toContain("/learn/sector-signals");
     expect(all).not.toContain("/learn/sector-rotation");
@@ -77,13 +77,13 @@ describe("site map", () => {
     expect(MENU.flatMap((g) => g.items)).not.toContain(MF_SCORE);
     const app = readFileSync(new URL("../App.tsx", import.meta.url), "utf8");
     const routes = [...app.matchAll(/path="([^"]+)"/g)].map((m) => "/" + m[1]);
-    for (const p of paths.map((x) => x.split("#")[0])) expect(routes.some((r) => r === p || r === p + "/*"), p).toBe(true);   // task #315: "Your bookmark" is /dashboard#dsh-learn
+    for (const p of paths.map((x) => x.split("#")[0])) expect(routes.some((r) => r === p || r === p + "/*"), p).toBe(true);   // task #315: "Your bookmark" is /glossary#your-bookmarks (task #748)
   });
-  it("task #315: Learn has \"Your bookmark\", opening the dashboard's Learn card", () => {
+  it("task #315: Learn has \"Your bookmark\"; task #748 moved it from the dashboard's Learn card to the glossary", () => {
     const bm = MENU.find((g) => g.id === "learn")!.items.find((it) => it.label === "Your bookmark")!;
-    expect(bm.to).toBe("/dashboard#dsh-learn");
+    expect(bm.to).toBe("/glossary#your-bookmarks");
     expect(menuItems("more").map((it) => it.label)).toContain("Your bookmark");   // the header's More → Learn too
-    expect(isHere("/dashboard", bm)).toBe(false);                                     // the Dashboard link stays the one marked as here
+    expect(isHere("/glossary", bm)).toBe(false);                                      // the Glossary link stays the one marked as here
   });
   it("knows which header menu the visitor is under (task #553: headerHere)", () => {
     expect(headerHere("/screener")?.menu).toBe("research");

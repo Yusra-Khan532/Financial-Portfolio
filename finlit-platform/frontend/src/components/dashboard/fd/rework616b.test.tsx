@@ -81,7 +81,7 @@ describe("(b) a fund or ETF list that failed is said, and the total waits for it
   it("the money tile gives the reason instead of a smaller figure", () => {
     const m: TileMoney = { today: null, todayPct: null, rose: 52, shares: 114, known: 113, loading: false, missing: "Your mutual funds could not be loaded" };
     expect(moneySub(m)).toBe("Your mutual funds could not be loaded");
-    expect(moneySub({ ...m, missing: null, today: -57081, todayPct: -0.4 })).toContain("52 of your 114 shares rose");
+    expect(moneySub({ ...m, missing: null, today: -57081, todayPct: -0.4 })).toContain("52 of your 114 shares are up");
   });
   it("section 01 blanks the total and the shares, says 'Could not be loaded' on the row, and asks again by itself", () => {
     const money = read("components/dashboard/fd/Money.tsx"), dash = read("pages/Dashboard.tsx");
