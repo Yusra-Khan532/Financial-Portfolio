@@ -93,9 +93,9 @@ export function fdPreOpen(now: Date = new Date()): boolean {
 
 /** The 30-second tour (the preview's TOUR): four steps, each naming the element it points at; a step whose element is not on the page is skipped. */
 export const FD_TOUR = [
-  { at: "#fd-brief", title: "Today in five figures", text: "Your money, the Nifty, alerts, IPO and FII/DII flows at a glance. Tap any card to jump to its section." },
+  { at: "#fd-five", title: "Today in five figures", text: "Your money, the Nifty, alerts, IPO and FII/DII flows at a glance. Tap any card to jump to its section." },
   { at: "#fd-money", title: "Your money", text: "Pick a portfolio at the top right. Tabs switch between all, equity, funds, ETFs and your watchlist; search and filter any holding." },
-  { at: "#fd-brief-sec", title: "Market brief", text: "Before the open, at the open and now, in plain words, with what it means for your money." },
+  { at: "#fd-brief", title: "Market brief", text: "Before the open, at the open and now, in plain words, with what it means for your money." },
   { at: "#fd-sbar", title: "Jump anywhere", text: "This bar stays at the top. Tap a section to go there; Customise picks what shows." },
 ] as const;
 
@@ -108,7 +108,9 @@ export const FD_SLOTS: Record<FdId, readonly string[]> = {
 /** The older cards a section's own rebuilt part already draws (so they are not drawn twice). */
 export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new Set(["mystocks", "portfolio", "mfglance", "etfglance", "say", "movers", "second", "buckets"]),   // task #748 P2: signals are chips and Watchlist is a tab in Your money
   week: new Set<string>(), alerts: new Set(["alerts"]),
-  news: new Set(["resultstoday", "ipos", "filings", "results"]), income: new Set<string>(), market: new Set(["market", "snapshot"]), sectors: new Set(["sectors"]),
+  news: new Set(["resultstoday", "ipos", "filings", "results"]), income: new Set<string>(), market: new Set(["market", "snapshot", "marketread"]),   // task #748 P4: the six readings are the verdict bar and its panel
+  sectors: new Set(["sectors"]),
+  brief: new Set(["worldbrief"]),   // task #748 P4: the brief is built from FinLit's figures; the Global Desk's pre-open edition is linked from its menu
   flows: new Set(["flows"]), global: new Set(["globalmarkets"]), heat: new Set(["heatmap"]) };
 /** Compact keeps each section's key card and leaves out the cards that add detail (01 §3: same data, explanatory notes hidden). */
 export const COMPACT_DROP = new Set(["say", "marketread", "snapshot", "results", "second", "buckets"]);

@@ -23,7 +23,8 @@ import { newsNote } from "../lib/fdNews";
 import { alertGroups, istMonth } from "../lib/fdAlerts";
 import { IncomeBody, IncomeTools, useIncome } from "../components/dashboard/fd/Income";   // task #616 (pack 05): Dividends
 import { FundsWeekStrip, useFunds } from "../components/dashboard/fd/Funds";   // task #616 (pack 06): the weekly fund checks; task #748: the top of the Mutual funds tab
-import { MarketBody, MarketTools, marketNote } from "../components/dashboard/fd/Market";   // task #616 (pack 07): The market
+import { MarketBody, MarketTools, marketNote } from "../components/dashboard/fd/Market";
+import { BriefBody, BriefTools } from "../components/dashboard/fd/Brief";   // task #748 P4 (01 §05): the Market brief   // task #616 (pack 07): The market
 import { SECTORS_NOTE, SectorsBody, SectorsTools } from "../components/dashboard/fd/Sectors";   // task #616 (pack 08): Sectors and industries
 import { FLOWS_NOTE, FlowsBody, FlowsTools } from "../components/dashboard/fd/Flows";   // task #616 (pack 09): FII / DII flows
 import { GlobalBody, GlobalTools, useGlobalNote } from "../components/dashboard/fd/Global";   // task #616 (pack 10): Global markets
@@ -296,7 +297,10 @@ export function Dashboard() {
                 <a role="menuitem" href="/results">Open Results</a>
                 <a role="menuitem" href="/ipo">Open the IPO calendar</a>
                 <a role="menuitem" href="/news">Open News &amp; filings</a>{hideMenu("news")}</>} />
-              : r.id === "market" ? <MarketTools menu={<>
+              : r.id === "brief" ? <BriefTools money={money} week={week} rows={rows} onMoney={() => jump("money")} menu={<>
+                <a role="menuitem" href="/markets">Open Markets today</a>
+                {deskOpen && <a role="menuitem" href="/world/brief">Open the India pre-open brief</a>}{hideMenu("brief")}</>} />
+              : r.id === "market" ? <MarketTools rows={rows} menu={<>
                 <a role="menuitem" href="/markets">Open Markets today</a>
                 <a role="menuitem" href="/macro">Open Rates and inflation</a>{hideMenu("market")}</>} />
               : r.id === "heat" ? <HeatTools s={heat} menu={<>
@@ -322,6 +326,7 @@ export function Dashboard() {
                 <MoneyBody d={money} tab={mTab} onTab={setMTab} compact={L.density === "compact"} pick={pick} onKinds={() => setAccts(!accts)} onAll={() => setMx(true)}
                   strip={has(PLAN_FOR_PORTFOLIO) ? <FundsWeekStrip d={funds} /> : undefined} /></>}
               {r.id === "week" && <WeekBody w={week} h={alHeld} />}
+              {r.id === "brief" && <BriefBody money={money} week={week} rows={rows} onMoney={() => jump("money")} />}
               {r.id === "alerts" && <AlertsBody d={al} h={alHeld} />}
               {r.id === "news" && <NewsBody scope={newsScope} symbols={symbols} week={week} />}
               {r.id === "income" && <IncomeBody d={income} />}
@@ -329,7 +334,7 @@ export function Dashboard() {
               {r.id === "global" && <GlobalBody compact={L.density === "compact"} />}
               {r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={priceOn} compact={L.density === "compact"} />}
               {r.id === "sectors" && <SectorsBody rows={rows} asOf={priceOn} compact={L.density === "compact"} />}
-              {r.id === "market" && <MarketBody rows={rows} compact={L.density === "compact"} readings={blocks.some((b) => b.id === "marketread")} />}
+              {r.id === "market" && <MarketBody rows={rows} compact={L.density === "compact"} />}
               {blocks.length > 0 && <div className={"dsh-grid fd-in" + (r.id === "money" ? " fd-in-after" : "")}>
                 {cellsOf(blocks).map((c) => <div key={c.key} id={c.key === "stack" ? "dsh-b-stack" : `dsh-b-${c.key}`} className={"dsh-cell " + (r.w === "half" ? "full" : c.size) + (c.key === "stack" ? " dx-stack" : "")} data-block={c.key} data-p1-hide={OWN.has(c.key) ? "" : undefined}>{c.key === "stack" ? cell(c) : <XSlot>{cell(c)}</XSlot>}</div>)}
               </div>}

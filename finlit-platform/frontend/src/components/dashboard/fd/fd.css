@@ -651,6 +651,109 @@
   .fd .fd-nw .fd-nr { display: flex; align-items: center; gap: 8px; text-align: left; }
 }
 
+/* ---------- Task #748 P4 (pack 01 §05): 05 Market brief. The timeline (the body keeps one height when switching on a desktop), the serif lead and one
+   plain line, "What it means for you" (your money today, then Dragging / Lifting / Watch / Today with chips that open the company) and the
+   tiles (a swipe row on a phone). Colours only from the dashboard's tokens. */
+.fd .fd-btl { display: flex; margin: 4px 0 12px; border: 1px solid var(--border); --r-ctl: 12px; border-radius: var(--r-ctl); overflow: hidden; background: var(--surface-3); }
+.fd .fd-btl button { flex: 1; border: 0; background: transparent; padding: 8px 6px; font: inherit; font-size: var(--ui-fs-12-5); font-weight: 600; color: var(--muted); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer; }
+.fd .fd-btl button:last-child { border-right: 0; }
+.fd .fd-btl button small { font-weight: 500; font-size: var(--ui-fs-11); }
+.fd .fd-btl button.on { background: var(--ink); color: var(--surface); }
+.fd .fd-btl button.on small { color: inherit; }
+.fd .fd-btl button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.fd .fd-blead { font-family: var(--font-serif); font-size: var(--ui-fs-19); line-height: 27px; margin: 0 0 4px; color: var(--text); }
+.fd .fd-bline { margin: 0; color: var(--muted); font-size: var(--fs-13); line-height: 1.5; }
+.fd .fd-btiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.fd .fd-btile { background: var(--surface-3); border: 1px solid var(--border-soft); --r-ctl: 12px; border-radius: var(--r-ctl); padding: 11px 12px; min-width: 0; display: flex; flex-direction: column; }
+.fd .fd-btile .k { font-size: var(--ui-fs-11-5); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.fd .fd-btile .v { font-size: var(--ui-fs-17); font-weight: 700; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.fd .fd-btile .s { font-size: var(--ui-fs-12-5); color: var(--ink-2); margin-top: 2px; line-height: 1.4; }
+.fd .fd-btile.fd-btile-off { opacity: .7; }
+.fd .fd-btile.fd-btile-off .v { color: var(--faint); }
+.fd .fd-bempty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; padding: 28px 12px; color: var(--muted); font-size: var(--ui-fs-12-5);
+  border: 1px dashed var(--border); --r-ctl: 12px; border-radius: var(--r-ctl); background: var(--surface); }
+.fd .fd-bempty b { color: var(--ink-2); font-size: var(--ui-fs-13-5); }
+.fd .fd-blinks { margin-top: 12px; }
+.fd .fd-bfull { font-weight: 600; color: var(--gold); }
+.fd .fd-fy { background: var(--green-bg); border: 1px solid var(--green-line); --r-ctl: 14px; border-radius: var(--r-ctl); padding: 12px 14px; margin-top: 12px; }
+.fd .fd-fy-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.fd .fd-fy-h b { font-size: var(--ui-fs-14-5); color: var(--text); }
+.fd .fd-fy-h span { font-size: var(--fs-12); color: var(--faint); }
+.fd .fd-fy-g { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.fd .fd-fy-me { display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left; background: var(--surface); border: 1px solid var(--green-line); --r-ctl: 12px; border-radius: var(--r-ctl);
+  padding: 12px 14px; cursor: pointer; font: inherit; color: var(--text); }
+.fd .fd-fy-me:hover { border-color: var(--green); }
+.fd .fd-fy-me:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fd .fd-fy-me .k { font-size: var(--fs-12); color: var(--muted); }
+.fd .fd-fy-me .v { font-size: var(--ui-fs-26); font-weight: 700; line-height: 32px; font-variant-numeric: tabular-nums; }
+.fd .fd-fy-me .a { font-size: var(--ui-fs-15); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fd .fd-fy-me .c { font-size: var(--fs-12); color: var(--ink-2); margin-top: 4px; }
+.fd .fd-fy-rows { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--green-line); --r-ctl: 12px; border-radius: var(--r-ctl); padding: 2px 12px; min-width: 0; }
+.fd .fd-fy-r { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
+.fd .fd-fy-r:last-child { border-bottom: 0; }
+.fd .fd-fy-k { font-size: var(--ui-fs-11-5); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.fd .fd-fy-k.fd-dn { color: var(--red); } .fd .fd-fy-k.fd-up { color: var(--green); }
+.fd .fd-fy-v { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: var(--fs-13); min-width: 0; }
+.fd .fd-fchip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--hover); --r-ctl: 8px; border-radius: var(--r-ctl); padding: 3px 8px;
+  font-size: var(--ui-fs-12-5); color: var(--text); text-decoration: none; font-variant-numeric: tabular-nums; max-width: 100%; }
+.fd .fd-fchip:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.fd .fd-fchip b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fd .fd-fchip span { font-weight: 600; }
+.fd .fd-fy-n { font-size: var(--ui-fs-12-5); color: var(--muted); }
+.fd .fd-fy-t { color: var(--ink-2); } .fd .fd-fy-t + .fd-fy-t::before { content: "·"; margin-right: 8px; color: var(--faint); }
+.fd .fd-bfullp .fd-bsec { margin-bottom: 22px; }
+.fd .fd-bfullp .fd-bsec > h3 { margin: 0 0 6px; }
+.fd .fd-bfullp .fd-btiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fd .fd-bfullp .fd-fy-g { grid-template-columns: 1fr; }
+.fd[data-density="compact"] .fd-fy { padding: 9px 11px; margin-top: 8px; }
+.fd[data-density="compact"] .fd-fy-r { padding: 5px 0; }
+.fd[data-density="compact"] .fd-fy-n { display: none; }
+.fd[data-density="compact"] .fd-btl { margin: 2px 0 8px; } .fd[data-density="compact"] .fd-btl button { padding: 5px 6px; }
+.fd[data-density="compact"] .fd-btile { padding: 8px 10px; } .fd[data-density="compact"] .fd-btiles { gap: 8px; }
+@media (max-width: 760px) {
+  .fd .fd-bbody { min-height: 0 !important; }   /* the steady height is a desktop rule */
+  .fd .fd-btl button { font-size: var(--ui-fs-11-5); padding: 7px 2px; }
+  .fd .fd-btiles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
+  .fd .fd-btiles::-webkit-scrollbar { display: none; }
+  .fd .fd-btiles > .fd-btile { flex: 0 0 74%; scroll-snap-align: start; }
+  .fd .fd-bfullp .fd-btiles { display: grid; margin-right: 0; padding-right: 0; grid-template-columns: 1fr; }
+  .fd .fd-bfullp .fd-btiles > .fd-btile { flex: none; }
+  .fd .fd-fy-g { grid-template-columns: 1fr; }
+  .fd .fd-fy-r { grid-template-columns: 1fr; gap: 4px; }
+  .fd .fd-fy-t + .fd-fy-t::before { content: none; }
+  .fd .fd-fy-t { display: block; width: 100%; }
+}
+
+/* ---------- Task #748 P4 (pack 01 §06): 06 The market. The previous-close key, India VIX's change in the neutral colour, the verdict bar (a cream panel whose
+   4 px left edge is coloured by the overall reading: gold mixed, green good, red warning), the readings panel, and on a phone the Chart | Indices
+   and breadth tabs, the first four indices and a toolbar that scrolls sideways in one row. */
+.fd .fd-mk-ema .fd-mk-pc { width: 14px; height: 0; border-top: 1px dashed var(--border-strong); background: none; }
+.fd .fd-mk-t td.fd-vix { color: var(--ink-2); }
+.fd .fd-mk-tabs { display: none; }
+.fd .fd-mk-vd { margin-top: 18px; }
+.fd .fd-mk-vh { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.fd .fd-mk-vh .fd-mk-six { margin-top: 0; border: 0; background: none; padding: 0; font: inherit; font-weight: 600; font-size: var(--fs-13); cursor: pointer; }
+.fd .fd-verdict { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; padding: 12px 14px; background: var(--surface-3); border: 1px solid var(--border-soft); border-left: 4px solid var(--amber); --r-ctl: 12px; border-radius: var(--r-ctl); }
+.fd .fd-verdict.g { border-left-color: var(--green); } .fd .fd-verdict.r { border-left-color: var(--red); }
+.fd .fd-verdict .fd-vk { font-size: var(--ui-fs-11); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fd .fd-verdict .fd-tag { margin-left: 0; }
+.fd .fd-verdict p { margin: 0; flex: 1 1 260px; font-size: var(--fs-14); line-height: 1.5; color: var(--text); }
+.fd .fd-mk-rd .fd-note { margin: 12px 0; }
+.fd .fd-mk-rds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.fd .fd-mk-rd h4 { margin: 18px 0 8px; }
+.fd .fd-mk-bs td, .fd .fd-mk-bs th { padding: 8px 10px; }
+@media (max-width: 760px) {
+  .fd .fd-mk-tabs { display: flex; gap: 0; margin-bottom: 12px; border: 1px solid var(--border); --r-ctl: 12px; border-radius: var(--r-ctl); overflow: hidden; background: var(--surface-3); }
+  .fd .fd-mk-tabs button { flex: 1; border: 0; background: transparent; padding: 8px 6px; font: inherit; font-size: var(--ui-fs-12-5); font-weight: 600; color: var(--muted); cursor: pointer; }
+  .fd .fd-mk-tabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); }
+  .fd .fd-mk[data-mt="chart"] .fd-mk-side { display: none; }
+  .fd .fd-mk[data-mt="side"] .fd-mk-c, .fd .fd-mk[data-mt="side"] .fd-mk-ctl { display: none; }
+  .fd .fd-mk .fd-mk-ctl { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
+  .fd .fd-mk .fd-mk-ctl::-webkit-scrollbar { display: none; }
+  .fd .fd-mk-ctl > .fd-mk-seg { flex: 0 0 auto; max-width: none; }
+  .fd .fd-mk-t tbody tr:nth-child(n+5) { display: none; }
+}
+
 /* ---------- Task #616 (pack 05): Dividends ---------- */
 .fd .fd-inc-k { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .fd .fd-inc-k > div { min-width: 0; display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-soft); }
