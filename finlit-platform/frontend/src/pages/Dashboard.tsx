@@ -17,7 +17,7 @@ import { FdDrawer, FdDrawerProvider } from "../components/dashboard/fd/Kit";   /
 import { FdCustomise, FdSection, HiddenRestore } from "../components/dashboard/fd/Sections";
 import { MoneyBody, MoneyExpanded, MoneyTools, missingShort, moneyNote, useMoney } from "../components/dashboard/fd/Money";   // task #616 (pack 01): Your money
 import { useWeek, WeekBody, weekLine, WeekTools } from "../components/dashboard/fd/Week";   // task #616 (pack 02): Your week ahead
-import { AlertsBody, AlertsFolded, AlertsTools, useAlertsSection } from "../components/dashboard/fd/Alerts";   // task #616 (pack 03): Alerts
+import { AlertsBody, AlertsTools, useAlertsSection, type Held } from "../components/dashboard/fd/Alerts";   // task #616 (pack 03): Alerts
 import { NewsBody, NewsTools } from "../components/dashboard/fd/News";   // task #616 (pack 04): News, results and IPOs
 import { newsNote } from "../lib/fdNews";
 import { alertGroups, istMonth } from "../lib/fdAlerts";
@@ -160,10 +160,9 @@ export function Dashboard() {
   const tileMoney: TileMoney = { today: money.classes.total.today, todayPct: money.classes.total.todayPct, rose: money.eq.filter((r) => (r.today ?? 0) > 0).length,
     shares: money.eq.length, known: money.eq.filter((r) => r.today != null).length, loading: money.loading, missing: missingShort(money.failed),
     total: money.classes.total.value, navOn: money.navOn ? dayMonth(money.navOn) : null };
-  const [alSet, setAlSet] = useState<boolean | null>(null);
-  const alOpen = alSet ?? (al.nNew > 0 || L.alertsOpen);
-  const alToggle = () => { const next = !alOpen; setAlSet(next); setL({ ...L, alertsOpen: next }); };
-  const watchOnly = useMemo(() => new Set([...watchSet].filter((s) => !pf.holdings.some((h) => h.symbol === s))), [watchSet, pf.holdings]);
+  // task #748 P3: section 02's "What you hold" and its company names come from Your money's own rows (one source; a BSE code is never a name)
+  const alHeld = useMemo<Held>(() => ({ value: new Map(money.eq.filter((r) => r.value != null).map((r) => [r.sym, r.value as number])),
+    names: new Map([...money.wl, ...money.eq].map((r) => [r.sym, { name: r.name, ind: r.ind }])) }), [money.eq, money.wl]);
   const endTour = useCallback(() => { setTour(false); if (!prefs.get().dashLayout.tour) prefs.set({ dashLayout: { ...prefs.get().dashLayout, tour: true } }); }, []);
   useEffect(() => { if (ready && user && !L.tour && !DEMO) { const t = window.setTimeout(() => { if (!prefs.get().dashLayout.tour) setTour(true); }, 1500); return () => clearTimeout(t); } }, [ready, user]);   // eslint-disable-line react-hooks/exhaustive-deps
   // task #748: Learn is not one of the pack's 11 sections; "Your bookmark" (task #315) moved to the glossary, so an old /dashboard#dsh-learn link lands there
@@ -315,15 +314,15 @@ export function Dashboard() {
               : r.id === "week" ? <WeekTools d={week} menu={<>
                 <a role="menuitem" href="/results">Open the Results calendar</a>
                 <a role="menuitem" href="/news">Open News &amp; filings</a>{hideMenu("week")}</>} />
-              : r.id === "alerts" ? <AlertsTools d={al} open={alOpen} onToggle={alToggle} menu={<>
+              : r.id === "alerts" ? <AlertsTools menu={<>
                 <a role="menuitem" href="/alerts">Open alerts</a>
                 <a role="menuitem" href="/sectors">Open Sector Pulse</a>{hideMenu("alerts")}</>} /> : undefined}>
               {r.id === "money" && <>
                 {accts && <div className="dsh-grid fd-in"><div className="dsh-cell full" data-block="show"><ShowingBar pick={pick} kinds={kinds} /></div></div>}
                 <MoneyBody d={money} tab={mTab} onTab={setMTab} compact={L.density === "compact"} pick={pick} onKinds={() => setAccts(!accts)} onAll={() => setMx(true)}
                   strip={has(PLAN_FOR_PORTFOLIO) ? <FundsWeekStrip d={funds} /> : undefined} /></>}
-              {r.id === "week" && <WeekBody w={week} watch={watchOnly} />}
-              {r.id === "alerts" && (alOpen ? <AlertsBody d={al} /> : <AlertsFolded d={al} onOpen={alToggle} />)}
+              {r.id === "week" && <WeekBody w={week} h={alHeld} />}
+              {r.id === "alerts" && <AlertsBody d={al} h={alHeld} />}
               {r.id === "news" && <NewsBody scope={newsScope} symbols={symbols} week={week} />}
               {r.id === "income" && <IncomeBody d={income} />}
               {r.id === "flows" && <FlowsBody />}

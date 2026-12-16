@@ -13,7 +13,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FiveFigures, moneySub, type TileMoney } from "./Frame";
 import { calState, weekOf, WeekBody, type WeekData } from "./Week";
-import { AlertsBody, AlertsFolded } from "./Alerts";
+import { AlertsBody } from "./Alerts";
 import { placeLine } from "../../../lib/fdGlobal";
 import { RETRY_MS, WAIT_MS, againOnError } from "../../../lib/resultsCalendar";
 import type { GmRow } from "../GlobalMarkets";
@@ -98,12 +98,9 @@ describe("(3) the alerts tile and section 03 count the same alerts", () => {
   });
   it("says so in the section when the triggered alerts could not be loaded", () => {
     const d = { list: [], nNew: 0, own: 0, ready: true, failed: true, inds: { state: "none" as const, n: 0, changed: [], total: 0, week: null } };
-    render(<MemoryRouter><AlertsBody d={d} /></MemoryRouter>);
+    render(<MemoryRouter><AlertsBody d={d} h={{ value: new Map(), names: new Map() }} /></MemoryRouter>);
     expect(screen.getByText("Your triggered alerts could not be loaded.")).toBeTruthy();
-    cleanup();
-    render(<MemoryRouter><AlertsFolded d={d} onOpen={() => undefined} /></MemoryRouter>);
-    expect(screen.getByText("Your alerts could not be loaded")).toBeTruthy();
-    expect(screen.queryByText("No alert has triggered yet")).toBeNull();
+    expect(screen.queryByText("No alert has triggered yet.")).toBeNull();   // task #748 P3: the list says it failed, never "none"
   });
 });
 
@@ -118,24 +115,25 @@ describe("(4) an open market says its figure is the last close", () => {
 
 describe("(2) section 04 says the same as 02 when the calendar is not ready", () => {
   it("uses the retry wording in both places", () => {
-    for (const f of ["components/dashboard/fd/News.tsx", "components/dashboard/fd/Week.tsx"]) {
-      const src = read(f);
-      expect(src).toContain("The results calendar could not be loaded just now. This tries again by itself every 30 seconds.");
-      expect(src).not.toContain("The results calendar could not be loaded. Try again in a moment.");
-    }
+    // task #748 P3: the whole market's calendar is only in 04 (03 lists your companies), which offers Retry; 03 tries again by itself
+    expect(read("components/dashboard/fd/Week.tsx")).toContain("Your companies' results dates could not be loaded just now. This tries again by itself every 30 seconds.");
+    expect(read("components/dashboard/fd/News.tsx")).toContain("Results could not be loaded just now. <RetryButton />");
+    for (const f of ["components/dashboard/fd/News.tsx", "components/dashboard/fd/Week.tsx"]) expect(read(f)).not.toContain("Try again in a moment.");
   });
 });
 
 describe("(2) a slow or failed filings answer never hides the results", () => {
-  const W: WeekData = { d: undefined, loading: true, failed: false, mine: [], mineN: 0, market: [{ key: "a", date: "2026-12-14", name: "Sva India Ltd" }] as WeekData["market"], marketN: 1,
-    mineState: "loading", marketState: "ok", n: 3 };
+  const W: WeekData = { d: undefined, loading: true, failed: false, mine: [{ key: "a", date: "2026-12-14", name: "Sva India Ltd", more: 0 }], mineN: 1, market: [], marketN: 0,
+    mineState: "ok", marketState: "ok", n: 3 };
   it("shows the results calendar while the meets and record dates wait, and says why each filings panel is empty", () => {
-    render(<MemoryRouter><WeekBody w={W} watch={new Set()} /></MemoryRouter>);
+    render(<MemoryRouter><WeekBody w={W} /></MemoryRouter>);
     expect(screen.getByText("Sva India Ltd")).toBeTruthy();
     expect(screen.getAllByText("Loading your week…")).toHaveLength(2);
     cleanup();
-    render(<MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true, mineState: "failed" }} watch={new Set()} /></MemoryRouter>);
+    render(<MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true }} /></MemoryRouter>);
     expect(screen.getByText("Sva India Ltd")).toBeTruthy();
+    cleanup();
+    render(<MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true, mineState: "failed" }} /></MemoryRouter>);
     expect(screen.getAllByText("Your week's filings could not be loaded just now. This tries again by itself every 30 seconds.")).toHaveLength(2);
     expect(screen.getByText(/Your companies' results dates could not be loaded just now/)).toBeTruthy();
   });
