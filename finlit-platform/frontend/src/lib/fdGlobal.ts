@@ -7,8 +7,25 @@ import { MINUS, nf } from "./format";
 import { level } from "./worldRows";
 
 export const REGIONS = ["US", "Europe", "Asia"] as const;
-export type Region = (typeof REGIONS)[number];
-export const isRegion = (v: unknown): v is Region => typeof v === "string" && (REGIONS as readonly string[]).includes(v);
+/** Task #748 (pack 01 §10): the five tabs, `US −1.1% | Europe −0.1% | Asia +0.8% | Commodities | Currency & yields` (the regions carry their average). */
+export const TABS = ["US", "Europe", "Asia", "Commodities", "Currency and yields"] as const;
+export type Region = (typeof TABS)[number];
+export const tabLabel = (g: Region) => (g === "Currency and yields" ? "Currency & yields" : g);
+export const isRegion = (v: unknown): v is Region => typeof v === "string" && (TABS as readonly string[]).includes(v);
+/** A feed is stale when its last figure is more than 4 days before today (the pack: Brent and WTI last updated 8 Dec are greyed, their day move a dash). */
+export function isStale(r: Pick<GmRow, "last" | "as_of" | "asOf">, today: string): boolean {
+  const when = r.as_of ?? r.asOf;
+  if (r.last == null || !when) return false;
+  return (Date.parse(today) - Date.parse(when.slice(0, 10))) / 864e5 > 4;
+}
+/** The line under a row's name: an index's place line; a commodity or rate its date ("Close of 15 Dec"); a stale feed "stale · last updated 8 Dec". */
+export function rowLine(r: GmRow, today: string): string {
+  const when = r.as_of ?? r.asOf;
+  if (isStale(r, today) && when) return `stale · last updated ${dm(when)}`;
+  if (r.group === "US" || r.group === "Europe" || r.group === "Asia") return placeLine(r);
+  if (r.last == null) return r.why ?? "No figure from the source";
+  return [when ? `Close of ${dm(when)}` : "", r.source ?? ""].filter(Boolean).join(" · ");
+}
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const dm = (iso: string) => `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}`;
@@ -16,6 +33,8 @@ export const dm = (iso: string) => `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) 
 /** A move: "+0.06%", "−2.37%"; a yield's in points ("+0.01 pts"); a dash when there is none. */
 export const mv = (v: number | null | undefined, unit: string): string =>
   v == null ? MINUS : `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 2)}${unit === "%" ? " pts" : "%"}`;
+/** A tab's region average to one decimal, halves away from zero: "−1.1%", "+0.8%". */
+export const mv1 = (v: number): string => { const a = Math.round(Math.abs(v) * 10 + 1e-9) / 10; return `${a === 0 ? "" : v > 0 ? "+" : MINUS}${a.toFixed(1)}%`; };
 export const tone = (v: number | null | undefined) => (v == null || v === 0 ? undefined : v > 0 ? "fd-up" : "fd-dn");
 
 /** The region's rows (its indices, in the answer's order). */

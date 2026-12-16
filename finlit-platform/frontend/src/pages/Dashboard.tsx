@@ -259,7 +259,7 @@ export function Dashboard() {
   const newsScope: "mine" | "market" = symbols.length > 0 ? ui.who : "market";
   // task #748: what each section says right now: its header line while folded, and its line in the All sections panel
   const sums: Partial<Record<FdId, string>> = { money: moneyNote(mTab, money), week: weekLine(week), news: newsNote(newsScope), market: marketNote(rows, priceOn, !!idx.data?.marketOpen),
-    sectors: SECTORS_NOTE, flows: FLOWS_NOTE, global: globalNote, heat: heatNote(heat.label, heat.cells.length || null), alerts: al.ready ? `${al.nNew} new · ${alMonth} this month` : undefined };
+    sectors: SECTORS_NOTE, flows: FLOWS_NOTE, global: globalNote, heat: heatNote(heat.label, heat.total || null), alerts: al.ready ? `${al.nNew} new · ${alMonth} this month` : undefined };
   const folded = (id: FdId) => L.collapsed.includes(id);
   const setFold = (id: FdId, v: boolean) => { const c = L.collapsed.filter((x) => x !== id); setL({ ...L, collapsed: v ? [...c, id] : c }); };
   // a pill, a figure or a line in All sections: open the section if folded, then bring its top under the sticky header and section bar
@@ -329,7 +329,7 @@ export function Dashboard() {
               {r.id === "brief" && <BriefBody money={money} week={week} rows={rows} onMoney={() => jump("money")} />}
               {r.id === "alerts" && <AlertsBody d={al} h={alHeld} />}
               {r.id === "news" && <NewsBody scope={newsScope} symbols={symbols} week={week} />}
-              {r.id === "income" && <IncomeBody d={income} />}
+              {r.id === "income" && <IncomeBody d={income} compact={L.density === "compact"} />}
               {r.id === "flows" && <FlowsBody />}
               {r.id === "global" && <GlobalBody compact={L.density === "compact"} />}
               {r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={priceOn} compact={L.density === "compact"} />}

@@ -60,10 +60,10 @@ export function FdDrawerProvider({ children }: { children: ReactNode }) {
   const open = useCallback((x: Panel) => { if (!from.current) from.current = document.activeElement as HTMLElement | null; setP(x); }, []);
   const close = useCallback(() => { setP(null); const f = from.current; from.current = null; requestAnimationFrame(() => f?.focus?.({ preventScroll: true })); }, []);
   const v = useMemo(() => ({ open, close, current: p }), [open, close, p]);
-  return <DrawerCtx.Provider value={v}>{children}{p && <FdDrawer title={p.title} onClose={close}>{p.body}</FdDrawer>}</DrawerCtx.Provider>;
+  return <DrawerCtx.Provider value={v}>{children}{p && <FdDrawer title={p.title} wide={p.wide} onClose={close}>{p.body}</FdDrawer>}</DrawerCtx.Provider>;
 }
 
-export function FdDrawer({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function FdDrawer({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: ReactNode; /** the expanded view of a section (860 px) */ wide?: boolean }) {
   const box = useRef<HTMLDivElement>(null), hid = "fd-dr-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
   useEffect(() => {
     const t = requestAnimationFrame(() => box.current?.querySelector<HTMLElement>("[data-fd-first], input, button")?.focus({ preventScroll: true }));
@@ -82,7 +82,7 @@ export function FdDrawer({ title, onClose, children }: { title: string; onClose:
     // task #748: "fd" too, so the section rules (.fd .fd-tbl, .fd .fd-tag, the fund checks...) style what a section shows in the panel
     <div className="fd fd-tok fd-drw-w" data-testid="fd-drawer">
       <div className="fd-drw-scrim" onClick={onClose} />
-      <aside className="fd-drw" id="drawer" role="dialog" aria-modal="true" aria-labelledby={hid} ref={box}>
+      <aside className={"fd-drw" + (wide ? " fd-drw-wide" : "")} id="drawer" role="dialog" aria-modal="true" aria-labelledby={hid} ref={box}>
         <div className="fd-drw-h"><h3 id={hid} className="fd-serif">{title}</h3><button type="button" className="fd-btn fd-sm" onClick={onClose}>Close <span aria-hidden="true">✕</span></button></div>
         <div className="fd-drw-b">{children}</div>
       </aside>

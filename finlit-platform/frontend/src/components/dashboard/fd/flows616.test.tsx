@@ -73,7 +73,15 @@ describe("task #616 pack 09 · the section", () => {
     expect(document.querySelectorAll("svg rect.fd-fl-fii")).toHaveLength(30); expect(document.querySelectorAll("svg rect.fd-fl-dii")).toHaveLength(30);
     expect(screen.getByText("26 Oct")).toBeTruthy();
     const tot = document.querySelector(".fd-fl-tot")!.textContent;
-    expect(tot).toBe("Last 30 sessions: FII +₹1,38,448 Cr · DII −₹40,657 Cr");
+    expect(tot).toBe("Last 30 sessions: FII +₹1,38,448 Cr · DII −₹40,657 Cri");   // task #748: the (i) on the totals
+    expect(screen.getByRole("button", { name: /the session totals/ })).toBeTruthy();
+    // task #748 (pack 01 §09): the 10 / 30 sessions switch, remembered
+    expect(screen.getByRole("button", { name: "30 sessions" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "10 sessions" }));
+    expect(document.querySelector(".fd-fl-tot")!.textContent).toMatch(/^Last 10 sessions: /);
+    expect(document.querySelectorAll(".fd-fl-svg rect.fd-fl-fii").length).toBeLessThanOrEqual(10);
+    expect(localStorage.getItem("fd748-flowN")).toBe("10");
+    fireEvent.click(screen.getByRole("button", { name: "30 sessions" }));
     expect(screen.getByRole("link", { name: "Full FII/DII data and history →" }).getAttribute("href")).toBe("/fii-dii");
     expect(FLOWS_NOTE).toBe("Net buying (+) or selling (−), ₹ crore, cash market");
   });

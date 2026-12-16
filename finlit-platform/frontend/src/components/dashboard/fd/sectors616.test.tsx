@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// Task #748 §07 reworked the section (top 6 / bottom 6 with the gap row; Your sectors as a table); the helpers of task #616 stay.
 // Task #616 (pack 08): Sectors and industries. README: left, "Today's move · 22 sectors · companies above ₹100 crore": up/down bars, 5 up + 5 down then
 // "Show all 22 sectors". Right: switch Sectors · Industries; your shares by Sector Pulse state vs the market; your sectors with share and state, opening to their
 // industries. Chip "Sector Pulse · week to 4 Dec"; "N things to know". qa: Show all 22 sectors; Sectors/Industries switch; sector rows open.
@@ -11,6 +12,7 @@ import { join } from "node:path";
 import { barW, edges, leadWords, marketMix, myIndustries, myMix, myTree, share, todayMoves, weekOf } from "../../../lib/fdSectors";
 import { FD_OWN } from "../../../lib/fdLayout";
 import { SectorAccess } from "../../../lib/sectorAccess";
+import { FdDrawerProvider } from "./Kit";
 import { NSE_SECTORS } from "../../../lib/nseTaxonomy";
 import type { GroupRow, StateCode } from "../../../lib/sectors";
 import type { SectorHistory } from "../../../lib/sectorHistory";
@@ -60,8 +62,8 @@ vi.mock("../../../lib/api", async (orig) => {
   } };
 });
 const { SectorsBody, SectorsTools, SECTORS_NOTE } = await import("./Sectors");
-const show = (gold = true, compact = false) => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><SectorAccess.Provider value={gold}>
-  <section id="fd-sectors"><SectorsTools menu={<a href="/sectors">Open</a>} /><SectorsBody rows={UNI} asOf="2026-12-04" compact={compact} /></section></SectorAccess.Provider></MemoryRouter></QueryClientProvider>);
+const show = (gold = true, compact = false) => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><FdDrawerProvider><SectorAccess.Provider value={gold}>
+  <section id="fd-sectors"><SectorsTools menu={<a href="/sectors">Open</a>} /><SectorsBody rows={UNI} asOf="2026-12-04" compact={compact} /></section></SectorAccess.Provider></FdDrawerProvider></MemoryRouter></QueryClientProvider>);
 
 beforeEach(() => { holdings = HOLD.map(([symbol, qty]) => ({ symbol, qty, price: 1, date: "2025-01-01", owned: true })); asked.length = 0; try { localStorage.clear(); } catch { /* jsdom */ } });
 afterEach(cleanup);
@@ -112,67 +114,61 @@ describe("task #616 pack 08 · the helpers", () => {
   });
 });
 
-describe("task #616 pack 08 · the section", () => {
-  it("left: 5 up and 5 down with the counts, then Show all 22 sectors and back; rows open the sector's page", async () => {
+describe("task #748 §07 · the section", () => {
+  it("left: Today's move · 22 sectors with the counts, the top 6 and bottom 6, the gap row opens all 22 in the side panel", async () => {
     show();
-    expect(screen.getByText("Today's move · 22 sectors · companies above ₹100 Cr")).toBeTruthy();
-    expect(screen.getByRole("img", { name: "11 sectors up, 10 down" })).toBeTruthy();
-    const left = () => document.querySelectorAll(".fd-sc-mv li");
-    expect(left()).toHaveLength(10);
-    fireEvent.click(screen.getByRole("button", { name: "Show all 22 sectors ▾" }));
-    expect(left()).toHaveLength(22);
-    await waitFor(() => expect(screen.getByRole("link", { name: "Oil Gas & Consumable Fuels" }).getAttribute("href")).toBe("/sectors/oil-gas?show=sectors"));   // the board's slug, once loaded
-    fireEvent.click(screen.getByRole("button", { name: "Show top and bottom 5 ▴" }));
-    expect(left()).toHaveLength(10);
-    expect(screen.queryByRole("link", { name: "Financial Services" })).toBeNull();                          // in the middle: shown with all 22
-    expect(screen.getByRole("link", { name: NSE_SECTORS[0] }).getAttribute("href")).toBe("/sectors");                    // a sector the board does not read: the Sector Pulse page
-    expect(screen.getByText(/weighted by market cap · NSE's 22 sectors · prices of 4 Dec/)).toBeTruthy();
+    expect(screen.getByText("Today's move · 22 sectors")).toBeTruthy();
+    expect(document.querySelector(".fd-sc-l .fd-sc-lh")!.textContent).toBe("Today's move · 22 sectors11 up · 10 down");
+    const left = () => document.querySelectorAll(".fd-sc-g .fd-sc-mv li");
+    expect(left()).toHaveLength(12);
+    const gap = screen.getByRole("button", { name: /10 sectors in between/ });
+    expect(gap.textContent).toBe("10 sectors in betweenSee all 22 →");
+    await waitFor(() => expect(screen.getByRole("link", { name: "Power" }).getAttribute("href")).toBe("/sectors/power-s?show=sectors"));   // the board's slug, once loaded
+    expect(screen.queryByRole("link", { name: "Financial Services" })).toBeNull();          // in the middle: in the panel
+    expect(screen.getByRole("link", { name: NSE_SECTORS[0] }).getAttribute("href")).toBe("/sectors");   // a sector the board does not read: the Sector Pulse page
+    expect(screen.getAllByText(/weights its companies \(above ₹100 Cr\) by market value · NSE's 22 sectors · prices of 4 Dec\./)).toHaveLength(1);
+    fireEvent.click(gap);
+    const d = await screen.findByTestId("fd-drawer");
+    expect(d.querySelectorAll(".fd-sc-mv li")).toHaveLength(22);
+    expect(within(d).getByRole("heading").textContent).toBe("Today's move · 22 sectors");
   });
-  it("right, Sectors: your shares by state against the market, the chip and the things to know", async () => {
+  it("right: Your sectors, by share of your shares; the below-trend sentence; the table with shares, share bar and the Sector Pulse tag", async () => {
     show();
-    expect(await screen.findByText("Your 5 shares, in 4 sectors · 75% below trend, up from 61%")).toBeTruthy();
-    expect(screen.getByText("The market · 5 NSE sectors, 1 too small for a reading")).toBeTruthy();
-    expect(screen.getByRole("img", { name: "Losing steam 24.2%, Below trend 74.5%, Not read 1.3%" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Sector Pulse · week to 4 Dec" }).getAttribute("href")).toBe("/sectors");
-    const ttk = screen.getByRole("button", { name: /2 things to know/ });
-    expect(screen.queryByText("2 groups turned up")).toBeNull();
-    fireEvent.click(ttk);
-    expect(screen.getByText("2 groups turned up")).toBeTruthy();
+    expect(await screen.findByText(/of your shares sit in sectors that are/)).toBeTruthy();
+    expect(document.querySelector(".fd-sc-say")!.textContent).toBe("74% of your shares sit in sectors that are below trend on Sector Pulse.");
+    expect(document.querySelector(".fd-sc-r .fd-sc-lh")!.textContent).toBe("Your sectors, by share of your shares4 sectors");
+    expect([...document.querySelectorAll(".fd-sc-t thead th")].map((t) => t.textContent!.trim())).toEqual(["Sector", "Shares", "Share of yours", "Sector Pulse i"]);
+    expect(screen.getByRole("button", { name: /Sector Pulse states/ })).toBeTruthy();
+    const rows = [...document.querySelectorAll(".fd-sc-t tbody tr")].map((r) => [...r.querySelectorAll("td")].map((t) => t.textContent));
+    expect(rows).toEqual([
+      ["Oil Gas & Consumable Fuels1 industry · 1 share", "1", "56%", "Below trend"], ["Financial Services1 industry · 1 share", "1", "19%", "Below trend"],
+      ["Information Technology1 industry · 1 share", "1", "19%", "Losing steam"], ["Power1 industry · 1 share", "1", "5.6%", "Losing steam"]]);
+    expect(screen.getByRole("link", { name: /^Oil Gas & Consumable Fuels\s*1 industry/ }).getAttribute("href")).toBe("/sectors/oil-gas?show=sectors");
+    expect(screen.getAllByText("Below trend")[0].className).toBe("fd-tag r");
+    expect(screen.getAllByText("Losing steam")[0].className).toBe("fd-tag a");
+    expect(screen.getAllByText("Below trend")[1].getAttribute("title")).toBe("Last week: Losing steam");
+    expect(screen.getByRole("link", { name: "Sector Pulse · 4 Dec" }).getAttribute("href")).toBe("/sectors");
+    expect(screen.queryByRole("button", { name: /of your sectors/ })).toBeNull();   // 4 sectors fit the 6 rows
     expect(SECTORS_NOTE).toBe("Today's move by NSE sector, and Sector Pulse for the sectors and industries you hold");
   });
-  it("your sectors open to their industries, with share, state and last week's state", async () => {
-    show();
-    const row = await screen.findByRole("button", { name: /Oil Gas & Consumable Fuels/ });
-    expect(row.textContent).toContain("56%"); expect(row.textContent).toContain("Below trend"); expect(row.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(row);
-    expect(row.getAttribute("aria-expanded")).toBe("true");
-    const kids = within(row.closest("li")!).getByRole("link", { name: /Petroleum Products/ });
-    expect(kids.getAttribute("href")).toBe("/sectors/petroleum-products");
-    const fin = screen.getByRole("button", { name: /Financial Services/ });
-    expect(fin.textContent).toContain("was losing steam");
-  });
-  it("the Industries switch shows your industries with their sector, and is remembered", async () => {
-    show();
-    await screen.findByText(/Your 5 shares, in 4 sectors/);
-    fireEvent.click(screen.getByRole("button", { name: "Industries" }));
-    expect(await screen.findByText("Your 5 shares, in 4 industries · 75% below trend, up from 61%")).toBeTruthy();
-    expect(screen.getByText(/The market · 5 groups/)).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Banks Financial Services · was losing steam/ })).toBeTruthy();
-    expect(localStorage.getItem("fd-sectors-v1")).toBe("industries");
+  it("Compact shows 4 rows of your sectors", async () => {
+    show(true, true);   // Compact: 4 rows
+    await screen.findByText(/of your shares sit in sectors that are/);
+    expect(document.querySelectorAll(".fd-sc-t tbody tr")).toHaveLength(4);
   });
   it("Silver: today's move shows; Sector Pulse is a line to the plans, and nothing locked is asked for", async () => {
     show(false);
-    expect(screen.getAllByRole("listitem").length).toBeGreaterThanOrEqual(10);
+    expect(screen.getAllByRole("listitem").length).toBeGreaterThanOrEqual(12);
     expect(screen.getByText(/Sector Pulse comes with the Gold plan/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "See plans →" }).getAttribute("href")).toBe("/plans");
-    expect(screen.queryByText(/Sector Pulse · week to/)).toBeNull();
+    expect(screen.queryByText(/Sector Pulse · /)).toBeNull();
     await new Promise((r) => setTimeout(r, 50));
     expect(asked.filter((u) => /\/api\/sector/.test(u))).toEqual([]);
   });
-  it("no shares added: the market still shows and a link to add them", async () => {
+  it("no shares added: a link to add them", async () => {
     holdings = [];
     show();
-    expect(await screen.findByText(/The market · 5 NSE sectors/)).toBeTruthy();
+    expect(await screen.findByRole("link", { name: "Add your shares →" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Add your shares →" }).getAttribute("href")).toBe("/holdings");
   });
 });
