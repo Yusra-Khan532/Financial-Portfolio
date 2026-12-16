@@ -346,3 +346,11 @@ describe("the page", () => {
     expect(prefs.get().dashLayout.tour).toBe(true);
   });
 });
+
+describe("Your bookmark in the glossary (moved from the dashboard)", () => {
+  it("the glossary's sticky side column scrolls by itself, so the bookmark box at its foot is always reachable on a short desktop window", () => {
+    const css = readFileSync(join(__dirname, "../../../styles/glossary-pack.css"), "utf8");
+    expect(css).toMatch(/\.gp-side \{ max-height: calc\(100vh - 92px\); overflow-y: auto;/);
+    expect(css).toMatch(/@media \(max-width: 900px\) \{[^\n]*\.gp-side \{ position: static; max-height: none; overflow: visible; \}/);
+  });
+});
