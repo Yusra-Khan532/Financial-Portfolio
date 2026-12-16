@@ -1,53 +1,76 @@
-// Task #616 (pack 11): Index heatmap on the dashboard. Pure functions over the screener universe and NSE's constituent lists (components/dashboard/
-// heatmapLogic: the index lists, the fallback when a list is not loaded, the seven colours, the weighted move): the picker's order (My shares, the pack's
-// 14 indices, then the site's other indices), the three sorts, the fold for Compact and phone (top 10, "N more in between", bottom 10), the list's two
-// columns and the footer. A stock whose move cannot be read is kept and said, never dropped. Describes the day's moves; never advice.
-import { ALL, breadth, byId, sortCells, type Cell, type HIndex, type HSort } from "../components/dashboard/heatmapLogic";
+// Task #616 (pack 11), reworked by task #748 (the Dashboard developer pack of 16 Dec 2026, §11 and 07_market_breadth_and_heatmap_options): the
+// heatmap's pure parts. The scope (Yours: My shares, My watchlist; then the pack's 113 groups from lib/fdScopes: 33 indices, 22 NSE sectors, 58
+// industries), the four sorts (keys gain / fall / az / mcap, as the pack names them), the cap on tiles in place (120; a sector or industry the 100
+// largest by market value; the expanded view shows all), the nine colour steps (tokens --hm1…9, 1 = up 1.5% or more, 5 = flat, 9 = down 1.5% or
+// more), the hover tip and the footer. A stock whose move cannot be read is kept and said, never dropped. Describes the day's moves; never advice.
+import { breadth, sortCells, type Cell, type HSort } from "../components/dashboard/heatmapLogic";
 import type { Row } from "./screener";
 import { MINUS, nf } from "./format";
+import { SCOPE_GROUPS, scopeLabel } from "./fdScopes";
 
-/** The pack's 14 indices, in its order; the site's other indices follow under "More indices". */
-export const PACK14 = ["n50", "next50", "mid50", "midsel", "sm50", "bank", "it", "auto", "pharma", "fmcg", "metal", "fin", "realty", "psubank"] as const;
-export const MORE: HIndex[] = ALL.filter((x) => !(PACK14 as readonly string[]).includes(x.id));
 export const MINE = "mine";
-export const idxLabel = (id: string) => (id === MINE ? "My shares" : byId(id).label);
+export const WATCH = "wl";
+/** The pack's four sorts, in its order and with its keys. */
+export const SORTS = [["gain", "Biggest gain first"], ["fall", "Biggest fall first"], ["az", "A to Z"], ["mcap", "Market value"]] as const;
+export type Sort = (typeof SORTS)[number][0];
+export type View = "grid" | "list";
+/** A tile: the site heatmap's cell plus its NSE industry (the hover tip names it). */
+export type HCell = Cell & { ind?: string | null };
 
-/** The pack's three sorts, then Market value, which the site's heatmap already offered. */
-export const SORTS: [HSort, string][] = [["up", "Biggest gain first"], ["dn", "Biggest fall first"], ["az", "A to Z"], ["mc", "Market value"]];
+export const isHeatScope = (k: unknown): k is string => typeof k === "string" && (k === MINE || k === WATCH || SCOPE_GROUPS.some((g) => g.options.some((o) => o[0] === k)));
+export const heatLabel = (k: string) => (k === MINE ? "My shares" : k === WATCH ? "My watchlist" : scopeLabel(k));
+/** The NSE index key of an index scope ("idx:NIFTY50" → "NIFTY50"), else null. */
+export const idxKey = (k: string) => (k.startsWith("idx:") ? k.slice(4) : null);
+const isGroup = (k: string) => k.startsWith("sec:") || k.startsWith("ind:");
 
-/** The member's shares as tiles: each held symbol with today's move from the universe (a share outside it is kept, its move unreadable). */
-export function mineCells(held: readonly string[], rows: readonly Row[]): Cell[] {
+/** A row as a tile. */
+export const toCell = (r: Row): HCell => ({ symbol: r.symbol, name: r.name || r.symbol, move: r.change_pct ?? null, cap: r.market_cap ?? 0, price: r.price ?? null, ind: r.cls_industry ?? null });
+
+/** The member's shares (or watchlist) as tiles: each symbol with today's move from the universe (one outside it is kept, its move unreadable). */
+export function symCells(syms: readonly string[], rows: readonly Row[]): HCell[] {
   const by = new Map(rows.map((r) => [r.symbol, r]));
-  return [...new Set(held.map((s) => s.toUpperCase()))].map((s) => { const r = by.get(s); return { symbol: s, name: r?.name || s, move: r?.change_pct ?? null, cap: r?.market_cap ?? 0, price: r?.price ?? null }; });
+  return [...new Set(syms.map((s) => s.toUpperCase()))].map((s) => { const r = by.get(s); return r ? toCell(r) : { symbol: s, name: s, move: null, cap: 0, price: null, ind: null }; });
+}
+/** Kept for the old name: My shares as tiles. */
+export const mineCells = symCells;
+
+const HS: Record<Sort, HSort> = { gain: "up", fall: "dn", az: "az", mcap: "mc" };
+/** "A to Z" goes by the name shown (a BSE code shows its company's name); the others as the site's heatmap sorts (a stock without a move last). */
+export function sortFor<T extends Cell>(cells: readonly T[], by: Sort, label: (c: T) => string): T[] {
+  return by === "az" ? [...cells].sort((a, b) => label(a).localeCompare(label(b))) : (sortCells(cells, HS[by]) as T[]);
 }
 
-/** "A to Z" sorts by the name shown (a BSE code shows its company's name), the others as the site's heatmap does. */
-export function sortFor(cells: readonly Cell[], by: HSort, label: (c: Cell) => string): Cell[] {
-  return by === "az" ? [...cells].sort((a, b) => label(a).localeCompare(label(b))) : sortCells(cells, by);
+/** The cap on tiles in place: 120; a sector or industry its 100 largest by market value. Taken by market value, then sorted, so the tiles in
+ *  place are always the largest companies whatever the sort. The expanded view (`full`) shows every member. */
+export function capFor(key: string): number { return isGroup(key) ? 100 : 120; }
+export function capCells<T extends Cell>(cells: readonly T[], key: string, full: boolean): { cells: T[]; total: number } {
+  const cap = capFor(key);
+  if (full || cells.length <= cap) return { cells: [...cells], total: cells.length };
+  return { cells: [...cells].sort((a, b) => (b.cap || 0) - (a.cap || 0)).slice(0, cap), total: cells.length };
 }
 
-/** Compact and phone: the first 10 and the last 10 with the count between, once an index has more than 20 stocks (and "Show all" is not pressed). */
-export function fold(cells: readonly Cell[], on: boolean): { head: Cell[]; gap: number; tail: Cell[] } {
-  if (!on || cells.length <= 20) return { head: [...cells], gap: 0, tail: [] };
-  return { head: cells.slice(0, 10), gap: cells.length - 20, tail: cells.slice(-10) };
+/** The colour step of a move: 1 (up 1.5% or more) … 5 (flat, within ±0.05%) … 9 (down 1.5% or more); 0 when it cannot be read. */
+export function hmStep(v: number | null | undefined): number {
+  if (v == null || !Number.isFinite(v)) return 0;
+  const S: [number, number][] = [[1.5, 1], [0.75, 2], [0.25, 3], [0.05, 4], [-0.05, 5], [-0.25, 6], [-0.75, 7], [-1.5, 8]];
+  for (const [t, k] of S) if (v >= t) return k;
+  return 9;
 }
-
-/** List: two columns, the first `cap` stocks (16) until "Show all"; the left column holds the first half, so it reads down then across. */
-export function listPairs(cells: readonly Cell[], cap: number | null): { pairs: [Cell, Cell | null][]; more: number } {
-  const l = cap != null && cells.length > cap ? cells.slice(0, cap) : [...cells], half = Math.ceil(l.length / 2);
-  return { pairs: Array.from({ length: half }, (_, i) => [l[i], l[i + half] ?? null] as [Cell, Cell | null]), more: cap != null ? Math.max(0, cells.length - cap) : 0 };
-}
+/** The legend's nine swatches, from the most down to the most up (as the pack draws it: −1.5% … +1.5%). */
+export const LEGEND = [9, 8, 7, 6, 5, 4, 3, 2, 1] as const;
 
 /** A move: "+5.38%", "−0.19%", a dash when it cannot be read. */
 export const pc = (v: number | null | undefined) => (v == null ? MINUS : `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 2)}%`);
-/** The bar beside a move in the list: 12 px per 1%, at most 60 px. */
-export const barPx = (v: number | null | undefined) => (v == null ? 0 : Math.min(60, Math.round(Math.abs(v) * 12)));
+/** Market value: "₹1,37,595 Cr". */
+export const cr = (v: number | null | undefined) => (v ? `₹${Math.round(v).toLocaleString("en-IN")} Cr` : MINUS);
 
-/** The footer's figures: up and down (unchanged and unreadable said apart), and the move: weighted by market value for an index, the plain average
- *  of the member's shares for My shares. */
-export function foot(cells: readonly Cell[], mine: boolean): { up: number; down: number; flat: number; none: number; move: number | null; how: string } {
+/** The hover tip (02 i texts #49): "APOLLOHOSP · Healthcare Services · +1.37% · ₹1,37,595 Cr · you hold it". */
+export function tipFor(c: HCell, name: string, held: boolean): string {
+  return [name, c.ind || null, c.move == null ? "move not readable" : pc(c.move), c.cap ? cr(c.cap) : null, held ? "you hold it" : null].filter(Boolean).join(" · ");
+}
+
+/** The footer's figures: up and down (unchanged and unreadable said apart) and the size-weighted move. */
+export function foot(cells: readonly Cell[]): { up: number; down: number; flat: number; none: number; move: number | null } {
   const b = breadth(cells);
-  if (!mine) return { up: b.up, down: b.down, flat: b.flat, none: b.none, move: b.weighted, how: "move weighted by market value" };
-  const xs = cells.map((c) => c.move).filter((v): v is number => typeof v === "number");
-  return { up: b.up, down: b.down, flat: b.flat, none: b.none, move: xs.length ? Math.round((xs.reduce((a, v) => a + v, 0) / xs.length) * 100) / 100 : null, how: "average move of your shares" };
+  return { up: b.up, down: b.down, flat: b.flat, none: b.none, move: b.weighted };
 }

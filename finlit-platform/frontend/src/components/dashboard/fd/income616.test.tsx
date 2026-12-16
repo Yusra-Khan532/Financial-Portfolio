@@ -39,13 +39,14 @@ vi.mock("../../../lib/api", async (orig) => {
   } };
 });
 const { IncomeBody, IncomeTools, useIncome } = await import("./Income");
+const { FdDrawerProvider } = await import("./Kit");
 
 function Card({ rows = ROWS, held = HELD }: { rows?: Holding[]; held?: Set<string> }) {
   const d = useIncome(rows, held, RECORDS);
   return <section id="fd-income"><IncomeTools d={d} menu={<a href="/holdings#dividends">Open</a>} /><IncomeBody d={d} /></section>;
 }
 const show = (p: { rows?: Holding[]; held?: Set<string> } = {}) => render(
-  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><Card {...p} /></MemoryRouter></QueryClientProvider>);
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><FdDrawerProvider><Card {...p} /></FdDrawerProvider></MemoryRouter></QueryClientProvider>);
 
 beforeEach(() => { answer = A; sent.length = 0; });
 afterEach(cleanup);
@@ -90,14 +91,22 @@ describe("task #616 pack 05 · the card", () => {
   it("draws both tiles, the bars, Coming up, the chip and the link", async () => {
     show();
     expect(await screen.findByText("FY27 · to 11 Dec")).toBeTruthy();
-    expect(screen.getByText("Received since 1 Apr")).toBeTruthy();
+    expect(screen.getByText(/^Received since 1 Apr/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Received since 1 April/ })).toBeTruthy();   // task #748: the (i)
+    expect(screen.getByText("before tax")).toBeTruthy();
     expect(screen.getByText("₹440")).toBeTruthy();
     expect(screen.getByText("from 2 of your 4 companies")).toBeTruthy();
     const bars = document.querySelectorAll(".fd-incb > span");
     expect(bars.length).toBe(9);
     expect(document.querySelectorAll(".fd-incb i.fd-z").length).toBe(6);
     expect(document.querySelector(".fd-incb")!.getAttribute("aria-label")).toContain("Jul 1");
-    expect(screen.getByText(/₹3 per share/)).toBeTruthy();
+    expect(screen.getByText(/₹3 a share/)).toBeTruthy();   // task #748: "₹x a share", the date box and "≈ ₹ you receive"
+    const rel = screen.getByText("₹3 a share").closest("li")!;
+    expect(rel.querySelector(".fd-dbox")!.textContent).toBe("20 Jan");
+    expect(rel.querySelector(".fd-nr small")!.textContent).toBe("≈ ₹120 you receive");
+    expect(document.querySelector(".fd-inc-g > .fd-inc-side")).toBeTruthy();
+    expect(document.querySelector(".fd-inc-g > .fd-inc-ch")).toBeTruthy();
+    expect([...document.querySelectorAll(".fd-incb b")].map((b) => b.textContent)).toEqual(["1", "1", "1"]);   // value labels
     expect(screen.getByText(/the amount is in the filing/)).toBeTruthy();
     const link = screen.getByRole("link", { name: /Dividends on Equity portfolio/ });
     expect(link.getAttribute("href")).toBe("/holdings#dividends");
@@ -110,15 +119,17 @@ describe("task #616 pack 05 · the card", () => {
     const got = await screen.findByText("₹440");
     expect(got.closest("[data-p1-hide]")).toBeTruthy();
     expect(screen.getByText("from 2 of your 4 companies").closest("[data-p1-hide]")).toBeNull();
-    expect(screen.getByText("₹3 per share").closest("[data-p1-keep]")).toBeTruthy();
+    expect(screen.getByText("₹3 a share").closest("[data-p1-keep]")).toBeTruthy();
+    expect(screen.getByText("≈ ₹120 you receive").closest("[data-p1-hide]")).toBeTruthy();
   });
-  it("Coming up shows three, then Show all", async () => {
+  it("Coming up shows three, then See all opens every one in the side panel", async () => {
     const many: DivAnswer = { ...A, companies: { ...A.companies, ITC: { dividends: [D("2026-12-30", 6)] }, TCS: { dividends: [D("2027-01-10", 9, "interim_dividend")] } } };
     answer = many; show();
-    const btn = await screen.findByRole("button", { name: /Show all 4/ });
+    const btn = await screen.findByRole("button", { name: "See all 4" });
     expect(document.querySelectorAll(".fd-inc-c li").length).toBe(3);
     fireEvent.click(btn);
-    expect(document.querySelectorAll(".fd-inc-c li").length).toBe(4);
+    const d = await screen.findByTestId("fd-drawer");
+    expect(d.querySelectorAll(".fd-inc-c li").length).toBe(4);
   });
   it("blanks say why: nothing coming up, no shares, a failed load, no buy dates", async () => {
     answer = { ...A, companies: { TCS: { dividends: [D("2026-07-16", 11)] } } };
@@ -146,7 +157,7 @@ describe("task #616 pack 05 · wiring and styles", () => {
     expect(FD_OWN.income).toBeTruthy();
     expect(FD_BY.income).toMatchObject({ title: "Dividends", half: false });   // task #748: a full section (08); only 09 and 10 are halves
     const dash = read("pages/Dashboard.tsx");
-    expect(dash).toContain('{r.id === "income" && <IncomeBody d={income} />}');
+    expect(dash).toContain('{r.id === "income" && <IncomeBody d={income} compact={L.density === "compact"} />}');
     expect(read("lib/fdLayout.ts")).toContain("What your shares paid this financial year, and what is coming up");   // task #748: the subtitles sit in FD_BLOCKS
     expect(dash).toMatch(/Open Dividends on Equity portfolio/);
   });
