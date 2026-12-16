@@ -113,7 +113,8 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
     const v = h.current ?? null, c = h.change?.pct ?? null;
     return { code: h.code, key: h.id, name: h.name ?? `Scheme ${h.code}`, cat: h.categoryLabel ?? h.category ?? null, folio2: k > 1, value: v, chg: c,
       rs: v != null && c != null ? v - v / (1 + c / 100) : null, y1: h.returns?.r1y ?? null, score: h.score?.final ?? null, locked: !!h.score?.locked }; });
-  const etfRows = etfItems.map((e) => { const held = (e.qty ?? 0) > 0, v = held ? e.value ?? null : null, c = e.changePct ?? null;
+  // task 748 D-06: the server's held flag; units above zero when an older answer lacks it
+  const etfRows = etfItems.map((e) => { const held = e.held ?? (e.qty ?? 0) > 0, v = held ? e.value ?? null : null, c = e.changePct ?? null;
     return { sym: e.symbol, name: e.name ?? null, tracks: e.tracks?.label ?? null, held, value: v, chg: c, rs: v != null && c != null ? v - v / (1 + c / 100) : null, y1: e.ret1y ?? null, y1Why: e.ret1yWhy ?? null }; });
   const classes = withShares([
     classRow("eq", eqItems, { score: model === "prism" ? { kind: "prism", value: avgPrism, label: avgPrism == null ? null : avgPrism >= 80 ? "Strong" : avgPrism >= 65 ? "Healthy" : avgPrism >= 50 ? "Average" : "Weak", locked: false,

@@ -73,6 +73,8 @@ describe("task #748 §11 · the helpers", () => {
   it("A to Z by the name shown; My shares keeps a share outside the universe with an unreadable move; the hover tip", () => {
     expect(sortFor(cells(), "az", (c) => (c.symbol === "532123" ? "Bharat Example" : c.symbol))[0].symbol).toBe("532123");
     expect(symCells(["s03", "OUTSIDE"], ROWS).map((c) => [c.symbol, c.move, c.ind])).toEqual([["S03", 4.66, "IT - Software"], ["OUTSIDE", null, null]]);
+    // pack 05 D-05: a BSE-code holding outside the universe keeps its company name from the holdings
+    expect(symCells(["526443"], ROWS, new Map([["526443", "Ador Fontech Ltd"]]))[0].name).toBe("Ador Fontech Ltd");
     expect(tipFor({ symbol: "APOLLOHOSP", name: "Apollo", move: 1.37, cap: 137595, price: 1, ind: "Healthcare Services" }, "APOLLOHOSP", true)).toBe("APOLLOHOSP · Healthcare Services · +1.37% · ₹1,37,595 Cr · you hold it");
   });
   it("the footer: up, down, unreadable and the size-weighted move", () => {
@@ -185,7 +187,7 @@ describe("task #748 §11 · wiring and styles", () => {
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toContain('{r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={priceOn} compact={L.density === "compact"} />}');
     expect(dash).toContain("heat: heatNote(heat.label, heat.total || null)");
-    expect(dash.indexOf("const heat = useHeat(rows);")).toBeLessThan(dash.indexOf("if (!ready) return"));
+    expect(dash.indexOf("const heat = useHeat(rows, false, heatNames);")).toBeLessThan(dash.indexOf("if (!ready) return"));
   });
   it("its rules sit under .fd and are fd-ht- prefixed, with no raw colours; tiles min 98 / 64 px, Compact 86 / 58", () => {
     const css = read("components/dashboard/fd/fd.css"), from = css.indexOf("(pack 11): Index heatmap"), next = css.indexOf("/* ---------- Task #616 (pack", from), block = css.slice(from, next < 0 ? undefined : next);

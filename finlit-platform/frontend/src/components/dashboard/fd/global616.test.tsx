@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { GmData, GmRow } from "../GlobalMarkets";
-import { boxItems, chip, globalLine, monthLine, nextSort, placeLine, regionAvg, regionRows, sortRows, sparkPath } from "../../../lib/fdGlobal";
+import { boxItems, chip, globalLine, monthLine, nextSort, placeLine, regionAvg, regionRows, rowLine, sortRows, sparkPath } from "../../../lib/fdGlobal";
 import { FD_BY, FD_OWN } from "../../../lib/fdLayout";
 
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
@@ -87,6 +87,16 @@ describe("task #616 pack 10 · the helpers", () => {
     const y = boxItems(DATA(), "Currency and yields");
     expect(y.map((x) => `${x.name} ${x.move}`)).toEqual(["₹ per $ +0.33%", "Dollar index −0.02%", "US 10Y −0.09 pts", "US 2Y 0.00 pts"]);
     expect(y[3].tone).toBeUndefined();
+  });
+});
+
+describe("task #748 D-03 · crude from the front-month futures", () => {
+  it("is dated and named as futures, not called a close, and is not stale", () => {
+    const b = ROW({ key: "brent", label: "Brent crude", group: "Commodities", unit: "US$/bbl", last: 84.01, asOf: "2026-12-16", as_of: "2026-12-16", source: "Yahoo Finance",
+      delay: "Delayed 15 min", instrument: "ICE Brent futures, front month" });
+    expect(rowLine(b, "2026-12-16")).toBe("Front-month futures · 16 Dec · Yahoo Finance");
+    expect(rowLine({ ...b, instrument: null }, "2026-12-16")).toBe("Close of 16 Dec · Yahoo Finance");
+    expect(rowLine({ ...b, as_of: "2026-12-08", asOf: "2026-12-08" }, "2026-12-16")).toBe("stale · last updated 8 Dec");
   });
 });
 

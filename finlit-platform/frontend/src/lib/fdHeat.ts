@@ -26,10 +26,11 @@ const isGroup = (k: string) => k.startsWith("sec:") || k.startsWith("ind:");
 /** A row as a tile. */
 export const toCell = (r: Row): HCell => ({ symbol: r.symbol, name: r.name || r.symbol, move: r.change_pct ?? null, cap: r.market_cap ?? 0, price: r.price ?? null, ind: r.cls_industry ?? null });
 
-/** The member's shares (or watchlist) as tiles: each symbol with today's move from the universe (one outside it is kept, its move unreadable). */
-export function symCells(syms: readonly string[], rows: readonly Row[]): HCell[] {
+/** The member's shares (or watchlist) as tiles: each symbol with today's move from the universe (one outside it is kept, its move unreadable,
+ *  named from `names` when given, so a BSE code such as 526443 still shows its company: pack 05 D-05). */
+export function symCells(syms: readonly string[], rows: readonly Row[], names?: ReadonlyMap<string, string>): HCell[] {
   const by = new Map(rows.map((r) => [r.symbol, r]));
-  return [...new Set(syms.map((s) => s.toUpperCase()))].map((s) => { const r = by.get(s); return r ? toCell(r) : { symbol: s, name: s, move: null, cap: 0, price: null, ind: null }; });
+  return [...new Set(syms.map((s) => s.toUpperCase()))].map((s) => { const r = by.get(s); return r ? toCell(r) : { symbol: s, name: names?.get(s) || s, move: null, cap: 0, price: null, ind: null }; });
 }
 /** Kept for the old name: My shares as tiles. */
 export const mineCells = symCells;

@@ -295,6 +295,19 @@ def _num(v: Any, zero_is_none: bool = False) -> Optional[float]:
     return f
 
 
+def one_per_name(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """One row per index: FinEdge lists BSE SENSEX twice (SNSXSENSEX and a stale SNSXBSE30, seen 15 Dec 2026), so rows with the same
+    name on the same exchange are kept once: the key index if one of them is, else the most recently dated."""
+    best: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    for x in items:
+        k = (x["exchange"], x["name"].casefold())
+        o = best.get(k)
+        if o is None or (x["code"] in KEY, x["date"] or "") > (o["code"] in KEY, o["date"] or ""):
+            best[k] = x
+    keep = {id(x) for x in best.values()}
+    return [x for x in items if id(x) in keep]
+
+
 def shape_feed(payload: Any) -> Dict[str, Any]:
     rows = payload if isinstance(payload, list) else next((v for v in (payload or {}).values() if isinstance(v, list)), [])
     items = []
@@ -309,6 +322,7 @@ def shape_feed(payload: Any) -> Dict[str, Any]:
                       "open": _num(r.get("open_price")), "high": _num(r.get("high_price")), "low": _num(r.get("low_price")),
                       "pe": _num(r.get("pe"), True), "pb": _num(r.get("pb"), True), "divYield": _num(r.get("div_yield"), True),
                       "date": str(r.get("quote_date") or "")[:10] or None})
+    items = one_per_name(items)
     order = {c: i for i, c in enumerate(KEY)}
     items.sort(key=lambda x: (order.get(x["code"], len(KEY)), x["exchange"] != "NSE", x["name"].lower()))
     as_of = max((x["date"] for x in items if x["date"]), default=None)
@@ -355,10 +369,77 @@ def shape_levels(payload: Any, years: int) -> Dict[str, Any]:
                 row.update(o=o, h=h, l=lo)
             out.append(row)
     out.sort(key=lambda x: x["d"])
+    return cut_years(out, years)
+
+
+def cut_years(out: List[Dict[str, Any]], years: int) -> Dict[str, Any]:
     if out:
         cut = (date.fromisoformat(out[-1]["d"]) - timedelta(days=round(365.25 * years))).isoformat()
         out = [x for x in out if x["d"] >= cut]
     return {"rows": out, "from": out[0]["d"] if out else None, "to": out[-1]["d"] if out else None}
+
+
+# Task 748, D-02 (seen 15 Dec 2026): FinEdge's Sensex history starts on 26 Dec 2024 and misses whole weeks (1-4 and 8-10 Dec), while
+# Nifty 50's has every day back to Dec 2021. For an index Dhan carries (the confirmed DHAN_INDEX mapping), the days FinEdge lacks are
+# filled from Dhan's daily candles, only when the two agree on the days both have.
+FILL_RECENT_DAYS = 90           # the window in which a stored history must hold at least FILL_COVER of the weekdays
+FILL_COVER = 0.9                # exchange holidays take about three weekdays a quarter
+FILL_MATCH = 0.005              # Dhan's closes are used only while their median gap to FinEdge's, on shared days, is within 0.5%
+FILL_MIN_SHARED = 20            # and only when at least this many days can be compared
+
+
+def incomplete(rows: List[Dict[str, Any]], years: int, today: date) -> bool:
+    """True when a stored history is shorter than `years` (by more than a month) or misses more than a tenth of the recent weekdays."""
+    if not rows:
+        return True
+    if date.fromisoformat(rows[0]["d"]) > today - timedelta(days=round(365.25 * years) - 30):
+        return True
+    start = today - timedelta(days=FILL_RECENT_DAYS)
+    weekdays = sum(1 for i in range(FILL_RECENT_DAYS) if (start + timedelta(days=i)).weekday() < 5)
+    have = sum(1 for r in rows if r["d"] >= start.isoformat())
+    return have < FILL_COVER * weekdays
+
+
+def fill_levels(base: List[Dict[str, Any]], extra: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], int]:
+    """The stored rows with the days only `extra` has added, oldest first, and how many were added. Nothing is added when the two sources
+    cannot be shown to be the same index (fewer than FILL_MIN_SHARED shared days, or a median close gap above FILL_MATCH)."""
+    have = {r["d"]: r for r in base}
+    gaps = sorted(abs(x["c"] / have[x["d"]]["c"] - 1) for x in extra if x["d"] in have and have[x["d"]]["c"])
+    if len(gaps) < FILL_MIN_SHARED or gaps[len(gaps) // 2] > FILL_MATCH:
+        return list(base), 0
+    add = [x for x in extra if x["d"] not in have]
+    return sorted(list(base) + add, key=lambda x: x["d"]), len(add)
+
+
+def shape_candles(candles: List[dict]) -> List[Dict[str, Any]]:
+    """Dhan's daily candles in the history's own row shape; the open, high and low only when consistent with the close (as shape_levels)."""
+    out = []
+    for k in candles or []:
+        d, c = k.get("day"), _num(k.get("close"), True)
+        if not isinstance(d, date) or c is None:
+            continue
+        row: Dict[str, Any] = {"d": d.isoformat(), "c": round(c, 2)}
+        o, h, lo = (_num(k.get(f), True) for f in ("open", "high", "low"))
+        if o is not None and h is not None and lo is not None and lo <= min(o, c) and h >= max(o, c):
+            row.update(o=round(o, 2), h=round(h, 2), l=round(lo, 2))
+        out.append(row)
+    return sorted(out, key=lambda x: x["d"])
+
+
+async def _fetch_dhan_levels(app, code: str) -> List[Dict[str, Any]]:
+    """Dhan's daily candles for one confirmed index over the stored span; an empty list on any failure (saved like an answer, so Dhan is
+    asked again only when the copy is due, and FinEdge's rows alone are shown meanwhile)."""
+    dc = _dhan(app)
+    try:
+        sid = (await _dhan_ids(app))["ids"].get(code) if dc is not None else None
+        if not sid:
+            return []
+        today = datetime.now(IST).date()
+        start = today - timedelta(days=round(365.25 * HISTORY_YEARS) + 7)
+        return shape_candles(await dc.daily(sid, "IDX_I", start, today + timedelta(days=1), "INDEX"))   # Dhan's end date is not included
+    except Exception as e:                                         # noqa: BLE001 - the history is still served from FinEdge
+        log.warning("Dhan history for %s not loaded: %s", code, type(e).__name__)
+        return []
 
 
 # ---------------------------------------------------------------- provider + cache
@@ -483,6 +564,27 @@ async def _dhan_ids(app) -> Dict[str, Any]:
     return out
 
 
+PREV_TOL = 0.001                # Dhan's previous close is trusted only while it is within 0.1% of the official one FinEdge holds
+PREV_MAX_DAYS = 5               # a FinEdge row older than this is not used as the previous close (a long weekend plus a holiday fits)
+
+
+def stored_prev(row: Optional[Dict[str, Any]], today) -> Optional[float]:
+    """The official close of the last session before today, from FinEdge's row: its close when the row is from an earlier day (at most
+    PREV_MAX_DAYS old), its close less its points when FinEdge has already filed today. None when it cannot be told."""
+    if not row or not row.get("close") or not row.get("date"):
+        return None
+    try:
+        d = date.fromisoformat(str(row["date"])[:10])
+    except ValueError:
+        return None
+    if d < today and (today - d).days <= PREV_MAX_DAYS:
+        return float(row["close"])
+    if d == today and row.get("points") is not None:
+        v = round(float(row["close"]) - float(row["points"]), 2)
+        return v if v > 0 else None
+    return None
+
+
 def readings(raw: Dict[Tuple[str, str], dict], ids: Dict[str, str], probe: Optional[str], feed: Optional[Dict[str, Any]],
              prev: Optional[Dict[str, Any]], now: datetime) -> Dict[str, dict]:
     """Dhan's answer, index by index, as the figures to show, keeping only what passes every check:
@@ -515,7 +617,15 @@ def readings(raw: Dict[Tuple[str, str], dict], ids: Dict[str, str], probe: Optio
         if why:
             skipped.setdefault(why, []).append(code)
             continue
-        out[code] = {"close": q["price"], "points": q["change"], "changePct": q["changePct"], "open": q["open"], "high": q["high"], "low": q["low"],
+        pts, pct = q["change"], q["changePct"]
+        base = stored_prev(row, now.date())
+        if base and (not q.get("previousClose") or abs(q["previousClose"] / base - 1) > PREV_TOL):
+            # Dhan's previous close for a BSE index is, after the bell, often the day's own close (seen 16 Dec 2026: Sensex at 83,536.51
+            # shown as -0.81 points, -0.00%, against an official 84,459.91 the day before), or missing: the move is worked out from the
+            # official close FinEdge holds for the last session instead.
+            pts = round(q["price"] - base, 2)
+            pct = round(pts / base * 100, 2)
+        out[code] = {"close": q["price"], "points": pts, "changePct": pct, "open": q["open"], "high": q["high"], "low": q["low"],
                      "time": q["asOf"] or now.isoformat(timespec="seconds"), "date": today}
     if skipped:
         log.info("Dhan index levels not used: %s", "; ".join(f"{k} {len(v)} ({', '.join(v[:8])})" for k, v in skipped.items()))
@@ -602,7 +712,14 @@ async def history(request: Request, code: str, years: int = Query(5, ge=1, le=HI
     raw = await _cached(request.app, f"idx:px:{code}", 3600 if market_open() else 6 * 3600, lambda: _fetch_levels(request.app, code))
     if raw is None:
         raise fail(502, "provider_unavailable", "The index history is not available right now. Please try again in a moment.")
-    out = shape_levels(raw, years)
+    full = shape_levels(raw, HISTORY_YEARS)["rows"]
+    own = {r["d"] for r in full}
+    if code in DHAN_INDEX and _dhan(request.app) is not None and incomplete(full, HISTORY_YEARS, datetime.now(IST).date()):
+        extra = await _cached(request.app, f"idx:dh:{code}", 3600 if market_open() else 6 * 3600, lambda: _fetch_dhan_levels(request.app, code), wait=False)
+        if extra:
+            full, _ = fill_levels(full, extra)
+    out = cut_years(full, years)
+    out["filled"] = sum(1 for r in out["rows"] if r["d"] not in own)   # days taken from Dhan (D-02); 0 when FinEdge's history is whole
     if not out["rows"]:
         raise fail(404, "not_found", "There is no price history for this index.")
     feed = await _cached(request.app, "idx:feed", 900, lambda: _fetch_feed(request.app)) or {"items": []}

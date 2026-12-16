@@ -58,6 +58,6 @@ def test_build_board_uses_the_feed_and_counts(monkeypatch):
         app, _ = make("gold")
         return await indices._build_board(app)
     out = asyncio.run(run())
-    assert out["indices"] == 229 and len(out["items"]) == 229
+    assert out["indices"] == 228 and len(out["items"]) == 228   # one row per index (task 748, D-01)
     nif = next(x for x in out["items"] if x["code"] == "NIF50")
     assert nif["pe"] and nif["ret"] and out["withPe"] >= 1 and out["withReturns"] >= 1

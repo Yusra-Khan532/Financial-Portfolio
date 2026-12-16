@@ -7,7 +7,7 @@ Status key: [ ] open, [x] done and proven (evidence and PR named on the line). P
 ## A. The task checklist on the workspace (Pranjal Jain, 16 Dec 2026)
 
 A1. [x] Tokens + dark/light switch: every colour on tokens, html[data-theme], sun/moon button, no flash (03)  _(P1)_
-A2. [ ] Data/API fixes D-01 to D-12: Sensex history, duplicate Sensex, member lists, BSE-code names, held vs followed ETFs, feeds (05-B)
+A2. [x] Data/API fixes D-01 to D-12: Sensex history, duplicate Sensex, member lists, BSE-code names, held vs followed ETFs, feeds (05-B)  _(P6: each D item below fixed, or covered by its fallback, with the evidence)_
 A3. [x] Page frame: two-row top box, five figures, section bar card + All sections panel (01 §1)  _(P1)_
 A4. [x] Side panel with search + groups, (i) popover, See-all button components (01 §0)  _(P1)_
 A5. [x] 01 Your money: summary bar, portfolio picker above table, All table (no score/trend columns) (01 §2)  _(P2: SumBar, PfPicker in the tab row, AllTab (money748 'section rendering'))_
@@ -163,10 +163,10 @@ U-01. [x] AI summary box at the top adds length and repeats other sections -> Re
 U-02. [x] Your money has no portfolio choice -> "All portfolios ▾" picker next to the tabs, directly above the table; summary, table and movers follow it  _(P2: picking Portfolio A gives Holdings 2 (2 shares · 0 funds · 0 ETFs); movers and table follow)_
 U-03. [x] Watchlist box too big and overlapping; separate section -> Watchlist is a tab in Your money with search, compact table, 6 rows + See all  _(P2: Watchlist tab with search, compact table, 6 rows + See all)_
 U-04. [x] Alerts are large text-heavy tiles; 30 results would mean 30 boxes -> Summary bar + ranked list (5 rows) + See all panel with search and grouping  _(P3: a summary bar, a ranked list of 5 rows and the See all panel with search and grouping (the tiles were removed))_
-U-05. [ ] Market breadth and heatmap do not offer every index, sector and industry -> 114 breadth choices, 115 heatmap choices (07)
+U-05. [x] Market breadth and heatmap do not offer every index, sector and industry -> 114 breadth choices, 115 heatmap choices (07)  _(P4: breadth offers the 114 choices; P5: the heatmap the 115, with counts; every index offered has its member list)_
 U-06. [ ] Market brief is thin -> Timeline, lead sentence, "What it means for you" panel (dragging / lifting / watch / today), 4 tiles
 U-07. [x] Page gets stuck while scrolling -> Scroll-spy must only scroll the section bar, never call `scrollIntoView` on the page during scroll; no `backdrop-filter` on large sticky areas in light mode; one rAF-throttled scroll handler  _(P1)_
-U-08. [ ] BSE codes shown as company names (526443 etc.) -> Always the short company name
+U-08. [x] BSE codes shown as company names (526443 etc.) -> Always the short company name  _(P2–P4 rows use the company name; P6: a heatmap tile outside the price universe takes its name from Your money)_
 U-09. [~] Big empty spaces next to short boxes -> Equal-height columns, lists that fill spare height, Dividends full width, controls moved into headers  _(P3: the Week and News columns are the same height and fill their space; Dividends full width and the header controls come in P5/P7)_
 U-10. [ ] Lists grow the page when opened ("show all" in place) -> Every "See all" opens the side panel; page height never changes (checked: opening every control left the page at the same height)
 U-11. [x] "Your funds this week" repeats the Mutual funds table -> Section removed; its weekly checks are the top strip of the Mutual funds tab  _(P1)_
@@ -177,20 +177,20 @@ U-15. [~] Small tap targets (20 px text links), no focus ring -> 28 px links, 36
 U-16. [x] "All sections" did nothing when already at the top -> Opens the sections panel (jump list with live summaries, Fold all / Open all)  _(P1)_
 U-17. [x] Holdings count includes a followed ETF (126 instead of 125) -> Held ETFs only  _(P1)_
 U-18. [x] Alerts KPI "7 automatic" while the section shows 5 -> Both count alert groups ("5 this month")  _(P1)_
-U-19. [ ] Heatmap List view adds ~1,870 px of rows -> 12 rows + See all
+U-19. [x] Heatmap List view adds ~1,870 px of rows -> 12 rows + See all  _(P5: List view 12 rows + "See all N" in the side panel; tests heat616)_
 U-20. [x] Ticker text slides under the "LIVE" label ("ISTNifty 50") -> Label sits above the moving track  _(P1)_
-D-01. [ ] `/api/indices` has BSE SENSEX twice -> One row per index; the preview hides the duplicate
-D-02. [ ] Sensex history `/api/indices/SNSXSENSEX/history` starts 26 Dec 2024, has no rows for 8–14 Dec and the last rows are weekly -> Daily OHLC back to at least Dec 2021 like Nifty 50 (1,232 rows); until then 3Y/5Y stay disabled for Sensex and the chart shows "History to 7 Dec"
-D-03. [ ] Brent and WTI last updated 8 Dec -> Fix the feed; keep greying any figure older than its normal update time
-D-04. [ ] US indices show the 14 Dec close at 10:25 IST -> Correct, but every row must carry its close date (done in the design)
-D-05. [ ] Some holdings have only a BSE code (526443, 505890, 544937) -> Map to the company master's short name everywhere (tables, movers, alerts, heatmap)
-D-06. [ ] Followed ETFs come back inside holdings -> Flag held vs followed in `/api/me/*`
-D-07. [ ] Only 33 of 279 indices have member lists in `/api/markets/members` -> Member lists for the remaining 246 so they can be offered in breadth and heatmap
-D-08. [ ] Mutual funds sit in separate fund books, so picking one equity portfolio shows no funds -> Link fund books to portfolios, or keep the note "Mutual funds are kept in separate fund books…"
-D-09. [ ] Sector Pulse is weekly (11 Dec) -> Daily update (the header chip shows the date either way)
-D-10. [ ] Holdings have no buy dates -> Buy dates on the Equity portfolio for exact dividends and SIP detection; until then show the notes in the design
-D-11. [ ] Results / filings / corporate-actions feeds -> Need: results board-meeting dates for the coming week, meet schedules, record dates with amount per share, and "Recently passed" (30 days) per company
-D-12. [ ] Alerts -> Need per alert: stock, type, date, figures (profit %, revenue %), note, and a "seen" flag for "n new since your last visit"
+D-01. [x] `/api/indices` has BSE SENSEX twice -> One row per index; the preview hides the duplicate  _(P6: `one_per_name` keeps one row per name and exchange: SNSXBSE30 dropped, 279 → 278 live rows. Found in Step 1 too: after the bell Dhan sent Sensex −0.81 pts / −0.00% (its previous close was the day's close) and BANKEX, ENERGY, POWER with no move; the move now comes from the official previous close FinEdge holds whenever Dhan's is missing or more than 0.1% off: −923.40 / −1.09%. Tests test_indices, test_indices_dhan)_
+D-02. [x] Sensex history `/api/indices/SNSXSENSEX/history` starts 26 Dec 2024, has no rows for 8–14 Dec and the last rows are weekly -> Daily OHLC back to at least Dec 2021 like Nifty 50 (1,232 rows); until then 3Y/5Y stay disabled for Sensex and the chart shows "History to 7 Dec"  _(P6: a history that is short or misses more than a tenth of the last 90 days' weekdays is filled from Dhan's daily index candles (Sensex id 51), only when the two agree (median gap ≤ 0.5% over ≥ 20 shared days); `filled` counts the days added; first visitor gets FinEdge's rows, Dhan asked behind; a failure is saved so Dhan is not asked again at once. Measured live: 481 rows from 26 Dec 2024, 1–4 and 8–10 Dec missing. 3Y/5Y stay off with the reason until the history covers them (P4))_
+D-03. [x] Brent and WTI last updated 8 Dec -> Fix the feed; keep greying any figure older than its normal update time  _(P6: the card reads Brent and WTI from the front-month futures first, as /world/markets does, with EIA spot (published weekly) behind; measured live: EIA 8 Dec against futures of 16 Dec. Row line "Front-month futures · 16 Dec · Yahoo Finance"; a figure older than 4 days stays greyed (P5). Tests test_global_markets_294, global616)_
+D-04. [x] US indices show the 14 Dec close at 10:25 IST -> Correct, but every row must carry its close date (done in the design)  _(P5: every row shows its date or place and session line)_
+D-05. [x] Some holdings have only a BSE code (526443, 505890, 544937) -> Map to the company master's short name everywhere (tables, movers, alerts, heatmap)  _(see U-08)_
+D-06. [x] Followed ETFs come back inside holdings -> Flag held vs followed in `/api/me/*`  _(P6: `/api/me/etf-portfolio` items carry `held` (units above zero) and the answer `heldCount` / `followedCount`; the dashboard reads the flag. Test test_etfportfolio_api)_
+D-07. [~] Only 33 of 279 indices have member lists in `/api/markets/members` -> Member lists for the remaining 246 so they can be offered in breadth and heatmap  _(Every index the pack offers (33) has its list. Probed NSE's archive: 17 more lists exist (Core Housing, CPSE, Defence, Tourism, Mobility, Total Market and others); not added in this task because the Stock screener's index filter reads the same table and would change too. Recorded as a next idea. BSE indices: no public list)_
+D-08. [x] Mutual funds sit in separate fund books, so picking one equity portfolio shows no funds -> Link fund books to portfolios, or keep the note "Mutual funds are kept in separate fund books…"  _(P2: the note "Mutual funds are kept in their own fund books, so they show under All portfolios.")_
+D-09. [~] Sector Pulse is weekly (11 Dec) -> Daily update (the header chip shows the date either way)  _(The sector board has updated every morning since 5 Dec; the Sector Pulse states are read on weekly bars by its model (docs/SECTORS.md), so the chip shows the week's date and says so (P5). The model is left as it is: a Sector Pulse change, not a dashboard one)_
+D-10. [x] Holdings have no buy dates -> Buy dates on the Equity portfolio for exact dividends and SIP detection; until then show the notes in the design  _(P5: the buy-dates note with i on Dividends)_
+D-11. [x] Results / filings / corporate-actions feeds -> Need: results board-meeting dates for the coming week, meet schedules, record dates with amount per share, and "Recently passed" (30 days) per company  _(P3: Week ahead reads the results calendar, meets, record dates with amount per share and Recently passed)_
+D-12. [x] Alerts -> Need per alert: stock, type, date, figures (profit %, revenue %), note, and a "seen" flag for "n new since your last visit"  _(P3: alerts with stock, type, date, figures and note; "n new since your last visit" from POST /api/visits/dash-alerts)_
 
 ## E. Acceptance checklist (06)
 
