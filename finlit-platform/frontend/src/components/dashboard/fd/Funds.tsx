@@ -10,6 +10,7 @@ import { Icon } from "../../../lib/icons";
 import { dm } from "../../../lib/fdWeek";
 import { ordinal, quarterWord, rupees0, SAMPLE_SIPS, sipsThisWeek, slipsOf, weekChip, type FundsAnswer } from "../../../lib/fdFunds";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
+import { FdInfo, useFdDrawer } from "./Kit";   // task #748: the (i) dots on the weekly strip
 
 export type FundsData = { holdings: MfHolding[]; a?: FundsAnswer; loading: boolean; failed: boolean; noPlan: boolean; today: string; sample: boolean };
 
@@ -90,4 +91,27 @@ export function FundsBody({ d }: { d: FundsData }) {
       <div className="fd-ft"><Link to="/mf-portfolio">Open MF portfolio →</Link></div>
     </div>
   );
+}
+
+/** Task #748 (pack 01 §5): the Mutual funds tab's top strip "THIS WEEK · 15 TO 21 DEC": SIP debits, manager changes and funds that slipped in their
+ *  category, one cell each (the full weekly checks open in the side panel). */
+export function FundsWeekStrip({ d }: { d: FundsData }) {
+  const drw = useFdDrawer(), onOpen = () => drw.open({ title: "Your funds this week", body: <FundsBody d={d} /> });
+  if (d.loading || d.sample) return null;
+  if (d.failed) return <p className="fd-mfevs fd-mfevs-n" role="status">This week's fund checks could not be loaded. <RetryButton /></p>;
+  const sips = sipsThisWeek(d.holdings, d.today), a = d.a, slips = a && !a.locked ? slipsOf(a, d.holdings) : [];
+  const sip = sips.length ? `${sips.length} due · first ${dm(sips[0].date)}` : "None due";
+  const mgr = a?.managers.available ? "None recorded" : "Not stored yet";
+  const slip = a?.locked ? "With the Gold plan" : !a ? "Could not be loaded" : slips.length ? `${slips.length} ${slips.length === 1 ? "fund" : "funds"}` : "None";
+  const cell = (icon: "calendar" | "users" | "tag", k: string, v: string, tip?: string) => (
+    <div className="fd-mfev"><span className="fd-mfev-i" aria-hidden="true"><Icon name={icon} size={16} /></span>
+      <div><span className="fd-mfev-k">{k}{tip && <> <FdInfo about={k} text={tip} /></>}</span><b>{v}</b></div></div>);
+  return (
+    <div className="fd-mfevs">
+      <span className="fd-lbl">This week · {weekChip(d.today)}</span>
+      {cell("calendar", "SIP debits", sip, "A SIP shows here once two monthly buys of the same amount are added with their dates on the MF portfolio.")}
+      {cell("users", "Manager changes", mgr)}
+      {cell("tag", "Slipped in category", slip, "A fund whose Mutual Fund Score rank fell a quarter this week, against its own category.")}
+      <button type="button" className="fd-lk fd-mfev-go" onClick={onOpen}>The week's fund checks <span aria-hidden="true">→</span></button>
+    </div>);
 }

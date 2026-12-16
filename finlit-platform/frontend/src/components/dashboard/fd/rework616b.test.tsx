@@ -89,7 +89,7 @@ describe("(b) a fund or ETF list that failed is said, and the total waits for it
     expect(money).toMatch(/total: \{ \.\.\.classes\.total, value: null, today: null, todayPct: null, week: null, month: null, y1: null \}/);
     expect(money).toMatch(/share: null/);
     expect(money).toMatch(/setInterval\(\(\) => \{ if \(failed\.mf\) void refetchMf\(\); if \(failed\.etf\) void refetchEtf\(\); \}, RELOAD_MS\)/);
-    expect(money).toMatch(/d\.failed\[r\.k\] \? "Could not be loaded"/);
+    expect(money).toMatch(/d\.failed\[k\] \? "Could not be loaded"/);
     expect(money).toMatch(/\{d\.missing && <p className="fd-wnone" role="status">\{d\.missing\}<\/p>\}/);
     expect(money).toMatch(/if \(d\.failed\.mf\) return .*Your mutual funds could not be loaded just now/);
     expect(money).toMatch(/if \(d\.failed\.etf\) return .*Your ETFs could not be loaded just now/);

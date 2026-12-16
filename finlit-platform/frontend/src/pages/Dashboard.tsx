@@ -22,7 +22,7 @@ import { NewsBody, NewsTools } from "../components/dashboard/fd/News";   // task
 import { newsNote } from "../lib/fdNews";
 import { alertGroups, istMonth } from "../lib/fdAlerts";
 import { IncomeBody, IncomeTools, useIncome } from "../components/dashboard/fd/Income";   // task #616 (pack 05): Dividends
-import { FundsBody, useFunds } from "../components/dashboard/fd/Funds";   // task #616 (pack 06): the weekly fund checks; task #748: the top of the Mutual funds tab
+import { FundsWeekStrip, useFunds } from "../components/dashboard/fd/Funds";   // task #616 (pack 06): the weekly fund checks; task #748: the top of the Mutual funds tab
 import { MarketBody, MarketTools, marketNote } from "../components/dashboard/fd/Market";   // task #616 (pack 07): The market
 import { SECTORS_NOTE, SectorsBody, SectorsTools } from "../components/dashboard/fd/Sectors";   // task #616 (pack 08): Sectors and industries
 import { FLOWS_NOTE, FlowsBody, FlowsTools } from "../components/dashboard/fd/Flows";   // task #616 (pack 09): FII / DII flows
@@ -311,9 +311,7 @@ export function Dashboard() {
                 <a role="menuitem" href="/sectors/rotation">Open Sector Rotation</a>{hideMenu("sectors")}</>} />
               : r.id === "income" ? <IncomeTools d={income} menu={<>
                 <a role="menuitem" href="/holdings#dividends">Open Dividends on Equity portfolio</a>{hideMenu("income")}</>} />
-              : r.id === "money" ? <MoneyTools tab={mTab} onTab={setMTab} counts={money.counts} onExpand={() => setMx(true)} menu={<>
-                <button type="button" role="menuitem" onClick={() => setAccts(!accts)}>{accts ? "Close the account chooser" : "Choose which accounts count"}</button>
-                <a role="menuitem" href="/my-investments">Open All my investments</a>{hideMenu("money")}</>} />
+              : r.id === "money" ? <MoneyTools onExpand={() => setMx(true)} />
               : r.id === "week" ? <WeekTools d={week} menu={<>
                 <a role="menuitem" href="/results">Open the Results calendar</a>
                 <a role="menuitem" href="/news">Open News &amp; filings</a>{hideMenu("week")}</>} />
@@ -322,8 +320,8 @@ export function Dashboard() {
                 <a role="menuitem" href="/sectors">Open Sector Pulse</a>{hideMenu("alerts")}</>} /> : undefined}>
               {r.id === "money" && <>
                 {accts && <div className="dsh-grid fd-in"><div className="dsh-cell full" data-block="show"><ShowingBar pick={pick} kinds={kinds} /></div></div>}
-                {mTab === "mf" && has(PLAN_FOR_PORTFOLIO) && <div className="fd-mfweek"><FundsBody d={funds} /></div>}
-                <MoneyBody d={money} tab={mTab} compact={L.density === "compact"} /></>}
+                <MoneyBody d={money} tab={mTab} onTab={setMTab} compact={L.density === "compact"} pick={pick} onKinds={() => setAccts(!accts)} onAll={() => setMx(true)}
+                  strip={has(PLAN_FOR_PORTFOLIO) ? <FundsWeekStrip d={funds} /> : undefined} /></>}
               {r.id === "week" && <WeekBody w={week} watch={watchOnly} />}
               {r.id === "alerts" && (alOpen ? <AlertsBody d={al} /> : <AlertsFolded d={al} onOpen={alToggle} />)}
               {r.id === "news" && <NewsBody scope={newsScope} symbols={symbols} week={week} />}
@@ -341,7 +339,7 @@ export function Dashboard() {
         {!rowsFd.length && <section className="fd-card full" id="fd-empty"><h2 className="fd-serif">Nothing to show here</h2><p className="fd-note">Every section is switched off. <button type="button" className="fd-lk" onClick={() => setPanel("cust")}>Open Customise</button> to turn some on.</p></section>}
       </div>
       {tour && <Tour onEnd={endTour} />}
-      {mx && <MoneyExpanded d={money} tab={mTab} onClose={() => setMx(false)} />}
+      {mx && <MoneyExpanded d={money} onClose={() => setMx(false)} />}
       {panel === "all" && <FdDrawer title="All sections" onClose={() => setPanel(null)}>
         <AllSections list={rowsFd} sums={sums} onJump={jump} onCustomise={() => setPanel("cust")}
           onFoldAll={(v) => { setL({ ...L, collapsed: v ? [...FD_IDS] : [] }); setPanel(null); }} /></FdDrawer>}
