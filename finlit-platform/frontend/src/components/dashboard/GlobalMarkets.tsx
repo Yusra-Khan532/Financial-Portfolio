@@ -28,6 +28,8 @@ export type GmRow = { key: string; label: string; group: string; unit: string; l
   line: [string, number][]; why: string | null; place: Place | null;
   /** Part 1: the source's short name, its register id and full name, the delay ("End of day", "Delayed 15 min") and the figure's date; null on a dash row */
   source: string | null; sourceId?: string | null; sourceName?: string | null; delay?: string | null; as_of?: string | null;
+  /** Task 748 D-03: what a futures-based figure is ("ICE Brent futures, front month"); null for a spot or index figure */
+  instrument?: string | null;
   /** where the row's figures show live (index levels: the Live strip on Markets today) */
   live?: string | null;
   /** the founder, 22 Nov 2026: the FTSE 100 shown through a fund that tracks it, labelled so (its price is the fund's, in pence or pounds) */

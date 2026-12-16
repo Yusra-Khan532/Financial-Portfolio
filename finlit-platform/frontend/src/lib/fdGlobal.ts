@@ -18,12 +18,15 @@ export function isStale(r: Pick<GmRow, "last" | "as_of" | "asOf">, today: string
   if (r.last == null || !when) return false;
   return (Date.parse(today) - Date.parse(when.slice(0, 10))) / 864e5 > 4;
 }
-/** The line under a row's name: an index's place line; a commodity or rate its date ("Close of 15 Dec"); a stale feed "stale · last updated 8 Dec". */
+/** The line under a row's name: an index's place line; a commodity or rate its date ("Close of 15 Dec"), crude from futures "Front-month futures ·
+ *  16 Dec · Yahoo Finance"; a stale feed "stale · last updated 8 Dec". */
 export function rowLine(r: GmRow, today: string): string {
   const when = r.as_of ?? r.asOf;
   if (isStale(r, today) && when) return `stale · last updated ${dm(when)}`;
   if (r.group === "US" || r.group === "Europe" || r.group === "Asia") return placeLine(r);
   if (r.last == null) return r.why ?? "No figure from the source";
+  // task 748 D-03: crude from the front-month futures, delayed during the day: dated, not called a close
+  if (r.instrument) return ["Front-month futures", when ? dm(when) : "", r.source ?? ""].filter(Boolean).join(" · ");
   return [when ? `Close of ${dm(when)}` : "", r.source ?? ""].filter(Boolean).join(" · ");
 }
 

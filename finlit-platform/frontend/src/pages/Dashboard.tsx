@@ -174,7 +174,8 @@ export function Dashboard() {
   // In the demo there is no server: the first nine largest companies stand in for a watchlist.
   useEffect(() => { if (DEMO && !wl.seeded && rows.length) watch.seed([...rows].sort((a, b) => (b.market_cap || 0) - (a.market_cap || 0)).slice(0, 9).map((r) => r.symbol)); }, [rows, wl.seeded]);
   const globalNote = useGlobalNote();   // pack 10: "3 of 7 open · 9 overseas indices: 7 down, 2 up"
-  const heat = useHeat(rows);   // pack 11: the index, sort and view, shared by its tools, the line under its title and its tiles
+  const heatNames = useMemo(() => new Map(money.eq.filter((r) => r.name).map((r) => [r.sym.toUpperCase(), r.name as string])), [money.eq]);
+  const heat = useHeat(rows, false, heatNames);   // pack 11: the index, sort and view, shared by its tools, the line under its title and its tiles
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to="/login?next=%2Fdashboard" replace />;
   if (hash === "#dsh-learn" || hash === "#fd-learn") return <Navigate to="/glossary#your-bookmarks" replace />;

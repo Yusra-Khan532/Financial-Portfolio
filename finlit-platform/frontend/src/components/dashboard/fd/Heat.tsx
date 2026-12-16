@@ -50,10 +50,11 @@ export const resetHeatPrefs = () => { cur = null; };
 
 // ------------------------------------------------------------------------------------------------ the state
 export type HeatState = { p: P; set: (x: Partial<P>) => void; hasMine: boolean; hasWatch: boolean; all: HCell[]; cells: HCell[]; total: number; basis: "list" | "cap" | "none" | "yours";
-  label: string; held: Set<string>; counts: Map<string, number>; rows: readonly Row[] };
+  label: string; held: Set<string>; counts: Map<string, number>; rows: readonly Row[]; names?: ReadonlyMap<string, string> };
 const tileName = (c: HCell) => shortLabel(c, 14);
-/** One state for the tools, the note and the body. `full`: the expanded view, every member. */
-export function useHeat(rows: readonly Row[], full = false): HeatState {
+/** One state for the tools, the note and the body. `full`: the expanded view, every member. `names`: company names from Your money, so a
+ *  holding the price universe lacks (a BSE code) still shows its company (pack 05 D-05). */
+export function useHeat(rows: readonly Row[], full = false, names?: ReadonlyMap<string, string>): HeatState {
   const members = useMembers().data?.indices, p0 = useSyncExternalStore(store.sub, store.get, store.get);
   const holdings = usePortfolio().holdings, wl = useWatchlist();
   const heldList = useMemo(() => holdings.filter((h) => h.owned !== false).map((h) => h.symbol.toUpperCase()), [holdings]);
@@ -61,7 +62,7 @@ export function useHeat(rows: readonly Row[], full = false): HeatState {
   const held = useMemo(() => new Set(heldList), [heldList]), hasMine = heldList.length > 0, hasWatch = wlList.length > 0;
   const scope = (p0.hmScope === MINE && !hasMine) || (p0.hmScope === WATCH && !hasWatch) ? DEF.hmScope : p0.hmScope;
   const res = useMemo((): { cells: HCell[]; basis: HeatState["basis"] } => {
-    if (scope === MINE) return { cells: symCells(heldList, rows), basis: "yours" };
+    if (scope === MINE) return { cells: symCells(heldList, rows, names), basis: "yours" };
     if (scope === WATCH) return { cells: symCells(wlList, rows), basis: "yours" };
     const k = idxKey(scope);
     if (k && !(members?.[k]?.length)) {
@@ -70,7 +71,7 @@ export function useHeat(rows: readonly Row[], full = false): HeatState {
     }
     if (k) { const by = new Map(rows.map((r) => [r.symbol, r])); return { cells: (members?.[k] ?? []).map((s) => { const r = by.get(s); return r ? toCell(r) : { symbol: s, name: s, move: null, cap: 0, price: null, ind: null }; }), basis: "list" }; }
     return { cells: scopeRows(scope, rows, members).map(toCell), basis: "list" };
-  }, [scope, heldList, wlList, rows, members]);
+  }, [scope, heldList, wlList, rows, members, names]);
   const capped = useMemo(() => capCells(res.cells, scope, full), [res, scope, full]);
   const cells = useMemo(() => sortFor(capped.cells, p0.hmSort, tileName), [capped, p0.hmSort]);
   // 07 options rule 3: the count beside each choice is its members with a price today
@@ -79,7 +80,7 @@ export function useHeat(rows: readonly Row[], full = false): HeatState {
     const by = new Map(rows.map((r) => [r.symbol, r]));
     m.set(MINE, heldList.filter((s) => { const r = by.get(s); return !!r && priced(r); }).length); m.set(WATCH, wlList.filter((s) => { const r = by.get(s); return !!r && priced(r); }).length);
     return m; }, [rows, members, heldList, wlList]);
-  return { p: { ...p0, hmScope: scope }, set: store.set, hasMine, hasWatch, all: res.cells, cells, total: capped.total, basis: res.basis, label: heatLabel(scope), held, counts, rows };
+  return { p: { ...p0, hmScope: scope }, set: store.set, hasMine, hasWatch, all: res.cells, cells, total: capped.total, basis: res.basis, label: heatLabel(scope), held, counts, rows, names };
 }
 
 /** The line under the title: "Every stock the same size; colour is the day's move · Nifty 50 · 50 stocks". */
@@ -113,7 +114,7 @@ function Controls({ s, idp = "" }: { s: HeatState; idp?: string }) {
 
 /** The header tools: scope, sort, Grid | List, expand and the ⋯ menu. */
 export function HeatTools({ s, menu }: { s: HeatState; menu: ReactNode }) {
-  const [m, setM] = useState(false), box = useRef<HTMLDivElement>(null), expand = useOpenHeat(s.rows);
+  const [m, setM] = useState(false), box = useRef<HTMLDivElement>(null), expand = useOpenHeat(s.rows, s.names);
   useEffect(() => { if (!m) return; const f = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setM(false); }; const k = (e: KeyboardEvent) => { if (e.key === "Escape") setM(false); };
     document.addEventListener("mousedown", f); document.addEventListener("keydown", k); return () => { document.removeEventListener("mousedown", f); document.removeEventListener("keydown", k); }; }, [m]);
   return (
@@ -129,12 +130,12 @@ export function HeatTools({ s, menu }: { s: HeatState; menu: ReactNode }) {
 }
 
 /** The expanded view in the side panel: its own controls and every member of the scope. */
-export function useOpenHeat(rows: readonly Row[]) {
+export function useOpenHeat(rows: readonly Row[], names?: ReadonlyMap<string, string>) {
   const d = useFdDrawer();
-  return () => d.open({ title: "Heatmap", wide: true, body: <HeatFull rows={rows} /> });
+  return () => d.open({ title: "Heatmap", wide: true, body: <HeatFull rows={rows} names={names} /> });
 }
-function HeatFull({ rows }: { rows: readonly Row[] }) {
-  const s = useHeat(rows, true);
+function HeatFull({ rows, names }: { rows: readonly Row[]; names?: ReadonlyMap<string, string> }) {
+  const s = useHeat(rows, true, names);
   return <div className="fd-ht-full"><div className="fd-ht-tools fd-ht-ftools"><Controls s={s} idp="m-" /></div><HeatBody s={s} loading={false} asOf={null} compact={false} full /></div>;
 }
 
@@ -151,7 +152,7 @@ function Tile({ c, held }: { c: HCell; held: boolean }) {
 }
 
 export function HeatBody({ s, loading, failed = false, asOf, compact, full = false }: { s: HeatState; loading: boolean; failed?: boolean; asOf: string | null; compact: boolean; full?: boolean }) {
-  const { p, cells, all, total, held, basis, label } = s, day = priceDay(asOf), open = useOpenHeat(s.rows);
+  const { p, cells, all, total, held, basis, label } = s, day = priceDay(asOf), open = useOpenHeat(s.rows, s.names);
   if (loading) return <Waiting className="fd-wnone">Loading today's moves…</Waiting>;
   if (failed) return <p className="fd-wnone">Today's prices could not be loaded. <RetryButton /></p>;
   if (!cells.length) return <p className="fd-wnone">{basis === "none" ? `NSE's published list of the ${label} stocks has not been loaded yet; it is fetched with the nightly index refresh. Every other choice here is ready.` : "No traded stocks for this group today."}</p>;
