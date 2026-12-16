@@ -10,8 +10,8 @@ A1. [x] Tokens + dark/light switch: every colour on tokens, html[data-theme], su
 A2. [ ] Data/API fixes D-01 to D-12: Sensex history, duplicate Sensex, member lists, BSE-code names, held vs followed ETFs, feeds (05-B)
 A3. [x] Page frame: two-row top box, five figures, section bar card + All sections panel (01 §1)  _(P1)_
 A4. [x] Side panel with search + groups, (i) popover, See-all button components (01 §0)  _(P1)_
-A5. [ ] 01 Your money: summary bar, portfolio picker above table, All table (no score/trend columns) (01 §2)
-A6. [ ] 01 Your money tabs: Equity search + filters, Mutual funds weekly checks, ETFs, Watchlist, signal chips, movers
+A5. [x] 01 Your money: summary bar, portfolio picker above table, All table (no score/trend columns) (01 §2)  _(P2: SumBar, PfPicker in the tab row, AllTab (money748 'section rendering'))_
+A6. [x] 01 Your money tabs: Equity search + filters, Mutual funds weekly checks, ETFs, Watchlist, signal chips, movers  _(P2: EqTab, MfTab + FundsWeekStrip, EtfTab, WatchTab, SigChip, Movers (money748))_
 A7. [ ] 02 Alerts: summary bar, ranked list 5 rows + panel, order Biggest holding / Newest, industries table
 A8. [ ] 03 Week ahead + 04 News: equal-height columns, 3 rows each + See all, phone tabs
 A9. [ ] 05 Market brief: timeline, What it means for you panel, tiles
@@ -26,7 +26,7 @@ A16. [ ] Acceptance checklist passed at 1440 / 1024 / 390, light + dark, Detaile
 ## B. Task description key points
 
 B1. [ ] Lists never make the page longer: top few + 'See all N →' in the side panel (limits in 01 §0); nothing expands in place.
-B2. [~] Watchlist and 'Your funds this week' are no longer sections (now tabs in Your money).  _(P1: 'Your funds this week' is the top strip of the Mutual funds tab; the Watchlist tab comes in P2)_
+B2. [x] Watchlist and 'Your funds this week' are no longer sections (now tabs in Your money).  _(P2: Watchlist is the 5th tab; fund checks are the Mutual funds strip (funds616, money748))_
 B3. [ ] Company names, never BSE codes; true minus; Indian grouping; a date on every non-live figure.
 B4. [ ] Every colour from tokens; all text passes WCAG AA in light and dark.
 B5. [ ] Plain words, no buy/sell wording.
@@ -69,7 +69,7 @@ C16. [x] Your money today (with i) · Nifty 50 live (sparkline) · Alerts ("0 ne
 C17. [x] White card, 1 px border, 16 px radius, 5 px padding. First item **All sections** opens the panel listing every section with its current one-line summary, plus Fold all / Open all / Customise. Then numbered pills `1 Your money … 11 Heatmap`. When the bar overflows: edge fades + round ‹ › arrows (desktop only). Active pill: dark fill (light theme) / cream fill (dark theme).  _(P1)_
 
 **2. Sections (order, number, title)**
-C18. [~] | 01 | money | Your money | expand (desktop) |  _(order, number and title done in P1; its header tools come with its own phase)_
+C18. [x] | 01 | money | Your money | expand (desktop) |  _(P1: order, number and title; P2: the expand button on desktop opens the full Equity table, hidden on phone)_
 C19. [~] | 02 | alerts | Alerts | Create an alert · All alerts → |  _(order, number and title done in P1; its header tools come with its own phase)_
 C20. [~] | 03 | week | Your week ahead | date chip 15 to 21 Dec |  _(order, number and title done in P1; its header tools come with its own phase)_
 C21. [~] | 04 | news | News, results and IPOs | Your stocks / Whole market |  _(order, number and title done in P1; its header tools come with its own phase)_
@@ -80,20 +80,20 @@ C25. [~] | 08 | divs | Dividends | To 15 Dec |  _(order, number and title done i
 C26. [~] | 09 | flows | FII / DII flows | NSE provisional · 14 Dec |  _(order, number and title done in P1; its header tools come with its own phase)_
 C27. [~] | 10 | global | Global markets | 10:25 IST |  _(order, number and title done in P1; its header tools come with its own phase)_
 C28. [~] | 11 | heat | Heatmap | scope ▾ · sort ▾ · Grid/List · expand |  _(order, number and title done in P1; its header tools come with its own phase)_
-C29. [ ] Removed from the old page: AI summary, separate Watchlist section (now a tab in 01), separate "Your funds this week" section (now the top strip of the Mutual funds tab in 01).
+C29. [x] Removed from the old page: AI summary, separate Watchlist section (now a tab in 01), separate "Your funds this week" section (now the top strip of the Mutual funds tab in 01).  _(P1 removed the AI summary and both sections; P2 removed the old 'What your stocks say' and 'Watchlist today' cards from 01 (FD_OWN))_
 C30. [ ] Every section header: number in gold serif, title serif, one-line subtitle (hidden in Compact), fold chevron. Folding is remembered (key `collapsed2`). Phone hides the expand buttons.
 
 **01 Your money**
-C31. [ ] 1. **Summary bar** (4 cells, bordered, first cell cream): VALUE ₹2,03,16,326 + portfolio name · TODAY −₹1,25,382 + "−0.61% · 49 up · 76 down" · 1 YEAR +18.3% + "Nifty 50 −0.7%" · HOLDINGS 125 + "114 shares · 7 funds · 4 ETFs". Followed (not held) ETFs are **not** counted as holdings. Phone: 2 × 2.
-C32. [ ] 2. **Tab row:** tabs `All 125 | Equity 114 | Mutual funds 7 | ETFs 5 | Watchlist 4` on the left; **All portfolios ▾** and **Hide amounts** on the right, directly above the table (phone: picker full width above the tabs, Hide amounts becomes an eye icon). Tabs scroll sideways on phone; "Mutual funds" shortens to "Funds".
-C33. [ ] 3. **All tab table:** Investments | Value | Today (₹ and %) | Up or down today (green/red split bar + "43 up · 71 down") | Biggest move today (name + ₹) | 1 year | Share of total (bar in the row colour) | ›. Rows Equity, Mutual funds, ETFs, Total. A row click opens that tab. No score or trend columns here.
-C34. [ ] 4. **Equity tab:** toolbar = search (name, symbol or industry, live filter) · All scores ▾ · Any trend ▾ (short-term rising / sideways / falling) · All sectors ▾ (sectors present in holdings) · All / Up today / Down today · counter "7 of 114 · Clear" when any filter is on. Table: Stock (name + company · industry) | Qty | Value | Today (% and ₹) | Fundamental score pill | Short-term | Long-term; sortable headers. 6 rows, then "See all 114 shares →" (opens the expanded table) and "Open Equity portfolio →".
-C35. [ ] 5. **Mutual funds tab:** strip "THIS WEEK · 15 TO 21 DEC" with SIP debits / Manager changes / Slipped in category (icons, i on two). Table: Fund (category under; "2nd folio" in the category line) | Value | Today | 1 year | Share | Mutual Fund Score. Note: NAVs of 14 Dec. Phone: score pill under the name.
-C36. [ ] 6. **ETFs tab:** ETF | Tracks | Value (or "Followed") | Today | 1 year | Share.
-C37. [ ] 7. **Watchlist tab:** search · My watchlist 4 / With holdings 116 · + Add a stock; score distribution bar; table (Stock, Held tag, Price, Today, Fundamental score, Short-term, Long-term, Peer label with i), 6 rows + See all; strip "Strong on fundamentals and value" + Open in screener.
-C38. [ ] 8. **What your stocks say** (All/Equity/MF/ETF tabs only): one line with two signal chips — "● Profit grew at 90 of 112 ⓘ" and "● 47 lead their peers, 19 lag ⓘ". Hover/tap opens the popover with tag, explanation, split bar, legend and the button (See the 22 that fell → / See the names →).
-C39. [ ] 9. **Moved most today:** 4 cards (2 biggest gains, 2 biggest falls): name, %, company · industry, S/L trend.
-C40. [ ] 10. Links: All my investments · Equity portfolio · MF portfolio · ETF portfolio.
+C31. [x] 1. **Summary bar** (4 cells, bordered, first cell cream): VALUE ₹2,03,16,326 + portfolio name · TODAY −₹1,25,382 + "−0.61% · 49 up · 76 down" · 1 YEAR +18.3% + "Nifty 50 −0.7%" · HOLDINGS 125 + "114 shares · 7 funds · 4 ETFs". Followed (not held) ETFs are **not** counted as holdings. Phone: 2 × 2.  _(P2: 4 cells; 4 views, figures from the member's own data)_
+C32. [x] 2. **Tab row:** tabs `All 125 | Equity 114 | Mutual funds 7 | ETFs 5 | Watchlist 4` on the left; **All portfolios ▾** and **Hide amounts** on the right, directly above the table (phone: picker full width above the tabs, Hide amounts becomes an eye icon). Tabs scroll sideways on phone; "Mutual funds" shortens to "Funds".  _(P2: TabRow, tabs disabled when empty, picker + Hide amounts on the right)_
+C33. [x] 3. **All tab table:** Investments | Value | Today (₹ and %) | Up or down today (green/red split bar + "43 up · 71 down") | Biggest move today (name + ₹) | 1 year | Share of total (bar in the row colour) | ›. Rows Equity, Mutual funds, ETFs, Total. A row click opens that tab. No score or trend columns here.  _(P2: AllTab, no score or trend columns, rows open their tab)_
+C34. [x] 4. **Equity tab:** toolbar = search (name, symbol or industry, live filter) · All scores ▾ · Any trend ▾ (short-term rising / sideways / falling) · All sectors ▾ (sectors present in holdings) · All / Up today / Down today · counter "7 of 114 · Clear" when any filter is on. Table: Stock (name + company · industry) | Qty | Value | Today (% and ₹) | Fundamental score pill | Short-term | Long-term; sortable headers. 6 rows, then "See all 114 shares →" (opens the expanded table) and "Open Equity portfolio →".  _(P2: EqTab; search keeps focus, '7 of 114 · Clear', Down today 80 of 114, Today sort)_
+C35. [x] 5. **Mutual funds tab:** strip "THIS WEEK · 15 TO 21 DEC" with SIP debits / Manager changes / Slipped in category (icons, i on two). Table: Fund (category under; "2nd folio" in the category line) | Value | Today | 1 year | Share | Mutual Fund Score. Note: NAVs of 14 Dec. Phone: score pill under the name.  _(P2: FundsWeekStrip + aligned fund table, 2nd folio tag)_
+C36. [x] 6. **ETFs tab:** ETF | Tracks | Value (or "Followed") | Today | 1 year | Share.  _(P2: EtfTab, 'Followed' for not-held)_
+C37. [x] 7. **Watchlist tab:** search · My watchlist 4 / With holdings 116 · + Add a stock; score distribution bar; table (Stock, Held tag, Price, Today, Fundamental score, Short-term, Long-term, Peer label with i), 6 rows + See all; strip "Strong on fundamentals and value" + Open in screener.  _(P2: WatchTab; spread bar, Held tag, 6 rows + See all, strip + Open in screener)_
+C38. [x] 8. **What your stocks say** (All/Equity/MF/ETF tabs only): one line with two signal chips — "● Profit grew at 90 of 112 ⓘ" and "● 47 lead their peers, 19 lag ⓘ". Hover/tap opens the popover with tag, explanation, split bar, legend and the button (See the 22 that fell → / See the names →).  _(P2: two SigChips; popover inside the screen (phone 29–359 of 390), closes on outside tap / Escape)_
+C39. [x] 9. **Moved most today:** 4 cards (2 biggest gains, 2 biggest falls): name, %, company · industry, S/L trend.  _(P2: Movers, 2 gains + 2 falls)_
+C40. [x] 10. Links: All my investments · Equity portfolio · MF portfolio · ETF portfolio.  _(P2: four links)_
 
 **02 Alerts**
 C41. [ ] 1. **Summary bar** (4 cells): RESULTS n + green/red bar "x profit up · y down" · INDUSTRY MOVES n · SET BY YOU n (or "Create one") · NEWEST date + "n today" / "nothing new since your last visit".
@@ -159,8 +159,8 @@ C73. [ ] - Sample numbers and portfolio names ("Portfolio A · Upstox").
 ## D. Problems U-01 to U-20 and data fixes D-01 to D-12 (05)
 
 U-01. [x] AI summary box at the top adds length and repeats other sections -> Removed  _(P1)_
-U-02. [ ] Your money has no portfolio choice -> "All portfolios ▾" picker next to the tabs, directly above the table; summary, table and movers follow it
-U-03. [ ] Watchlist box too big and overlapping; separate section -> Watchlist is a tab in Your money with search, compact table, 6 rows + See all
+U-02. [x] Your money has no portfolio choice -> "All portfolios ▾" picker next to the tabs, directly above the table; summary, table and movers follow it  _(P2: picking Portfolio A gives Holdings 2 (2 shares · 0 funds · 0 ETFs); movers and table follow)_
+U-03. [x] Watchlist box too big and overlapping; separate section -> Watchlist is a tab in Your money with search, compact table, 6 rows + See all  _(P2: Watchlist tab with search, compact table, 6 rows + See all)_
 U-04. [ ] Alerts are large text-heavy tiles; 30 results would mean 30 boxes -> Summary bar + ranked list (5 rows) + See all panel with search and grouping
 U-05. [ ] Market breadth and heatmap do not offer every index, sector and industry -> 114 breadth choices, 115 heatmap choices (07)
 U-06. [ ] Market brief is thin -> Timeline, lead sentence, "What it means for you" panel (dragging / lifting / watch / today), 4 tiles
@@ -209,12 +209,12 @@ E9. [ ] Panels with more than 8 items have a search box and grouped rows.
 E10. [ ] With 30 results, 46 market results, 12 IPOs, 40 filings and 18 record dates, the desktop page grows by no more than about 5 %.
 
 **Your money**
-E11. [ ] Summary bar: Value, Today (with up/down counts), 1 year (with Nifty), Holdings (held ETFs only).
-E12. [ ] Portfolio picker + Hide amounts sit right above the table; picking a portfolio updates summary, table and movers; Hide amounts stays correct across tabs.
-E13. [ ] All table has no score/trend columns; rows open their tab.
-E14. [ ] Equity: search filters as you type (focus stays in the box), score / trend / sector / up-down filters combine, counter and Clear work, headers sort.
-E15. [ ] Mutual funds: weekly checks strip + aligned table. Watchlist tab complete.
-E16. [ ] "What your stocks say" = two chips; popovers open on hover (desktop) / tap (phone) and close on outside tap.
+E11. [x] Summary bar: Value, Today (with up/down counts), 1 year (with Nifty), Holdings (held ETFs only).  _(P2 (money748 figures; drive in 4 views))_
+E12. [x] Portfolio picker + Hide amounts sit right above the table; picking a portfolio updates summary, table and movers; Hide amounts stays correct across tabs.  _(P2 (money748 picker; drive))_
+E13. [x] All table has no score/trend columns; rows open their tab.  _(P2 (money748))_
+E14. [x] Equity: search filters as you type (focus stays in the box), score / trend / sector / up-down filters combine, counter and Clear work, headers sort.  _(P2 (money748 Equity tab; drive))_
+E15. [x] Mutual funds: weekly checks strip + aligned table. Watchlist tab complete.  _(P2 (funds616, money748))_
+E16. [x] "What your stocks say" = two chips; popovers open on hover (desktop) / tap (phone) and close on outside tap.  _(P2 (money748; drive popover check))_
 
 **Charts and pickers**
 E17. [ ] Market chart: Nifty 50 / Sensex, D / W, Candles / Bars / Line, 1M–5Y; Sensex 3Y/5Y disabled with tip; OHLC readout follows the mouse/finger; 50/200-day lines on daily only; price tag at the right axis.

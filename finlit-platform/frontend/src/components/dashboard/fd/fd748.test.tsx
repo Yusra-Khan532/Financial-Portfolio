@@ -204,6 +204,8 @@ describe("the kit: (i), See all and the side panel (03 Components)", () => {
     const { unmount } = render(<FdDrawer title="All sections" onClose={close}><p>inside</p></FdDrawer>);
     const d = screen.getByRole("dialog", { name: "All sections" });
     expect(d.id).toBe("drawer");
+    // drawn on document.body, it carries .fd so a section's own rules style what it shows in the panel (the fund checks were unstyled before)
+    expect(screen.getByTestId("fd-drawer").className.split(" ")).toEqual(expect.arrayContaining(["fd", "fd-tok"]));
     expect(within(d).getByRole("button", { name: /Close/ }).textContent).toBe("Close ✕");
     fireEvent.keyDown(document, { key: "Escape" }); expect(close).toHaveBeenCalledTimes(1);
     fireEvent.click(document.querySelector(".fd-drw-scrim")!); expect(close).toHaveBeenCalledTimes(2);
@@ -250,7 +252,7 @@ describe("tokens and styles (03 Design tokens; F: no raw colour, fd- classes)", 
     expect(read("pages/Dashboard.tsx")).toContain('className="wrap dsh fd fd-tok"');
     const kit = read("components/dashboard/fd/Kit.tsx");
     expect(kit).toContain('className="fd-tok fd-pop"');
-    expect(kit).toContain('className="fd-tok fd-drw-w"');
+    expect(kit).toContain('className="fd fd-tok fd-drw-w"');
   });
   it("uses no bare class name that another stylesheet styles on its own (the .cr clash once squashed the section bar on phones)", () => {
     const own = css.replace(/\/\*[\s\S]*?\*\//g, "");

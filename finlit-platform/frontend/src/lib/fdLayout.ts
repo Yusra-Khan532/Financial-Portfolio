@@ -106,7 +106,8 @@ export const FD_SLOTS: Record<FdId, readonly string[]> = {
   global: ["globalmarkets"], heat: ["heatmap"], week: [], income: [],
 };
 /** The older cards a section's own rebuilt part already draws (so they are not drawn twice). */
-export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new Set(["mystocks", "portfolio", "mfglance", "etfglance"]), week: new Set<string>(), alerts: new Set(["alerts"]),
+export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new Set(["mystocks", "portfolio", "mfglance", "etfglance", "say", "movers", "second", "buckets"]),   // task #748 P2: signals are chips and Watchlist is a tab in Your money
+  week: new Set<string>(), alerts: new Set(["alerts"]),
   news: new Set(["resultstoday", "ipos", "filings", "results"]), income: new Set<string>(), market: new Set(["market", "snapshot"]), sectors: new Set(["sectors"]),
   flows: new Set(["flows"]), global: new Set(["globalmarkets"]), heat: new Set(["heatmap"]) };
 /** Compact keeps each section's key card and leaves out the cards that add detail (01 §3: same data, explanatory notes hidden). */
