@@ -4,6 +4,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useUI } from "../../lib/ui";
 import { fundBadgeParts } from "../../components/ScoreBadge";   // task #660 L (SW-15): the ring shows the score as the badge does, a whole number
+import { Info } from "../../components/Info";   // task #660 part S: a figure's name may carry the shared i
+import type { Glossary } from "../../lib/api";
 
 export const tip = (title: string, ...lines: (string | null | undefined | false)[]) => ({ "data-tip": [title, ...lines.filter(Boolean)].join("\n") });
 
@@ -34,10 +36,12 @@ export function GTip({ root }: { root: React.RefObject<HTMLElement | null> }) {
       g.classList.add("on"); place(x, y);
     };
     const hide = () => { cur = null; g.classList.remove("on"); };
-    const over = (e: PointerEvent) => { const t = (e.target as Element).closest?.("[data-tip]"); if (!t) { if (cur) hide(); return; } if (t !== cur) show(t, e.clientX, e.clientY); };
+    // task #660 part S: the shared i (button.info) opens its own explanation; the report's tip stays shut over it, so two never open at once
+    const at = (e: Event) => { const el = e.target as Element; return el.closest?.(".info") ? null : el.closest?.("[data-tip]") ?? null; };
+    const over = (e: PointerEvent) => { const t = at(e); if (!t) { if (cur) hide(); return; } if (t !== cur) show(t, e.clientX, e.clientY); };
     const move = (e: PointerEvent) => { if (cur) place(e.clientX, e.clientY); };
-    const down = (e: PointerEvent) => { const t = (e.target as Element).closest?.("[data-tip]"); if (t) show(t, e.clientX, e.clientY); else hide(); };
-    const fin = (e: FocusEvent) => { const t = (e.target as Element).closest?.("[data-tip]"); if (t) { const r = t.getBoundingClientRect(); show(t, r.left + 12, r.top); } };
+    const down = (e: PointerEvent) => { const t = at(e); if (t) show(t, e.clientX, e.clientY); else hide(); };
+    const fin = (e: FocusEvent) => { const t = at(e); if (t) { const r = t.getBoundingClientRect(); show(t, r.left + 12, r.top); } };
     el.addEventListener("pointerover", over); el.addEventListener("pointermove", move); el.addEventListener("pointerdown", down);
     el.addEventListener("focusin", fin); el.addEventListener("focusout", hide); el.addEventListener("pointerleave", hide);
     addEventListener("scroll", hide, { passive: true });
@@ -88,8 +92,8 @@ export function Seg<T extends string>({ value, options, onChange, label, disable
 export const Lead = ({ t, sub }: { t: ReactNode; sub?: ReactNode }) => <p className="msr-lead">{t}{sub ? <span>{sub}</span> : null}</p>;
 
 /** One figure of a ruled strip; a missing figure shows a dash and, under it, why. */
-export const Fig = ({ label, value, sub, cls = "", why }: { label: string; value: ReactNode; sub?: ReactNode; cls?: string; why?: string | null }) => (
-  <div className="msr-fig"><span className="msr-fl">{label}</span>
+export const Fig = ({ label, value, sub, cls = "", why, g }: { label: string; value: ReactNode; sub?: ReactNode; cls?: string; why?: string | null; g?: Glossary }) => (
+  <div className="msr-fig"><span className="msr-fl">{label}{g && <Info g={g} />}</span>
     {value == null || value === "—" ? <b className="na" aria-label={`No figure. ${why || ""}`}>—</b> : <b className={cls}>{value}</b>}
     <span className="msr-fs">{value == null || value === "—" ? why || sub : sub}</span></div>
 );

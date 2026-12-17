@@ -26,6 +26,8 @@
 .spl :focus-visible { outline: 2px solid var(--spl-mint); outline-offset: 2px; }
 .spl button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
 .spl h2, .spl h3, .spl h4 { line-height: 1.2; font-weight: 600; margin: 0; font-family: var(--sans, Inter, system-ui, sans-serif); color: var(--spl-t1); }
+/* task #660 part S (33-3): section headings at the site's heading weight (500), as on the page's own "Follow the numbers" heading and other pages */
+.spl h2 { font-weight: 500; }
 .spl p, .spl ul { margin: 0; padding: 0; }
 .spl-tiny { font-size: var(--fs-12); color: var(--spl-t3); line-height: 1.5; }
 .spl-up { color: var(--spl-post); }
@@ -120,6 +122,7 @@
 :root[data-theme="dark"] .spl-snav a.spl-on .spl-nn { color: var(--spl-mint); }
 .spl-bctl { display: flex; gap: 8px; align-items: center; }
 .spl-tourbtn { min-height: 36px; padding: 0 16px; font-size: var(--fs-13); box-shadow: 0 0 0 4px var(--spl-tint); animation: spl-tpulse 2.4s ease-in-out 3; }
+.spl-tourbtn .spl-ts { display: none; }
 @keyframes spl-tpulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--spl-mint) 6%, transparent); } }
 
 .spl-shd { border-top: 1px solid var(--spl-bd); padding-top: 24px; scroll-margin-top: 130px; }
@@ -132,7 +135,8 @@
 /* cards and number tiles */
 .spl-card { background: var(--spl-card); border: 1px solid var(--spl-bd); border-radius: var(--r-ctl); padding: 16px; min-width: 0; transition: border-color 160ms ease; }
 .spl-card:hover { border-color: var(--spl-bdh); }
-.spl-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+/* task #660 part S (33-4): the two group cards in a row end level (was align-items: start: 472 beside 382) */
+.spl-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .spl-grp { background: var(--spl-card); border: 1px solid var(--spl-bd); border-radius: var(--r-ctl); padding: 12px; }
 .spl-grp h3 { font-size: var(--fs-label); font-weight: 600; color: var(--spl-t2); margin-bottom: 8px; }
 .spl-kgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -333,7 +337,14 @@ details[open] > summary .spl-chev { transform: rotate(225deg); }
   .spl-hd .spl-hr { margin-left: 0; width: 100%; flex-wrap: wrap; }
   .spl-snav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .spl-snav a { flex: none; min-height: 44px; }
-  .spl-bctl, .spl-tourbtn { width: 100%; }
+  /* task #660 part S (33-ph2): one line on a phone (was 118 px: the section strip, then a full-width tour button under it); the strip
+     scrolls sideways and the launcher keeps its place at the right end with the short word "Tour", as the shared page tour does */
+  .spl-bar0 { flex-wrap: nowrap; gap: 8px; padding: 4px 8px; }
+  .spl-bar0 .spl-snav { flex: 1 1 auto; min-width: 0; }
+  .spl-bctl { flex: none; width: auto; }
+  .spl-tourbtn { width: auto; padding: 0 12px; }
+  .spl-tourbtn .spl-tl { display: none; }
+  .spl-tourbtn .spl-ts { display: inline; }
   .spl-tourbtn, .spl-btn, .spl-btn.spl-sm { min-height: 44px; }
   .spl-seg button { height: 44px; }
   .spl-ib { width: 24px; height: 24px; }

@@ -31,6 +31,8 @@ import { DEFAULTS, XIRR_GONE_NOTE, asksForXirr, parseQuery, queryToParams, store
 import { NUM, NUM_BY, SORTS } from "../../lib/mfScreenDefs";
 import { GROUPS, findGroup } from "./Panel";
 import { BASE_COLS, columnsFor } from "./Results";
+// task #660 part S: a heading now holds its i (an "i" button) and, for a phone, an aria-hidden short word; the heading's name is the rest
+const headText = (th: Element) => { const c = th.cloneNode(true) as Element; c.querySelectorAll(".info, [aria-hidden=true]").forEach((x) => x.remove()); return c.textContent!; };
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 vi.stubGlobal("matchMedia", (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} }));
@@ -69,7 +71,7 @@ describe("task #530: no XIRR on the Mutual Fund Screener", { timeout: 20000 }, (
   });
   it("the page: no XIRR or SIP column, sort or Returns filter, though the rows and the server still carry the SIP figures", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
-    const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.replace(/[▲▼]/g, "").trim());
+    const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => headText(th).replace(/[▲▼]/g, "").trim());
     expect(heads.slice(1)).toEqual(["Mutual Fund Score", "NAV", "1 year", "3 yrs a year", "5 yrs a year", "Expense", "Size", "Volatility 3 yrs", "Biggest fall", "Rank 3 yrs"]);
     expect(document.querySelector(".mfs-table")!.textContent).not.toMatch(/11\.4%|14\.1%/);
     fireEvent.click(screen.getByRole("button", { name: /^Sort: fund size, largest first/i }));

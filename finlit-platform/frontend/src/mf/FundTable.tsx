@@ -4,7 +4,9 @@ import { Link } from "react-router";
 import { HScroll } from "../components/HScroll";
 import { useEffect, useRef, useState } from "react";
 import { PHONE_ROWS, useIsPhone } from "../components/PhoneFold";
-import { useInfoPop } from "../components/Info";
+import { Info, useInfoPop } from "../components/Info";
+import { MF_TIP } from "../lib/mfTips";
+import type { Glossary } from "../lib/api";
 import {
   COLUMNS, COL_GROUPS, GROWTH_RETURNS_LABEL, PLAN_SCORE_NOTE, aumBucket, aumText, costLevel, growthFigure, returnBand, categoryShort, checklistLines, navFull, navText, noReturnsText, terText,
   type ColDef, type ColId, type FundRow, type ListQuery, type PeerStats, type SortKey,
@@ -21,8 +23,14 @@ import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot (ta
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 import "../styles/mfaudit624.css";   // task #624 (MF-10): the pinned column names
 import "../styles/mfaudit624c.css";   // task #624 part 3: the header rows (MF-11)
+import "../styles/mf660s.css";   // task #660 part S: phone headings and compact rows, the headings' i, Show all clear of the Tools button
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
+/** Task #660 part S (29-i1, 29-i2, 29-i3): the columns whose heading has the shared i; the score's i also says what its label word means (the list has
+ *  no Label column: the word sits in the score's badge). */
+const HEAD_TIP: Partial<Record<ColId, Glossary>> = { score: MF_TIP.score, checklist: MF_TIP.checklist };
+/** A heading's words: the full name, and the short one a phone shows instead (styles/mf660s.css: there the full name is kept for screen readers only). */
+const headLabel = (c: ColDef) => (c.short ? <><span className="mf-hl">{c.label}</span><span className="mf-hsh" aria-hidden="true">{c.short}</span></> : c.label);
 import { Icon } from "../lib/icons";
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
 
@@ -163,6 +171,10 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   start?: number;
 }) {
   const defs = COLUMNS.filter((c) => cols.includes(c.id));
+  // task #660 part S (29-d4: in the Status "Stopped" view the rows were 130 px tall at 1440, the house, plan and "Stopped publishing" label wrapping
+  // to three lines in the Scheme cell): there every row has stopped, as the Status filter and the line above the table say, so the row's label is
+  // left out and the Scheme column takes more of the width (the Returns columns are blank for these schemes); the house and plan sit on one line
+  const stopView = q.status === "stopped";
   const { has } = useUI();
   const showScore = defs.some((c) => c.id === "score");
   const sq = useScores(rows.map((r) => r.code), has("gold"));   // one batch request for the score column
@@ -191,8 +203,15 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   // one header cell: the Scheme heading (c null) or a column's; rowSpan 2 when the header has a group row and this column is outside any group
   const head = (c: ColDef | null, rowSpan?: number) => c == null
     ? <th key="scheme" scope="col" rowSpan={rowSpan} className="fp-l" aria-sort={sorted("name")}>{start != null && <span className="mf-rnh" aria-hidden="true">#</span>}<button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
-    : <th key={c.id} scope="col" rowSpan={rowSpan} aria-sort={sorted(c.sort)} className={cls(c)} title={c.hint}>
-        {c.sort && !(c.id === "score" && scores.locked) ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
+    : <th key={c.id} scope="col" rowSpan={rowSpan} aria-sort={sorted(c.sort)} className={cls(c)} title={HEAD_TIP[c.id] ? undefined : c.hint}>
+        {/* task #660 part S (29-1): on a phone the long names show their short form ("Score", "Expense") on one line; the full name stays in the
+            heading for screen readers (only drawn off screen). 29-i1 and 29-i2: the Mutual Fund Score and Checklist columns carry the shared i (hover, focus or tap), not only a hover title */}
+        <span className="mf-hw">
+          {c.sort && !(c.id === "score" && scores.locked)
+            ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{headLabel(c)}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button>
+            : headLabel(c)}
+          {HEAD_TIP[c.id] && <Info g={HEAD_TIP[c.id]} />}
+        </span>
       </th>;
   // task #310 part E (05-phone.md, fix 6): on a phone the list shows its first 5 schemes and a Show all button; desktop shows every row
   const tref = useRef<HTMLTableElement>(null);
@@ -208,7 +227,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
     <HScroll label="schemes table" className="mf-tw" pinBelow="header.top, .ma-hub, .fbar.fb-min, .fbar.fb-phone" pinWatch="header.top, .ma-hub, .fbar" pinCells>{/* task #341: the header stays in view while the list scrolls down. Task #624 (MF-10): it now follows the
       page under the site's top bar (pinBelow) instead of a 712px inner scroll box, so there is one scroll; the ◀ ▶ buttons and the slider show when the
       columns do not fit (at 1150px only Scheme to NAV fitted and the return columns were cut at the edge with no cue) */}
-      <table className="mf-table" ref={tref}>
+      <table className={"mf-table" + (stopView ? " mf-stopview" : "")} ref={tref}>
         <caption className="sr-only">Mutual fund schemes. Use the column buttons to sort.</caption>
         <thead>
           {/* task #624 MF-11: the group heading ("Returns") sits only over its own columns; Scheme and every column outside a group span both rows, so
@@ -244,7 +263,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                   {r.aumWatch /* task #636: the blinking red dot of the AUM watch sits right after the name */
                     ? <span className="mf-awn"><Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link><AumDot w={r.aumWatch} /></span>
                     : <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>}
-                  <MetaLine house={shortAmc(r.amc)} plan={r.plan} option={r.option} category={r.category} extra={!r.active && <span className="chip ghost">Stopped publishing</span>} />
+                  <MetaLine house={shortAmc(r.amc)} plan={r.plan} option={r.option} category={r.category} extra={!r.active && !stopView && <span className="chip ghost">Stopped publishing</span>} />
                   {r.nav != null && <small className="mf-navm">NAV <span className="mono" title={navFull(r.nav)}>{navText(r.nav)}</span>{r.navDate && <> · <NavDate as="span" date={r.navDate} latest={navLatest} active={r.active} opts={{ day: "numeric", month: "short" }} /></>}</small>}
                 </span>
                 </span>
