@@ -7,6 +7,7 @@
 // Equity page's BetaScale and betaLabels.ts), six range boxes of one size with "+N more", Yours / Index lines and an Overall column, every risk table sorts
 // (words by rank) and stops at 10 rows above 12, the 10% fall stops at the 10 deepest above 12 funds, "What stands out" one note a line, real minus signs.
 import { useMemo, useState, type ReactNode } from "react";
+import { PHONE_Q, useMedia } from "../../components/header/shared";
 import { Scroll, Section, Tip } from "../../components/sectors/pack/Common";
 import { Insights } from "../../portfolio/pack/EquityPack";
 import { Step } from "../../portfolio/pack/EqSteps385";
@@ -283,10 +284,18 @@ const EACH_COLS: Record<string, SortCol<FundRisk>> = {
 };
 export function EachFundSection({ rk }: { rk: MfRisk }) {
   const sort = useSort(rk.funds, EACH_COLS, { initial: { id: "beta", dir: -1 } }), [open, setOpen] = useState(false), c = capRows(sort.sorted, RISK_CAP, open);
+  const phone = useMedia(PHONE_Q);   // task #660 (04-ph4): on a phone each fund is a card (the 8-column table was 1,709 px wide in a 317 px box)
+  const beta = (f: FundRisk) => (f.compared === false ? <span className="sp-note">Not compared</span> : f.betaOwn == null ? <span className="sp-note">Under a year</span> : <><b>{b2(f.betaOwn)}</b> <Chip band={f.band} /></>);
+  const falls = (f: FundRisk) => (f.compared === false || f.fallsTaken == null ? <span className="sp-note" title={f.fallsWhy ?? (f.compared === false ? "Not compared: it follows no share index." : f.why ?? undefined)}>–</span> : `${f.fallsTaken < 0 ? MINUS : ""}${Math.abs(f.fallsTaken)} per 100`);
   return (
     <Section id="mfp-each" hide title="Each fund's risk" help="Each fund's beta against its own benchmark (past year, weekly), how much of its moves the benchmark explains, its swing, worst fall and share of the Nifty 500's falls taken (3 years, daily), and its share of the list's risk." how="Highest beta first. Under a year of NAVs: no beta. Years under 3 are named in what stands out."
       sub="Highest beta first. Swing and worst fall over 3 years, daily NAVs, or since launch.">
-      <Scroll label="each fund's risk"><table className="sp-tb eqr-each kit-grid mfr-each" id="mfr-each-t"><thead><tr><SortHead id="fund" label="Fund" sort={sort} /><SortHead id="beta" label="Beta against its benchmark · Past year" sort={sort} />
+      {phone ? <ul className="mff-pl" id="mfr-each-t" aria-label="Each fund's risk">{c.shown.map((f) => <li key={f.code} className="mff-pc"><div className="mff-pc-h"><b>{f.short}</b><small className="mfp-sub">{f.compared === false ? "No share index" : `against ${f.benchmark}`}</small></div>
+        <dl className="mff-pc-kv"><div><dt>Beta · past year</dt><dd>{beta(f)}</dd></div><div><dt>Explained by benchmark</dt><dd>{f.explained == null ? "–" : `${f.explained}%`}</dd></div>
+          <div><dt>Swing a year · 3 yrs</dt><dd>{pc(f.swing)}</dd></div><div><dt>Worst fall · 3 yrs</dt><dd className="sp-red">{sp(f.worstFall)}</dd></div>
+          <div><dt>Falls taken · 3 yrs</dt><dd>{falls(f)}</dd></div><div><dt>Share of risk</dt><dd>{pc(f.riskShare)}</dd></div></dl>
+        {standsOutNotes(f).length > 0 && <div className="mff-pc-n"><StandsOut notes={standsOutNotes(f)} /></div>}</li>)}</ul>
+      : <Scroll label="each fund's risk"><table className="sp-tb eqr-each kit-grid mfr-each" id="mfr-each-t"><thead><tr><SortHead id="fund" label="Fund" sort={sort} /><SortHead id="beta" label="Beta against its benchmark · Past year" sort={sort} />
         <SortHead id="expl" label="Explained by benchmark" num sort={sort} /><SortHead id="swing" label="Swing a year · 3 yrs" num sort={sort} /><SortHead id="worst" label="Worst fall · 3 yrs" num sort={sort} />
         <SortHead id="falls" label="Falls taken · 3 yrs" num sort={sort} /><SortHead id="share" label="Share of risk" num sort={sort} /><SortHead id="notes" label="What stands out" sort={sort} className="mfr-so-h" /></tr></thead>
         <tbody>{c.shown.map((f) => <tr key={f.code}><th scope="row">{f.short}<small className="mfp-sub">{f.compared === false ? "No share index" : `against ${f.benchmark}`}</small></th>
@@ -294,7 +303,7 @@ export function EachFundSection({ rk }: { rk: MfRisk }) {
           <td className="r">{f.explained == null ? "–" : `${f.explained}%`}</td><td className="r">{pc(f.swing)}</td><td className="r sp-red">{sp(f.worstFall)}</td>
           {/* file 32, fault 6: a fund not compared has no falls-taken reading, as it has no beta (the server sends none, with the reason) */}
           <td className="r">{f.compared === false || f.fallsTaken == null ? <span className="sp-note" title={f.fallsWhy ?? (f.compared === false ? "Not compared: it follows no share index." : f.why ?? undefined)}>–</span> : `${f.fallsTaken < 0 ? MINUS : ""}${Math.abs(f.fallsTaken)} per 100`}</td>
-          <td className="r">{pc(f.riskShare)}</td><td className="mfr-so-c"><StandsOut notes={standsOutNotes(f)} /></td></tr>)}</tbody></table></Scroll>
+          <td className="r">{pc(f.riskShare)}</td><td className="mfr-so-c"><StandsOut notes={standsOutNotes(f)} /></td></tr>)}</tbody></table></Scroll>}
       {c.capped && <ShowAll n={rk.funds.length} noun="fund" open={open} onToggle={() => setOpen(!open)} controls="mfr-each-t" />}
       <p className="sp-note">"What stands out" describes the figures only. "Falls taken": how much the fund fell for every 100 the Nifty 500 fell, on its down days.</p>
     </Section>

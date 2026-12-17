@@ -490,3 +490,15 @@
 .d715 .d7-faq > header { --ui-fs-h2: var(--fs-18); }
 .d715 .d7-tbl thead tr.d7-ch th { white-space: normal; }
 .d715 .d7-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Task #660 (11-2): on a phone the i's, "How it works" and the "Sign in" link keep their look and get a 44 px tap area (was 32, 18 and 17 px). */
+@media (max-width: 640px) {
+  .d715 .d7-i::after { top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); left: calc(50% - var(--ui-ctl-h) / 2); right: calc(50% - var(--ui-ctl-h) / 2); }
+  /* the stage key's five words are wider than a 347 px row: its i was pushed past the row's end and clipped (off screen, tap 26 × 20 live);
+     a little less space between the words keeps it on one line at 375 px, and it may take a second line on a narrower phone, so the i stays on screen
+     with its 44 px tap area */
+  .d715 .d7-skey.d7-skph { flex-wrap: wrap; gap: 2px 5px; overflow: visible; }
+  .d715 .d7-skey.d7-skph span { gap: 3px; }
+  .d715 .d7-howl, .d715 .d7-nb-s a { position: relative; }
+  .d715 .d7-howl::after, .d715 .d7-nb-s a::after { content: ""; position: absolute; left: -4px; right: -4px; top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); }
+}

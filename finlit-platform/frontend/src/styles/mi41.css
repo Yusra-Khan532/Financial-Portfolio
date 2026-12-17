@@ -73,3 +73,21 @@ html.mi7-rowup .wrap.mi .stb-wrap::after { content: ""; position: absolute; left
 
 /* D3 inside a box: the health cards sat 12 px over "The companies underneath" box; 18 as everywhere top to bottom */
 .mi .mi-three { margin-bottom: var(--pf-gap); }
+
+/* Task #660 (02-1): the i's tap area counted without the 1 px border, so it measured 30×30 (desktop) and 42×42 (phone). On this page it is now
+   32×32 and 44×44 (the site-wide rule in finlit.css / phone310.css is outside this task and is listed for the team). */
+.wrap.mi .info::after { inset: -8px; }
+@media (max-width: 760px) { .wrap.mi .info::after { inset: -14px; } }
+
+.wrap.mi .mi-wnote { display: none; }   /* task #660 (02-ph1): the footer's 1-year note, shown under the table on a phone only */
+/* Task #660 (02-ph1): on a phone "Where your money sits" shows Kind, Value now, Share of everything, 1 year and Open tab (was 10 columns, 1,160 px in a
+   349 px box). Holdings, invested, gain or loss, beta and the largest holding are one tap away on each kind's own tab. */
+@media (max-width: 760px) {
+  .wrap.mi .mi-where :is(thead, tbody) tr > :is(:nth-child(2), :nth-child(3), :nth-child(5), :nth-child(8), :nth-child(9)),
+  .wrap.mi .mi-where tfoot tr > :is(:nth-child(2), :nth-child(3), :nth-child(5), :nth-child(8), td.mi-muted) { display: none; }
+  .wrap.mi .mi-wnote { display: block; margin: 6px 0 0; font: 400 var(--fs-caption)/1.4 var(--sans); color: var(--muted); }
+  /* the five columns fit a 349 px box: headings and kind names may take two lines, 4 px side padding, "Open →" (its name says which tab) */
+  .wrap.mi .mi-where :is(th, td) { padding-left: 4px; padding-right: 4px; }
+  .wrap.mi .mi-where :is(thead, tbody, tfoot) th { white-space: normal; }
+  .wrap.mi .mi-where .mi-tabw { display: none; }
+}

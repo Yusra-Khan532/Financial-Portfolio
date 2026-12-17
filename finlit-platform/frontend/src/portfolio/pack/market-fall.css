@@ -55,3 +55,5 @@
 .fx-r .fx-more{margin:4px 0 6px}
 .fx-many{gap:4px}
 .fx-many .fx-v{font-size:var(--fs-12);padding:0}
+/* Task #660 (04-ph4): a chart of every part (not capped) keeps 64 px a bar on a phone and scrolls sideways inside its box, never the page */
+@media (max-width:640px){.fx-fit .fx-ch{min-width:calc(var(--fx-n,1) * 64px)}}

@@ -13,6 +13,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("../../lib/auth", () => ({ useAuth: () => ({ user: null }) }));
 import { EtfsTable, type EtfView } from "./EtfList";
+import { PHONE_Q } from "../../components/header/shared";
 import { EtfCards } from "./EtfTop";
 import { barStuck, shiftY } from "../../portfolio/pack/PageTop";
 import { costCard, etfKeyFigures, underneath, aboutN } from "../../lib/etfKeyFigs";
@@ -136,5 +137,20 @@ describe("E1: the shared bottom, as on the Equity and MF pages", () => {
     const page = src("pages/EtfPortfolio.tsx");
     expect(page).toMatch(/<PageBottom kind="etf" sources=\{SOURCES\} \/>\n    <\/div><\/VisitFolds><\/KnowPop\.Provider>/);
     expect(page).not.toMatch(/mfp-disc|<PageFaqs inline|<p className="mfp-foot">/);
+  });
+  it("task #660 (05-ph2): on a phone Your ETFs is a list of cards for every view but Type (the table was 1,441 px in a 345 px box)", () => {
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q === PHONE_Q, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+    try {
+      for (const v of ["returns", "trading", "risk"] as EtfView[]) {
+        const { container, unmount } = table(v);
+        const list = container.querySelector("ul.mff-pl[aria-label='Your ETFs']");
+        expect(list, v).not.toBeNull();
+        expect(list!.querySelectorAll(":scope > li.mff-pc")).toHaveLength(d.items.length);
+        expect(container.querySelector("table.mff-t"), v).toBeNull();
+        unmount();
+      }
+      const { container } = table("trading");
+      expect([...container.querySelectorAll("li.mff-pc:first-child dt")].map((x) => x.textContent)).toEqual(["Price vs NAV", "Traded a day ₹ Cr", "Tracking difference", "Fund house"]);
+    } finally { vi.unstubAllGlobals(); }
   });
 });

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { CoLogo } from "../components/CoLogo";
 import { Icon } from "../lib/icons";
 import { Link } from "react-router";
@@ -20,12 +20,13 @@ import { nseLevels } from "../lib/nseTaxonomy";
 import { capBucket, SIZE_SHORTS } from "../lib/capBuckets";
 import { coTitle, isBseCode, sortLabel, subLine, titleOf } from "../lib/companyLabel";
 import { GroupBand, HOLD_COLS, HoldingHeads, HoldingRowCells, LotRows, LotToggle, TotalRow, holdingFigs, type LotsProps } from "./HoldingCells";
-import { EditSellLinks } from "./EditSell";
 import { FilterChips, FilterRow, applyFilters, filterDefs, trendScoreWord, trendWord, type Getters, type Picks } from "./ShareFilters";
 import { aggOf } from "../lib/ledger";
 import { CAP_SHARES, CAP_PHONE_LIST, Info, Pct, ShowAll, TREND_READINGS, capRows, corrWord, countOf, togetherWindow, nextSort, rupees, rupeesSigned, sortRows, trendReading, trendSide,
   SIDE_WORD, nameCase, type SortCol, type SortKind, type SortState } from "./shared";
 import { PhoneList } from "./pack/PhoneList385";
+import { RowMenu } from "./RowMenu";
+import { RetryButton, Waiting } from "../components/LoadState";   // task #660 (03-6): a slow wait says so; a failed one offers Retry   // task #660 (03-1): each share's actions in one ⋯ menu
 import { AccountsButton, DeskOnly, type AccountQty } from "./pack/Round388";
 import { afterDot } from "../lib/dots";
 
@@ -63,7 +64,7 @@ const mean = (xs: (number | null | undefined)[]) => { const v = xs.filter((x): x
 
 type Props = {
   lines: Line[]; meta: Record<string, Meta>; page: PageObject | null; mode: Mode; colors: Record<string, string>; model: Model; tab: Tab; period: Period; limit: number;
-  state: "loading" | "ready" | "error"; errorText?: string; onTab: (t: Tab) => void; onPeriod: (p: Period) => void; actions: (symbol: string) => ReactNode;
+  state: "loading" | "ready" | "error"; errorText?: string; /** task #660 (03-6): asks for the scores again (the error line and the slow note carry Retry) */ retry?: () => unknown; onTab: (t: Tab) => void; onPeriod: (p: Period) => void; actions: (symbol: string) => ReactNode;
   /** Quantity the member typed for a share (null when none) and the setter; with the latest price they give the Value column. */
   qtyOf: (symbol: string) => number | null; onQty: (symbol: string, qty: number | null) => void;
   /** The final pages pack (12): each share's peer reading, FinLit size and industry, the day word for the move, and the cards above the table. */
@@ -71,7 +72,7 @@ type Props = {
   /** Task #235 (pack B7, B9, B11): each holding's buys and sales under it, the holding columns in three groups and the total row. */
   lots?: LotsProps;
   /** Task #274 (pack change 3): Edit | Sell under each share open their windows; the buy rows inside the table and the × at the end of the row go. */
-  editSell?: { onEdit: (symbol: string) => void; onSell: (symbol: string) => void };
+  editSell?: { onEdit: (symbol: string) => void; onSell: (symbol: string) => void; /** task #660 (03-ab3): the row menu's Remove */ onRemove?: (symbol: string) => void };
   /** Task #542 (item 30): the portfolio switcher and views, drawn at the start of the stuck row. With it, the stuck row is the page's one sticky bar: the
    *  section bar steps up out of the way (html.eq-rowup) while the row is stuck, instead of the two bars stacking. */
   stuckLead?: ReactNode;
@@ -85,6 +86,10 @@ type Props = {
 const SIZE_ORDER: Record<string, number> = { Large: 0, Mid: 1, Small: 2, Micro: 3 };
 
 /** Task #542 (item 30): how to read the parts, in the FinLit Prism heading's i (it was a line under the Val. and Risk headings: "Strong = cheaper", "Strong = safer"). */
+/** #660 03-if1 / 03-if2: the two tips cut to their meaning (under 300 characters); the band words go in "How to read it". */
+export const TECH_VIEW_TIP = "Kept out of the score: the short-term (weeks) and long-term (months) trend, each from −100 to +100 with its word.";
+export const restTip = (window: string) => `How closely this share moves with your other shares (0 = not at all, 1 = exactly), from ${window}.`;
+export const REST_HOW = "Below 0.2 barely, 0.2 to 0.4 loosely, 0.4 to 0.6 partly, 0.6 and up closely. The same figure as Each share against the rest in Diversification.";
 const PRISM_READ = "Higher is better on the score and all four parts: a strong Valuation part means the share is cheaper against similar companies; a strong Risk part means it is safer.";
 
 export function SharesTable(p: Props) {
@@ -230,13 +235,15 @@ export function SharesTable(p: Props) {
       <tr key={l.symbol} data-sym={l.symbol} className={[indent ? "ind" : "", weak ? "eq-weakrow" : ""].join(" ").trim() || undefined}>
         {p.editSell ? <td className="pfx-name pfs-name fp-l"><div className="pfs-cell"><CoLogo symbol={l.symbol} name={name} size={26} />
           {/* task #274 (pack change 8): symbol bold (BSE-only: the name), the full name on one line (BSE-only: its code), then Edit | Sell; every row one height */}
-          <div className="pfs-t"><Link to={`/stocks/${l.symbol}`} className="pfs-sym" title={[coTitle({ symbol: l.symbol, name }), letter.has(l.symbol) ? `group ${letter.get(l.symbol)}` : ""].filter(Boolean).map(afterDot).join(" · ")}>{titleOf({ symbol: l.symbol, name })}</Link>
-            <span className="pfs-full" title={isBseCode(l.symbol) ? undefined : nameCase(name)}>{isBseCode(l.symbol) ? `BSE ${l.symbol}` : nameCase(name) || l.symbol}</span>
+          <div className="pfs-t"><span className="pfs-l1"><Link to={`/stocks/${l.symbol}`} className="pfs-sym" title={[coTitle({ symbol: l.symbol, name }), letter.has(l.symbol) ? `group ${letter.get(l.symbol)}` : ""].filter(Boolean).map(afterDot).join(" · ")}>{titleOf({ symbol: l.symbol, name })}</Link>
+            <span className="pfs-full" title={isBseCode(l.symbol) ? undefined : nameCase(name)}>{isBseCode(l.symbol) ? `BSE ${l.symbol}` : nameCase(name) || l.symbol}</span></span>
             {/* task #388 (file 36, change 5): "3 accounts ▾" opens By account; a share in one account shows nothing */}
             {ov && <span className="pfs-tags"><span className="pfs-indn" title={indOf(l) ?? undefined}>{indOf(l) ?? (isReady(h) ? <Dash why="No industry in the stored report." /> : <span className="faint">Loading…</span>)}</span>
               {sizeOf(l.symbol) ? <span className={"pfs-size pfs-sz-" + (sizeOf(l.symbol) as string).toLowerCase()}>{sizeOf(l.symbol)}</span> : <small className="pfs-nk">Size not known</small>}{p.themePill?.(l.symbol)}</span>}
-            {ov && p.lots && accountList(p.lots, l.symbol).length > 1 && <AccountsButton list={accountList(p.lots, l.symbol)} />}
-            {ov && p.lots && <span className="pfs-acts"><EditSellLinks p={p.lots} symbol={l.symbol} onEdit={() => p.editSell!.onEdit(l.symbol)} onSell={() => p.editSell!.onSell(l.symbol)} />{p.chip?.(l.symbol)}</span>}</div></div></td>
+            {/* task #660 (03-1, 03-d2): the symbol and the full name share line 1, Industry · Size is line 2; the accounts and a new filing's chip share one
+                line when there are any; Edit | Record a sale moved into the ⋯ menu, so a row is ~56 px (was 103-109) */}
+            {ov && p.lots && (accountList(p.lots, l.symbol).length > 1 || p.chip?.(l.symbol)) && <span className="pfs-acts">{accountList(p.lots, l.symbol).length > 1 && <AccountsButton list={accountList(p.lots, l.symbol)} />}{p.chip?.(l.symbol)}</span>}</div>
+            {p.lots && <RowMenu symbol={l.symbol} acts={{ onEdit: () => p.editSell!.onEdit(l.symbol), onSell: () => p.editSell!.onSell(l.symbol), onRemove: p.editSell.onRemove && (() => p.editSell!.onRemove!(l.symbol)), canSell: canSellOf(p.lots, l.symbol) }} />}</div></td>
           : <td className="pfx-name fp-l"><span className="x-nl"><Link to={`/stocks/${l.symbol}`} className="pfx-co"><CoLogo symbol={l.symbol} size={22} inline /><b title={coTitle({ symbol: l.symbol, name })}>{titleOf({ symbol: l.symbol, name })}</b></Link>{letter.has(l.symbol) && <span className="pfx-letter sm" title={`Group ${letter.get(l.symbol)}`}>{letter.get(l.symbol)}</span>}{ov && p.lots && <LotToggle p={p.lots} symbol={l.symbol} />}</span><small>{subLine({ symbol: l.symbol, name }, pk ? (pk.industry ?? name) : isBseCode(l.symbol) ? ((isReady(h) ? h.industry : null) ?? name) : name)}</small></td>}
         {ov && !p.editSell && <td>{sizeOf(l.symbol) ?? MINUS}</td>}
         {ov && (p.lots ? <HoldingRowCells p={p.lots} symbol={l.symbol} priceCell={isReady(h) ? cell(h, PRICE_COL) : <td className="x-c2 x-gs cg-h" />} changeCell={isReady(h) ? cell(h, CHANGE_COL) : <td className="x-c2 cg-h" />} />
@@ -282,8 +289,9 @@ export function SharesTable(p: Props) {
   const band1 = ov && (<tr className="eq-band" aria-hidden="true">{p.lots ? <><th colSpan={nameCols} /><GroupBand /></> : <th colSpan={lead + cols.filter((c) => c.id === "price" || c.id === "change").length} />}
     {/* task #388 (developer file 38, T4/F4): the Prism group heading carries the same 3px line as its columns (eq-divp), so the line no longer breaks */}
     {model === "prism" && <><th colSpan={1 + nParts} scope="colgroup" className={"c cg-s eq-gpr" + (p.editSell ? " eq-divp" : "")}>{foldable && !nParts ? "FinLit Prism" : "FinLit Prism · Fundamental score"}<Info about="FinLit Prism" text="FinLit Prism is the fundamental score, 0 to 100, from four parts read from the company's own figures: G&P (growth and profitability), valuation, quality and risk. The trends are not part of it." how={PRISM_READ} /></th>
-      <th colSpan={nTech} scope="colgroup" className="eq-div2 cg-s eq-gtv">Technical view<Info about="Technical view" text={`FinLit Prism's technical view, kept out of the score: the short-term trend (the last few weeks) and the long-term trend (months), each from −100 to +100 with its word, as on the company report. ${bandLegend()} What the two make together is in the Short- and long-term trend section.`} /></th></>}
-    <th colSpan={(p.peerOf ? 1 : 0) + 2} className="eq-div2 cg-s">Against peers</th></tr>);
+      <th colSpan={nTech} scope="colgroup" className="eq-div2 cg-s eq-gtv">Technical view<Info about="Technical view" text={TECH_VIEW_TIP} how={bandLegend()} /></th></>}
+    {/* #660 03-2: the Actions column is only drawn without editSell, so it only counts then */}
+    <th colSpan={(p.peerOf ? 1 : 0) + 1 + (p.editSell ? 0 : 1)} className="eq-div2 cg-s">Against peers</th></tr>);
   const th = (<tr>{head({ id: "share", label: "Share", cls: "fp-l", extra: ov && p.editSell ? <button type="button" className="pfx-sort pfs-indh" onClick={() => clickSort("size")}>Industry · Size<i aria-hidden="true">{sortId === "size" ? (dir === 1 ? "▲" : "▼") : ""}</i></button> : undefined })}
     {ov && !p.editSell && head({ id: "size", label: "Size" })}
     {ov && !p.lots && head({ id: "qty", label: "Qty", num: true })}
@@ -292,9 +300,34 @@ export function SharesTable(p: Props) {
     {cols.map((c) => head({ id: c.id, cls: ((ov && c.id.startsWith("t_") ? "c " : "") + groupCls(c.id)).trim(), label: ov && (c.id.startsWith("p_") || c.id.startsWith("f_")) ? (model === "finlit" ? c.label : parts.find((d) => d.id === c.id.slice(2))?.short ?? c.label) : c.id === "score" ? "Prism" : c.id === "t_shortTerm" ? "Short term" : c.id === "t_longTerm" ? "Long term" : c.id === "change" ? "Today" : c.label.replace(/ \(.*\)$/, ""), hint: c.hint ? `${c.label}. ${c.hint}` : c.label, num: c.num && !c.id.startsWith("t_"),
       extra: foldable && c.id === "score" ? <button type="button" className="fl-from fl-fold" aria-expanded={pillars} onClick={() => setPillars(!pillars)}>{pillars ? <>hide the 4 pillars <span aria-hidden="true">←</span></> : <>from the 4 pillars <span aria-hidden="true">→</span></>}</button> : undefined }))}
     {ov && p.peerOf && head({ id: "peer", label: "Vs its peers", cls: "eq-div2", extra: <Info about="Vs its peers" text="The share price over the last 12 months against similar companies and the sector index, with its place among them." how="Leader: among the strongest and ahead of the index. In line: in between. Laggard: among the weakest and behind it. It describes the past, not the future." /> })}
-    {ov && head({ id: "rest", label: "Moves with rest", hint: "A share's average correlation with the other shares in the list", num: true, extra: <Info about="Moves with rest" text={`The share's average correlation with the other shares in the list, from ${togetherWindow(page?.weeks)} (the same figure as Each share against the rest in Diversification): near 0 it goes its own way, near 1 it moves with them. The word beside it reads the figure: below 0.2 barely, 0.2 to 0.4 loosely, 0.4 to 0.6 partly, 0.6 and up closely.`} /> })}{!p.editSell && <th scope="col"><span className="sr-only">Actions</span></th>}</tr>);
+    {ov && head({ id: "rest", label: "Moves with rest", hint: "A share's average correlation with the other shares in the list", num: true, extra: <Info about="Moves with rest" text={restTip(togetherWindow(page?.weeks))} how={REST_HOW} /> })}{!p.editSell && <th scope="col"><span className="sr-only">Actions</span></th>}</tr>);
   const sizeCards = tab === "size" && (<div className="eq-sizecards">{SIZE_SHORTS.map((k) => { const ms = lines.filter((l) => sizeOf(l.symbol) === k), a = mean(ms.map((l) => scoreOf(l.ov, model).value)); return (
     <div key={k} className="eq-sizecard"><p className="eq-k">{k} cap</p><p className="eq-v">{plural(ms.length, "share")}</p><p className="eq-x">{lines.length ? `${Math.round((ms.length / lines.length) * 100)}% of the list` : ""}{a != null ? ` · Average Prism ${Math.round(a)}` : ""}</p></div>); })}</div>);
+
+  const levelChips = <div className="pfx-chipsrow" role="group" aria-label="Group by">{(["macro", "sector", "industry"] as const).map((k) => <button key={k} type="button" className={"pfx-pillbtn" + (level === k ? " on" : "")} aria-pressed={level === k} onClick={() => setLevel(k)}>{LEVEL_WORD[k]} · {new Set(lines.map((l) => { const x = nseLevels(isReady(l.ov) ? l.ov.industry : null); return x ? x[k] : null; }).filter(Boolean)).size}</button>)}</div>;
+  const periodChips = <div className="pfx-chipsrow" role="group" aria-label="Period shown">{([["year", "Latest year"], ["quarter", "Latest quarter"]] as const).map(([k, l]) => <button key={k} type="button" className={"pfx-pillbtn" + (period === k ? " on" : "")} aria-pressed={period === k} onClick={() => p.onPeriod(k)}>{l}</button>)}</div>;
+  // task #660 (03-ph2): on a phone every view is a list of cards, as Overview already is (the tables were 1,114-1,386 px wide in a 313 px box). By sector
+  // and By company size: the cards under their group's name; Ratios and Financials: each share with its figures (the same text as the table's cells).
+  const phoneOn = !!(p.lots && p.editSell);
+  const figOf = (l: Line, c: Col): ReactNode => (isReady(l.ov) ? ((cell(l.ov, c) as ReactElement<{ children?: ReactNode }>).props.children ?? MINUS) : MINUS);
+  const scoreColP = cols.find((c) => c.id === "score");
+  const figCols = cols.filter((c) => c.id !== "score" && c.id !== "price" && c.id !== "change" && c.id !== "cap" && c.id !== "yearEnd" && c.id !== "basis").slice(0, 5);
+  const pcard = (l: Line) => { const name = l.name || (isReady(l.ov) ? l.ov.name : "") || meta[l.symbol]?.name || "", f = holdingFigs(p.lots!, l.symbol);
+    const figs: [string, ReactNode][] = ov ? [["Value now", f.now == null ? MINUS : rupees(f.now)], ["Gain or loss", f.gain == null ? MINUS : <>{rupeesSigned(f.gain)} · <Pct v={f.gainPct} /></>]]
+      : figCols.map((c) => [c.label.replace(/ \(.*\)$/, ""), figOf(l, c)]);
+    if (scoreColP) figs.unshift([model === "prism" ? "Prism" : scoreColP.label, figOf(l, scoreColP)]);
+    return <li key={l.symbol} className="eqp-c"><div className="eqp-ch"><Link to={`/stocks/${encodeURIComponent(l.symbol)}`} className="eqp-sym">{titleOf({ symbol: l.symbol, name })}</Link>
+      <small className="eqp-nm">{isBseCode(l.symbol) ? `BSE ${l.symbol}` : nameCase(name) || l.symbol}</small>
+      {tab === "financials" && isReady(l.ov) && <small className="eqp-q">{figOf(l, { id: "yearEnd" } as Col)}</small>}</div>
+      <dl className="eqp-cf">{figs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></li>; };
+  const phoneViews = phoneOn && tab !== "overview" && <div className="eqp eqp-views" id="eqp-views">
+    {tab === "sector" && levelChips}{tab === "financials" && periodChips}
+    {!shown.length ? <p className="pfx-empty">{lines.length ? "No share matches these filters." : "No shares yet."}</p>
+    : tab === "sector" || tab === "size" ? groups.map(({ g, ms }) => <section key={g} className="eqp-grp" aria-label={g}><h3 className="eqp-gh"><b>{g}</b><span>{plural(ms.length, "share")}</span></h3>
+        <ul className="eqp-list">{ms.map(pcard)}</ul></section>)
+    : <><ul className="eqp-list" aria-label={`${TABS.find((t) => t.id === tab)?.label} of your shares`}>{capRows(shown, CAP_PHONE_LIST, capOpen).shown.map(pcard)}</ul>
+      {capRows(shown, CAP_PHONE_LIST, capOpen).capped && <ShowAll n={shown.length} open={capOpen} onToggle={() => setCapOpen(!capOpen)} controls="eqp-views" />}</>}
+  </div>;
 
   return (
     <section className={"pfx-card pfx-wide" + (full ? " eqs-full" : "")} id="pf-shares" aria-labelledby="pfx-sh" {...(full ? { role: "dialog", "aria-modal": true } : {})} onScroll={full ? () => window.dispatchEvent(new Event("scroll")) : undefined}>
@@ -318,8 +351,8 @@ export function SharesTable(p: Props) {
           : model === "prism" && <div className="pfx-chipsrow" role="group" aria-label="Filter by Prism band">
           <button type="button" className={"pfx-pillbtn" + (band == null ? " on" : "")} aria-pressed={band == null} onClick={() => setBand(null)}>All {lines.length}</button>
           {[...BAND_FILTERS[model], "Not scored"].filter((w) => counts.get(w)).map((w) => <button key={w} type="button" className={"pfx-pillbtn" + (band === w ? " on" : "")} aria-pressed={band === w} onClick={() => setBand(band === w ? null : w)}>{w} {counts.get(w)}</button>)}</div>}
-        {tab === "sector" && <div className="pfx-chipsrow" role="group" aria-label="Group by">{(["macro", "sector", "industry"] as const).map((k) => <button key={k} type="button" className={"pfx-pillbtn" + (level === k ? " on" : "")} aria-pressed={level === k} onClick={() => setLevel(k)}>{LEVEL_WORD[k]} · {new Set(lines.map((l) => { const x = nseLevels(isReady(l.ov) ? l.ov.industry : null); return x ? x[k] : null; }).filter(Boolean)).size}</button>)}</div>}
-        {tab === "financials" && <div className="pfx-chipsrow" role="group" aria-label="Period shown">{([["year", "Latest year"], ["quarter", "Latest quarter"]] as const).map(([k, l]) => <button key={k} type="button" className={"pfx-pillbtn" + (period === k ? " on" : "")} aria-pressed={period === k} onClick={() => p.onPeriod(k)}>{l}</button>)}</div>}
+        {tab === "sector" && levelChips}
+        {tab === "financials" && periodChips}
         {(tab === "sector" || tab === "size") && <div className="pfx-chipsrow"><button type="button" className="pfx-link" onClick={() => setOpenSet(new Set(groups.map((g) => g.g)))}>Open all</button><button type="button" className="pfx-link" onClick={() => setOpenSet(new Set())}>Close all</button></div>}
         {ov && p.lots && p.editSell && <label className={"pfh-cols" + (colsMode !== "all" ? " on" : "")}><span className="sr-only">Columns</span>
           <select value={colsMode} onChange={(e) => setColsMode(e.target.value as typeof colsMode)}><option value="all">All columns</option><option value="h">Your holding</option><option value="s">Scores</option></select></label>}
@@ -330,10 +363,11 @@ export function SharesTable(p: Props) {
       </div>
       {p.editSell && stuck && keep > 0 && <div className="pfh-keep" aria-hidden="true" style={{ height: keep }} />}
       {p.editSell && <FilterChips defs={defs} picks={picks} q={q} shown={shown.length} total={lines.length} onChange={setPicks} onClearQ={() => setQ("")} extra={p.theme ? { label: `Theme: ${p.theme.label}`, onClear: p.theme.onClear } : null} />}
-      {p.state === "error" && <p className="pfx-warn" role="alert">{p.errorText || "The scores could not be loaded. Try again in a moment."}</p>}
+      {p.state === "error" && <p className="pfx-warn" role="alert">{p.errorText || "The scores could not be loaded."} <RetryButton retry={p.retry} /></p>}
       {tab === "overview" && p.lots && p.editSell && <PhoneList lines={shown} total={lines.length} lots={p.lots} peerOf={p.peerOf} model={model} rule={CAP_PHONE_LIST} onEdit={p.editSell.onEdit} onSell={p.editSell.onSell}
-        accounts={(sym) => accountSplit(p.lots!, sym)} />}
-      <div id="pf-panel" role="tabpanel" aria-labelledby={`pf-tab-${tab}`} className={tab === "overview" && p.lots && p.editSell ? "eqs-wide" : undefined}>
+        accounts={(sym) => accountSplit(p.lots!, sym)} onRemove={p.editSell.onRemove} />}
+      {phoneViews}
+      <div id="pf-panel" role="tabpanel" aria-labelledby={`pf-tab-${tab}`} className={p.lots && p.editSell ? "eqs-wide" : undefined}>
         <HScroll label="table" pinBelow={p.editSell ? (full ? "#pf-shares .pfx-tools.pfh" : "#pf-shares .pfx-tools.pfh, .eqt-bar") : undefined} pinCells={!!p.editSell} barBottom={!!p.editSell} zoom={!p.editSell}><table className={"pfx-table t-" + tab + (ov && p.lots ? " x-grp" + (colsMode === "h" ? " only-h" : colsMode === "s" ? " only-s" : "") : "")}>
           <caption className="sr-only">{TABS.find((t) => t.id === tab)?.label} of your shares</caption>
           <thead>{band1}{th}</thead>
@@ -366,7 +400,7 @@ export function SharesTable(p: Props) {
         </table></HScroll>
       </div>
       <p className="pfx-fine">{ov ? TABLE_FOOT : tab === "ratios" ? "These are the figures on each company's own page (the data provider's, with the period on hover). A dash says why on hover. Information only, not investment advice." : `The latest ${period === "year" ? "full year" : "quarter"} in each company's stored statements, in ₹ crore except EPS. Information only, not investment advice.`}</p>
-      {p.state === "loading" && <p className="pfx-fine" role="status">Loading the scores…</p>}
+      {p.state === "loading" && <Waiting className="pfx-fine" role="status" retry={p.retry}>Loading the scores…</Waiting>}
     </section>
   );
 }
@@ -389,6 +423,8 @@ function TechChip({ t }: { t: { score: number | null; word: string | null } | nu
 
 /** "30 in My portfolio · 20 in Upstox": how many of a share sit in each account, when it sits in two or more (All accounts only). */
 /** Task #388 (change 5): each account that holds the share and its quantity, in All accounts with two or more accounts; empty otherwise. */
+/** Task #660 (03-1): a sale can be recorded once the share has a quantity (the menu greys it out with "Add a buy first" otherwise). */
+export const canSellOf = (p: LotsProps, symbol: string) => (aggOf(p.holdings, symbol, p.cur)?.qty ?? 0) > 0;
 export function accountList(p: LotsProps, symbol: string): AccountQty[] {
   if (p.cur !== "all" || p.nPortfolios < 2) return [];
   const a = aggOf(p.holdings, symbol, "all");

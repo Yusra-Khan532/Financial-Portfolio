@@ -2,10 +2,11 @@
 // member, six example chips, and the small pieces the page adds while the switch is on: the NEW tag in "Browse all ratios", the FY under a symbol in
 // the results, the compared lines in code style beside the count, and the "Compare two figures" questions. Comparing one figure with another already
 // works when typed: nothing here changes how a query is read or run (the server reads the 11 new names only while the switch is on).
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import type { FaqGroup } from "../../lib/p2FaqGroups";
 import type { Ratio } from "../../lib/query";
 import { InfoButton } from "../../components/InfoButton";
+import { useInfoPop } from "../../components/Info";
 import "../../styles/p2-compare.css";
 
 type Kind = "cr" | "pct" | "inr" | "xpe" | "xde" | "f" | "m" | "z";
@@ -36,6 +37,15 @@ export const COMPARE_EXAMPLES: [string, string][] = [
   ["Profit up by a quarter or more", "Net profit FY >= 1.25 * Net profit FY-1"],
   ["F-score 7 or more, little debt", "Piotroski F >= 7\nDebt to equity < 0.5"],
 ];
+/** #660 10-if: the i opens the site's explanation popover (hover, focus or tap; a tap keeps it until a tap outside), as the page's other i's do,
+ *  with a short spoken name; the text no longer sits in the button's name or a hover-only title. */
+const TIP_G = { key: "p2-compare", label: "Compare two figures", what: "" };
+function CompareInfo() {
+  const show = useInfoPop(), touch = useRef(false), g = { ...TIP_G, what: TIP };
+  return <InfoButton className="p2-i" label="About Compare two figures" onPointerDown={(e) => { touch.current = e.pointerType === "touch"; }}
+    onMouseEnter={(e) => show(g, e.currentTarget)} onMouseLeave={() => show(null)} onFocus={(e) => show(g, e.currentTarget)} onBlur={() => show(null)}
+    onClick={(e) => { e.stopPropagation(); show(g, e.currentTarget, touch.current); }} />;
+}
 const TIP = "Builds a figure-against-figure line for you. Only figures of the same kind can be compared, so the others are greyed out. Times lets you ask for, say, 1.25 times the other figure.";
 
 /** "1.25" -> "1.25 * "; empty or 1 -> "" (the line then compares the figures as they are). */
@@ -68,7 +78,7 @@ export function CompareFigures({ ratios, onAdd, onExample }: { ratios: Ratio[]; 
   return (
     <div className="p2-root" data-p2="compare">
       <div className="p2-cmp" id="p2-cmp" role="group" aria-labelledby={`${uid}-t`}>
-        <div className="p2-cmph"><b id={`${uid}-t`} className="p2-cmpt">Compare two figures</b><span className="p2-new">New</span><InfoButton className="p2-i" label={`About Compare two figures: ${TIP}`} title={TIP} />
+        <div className="p2-cmph"><b id={`${uid}-t`} className="p2-cmpt">Compare two figures</b><span className="p2-new">New</span><CompareInfo />
           <span className="p2-cmps">Builds a line such as ROCE &gt; ROE. Both figures must be the same kind: two percentages, two amounts, two prices.</span></div>
         <div className="p2-cmpr">
           <select className="p2-sel p2m-a" aria-label="First figure" value={a} onChange={(e) => setA(e.target.value)}>{options}</select>
