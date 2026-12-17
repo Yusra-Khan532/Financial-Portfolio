@@ -856,6 +856,30 @@ Given to the founder on 18 Dec 2026, from about 04:00 IST, while P9's resume ran
     - **Core Web Vitals:** not enough data. **Breadcrumbs:** 20 valid.
     - **URL Inspection:** /stocks/TCS, the ROCE glossary term, /sip-calculator and /funds are all indexed.
 - **P2-B, Bing baseline and AI citations:** AI Performance against the 13 Dec reading (82 citations in 13 days), search performance, URLs Bing knows (1,794 on 13 Dec), sitemaps, crawl, recommendations and three URL inspections. No scan, robots.txt test or IndexNow change (P4 part D does those).
+  - *P1-C report (18 Dec 2026), submitted pages (Search Console last updated 14 Dec):* 8.34K indexed, 2.68K not. The reasons:
+    - soft 404 86;
+    - server error 22;
+    - duplicate without a user-selected canonical 3;
+    - 404 1;
+    - Discovered, currently not indexed 2,365 (every one of them is in the sitemap);
+    - crawled, currently not indexed 109;
+    - Google chose a different canonical 97.
+    - **Soft 404:** all 86 are /stocks/<code> pages, and 22 of the first 25 use a numeric BSE code (for example 539149, 531458, 544001, plus TALBROAUTO and SAB).
+      - Checked 18 Dec 05:15 IST: the server's crawler HTML is complete.
+      - But when Google renders the page, the app swaps it for "Preparing this report … is not one of the companies we keep ready in advance", with the tab title "539149 research · FinLit".
+      - Task #758.
+    - **Server error:** 21 of the 22 are /ipo/<id> pages; the other is /etfs/MODEFENCE.
+      - Measured as Googlebot: /ipo/247 answered 503 after 25.5 s; /ipo/2102 took 18.1 s and /ipo/553 34.6 s.
+      - /etfs/MODEFENCE now answers in 0.5 s; its error was a one-off, likely the 13 Dec deploy stall (#720).
+      - Task #757.
+    - **404:** /learn, last crawled 30 Nov; it answers 200 today, so the report is out of date.
+    - **Crawled, not indexed:** a mix of /ipo/, /stocks/ and /funds/ pages; the slow IPO pages are among them.
+    - **Discovered, not indexed:** of 30 examples, 9 are /companies/<letter> lists, 12 ETF pages and 9 fund pages, all with "Last crawled N/A". Google knows them but has not fetched them yet; IndexNow and the sitemap dates of S4 address this.
+    - **Google chose a different canonical:** the first 3 (/learn pages) now inspect as indexed under their own address, so the report lags the live index. The /funds/<id> examples are other plans of the same fund, which is expected.
+    - **Founder's notes:**
+      - "Page is not served over HTTPS" shows on indexed /learn pages;
+      - "Temporary processing error" appears in the Sitemaps field of two inspections;
+      - errors were first detected on 15 Dec, after the 14 Dec update.
   - *P2-B report (18 Dec 2026):*
     - **AI Performance:** 110 citations from 29 Nov to 15 Dec (82 on 13 Dec), all on glossary pages.
     - **Search:** 2 clicks and 776 impressions in 3 months.
@@ -956,6 +980,53 @@ FINAL REPORT (plain text):
 - Instagram: bio before and after, or "no tool count, unchanged".
 - X: birth date shown before yes/no; visibility now; bio tool count before and after, or "none".
 - Step 4: what a visitor sees on each profile now.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+### P5-D. Directory listings: find and draft (nothing submitted)
+
+Given on 18 Dec 2026 after P5-B, which found FinLit missing from Product Hunt, G2, Capterra, SaaSworthy, Tracxn and Wellfound. Entity listings help search engines and AI assistants tell FinLit apart from look-alike names. The founder decides which to submit.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. This is a find-and-draft task: you read each directory's rules and draft FinLit's listing, but you create no account and submit nothing.
+
+RULES (follow all of them):
+1. Read and draft only. Never create an account, never sign up, never click "Submit", "Publish", "Claim" or "Launch", and never pay or start a trial.
+2. Never type or paste passwords, login codes or keys. If a page needs a login to show its rules, record "needs login" and move on.
+3. Never invent facts about FinLit. Use only THE FACTS below; if a field needs something not listed, write "ask the founder".
+4. Describe, never advise: no "best", "top", "buy", "sell", "returns guaranteed" or similar in any draft.
+5. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- Company: FinLit Ventures. Product: FinLit. Website: https://finlitventures.com . Contact: contact@finlitventures.com
+- One line: Indian stock and mutual fund research platform.
+- Short description: FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working. Free to start.
+- Tools: 45 (stock screener, company reports, fund screener, SIP and DCF calculators, results calendar, glossary of 1,261 terms, and more).
+- Plans: Free; Mutual Fund + ETF; Equity Portfolio; Gold; Platinum (paid plans not yet open for payment).
+- Founded: 2026, Jabalpur, India. Category words to use: investment research, stock screener, mutual fund research, financial data (India).
+- Must appear in every description: "Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI."
+- Logo: the green prism mark at https://finlitventures.com/icon-512.png
+
+DIRECTORIES, one at a time:
+1. Product Hunt (https://www.producthunt.com)
+2. G2 (https://www.g2.com)
+3. Capterra (https://www.capterra.com, vendor sign-up page)
+4. SaaSworthy (https://www.saasworthy.com)
+5. Wellfound (https://wellfound.com, company profiles)
+6. Tracxn (https://tracxn.com)
+7. AlternativeTo (https://alternativeto.net): search "FinLit"; only record whether the listing and the suggested edit of 13 Dec are live, and its icon, name and fund figure.
+
+For each of 1 to 6, record:
+a. Whether FinLit (or FinLit Ventures) is already listed. Search both names; if a different company with a similar name appears (for example Finlight, FinLit as a financial-literacy group), record its name and address so we never get mixed up with it.
+b. Whether a free listing exists for a product like FinLit, and who may create it (anyone, the company with a company-domain email, the founder only).
+c. What the listing needs: fields, character limits, logo and screenshot sizes, pricing fields, category list (pick the closest category name exactly as the site writes it).
+d. Any rule on financial, investment or trading products, word for word.
+e. A ready-to-paste draft of every field, within the limits, using only THE FACTS.
+
+FINAL REPORT (plain text):
+- One block per directory: listed already yes/no (and any look-alike company); free listing yes/no and who can create it; the needs (fields, limits, image sizes, category chosen); any financial-product rule word for word; the full draft.
+- AlternativeTo: live yes/no, icon, name and fund figure shown.
+- Your suggested order (easiest and most useful first), with one line why for each.
 - Anything that looked wrong or unexpected, word for word.
 ```
 
