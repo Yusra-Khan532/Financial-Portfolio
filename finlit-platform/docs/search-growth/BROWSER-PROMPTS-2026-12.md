@@ -816,6 +816,19 @@ Given to the founder on 18 Dec 2026, from about 04:00 IST, while P9's resume ran
     4. commonmost.com (11 Jul 2026): comment box on the article and the owner's personal email behind a contact link; no rule shown.
     5. ifmcinstitute.com (30 Oct 2025, modified 12 Feb 2026): an information email only; no rule shown.
     - The 5 competitor pages (multibagg.ai, tapetide.com, arthneeti.com, strike.money, wealthgamma.com) each promote their own product; no outreach.
+  - *Outreach run report (18 Dec 2026, about 04:34–04:37 IST).* Sent by hand, after the founder said yes to each one, from the company address contact@finlitventures.com, signed with the team member's name and role (the name is kept out of this file).
+    - **Live checks first:** /companies showed 5,887 companies, so the messages used 5,887, not 5,842. /glossary showed 1,261 terms. /glossary and /learn/fno-academy both loaded. The fund figures stayed as written: 3,850 schemes and 1,732 fund pages.
+    - **Sent:**
+      1. myplexus.com: contact form, sent; the site confirmed "Your message has been sent."
+      2. winvesta.in: the guest-post form has no message box, so the proposal went by email to the support address that page shows. Subject: "How to read an Indian company's financial health from its filings: 6 numbers and where to find them".
+      3. commonmost.com: comment on its mutual fund screener article; awaiting the site's moderation.
+      4. ifmcinstitute.com: email to its information address about its guide "Top 10 Stock Analysis Websites India for Beginners (2026 Guide)".
+      5. analyticsinsight.net: not contacted (its rules forbid promotional content).
+    - **Slip:** messages 1 and 4 still say "I am the founder of FinLit" but are signed with a CTO role. Claude's combined prompt kept that line, against the founder's correction of 18 Dec. Answer any reply in the signed role; no correction is sent unless a site asks.
+    - **Follow-up on 25 Dec 2026:**
+      - check for replies;
+      - check that the commonmost comment is approved;
+      - check whether any of the 4 pages now names FinLit.
 - **P1-B, Search Console baseline before S4:** page indexing reasons with examples, submitted-page counts, sitemaps, 28 days of search performance (and for /stocks/, /glossary/ and /funds/), crawl stats, Core Web Vitals, enhancements, and URL Inspection of four pages. Nothing requested or changed.
   - *P1-B report (18 Dec 2026), Domain property, Pages report as of 14 Dec:* 9,631 indexed, 9,822 not indexed. The reasons for not indexing:
     - noindex 2,754;
