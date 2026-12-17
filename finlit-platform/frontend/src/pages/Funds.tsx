@@ -40,6 +40,7 @@ import { useFundWishlist, useWishRows, WISH_MAX } from "../lib/fundWishlist";   
 import "../styles/task375.css";
 import "../styles/task468.css";   // task #468: the six figures as one Fund Market Overview panel
 import "../styles/mfaudit624c.css";   // task #624 part 3: the audit's P3 items (after task468.css, whose rules it adjusts)
+import "../styles/task747.css";   // task #747: the overview as a drop-down above the quick screens, closed at first
 import "../styles/task481.css";   // task #481: an empty list keeps its card and column names
 import { capFirst } from "../lib/dots";
 import { scrollToUnderBars } from "../lib/keepPlace";
@@ -186,6 +187,7 @@ export function FundListPage() {
   const eq = useMemo(() => { const e = effectiveQuery(q); return e.sort === "score" && !canScore ? { ...e, sort: "aum" as const, dir: "desc" as const } : e; }, [q, canScore]);
   const [text, setText] = useState(q.q);
   const [cols, setCols] = useState<ColId[]>(readCols);
+  const [ovOpen, setOvOpen] = useState(false);   // task #747: the overview drop-down starts closed; kept here so a new filter or page does not close it
   const [tray, toggle, clear] = useTray(true);
   const filt = useFundFilters();
   const subs = useMemo(() => (q.tab === "all" ? [] : subCats(filt.data?.categories, q.tab, q)), [filt.data, q]);
@@ -279,6 +281,11 @@ export function FundListPage() {
         {/* Task #656 (team review, 12 Dec 2026): "Filters move from a left column into a full-width bar above the table, built the way the Advanced stock
             screener header is built. This gives the table the whole page width". Search, the frequently visited funds (now the quick screens), Fund type,
             Fund house, Plan, Option, Return range and Status all moved into it (mf/FundsBar.tsx, components/filterbar). */}
+        {/* Task #747 (Chinmay Jain, 16 Dec 2026): "give this a drop box and take it above quick screens and intially it shall be closed and dont change
+            anything else even by mistake": the Mutual fund market overview moved here from above the table, as a drop-down that starts closed. It shows
+            when it did before (Chosen categories, with schemes listed), with the same figures. */}
+        {overview && d && <SummaryCards items={d.items} total={d.total} plan={q.plan} scope={q.tab === "all" ? "across all categories" : "in the chosen categories"} meta={ovMeta} about={ovAbout}
+          open={ovOpen} onToggle={() => setOvOpen((o) => !o)} />}
         <FundsBar q={q} set={set} text={text} setText={setText} filters={filt.data} subs={subs} loading={list.isFetching} canScore={canScore}
           total={ready || wishing || none ? null : d ? d.total : null} onReset={resetAll} atStart={atStart} onScore={showByScore} />
         <div className="mf-main mf-full">
@@ -337,7 +344,6 @@ export function FundListPage() {
             <button className="btn" onClick={() => { setText(""); setSp(new URLSearchParams(), { replace: true }); }}>Clear search and filters</button></div>, eq)
         ) : (
           <>
-          <SummaryCards items={d.items} total={d.total} plan={q.plan} scope={q.tab === "all" ? "across all categories" : "in the chosen categories"} meta={ovMeta} about={ovAbout} />
           {summarise(d.items).extrasLoading && <LoadingNotice />}
           {historyLoading(d.items) && <p className="mf-note" role="status"><Icon name="info" /><span><b>Return history is still loading.</b> None of the funds on this page has its 1, 3 or 5 year return yet because the NAV history from AMFI is loaded one fund house at a time. The figures appear as each house finishes; nothing here is missing for good.</span></p>}
           <div className="card mf-tablecard">
