@@ -73,17 +73,17 @@ describe("09-k1 … 09-k25, 09-s2: each screen's key column shows its own figure
   it("Rating upgrades and downgrades: the signed change and the score now ('+12 → 71', '−11 → 69'), the score a month ago below (09-k1, 09-k25)", () => {
     const up = spec("rating-upgrades");
     expect(up.header).toBe("Prism change");
-    expect(shown(up.value(R({ prism_rise_30d: 12, prism_final: 71 })))).toBe("+12 → to 71");
+    expect(shown(up.value(R({ prism_rise_30d: 12, prism_final: 71 })))).toBe("+12 → to 71.0");   // task #659 (faults 11, N1): Prism to one decimal
     const dn = spec("rating-downgrades");
-    expect(shown(dn.value(R({ prism_change: -11, prism_final: 69.4 })))).toBe(`${MINUS}11 → to 69`);
-    expect(dn.line2(R({ prism_before: 80, prism_before_rating: "Healthy", prism_before_day: "2026-11-17" }))).toBe("From 80 Healthy on 17 Nov");
+    expect(shown(dn.value(R({ prism_change: -11, prism_final: 69.4 })))).toBe(`${MINUS}11 → to 69.4`);
+    expect(dn.line2(R({ prism_before: 80, prism_before_rating: "Healthy", prism_before_day: "2026-11-17" }))).toBe("From 80.0 Strong on 17 Nov");   // the word from the shown figure, not the stored label
     expect([chgText(1.5), chgText(-0.02), chgText(12)]).toEqual(["+1.5", "0", "+12"]);
   });
   it("Near a 52-week high and Quality off its highs: how far below the high (09-k2, 09-k20)", () => {
     expect(spec("at-52-week-high").header).toBe("Below high");
     expect(shown(spec("at-52-week-high").value(R({ pct_from_high: 3.24 })))).toBe(`${MINUS}3.2%`);
     expect(shown(spec("quality-off-highs").value(R({ pct_from_high: 31 })))).toBe(`${MINUS}31.0%`);
-    expect(spec("quality-off-highs").line2(R({ prism_quality: 81, prism_final: 70 }))).toBe("Quality 81 · Prism 70");
+    expect(spec("quality-off-highs").line2(R({ prism_quality: 81, prism_final: 70 }))).toBe("Quality 81 · Prism 70.0");
   });
   it("both trend views on the two 'Uptrend on both views' screens (09-k3, 09-k16)", () => {
     for (const id of ["both-views-positive", "bothtech"]) {

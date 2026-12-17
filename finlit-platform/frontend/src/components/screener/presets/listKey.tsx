@@ -6,7 +6,7 @@
 // Every figure comes from the list's own rows; a missing one is a dash with its reason, never a made-up number.
 import type { ReactNode } from "react";
 import { MINUS, nf } from "../../../lib/format";
-import { prismBandWord } from "../../../lib/scoreBands";
+import { p1, prismWord1, soundPrism } from "../../../lib/screener659p7";
 import type { PresetColumn, PresetDetail, PresetRow, Preset } from "../../../lib/presets";
 import { TrendChip, trendTitle } from "../TrendChip";
 
@@ -83,10 +83,10 @@ export function arFund(r: PresetRow, id: string): [string, string | null] | null
 }
 /** From high: "N.N% below", "At the high" at 0. */
 export const fromHighText = (v: unknown): string | null => { const x = num(v); return x == null ? null : Math.abs(x) < 0.05 ? "At the high" : `${nf(Math.abs(x), 1)}% below`; };
-/** Setup or pattern: the first list name and "· +N more"; null with none. */
+/** Setup or pattern: every list the company is on, joined with " · " (task #659, fault 51: no "+N more"); null with none. */
 export function setupsText(v: unknown): string | null {
   const xs = Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && !!x.trim()) : [];
-  return xs.length ? xs[0] + (xs.length > 1 ? ` · +${xs.length - 1} more` : "") : null;
+  return xs.length ? xs.join(" · ") : null;
 }
 /** On how many: "2 of 4", then "Screens 1 · 3". */
 export function onText(v: unknown, lines?: unknown): [string, string] | null {
@@ -98,10 +98,8 @@ export function onText(v: unknown, lines?: unknown): [string, string] | null {
 export function arSummary(rows: PresetRow[]): { sound: number; leaders: number; industries: number } {
   // 17 Dec 2026 (task #659, the team's check): the word the row's Prism badge shows, from its score when the row carries no label (a list row sends
   // prism_final alone, so "0 rated Healthy or Strong" sat over a table of companies rated Healthy, such as MENONBE at 68)
-  const sound = rows.filter((r) => {
-    const w = prismBandWord(typeof r.prism_final === "number" ? r.prism_final : null, typeof r.prism_label === "string" ? r.prism_label.trim() : null);
-    return w === "Healthy" || w === "Strong";
-  }).length;
+  // task #659 (P3): the word the badge shows, from the score to one decimal (64.69 reads 64.7 Average, so the strip and the badges agree)
+  const sound = rows.filter((r) => soundPrism(typeof r.prism_final === "number" ? r.prism_final : null)).length;
   // the peer label as the server sends it on every row (sectorread: sr_peer "Leader", sr_lead 1); `lead` kept for older answers
   const leaders = rows.filter((r) => r.sr_peer === "Leader" || r.sr_lead === 1 || r.lead === "leader").length;
   const industries = new Set(rows.map((r) => (typeof r.cls_industry === "string" ? r.cls_industry.trim() : "")).filter(Boolean)).size;
@@ -117,16 +115,16 @@ export const chgText = (v: number) => { const whole = Math.abs(v - Math.round(v)
 function chgNode(ch: unknown, now: unknown): ReactNode {
   const c = num(ch), n = num(now);
   if (c == null) return dash("No Prism score from a month ago to compare with");
-  return <span className="fl-kchg"><span className={"psx3-ret " + (c > 0 ? "up" : c < 0 ? "dn" : "flat")}>{chgText(c)}</span>{n != null && <> <span aria-hidden="true">→</span><span className="p1-sr"> to </span> <b className="fl-kn">{nf(Math.round(n), 0)}</b></>}</span>;
+  return <span className="fl-kchg"><span className={"psx3-ret " + (c > 0 ? "up" : c < 0 ? "dn" : "flat")}>{chgText(c)}</span>{n != null && <> <span aria-hidden="true">→</span><span className="p1-sr"> to </span> <b className="fl-kn">{p1(n)}</b></>}</span>;
 }
-/** "From 59 Average on 17 Nov": the score a month ago, its rating and its day (the row's prism_before fields), or null. */
+/** "From 59.4 Average on 17 Nov": the score a month ago to one decimal, the band of that shown figure (task #659, fault 11: 79.96 reads 80.0 Strong, never "80 Healthy") and its day, or null. */
 function beforeLine(r: PresetRow): string | null {
   const b = num(r.prism_before);
   if (b == null) return null;
-  const w = typeof r.prism_before_rating === "string" && r.prism_before_rating ? ` ${r.prism_before_rating}` : "";
+  const w = ` ${prismWord1(b)}`;
   const d = typeof r.prism_before_day === "string" ? /^(\d{4})-(\d{2})-(\d{2})/.exec(r.prism_before_day) : null;
   const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `From ${nf(Math.round(b), 0)}${w}${d ? ` on ${Number(d[3])} ${M[Number(d[2]) - 1]}` : ""}`;
+  return `From ${p1(b)}${w}${d ? ` on ${Number(d[3])} ${M[Number(d[2]) - 1]}` : ""}`;
 }
 const pctDownNode = (v: unknown) => { const x = num(v); return x == null ? dash(NA) : <b className="fl-kn">{x === 0 ? "" : MINUS}{nf(Math.abs(x), 1)}%</b>; };
 const textNode = (v: unknown, why: string) => (typeof v === "string" && v.trim() ? <span className="fl-ktx">{v.trim()}</span> : Array.isArray(v) && v.length ? <span className="fl-ktx">{v.join(", ")}</span> : dash(why));
@@ -138,7 +136,7 @@ function trendPair(r: PresetRow): ReactNode {
 }
 /** "72 · 58": two Prism parts side by side. */
 const twoScores = (a: unknown, b: unknown) => { const x = num(a), y = num(b); return x == null && y == null ? dash(NA) : <b className="fl-kn">{x == null ? MINUS : nf(Math.round(x), 0)} · {y == null ? MINUS : nf(Math.round(y), 0)}</b>; };
-const scoreLine = (r: PresetRow, parts: [string, string][]) => { const xs = parts.map(([k, w]) => (num(r[k]) == null ? null : `${w} ${nf(Math.round(num(r[k])!), 0)}`)).filter(Boolean); return xs.length ? xs.join(" · ") : null; };
+const scoreLine = (r: PresetRow, parts: [string, string][]) => { const xs = parts.map(([k, w]) => (num(r[k]) == null ? null : `${w} ${k === "prism_final" ? p1(num(r[k])) : nf(Math.round(num(r[k])!), 0)}`)).filter(Boolean); return xs.length ? xs.join(" · ") : null; };
 /** Higher-risk list: why the company is on it, in the words of the screen's three rules (a low Risk part, a low Prism score, a deep fall with a long-term downtrend). */
 export function riskWhy(r: PresetRow): string | null {
   const risk = num(r.prism_risk), p = num(r.prism_final), hi = num(r.pct_from_high), lt = num(r.prism_lt_score);
@@ -252,7 +250,7 @@ export function keySpec(d: Pick<PresetDetail, "id" | "columns" | "keyCol">, pres
   const named = found || !KEY_DEFAULT[id] ? KEY_HEADER[id] : undefined;
   const rest = own.filter((c) => c.key !== col.key).slice(0, 2);
   const line2 = id === "turnarounds"
-    ? (r: PresetRow) => { const a = num(r.prism_month_ago), b = num(r.prism_final); return a != null && b != null ? `Prism ${nf(Math.round(a), 0)} → ${nf(Math.round(b), 0)} in a month` : null; }
+    ? (r: PresetRow) => { const a = num(r.prism_month_ago), b = num(r.prism_final); return a != null && b != null ? `Prism ${p1(a)} → ${p1(b)} in a month` : null; }
     : (r: PresetRow) => { const xs = rest.map((c) => { const t = plain(r[c.key], c); return t == null ? null : `${shortLabel(c.label)} ${t}`; }).filter(Boolean); return xs.length ? xs.join(" · ") : null; };
   // 09-s3: every key head says what it is: the pack's note, else the column's full name
   return { header: named?.header ?? shortLabel(col.label), about: named?.about ?? col.label, key: col.key, value: (r) => show(r, col), line2 };
