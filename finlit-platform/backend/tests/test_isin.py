@@ -279,7 +279,9 @@ async def test_search_list_carries_each_company_nse_industry(db, monkeypatch):
     try:
         doc = jsonx.loads((await db.search_index())[0])
         assert len(doc["ind"]) == len(doc["rows"])
-        assert doc["industries"][:2] == ["Banks", "Power"]            # most companies first
+        # most companies first; another test in the same run may have stored a classification (e.g. RELIANCE, Petroleum Products: one company, so
+        # after Banks), so only this test's own industries are compared (18 Dec 2026, seen when a new test file moved this one to another shard)
+        assert doc["industries"][0] == "Banks" and [n for n in doc["industries"] if n in ("Banks", "Power")] == ["Banks", "Power"]
         at = {row[0]: doc["ind"][i] for i, row in enumerate(doc["rows"])}
         assert doc["industries"][at["ZZKNOW"]] == "Banks" and doc["industries"][at["ZZPART"]] == "Power"
         assert at["ZZATLANTA"] == -1                                   # not on NSE's quote pages: not known, never guessed

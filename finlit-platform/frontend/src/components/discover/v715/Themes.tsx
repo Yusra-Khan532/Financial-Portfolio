@@ -66,7 +66,7 @@ function Bars({ items, max, onPick }: { items: [string, number][]; max: number; 
     {onPick ? <button type="button" className="d7-bl" onClick={() => onPick(k)}>{k}</button> : <span className="d7-bl">{k}</span>}
     <span className="d7-bt"><i style={{ width: `${Math.max(2, Math.round((n * 100) / (max || 1)))}%` }} /></span><b>{inGroup(n)}</b></li>)}</ul>;
 }
-export const filingEl = (f: Filing) => <li key={f.s + f.d + f.t}><span className="d7-fd">{dShort(f.d)}</span><span className="d7-fb"><em className={"d7-ev e-" + f.e}>{f.el}</em><b>{coName(f.n)}</b><span className="d7-ft">{f.t}</span></span></li>;
+export const filingEl = (f: Filing) => <li key={f.s + f.d + f.t}><span className="d7-fd">{dShort(f.d)}</span><span className="d7-fb"><em className={"d7-ev e-" + f.e}>{f.el}</em><b title={f.n}>{coName(f.n)}</b><span className="d7-ft">{f.t}</span></span></li>;
 
 /** The theme panel (01 §6.4): figures, where these companies sit, latest filings, what to check, largest companies. */
 export function ThemePanel({ t, onClose }: { t: ThemeFig; onClose: () => void }) {
@@ -107,9 +107,9 @@ export function ThemePanel({ t, onClose }: { t: ThemeFig; onClose: () => void })
     </div>
     {t.verify.length > 0 && <div className="d7-chk"><h4>What to check</h4><ul>{t.verify.slice(0, 3).map((v) => <li key={v}>{v}</li>)}</ul></div>}
     {!phone && <div className="d7-pfoot">
-      {big.length > 0 && <div className="d7-big"><b>Largest companies</b>{big.map((r) => <Link key={r.s} className="d7-chip" to={companiesLink({ open: r.s })}><i className={"d7-dot s-" + STAGE_KEY[Math.max(0, (STAGES as readonly string[]).indexOf(r.st))]} />{coName(r.n)}<small>{crore(r.mc)}</small></Link>)}</div>}
+      {big.length > 0 && <div className="d7-big"><b>Largest companies</b>{big.map((r) => <Link key={r.s} className="d7-chip" title={r.n} to={companiesLink({ open: r.s })}><i className={"d7-dot s-" + STAGE_KEY[Math.max(0, (STAGES as readonly string[]).indexOf(r.st))]} />{coName(r.n)}<small>{crore(r.mc)}</small></Link>)}</div>}
       {all}</div>}
-    {phone && big.length > 0 && <div className="d7-big"><b>Largest companies</b>{big.map((r) => <Link key={r.s} className="d7-chip" to={companiesLink({ open: r.s })}>{coName(r.n)}<small>{crore(r.mc)}</small></Link>)}</div>}
+    {phone && big.length > 0 && <div className="d7-big"><b>Largest companies</b>{big.map((r) => <Link key={r.s} className="d7-chip" title={r.n} to={companiesLink({ open: r.s })}>{coName(r.n)}<small>{crore(r.mc)}</small></Link>)}</div>}
     {phone && <Link className="d7-more" to={themePath(t.name)}>Open the theme page →</Link>}
   </>;
   if (phone) return <Sheet title={t.label} sub={sub} onClose={onClose} foot={<>{followBtn}{all}</>}>{body}</Sheet>;
@@ -179,9 +179,12 @@ export function SlimRows() {
   </div>;
 }
 
+/** The narrowest theme card on desktop (px): Free has 3 figures (212 px), Gold 4 (each at least 58 px, the widest, "+140.4%", included). */
+export const CARD_MIN = 212, CARD_MIN_GOLD = 260;
 export function ThemesView() {
   const f = useFigs(), [ui, set] = useUiStore(), mine = useMine(), phone = usePhone();
-  const [ref, cols] = useCols(phone ? 150 : 200, 2, 5);
+  // task #715 send-back of 17 Dec 2026: a Gold card has 4 figures, so it needs 260 px to show each in full on one row: 3 cards a row at 1024 px, 4 at 1440 px
+  const [ref, cols] = useCols(phone ? 150 : f.gold ? CARD_MIN_GOLD : CARD_MIN, 2, 5);
   const only = ui.only && mine.set ? mine.set : null;
   const gold = f.gold, sortKey: TSort = !gold && ui.tsort === "up" ? "n" : ui.tsort;
   const spec = sortThemes(filterThemes(f.themes.filter((t) => !t.broad), { q: ui.tq, move: ui.tmove, per: ui.per, only }), sortKey);

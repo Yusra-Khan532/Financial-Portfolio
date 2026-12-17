@@ -36,7 +36,7 @@ describe("Fundamental section", () => {
   it("counts a technical part as part of the score when the model sends one", () => {
     const r = rating({ parts: { fundamental: 55, valuation: 42, quality: 79, risk: 88, technical: 44 } });
     const t = text(fund(r));
-    expect(t).toContain("Prism score"); expect(t).toContain("The score combines the components shown"); expect(t).not.toContain("not included in this score");
+    expect(t).toContain("Prism Fundamental"); expect(t).not.toContain("Prism score"); expect(t).toContain("The score combines the components shown"); expect(t).not.toContain("not included in this score");
     expect(fund(r).match(/class="pcx-arc/g)).toHaveLength(5);
   });
 });

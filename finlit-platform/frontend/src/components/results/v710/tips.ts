@@ -1,6 +1,6 @@
 // Task #710 (pack 02_i_button_texts.md): every i on the Results page's top and Companies view, word for word. The counts, percentages and dates inside the
 // summary texts are worked out from the API (the builders below); the wording around them is the pack's. Describes; never advice.
-import { count, dTitle, inGroup, pct, weekLabel } from "./format";
+import { dayName, count, dTitle, inGroup, pct, weekLabel } from "./format";
 
 export type TipRow = [string, string];
 export type Tip = { t: string; b: string; rows?: TipRow[]; foot?: string; wide?: boolean };
@@ -58,7 +58,7 @@ export function decTip(o: { awaiting: number; dueWeek: number; firstWeekDay: str
 export function dueTip(o: { today: string; dueWeek: number; days: { date: string; n: number; names: string[] }[]; next: NextDue }): Tip {
   const end = addDaysIso(o.today, 7), start = addDaysIso(o.today, 1);
   const b = o.dueWeek > 0 ? `${count(o.dueWeek)} board ${o.dueWeek === 1 ? "meeting" : "meetings"} on results ${o.dueWeek === 1 ? "is" : "are"} announced for ${weekLabel(start, end)}.` : `No board meetings on results are announced for ${weekLabel(start, end).replace("–", " to ")}.`;
-  const rows: TipRow[] = o.dueWeek > 0 ? o.days.map((d) => [dTitle(d.date), `${count(d.n)}${d.names.length ? " · " + d.names.join(", ") : ""}`]) : o.next ? [["Next", `${dTitle(o.next.date)} · ${o.next.name}`]] : [];
+  const rows: TipRow[] = o.dueWeek > 0 ? o.days.map((d) => [dTitle(d.date), `${count(d.n)}${d.names.length ? " · " + d.names.map(dayName).join(", ") : ""}`]) : o.next ? [["Next", `${dTitle(o.next.date)} · ${o.next.name}`]] : [];
   return { t: "Due in the next 7 days", b, rows };
 }
 const addDaysIso = (iso: string, n: number) => new Date(new Date(iso + "T00:00:00Z").getTime() + n * 86_400_000).toISOString().slice(0, 10);

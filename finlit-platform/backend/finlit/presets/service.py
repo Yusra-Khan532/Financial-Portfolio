@@ -178,15 +178,20 @@ def band_of(score: float) -> int:
 
 
 async def _rating_changes(store, prism: Dict[str, dict], as_of: date) -> int:
-    """Puts prism_rise_30d (score change) and prism_band_up (1 or 0) on each company's Prism fields, from the oldest and newest daily Prism history rows of the last
-    30 days (consolidated first). A company with fewer than two days keeps both blank. Returns how many days the history used spans (0 when none)."""
+    """Puts prism_rise_30d (score change) and prism_band_up (1 or 0) on each company's Prism fields: today's score (the card's, else the newest daily row)
+    against the earliest daily Prism history row of the last 30 days made by the SAME scoring version as the newest row (consolidated first). A company
+    with no earlier row of that version keeps both blank. Returns how many days the history used spans (0 when none).
+    Task #659, fault 3 (the team's check of 17 Dec 2026): the rows were compared whatever version made them, so a new version's rescoring read as an
+    upgrade: 53 of the 82 companies on Rating upgrades had not risen (TAJGVK read +26.2 while it was 79.7 on 28 Nov and 79.7 now). The score-change
+    figure (_score_moves) already compared one version only; both now do."""
     try:
         async with store.pool.acquire() as conn:
             rows = await conn.fetch(
-                """WITH d AS (SELECT DISTINCT ON (symbol, day) symbol, day, final FROM prism_history WHERE final IS NOT NULL AND day >= $1::date - 30
+                """WITH d AS (SELECT DISTINCT ON (symbol, day) symbol, day, final, model_version FROM prism_history WHERE final IS NOT NULL AND day >= $1::date - 30
                               ORDER BY symbol, day, (statement = 'consolidated') DESC),
-                        a AS (SELECT DISTINCT ON (symbol) symbol, day, final FROM d ORDER BY symbol, day ASC),
-                        b AS (SELECT DISTINCT ON (symbol) symbol, day, final FROM d ORDER BY symbol, day DESC)
+                        b AS (SELECT DISTINCT ON (symbol) symbol, day, final, model_version FROM d ORDER BY symbol, day DESC),
+                        a AS (SELECT DISTINCT ON (d.symbol) d.symbol, d.day, d.final FROM d JOIN b ON b.symbol = d.symbol AND d.model_version IS NOT DISTINCT FROM b.model_version
+                              ORDER BY d.symbol, d.day ASC)
                    SELECT a.symbol, a.final AS f0, b.final AS f1, (b.day - a.day) AS span FROM a JOIN b USING (symbol) WHERE b.day > a.day""", as_of)
     except Exception:
         log.warning("prism history not read: the rating-change fields stay blank", exc_info=True)
@@ -196,10 +201,17 @@ async def _rating_changes(store, prism: Dict[str, dict], as_of: date) -> int:
         z = prism.get(r["symbol"])
         if z is None:
             continue
-        z["prism_rise_30d"] = round(float(r["f1"]) - float(r["f0"]), 1)
-        z["prism_band_up"] = 1 if band_of(float(r["f1"])) > band_of(float(r["f0"])) else 0
+        now = z.get("prism_final") if isinstance(z.get("prism_final"), (int, float)) else r["f1"]
+        z.update(rise_fields(now, r["f0"]))
         span = max(span, int(r["span"]))
     return span
+
+
+def rise_fields(now: Optional[float], before: Optional[float]) -> Dict[str, object]:
+    """Task #659 (fault 3): the Rating upgrades fields of one company from two scores of the same scoring version; {} when either is missing."""
+    if now is None or before is None:
+        return {}
+    return {"prism_rise_30d": round(float(now) - float(before), 1), "prism_band_up": 1 if band_of(float(now)) > band_of(float(before)) else 0}
 
 
 # ---- task #243 (pack R5): the score-history screens. Each company's score today against its earliest score on file in the last MOVE_DAYS days, of the SAME scoring
@@ -727,10 +739,10 @@ async def refresh_presets(store, settings=None) -> dict:
             pattern_failed = f"patterns:candles {cov['fresh']}/{cov['universe']} below 98%"
             pattern_note = {"patternsHeld": True, "patternCoverage": round(cov["ratio"], 4), "patternsSuspended": cov["suspended"], **topped}
         else:
-            found = await pat_mod.scan_all(store, fr.t, day)           # labelled with that close's date
+            found = pat_mod.keep_held(await pat_mod.scan_all(store, fr.t, day), previous)      # labelled with that close's date; a held list keeps the last good one (fault 4)
             await pat_mod.save(store, found, previous)
             fr.patterns = found
-            pattern_note = {"patternsAsOf": day.isoformat(), "patternsChecked": found["checked"], "patternHits": {k: len(v) for k, v in found["scans"].items()}, "patternsLeftOut": len(found["left_out"]),
+            pattern_note = {"patternsHeld": found.get("held") or None, "patternsHeldAsOf": found.get("heldAsOf") or None, "longRead": found.get("longRead"), "patternsAsOf": day.isoformat(), "patternsChecked": found["checked"], "patternHits": {k: len(v) for k, v in found["scans"].items()}, "patternsLeftOut": len(found["left_out"]),
                             "patternsRuleOff": len(found.get("rule_off") or []),
                             "patternsSuspended": found.get("suspended", 0), "patternCoverage": round(cov["ratio"], 4), **topped}
     except Exception as exc:

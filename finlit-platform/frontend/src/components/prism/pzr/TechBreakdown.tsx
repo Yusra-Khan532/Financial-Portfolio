@@ -55,7 +55,7 @@ export function TrendAlignmentBlock({ a }: { a: TechAssessment }) {
       <span className="pzt-vk">Trend alignment</span>
       <span className={"pzt-vchip " + v.tone}><i aria-hidden="true">{VSHAPE[v.tone]}</i>{v.word}</span>
       {al?.text && <span className="pzt-vtext">{al.text}.</span>}
-      <span className="pzt-vd">{al ? alignmentSentence(a) : v.detail} It is separate from the 0 to 100 financial-health score.</span>
+      <span className="pzt-vd">{al ? alignmentSentence(a) : v.detail} It is separate from Prism Fundamental, the 0 to 100 score.</span>
       {al && <TrendMap al={al} />}
     </section>
   );

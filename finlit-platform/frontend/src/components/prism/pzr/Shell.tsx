@@ -15,7 +15,7 @@ import "../../../styles/prism-trend-boxes.css";
 import { coTitle, shortLabel } from "../../../lib/companyLabel";
 
 /** The disclaimer, in the report's foot (task #634: once); its last sentence is the proprietary one (README 1.4). */
-export const PRISM_DISCLAIMER = "This report describes the company's financial health from its filings and market prices, with estimates where information is missing. The FinLit Prism score is calculated from many parameters, and not all of them are shown in this report. It is not an investment recommendation or a prediction of future returns. The FinLit Prism model, its parameters and how it combines them are proprietary to FinLit Ventures.";
+export const PRISM_DISCLAIMER = "This report describes the company's financial health from its filings and market prices, with estimates where information is missing. Prism Fundamental, the 0 to 100 score, is calculated from many parameters, and not all of them are shown in this report. It is not an investment recommendation or a prediction of future returns. The FinLit Prism model, its parameters and how it combines them are proprietary to FinLit Ventures.";
 
 /** The five sections and the colour of each number (README 1.1). */
 export const PZ_SECTIONS = [
@@ -54,6 +54,14 @@ function barBottom(bar: HTMLElement | null): number {
   return bar.getBoundingClientRect().bottom;
 }
 
+/** Task #726 rework: the section to mark is the one showing the most of the window under the bar (`top` the bar's bottom edge, `vh` the window's
+ *  height); on a tie the earlier one. Null when none shows. Each row is a section's top and bottom on screen, in page order. */
+export function sectionInView(rows: { id: string; top: number; bottom: number }[], top: number, vh: number): string | null {
+  let best: string | null = null, most = 0;
+  for (const r of rows) { const shown = Math.min(r.bottom, vh) - Math.max(r.top, top); if (shown > most) { most = shown; best = r.id; } }
+  return best;
+}
+
 export function PrismSecNav({ report }: { report: PrismReport }) {
   const ref = useRef<HTMLDivElement>(null), navRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState("prism"), [past, setPast] = useState(false);
@@ -73,16 +81,26 @@ export function PrismSecNav({ report }: { report: PrismReport }) {
     addEventListener("resize", place);
     return () => { removeEventListener("resize", place); root.style.scrollPaddingTop = before; root.style.removeProperty("--pzn-top"); root.style.removeProperty("--pzn-stick"); };
   }, []);
-  // the tracker: the last section whose top has passed the bar is selected; the bar scrolls itself to keep it in view; the mini chip shows once the
-  // score card has gone under the bar
+  // the tracker: the bar scrolls itself to keep the selected item in view; the mini chip shows once the score card has gone under the bar.
+  // Task #726 rework (Pranjal Jain, 17 Dec 2026: "the bar highlights 02 Technical view while section 03 Financial history is on screen; the highlight
+  // must follow the section in view"): a section was marked only once its top reached 24 px under the bar, so 03 could fill the screen while 02 stayed
+  // marked. Now the marked section is the one that shows the most of the window under the bar (sectionInView). After a click the clicked item stays
+  // marked until the reader scrolls more than 48 px away from where it landed: a short section (02) can leave more of 03 than of itself in view.
+  const pin = useRef<{ id: string; y: number; at: number } | null>(null);
   useEffect(() => {
     let raf = 0;
     const track = () => {
       raf = 0;
-      const line = barBottom(ref.current) + 24;
-      let cur = "prism";
-      for (const it of ITEMS) { const el = document.getElementById(it.id); if (el && el.getBoundingClientRect().top <= line) cur = it.id; }
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && document.getElementById("faq")) cur = "faq";
+      const p = pin.current, held = !!p && (performance.now() - p.at < 1500 || Math.abs(scrollY - p.y) <= 48);   // the smooth jump, then the landing
+      if (!held) pin.current = null;
+      let cur: string;
+      if (held) cur = p!.id;
+      else {
+        const rows = ITEMS.map((it) => ({ id: it.id, el: document.getElementById(it.id) })).filter((t) => t.el && t.el.getClientRects().length)
+          .map((t) => { const r = t.el!.getBoundingClientRect(); return { id: t.id, top: r.top, bottom: r.bottom }; });
+        cur = sectionInView(rows, barBottom(ref.current), innerHeight) ?? "prism";
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && document.getElementById("faq")) cur = "faq";
+      }
       setActive(cur);
       const card = document.getElementById("prism");
       setPast(!!card && card.getBoundingClientRect().bottom < barBottom(ref.current));
@@ -101,7 +119,9 @@ export function PrismSecNav({ report }: { report: PrismReport }) {
   const jump = (id: string) => (e: React.MouseEvent) => {
     const t = document.getElementById(id); if (!t) return;
     e.preventDefault();
-    window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - (barBottom(ref.current) + 8), behavior: reduced() ? "auto" : "smooth" });
+    const y = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, t.getBoundingClientRect().top + scrollY - (barBottom(ref.current) + 8)));
+    pin.current = { id, y, at: performance.now() }; setActive(id);   // task #726 rework: the clicked item is the marked one where the jump lands
+    window.scrollTo({ top: y, behavior: reduced() ? "auto" : "smooth" });
     history.replaceState(null, "", "#" + id);
   };
   const r = report.rating, rated = r.status !== "NOT RATED" && r.final != null;
