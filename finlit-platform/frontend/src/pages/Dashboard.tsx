@@ -36,7 +36,7 @@ import { useWatchlist, watch } from "../lib/watchlist";
 import { useMyCompanies } from "../lib/mycompanies";
 import { usePortfolio } from "../lib/portfolio";
 import { aggOf } from "../lib/ledger";
-import { useIndices } from "../lib/indices";
+import { isLive, niftyOf, useIndices } from "../lib/indices";
 import { DEMO } from "../lib/demo";
 import { useDocTitle } from "../lib/title";
 import { dayMonth, firstName, greetingWord, istHour, istToday } from "../lib/dashboard";
@@ -230,11 +230,14 @@ export function Dashboard() {
   const priceOn = asOf ? asOf.slice(0, 10) : null;
   const istNow = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" });
   const today = istToday(), dayLine = new Date(today + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(/^(\w+) /, "$1, ");
-  const when = !idx.data ? null : idx.data.marketOpen ? `Live ${istNow} IST` : priceOn ? `Close of ${dayMonth(priceOn)}` : closeDay === "Today" ? "Prices at the close" : `Prices at ${closeDay}'s close`;
+  const liveNow = isLive(idx.data, niftyOf(idx.data));   // task #748 rework: "Live" only once today's levels are in, never on yesterday's close
+  const when = !idx.data ? null : liveNow ? `Live ${istNow} IST` : priceOn ? `Close of ${dayMonth(priceOn)}` : closeDay === "Today" ? "Prices at the close" : `Prices at ${closeDay}'s close`;
   const nHeld = heldPick.size, nFollowed = followed.filter((f) => !heldPick.has(f.symbol.toUpperCase())).length;
-  const etfHeld = money.etfItems.filter((e) => !e.gone && (e.qty ?? 0) > 0).length;   // U-17: held ETFs only; a followed ETF is not a holding
+  // task #748 rework (17 Dec 2026): the counts are section 01's own (one source): held funds, not every fund row (the top line said "29 funds"
+  // beside "7 funds" in the summary, tabs and table: the fund list's count includes followed funds with no units); held ETFs only (U-17)
+  const mfHeld = money.counts.mf, etfHeld = money.counts.etfHeld;
   const heroLine: { b?: number; t: string }[] = [{ t: dayLine }, ...(when ? [{ t: when }] : []),
-    { b: nHeld, t: nHeld === 1 ? "share" : "shares" }, ...(mfN != null ? [{ b: mfN, t: mfN === 1 ? "fund" : "funds" }] : []), ...(etfN != null ? [{ b: etfHeld, t: etfHeld === 1 ? "ETF" : "ETFs" }] : []),
+    { b: nHeld, t: nHeld === 1 ? "share" : "shares" }, ...(mfN != null ? [{ b: mfHeld, t: mfHeld === 1 ? "fund" : "funds" }] : []), ...(etfN != null ? [{ b: etfHeld, t: etfHeld === 1 ? "ETF" : "ETFs" }] : []),
     { b: nFollowed, t: "followed" }];
   const glanceIds = (shown.filter((w) => (GLANCE as readonly string[]).includes(w.id)).map((w) => w.id)) as (typeof GLANCE)[number][];
   const glanceLabel = (id: string) => id === "portfolio" ? `Equity (${heldPick.size} ${heldPick.size === 1 ? "share" : "shares"})` : id === "mfglance" ? `Mutual funds${mfN != null ? ` (${mfN} ${mfN === 1 ? "fund" : "funds"})` : ""}` : `ETFs${etfN != null ? ` (${etfN} ${etfN === 1 ? "ETF" : "ETFs"})` : ""}`;
@@ -259,7 +262,7 @@ export function Dashboard() {
   // task #616 (pack 04): Your stocks · Whole market (kept with the dashboard settings, as the old "From" choice was); without stocks it is the whole market
   const newsScope: "mine" | "market" = symbols.length > 0 ? ui.who : "market";
   // task #748: what each section says right now: its header line while folded, and its line in the All sections panel
-  const sums: Partial<Record<FdId, string>> = { money: moneyNote(mTab, money), week: weekLine(week), news: newsNote(newsScope), market: marketNote(rows, priceOn, !!idx.data?.marketOpen),
+  const sums: Partial<Record<FdId, string>> = { money: moneyNote(mTab, money), week: weekLine(week), news: newsNote(newsScope), market: marketNote(rows, priceOn, liveNow),
     sectors: SECTORS_NOTE, flows: FLOWS_NOTE, global: globalNote, heat: heatNote(heat.label, heat.total || null), alerts: al.ready ? `${al.nNew} new · ${alMonth} this month` : undefined };
   const folded = (id: FdId) => L.collapsed.includes(id);
   const setFold = (id: FdId, v: boolean) => { const c = L.collapsed.filter((x) => x !== id); setL({ ...L, collapsed: v ? [...c, id] : c }); };
@@ -283,7 +286,7 @@ export function Dashboard() {
     <div className="wrap dsh fd fd-tok" data-density={L.density} data-fd-size={fdSize} ref={fdRef}>
       <HiddenAmountsBar />
       {fdPreOpen() && <PreOpen />}
-      <FdHead greeting={`${greetingWord(istHour())}${name ? `, ${name}` : ""}`} line={heroLine} open={idx.data ? idx.data.marketOpen : null} layout={L}
+      <FdHead greeting={greetingWord(istHour())} name={name} line={heroLine} open={idx.data ? idx.data.marketOpen : null} layout={L}
         onPerson={(k) => setL(k === "own" ? { ...L, person: "own" } : fdPreset(k, L))} onDensity={(d) => setL({ ...L, density: d })} onCustomise={() => setPanel("cust")} onTour={() => setTour(true)}
         setup={<SetupChip steps={setup.steps} n={setup.n} />} />
       <FiveFigures money={tileMoney} alerts={{ nNew: al.nNew, own: al.own, month: alMonth, ready: al.ready, failed: al.failed }} follow={symbols} shown={shownFd} onGo={jump} />
@@ -331,7 +334,7 @@ export function Dashboard() {
               {r.id === "alerts" && <AlertsBody d={al} h={alHeld} />}
               {r.id === "news" && <NewsBody scope={newsScope} symbols={symbols} week={week} />}
               {r.id === "income" && <IncomeBody d={income} compact={L.density === "compact"} />}
-              {r.id === "flows" && <FlowsBody />}
+              {r.id === "flows" && <FlowsBody compact={L.density === "compact"} />}
               {r.id === "global" && <GlobalBody compact={L.density === "compact"} />}
               {r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={priceOn} compact={L.density === "compact"} />}
               {r.id === "sectors" && <SectorsBody rows={rows} asOf={priceOn} compact={L.density === "compact"} />}

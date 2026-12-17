@@ -56,11 +56,11 @@ describe("(1) the money tile is section 01's figure", () => {
 });
 
 describe("(2) the results panels never stay on Loading", () => {
-  it("asks for the same week as the server without waiting for it (Saturday and Sunday: the week that starts next)", () => {
-    expect(weekOf("2026-12-11")).toEqual(["2026-12-07", "2026-12-13"]);   // Friday
-    expect(weekOf("2026-12-07")).toEqual(["2026-12-07", "2026-12-13"]);   // Monday
-    expect(weekOf("2026-12-12")).toEqual(["2026-12-14", "2026-12-20"]);   // Saturday
-    expect(weekOf("2026-12-13")).toEqual(["2026-12-14", "2026-12-20"]);   // Sunday
+  it("asks for the same week as the server without waiting for it: today and the six days after it (task #748 rework, 17 Dec)", () => {
+    expect(weekOf("2026-12-17")).toEqual(["2026-12-17", "2026-12-23"]);   // Thursday: never 14 to 20 Dec, days already past
+    expect(weekOf("2026-12-15")).toEqual(["2026-12-15", "2026-12-21"]);   // the pack's "15 to 21 Dec" on Tue 15 Dec
+    expect(weekOf("2026-12-13")).toEqual(["2026-12-13", "2026-12-19"]);   // Sunday
+    expect(weekOf("2026-12-28")).toEqual(["2026-12-28", "2027-01-03"]);   // across the year end
   });
   it("is loading only while an answer is on its way; a failed or stopped request says so", () => {
     expect(calState({ isError: true, isFetching: true }, true)).toBe("failed");

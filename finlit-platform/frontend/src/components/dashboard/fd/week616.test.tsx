@@ -116,7 +116,7 @@ describe("03 Your week ahead (task #748 P3: the Dashboard developer pack of 16 D
   it("C20: the header chip is the week's dates; its tip says how fresh the filings are", () => {
     render(<MemoryRouter><WeekTools d={DATA} menu={<a role="menuitem" href="/results">Open the Results calendar</a>} /></MemoryRouter>);
     const chip = screen.getByText("7 Dec to 13 Dec");
-    expect(chip.getAttribute("title")).toBe("Exchange filings read up to 4 Dec");
+    expect(chip.getAttribute("title")).toBe("Today and the six days after it · exchange filings read up to 4 Dec");   // #748 rework (17 Dec, point 6)
     fireEvent.click(screen.getByRole("button", { name: "More for Your week ahead" }));
     expect(screen.getByRole("menuitem", { name: "Open the Results calendar" })).toBeTruthy();
   });

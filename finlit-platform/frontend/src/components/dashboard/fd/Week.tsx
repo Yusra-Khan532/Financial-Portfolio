@@ -23,11 +23,10 @@ import { Waiting as WaitLine } from "../../LoadState";   // task #660 (SW-28): a
 export type CalState = "loading" | "failed" | "ok";
 export type WeekData = { d?: WeekAnswer; loading: boolean; failed: boolean; mine: CalRow[]; mineN: number; market: CalRow[]; marketN: number; mineState: CalState; marketState: CalState; n: number };
 
-/** Monday to Sunday of this week in India; on Saturday and Sunday, the week that starts next (the server's week_of, myinvest/week.py). */
+/** The week ahead in India: today and the six days after it, as the server's week_of (myinvest/week.py) and the pack ("15 to 21 Dec" on Tue 15 Dec).
+ *  Task #748 rework (17 Dec 2026): Monday to Sunday read "14 Dec to 20 Dec" on Thu 17 Dec, days already past. */
 export function weekOf(todayIso: string): [string, string] {
-  const wd = (new Date(todayIso + "T00:00:00Z").getUTCDay() + 6) % 7;   // Monday 0 … Sunday 6
-  const mon = addDays(todayIso, -wd + (wd >= 5 ? 7 : 0));
-  return [mon, addDays(mon, 6)];
+  return [todayIso, addDays(todayIso, 6)];
 }
 /** A query's state for a panel: loading only while an answer is still on its way; a failed or never-sent request says so (task #616 rework). */
 export function calState(q: { isError: boolean; isFetching: boolean; data?: unknown }, asked: boolean): CalState {
@@ -62,7 +61,7 @@ export function WeekTools({ d, menu }: { d: WeekData; menu: ReactNode }) {
   const [wf, wt] = weekOf(istToday()), from = d.d?.from ?? wf, to = d.d?.to ?? wt, filed = d.d?.filedTo;
   return (
     <div className="fd-m-tools fd-w-tools">
-      <span className="fd-asof" title={filed ? `Exchange filings read up to ${dm(filed)}` : "The week, Monday to Sunday"}>{dm(from)} to {dm(to)}</span>
+      <span className="fd-asof" title={filed ? `Today and the six days after it · exchange filings read up to ${dm(filed)}` : "Today and the six days after it"}>{dm(from)} to {dm(to)}</span>
       <div className="fd-m-more" ref={box}>
         <button type="button" className="fd-ib" aria-label="More for Your week ahead" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="more" size={16} /></button>
         {open && <div className="fd-menu fd-m-menu" role="menu" onClick={() => setOpen(false)}>{menu}</div>}

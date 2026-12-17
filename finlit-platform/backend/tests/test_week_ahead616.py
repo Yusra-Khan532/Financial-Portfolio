@@ -26,9 +26,11 @@ def test_the_event_is_the_first_date_after_the_filing_day():
     assert wk.after("held on December 09, 2026", date(2026, 12, 9)) is None
 
 
-def test_the_week_is_monday_to_sunday_and_turns_over_at_the_weekend():
-    assert wk.week_of(TODAY) == (date(2026, 12, 7), date(2026, 12, 13))
-    assert wk.week_of(date(2026, 12, 12)) == (date(2026, 12, 14), date(2026, 12, 20))
+def test_the_week_ahead_is_today_and_the_six_days_after_it():
+    # task 748 rework (17 Dec 2026): Monday to Sunday read "14 Dec to 20 Dec" on Thu 17 Dec; the pack shows "15 to 21 Dec" on Tue 15 Dec
+    assert wk.week_of(TODAY) == (date(2026, 12, 11), date(2026, 12, 17))
+    assert wk.week_of(date(2026, 12, 17)) == (date(2026, 12, 17), date(2026, 12, 23))
+    assert wk.week_of(date(2026, 12, 12)) == (date(2026, 12, 12), date(2026, 12, 18))
 
 
 def test_meet_filings_are_sorted_into_schedules_and_reschedules_and_the_rest_left_out():
@@ -105,7 +107,7 @@ async def test_a_member_gets_the_week_the_meets_and_the_record_dates_of_their_co
     r = await c.post(URL, json={"symbols": ["wklt", "WKLIC", "WKBOS", "WKASH"]})
     assert r.status_code == 200, r.text
     b = r.json()
-    assert (b["from"], b["to"], b["companies"]) == ("2026-12-07", "2026-12-13", 4)
+    assert (b["from"], b["to"], b["companies"]) == ("2026-12-11", "2026-12-17", 4)
     assert b["filedTo"] == "2026-12-10"
     assert [m["symbol"] for m in b["meets"]] == ["WKLT"] and [m["symbol"] for m in b["resched"]] == ["WKLIC"]
     assert [(x["symbol"], x["what"], x["on"]) for x in b["records"]] == [("WKBOS", "Record date · bonus", "2026-12-18")]

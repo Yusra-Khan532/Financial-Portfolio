@@ -4,6 +4,8 @@
 // unchanged, falling; the index's weighted move against the average member; what it adds up to). Describes the market; never advice.
 import { emaSeries } from "../components/screener/chartPanelParts";
 import type { IndexRow } from "./indices";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { apiGet, type ApiError } from "./api";
 
 export type LevelRow = { d: string; c: number; o?: number; h?: number; l?: number };
 export type MBar = { t: string; o: number | null; h: number | null; l: number | null; c: number; e50: number | null; e200: number | null };
@@ -121,3 +123,15 @@ export function addsUp(weighted: number | null, up: number, down: number): strin
 export const pct = (v: number | null | undefined, d = 2) => (v == null || !isFinite(v) ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}%`);
 export const lvl = (v: number | null | undefined) => (v == null ? "–" : v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 export const lvl0 = (v: number | null | undefined) => (v == null ? "–" : Math.round(v).toLocaleString("en-IN"));
+
+/** An index's stored daily history (5 years), asked ONCE for the whole dashboard: The market's chart, the Nifty 50 tile's sparkline and Your money's
+ *  "Nifty 50 1 year" all read this one query (task #748 rework, 17 Dec 2026: the same history went out under two addresses and three keys). */
+export type IndexLevelsRow = { d: string; c: number; o?: number; h?: number; l?: number };
+export type IndexLevels = { code: string; name: string; rows: IndexLevelsRow[]; from: string | null; to: string | null };
+export const indexLevelsQuery = (code: string) => ({
+  queryKey: ["index-levels", code, 5] as const, queryFn: () => apiGet<IndexLevels>(`/api/indices/${encodeURIComponent(code)}/history?years=5`),
+  staleTime: 600_000, retry: (n: number, e: ApiError) => e.status >= 500 && n < 1,
+});
+export const useIndexLevels = (code: string) => useQuery<IndexLevels, ApiError>({ ...indexLevelsQuery(code), placeholderData: keepPreviousData });
+/** The closes only (oldest first). */
+export const useIndexCloses = (code: string) => useQuery<IndexLevels, ApiError, IndexLevelsRow[]>({ ...indexLevelsQuery(code), select: (r) => r.rows });

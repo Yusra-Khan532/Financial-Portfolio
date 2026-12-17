@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Task #616 (pack 09): FII / DII flows. README: half card. FII/FPI net and DII net (₹ crore, days of buying/selling), 30-session bars (hover a bar for the day),
+// Task #616 (pack 09): FII / DII flows. README: half card. FII/FPI net and DII net (₹ crore, days of buying/selling), 30-session bars (₹ crore · hover a bar),
 // totals for 30 sessions, link to full data. Chip "NSE provisional · <date>". qa: bars hover; totals add up.
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
@@ -89,14 +89,14 @@ describe("task #616 pack 09 · the section", () => {
   it("a bar is read by hover or the arrow keys; leaving brings the hint back", async () => {
     show();
     const svg = await screen.findByRole("img", { name: /FII and DII net flows, last 30 sessions from 26 Oct to 4 Dec: FII \+₹1,38,448 Cr, DII −₹40,657 Cr/ });
-    expect(screen.getByText("hover a bar for the day")).toBeTruthy();
+    expect(screen.getByText("₹ crore · hover a bar")).toBeTruthy();
     fireEvent.keyDown(svg, { key: "ArrowLeft" });
     expect(screen.getByText("4 Dec · FII −₹456 Cr · DII +₹743 Cr")).toBeTruthy();
     fireEvent.keyDown(svg, { key: "ArrowLeft" });
     expect(screen.getByText("3 Dec · FII −₹1,096 Cr · DII +₹600 Cr")).toBeTruthy();
     expect(document.querySelectorAll(".fd-fl-dim")).toHaveLength(29);
     fireEvent.keyDown(svg, { key: "Escape" });
-    expect(screen.getByText("hover a bar for the day")).toBeTruthy();
+    expect(screen.getByText("₹ crore · hover a bar")).toBeTruthy();
   });
   it("the things to know open from the pill", async () => {
     show();
@@ -120,7 +120,7 @@ describe("task #616 pack 09 · wiring and styles", () => {
     expect(FD_BY.flows.half).toBe(true);
     expect([...FD_OWN.flows!]).toEqual(["flows"]);
     const dash = read("pages/Dashboard.tsx");
-    expect(dash).toContain('{r.id === "flows" && <FlowsBody />}');
+    expect(dash).toContain('{r.id === "flows" && <FlowsBody compact={L.density === "compact"} />}');
     expect(dash).toContain('flows: FLOWS_NOTE');   // task #748: the line shows on the folded section (sums)
   });
   it("its rules sit under .fd and its classes are fd-fl- prefixed, with the theme's chart colours", () => {

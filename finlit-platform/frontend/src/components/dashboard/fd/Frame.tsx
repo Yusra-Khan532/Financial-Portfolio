@@ -6,7 +6,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { useQuery } from "@tanstack/react-query";
 import { Icon } from "../../../lib/icons";
 import { apiGet } from "../../../lib/api";
-import { useIndices } from "../../../lib/indices";
+import { useIndexCloses as useIndexClosesShared } from "../../../lib/fdMarket";
+import { isLive, useIndices } from "../../../lib/indices";
 import { useFlows } from "../../../lib/flows";
 import { inr } from "../../../lib/flowsMath";
 import { useIpos } from "../../../lib/ipo";
@@ -49,15 +50,15 @@ export function useFdSize(): [(el: HTMLElement | null) => void, "s" | "m" | "l"]
 /** Task #748: the two-row top box. Row 1: the greeting and the market pill; Layout, Compact | Detailed and Customise in one group, all 34 px tall.
  *  Row 2, under a fine line: "Tue, 15 Dec · Live 10:25 IST · 114 shares · 7 funds · 4 ETFs · 2 followed" (numbers bold), the 30-second tour and the
  *  setup chip. On a phone the date and "followed" are dropped (fd.css). */
-export function FdHead({ greeting, line, open, layout, onPerson, onDensity, onCustomise, onTour, setup }: {
-  greeting: string; /** the parts of row 2, each `{ b, t }`: b in bold, then t */ line: { b?: string | number; t: string }[]; open: boolean | null; layout: FdLayout;
+export function FdHead({ greeting, name, line, open, layout, onPerson, onDensity, onCustomise, onTour, setup }: {
+  greeting: string; /** the member's first name: after the greeting on wide screens; a phone shows the greeting alone (pack 01 §1.3) */ name?: string | null; /** the parts of row 2, each `{ b, t }`: b in bold, then t */ line: { b?: string | number; t: string }[]; open: boolean | null; layout: FdLayout;
   onPerson: (k: FdPerson | "own") => void; onDensity: (d: FdLayout["density"]) => void; onCustomise: () => void; onTour: () => void; setup: ReactNode;
 }) {
   return (
     <header className="fd-head" id="fd-head">
       <div className="fd-h-top">
         <div className="fd-h-title">
-          <h1 className="ui-title fd-serif">{greeting}</h1>
+          <h1 className="ui-title fd-serif">{greeting}{name && <span className="fd-h-nm">, {name}</span>}</h1>
           {open != null && <span className={"fd-open" + (open ? "" : " closed")}><i aria-hidden="true" />{open ? "Market open" : "Market closed"}</span>}
         </div>
         <div className="fd-tools">
@@ -133,10 +134,8 @@ function Tile({ to, label, value, sub, art, info, hide, on }: { to: FdId; label:
   );
 }
 
-type CloseRow = { d: string; c: number };
 /** The index's daily closes (FinLit's own, /api/indices/{code}/history). */
-export const useIndexCloses = (code: string) =>
-  useQuery({ queryKey: ["index-closes", code], queryFn: () => apiGet<{ rows: CloseRow[] }>(`/api/indices/${encodeURIComponent(code)}/history`).then((r) => r.rows), staleTime: 600_000, retry: 1 });
+export const useIndexCloses = (code: string) => useIndexClosesShared(code);   // task #748 rework: the chart's own query, asked once (lib/fdMarket)
 
 /** The money tile reads section 01's own figures and the alerts tile section 02's own counts, so a tile and its section never disagree. */
 export type TileMoney = { today: number | null; todayPct: number | null; rose: number; shares: number; known: number; loading: boolean; /** the total of every holding */ total?: number | null;
@@ -168,7 +167,7 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
   const money = m.today != null ? <><span className={tone(m.today)}>{rupees(m.today)}</span> <small className={tone(m.today)}>{m.todayPct != null ? pct(m.todayPct) : ""}</small></> : MINUS;
   // 2. the Nifty 50: live (or the close it shows), its last closes and the whole market's up and down counts
   const n50 = idx.data?.items?.find((r) => r.code === "NIF50");
-  const asOf = idx.data?.asOf ?? null, live = !!idx.data?.marketOpen;
+  const asOf = n50?.date ?? idx.data?.asOf ?? null, live = isLive(idx.data, n50);   // task #748 rework: yesterday's close is never labelled live
   const last = [...(closes || []).slice(-20).map((r) => r.c), ...(n50?.close != null && live ? [n50.close] : [])];
   // 4. results today (yours first, then the whole market) and IPOs closing today
   const todayRes = (list: typeof res.data) => (list || []).filter((i) => i.date === today);

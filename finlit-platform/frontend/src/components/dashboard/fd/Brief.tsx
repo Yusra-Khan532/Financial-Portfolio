@@ -3,21 +3,23 @@
 // means for you" panel (your money today beside the Nifty 50; Dragging, Lifting, Watch and Today rows whose chips open the company) and four
 // tiles (a swipe row on a phone). "Read the full brief →" and the header's expand open every moment in the side panel with four more tiles.
 // Built only from FinLit's stored figures (index feed, overseas closes, FII / DII, IPO, your holdings); every sentence describes, none advises.
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "../../../lib/api";
-import { useIndices } from "../../../lib/indices";
+import { isLive, useIndices } from "../../../lib/indices";
 import { useFlows } from "../../../lib/flows";
 import { useIpos } from "../../../lib/ipo";
 import { ipoLists } from "../../../lib/fdNews";
 import { breadth, lvl, pct } from "../../../lib/fdMarket";
 import { MINUS } from "../../../lib/format";
+import { shortName } from "../../../lib/companyLabel";   // task 748 rework: no "Limited" in a one-line name
 import type { WorldRow } from "../../../lib/worldRows";
 import type { Row } from "../../../lib/screener";
 import { Icon } from "../../../lib/icons";
 import { STAGES, contribs, dayLead, dm, flowWords, hhmm, istDay, istMinutes, openLead, preLead, sizeLine, stageAt, stale, vsNifty, weekday, type Stage } from "../../../lib/fdBrief";
 import { FdInfo, useFdDrawer } from "./Kit";
+import { RetryButton, Waiting } from "../../LoadState";   // a slow wait says so; a failure offers Retry (task #748 rework)
 import type { MoneyData } from "./Money";
 import type { WeekData } from "./Week";
 
@@ -55,7 +57,7 @@ function useBrief({ money, week, rows }: Omit<Ctx, "onMoney">) {
   const nif = get("NIF50"), today = istDay();
   const b = breadth(rows as Row[]);
   const w = (k: string) => world?.find((r) => r.key === k);
-  return { world, nif, mid: get("NIFMID100"), small: get("NIFSMA100"), vix: get("INDVIX"), b, w, fl, today, ipos, money, week, marketOpen: !!idx.data?.marketOpen, loaded: !!idx.data };
+  return { world, nif, mid: get("NIFMID100"), small: get("NIFSMA100"), vix: get("INDVIX"), b, w, fl, today, ipos, money, week, marketOpen: isLive(idx.data, nif), loaded: !!idx.data, failed: idx.isError && !idx.data, retry: idx.refetch };   // task #748 rework: yesterday's close never reads as "now"
 }
 type B = ReturnType<typeof useBrief>;
 
@@ -114,7 +116,7 @@ function ForYou({ d, onMoney }: { d: B; onMoney: () => void }) {
           <div className="fd-fy-r"><span className="fd-fy-k fd-up">▲ Lifting</span><div className="fd-fy-v">{lift.length ? lift.map((x) => <Chip key={x.sym} sym={x.sym} name={names.get(x.sym)} v={<span className="fd-up">{signRs(x.rs)}</span>} />) : <span className="fd-fy-n">Nothing you hold is up today</span>}</div></div>
           {watch && <div className="fd-fy-r"><span className="fd-fy-k">Watch</span><div className="fd-fy-v"><Chip sym={watch.sym} name={watch.name} v={<span className={cls(watch.today)}>{pct(watch.today)}</span>} /><span className="fd-fy-n">The biggest move among your shares today</span></div></div>}
           <div className="fd-fy-r"><span className="fd-fy-k">Today</span><div className="fd-fy-v">
-            <span className="fd-fy-t">{ipo.length ? <><b>{ipo.length} IPO close{ipo.length === 1 ? "s" : ""}</b>{top?.details?.subscription?.overall != null ? ` · ${top.name} ${top.details.subscription.overall.toFixed(2)}× subscribed` : ""}</> : "No IPO closes today"}</span>
+            <span className="fd-fy-t">{ipo.length ? <><b>{ipo.length === 1 ? "1 IPO closes" : `IPO closing today: ${ipo.length}`}</b>{top?.details?.subscription?.overall != null ? ` · ${shortName(top.name)} ${top.details.subscription.overall.toFixed(2)}× subscribed` : ""}</> : "No IPO closes today"}</span>
             <span className="fd-fy-t">{d.week.loading ? "Loading results dates…" : nRes ? `${nRes} of your companies report results this week` : "No results from your companies this week"}</span>
           </div></div>
         </div>
@@ -149,26 +151,33 @@ function Moment({ k, d, full, onMoney }: { k: Stage; d: B; full: boolean; onMone
     <div className="fd-btiles"><NiftyTile d={d} closed={shut} /><AsiaTile d={d} /><UsTile d={d} /><FlowTile d={d} />{full && <Extra d={d} />}</div></>;
 }
 
+const DESK = 900;   // the steady height is a desktop rule (the pack: innerWidth >= 900)
 /** The section's body. */
 export function BriefBody({ money, week, rows, onMoney }: Ctx) {
   const d = useBrief({ money, week, rows });
   const auto = stageAt(istMinutes(), d.today, d.nif?.date ?? null);
   const [pick, setPick] = useState<Stage | null>(null), k = pick ?? auto;
-  const box = useRef<HTMLDivElement>(null), [minH, setMinH] = useState(0), openFull = useOpenBrief({ money, week, rows, onMoney });
-  // the pack: the height stays steady when switching moments on a desktop (the tallest moment seen sets the floor)
+  const box = useRef<HTMLDivElement>(null), [minH, setMinH] = useState(0), before = useRef<number | null>(null), openFull = useOpenBrief({ money, week, rows, onMoney });
+  // The pack (01 §05, the preview's renderBrief): the body keeps its natural height; only when the reader switches moments on a desktop does it
+  // hold the taller of the two, so the tiles below do not jump. Task #748 rework (17 Dec 2026): it used to keep the tallest height a
+  // ResizeObserver ever saw from the first paint (a narrow or loading layout), which left a ~520 px gap under the tiles on every tab (min-height 943px).
+  const choose = (s: Stage) => { before.current = box.current && window.innerWidth >= DESK ? box.current.offsetHeight : null; setPick(s); };
   useLayoutEffect(() => {
-    const el = box.current; if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => { const h = el.offsetHeight; setMinH((m) => (h > m ? h : m)); });
-    ro.observe(el); return () => ro.disconnect();
-  }, []);
+    const el = box.current, h0 = before.current; before.current = null;
+    if (!el || h0 == null) return;
+    el.style.minHeight = ""; const h1 = el.offsetHeight;
+    setMinH((m) => Math.max(m, h0, h1));
+  }, [k]);
+  useEffect(() => { const f = () => setMinH(0); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);   // a new width: the natural height again
   const time = (s: Stage) => (s === "pre" ? "until 09:15" : s === "open" ? "09:15" : s === "now" ? (d.marketOpen ? hhmm(d.nif?.time) ?? "live" : "closed") : "from 15:30");
   return (
     <div className="fd-bf">
       <div className="fd-btl" role="tablist" aria-label="Moments of the day">
-        {STAGES.map((s) => <button key={s.k} type="button" role="tab" aria-selected={k === s.k} className={k === s.k ? "on" : undefined} onClick={() => setPick(s.k)}>{s.l}<small>{time(s.k)}</small></button>)}
+        {STAGES.map((s) => <button key={s.k} type="button" role="tab" aria-selected={k === s.k} className={k === s.k ? "on" : undefined} onClick={() => choose(s.k)}>{s.l}<small>{time(s.k)}</small></button>)}
       </div>
       <div className="fd-bbody" ref={box} role="tabpanel" aria-label={STAGES.find((s) => s.k === k)?.l} style={minH ? { minHeight: minH } : undefined}>
-        {!d.loaded ? <p className="fd-wnone">Loading the market brief…</p> : <Moment k={k} d={d} full={false} onMoney={onMoney} />}
+        {!d.loaded ? (d.failed ? <p className="fd-wnone" role="status">The index levels could not be loaded just now, so the brief waits for them. <RetryButton retry={d.retry} /></p>
+          : <Waiting className="fd-wnone" role="status" retry={d.retry}>Loading the market brief…</Waiting>) : <Moment k={k} d={d} full={false} onMoney={onMoney} />}
       </div>
       <div className="fd-blinks"><button type="button" className="fd-lk fd-bfull" onClick={openFull} aria-haspopup="dialog">Read the full brief <span aria-hidden="true">→</span></button></div>
     </div>

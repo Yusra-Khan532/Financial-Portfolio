@@ -568,16 +568,31 @@ PREV_TOL = 0.001                # Dhan's previous close is trusted only while it
 PREV_MAX_DAYS = 5               # a FinEdge row older than this is not used as the previous close (a long weekend plus a holiday fits)
 
 
-def stored_prev(row: Optional[Dict[str, Any]], today) -> Optional[float]:
+def last_session(items: List[Dict[str, Any]], today) -> Optional[date]:
+    """The last session before today that the feed knows: the latest date of an NSE row dated before today (NSE files the same evening).
+    Task 748 (17 Dec 2026): FinEdge files BSE rows a day late, so a BSE row can still hold the close of the session before the last one."""
+    out = None
+    for x in items or []:
+        try:
+            d = date.fromisoformat(str(x.get("date") or "")[:10])
+        except ValueError:
+            continue
+        if x.get("exchange") == "NSE" and d < today and (out is None or d > out):
+            out = d
+    return out
+
+
+def stored_prev(row: Optional[Dict[str, Any]], today, session: Optional[date] = None) -> Optional[float]:
     """The official close of the last session before today, from FinEdge's row: its close when the row is from an earlier day (at most
-    PREV_MAX_DAYS old), its close less its points when FinEdge has already filed today. None when it cannot be told."""
+    PREV_MAX_DAYS old, and not older than `session`, the last session the feed knows), its close less its points when FinEdge has
+    already filed today. None when it cannot be told."""
     if not row or not row.get("close") or not row.get("date"):
         return None
     try:
         d = date.fromisoformat(str(row["date"])[:10])
     except ValueError:
         return None
-    if d < today and (today - d).days <= PREV_MAX_DAYS:
+    if d < today and (today - d).days <= PREV_MAX_DAYS and (session is None or d >= session):
         return float(row["close"])
     if d == today and row.get("points") is not None:
         v = round(float(row["close"]) - float(row["points"]), 2)
@@ -595,6 +610,7 @@ def readings(raw: Dict[Tuple[str, str], dict], ids: Dict[str, str], probe: Optio
     The day's move is Dhan's net change (level minus the previous close), as for stocks (dhan.to_quote)."""
     today = now.date().isoformat()
     held = {x["code"]: x for x in (feed or {}).get("items") or []}
+    session = last_session((feed or {}).get("items") or [], now.date())   # a FinEdge row older than this is not the previous close
     last = (prev or {}).get("q") or {} if str((prev or {}).get("t") or "")[:10] == today else {}
     p = to_quote(raw.get(("NSE_EQ", str(probe))) or {}) if probe else {}
     trading = bool(p.get("asOf")) and p["asOf"][:10] == today
@@ -618,11 +634,12 @@ def readings(raw: Dict[Tuple[str, str], dict], ids: Dict[str, str], probe: Optio
             skipped.setdefault(why, []).append(code)
             continue
         pts, pct = q["change"], q["changePct"]
-        base = stored_prev(row, now.date())
+        base = stored_prev(row, now.date(), session)
         if base and (not q.get("previousClose") or abs(q["previousClose"] / base - 1) > PREV_TOL):
             # Dhan's previous close for a BSE index is, after the bell, often the day's own close (seen 16 Dec 2026: Sensex at 83,536.51
             # shown as -0.81 points, -0.00%, against an official 84,459.91 the day before), or missing: the move is worked out from the
-            # official close FinEdge holds for the last session instead.
+            # official close FinEdge holds for the last session instead. A row dated before the last session is stale and not used (seen
+            # 17 Dec 2026 at 10:25: FinEdge's Sensex row still held 15 Dec's 84,459.91, so the day read -945 points while Nifty was -0.11%).
             pts = round(q["price"] - base, 2)
             pct = round(pts / base * 100, 2)
         out[code] = {"close": q["price"], "points": pts, "changePct": pct, "open": q["open"], "high": q["high"], "low": q["low"],
