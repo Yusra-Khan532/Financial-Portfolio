@@ -79,3 +79,11 @@
 .wmk-em-why { display: block; }
 .wmk-gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .wmk-credits { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* Task #660 part R: the i beside GIFT Nifty and on the Volatility tab's line (24-i1, 24-i3); on a phone the tabs are one row that scrolls sideways (24-ph3) */
+.wmk-hi { display: flex; align-items: center; }
+@media (max-width: 640px) {
+  .wmk-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding: 0 14px 4px; scroll-padding-inline: 14px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .wmk-tabs::-webkit-scrollbar { display: none; }
+  .wmk-tabs button { flex: none; min-height: var(--ui-ctl-h, 44px); }
+}

@@ -13,6 +13,7 @@ import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { Globe, useGlobalMarkets } from "../components/dashboard/GlobalMarkets";
 import { GaugeTile } from "../components/world/GaugeTile";
+import { Info } from "../components/Info";
 import { MarketsFallback } from "../components/world/LiveFallback";
 import { LiveWidget } from "../components/world/LiveWidget";
 import { MarketTile, asOfLine } from "../components/world/MarketTile";
@@ -30,6 +31,11 @@ export const MARKETS_HEAD = "World indices, US futures, currencies, rates, commo
 const EXTRA_TABS = [{ id: "gauges", label: "FinLit gauges", line: "Gauges FinLit works out itself from the prices on this screen and other public sources" },
   { id: "em", label: "Emerging markets", line: "India beside sixteen other emerging economies: their main index and the World Bank's yearly figures" }];
 const WORD = { up: "Up", down: "Down", flat: "Flat" } as const;
+/** Task #660 part R (24-i1, 24-i3): the site's one i, with the pack's texts. Describes, never advises. */
+const TIP = {
+  gift: { key: "wmk-gift", label: "GIFT Nifty", what: "Nifty 50 futures traded in GIFT City outside Indian market hours – an early hint of how the Nifty may open." },
+  volatility: { key: "wmk-vol", label: "the Volatility tab", what: "How much each market has been swinging." },
+};
 const dayOf = (iso: string | null | undefined) => asOfText({ asOf: iso ? iso.slice(0, 10) : null, asOfKind: "day" });
 
 export function WorldMarketsPage() {
@@ -71,7 +77,7 @@ export function WorldMarketsPage() {
                     }}>{t.label}</button>))}
               </div>
               <section id="wmk-panel" role="tabpanel" aria-labelledby={`wmk-${tab}-tab`} className="wmk-panel">
-                <p className="wmk-tabline">{tabs.find((t) => t.id === tab)?.line}</p>
+                <p className="wmk-tabline">{tabs.find((t) => t.id === tab)?.line}{tab === "volatility" && <Info g={TIP.volatility} />}</p>
                 {tab === "gauges" ? <Gauges d={d} />
                   : tab === "em" ? <Em em={d.em} />
                   : <>
@@ -125,7 +131,7 @@ function Gift({ g, drivers }: { g: GiftBlock; drivers: boolean }) {
     <section className="card wmk-gift" aria-labelledby="wmk-gift-h">
       <div className="wmk-gift-head">
         <div>
-          <h2 id="wmk-gift-h">GIFT Nifty</h2>
+          <h2 id="wmk-gift-h" className="wmk-hi">GIFT Nifty<Info g={TIP.gift} /></h2>
           <p className="wmk-sub">India before the open: Nifty 50 futures traded in GIFT City, {g.sessions}</p>
         </div>
         {state && <span className={"wmk-state wmk-state-" + g.state}><i aria-hidden="true" />{state}</span>}

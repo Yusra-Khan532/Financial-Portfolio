@@ -42,7 +42,7 @@
 /* controls */
 .mc-seg { display: inline-flex; padding: 3px; border-radius: var(--r-ctl); background: var(--bg); border: 1px solid var(--border); }
 .mc-seg button { border: 0; background: none; padding: 6px 12px; border-radius: var(--r-ctl); color: var(--muted); font: 500 var(--fs-13) var(--sans); cursor: pointer; }
-.mc-seg button.on { background: var(--s1); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent); }
+.mc-seg button.on { background: var(--ui-on-bg); color: var(--ui-on-fg); font-weight: 600; box-shadow: none; }   /* task #660 part R (23-cr2): the site's one selected look (was cream) */
 .mc-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .mc-tabs button { border: 1px solid var(--border); background: none; color: var(--muted); padding: 7px 14px; border-radius: var(--ui-r-pill); font: 500 var(--fs-14) var(--sans); cursor: pointer; transition: all .15s; }
 .mc-tabs button:hover { color: var(--text); border-color: var(--border-strong); }
@@ -124,3 +124,18 @@
 .mc-t tbody th { border-bottom: 1px solid var(--border); background: var(--s1); box-shadow: inset -1px 0 0 var(--border); } .mc-heat th[scope="row"] { font-size: var(--fs-13); }
 .mc-heat tbody tr { border: 0; } .mc-heat td, .mc-heat th { border: 0; }
 .mc-hw.fit { overflow: auto; } .mc-hw.fit .mc-heat { height: 100%; }   /* task #167: rows stretch to fill the enlarged dialog */
+/* Task #660 part R: a column heading of Sector impact with its i (23-1, 23-i1, 23-i2) */
+.msi .msi-th { display: inline-flex; align-items: center; }
+/* Task #660 part R: the reserves heading with its i (23-i3); on a phone the first 6 indicator cards and a Show all, the history topics in one row that
+   scrolls sideways (23-ph1) */
+.mc-hi { display: flex; align-items: center; }
+.mc-more { display: none; }
+@media (max-width: 640px) {
+  .mc-grid:not(.all) > :nth-child(n + 7) { display: none; }
+  .mc-more { display: flex; align-items: center; justify-content: center; width: 100%; min-height: var(--ui-ctl-h, 44px); margin-top: -8px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl);
+    background: var(--s1); color: var(--text); font: 600 var(--fs-14) var(--sans); cursor: pointer; }
+  .mc-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .mc-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding: 0 14px 4px; scroll-padding-inline: 14px; scrollbar-width: none; }
+  .mc-tabs::-webkit-scrollbar { display: none; }
+  .mc-tabs button { flex: none; min-height: var(--ui-ctl-h, 44px); }
+}

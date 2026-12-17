@@ -20,7 +20,7 @@ button.fl-chip { cursor: pointer; color: var(--text); } button.fl-chip:hover { b
 .fl-mono { font-family: var(--mono); }
 
 /* top: latest session + side cards */
-.fl-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.fl-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }   /* task #660 part R (22-4): Latest session sizes to its content (it was stretched to the side column, 88px empty) */
 .fl-side { display: grid; gap: 14px; align-content: start; }
 .fl-latest .fl-date { font: 600 var(--fs-13) var(--mono); color: var(--faint); letter-spacing: .02em; }
 .fl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
@@ -44,7 +44,7 @@ button.fl-chip { cursor: pointer; color: var(--text); } button.fl-chip:hover { b
 /* controls */
 .fl-seg { display: inline-flex; padding: 3px; border-radius: var(--r-ctl); background: var(--bg); border: 1px solid var(--border); flex-wrap: wrap; }
 .fl-seg button { border: 0; background: none; padding: 6px 12px; border-radius: var(--r-ctl); color: var(--muted); font: 500 var(--fs-13) var(--sans); cursor: pointer; }
-.fl-seg button.on { background: var(--s1); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent); } .fl-seg button:disabled { opacity: .4; cursor: not-allowed; }
+.fl-seg button.on { background: var(--ui-on-bg); color: var(--ui-on-fg); font-weight: 600; box-shadow: none; }   /* task #660 part R (22-cr2): selected is the site's one selected look (was cream) */ .fl-seg button:disabled { opacity: .4; cursor: not-allowed; }
 .fl-seg button:focus-visible, .fl-tog:focus-visible, .fl-sort:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .fl-ctrl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 12px; }
 .fl-tog { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); background: none; color: var(--muted); font: 500 var(--fs-13) var(--sans); cursor: pointer; }
@@ -169,3 +169,21 @@ button.fl-chip { cursor: pointer; color: var(--text); } button.fl-chip:hover { b
 .fl-rec-h, .fl-rec-v { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; font-size: var(--fs-13); }
 .fl-rec-h span { color: var(--muted); } .fl-rec-h span.gain { color: var(--gain); } .fl-rec-v { margin-top: 4px; color: var(--muted); }
 .fl-rec-l p { margin: 6px 0 0; font-size: var(--fs-12); color: var(--muted); line-height: 1.45; }
+
+/* Task #660 part R (13 Dec pack): the i beside FII / FPI, DII, Net combined and Provisional (22-i1 to 22-i4); on a phone the lower sections fold to their
+   heading (22-5, 22-ph3), the range and side buttons are 44px tall (22-5), a calendar day is 24px and the strip scrolls sideways with the latest week
+   in view (22-ph1), and the first column of each table stays put while the table is swiped (22-ph2). */
+.fl-fig .l > span:first-child, .fl-comb > span, .fl-tipw { display: inline-flex; align-items: center; }
+.fl-fold { display: none; }
+@media (max-width: 640px) {
+  .fl-fold { display: inline-flex; align-items: center; justify-content: center; min-height: var(--ui-ctl-h, 44px); min-width: 72px; padding: 0 14px; margin-left: auto;
+    border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: none; color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
+  .fl-fold:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .fl-panel.fl-shut > :not(.fl-ph) { display: none; }
+  .fl-panel.fl-shut > .fl-ph { margin-bottom: 0; flex-wrap: nowrap; }
+  .fl-panel.fl-shut > .fl-ph > :not(h2):not(.fl-fold) { display: none; }
+  .fl-seg button, .fl-tog { min-height: var(--ui-ctl-h, 44px); }
+  .fl-cal:not(.fit) .fl-cal-in { min-width: calc(34px + var(--fl-wk, 27) * 27px - 3px) !important; }
+  .fl-tw .fl-t th:first-child, .fl-tw .fl-t td:first-child { position: sticky; left: 0; z-index: 1; background: var(--s1); }
+  .fl-tw .fl-t th:first-child { box-shadow: inset -1px 0 0 var(--border); }
+}

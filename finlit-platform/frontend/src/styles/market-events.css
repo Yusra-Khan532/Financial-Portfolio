@@ -80,6 +80,16 @@
   .mke .mk-tw table.mk-stack td { min-width: 0; white-space: normal; overflow-wrap: anywhere; } .mke .mk-ann td:nth-child(2) { min-width: 0; }
   .mke .mk-panel.dx-xp { inset: 0; border: 0; border-radius: 0; padding: 0 14px 40px; } .mke .dx-xp > .dx-x-bar { margin: 0 -14px 12px; padding: 10px 14px; }
   .mke .dx-xb, .mke .dx-x-c { min-height: 44px; } .mke .dx-xb { width: 44px; height: 44px; }
+  /* Task #660 part R (21-ph1): a shorter announcement card. The company and the time share the first line, the category and the document link the
+     second, the text runs under them; the field names stay for screen readers only (each value says what it is). "Open" and "Export CSV" are
+     44 px tall to tap. */
+  .mke .mk-tw table.mk-ann tr { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 10px 14px; }
+  .mke .mk-tw table.mk-ann td[data-l]::before { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mke .mk-tw table.mk-ann td[data-l="When"] { grid-column: 2; grid-row: 1; text-align: right; color: var(--muted); font-size: var(--fs-13); }
+  .mke .mk-tw table.mk-ann td[data-l="Company"] { grid-column: 1; grid-row: 1; }
+  .mke .mk-tw table.mk-ann td[data-l="Document"] { grid-column: 2; text-align: right; }
+  .mke .mk-tw table.mk-stack td a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+  .mke .mk-tools .alx-link { display: inline-flex; align-items: center; min-height: var(--ui-ctl-h, 44px); }
 }
 
 /* ---- task #322 C: the index tabs (pages/marketsIndex.tsx) ---- */
