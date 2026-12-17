@@ -37,7 +37,8 @@ const Where = () => <output data-testid="at">{useLocation().search}</output>;
 const open = (phone = false, at = "/results?view=companies") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[at]}><TipProvider>
   <Companies710 phone={phone} /><Where /></TipProvider></MemoryRouter></QueryClientProvider>);
 afterEach(() => { cleanup(); localStorage.clear(); st.plan = "gold"; st.upgrade.mockReset(); });
-const rowOf = (sym: string) => screen.getAllByText(sym).map((e) => e.closest("tr")).find(Boolean)!;
+// the name leads since the send-back of 17 Dec (point 8), so a row is found by its report link
+const rowOf = (sym: string) => document.querySelector(`tr a[href="/stocks/${sym}#quarter"]`)!.closest("tr")!;
 
 describe("the table's render paths (desktop)", () => {
   it("Not judged carries its reason, and a row without figures says Figures not out yet", () => {

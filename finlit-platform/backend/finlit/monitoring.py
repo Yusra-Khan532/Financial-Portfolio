@@ -153,6 +153,13 @@ async def event_loop(app: Any) -> Dict[str, Any]:
     return out
 
 
+async def host(store: Any) -> Dict[str, Any]:
+    """Task #542 rework (18 Dec 2026): the whole server's memory, swap, CPU and disk waits for the last two days (finlit/hostwatch.py), so a slow
+    moment the website did not cause can be told apart from one it did ("eventLoop") without the server's logs."""
+    from . import hostwatch
+    return hostwatch.summary(await hostwatch.recent(store.redis))
+
+
 @admin.get("/api/admin/monitoring")
 async def admin_monitoring(request: Request, ctx: Ctx = Depends(admin_ctx)):
     rows, why = await gatus_rows()
@@ -172,6 +179,7 @@ async def admin_monitoring(request: Request, ctx: Ctx = Depends(admin_ctx)):
             "outside": await _redis_json(store.redis, OUTSIDE_KEY), "outsideRecent": log,
             "k6": await _redis_json(store.redis, K6_KEY), "kumaUrl": os.environ.get("KUMA_URL") or None,
             "eventLoop": await event_loop(request.app),
+            "host": await host(store),
             "asOf": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     return JSONResponse(body, headers=NO_STORE)
 
