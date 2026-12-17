@@ -145,7 +145,9 @@ BANDS = ((80, 4), (65, 3), (50, 2), (35, 1))     # Strong, Healthy, Average, Wea
 
 
 def band_of(score: float) -> int:
-    return next((b for lo, b in BANDS if score >= lo), 0)
+    """The band of the score as the page shows it, one decimal (task #659 fault 11, the #748 rule: 79.96 shows 80.0 and is Strong; 79.6 is Healthy)."""
+    shown = round(float(score), 1)
+    return next((b for lo, b in BANDS if shown >= lo), 0)
 
 
 async def _rating_changes(store, prism: Dict[str, dict], as_of: date) -> int:
@@ -186,7 +188,7 @@ def move_fields(prefix: str, now: Optional[float], before: Optional[float], day,
         return {}
     b0, b1 = band(float(before)), band(float(now))
     return {f"{prefix}_before": round(float(before), 1), f"{prefix}_before_{'rating' if prefix == 'prism' else 'band'}": names[b0],
-            f"{prefix}_before_day": day.isoformat() if hasattr(day, "isoformat") else str(day), f"{prefix}_change": round(float(now) - float(before), 1),
+            f"{prefix}_before_day": day.isoformat() if hasattr(day, "isoformat") else str(day), f"{prefix}_change": round(round(float(now), 1) - round(float(before), 1), 1),     # the change of the two scores as shown (#748 rule)
             f"{prefix}_band_up": 1.0 if b1 > b0 else 0.0, f"{prefix}_band_down": 1.0 if b1 < b0 else 0.0}
 
 

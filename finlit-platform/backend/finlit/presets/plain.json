@@ -300,18 +300,18 @@
   }
  },
  "turnarounds": {
-  "text": "Profit up 50% or more on a year ago, with a Prism score that was under 55 a month ago and has risen since (40 or more now).",
+  "text": "Profit up 50% or more on a year ago, with a Prism score that was under 55 a month ago and has risen by 1 point or more since (40 or more now).",
   "how": [
    "Companies of ₹1,000 Cr or more.",
    "Latest quarter: profit up 50% or more on the same quarter a year earlier.",
-   "The Prism score was weak a month ago and has risen since.",
+   "The Prism score was weak a month ago and has risen by 1 point or more since.",
    "Ordered by the short-term technical view, the strongest first."
   ],
   "notes": [
    "The score a month ago is the earliest daily score on file in the last 30 days."
   ],
   "about": {
-   "shows": "Companies coming out of a weak patch: profit well up on a year ago, with a Prism score that was low a month ago and has risen since.",
+   "shows": "Companies coming out of a weak patch: profit well up on a year ago, with a Prism score that was low a month ago and has risen by 1 point or more since.",
    "use": [
     "Prism change shows how far the score has moved over the month.",
     "Very large profit growth often comes from a small, or loss-making, year-ago quarter.",
