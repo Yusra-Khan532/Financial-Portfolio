@@ -166,6 +166,12 @@ def summary(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
                     "pressure figures are the share of the last 10 s that tasks waited for that resource"}
 
 
+def public(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """The last hour for /api/jobs/status: the figures only (no names, paths or addresses), newest first."""
+    return {"samples": samples, "minutesUnderPressure": sum(1 for s in samples if under_pressure(s)), "limits": LIMITS,
+            "note": "the whole server's free memory and swap, CPU and disk waits, one sample a minute, newest first (finlit/hostwatch.py)"}
+
+
 async def recent(redis: Any, n: int = SAMPLES_MAX) -> List[Dict[str, Any]]:
     try:
         raw = await redis.lrange(REDIS_KEY, 0, n - 1) or []

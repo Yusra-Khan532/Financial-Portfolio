@@ -81,3 +81,9 @@ def test_the_watch_keeps_samples_newest_first_and_a_redis_error_never_ends_it(tm
     got = asyncio.run(H.recent(r))
     assert len(got) >= 2 and all(json.loads(json.dumps(x))["memAvailMb"] == 300 for x in got)
     asyncio.run(go(FakeRedis(fail=True)))   # every lpush fails: the task is still running when cancelled
+
+
+def test_the_public_hour_gives_the_samples_and_the_minutes_under_pressure():
+    rows = [{"t": "b", "memAvailMb": 900}, {"t": "a", "memAvailMb": 120, "memFull": 9.0}]
+    out = H.public(rows)
+    assert out["samples"] == rows and out["minutesUnderPressure"] == 1 and out["limits"] == H.LIMITS

@@ -77,7 +77,8 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
   `GET /api/admin/monitoring`, field `host`: `latest`, `worst` (each figure's highest value and its minute, `memAvailMbLowest` the least free memory),
   `minutesUnderPressure` and `recentPressure` (the minutes over `limits`: memory "full" 5%, disk "full" 20%, 200 pages a second swapped in, 20% CPU
   steal). Read `eventLoop` and `host` together: a hold in `eventLoop` is the website's own code; a slow minute with no hold but high `memFull`,
-  `ioFull` or `swapInPerS` is the server around it.
+  `ioFull` or `swapInPerS` is the server around it. The last hour of samples (figures only) is also public in `GET /api/jobs/status`, field `host`,
+  next to the disk figures in `system`.
 - **"Background jobs"**: a job is failing or overdue. Console → Data health and Console → Monitoring list it by name.
 - **"Scores export link locked"**: `/internal/export/scores/dates` answered without a key. That is a security fault: check `EXPORT_KEY` in `.env.aws`.
 - **k6 run red**: answers were slower than the limit (95% within 1.5 s from GitHub's US machines; the server is in Sydney, so about 0.4 s is distance)
