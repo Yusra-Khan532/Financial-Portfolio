@@ -121,6 +121,12 @@ FINAL_EARLIEST = datetime(2026, 12, 15, 0, 0, tzinfo=IST)
 FINAL_LATEST = datetime(2026, 12, 17, 0, 0, tzinfo=IST)
 FINEDGE_ENDS = datetime(2026, 12, 20, 23, 59, tzinfo=IST)
 META_FINAL = "finedge-capture:final-pass"
+# 17 Dec 2026: the final pass picked 237,203 answers on 15 Dec, but the capture makes about 7,000 to 27,000 calls a day (prism and the site come
+# first), so it cannot finish by FINEDGE_ENDS, and its order (lowest tier first) would leave the daily prices for last, never refreshed. The prices
+# are what still changes: from FINAL_PRICES_FROM (Friday 18 Dec, after the market's last close before the cut-off; 19 and 20 Dec are a weekend) the
+# final re-checks of FINAL_PRICES go first (lane -1), about 23,000 calls, so FinLit's copy ends with the last trading day.
+FINAL_PRICES_FROM = datetime(2026, 12, 18, 20, 0, tzinfo=IST)
+FINAL_PRICES = ("daily-quotes", "daily-price-ratios", "quote")
 META_CLASSIFY = "finedge-capture:classifications"   # when the stock-search classification requests were last planned from the held profiles
 EXPORT_DIR = os.getenv("FINEDGE_CAPTURE_EXPORT_DIR", "/data/exports/finedge_capture")
 DUTY_DAY, DUTY_NIGHT = 25 / 30, 50 / 55   # minutes working of every run plus its 5-minute gap
@@ -726,20 +732,23 @@ VERIFY_ENDPOINTS = ("ratios:pr", "ratios:le", "ratios:li", "ratios:ef", "basic-f
 VERIFY_BANK_INDEX = "NIFTYBANK"
 
 
-async def mark_verification(conn) -> Dict[str, int]:
+async def mark_verification(conn, now: Optional[datetime] = None) -> Dict[str, int]:
     """Owner, 3 Dec 2026: the platform's NIFTY 500 verification set is captured first: VERIFY_ENDPOINTS of every NIFTY 500 company (both bases)
     and the statements (financials:*) of its banks and lenders (FinLit's own isBank, or NIFTY Bank). They get lane 0; every other request lane 1.
     Nothing is skipped or removed and the tiers stay as they are: only the order in which pending requests are asked changes (lane, then tier,
-    then rank). Without the index list (NSE's file not loaded) nothing is marked and the order is the tiers' own. Returns the set's counts."""
+    then rank). Without the index list (NSE's file not loaded) nothing is marked and the order is the tiers' own. Returns the set's counts.
+    From FINAL_PRICES_FROM the final pass's re-checks of FINAL_PRICES get lane -1, ahead of everything (17 Dec 2026)."""
+    prices = (now or datetime.now(IST)) >= FINAL_PRICES_FROM
     banks = await conn.fetch(
         "SELECT DISTINCT upper(symbol) AS s FROM snapshots WHERE section = 'summary' AND (body::jsonb #>> '{dataQuality,isBank}') = 'true' "
         "UNION SELECT upper(symbol) FROM index_members WHERE index_code = $1", VERIFY_BANK_INDEX)
     await conn.execute(
         "WITH n AS (SELECT upper(symbol) AS s FROM index_members WHERE index_code = $1), "
-        "want AS (SELECT p.req_key, CASE WHEN p.symbol IN (SELECT s FROM n) AND (p.endpoint = ANY($2::text[]) OR "
+        "want AS (SELECT p.req_key, CASE WHEN $4 AND p.state = 'pending' AND p.recheck AND p.meta ? 'final' AND p.endpoint = ANY($5::text[]) THEN -1 "
+        "WHEN p.symbol IN (SELECT s FROM n) AND (p.endpoint = ANY($2::text[]) OR "
         "(p.endpoint LIKE 'financials:%' AND p.symbol = ANY($3::text[]))) THEN 0 ELSE 1 END AS lane FROM finedge_plan p) "
         "UPDATE finedge_plan p SET lane = w.lane FROM want w WHERE w.req_key = p.req_key AND p.lane IS DISTINCT FROM w.lane",
-        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks])
+        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES))
     r = await conn.fetchrow("SELECT count(*) AS planned, count(*) FILTER (WHERE state = 'pending') AS pending, "
                             "count(*) FILTER (WHERE state IN ('ok', 'empty')) AS done FROM finedge_plan WHERE lane = 0")
     return {"planned": int(r["planned"]), "pending": int(r["pending"]), "done": int(r["done"])}
@@ -1287,7 +1296,17 @@ async def completeness(conn, table: Optional[Dict[str, Dict[str, int]]] = None) 
         w[kind] = w.get(kind, 0) + int(r["n"])
         t = by_tier.setdefault(str(r["tier"]), {}).setdefault(r["state"], {})
         t[kind] = t.get(kind, 0) + int(r["n"])
+    # a final-pass or weekly re-check is pending but already holds its answer (17 Dec 2026: the page showed quote and company-profile as
+    # 0 captured while they were being refreshed): counted as captured, and as refreshing, never as left to capture
+    for r in await conn.fetch("SELECT endpoint, count(*) AS n FROM finedge_plan WHERE state = 'pending' AND recheck GROUP BY 1"):
+        e = eps.get(r["endpoint"])
+        if e is not None:
+            n = min(int(r["n"]), e["pending"])
+            e["captured"] += n
+            e["pending"] -= n
+            e["refreshing"] = n
     for ep, e in eps.items():
+        e.setdefault("refreshing", 0)
         at = newest.get(ep)
         e["newestFetchedAt"] = at.isoformat(timespec="seconds") if at else None
         e["complete"] = e["pending"] == 0 and e["failed"] == 0
@@ -1300,10 +1319,12 @@ async def completeness(conn, table: Optional[Dict[str, Dict[str, int]]] = None) 
         left = int(await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE recheck AND meta ? 'final' AND state = 'pending'") or 0)
         final = {**{k: fp.get(k) for k in ("at", "picked", "same", "changed", "unanswered", "lastAt")}, "left": left}
     return {"complete": bool(eps) and pending == 0 and failed == 0, "pending": pending, "failed": failed, "emptyOutOfRange": out_of_range,
+            "refreshing": sum(e["refreshing"] for e in eps.values()), "finalPricesFrom": FINAL_PRICES_FROM.isoformat(),
             "endpoints": dict(sorted(eps.items(), key=lambda kv: (kv[1]["tier"], kv[0]))), "byTier": dict(sorted(by_tier.items())),
             "finalPass": final, "finalPassFrom": FINAL_EARLIEST.isoformat(), "finalPassLatest": FINAL_LATEST.isoformat(), "finedgeEnds": FINEDGE_ENDS.isoformat(),
-            "rule": "complete = nothing pending and nothing failed; an empty request is FinEdge having nothing (404 or no rows), covered by another "
-                    "request, or out of range proven by FinEdge's own refusal"}
+            "rule": "complete = nothing left to capture and nothing failed (a re-check being refreshed already holds its answer: captured, and "
+                    "counted in refreshing); an empty request is FinEdge having nothing (404 or no rows), covered by another request, or out of range "
+                    "proven by FinEdge's own refusal"}
 
 
 async def record_day(conn, stats: Dict[str, Any], seconds: float, now: datetime) -> None:
@@ -1596,7 +1617,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                         fy["gapError"] = type(exc).__name__
                     stats["fromYear"] = fy
                     try:                                  # the verification set first (lane 0); a failure only leaves the tiers' own order
-                        stats["verification"] = await mark_verification(conn)
+                        stats["verification"] = await mark_verification(conn, now_ist())
                     except Exception as exc:              # nosec B110 - the order is a preference, never a reason to stop the capture
                         log.warning("finedge capture: verification set not marked: %s", type(exc).__name__)
                 async with store.pool.acquire() as conn:
