@@ -808,6 +808,13 @@ Given to the founder on 18 Dec 2026, from about 04:00 IST, while P9's resume ran
 
 - **P9 resume:** Perplexity to Q20 and X1–X6; Copilot to Q60 and X1–X6 with personalization off; then the P9 final report and the outreach tab refreshed with the new rows.
 - **P4 parts C and D:** first tried 18 Dec 03:56 IST; it stopped before part C because it was outside 21:30–23:00 IST (rule 5) and changed nothing. Rescheduled for 18 Dec 21:35 IST. On 18 Dec (about 05:00 IST) it was split: Part D (Bing Site Scan, robots.txt tester, IndexNow page; read only, any time) runs at once, so the 500-page scan does not overlap tonight's deploy; Part C (DNSSEC) alone runs at 21:35 IST. Parts A and B are done and are not repeated.
+  - *P4 part D report (18 Dec 2026, about 04:50 IST):*
+    - **robots.txt tester (as Bingbot), all 10 addresses as expected:**
+      - Allowed: /, /stocks/TCS, /sip-calculator, /compare and /dcf-calculator.
+      - Blocked: /compare?c=TCS,INFY, /version.json, /research/stress-lab/KRBL, /funds/compare?ids=1,2 and /account.
+      - The live robots.txt fetched with 0 errors and 0 warnings.
+    - **Site Scan: not started.** Bing showed "Quota left : 10 pages.", so a 500-page scan was not possible; no scan exists yet. Bing also says its Site Scan crawler does not yet use Bingbot IP addresses. Not needed: Search Console's reports (P1-C) and the site's own audit cover the same checks. P12 tries again if the quota resets.
+    - **IndexNow page:** shows only its introduction, with no submissions and no key message. That is expected: FinLit's IndexNow (S4 part 1, PR #1619) goes live in the 18 Dec window, and the server's own job log is where its sends are checked. Nothing was pressed ("Get Started" was left alone).
 - **P10-B, outreach contacts (find only):** a new tab "Outreach contacts" with, for the 10 pages of P10, the page's date, the tools it lists, whether FinLit is named, how the site takes suggestions (form, "write for us", editor's email as shown, none), and any paid-listing rule. The 5 competitor pages get no contact.
   - *P10-B report (18 Dec 2026):* new tab "Outreach contacts", 10 rows; no page names FinLit (0 of 10). How the 5 independent pages take suggestions (contact addresses are in the sheet, not here):
     1. myplexus.com (page of 27 Oct 2026): contact form (`/contact`) and a contact email; no paid-listing rule shown.
