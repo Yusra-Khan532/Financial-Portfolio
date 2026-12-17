@@ -70,7 +70,8 @@ describe("task #487 section 2: Understanding the Sortino ratio", () => {
     expect(t).toMatch(/least return you would accept, for example 5% a year\. Any period that earns less counts as downside/);
     expect(t).toMatch(/Higher means more excess return for each unit of downside; near zero or negative means little or none/);
     const tips = within(guide()).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"));
-    expect(tips).toEqual(["What is Downside deviation?", "What is Sharpe ratio?", "What is MAR?"]);
+    // task #660 T (19-if2) changed this: "downside risk" is plain in the guide; Downside deviation keeps its one (i), on the result
+    expect(tips).toEqual(["What is Sharpe ratio?", "What is MAR?"]);
   });
   it("is closed the first time (task #732: the tour explains the page now), opens with Show guide, collapses with Hide guide, and stays as the visitor left it", () => {
     localStorage.removeItem("finlit.ratios.guide.guest");
@@ -201,7 +202,7 @@ describe("task #487 section 4: the inputs (task #486's input card, kept as the t
   it("the two downside methods are explained by their own (i)", () => {
     page("sortino");
     const row = document.querySelector(".rrc-optrow") as HTMLElement;
-    expect(within(row).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"))).toEqual(["What is All periods?", "What is Periods below the MAR?"]);
+    expect(within(row).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"))).toEqual(["What is All periods?", "What is Dividing by the periods below the MAR?"]);   // task #660 T (19-if2): named for the method, apart from the count of periods below the MAR on the result
     expect(TIPS.all.what).toMatch(/every period \(n\)/);
     expect(TIPS.belowOnly.what).toMatch(/larger downside deviation and a lower ratio/);
   });
@@ -438,4 +439,17 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
     expect(block).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/);
     expect(css).not.toMatch(/\.rrc-sel\b/);
   });
+});
+
+describe("task #660 T (19-if1, 19-if2): one (i) per measure, none on the section bar", () => {
+  for (const kind of ["sharpe", "sortino"] as const) {
+    it(`${kind}: the section bar (Calculator, Results, Period-wise breakdown, Methodology, FAQ) has no (i), and no term has two`, () => {
+      page(kind);                                                            // the guide is open here (beforeEach), so its terms count too
+      expect(document.querySelectorAll(".rrc-wrap > nav .info")).toHaveLength(0);
+      const names = [...document.querySelectorAll(".rrc-page button.info")].map((b) => b.getAttribute("aria-label"));
+      expect(names.length).toBeGreaterThan(5);
+      expect(names.filter((n, i) => names.indexOf(n) !== i), "repeated (i)").toEqual([]);
+      for (const n of ["Calculator", "Results", "Period-wise breakdown", "Methodology", "FAQ"]) expect(screen.queryByRole("button", { name: `What is ${n}?` }), n).toBeNull();
+    });
+  }
 });

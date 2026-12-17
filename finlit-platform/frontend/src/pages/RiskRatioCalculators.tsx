@@ -164,7 +164,8 @@ export const TIPS = {
   belowMar: tip("belowmar", "Periods below the MAR", "How many periods returned less than the MAR for one period. Only these add to the downside deviation."),
   belowRf: tip("belowrf", "Periods below the rate", "How many periods returned less than the risk-free rate for one period."),
   all: tip("all", "All periods", "Divides the sum of squared shortfalls by every period (n). Periods at or above the MAR count as zero but stay in the count. The standard method."),
-  belowOnly: tip("belowonly", "Periods below the MAR", "Divides the sum of squared shortfalls only by the number of periods that fell below the MAR. This gives a larger downside deviation and a lower ratio."),
+  belowOnly: tip("belowonly", "Dividing by the periods below the MAR",   // task #660 T (19-if2): the method, not the count of periods (belowMar)
+    "Divides the sum of squared shortfalls only by the number of periods that fell below the MAR. This gives a larger downside deviation and a lower ratio."),
   sample: tip("sample", "Sample (n − 1)", "Divides the sum of squared distances by n − 1: the standard for a set of past returns."),
   population: tip("population", "Population (n)", "Divides by n, every period: a slightly smaller standard deviation and a slightly higher ratio."),
 } satisfies Record<string, Glossary>;
@@ -191,14 +192,14 @@ function Guide({ kind }: { kind: Kind }) {
   const { open, set } = useOpenPref("finlit.ratios.guide", member, false);   // task #732: closed the first time now the guided tour exists, then as the member left it
   const body = useId();
   const what: [string, string, ReactNode][] = sortino ? [
-    ["gauge", "What it measures.", <>How much return an investment earned above a minimum acceptable return, for each unit of <Term g={TIPS.dd}>downside risk</Term>.</>],
+    ["gauge", "What it measures.", <>How much return an investment earned above a minimum acceptable return, for each unit of downside risk.</>],   /* task #660 T (19-if2): plain here; Downside deviation has its (i) on the result */
     ["decline", "Why downside risk matters.", "Losses are what most investors mind. A big up-month is not a risk, so only the periods that fall below the minimum count."],
     ["compare", "How it differs from the Sharpe ratio.", <>The <Term g={TIPS.sharpe}>Sharpe ratio</Term> divides by all volatility, up and down. The Sortino ratio divides only by the downside part.</>],
     ["percent", "What the MAR means.", <>The <Term g={TIPS.mar}>Minimum Acceptable Return</Term> is the least return you would accept, for example 5% a year. Any period that earns less counts as downside.</>],
     ["growth", "Reading the result.", "Higher means more excess return for each unit of downside; near zero or negative means little or none. Compare like with like: the same frequency, period and MAR."],
   ] : [
     ["gauge", "What it measures.", <>How much return an investment earned above the <Term g={TIPS.rf}>risk-free rate</Term>, for each unit of volatility.</>],
-    ["activity", "Why total volatility.", <>Every swing around the average counts as risk, upward ones too: the <Term g={TIPS.sd}>standard deviation</Term> of all returns.</>],
+    ["activity", "Why total volatility.", <>Every swing around the average counts as risk, upward ones too: the standard deviation of all returns.</>],   /* task #660 T (19-if2): plain here; Standard deviation has its (i) on the result */
     ["compare", "How it differs from the Sortino ratio.", <>The <Term g={TIPS.sortino}>Sortino ratio</Term> counts only the falls below a minimum acceptable return. The Sharpe ratio counts every swing.</>],
     ["percent", "What the risk-free rate means.", "The return of a short-term government bill for the same period, such as India's 91-day Treasury bill. Only the return above it counts."],
     ["growth", "Reading the result.", "Higher means more excess return for each unit of volatility; near zero or negative means little or none. Compare like with like: the same frequency, period and rate."],
