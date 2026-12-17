@@ -11,7 +11,7 @@ export type WidgetPref = { id: string; on: boolean; size: WidgetSize };
 export type Prefs = { palette: PaletteId; density: Density; alerts: boolean; screenAlerts: boolean; profitGap: boolean; rotationCorner: boolean; rotationRank: boolean; digest: boolean; dashboard: WidgetPref[]; /** industries watched from an industry page ("Add to watch"): their Sector Rotation alerts come too */ sectorWatch: string[]; /** which version of the dashboard layout `dashboard` follows (task #195: 2) */ dashV: number;
   /** task #248: which portfolios the dashboard's Step 1 reads, per kind ("all", or portfolio ids) */ dashPortfolios: DashPortfolios;
   /** task #251: themes followed on Discover (slugs); stored with the account, no alert reads them yet */ followThemes: string[];
-  /** task #333: Sector Pulse "Alert me", one entry per alert: "<state|box|top5>:<sectors|industries>:<slug>" (finlit/sector_alerts.py) */ sectorAlerts: string[];
+  /** task #333: Sector Pulse "Alert me", one entry per alert: "<state|box|top5|flag|bounce|top3|week>:<sectors|industries>:<slug>" (finlit/sector_alerts.py; flag, bounce, top3 and week: task #753) */ sectorAlerts: string[];
   /** task #277: views of a page opened once ("mi:equity"); a view not in it shows "Not opened yet" */ viewsSeen: string[];
   /** task #315: Word of the Day bookmarks (glossary term ids, newest first, at most 200); shown on the dashboard under "Your bookmark" */ wordBookmarks: string[];
   /** task #315: the India date (YYYY-MM-DD) the member last opened the Word of the Day; the header's gold dot shows until today's is opened */ wordSeen: string;
@@ -135,7 +135,7 @@ export const setBlockHidden = (id: string, hidden: boolean) => { const xs = stat
 /** An F&O Academy lesson id, and a quiz score "<lesson>:<best>:<of>" (backend PrefsIn.academyDone / academyQuiz use the same patterns). */
 export const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
 export const QUIZ_SCORE = /^[a-z0-9][a-z0-9-]{0,47}:[0-9]:[1-9]$/;
-export const SECTOR_ALERT = /^(state|box|top5):(sectors|industries):[a-z0-9][a-z0-9-]{0,79}$/;
+export const SECTOR_ALERT = /^(state|box|top5|flag|bounce|top3|week):(sectors|industries):[a-z0-9][a-z0-9-]{0,79}$/;
 function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
   return { palette: isPalette(raw?.palette) ? raw!.palette! : "gold", density: raw?.density === "compact" ? "compact" : "comfortable", alerts: raw?.alerts !== false, screenAlerts: raw?.screenAlerts !== false, profitGap: raw?.profitGap !== false, rotationCorner: raw?.rotationCorner !== false, rotationRank: raw?.rotationRank === true, digest: raw?.digest === true, dashboard: (raw?.dashV ?? 0) >= DASH_V ? normaliseLayout(raw?.dashboard) : (raw?.dashV ?? 0) >= 2 ? to609(normaliseLayout(raw?.dashboard)) : migrateLayout(raw?.dashboard), dashV: DASH_V, sectorWatch: [...new Set((Array.isArray(raw?.sectorWatch) ? raw!.sectorWatch : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 60),
     dashPortfolios: { equity: pfChoice(raw?.dashPortfolios?.equity), mf: pfChoice(raw?.dashPortfolios?.mf), etf: pfChoice(raw?.dashPortfolios?.etf) } , followThemes: [...new Set((Array.isArray(raw?.followThemes) ? raw!.followThemes : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 40),

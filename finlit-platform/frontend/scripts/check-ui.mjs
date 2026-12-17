@@ -2,7 +2,7 @@
 // Task #310: the UI build check. Flags style values that are not in the design rules (src/styles/ui-tokens.css):
 //   raw colour      a colour written as hex, rgb() or hsl() outside the token files          -> use var(--...)
 //   radius          border-radius with a number                                              -> var(--ui-r-mark | --r-ctl | --r-card | --ui-r-pill), 50%, 0
-//   font-size       font-size with a number                                                  -> var(--fs-...), inherit, 1em, 100%
+//   font-size       font-size with a number                                                  -> var(--fs-...), inherit, revert, 1em, 100%
 //   font-weight     a weight other than 400, 500, 600, 700                                   -> those four, or var(--ui-fw-...)
 //   chart colour on a control   --k*, --c*, --p-*, --pz-*, --pzr-*, --band-*, --ld-* on a button, tab, pill or link selector
 //
@@ -60,7 +60,7 @@ const RADIUS = prop("border(?:-(?:top|bottom)-(?:left|right))?-radius", "border(
 const SIZE = prop("font-size", "fontSize");
 const WEIGHT = prop("font-weight", "fontWeight");
 const COLOUR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(/;
-const OK_RADIUS = /^(var\(--(ui-r-mark|ui-r-pill|r-ctl|r-card)\)|50%|0(px)?|inherit)(\s+(var\(--(ui-r-mark|ui-r-pill|r-ctl|r-card)\)|0(px)?))*$/;
+const OK_RADIUS = /^(var\(--(ui-r-mark|ui-r-pill|r-ctl|r-card)\)|50%|0(px)?|inherit|revert)(\s+(var\(--(ui-r-mark|ui-r-pill|r-ctl|r-card)\)|0(px)?))*$/;
 const clean = (v) => v.replace(/!important/, "").replace(/['"`,]/g, "").trim();
 
 /** Findings in one file's text. `css` picks the CSS reading; `isToken` allows raw colours. */
@@ -90,7 +90,7 @@ export function checkText(text, { css = false, isToken = false } = {}) {
     }
     if ((m = t.match(SIZE))) {
       const v = clean(m[1]);
-      if (!/^(var\(--(ui-)?fs-[\w-]+\)?|inherit|1em|100%)$/.test(v)) add("font-size", v);
+      if (!/^(var\(--(ui-)?fs-[\w-]+\)?|inherit|revert|1em|100%)$/.test(v)) add("font-size", v);
     }
     if ((m = t.match(WEIGHT))) {
       const v = clean(m[1]);
