@@ -31,9 +31,9 @@ export const MARKETS_HEAD = "World indices, US futures, currencies, rates, commo
 const EXTRA_TABS = [{ id: "gauges", label: "FinLit gauges", line: "Gauges FinLit works out itself from the prices on this screen and other public sources" },
   { id: "em", label: "Emerging markets", line: "India beside sixteen other emerging economies: their main index and the World Bank's yearly figures" }];
 const WORD = { up: "Up", down: "Down", flat: "Flat" } as const;
-/** Task #660 part R (24-i1, 24-i3): the site's one i, with the pack's texts. Describes, never advises. */
+/** Task #660 part R (24-i1, 24-i3): the site's one i, with the pack's texts. Describes, never advises: the pack's "early hint of how the Nifty may open" is a forecast, so the GIFT text says what the figure is instead (test_world_wording). */
 const TIP = {
-  gift: { key: "wmk-gift", label: "GIFT Nifty", what: "Nifty 50 futures traded in GIFT City outside Indian market hours – an early hint of how the Nifty may open." },
+  gift: { key: "wmk-gift", label: "GIFT Nifty", what: "Nifty 50 futures traded in GIFT City, also in the hours when Indian markets are closed. It shows where those futures trade; FinLit does not say how the market opens." },
   volatility: { key: "wmk-vol", label: "the Volatility tab", what: "How much each market has been swinging." },
 };
 const dayOf = (iso: string | null | undefined) => asOfText({ asOf: iso ? iso.slice(0, 10) : null, asOfKind: "day" });
