@@ -109,7 +109,12 @@ describe("analysis", () => {
     const s = scenarios(BASE, cases);
     const ivs = cases.map((c) => compute({ ...BASE, g1: c.g1, g2: c.g2, r: c.r }).iv);
     expect(s.weighted).toBeCloseTo(0.25 * ivs[0] + 0.5 * ivs[1] + 0.25 * ivs[2], 9);
-    expect(scenarios(BASE, cases.map((c) => ({ ...c, probability: 30 }))).weighted).toBeNull();   // must add up to 100
+    // task #732 (QA Q27): weights that do not add to 100 are scaled, as on the reverse valuation: 30/30/30 is a plain average of the three values
+    const even = scenarios(BASE, cases.map((c) => ({ ...c, probability: 30 })));
+    expect(even.weighted).toBeCloseTo((ivs[0] + ivs[1] + ivs[2]) / 3, 9);
+    expect(even.scaled).toBe(true);
+    expect(scenarios(BASE, cases.map((c, k) => ({ ...c, probability: k === 0 ? -10 : 55 }))).weighted).toBeNull();   // a negative weight: no value
+    expect(scenarios(BASE, cases.map((c) => ({ ...c, probability: 0 }))).weighted).toBeNull();                       // nothing to weigh
   });
   it("CAPM cost of equity and WACC", () => {
     const c = costOfCapital({ rf: 6.8, beta: 1.2, erp: 7, kd: 9, tax: 25.17, debtWeight: 20 });

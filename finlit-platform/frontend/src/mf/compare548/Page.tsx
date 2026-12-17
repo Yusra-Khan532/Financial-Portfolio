@@ -310,10 +310,16 @@ export function FundCompare548() {
           </div>
           <p className="mfc-tiny mfc-foot">Rank 1 leads among the schemes compared. Green and orange in “Compare against” mean better or worse on that one measure. Past figures, not a verdict.{dateLine ? ` ${dateLine}.` : ""}</p>
 
-          <div className="mfc-card mfc-learn">
-            <div><div className="mfc-hd"><h3>Methodology</h3></div>{METHOD.map(([q, a]) => <Dd key={q} title={q}><p className="mfc-small mfc-muted">{a}</p></Dd>)}</div>
-            <div><div className="mfc-hd"><h3>Common questions</h3></div>{FAQ.map(([q, a]) => <Dd key={q} title={q}><p className="mfc-small mfc-muted">{a}</p></Dd>)}</div>
-          </div>
+          {/* task #698 (Chinmay, 13 Dec 2026: "give a dropdown for this so as to optimize space overall"): Methodology and Common questions fold into one
+              drop-down, closed on arrival, built as the Disclaimer drop-down under it; opened, it shows the two columns as before */}
+          <details className="mfc-disc mfc-learnd">
+            <summary><span className="mfc-ic" aria-hidden="true">i</span><span className="mfc-dsum"><b>Methodology and common questions</b>
+              <span>How the score, the data, the ₹100 chart and the ranks are worked out, and {FAQ.length} common questions answered.</span></span><Chev /></summary>
+            <div className="mfc-learn">
+              <div><div className="mfc-hd"><h3>Methodology</h3></div>{METHOD.map(([q, a]) => <Dd key={q} title={q}><p className="mfc-small mfc-muted">{a}</p></Dd>)}</div>
+              <div><div className="mfc-hd"><h3>Common questions</h3></div>{FAQ.map(([q, a]) => <Dd key={q} title={q}><p className="mfc-small mfc-muted">{a}</p></Dd>)}</div>
+            </div>
+          </details>
         </>)}
 
         <Disclaimer dates={sources} />

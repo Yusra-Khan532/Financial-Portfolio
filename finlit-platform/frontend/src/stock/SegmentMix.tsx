@@ -1,7 +1,8 @@
+import { NoteDot } from "../components/DotNote";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "../lib/icons";
 import { labelEvery } from "../lib/chartAxis";
-import { cr, nf, num, signed } from "../lib/format";
+import { MINUS, cr, nf, num, signed } from "../lib/format";
 import type { Segments } from "../lib/api";
 import {
   axisCr, axisPct, cagrText, chartModel, chartSummary, mixStatus, niceTicks, pp, sortRows, tableRows,
@@ -152,7 +153,7 @@ function TrendTable({ rows, latest, sort, setSort }: { rows: TableRow[]; latest:
             <tr key={r.name} className={r.notReported ? "gone" : ""} style={{ "--bc": r.color } as React.CSSProperties}>
               <th scope="row" className="fp-l" data-l="Segment"><i className="mx-dot" aria-hidden="true" /><span>{r.name}</span>{r.flag && <small className="mx-fl" title={r.flag}><Icon name="alert" /> Definition may have changed</small>}</th>
               {r.notReported ? (
-                <td className="mx-gone" colSpan={7} data-l=""><span className="chip ghost">{r.trendLabel || "Discontinued / merged"}</span> Not reported in {latest}{r.lastReported ? `. Last reported in ${r.lastReported}${r.lastRevenue != null ? ` (${rs(r.lastRevenue)})` : ""}` : ""}.</td>
+                <td className="mx-gone" colSpan={8} data-l=""><span className="chip ghost">{r.trendLabel || "Discontinued / merged"}</span> Not reported in {latest}{r.lastReported ? `. Last reported in ${r.lastReported}${r.lastRevenue != null ? ` (${rs(r.lastRevenue)})` : ""}` : ""}.</td>
               ) : (<>
                 <td data-l={`Revenue ${latest}`}>{rs(r.revenue)}</td>
                 <td data-l="Share now">{r.sharePct == null ? "—" : nf(r.sharePct, 1) + "%"}</td>
@@ -168,6 +169,24 @@ function TrendTable({ rows, latest, sort, setSort }: { rows: TableRow[]; latest:
       </table>
     </div>
   );
+}
+
+/** Task #725 (change 43): one segment insight sentence as a tile: what it is, the segment, the key figure and a short from-to line. A sentence of another shape keeps its full text. */
+export type InsTile = { k: "good" | "warn" | "info" | "mute"; l: string; n: string; f: string; s: string; t: string };
+const TILE_ORDER: Record<InsTile["k"], number> = { info: 1, good: 2, warn: 3, mute: 4 };
+export function insightTile(sentence: string): InsTile {
+  const t = sentence.trim().replace(/\s+/g, " "); let m: RegExpMatchArray | null;
+  if ((m = t.match(/^(.+?) had the fastest revenue growth among the segments, ([\d.]+% a year) from (FY\d+) to (FY\d+) \((.+?) to (.+?)\)\.?$/))) return { k: "good", l: "Fastest growth", n: m[1], f: m[2], s: `${m[3]} → ${m[4]} · ${m[5]} → ${m[6]}`, t };
+  if ((m = t.match(/^(.+?) gained the most share of segment revenue: from ([\d.]+%) to ([\d.]+%) \(([\d.]+) percentage points? up\) over (FY\d+) to (FY\d+)\.?$/))) return { k: "good", l: "Gained most share", n: m[1], f: `+${m[4]} pts`, s: `${m[2]} → ${m[3]} of revenue · ${m[5]} → ${m[6]}`, t };
+  if ((m = t.match(/^(.+?) lost the most share of segment revenue: from ([\d.]+%) to ([\d.]+%) \(([\d.]+) percentage points? down\) over (FY\d+) to (FY\d+)\.?$/))) return { k: "warn", l: "Lost most share", n: m[1], f: `${MINUS}${m[4]} pts`, s: `${m[2]} → ${m[3]} of revenue · ${m[5]} → ${m[6]}`, t };
+  if ((m = t.match(/^The largest segment \((.+)\) stayed at about ([\d.]+%) of segment revenue between (FY\d+) and (FY\d+)\.?$/))) return { k: "info", l: "Largest segment", n: m[1], f: `${m[2]} of revenue`, s: `About the same share, ${m[3]} → ${m[4]}`, t };
+  if ((m = t.match(/^(.+?) (?:are|is) not reported in (FY\d+); (.+?)\.?$/))) {
+    const yrs: string[] = [];
+    const nm = m[1].replace(/\s*\(last reported (FY\d+)\)/g, (_x, y: string) => { yrs.push(y); return ""; }).replace(/ and /g, ", ");
+    const why = m[3].replace(/^the company may have merged (them|it) into another segment or stopped reporting$/i, "May have been merged into another segment, or no longer reported").replace(/^./, (c) => c.toUpperCase());
+    return { k: "mute", l: `Not reported in ${m[2]}`, n: nm, f: "", s: (yrs.length ? `Last reported ${yrs.join(" and ")}. ` : "") + why + ".", t };
+  }
+  return { k: "mute", l: "Insight", n: "", f: "", s: t, t };
 }
 
 /** The history half of the segment card: how the mix has changed (chart), segment trends (table), insights and honest empty states. */
@@ -210,7 +229,10 @@ export function SegmentHistory({ seg }: { seg?: Segments }) {
   if (ins && status === "ok" && (ins.sentences.length > 0 || ins.cautions.length > 0)) views.push({ key: "insights", label: "Insights", content: <>
         <div className="mx-ins">
           <h4><Icon name="info" /> Insights</h4>
-          {ins.sentences.length > 0 && <ul>{ins.sentences.map((s) => <li key={s}>{s}</li>)}</ul>}
+          {ins.sentences.length > 0 && <div className="mx-tiles" role="list">{ins.sentences.map(insightTile).sort((a, b) => TILE_ORDER[a.k] - TILE_ORDER[b.k]).map((o) => (
+            <div key={o.t} className={"mx-it t-" + o.k} role="listitem" title={o.t}>
+              <span className="mx-it-l"><i aria-hidden="true" />{o.l}</span>{o.n && <b className="mx-it-n">{o.n}</b>}{o.f && <span className="mx-it-f">{o.f}</span>}<span className="mx-it-s">{o.s}</span>
+            </div>))}</div>}
           {ins.cautions.length > 0 && <div className="mx-caut"><b><Icon name="alert" /> Read with care</b><ul>{ins.cautions.map((c) => <li key={c}>{c}</li>)}</ul></div>}
         </div>
     </> });
@@ -218,7 +240,8 @@ export function SegmentHistory({ seg }: { seg?: Segments }) {
     <div className="mx">
       {views.length > 1 ? <TabGroup label="Segments" variant="highlighted" views={views} /> : views[0].content}
       {!ins && many && status === "ok" && <p className="mx-foot faint">Growth rates and trend tags appear here once this report is refreshed.</p>}
-      <p className="mx-foot faint">{ins?.basis || "Shares are of the sum of the segment revenues, which can differ from reported revenue because inter-segment sales are removed."} Information only, not advice.</p>
+      {/* Task #725 (change 29): the basis note is behind the grey dot; the disclaimer stays in view */}
+      <p className="mx-foot faint">Information only, not advice.<NoteDot>{ins?.basis || "Shares are of the sum of the segment revenues, which can differ from reported revenue because inter-segment sales are removed."}</NoteDot></p>
     </div>
   );
 }

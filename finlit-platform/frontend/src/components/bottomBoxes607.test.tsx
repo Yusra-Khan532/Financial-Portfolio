@@ -22,7 +22,7 @@ describe("task #607: one box for the questions, the Disclaimer straight under th
     for (const d of ["border: 0", "background: none", "width: auto", "box-shadow: none"]) expect(rule![1]).toContain(d);
   });
   it("the dashboard draws the Disclaimer box right after its questions and before the sources line", () => {
-    const faq = dash.indexOf("<PageFaqs inline />"), disc = dash.indexOf("<PageDisclaimer inline />"), fine = dash.indexOf('className="dsh-fine"');
+    const faq = dash.indexOf("<FdFaq "), disc = dash.indexOf("<PageDisclaimer inline />"), fine = dash.indexOf('className="dsh-fine"');
     expect(faq).toBeGreaterThan(0);
     expect(disc).toBeGreaterThan(faq);
     expect(fine).toBeGreaterThan(disc);

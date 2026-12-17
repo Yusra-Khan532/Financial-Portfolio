@@ -1,11 +1,10 @@
 import { HScroll } from "../components/HScroll";
 import "../styles/task502dsec.css";   // task #502 (dev-44 Part D follow-up): the report's section fixes, each rule scoped to its component's own classes
 import { ChartHelp } from "../components/ChartHelp";
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useReportBasis, useReportPeriod } from "../lib/reportView";
 import { Icon } from "../lib/icons";
 import { MiniBars, type BarSeries } from "../charts/MiniBars";
-import { Plain } from "../components/Plain";
 import { MINUS, cr, nf, num, dateFormat } from "../lib/format";
 import { useSection, type Events, type Financials, type Ratios, type Table } from "../lib/api";
 import { useBasis, type Basis } from "../lib/basis";
@@ -80,8 +79,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
   const cols = [last, last - 1, yoy].filter((i) => i >= 0);
   return (
     <section className="block">
-      <SectionHead id="quarter" no="Latest quarter" icon="notes" tier="basic" sub={`Quarter ended ${end}. Compared with the previous quarter and the same quarter a year earlier.`} aside={<PlfSlot />} />
-      {rvY != null && npY != null && <Plain tone={npY >= 0 ? "good" : "warn"}>In the latest quarter, sales {rvY >= 0 ? "grew" : "fell"} {nf(Math.abs(rvY), 1)}% and profit {npY >= 0 ? "rose" : "fell"} {nf(Math.abs(npY), 1)}% compared with the same quarter last year.{opm[last] != null && opm[yoy] != null ? ` The operating margin ${(opm[last] as number) >= (opm[yoy] as number) ? "widened" : "narrowed"} from ${nf(opm[yoy] as number, 1)}% to ${nf(opm[last] as number, 1)}%.` : ""}</Plain>}
+      <SectionHead id="quarter" no="Latest quarter" icon="notes" tier="basic" sub={`Quarter ended ${end}. Compared with the previous quarter and the same quarter a year earlier.`} aside={<PlfSlot />} simple={rvY != null && npY != null ? { tone: npY >= 0 ? "good" : "warn", text: <>In the latest quarter, sales {rvY >= 0 ? "grew" : "fell"} {nf(Math.abs(rvY), 1)}% and profit {npY >= 0 ? "rose" : "fell"} {nf(Math.abs(npY), 1)}% compared with the same quarter last year.{opm[last] != null && opm[yoy] != null ? ` The operating margin ${(opm[last] as number) >= (opm[yoy] as number) ? "widened" : "narrowed"} from ${nf(opm[yoy] as number, 1)}% to ${nf(opm[last] as number, 1)}%.` : ""}</> } : null} />
       <div className="qk">{tiles.map((t) => (
         <div className={"qt" + (t.k === "Revenue" || t.k === "Net profit" ? " hl" : "")} key={t.k} style={{ "--qc": t.c } as React.CSSProperties}>
           <div className="qt-h"><span className="qt-i"><Icon name={t.ic} /></span><span className="label">{t.k}</span></div>
@@ -92,17 +90,19 @@ export function QuarterSection({ f }: { f?: Financials }) {
         </div>))}</div>
       <IndustryCard read={ind} />
       <div className="card acc acc-key qtab">
-        <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Profit and loss for the quarter<ChartHelp id="quarter-table" /></h3><span className="s">₹ Crore · The latest quarter’s change in its own two columns</span></div>
-        {/* task #502 (dev-44 R12): the two changes of each latest figure were two lines under it, so every row was three lines tall and the changes
-            could not be read down a column; they are two narrow columns now, right after the latest figure */}
-        <HScroll className="" label="table"><table className="qtt qtt-chg"><thead><tr><th className="fp-l">Line</th>{cols.map((i, j) => j === 0
-            ? <Fragment key={i}><th className="latest">{q.periods[i]} (latest)</th><th className="qtt-c" scope="col">vs last quarter</th><th className="qtt-c" scope="col">vs year ago</th></Fragment>
+        <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Profit and loss for the quarter<ChartHelp id="quarter-table" /></h3><span className="s">₹ Crore · Change shown under each latest figure</span></div>
+        {/* task #725 (change 32): the two change columns are gone; both changes sit in small type under each latest figure, so the table is narrower and
+            reads across (they were two narrow columns after the latest figure, task #502 dev-44 R12) */}
+        <HScroll className="" label="table"><table className="qtt qtt-sub"><thead><tr><th className="fp-l">Line</th>{cols.map((i, j) => j === 0
+            ? <th key={i} className="latest">{q.periods[i]} (latest)<small className="qtt-subh">change vs last quarter · vs year ago</small></th>
             : <th key={i}>{q.periods[i]}{j === 1 ? " (last quarter)" : " (year ago)"}</th>)}</tr></thead>
           <tbody>{lines.map(([k, v, b]) => { const qoq = chg(v[last], v[last - 1]), yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
-            const cell = (c: number | null, label: string, why: string) => <td className="qtt-c">{c == null ? <span className="faint" title={why} aria-label={`No figure: ${why}`}>—</span> : <span className={"chg " + (c >= 0 ? "pos" : "neg")} title={label}>{c >= 0 ? "+" : MINUS}{nf(Math.abs(c), 1)}%</span>}</td>;
-            return <tr key={k} className={(b ? "sub" : "") + (k === "Revenue" || k === "Net profit" ? " hl" : "")}><td className="fp-l">{k}</td>{cols.map((i, j) => { const x = v[i]; const fig = <td key={i} className={j === 0 ? "latest" : ""}>{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}</td>;
-              return j === 0 ? <Fragment key={i}>{fig}{cell(qoq, "vs last quarter", "a quarter's figure is missing or negative")}{cell(yoyC, "vs year ago", yoy < 0 ? "the same quarter a year earlier is not in the filings" : "a quarter's figure is missing or negative")}</Fragment> : fig; })}</tr>; })}</tbody></table></HScroll>
-        <p className="faint" style={{ fontSize: "var(--fs-12)", margin: "10px 0 0" }}>The two change columns: how much the latest-quarter figure changed against the previous quarter, and against the same quarter a year earlier. Figures are as reported on the exchange filing.</p>
+            const part = (c: number | null, label: string, why: string) => c == null ? <span className="faint" title={why} aria-label={`${label}: no figure, ${why}`}>—</span> : <span className={"chg " + (c >= 0 ? "pos" : "neg")} title={label} aria-label={`${label} ${c >= 0 ? "+" : MINUS}${nf(Math.abs(c), 1)}%`}>{c >= 0 ? "+" : MINUS}{nf(Math.abs(c), 1)}%</span>;
+            return <tr key={k} className={(b ? "sub" : "") + (k === "Revenue" || k === "Net profit" ? " hl" : "")}><td className="fp-l">{k}</td>{cols.map((i, j) => { const x = v[i];
+              return j === 0 ? <td key={i} className="latest">{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}
+                <span className="qtt-chgs">{part(qoq, "vs last quarter", "a quarter's figure is missing or negative")}<i aria-hidden="true">·</i>{part(yoyC, "vs year ago", yoy < 0 ? "the same quarter a year earlier is not in the filings" : "a quarter's figure is missing or negative")}</span></td>
+                : <td key={i}>{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}</td>; })}</tr>; })}</tbody></table></HScroll>
+        <p className="faint" style={{ fontSize: "var(--fs-12)", margin: "10px 0 0" }}>The small figures under each latest value show how much it changed against the previous quarter and against the same quarter a year earlier. Figures are as reported on the exchange filing.</p>
       </div>
       {/* task #328 (developer file 27, change 4): the takeaways and the risks are two closed rows under the quarter's table, each with its count and first line */}
       {(() => { const k = readQuarter(q), line = industryKeyLine(ind); return (k.good.length || k.bad.length || line) ? (
@@ -135,6 +135,21 @@ const segKeys = (e: React.KeyboardEvent<HTMLElement>) => {
   bs[to].focus(); bs[to].click();
 };
 
+/** Task #725 (change 27): the column span of each card so the last row of an n-card grid with `cols` columns is full; the free columns go to the last cards, from the end. */
+export function trSpans(n: number, cols: number): number[] {
+  const out = Array.from({ length: n }, () => 1);
+  const rem = cols > 1 ? n % cols : 0;
+  if (!rem) return out;
+  for (let i = 0; i < cols - rem; i++) out[n - 1 - (i % rem)]++;
+  return out;
+}
+/** The trends grid's column count at this width: 4 above 1200 px, 2 above 640 px, else 1 (tools.css). */
+function useTrCols(): number {
+  const q = () => (typeof window === "undefined" || !window.matchMedia ? 4 : window.matchMedia("(max-width: 640px)").matches ? 1 : window.matchMedia("(max-width: 1200px)").matches ? 2 : 4);
+  const [c, setC] = useState(q);
+  useEffect(() => { if (typeof window === "undefined" || !window.matchMedia) return; const on = () => setC(q()); window.addEventListener("resize", on); return () => window.removeEventListener("resize", on); }, []);
+  return c;
+}
 export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: Events; r?: Ratios }) {
   const [tab, setTab] = useState<"key" | "margin" | "div">("key");
   // Task #198 (same rules as section 06, task #190): the reader can switch THIS section between consolidated and standalone accounts; the rest of the
@@ -159,6 +174,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
   const noneFor: Basis | null = chosen && isNone(chosen) ? chosen : null;
   const [mode, setMode] = useReportPeriod();   // task #502 (R9): Quarterly | Annual is the report's one setting, shared with 05
   const [big, setBig] = useState<string | null>(null);
+  const trCols = useTrCols();
   useEffect(() => {
     if (!big) return;
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") setBig(null); };
@@ -222,6 +238,9 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
   const shownCount = built.filter((b) => b.d).length;
   const tabName = tab === "key" ? "Key metrics" : tab === "margin" ? "Margins and investment" : "Dividends";
   const missing = built.filter((b) => !b.d).map((b) => b.c.title);
+  // Task #725 (change 27): the last row has no empty slot: its cards take the free columns (the chart is drawn to the card's width).
+  const spanIds = built.filter((x) => x.d && x.c.id !== big).map((x) => x.c.id);
+  const spans = trSpans(spanIds.length, trCols);
   return (
     <section className="block">
       <SectionHead id="trends" no="Trends" icon="line" tier="basic" sub={head(f.meta.statement)}
@@ -235,6 +254,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
       <p className="sr-only" role="status" aria-live="polite">{`Showing ${mode === "q" ? "quarterly" : "annual"} figures, ${shownCount} of ${list.length} charts in ${tabName}.`}</p>
       <div className="tr-grid" id="trpanel" aria-label={tabName}>{built.map(({ c, d }) => {
         if (!d) return null;
+        const spanAt = spanIds.indexOf(c.id), span = spanAt < 0 ? 1 : spans[spanAt];
         const open = big === c.id, unit = c.unit ?? "cr", money = trendMoney(unit), single = d.series.length === 1;
         const kind = c.kind ?? (single ? "flow" : "pair");
         const v0 = d.series[0].values, li = single ? lastIndex(v0) : -1;
@@ -247,7 +267,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
         const latest = (x: BarSeries) => { const i = lastIndex(x.values); return i < 0 ? null : money(x.values[i] as number); };
         const summary = `${c.title} by period. ` + (single && li >= 0 ? `Latest, ${shortPeriod(d.labels[li])}: ${money(v0[li] as number)}. ` : "") + line.text;
         return (
-          <div className={"card tr-c" + (open ? " big" : "")} key={c.id}>
+          <div className={"card tr-c" + (open ? " big" : "") + (span > 1 ? " tr-span" : "")} key={c.id} style={span > 1 ? { gridColumn: `span ${span}` } : undefined}>
             <div className="tr-h"><h3>{c.title} <ChartHelp id={"trend-" + c.id} /></h3>{c.annualOnly && mode === "q" && <span className="chip ghost">Annual</span>}
               <button type="button" className="tr-x" aria-label={open ? `Shrink ${c.title}` : `Expand ${c.title}`} aria-expanded={open} title={open ? "Shrink chart (Esc)" : "Expand chart"} onClick={() => setBig(open ? null : c.id)}><Icon name="arrow" /></button></div>
             {single && (li >= 0 ? <>

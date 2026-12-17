@@ -143,8 +143,9 @@ describe("R18 · Meaning on hover or tap of the ratio name", () => {
     expect(s8).not.toMatch(/<Info g=/);
     expect(s8).toContain("Point at or tap a ratio's name for what it means");
     expect(s5).toContain("Point at or tap a row's name for what it means");
-    expect(s5.match(/<HowToRead>/g)).toHaveLength(1);
-    expect(s8.match(/<HowToRead>/g)).toHaveLength(1);
+    // task #725 (change 22): "How to read this" is the heading's link at the end of the description line (the `how` prop), once in each section
+    expect(s5.match(/ how=\{/g)).toHaveLength(1);
+    expect(s8.match(/ how=\{/g)).toHaveLength(1);
   });
   it("one How to read this: a native disclosure the keyboard and a screen reader reach, closed until opened", () => {
     render(<HowToRead><p>Each row is a line from the filings.</p></HowToRead>);

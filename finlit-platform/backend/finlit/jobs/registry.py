@@ -562,7 +562,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("forecast-calibrate", ("forecast-calibrate",), cls="light", priority=56, max_runtime_min=15, weight_mb=250, stall_min=10,
             windows=(W("NIGHT", 20), W("MORNING", 14)), sla=Sla("hours", 30), prerequisites=("ingest",), catchup=True, max_attempts=5,
             what="Forecast accuracy (forecast v2): the walk-forward test of the models the forecast page shows (revenue: the combination; profit: the "
-                 "latest year held flat, and Theta for quarters) over every company's stored financials, by company size; writes the measured ranges and "
+                 "revenue estimate x the recent net margin, scored against the latest year held flat, and Theta for quarters) over every company's "
+                 "stored financials, by company size; writes the measured ranges and "
                  "accuracy to forecast_calibration in one transaction for GET /api/forecast (finlit/forecast/job.py)"),
         Job("earnings-calls", ("refresh-earnings-calls",), cls="bulk", priority=44, max_runtime_min=60, weight_mb=250, stall_min=40, windows=(W("NIGHT", 20), W("MORNING", 14)),
             sla=Sla("hours", 48), resumable=True, catchup=False, max_attempts=3,

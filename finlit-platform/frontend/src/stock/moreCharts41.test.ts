@@ -24,7 +24,8 @@ describe("the moved cards are gold like every card of the report (developer file
   });
   it("the cash bridge (four steps) is drawn at the box's width when each step has room, so a phone sees the whole bridge", () => {
     // developer file 42: the profit steps are rows now (stock/ProfitCharts.tsx ProfitBridge), so only the cash bridge is a waterfall
-    expect(more.match(/<Waterfall steps=\{steps\} fmt=\{crf\}( height=\{250\})? fit \/>/g)).toHaveLength(1);
+    // task #725 (change 26): full amounts (₹ Cr, Indian grouping) and the meaning line under each name (bridge), 270 high
+    expect(more.match(/<Waterfall steps=\{steps\} fmt=\{\(x\) => cr\(Math\.abs\(x\)\)\} height=\{270\} fit bridge \/>/g)).toHaveLength(1);
   });
 });
 

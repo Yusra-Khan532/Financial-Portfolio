@@ -15,13 +15,13 @@ describe("site map", () => {
     expect(DASHBOARD.to).toBe("/dashboard");
     expect(names("mine")).toEqual(["All my investments", "Equity portfolio", "MF portfolio", "ETF portfolio", "Watchlists", "Alerts"]);   // founder, 25 Nov 2026: My baskets is on the Query builder page
     expect(names("find")).toEqual(["Stock screener", "Advanced stock screener", "Query builder", "Discover", "Superinvestor portfolios"]);   // task #283: the Basic stock screener is retired
-    // task #470: Company timeline holds the filings, news and sentiment that moved out of the report
-    expect(names("company")).toEqual(["Company report", "News sentiments", "FinLit Prism", "Profit and revenue forecasting", "Stress Lab", "Annual reports & presentations"]);
+    // task #470: Company timeline holds the filings, news and sentiment that moved out of the report; task #709: it moved to Results, IPO & news
+    expect(names("company")).toEqual(["Company report", "FinLit Prism", "Profit and revenue forecasting", "Stress Lab", "Annual reports & presentations"]);
     expect(names("compare")).toEqual(["Compare companies", "Chart builder", "Correlation charts"]);
     expect(names("calc")).toEqual(["P/E, EPS & PEG calculator", "DCF valuation calculator", "Reverse valuation", "SIP calculator", "Sharpe ratio calculator", "Sortino ratio calculator"]);   // tasks #439 and #474
     expect(names("sectors")).toEqual(["Sector Pulse", "Sector Rotation", "Sector and industry docs"]);   // task #553: moved from Markets & economy; task #640: the industry docs
     expect(names("markets")).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #317: Commodity prices is off the site; task #553: Markets today first; task #568: Global Desk sources; task #581: FinLit gauges after it; task #588: World markets before them
-    expect(names("news")).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News Journal"]);   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
+    expect(names("news")).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News sentiments", "News Journal"]);   // task #709: News sentiments right after News & filings   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
     expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "ETFs", "SIP Pulse"]);   // task #550
     expect(names("learn")).toEqual(["Sector and economy docs", "Glossary", "F&O Academy", "Your bookmark", "Insights & blog", "Discussion forums"]);   // F&O Academy: MarketPulse ideas item 6 (26 Nov 2026)   // founder, 25 Nov 2026: the two sector guides are off the menu
     expect(names("apps")).toEqual(["Browser extension", "Connect AI assistants"]);
@@ -44,7 +44,7 @@ describe("site map", () => {
   });
   it("founder, 25 Nov 2026: How to use Sector Pulse and How to use Sector Rotation are off the Learn menu and Find a page", () => {
     const learn = MENU.find((g) => g.id === "learn")!.items.map((i) => i.to);
-    expect(learn).toEqual(["/learn", "/glossary", "/learn/fno-academy", "/dashboard#dsh-learn", "/blog", "/forum"]);
+    expect(learn).toEqual(["/learn", "/glossary", "/learn/fno-academy", "/glossary#your-bookmarks", "/blog", "/forum"]);
     const all = [DASHBOARD, ...MENU.flatMap((g) => g.items)].map((i) => i.to);
     expect(all).not.toContain("/learn/sector-signals");
     expect(all).not.toContain("/learn/sector-rotation");
@@ -77,13 +77,13 @@ describe("site map", () => {
     expect(MENU.flatMap((g) => g.items)).not.toContain(MF_SCORE);
     const app = readFileSync(new URL("../App.tsx", import.meta.url), "utf8");
     const routes = [...app.matchAll(/path="([^"]+)"/g)].map((m) => "/" + m[1]);
-    for (const p of paths.map((x) => x.split("#")[0])) expect(routes.some((r) => r === p || r === p + "/*"), p).toBe(true);   // task #315: "Your bookmark" is /dashboard#dsh-learn
+    for (const p of paths.map((x) => x.split("#")[0])) expect(routes.some((r) => r === p || r === p + "/*"), p).toBe(true);   // task #315: "Your bookmark" is /glossary#your-bookmarks (task #748)
   });
-  it("task #315: Learn has \"Your bookmark\", opening the dashboard's Learn card", () => {
+  it("task #315: Learn has \"Your bookmark\"; task #748 moved it from the dashboard's Learn card to the glossary", () => {
     const bm = MENU.find((g) => g.id === "learn")!.items.find((it) => it.label === "Your bookmark")!;
-    expect(bm.to).toBe("/dashboard#dsh-learn");
+    expect(bm.to).toBe("/glossary#your-bookmarks");
     expect(menuItems("more").map((it) => it.label)).toContain("Your bookmark");   // the header's More → Learn too
-    expect(isHere("/dashboard", bm)).toBe(false);                                     // the Dashboard link stays the one marked as here
+    expect(isHere("/glossary", bm)).toBe(false);                                      // the Glossary link stays the one marked as here
   });
   it("knows which header menu the visitor is under (task #553: headerHere)", () => {
     expect(headerHere("/screener")?.menu).toBe("research");

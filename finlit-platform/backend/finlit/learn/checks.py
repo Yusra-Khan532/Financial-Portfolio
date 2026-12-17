@@ -102,7 +102,10 @@ def check_lead(where: str, key: str, lead: str) -> List[Issue]:
 OFFICIAL = ("gov.in", "nic.in", "rbi.org.in", "sebi.gov.in", "nseindia.com", "bseindia.com", "niftyindices.com", "nsdl.co.in",
             "npci.org.in", "amfiindia.com", "fbil.org.in", "ccilindia.com", "grid-india.in", "siam.in", "fada.in", "ppac.gov.in",
             "federalreserve.gov", "ustr.gov", "federalregister.gov", "whitehouse.gov", "imf.org", "worldbank.org", "adb.org",
-            "spglobal.com", "ec.europa.eu", "mfat.govt.nz", "finlitventures.com", "idsa.in", "eia.gov")
+            "spglobal.com", "ec.europa.eu", "mfat.govt.nz", "finlitventures.com", "idsa.in", "eia.gov",
+            # the pack v44's reference/checks.py list (task #723): industry bodies, depositories and the two sources of its new economy docs
+            "gicouncil.in", "acma.in", "nasscom.in", "uscis.gov", "pharmexcil.com", "cdslindia.com", "iexindia.com", "aepcindia.com", "pngrb.gov.in",
+            "nhb.org.in", "commerce.gov", "ukmto.org", "stats.gov.cn")
 BROKERS = ("kotakneo.com", "kotaksecurities.com", "angelone.in", "jmfinancialservices.in", "zerodha.com", "groww.in", "dhan.co", "upstox.com", "sahi.com",
            "5paisa.com", "icicidirect.com", "hdfcsec.com", "motilaloswal.com", "sharekhan.com")
 

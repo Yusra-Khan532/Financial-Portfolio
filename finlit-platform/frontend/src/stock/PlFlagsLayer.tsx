@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Financials } from "../lib/api";
 import { highlightMap, insightChip, plInsights, type Growth, type Insight, type PeriodView, type Scope } from "../lib/plFlags";
@@ -214,14 +214,68 @@ export function Insights({ x }: { x: Insight }) {
   );
 }
 
+
+/** Task #725 (change 42): the comparisons as one small table: revenue, net profit and operating profit down the side, the comparisons across
+ *  (against the quarter before, against the same period a year earlier), and a last row saying how much faster net profit grew than revenue. */
+export function CompareTable({ v, lender, recent }: { v: PeriodView; lender: boolean; recent?: PeriodView }) {
+  const q = v.scope === "quarterly";
+  const cols: { k: "q" | "y"; h: string; sub: string; g: Growth }[] = [];
+  if (q && v.qoq && line(v.qoq.growth, lender)) cols.push({ k: "q", h: "Quarter on quarter", sub: `${v.qoq.period} vs ${v.qoq.against}`, g: v.qoq.growth });
+  cols.push({ k: "y", h: "Year on year", sub: `${v.period} vs ${v.against}`, g: v.growth });
+  const rows: [string, keyof Growth][] = [["Revenue", "revenue"], ["Net profit", "profit"], ...(!lender ? [["Operating profit", "operating"] as [string, keyof Growth]] : [])];
+  const shown = rows.filter(([, k]) => cols.some((c) => c.g[k] != null));
+  const faster = (g: Growth) => { const r = g.revenue, p = g.profit; if (r == null || p == null) return "—"; if (r > 0 && p > 0) { const m = p / r; return m >= 1 ? `${m.toFixed(1)}x faster` : `${(r / p).toFixed(1)}x slower`; } return p > r ? "Net profit ahead" : p < r ? "Net profit behind" : "Same pace"; };
+  return (
+    <div className="plf-blk plf-cmp" role="tabpanel">
+      <div className="plft" role="table" aria-label="Growth compared" style={{ "--n": cols.length } as React.CSSProperties}>
+        <div className="plft-r plft-h" role="row"><span className="plft-l" role="columnheader">Growth</span>{cols.map((c) => <span key={c.k} className={"plft-c plft-c-" + c.k} role="columnheader"><b>{c.h}</b><small>{c.sub}</small></span>)}</div>
+        {shown.map(([lab, k]) => (
+          <div className="plft-r" role="row" key={k}><span className="plft-l" role="rowheader">{lab}</span>
+            {cols.map((c) => { const x = c.g[k]; const d = x == null ? "flat" : dir(x); return <span key={c.k} role="cell" className={"plft-v " + (d === "up" ? "up" : d === "down" ? "dn" : "")}>{x == null ? <b title="Not comparable: the earlier figure is nil or a loss">—</b> : <><svg viewBox="0 0 16 16" aria-hidden="true"><path d={ARROW[d]} /></svg><b>{sgn(x)}</b></>}</span>; })}
+          </div>))}
+        <div className="plft-r plft-x" role="row"><span className="plft-l" role="rowheader">Net profit against revenue</span>{cols.map((c) => <span key={c.k} role="cell" className="plft-v plft-px"><em>{faster(c.g)}</em></span>)}</div>
+      </div>
+      {!q && recent && line(recent.growth, lender) ? <p className="plf-qoq">Since then, the latest quarter ({recent.period}) against the same quarter a year earlier: {line(recent.growth, lender)}.</p> : null}
+      {!v.triggered && <p className="plf-sum">{`This situation does not show in the ${q ? "latest quarter" : "latest year"}.`}</p>}
+    </div>
+  );
+}
+
+/** Task #725 (change 42): the insights with their meaning written next to each point (it was shown only on hover). */
+export function InsightList({ x }: { x: Insight }) {
+  const [tab, setTab] = useState<Tab>("why");
+  useEffect(() => setTab("why"), [x.key]);
+  return (
+    <section className="plf-ins" aria-label="Insights">
+      <div className="plf-insh">
+        <h4>Insights</h4>
+        <div className="plf-tabs plf-explore" role="tablist" aria-label="Insights">
+          {TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>)}
+        </div>
+      </div>
+      <ul className="plf-pis" role="tabpanel">
+        {chipsOf(x, tab).map((k) => (
+          <li key={k.t} className="plf-pi"><span className="plf-pi-l"><Ico n={k.ic} /><b>{k.t}</b>{k.tag && <small className={`plf-tag plf-tag-${k.tag.toLowerCase()}`}>{k.tag}</small>}</span><span className="plf-pi-d">{k.tip.replace(/\.?$/, ".")}</span></li>))}
+      </ul>
+    </section>
+  );
+}
+
 function FlagCard({ items, onClose, id }: { items: Insight[]; onClose: () => void; id: string }) {
   const [i, setI] = useState(0), [pick_, setPick] = useState<Scope | null>(null);
   const x = items[Math.min(i, items.length - 1)];
   const scopes = (["quarterly", "annual"] as const).filter((sc) => x.views[sc]);
   const sc: Scope = pick_ && x.views[pick_] ? pick_ : x.headline, v = x.views[sc]!, hv = x.views[x.headline]!;
   const pick = (n: number) => { setI(n); setPick(null); };
+  // Task #725 (change 42): the card fades in at the top middle of the screen, just under the section bar (it opened beside the flags bar)
+  const card = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const place = () => { const nav = document.getElementById("secnav"); const b = nav ? nav.getBoundingClientRect().bottom : 0; card.current?.style.setProperty("--plf-top", `${b > 0 && b < window.innerHeight / 2 ? Math.round(b) + 8 : 8}px`); /* under the bar while it is at the top of the screen */ };
+    place(); window.addEventListener("resize", place); window.addEventListener("scroll", place, { passive: true });
+    return () => { window.removeEventListener("resize", place); window.removeEventListener("scroll", place); };
+  }, []);
   return (
-    <aside className="plf-note" id={id} role="dialog" aria-label="Flags from the latest results">
+    <aside className="plf-note plf-mid" ref={card} id={id} role="dialog" aria-label="Flags from the latest results">
       <div className="plf-top">
         <span className="plf-ico" aria-hidden="true"><Icon name="search" size={20} /></span>
         <div className="plf-tt"><b>{items.length === 1 ? "Worth a closer look" : `${items.length} things worth a closer look`}</b><small>Earnings intelligence · {capFirst(hv.period)} {x.headline === "quarterly" ? "quarter" : "year"}</small></div>
@@ -241,8 +295,8 @@ function FlagCard({ items, onClose, id }: { items: Insight[]; onClose: () => voi
           </div>
         )}
         {scopes.length === 1 && <p className="plf-lbl">{v.label}</p>}
-        <Block v={v} lender={x.lender} recent={sc === "annual" ? x.views.quarterly : undefined} />
-        <Insights x={x} />
+        <CompareTable v={v} lender={x.lender} recent={sc === "annual" ? x.views.quarterly : undefined} />
+        <InsightList x={x} />
         <p className="plf-f">Based on reported figures{x.lender ? " (for a bank or lender, operating profit is not shown)" : ""}. Information only, not advice.</p>
       </div>
     </aside>
@@ -269,8 +323,10 @@ export function PlFlagsLayer({ f, lender = false }: { f?: Financials; lender?: b
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(true); };
     const down = (e: PointerEvent) => { if (!bar.current?.contains(e.target as Node)) close(false); };
-    document.addEventListener("keydown", key); document.addEventListener("pointerdown", down, true);
-    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", down, true); };
+    // Task #725 (change 42): the card floats at the top of the screen, so it closes once the reader has scrolled out of the section that holds its bar
+    const away = () => { const sec = bar.current?.closest("section"); if (!sec) return; const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) close(false); };
+    document.addEventListener("keydown", key); document.addEventListener("pointerdown", down, true); window.addEventListener("scroll", away, { passive: true });
+    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", down, true); window.removeEventListener("scroll", away); };
   }, [open, close]);
   useEffect(() => {
     if (!flags.length) return;

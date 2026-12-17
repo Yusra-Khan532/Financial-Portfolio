@@ -1,3 +1,4 @@
+import { NoteDot } from "../components/DotNote";
 import { useState } from "react";
 import { CompanyAnswer } from "./CompanyAnswer";
 import { TabGroup } from "../components/TabGroup";
@@ -9,7 +10,6 @@ import type { Events, Ratios, Segments, Summary } from "../lib/api";
 import { SectionHead } from "./Sections";
 import { BuildCard } from "./DiscoverThemes";
 import { HistoryTimeline } from "./HistoryTimeline";
-import { Plain } from "../components/Plain";
 import { ChartHelp } from "../components/ChartHelp";
 import { SegmentHistory } from "./SegmentMix";
 import { OTHERS_COLOR, segmentColors, segmentNames } from "../lib/segmentMix";
@@ -77,8 +77,8 @@ export function DividendsSection({ e, price, r }: { e?: Events; price?: number |
   const partLabel = d.partial ? (divs.filter((x) => x.forFY === d.partial!.p).length === 1 && divs.find((x) => x.forFY === d.partial!.p)?.type === "interim_dividend" ? "the interim dividend declared so far" : "the dividends declared so far") : "";
   return (
     <section className="block">
-      <SectionHead id="dividends" no="Dividends" icon="coins" tier="basic" sub="Amounts are adjusted for splits and bonuses." />
-      {e.dividendYieldTtm != null && <Plain tone={d.streak >= 5 && d.rising >= 3 ? "good" : "info"}>{divPlain(e.dividendYieldTtm, d, payout, nf)}</Plain>}
+      <SectionHead id="dividends" no="Dividends" icon="coins" tier="basic" sub="Amounts are adjusted for splits and bonuses."
+        simple={e.dividendYieldTtm != null ? { tone: d.streak >= 5 && d.rising >= 3 ? "good" : "info", text: divPlain(e.dividendYieldTtm, d, payout, nf) } : null} />
       <div className="dvk">
         {/* developer file 47 (founder, 27 Nov 2026: "section 11, the four boxes are too colourful"): one strip in the report's gold and ink, not four colours */}
         <div className="dk">
@@ -103,7 +103,7 @@ export function DividendsSection({ e, price, r }: { e?: Events; price?: number |
         { key: "history", label: "Dividend history", content: <>
       <div className="div3">
         <div className="card acc acc-key">
-          <div className="card-h"><h3><span className="ci"><Icon name="bars" /></span>Dividend per share<ChartHelp id="div-dps" /></h3><span className="s">₹ per financial year</span></div>
+          <div className="card-h"><h3><span className="ci"><Icon name="bars" /></span>Dividend per share<ChartHelp id="div-dps" /><NoteDot>{e.dividendsByFY.basis}.{d.partial ? ` *${d.partial.p} is in progress: ${partLabel}. The average line uses ended years.` : ""}</NoteDot></h3><span className="s">₹ per financial year</span></div>
           <ChartZoom label="Dividend per share by year" className="cz-top">
           <div className="dbars" data-chart style={{ "--avg": `${(d.avg / d.max) * 150}px` } as React.CSSProperties}>
             {d.years.map((y, i) => {
@@ -113,7 +113,7 @@ export function DividendsSection({ e, price, r }: { e?: Events; price?: number |
             <u className="avgline"><b>average</b></u>
           </div>
           </ChartZoom>
-          <p className="faint" style={{ fontSize: "var(--fs-12)", margin: "14px 0 0" }}>{e.dividendsByFY.basis}.{d.partial ? ` *${d.partial.p} is in progress: ${partLabel}. The average line uses ended years.` : ""}</p>
+          {/* Task #725 (change 29): the basis note is behind the grey dot at the end of the card title */}
         </div>
         <div className="card acc">
           <div className="card-h"><h3><span className="ci"><Icon name="percent" /></span>Payout ratio over time<ChartHelp id="payout" /></h3><span className="s">% of profit paid as dividends</span></div>

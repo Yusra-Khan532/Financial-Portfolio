@@ -14,7 +14,9 @@ import { DEFAULTS, withScore, type SQ } from "../../lib/mfScreen";
 afterEach(cleanup);
 describe("task #358: sections", () => {
   it("orders the groups: the score first (task #372), then what and how, risk/returns/cost and the rest", () => {
-    expect(GROUPS.map((g) => g.id)).toEqual(["score", "type", "subcat", "plan", "risk", "returns", "cost", "size", "house", "cap", "style", "mat", "struct", "portfolio", "tags", "market", "checklist"]);   // task #368: "Data quality and lists" removed
+    // task #368: "Data quality and lists" removed; task #740: "Plan, option and status" split into the bar's Plan and Option and More filters' "Instrument and status"
+    expect(GROUPS.map((g) => g.id)).toEqual(["score", "type", "subcat", "plan", "status", "risk", "returns", "cost", "size", "house", "cap", "style", "mat", "struct", "portfolio", "tags", "market", "checklist"]);
+    expect(GROUPS.filter((g) => g.row).map((g) => [g.id, g.row])).toEqual([["type", "Fund type"], ["subcat", "Fund type"], ["plan", "Plan and Option"], ["returns", "Returns"], ["house", "Fund house"]]);
   });
 });
 

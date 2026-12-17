@@ -10,7 +10,7 @@
 import { firstLoad } from "../lib/firstLoad";
 import { PageHeader } from "../components/PageHeader";
 import { useIndexFilter } from "../components/SearchFilters";
-import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 import { useAddressSync } from "../lib/useAddressSync";
@@ -36,6 +36,8 @@ import { ChartZoom } from "../components/ChartZoom";
 import { codeText } from "../lib/companyLabel";
 import { CoLogo } from "../components/CoLogo";
 import { afterDot, capFirst } from "../lib/dots";
+import { axisTicks, croreC, gapPct, pctSigned, rupeesC, tone } from "../lib/calcFormat";
+import { CalcTour, TOURS } from "../components/CalcTour";
 
 
 // ------------------------------------------------------------------------------------------------------------- form state
@@ -48,7 +50,7 @@ const DEFAULT: Form = { fcf0: "100", r: "12", g1: "10", g2: "10", gT: "5", marke
 const PARAM: Record<string, keyof Form> = { fcf: "fcf0", r: "r", g1: "g1", g2: "g2", gt: "gT", mc: "marketCap", p: "price", nd: "netDebt", mos: "mos", xm: "exitMultiple", sh: "shares", sym: "symbol" };
 
 /** "1,23,456.5" or "₹ 2,000" -> number; empty or junk -> NaN (validation then names the field). */
-export const parseNum = (s: string) => { const t = s.replace(/[,\s₹%]/g, ""); return t === "" || !/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t) ? NaN : Number(t); };
+export const parseNum = (s: string) => { const t = s.replace(/[,\s₹%]/g, "").replace(/^[−–]/, "-"); return t === "" || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? NaN : Number(t); };   // task #732 (Q11): no "1e3"
 /** The growth preset a value equals (saved with a scenario), else "custom". */
 export const presetOf = (v: number): GrowthPreset => (Object.entries(GROWTH_PRESETS).find(([, p]) => p.value === v)?.[0] as GrowthPreset) ?? "custom";
 
@@ -73,10 +75,14 @@ function toInputs(f: Form): DcfInputs {
 }
 
 // ------------------------------------------------------------------------------------------------------------- formatting
-const rs = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d));
-const crs = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d) + " Cr");
+// Task #732 (QA Q13, Q14 and "One standard"): a value per share from ₹1 crore up, and an amount in crore from ₹1 lakh crore up, are compact with lakh
+// crore ("₹157.76 L Cr", the site's spelling; never an 18-digit figure); a return above 1,000% is the multiple; one that rounds to zero has no sign.
+const rs = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? "—" : Math.abs(v) >= 1e7 ? rupeesC(v) : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d));
+const crs = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? "—" : Math.abs(v) >= 1e5 ? croreC(v) : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d) + " Cr");
+/** A table figure in ₹ crore (the column says the unit): "1,234.56", or "1.58 L Cr" from ₹1 lakh crore, so a column never runs off the card. */
+const tcr = (v: number) => (Math.abs(v) >= 1e5 ? croreC(v).replace("₹", "") : (v < 0 ? "−" : "") + nf(Math.abs(v), 2));
 const pc = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−" : "") + nf(Math.abs(v), d) + "%");
-const sgn = (v: number, d = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), d) + "%";
+const sgn = (v: number, d = 2) => pctSigned(v, d);
 
 // ------------------------------------------------------------------------------------------------------------- help text
 const H = (key: string, label: string, what: string, formula?: string, read?: string): Glossary => ({ key, label, what, formula, read } as Glossary);
@@ -304,8 +310,9 @@ function Assumptions({ form, set, err, src, dirty, resetTo, onReset }: {
   const reset = () => { if (dirty) setAsk(true); else onReset(); };
   return (
     <form className="card dcx-in" autoComplete="off" onSubmit={(e) => e.preventDefault()} aria-labelledby="dcx-in-h">
-      <div className="dcx-ih"><h2 id="dcx-in-h">Assumptions</h2><span className="dcx-ihs">₹ crore unless stated</span>
-        <button type="button" className="dcx-btn ghost dcx-bsm dcx-reset" onClick={reset}><Icon name="refresh" />Reset</button></div>
+      {/* task #732 (Q18): the unit note has its own line under the title, so it no longer wraps to three lines beside it */}
+      <div className="dcx-ih"><h2 id="dcx-in-h">Assumptions</h2>
+        <button type="button" className="dcx-btn ghost dcx-bsm dcx-reset" onClick={reset}><Icon name="refresh" />Reset</button><p className="dcx-ihs">₹ crore unless stated</p></div>
       {ask && (
         <div className="dcx-ask" role="alertdialog" aria-labelledby="dcx-ask-t">
           <p id="dcx-ask-t">Reset every assumption to {resetTo}? The figures you typed will be replaced.</p>
@@ -368,14 +375,17 @@ function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] 
  *  Two ticks closer than 88 px read away from each other (the left one leftwards, the right one rightwards). */
 export function PriceScale({ safety, value, price }: { safety: number; value: number; price: number }) {
   const [ref, w] = useWidth<HTMLDivElement>();
-  const hi = Math.max(safety, value, price) * 1.18;
+  const hasSafety = Number.isFinite(safety);   // task #732 (Q15): no safety price while the margin of safety is wrong
+  const hi = Math.max(hasSafety ? safety : 0, value, price) * 1.18;
   const X = (v: number) => Math.max(0, Math.min(100, (v / hi) * 100));
-  const marks = [{ k: "mos", lab: "Safety price", v: safety }, { k: "val", lab: "Value", v: value }, { k: "pxm", lab: "Price", v: price }].map((m) => ({ ...m, x: X(m.v), al: "" }));
+  const marks = [...(hasSafety ? [{ k: "mos", lab: "Safety price", v: safety }] : []), { k: "val", lab: "Value", v: value }, { k: "pxm", lab: "Price", v: price }].map((m) => ({ ...m, x: X(m.v), al: "" }));
   const order = [...marks].sort((a, b) => a.x - b.x);
   for (let i = 0; i < order.length - 1; i++) if (w > 0 && ((order[i + 1].x - order[i].x) / 100) * w < 88) { order[i].al = order[i].al || " al-r"; order[i + 1].al = " al-l"; }
+  // task #732 (Q13): a label near either end of the bar reads inwards, so it never runs past the card's edge (a long figure took the value's label off it)
+  for (const m of marks) { const half = w > 0 ? ((Math.max(m.lab.length, rs(m.v).length) * 7.2) / 2 / w) * 100 : 12; if (m.x + half > 100) m.al = " al-r"; else if (m.x - half < 0) m.al = " al-l"; }
   return (
-    <div className="dcx-scale" ref={ref} role="img" aria-label={`Safety price ${rs(safety)}, estimated value ${rs(value)}, current price ${rs(price)}`}>
-      <div className="dcx-bar"><span className="z g" style={{ width: `${X(safety)}%` }} /><span className="z a" style={{ left: `${X(safety)}%`, width: `${Math.max(0, X(value) - X(safety))}%` }} /><span className="z r" style={{ left: `${X(value)}%`, right: 0 }} /></div>
+    <div className="dcx-scale" ref={ref} role="img" aria-label={`${hasSafety ? `Safety price ${rs(safety)}, e` : "E"}stimated value ${rs(value)}, current price ${rs(price)}`}>
+      <div className="dcx-bar"><span className="z g" style={{ width: `${X(hasSafety ? safety : 0)}%` }} /><span className="z a" style={{ left: `${X(hasSafety ? safety : 0)}%`, width: `${Math.max(0, X(value) - X(hasSafety ? safety : 0))}%` }} /><span className="z r" style={{ left: `${X(value)}%`, right: 0 }} /></div>
       {marks.map((m) => <span key={m.k} className={`dcx-mk ${m.k}${m.al}`} style={{ left: `${m.x.toFixed(2)}%` }} aria-hidden="true"><i /><b>{m.lab}</b><em>{rs(m.v)}</em></span>)}
     </div>
   );
@@ -384,7 +394,7 @@ export function PriceScale({ safety, value, price }: { safety: number; value: nu
 /** How far the price is from the value, in words that describe and never judge (pack #6: no verdict word). */
 export function priceNote(price: number, iv: number): { above: boolean; head: string; by: string; line: string } {
   const above = price > iv;
-  return { above, head: above ? "Price above value" : "Price below value", by: `by ${nf(Math.abs((price / iv - 1) * 100), 1)}% on these assumptions`,
+  return { above, head: above ? "Price above value" : "Price below value", by: `by ${gapPct((price / iv - 1) * 100, 1)} on these assumptions`,   // task #732 (Q13): "> 99.9%", never a rounded 100.0% for a price that is not zero
     line: above ? "Today's price is higher than the value these assumptions give." : "Today's price is lower than the value these assumptions give." };
 }
 
@@ -429,30 +439,55 @@ function Built({ i, res }: { i: DcfInputs; res: DcfResult }) {
   </>);
 }
 
+/** Task #732 (QA Q14, Q20): the bars have a y-axis (₹ crore, round ticks, the margin sized to its labels) and a log scale for fast-growing cash flows, where
+ *  the early years are otherwise too small to see; the table's figures are compact from ₹1 lakh crore, its units never break inside the brackets, and a
+ *  shadow at the edge says when it scrolls sideways. */
 function Years({ i, res }: { i: DcfInputs; res: DcfResult }) {
-  const max = Math.max(...res.years.map((y) => Math.abs(y.fcf)), 1), H = 120, W = 10;
-  const h = (v: number) => (Math.max(0, v) / max) * H;
+  const [log, setLog] = useState(false);
+  const vals = res.years.flatMap((y) => [y.fcf, y.pv]).filter((v) => v > 0);
+  const max = Math.max(...vals, 1), min = Math.min(...vals, max);
+  const steep = max / Math.max(min, 1e-9) > 1000;
+  const lg = log && min > 0;
+  const lo = lg ? Math.pow(10, Math.floor(Math.log10(min))) : 0;
+  const decades = Math.max(1, Math.ceil(Math.log10(max / lo) - 1e-9)), every = Math.ceil(decades / 5);   // at most 6 ticks: one every `every` powers of ten
+  const ticks = lg ? Array.from({ length: Math.ceil(decades / every) + 1 }, (_, k) => lo * 10 ** (k * every)) : axisTicks(0, max, 4, String).ticks;
+  const top = ticks[ticks.length - 1] || 1;
+  const labels = ticks.map((t) => (t === 0 ? "0" : tcr(t)));
+  const L = Math.max(34, Math.max(...labels.map((l) => l.length)) * 6.6 + 8), W = 520, H = 150, T = 8, B = 4, ih = H - T - B, iw = W - L - 4;
+  const Y = (v: number) => (lg ? T + ih - ((Math.log10(Math.max(v, lo)) - Math.log10(lo)) / (Math.log10(top) - Math.log10(lo))) * ih : T + ih - (Math.max(0, v) / top) * ih);
+  const bw = iw / 10;
   return (<>
-    <div className="dcx-ch"><span className="dcx-leg"><i className="dcx-k3" />Free cash flow</span><span className="dcx-leg"><i className="dcx-k1" />Its present value</span><span className="faint">₹ crore, years 1–10 (the terminal value is in the table)</span></div>
+    <div className="dcx-ch"><span className="dcx-leg"><i className="dcx-k3" />Free cash flow</span><span className="dcx-leg"><i className="dcx-k1" />Its present value</span><span className="faint">₹ crore, years 1–10 (the terminal value is in the table)</span>
+      <label className="dcx-sw dcx-logsw"><input type="checkbox" role="switch" checked={lg} onChange={(e) => setLog(e.target.checked)} /><span className="dcx-swk" aria-hidden="true" /><span>Log scale{steep && !lg ? " (the early years are too small to see)" : ""}</span></label></div>
     <ChartZoom label="Free cash flow and its present value, years 1 to 10">
       <figure className="dcx-yfig">
-        <svg className="dcx-yc" viewBox={`0 0 100 ${H}`} preserveAspectRatio="none" width="100%" height={H} role="img" aria-label="Free cash flow and its present value, years 1 to 10">
+        <svg className="dcx-yc" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`Free cash flow and its present value, years 1 to 10, ${lg ? "on a log scale" : "from zero"}`}>
+          {ticks.map((t, k) => <g key={t} className="dcx-yax"><line x1={L} x2={W} y1={Y(t)} y2={Y(t)} /><text x={L - 6} y={Y(t) + 4} textAnchor="end">{labels[k]}</text></g>)}
           {res.years.map((y, k) => (<g key={y.t}>
-            <rect className="yb1" x={k * W + 1.5} y={H - h(y.fcf)} width={W - 3} height={h(y.fcf)}><title>{`Year ${y.t}: FCF ${crs(y.fcf)}`}</title></rect>
-            <rect className="yb2" x={k * W + 1.5} y={H - h(y.pv)} width={W - 3} height={h(y.pv)}><title>{`Year ${y.t}: present value ${crs(y.pv)}`}</title></rect></g>))}
+            <rect className="yb1" x={L + k * bw + bw * 0.15} y={Y(y.fcf)} width={bw * 0.7} height={Math.max(0, T + ih - Y(y.fcf))}><title>{`Year ${y.t}: FCF ${crs(y.fcf)}`}</title></rect>
+            <rect className="yb2" x={L + k * bw + bw * 0.15} y={Y(y.pv)} width={bw * 0.7} height={Math.max(0, T + ih - Y(y.pv))}><title>{`Year ${y.t}: present value ${crs(y.pv)}`}</title></rect></g>))}
         </svg>
-        <div className="dcx-yx" aria-hidden="true">{res.years.map((y) => <span key={y.t}>Y{y.t}</span>)}</div>
+        <div className="dcx-yx" aria-hidden="true" style={{ paddingLeft: `${(L / W) * 100}%`, paddingRight: `${(4 / W) * 100}%` }}>{res.years.map((y) => <span key={y.t}>Y{y.t}</span>)}</div>
       </figure>
     </ChartZoom>
-    <div className="dcx-tw"><table className="dcx-t"><caption className="sr-only">Projected free cash flow and its present value, year by year</caption>
-      <thead><tr><th scope="col">Year</th><th scope="col">Growth</th><th scope="col">FCF (₹ Cr)</th><th scope="col">Discount factor</th><th scope="col">Present value (₹ Cr)</th></tr></thead>
+    <ScrollCue><table className="dcx-t"><caption className="sr-only">Projected free cash flow and its present value, year by year</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">Growth</th><th scope="col">FCF <span className="dcx-nw">(₹&nbsp;Cr)</span></th><th scope="col">Discount factor</th><th scope="col">Present value <span className="dcx-nw">(₹&nbsp;Cr)</span></th></tr></thead>
       <tbody>
-        {res.years.map((y) => <tr key={y.t}><th scope="row">{y.t}</th><td>{pc(y.growth)}</td><td>{nf(y.fcf, 2)}</td><td>{y.factor.toFixed(4)}</td><td>{nf(y.pv, 2)}</td></tr>)}
-        <tr className="tv"><th scope="row">Terminal</th><td>{i.tvMethod === "exit" ? `${nf(i.exitMultiple ?? NaN, 1)}×` : pc(i.gT)}</td><td>{nf(res.tv, 2)}</td><td>{(res.pvTv / res.tv).toFixed(4)}</td><td>{nf(res.pvTv, 2)}</td></tr>
+        {res.years.map((y) => <tr key={y.t}><th scope="row">{y.t}</th><td>{pc(y.growth)}</td><td>{tcr(y.fcf)}</td><td>{y.factor.toFixed(4)}</td><td>{tcr(y.pv)}</td></tr>)}
+        <tr className="tv"><th scope="row">Terminal</th><td>{i.tvMethod === "exit" ? `${nf(i.exitMultiple ?? NaN, 1)}×` : pc(i.gT)}</td><td>{tcr(res.tv)}</td><td>{(res.pvTv / res.tv).toFixed(4)}</td><td>{tcr(res.pvTv)}</td></tr>
       </tbody>
-      <tfoot><tr><th scope="row" colSpan={4}>Enterprise value, ₹ crore</th><td>{nf(res.ev, 2)}</td></tr></tfoot>
-    </table></div>
+      <tfoot><tr><th scope="row" colSpan={4}>Enterprise value, ₹ crore</th><td>{tcr(res.ev)}</td></tr></tfoot>
+    </table></ScrollCue>
   </>);
+}
+
+/** Task #732 (QA Q14, Q17): a table box that scrolls sideways says so: a shadow on the edge that has more columns past it. */
+function ScrollCue({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ l: false, r: false });
+  const check = () => { const el = ref.current; if (el) setEdge({ l: el.scrollLeft > 2, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 }); };
+  useLayoutEffect(() => { check(); if (typeof ResizeObserver === "undefined" || !ref.current) return; const ro = new ResizeObserver(check); ro.observe(ref.current); return () => ro.disconnect(); }, []);
+  return <div ref={ref} className={"dcx-tw" + (edge.l ? " sc-l" : "") + (edge.r ? " sc-r" : "")} onScroll={check}>{children}</div>;
 }
 
 type SensRows = "gT" | "g1";
@@ -500,22 +535,32 @@ const toCases = (i: DcfInputs, t: CaseText): Scenario[] => [
 
 function Cases({ i, text, setText }: { i: DcfInputs; text: CaseText; setText: (t: CaseText) => void }) {
   const out = scenarios(i, toCases(i, text));
+  const neg = (v: string) => { const x = parseNum(v); return v.trim() !== "" && (!Number.isFinite(x) || x < 0); };   // task #732 (Q17): a negative weight is flagged
   const cell = (k: "bear" | "bull", f: "probability" | "g1" | "g2" | "r", label: string) =>
-    <input aria-label={`${k === "bear" ? "Bear" : "Bull"} ${label}`} inputMode="decimal" value={text[k][f]} autoComplete="off" onChange={(e) => setText({ ...text, [k]: { ...text[k], [f]: e.target.value } })} />;
-  const sign = (v: number | null) => (v == null ? "" : v >= 0 ? "dcx-up" : "dcx-dn");
+    <input aria-label={`${k === "bear" ? "Bear" : "Bull"} ${label}`} inputMode="decimal" value={text[k][f]} autoComplete="off" aria-invalid={f === "probability" && neg(text[k][f]) ? true : undefined}
+      onChange={(e) => setText({ ...text, [k]: { ...text[k], [f]: e.target.value } })} />;
+  const sign = (v: number | null) => (v == null ? "" : tone(v, 1) === "up" ? "dcx-up" : tone(v, 1) === "down" ? "dcx-dn" : "");
+  const badW = [["Bear", text.bear.probability], ["Base", text.baseP], ["Bull", text.bull.probability]].filter(([, v]) => neg(v)).map(([n]) => n);
   return (<>
-    <div className="dcx-tw"><table className="dcx-t dcx-sc"><caption className="sr-only">Bear, base and bull cases and their weighted value</caption>
-      <thead><tr><th scope="col">Case</th><th scope="col">Weight %</th><th scope="col">Growth 1–5 %</th><th scope="col">Growth 6–10 %</th><th scope="col">Discount %</th><th scope="col">Value</th><th scope="col">vs price</th></tr></thead>
+    <ScrollCue><table className="dcx-t dcx-sc"><caption className="sr-only">Bear, base and bull cases and their weighted value</caption>
+      {/* task #732 (Q17): shorter headers, the full name for a screen reader and in the tooltip, so the table fits a laptop without scrolling */}
+      <thead><tr><th scope="col">Case</th><th scope="col" title="Weight, per cent">Weight&nbsp;%</th><th scope="col" title="Growth, years 1–5, per cent"><span aria-hidden="true">G&nbsp;1–5&nbsp;%</span><span className="sr-only">Growth, years 1–5, per cent</span></th>
+        <th scope="col" title="Growth, years 6–10, per cent"><span aria-hidden="true">G&nbsp;6–10&nbsp;%</span><span className="sr-only">Growth, years 6–10, per cent</span></th><th scope="col" title="Discount rate, per cent">Disc.&nbsp;%<span className="sr-only">, discount rate</span></th><th scope="col">Value</th><th scope="col">vs&nbsp;price</th></tr></thead>
       <tbody>{out.rows.map((row) => { const k = row.s.key; return (
-        <tr key={k} className={k}><th scope="row">{row.s.label}</th>
-          {k === "base" ? <><td><input aria-label="Base weight" inputMode="decimal" value={text.baseP} autoComplete="off" onChange={(e) => setText({ ...text, baseP: e.target.value })} /></td>
+        <Fragment key={k}>
+        <tr className={k}><th scope="row">{row.s.label}</th>
+          {k === "base" ? <><td><input aria-label="Base weight" inputMode="decimal" value={text.baseP} autoComplete="off" aria-invalid={neg(text.baseP) ? true : undefined} onChange={(e) => setText({ ...text, baseP: e.target.value })} /></td>
             <td><span className="lk">{nf(i.g1, 1)}</span></td><td><span className="lk">{nf(i.g2, 1)}</span></td><td><span className="lk">{nf(i.r, 2)}</span></td></>
             : <><td>{cell(k, "probability", "weight")}</td><td>{cell(k, "g1", "growth 1–5")}</td><td>{cell(k, "g2", "growth 6–10")}</td><td>{cell(k, "r", "discount rate")}</td></>}
-          <td><b>{row.iv == null ? "—" : rs(row.iv)}</b></td><td className={sign(row.upside)}>{row.upside == null ? "—" : sgn(row.upside, 1)}</td></tr>); })}</tbody>
-      <tfoot><tr><th scope="row" colSpan={5}>Weighted value{Math.abs(out.probabilityTotal - 100) > 1e-9 && Number.isFinite(out.probabilityTotal) ? <small className="dcx-bad"> (weights add to {nf(out.probabilityTotal, 1)}%, not 100%)</small> : null}</th>
-        <td><b>{out.weighted == null ? "—" : rs(out.weighted)}</b></td><td className={out.weighted == null ? "" : sign(out.weighted - i.price)}>{out.weighted == null ? "—" : sgn((out.weighted / i.price - 1) * 100, 1)}</td></tr></tfoot>
-    </table></div>
-    <p className="dcx-h">The base case follows your assumptions on the left; edit the bear and bull cases here.</p>
+          <td><b>{row.iv == null ? "—" : rs(row.iv)}</b></td><td className={sign(row.upside)}>{row.upside == null ? "—" : sgn(row.upside, 1)}</td></tr>
+        {row.why && <tr className="dcx-why"><td colSpan={7}>{row.s.label}: no value. {row.why}</td></tr>}
+        </Fragment>); })}</tbody>
+      <tfoot><tr><th scope="row" colSpan={5}>Weighted value{out.scaled ? <small className="dcx-scaled"> (weights add to {nf(out.probabilityTotal, 1)}%, so each is divided by {nf(out.probabilityTotal, 1)})</small> : null}</th>
+        <td><b>{out.weighted == null ? "—" : rs(out.weighted)}</b></td><td className={out.weighted == null ? "" : sign((out.weighted / i.price - 1) * 100)}>{out.weighted == null ? "—" : sgn((out.weighted / i.price - 1) * 100, 1)}</td></tr></tfoot>
+    </table></ScrollCue>
+    {badW.length > 0 && <p className="dcx-h dcx-bad" role="alert">{badW.join(" and ")} weight{badW.length > 1 ? "s are" : " is"} below 0%. A weight is a chance from 0% up; the weighted value waits for {badW.length > 1 ? "them" : "it"}.</p>}
+    {out.weighted == null && !badW.length && out.rows.some((r) => r.iv == null) && <p className="dcx-h">The weighted value needs a value for every case; the row above says what is missing.</p>}
+    <p className="dcx-h">The base case follows your assumptions on the left; edit the bear and bull cases here. Weights that do not add to 100% are scaled to 100%, the same rule as the reverse valuation's weighted outcome.</p>
   </>);
 }
 
@@ -698,17 +743,17 @@ export function DcfPage() {
 
   const ok = res && res.equity > 0;
   const note = ok ? priceNote(inputs.price, res.iv) : null;
-  const zero = (v: number | null) => (v == null ? "—" : "₹" + nf(v, 0));
+  const zero = (v: number | null) => (v == null ? "—" : Math.abs(v) >= 1e7 ? rupeesC(v) : "₹" + nf(v, 0));   // task #732 (Q13): never an 11-digit figure here
   const resetForm = loaded && form.symbol === loaded.symbol ? withCompany(DEFAULT, loaded, basisNow) : DEFAULT;
   const dirty = (Object.keys(DEFAULT) as (keyof Form)[]).some((k) => String(form[k]) !== String(resetForm[k]));
   const reset = () => setForm(resetForm);
 
   return (
     <>
-      <PageHeader wrap plan="gold" title="DCF valuation calculator" art="calculator" links={["/eps-calculator", "/sip-calculator", "/outlook"]}
+      <PageHeader wrap plan="gold" title="DCF valuation calculator" art="calculator" links={["/eps-calculator", "/sip-calculator", "/outlook"]} titleAside={gold ? <CalcTour id="dcf" name="DCF valuation calculator" steps={TOURS.dcf} /> : undefined}
         learn={{ onClick: () => { intro.set(true); requestAnimationFrame(() => document.querySelector(".dcf-intro")?.scrollIntoView({ behavior: "smooth", block: "start" })); } }}
         description="A company's intrinsic value from its projected cash flows, with every step shown and checked." />
-      <div className="wrap dcf dcx">
+      <div className={"wrap dcf dcx" + (mini ? " dcx-mini-on" : "")}>
         <DcfIntro open={intro.open} onOpenChange={intro.set} />
         <Gate tier="gold" title="DCF calculator" points={["Intrinsic value per share, margin of safety and the safety price", "Load any listed company's cash flow, debt and shares", "Sensitivity grids, reverse DCF and bear/base/bull cases", "Save scenarios, share links and export to Excel (CSV)"]}>
           <CompanyBar enabled={gold && !!user && !DEMO} onLoad={onCompany} onClear={onClear} loaded={loaded} initial={sp.get("load") === "1" && form.symbol ? form.symbol.toUpperCase() : null} />
@@ -732,11 +777,13 @@ export function DcfPage() {
                   <dl className="dcx-kpis">
                     <div><dt>Current price</dt><dd>{rs(inputs.price)}</dd>{loaded?.priceAsOf && form.symbol === loaded.symbol && <small>{dateIN(loaded.priceAsOf.slice(0, 10))}</small>}</div>
                     <div><dt>Upside / downside</dt><dd className={ok ? (res.upside >= 0 ? "dcx-up" : "dcx-dn") : ""}>{ok ? sgn(res.upside) : "—"}</dd><small>Value against price</small></div>
-                    <div><dt>Safety price ({nf(inputs.mos, 0)}%)</dt><dd>{ok ? rs(res.buyPrice) : "—"}</dd><small>Value × {nf(1 - inputs.mos / 100, 2)}</small></div>
+                    <div><dt>Safety price{Number.isFinite(res.buyPrice) ? ` (${nf(inputs.mos, 0)}%)` : ""}</dt><dd>{ok ? rs(res.buyPrice) : "—"}</dd><small>{Number.isFinite(res.buyPrice) ? `Value × ${nf(1 - inputs.mos / 100, 2)}` : "Waits for a margin of safety from 0% to 99%"}</small></div>
                     <div><dt>Bear · Base · Bull</dt><dd className="dcx-bbb">{scen.rows.map((x, k) => <span key={x.s.key} className={k === 0 ? "dcx-dn" : k === 2 ? "dcx-up" : undefined}>{k ? " · " : ""}{zero(x.iv)}</span>)}</dd>
-                      <small>{scen.weighted != null ? `Weighted ${rs(scen.weighted)}` : "Weights do not add to 100%"}</small></div>
+                      <small>{scen.weighted != null ? `Weighted ${rs(scen.weighted)}${scen.scaled ? ` (weights scaled from ${nf(scen.probabilityTotal, 0)}%)` : ""}` : scen.badWeight ? "A weight is below 0%" : "A case has no value"}</small></div>
                   </dl>
-                  {out.warnings.length > 0 && <div className="dcx-warn" role="note"><b>Worth a second look: allowed, but unusual</b><ul>{out.warnings.map((w) => <li key={w.text}>{w.text}</li>)}</ul></div>}
+                  {out.errors.length > 0 && <div className="dcx-warn dcx-soft" role="note"><b>Not used until it is fixed</b><ul>{out.errors.map((e) => <li key={e.text}>{e.text}</li>)}</ul></div>}
+                  {out.warnings.length > 0 && <div className="dcx-warn" role="note"><b>Worth a second look: allowed, but unusual</b><ul>{out.warnings.map((w) => <li key={w.text}>{w.text}
+                    {w.fix === "shares" && <> <button type="button" className="dcx-lk" onClick={() => set("shares")("")}>Use market cap ÷ price</button></>}</li>)}</ul></div>}
                   <div className="dcx-acts">
                     <button type="button" className="dcx-btn ghost" onClick={copyLink}>Copy share link</button>
                     <button type="button" className="dcx-btn ghost" onClick={() => exportCsv(inputs, res, form.symbol)}>Download CSV</button>
@@ -753,7 +800,7 @@ export function DcfPage() {
             </div>
           </div>
           <div className={"dcx-mini" + (mini ? " show" : "")} aria-hidden={!mini}>
-            {ok ? <><span>Value <b>{rs(res.iv)}</b></span><span>Price <b>{rs(inputs.price)}</b></span><span className={res.upside >= 0 ? "dcx-up" : "dcx-dn"}><b>{sgn(res.upside, 1)}</b></span></>
+            {ok ? <><span>Value <b>{rs(res.iv)}</b></span><span>Price <b>{rs(inputs.price)}</b></span><span className={res.upside >= 0 ? "dcx-up" : "dcx-dn"}><b>{sgn(res.upside)}</b></span></>
               : <span>No value on these inputs</span>}
             <button type="button" tabIndex={mini ? 0 : -1} onClick={toCard}>See the working</button>
           </div>

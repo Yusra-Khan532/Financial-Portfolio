@@ -21,8 +21,8 @@ const sgn = (v: number | null, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v
 type Tab = "read" | "breadth";
 const SIZES = SIZE_SHORTS;   // Large, Mid, Small, Micro (lib/capBuckets.ts)
 
-export function MarketRead({ rows, loading }: { rows: Row[]; loading: boolean }) {
-  const [tab, setTab] = useState<Tab>("read");
+/** Task #748 P4: the six readings and what they add up to, shared by this card and the dashboard's verdict bar and its panel (06 The market). */
+export function useMarketRead(rows: readonly Row[]) {
   const idx = useIndices(), board = useSectorBoard().data;
   const cards = useMemo(() => pickIndices(idx.data?.items ?? []), [idx.data]);
   const day = dayWord(new Date(), idx.data?.asOf ?? null);
@@ -40,6 +40,12 @@ export function MarketRead({ rows, loading }: { rows: Row[]; loading: boolean })
   }, [rows]);
   const niftyChg = useNiftyDay(cards[0]?.row?.changePct ?? null);
   const read = useMemo(() => marketRead({ day, adv: data.adv, dec: data.dec, total: data.total, niftyChg, midChg: cards[3]?.row?.changePct ?? null, smallChg: cards[4]?.row?.changePct ?? null, big: data.big, size: data.size, board }), [data, cards, board, day]);
+  return { read, data, day, idx };
+}
+
+export function MarketRead({ rows, loading }: { rows: Row[]; loading: boolean }) {
+  const [tab, setTab] = useState<Tab>("read");
+  const { read, data, day, idx } = useMarketRead(rows);
   // task #195: retitled "What the market adds up to", with the date in the sub-line ("Friday, 13 Nov · each reading says which stocks it is based on.")
   const asOf = idx.data?.asOf?.slice(0, 10) ?? null, title = "What the market adds up to";
   const sub = `${asOf ? `${weekdayOf(asOf)}, ${dayMonth(asOf)} · Each` : "Each"} reading says which stocks it is based on.`;
@@ -83,7 +89,7 @@ export function useNiftyDay(feed: number | null): number | null {
   const n = lv.length;
   return n >= 2 && lv[n - 2].c ? (lv[n - 1].c / lv[n - 2].c - 1) * 100 : null;
 }
-function ReadingCard({ r }: { r: Reading }) {
+export function ReadingCard({ r }: { r: Reading }) {
   return (
     <div className={"dsh-rd " + r.tone}>
       <p className="dsh-rd-h"><span>{r.k}</span><em>{r.badge}</em></p>

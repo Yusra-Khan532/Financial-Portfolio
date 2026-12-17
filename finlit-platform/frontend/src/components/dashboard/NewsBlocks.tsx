@@ -1,9 +1,10 @@
 // Blocks 8 to 12: Results today, Filings and news, IPOs open now, Alerts and saved screens, Term of the day (with Your bookmark, task #315).
 import { SentimentChip } from "../SentimentChip";   // task #365
 import { SENT_HELP } from "../../lib/sentiment";
+import { notScoredWhy } from "../../lib/notScored";   // task #736: the real reason a filing has no score
 import { Icon } from "../../lib/icons";
 import "../../styles/filings609.css";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link, useNavigate } from "react-router";
 import { useFeed, who } from "../../lib/feed";
 import { useIpos } from "../../lib/ipo";
@@ -18,7 +19,7 @@ import { buttonClass } from "../ui";
 import { usePrefs } from "../../lib/prefs";
 import { removeBookmark } from "../../lib/wordOfDay";
 import "../../styles/word-of-day.css";
-import { afterDot, capFirst } from "../../lib/dots";
+import { afterDot } from "../../lib/dots";
 
 export function ResultsToday({ symbols }: { symbols: string[] }) {
   const [scope] = useScope("resultstoday", symbols.length > 0);   // task #316: chosen with the From dropdown in the section heading
@@ -69,7 +70,7 @@ export function Filings({ symbols }: { symbols: string[] }) {
                 <span className="lg">{x.symbol && !/^\d+$/.test(x.symbol) ? <CoLogo symbol={x.symbol} name={x.company || x.symbol} size={28} /> : null}</span>
                 <span className="nm"><span className="hd"><b>{who(x) || "Market"}</b><i className="dsh-tag">{filingTag(x)}</i></span><span className="tx dsh-1line">{filingLine(x)}</span></span>
               </Link></td>
-              <td className="dsh-ft-s">{x.sentiment ? <SentimentChip s={x.sentiment} /> : <span className="dsh-ft-none" title="Not read yet">—</span>}</td>
+              <td className="dsh-ft-s">{x.sentiment ? <SentimentChip s={x.sentiment} /> : <span className="dsh-ft-none" title={notScoredWhy(x.notScored)}>—</span>}</td>
               <td className="dsh-ft-t">{shortDay(x.date, today)}</td>
             </tr>))}</tbody>
         </table>
@@ -121,18 +122,6 @@ export function AlertsScreens() {
           return <Link key={s.name} to={pro ? `/screener?s=${encodeState(st, st.sort || "market_cap", st.dir || "desc")}` : "/screener"} className="dsh-ipo"><b>{s.name}</b><span>{pro ? <ScreenCount state={st} /> : "Open"}</span></Link>; })}</div></>}
         <Link className="dsh-link foot" to="/alerts">Manage alerts →</Link></>}
     </Card>
-  );
-}
-
-export function Learn() {
-  const [g, setG] = useState<typeof import("../../lib/glossary") | null>(null);
-  useEffect(() => { import("../../lib/glossary").then(setG); }, []);
-  const t = g?.termOfTheDay() ?? null;   // task #315: the same word as the header's Word of the Day (India calendar day, no repeats in a cycle)
-  return (
-    <section className="dsh-card dsh-term dsh-tool" aria-labelledby="dsh-learn">
-      {!t ? <Rows n={3} h={28} /> : <><div className="dsh-kicker">Term of the day · {capFirst(t.topic)}</div><h2 id="dsh-learn">{t.term}</h2><p className="dsh-p">{t.meaning}</p><Link className="dsh-link foot" to={"/glossary#" + t.id}>Open the glossary →</Link>
-        <YourBookmarks terms={g!.TERMS} /></>}
-    </section>
   );
 }
 

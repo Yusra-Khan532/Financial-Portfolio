@@ -35,8 +35,9 @@ TABLE = {(r.kind, r.freq, r.h, r.size): r for r in CAL}
 
 def test_only_the_shown_models_are_scored_and_every_row_carries_naive():
     assert {(r.kind, r.freq, r.model) for r in ROWS} == {("revenue", "annual", "combination"), ("revenue", "quarterly", "combination"),
-                                                         ("profit", "annual", "naive"), ("profit", "quarterly", "theta_nsa")}
-    assert all(r.naive == r.estimate for r in ROWS if r.model == "naive")
+                                                         ("profit", "annual", "rev_margin"), ("profit", "quarterly", "theta_nsa")}
+    assert all(r.naive != r.estimate for r in ROWS if r.model == "rev_margin")   # scored against the latest year held flat, at the same origin
+    assert all(r.model == A.SHOWN[(r.kind, r.freq)] for r in CAL)               # every stored row names the model it measures (migration 248)
 
 
 def test_a_row_per_kind_frequency_horizon_and_size_with_the_measured_quantiles():
@@ -55,7 +56,7 @@ def test_a_row_per_kind_frequency_horizon_and_size_with_the_measured_quantiles()
     assert (r.q_lo, r.q_hi) == pytest.approx(tuple(np.quantile(lr, [lo, hi])))
     assert r.mdape == pytest.approx(round(float(np.median([abs(x.estimate - x.actual) / x.actual * 100 for x in group])), 2), abs=0.01)
     assert 0 <= r.beats_naive_pct <= 100
-    assert TABLE[("profit", "annual", 1, "All")].beats_naive_pct is None     # the flat estimate is not compared with itself
+    assert 0 <= TABLE[("profit", "annual", 1, "All")].beats_naive_pct <= 100   # revenue x margin, compared with holding profit flat
     for (kind, freq) in A.SHOWN:                                              # the pair never narrows as the horizon grows
         levels = [TABLE[(kind, freq, h, "All")].level for h in range(1, BT.MAX_H[freq] + 1)]
         assert levels == sorted(levels) and set(levels) <= set(A.LEVELS)

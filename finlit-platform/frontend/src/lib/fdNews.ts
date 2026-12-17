@@ -49,8 +49,10 @@ export function subscribed(i: Pick<Ipo, "details">): string {
 }
 
 /** The open issues, closing soonest first, and the announced ones, opening soonest first. */
-export function ipoLists(all: readonly Ipo[]): { open: Ipo[]; next: Ipo[] } {
-  return { open: all.filter((i) => i.status === "open").sort((a, b) => a.closeDate.localeCompare(b.closeDate) || a.name.localeCompare(b.name)),
+export function ipoLists(all: readonly Ipo[], today?: string): { open: Ipo[]; next: Ipo[] } {
+  // task #748 P3 (01 §04): with today, the issues closing today come first, then by how many times they are subscribed, then by close
+  const sub = (i: Ipo) => i.details?.subscription?.overall ?? -1, td = (i: Ipo) => (today && i.closeDate <= today ? 0 : 1);
+  return { open: all.filter((i) => i.status === "open").sort((a, b) => (today ? td(a) - td(b) || sub(b) - sub(a) : 0) || a.closeDate.localeCompare(b.closeDate) || a.name.localeCompare(b.name)),
     next: all.filter((i) => i.status === "upcoming").sort((a, b) => a.openDate.localeCompare(b.openDate) || a.name.localeCompare(b.name)) };
 }
 
@@ -74,6 +76,6 @@ export const newsNote = (scope: "mine" | "market") => scope === "mine"
   ? "Results and filings from what you hold and follow, and every IPO open now"
   : "The whole market: results due, every IPO open now and the latest filings";
 
-export const NEWS_SHOWN = 4;
+export const NEWS_SHOWN = 3;   // task #748 P3 (01 §04): 3 rows each, then See all (the side panel)
 export type NewsPanel = "rep" | "ipo" | "fil";
-export const NEWS_PANELS: readonly [NewsPanel, string][] = [["rep", "Just reported"], ["ipo", "IPO"], ["fil", "Filings"]];
+export const NEWS_PANELS: readonly [NewsPanel, string][] = [["rep", "Results"], ["ipo", "IPO"], ["fil", "Filings"]];

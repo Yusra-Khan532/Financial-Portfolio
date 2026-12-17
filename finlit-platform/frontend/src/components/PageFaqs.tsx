@@ -80,17 +80,20 @@ export function FaqPlan({ plan }: { plan?: string }) {
 
 /** "Questions about this page": shown at the bottom of every page that has a set in content/pageFaqs.ts, chosen by the address. Nothing otherwise. */
 /** Pages that place their own "Questions about this page" (the dashboard puts it above its disclaimer, as the final pages pack draws it); the layout's copy skips them. */
+/** Task #722: the forecasting page (/outlook and /outlook/<SYMBOL>, the Forecast studio pack) shows its questions in its own "Questions" card. */
 /** Task #656 (team review, 12 Dec 2026): "On /funds, keep one collapsed "Questions about this page" line with an "All FAQs" link, the same pattern the
  *  Advanced stock screener uses": these pages fold their questions at every width, the line carries the link. */
 const FOLD_ALWAYS = new Set(["/funds"]);
-const OWN_PLACE = new Set(["/dashboard", "/watchlist", "/glossary", "/etf-portfolio", "/holdings", "/mf-portfolio", "/my-investments", "/sharpe-ratio-calculator", "/sortino-ratio-calculator"]);   // task #487: the ratio calculators place their questions under their disclaimer, as a section of their section bar   // task #391 (file 41 v4, E2): All my investments places its own questions in the shared page bottom   // task #389 (file 40 v4, D3 / E1): the MF portfolio places its questions in the shared page bottom too   // task #388 (file 38, E1): the Equity portfolio places its questions in the shared page bottom (portfolio/shared/PageBottom)   // the ETF portfolio puts its questions above its disclaimer (task #136)
+/** Task #716: the IPO dashboard (/ipo only, not an IPO report at /ipo/<id>) draws its questions in the pack's own FAQ card, so the layout does not repeat them. */
+const OWN_PLACE_EXACT = new Set(["/ipo"]);
+const OWN_PLACE = new Set(["/outlook", "/discover", "/dashboard", "/watchlist", "/glossary", "/etf-portfolio", "/holdings", "/mf-portfolio", "/my-investments", "/sharpe-ratio-calculator", "/sortino-ratio-calculator"]);   // task #487: the ratio calculators place their questions under their disclaimer, as a section of their section bar   // task #391 (file 41 v4, E2): All my investments places its own questions in the shared page bottom   // task #389 (file 40 v4, D3 / E1): the MF portfolio places its questions in the shared page bottom too   // task #388 (file 38, E1): the Equity portfolio places its questions in the shared page bottom (portfolio/shared/PageBottom)   // the ETF portfolio puts its questions above its disclaimer (task #136)
 /** `fold` (task #388, developer file 38 E1 / SHARED.md SP11, the shared portfolio page bottom): the folded form at every width, "Questions about this page · N"
  *  with Show ▾ / Hide ▴, its open state kept by the caller (closed on arrival). Only the count: no topic line. Implies `inline`. */
 /** `faq` (task #391, developer file 41 v4 E2): the page's own questions in place of the set found by the address (All my investments keeps its eight). */
 export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { inline?: boolean; fold?: { open: boolean; onOpen: (open: boolean) => void }; faq?: PageFaq; allLink?: boolean }) {
   const { pathname, hash } = useLocation();
   // /glossary/<term> is placed by its page too; a Prism report (/prism/<SYMBOL>) places its questions inside its own container (task #220)
-  const placed = [...OWN_PLACE].some((r) => pathname === r || pathname.startsWith(r + "/")) || /^\/prism\/[^/]+/.test(pathname);
+  const placed = [...OWN_PLACE].some((r) => pathname === r || pathname.startsWith(r + "/")) || OWN_PLACE_EXACT.has(pathname) || /^\/prism\/[^/]+/.test(pathname);
   const found = own ?? (placed && !inline && !fold ? undefined : faqForPath(pathname));
   const model = usePlanModel();
   const faq = found && found.id === "company-report" ? { ...found, items: reportFaqFor(found.items, model) } : found;   // task #216: one score per screen
@@ -103,15 +106,19 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   if (!faq) return null;
   // first question open on a wide screen, all closed on a phone
   const wide = typeof matchMedia === "function" && matchMedia("(min-width: 721px)").matches;
-  const inner = (
+  // Task #738 (Chinmay, 14 Dec 2026, /funds: "it shall not show twice"): a folded box's line already says "Questions about this page", the set's
+  // name and how many questions; opened, it repeated the same heading ("QUESTIONS ABOUT THIS PAGE · Mutual funds · 12 questions") under the line.
+  // Folded forms (/funds always, the dashboard, every page on a phone, the portfolio pages' fold) now open straight onto the questions; only the
+  // plan badge stays when there is one. The open box (no fold) keeps its heading.
+  const body = (head: boolean) => (
       <div className="pfq-in">
-        <header className="pfq-h">
+        {head ? <header className="pfq-h">
           <div>
             <span className="pfq-k">Questions about this page</span>
             <h2 id="pfq-h">{faq.title} <small>{count} questions</small></h2>
           </div>
           <FaqPlan plan={faq.plan} />
-        </header>
+        </header> : <div className="pfq-h pfq-h-plan"><FaqPlan plan={faq.plan} /></div>}
         <FaqAccordion faq={faq} openFirst={wide && pathname !== "/dashboard"} />
         {co && coItems.length > 0 && <>
           <h3 className="pfq-coh">{co.questionsHeading}</h3>
@@ -124,6 +131,7 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
         <footer className="pfq-f"><span>Information only, not investment advice.</span><Link to="/faq">All FAQs</Link></footer>
       </div>
   );
+  const inner = body(false);
   // task #656: "All FAQs" in the folded line itself (it opens /faq at this set), so the line is useful without opening it
   const all = <Link className="pfq-all" to={`/faq#${faq.id}`} onClick={(e) => e.stopPropagation()}>All FAQs</Link>;
   // The dashboard keeps its questions folded away: one line with the question count, opened on request (or by a #faq link). On a phone every page
@@ -145,7 +153,7 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   if (pathname === "/dashboard" || phone) return (folded);
   return (
     <section className="pfq pm-noprint pzr-noprint" id="faq" aria-labelledby="pfq-h" key={faq.id}>
-      {inner}
+      {body(true)}
     </section>
   );
 }

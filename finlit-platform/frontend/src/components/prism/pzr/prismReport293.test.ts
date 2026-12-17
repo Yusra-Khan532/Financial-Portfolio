@@ -31,7 +31,8 @@ describe("Prism report fixes (task #293)", () => {
     const p = css("prism.css");
     expect(p).toContain(".pzr-pagebar > .pzr-pick { flex: 1 1 420px; min-width: 0; }");
     expect(p).toContain(".pzr-search .sf-inline { top: 12px; }");
-    expect(src("Landing.tsx")).toContain('placeholder={narrow ? "Company name or symbol" : "Company name or symbol, for example TCS"}');
+    // task #726 (change 19): in the report page's header the search has its own shorter hint; the landing page keeps these two
+    expect(src("Landing.tsx")).toContain('placeholder={head ? "Search a company, e.g. TCS" : narrow ? "Company name or symbol" : "Company name or symbol, for example TCS"}');
   });
   it("7: in dark the map's labels have no shaded box or line (the site-wide dark th rule is out-ranked)", () => {
     expect(css("prism220.css")).toContain(":root .pzr-rep .pzt-map th, :root .pzr-rep .pzt-map thead td { background: none; border: 0; }");
@@ -40,7 +41,7 @@ describe("Prism report fixes (task #293)", () => {
     const raw = "No peer calculation required, or industry universe unavailable or exceeds the on-demand limit.";
     expect(benchmarkNote(raw)).toBe("The sector benchmarks above come from the data provider; FinLit did not work out its own peer average for this company.");
     const med = "Medians use at least five available positive multiples from the FinEdge industry peer universe.";
-    expect(benchmarkNote(med)).toBe(med);
+    expect(benchmarkNote(med)).toBe(med.replace("the FinEdge", "the data provider's"));   // task #726 (change 3): the provider is "the data provider"
     expect(benchmarkNote("ERR_PEERS_TIMEOUT")).toBeNull();
     expect(benchmarkNote(null)).toBeNull();
     expect(src("Health.tsx")).not.toContain("{report.benchmark.note}");

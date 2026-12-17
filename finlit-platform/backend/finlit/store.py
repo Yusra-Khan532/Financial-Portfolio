@@ -1275,22 +1275,36 @@ class Store:
         `sectors`, -1 when unknown) and `mc` (per row: market value in rupees crore rounded up, 0 when unknown) and `isin` (per row: ISIN, empty when not known)
         and `bseId` (per row: the BSE scrip ID, such as SPICY for BSE code 540084, from the exchange's scrip master; empty when it is the symbol or NSE
         code already, or not known). A broker's holdings file names a BSE-only company by that ID, which no other field holds."""
+        # Task #728 (14 Dec 2026): the list (about 600 KB, and its gzip) is the same for every visitor and changes a few times a day. The website keeps the
+        # copy it last read in memory and asks Redis only for the copy's ETag (a few bytes) on each request: the same ETag serves the kept copy; a new
+        # one (a load rebuilt the list) or none (dropped by invalidate_search) reads or builds the list as before.
+        mem = self.__dict__.get("_search_mem")
+        try:
+            tag = await self.redis.hget(SEARCH_KEY, "etag")
+        except aioredis.RedisError:
+            tag = None
+        if mem is not None and tag is not None and mem[2] == (tag.decode() if isinstance(tag, bytes) else str(tag)):
+            return mem
         try:
             cached = await self.redis.hmget(SEARCH_KEY, ["body", "gzip", "etag"])
         except aioredis.RedisError as exc:
             log.warning("redis read failed (%s): building the search index from Postgres", type(exc).__name__)
             cached = [None, None, None]
-        if cached[0] is not None and cached[1] is not None:
-            return cached[0], cached[1], cached[2].decode()
+        if cached[0] is not None and cached[1] is not None and cached[2] is not None:
+            self.__dict__["_search_mem"] = got = (cached[0], cached[1], cached[2].decode())
+            return got
         lock = self.__dict__.setdefault("_search_lock", asyncio.Lock())
         async with lock:    # one build at a time: visitors who arrive meanwhile get that build's copy instead of starting another
             try:
                 cached = await self.redis.hmget(SEARCH_KEY, ["body", "gzip", "etag"])
-                if cached[0] is not None and cached[1] is not None:
-                    return cached[0], cached[1], cached[2].decode()
+                if cached[0] is not None and cached[1] is not None and cached[2] is not None:
+                    self.__dict__["_search_mem"] = got = (cached[0], cached[1], cached[2].decode())
+                    return got
             except aioredis.RedisError:
                 pass
-            return await self._build_search_index()
+            got = await self._build_search_index()
+            self.__dict__["_search_mem"] = got
+            return got
 
     async def _build_search_index(self) -> Tuple[bytes, bytes, str]:
         async with self.pool.acquire() as conn:

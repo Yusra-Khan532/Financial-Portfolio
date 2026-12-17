@@ -96,6 +96,10 @@ async def test_counts_give_each_topic_category_and_day_for_the_window(store):  #
             bad = await api.get("/api/feed/counts?from_date=2026-01-01&to_date=2026-11-21")
     assert c["total"] == 4 and c["topics"] == [["results", "Results", 1], ["orders", "Orders & contracts", 2], ["other", "Other updates", 1]]
     assert c["days"] == [["2026-11-20", 2], ["2026-11-19", 2]]
+    # task #727: each day's topics for the News & filings pulse grid, counted as the topics are (every filter but the topic), adding up to the days
+    assert sorted(map(tuple, c["day_topics"])) == sorted(map(tuple, o["day_topics"]))
+    assert sum(n for _, _, n in c["day_topics"]) == c["total"]
+    assert {d for d, _, _ in c["day_topics"]} == {"2026-11-20", "2026-11-19"} and all(t in {"results", "orders", "other"} for _, t, _ in c["day_topics"])
     assert o["total"] == 2 and o["categories"] == [["Bagging/Receiving of orders/contracts", 1], ["General Updates", 1]]
     assert len(o["topics"]) == 3   # the topic chips still show every topic while one is picked
     assert sorted(i["title"][:7] for i in g) == ["Deepak ", "Jupiter"] and bad.status_code == 400

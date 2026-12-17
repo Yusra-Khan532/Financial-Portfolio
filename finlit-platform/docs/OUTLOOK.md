@@ -14,7 +14,33 @@ Method, data rules and what was adapted: [outlook/METHOD.md](outlook/METHOD.md).
 - Response: `horizon`, `weights`, `defaultWeights`, `rate {ratePct, rows[] {label, weightPct, effectiveWeightPct, valuePct, rawPct, capped, contributionPts, status, method, reason}, unavailable, weightLeftPct}`, `forecast {available, reason, base, years[], rule}`, `history {points[] {period, valueCr, reportedCr, adjusted}}`, `adjustedYears`, `asOf`, `disclaimer`.
 - The chart, the "how this is built" table and the year table on `/outlook/:symbol` are all drawn from this one response.
 
-## Page
+## Page (task #722, 14 Dec 2026: the "Forecast studio")
+`/outlook/:symbol` is the team's "Forecast studio" design pack, with EPS (code: `frontend/src/forecastStudio/`, every class `.fcs-`, the pack's dark and
+light tokens on the site's themes; `pages/Outlook.tsx` only re-exports it). The site's header stays; the pack's top-bar company switcher sits in the
+intro (the same search, quick picks and Last searched as the earlier picker). Every figure is the site's own: the pack's demo model (its `model.js`) is
+not used.
+- Estimate with: **Our statistical model** = the tested estimate of `GET /api/forecast` (revenue: the median of drift, damped trend and Theta; net
+  profit: each year's revenue estimate x the company's median net margin of its latest 3 reported years, since 15 Dec 2026, known issue "cz"; before,
+  the latest year held flat; EPS: that profit / the latest diluted share count), with its measured 80% range where there is one (`?model=stat`
+  opens it, the default); **All five methods, side by side** = the four tested yearly methods (`methods` in the API) and the FinLit growth model (this
+  API, `POST /api/outlook`, the horizon's weights: 1 year short, 2-3 mid, 4-5 long); **Your assumptions** = revenue growth, net margin and the change
+  in diluted shares typed by the reader (Lower / Middle / Higher start from the tested first year and the company's 3-year share change; Lower and
+  Higher move growth by 5 points and the margin by -2 / +1 point, as the scenario planner's cases), worked line by line from the latest reported year,
+  with no range.
+- Editing a parameter shows its effect at once (the owner's decision of 15 Dec 2026, known issue "cz"): the side column also shows the "Your
+  assumptions" boxes under "How the estimate is built" in the other two modes, and typing in one or picking Lower / Middle / Higher switches
+  "Estimate with" to Your assumptions; a typed rate in the FinLit growth model's table switches Our statistical model (or Your assumptions) to All five
+  methods, where that model's line is drawn. Each switch shows a short note above the tiles ("... Switch back with 'Estimate with'.").
+- Up to year 1-5 (FY spans from the company's year-end month), Show revenue / net profit / EPS, Play the years (900 ms a step), the three tiles, the
+  chart (the site's range rules: axis from the figures, a range past it clipped and named, the band stops at the first estimate without a range, the
+  reason under the chart), How the estimate is built (each method's estimate and its difference from ours), Year to year, Guess the EPS (options a
+  round step apart, about 30), How EPS is calculated (with the latest year's check of filed EPS against profit / shares), the year table (EPS and its
+  range, Yearly | Quarterly, CSV), the FinLit growth model card (every input, weight, weight used and contribution, your own rate per input, takeaways,
+  `WEIGHTS_TESTED`, "What this number assumes" where on), the scenario planner (unchanged), the model card (seven methods by name, this company's own
+  check of its latest two years, the accuracy across companies) and Questions (the page's set from `content/pageFaqs.ts`; the layout's copy skips
+  /outlook). The plan gate (title and points) is unchanged.
+
+## Page before task #722 (for the record)
 Two annual line charts (revenue, profit) above the tables: reported years solid with filled dots, estimate years dotted (`stroke-dasharray="2 5"`, round ends; it was dashed "7 6" until forecasting v2 part 4, by the owner's rule "continuous line for previous data, dotted for prediction") with hollow dots joined at the latest reported year, a "Forecast starts FYxx" divider, tooltip and arrow-key reading, "Show as table", CSV download. With your own growth rates the model's estimate is a second, finer dotted line ("1 6", thinner; it was "2 5").
 "Set your own model": one slider per input, its expected growth rate (CAGR, percent a year) from -50% to +50% in tenths of a point, starting at the company's own figure,
 which stays under the input's name with how much the horizon's weights count it; an input with no figure shows a dash until it is set. "Combined yearly rate" is the
@@ -55,7 +81,7 @@ Data: `GET /api/forecast/{symbol}` (contract: [forecast/API.md](forecast/API.md)
   later results"; the divider, tooltip with estimate and range, arrow keys, "Show as table", CSV.
 - A point without a range (too wide to be useful, before the first accuracy run, an estimate of zero or below...) shows its `rangeReason` in the
   tooltip, the table and a line under the chart; the band stops at the last point with a range. A range marked `scaled` carries a small "scaled" tag.
-- Details tab: the API's `note` first (e.g. profit held flat), then estimate / range / "range checked on later results" per period, "How accurate has this
+- Details tab: the API's `note` first (e.g. how yearly profit is made), then estimate / range / "range checked on later results" per period, "How accurate has this
   been": the `rangeWindow` sentence, one short line per horizon from `accuracy` ("One year ahead: in past tests on 239 estimates from 82 large companies,
   half were within 6.5% of the reported figure and 79.3% fell inside the range."), the 80% target, the `spread` sentence and `sizeNote`; then the
   `modelLabel`, `method` and `basis`, and the disclaimer. Every `available: false` shows its `reason`.

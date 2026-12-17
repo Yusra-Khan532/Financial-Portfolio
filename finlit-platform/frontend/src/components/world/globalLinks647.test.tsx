@@ -67,15 +67,19 @@ describe("Global links (task #647)", () => {
     expect(screen.getByText("Administrators only")).toBeTruthy();
     expect(screen.getByText("Names the company")).toBeTruthy();
     expect(screen.getByText("Linked through a filing")).toBeTruthy();
-    expect(t).toContain("The story's reports name Asian Paints.");
+    // task #725 (changes 35, 58): on the company report the "The story's reports name …" line adds nothing to the label, so it is the row's title
+    expect(el.querySelector("a[href='/world/story/9']")!.closest(".wgl-story-h")!.getAttribute("title")).toBe("The story's reports name Asian Paints.");
     expect(t).toContain("Crude oil: linked through raw materials priced off crude oil, share of raw materials: 38% (Annual Report 2025-26, FY26, p. 112)");
     expect(t).toContain("Crude oil reaches Paints (basic industry) through the input cost channel (direct link)");
     expect(t).toContain("Sector heat for Consumer Durables, last 7 days");
     expect(t).toContain("Asian Paints reports 38% crude-linked materials.");   // the v2 card's company line (Equity plans up)
-    const src = screen.getAllByRole("link", { name: "Annual Report 2025-26, FY26, p. 112" })[0] as HTMLAnchorElement;
+    const src = screen.getAllByRole("link", { name: "Annual Report 2025-26, FY26, p. 112", hidden: true })[0] as HTMLAnchorElement;   // task #725 (change 33): in a tab not open yet
     expect(src.href).toBe("https://example.org/ar.pdf");
     expect(t).toContain("Past co-movement, not a forecast. Computed by FinLit.");
-    expect(t).toContain("Paints moved on average -0.31%");
+    // task #725 (change 17): the true minus sign. Change 36: on the company report the figure sits in the statistics table, its sentence behind the i
+    expect(el.querySelector(".fx-st-t .fx-sc-t b")!.textContent).toBe("−0.31%");
+    fireEvent.click(el.querySelector(".fx-st-t .fx-sc-i button")!);
+    expect(document.body.textContent).toContain("Paints moved on average −0.31%");
     expect(el.querySelector(".wgl-disc")!.textContent!.endsWith(FIXED_DISCLAIMER)).toBe(true);
     expect(el.querySelector("a[href='/world/story/9']")).toBeTruthy();
   });
@@ -99,8 +103,8 @@ describe("Global links (task #647)", () => {
   it("says why Platinum's company figures wait, and shows the honest empty state", async () => {
     answer = FIX.platinumHeld;
     show("stock", "ASIANPAINT");
-    await screen.findByText("This company");
-    expect(textOf(block())).toContain(FIX.platinumHeld.stats!.company!.why!);
+    await screen.findByText("Stories in the last 7 days");   // task #725 (change 36): on the company report the reason reads "This company: …" under the table
+    expect(textOf(block())).toContain("This company: " + FIX.platinumHeld.stats!.company!.why!);
     cleanup();
     answer = FIX.empty;
     show("stock", "ASIANPAINT");
@@ -141,6 +145,7 @@ describe("Global links (task #647)", () => {
   it("opens every route with its why and caveat on request", async () => {
     answer = FIX.admin;
     show("stock", "ASIANPAINT");
+    fireEvent.click(await screen.findByRole("tab", { name: "Drivers" }));   // task #725 (change 33): the report's parts are tabs
     const btn = await screen.findByRole("button", { name: "Show every route, why and caveat" });
     fireEvent.click(btn);
     expect(textOf(block())).toContain("Crude-linked solvents and monomers are a large part of raw materials.");

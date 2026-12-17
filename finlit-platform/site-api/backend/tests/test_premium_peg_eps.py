@@ -19,7 +19,7 @@ def series(start, rate, n):
 
 
 def test_model_version_is_3_6_12():
-    assert MODEL_VERSION == "3.6.21"
+    assert MODEL_VERSION == "3.6.22"
 
 
 def test_peg_uses_eps_growth_not_profit_growth():

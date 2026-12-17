@@ -1,104 +1,87 @@
-// Task #616 (dashboard packs of 8 Dec 2026, pack 00): the dashboard's 14 numbered sections, the six "Set up for" personas, and the member's layout
-// (order, width, hidden sections, Compact / Detailed, "In plain words", the tour), saved with the account (prefs.dashLayout; the server checks the
-// same values in auth/routes.py DashLayout). Words describe; nothing here advises. The pack's "IPOs" and plain "Funds" are written "IPO" and
-// "Mutual funds", the site's rule since task #544.
+// Task #748 (dashboard developer pack of 16 Dec 2026, 01 §2, §3 and §5): the dashboard's 11 numbered sections, in a fixed order with fixed numbers,
+// the "Layout" presets (My own layout, Long-term investor, Mutual fund investor, Active trader) and the member's choices: sections switched off,
+// sections that start folded, Compact or Detailed, the tour. Saved with the account (prefs.dashLayout; the server checks the same values in
+// auth/routes.py DashLayout). Replaces task #616's 14 sections and six personas: the AI summary, the Watchlist and "Your funds this week" are no longer
+// sections (01 §2: Watchlist and the weekly fund checks are in Your money), and Learn, Shortcuts and Your screens and baskets are not in the pack.
+// Words describe; nothing here advises.
 
+/** The 11 sections (01 §2): the number is the place in this list and never changes, even when a section is switched off. `sub` is the line under the
+ *  title, word for word from the pack's preview (hidden in Compact). `pair` sections sit side by side on a wide screen (09 and 10, equal height). */
 export const FD_BLOCKS = [
-  { id: "money", title: "Your money", short: "Your money", note: "Value, FinLit Prism, what moved it, and your watchlist", half: false },
-  { id: "alerts", title: "Alerts", short: "Alerts", note: "Triggered alerts and changes in your industries", half: false },
-  { id: "news", title: "News, results and IPO", short: "News & IPO", note: "Results, IPO and filings; your stocks or the whole market", half: false },
-  { id: "market", title: "The market", short: "The market", note: "Nifty 50 or Sensex chart, indices, breadth and six readings", half: false },
-  { id: "sectors", title: "Sectors and industries", short: "Sectors", note: "Today's sector moves and Sector Pulse states, with sub-industries", half: false },
-  { id: "flows", title: "FII / DII flows", short: "FII / DII", note: "Latest day and the last 30 sessions", half: true },
-  { id: "global", title: "Global markets", short: "Global", note: "US, Europe, Asia, commodities and currency", half: true },
-  { id: "heat", title: "Index heatmap", short: "Heatmap", note: "14 indices, every stock coloured by today's move", half: false },
-  { id: "week", title: "Your week ahead", short: "Week ahead", note: "Results, analyst meets and record dates for what you hold and follow", half: false },
-  { id: "funds", title: "Your funds this week", short: "Mutual funds", note: "SIP debits, fund manager changes and category slips", half: true },
-  { id: "income", title: "Dividends", short: "Dividends", note: "Received this financial year and coming up", half: true },
-  { id: "screens", title: "Your screens and baskets", short: "Screens", note: "Joined and left in the lists you follow", half: false },
-  { id: "learn", title: "Learn", short: "Learn", note: "Term of the day and the next thing to learn", half: true },
-  { id: "tools", title: "Shortcuts", short: "Shortcuts", note: "Alerts, screener and calculators · off by default, all are in the top menu", half: false },
+  { id: "money", title: "Your money", short: "Your money", sub: "Shares, funds, ETFs and your watchlist. Pick a portfolio, switch tabs or search any holding.", half: false },
+  { id: "alerts", title: "Alerts", short: "Alerts", sub: "Newest alerts on what you hold, biggest holding first. See all to search and filter.", half: false },
+  { id: "week", title: "Your week ahead", short: "Week ahead", sub: "Results, meetings and record dates for the stocks you hold and follow.", half: false },
+  { id: "news", title: "News, results and IPO", short: "News & IPO", sub: "Results due, every IPO open now and the latest filings.", half: false },
+  { id: "brief", title: "Market brief", short: "Market brief", sub: "What happened before the open, at the open and so far today, in plain words.", half: false },
+  { id: "market", title: "The market", short: "The market", sub: "Today so far · the Nifty 50, every index and how many stocks are rising.", half: false },
+  { id: "sectors", title: "Sectors and industries", short: "Sectors", sub: "Today's move by NSE sector, and Sector Pulse for the sectors you hold.", half: false },
+  { id: "income", title: "Dividends", short: "Dividends", sub: "What your shares paid this financial year, and what is coming up.", half: false },
+  { id: "flows", title: "FII / DII flows", short: "FII / DII", sub: "Net buying (+) or selling (−) in the cash market, ₹ crore.", half: true },
+  { id: "global", title: "Global markets", short: "Global", sub: "Overseas indices, commodities and currencies, each with its own date.", half: true },
+  { id: "heat", title: "Heatmap", short: "Heatmap", sub: "Colour is the day’s move. Pick any index, sector or industry.", half: false },
 ] as const;
 export type FdId = (typeof FD_BLOCKS)[number]["id"];
 export const FD_IDS = FD_BLOCKS.map((b) => b.id) as FdId[];
 export const FD_BY = Object.fromEntries(FD_BLOCKS.map((b) => [b.id, b])) as Record<FdId, (typeof FD_BLOCKS)[number]>;
 export const isFdId = (v: unknown): v is FdId => typeof v === "string" && (FD_IDS as string[]).includes(v);
+/** A section's fixed number, "01" to "11". */
+export const fdNo = (id: FdId) => String(FD_IDS.indexOf(id) + 1).padStart(2, "0");
 
+/** The "Layout" presets (01 §5, the preview's LAYOUTS and PRESET). A preset opens and folds sections; it never switches one off. */
 export const FD_PEOPLE = {
-  start: { name: "Starting out", who: "New to shares and funds", blurb: "Plain-language summaries, the next thing to learn, and help adding your first holding.",
-    order: ["money", "week", "learn", "alerts", "funds", "income", "market", "news", "sectors", "heat", "screens", "tools", "flows", "global"], hide: ["flows", "global", "screens", "income"], density: "compact", explain: true, tab: "all" },
-  long: { name: "Long-term investor", who: "Checks in weekly or monthly", blurb: "How your money is doing, what changed in your stocks and sectors, and results that matter to you.",
-    order: ["money", "week", "alerts", "news", "income", "funds", "market", "sectors", "flows", "global", "heat", "screens", "tools", "learn"], hide: ["learn", "tools", "screens"], density: "detailed", explain: false, tab: "all" },
-  daily: { name: "Follows the market daily", who: "Checks in every trading day", blurb: "Indices, breadth, flows, sectors and movers first; your holdings right under them.",
-    order: ["market", "sectors", "flows", "global", "heat", "alerts", "money", "week", "news", "screens", "income", "funds", "tools", "learn"], hide: ["learn", "tools", "funds", "income", "screens"], density: "detailed", explain: false, tab: "eq" },
-  funds: { name: "Mostly mutual funds", who: "Funds and SIPs, few shares", blurb: "Fund values and NAVs, and fund scores ahead of single stocks.",
-    order: ["money", "funds", "week", "news", "market", "alerts", "income", "flows", "global", "tools", "sectors", "heat", "screens", "learn"], hide: ["sectors", "heat", "learn", "tools", "screens"], density: "compact", explain: false, tab: "mf" },
-  research: { name: "Researches stocks", who: "Screens and baskets", blurb: "What changed in your screens and baskets, then the market, sectors and your holdings.",
-    order: ["screens", "market", "sectors", "money", "alerts", "news", "week", "heat", "flows", "global", "income", "funds", "learn", "tools"], hide: ["funds", "learn", "tools"], density: "detailed", explain: false, tab: "all" },
-  income: { name: "Invests for income", who: "Retired or living on dividends", blurb: "Dividends received and coming up, your week ahead, and how your money is doing.",
-    order: ["money", "income", "week", "alerts", "news", "funds", "market", "global", "flows", "sectors", "heat", "screens", "learn", "tools"], hide: ["heat", "screens", "learn", "tools", "flows"], density: "compact", explain: true, tab: "all" },
-} as const satisfies Record<string, { name: string; who: string; blurb: string; order: readonly FdId[]; hide: readonly FdId[]; density: "compact" | "detailed"; explain: boolean; tab: "all" | "eq" | "mf" }>;
+  long: { name: "Long-term investor", who: "Your money, sectors and dividends first; trading views folded", open: ["money", "alerts", "sectors", "income"], fold: ["flows", "global", "heat"], tab: "all" },
+  funds: { name: "Mutual fund investor", who: "Funds and dividends open; stock trading views folded", open: ["money", "income", "brief"], fold: ["flows", "global", "heat", "sectors"], tab: "mf" },
+  active: { name: "Active trader", who: "Market, brief, heatmap and flows open", open: ["market", "brief", "heat", "flows", "global", "sectors"], fold: ["income"], tab: "eq" },
+} as const satisfies Record<string, { name: string; who: string; open: readonly FdId[]; fold: readonly FdId[]; tab: "all" | "eq" | "mf" }>;
 export type FdPerson = keyof typeof FD_PEOPLE;
 export const FD_PERSON_IDS = Object.keys(FD_PEOPLE) as FdPerson[];
+export const FD_OWN_NAME = { name: "My own layout", who: "Your saved choices" } as const;
 export const FD_TABS = ["all", "eq", "mf", "etf", "watch"] as const;
+/** The layout version: 2 is this pack's (task #748). A layout saved before it is moved once (see normaliseFdLayout). */
+export const FD_V = 2;
 
-/** The member's layout. `person` "own" once anything is changed by hand; `wide` lists the half sections made full width. */
-export type FdLayout = { person: FdPerson | "own"; order: FdId[]; hidden: FdId[]; wide: FdId[]; density: "compact" | "detailed"; explain: boolean; tab: (typeof FD_TABS)[number]; tour: boolean; alertsOpen: boolean };
+/** The member's layout. `hidden`: sections switched off in Customise; `collapsed`: sections folded (the preview's `collapsed2`), by the chevron, by
+ *  "Fold all", by a preset or by "Starts folded" in Customise. `order` and `wide` are kept only so a layout saved before task #748 still reads; the
+ *  order is fixed now (06: "Section order, numbers and titles exactly as 01 §2"). */
+export type FdLayout = { v: number; person: FdPerson | "own"; order: FdId[]; hidden: FdId[]; collapsed: FdId[]; wide: FdId[]; density: "compact" | "detailed"; explain: boolean;
+  tab: (typeof FD_TABS)[number]; tour: boolean; alertsOpen: boolean };
 
-export function fdPreset(k: FdPerson, tour = false): FdLayout {
+export const FD_DEFAULT: FdLayout = { v: FD_V, person: "own", order: [...FD_IDS], hidden: [], collapsed: [], wide: [], density: "detailed", explain: false, tab: "all", tour: false, alertsOpen: false };
+
+/** A preset applied to a layout: its sections open, its others folded, everything else as it was (the preview's applyLayout). */
+export function fdPreset(k: FdPerson, base: FdLayout = FD_DEFAULT): FdLayout {
   const p = FD_PEOPLE[k];
-  return { person: k, order: [...p.order], hidden: [...p.hide], wide: [], density: p.density, explain: p.explain, tab: p.tab, tour, alertsOpen: false };
+  const collapsed = [...new Set([...base.collapsed.filter((id) => !(p.open as readonly FdId[]).includes(id)), ...p.fold])];
+  return { ...base, v: FD_V, person: k, collapsed: FD_IDS.filter((id) => collapsed.includes(id)), tab: p.tab };
 }
-export const FD_DEFAULT: FdLayout = fdPreset("long");
 
-/** A saved layout, cleaned: only known sections, each once, every section present (a section added later joins at the end, hidden). */
+/** A saved layout, cleaned: only known sections, each once. A layout from before task #748 (no `v`) is moved once: a persona that still exists
+ *  gets its new preset; the other old personas ("Starting out", "Follows the market daily", "Researches stocks", "Invests for income") become
+ *  "Active trader" for the daily one and "My own layout" for the rest, with nothing switched off (those old lists were the persona's, not the
+ *  member's); a member's own layout keeps the sections they switched off. */
 export function normaliseFdLayout(raw: unknown): FdLayout {
-  if (!raw || typeof raw !== "object") return fdPreset("long");
+  if (!raw || typeof raw !== "object") return { ...FD_DEFAULT };
   const r = raw as Partial<Record<keyof FdLayout, unknown>>;
-  const person: FdLayout["person"] = r.person === "own" || (typeof r.person === "string" && (FD_PERSON_IDS as string[]).includes(r.person)) ? (r.person as FdLayout["person"]) : "long";
-  const base = fdPreset(person === "own" ? "long" : person);
-  const list = (v: unknown): FdId[] => [...new Set((Array.isArray(v) ? v : []).filter(isFdId))];
-  const order = list(r.order);
-  const missing = FD_IDS.filter((id) => !order.includes(id));
-  const hidden = Array.isArray(r.hidden) ? list(r.hidden) : base.hidden;
-  return {
-    person, order: order.length ? [...order, ...missing] : base.order,
-    hidden: order.length ? [...new Set([...hidden, ...missing])] : hidden,
-    wide: list(r.wide).filter((id) => FD_BY[id].half),
-    density: r.density === "compact" || r.density === "detailed" ? r.density : base.density,
-    explain: typeof r.explain === "boolean" ? r.explain : base.explain,
-    tab: typeof r.tab === "string" && (FD_TABS as readonly string[]).includes(r.tab) ? (r.tab as FdLayout["tab"]) : base.tab,
-    tour: r.tour === true,
-    alertsOpen: r.alertsOpen === true,   // task #616 (pack 03): Alerts left open
-  };
+  const list = (v: unknown): FdId[] => FD_IDS.filter((id) => Array.isArray(v) && v.includes(id));
+  const density = r.density === "compact" ? "compact" : "detailed";
+  const tab = typeof r.tab === "string" && (FD_TABS as readonly string[]).includes(r.tab) ? (r.tab as FdLayout["tab"]) : "all";
+  const base: FdLayout = { ...FD_DEFAULT, density, tab, tour: r.tour === true, alertsOpen: r.alertsOpen === true };
+  if (r.v !== FD_V) {
+    const old = typeof r.person === "string" ? r.person : "own";
+    if (old === "long" || old === "funds") return fdPreset(old, base);
+    if (old === "daily") return fdPreset("active", base);
+    return { ...base, hidden: old === "own" ? list(r.hidden) : [] };
+  }
+  const person: FdLayout["person"] = typeof r.person === "string" && (FD_PERSON_IDS as string[]).includes(r.person) ? (r.person as FdPerson) : "own";
+  return { ...base, person, hidden: list(r.hidden), collapsed: list(r.collapsed) };
 }
 
-/** Full or half width of a section in this layout. */
-export const fdWidth = (l: FdLayout, id: FdId): "full" | "half" => (FD_BY[id].half && !l.wide.includes(id) ? "half" : "full");
-
-/** The sections drawn, in order, each with its width: a half section without a half partner next to it takes the full row. */
-export function fdRows(l: FdLayout, has: (id: FdId) => boolean): { id: FdId; w: "full" | "half"; n: number }[] {
-  const list = l.order.filter((id) => !l.hidden.includes(id) && has(id));
-  const out: { id: FdId; w: "full" | "half"; n: number }[] = [];
-  let pending: number | null = null;
-  list.forEach((id, i) => {
-    const w = fdWidth(l, id);
-    out.push({ id, w, n: i + 1 });
-    if (w === "full") { if (pending != null) out[pending].w = "full"; pending = null; }
-    else if (pending != null) pending = null;
-    else pending = out.length - 1;
-  });
-  if (pending != null) out[pending].w = "full";
+/** The sections drawn, in the fixed order, each with its width and fixed number. 09 and 10 sit side by side when both are on; one alone takes the row. */
+export function fdRows(l: FdLayout, has: (id: FdId) => boolean = () => true): { id: FdId; w: "full" | "half"; n: number }[] {
+  const out = FD_IDS.map((id, i) => ({ id, n: i + 1, w: "full" as "full" | "half" })).filter((r) => !l.hidden.includes(r.id) && has(r.id));
+  const fl = out.find((r) => r.id === "flows"), gl = out.find((r) => r.id === "global");
+  if (fl && gl) { fl.w = "half"; gl.w = "half"; }
   return out;
-}
-
-/** Move a section up (-1) or down (+1) among the shown sections; the layout becomes "My own layout". */
-export function fdMove(l: FdLayout, id: FdId, dir: -1 | 1): FdLayout {
-  const vis = l.order.filter((x) => !l.hidden.includes(x)), i = vis.indexOf(id), tgt = vis[i + dir];
-  if (i < 0 || !tgt) return l;
-  const order = [...l.order], a = order.indexOf(id), b = order.indexOf(tgt);
-  [order[a], order[b]] = [order[b], order[a]];
-  return { ...l, order, person: "own" };
 }
 
 /** Before the open: weekdays from 6:00 to 9:15 a.m. India time. */
@@ -108,53 +91,26 @@ export function fdPreOpen(now: Date = new Date()): boolean {
   return wd >= 1 && wd <= 5 && h >= 6 && h < 9.25;
 }
 
-/** "In plain words": one line per section (pack 00, EXPLAIN), shown when the member switches it on. */
-export const FD_EXPLAIN: Record<FdId, string> = {
-  week: "Dates that matter for the companies you hold and follow: results, analyst meets and record dates. Nothing here tells you what to do.",
-  funds: "What happens to your funds this week: SIP debits, fund manager changes, and funds whose return slipped against similar funds.",
-  income: "Dividends your shares paid since 1 April, and record dates coming up.",
-  screens: "Companies that joined or left the screens and baskets you follow after the last close.",
-  money: "Your total across shares, funds and ETFs, and how much it moved today. FinLit Prism scores your shares' health out of 100; S and L are the short and long term price trends.",
-  alerts: "Alerts are short notes about your stocks. FinLit sends the automatic ones; you can add your own for a price, score or filing.",
-  news: "Results are a company's quarterly numbers. Filings are official notices to the exchange. An IPO is a company selling shares to the public for the first time.",
-  market: "The Nifty 50 tracks India's 50 biggest companies and the Sensex 30 of them. Breadth asks whether most stocks rose or only a few big ones.",
-  sectors: "Companies grouped by business. A sector holds several industries. Below trend means prices sit under their usual path.",
-  flows: "Foreign investors (FII) and Indian institutions like mutual funds (DII) putting money into shares or taking it out.",
-  global: "How share markets abroad moved. They can set the mood for India the next morning.",
-  heat: "Each box is a company in the index you pick. Green rose, red fell; darker means a bigger move.",
-  learn: "One new word a day, in plain words.",
-  tools: "Calculators and screens to try your own numbers.",
-};
-
-/** The first-visit tour: five steps (pack 00). Each names the element it points at. */
+/** The 30-second tour (the preview's TOUR): four steps, each naming the element it points at; a step whose element is not on the page is skipped. */
 export const FD_TOUR = [
-  { at: "#fd-brief", title: "Today in five figures", text: "The day in one glance. Tap a figure to jump to its section." },
-  { at: "#fd-sbar", title: "Sections", text: "See everything in one flow, or tap a section to see it on its own. All sections brings the rest back." },
-  { at: "#fd-money", title: "Your money", text: "What you hold and how it did. Open a card for its detail; the full pages are one tap away." },
-  { at: "#fd-density", title: "Compact or Detailed", text: "Compact keeps every card short. Detailed shows more rows and bigger charts." },
-  { at: "#fd-customise", title: "Make it yours", text: "Choose sections, their order and width. Switch on “In plain words” for a one-line explanation on every section." },
+  { at: "#fd-five", title: "Today in five figures", text: "Your money, the Nifty, alerts, IPO and FII/DII flows at a glance. Tap any card to jump to its section." },
+  { at: "#fd-money", title: "Your money", text: "Pick a portfolio at the top right. Tabs switch between all, equity, funds, ETFs and your watchlist; search and filter any holding." },
+  { at: "#fd-brief", title: "Market brief", text: "Before the open, at the open and now, in plain words, with what it means for your money." },
+  { at: "#fd-sbar", title: "Jump anywhere", text: "This bar stays at the top. Tap a section to go there; Customise picks what shows." },
 ] as const;
 
-/** Task #616: where today's cards sit until each section's own part is built (lib/prefs WIDGETS ids). Week ahead, Funds, Dividends and Screens have none yet. */
+/** Where the older cards (lib/prefs WIDGETS ids) still sit inside a section while its own part of the pack is being rebuilt (task #748 phases). */
 export const FD_SLOTS: Record<FdId, readonly string[]> = {
   money: ["mystocks", "say", "portfolio", "mfglance", "etfglance", "movers", "second", "buckets"], alerts: ["alerts"],
-  news: ["resultstoday", "ipos", "filings", "results"], market: ["worldbrief", "market", "marketread", "snapshot"], sectors: ["sectors"], flows: ["flows"],
-  global: ["globalmarkets"], heat: ["heatmap"], week: [], funds: [], income: [], screens: [], learn: ["learn"], tools: ["stress", "dcf", "commodities"],
+  news: ["resultstoday", "ipos", "filings", "results"], brief: ["worldbrief"], market: ["market", "marketread", "snapshot"], sectors: ["sectors"], flows: ["flows"],
+  global: ["globalmarkets"], heat: ["heatmap"], week: [], income: [],
 };
-/** Compact keeps each section's key card and leaves out the cards that add detail (Detailed shows them). */
-/** Task #616 (pack 01): the cards a section's own rebuilt card now draws. Your money's tabs (All, Equity, Mutual funds, ETFs, Watchlist) replace
- *  "Your investments today" and the three glance cards; the section always shows (its tabs say when nothing is added yet). */
-export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new Set(["mystocks", "portfolio", "mfglance", "etfglance"]), week: new Set<string>(), alerts: new Set(["alerts"]),
-  /** pack 04: the three panels replace "Results today", "IPO open now", "Filings and news" and the old Results card */ news: new Set(["resultstoday", "ipos", "filings", "results"]),
-  /** pack 05: Dividends, a half card of its own (no older card sat here) */ income: new Set<string>(),
-  /** pack 06: Your funds this week, a half card of its own, beside Dividends */ funds: new Set<string>(),
-  /** pack 07: the chart, indices table and breadth replace "Markets today" (index tiles and chart) and the Breadth snapshot; the six readings and the
-   *  world brief stay under it */ market: new Set(["market", "snapshot"]),
-  /** pack 08: today's move by sector and Sector Pulse for the member's sectors replace the old Sectors card */ sectors: new Set(["sectors"]),
-  /** pack 09: the two nets, the 30-session bars with a readout and the totals replace the old FII / DII card */ flows: new Set(["flows"]),
-  /** pack 10: region tiles, the region's table and the two boxes replace the old Global markets card (its globe stays on /world/markets) */ global: new Set(["globalmarkets"]),
-  /** pack 11: the Grid · List heatmap with its pickers, fold and footer replaces the old Index heatmap card */ heat: new Set(["heatmap"]),
-  /** pack 12: Your screens and baskets, a card of its own (no older card sat here); off by default except for "Researches stocks" */ screens: new Set<string>(),
-  /** pack 13: Learn (term of the day, formula, where to find it, next to learn, the bookmarks) replaces the old Learn card; Shortcuts' six tiles replace the
-   *  Stress Lab, DCF and commodities cards (commodities are in Global markets' boxes) */ learn: new Set(["learn"]), tools: new Set(["stress", "dcf", "commodities"]) };
+/** The older cards a section's own rebuilt part already draws (so they are not drawn twice). */
+export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new Set(["mystocks", "portfolio", "mfglance", "etfglance", "say", "movers", "second", "buckets"]),   // task #748 P2: signals are chips and Watchlist is a tab in Your money
+  week: new Set<string>(), alerts: new Set(["alerts"]),
+  news: new Set(["resultstoday", "ipos", "filings", "results"]), income: new Set<string>(), market: new Set(["market", "snapshot", "marketread"]),   // task #748 P4: the six readings are the verdict bar and its panel
+  sectors: new Set(["sectors"]),
+  brief: new Set(["worldbrief"]),   // task #748 P4: the brief is built from FinLit's figures; the Global Desk's pre-open edition is linked from its menu
+  flows: new Set(["flows"]), global: new Set(["globalmarkets"]), heat: new Set(["heatmap"]) };
+/** Compact keeps each section's key card and leaves out the cards that add detail (01 §3: same data, explanatory notes hidden). */
 export const COMPACT_DROP = new Set(["say", "marketread", "snapshot", "results", "second", "buckets"]);

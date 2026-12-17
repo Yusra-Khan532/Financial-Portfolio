@@ -22,9 +22,10 @@ describe("task #370: the small button (.btn.sm) is small on every page", () => {
     expect(css).toMatch(/@media \(max-width: 860px\) \{\s*:root \.btn\.sm, :root \.mfs-sh-top \.btn\.sm \{ min-height: var\(--ui-ctl-h\); \}/);
     expect(read("mfscreen.css")).toContain(".mfs-sh-top .btn.sm { min-height: 32px; }");
   });
-  it("the filter box header still uses the small buttons", () => {
-    const tsx = read("../pages/MfScreener.tsx");
-    expect(tsx).toContain('className="btn sm" onClick={reset}>Clear</button>');
-    expect(tsx).toContain('className="btn sm mfs-hidef"');
+  it("the screener's filters still use the small buttons (task #740: the shared filter bar's Reset and Hide filters)", () => {
+    expect(read("../mf/screen/ScreenBar.tsx")).toContain("<FilterBar id=\"mfscreen\"");
+    const bar = read("../components/filterbar/FilterBar.tsx");
+    expect(bar).toContain('className="btn sm fb-reset"');
+    expect(bar).toContain('className="btn sm fb-hide"');
   });
 });

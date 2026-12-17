@@ -133,7 +133,7 @@ def test_the_tool_list_has_the_desk_tools_only_while_the_desk_is_open():
     assert hashlib.sha256(json.dumps(opened, ensure_ascii=False, sort_keys=True).encode()).hexdigest() == OPEN_SHA256
 
 
-OPEN_SHA256 = "a7af4c40c612e80950522606356340459bb09ec1cc30693a37245d1b8e1c4042"   # task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
+OPEN_SHA256 = "f1047d58515fc2068826e0d93cede2797bd32fcc5f7a8907b84214adb925e663"   # the owner (15 Dec 2026): the forecast tool says "(Platinum)", not "(Gold)" (was a7af4c40…); before that, task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
 
 
 # ------------------------------------------------------------------------------------------------ the tools, on planted routes

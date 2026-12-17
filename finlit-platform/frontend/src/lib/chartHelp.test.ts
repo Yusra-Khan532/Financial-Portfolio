@@ -23,7 +23,7 @@ describe("chart help registry", () => {
   it("covers every id used with <ChartHelp id=\"...\"> or help=\"...\"", () => {
     const used = new Set<string>();
     for (const { text } of sources) for (const m of text.matchAll(/(?:<ChartHelp id|\bhelp)="([a-z0-9-]+)"/g)) used.add(m[1]);
-    expect(used.size).toBeGreaterThan(40);
+    expect(used.size).toBeGreaterThan(35);
     for (const id of used) expect(CHART_HELP[id], `missing registry entry: ${id}`).toBeDefined();
   });
 

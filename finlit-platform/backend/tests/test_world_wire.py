@@ -485,6 +485,11 @@ async def test_the_public_route_behind_the_desk_switch(app, anon):  # noqa: F811
             await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = 'world_desk'")
         wapi._flag["at"] = 0.0
     # the Sources page marks every wire source that answered as in use, not only its group's first
+    # task #749: "in use" also needs the source healthy, and healthy means its newest item is within the source's age limit of the real now; the
+    # fixtures' items are dated (OFAC's newest is 23 Nov 2026, past its limit from 16 Dec), so their newest item is stamped now: what is checked
+    # here is that every source that answered is marked in use, not how old the saved pages are
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE world_sources SET newest_item_at = now() WHERE id = ANY($1::text[])", ["ustr-press", "ofac-recent", "fedreg-public-inspection"])
     await store.redis.delete(wapi.CACHE_KEY)
     pub = {s["id"]: s for s in (await anon.get("/api/world/sources")).json()["sources"]}
     assert pub["ustr-press"]["inUse"] and pub["ofac-recent"]["inUse"] and pub["fedreg-public-inspection"]["inUse"]

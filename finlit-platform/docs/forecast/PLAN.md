@@ -12,7 +12,7 @@ Owner's request (13 Dec 2026, in the chat, word for word where it matters):
 - `/outlook/:symbol` (Profit & Revenue Forecasting, Gold): the team's weighted-growth model (docs/outlook/METHOD.md), "Our model" and
   "Build your own growth model", two annual charts (reported solid, estimate dashed), tables, takeaways. Task #395 says: preserve every
   existing calculation, method, data source, API and feature.
-- Company report section 06: the forecast card (task #215), past CAGR carried on for 1, 3 and 5 years.
+- Company report section 06: the forecast card (task #215), past CAGR carried on for 1, 3 and 5 years. Since task #724 (14 Dec 2026) a Platinum member sees the Forecast studio's model there instead (revenue, net profit and EPS, with tested ranges; API.md, "Company report").
 - A back-test harness (docs/outlook/BACKTEST.md), never shown on the site.
 - Data: per company, about 8-10 financial years and 12 quarters (snapshots.financials), from FinEdge.
 

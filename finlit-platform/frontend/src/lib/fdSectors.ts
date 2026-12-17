@@ -52,9 +52,9 @@ export function leadWords(l: { key: StateKey; p: number; was: number } | null): 
   return l.p === l.was ? `${s}, same as a week ago` : `${s}, ${l.p > l.was ? "up" : "down"} from ${l.was}%`;
 }
 
-export type Leaf = { slug: string; name: string; key: StateKey; was: StateKey | null; p: number; sector: string };
+export type Leaf = { slug: string; name: string; key: StateKey; was: StateKey | null; p: number; sector: string; /** how many of the member's shares */ n: number };
 export type Branch = Leaf & { kids: Leaf[] };
-const leaf = (g: YourGroup, total: number): Leaf => ({ slug: g.row.slug, name: g.row.name, key: g.key, was: g.was, p: total > 0 ? (g.value / total) * 100 : 0, sector: g.row.sector || g.row.name });
+const leaf = (g: YourGroup, total: number): Leaf => ({ slug: g.row.slug, name: g.row.name, key: g.key, was: g.was, p: total > 0 ? (g.value / total) * 100 : 0, sector: g.row.sector || g.row.name, n: g.shares.length });
 /** The member's sectors by share of the portfolio, each with the member's industries inside it (an industry group read whole as its sector sits under itself). */
 export function myTree(sectors: readonly YourGroup[], industries: readonly YourGroup[], total: number): Branch[] {
   return [...sectors].sort((a, b) => b.value - a.value).map((g) => ({ ...leaf(g, total), kids: industries.filter((i) => (i.row.sector || i.row.name) === g.row.name).sort((a, b) => b.value - a.value).map((i) => leaf(i, total)) }));
@@ -69,3 +69,8 @@ export function weekOf(h: SectorHistory | undefined, boardDate: string | null | 
   if (h?.dates.length) { const ends = h.week_ends ?? []; return h.dates[ends.length ? ends[ends.length - 1] : h.dates.length - 1] ?? boardDate ?? null; }
   return boardDate ?? null;
 }
+
+/** Task #748 (pack 01 §07): the share of the member's shares in sectors that read "Below trend" on Sector Pulse (0 to 100). */
+export const belowShare = (list: readonly Leaf[]): number => list.filter((x) => x.key === "sold_off").reduce((a, x) => a + x.p, 0);
+/** The tag's tone for a state (the pack: Below trend red, Losing steam amber, Bouncing back and Rising together green, the rest plain). */
+export const stateTone = (k: StateKey): "r" | "a" | "g" | "" => (k === "sold_off" ? "r" : k === "losing" ? "a" : k === "bouncing" || k === "crash" || k === "rising" ? "g" : "");

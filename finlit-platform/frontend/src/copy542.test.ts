@@ -18,7 +18,7 @@ describe("task #542 copy batch", () => {
       expect(src(f), f).toContain("FinEdge's list of similar companies");
       expect(src(f), f).not.toMatch(/FinLit's list of similar companies/);
     }
-    expect(src("./pages/Ipo.tsx")).toContain('"Source: FinEdge"');   // IPOs
+    expect(src("./ipoDashboard/HelpSection.tsx")).toContain('" (issue facts via FinEdge)"');   // IPO (task #716: the source card)
     expect(src("./pages/Markets.tsx")).toContain('Source: {data?.provider || "FinEdge"}');   // market events
   });
 });
@@ -48,21 +48,27 @@ describe("task #542 item 27: All tools tiles carry one line of description", () 
 
 describe("task #542 item 31: a tab's count is a pill after a space", () => {
   it("Discover's view tabs and its Portfolio / Watchlist tabs (and the News tabs, same cause) read 'Portfolio 114', not 'Portfolio114'", () => {
-    expect(src("./pages/Discovery.tsx")).toContain('{l}{" "}<span>{n.toLocaleString("en-IN")}</span>');
-    const v = src("./discovery/Views.tsx");
-    expect(v).toContain('Portfolio{" "}<span className="n">');
-    expect(v).toContain('Watchlist{" "}<span className="n">');
-    expect(src("./pages/News.tsx")).not.toMatch(/(All|\{l\})<span>\{nf/);
+    // task #715: the Discover pack's tab box and Your names bar (components/discover/v715)
+    expect(src("./components/discover/v715/Shell.tsx")).toContain('{l} <small>{inGroup(count)}');
+    const v = src("./components/discover/v715/Names.tsx");
+    expect(v).toContain('Portfolio {inGroup(port.total)}');
+    expect(v).toContain('Watchlist {inGroup(watch.total)}');
+    // task #727: the News & filings pack's chips, day pills and desks put a space before their count pill
+    for (const f of ["./newsFilings/Feed.tsx", "./newsFilings/DeskBar.tsx"]) expect(src(f), f).not.toMatch(/\{(g|p)?\.?l\}<span className="fn-c/);
+    expect(src("./newsFilings/Feed.tsx")).toContain('{g.l}{g.n != null && <>{" "}<span className="fn-c fn-num">');
     expect(src("./pages/NewsJournal.tsx")).not.toMatch(/(All|\{r\})<span>\{nf/);
     expect(src("./discovery/discover.css")).toMatch(/\.dsc-seg \.n \{ display: inline-block;[^}]*border-radius: var\(--ui-r-pill\);/);
   });
 });
 
 describe("task #542 items 32-33", () => {
-  it("item 32: Concall monitor shows a dash with the reason as its tooltip, not the sentence on every row", () => {
-    const s = src("./pages/ConcallMonitor.tsx");
-    expect(s).toContain('<span aria-hidden="true">—</span><span className="sr">{c.timeNote || "Time not stated in the filings"}</span>');
-    expect(s).not.toContain(': (c.timeNote || "Time not stated in the filings")}</span>');
+  // Task #714 (13 Dec 2026): the "Deck wall" design pack draws "Time not in filing" on each card on purpose (its DESIGN-SPEC, Deck card: "Meta ...
+  // 'SYMBOL · 4:00 pm IST', or 'Time not in filing' when the filing has no time"), short in place of the long sentence; the server's reason stays the tooltip.
+  it("item 32 (as the task #714 pack draws it): Concall monitor shows the short 'Time not in filing' with the server's reason as its tooltip, not the long sentence", () => {
+    const s = src("./concallMonitor/DeckWall.tsx");
+    expect(s).toContain('const when = c.time ? `${c.time} IST` : "Time not in filing";');
+    expect(s).toContain('title={c.time ? "IST, as the company\'s letter states it" : c.timeWhy}');
+    expect(s).not.toContain("Time not stated in the filings");
   });
   it("item 33: FinLit Prism says 'not a recommendation' once on the first screen (the header); the disclaimer stays", () => {
     expect(src("./pages/Prism.tsx")).toContain("meta={children ? undefined : PRISM_NOTE}");

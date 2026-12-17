@@ -46,6 +46,11 @@ MARKET = ("twelvedata-free", "eodhd-free")
 RATES = ("fed-h15", "treasury-yield-curve", "fred-csv")
 FX = ("fed-h10", "fred-csv")
 CRUDE = ("eia-spot-hist", "fred-csv")
+# Task 748, D-03 (seen 15 Dec 2026): EIA's daily spot history is published once a week, so Brent and WTI stood at 8 Dec on the dashboard
+# while Global markets (/world/markets) showed the day's figure from the front-month futures. The card now reads the same futures first, as
+# that page does (world/screen.py), with the EIA spot price and FRED's copy behind it; futures and spot are separate symbols, so the two never
+# mix in one row (world/markets.pick). `instrument` names what the figure is.
+FUTURES = {"brent_f": "ICE Brent futures, front month", "wti_f": "NYMEX WTI futures, front month"}
 
 
 def _chain(sources: Tuple[str, ...], symbol: str) -> Tuple[Tuple[str, str], ...]:
@@ -72,8 +77,8 @@ SERIES: List[Dict[str, Any]] = [
     _ix("hangseng", "Hang Seng", "Asia", _chain(MARKET, "hangseng"), "Hong Kong", 22.32, 114.17, "Asia/Hong_Kong", ("09:30", "16:00")),
     _ix("shanghai", "Shanghai Composite", "Asia", _chain(MARKET, "shanghai"), "Shanghai", 31.23, 121.47, "Asia/Shanghai", ("09:30", "15:00")),
     {"key": "gold", "label": "Gold", "group": "Commodities", "unit": "US$/oz", "chain": _chain(MARKET, "gold")},
-    {"key": "brent", "label": "Brent crude", "group": "Commodities", "unit": "US$/bbl", "chain": _chain(CRUDE, "brent")},
-    {"key": "wti", "label": "WTI crude", "group": "Commodities", "unit": "US$/bbl", "chain": _chain(CRUDE, "wti")},
+    {"key": "brent", "label": "Brent crude", "group": "Commodities", "unit": "US$/bbl", "chain": (("yahoo-chart", "brent_f"),) + _chain(CRUDE, "brent")},
+    {"key": "wti", "label": "WTI crude", "group": "Commodities", "unit": "US$/bbl", "chain": (("yahoo-chart", "wti_f"),) + _chain(CRUDE, "wti")},
     {"key": "usdinr", "label": "Rupee per US dollar", "group": "Currency and yields", "unit": "₹", "chain": (("fbil-ref-rate", "usdinr"), ("fred-csv", "usdinr"))},
     {"key": "dxy", "label": "US dollar index (broad)", "group": "Currency and yields", "unit": "index", "chain": _chain(FX, "dxy")},
     {"key": "eurusd", "label": "Euro (US$ per €)", "group": "Currency and yields", "unit": "US$", "chain": _chain(FX, "eurusd")},
@@ -137,6 +142,7 @@ def row(s: Dict[str, Any], got: Dict[str, Any], now: datetime) -> Dict[str, Any]
             "sourceName": got.get("sourceName") if shown else None, "sourceUrl": got.get("sourceUrl") if shown else None,
             "attribution": got.get("attribution") if shown else None, "delay": got.get("delay") if shown else None,
             "as_of": m["asOf"], "class": got.get("class") if shown else None, **m,
+            "instrument": next((FUTURES[sym] for sid, sym in s["chain"] if sid == got.get("sourceId") and sym in FUTURES), None) if shown else None,
             "why": None if shown else (got.get("why") or store_.NO_DATA), "live": s.get("live"),
             # the FTSE 100 shown through a fund that tracks it (the founder, 22 Nov 2026): its name, code and unit, and the note under the rows
             "tracker": {**trk, "note": f"Shown through {trk['name']}, a fund that tracks the {s['label']}: the moves follow the index; the price "

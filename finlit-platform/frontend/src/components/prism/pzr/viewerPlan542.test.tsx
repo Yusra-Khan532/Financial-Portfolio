@@ -12,21 +12,21 @@ afterEach(cleanup);
 const report = { id: "7q2kabcd", company: { symbol: "RELIANCE" }, createdAt: "2026-11-06T10:00:00Z" } as unknown as Parameters<typeof Viewer>[0]["report"];
 const user = (role = "investor") => ({ id: "u", email: "pj@example.com", name: "PJ", role });
 
-describe("Prism report header: the member's plan", () => {
+// Task #726 (change 8): the stamp moved to the end of the report and no longer names the member or the account's role or plan; these expectations
+// replace "Prepared for PJ · <plan> member · …" and "· Administrator ·".
+describe("Prism report stamp: no name, no role, no plan", () => {
   it.each([
-    ["platinum", "gold", "Platinum member"],
-    ["gold", "gold", "Gold member"],
-    ["combined", "silver", "Combined member"],
-    ["equity", "silver", "Equity Portfolio member"],
-    ["free", "basic", "Free member"],
-  ])("plan %s (tier %s) reads %s", (planKey, plan, word) => {
+    ["platinum", "gold"], ["gold", "gold"], ["combined", "silver"], ["equity", "silver"], ["free", "basic"],
+  ])("plan %s (tier %s) reads the same stamp", (planKey, plan) => {
     auth.current = { user: user(), plan, planKey };
     const { container } = render(<Viewer report={report} />);
-    expect(container.textContent).toBe(`Prepared for PJ · ${word} · Report FL-RELI-0611-7Q2K · For personal use`);
+    expect(container.textContent).toBe("Prepared for you · Report FL-RELI-0611-7Q2K · For personal use");
   });
-  it("an administrator still reads Administrator, and a visitor sees nothing", () => {
+  it("an administrator reads the same stamp, without the role, and a visitor sees nothing", () => {
     auth.current = { user: user("admin"), plan: "gold", planKey: "platinum" };
-    expect(render(<Viewer report={report} />).container.textContent).toContain("· Administrator ·");
+    const t = render(<Viewer report={report} />).container.textContent;
+    expect(t).toBe("Prepared for you · Report FL-RELI-0611-7Q2K · For personal use");
+    expect(t).not.toMatch(/Administrator|PJ/);
     cleanup();
     auth.current = { user: null, plan: "basic", planKey: "free" };
     expect(render(<Viewer report={report} />).container.textContent).toBe("");

@@ -7,17 +7,37 @@ Open on every plan: it quotes what companies filed with the exchange. Cached by 
 
 from __future__ import annotations
 
+import asyncio
+import gzip
 import re
 from typing import Annotated, List, Optional
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, StringConstraints
 
 from . import keywords as K
 from . import service
 
 router = APIRouter(prefix="/api/discovery", tags=["discovery"])
+# Task #728 (14 Dec 2026): the board is the same for every visitor and was built again for each one (2 to 8.7 s measured from the US, the server's CPU
+# each time). It is now kept in the website process (finlit/hotcache.py): 10 minutes, as long as the browser and the page already keep it, then served
+# 30 minutes more while ONE rebuild runs. The discovery job bumps the data version when it finishes (service.run), so its new filings and companies show
+# on the next visit; the day is in the key too, because the board counts the filings of the last 90 days from today.
+BOARD_TTL = 600.0
+BOARD_STALE = 1800.0
+PUBLIC_10MIN = {"Cache-Control": "public, max-age=600"}
+
+
+async def _board_key(request: Request, what: str) -> str:
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    from ..hotcache import CACHE
+    from .board import VERSION
+    ver = await CACHE.version(request.app.state.store.redis, VERSION)
+    now = datetime.now(timezone.utc)
+    return f"{VERSION}:{ver}:{what}:{now.date().isoformat()}:{now.astimezone(ZoneInfo('Asia/Kolkata')).date().isoformat()}"
+
 SYMBOL = re.compile(r"^[A-Z0-9&\-\.]{1,20}$")
 MINE_MAX = 2500                 # task #660 (A1b): holdings (500) and every watchlist together
 
@@ -42,8 +62,17 @@ async def discovery_board(request: Request):
     """Task #251: the Discover page's one read (finlit/discovery/board.py): every placed company as a compact row, the themes as shown, the latest filings
     per theme and per event. Open on every plan, like the route above; the page joins FinLit's own readings per plan from the routes that already gate them."""
     from . import board
-    data = await board.board(request.app.state.store)
-    return JSONResponse(data, headers={"Cache-Control": "public, max-age=600"})
+    from ..hotcache import CACHE
+    store = request.app.state.store
+
+    async def build():
+        body = JSONResponse(await board.board(store)).body       # the same bytes the route sent before
+        return body, await asyncio.to_thread(gzip.compress, body, 6)
+    body, gz = await CACHE.get(await _board_key(request, "board"), BOARD_TTL, build, stale=BOARD_STALE)
+    from ..api import accepts_gzip
+    if accepts_gzip(request.headers.get("accept-encoding")):    # compressed once per build, not by the GZip middleware for every visitor (~0.6 MB)
+        return Response(content=gz, media_type="application/json", headers={**PUBLIC_10MIN, "Content-Encoding": "gzip", "Vary": "Accept-Encoding"})
+    return Response(content=body, media_type="application/json", headers={**PUBLIC_10MIN, "Vary": "Accept-Encoding"})
 
 
 class MineIn(BaseModel):
@@ -74,8 +103,19 @@ async def discovery_feed(request: Request, event: Optional[str] = Query(default=
         raise HTTPException(404, "No such event")
     if theme is not None and not re.fullmatch(r"[A-Za-z0-9 &,\-\.()/]{1,80}", theme):
         raise HTTPException(400, "bad theme")
-    data = await board.feed(request.app.state.store, event=event, theme=theme)
-    return JSONResponse(data, headers={"Cache-Control": "public, max-age=600"})
+    from ..hotcache import CACHE
+    store = request.app.state.store
+    # task #728: every event and theme page reads one copy of the board with the whole lists (the same for every visitor, kept like the board above),
+    # instead of building the whole board again for each request; only the answers are kept, rendered once
+    async def build():   # every event's and theme's answer, rendered once (bytes are about a third of the same lists as Python objects)
+        lists = board.feed_lists(await board.board(store, per_event=None, per_theme=None))
+        return {("e", k): JSONResponse(board.feed_from(lists, event=k)).body for k in lists["efil"]} | \
+               {("t", k): JSONResponse(board.feed_from(lists, theme=k)).body for k in lists["thfil"]}
+    answers = await CACHE.get(await _board_key(request, "feed"), BOARD_TTL, build, stale=BOARD_STALE)
+    body = answers.get(("e", event) if event else ("t", theme or ""))
+    if body is None:     # an event or theme with no filings in the 90 days: the empty answer, as before
+        body = JSONResponse(board.feed_from({"efil": {}, "thfil": {}}, event=event, theme=theme)).body
+    return Response(content=body, media_type="application/json", headers=PUBLIC_10MIN)
 
 
 @router.get("/changes")

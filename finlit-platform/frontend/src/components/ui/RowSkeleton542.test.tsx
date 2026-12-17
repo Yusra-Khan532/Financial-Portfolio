@@ -4,8 +4,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RowSkeleton } from "./index";
 import { firstLoad } from "../../lib/firstLoad";
@@ -51,7 +49,9 @@ describe("every page of the list loads with row skeletons and words", () => {
     expect(scr).not.toMatch(/className="skeleton" style=\{\{ height: 320 \}\}/);                 // the filter panel was an empty box
     expect(scr).toMatch(/cat\.isLoading && <RowSkeleton label="Loading the filters/);
     expect(scr).toContain('Columns{data ? ` · ${columns.length}` : ""}');                            // "Columns · 0" while loading
-    expect(src("pages/News.tsx")).toMatch(/loading && <RowSkeleton/);
+    // News & filings: task #727 (the team's News & filings pack) loads a day at a time with the words in the day's place and no 0 on any count;
+    // newsFilings/news727.test.tsx renders it before its counts arrive
+    expect(src("newsFilings/Feed.tsx")).toContain("Loading the filings…");
     const mt = src("pages/MarketsToday.tsx");
     expect(mt).not.toMatch(/mkt-skel/);
     expect(mt).toMatch(/if \(b\.isLoading\) return <Loading label="Loading the sector mood/);
@@ -63,27 +63,6 @@ describe("every page of the list loads with row skeletons and words", () => {
   });
 });
 
-describe("News & filings before its count arrives: no '0 filings', no 0 on the topic chips", () => {
-  it("says it is counting and shows the rows, then the real count", async () => {
-    vi.doMock("../../lib/title", () => ({ useDocTitle: () => undefined }));
-    vi.doMock("../../components/PageHeader", () => ({ PageHeader: ({ title }: { title: string }) => <header><h1>{title}</h1></header> }));
-    vi.doMock("../../pages/NewsJournal", () => ({ JournalStrip: () => null }));
-    vi.doMock("../../lib/watchlist", () => ({ useWatchlist: () => ({ lists: [], meta: {} }) }));
-    vi.doMock("../../lib/portfolio", () => ({ usePortfolio: () => ({ holdings: [] }) }));
-    let release: () => void = () => undefined;
-    const gate = new Promise<void>((r) => { release = r; });
-    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
-      await gate;
-      if (String(url).includes("/api/feed/counts")) return new Response(JSON.stringify({ total: 719, topics: [["results", "Results", 700]], categories: [], days: [["2026-12-05", 719]] }));
-      return new Response(JSON.stringify({ items: [] }));
-    }));
-    const { NewsPage } = await import("../../pages/News");
-    render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><NewsPage /></MemoryRouter></QueryClientProvider>);
-    expect(screen.getByText("Counting the filings…")).toBeTruthy();
-    expect(screen.queryByText(/^0$/)).toBeNull();
-    expect(document.body.textContent).not.toMatch(/\b0 filings/);
-    expect(screen.getByRole("status").textContent).toMatch(/Loading the exchange filings/);
-    release();
-    expect(await screen.findByText("719")).toBeTruthy();
-  });
-});
+// News & filings before its count arrives: since task #727 (the News & filings pack) newsFilings/news727.test.tsx ("before the counts arrive: no 0
+// on the desks, the chips or the week's numbers") renders the new page with its answers held back, as this test did for the page before.
+

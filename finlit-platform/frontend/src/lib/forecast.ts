@@ -2,7 +2,6 @@
 // yearly growth over 1, 3 and 5 years, and, for the chosen span N, the value the company would reach N years after its latest year if that rate carried on:
 // latest × (1 + rate)^N. Arithmetic on the company's own filings, not a prediction; every blank says why.
 import type { Table } from "./api";
-import type { FcSeries } from "./forecast2";
 
 export type Span = 1 | 3 | 5;
 export const SPANS: Span[] = [1, 3, 5];
@@ -35,17 +34,9 @@ export function firstSpan(ps: Projection[]): Span {
   return ok(3) ? 3 : ok(5) ? 5 : ok(1) ? 1 : 3;
 }
 
-// Forecast v2, part 6: what the card says about measured accuracy (everyone) and the tested range of its year (Gold, from /api/forecast).
+// Forecast v2, part 6: what the card says about measured accuracy. (Its Gold-only tested range line was replaced by task #724: a member with
+// forecasting now sees the Forecast studio's own estimates and ranges on the card, stock/ForecastCard.tsx.)
 /** Measured on past results (docs/forecast/TEST.md, "Company card": annual outcomes FY22 to FY26, the same forecasts for every method). */
 export const ACCURACY = "In our tests on the results for FY22 to FY26, carrying past growth on missed profit by more than simply holding the latest year flat "
   + "(median miss 31.8% against 24.8% one year ahead, 56.5% against 45.6% three years ahead); for revenue its median miss was 13.3% one year ahead, "
   + "against 11.7% for a combination of tested methods.";
-
-/** The tested range of one card figure: the API's annual point whose period is the card's year (never another year's range). */
-export type Tested = { year: string; lo: number; hi: number; checked: boolean } | { year: string; reason: string } | null;
-export function testedFor(s: FcSeries | null | undefined, year: string | undefined): Tested {
-  const pt = year && s?.available ? s.points?.find((x) => x.period === year) : undefined;
-  if (!pt || !year) return null;
-  if (pt.lo != null && pt.hi != null && Number.isFinite(pt.lo) && Number.isFinite(pt.hi)) return { year, lo: pt.lo, hi: pt.hi, checked: pt.rangeChecked !== false };
-  return pt.rangeReason ? { year, reason: pt.rangeReason } : null;
-}

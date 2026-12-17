@@ -428,7 +428,8 @@ def _day(s: Optional[str]) -> str:
     return f"{d.day} {d.strftime('%b')} {d.year}"
 
 
-def _num(v: Any, unit: str = "") -> str:
+def _num(v: Any, unit: Optional[str] = "") -> str:
+    unit = unit or ""          # task #728: a stored figure without a unit (null) reads as a plain number instead of failing the hub
     if v is None:
         return "–"
     if isinstance(v, (int, float)):

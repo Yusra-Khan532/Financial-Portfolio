@@ -49,6 +49,7 @@
 .pcx-num.band-hi { fill: var(--band-hi-ink); } .pcx-num.band-mid { fill: var(--band-mid-ink); } .pcx-num.band-lo { fill: var(--band-lo-ink); }
 .pcx-of { font: 600 var(--fs-12) var(--sans); letter-spacing: .14em; fill: var(--faint); }
 .pcx-wd { font: 700 var(--fs-12) var(--sans); letter-spacing: .16em; fill: var(--faint); }
+.pcx-ring .pcx-wd { --ui-fs-pcx-wd: max(var(--fs-12), calc(11px * var(--pcx-k, 1))); font-size: var(--ui-fs-pcx-wd); }   /* task #725 (change 2): never drawn under 11 px, however small the ring */
 .pcx-wd.band-hi { fill: var(--band-hi-ink); } .pcx-wd.band-mid { fill: var(--band-mid-ink); } .pcx-wd.band-lo { fill: var(--band-lo-ink); }
 .pcx-nr { font: 400 var(--fs-16) var(--serif); fill: var(--muted); }
 .pcx-cap { display: flex; align-items: center; justify-content: center; margin: 4px 0 0; font: 600 var(--fs-16)/1.3 var(--sans); color: var(--text); }

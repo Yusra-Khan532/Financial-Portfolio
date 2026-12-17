@@ -57,7 +57,7 @@ describe("Prism report", () => {
     for (const w of ["Strengths", "Concerns", "Estimated or missing", "Reading", "Strongest first"]) expect(t).toContain(w);
     expect(t).not.toContain("What moved the score");
     expect(t).toContain("Period used: 2021 to 2026.");
-    expect(t).toContain("Company P/E: 48.01x. Industry peer median: 38.00x. Source: FinEdge. Uses 41 positive multiples; 46 of 52 peer records available.");
+    expect(t).toContain("Company P/E: 48.01x. Industry peer median: 38.00x. Source: the data provider. Uses 41 positive multiples; 46 of 52 peer records available.");
     for (const w of ["Quarterly results", "Annual results", "Key financial ratios", "Valuation multiple", "Per share and size", "Balance sheet and profit", "Risk and trading", "Notes", "How to read this report"]) expect(t).toContain(w);
     expect(t).toContain("Valuation against the benchmark");
     expect(t).toContain("Industry P/E median 38.00×");

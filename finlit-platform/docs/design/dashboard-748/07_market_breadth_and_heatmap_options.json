@@ -1,0 +1,995 @@
+{
+ "breadth_scope": [
+  {
+   "value": "all",
+   "label": "All listed companies"
+  },
+  {
+   "group": "Broad market",
+   "options": [
+    {
+     "value": "idx:NIFTY50",
+     "label": "Nifty 50 (50)"
+    },
+    {
+     "value": "idx:NIFTYNEXT50",
+     "label": "Nifty Next 50 (50)"
+    },
+    {
+     "value": "idx:NIFTY100",
+     "label": "Nifty 100 (100)"
+    },
+    {
+     "value": "idx:NIFTY200",
+     "label": "Nifty 200 (200)"
+    },
+    {
+     "value": "idx:NIFTY500",
+     "label": "Nifty 500 (498)"
+    },
+    {
+     "value": "idx:NIFTYLARGEMID250",
+     "label": "Nifty LargeMidcap 250 (249)"
+    },
+    {
+     "value": "idx:NIFTYMIDSMALL400",
+     "label": "Nifty MidSmallcap 400 (398)"
+    }
+   ]
+  },
+  {
+   "group": "Mid and small",
+   "options": [
+    {
+     "value": "idx:NIFTYMIDCAP50",
+     "label": "Nifty Midcap 50 (50)"
+    },
+    {
+     "value": "idx:NIFTYMIDCAP100",
+     "label": "Nifty Midcap 100 (100)"
+    },
+    {
+     "value": "idx:NIFTYMIDCAP150",
+     "label": "Nifty Midcap 150 (149)"
+    },
+    {
+     "value": "idx:NIFTYMIDCAPSELECT",
+     "label": "Nifty Midcap Select (25)"
+    },
+    {
+     "value": "idx:NIFTYSMALLCAP50",
+     "label": "Nifty Smallcap 50 (50)"
+    },
+    {
+     "value": "idx:NIFTYSMALLCAP100",
+     "label": "Nifty Smallcap 100 (100)"
+    },
+    {
+     "value": "idx:NIFTYSMALLCAP250",
+     "label": "Nifty Smallcap 250 (249)"
+    },
+    {
+     "value": "idx:NIFTYMICROCAP250",
+     "label": "Nifty Microcap 250 (250)"
+    }
+   ]
+  },
+  {
+   "group": "Sector and theme indices",
+   "options": [
+    {
+     "value": "idx:NIFTYBANK",
+     "label": "Nifty Bank (14)"
+    },
+    {
+     "value": "idx:NIFTYPVTBANK",
+     "label": "Nifty Private Bank (10)"
+    },
+    {
+     "value": "idx:NIFTYPSUBANK",
+     "label": "Nifty PSU Bank (12)"
+    },
+    {
+     "value": "idx:NIFTYFINSERVICE",
+     "label": "Nifty Financial Services (20)"
+    },
+    {
+     "value": "idx:NIFTYIT",
+     "label": "Nifty IT (10)"
+    },
+    {
+     "value": "idx:NIFTYAUTO",
+     "label": "Nifty Auto (15)"
+    },
+    {
+     "value": "idx:NIFTYPHARMA",
+     "label": "Nifty Pharma (20)"
+    },
+    {
+     "value": "idx:NIFTYHEALTHCARE",
+     "label": "Nifty Healthcare (20)"
+    },
+    {
+     "value": "idx:NIFTYFMCG",
+     "label": "Nifty FMCG (15)"
+    },
+    {
+     "value": "idx:NIFTYMETAL",
+     "label": "Nifty Metal (15)"
+    },
+    {
+     "value": "idx:NIFTYENERGY",
+     "label": "Nifty Energy (40)"
+    },
+    {
+     "value": "idx:NIFTYOILGAS",
+     "label": "Nifty Oil & Gas (15)"
+    },
+    {
+     "value": "idx:NIFTYREALTY",
+     "label": "Nifty Realty (10)"
+    },
+    {
+     "value": "idx:NIFTYMEDIA",
+     "label": "Nifty Media (10)"
+    },
+    {
+     "value": "idx:NIFTYCONSUMERDURABLES",
+     "label": "Nifty Consumer Durables (14)"
+    },
+    {
+     "value": "idx:NIFTYCOMMODITIES",
+     "label": "Nifty Commodities (30)"
+    },
+    {
+     "value": "idx:NIFTYINFRA",
+     "label": "Nifty Infrastructure (30)"
+    },
+    {
+     "value": "idx:NIFTYMANUFACTURING",
+     "label": "Nifty India Manufacturing (77)"
+    }
+   ]
+  },
+  {
+   "group": "NSE sectors (22)",
+   "options": [
+    {
+     "value": "sec:Automobile and Auto Components",
+     "label": "Automobile and Auto Components"
+    },
+    {
+     "value": "sec:Capital Goods",
+     "label": "Capital Goods"
+    },
+    {
+     "value": "sec:Chemicals",
+     "label": "Chemicals"
+    },
+    {
+     "value": "sec:Construction",
+     "label": "Construction"
+    },
+    {
+     "value": "sec:Construction Materials",
+     "label": "Construction Materials"
+    },
+    {
+     "value": "sec:Consumer Durables",
+     "label": "Consumer Durables"
+    },
+    {
+     "value": "sec:Consumer Services",
+     "label": "Consumer Services"
+    },
+    {
+     "value": "sec:Diversified",
+     "label": "Diversified"
+    },
+    {
+     "value": "sec:Fast Moving Consumer Goods",
+     "label": "Fast Moving Consumer Goods"
+    },
+    {
+     "value": "sec:Financial Services",
+     "label": "Financial Services"
+    },
+    {
+     "value": "sec:Forest Materials",
+     "label": "Forest Materials"
+    },
+    {
+     "value": "sec:Healthcare",
+     "label": "Healthcare"
+    },
+    {
+     "value": "sec:Information Technology",
+     "label": "Information Technology"
+    },
+    {
+     "value": "sec:Media, Entertainment & Publication",
+     "label": "Media, Entertainment & Publication"
+    },
+    {
+     "value": "sec:Metals & Mining",
+     "label": "Metals & Mining"
+    },
+    {
+     "value": "sec:Oil, Gas & Consumable Fuels",
+     "label": "Oil, Gas & Consumable Fuels"
+    },
+    {
+     "value": "sec:Power",
+     "label": "Power"
+    },
+    {
+     "value": "sec:Realty",
+     "label": "Realty"
+    },
+    {
+     "value": "sec:Services",
+     "label": "Services"
+    },
+    {
+     "value": "sec:Telecommunication",
+     "label": "Telecommunication"
+    },
+    {
+     "value": "sec:Textiles",
+     "label": "Textiles"
+    },
+    {
+     "value": "sec:Utilities",
+     "label": "Utilities"
+    }
+   ]
+  },
+  {
+   "group": "NSE industries (58)",
+   "options": [
+    {
+     "value": "ind:Aerospace & Defense",
+     "label": "Aerospace & Defense"
+    },
+    {
+     "value": "ind:Agricultural Food & other Products",
+     "label": "Agricultural Food & other Products"
+    },
+    {
+     "value": "ind:Agricultural, Commercial & Construction Vehicles",
+     "label": "Agricultural, Commercial & Construction Vehicles"
+    },
+    {
+     "value": "ind:Auto Components",
+     "label": "Auto Components"
+    },
+    {
+     "value": "ind:Automobiles",
+     "label": "Automobiles"
+    },
+    {
+     "value": "ind:Banks",
+     "label": "Banks"
+    },
+    {
+     "value": "ind:Beverages",
+     "label": "Beverages"
+    },
+    {
+     "value": "ind:Capital Markets",
+     "label": "Capital Markets"
+    },
+    {
+     "value": "ind:Cement & Cement Products",
+     "label": "Cement & Cement Products"
+    },
+    {
+     "value": "ind:Chemicals & Petrochemicals",
+     "label": "Chemicals & Petrochemicals"
+    },
+    {
+     "value": "ind:Cigarettes & Tobacco Products",
+     "label": "Cigarettes & Tobacco Products"
+    },
+    {
+     "value": "ind:Commercial Services & Supplies",
+     "label": "Commercial Services & Supplies"
+    },
+    {
+     "value": "ind:Construction",
+     "label": "Construction"
+    },
+    {
+     "value": "ind:Consumable Fuels",
+     "label": "Consumable Fuels"
+    },
+    {
+     "value": "ind:Consumer Durables",
+     "label": "Consumer Durables"
+    },
+    {
+     "value": "ind:Diversified",
+     "label": "Diversified"
+    },
+    {
+     "value": "ind:Diversified FMCG",
+     "label": "Diversified FMCG"
+    },
+    {
+     "value": "ind:Diversified Metals",
+     "label": "Diversified Metals"
+    },
+    {
+     "value": "ind:Electrical Equipment",
+     "label": "Electrical Equipment"
+    },
+    {
+     "value": "ind:Engineering Services",
+     "label": "Engineering Services"
+    },
+    {
+     "value": "ind:Entertainment",
+     "label": "Entertainment"
+    },
+    {
+     "value": "ind:Ferrous Metals",
+     "label": "Ferrous Metals"
+    },
+    {
+     "value": "ind:Fertilizers & Agrochemicals",
+     "label": "Fertilizers & Agrochemicals"
+    },
+    {
+     "value": "ind:Finance",
+     "label": "Finance"
+    },
+    {
+     "value": "ind:Financial Technology (Fintech)",
+     "label": "Financial Technology (Fintech)"
+    },
+    {
+     "value": "ind:Food Products",
+     "label": "Food Products"
+    },
+    {
+     "value": "ind:Gas",
+     "label": "Gas"
+    },
+    {
+     "value": "ind:Healthcare Equipment & Supplies",
+     "label": "Healthcare Equipment & Supplies"
+    },
+    {
+     "value": "ind:Healthcare Services",
+     "label": "Healthcare Services"
+    },
+    {
+     "value": "ind:Household Products",
+     "label": "Household Products"
+    },
+    {
+     "value": "ind:IT - Hardware",
+     "label": "IT - Hardware"
+    },
+    {
+     "value": "ind:IT - Services",
+     "label": "IT - Services"
+    },
+    {
+     "value": "ind:IT - Software",
+     "label": "IT - Software"
+    },
+    {
+     "value": "ind:Industrial Manufacturing",
+     "label": "Industrial Manufacturing"
+    },
+    {
+     "value": "ind:Industrial Products",
+     "label": "Industrial Products"
+    },
+    {
+     "value": "ind:Insurance",
+     "label": "Insurance"
+    },
+    {
+     "value": "ind:Leisure Services",
+     "label": "Leisure Services"
+    },
+    {
+     "value": "ind:Media",
+     "label": "Media"
+    },
+    {
+     "value": "ind:Metals & Minerals Trading",
+     "label": "Metals & Minerals Trading"
+    },
+    {
+     "value": "ind:Minerals & Mining",
+     "label": "Minerals & Mining"
+    },
+    {
+     "value": "ind:Non - Ferrous Metals",
+     "label": "Non - Ferrous Metals"
+    },
+    {
+     "value": "ind:Oil",
+     "label": "Oil"
+    },
+    {
+     "value": "ind:Other Construction Materials",
+     "label": "Other Construction Materials"
+    },
+    {
+     "value": "ind:Other Consumer Services",
+     "label": "Other Consumer Services"
+    },
+    {
+     "value": "ind:Other Utilities",
+     "label": "Other Utilities"
+    },
+    {
+     "value": "ind:Paper, Forest & Jute Products",
+     "label": "Paper, Forest & Jute Products"
+    },
+    {
+     "value": "ind:Personal Products",
+     "label": "Personal Products"
+    },
+    {
+     "value": "ind:Petroleum Products",
+     "label": "Petroleum Products"
+    },
+    {
+     "value": "ind:Pharmaceuticals & Biotechnology",
+     "label": "Pharmaceuticals & Biotechnology"
+    },
+    {
+     "value": "ind:Power",
+     "label": "Power"
+    },
+    {
+     "value": "ind:Printing & Publication",
+     "label": "Printing & Publication"
+    },
+    {
+     "value": "ind:Realty",
+     "label": "Realty"
+    },
+    {
+     "value": "ind:Retailing",
+     "label": "Retailing"
+    },
+    {
+     "value": "ind:Telecom - Equipment & Accessories",
+     "label": "Telecom - Equipment & Accessories"
+    },
+    {
+     "value": "ind:Telecom - Services",
+     "label": "Telecom - Services"
+    },
+    {
+     "value": "ind:Textiles & Apparels",
+     "label": "Textiles & Apparels"
+    },
+    {
+     "value": "ind:Transport Infrastructure",
+     "label": "Transport Infrastructure"
+    },
+    {
+     "value": "ind:Transport Services",
+     "label": "Transport Services"
+    }
+   ]
+  }
+ ],
+ "heatmap_scope": [
+  {
+   "group": "Yours",
+   "options": [
+    {
+     "value": "mine",
+     "label": "My shares (114)"
+    },
+    {
+     "value": "wl",
+     "label": "My watchlist (4)"
+    }
+   ]
+  },
+  {
+   "group": "Broad market",
+   "options": [
+    {
+     "value": "idx:NIFTY50",
+     "label": "Nifty 50 (50)"
+    },
+    {
+     "value": "idx:NIFTYNEXT50",
+     "label": "Nifty Next 50 (50)"
+    },
+    {
+     "value": "idx:NIFTY100",
+     "label": "Nifty 100 (100)"
+    },
+    {
+     "value": "idx:NIFTY200",
+     "label": "Nifty 200 (200)"
+    },
+    {
+     "value": "idx:NIFTY500",
+     "label": "Nifty 500 (498)"
+    },
+    {
+     "value": "idx:NIFTYLARGEMID250",
+     "label": "Nifty LargeMidcap 250 (249)"
+    },
+    {
+     "value": "idx:NIFTYMIDSMALL400",
+     "label": "Nifty MidSmallcap 400 (398)"
+    }
+   ]
+  },
+  {
+   "group": "Mid and small",
+   "options": [
+    {
+     "value": "idx:NIFTYMIDCAP50",
+     "label": "Nifty Midcap 50 (50)"
+    },
+    {
+     "value": "idx:NIFTYMIDCAP100",
+     "label": "Nifty Midcap 100 (100)"
+    },
+    {
+     "value": "idx:NIFTYMIDCAP150",
+     "label": "Nifty Midcap 150 (149)"
+    },
+    {
+     "value": "idx:NIFTYMIDCAPSELECT",
+     "label": "Nifty Midcap Select (25)"
+    },
+    {
+     "value": "idx:NIFTYSMALLCAP50",
+     "label": "Nifty Smallcap 50 (50)"
+    },
+    {
+     "value": "idx:NIFTYSMALLCAP100",
+     "label": "Nifty Smallcap 100 (100)"
+    },
+    {
+     "value": "idx:NIFTYSMALLCAP250",
+     "label": "Nifty Smallcap 250 (249)"
+    },
+    {
+     "value": "idx:NIFTYMICROCAP250",
+     "label": "Nifty Microcap 250 (250)"
+    }
+   ]
+  },
+  {
+   "group": "Sector and theme indices",
+   "options": [
+    {
+     "value": "idx:NIFTYBANK",
+     "label": "Nifty Bank (14)"
+    },
+    {
+     "value": "idx:NIFTYPVTBANK",
+     "label": "Nifty Private Bank (10)"
+    },
+    {
+     "value": "idx:NIFTYPSUBANK",
+     "label": "Nifty PSU Bank (12)"
+    },
+    {
+     "value": "idx:NIFTYFINSERVICE",
+     "label": "Nifty Financial Services (20)"
+    },
+    {
+     "value": "idx:NIFTYIT",
+     "label": "Nifty IT (10)"
+    },
+    {
+     "value": "idx:NIFTYAUTO",
+     "label": "Nifty Auto (15)"
+    },
+    {
+     "value": "idx:NIFTYPHARMA",
+     "label": "Nifty Pharma (20)"
+    },
+    {
+     "value": "idx:NIFTYHEALTHCARE",
+     "label": "Nifty Healthcare (20)"
+    },
+    {
+     "value": "idx:NIFTYFMCG",
+     "label": "Nifty FMCG (15)"
+    },
+    {
+     "value": "idx:NIFTYMETAL",
+     "label": "Nifty Metal (15)"
+    },
+    {
+     "value": "idx:NIFTYENERGY",
+     "label": "Nifty Energy (40)"
+    },
+    {
+     "value": "idx:NIFTYOILGAS",
+     "label": "Nifty Oil & Gas (15)"
+    },
+    {
+     "value": "idx:NIFTYREALTY",
+     "label": "Nifty Realty (10)"
+    },
+    {
+     "value": "idx:NIFTYMEDIA",
+     "label": "Nifty Media (10)"
+    },
+    {
+     "value": "idx:NIFTYCONSUMERDURABLES",
+     "label": "Nifty Consumer Durables (14)"
+    },
+    {
+     "value": "idx:NIFTYCOMMODITIES",
+     "label": "Nifty Commodities (30)"
+    },
+    {
+     "value": "idx:NIFTYINFRA",
+     "label": "Nifty Infrastructure (30)"
+    },
+    {
+     "value": "idx:NIFTYMANUFACTURING",
+     "label": "Nifty India Manufacturing (77)"
+    }
+   ]
+  },
+  {
+   "group": "NSE sectors (22)",
+   "options": [
+    {
+     "value": "sec:Automobile and Auto Components",
+     "label": "Automobile and Auto Components"
+    },
+    {
+     "value": "sec:Capital Goods",
+     "label": "Capital Goods"
+    },
+    {
+     "value": "sec:Chemicals",
+     "label": "Chemicals"
+    },
+    {
+     "value": "sec:Construction",
+     "label": "Construction"
+    },
+    {
+     "value": "sec:Construction Materials",
+     "label": "Construction Materials"
+    },
+    {
+     "value": "sec:Consumer Durables",
+     "label": "Consumer Durables"
+    },
+    {
+     "value": "sec:Consumer Services",
+     "label": "Consumer Services"
+    },
+    {
+     "value": "sec:Diversified",
+     "label": "Diversified"
+    },
+    {
+     "value": "sec:Fast Moving Consumer Goods",
+     "label": "Fast Moving Consumer Goods"
+    },
+    {
+     "value": "sec:Financial Services",
+     "label": "Financial Services"
+    },
+    {
+     "value": "sec:Forest Materials",
+     "label": "Forest Materials"
+    },
+    {
+     "value": "sec:Healthcare",
+     "label": "Healthcare"
+    },
+    {
+     "value": "sec:Information Technology",
+     "label": "Information Technology"
+    },
+    {
+     "value": "sec:Media, Entertainment & Publication",
+     "label": "Media, Entertainment & Publication"
+    },
+    {
+     "value": "sec:Metals & Mining",
+     "label": "Metals & Mining"
+    },
+    {
+     "value": "sec:Oil, Gas & Consumable Fuels",
+     "label": "Oil, Gas & Consumable Fuels"
+    },
+    {
+     "value": "sec:Power",
+     "label": "Power"
+    },
+    {
+     "value": "sec:Realty",
+     "label": "Realty"
+    },
+    {
+     "value": "sec:Services",
+     "label": "Services"
+    },
+    {
+     "value": "sec:Telecommunication",
+     "label": "Telecommunication"
+    },
+    {
+     "value": "sec:Textiles",
+     "label": "Textiles"
+    },
+    {
+     "value": "sec:Utilities",
+     "label": "Utilities"
+    }
+   ]
+  },
+  {
+   "group": "NSE industries (58)",
+   "options": [
+    {
+     "value": "ind:Aerospace & Defense",
+     "label": "Aerospace & Defense"
+    },
+    {
+     "value": "ind:Agricultural Food & other Products",
+     "label": "Agricultural Food & other Products"
+    },
+    {
+     "value": "ind:Agricultural, Commercial & Construction Vehicles",
+     "label": "Agricultural, Commercial & Construction Vehicles"
+    },
+    {
+     "value": "ind:Auto Components",
+     "label": "Auto Components"
+    },
+    {
+     "value": "ind:Automobiles",
+     "label": "Automobiles"
+    },
+    {
+     "value": "ind:Banks",
+     "label": "Banks"
+    },
+    {
+     "value": "ind:Beverages",
+     "label": "Beverages"
+    },
+    {
+     "value": "ind:Capital Markets",
+     "label": "Capital Markets"
+    },
+    {
+     "value": "ind:Cement & Cement Products",
+     "label": "Cement & Cement Products"
+    },
+    {
+     "value": "ind:Chemicals & Petrochemicals",
+     "label": "Chemicals & Petrochemicals"
+    },
+    {
+     "value": "ind:Cigarettes & Tobacco Products",
+     "label": "Cigarettes & Tobacco Products"
+    },
+    {
+     "value": "ind:Commercial Services & Supplies",
+     "label": "Commercial Services & Supplies"
+    },
+    {
+     "value": "ind:Construction",
+     "label": "Construction"
+    },
+    {
+     "value": "ind:Consumable Fuels",
+     "label": "Consumable Fuels"
+    },
+    {
+     "value": "ind:Consumer Durables",
+     "label": "Consumer Durables"
+    },
+    {
+     "value": "ind:Diversified",
+     "label": "Diversified"
+    },
+    {
+     "value": "ind:Diversified FMCG",
+     "label": "Diversified FMCG"
+    },
+    {
+     "value": "ind:Diversified Metals",
+     "label": "Diversified Metals"
+    },
+    {
+     "value": "ind:Electrical Equipment",
+     "label": "Electrical Equipment"
+    },
+    {
+     "value": "ind:Engineering Services",
+     "label": "Engineering Services"
+    },
+    {
+     "value": "ind:Entertainment",
+     "label": "Entertainment"
+    },
+    {
+     "value": "ind:Ferrous Metals",
+     "label": "Ferrous Metals"
+    },
+    {
+     "value": "ind:Fertilizers & Agrochemicals",
+     "label": "Fertilizers & Agrochemicals"
+    },
+    {
+     "value": "ind:Finance",
+     "label": "Finance"
+    },
+    {
+     "value": "ind:Financial Technology (Fintech)",
+     "label": "Financial Technology (Fintech)"
+    },
+    {
+     "value": "ind:Food Products",
+     "label": "Food Products"
+    },
+    {
+     "value": "ind:Gas",
+     "label": "Gas"
+    },
+    {
+     "value": "ind:Healthcare Equipment & Supplies",
+     "label": "Healthcare Equipment & Supplies"
+    },
+    {
+     "value": "ind:Healthcare Services",
+     "label": "Healthcare Services"
+    },
+    {
+     "value": "ind:Household Products",
+     "label": "Household Products"
+    },
+    {
+     "value": "ind:IT - Hardware",
+     "label": "IT - Hardware"
+    },
+    {
+     "value": "ind:IT - Services",
+     "label": "IT - Services"
+    },
+    {
+     "value": "ind:IT - Software",
+     "label": "IT - Software"
+    },
+    {
+     "value": "ind:Industrial Manufacturing",
+     "label": "Industrial Manufacturing"
+    },
+    {
+     "value": "ind:Industrial Products",
+     "label": "Industrial Products"
+    },
+    {
+     "value": "ind:Insurance",
+     "label": "Insurance"
+    },
+    {
+     "value": "ind:Leisure Services",
+     "label": "Leisure Services"
+    },
+    {
+     "value": "ind:Media",
+     "label": "Media"
+    },
+    {
+     "value": "ind:Metals & Minerals Trading",
+     "label": "Metals & Minerals Trading"
+    },
+    {
+     "value": "ind:Minerals & Mining",
+     "label": "Minerals & Mining"
+    },
+    {
+     "value": "ind:Non - Ferrous Metals",
+     "label": "Non - Ferrous Metals"
+    },
+    {
+     "value": "ind:Oil",
+     "label": "Oil"
+    },
+    {
+     "value": "ind:Other Construction Materials",
+     "label": "Other Construction Materials"
+    },
+    {
+     "value": "ind:Other Consumer Services",
+     "label": "Other Consumer Services"
+    },
+    {
+     "value": "ind:Other Utilities",
+     "label": "Other Utilities"
+    },
+    {
+     "value": "ind:Paper, Forest & Jute Products",
+     "label": "Paper, Forest & Jute Products"
+    },
+    {
+     "value": "ind:Personal Products",
+     "label": "Personal Products"
+    },
+    {
+     "value": "ind:Petroleum Products",
+     "label": "Petroleum Products"
+    },
+    {
+     "value": "ind:Pharmaceuticals & Biotechnology",
+     "label": "Pharmaceuticals & Biotechnology"
+    },
+    {
+     "value": "ind:Power",
+     "label": "Power"
+    },
+    {
+     "value": "ind:Printing & Publication",
+     "label": "Printing & Publication"
+    },
+    {
+     "value": "ind:Realty",
+     "label": "Realty"
+    },
+    {
+     "value": "ind:Retailing",
+     "label": "Retailing"
+    },
+    {
+     "value": "ind:Telecom - Equipment & Accessories",
+     "label": "Telecom - Equipment & Accessories"
+    },
+    {
+     "value": "ind:Telecom - Services",
+     "label": "Telecom - Services"
+    },
+    {
+     "value": "ind:Textiles & Apparels",
+     "label": "Textiles & Apparels"
+    },
+    {
+     "value": "ind:Transport Infrastructure",
+     "label": "Transport Infrastructure"
+    },
+    {
+     "value": "ind:Transport Services",
+     "label": "Transport Services"
+    }
+   ]
+  }
+ ],
+ "heatmap_sort": [
+  {
+   "value": "gain",
+   "label": "Biggest gain first"
+  },
+  {
+   "value": "fall",
+   "label": "Biggest fall first"
+  },
+  {
+   "value": "az",
+   "label": "A to Z"
+  },
+  {
+   "value": "mcap",
+   "label": "Market value"
+  }
+ ]
+}

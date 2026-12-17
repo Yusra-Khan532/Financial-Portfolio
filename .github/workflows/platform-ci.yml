@@ -91,6 +91,9 @@ jobs:
       - name: Zero-downtime handover decisions (deploy.sh handoff_app)
         if: matrix.shard == 0
         run: bash ../deploy/aws/test-handoff.sh
+      - name: Cloudflare warm-up after a deploy (deploy.sh edge_warm, task #745)
+        if: matrix.shard == 0
+        run: bash ../deploy/aws/test-edge-warm.sh
 
   # Zero-downtime website deploys (11 Dec 2026), for real: deploy.sh, docker-compose.aws.yml and the Caddyfile on the runner's Docker engine with a
   # stand-in website, probes asking through Caddy all the time; every request must succeed across deploys, a broken release, rollbacks and a restart.

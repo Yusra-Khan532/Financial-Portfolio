@@ -39,9 +39,11 @@ describe("task #399: SIP inputs", () => {
     expect(box.value).toBe("200");
     expect(box.getAttribute("aria-invalid")).toBe("true");
   });
-  it("the team's image-2 values fit: lakh crore in the ring and a grouped multiple", () => {
+  it("the team's image-2 values fit: lakh crore in the ring; task #732 (Q28): no 'times what you put in' line above 1,000×", () => {
     const { container } = page("?p=1000000&y=50&r=30");
-    expect(container.querySelector(".sip-d-c small")!.textContent).toBe("1,81,229× what you put in");
+    expect(container.querySelector(".sip-d-c small")).toBeNull();   // 1,81,229× crammed four lines into the ring
     expect(container.querySelector(".sip-d-c b")!.textContent).toMatch(/ L Cr$/);
+    cleanup(); const p2 = page();
+    expect(p2.container.querySelector(".sip-d-c small")!.textContent).toBe("1.92× what you put in");   // ₹5,75,097 ÷ ₹3,00,000
   });
 });

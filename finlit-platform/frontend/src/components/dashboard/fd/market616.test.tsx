@@ -11,10 +11,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { addsUp, breadth, changeOver, hasOhlc, inRange, nextSort, rangeOff, sortRows, stats, tableRows, weekly, withEmas, type LevelRow } from "../../../lib/fdMarket";
+import { RANGES, addsUp, breadth, changeOver, hasOhlc, inRange, nextSort, rangeOff, sortRows, stats, tableRows, weekly, withEmas, withLive, type LevelRow } from "../../../lib/fdMarket";
+import { SCOPE_GROUPS, scopeRows } from "../../../lib/fdScopes";
 import { FD_OWN } from "../../../lib/fdLayout";
 import type { Row } from "../../../lib/screener";
 import { UIProvider } from "../../../lib/ui";
+import { FdDrawerProvider } from "./Kit";
 
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
 const series: { kind: string; opts: Record<string, unknown>; data: unknown[] }[] = [];
@@ -22,7 +24,7 @@ vi.mock("lightweight-charts", () => {
   const S = (kind: string) => kind;
   return { CandlestickSeries: S("candles"), BarSeries: S("bars"), LineSeries: S("line"), ColorType: { Solid: "solid" }, CrosshairMode: { Normal: 0 }, LineStyle: { Dashed: 2 },
     createChart: () => ({
-      addSeries: (kind: string, opts: Record<string, unknown>) => { const s = { kind, opts, data: [] as unknown[] }; series.push(s); return { setData: (d: unknown[]) => { s.data = d; } }; },
+      addSeries: (kind: string, opts: Record<string, unknown>) => { const s = { kind, opts, data: [] as unknown[], lines: [] as Record<string, unknown>[] }; series.push(s); return { setData: (d: unknown[]) => { s.data = d; }, createPriceLine: (o: Record<string, unknown>) => { s.lines.push(o); } }; },
       timeScale: () => ({ fitContent: () => undefined }), subscribeCrosshairMove: () => undefined, unsubscribeCrosshairMove: () => undefined, remove: () => undefined }) };
 });
 
@@ -50,9 +52,9 @@ vi.mock("../../../lib/api", async (orig) => {
 vi.mock("../../../lib/auth", async (orig) => ({ ...(await orig<typeof import("../../../lib/auth")>()),
   useAuth: () => ({ ready: true, user: { id: 1 }, plan: "gold", limits: {}, isAdmin: false, seesAll: false, showcase: [], prismReportsPerDay: null, refresh: async () => {}, signOut: async () => {} }) }));
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
-const { MarketBody, MarketTools, marketNote } = await import("./Market");
+const { MarketBody, MarketTools, marketNote, tone } = await import("./Market");
 const show = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><UIProvider>
-  <section id="fd-market"><MarketTools menu={<a href="/markets">Open</a>} /><MarketBody rows={ROWS} compact={false} readings /></section></UIProvider></MemoryRouter></QueryClientProvider>);
+  <section id="fd-market"><FdDrawerProvider><MarketTools rows={ROWS} menu={<a href="/markets">Open</a>} /><MarketBody rows={ROWS} compact={false} /></FdDrawerProvider></section></UIProvider></MemoryRouter></QueryClientProvider>);
 
 beforeEach(() => { series.length = 0; try { localStorage.clear(); } catch { /* jsdom */ } });
 afterEach(cleanup);
@@ -70,7 +72,7 @@ describe("task #616 pack 07 · the helpers", () => {
   });
   it("a range longer than the stored history is off, with the reason", () => {
     expect(rangeOff("1Y", SEN[0].d, SEN[SEN.length - 1].d, "Sensex")).toBeNull();
-    expect(rangeOff("3Y", SEN[0].d, SEN[SEN.length - 1].d, "Sensex")).toBe("Sensex history on FinLit starts 26 Dec 2024, so 3Y is not available");
+    expect(rangeOff("3Y", SEN[0].d, SEN[SEN.length - 1].d, "Sensex")).toBe("FinLit's stored Sensex history starts on 26 Dec 2024");   // task #748 P4: the pack's words
     expect(rangeOff("5Y", NIF[0].d, NIF[NIF.length - 1].d, "Nifty 50")).toBeNull();
     expect(rangeOff("1M", null, null, "Nifty 50")).toBe("No history stored yet");
   });
@@ -104,7 +106,8 @@ describe("task #616 pack 07 · the helpers", () => {
     expect(addsUp(0.4, 20, 10)).toMatch(/^a broad rise/); expect(addsUp(-0.4, 5, 10)).toMatch(/^a broad fall/); expect(addsUp(null, 0, 0)).toMatch(/not enough/);
   });
   it("the line under the title names the close or today so far", () => {
-    expect(marketNote([R("A", 1, 10), R("B", -1, 1), R("C", -1, 1)], "2026-12-04")).toBe("Last close · 4 Dec · top-heavy market: big companies lifted it; most stocks fell");
+    expect(marketNote([R("A", 1, 10000), R("B", -1, 100), R("C", -1, 100)], "2026-12-04"))   // task #748 P4: size-weighted over companies above ₹100 Cr
+      .toBe("Last close · 4 Dec · top-heavy market: big companies lifted it; most stocks fell");
     expect(marketNote([], "2026-12-11", true)).toBe("Today so far · 11 Dec · Indices, breadth and the Nifty 50 or Sensex chart");
   });
 });
@@ -114,14 +117,15 @@ describe("task #616 pack 07 · the section", () => {
     show();
     expect(await screen.findByText(/O 2/)).toBeTruthy();
     const main = series.find((s) => s.kind === "candles")!;
-    expect(main.opts).toMatchObject({ wickUpColor: expect.any(String), wickDownColor: expect.any(String), priceLineStyle: 2 });
-    expect(main.opts.priceLineVisible).not.toBe(false);
+    expect(main.opts).toMatchObject({ wickUpColor: expect.any(String), wickDownColor: expect.any(String), priceLineVisible: false, lastValueVisible: true });
+    // task #748 P4 (01 §06 C53): the price tag at the right axis, and the previous close as a dashed line
+    expect((main as unknown as { lines: Record<string, unknown>[] }).lines[0]).toMatchObject({ lineStyle: 2, title: "Previous close" });
     const lines = series.filter((s) => s.kind === "line").map((s) => s.opts.color);
     expect(lines).toEqual(["#f59e0b", "#6366f1"]);
-    expect(screen.getByText(/50-day EMA/)).toBeTruthy(); expect(screen.getByText(/200-day EMA/)).toBeTruthy();
+    expect(screen.getByText(/50-day average/)).toBeTruthy(); expect(screen.getByText(/200-day average/)).toBeTruthy(); expect(screen.getByText("Previous close")).toBeTruthy();
     expect(screen.getByText(/10 Dec 2026/)).toBeTruthy();
     expect(screen.getByRole("link", { name: /TradingView Lightweight Charts™/ })).toBeTruthy();
-    for (const k of ["Period high", "Period low", "From the period low", "Change over period", "Below the period high"]) expect(screen.getByText(k)).toBeTruthy();
+    for (const k of ["Period high", "Period low", "From the low", "6M change", "From the high"]) expect(screen.getByText(k)).toBeTruthy();   // task #748 P4: the pack's labels
     expect(await screen.findByText("Close · 11 Dec")).toBeTruthy();
     expect(screen.getByRole("link", { name: "All 8 indices →" }).getAttribute("href")).toBe("/markets");
   });
@@ -132,14 +136,17 @@ describe("task #616 pack 07 · the section", () => {
     expect(series.some((s) => s.kind === "bars")).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Line" }));
     expect(series[series.length - 3].kind).toBe("line");
+    const before = series.length;
     fireEvent.click(screen.getByRole("button", { name: "W" }));
-    expect(await screen.findByText(/50-week EMA/)).toBeTruthy();
+    expect(await screen.findByText(/^Week to /)).toBeTruthy();
+    // task #748 P4 (01 §06 C53): the 50 and 200-day averages are drawn on daily bars only
+    expect(screen.queryByText(/day average/)).toBeNull(); expect(series.slice(before).filter((s) => s.opts.color === "#f59e0b")).toEqual([]);
     fireEvent.click(screen.getByRole("button", { name: "1Y" }));
     expect(screen.getByRole("button", { name: "1Y" }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(within(screen.getByRole("group", { name: "Index" })).getByRole("button", { name: "Sensex" }));
     expect(await screen.findByText(/stored closes to 7 Dec/)).toBeTruthy();
     const y3 = screen.getByRole("button", { name: "3Y" }) as HTMLButtonElement;
-    expect(y3.disabled).toBe(true); expect(y3.title).toBe("Sensex history on FinLit starts 26 Dec 2024, so 3Y is not available");
+    expect(y3.disabled).toBe(true); expect(y3.title).toBe("FinLit's stored Sensex history starts on 26 Dec 2024");
     const candles = screen.getByRole("button", { name: "Candles" }) as HTMLButtonElement;
     expect(candles.disabled).toBe(true); expect(candles.title).toMatch(/open, high and low are not stored/);
   });
@@ -159,19 +166,19 @@ describe("task #616 pack 07 · the section", () => {
     show();
     expect(await screen.findByText("▲ 4 rising")).toBeTruthy();
     expect(screen.getByText(/a top-heavy market|a broad rise/)).toBeTruthy();
-    await screen.findByRole("option", { name: "Nifty 50" });
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "NIFTY50" } });
+    await screen.findByRole("option", { name: "Nifty 50 (5)" });   // 07 options: the pack's keys, the count of members with a price today
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "idx:NIFTY50" } });
     expect(screen.getByText("▲ 2 rising")).toBeTruthy(); expect(screen.getByText("▼ 3 falling")).toBeTruthy();
     expect(screen.getByText(/a top-heavy market: big companies lifted it; most stocks fell/)).toBeTruthy();
     expect(screen.getByText(/the typical member/)).toBeTruthy();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "NIFTYIT" } });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "idx:NIFTYIT" } });
     expect(screen.getByText("▲ 4 rising")).toBeTruthy(); expect(screen.getByText(/a broad rise/)).toBeTruthy();
   });
 });
 
 describe("task #616 pack 07 · wiring and styles", () => {
-  it("replaces Markets today and the breadth snapshot; the six readings and the world brief stay", () => {
-    expect([...FD_OWN.market!]).toEqual(["market", "snapshot"]);
+  it("replaces Markets today, the breadth snapshot and (task #748 P4) the six readings card, now the verdict bar and its panel", () => {
+    expect([...FD_OWN.market!]).toEqual(["market", "snapshot", "marketread"]);
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toContain('{r.id === "market" && <MarketBody rows={rows}');
     expect(dash).toContain("Open Rates and inflation");
@@ -181,5 +188,71 @@ describe("task #616 pack 07 · wiring and styles", () => {
     const rules = block.split("\n").filter((l) => l.includes("{") && !l.startsWith("@media") && !l.startsWith("/*"));
     expect(rules.length).toBeGreaterThan(30);
     for (const r of rules) for (const part of r.split("}")) { const sel = part.split("{")[0]; for (const x of sel.split(",")) if (x.trim()) expect(x.trim(), x).toMatch(/^\.fd \.fd-/); }
+  });
+});
+
+describe("06 The market · task #748 P4 (the Dashboard developer pack of 16 Dec, 01 spec §06)", () => {
+  it("C50: the ranges are 1M 3M 6M 1Y 3Y 5Y; C54: today's live bar is added to the stored history (a close without open/high/low only to a closes-only history)", () => {
+    expect(RANGES).toEqual(["1M", "3M", "6M", "1Y", "3Y", "5Y"]);
+    const rows: LevelRow[] = [{ d: "2026-12-15", c: 100, o: 99, h: 101, l: 98 }];
+    expect(withLive(rows, { date: "2026-12-16", close: 102, open: 100, high: 103, low: 99 })).toEqual([...rows, { d: "2026-12-16", c: 102, o: 100, h: 103, l: 99 }]);
+    expect(withLive(rows, { date: "2026-12-16", close: 102, open: null, high: null, low: null })).toEqual(rows);
+    expect(withLive([{ d: "2026-12-15", c: 100 }], { date: "2026-12-16", close: 102, open: null, high: null, low: null })).toEqual([{ d: "2026-12-15", c: 100 }, { d: "2026-12-16", c: 102 }]);
+    expect(withLive(rows, { date: "2026-12-15", close: 102, open: 1, high: 1, low: 1 })).toEqual(rows);
+  });
+  it("C56 (07 options): Breadth of offers 114 choices under the pack's keys; members come from the index lists, sectors and industries from the universe", () => {
+    expect(1 + SCOPE_GROUPS.reduce((n, g) => n + g.options.length, 0)).toBe(114);
+    expect(SCOPE_GROUPS.map((g) => [g.group, g.options.length])).toEqual([["Broad market", 7], ["Mid and small", 8], ["Sector and theme indices", 18], ["NSE sectors", 22], ["NSE industries", 58]]);
+    const rs = [{ symbol: "A", cls_sector: "Healthcare", cls_industry: "Pharmaceuticals & Biotechnology" }, { symbol: "B", cls_sector: "Information Technology", cls_industry: "IT - Software" }];
+    expect(scopeRows("idx:NIFTY50", rs, { NIFTY50: ["B"] }).map((r) => r.symbol)).toEqual(["B"]);
+    expect(scopeRows("sec:Healthcare", rs, {}).map((r) => r.symbol)).toEqual(["A"]);
+    expect(scopeRows("all", rs, {}).length).toBe(2);
+  });
+  it("C57: the verdict's colour follows the largest group (1 good · 3 mixed · 2 warnings is gold)", () => {
+    expect([tone({ good: 1, mixed: 3, warning: 2 }), tone({ good: 4, mixed: 1, warning: 1 }), tone({ good: 1, mixed: 1, warning: 4 }), tone({ good: 2, mixed: 0, warning: 2 })]).toEqual(["a", "g", "r", "a"]);
+  });
+  it("C50–C53, C55: the head names the close with change and points; Sensex on 5Y falls back to 1Y; the averages and the previous close in the key; the pack's stat labels", async () => {
+    show();
+    await screen.findByText(/O 2/);
+    expect(document.querySelector(".fd-mk-now")!.textContent).toBe("Nifty 50 · close of 11 Dec25,885.90+0.65% · +1.00");
+    fireEvent.click(screen.getByRole("button", { name: "5Y" }));
+    expect(screen.getByRole("button", { name: "5Y" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(within(screen.getByRole("group", { name: "Index" })).getByRole("button", { name: "Sensex" }));
+    expect(await screen.findByText(/stored closes to 7 Dec/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "1Y" }).getAttribute("aria-pressed")).toBe("true");
+    expect((screen.getByRole("button", { name: "5Y" }) as HTMLButtonElement).title).toBe("FinLit's stored Sensex history starts on 26 Dec 2024");
+  });
+  it("C56: India VIX's change is neutral; the breadth group shows its count and is remembered", async () => {
+    show();
+    const table = await screen.findByRole("table");
+    const vix = within(table).getByText("India VIX").closest("tr")!.querySelectorAll("td")[2];
+    expect(vix.className).toContain("fd-vix"); expect(vix.className).not.toMatch(/fd-up|fd-dn/);
+    await screen.findByRole("option", { name: "Nifty IT (5)" });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "idx:NIFTYIT" } });
+    expect(localStorage.getItem("fd748-bscope")).toBe("idx:NIFTYIT");
+    cleanup(); show();
+    expect(((await screen.findByRole("combobox")) as HTMLSelectElement).value).toBe("idx:NIFTYIT");
+  });
+  it("C57: WHAT THE MARKET ADDS UP TO with the verdict bar; Show the six readings → and the header's expand open the readings with breadth by size", async () => {
+    show();
+    expect(await screen.findByText("What the market adds up to")).toBeTruthy();
+    expect(await screen.findByText("At the close · 11 Dec")).toBeTruthy();
+    expect(document.querySelector(".fd-mk-vd .fd-verdict")!.textContent).toMatch(/^At the close · 11 Dec\d+ good signs?\d+ mixed\d+ warnings?/);
+    fireEvent.click(screen.getByRole("button", { name: "Show the six readings" }));
+    const d = await screen.findByRole("dialog", { name: "What the market adds up to" });
+    expect(within(d).getByText("Breadth by size, today")).toBeTruthy();
+    expect([...d.querySelectorAll(".fd-mk-bs tbody td:first-child")].map((t) => t.textContent)).toEqual(["Nifty 50", "Nifty Next 50", "Nifty Midcap 150", "Nifty Smallcap 250", "Nifty Microcap 250", "All listed"]);
+    fireEvent.keyDown(document, { key: "Escape" });
+    fireEvent.click(screen.getByRole("button", { name: "Expand The market" }));
+    expect(await screen.findByRole("dialog", { name: "What the market adds up to" })).toBeTruthy();
+  });
+  it("C58 and the phone rules: Chart | Indices and breadth tabs, the toolbar in one sideways row, the first four indices", async () => {
+    show();
+    const tabs = await screen.findByRole("tablist", { name: "The market on a phone" });
+    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Chart", "Indices and breadth"]);
+    fireEvent.click(within(tabs).getByRole("tab", { name: "Indices and breadth" }));
+    expect(document.querySelector(".fd-mk")!.getAttribute("data-mt")).toBe("side");
+    const css = read("components/dashboard/fd/fd.css"), block = css.slice(css.indexOf("Task #748 P4 (pack 01 §06)"));
+    for (const r of [".fd .fd-mk[data-mt=\"chart\"] .fd-mk-side { display: none; }", ".fd .fd-mk .fd-mk-ctl { flex-wrap: nowrap; overflow-x: auto;", ".fd .fd-mk-t tbody tr:nth-child(n+5) { display: none; }", "border-left: 4px solid var(--amber)"]) expect(block).toContain(r);
   });
 });

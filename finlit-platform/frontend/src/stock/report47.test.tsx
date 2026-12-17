@@ -138,7 +138,7 @@ describe("8 · The notes under the ratio history and at the foot of 10 are one l
     expect(read("stock/Sections3.tsx")).toContain('<p className="faint tkey tkey-top"><span><i className="tk-g" />Most favourable year</span><span><i className="tk-r" />Weakest</span>');
     const ec = read("stock/EarningsCash.tsx");
     expect(ec).toContain('<p className="faint ec-note ec-foot">');
-    expect(ec).toContain("{DISCLAIMER}</p>");
+    expect(ec).toContain("{DISCLAIMER}<NoteDot>");   // task #725 (change 29): the disclaimer stays in view; the caveats and the method are behind the grey dot after it
     expect(css47()).toMatch(/section\.block p\.ec-foot \{ max-width: none;/);
   });
 });

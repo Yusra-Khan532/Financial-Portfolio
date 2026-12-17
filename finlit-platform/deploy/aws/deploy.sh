@@ -192,6 +192,31 @@ front_door() {  # the same through the front door (Caddy), asked on this server 
   return 0
 }
 
+# Warm Cloudflare after a deploy (task #745). Every release renames the website's code files (/assets/*), so right after a deploy no Cloudflare location
+# has them and the first visitors wait while each one is fetched from this server: measured live on 15 Dec 2026 with Cloudflare's copy empty, the
+# company report showed its content after 20.4 s (160 files), against 2 to 4 s once warm. Here the server asks Cloudflare once for every file of the
+# new build, a few at a time, in the background (the deploy does not wait for it): Cloudflare's location nearest the server keeps them, and with
+# Cloudflare's Tiered Cache on (the owner's dashboard switch) every location fetches from that one instead of from here. Public website code only, the
+# same for everyone; no cookie is sent. EDGE_WARM=off in the env file switches it off. Never fails a deploy.
+EDGE_WARM_PARALLEL="${EDGE_WARM_PARALLEL:-4}"
+edge_warm_list() {  # the new build's files to ask for, one /assets/NAME per line (code, styles, fonts; never a source map)
+  dcb exec -T app sh -c 'ls -1 /app/web/assets' 2>/dev/null </dev/null | grep -E '^[A-Za-z0-9_][A-Za-z0-9_.-]*\.(js|css|woff2)$' | sed 's#^#/assets/#'
+}
+edge_warm() {
+  [ "$(envval EDGE_WARM)" = off ] && { info "Cloudflare warm-up: off (EDGE_WARM=off)"; return 0; }
+  local base list n
+  base="$(site_url)"
+  case "$base" in https://*) ;; *) info "Cloudflare warm-up: skipped (no domain: the site is not behind Cloudflare)"; return 0 ;; esac
+  list="$(edge_warm_list)"
+  n="$(printf '%s\n' "$list" | sed '/^$/d' | wc -l | tr -d ' ')"
+  [ "$n" -gt 0 ] || { info "Cloudflare warm-up: no build files found in the website container; skipped"; return 0; }
+  mkdir -p "$STATE"
+  info "Cloudflare warm-up: asking for the new build's $n files in the background ($EDGE_WARM_PARALLEL at a time; log: $STATE/edge-warm.log)"
+  ( printf '%s\n' "$list" | xargs -P "$EDGE_WARM_PARALLEL" -I{} curl -s --compressed -o /dev/null --max-time 30 \
+      -w '%{http_code} %header{cf-cache-status} %{time_total} {}\n' "$base{}" > "$STATE/edge-warm.log" 2>&1 || true ) </dev/null >/dev/null 2>&1 9>&- &   # 9>&-: the warm-up never holds the deploy lock
+  return 0
+}
+
 wait_healthy() {  # wait_healthy -> 0 when the website container `app` answers, and the front door too
   wait_app app && front_door
 }
@@ -465,6 +490,7 @@ cmd_deploy() {
   if grep -qE '^COMPOSE_PROFILES=.*kuma' "$ENV_FILE" 2>/dev/null; then dc up -d --no-deps uptime-kuma || echo "note: uptime-kuma did not start" >&2; fi
   echo "$commit" > "$STATE/current_commit"
   front_door || info "WARNING: the front door did not answer on this server (see above); the website container itself answers"
+  edge_warm || true
   cmd_jobs || info "WARNING: the jobs container could not be moved to the new code now; auto-deploy tries again at its next check (bash $0 jobs)"
   docker image prune -f >/dev/null 2>&1 || true
   docker builder prune -af --keep-storage "${BUILD_CACHE_KEEP:-512mb}" >/dev/null 2>&1 || true   # the cache is capped by size: many automatic deploys in one day fill the disk otherwise

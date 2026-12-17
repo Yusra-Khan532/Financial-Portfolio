@@ -51,6 +51,14 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `crawl:day:YYYY-MM-DD` (`finlit/crawlers.py`): one hash a day of crawler visits, per bot name, kind of address and answer class; no address, path or User-Agent | new keys; each expires 100 days after its last write. Measured on the test Redis: a day with every listed bot, every kind and every answer class is 264 fields, 6,216 bytes, so 100 days is at most about 0.6 MB | Redis (counts only; nothing is lost elsewhere if they are emptied) | revert the PR; the keys expire by themselves |
 
+**14 Dec 2026, task #723** (the Learn docs of the analysts' pack v44; files in the app image, no server folder touched; the doc tables are refilled by the nightly `learn-docs` job, as before):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The 610 written views of the 383 Learn docs (18.95 MB of JSON as given) | stored as one xz file, 929,576 bytes, plus its manifest (`docs_manifest.json`, about 61 KB, with the file's SHA-256), made by `backend/scripts/learn_pack_build.py` | `backend/finlit/learn/data/docs.jsonl.xz` in the repository and the image | revert the PR |
+| The 6 sample docs of pack v1 (`backend/finlit/learn/data/samples/*.stored.json`, 319,013 bytes) | removed from the tree: v44 replaces them in full | git history, commit a0b894a15 (`git show a0b894a15:finlit-platform/backend/finlit/learn/data/samples/ad.stored.json`) | `git checkout a0b894a15 -- finlit-platform/backend/finlit/learn/data/samples` |
+| Rows of `doc`, `doc_section`, `doc_change` and the FinLit AI doc chunks | rewritten by the next `learn-docs` run (383 docs, 590 views) because the content hash changed; how many rows is not measured on the live database | the database | revert the PR; the next run writes the old docs back |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.

@@ -1,11 +1,13 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { apiGet } from "./api";
+import type { NotScored } from "./notScored";
 import type { Sentiment } from "./sentiment";
 import { dateFormat, unwrapQuotes } from "./format";
 import { capFirst } from "./dots";
 
 export type FeedItem = { id: number; kind: "news" | "result" | "document"; title: string; symbol: string | null; company: string | null; source: string | null; link: string | null; date: string; category: string | null; period: string | null; summary: string | null; auto: boolean; topic?: FeedTopic;
-  /** task #365: the sentiment of its wording (-1 .. +1 and its band), null while not scored yet */ sentiment?: Sentiment | null };
+  /** task #365: the sentiment of its wording (-1 .. +1 and its band), null while not scored yet */ sentiment?: Sentiment | null;
+  /** task #736: why it has no score (lib/notScored.ts), null when it has one */ notScored?: NotScored | null };
 /** FinLit's own topics above the exchange's category, in the order the News & filings page shows them (backend: finlit/feed.py TOPICS). */
 export const FEED_TOPICS = [["results", "Results"], ["orders", "Orders & contracts"], ["people", "Management & board"], ["deals", "Deals & tie-ups"],
   ["capital", "Shares & fund raising"], ["rating", "Credit rating"], ["legal", "Regulatory & legal"], ["meetings", "Meetings & votes"],
@@ -16,8 +18,8 @@ type FeedOpts = { scoped?: boolean; symbols?: string[]; q?: string; limit?: numb
   /** leave out the results calendar's dates: filings only */ filed?: boolean; topics?: FeedTopic[];
   /** one exchange category, exact (task #309) */ category?: string };
 /** `kind` may name several kinds: "news,result" is the News & filings page (exchange news and results filings together). */
-type Kinds = FeedItem["kind"] | `${FeedItem["kind"]},${FeedItem["kind"]}` | `${FeedItem["kind"]},${FeedItem["kind"]},${FeedItem["kind"]}`;
-const feedUrl = (kind: Kinds, opts: FeedOpts, sym: string) => `/api/feed?kind=${kind}&limit=${opts.limit || 100}${sym ? `&symbol=${encodeURIComponent(sym)}` : ""}${opts.q ? `&q=${encodeURIComponent(opts.q)}` : ""}${opts.from && opts.to ? `&from_date=${opts.from}&to_date=${opts.to}` : ""}${opts.upcoming ? "&upcoming=true" : ""}${opts.manual ? "&manual=true" : ""}${opts.before ? `&before=${opts.before}` : ""}${opts.before && opts.beforeId ? `&before_id=${opts.beforeId}` : ""}${opts.filed ? "&filed=true" : ""}${opts.topics?.length ? `&topic=${opts.topics.join(",")}` : ""}${opts.category ? `&category=${encodeURIComponent(opts.category)}` : ""}`;
+export type Kinds = FeedItem["kind"] | `${FeedItem["kind"]},${FeedItem["kind"]}` | `${FeedItem["kind"]},${FeedItem["kind"]},${FeedItem["kind"]}`;
+export const feedUrl = (kind: Kinds, opts: FeedOpts, sym: string) => `/api/feed?kind=${kind}&limit=${opts.limit || 100}${sym ? `&symbol=${encodeURIComponent(sym)}` : ""}${opts.q ? `&q=${encodeURIComponent(opts.q)}` : ""}${opts.from && opts.to ? `&from_date=${opts.from}&to_date=${opts.to}` : ""}${opts.upcoming ? "&upcoming=true" : ""}${opts.manual ? "&manual=true" : ""}${opts.before ? `&before=${opts.before}` : ""}${opts.before && opts.beforeId ? `&before_id=${opts.beforeId}` : ""}${opts.filed ? "&filed=true" : ""}${opts.topics?.length ? `&topic=${opts.topics.join(",")}` : ""}${opts.category ? `&category=${encodeURIComponent(opts.category)}` : ""}`;
 export const useFeed = (kind: Kinds, opts: FeedOpts = {}) => {
   const sym = (opts.symbols || []).slice(0, 60).join(","), none = !!opts.scoped && !sym;   // "only my watchlist" with an empty watchlist is no companies, not all of them
   return useQuery({
@@ -37,7 +39,9 @@ export const useFeedPages = (kind: Kinds, opts: Omit<FeedOpts, "before" | "befor
 };
 /** GET /api/feed/counts: the numbers for the News & filings page's topic chips and dropdowns, for a date window (task #309). Topics are counted
  *  with every filter but the topic, categories with every filter but the category, days and the total with all of them. */
-export type FeedCounts = { from: string; to: string; total: number; topics: [FeedTopic, string, number][]; categories: [string, number][]; days: [string, number][] };
+export type FeedCounts = { from: string; to: string; total: number; topics: [FeedTopic, string, number][]; categories: [string, number][]; days: [string, number][];
+  /** task #727: [day, topic, n] for the News & filings pulse grid (counted with every filter but the topic); absent from a server before #727 */
+  day_topics?: [string, FeedTopic, number][] };
 export const useFeedCounts = (kind: Kinds, opts: Pick<FeedOpts, "scoped" | "symbols" | "q" | "filed" | "topics" | "category" | "from" | "to"> = {}) => {
   const sym = (opts.symbols || []).slice(0, 60).join(","), none = !!opts.scoped && !sym;
   const url = `/api/feed/counts?kind=${kind}${sym ? `&symbol=${encodeURIComponent(sym)}` : ""}${opts.q ? `&q=${encodeURIComponent(opts.q)}` : ""}${opts.filed ? "&filed=true" : ""}`

@@ -1,0 +1,143 @@
+/* Task #726 (FinLit Prism report pack of 14 Dec 2026): the UI, formatting and spacing fixes of the Prism report page (/prism/<symbol>), desktop and
+   phone. The page keeps its layout, data and sections; only the listed changes are here. Every rule is scoped to the report (.pzr-rep) or to the
+   report page's header (its rules are in styles/page-header.css), so the company report and every other page are untouched. Colours are theme tokens, so dark follows.
+     7  phone: the four buttons under the title wrap onto a second line (they scrolled sideways, hiding Compare and Learn more)
+     8  the "Prepared for" stamp: small print at the end of the report
+     9  02's trend map box: the light fill of the other boxes (styles/prism-trend-boxes.css)
+    10  03: the two bar charts share the top row (wide), the three line charts sit below; the enlarge button on the title row
+    11  32 px above every section, as on the company report; the data-check notice 16 px under the score card
+    12  the score card laid out like the company report's Prism card (the same values as styles/report216.css 2.2 and styles/task532b.css 2b)
+    13  grey note dots (components/DotNote.tsx) after a title
+    16  "Show N more signals"
+    17  no leftover animation layer at the top (the header and the part sections were drawn as moving layers, so their text looked soft)
+    18  05: the closed boxes side by side in one row
+    19  the company search in the empty right side of the header box; its list drops over the page, about nine rows, scrolling inside
+    20  Rated · Average · Recalculate in one bar */
+
+/* ---------- 17. sharp text: the part sections drawn like the rest of the page, not as layers left over from the opening animation (the header's
+   own rule is in styles/page-header.css, which owns the ph- classes; 7 and 19 are there too) ---------- */
+:root:root .pzr-rep section.pzr-fp { animation: none; transform: none; will-change: auto; }
+
+/* ---------- 20. Rated · Average · Recalculate in one small bar, a line before the button ---------- */
+:root:root .pzr-rep .pzr-ct-chips.pzr-stbar { display: inline-flex; align-items: center; gap: 0; flex-wrap: nowrap; align-self: center; padding: 3px 3px 3px 4px;
+  border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill, 999px); background: var(--s1); box-shadow: 0 1px 2px var(--ui-t726-bar-shadow); overflow: hidden; }
+:root:root .pzr-rep .pzr-stbar > .pzr-st { border: 0; background: none; box-shadow: none; padding: 4px 10px; margin: 0; }
+:root:root .pzr-rep .pzr-stbar > .pzr-lab { padding: 4px 12px 4px 8px; margin: 0; border-left: 1px solid var(--border); }
+:root:root .pzr-rep .pzr-stbar > .btn { height: 32px; min-height: 32px; padding: 0 14px; margin: 0; border: 0; border-left: 1px solid var(--border); border-radius: 0;
+  background: color-mix(in srgb, var(--s2) 70%, transparent); box-shadow: none; }
+
+/* ---------- 11. 32 px above every section, as on the company report; the data-check notice 16 px under the score card ---------- */
+:root:root .pzr-rep > section.pzr-sec.pzs { margin-top: 32px; padding-top: 0; }
+:root:root .pzr-rep > .pzr-cardtop:has(+ .pzr-caution) { margin-bottom: 16px; }
+:root:root .pzr-rep > .pzr-caution { margin-top: 0; }
+
+/* ---------- 8. the "Prepared for" stamp at the end of the report, as small print ---------- */
+.pzr-rep .pzr-viewer-f { margin: 18px 0 4px; padding-top: 10px; border-top: 1px solid var(--border); }
+.pzr-rep .pzr-viewer-f .pzr-viewer { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+
+/* ---------- 12. the score card, laid out like the company report's Prism card ---------- */
+/* the two sections stack below 1,000 px; from 1,000 px financial health on the left and the technical block on the right (styles/report216.css 2.2) */
+@media (min-width: 1000px) {
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); align-items: start; gap: 20px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body > .pcx-sec.tech .pcx-tp { grid-template-columns: minmax(0, 1fr); }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body > .pcx-sec.tech .pcx-tp > * + * { border-left: 0; border-top: 1px solid var(--border); }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body > .pcx-sec > .pcx-sh { grid-template-columns: auto minmax(0, 1fr); }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body > .pcx-sec > .pcx-sh > .pcx-note { grid-column: 1 / -1; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body .pcx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* from 1,100 px the company report's tightened card (styles/task532b.css 2b): the ring beside the score bar, compact part boxes two by two, both
+   technical views in one box */
+@media (min-width: 1100px) {
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); align-items: stretch; gap: 16px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sh { padding: 14px 20px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.fund { position: relative; display: flex; flex-direction: column; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-fb { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 20px 16px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-cs { gap: 10px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-card { display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-areas: "ct h" "d d" "st st" "bar bar"; gap: 6px 10px; align-content: start; padding: 10px 12px 12px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-card > .pcx-ct { grid-area: ct; width: 36px; justify-content: flex-start; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-card .pcx-cr { width: 36px; height: 36px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-card .pcx-cr b { font-size: var(--fs-14); }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-card > h5 { grid-area: h; align-self: center; justify-self: stretch; max-width: none; margin: 0; min-height: 0; font-size: var(--fs-16); line-height: 1.2; text-align: left; text-wrap: wrap; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-card > .pcx-d { grid-area: d; margin: 0; min-height: 0; font-size: var(--fs-13); line-height: 1.4; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-card > .pcx-chip { grid-area: st; justify-self: start; align-self: center; margin: 2px 0 0; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-card > .pcx-hint { grid-area: st; justify-self: end; align-self: center; margin-top: 2px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-card > .pcx-bar { grid-area: bar; margin-top: 2px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.fund .pcx-fs:empty { display: none; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.tech > .pcx-tp { margin: 12px 14px 0; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-tp > .pcx-hz { padding: 14px 16px 12px; gap: 8px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-tp .pcx-sg { margin-top: 2px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.tech > .pcx-al { margin: 12px 14px 10px; padding: 10px 12px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.tech > .pzt-asof { margin: 0 14px 12px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-rc { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 28px; align-items: center; text-align: left; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-rc .pcx-ring { grid-row: auto; width: 172px; height: 172px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-rc .pcx-rt { max-width: 400px; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-rt > .pcx-cap { justify-content: flex-start; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-rt > .pcx-bo { max-width: none; }
+  /* the part boxes fill the height beside the technical block (styles/task725a.css) */
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.fund > .pcx-fb { flex: 1 1 auto; grid-template-rows: auto 1fr; align-items: stretch; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.fund > .pcx-fb > .pcx-cs { align-self: stretch; display: flex; flex-direction: column; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.fund > .pcx-fb > .pcx-cs > .pcx-grid { flex: 1 1 auto; grid-auto-rows: 1fr; align-content: stretch; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.fund .pcx-grid > .pcx-card { align-content: space-between; }
+}
+/* the part boxes: a thin border with the band colour on the left edge (styles/task502d.css) */
+:root:root .pzr-rep > .pzr-cardtop .pcx-card:not(.band-na) { border: 1px solid var(--border); border-left: var(--ui-ds-edge) solid var(--pc); background: color-mix(in srgb, var(--text) 3%, transparent); box-shadow: none; }
+/* beside the ring: the caption, its note, then the score scale (styles/task532b.css 3) */
+:root:root .pzr-rep > .pzr-cardtop .pcx-rt { display: flex; flex-direction: column; gap: 6px; min-width: 0; align-self: center; }
+:root:root .pzr-rep > .pzr-cardtop .pcx-rt > .pcx-cap, :root:root .pzr-rep > .pzr-cardtop .pcx-rt > .pcx-bo { align-self: auto; margin: 0; }
+:root:root .pzr-rep > .pzr-cardtop .pcx-rt > .pzb { margin-top: 14px; }
+@media (max-width: 760px) { :root:root .pzr-rep > .pzr-cardtop .pcx-rt { align-items: center; } :root:root .pzr-rep > .pzr-cardtop .pcx-rt > .pzb { max-width: 320px; } }
+.pzr-rep > .pzr-cardtop .pzb { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; container: pzb726 / inline-size; }
+.pzr-rep > .pzr-cardtop .pzb .pcx-sc { margin: 0; }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z1 { background: color-mix(in srgb, var(--band-lo) 58%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z2 { background: color-mix(in srgb, color-mix(in srgb, var(--band-lo) 50%, var(--band-mid)) 50%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z3 { background: color-mix(in srgb, var(--band-mid) 46%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z4 { background: color-mix(in srgb, var(--band-hi) 40%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z5 { background: color-mix(in srgb, var(--band-hi) 62%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z1.on { background: color-mix(in srgb, var(--band-lo) 92%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z2.on { background: color-mix(in srgb, color-mix(in srgb, var(--band-lo) 50%, var(--band-mid)) 92%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z3.on { background: color-mix(in srgb, var(--band-mid) 92%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z4.on { background: color-mix(in srgb, var(--band-hi) 75%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb .pcx-zones .z5.on { background: color-mix(in srgb, var(--band-hi) 95%, transparent); }
+.pzr-rep > .pzr-cardtop .pzb-sl { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; }
+.pzr-rep > .pzr-cardtop .pzb-sl > span:first-child { text-align: left; }
+.pzr-rep > .pzr-cardtop .pzb-sl > span:last-child { text-align: right; }
+@container pzb726 (max-width: 239px) { .pzr-rep > .pzr-cardtop .pzb-w { display: none; } }
+/* "Made of four pillars · each is one arc of the ring" over the part boxes */
+.pzr-rep > .pzr-cardtop .pcx-pk { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; font-size: var(--fs-12); color: var(--faint); }
+.pzr-rep > .pzr-cardtop .pcx-pk b { font-family: var(--sans); font-weight: 700; font-size: var(--ui-fs-11); line-height: 1; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+/* the chips' ink in the light theme, as on the company report (styles/task502a.css) */
+:root[data-theme="light"] .pzr-rep > .pzr-cardtop :is(.pcx-chip.healthy, .pcx-chip.strong) { color: var(--ui-cr-ink-green); }
+:root[data-theme="light"] .pzr-rep > .pzr-cardtop .pcx-chip.mixed { color: var(--ui-cr-ink-ochre); }
+:root[data-theme="light"] .pzr-rep > .pzr-cardtop .pcx-chip.weak { color: var(--ui-cr-ink-red); }
+
+/* ---------- 13. grey note dots after a section title ---------- */
+.pzr-rep .pzh-tl { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: 0 0 4px; }
+.pzr-rep .pzh-tl > h3 { margin: 0; }
+.pzr-rep .pzh-tl > .dn-dot { margin-left: 4px; }
+.pzr-rep .pzh-t > p .pzr-link { display: inline; padding: 0; margin: 0; font-size: inherit; vertical-align: baseline; }
+.pzr-rep .pzt-sub > .dn-dot { margin-left: 4px; }
+
+/* ---------- 16. the first five signals, then "Show N more signals" ---------- */
+.pzr-rep .pzt-more { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; margin: 10px 0 8px; padding: 6px 12px; border-radius: var(--ui-r-pill, 999px);
+  border: 1px solid var(--border-strong); background: var(--s1); font: 600 var(--fs-13)/1.3 var(--sans); color: var(--text); }
+.pzr-rep .pzt-more:hover { border-color: var(--gold); }
+.pzr-rep .pzt-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media print { .pzr-rep .pzt-more { display: none; } }
+
+/* ---------- 10. financial history: the two bar charts wide on the top row, the three line charts below; the enlarge button on the title row ---------- */
+@media (min-width: 761px) {
+  .pzr-rep .pzr-chs.pzr-chs-2x3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pzr-rep .pzr-chs.pzr-chs-2x3 > .pzr-ch-bars { grid-column: span 3; }
+  .pzr-rep .pzr-chs.pzr-chs-2x3 > .pzr-ch-line { grid-column: span 2; }
+}
+@media (max-width: 760px) { .pzr-rep .pzr-chs.pzr-chs-2x3 { grid-template-columns: minmax(0, 1fr); } }
+/* no blank row kept for the enlarge button: it sits at the right end of the title row */
+:root:root .pzr-rep figure.pzr-ch > .cz > .cz-slot { padding-top: 0; }
+:root:root .pzr-rep figure.pzr-ch .pzr-ch-in > figcaption { padding-right: 46px; min-height: 36px; align-items: center; box-sizing: border-box; }
+:root:root .pzr-rep figure.pzr-ch > .cz > .cz-btn { top: -6px; right: -6px; }
+
+/* ---------- 18. 05 Notes: the closed boxes side by side in one row; each opens on its own ---------- */
+.pzr-rep .pzr-cols.pzr-cols-row { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); align-items: start; }
+.pzr-rep .pzr-cols.pzr-cols-row > .pzr-col { min-width: 0; margin: 0; }
+@media (max-width: 700px) { .pzr-rep .pzr-cols.pzr-cols-row { grid-template-columns: minmax(0, 1fr); } }

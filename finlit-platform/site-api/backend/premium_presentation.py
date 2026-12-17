@@ -160,6 +160,32 @@ def loss_review_note(rating):
     return f"The Fundamental score is limited to {loss['cap']:g}/100 because {reason}."
 
 
+def history_text(ratio, own):
+    """3.6.22: where the own-history readings came from, and, when there are too few, plainly why the history is unavailable."""
+    if not own:
+        return ""
+    unit = "quarter-end" if ratio == "P/E" else "half-year-end"
+    built = "the closing price and the trailing four quarters' EPS" if ratio == "P/E" else "the closing price and the latest balance sheet's book value per share"
+    rebuilt, provided = own.get("rebuiltCount"), own.get("providerCount")
+    source = (f" ({provided} from the provider's ratio rows, {rebuilt} rebuilt from {built})" if rebuilt else
+              f" (all from the provider's ratio rows)" if provided is not None else "")
+    check = (f" Figures rebuilt from prices and results were not used: they differed from the provider's own by {abs(own['rebuildCheckRatio'] - 1) * 100:.0f}%."
+             if own.get("rebuildCheck") == "disagrees" and own.get("rebuildCheckRatio") else "")
+    if own.get("value") is None:
+        return (f" Own {ratio} history unavailable: {own['positiveCount']} of the {own['minimumCount']} {unit} readings needed in the last 5 years"
+                f"{source}.{check}")
+    return f" Own-history median from {own['positiveCount']} {unit} readings{source}."
+
+
+def set_aside_text(ratio, info):
+    """3.6.22: a reported benchmark that was set aside as implausible, and why."""
+    aside = (info or {}).get("setAside")
+    if not aside:
+        return ""
+    who = {"Upstox": "Upstox's", "FinEdge": "FinEdge's"}.get(aside.get("provider"), "The provider's")
+    return f" {who} {aside.get('scope') or 'sector'} {ratio} of {aside['value']:.2f}x was set aside: {aside['reason']}."
+
+
 def benchmark_disclosure(row, item, report):
     metric = row["metric"]
     if "_VS_" not in metric:
@@ -183,12 +209,12 @@ def benchmark_disclosure(row, item, report):
         if value is not None and value > 0:
             reason = f"The {ratio} benchmark is available, but the company's comparable ratio could not be calculated."
         elif history and info:
-            reason = f"Only {info['positiveCount']} positive historical observations are available; at least {info['minimumCount']} are required."
+            reason = history_text(ratio, info).strip() or f"Only {info['positiveCount']} positive historical observations are available; at least {info['minimumCount']} are required."
         elif info.get("peerSet") == "none":
             reason = f"The provider's industry list has {info['industryUniverseCount']} companies, too many to look up on demand, and no shorter close-peer list was available."
         elif info.get("positiveCount") is not None:
             reason = f"Only {info['positiveCount']} positive peer observations are available; at least 5 are required."
-        item["summary"] = reason + " A group estimate is used in the assessment."
+        item["summary"] = reason + set_aside_text(ratio, info) + " A group estimate is used in the assessment."
         item["comparisonText"] = f"Group estimate used: {row['points']:g}/100."
         return item
     if value is None or not info:
@@ -209,10 +235,13 @@ def benchmark_disclosure(row, item, report):
         description += f" Uses {info['positiveCount']} positive multiples; {info['observedCount']} of {info['universeCount']} peer records available."
         if info.get("peerSet") == "close":
             description += f" Peers: the company's close peers (the full industry list of {info['industryUniverseCount']} companies is too long to look up on demand)."
+    description += set_aside_text(ratio, info)
     if row["status"] == "S":
         own = inputs.get("benchmark_details", {}).get("own_5y_median_" + prefix, {})
         if own:
-            description += f" Own history has {own['positiveCount']} eligible observations; {own['minimumCount']} required."
+            description += history_text(ratio, own) + " The sector comparison stands in, so this row repeats it."
+    elif history:
+        description += history_text(ratio, info)
     item["comparisonText"] = description
     return item
 

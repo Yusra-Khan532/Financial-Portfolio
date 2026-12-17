@@ -7,13 +7,12 @@ import { PRISM_NAME, inputsLine, notRatedLede, statementWord, type PrismReport }
 import { parseTechnical } from "../../../lib/prismTechnical";
 import { FundamentalSection, TechnicalSection } from "../../../stock/PrismCardView";
 import { partsOf } from "../../../stock/PrismCompare";
-import { STATUS, prismSummary, type PrismLatest } from "../../../stock/PrismCard";
+import { prismSummary, type PrismLatest } from "../../../stock/PrismCard";
 import { LabelChip, StatusChip, istTime, type ReportActions } from "./Hero";
 import "../../../styles/prism-compare.css";
 import "../../../styles/prism-card.css";
 import "../../../styles/prism-report.css";
 import { coLabel } from "../../../lib/companyLabel";
-import { planName } from "../../../lib/planNames";
 import { capFirst } from "../../../lib/dots";
 
 const STATUS_NOTE: Record<PrismReport["rating"]["status"], string> = {
@@ -32,16 +31,15 @@ export function reportRef(report: Pick<PrismReport, "id" | "company" | "createdA
 function useViewer(): ReturnType<typeof useAuth> | null {
   try { return useAuth(); } catch { return null; }
 }
-/** "Prepared for Pranjal · Gold member · Report FL-RELI-0611-7Q2K · for personal use" under the header. Nothing for a visitor. */
+/** "Prepared for you · Report FL-RELI-0611-7Q2K · For personal use": small print at the end of the report (task #726, change 8: it sat under the
+ *  report title; the member's name and the account's role or plan are no longer shown). Nothing for a visitor. */
 export function Viewer({ report }: { report: PrismReport }) {
-  // task #542 follow-up (10): the member's own plan (Platinum, Combined...), not the access tier it opens (a Platinum account's tier is gold)
-  const auth = useViewer(), user = auth?.user, plan = auth?.planKey ?? auth?.plan ?? "free";
-  if (!user) return null;
-  const who = user.name?.trim() || user.email.split("@")[0];
-  return <p className="pzr-viewer">Prepared for <b>{who}</b> · {capFirst(user.role === "admin" ? "Administrator" : `${planName(plan)} member`)} · Report <b>{reportRef(report)}</b> · For personal use</p>;
+  const auth = useViewer();
+  if (!auth?.user) return null;
+  return <div className="pzr-viewer-f"><p className="pzr-viewer">Prepared for you · Report <b>{reportRef(report)}</b> · For personal use</p></div>;
 }
 
-export function CardTop({ report, actions, example = false }: { report: PrismReport; actions: ReportActions; example?: boolean }) {
+export function CardTop({ report, actions }: { report: PrismReport; actions: ReportActions; /** the fictional example report (the stamp is drawn by ReportView) */ example?: boolean }) {
   const r = report.rating, rep = report as unknown as PrismLatest;
   const { parts } = partsOf(r as unknown as PrismLatest["rating"]);
   const inp = inputsLine(r);
@@ -51,18 +49,20 @@ export function CardTop({ report, actions, example = false }: { report: PrismRep
         <div>
           <h2>{report.company.name}</h2>
           <p className="pzr-ct-sub"><b>{coLabel(report.company).code ?? report.company.symbol}</b> · {statementWord(report.statementType)} statements · Calculated {istTime(report.completedAt || report.createdAt)}</p>
-          {!example && <Viewer report={report} />}
         </div>
-        <div className="pzr-ct-chips"><StatusChip status={r.status} />{r.status !== "NOT RATED" && <LabelChip label={r.label} />}
+        {/* task #726 (change 20): Rated · Average · Recalculate in one small bar, a line before the button */}
+        <div className="pzr-ct-chips pzr-stbar" role="group" aria-label="Rating status"><StatusChip status={r.status} />{r.status !== "NOT RATED" && <LabelChip label={r.label} />}
           {actions.onRecalculate && <button type="button" className="btn" onClick={actions.onRecalculate} disabled={actions.recalculating}><Icon name="refresh" />{actions.recalculating ? "Recalculating…" : "Recalculate"}</button>}</div>
       </header>
       <div className="pcx-body" role="group" aria-label={prismSummary(r as unknown as PrismLatest["rating"])}>
-        <FundamentalSection r={r as unknown as PrismLatest["rating"]} parts={parts}>
-          <div className="dk-words">
-            <div className="dk-chips"><span className={"pz-status " + r.status.toLowerCase().replace(" ", "-")}>{STATUS[r.status as PrismLatest["rating"]["status"]]}</span></div>
+        {/* task #726 (change 12): the company report's layout (`report`): the ring beside the Prism score bar, the parts as compact boxes two by two.
+            Change 1: the lone "Rated" label under the parts is gone (the status sits in the bar above); the notes for a provisional or not-rated
+            company and the inputs line stay. */}
+        <FundamentalSection r={r as unknown as PrismLatest["rating"]} parts={parts} report>
+          {(r.status !== "RATED" || inp) && <div className="dk-words">
             {r.status !== "RATED" && <p className={"dk-note" + (r.status === "NOT RATED" ? " why" : "")}>{r.status === "NOT RATED" ? notRatedLede(r) : STATUS_NOTE[r.status]}</p>}
             {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {capFirst(inp.note)}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link></p>}
-          </div>
+          </div>}
         </FundamentalSection>
         <TechnicalSection a={parseTechnical(report.technicalAssessment)} report={rep} onRecalculate={actions.onRecalculate} busy={actions.recalculating} />
       </div>
