@@ -67,3 +67,13 @@ def test_the_renamed_terms_keep_their_old_names_as_search_words():
         t = TERMS[new] if new in TERMS else next(x for x in TERMS.values() if x["term"] == new)
         for was in olds:
             assert was in t["aliases"], (new, was)
+
+
+def test_the_company_reports_ratio_i_texts_never_name_a_provider():
+    """Task #660 (13 Dec v2 pack, rows 13-d4 and 13-if1): readers do not know who "the provider" is; the i's of P/E, P/B, EV/EBITDA, ROE, ROCE and
+    Debt/equity on the company report say where the figure comes from in plain words instead."""
+    for key in ("pe", "pb", "ev_ebitda", "roe", "roce", "debt_to_equity"):
+        d = describe(key)
+        text = f"{d.get('what', '')} {d.get('read', '')} {d.get('formula', '')} {d.get('note', '')}".lower()
+        assert "provider" not in text, key
+        assert "company's filings" in d.get("formula", ""), key

@@ -12,6 +12,7 @@ import { LABEL, type PrismLatest } from "./PrismCard";
 import { PrismTechRow, TechAsOf } from "./PrismTechRow";
 import { PART_LINE, SCORE_NOTE_WITH_TECH, TECH_SUBTITLE, alignSentence, arcPath, basedOn, fmtNum, fundSubtitle, horizonCaption, horizonLabel, partTip, partWord, polar, ringArcs, signalsLine, techEdgePos, type CardPart } from "./prismCardLogic";
 import { InfoButton } from "../components/InfoButton";
+import { Info } from "../components/Info";
 
 const SHAPE: Record<TrendTone, string> = { strongpos: "▲▲", pos: "▲", neutral: "◆", neg: "▼", strongneg: "▼▼", na: "–" };
 const VSHAPE: Record<VerdictTone, string> = { pos: "▲", mixed: "◆", neg: "▼", na: "–" };
@@ -129,8 +130,9 @@ export function ScoreScale({ score, band }: { score: number | null; band: ScoreB
 }
 
 /** `row` (task #532 B5, D6): the pillar as one row of the side-by-side Prism box. What it measures is not drawn there, so it goes into its hover note and
- *  its spoken label ("… Measures: Sales and profit growth, steadiness and margins."). */
-export function PartCard({ p, index, hot, onHot, last, example, row = false }: { p: CardPart; index: number; hot: string | null; onHot: (k: string | null) => void; last: boolean; example: boolean; row?: boolean }) {
+ *  its spoken label ("… Measures: Sales and profit growth, steadiness and margins."). `info` (task #660, row 13-i4; the company report only): the shared
+ *  i button after the name, opening what the part measures and which way is better (the text its spoken label already carries). */
+export function PartCard({ p, index, hot, onHot, last, example, row = false, info = false }: { p: CardPart; index: number; hot: string | null; onHot: (k: string | null) => void; last: boolean; example: boolean; row?: boolean; info?: boolean }) {
   const band = prismWordBand(p.value), [word, tone] = partWord(p.value), hint = partHint(p.key), line = PART_LINE[p.key] ?? "";
   const measures = row && line ? ` Measures: ${line}.` : "";
   const tip = partTip(p.name, p.value, word) + measures;
@@ -138,7 +140,7 @@ export function PartCard({ p, index, hot, onHot, last, example, row = false }: {
     <div className={"pcx-card band-" + band + (hot === p.key ? " hot" : "")} role="group" tabIndex={0} aria-label={partTip(p.name, p.value, word) + (hint ? " " + hint.long : "") + measures + (example ? " Example numbers." : "")}
       style={{ "--pc": bandVar(band), "--i": index } as CSSProperties} onMouseEnter={() => onHot(p.key)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(p.key)} onBlur={() => onHot(null)}>
       <span className="pcx-ct"><CardRing value={p.value} band={band} /></span>
-      <h5>{p.name}</h5>
+      <h5>{p.name}{info && line ? <Info g={{ key: "part-" + p.key, label: p.name, what: line + ".", read: hint?.long }} /> : null}</h5>
       {!row && <p className="pcx-d">{line}</p>}
       <span className={"dk-st pcx-chip " + tone} title={`${word}. ${BAND_RULE}`} style={band === "na" ? undefined : ({ "--tc": bandInk(band) } as CSSProperties)}>{word}</span>
       {hint && <span className="pcx-hint">{p.key === "risk" ? "Higher = lower risk" : hint.short}</span>}
@@ -157,7 +159,7 @@ export function PillarsHead({ n, className = "pcx-pk" }: { n: number; className?
 
 /** `report` (task #532, the company report's card only; the Prism page keeps its own drawing): S1 the ring without "/ 100", S3 the caption, its note and
  *  the score scale in one column beside the ring (.pcx-rt), S4 "Made of four pillars · each is one arc of the ring" over the component cards. */
-export function FundamentalSection({ r, parts, example = false, report = false, children }: { r: PrismLatest["rating"]; parts: CardPart[]; example?: boolean; report?: boolean; /** the status words under the ring (rated or provisional, coverage, the reason when not rated) */ children?: ReactNode }) {
+export function FundamentalSection({ r, parts, example = false, report = false, infos = false, children }: { r: PrismLatest["rating"]; parts: CardPart[]; example?: boolean; report?: boolean; /** an i on each component card (task #660, 13-i4: the company report) */ infos?: boolean; /** the status words under the ring (rated or provisional, coverage, the reason when not rated) */ children?: ReactNode }) {
   const [hot, setHot] = useState<string | null>(null);
   const rated = r.status !== "NOT RATED" && r.final != null, [word] = LABEL[r.label];
   const techIn = parts.some((p) => p.key === "technical");
@@ -179,7 +181,7 @@ export function FundamentalSection({ r, parts, example = false, report = false, 
         <div className="pcx-cs">
           {report && !techIn ? <PillarsHead n={n} /> : <h4>{techIn ? "Components" : "Fundamental components"}</h4>}
           <div className="pcx-grid" style={{ "--n": n } as CSSProperties} role="group" aria-label={example ? "The components of Prism Fundamental (example numbers)" : "The components of Prism Fundamental"}>
-            {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} />)}
+            {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} info={infos} />)}
           </div>
         </div>
         {children && <div className="pcx-fs">{children}</div>}

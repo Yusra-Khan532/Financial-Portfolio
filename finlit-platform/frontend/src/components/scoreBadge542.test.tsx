@@ -78,7 +78,7 @@ describe("item 52: signed out or on Free, the company report's first box is a lo
     const S = {} as never;
     for (const plan of ["basic", "silver"] as const) teaser(renderToStaticMarkup(<MemoryRouter><RatingCell s={S} effPlan={plan} seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>));
     const g = renderToStaticMarkup(<MemoryRouter><RatingCell s={S} effPlan="gold" seesAll={false} prismIn={{ kind: "report", final: 81.2, word: "Strong", status: "RATED", parts: {} } as never} /></MemoryRouter>);
-    expect(g).toContain('aria-label="FinLit Prism 81 out of 100: Strong"'); expect(g).not.toContain("See what it says");
+    expect(g).toContain('aria-label="FinLit Prism 81.2 out of 100: Strong"');   // task #660 (13-4): the company report's header shows one decimal, as its ring expect(g).not.toContain("See what it says");
   });
   it("Compare the plans goes to /plans: no link anywhere goes to /pricing", () => {
     const hits = files(ROOT).filter((f) => /["'`]\/pricing\b/.test(readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l) && !/Navigate|path=/.test(l)).join("\n")));

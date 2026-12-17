@@ -14128,7 +14128,7 @@
    "formula": "P/E = Share price ÷ EPS",
    "id": "price-to-earnings-ratio-p-e",
    "letter": "P",
-   "finlit": "FinLit recalculates the provider's P/E at the latest price and leaves it blank when profit is not positive.",
+   "finlit": "FinLit recalculates the P/E from the company's filings at the latest price and leaves it blank when profit is not positive.",
    "aliases": [
     "P/E",
     "P/E, 3Y average",
@@ -15827,7 +15827,7 @@
    "formula": "ROCE % = EBIT ÷ (Shareholders' equity + Debt) × 100",
    "id": "return-on-capital-employed-roce",
    "letter": "R",
-   "finlit": "FinLit shows the provider's return on capital. Where none is sent, FinLit uses EBIT ÷ (total assets − current liabilities), not equity plus debt as above.",
+   "finlit": "FinLit shows the return on capital from the company's filings. Where none is reported, FinLit uses EBIT ÷ (total assets − current liabilities), not equity plus debt as above.",
    "aliases": [
     "ROCE",
     "ROCE, 3-year average",
@@ -15870,7 +15870,7 @@
    "formula": "ROE % = Net profit ÷ Average shareholders' equity × 100",
    "id": "return-on-equity-roe",
    "letter": "R",
-   "finlit": "FinLit shows the data provider's ROE: net profit ÷ shareholders' equity at the year end, not the average of two years.",
+   "finlit": "FinLit shows the ROE from the company's filings: net profit ÷ shareholders' equity at the year end, not the average of two years.",
    "aliases": [
     "ROE",
     "ROE, 3-year average",

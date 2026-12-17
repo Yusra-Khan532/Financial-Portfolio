@@ -9,6 +9,7 @@ import { DecodeRoe } from "./DecodeRoe";
 import "../styles/dupont.css";
 import { DropChev } from "../components/DropChev";
 import { capFirst } from "../lib/dots";
+import { PeriodCut } from "./PeriodCut";   // task #660 (13-ph3)
 
 const fy = (p: string) => (/^FY\d{2}$/.test(p) ? `Mar 20${p.slice(2)}` : p);
 const arrow = (v: "up" | "down" | "flat") => (v === "up" ? "▲" : v === "down" ? "▼" : "▬");
@@ -68,7 +69,7 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
             </div>
           )}
           <details className="dp-fold dp-years xdd"><summary><b>The figures by year</b><small>{years.length} years of each factor and the calculated ROE</small><DropChev /></summary>
-          <HScroll className="dp-scroll" label="DuPont analysis">
+          <PeriodCut periods={years.length}><HScroll className="dp-scroll" label="DuPont analysis">
             <table className="dp-t dp-main-t"><caption className="sr-only">DuPont components by year; the latest year is highlighted</caption>
               <thead><tr><th scope="col" className="fp-l">Component</th>{years.map((y, i) => <th scope="col" key={y.period} className={i === years.length - 1 ? "cur" : ""}>{fy(y.period)}</th>)}</tr></thead>
               <tbody>
@@ -82,7 +83,7 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
                 <tr><th scope="row" className="fp-l">Equity multiplier<small>Total assets / Total equity</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.multiplier == null ? <Dash why={WHY.e} /> : nf(y.multiplier, 2) + "×"}</td>)}</tr>
                 <tr className="tot"><th scope="row" className="fp-l">Calculated ROE</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.roe == null ? <Dash why={WHY.roe} /> : nf(y.roe, 2) + "%"}</td>)}</tr>
               </tbody></table>
-          </HScroll>
+          </HScroll></PeriodCut>
           {canFive && <button type="button" className="alx-link dp-more" aria-pressed={five} onClick={() => setFive(!five)}>{five ? "Show the simple three-factor view" : "Split net margin further (tax, interest, operating)"}</button>}
           </details>
           {d.factors.length > 0 && (
