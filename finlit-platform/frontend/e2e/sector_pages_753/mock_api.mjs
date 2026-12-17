@@ -11,7 +11,7 @@ http.createServer((req, res) => {
   const send = (code, body) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
   if (p === "/api/auth/me") return send(200, me);
   if (p === "/api/sectors/pages") return send(200, model);
-  if (p === "/api/sectors/pages/holdings") { const out = {}; for (const s of (u.searchParams.get("symbols") || "").split(",")) if (who[s]) out[s] = who[s]; return send(200, { date: "2026-12-15", who: out }); }
+  if (p === "/api/sectors/pages/holdings") { const out = Object.fromEntries((u.searchParams.get("symbols") || "").split(",").filter((s) => Object.hasOwn(who, s)).map((s) => [s, who[s]])); return send(200, { date: "2026-12-15", who: out }); }
   if (p === "/api/search/quotes") return send(200, { fields: [], rows: quotes, amcLogos: {}, level: "gold", builtAt: 0 });
   if (p === "/api/alerts") return send(200, { alerts: [], limit: 50 });
   return send(404, { detail: "not in the mock" });
