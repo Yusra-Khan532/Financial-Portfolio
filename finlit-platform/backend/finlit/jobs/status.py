@@ -257,6 +257,10 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     out["dataFresh"] = out["data"].get("dataFresh")
     out["canary"] = canary or {"checkedAt": None, "ok": None, "mismatches": [], "note": "the canary has not run yet"}
     out["system"] = (fresh or {}).get("system", {})
+    # task #542 rework (18 Dec 2026): the server's memory, swap, CPU and disk waits of the last hour, one sample a minute (finlit/hostwatch.py), numbers
+    # only, like the disk figures above, so a slow minute can be told apart from the website's own holds by anyone checking the site's health
+    from .. import hostwatch
+    out["host"] = hostwatch.public(await hostwatch.recent(redis, 60))
     cred = [c for c in (fresh or {}).get("credentials", [])]
     out["credentials"] = cred
     resultsLate = [r["name"] for r in rows if r["name"] in ("results", "results-light", "calendars") and (r["late"] or r["overdue"]) and not r["disabledByConfig"]]

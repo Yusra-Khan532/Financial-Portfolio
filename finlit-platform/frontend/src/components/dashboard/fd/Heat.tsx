@@ -17,7 +17,7 @@ import { MINUS } from "../../../lib/format";
 import { shortLabel, coTitle } from "../../../lib/companyLabel";
 import { SCOPE_GROUPS, scopeRows } from "../../../lib/fdScopes";
 import { byId, priceDay, resolve } from "../heatmapLogic";
-import { LEGEND, MINE, SORTS, WATCH, capCells, cr, foot, heatCols, heatLabel, heatMin, hmStep, idxKey, isHeatScope, pc, sortFor, symCells, tipFor, toCell, type HCell, type Sort, type View } from "../../../lib/fdHeat";
+import { LEGEND, MINE, SORTS, WATCH, capCells, cr, foot, heatCols, heatLabel, heatMin, heatNeed, hmStep, idxKey, isHeatScope, pc, sortFor, symCells, tipFor, toCell, type HCell, type Sort, type View } from "../../../lib/fdHeat";
 import { SeeAll, useFdDrawer } from "./Kit";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
@@ -152,20 +152,29 @@ function Tile({ c, held }: { c: HCell; held: boolean }) {
 }
 
 /** The grid's columns by the pack's rule (heatCols), worked out from the grid's own width and kept current as it changes. */
-function useHeatGrid(n: number, compact: boolean, view: string) {
+/** The width the widest tile name needs (lib/fdHeat heatNeed). The text is measured, not its box, so a wider tile never asks for a wider tile. */
+function nameNeed(grid: HTMLElement): number {
+  const tile = grid.querySelector<HTMLElement>(".fd-ht-tile"); if (!tile) return 0;
+  const ts = getComputedStyle(tile), r = document.createRange();
+  const widths = [...grid.querySelectorAll<HTMLElement>(".fd-ht-tile b")].map((b) => { r.selectNodeContents(b); return r.getBoundingClientRect().width; });
+  return heatNeed(widths, parseFloat(ts.paddingLeft) || 0, parseFloat(ts.paddingRight) || 0);
+}
+function useHeatGrid(n: number, compact: boolean, view: string, names: string) {
   // a callback ref: the grid first appears after "Loading…", so the measuring starts when the grid itself is drawn
   const [el, ref] = useState<HTMLDivElement | null>(null), [cols, setCols] = useState<number | null>(null);
   useEffect(() => {
     if (!el || typeof ResizeObserver === "undefined") return;
     const fit = () => { const w = el.clientWidth; if (!w) return; const gap = parseFloat(getComputedStyle(el).columnGap) || 6;
-      setCols(heatCols(w, n, heatMin(window.innerWidth < 640, compact), gap)); };
-    fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
-  }, [el, n, compact, view]);
+      setCols(heatCols(w, n, Math.max(heatMin(window.innerWidth < 640, compact), nameNeed(el)), gap)); };
+    fit(); const ro = new ResizeObserver(fit); ro.observe(el);
+    let live = true; document.fonts?.ready.then(() => { if (live) fit(); });   // the names' widths change once the web font is in
+    return () => { live = false; ro.disconnect(); };
+  }, [el, n, compact, view, names]);
   return { ref, style: cols ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : undefined };
 }
 
 export function HeatBody({ s, loading, failed = false, asOf, compact, full = false }: { s: HeatState; loading: boolean; failed?: boolean; asOf: string | null; compact: boolean; full?: boolean }) {
-  const { p, cells, all, total, held, basis, label } = s, day = priceDay(asOf), open = useOpenHeat(s.rows, s.names), grid = useHeatGrid(cells.length, compact, p.hmView);
+  const { p, cells, all, total, held, basis, label } = s, day = priceDay(asOf), open = useOpenHeat(s.rows, s.names), grid = useHeatGrid(cells.length, compact, p.hmView, cells.map((c) => c.symbol).join());
   if (loading) return <Waiting className="fd-wnone">Loading today's moves…</Waiting>;
   if (failed) return <p className="fd-wnone">Today's prices could not be loaded. <RetryButton /></p>;
   if (!cells.length) return <p className="fd-wnone">{basis === "none" ? `NSE's published list of the ${label} stocks has not been loaded yet; it is fetched with the nightly index refresh. Every other choice here is ready.` : "No traded stocks for this group today."}</p>;

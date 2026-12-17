@@ -57,7 +57,8 @@ describe("Results, the Calendar view (pack 10, 15 Nov changes: task #193; one pa
     expect(screen.getByRole("heading", { name: "Sat 7 Nov · 2 companies declared" })).toBeTruthy();   // calendar and list counts match
     expect(screen.getByRole("button", { name: "7 November, 2 declared" }).className).toContain("sel");
     const list = screen.getByRole("region", { name: "Selected day" });
-    expect([...list.querySelectorAll(".b7-nm")].map((x) => x.textContent)).toEqual(["DIVISLAB", "TATACHEM"]);
+    expect([...list.querySelectorAll(".b7-nm")].map((x) => x.textContent)).toEqual(["DIVISLAB", "TATACHEM"]);   // send-back of 17 Dec, point 8: the name first, the code on the small line
+    expect([...list.querySelectorAll(".b7-l2")].map((x) => x.textContent?.split(" · ")[0])).toEqual(["DIVISLAB", "TATACHEM"]);
     expect(within(list).getAllByRole("link", { name: "Open the report →" })[0].getAttribute("href")).toBe("/stocks/DIVISLAB#quarter");
     expect(document.querySelectorAll("table.rs-t").length).toBe(0);   // the old day and week tables are gone
     expect((document.body.textContent ?? "").replace(document.querySelector(".sp-disclaimer")?.textContent ?? "", "")).not.toMatch(/\b(buy|sell|hold|best|target)\b/i);

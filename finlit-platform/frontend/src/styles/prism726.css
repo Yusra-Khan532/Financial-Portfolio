@@ -141,3 +141,10 @@
 .pzr-rep .pzr-cols.pzr-cols-row { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); align-items: start; }
 .pzr-rep .pzr-cols.pzr-cols-row > .pzr-col { min-width: 0; margin: 0; }
 @media (max-width: 700px) { .pzr-rep .pzr-cols.pzr-cols-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Rework of 17 Dec 2026 (Pranjal Jain, point 1): every Financial history chart has a value axis: a light dashed grid line at each round
+   value, the values left of the plot and the unit once above them. Scoped to the chart's own box (.pzr-ch-in), which also goes into the enlarge
+   window. Text uses --muted (4.5:1 or better on the card in both themes); the grid uses --border, the zero line keeps --border-strong. ---------- */
+.pzr-ch-in .pzr-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
+.pzr-ch-in .pzr-yax { fill: var(--muted); font: 500 var(--fs-12) var(--mono); font-variant-numeric: tabular-nums; }
+.pzr-ch-in .pzr-yunit { fill: var(--muted); font: 600 var(--fs-12) var(--sans); }

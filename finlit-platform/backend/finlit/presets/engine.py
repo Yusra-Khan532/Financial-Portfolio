@@ -78,6 +78,9 @@ class Frame:
         self.market = listday.Market()
         self.not_traded_off: set = set()             # the companies F8 left off a list in this frame (for the job's result)
         self.market_line: Optional[dict] = None      # task #555: the broad market line (presets/modellists.py; set by build_frame)
+        self.trend_day: Optional[str] = None         # task #659 (fault 8): the day of the trend scores (set by build_frame)
+        self.nifty500_late = False                   # task #659 (fault 8): the Nifty 500 return is to the session before the list's day
+        self.fresh_note: dict = {}                   # task #659 (faults 1, 2): how many companies have price figures of the list's day (set by build_frame)
         # task #659: the Nifty 500's 6-month return on the list's day and the day of the close it is worked out to (None: no close of that day yet),
         # and the Setups and Chart patterns lists each company was on in the 4 sessions before the list's day ({symbol: {preset id}}, set by build_frame)
         self.nifty500_6m: Optional[float] = None
@@ -697,9 +700,12 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
     if preset.tab != "basic":       # task #659: the date of the newest Prism score the list reads ("Data as of") and of the Nifty 500 close
         out["dataDates"]["prism"] = max((z.get("prism_at") for z in fr.pz if isinstance(z.get("prism_at"), str)), default=None)
         out["dataDates"]["nifty500"] = fr.nifty500_day
+        out["dataDates"]["trend"] = fr.trend_day        # task #659, fault 8: the page shows it beside the price date when it is older
     if preset.needs_index or preset.group == AR_GROUP:
         out["nifty500_6m"] = fr.nifty500_6m
         out["nifty500Day"] = fr.nifty500_day
+        if fr.nifty500_late:
+            out["nifty500Late"] = True                  # task #659, fault 8: the index's close of the list's day is not out yet
     if preset.needs_index and fr.nifty500_6m is None:
         out["waiting"] = WORDS["waitingForIndex"]      # SPEC-all-rounders 7: the nightly job keeps the last list with its date; a list built now says why it is empty
     note = rank_order_note(preset)
@@ -849,6 +855,9 @@ def run_pattern(fr: Frame, preset: Preset, cfg: Config, active: Sequence[str]) -
     # Task #394 (developer file 37): the list's day is the close the scans ran on (F3); a company whose candles end before it is left off (F4), and so
     # is a company with no trade in the last five sessions (F8)
     run_day = str(run.get("as_of") or fr.as_of.isoformat())[:10]
+    held_day = (run.get("heldAsOf") or {}).get(preset.spec)       # task #659, fault 4: the last good list, kept because tonight's read failed
+    if held_day:
+        run_day = str(held_day)[:10]
     found = [i for i in range(n) if fr.symbols[i] in hits and fr.has_prism(i)]
     if preset.spec == "tight_range":        # task #659 (RULE-CHANGES 9): a tight range counts only in a long-term uptrend (Uptrend or Strong uptrend)
         found = [i for i in found if fr.get(i, "lt_up") == 1.0]
@@ -886,6 +895,11 @@ def run_pattern(fr: Frame, preset: Preset, cfg: Config, active: Sequence[str]) -
     out["newToday"] = sum(1 for r in rows if r["new"])
     out["leftOutCount"] = len([1 for s, _ in (run.get("left_out") or []) if s in {x for x in fr.symbols}])      # a count: the companies are in the server log, not sent to the browser
     out["cardText"] = preset.card_text
+    if held_day:
+        d = date.fromisoformat(run_day)
+        out["heldNote"] = (f"Kept from the {d.day} {d.strftime('%b')} close: the three-year prices this list reads could not be read at the last run. "
+                           "It is worked out again at the next run.")
+        out["notes"] = out.get("notes", []) + [out["heldNote"]]
     if not run:
         out["emptyText"] = "The nightly chart-pattern run has not been made yet. Check back after the next evening update."
     elif not rows:

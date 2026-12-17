@@ -151,3 +151,12 @@
 .co-report .cz.cz-top:has(.pr-svg) > .cz-slot { padding-top: 0; }
 .co-report .cz.cz-top:has(.pr-svg) > .cz-btn { top: -46px; }
 .co-report .cz.cz-top:has(.pr-svg) { margin-top: 8px; }
+
+/* Rework of 17 Dec 2026 (Pranjal Jain, phone 375 px, point 2): the company name is never cut. The header name wraps onto a second line (balanced, so
+   "Tata Consultancy / Services Ltd" reads as two even lines), whatever single-line rule a shared sheet might add; the slim company bar that sticks
+   above the section tabs shows the name on up to 2 lines on a phone instead of "Tata Consultancy Services Lt…". */
+.co-report .hx-d .hx-name { white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; }
+@media (max-width: 760px) {
+  .co-report .mhbar-nm { flex: 1 1 auto; max-width: none; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    line-height: 1.15; font-size: var(--fs-14); text-wrap: balance; }
+}

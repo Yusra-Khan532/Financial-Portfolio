@@ -551,11 +551,12 @@ async def scan_all(store, table, expected_day: date) -> Dict[str, Any]:
     young: Dict[str, Any] = {}
     checked = suspended = 0
     cands = [(i, sym) for i, sym in enumerate(table.symbols) if table.full[i] and mc[i] == mc[i] and mc[i] >= LIQUID_FLOOR_CR]
-    try:        # the exchange candles the charts are written from (price_sections.py), in one query; three years, for the weekly bars too
-        from .. import candles as exch
-        long = await exch.bulk(store, [sym for _, sym in cands], 1150)
-    except Exception:
-        long = {}
+    # The exchange candles the charts are written from (price_sections.py), three years, for the weekly bars too. Task #659, fault 4 (the team's check
+    # of 17 Dec 2026: Weekly base 25, 0, 28, 22, 0 on 11 to 17 Dec): this was one query for every company, and when it failed the scan went on with one
+    # year of prices, too short for a base 17 to 78 weeks old, so Weekly base read 0 with no word anywhere. Now the read goes LONG_CHUNK companies at a
+    # time, each tried again after a pause (store.retry_transient); a company whose three years could not be read gets no Weekly base hit, and when
+    # more than LONG_FAIL_SHARE of them could not be read the Weekly base list is held (the last good list is kept and the page says so).
+    long, long_failed, long_error = await read_long(store, [sym for _, sym in cands])
     exp_iso = expected_day.isoformat()
     year_ago = (expected_day - timedelta(days=YEAR_DAYS)).isoformat()
     for i, sym in cands:
@@ -610,6 +611,8 @@ async def scan_all(store, table, expected_day: date) -> Dict[str, Any]:
     for group, is_young in ((series, False), (young, True)):
         for sym, s in group.items():
             for h in pe.scan(s, ranks.get(sym), benches, young=is_young):
+                if h["pattern"] in LONG_SCANS and sym in long_failed:
+                    continue                    # fault 4: a weekly reading on one year of prices is not read as a Weekly base
                 if not rule_holds(h["pattern"], h, s.last):        # F4: the list's rule, again on the list day's close
                     rule_off.append([sym, h["pattern"]])
                     continue
@@ -618,7 +621,49 @@ async def scan_all(store, table, expected_day: date) -> Dict[str, Any]:
         log.info("pattern scans: %d companies left out (candles behind the close): %s", len(stale), stale[:50])      # the list stays in the log; the page gets a count
     if rule_off:
         log.warning("pattern scans: %d hits left out (their list's rule does not hold at the %s close): %s", len(rule_off), exp_iso, rule_off[:50])
-    return {"as_of": exp_iso, "scans": scans, "left_out": stale, "rule_off": rule_off, "checked": checked, "suspended": suspended, "bench": bool(benches), "engine": 2}
+    out = {"as_of": exp_iso, "scans": scans, "left_out": stale, "rule_off": rule_off, "checked": checked, "suspended": suspended, "bench": bool(benches), "engine": 2,
+           "longRead": {"companies": len(cands), "failed": len(long_failed), **({"error": long_error} if long_error else {})}}
+    if cands and len(long_failed) > LONG_FAIL_SHARE * len(cands):
+        out["held"] = {k: f"the three-year prices of {len(long_failed)} of {len(cands)} companies could not be read ({long_error or 'no answer'})" for k in LONG_SCANS}
+        log.error("pattern scans: %s; the last good %s list is kept", out["held"]["weekly_base"], ", ".join(LONG_SCANS))
+    return out
+
+
+LONG_SCANS = ("weekly_base",)      # task #659, fault 4: the scans that read the three-year weekly bars
+LONG_CHUNK = 200
+LONG_FAIL_SHARE = 0.05
+
+
+async def read_long(store, symbols: List[str], chunk: int = LONG_CHUNK, pause_s: float = 5.0):
+    """Task #659, fault 4: three years of exchange candles for `symbols`, `chunk` companies a query, each query tried again on a transient database error.
+    Returns ({symbol: series}, {symbols whose read failed}, the last error's name or None). Never raises."""
+    from .. import candles as exch
+    from ..store import retry_transient
+    out: Dict[str, Any] = {}
+    failed: set = set()
+    error = None
+    for k in range(0, len(symbols), chunk):
+        part = symbols[k:k + chunk]
+        try:
+            out.update(await retry_transient(lambda part=part: exch.bulk(store, part, 1150), "pattern scans: three-year candles", tries=3, pause_s=pause_s))
+        except Exception as exc:
+            failed.update(part)
+            error = type(exc).__name__
+            log.warning("pattern scans: three-year candles of %d companies not read (%s)", len(part), error, exc_info=True)
+    return out, failed, error
+
+
+def keep_held(found: Dict[str, Any], previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Task #659, fault 4: a list the run held (`found["held"]`) keeps the last good run's companies, with that run's date (`heldAsOf`), so it is never
+    emptied by a read that failed. A list held twice keeps the date of the run it was really found on."""
+    held = found.get("held") or {}
+    prev = previous or {}
+    for scan in held:
+        last = (prev.get("scans") or {}).get(scan)
+        if last:
+            found["scans"][scan] = last
+            found.setdefault("heldAsOf", {})[scan] = (prev.get("heldAsOf") or {}).get(scan) or prev.get("as_of")
+    return found
 
 
 async def save(store, result: Dict[str, Any], previous: Optional[Dict[str, Any]]) -> None:
