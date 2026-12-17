@@ -461,14 +461,49 @@ async def behind(store, table, expected_day: date) -> List[str]:
     return out
 
 
-async def top_up_candles(store, settings, table, expected_day: date, budget_s: float = TOP_UP_S, fetch=None, clock=None) -> Dict[str, Any]:
+CHART_FILL_S = 240      # task #659, fault 5: the time the presets job spends on list companies that have no chart series at all
+
+
+async def chartless(store, symbols: List[str]) -> List[str]:
+    """Task #659, fault 5: the companies among `symbols` that the chart wall could not draw: no exchange candles and no kept series."""
+    from .. import candles as exch
+    have = set()
+    for k in range(0, len(symbols), 200):
+        try:
+            have.update(s for s, v in (await exch.bulk(store, symbols[k:k + 200], 120)).items() if len(v.get("t") or []) >= 2)
+        except Exception:
+            log.warning("chart series check: exchange candles not read", exc_info=True)
+    out = []
+    for sym in symbols:
+        if sym in have:
+            continue
+        try:
+            if len((await candles_mod.series(store, sym)).get("t") or []) >= 2:
+                continue
+        except Exception:
+            pass
+        out.append(sym)
+    return out
+
+
+async def fill_charts(store, settings, symbols: List[str], budget_s: float = CHART_FILL_S, fetch=None, clock=None) -> Dict[str, Any]:
+    """Task #659, fault 5: every night, the list companies with no chart series get their Dhan candles fetched and kept (the series the chart wall reads
+    after the exchange candles), so a card never stays on "Chart is being prepared". Counted, never guessed."""
+    todo = await chartless(store, sorted(set(symbols)))
+    got = await top_up_candles(store, settings, None, None, budget_s=budget_s, fetch=fetch, clock=clock, todo=todo)
+    return {"chartsMissing": len(todo), "chartsFilled": got["candlesFetched"], "chartsNotFilled": got["candlesNotFetched"]}
+
+
+async def top_up_candles(store, settings, table, expected_day: Optional[date], budget_s: float = TOP_UP_S, fetch=None, clock=None,
+                         todo: Optional[List[str]] = None) -> Dict[str, Any]:
     """Fetch the Dhan daily candles of the scanned companies that lack the close and keep them for the scans, the way the technicals job does for companies with a
     Prism report. 14 Nov 2026: about 100 of the 1,400 scanned companies have no Prism report, so their candles moved only when the ingest job reloaded them; with ingest
     behind, the scans were held back every run (1296/1400 = 92.6% against the 98% needed). Stops at `budget_s`; what is left is counted, never guessed."""
     import time
     from types import SimpleNamespace
     clock = clock or time.monotonic
-    todo = await behind(store, table, expected_day)
+    if todo is None:
+        todo = await behind(store, table, expected_day)
     got = failed = 0
     if fetch is None:
         if settings is None:
@@ -488,7 +523,7 @@ async def top_up_candles(store, settings, table, expected_day: date, budget_s: f
         try:
             c = await fetch(sym)
             rows = ((c or {}).get("stock") or {}).get("candles") or []
-            ok = bool(rows) and str(rows[-1][0])[:10] >= expected_day.isoformat() and await candles_mod.save(store.redis, sym, rows)
+            ok = bool(rows) and (expected_day is None or str(rows[-1][0])[:10] >= expected_day.isoformat()) and await candles_mod.save(store.redis, sym, rows)
         except Exception:
             log.warning("pattern scans: Dhan candles of %s not fetched", sym, exc_info=True)
             ok = False

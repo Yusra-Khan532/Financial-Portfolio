@@ -697,6 +697,13 @@ async def refresh_presets(store, settings=None) -> dict:
             except Exception as exc:
                 log.exception("preset %s %s failed", p.id, combo)
                 failed.append(f"{p.id}:{type(exc).__name__}")
+    chart_note: dict = {}
+    try:        # task #659, fault 5: the companies on tonight's lists with no chart series get one; never stops the lists
+        listed = sorted({str(r.get("symbol")) for _, b in on_lists for r in ((b or {}).get("exportRows") or (b or {}).get("rows") or []) if r.get("symbol")})
+        chart_note = await pat_mod.fill_charts(store, settings, listed)
+    except Exception as exc:
+        log.exception("chart series of the listed companies not filled")
+        chart_note = {"chartsError": type(exc).__name__}
     try:        # task #555: which lists each company is on tonight ("Also on") and the broad market line, kept for the API; never stops the lists
         await _keep(store, "also_on", {"asOf": fr.as_of.isoformat(), "by": also_on_map(on_lists)})
         if fr.market_line is not None:
@@ -721,7 +728,7 @@ async def refresh_presets(store, settings=None) -> dict:
     summary = {"asOf": fr.as_of.isoformat(), "listDayFromCandles": fr.market.day is not None, "coverage": fr.market.loaded, "closesSig": fr.market.sig, "busiest": fr.market.busiest, "notTradedLeftOff": len(fr.not_traded_off), "results": done, "failed": failed, "themeTagged": len(fr.tags), "themeLabelsUnmatched": theme_map.unmatched_labels(fr.t.sector_label),
             "benchReady": bench_ready, "sectorsAsOf": fr.sector_dates.get("sectors"), "heldStale": sorted(set(held)), "marketLine": fr.market_line,
             "nifty500_6m": fr.nifty500_6m, "nifty500Day": fr.nifty500_day, **low_vol_note(fr),
-               "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **history_note}
+               "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **chart_note, **history_note}
     try:        # the night's summary (counts and notes only) for the self-check page: why a pattern run was held, how many companies were left out, ...
         async with store.pool.acquire() as conn:
             await conn.execute("INSERT INTO preset_meta (key, value) VALUES ('last_run', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value=$1::jsonb, updated_at=now()",
