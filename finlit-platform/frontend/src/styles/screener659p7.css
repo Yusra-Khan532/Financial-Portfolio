@@ -1,0 +1,14 @@
+/* Task #659, phase 7: the Advanced stock screener's page faults of the 17 Dec check and the 18 Dec recheck (reference/fixes_18dec.css). Scoped to the
+   screener's own root (.sx-root) or its classes, so no other page (the Dashboard included) changes. */
+
+/* fault 15: grey rows that say "Loading the list" */
+.fl-loadrows{padding:14px 4px}
+.fl-loadrows-t{margin:0 0 10px;font:600 14px var(--sans);color:var(--muted)}
+.fl-loadrows-b{display:grid;gap:8px}
+.fl-lr{display:grid;grid-template-columns:28px minmax(120px,2fr) repeat(4,minmax(40px,1fr));gap:12px;align-items:center;height:44px;padding:0 10px;border-radius:10px;background:var(--s2,#f1ebdf)}
+.fl-lr i{display:block;height:10px;border-radius:999px;background:var(--s3,#e4dccb)}
+.fl-lr i.fl-lr-co{height:14px;width:80%}
+.fl-lr i.fl-lr-n{width:18px}
+@media (prefers-reduced-motion:no-preference){.fl-lr{animation:fl-lr-pulse 1.4s ease-in-out infinite}}
+@keyframes fl-lr-pulse{50%{filter:brightness(.97)}}
+.fl-planwait{max-width:1100px;margin:0 auto}

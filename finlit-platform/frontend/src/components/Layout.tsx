@@ -115,8 +115,12 @@ function Footer() {
   );
 }
 
+/** Task #659 (fault 15): the pages that warm no company reports while they load (their own list comes first). */
+export const SCREENER_PAGES = /^\/(advanced-score-screener|screener)(\/|$)/;
+
 export function Layout() {
-  useWarmMyCompanies();
+  const here = useLocation().pathname;
+  useWarmMyCompanies(!SCREENER_PAGES.test(here));   // task #659 (fault 15): the screener loads no unrelated company reports
   const [search, setSearch] = useState(false);
   const [searchTab, setSearchTab] = useState<{ tab: SearchTab; n: number }>({ tab: "all", n: 0 });   // task #499: which tab it opens on (Ctrl / and "Find a page": Pages)
   const loc = useLocation();

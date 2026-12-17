@@ -40,7 +40,8 @@ const DATA: Row[] = [
 ];
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 const Where = () => { const l = useLocation(); return <output data-testid="loc">{l.pathname + l.search}</output>; };
-const open = (qs = "") => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener" + qs]}><Routes><Route path="/advanced-score-screener" element={<AdvancedScoreScreener />} /><Route path="*" element={<div>elsewhere</div>} /></Routes><Where /></MemoryRouter></QueryClientProvider>);
+// task #659 (fault 15): the bare address opens Top rated's first list at once (it no longer reads the whole market first), so the whole-market table is ?all=1
+const open = (qs = "") => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener" + (qs ? qs + "&all=1" : "?all=1")]}><Routes><Route path="/advanced-score-screener" element={<AdvancedScoreScreener />} /><Route path="*" element={<div>elsewhere</div>} /></Routes><Where /></MemoryRouter></QueryClientProvider>);
 const loc = () => screen.getByTestId("loc").textContent || "";
 // task #504: the rank shares the first column with the tick box, and the header has a second band row, so the company is read from its own cell
 const symbols = () => [...screen.getByRole("table").querySelectorAll("tbody tr")].map((r) => r.querySelector("td.stick b")?.textContent).filter(Boolean);

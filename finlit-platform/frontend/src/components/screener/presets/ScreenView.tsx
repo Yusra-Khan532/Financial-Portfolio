@@ -41,6 +41,7 @@ import { useScreenTable } from "./screenTable";
 import { CoLogo } from "../../CoLogo";
 import { PrismBadge } from "../../ScoreBadge";
 import { INFO, INFO_ASON_GAINERS, INFO_BAND_DISCOVER, PsxInfo } from "./PsxInfo";
+import { LoadingRows } from "./LoadingRows";
 import { DateBar, ExpandLayer, FilterChips, FilterMenus, IndustryBoard, LeftDrop, SelectionBar, day } from "./ScreenParts";
 import { GroupTip, PRISM_TIP } from "../GroupTip";
 import { TrendChip, trendTitle } from "../TrendChip";
@@ -53,6 +54,7 @@ import { pillarsOpen, usePillars } from "../../../lib/screenCols";
 import { barFromParams, barParams, pageFromParams, sortFromParams, stateParams, type HistorySession, type ScreenPart } from "../../../lib/presets";
 import { useSearchParams } from "react-router";
 import "../../../styles/adv659.css";
+import "../../../styles/screener659p7.css";   // task #659, phase 7 (the 18 Dec pack, reference/fixes_18dec.css)
 // Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
 // with Below trend red and Losing steam amber, the reverse of Sector Pulse's legend. The rotation box is named from its code (lib/rotation CORNER_WORD), so a
 // list stored before the box was renamed still reads "Behind and slowing".
@@ -597,7 +599,6 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const nav = useNavigate(), { search } = useLocation();
   useWatchlist();
   const plan = PLAN_OF[route.tab], planLabel = gateTag(plan);
-  const listReady = list.isSuccess || list.isError;
   const unknown = list.isSuccess && !preset;
   const blocked = preset?.status === "blocked", lockedList = !!preset?.locked;
   const pageKey = `${id}|${[...chips].sort().join(",")}`;
@@ -631,7 +632,8 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
     if (!id) return;
     setParams((prev) => { const n = stateParams(prev, { bar, view: viewWord, asOn, sort, page: pageNo }); return n.toString() === prev.toString() ? prev : n; }, { replace: true });
   }, [id, bar, viewWord, asOn, sort, pageNo, setParams]);
-  const enabled = listReady && !unknown && !blocked && !lockedList;
+  // task #659 (fault 15): the list is asked for together with the menu of screens, not after it (a locked list answers 403 and shows the lock)
+  const enabled = !!id && !unknown && !blocked && !lockedList;
   const figs = useMemo(() => sc.figs ?? [], [sc.figs]);      // task #660 (09-s11): the figures added in Columns › Any figure
   const q = usePresetDetail(id, chips, enabled, offset, asOn, bar, figs);
   const hist = usePresetHistory(id, chips, enabled && preset?.kind !== "themes");
@@ -779,7 +781,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
         </div>)}
       {!p1On && themes.length > 0 && <ThemeCards themes={themes} on={theme} onPick={(i) => setTheme((t) => (t === i ? null : i))} />}
       {!p1On && <div ref={top} className={"psx-res" + (q.isFetching && d ? " is-busy" : "")} aria-busy={q.isFetching}>
-        {!d ? <div className="skeleton" style={{ height: 300 }} role="status" aria-label={`Loading ${name || "the screen"}`} />
+        {!d ? <LoadingRows />
           : d.count === 0 || (!d.rows.length && !nOn) ? <Misses d={d} past={sessions} pick={dated ? setAsOn : undefined} />
           : !rows.length ? (onlySearch ? <p className="psx-filt" role="status">{noMatch(q0)} <button type="button" className="fgx-link" onClick={() => setBar(NO_BAR)}>Clear search</button></p>
             : <p className="psx-filt" role="status">No company on this list passes the filters that are on. <button type="button" className="fgx-link" onClick={() => setBar(NO_BAR)}>Clear all</button></p>)
