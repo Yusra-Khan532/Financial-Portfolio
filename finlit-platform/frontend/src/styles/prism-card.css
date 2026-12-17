@@ -168,6 +168,9 @@
   .pcx-d { min-height: 0; }
   .pcx-card:nth-child(even) > .pcx-tip { left: auto; right: 0; } .pcx-card:nth-child(odd) > .pcx-tip { left: 0; right: auto; }
   .pcx-i { position: static; } .pcx-i > .pcx-tip, .pcx-i.end > .pcx-tip { left: 16px; right: 16px; bottom: auto; width: auto; max-width: none; margin-top: 8px; }
+  /* task #660 (13-ph9): the i is static here so its tip can span the card, so its tap area must not be placed against the card too (it covered the whole
+     Technical card). With no inset it sits where the icon is, centred by the i's own grid: 44 x 44 around the 18 px icon. */
+  :root .info.pcx-i::after { inset: auto; width: 44px; height: 44px; }
   .pcx-tp { grid-template-columns: minmax(0, 1fr); margin: 14px 14px 0; }
   .pcx-sec .pzt-asof { margin: -6px 14px 16px; }
   .pcx-hz { padding: 16px 16px 14px; } .pcx-hz + .pcx-hz { border-left: 0; border-top: 1px solid var(--border); }

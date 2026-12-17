@@ -4,7 +4,7 @@ import { SecH } from "./SecHead";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Hideable } from "../../Hideable";
-import { placeFloating } from "../../../lib/floating";
+import { TAP_MS, placeFloating } from "../../../lib/floating";
 import { BOX, COLOUR, STATE_HELP, WORD, accountFor, type Card } from "../../../lib/pulsePack";
 import { useTaxonomyIndex } from "../../../lib/taxonomy";
 import { BOX_HELP } from "../../../lib/rotationPack";
@@ -33,12 +33,19 @@ export function Tip({ text, how, label = "What does this mean?" }: { text: strin
   }, [open, place]);
   useEffect(() => () => window.clearTimeout(leave.current), []);
   // task #204: a short wait before closing, cancelled while the pointer is on the tip, so it can be reached and scrolled
-  const hold = () => { window.clearTimeout(leave.current); setOpen(true); };
-  const release = () => { window.clearTimeout(leave.current); leave.current = window.setTimeout(() => setOpen(false), 160); };
+  // task #660 (16-ph5, 05-ph1, 03-ph5, 04-ph6): a tap or click first focuses (or hovers) the i, which opens the tip, and then clicks it. The click
+  // used to flip the tip straight back shut, so on Android Chrome and on a desktop click nothing opened. A click within TAP_MS of that opening keeps it open.
+  const isOpen = useRef(open), openedAt = useRef(0);
+  isOpen.current = open;
+  const hold = () => { window.clearTimeout(leave.current); if (!isOpen.current) openedAt.current = Date.now(); isOpen.current = true; setOpen(true); };
+  // A finger has no hover: a tip a touch opened stays until a tap outside it, a scroll or Escape (the browser's "mouse left" after a tap does not close it)
+  const touch = useRef(false);
+  const release = () => { window.clearTimeout(leave.current); if (touch.current) return; leave.current = window.setTimeout(() => setOpen(false), 160); };
   return (
     <>
       <InfoButton ref={btn} className="sp-i" label={label} aria-expanded={open} aria-describedby={open ? id : undefined}
-        onClick={() => setOpen((v) => !v)} onMouseEnter={hold} onMouseLeave={release} onFocus={hold} onBlur={release} />
+        onPointerDown={(e) => { touch.current = e.pointerType === "touch" || e.pointerType === "pen"; }}
+        onClick={() => setOpen((v) => !v || Date.now() - openedAt.current < TAP_MS)} onMouseEnter={hold} onMouseLeave={release} onFocus={hold} onBlur={release} />
       {open && createPortal(<div ref={pop} id={id} role="tooltip" className="sp-pop" onMouseEnter={hold} onMouseLeave={release}
         style={pos ? { left: pos.left, top: pos.top, maxHeight: pos.maxH } : { visibility: "hidden" }}>{how ? <><span className="sp-pop-l"><b>What it shows</b> {text}</span><span className="sp-pop-l"><b>How to read it</b> {how}</span></> : text}</div>, document.body)}
     </>
