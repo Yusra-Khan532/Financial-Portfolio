@@ -18,7 +18,7 @@ function Panel({ g, onClose }: { g: EventFig; onClose: () => void }) {
   const fils = g.latest.length ? g.latest : [];
   if (phone) return <Sheet title={g.label} sub={<>{sub}<Fig v={g.m3} /></>} onClose={onClose} foot={all}>
     <h4>Latest filings</h4>
-    {fils.length ? <ul className="d7-fl">{fils.map((f) => <li key={f.s + f.d + f.t}><span className="d7-fd">{dShort(f.d)}</span><span className="d7-fb"><b>{coName(f.n)}</b><span className="d7-ft">{f.t}</span></span></li>)}</ul>
+    {fils.length ? <ul className="d7-fl">{fils.map((f) => <li key={f.s + f.d + f.t}><span className="d7-fd">{dShort(f.d)}</span><span className="d7-fb"><b title={f.n}>{coName(f.n)}</b><span className="d7-ft">{f.t}</span></span></li>)}</ul>
       : <p className="d7-muted">No filing of this kind in the last 90 days.</p>}
     <p className="d7-muted">{NOTE_PHONE}</p>
   </Sheet>;
@@ -26,7 +26,7 @@ function Panel({ g, onClose }: { g: EventFig; onClose: () => void }) {
     <div className="d7-ph"><div><h3>{g.label}</h3><p>{sub}<Fig v={g.m3} /></p></div><div className="d7-pha"><button type="button" className="d7-x" aria-label="Close" onClick={onClose}>×</button></div></div>
     <div className="d7-pin">
       <h4>Latest filings</h4>
-      {fils.length ? <div className="d7-fcards">{fils.map((f) => <div key={f.s + f.d + f.t} className="d7-fcard"><small>{dShort(f.d)}</small><b>{coName(f.n)}</b><span>{f.t}</span></div>)}</div>
+      {fils.length ? <div className="d7-fcards">{fils.map((f) => <div key={f.s + f.d + f.t} className="d7-fcard"><small>{dShort(f.d)}</small><b title={f.n}>{coName(f.n)}</b><span>{f.t}</span></div>)}</div>
         : <p className="d7-muted">No filing of this kind in the last 90 days.</p>}
       <div className="d7-pfoot"><p className="d7-muted">{NOTE}</p>{all}</div>
     </div>
@@ -49,7 +49,7 @@ export function ChangesView() {
           <p className="d7-tc-n"><b>{inGroup(g.n)}</b><span>companies{phone ? "" : " · 90 days"}</span></p>
           <span className="d7-gbar"><i style={{ width: `${Math.round((g.n * 100) / max)}%` }} /></span>
           <p className="d7-gm">{phone ? "3M" : "3-month median"} <Fig v={g.m3} /></p>
-          {!phone && <p className="d7-gl" title={g.names.join(", ")}>Latest: {g.names.join(", ") || "none in 90 days"}</p>}
+          {!phone && <p className="d7-gl" title={g.full.join("; ")}>Latest: {g.names.join(", ") || "none in 90 days"}</p>}
         </div>;
       })}</div>
       {!phone && open && row.includes(open) && <Panel g={open} onClose={() => set({ gopen: "" })} />}

@@ -4,6 +4,7 @@
 //   percent  one decimal with its sign; above +999% shows ">+999%"
 //   market cap  ₹ crore, no decimals ("₹1,55,954 Cr"); below the 52-week high: one decimal, no sign, "At the high" under 0.05%
 //   P/E one decimal; ROCE one decimal, "n.m." beyond ±999% (live bug E17); tone: the word, then the score with its sign
+import { shortName } from "../../../lib/companyLabel";
 export const MINUS = "−";
 export const NOFIG = "—";
 export const NOFIG_TITLE = "No figure";
@@ -76,8 +77,8 @@ const parts = (d: string | null | undefined): [number, number, number] | null =>
 export const dShort = (d: string | null | undefined) => { const p = parts(d); return p ? `${p[2]} ${MON[p[1] - 1]}` : ""; };
 /** "14 Nov 2026". */
 export const dLong = (d: string | null | undefined) => { const p = parts(d); return p ? `${p[2]} ${MON[p[1] - 1]} ${p[0]}` : ""; };
-/** A company's name as shown: without "Ltd" / "Limited". */
-export const shown = (n: string) => n.replace(/\s*\b(Ltd|Limited)\.?$/i, "").trim() || n;
+/** A company's name as shown: without a trailing "Ltd" / "Limited" (the Dashboard's helper, lib/companyLabel shortName); the full name stays on hover. */
+export const shown = (n: string) => shortName(n) || n;
 /** "1 company" / "2 companies" with Indian grouping. */
 export const plural = (n: number, one: string, many: string) => `${inGroup(n)} ${n === 1 ? one : many}`;
 /** The address part of a name, as the site builds it (an earnings-call topic: "Management Guidance & Outlook" -> "management-guidance-and-outlook"):
