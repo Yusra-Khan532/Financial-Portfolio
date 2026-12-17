@@ -6,6 +6,7 @@
 // Every figure comes from the list's own rows; a missing one is a dash with its reason, never a made-up number.
 import type { ReactNode } from "react";
 import { MINUS, nf } from "../../../lib/format";
+import { prismBandWord } from "../../../lib/scoreBands";
 import type { PresetColumn, PresetDetail, PresetRow, Preset } from "../../../lib/presets";
 
 const signed = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d);
@@ -93,7 +94,12 @@ export function onText(v: unknown, lines?: unknown): [string, string] | null {
 }
 /** The summary strip: "NN rated Healthy or Strong · NN lead their peers · NN industries", over the whole list. */
 export function arSummary(rows: PresetRow[]): { sound: number; leaders: number; industries: number } {
-  const sound = rows.filter((r) => typeof r.prism_label === "string" && /^(healthy|strong)$/i.test(r.prism_label.trim())).length;
+  // 17 Dec 2026 (task #659, the team's check): the word the row's Prism badge shows, from its score when the row carries no label (a list row sends
+  // prism_final alone, so "0 rated Healthy or Strong" sat over a table of companies rated Healthy, such as MENONBE at 68)
+  const sound = rows.filter((r) => {
+    const w = prismBandWord(typeof r.prism_final === "number" ? r.prism_final : null, typeof r.prism_label === "string" ? r.prism_label.trim() : null);
+    return w === "Healthy" || w === "Strong";
+  }).length;
   // the peer label as the server sends it on every row (sectorread: sr_peer "Leader", sr_lead 1); `lead` kept for older answers
   const leaders = rows.filter((r) => r.sr_peer === "Leader" || r.sr_lead === 1 || r.lead === "leader").length;
   const industries = new Set(rows.map((r) => (typeof r.cls_industry === "string" ? r.cls_industry.trim() : "")).filter(Boolean)).size;
