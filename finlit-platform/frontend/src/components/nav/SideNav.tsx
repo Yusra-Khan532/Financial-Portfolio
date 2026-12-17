@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router";
 import { DASHBOARD } from "../../lib/nav";
 import {
-  RAIL, TIMING, UI_ICON, WIDE_Q, currentPage, isSectionOpen, placeFlyout, readAllPages, readOpenSections, sectionById, sectionOf, writeAllPages, writeOpenSections,
+  RAIL, TIMING, UI_ICON, WIDE_Q, currentPage, railLabel, isSectionOpen, placeFlyout, readAllPages, readOpenSections, sectionById, sectionOf, writeAllPages, writeOpenSections,
 } from "../../lib/navMenu";
 import { useMenuIntent } from "./useMenuIntent";
 import { MenuHead, PageRow, SectionIcon, Svg, closeTip, openSearch, reducedMotion, tipOpen, useCloseOnSearch, useMoreBelow, useNavPosition } from "./parts";
@@ -178,7 +178,7 @@ export function SideNav({ unread }: { unread: number }) {
               aria-current={on ? "true" : undefined}
               onPointerEnter={(e) => { if (e.pointerType === "mouse") menu.hoverIn(key); }} onPointerLeave={leaveTrig}
               onClick={() => menu.click(key)}>
-              <span className="nv-rt"><SectionIcon id={s.id} size={20} />{dot && <i className="nv-dot" aria-hidden="true" />}</span><span className="nv-rl" aria-hidden="true">{s.short}</span>
+              <span className="nv-rt"><SectionIcon id={s.id} size={20} />{dot && <i className="nv-dot" aria-hidden="true" />}</span><span className="nv-rl" aria-hidden="true">{railLabel(s, on ? page : null)}</span>
             </button>);
         })}
       </div>

@@ -12,7 +12,7 @@ import { addDays, useQuarterResults, type QResp } from "../../../lib/qresults";
 import { months } from "../../../lib/quarterTiles";
 import { mondayOf, yoursTile, type CalDayOut, type DatesState } from "../../../lib/resultsCalendar";
 import type { CalFeed } from "../../CalendarSync";
-import { count, dShort, inGroup, pct, updatedText, weekLabel } from "./format";
+import { dayName, count, dShort, inGroup, pct, updatedText, weekLabel } from "./format";
 import { I, Menu, useTips } from "./Tip";
 import { beatTip, decTip, dueTip, mineTip, proTip, quarterMonth, revTip, type NextDue, type PrevFig, type SizeFigs, type Tip } from "./tips";
 
@@ -103,7 +103,7 @@ export function declaredWeeks(days: { date: string; n: number }[], today: string
 /** The next day with a board meeting ahead, and its biggest company. */
 export function nextDue(ahead: CalDayOut[] | undefined, today: string): NextDue {
   const d = (ahead ?? []).filter((x) => x.due && x.date > today && x.n > 0).sort((a, b) => a.date.localeCompare(b.date))[0];
-  return d ? { date: d.date, name: d.names[0] ?? `${count(d.n)} ${d.n === 1 ? "company" : "companies"}` } : null;
+  return d ? { date: d.date, name: d.names[0] ? dayName(d.names[0]) : `${count(d.n)} ${d.n === 1 ? "company" : "companies"}` } : null;
 }
 
 const SIZES = ["Large", "Mid", "Small", "Micro"] as const;

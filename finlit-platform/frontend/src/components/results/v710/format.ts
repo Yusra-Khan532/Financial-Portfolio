@@ -1,7 +1,14 @@
 // Task #710 (Results page pack of 13 Dec 2026, 04_data_rules_and_formats.md §1-§3): the number formats, company lines, result marks and the table's cell
 // rules, ported from the approved preview (reference/results_logic.js: money, rupee, pct, plain, pts, cell, rowObj). Pure functions, so the rules are tested
 // on their own. Every figure is the server's (GET /api/results/quarter); this file only writes it out. Describes; never advice.
-import type { QRow } from "../../../lib/qresults";
+import { todayIST, type QRow } from "../../../lib/qresults";
+import { displayName } from "../../../lib/displayName";
+import { shortName } from "../../../lib/companyLabel";
+/** Task #710 (team note of 17 Dec 2026, the page rulebook; as on the Dashboard, #748): a company name on Results drops a trailing "Ltd" / "Limited"; the
+ *  rest of the name is kept as the site writes it, and the full registered name stays on hover. Search and sorting use the full name (on the server). */
+export const coName = (n: string | null | undefined): string => shortName(displayName(n));
+/** A calendar day's label from the server (an NSE symbol, or the name of a BSE-only company, as filed): only a trailing "Ltd" / "Limited" goes; a symbol is never re-cased. */
+export const dayName = (x: string): string => shortName(x) || x;
 
 export const MINUS = "−";
 export const DASH = "–";   // "–": no figure
@@ -101,13 +108,18 @@ export function industryOf(r: Pick<QRow, "industry" | "sector">): string {
   const m = (r.industry || "").match(/^(?:macro sector|sector)\s*:\s*(.+)$/i);
   return (r.sector || m?.[1] || "").trim();
 }
-/** Title and second line: NSE symbol first with "Full name · Industry"; a BSE-only company (numeric code) by name with "BSE 531997 · Industry". */
-export function coLines(r: Pick<QRow, "symbol" | "name" | "industry" | "sector">): { title: string; sub: string; bse: boolean } {
+/** Title and second line. Task #710 send-back of 17 Dec 2026 (point 8, "show the company name first, as in #246"): every company leads with its name
+ *  (the site's display form, lib/displayName); the small line is "SYMBOL · Industry", or "BSE 531997 · Industry" for a BSE-only company (numeric code).
+ *  A company with no stored name keeps its code as the title. */
+export function coLines(r: Pick<QRow, "symbol" | "name" | "industry" | "sector">): { title: string; full: string; sub: string; bse: boolean } {
   const bse = isBse(r.symbol), ind = industryOf(r);
-  const first = bse ? `BSE ${r.symbol}` : (r.name || r.symbol);
-  return { title: bse ? (r.name || r.symbol) : r.symbol, sub: ind ? `${first} · ${ind}` : first, bse };
+  const code = bse ? `BSE ${r.symbol}` : r.symbol;
+  const name = coName(r.name);
+  const title = name || code;
+  const first = name ? code : "";
+  return { title, full: displayName(r.name) || title, sub: [first, ind].filter(Boolean).join(" · "), bse };
 }
-export const initials = (r: Pick<QRow, "symbol" | "name">) => ((isBse(r.symbol) ? r.name : r.symbol) || r.symbol).replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase();
+export const initials = (r: Pick<QRow, "symbol" | "name">) => ((displayName(r.name) || r.symbol).replace(/[^A-Za-z]/g, "") || r.symbol).slice(0, 2).toUpperCase();
 export const TINTS = ["#E7EFE9", "#EFE8D7", "#E6EDF2", "#F2E7E1", "#ECE8F1", "#E9EEE3"];
 
 // ------------------------------------------------------------------ the result (against its industry)
@@ -133,13 +145,21 @@ export function resultOf(r: Row): ResultKind {
   if (r.locked) return { kind: "locked" };
   if (!r.hasNumbers) {
     if (r.status === "due") return { kind: "none", text: `Due ${dShort(r.date)}`, short: `Due ${dShort(r.date)}`, title: `Board meeting on ${dLong(r.date)}; the results are still to come` };
-    return { kind: "none", text: "Figures not out yet", short: "Not out yet", title: `Board meeting held on ${dLong(r.date)}; the figures are not published yet` };
+    const met = metLine(r);
+    return met ? { kind: "none", text: met, short: met, title: `Board meeting held on ${dLong(r.date)}; ${r.awaitingWhy === "provider" ? "the data provider has not published the figures yet" : "the figures are not in FinLit's data yet"}` }
+      : { kind: "none", text: "Figures not out yet", short: "Not out yet", title: `Board meeting on ${dLong(r.date)}; the figures are not published yet` };
   }
   if (r.verdict) return { kind: "judged", label: r.verdict, flag: !!r.flagged };
   return { kind: "nj", why: r.notJudgedWhy || (r.revenueYoY == null ? "No year-ago figures" : "No year-ago profit") };
 }
-/** "Figures not out yet · board meeting 10 Dec" (phone cards). */
-export const noneLine = (r: Row) => (r.status === "due" ? `Due · board meeting ${dShort(r.date)}` : `Figures not out yet · board meeting ${dShort(r.date)}`);
+/** Task #710 send-back point 7: once the board-meeting date has passed and no figures are filed, the row says so ("Board met 14 Dec · figures not filed
+ *  yet") instead of "Figures not out yet". On the meeting day itself the figures may still come that day, so it stays "not out yet". */
+export function metLine(r: Pick<QRow, "date" | "status" | "hasNumbers">, today = todayIST()): string | null {
+  if (r.hasNumbers || r.status !== "awaiting" || !r.date || r.date >= today) return null;
+  return `Board met ${dShort(r.date)} · figures not filed yet`;
+}
+/** "Figures not out yet · board meeting 10 Dec" (phone cards); "Board met 14 Dec · figures not filed yet" once the date has passed. */
+export const noneLine = (r: Row, today = todayIST()) => (r.status === "due" ? `Due · board meeting ${dShort(r.date)}` : metLine(r, today) ?? `Figures not out yet · board meeting ${dShort(r.date)}`);
 /** The flag sentence of the row details. */
 export const whyFlag = (r: Row) => `Sales and profit moved apart: revenue ${pct(r.revenueYoY)}, profit ${pct(r.profitYoY)} on a year ago.`;
 
