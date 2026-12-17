@@ -16,7 +16,7 @@ describe("LockedPresets heading", () => {
   it("has the Gold plan tag with a lock, as the page header does, and no grey Gold text", () => {
     const { container } = render(<LockedPresets />);
     const h = container.querySelector(".psx-locked h2")!;
-    expect(h.textContent).toBe("Prebuilt screens Gold");
+    expect(h.textContent).toBe("Ready-made screens Gold");   // task #659 (N16): one name on the page
     const tag = h.querySelector(".tier.gold")!;
     expect(tag).not.toBeNull();
     expect(tag.querySelector("svg")).not.toBeNull();
