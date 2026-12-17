@@ -18,6 +18,8 @@ import { PLAN_FOR_SUPERINVESTORS } from "../lib/planGates";
 import type { Moved, TrackedPage, TrackedTab } from "../superinvestors/types";
 import { Cards, LatestMoves, TheyAgree, Tiles } from "../superinvestors/TrackedTab";
 import { InvestorBody } from "../superinvestors/InvestorBody";
+import { Info } from "../components/Info";
+import { SI_TIPS } from "../superinvestors/heads";
 import { FollowButton, FollowingAlerts, YourStocks, useFollows } from "../superinvestors/Follow";
 import { dateFormat, shownSign } from "../lib/format";
 import { useTraitsFlag } from "../p2/traits/api";   // Phase 2 pack 03 (flag p2_traits)
@@ -83,11 +85,12 @@ export function SuperinvestorsPage() {
     <>
       <PageHeader wrap eyebrow="Research" plan="gold" title="Superinvestor portfolios" links={["/research", "/screener", "/plans"]} description={DESCRIPTION} />
       <div className="wrap si">
+        <div className="sx-tabrow">{/* task #660 (12-i1): an i says what each list is */}
         <div className="si-tabs sx-tabs" role="tablist" aria-label="Which list">
           {([["tracked", "Tracked investors", t.data?.tiles.tracked ?? 26], ["all", "All named holders", allCount]] as const).map(([k, label, n]) => (
             <button key={k} type="button" role="tab" aria-selected={tab === k} className={"si-tab" + (tab === k ? " on" : "")} onClick={() => setTab(k)}>
               {label}{n != null && <small> {n.toLocaleString("en-IN")}</small>}</button>))}
-        </div>
+        </div><Info g={SI_TIPS.tabs} /></div>
         {tab === "tracked" ? <Gate tier={PLAN_FOR_SUPERINVESTORS} title="Superinvestor portfolios" points={GATE}>
           {!gold ? <Outline /> : t.isPending ? <Waiting className="si-wait" role="status">Loading the tracked investors…</Waiting>
             : t.isError ? <p className="formerr" role="alert">The tracked investors could not be loaded ({t.error.status || "network"}). Please try again in a moment.</p>

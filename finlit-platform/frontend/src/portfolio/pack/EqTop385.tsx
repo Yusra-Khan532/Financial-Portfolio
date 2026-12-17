@@ -23,6 +23,7 @@ import "./spacing388.css";   // task #388 reopened (developer file 38 v4, Part D
 /** Prism's five words, to the band each colours: good (Strong, Healthy), middle (Average), bad (Weak, Poor). */
 export const bandOf = (w: string | null | undefined): "hi" | "mid" | "lo" | "na" => { const x = (w ?? "").toLowerCase(); return /strong|healthy/.test(x) ? "hi" : /average|fair/.test(x) ? "mid" : /weak|poor/.test(x) ? "lo" : "na"; };
 import { afterDot, capFirst } from "../../lib/dots";
+import { LoadFailed, Waiting } from "../../components/LoadState";
 const ACCENT: Record<View, string> = { portfolio: VIEW_COLOR.first, diversification: VIEW_COLOR.second, risk: VIEW_COLOR.risk };
 const ICON: Record<View, ReactNode> = { portfolio: VIEW_ICON.case, diversification: VIEW_ICON.pie, risk: VIEW_ICON.pulse };
 const VIEW_NAME: Record<View, string> = { portfolio: "Portfolio", diversification: "Diversification", risk: "Risk" };
@@ -33,7 +34,18 @@ export type CardsInput = {
   strength: { avg: number | null; word: string | null; counts: [string, number][]; byValue: boolean } | null;
   spread: { score: number; word: string; byCount: number | null } | null;
   risk: { beta: number; swing: number; swingIndex: number; bench: string; byValue: boolean; /** the last weekly close both figures run to (open item 1) */ to?: string | null } | null;
+  /** task #660 (03-6): whether the score and the page figures are still on their way or failed, with Retry; without it the cards read as before */
+  load?: { score?: Load; page?: Load };
 };
+export type Load = { wait: boolean; failed: boolean; retry: () => unknown };
+
+/** Task #660 (03-6): a card waiting on its figures says so (after 10 s "Taking longer than usual." + Retry); a failed call says it failed, with Retry,
+ *  never the "Needs…" line that reads as if the list were too short. Null when neither, so the card's own empty line shows. */
+function CardLoad({ l, children }: { l?: Load; children: ReactNode }) {
+  if (l?.failed) return <p className="eqc-x"><LoadFailed retry={l.retry} what="the figures" /></p>;
+  if (l?.wait) return <Waiting className="eqc-x" role="status" retry={l.retry}>{children}</Waiting>;
+  return null;
+}
 
 /** The pill of the Risk card: how the list's beta sits against 1 (Above, Below, In line) and how its yearly swing sits beside the index's. */
 export function riskPill(beta: number, swing: number, swingIndex: number) {
@@ -68,7 +80,8 @@ export function ScoreCards({ c, view, onView, sixOpen, onSix }: { c: CardsInput;
             <b>{total == null ? MINUS : Math.round(total)}</b></div>
           <div className="eqc-sb">
             <p className="eqc-k">Your portfolio score<Info about="Your portfolio score" text="One number from 0 to 100 that sums up how strong the shares are, how well spread, how risky against the index, the price trend, valuation and concentration." how="Open the six parts to see each one for your list." /></p>
-            <p className="eqc-v1">{sc?.band ? <span className={"eqc-pill " + b}>{sc.band}</span> : <span className="eqc-pill na">{total == null ? "Being worked out" : "Not scored"}</span>}</p>
+            <p className="eqc-v1">{sc?.band ? <span className={"eqc-pill " + b}>{sc.band}</span> : <span className="eqc-pill na">{total == null ? (c.load?.score?.failed ? "Not loaded" : "Being worked out") : "Not scored"}</span>}</p>
+            {total == null && <CardLoad l={c.load?.score}>The score is on its way.</CardLoad>}
             <p className="eqc-x">Six parts together: strength, spread, risk, price trend, valuation and concentration.</p>
             <button type="button" className="eqc-sixb" aria-expanded={sixOpen} aria-controls="eqc-six" onClick={onSix}>{sixOpen ? "Hide the six parts" : "See the six parts"} <i aria-hidden="true">{sixOpen ? "▴" : "▾"}</i></button>
           </div></>}
@@ -80,12 +93,12 @@ export function ScoreCards({ c, view, onView, sixOpen, onSix }: { c: CardsInput;
           {tot > 0 && <span className="eqc-seg" aria-hidden="true">{c.strength.counts.filter(([, n]) => n).map(([w, n]) => <i key={w} className={bandOf(w)} style={{ flex: n }} />)}</span>}
           <p className="eqc-x">{c.strength.counts.filter(([, n]) => n).map(([w, n]) => `${n} ${w.toLowerCase()}`).map(afterDot).join(" · ") || "No share scored yet"}</p></>)}
       {card("diversification", "Diversification", "The diversification score, 0 to 100: how widely the shares spread across NSE's macro sectors and how independently they move. It measures how spread out the list is, not how safe it is.",
-        !c.spread ? <p className="eqc-x">Needs at least two shares with a year of weekly prices.</p>
+        !c.spread ? (CardLoad({ l: c.load?.page, children: "Working out the figures…" }) ?? <p className="eqc-x">Needs at least two shares with a year of weekly prices.</p>)
         : <><p className="eqc-v1"><b>{c.spread.score}</b><span className="eqc-pill n">{c.spread.word}</span></p>
           <span className="eqc-track" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, c.spread.score))}%` }} /></span>
           <p className="eqc-x">{c.spread.byCount != null ? `By what you hold now · ${capFirst(c.spread.byCount)} counting each share equally` : "Counting each share equally"}</p></>)}
       {card("risk", "Risk", `How much your list moves when the ${indexName(c.risk?.bench ?? "NIFTY 50")} moves, and its typical swing in a year beside the index's, both from the same weekly closes. Open the Risk view for falls, the risk split and each share.`,
-        !c.risk ? <p className="eqc-x">Needs shares with a year of weekly prices.</p>
+        !c.risk ? (CardLoad({ l: c.load?.page, children: "Working out the figures…" }) ?? <p className="eqc-x">Needs shares with a year of weekly prices.</p>)
         : (() => { const r = c.risk, mx = Math.max(r.swing, r.swingIndex) || 1;
           return <><p className="eqc-v1"><b>{times(r.beta)}</b><span className="eqc-pill n">{riskPill(r.beta, r.swing, r.swingIndex)}</span></p>
             <p className="eqc-fs">as much as the {indexName(r.bench)} moves</p>

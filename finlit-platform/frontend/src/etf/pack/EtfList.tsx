@@ -8,6 +8,7 @@
 // on click and again to reverse, a dash last both ways; the heading row stays under the section bar while the table scrolls (FrozenTable, thead.px-pin);
 // above 27 ETFs 25 rows show, then "Show all N ETFs ▾"; one label per heading with aria-sort, and each column's i has its own label. Describes; never advice.
 import { useMemo, useState, type ReactNode } from "react";
+import { PHONE_Q, useMedia } from "../../components/header/shared";
 import { Link } from "react-router";
 import { Tip } from "../../components/sectors/pack/Common";
 import { num, dateFormat } from "../../lib/format";
@@ -118,32 +119,47 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
     <td className="r"><Ret v={e.ret1y} why={e.ret1yWhy} /></td><td className="r"><Ret v={e.ret3y} why={e.ret3yWhy} /></td><td className="r"><Ret v={e.ret5y} why={e.ret5yWhy} /></td>
     <td className="r mff-div">{e.ter?.value == null ? <Dash why={e.ter?.why} /> : `${e.ter.value.toFixed(2)}%`}</td></tr>;
   const own = rk?.own?.list;
+  // task #660 (05-ph2): on a phone each ETF is a card with the view's figures (the table was 1,441 px wide in a 345 px box, rows 96 px), as Equity's list
+  const phone = useMedia(PHONE_Q);
+  const pairs = (e: EtfRow): [string, ReactNode][] => { const r = by.get(e.symbol), f = lots ? holdingFigs(lots, e.symbol) : null;
+    if (view === "trading") return [["Price vs NAV", e.premium == null ? <Dash why={e.premiumWhy} /> : <b className={Math.abs(e.premium) >= 1 ? "sp-red" : undefined}>{sp(e.premium)}</b>],
+      ["Traded a day ₹ Cr", cr(e.avgTurnover) == null ? <Dash why={e.avgTurnoverWhy} /> : cr(e.avgTurnover)], ["Tracking difference", e.tracking?.value == null ? "–" : sp(e.tracking.value)], ["Fund house", house(e.fundHouse) || "–"]];
+    if (view === "risk") return [["Swing a year", pc(r?.swing)], ["Worst fall", r?.worstFall == null ? "–" : <span className="sp-red">{pc(r.worstFall)}</span>],
+      ["Beta", r?.compared === false ? "Not compared" : r?.betaPast == null ? (r?.betaWhy ?? "Under a year") : <><b>{b2(r.betaPast)}</b> {r.band && <span className={"mff-rd r-" + r.band.key}>{r.band.word}</span>}</>],
+      ["Explained", r?.explained == null ? "–" : `${r.explained}%`], ["Of the risk", r?.riskShare == null ? "–" : `${r.riskShare.toFixed(1)}%`]];
+    const ter: [string, ReactNode] = ["Expense ratio", e.ter?.value == null ? <Dash why={e.ter?.why} /> : `${e.ter.value.toFixed(2)}%`];
+    return f ? [["Value now", f.now == null ? "–" : "₹" + Math.round(f.now).toLocaleString("en-IN")], ["Gain or loss", f.gainPct == null ? "–" : <Ret v={f.gainPct} />], ["1 year", <Ret key="r" v={e.ret1y} why={e.ret1yWhy} />], ter]
+      : [["Price", rupee(e.price)], ["1 day", <Ret key="d" v={e.changePct} />], ["1 year", <Ret key="r" v={e.ret1y} why={e.ret1yWhy} />], ter]; };
+  const phoneList = phone && view !== "type" && xs.length > 0 && <><ul className="mff-pl" aria-label="Your ETFs">{shownRows.map((e) => <li key={e.symbol} className="mff-pc">
+      <div className="mff-pc-h"><Link to={`/etfs/${encodeURIComponent(e.symbol)}`} className="mfp-fund">{e.symbol}</Link><small className="mfp-sub">{e.name}</small><small className="mfp-sub">{e.tracks.label ?? "–"} · {typeLine(e)}</small></div>
+      <dl className="mff-pc-kv">{pairs(e).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><div className="mff-pc-a">{actions(e)}</div></li>)}</ul></>;
   return (
     <Section id="etp-etfs" title="Your ETFs" help="Each ETF in your list: what it tracks, its price returns and cost, how it trades against its NAV, and its risk against the Nifty 500." how="Pick a view on the right; click a heading to sort, again to reverse. A TWICE label: two ETFs follow the same index."
       sub={`${d.count} ${d.count === 1 ? "ETF" : "ETFs"} · ${capFirst(d.limit)} on your plan.${d.asOf ? ` Prices of ${dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(d.asOf + "T00:00:00"))}.` : ""} Click a column heading to sort.`}>
       <div id="etp-zone">
       {tools}
+      {phoneList}
       {!xs.length && <p className="sp-note" role="status">No ETF in your list matches the search and filters. Clear filters to see all {d.count}.</p>}
-      {view === "returns" && lots && <Frame label="returns and cost"><table className="sp-tb mff-t kit-grid x-grp">
+      {!phoneList && view === "returns" && lots && <Frame label="returns and cost"><table className="sp-tb mff-t kit-grid x-grp">
         <thead><tr className="mff-groups"><th colSpan={2} /><GroupBand /><th colSpan={3} className="mff-gh mff-div">Price returns, total</th><th className="mff-gh mff-div">Cost</th></tr>
           <tr>{cols.slice(0, 2).map((c) => th(c))}<HoldingHeads sortHead={sortHead} price="Price" today="1 day" />{cols.slice(10).map((c, i, a) => th(c, i === 0 || i === a.length - 1))}</tr></thead>
         <tbody>{shownRows.map(retRow)}</tbody>
         <tfoot><TotalRow p={lots} symbols={xs.map((e) => e.symbol)} lead={2} rest={4} noun={["ETF", "ETFs"]} />
           <tr><th scope="row" colSpan={6}>List average</th><td className="r"><Ret v={avg(xs.map((e) => e.changePct))} /></td><td colSpan={3} /><td className="r"><Ret v={avg(xs.map((e) => e.ret1y))} /></td><td /><td />
           <td className="r">{(() => { const v = avg(xs.map((e) => e.ter?.value)); return v == null ? "–" : `${v.toFixed(2)}%`; })()}</td></tr></tfoot></table></Frame>}
-      {view === "returns" && !lots && <Frame label="returns and cost"><table className="sp-tb mff-t kit-grid">
+      {!phoneList && view === "returns" && !lots && <Frame label="returns and cost"><table className="sp-tb mff-t kit-grid">
         <thead><tr className="mff-groups"><th colSpan={2} /><th className="mff-gh mff-div">Price</th><th colSpan={4} className="mff-gh mff-div">Price returns, total</th><th className="mff-gh mff-div">Cost</th></tr><tr>{cols.map((c, i) => th(c, i === 2 || i === 3 || i === cols.length - 1))}</tr></thead>
         <tbody>{shownRows.map(retRow)}</tbody>
         <tfoot><tr><th scope="row" colSpan={3}>List average</th><td className="r"><Ret v={avg(xs.map((e) => e.changePct))} /></td><td className="r"><Ret v={avg(xs.map((e) => e.ret1y))} /></td><td /><td />
           <td className="r">{(() => { const v = avg(xs.map((e) => e.ter?.value)); return v == null ? "–" : `${v.toFixed(2)}%`; })()}</td></tr></tfoot></table></Frame>}
-      {view === "trading" && <Frame label="trading"><table className="sp-tb mff-t kit-grid">
+      {!phoneList && view === "trading" && <Frame label="trading"><table className="sp-tb mff-t kit-grid">
         <thead><tr className="mff-groups"><th colSpan={2} /><th colSpan={2} className="mff-gh mff-div">{d.asOf ? `On ${shortDay(d.asOf)}` : "Last close"}</th><th colSpan={2} className="mff-gh mff-div">How well it follows</th></tr><tr>{cols.map((c, i) => th(c, i === 2 || i === 4))}</tr></thead>
         <tbody>{shownRows.map((e) => <tr key={e.symbol}>{etfCell(e)}
           <td className="r mff-div">{e.premium == null ? <Dash why={e.premiumWhy} /> : <><b className={Math.abs(e.premium) >= 1 ? "sp-red" : undefined}>{sp(e.premium)}</b>{e.navBehind && e.navDate && <small className="mfp-sub">NAV of {shortDay(e.navDate)}</small>}</>}</td>
           <td className="r">{cr(e.avgTurnover) == null ? <Dash why={e.avgTurnoverWhy} /> : <><b>{cr(e.avgTurnover)}</b><small className="mfp-sub">20 sessions</small></>}</td>
           <td className="r mff-div">{e.tracking?.value == null ? <span className="sp-note" title={e.tracking?.why || undefined}>{/nothing to measure|no daily level/i.test(e.tracking?.why || "") ? "Needs index closes" : "–"}</span> : sp(e.tracking.value)}</td>
           <td>{house(e.fundHouse) || "–"}</td></tr>)}</tbody></table></Frame>}
-      {view === "risk" && <Frame label="risk of each ETF"><table className="sp-tb mff-t kit-grid">
+      {!phoneList && view === "risk" && <Frame label="risk of each ETF"><table className="sp-tb mff-t kit-grid">
         <thead><tr className="mff-groups"><th colSpan={2} /><th colSpan={2} className="mff-gh mff-div">3 years</th><th colSpan={2} className="mff-gh mff-div">Against the Nifty 500, 1 year</th><th className="mff-gh mff-div">Share</th></tr><tr>{cols.map((c, i) => th(c, i === 2 || i === 4 || i === 6))}</tr></thead>
         <tbody>{shownRows.map((e) => { const r = by.get(e.symbol); return <tr key={e.symbol}>{etfCell(e)}
           <td className="r mff-div">{pc(r?.swing)}</td><td className="r sp-red">{r?.worstFall == null ? "–" : pc(r.worstFall)}{r?.years != null && r.years < 2.95 && r.from ? <small className="mfp-sub">since {dateFormat({ month: "short", year: "numeric" }).format(new Date(r.from + "T00:00:00"))}</small> : null}</td>

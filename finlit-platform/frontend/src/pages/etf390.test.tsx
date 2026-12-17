@@ -348,7 +348,7 @@ describe("What changed (E7, E8, E10)", () => {
   it("counts say updates, a note says what an update is, rows say '· N filings', short names, a closed Not in Discover yet list", async () => {
     await show("/etf-portfolio?step=wc");
     const sec = await waitFor(() => { const s = document.getElementById("what-changed"); expect(s?.querySelector(".wc-rows li")).toBeTruthy(); return s!; });
-    expect(within(sec).getByRole("button", { name: /Order wins/ }).textContent).toBe("Order wins1update");
+    expect(within(sec).getByRole("button", { name: /Order wins/ }).textContent).toBe("Order wins1 update");   // task #660 (05-ph4)
     expect(sec.textContent).toMatch(/An update is one kind of news from one company\. Some bundle several filings; the row then says how many\./);
     const infy = [...sec.querySelectorAll(".wc-rows li")].find((r) => /Infosys/.test(r.textContent ?? ""))!;
     expect(infy.querySelector(".wc-k")!.textContent).toBe("Order win · 4 filings");

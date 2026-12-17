@@ -24,7 +24,7 @@ vi.mock("../lib/ui", () => ({ useUI: () => ({ toast: vi.fn(), plan: "gold", upgr
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()), useAuth: () => ({ user: { id: 1 } }) }));
 import { MfPortfolioPage, readPlace } from "./MfPortfolio";
-import { FundsTable, CAP_FUNDS } from "../mf/pack/MfFunds";
+import { FundsTable, CAP_FUNDS, PARTS_HOW, PARTS_TIP } from "../mf/pack/MfFunds";
 import { MfCards, MfParts, sinceLine } from "../mf/pack/MfTop";
 import { mfTiles, partsAverage } from "../lib/mfTop";
 import { foldSentence } from "../portfolio/pack/EqSteps385";
@@ -196,14 +196,13 @@ describe("The funds table (F3–F6)", () => {
     expect(document.body.textContent).not.toMatch(/Dynamic Asset Allocation/);
     expect(document.body.textContent).toMatch(/Balanced Advantage/);
   });
-  it("F3 + task #403: each Score part's heading carries the same 'Higher is better: …' line as the fund page's Score card", () => {
+  it("F3 + task #403, #660 04-2: each Score part's heading carries one short 'Higher is better' line; what it means per part is in the Score parts tip", () => {
     table([fund(1, 60, "AVERAGE")]);
     const heads = [...document.querySelectorAll(".mff-t thead tr:last-child th")].map((t) => t.textContent ?? "");
-    expect(heads.find((h) => /^Performance/.test(h))).toMatch(/Higher is better: did better than similar funds$/);
-    expect(heads.find((h) => /^Risk/.test(h))).toMatch(/Higher is better: a calmer ride, smaller falls$/);
-    expect(heads.find((h) => /^Cost/.test(h))).toMatch(/Higher is better: lower costs$/);
-    expect(heads.find((h) => /^Quality/.test(h))).toMatch(/Higher is better: proven, large enough, soundly built$/);
-    expect(document.querySelectorAll(".mff-t .px-hint.mff-pl403")).toHaveLength(4);
+    for (const k of ["Performance", "Risk", "Cost", "Quality"]) expect(heads.find((h) => h.startsWith(k))).toMatch(/Higher is better$/);
+    expect(document.querySelectorAll(".mff-t .px-hint.mff-pl403")).toHaveLength(0);   // no wrapping hint lines: the heading stays on two lines at most
+    expect(PARTS_HOW).toBe("Strong, Fair or Weak, with the part's number under it. Performance: did better than similar funds. Risk: a calmer ride, smaller falls. Cost: lower costs. Quality: proven, large enough, soundly built.");
+    expect(PARTS_TIP).toBe("Each part compares the fund with funds in the same category, 0 to 100. Higher is better.");
     expect(document.querySelector(".mff-t thead")!.textContent).not.toMatch(/Strong = (lower risk|cheaper)/);   // the old wording the founder found (29 Nov 2026)
   });
   it("F4: words sort by rank, not alphabet, and a dash sorts last both ways", () => {

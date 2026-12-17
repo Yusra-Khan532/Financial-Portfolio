@@ -19,6 +19,7 @@ import { GridScreen } from "../../portfolio/pack/Div385";
 import { Info, ShowAll, andList, cap1, capRows, corr2, corrWord, countOf, inCommon, CAP_DEFAULT } from "../../portfolio/shared";
 import { afterDot, capFirst } from "../../lib/dots";
 import { SectorPies } from "./SectorPies";
+import { PHONE_Q, useMedia } from "../../components/header/shared";
 
 export type Level = "macro" | "sector";
 export type Reading = { word: string | null; score: number | null } | null;
@@ -53,12 +54,15 @@ export function gridRows(sp: Grid, level: Level) {
     .sort((a, b) => b.total - a.total);
 }
 
+export const MIX_CHIPS = 3;
+
 export function Cell({ c, max, readingOf, link, names }: { c?: { w: number; n: number; stocks: { name: string; symbol: string | null; w: number }[] }; max: number; readingOf: (s: string | null) => Reading;
   /** task #276 (ETF page, change 5): each chip opens the company report */ link?: boolean;
   /** task #389 (MF page, file 32 Mix 2 and 4): chips with short company names, "N companies", one dashed "+N more" pill; the ETF page too since task #390. */ names?: boolean }) {
   const [open, setOpen] = useState(false);
   if (!c || c.w <= 0) return <td className="mfm-c empty" />;
-  const show = open ? c.stocks : c.stocks.slice(0, 4), rest = c.stocks.length - 4;
+  // task #660 (04-d2): three chips, then "+N more ▾" (four stacked one per line made a 175 px row)
+  const show = open ? c.stocks : c.stocks.slice(0, MIX_CHIPS), rest = c.stocks.length - MIX_CHIPS;
   // task #389 (file 32, Mix 2): each chip shows the company's short name (lib/holdingName), "…" inside the cell when long; the full name leads its title
   return <td className="mfm-c" style={{ ["--mfm-a" as string]: String(Math.min(1, c.w / max) * 0.55) }}>
     <span className="mfm-chips">{show.map((s) => { const r = readingOf(s.symbol); const tip = `${names ? holdingName(s.name) || s.symbol : s.name}: ${p1(s.w)} of your list${r?.word ? ` · ${capFirst(r.word)}` : ""}`;
@@ -195,16 +199,22 @@ export function SectorsInside({ sp, level, onLevel }: { sp: MfSpread; level: Lev
   if (leans.length) cards.push({ kind: "insight", title: "Each fund has its own lean", text: leans.map(([n, t]) => `${n}: ${t![0]} ${p0(t![1])}`).join("; ") + "." });
   const shared = rows.find((r) => funds.filter((f) => (sp.perFund?.[String(f.code)]?.[level]?.[r.name] ?? 0) > 0.15).length >= 2);
   if (shared) cards.push({ kind: "watch", title: `${shared.name} sits in ${funds.filter((f) => (sp.perFund?.[String(f.code)]?.[level]?.[shared.name] ?? 0) > 0.15).length} funds`, text: `More than 15% of each of those funds is in ${shared.name}.` });
+  // task #660 (04-ph4): on a phone each fund is a card with its sectors, largest first (the grid was 14 columns, 1,349 px in a 317 px box)
+  const phone = useMedia(PHONE_Q);
+  const sectorsOf = (get: (name: string) => number) => rows.map((r) => [r.name, get(r.name)] as const).filter(([, v]) => v >= 0.005).sort((a, b) => b[1] - a[1]);
+  const chips = (list: (readonly [string, number])[], heat: boolean) => <span className="mfm-scs">{list.map(([n, v]) => <span key={n} className="mfm-sc" style={heat ? { ["--mfm-a" as string]: String((v / max) * 0.7) } : undefined}>{n} <b>{p0(v)}</b></span>)}</span>;
   return (
     <Section id="mfp-secin" hide title="Sectors inside each fund" help="Each fund's own money by NSE sector, from its latest monthly file; the last row is your list." how="Darker cells hold more of that fund. Read across a row for one fund's lean; down a column for how many funds share it."
       sub="Share of each fund's money in each sector. Darker cells hold more. The last row adds up your list.">
       <LevelSwitch level={level} onLevel={onLevel} sp={sp} />
-      <WideBox title="Sectors inside each fund"><table className="sp-tb mfm-heat">
+      {phone ? <ul className="mfm-scl" aria-label="Sectors inside each fund">{funds.map((f) => <li key={f.code}><b>{mixName(f)}</b>{chips(sectorsOf((n) => sp.perFund?.[String(f.code)]?.[level]?.[n] ?? 0), true)}</li>)}
+        <li className="mfm-list"><b>Your list</b>{chips(sectorsOf((n) => listRow[n] ?? 0), false)}</li></ul>
+      : <WideBox title="Sectors inside each fund"><table className="sp-tb mfm-heat">
         <thead><tr><th scope="col">Fund</th>{rows.map((r) => <th key={r.name} scope="col"><span>{r.name}</span></th>)}</tr></thead>
         <tbody>{funds.map((f) => <tr key={f.code}><th scope="row">{mixName(f)}</th>{rows.map((r) => { const v = sp.perFund?.[String(f.code)]?.[level]?.[r.name] ?? 0;
           return <td key={r.name} style={{ ["--mfm-a" as string]: String((v / max) * 0.7) }}>{v >= 0.005 ? p0(v) : v > 0 ? "<1%" : "–"}</td>; })}</tr>)}
           <tr className="mfm-list"><th scope="row">Your list</th>{rows.map((r) => <td key={r.name}>{p0(listRow[r.name])}</td>)}</tr></tbody>
-      </table></WideBox>
+      </table></WideBox>}
       {sp.coverage.missing.length > 0 && <p className="sp-note">Not loaded yet, so not in this grid: {sp.coverage.missing.map((c) => mixName(sp.funds.find((f) => f.code === c))).join(", ")}.</p>}
       <Insights items={cards} scope="mf.secin" />
     </Section>

@@ -33,6 +33,7 @@ const MIX_CLS: Record<string, string> = { indian: "m-in", abroad: "m-ab", gold: 
 
 type MoneyAll = Record<Kind | "all", KindMoney> | null;
 /** `go`: opens the stop that holds a section and goes to it (MyInvestments openSec). */
+const YEAR_NOTE = "1 year: weighted, on what you hold now; holdings with under a year of prices are left out.";
 export function AllTogether({ d, money, toTab, openQty, go }: { d: AllInvestments; money?: MoneyAll; toTab: (t: Tab) => void; openQty: () => void; go: (id: string) => void }) {
   const [filter, setFilter] = useState<EveryFilter>(NO_FILTER);
   const kinds = kindsHeld(d);
@@ -80,18 +81,19 @@ function Money({ d, money, kinds, toTab, openQty }: { d: AllInvestments; money: 
       <Stack big label="Share of everything" segs={kinds.map((k) => ({ key: k, label: KIND_NAME[k], v: d.cards[k].share, cls: "k-" + k }))} keyed={false} />
       <SortBar s={sort} />
       <HScroll label="Where your money sits">
-        <table className="mi-tb" {...sortedCol(sort)}>
+        <table className="mi-tb mi-where" {...sortedCol(sort)}>{/* task #660 (02-ph1): on a phone, Kind, Value now, Share, 1 year and Open tab (mi41.css) */}
           <SortHead s={sort} />
           <tbody>{sort.sort(kinds).map((k) => { const c = d.cards[k]; return (
             <tr key={k}><th scope="row"><i className={"mi-dot k-" + k} aria-hidden="true" />{KIND_NAME[k]}</th><td className="r">{c.count}</td><td className="r">{inv(money?.[k])}</td>
               <td className="r">{d.byValue ? val(k) : <button type="button" className="mi-link" onClick={openQty}>Add quantities</button>}</td><td className="r">{gl(money?.[k])}</td>
               <td className="r"><b>{pctOf(c.share)}</b></td><td className={"r " + tone(c.chg1y)}>{chg(c.chg1y)}</td><td className="r">{betaTxt(c.beta)}</td>
               <td>{c.firstIs === "largest" ? largestName(d, c.first[0]) : <span className="mi-muted">Needs quantities</span>}</td>
-              <td><button type="button" className="mi-link" onClick={() => toTab(KIND_TAB[k])}>Open tab →</button></td></tr>); })}</tbody>
+              <td><button type="button" className="mi-link" aria-label={`Open the ${KIND_NAME[k]} tab`} onClick={() => toTab(KIND_TAB[k])}>Open<span className="mi-tabw"> tab</span> →</button></td></tr>); })}</tbody>
           <tfoot><tr><th scope="row">All together</th><td className="r">{kinds.reduce((a, k) => a + d.counts[k], 0)}</td><td className="r">{inv(money?.all)}</td><td className="r">{d.byValue && d.total != null ? <b>{rupees(d.total)}</b> : "—"}</td><td className="r">{gl(money?.all)}</td><td className="r">100%</td>
-            <td className={"r " + tone(d.chg1y)}>{chg(d.chg1y)}</td><td className="r">{betaTxt(d.risk.beta)}</td><td colSpan={2} className="mi-muted">1 year: weighted, on what you hold now; holdings with under a year of prices are left out.</td></tr></tfoot>
+            <td className={"r " + tone(d.chg1y)}>{chg(d.chg1y)}</td><td className="r">{betaTxt(d.risk.beta)}</td><td colSpan={2} className="mi-muted">{YEAR_NOTE}</td></tr></tfoot>
         </table>
       </HScroll>
+      <p className="mi-wnote">{YEAR_NOTE}</p>{/* task #660 (02-ph1): on a phone the note sits under the table; in the footer its 220 px kept the table 663 px wide */}
       {d.byValue && money && money.all.missing.length > 0 && <p className="x-miss" role="status"><b>{money.all.full} of {money.all.n}</b> holdings have a quantity and a buy price. Add the buy price for {money.all.missing.slice(0, 3).map((x) => { const s = d.shares.find((y) => y.symbol === x); return s ? coLabel(s) : x; }).join(", ")}{money.all.missing.length > 3 ? ` and ${money.all.missing.length - 3} more` : ""}{money.all.missing.length > 1 ? " on their portfolio pages to count them" : " on its portfolio page to count it"} in Invested and Gain.</p>}
       {!d.byValue && <div className="mi-dashed"><p><b>Add quantities to see your money.</b> Still missing for your {joinWords(d.missing.map((k) => KIND_LOWER[k]))}. Until then each kind counts the same and nothing here is in rupees.</p><button type="button" className="btn primary" onClick={openQty}>Add quantities</button></div>}
     </section>

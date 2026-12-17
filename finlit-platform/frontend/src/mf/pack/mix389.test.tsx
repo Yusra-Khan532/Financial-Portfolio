@@ -87,7 +87,7 @@ describe("What they own: the sector and size grid (Mix 2, 3, 4; fault 7; Phone; 
     expect(cws).toContain("17.0% · 26 companies");
     expect(cws).toContain("2.0% · 1 company");
     expect(cws.join(" ")).not.toMatch(/\bcos?\b/);
-    const more = screen.getByRole("button", { name: "+2 more ▾" });
+    const more = screen.getByRole("button", { name: "+3 more ▾" });   // task #660 (04-d2): three chips per cell, then the pill
     expect(more.className).toBe("mfm-more");
     expect(document.querySelectorAll(".mfm-g .eq-more")).toHaveLength(0);
     expect(MF_CSS).toMatch(/\.mfm-more \{[^}]*border: 1px dashed[^}]*font: 600 var\(--fs-12\)/);

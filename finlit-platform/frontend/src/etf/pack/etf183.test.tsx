@@ -38,7 +38,7 @@ describe("What's inside (pack 03 §3)", () => {
     expect(first).toBe("Financial Services");
     // task #390 (file 34, I2): chips show the company's short name; the "+N more" pill is the dashed one (.mfm-more)
     const cell = screen.getByText("HDFC Bank", { selector: ".mfm-cn" }).closest("td")!;
-    expect(cell.querySelectorAll(".mfm-chip")).toHaveLength(4);
+    expect(cell.querySelectorAll(".mfm-chip")).toHaveLength(3);   // task #660 (04-d2): three chips, then +N more
     fireEvent.click(cell.querySelector("button.mfm-more")!);
     expect(cell.querySelectorAll(".mfm-chip")).toHaveLength(35);
     expect(screen.getByText(/The rest: HDFCSML250, not loaded \(14%\), gold, shares abroad and liquid \(43%\)\./)).toBeTruthy();

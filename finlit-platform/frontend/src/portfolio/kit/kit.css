@@ -187,6 +187,7 @@
 .ptk-fm-done { min-height: 34px; padding: 0 14px; border: 0; border-radius: var(--ui-r-pill); background: var(--text); color: var(--s1); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
 .ptk-scrim { display: none; }
 .ptk-cols { margin-left: auto; }
+.ptk-tsel { position: relative; } /* #660: holds the visually hidden "Columns" label so it cannot widen a phone page */
 .ptk-tsel select { min-height: 36px; padding: 0 10px; border: 1px solid var(--text); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); }
 .ptk-count { font-size: var(--fs-13); color: var(--muted); white-space: nowrap; }
 .ptk-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
@@ -242,6 +243,7 @@
 .ptk-es button[aria-disabled="true"] { color: var(--muted); text-decoration: none; cursor: not-allowed; }
 .ptk-es button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ptk-es i { font-style: normal; color: var(--muted); }
+.ptk-es .ptk-es-why { font: 500 var(--fs-12) var(--sans); color: var(--muted); }   /* task #660 (05-g1): why Sell is greyed out */
 .ptk-dlg { width: min(560px, 100%) !important; }
 .ptk-dlg h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); }
 .ptk-dlg-pf { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: var(--fs-14); }
