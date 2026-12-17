@@ -8,3 +8,14 @@
 .cx-off { opacity: 0.35; }
 .gx-az a { white-space: nowrap; }
 .gx-az { flex-wrap: wrap; } .gx-az a, .gx-az .cx-off { padding: 6px 7px; display: inline-block; }
+
+/* task #660 (38-d1): the box that narrows a letter's list, at the top of the list */
+.cx-find { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 4px; }
+.cx-find > input { flex: 1 1 320px; max-width: 480px; }
+/* task #660 (38-ph1): on a phone the letters are at least 34 px wide (I and J were 18 px) and 40 px tall, and each company link takes its whole row
+   (the row's 6 px above and below move into the link: a 32 px tap instead of 17 px, the page no longer) */
+@media (max-width: 860px) {
+  .gx-az a, .gx-az .cx-off { min-width: 34px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+  .cx-list a { display: inline-block; padding-block: 6px; }
+  .cx-list li { padding: 0; }
+}

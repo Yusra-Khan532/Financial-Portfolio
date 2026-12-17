@@ -17,3 +17,19 @@
   .etf-list .etf-pager { justify-content: center; column-gap: 12px; row-gap: 6px; }
   .etf-list .etf-pager > span { order: 3; flex-basis: 100%; text-align: center; }
 }
+
+/* Task #660 (SW-21, the 13 Dec v2 pack: "default columns fit the page width on a 1440 px desktop; wrap long text cells to two lines"): at 1440 the
+   default columns were 1,319 px in the 1,202 px card (117 px sideways), held wide by one-line headings ("Price vs NAV", "Traded a day"), a long
+   category and the reason under a dash ("Under 5 years (not available)"). Those three may take a second line; the figures stay on one. */
+@media (min-width: 1100px) {
+  .etf-list .etf-table thead th { white-space: normal; }
+  .etf-list .etf-table td.etf-c-category { white-space: normal; }
+  .etf-list .etf-table .etf-bwhy { white-space: normal; max-width: 9em; }
+}
+/* Task #660 (SW-6): on a phone the sort buttons were 14-19 px tall (their tap area 37-40 px); a transparent tap area 15 px above and below (44 px), the look unchanged.
+   The heading row is 44 px at least, so the tap area stays inside it. */
+@media (max-width: 640px) {
+  :root .etf-list .etf-table thead tr:last-child > th { height: 44px; }
+  .etf-list .etf-table thead .etf-sort { position: relative; }
+  .etf-list .etf-table thead .etf-sort::after { content: ""; position: absolute; inset: -15px -4px; }
+}

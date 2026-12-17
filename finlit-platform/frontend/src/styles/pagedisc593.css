@@ -19,3 +19,9 @@ main > .pgd593:last-child { margin-bottom: 48px; }
    dashboard's gap), as the Mutual fund and portfolio pages' bottom; the layout's copy below the page hides (data-own-disc, above). */
 .pgd593.is-in { margin: 0; max-width: none; }
 .pgd593.is-in .pgd593-in { width: auto; }
+
+/* task #660 (SW-n3): "Research disclosures" and "Terms" in the open disclaimer were 16 px tall; a transparent tap area around each (24 px on a computer,
+   42 px on a phone), the look unchanged */
+.pgd593 .mfs-disc > p a { position: relative; }
+.pgd593 .mfs-disc > p a::after { content: ""; position: absolute; inset: -4px -2px; }
+@media (max-width: 860px) { .pgd593 .mfs-disc > p a::after { inset: -13px -4px; } }
