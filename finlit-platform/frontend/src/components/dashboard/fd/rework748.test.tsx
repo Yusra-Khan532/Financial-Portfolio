@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { indMove, quarterOf, rankLine } from "../../../lib/fdAlerts";
 import { isLive, niftyOf, type IndexFeed, type IndexRow } from "../../../lib/indices";
-import { heatCols, heatMin } from "../../../lib/fdHeat";
+import { heatCols, heatMin, heatNeed } from "../../../lib/fdHeat";
 import { nseName } from "../../../lib/groupNames";
 import { fitFlowH, flowTicks, tickLabel, FLOW_H } from "./Flows";
 import { payTicks } from "./Income";
@@ -202,7 +202,18 @@ describe("found in the 06 rerun", () => {
   it("the greeting never shrinks; the tools move under it when both do not fit", () => {
     expect(css).toContain(".fd .fd-h-title { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 0 auto; max-width: 100%; }");
   });
+  it("no ticker is cut: the tile is at least as wide as the widest name needs (Compact cut 30 of the Nifty 50 at 390 px)", () => {
+    // measured on the built page: TATACONSUM is 85 px at 12 px bold; Compact phone tiles of 58 px left it 44 px
+    expect(heatNeed([85, 40, 76], 7, 7)).toBe(99);
+    expect(heatNeed([], 8, 8)).toBe(0);
+    expect(heatCols(332, 50, Math.max(heatMin(true, true), heatNeed([85], 7, 7)), 5)).toBe(3);   // was 5 a row, names cut to "BHAR…"
+    expect(heatCols(1162, 50, Math.max(heatMin(false, false), heatNeed([85], 8, 8)), 6)).toBe(10);   // 1440 Detailed stays 10 a row
+    expect(heatCols(332, 50, 101, 4)).toBe(3);   // "one fewer" never leaves 2 a row when 3 fit
+    const h = read("components/dashboard/fd/Heat.tsx");
+    expect(h).toContain("Math.max(heatMin(window.innerWidth < 640, compact), nameNeed(el))");
+    expect(h).toContain("r.selectNodeContents(b)");         // the text is measured, not its box
+  });
   it("the heatmap measures its grid once the grid is drawn (it first shows Loading…)", () => {
-    expect(read("components/dashboard/fd/Heat.tsx")).toContain("}, [el, n, compact, view]);");
+    expect(read("components/dashboard/fd/Heat.tsx")).toContain("}, [el, n, compact, view, names]);");
   });
 });
