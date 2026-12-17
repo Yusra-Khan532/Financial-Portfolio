@@ -15,7 +15,9 @@ export function marketWords(m: MarketLine): { strong: boolean; text: string; not
     note: "How the typical NSE stock is doing, beside the index. The lists below read each industry and company; this line reads the whole market." };
 }
 
-export function GroupLine({ group, n, hint, market }: { group: PresetGroup; n: number; hint: boolean; market: MarketLine | null }) {
+/** Task #659 (faults 27, N17): the hint names the list that is open: "Setups has 3 lists · showing Pullback." (it said "the first is open below" with the 3rd open). */
+export const groupHint = (n: number, open: string | null | undefined) => (n === 1 ? (open ? `has 1 list · showing ${open}.` : "has 1 list.") : open ? `has ${n} lists · showing ${open}.` : `has ${n} lists. Pick one here.`);
+export function GroupLine({ group, n, hint, market, open = null }: { group: PresetGroup; n: number; hint: boolean; market: MarketLine | null; open?: string | null }) {
   const intro = group.intro ? (
     <P1Info label={group.name}>
       <span>{group.intro}</span>
@@ -26,7 +28,7 @@ export function GroupLine({ group, n, hint, market }: { group: PresetGroup; n: n
   return (
     <div className="p1-root" data-p1="track">
       <p className="p1-hint" role="status">
-        {hint ? <span><span className="p1-dot" aria-hidden="true" /><span><b>{group.name}</b> has {n} {n === 1 ? "list: it is open below." : "lists: the first is open below. Pick another here."}</span>{intro}</span>
+        {hint ? <span><span className="p1-dot" aria-hidden="true" /><span><b>{group.name}</b> {groupHint(n, open)}</span>{intro}</span>
           : intro ? <span><b>{group.name}</b>{intro}</span> : null}
         {m && (hint || intro) && <span className="p1-hsep" aria-hidden="true">·</span>}
         {m && <span className="p1m-mkt"><span className={"p1-dot " + (m.strong ? "p1m-up" : "p1m-dn")} aria-hidden="true" /><span>{m.text}</span><P1Info label="the broad market line">{m.note}</P1Info></span>}
