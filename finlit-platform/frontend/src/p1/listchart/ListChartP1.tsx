@@ -9,12 +9,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChartPanel, type PanelRow } from "../../components/screener/ChartPanel";
 import { CoLogo } from "../../components/CoLogo";
+import { P1Info } from "../track/Info";
 import { RankMark, restLine } from "../../components/screener/presets/RankMark";
 import { chartToMark } from "../../components/screener/chartPanelParts";
 import { nf, MINUS } from "../../lib/format";
 import { titleOf } from "../../lib/companyLabel";
 import type { PresetRow } from "../../lib/presets";
 import "../p1.css";
+import "../track/track.css";      // task #660 (09-s3): the key head's i note
 import "./listchart.css";
 
 /** The wait before a pointed-at row draws its chart (the pack: 90 ms, so sweeping across rows does not redraw each one). */
@@ -65,9 +67,10 @@ export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = nul
     <div className="p1-root p1lc" data-p1="chart">
       <div className="p1lc-lw">
         <div className={"p1lc-box" + (gold ? " p1m-gold" : "")}>
-          <div className="p1lc-h" aria-hidden="true">
-            <span>#</span><span className="p1m-co">Company</span>
-            <span className="p1m-hr"><span className="p1m-cd">Close · day</span>{figure && <span className="p1m-lab" data-testid="p1lc-label" title={figure.about}>{figure.label}</span>}</span>
+          {/* task #660 (09-s3): the key head keeps its full name in an i (the head's words stay hidden from screen readers; the i is a real button) */}
+          <div className="p1lc-h">
+            <span aria-hidden="true">#</span><span className="p1m-co" aria-hidden="true">Company</span>
+            <span className="p1m-hr"><span className="p1m-cd" aria-hidden="true">Close · day</span>{figure && <span className="p1m-lab fl-klab"><span data-testid="p1lc-label" aria-hidden="true" title={figure.about}>{figure.label}</span>{figure.about && <P1Info label={figure.label}>{figure.about}</P1Info>}</span>}</span>
           </div>
           <ul ref={list} className="p1lc-list" role="listbox" aria-label="Companies on this screen" onPointerLeave={leave}>
             {rows.map((r, i) => {

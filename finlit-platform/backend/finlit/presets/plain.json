@@ -540,7 +540,7 @@
   ]
  },
  "gainers-day": {
-  "text": "",
+  "text": "Companies that joined a screen on this page at the latest close, ordered by how far the price has risen since that close.",
   "how": [
    "Companies that joined any screen on this page at the latest close.",
    "Ordered by how far the price has risen since the close at which it joined.",
@@ -548,7 +548,7 @@
   ]
  },
  "gainers-week": {
-  "text": "",
+  "text": "Companies that joined a screen on this page at one of the last 5 closes, ordered by how far the price has risen since the close each joined at.",
   "how": [
    "Companies that joined any screen on this page at one of the last five closes.",
    "Ordered by how far the price has risen since the close at which it joined.",
@@ -556,7 +556,7 @@
   ]
  },
  "gainers-month": {
-  "text": "",
+  "text": "Companies that joined a screen on this page at one of the last 21 closes, ordered by how far the price has risen since the close each joined at.",
   "how": [
    "Companies that joined any screen on this page at one of the last 21 closes.",
    "Ordered by how far the price has risen since the close at which it joined.",

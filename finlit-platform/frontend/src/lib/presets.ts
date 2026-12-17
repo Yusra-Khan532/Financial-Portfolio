@@ -218,19 +218,20 @@ export function sortFromParams(p: URLSearchParams): SortState {
 }
 export const pageFromParams = (p: URLSearchParams): number => { const n = Number(p.get("page")); return Number.isInteger(n) && n > 1 ? n : 1; };
 
-export const detailPath = (id: string, chips: string[], offset = 0, limit?: number, asOn?: string | null, bar: BarFilter = NO_BAR) => {
+export const detailPath = (id: string, chips: string[], offset = 0, limit?: number, asOn?: string | null, bar: BarFilter = NO_BAR, figs: string[] = []) => {
   const q = chips.map((c) => "chip=" + encodeURIComponent(c));
   q.push(...barParams(bar));
+  if (figs.length) q.push("fig=" + figs.map(encodeURIComponent).join(","));      // task #660 (09-s11): the figures the reader added in Columns
   if (asOn) q.push("as_on=" + encodeURIComponent(asOn));
   if (offset > 0) q.push("offset=" + offset);
   if (limit != null) q.push("limit=" + limit);
   return `/api/screener/presets/${encodeURIComponent(id)}` + (q.length ? "?" + q.join("&") : "");
 };
-export function usePresetDetail(id: string | null, chips: string[], enabled: boolean, offset = 0, asOn: string | null = null, bar: BarFilter = NO_BAR) {
+export function usePresetDetail(id: string | null, chips: string[], enabled: boolean, offset = 0, asOn: string | null = null, bar: BarFilter = NO_BAR, figs: string[] = []) {
   return useQuery<PresetDetail, ApiError>({
-    queryKey: ["preset", id, [...chips].sort().join(","), offset, asOn, barParams(bar).join("&")], enabled: enabled && !!id, staleTime: 300_000, placeholderData: keepPreviousData,
+    queryKey: ["preset", id, [...chips].sort().join(","), offset, asOn, barParams(bar).join("&"), figs.join(",")], enabled: enabled && !!id, staleTime: 300_000, placeholderData: keepPreviousData,
     retry: (n, e) => !(e instanceof ApiError && e.status >= 400 && e.status < 500) && n < 1,
-    queryFn: async () => liftMeta(await apiGet<PresetDetail>(detailPath(id!, chips, offset, undefined, asOn, bar))),
+    queryFn: async () => liftMeta(await apiGet<PresetDetail>(detailPath(id!, chips, offset, undefined, asOn, bar, figs))),
   });
 }
 
