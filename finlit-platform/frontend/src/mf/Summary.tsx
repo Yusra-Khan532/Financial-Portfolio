@@ -11,8 +11,11 @@ import { displayName } from "../lib/displayName";   // task #542 (item 12): name
 /** The five figures above the table (task #130 C-7). Since task #468 one "Fund Market Overview" panel in the team's design: the title with its (i),
  *  the count and data date on the right, then equal cells split by thin lines, each with an icon tile, its number, a label and a short grey line.
  *  Task #530 (team, 6 Dec 2026: XIRR "shall only be visibile in mf portfolio"): the "Median 3-year SIP" cell (an XIRR) is gone, so five cells, not six. */
-export function SummaryCards({ items, total, plan = "Direct", scope = "in the chosen categories", meta, about }: {
-  items: FundRow[]; total: number; plan?: string; scope?: string; meta?: ReactNode; about?: string }) {
+/*  Task #747 (Chinmay Jain, 16 Dec 2026: "give this a drop box and take it above quick screens and intially it shall be closed"): with `onToggle` the
+ *  panel is a drop-down like "How to read this table": the header line (title, (i), count and NAV date, Show / Hide) always shows and opens or closes
+ *  the five cells; `open` is kept by the page, so a new filter or page of the table does not close it again. Without `onToggle` it is always open. */
+export function SummaryCards({ items, total, plan = "Direct", scope = "in the chosen categories", meta, about, open = true, onToggle }: {
+  items: FundRow[]; total: number; plan?: string; scope?: string; meta?: ReactNode; about?: string; open?: boolean; onToggle?: () => void }) {
   const s = summarise(items);
   if (!s.n) return null;
   const plans = plan === "Direct" ? "Direct plans" : plan === "Regular" ? "Regular plans" : "all plans";
@@ -27,13 +30,17 @@ export function SummaryCards({ items, total, plan = "Direct", scope = "in the ch
     { icon: "pie", value: s.medianTer == null ? "—" : terText(s.medianTer), label: "Median expense", sub: s.withTer ? `a year, ${plans} on this page` : "still being worked out" },
     { icon: "medal", value: s.largestAum ? aumText(s.largestAum.aum) : "—", label: "Largest fund", sub: s.largestAum ? <>{displayName(s.largestAum.name)} · On this page</> : "still being worked out", title: s.largestAum?.name },
   ];
+  const drop = !!onToggle;
+  const shut = drop && !open;
   return (
-    <section className="mf-ov468" aria-labelledby="mf-ov468-h">
-      <header className="mf-ov468-head">
-        <h2 id="mf-ov468-h">Mutual fund market overview<Info g={{ key: "mf-ov468", label: "Mutual fund market overview", what }} /></h2>
+    <section className={"mf-ov468" + (drop ? " mf-ov747" + (open ? " is-open" : "") : "")} aria-labelledby="mf-ov468-h">
+      <header className="mf-ov468-head" onClick={drop ? onToggle : undefined}>
+        <h2 id="mf-ov468-h">Mutual fund market overview{drop && " "}<Info g={{ key: "mf-ov468", label: "Mutual fund market overview", what }} /></h2>
         {meta && <p className="mf-ov468-meta">{meta}</p>}
+        {drop && <button type="button" className="mf-howto-show mf-ov747-show" aria-expanded={open} aria-controls="mf-ov468-row" onClick={(e) => { e.stopPropagation(); onToggle!(); }}>
+          {open ? "Hide" : "Show"}<span className="mf-ov747-sr"> the overview figures</span><i className="mf-howto-chev" aria-hidden="true" /></button>}
       </header>
-      <div className="mf-ov468-row" role="group" aria-label="Summary of the schemes on this page">
+      <div className="mf-ov468-row" id="mf-ov468-row" role="group" aria-label="Summary of the schemes on this page" hidden={shut}>
         {cells.map((c) => (
           <div className="mf-ov468-cell" key={c.label}>
             <span className="mf-ov468-ic" aria-hidden="true"><Icon name={c.icon} /></span>
