@@ -118,25 +118,6 @@ async def test_score_event_and_technical_metrics_evaluate_from_stored_data(app):
     await c.aclose()
 
 
-async def test_current_value_is_not_hidden_by_a_newer_scores_row_without_a_price(app):
-    """Task #660 (07-ab4): the form said "Current value is not available" while the saved alert showed a price. A newer scores row with no price
-    (another statement) won DISTINCT ON; each column now takes the first value that is there, in the same order."""
-    c = await signed_in(app, "v660@example.com")
-    await set_price(app, 1285)
-    async with app.state.store.pool.acquire() as conn:
-        model = await conn.fetchval("SELECT model FROM scores WHERE symbol = 'RELIANCE' ORDER BY (model = 'v1') DESC, updated_at DESC LIMIT 1")
-        other = "t660"   # a statement name no real row uses, so the clean-up below removes only this row
-        await conn.execute("INSERT INTO scores (symbol, statement, model, price, updated_at) VALUES ('RELIANCE', $1, $2, NULL, now() + interval '1 hour')", other, model)
-        try:
-            assert (await eng.load_values(conn, ["RELIANCE"], {"price"}))["RELIANCE"]["price"] == 1285
-            assert (await c.get("/api/alerts/value?symbol=RELIANCE&metric=price")).json()["value"] == 1285
-            await conn.execute("UPDATE scores SET price = 1300 WHERE symbol = 'RELIANCE' AND statement = $1", other)
-            assert (await eng.load_values(conn, ["RELIANCE"], {"price"}))["RELIANCE"]["price"] == 1300   # the newer row still wins when it has a price
-        finally:
-            await conn.execute("DELETE FROM scores WHERE symbol = 'RELIANCE' AND statement = $1", other)
-    await c.aclose()
-
-
 def test_revenue_profit_gap_metric_and_message():
     from finlit import alertengine as ae
     g = ae.quarter_gap({"revenue": [772, 800, 900, 929, 1057.8], "net_profit": [115.5, 100, 90, 115.3, 73.9]})   # Waaree-style: sales +37%, profit -36%

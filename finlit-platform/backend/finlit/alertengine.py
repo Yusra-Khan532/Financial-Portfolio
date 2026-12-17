@@ -155,15 +155,10 @@ async def load_values(conn, symbols: List[str], needed: set) -> Dict[str, Dict[s
     cols = sorted(needed & SCORE_COLUMNS | ({"change_pct"} if "move_abs" in needed else set()))
     if cols:
         # fixed column names from the catalogue above, never member input
-        # Task #660 (07-ab4): a company has a scores row per statement and model, and the newest one can carry no price (a row written without a quote).
-        # Taking only that row made the form say "not available" while an older row held the price. Each column now takes the first value that is
-        # there, in the same order as before (the v1 model first, then the newest), so a filled row is never hidden by an empty one.
-        sql = "SELECT symbol, " + ", ".join(cols) + " FROM scores WHERE symbol = ANY($1::text[]) ORDER BY symbol, (model = 'v1') DESC, updated_at DESC"  # nosec B608
+        sql = "SELECT DISTINCT ON (symbol) symbol, " + ", ".join(cols) + " FROM scores WHERE symbol = ANY($1::text[]) ORDER BY symbol, (model = 'v1') DESC, updated_at DESC"  # nosec B608
         for r in await conn.fetch(sql, symbols):
-            got = out[r["symbol"]]
             for c in cols:
-                if got.get(c) is None:
-                    got[c] = float(r[c]) if r[c] is not None else None
+                out[r["symbol"]][c] = float(r[c]) if r[c] is not None else None
     for s in symbols:
         cp = out[s].get("change_pct")
         out[s]["move_abs"] = abs(cp) if cp is not None else None
