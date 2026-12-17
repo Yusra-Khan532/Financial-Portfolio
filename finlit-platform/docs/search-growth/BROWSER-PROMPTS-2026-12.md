@@ -921,6 +921,44 @@ FINAL REPORT (plain text, in this order):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+### P5-C. Profiles: the name, the tool count and a hidden birth date
+
+Given on 18 Dec 2026 after P5-B. P5-B found LinkedIn's name reads "FinLitventures" with "41+ tools", and Instagram says 40 tools, while the site says 45. It also found a personal detail shown on X. Each change waits for the founder's yes.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to FinLit's LinkedIn company page (as its admin), FinLit's X account @FinLitVentures and FinLit's Instagram @finlit.ventures.
+
+RULES (follow all of them):
+1. Show me every change before saving and wait for my "yes". Change only what this prompt lists.
+2. Never change a personal account or a personal profile. If the signed-in X or Instagram account is not FinLit's, stop that step and say which account is signed in.
+3. Never type or paste passwords, login codes or keys. If a login, code or ID check appears, stop and let me do it.
+4. Never write a birth date or any other personal detail into your log or report; say only "shown" or "hidden".
+5. If a page looks different from what this prompt expects, stop that step and report it word for word. Do not improvise.
+6. End with the FINAL REPORT.
+
+THE FACTS TO USE (checked on the live site on 18 Dec 2026):
+- Name: FinLit Ventures (two words, capital F, L and V).
+- Tools: 45 (the Plans page says "Platinum has all 45").
+- Companies: 5,800+ listed Indian companies. Funds: 1,700+ mutual funds (keep this where it already says 1,700+ funds; do not change it).
+
+1. LINKEDIN (https://www.linkedin.com/company/finlitventures/ > Edit page, as admin):
+   a. Record the page name exactly as shown. If it reads "FinLitventures" (or any spelling other than "FinLit Ventures"), change only the name to "FinLit Ventures". Do not change the page address (the URL /company/finlitventures/ stays). If LinkedIn says the name change needs review or is limited, record its message word for word and do not try another way.
+   b. In the tagline and the About/overview text, find every tool count (for example "41+ tools" or "40 tools") and replace only that number with "45 tools". Copy the old and new sentence into your log.
+2. INSTAGRAM (@finlit.ventures > Edit profile): in the bio, if a tool count appears (for example "40 tools"), change only that number to "45 tools". If the bio has no tool count, change nothing. Copy the old and new bio into your log.
+3. X (@FinLitVentures > Settings and privacy > Your account > Account information, or Edit profile > Birth date):
+   a. Record whether the birth date shows on the public profile (open https://x.com/FinLitVentures while signed in and look under the bio). Do not copy the date.
+   b. If it shows: open the birth date's visibility settings and set both "Month and day" and "Year" to "Only you". Show me, save after my "yes". Do not change the date itself.
+   c. Also in the X bio: if a tool count appears, change only that number to "45 tools".
+4. Open each profile once more as a visitor would see it (LinkedIn page, https://www.instagram.com/finlit.ventures/, https://x.com/FinLitVentures) and record the name, tool count and whether a birth date shows.
+
+FINAL REPORT (plain text):
+- LinkedIn: name before and after (or the message if the change waits for review); tool-count sentences before and after.
+- Instagram: bio before and after, or "no tool count, unchanged".
+- X: birth date shown before yes/no; visibility now; bio tool count before and after, or "none".
+- Step 4: what a visitor sees on each profile now.
+- Anything that looked wrong or unexpected, word for word.
+```
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
