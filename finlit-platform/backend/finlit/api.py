@@ -429,7 +429,14 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from .looplag import LoopWatch
             loop_watch = LoopWatch(redis=app.state.store.redis).start()   # holds of 0.5 s or more are kept for /api/admin/monitoring ("eventLoop")
         app.state.loop_watch = loop_watch
+        host_watch = None
+        if store is None:   # task #542 rework (18 Dec 2026): the server's memory, swap, CPU and disk waits once a minute, for /api/admin/monitoring ("host")
+            from . import hostwatch
+            if hostwatch.enabled():
+                host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
         yield
+        if host_watch:
+            host_watch.cancel()
         if loop_watch:
             loop_watch.stop()
         lists.cancel()
