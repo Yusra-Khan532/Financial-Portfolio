@@ -132,11 +132,11 @@
   ]
  },
  "setup-ema9-consolidation": {
-  "text": "In an uptrend, holding a narrow range just above its 9-day average for the last few sessions, with a low touching the average.",
+  "text": "In an uptrend and within 15% of its 52-week high, holding a narrow range just above its 9-day average for the last few sessions, with a low touching the average.",
   "how": [
    "Companies of ₹1,000 Cr or more, rated or provisional by Prism, with a full year of prices.",
-   "In an uptrend, with the 9-day average above the 20-day above the 50-day.",
-   "Holding just above the 9-day average for the last few sessions, in a narrow range. A screen narrows a list; it is not a recommendation."
+   "In an uptrend, with the 9-day average above the 20-day above the 50-day; within 15% of the 52-week high, with a six-month return above zero.",
+   "Holding just above the 9-day average for the last few sessions, in a range no wider than 6% and no wider than twice its usual daily range. A screen narrows a list; it is not a recommendation."
   ]
  },
  "consistent-growers": {
