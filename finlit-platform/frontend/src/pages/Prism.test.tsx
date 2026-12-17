@@ -118,7 +118,7 @@ describe("Prism page", () => {
   it("shows a clear generate button when nothing is stored", () => {
     state.latest = null; state.gold = true;
     const t = text(page("/prism/TCS"));
-    expect(t).toContain("Generate the Prism score");
+    expect(t).toContain("Calculate Prism Fundamental");   // task #750 W-01: the score's one name
     expect(t).toContain("under half a minute");
   });
   it("while a calculation runs it shows a plain progress bar with the real elapsed seconds, not a spinner", () => {
@@ -131,7 +131,7 @@ describe("Prism page", () => {
     expect(t).toContain("Calculating the rating");
     expect(t).toMatch(/\b[6-8] seconds so far/);
     expect(t).toContain("about 14 seconds");
-    expect(t).not.toContain("Generate the Prism score");      // the empty card does not sit beside a running calculation
+    expect(t).not.toContain("Calculate Prism Fundamental");      // the empty card does not sit beside a running calculation
     expect(t).not.toContain("two minutes");
   });
   it("a failed calculation says why and offers Retry, and is never left as a spinner", () => {
@@ -226,7 +226,7 @@ describe("Prism report top: the card pair (fundamental analysis and technical an
 
   it("rated with technical: the report's own numbers, words, horizons and the separation note", () => {
     const { html, t } = top(withTech);
-    expect(t).toContain("Prism score"); expect(t).toContain(score1(R.rating.final)); expect(t).toContain("Average");
+    expect(t).toContain("Prism Fundamental"); expect(t).not.toContain("Prism score"); expect(t).toContain(score1(R.rating.final));   // task #750 W-01 expect(t).toContain("Average");
     expect(t).toContain("Technical short term"); expect(t).toContain("Technical long term");
     expect(t).toContain(th.shortTerm.horizon!); expect(t).toContain(th.longTerm.horizon!);
     expect(t).not.toContain("Technical analysis is not included in the financial-health score");   // task #311

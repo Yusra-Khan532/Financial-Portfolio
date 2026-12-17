@@ -21,6 +21,8 @@ import { PremiumHead } from "./Premium";
 import { LogoLoader } from "../components/LogoLoader";
 import { buttonClass } from "../components/ui";
 import example from "../lib/__fixtures__/prismReport.json";
+// Named, so the bundle carries only this one sample: the fictional example's technical view (task #750, W-03)
+import { stage3_cap_binds as exampleTechnical } from "../lib/__fixtures__/prismTechnicalBuilt.json";
 import type { PhLink } from "../lib/pageHeader";
 
 /** `symbol` (task #726, change 6): on a company's report the "Company report" button opens that company's own report (it went to the general
@@ -32,6 +34,11 @@ function Head({ children, symbol, pick }: { children?: React.ReactNode; symbol?:
     aside={pick} className={symbol ? "ph-prism" + (pick ? " ph-haspick" : "") : undefined}>{children ?? "A company's financial health in four parts, the way a prism splits light."}</PremiumHead>;
 }
 
+/** The fictional example a visitor or another plan sees behind the Gold lock. The stored sample predates the technical view, so on its own the
+ *  preview said "This stored report does not include the technical view… Recalculate to add it" (task #750, W-03): it now carries a fictional
+ *  technical view of the same date, so the preview shows the whole report as a Gold member sees it. */
+const EXAMPLE = { ...example, technicalAssessment: exampleTechnical } as unknown as PrismReport;
+
 function Locked({ symbol }: { symbol?: string }) {
   return (
     <>
@@ -39,7 +46,7 @@ function Locked({ symbol }: { symbol?: string }) {
       <div className="wrap" style={{ paddingBottom: 56 }}>
         <Gate tier="gold" title={`${PRISM_NAME} is part of Gold`} points={PRISM_WHAT}>
           <p className="pzr-small" style={{ margin: "0 0 12px" }}>Example only: a fictional company{symbol ? `, not ${symbol}` : ""}.</p>
-          <div className="pzr-preview"><PrismReportView example report={example as unknown as PrismReport} /></div>
+          <div className="pzr-preview"><PrismReportView example report={EXAMPLE} /></div>
         </Gate>
       </div>
     </>
@@ -116,7 +123,7 @@ function CompanyView({ symbol, statement }: { symbol: string; statement: Stateme
           <div className="pzr-ico"><Icon name="prism" /></div>
           <h3>No {PRISM_NAME} rating for {symbol} yet</h3>
           <p>It is calculated from the company's latest filings and prices; this usually takes under half a minute. {statementWord(statement)} statements.</p>
-          <button type="button" className={buttonClass("prism", "md")} disabled={!!down} onClick={() => run(false)}><Icon name="prism" />Generate the Prism score</button>
+          <button type="button" className={buttonClass("prism", "md")} disabled={!!down} onClick={() => run(false)}><Icon name="prism" />Calculate Prism Fundamental</button>
           <p className="pzr-note">{PRISM_NOTE}</p>
         </div>
       )}
