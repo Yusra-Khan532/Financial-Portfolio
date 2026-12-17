@@ -13,12 +13,12 @@
 |---|---|---|---|
 | P3 | Cloudflare: AI crawlers and bots not blocked at the edge | Done 13 Dec 2026 | 20 min |
 | P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder) | 30 min |
-| P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026 (its Site Scan step left for the 21:30–23:00 IST window) | 30 min |
-| P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
-| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 to 3 done 13 Dec 2026 (5 places in full; Perplexity to Q18; Copilot to Q20, both stopped by daily limits). **Resume: Perplexity Q19 (20:00 IST), Copilot Q21 (14 Dec, with personalization off)** | 2–3 h |
+| P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026; its Site Scan, robots.txt tester and IndexNow page moved into P4 part D | 30 min |
+| P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | Parts A and B done 14 Dec 2026 (auto-renew on, lock on; **the founder decided: no 2-step verification, do not raise again**). Parts C (DNSSEC) and D (Bing Site Scan, robots.txt tester, IndexNow page) scheduled 14 Dec 21:31 IST, report not in yet. 21:30–23:00 IST only | 30 min + a day's wait |
+| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 to 3 done 13 Dec 2026 (5 places in full; Perplexity to Q18; Copilot to Q20, both stopped by daily limits). **Resume scheduled 14 Dec 2026: Perplexity Q19, Q20 and X1–X6 (09:00 IST); Copilot Q21–Q60 and X1–X6 with personalization off (09:05 IST); then the P9 final report** (not in yet). Summary tab after parts 1 to 3 (answers / named FinLit / cited finlitventures.com): ChatGPT 60/1/2, Claude 60/1/0, Gemini 60/1/1, AI Mode 60/1/1, AI Overview 60/1/1, Copilot 20/1/1, Perplexity 18/2/2 | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | Done 13 Dec 2026: the setting is off and the card works; page titles fixed in task #692 | 20 min |
-| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: **submitted by the founder at 17:15 IST, in review** (icon default, self-test not confirmed; statement 5 ticked while the old tool descriptions were live: tasks #717 and #719). Part B 13 Dec: **upload refused**, no verified developer identity. **Next: part A3** (edit the listing in review) once #717 and #719 are live; part B again after the founder's OpenAI identity check | 30 min |
+| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: **submitted by the founder at 17:15 IST, in review** (icon default, self-test not confirmed; statement 5 ticked while the old tool descriptions were live: tasks #717 and #719). Auto-approved 13 Dec 17:17 IST as a community connector. Part A3 **done 14 Dec 2026 (~06:00 IST)**: synced from the server (21 tools), icon `?v=717` accepted, saved; status Approved, **not published (the founder decides)**; email to the directory team sent. Self-test: "TCS latest quarter" still went to web search (no FinLit tool), so the server's text now names what it holds (PR #1677); **part A4** syncs again once that is live. Part B 13 Dec: **upload refused**, no verified developer identity; again after the founder's OpenAI identity check | 30 min |
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
 | P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments not searched yet | 30 min |
@@ -223,14 +223,15 @@ FINAL REPORT (paste-ready, plain text):
 **Run this only between 21:30 and 23:00 IST** (the quiet gap in `finlit-platform/CLAUDE.md`). DNSSEC protects visitors from forged DNS answers. Done wrong, it can make the site unreachable for many visitors, so this prompt is strict about the order.
 
 ```
-You are working in my browser for FinLit (finlitventures.com). The domain is registered at Wix (registrar) and its DNS runs at Cloudflare (nameservers bella and guy .ns.cloudflare.com). I am signed in to Wix and Cloudflare.
+You are working in my browser for FinLit (finlitventures.com). The domain is registered at Wix (registrar) and its DNS runs at Cloudflare (nameservers bella and guy .ns.cloudflare.com). I am signed in to Wix, Cloudflare and Bing Webmaster Tools.
 
 RULES (follow all of them):
 1. Do the parts in order. Show me every change before saving and wait for my "yes".
-2. Never change nameservers, DNS records, contacts or the domain's lock. Never start a transfer. Never delete anything.
+2. Never change nameservers, DNS records, contacts or the domain's lock. Never start a transfer. Never delete anything. In Bing, change no setting.
 3. Never type or paste passwords, codes, card numbers or keys, and never put them in your report. If anything asks for payment, stop.
 4. If anything looks different from what this prompt expects, stop and report. Do not improvise.
 5. End with the FINAL REPORT.
+6. Run this only between 21:30 and 23:00 India time. If it is outside that window now, stop before Part C and say so.
 
 PART A: renewal and lock (Wix)
 1. In Wix, open Domains, then finlitventures.com. Record: expiry date (expected 15 Aug 2027), auto-renew (on/off), the payment method shown (type only, for example "Visa ending" with no numbers), and the transfer lock.
@@ -249,12 +250,37 @@ PART C: DNSSEC (both steps are needed; the order matters)
 
 HOW TO UNDO (write this into the report so it is kept): if the site ever fails to load because of DNSSEC, first remove the DS record at Wix, wait 24 hours, and only then disable DNSSEC in Cloudflare. Never disable it in Cloudflare while the DS record is still at Wix.
 
+PART D: Bing Webmaster Tools (finlitventures.com), the steps left from P2
+8. SITE SCAN: start a new scan of https://finlitventures.com limited to 500 pages, named "FinLit Dec 2026". Do not wait for it to finish. Record that it started and the time. If a finished scan already exists, record its top 15 issues with counts.
+9. ROBOTS.TXT TESTER (under Tools or Diagnostics): load the live https://finlitventures.com/robots.txt, then test each address as Bingbot and record Allowed or Blocked:
+   / (expected Allowed)
+   /stocks/TCS (expected Allowed)
+   /sip-calculator (expected Allowed)
+   /compare (expected Allowed)
+   /dcf-calculator (expected Allowed)
+   /compare?c=TCS,INFY (expected Blocked)
+   /version.json (expected Blocked)
+   /research/stress-lab/KRBL (expected Blocked)
+   /funds/compare?ids=1,2 (expected Blocked)
+   /account (expected Blocked)
+   Report any result that differs from the expected one, word for word.
+10. INDEXNOW page: record everything it shows (submitted URLs, dates, any error or "key" message, word for word). Do not create, change or verify a key there: FinLit's server sends its own.
+
 FINAL REPORT (paste-ready, plain text):
 - Wix: expiry date, auto-renew before/after, lock state.
 - 2-step status per account; the links for the ones that are off.
 - DNSSEC: Cloudflare state before; DS values (key tag, algorithm, digest type, digest); whether Wix accepted it, or "Wix gives no DS option" and that Cloudflare's set-up was cancelled; the state after; the Verisign analyzer result.
 - The undo order above, copied.
+- Part D: Site Scan started yes/no and the time (or the finished scan's top 15 issues); robots.txt tester, one line per address; the IndexNow page text, word for word.
 ```
+
+
+*Parts A and B done 14 Dec 2026 (06:10 IST), from the founder's consolidated report:*
+- Wix: expiry 15 Aug 2027; auto-renew on (next charge 16 Jul 2027, yearly, card on file); status Active; privacy protection on; nothing changed. The page shows "MANAGED EXTERNALLY" and a banner "Your domain's registration is being confirmed".
+- Registry: `clientTransferProhibited` and `clientUpdateProhibited` (locked); nameservers bella and guy .ns.cloudflare.com; DNSSEC not signed.
+- 2-step verification as checked: on for the Google account; off for Microsoft, Cloudflare, GitHub, LinkedIn, X and Instagram. **The founder's decision: no 2-step verification on any account (shared sign-ins). Do not raise it again.**
+- Parts C (DNSSEC) and D (Bing Site Scan of 500 pages, robots.txt tester on 10 addresses, IndexNow page) were scheduled for 14 Dec 2026, 21:31 IST; their report is not in yet.
+- Undo order (kept): if DNSSEC ever breaks the site, first remove the DS record at Wix, wait 24 hours, then disable DNSSEC in Cloudflare. Never the other way round.
 
 ---
 
@@ -479,6 +505,30 @@ PART A3: update FinLit's Claude directory listing, which is already in review (s
    FinLit Ventures"
 
 FINAL REPORT (paste-ready): status before and after; Edit possible yes/no; connection result line and tool count; the three descriptions (or "not shown"); icon accepted yes/no (or the message word for word); the three self-test lines; saved yes/no and the message word for word; email sent yes/no.
+```
+
+
+*Part A3 done 14 Dec 2026 (about 06:00 IST), from the founder's consolidated report:*
+- Since part A2: auto-approved on 13 Dec 2026 at 17:17 IST as a "community connector" (the directory's email). Slug `finlit` (locked); categories Financial Services, Data & Analytics; 21 tools; no sign-in.
+- Checked live first: #717 (icon cross-origin), #718 (HEAD on `mcp.json` 200), #719 (no description names another tool; `get_financials` names the latest quarter's revenue and net profit).
+- Listing: "Sync from server" (21 tools) and the custom icon `https://finlitventures.com/brand/icon-512.png?v=717` (accepted); "Changes saved." Status after: still Approved, **not published**. Publishing is the founder's decision; the live address after publishing is `https://claude.ai/directory/connectors/finlit`.
+- Self-test ("Self-tested" left unticked):
+  1. "TCS latest quarter": web search only, no FinLit tool (the chat has no switch to turn web search off).
+  2. "ITC shareholding": FinLit's shareholding tool plus web.
+  3. "IT companies with debt to equity under 0.1": FinLit's stock screener only.
+- The email to directory@anthropic.com ("FinLit (slug finlit): tool descriptions corrected after submission") was sent from the primary contact's mailbox.
+- Follow-up: a connector's tools load only when its text fits the question, and the server's own text said only "Indian stock market data". It now names each company's latest quarterly results, revenue, net profit and the rest (PR #1677, task #678). Part A4 below runs once that is live.
+
+*Part A4, once PR #1677 is live (Claude Code checks the server's text first):* paste it in the same assistant chat.
+
+```
+PART A4: re-sync FinLit's Claude directory listing. My developer has changed the FinLit server's own description so it says plainly that it holds each listed Indian company's latest quarterly results (revenue, operating profit, net profit, EPS). Same RULES as before. Do not publish the listing and do not change anything else.
+1. Open https://claude.ai/directory/manage/finlit. Record the status line word for word.
+2. Edit tab: click "Sync from server". Record the result line and the number of tools (21 expected). Save after my "yes". Record the message word for word.
+3. In a NEW Claude chat with only the FinLit connector on, ask: "What were TCS's revenue and net profit in its latest quarter?" Record which tools were used (FinLit's or web search) and the figures with the quarter-end date the answer gives.
+4. Ask in the same chat: "Show the shareholding pattern of ITC" and record the tools used.
+
+FINAL REPORT (paste-ready): status; sync result and tool count; saved yes/no and the message; the two self-test lines (tools used, figures, quarter-end date).
 ```
 
 ---
