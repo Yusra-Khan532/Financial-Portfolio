@@ -70,6 +70,14 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
   functions on the stack; `gcSeconds` marks a hold during which a full garbage collection ran; `gc` gives the collector's full runs of 0.1 s or more.
   A new heavy builder must run in a worker thread and call `looplag.off_loop("name")` first: the tests fail when it runs on the loop
   (`tests/test_loop_stalls_1211.py`, `LOOP_GUARD=strict`).
+- **The server around the website (task #542 rework, 18 Dec 2026).** A slow moment the website did not cause itself (the 2 GB server short of
+  memory and swapping, the disk busy with a database copy, the CPU throttled) left no trace a browser could reach. The website now reads the whole
+  server's counters once a minute (`finlit/hostwatch.py`: `/proc/meminfo`, `/proc/vmstat`, `/proc/stat`, `/proc/loadavg`, `/proc/pressure/*`; files
+  only, nothing on the server changes; off with `HOST_WATCH=0`) and keeps two days in Redis (`hostwatch:samples`). **Where to look:** the same
+  `GET /api/admin/monitoring`, field `host`: `latest`, `worst` (each figure's highest value and its minute, `memAvailMbLowest` the least free memory),
+  `minutesUnderPressure` and `recentPressure` (the minutes over `limits`: memory "full" 5%, disk "full" 20%, 200 pages a second swapped in, 20% CPU
+  steal). Read `eventLoop` and `host` together: a hold in `eventLoop` is the website's own code; a slow minute with no hold but high `memFull`,
+  `ioFull` or `swapInPerS` is the server around it.
 - **"Background jobs"**: a job is failing or overdue. Console → Data health and Console → Monitoring list it by name.
 - **"Scores export link locked"**: `/internal/export/scores/dates` answered without a key. That is a security fault: check `EXPORT_KEY` in `.env.aws`.
 - **k6 run red**: answers were slower than the limit (95% within 1.5 s from GitHub's US machines; the server is in Sydney, so about 0.4 s is distance)
