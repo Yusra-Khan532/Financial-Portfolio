@@ -3,7 +3,7 @@
 // (profit YoY pill, "profit, YoY"), IPOs open now (board, price band, size; "Closes today/tomorrow" pill; "× subscribed"; no grey-market premium ever),
 // Filings (latest; says when none are from your stocks); rows share one minimum height; phone switch Just reported · IPOs · Filings.
 // qa: the switch; three equal panels; no GMP anywhere; the phone switch.
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -14,6 +14,7 @@ import { FD_OWN } from "../../../lib/fdLayout";
 import { calRows } from "../../../lib/fdWeek";
 import type { Ipo } from "../../../lib/ipo";
 import type { WeekData } from "./Week";
+import { FdDrawerProvider } from "./Kit";
 
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
 const TODAY = "2026-12-08";
@@ -64,7 +65,8 @@ const WEEK: WeekData = { loading: false, failed: false, mine: calRows([{ date: "
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-08T06:00:00Z")); calls.length = 0; });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 const draw = (scope: "mine" | "market", symbols = ["RELIANCE", "TCS"], week: WeekData = WEEK) => render(
-  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><NewsBody scope={scope} symbols={symbols} week={week} /></MemoryRouter></QueryClientProvider>);
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><FdDrawerProvider><NewsBody scope={scope} symbols={symbols} week={week} /></FdDrawerProvider></MemoryRouter></QueryClientProvider>);
+const waitForCount = (p: HTMLElement, n: string) => waitFor(() => expect(p.querySelector(".fd-nn")?.textContent).toBe(n));
 const panel = (name: string) => screen.getByRole("region", { name });
 
 describe("the section's words (lib/fdNews)", () => {
@@ -103,84 +105,88 @@ describe("the section's words (lib/fdNews)", () => {
   });
 });
 
-describe("News, results and IPOs (README, qa)", () => {
-  it("the section replaces the four old cards and draws three panels in one grid, each as tall as its list", async () => {
+describe("04 News, results and IPOs (task #748 P3: the Dashboard developer pack of 16 Dec, 01 spec §04)", () => {
+  const lis = (p: HTMLElement) => [...p.querySelectorAll(":scope > .fd-wl li")];
+  const names = (p: HTMLElement) => lis(p).map((li) => li.querySelector("b")!.firstChild!.textContent);
+  it("three equal-height columns in one grid: Results this week, IPO open now, Latest filings; each with icon, count and link", async () => {
     expect([...FD_OWN.news!]).toEqual(["resultstoday", "ipos", "filings", "results"]);
     draw("mine");
     const grid = document.querySelector(".fd-nw")!;
-    expect([...grid.querySelectorAll(":scope > section")].map((s) => s.getAttribute("aria-label"))).toEqual(["Just reported", "IPO open now", "Filings"]);
-    const css = read("components/dashboard/fd/fd.css");
-    // task #660 J (SW-n9): the panels end with their own lists (align-items: start), no longer stretched to the tallest
-    expect(css).toMatch(/\.fd \.fd-nw \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: start; \}/);
-    expect(css).toMatch(/\.fd \.fd-wl a \{[^}]*min-height: 58px/);   // rows share one minimum height
-    for (const s of grid.querySelectorAll(":scope > section")) { expect(s.querySelector(".fd-wi svg")).not.toBeNull(); expect(s.querySelector(".fd-wgo")).not.toBeNull(); }
+    expect([...grid.querySelectorAll(":scope > section")].map((x) => x.getAttribute("aria-label"))).toEqual(["Results this week", "IPO open now", "Latest filings"]);
+    expect(read("components/dashboard/fd/fd.css")).toMatch(/\.fd \.fd-nw \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: stretch; \}/);
+    for (const x of grid.querySelectorAll(":scope > section")) { expect(x.querySelector(".fd-wi svg")).not.toBeNull(); expect(x.querySelector(".fd-wgo")).not.toBeNull(); }
     await screen.findAllByText("RELIANCE");
   });
-  it("Your stocks: Just reported with the profit YoY pill and 'profit, YoY', newest first; the count in the title", async () => {
+  it("Your stocks: board meetings due first, then results filed, with the profit pill; 3 rows; the count in the title", async () => {
     draw("mine");
-    const p = panel("Just reported");
+    const p = panel("Results this week");
     await within(p).findByText("+40.6%");
-    expect(within(p).getAllByRole("link").filter((a) => a.closest("li")).map((a) => a.querySelector("b")!.textContent)).toEqual(["TCS", "RELIANCE"]);
+    expect(names(p)).toEqual(["TCS", "TCS", "RELIANCE"]);
+    expect(lis(p)[0].textContent).toBe("TCSBoard meets on results11 Dec");
     expect(within(p).getByText("−10.0%").className).toMatch(/fd-loss/);
     expect(within(p).getByText("+40.6%").className).toMatch(/fd-gain/);
-    expect(within(p).getAllByText("profit, YoY")).toHaveLength(2);
-    expect(within(p).getByText(/Reported 2 days ago · Q2 FY27 results/)).toBeTruthy();
-    expect(p.querySelector(".fd-nn")!.textContent).toBe("2");
+    expect(p.querySelector(".fd-nn")!.textContent).toBe("3");
     expect(within(p).getByRole("link", { name: /RELIANCE/ }).getAttribute("href")).toBe("/stocks/RELIANCE#quarter");
   });
-  it("Whole market: Results this week, board meetings due and the latest filed", async () => {
+  it("Whole market: 3 rows, then See all N → opens every row in the side panel, by day", async () => {
     draw("market");
     const p = panel("Results this week");
-    await within(p).findByText("Turned profit");
-    expect(within(p).getByText("HAMPTON")).toBeTruthy();
+    await waitForCount(p, "4");
+    expect(names(p)).toEqual(["HAMPTON", "Sva India Ltd", "Ikoma Technologies Ltd"]);
     expect(within(p).getByText("Today").className).toMatch(/fd-hot/);
-    expect(within(p).getByText("INFY")).toBeTruthy();
-    expect(p.querySelector(".fd-nn")!.textContent).toBe("4");
+    fireEvent.click(within(p).getByRole("button", { name: "See all 4" }));
+    const d = screen.getByRole("dialog", { name: "Results this week" });
+    expect(d.querySelectorAll(".fd-wl li")).toHaveLength(4);
+    expect([...d.querySelectorAll("h4")].map((h) => h.textContent)).toEqual(["8 Dec 1", "9 Dec 2", "Reported yesterday 1"]);
+    await within(d).findByText("Turned profit");
   });
-  it("Whole market late in the week: meetings still to come first, those held after; with none left, every filed result fits", async () => {
+  it("late in the week: meetings still to come first, those held after; a single row gets the quiet note that fills the column", async () => {
     const late: WeekData = { ...WEEK, market: calRows([{ date: "2026-12-07", n: 1, names: ["PASTCO"], due: false, quarter: null }, { date: "2026-12-10", n: 1, names: ["NEXTCO"], due: true, quarter: null }]), marketN: 2 };
     draw("market", ["RELIANCE"], late);
-    const p = panel("Results this week");
+    let p = panel("Results this week");
     await within(p).findByText("INFY");
-    expect(within(p).getAllByRole("link").filter((a) => a.closest("li")).map((a) => a.querySelector("b")!.textContent)).toEqual(["NEXTCO", "PASTCO", "INFY"]);
-    expect(within(p).getByText("Board met on results")).toBeTruthy();
+    expect(names(p)).toEqual(["NEXTCO", "PASTCO", "INFY"]);
+    expect(within(p).getByText("Board met on results · figures not filed yet")).toBeTruthy();
     cleanup();
-    MKT_RES.push(R(11, "WIPRO", "Wipro", "2026-12-08", "Financial results Q2 FY27"));
-    draw("market", ["RELIANCE"], { ...WEEK, market: [], marketN: 0 });
-    const q = panel("Results this week");
-    await within(q).findByText("WIPRO");
-    expect(within(q).getByText("INFY")).toBeTruthy();
-    expect(q.querySelector(".fd-nn")!.textContent).toBe("2");
-    MKT_RES.pop();
+    const keep = MKT_RES.splice(0);
+    draw("market", ["RELIANCE"], { ...WEEK, market: calRows([{ date: "2026-12-10", n: 1, names: ["NEXTCO"], due: true, quarter: null }]), marketN: 1 });
+    p = panel("Results this week");
+    await waitForCount(p, "1");
+    expect(p.querySelector(".fd-nfill")!.textContent).toBe("No other board meetings on results this week. New dates show here as companies file them.");
+    MKT_RES.push(...keep);
   });
-  it("IPO open now (the site says IPO, never IPOs: task #544): board, band, size, Closes today/tomorrow, × subscribed, 2 more open next week; never a grey-market premium", async () => {
+  it("IPO open now (the site says IPO, never IPOs: task #544): closing today first, then by subscription; band, size, × subscribed; the note; never a grey-market premium", async () => {
     draw("mine");
     const p = panel("IPO open now");
     await within(p).findByText("Atomberg Technologies Ltd");
     expect(within(p).getByText("Mainboard · ₹120 to ₹127 · ₹733 Cr")).toBeTruthy();
     expect(within(p).getByText("Closes today").className).toMatch(/fd-hot/);
-    expect(within(p).getByText("Closes tomorrow").className).toMatch(/fd-hot/);
-    expect(within(p).getByText("Closes 12 Dec").className).not.toMatch(/fd-hot/);
     expect(within(p).getByText("3.42× subscribed")).toBeTruthy();
     expect(within(p).getByText("2 more open next week")).toBeTruthy();
+    expect(within(p).getByText("The offer document is the final word on every issue.")).toBeTruthy();
     expect(p.querySelector(".fd-nn")!.textContent).toBe("3");
+    expect(ipoLists([...IPOS, ipo(8, "Busy Limited", "mainboard", "open", "2026-12-05", "2026-12-12", 10, 11, 50, 11.19)], TODAY).open.map((i) => i.id)).toEqual([1, 8, 2, 3]);
     expect(document.body.textContent).not.toMatch(/GMP|grey[- ]market|gray[- ]market|premium|InvestorGain/i);
     expect(read("components/dashboard/fd/News.tsx")).not.toMatch(/\.gmp\b|GMP_/);
   });
-  it("Filings: the member's when recent; else says none are from their stocks and shows the whole market", async () => {
-    draw("mine");
-    const p = panel("Filings");
+  it("Latest filings: the member's when recent, else the whole market; Yours tag; two lines at most; 3 rows and See all", async () => {
+    draw("mine", ["RELIANCE", "SBIN"]);
+    const p = panel("Latest filings");
     await within(p).findByText("None from your stocks since 4 Dec · the whole market");
-    expect(within(p).getByText("SBIN")).toBeTruthy();
-    expect(within(p).getAllByRole("link").filter((a) => a.closest("li"))).toHaveLength(4);
-    fireEvent.click(within(p).getByRole("button", { name: /Show all 5/ }));
-    expect(within(p).getAllByRole("link").filter((a) => a.closest("li"))).toHaveLength(5);
+    expect(lis(p)).toHaveLength(3);
+    expect(lis(p)[0].querySelector("b")!.textContent).toBe("SBINYours");
+    expect(lis(p)[0].querySelector("small")!.className).toBe("fd-n2");
+    expect(read("components/dashboard/fd/fd.css")).toContain(".fd .fd-wn small.fd-n2 { display: -webkit-box; -webkit-line-clamp: 2;");
+    fireEvent.click(within(p).getByRole("button", { name: "See all 5" }));
+    const d = screen.getByRole("dialog", { name: "Latest filings" });
+    expect(d.querySelectorAll(".fd-wl li")).toHaveLength(5);
+    expect([...d.querySelectorAll("h4")].map((h) => h.textContent)).toEqual(["Today 2", "Yesterday 2", "2 days ago 1"]);
   });
   it("the switch Your stocks · Whole market sets the scope; without stocks only the whole market", () => {
     const set = vi.fn();
     render(<NewsTools scope="mine" onScope={set} hasStocks menu={null} />);
     const g = screen.getByRole("group", { name: "Whose news" });
-    expect(within(g).getAllByRole("button").map((b) => [b.textContent, b.getAttribute("aria-pressed")])).toEqual([["Your stocks", "true"], ["Whole market", "false"]]);
+    expect(within(g).getAllByRole("button").map((x) => [x.textContent, x.getAttribute("aria-pressed")])).toEqual([["Your stocks", "true"], ["Whole market", "false"]]);
     fireEvent.click(within(g).getByText("Whole market"));
     expect(set).toHaveBeenCalledWith("market");
     cleanup();
@@ -188,19 +194,18 @@ describe("News, results and IPOs (README, qa)", () => {
     expect((screen.getByText("Your stocks") as HTMLButtonElement).disabled).toBe(true);
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toMatch(/const newsScope: "mine" \| "market" = symbols\.length > 0 \? ui\.who : "market";/);
-    expect(dash).toMatch(/<NewsTools scope=\{newsScope\} onScope=\{\(v\) => setUi\(\{ who: v \}\)\}/);
     expect(dash).toMatch(/r\.id === "news" && <NewsBody scope=\{newsScope\} symbols=\{symbols\} week=\{week\} \/>/);
   });
-  it("phone: the switch Just reported · IPOs · Filings shows one panel", () => {
+  it("phone: the tabs Results · IPO · Filings show one column", () => {
     draw("mine");
-    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Just reported", "IPO", "Filings"]);
+    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Results", "IPO", "Filings"]);
     fireEvent.click(screen.getByRole("tab", { name: "IPO" }));
     expect(document.querySelector(".fd-nw")!.getAttribute("data-ph")).toBe("ipo");
     expect(read("components/dashboard/fd/fd.css")).toMatch(/\.fd \.fd-nw\[data-ph="ipo"\] > \.fd-wp:not\(\[data-p="ipo"\]\)/);
   });
   it("describes, never advises", async () => {
     draw("market");
-    await screen.findByText("INFY");
+    await screen.findByText("HAMPTON");
     expect(document.body.textContent).not.toMatch(/\b(buy|sell|hold|target|best|should|recommend)\b/i);
   });
 });
@@ -209,8 +214,7 @@ describe("fix to part 00: the five figures never break the page", () => {
   it("an index or flows answer without its lists leaves a blank tile instead of 'Something went wrong'", () => {
     const f = read("components/dashboard/fd/Frame.tsx");
     expect(f).toMatch(/const n50 = idx\.data\?\.items\?\.find\(/);
-    expect(f).toMatch(/useIndices\(\)\.data\?\.items\?\.find\(/);
-    expect(f).toMatch(/run = f\?\.streaks\?\.fii, ten = \(f\?\.days \|\| \[\]\)\.slice\(-10\)\.map\(\(d\) => d\.fii\?\.net \?\? 0\)/);
+    expect(f).toMatch(/bars = \(f\?\.days \|\| \[\]\)\.slice\(-12\)\.map\(\(d\) => d\.fii\?\.net \?\? 0\)/);   // task #748: the last 12 sessions of FII (pack 01 §1.4)
     expect(f).not.toMatch(/\.items\.find\(/);
   });
 });

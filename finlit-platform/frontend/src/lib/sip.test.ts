@@ -149,7 +149,9 @@ describe("words and links", () => {
     expect(rupees(12345678.4)).toBe("₹1,23,45,678");
     expect(short(1.25e7)).toBe("₹1.25 Cr");
     expect(short(575097)).toBe("₹5.75 L");
-    expect(short(250000000)).toBe("₹25 Cr");
+    expect(short(250000000)).toBe("₹25.00 Cr");   // task #732 (Q33): one precision in every unit
+    expect(short(68600)).toBe("₹68,600");          // never "₹68.6k"
+    expect(short(72690)).toBe("₹72,690");
     expect(duration(147)).toBe("12 years 3 months");
     expect(duration(11)).toBe("11 months");
   });

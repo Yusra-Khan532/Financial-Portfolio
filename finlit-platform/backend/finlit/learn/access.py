@@ -124,13 +124,17 @@ def leaked(doc: Dict[str, Any], sent: Dict[str, Any], probe: int = 48) -> List[t
     section for anyone. Returns the list of leaks (empty = good). The reference's rule, plus held sections."""
     text = " ".join(_plain(t) for t in _strings(sent))
     r = RANK[sent["plan"]]
+    # words this plan may receive anyway: a sentence a paid section shares with an open section (the pack's Method repeats the Quarter in numbers'
+    # coverage line, task #723) is not a leak
+    opened = " ".join([_plain(s.get("body_html") or "") for s in doc["sections"] if r >= NEED[s["access"]] and not s.get("held")]
+                      + [_plain(s.get("lead") or "") + " " + (s.get("title") or "") for s in doc["sections"] if not s.get("held")])   # stubs carry these
     leaks: List[tuple] = []
     for s in doc["sections"]:
         if r < NEED[s["access"]] or s.get("held"):
             plain = _plain(s.get("body_html") or "")
             for j in range(0, max(0, len(plain) - probe), 400):
                 frag = plain[j:j + probe]
-                if len(frag) == probe and frag in text and frag not in (s.get("lead") or ""):
+                if len(frag) == probe and frag in text and frag not in (s.get("lead") or "") and frag not in opened:
                     leaks.append((s["key"], frag))
                     break
         for b in s.get("blocks", []) or []:

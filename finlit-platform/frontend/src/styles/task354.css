@@ -5,10 +5,7 @@
 .mf-list .mf-side .btn.mf-hidef:not(.primary) { border: 2px solid color-mix(in srgb, var(--text) 70%, transparent); font-weight: 600; }
 .mf-list .mf-side .btn.mf-hidef:not(.primary):hover, .mf-list .mf-side .btn.mf-hidef:not(.primary):focus-visible { border-color: var(--text); }
 
-/* ---- moved from mfscreen.css ---- */
-/* task #354: the screener's "Hide filters" with the same bolder outline as on the Mutual funds page */
-:root .mfs-page .btn.mfs-hidef:not(.primary) { border: 2px solid color-mix(in srgb, var(--text) 70%, transparent); font-weight: 600; }
-:root .mfs-page .btn.mfs-hidef:not(.primary):hover, :root .mfs-page .btn.mfs-hidef:not(.primary):focus-visible { border-color: var(--text); }
+/* ---- the screener's own rule left with its panel: task #740 put its filters in the shared filter bar, whose Hide filters has the same outline (filterbar656.css) ---- */
 
 /* ---- moved from etf351.css ---- */
 /* task #354: the ETF page's "Hide filters" (the toggle while the panel is open) with the same bolder outline */

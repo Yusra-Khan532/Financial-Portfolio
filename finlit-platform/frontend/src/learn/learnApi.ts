@@ -1,4 +1,5 @@
-// Task #640: FinLit Learn, Phase 1 (the team's developer pack v2 of 11 Dec 2026). The Learn hub (/learn), the docs (/learn/sectors/..., /learn/economy/...)
+// Task #640: FinLit Learn, Phase 1 (the team's developer pack v2 of 11 Dec 2026); task #723: the Learn pack v44, every page written, with the index docs
+// (/learn/indices/...) and the tool guides (/learn/tools/...). The Learn hub (/learn), the docs (/learn/sectors/..., /learn/economy/...)
 // and the entry points read these routes of backend/finlit/learn/api.py. The server decides what each plan receives (spec 9): a locked section
 // arrives as a stub (title, one-line answer, the plan that opens it), so nothing here hides paid text; it never had it.
 import { useQuery } from "@tanstack/react-query";
@@ -7,7 +8,8 @@ import { openAiWith } from "../components/assistantEvents";
 
 export type PulseState = { code: string; word: string; date?: string | null; source?: string };
 export type DocBlock = { id: string; title: string; access: string; html?: string; locked?: boolean; held?: boolean; opens_on?: string };
-export type ChangeRow = { doc_id: string; doc: string; to: string; family: "A" | "B"; date: string; html: string; importance: number; new: boolean };
+export type Family = "A" | "B" | "C" | "D";
+export type ChangeRow = { doc_id: string; doc: string; to: string; family: Family; date: string; html: string; importance: number; new: boolean };
 export type DocSection = {
   no: number; key: string; title: string; short?: string | null; access: "free" | "paid"; lead: string; locked: boolean; opens_on?: string;
   writing?: boolean; held?: boolean; lenses?: string[]; body_html?: string; ask?: boolean; blocks?: DocBlock[]; kind?: string; data?: unknown; loading?: boolean;
@@ -16,7 +18,7 @@ export type Crumb = { name: string; to: string | null };
 export type Related = { doc_id: string; name: string; to: string; why: string };
 export type DocPayload = {
   doc_id: string; title: string; eb: string | null; sub: string | null; meta: string | null; type: string | null; plan: "out" | "free" | "gold" | "plat";
-  ai_on: boolean; last_visit: string | null; sections: DocSection[]; view: "quick" | "full"; to: string; slug: string; level: string; family: "A" | "B";
+  ai_on: boolean; last_visit: string | null; sections: DocSection[]; view: "quick" | "full"; to: string; slug: string; level: string; family: Family; group?: string | null;
   has_full: boolean; as_of: string | null; refresh: string | null; reading: { minutes: number; answers_minutes: number; sections: number; table_rows: number };
   questions: string[]; related: Related[]; breadcrumb: Crumb[]; signed_in: boolean; following: boolean; disclaimer: string;
 };
@@ -34,14 +36,16 @@ export type CalendarRow = { date: string; title: string; doc: string | null; kin
 export type ForYouDoc = { doc_id: string; name: string; to: string | null; coming?: boolean; holdings: number; watchlist: number; state: PulseState | null; rotation: string | null; new: number };
 export type Hub = {
   plan: DocPayload["plan"]; signed_in: boolean; ai_on: boolean; as_of: string | null; families: { industries: number; economy: number; indices: number; tools: number };
-  published: { industries: number; economy: number; coming?: number };
+  published: { industries: number; economy: number; indices?: number; tools?: number; coming?: number };
   for_you: { signed_in: boolean; docs: ForYouDoc[]; economy: { name: string; to: string | null }[]; followed: string[] };
   changes: ChangeRow[]; feed: ChangeRow[]; calendar: { rows: CalendarRow[]; more: boolean; note: string }; tiles: { tiles: Tile[] } | null; tiles_lead: string;
   economy: { group: string; docs: EconDoc[] }[]; macros: HubMacro[];
   moving_now: { locked: true; opens_on: string; line: string } | { locked: false; groups: { code: string; word: string; industries: { doc_id: string; name: string; to: string | null; coming?: boolean; sector: string }[] }[] };
-  pulse_date: string | null; indices: { name: string; to: string | null }[]; tools: { name: string; group: string; to: string | null }[];
+  pulse_date: string | null; indices: HubLink[]; tools: (HubLink & { group: string })[];
   also: { name: string; to: string }[]; starters: string[]; disclaimer: string;
 };
+/** An index doc or a tool guide on the hub (task #723): its address once it is published. */
+export type HubLink = { doc_id?: string; name: string; to: string | null };
 export type SearchResult = { kind: "doc" | "company"; title: string; to: string | null; sub: string; level?: string; symbol?: string; name?: string; coming?: boolean };
 export type EntityAnswer = { doc: null } | { doc: { doc_id: string; name: string; level: string; to: string; exact: boolean }; line: string; companies: number;
   state: PulseState | null; change: { date: string; text: string } | null };

@@ -66,7 +66,7 @@ def test_every_public_row_maps_to_a_register_row():
     assert all(r["last"] is not None for r in out["rows"]), [r["key"] for r in out["rows"] if r["last"] is None]
     for r in out["rows"]:
         assert r["sourceId"] in SEED and r["source"] and r["delay"] and r["as_of"] == "2026-12-04" and r["why"] is None, r["key"]
-        assert r["delay"] in ("End of day", "End of day, published weekly", "Daily reference rate, 13:30 IST"), r
+        assert r["delay"] in ("End of day", "End of day, published weekly", "Daily reference rate, 13:30 IST", "Delayed 15 min"), r   # crude: futures (task 748, D-03)
     rows = {r["key"]: r for r in out["rows"]}
     assert rows["sp500"]["source"] == "FRED" and rows["dax"]["source"] == "Twelve Data" and rows["us10y"]["source"] == "Federal Reserve (H.15)"
     assert out["summary"]["indices"] == 9

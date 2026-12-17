@@ -69,12 +69,13 @@ describe("task #660 (SW-28): a failed call is never shown as 0 or empty", () => 
 
 describe("task #660 (SW-28): where it is used", () => {
   it("the Dashboard's waits and failures, the portfolios, Discover and Superinvestors", () => {
-    for (const f of ["Alerts", "Flows", "Funds", "Global", "Heat", "Income", "Learn", "Market", "News", "Screens", "Sectors", "Week"]) {
+    for (const f of ["Alerts", "Flows", "Funds", "Global", "Heat", "Income", "Market", "News", "Sectors", "Week"]) {   // task #748: Learn and Screens are no longer sections
       const s = src(`components/dashboard/fd/${f}.tsx`);
       expect(s, f).toMatch(/from "\.\.\/\.\.\/LoadState"/);
       expect(s, f).not.toMatch(/<p className="fd-wnone">Loading[^<]*<\/p>/);           // no bare waiting line left
       expect(s, f).not.toContain("could not be loaded. Try again in a moment.");        // a failure offers Retry instead
     }
-    for (const f of ["MfPortfolio", "EtfPortfolio", "Discovery", "Superinvestors"]) expect(src(`pages/${f}.tsx`), f).toMatch(/<Waiting[ >]/);
+    for (const f of ["MfPortfolio", "EtfPortfolio", "Superinvestors"]) expect(src(`pages/${f}.tsx`), f).toMatch(/<Waiting[ >]/);
+    expect(src("components/discover/v715/Shell.tsx"), "Discover (task #715)").toMatch(/<Waiting[ >]/);
   });
 });

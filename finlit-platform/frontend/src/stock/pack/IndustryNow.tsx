@@ -80,8 +80,10 @@ export function PulseView({ g, page, ind }: { g: GroupRow; page: IndustryPage | 
           <rect x={L} y={geo.y(100)} width={W - L - R} height={geo.y(70) - geo.y(100)} className="ws54-up" /><rect x={L} y={geo.y(30)} width={W - L - R} height={geo.y(0) - geo.y(30)} className="ws54-dn" />
           {[0, 50, 100].map((v) => <text key={v} x={L - 6} y={geo.y(v) + 4} className="ws54-tk" textAnchor="end">{v}</text>)}
           <line x1={L} x2={W - R} y1={geo.y(50)} y2={geo.y(50)} className="ws54-half" /><text x={W - R + 6} y={geo.y(50) + 4} className="ws54-tk">half</text>
-          <text x={W - R + 6} y={geo.y(88)} className="ws54-tk ws54-tup">Most</text><text x={W - R + 6} y={geo.y(88) + 13} className="ws54-tk ws54-tup">rising</text>
-          <text x={W - R + 6} y={geo.y(15)} className="ws54-tk ws54-tdn">Most</text><text x={W - R + 6} y={geo.y(15) + 13} className="ws54-tk ws54-tdn">falling</text>
+          <text x={W - R + 6} y={geo.y(88)} className="ws54-tk ws54-tup ws54-bl-out">Most</text><text x={W - R + 6} y={geo.y(88) + 13} className="ws54-tk ws54-tup ws54-bl-out">rising</text>
+          <text x={W - R + 6} y={geo.y(15)} className="ws54-tk ws54-tdn ws54-bl-out">Most</text><text x={W - R + 6} y={geo.y(15) + 13} className="ws54-tk ws54-tdn ws54-bl-out">falling</text>
+          {/* task #725 (change 19): on a phone the two labels sit inside their green and red bands, one line each (in the right margin they were cut off) */}
+          <text x={L + 6} y={geo.y(88) + 6} className="ws54-tk ws54-tup ws54-bl-in">Most rising</text><text x={L + 6} y={geo.y(15) + 6} className="ws54-tk ws54-tdn ws54-bl-in">Most falling</text>
           <path d={geo.path(ser)} className="ws54-line" fill="none" />
           {last != null && <><circle cx={geo.x(n - 1)} cy={geo.y(last)} r={4} className="ws54-dot" /><text x={geo.x(n - 1) - 8} y={geo.y(last) + (last > 80 ? 16 : -10)} textAnchor="end" className="ws54-now">{Math.round(last)} now</text></>}
           {geo.bandRects.map((b) => <rect key={b.from} x={Math.max(L, b.x)} y={H - B + 6} width={Math.max(1, Math.min(W - R, b.x + b.w) - Math.max(L, b.x))} height={12} fill={COLOUR[OF_CODE[b.code] ?? "no_signal"]}><title>{`${WORD[OF_CODE[b.code] ?? "no_signal"]}: ${dm(b.from)} to ${dm(b.to)}`}</title></rect>)}

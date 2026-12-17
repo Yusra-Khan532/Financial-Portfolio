@@ -37,8 +37,11 @@ describe("24-ph1: the India pre-open brief's edition card fits a phone", () => {
 });
 
 describe("N-05: the Results filters wrap on a phone", () => {
-  it("a filter and its list may shrink below the longest sector name", () => {
-    expect(css("companies-table.css")).toMatch(/\.cx-f \{ flex: 1 1 45%; min-width: 0; max-width: 100%; \} \.cx \.cx-f select \{ max-width: none; flex: 1; min-width: 0;/);
+  it("a filter and its list may shrink below the longest sector name (task #710: the phone's search and the filter sheet's boxes)", () => {
+    const t = css("results710.css");
+    expect(t).toMatch(/\.r7-psrch \{ flex: 1; min-width: 0;/);
+    expect(t).toMatch(/\.r7-pg-row \.r7-gc2 input \{ height: 44px; width: 100%; min-width: 0;/);
+    expect(t).toMatch(/\.r7-fbar \{[^}]*flex-wrap: wrap;[^}]*min-width: 0; \}/);
   });
 });
 

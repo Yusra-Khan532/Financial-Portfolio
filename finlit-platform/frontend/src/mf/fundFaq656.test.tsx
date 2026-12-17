@@ -61,6 +61,6 @@ describe("task #656: the fund page's Common questions move to the site FAQ", () 
   it("no other page picks the set up by mistake", () => {
     expect(faqForPath("/funds")!.id).toBe("mutual-funds");
     expect(faqForPath("/funds/122639")).toBeNull();
-    expect(faqForPath("/funds/screener")).toBeNull();
+    expect(faqForPath("/funds/screener")!.id).toBe("mutual-fund-screener");   // task #739: the screener has its own set now, never the Mutual funds one
   });
 });

@@ -165,6 +165,9 @@ def _benchmark(b: Dict[str, Any]) -> Dict[str, Any]:
             "value": rnd(m.get("value"), 2), "provider": _s(m.get("provider")), "scope": _s(m.get("scope")), "method": _s(m.get("method")),
             "positiveCount": rnd(m.get("positiveCount"), 0), "observedCount": rnd(m.get("observedCount"), 0), "universeCount": rnd(m.get("universeCount"), 0),
             "partial": True if m.get("partial") is True else None, "asOf": _s(m.get("asOf")),
+            # 3.6.22: a reported benchmark set aside as implausible (provider, scope, value, reason), shown and counted by audit-prism
+            "setAside": _drop_none({"provider": _s(_d(m.get("setAside")).get("provider")), "scope": _s(_d(m.get("setAside")).get("scope")),
+                                    "value": rnd(_d(m.get("setAside")).get("value"), 2), "reason": _s(_d(m.get("setAside")).get("reason"))}) or None,
         }, keep=("value",))
     return _drop_none({"note": _s(b.get("note")), "metrics": metrics})
 

@@ -4,7 +4,7 @@ import { fromYears, priceFrom, priceLastMonths } from "../lib/chartAxis";
 import { Icon } from "../lib/icons";
 import { Gate, LockTier, OpenAccess } from "../components/Gate";
 import { useReportBasis, useReportPeriod } from "../lib/reportView";
-import { HowToRead, Info, InfoTerm } from "../components/Info";
+import { Info, InfoTerm } from "../components/Info";
 import { PriceChart } from "../charts/PriceChart";
 import { IntradayChart } from "../charts/IntradayChart";
 import { FinChart, type FinKind } from "../charts/FinChart";
@@ -20,7 +20,7 @@ import { useAuth } from "../lib/auth";
 import { finTiles, yoy } from "./derive";
 import { PL_INFO, PL_LABEL, plCell } from "./plDefinitions";
 import { useUI, type Plan } from "../lib/ui";
-import { Plain } from "../components/Plain";
+import { NoteDot, SimpleDot } from "../components/DotNote";
 import { ChartZoom } from "../components/ChartZoom";
 import { TabGroup } from "../components/TabGroup";
 import { ForecastCard } from "./ForecastCard";
@@ -54,19 +54,30 @@ export function CountChips({ counts }: { counts: HeadCount[] }) {
  *  Developer file 47 (founder, 27 Nov 2026: "why are we showing two headings in each section ... the main headings are way too big and no need to write the
  *  company name"): one plain heading, the section's name, at a modest size, with the number before it and the plan chip after it; the old second heading
  *  (often a question with the company's name) is gone, and the one-line description stays under it, small. */
-export function SectionHead({ id, no, icon, tier, sub, aside, counts }: { id: string; no: string; icon: string; tier?: "basic" | "silver" | "gold"; sub?: string; aside?: React.ReactNode; counts?: HeadCount[] }) {
+export function SectionHead({ id, no, icon, tier, sub, aside, counts, simple, note, noteTitle, how }: { id: string; no: string; icon: string; tier?: "basic" | "silver" | "gold"; sub?: string; aside?: React.ReactNode; counts?: HeadCount[];
+  /** task #725 (change 24): the section's "In simple words", a coloured dot after the title */ simple?: { tone?: "info" | "good" | "warn"; text: React.ReactNode } | null;
+  /** task #725 (change 29): a long grey note, a grey dot at the end of the description line */ note?: React.ReactNode; noteTitle?: string;
+  /** task #725 (change 22): "How to read this", a link at the end of the description line; its text opens under the title */ how?: React.ReactNode }) {
   // developer file 41: a report section's number comes from the one order in lib/sectionNav (pass its name only); "07 · Name" still works elsewhere
   const n = sectionNo(id), m = /^(\d{1,2})\s*·\s*(.+)$/.exec(no) ?? (n ? [no, n, HEADING[id] ?? no] : null);   // developer file 48: a report section's heading from HEADING
+  const [howOpen, setHowOpen] = useState(false);
+  const howId = `${id}-how`;
+  const desc = !!(counts?.length || sub || note || how);
   return (
+    <>
     <div className="sh" id={id} style={{ "--sc": "var(--gold)" } as React.CSSProperties}>
       <div className="sh-l">
         {m ? <span className="sh-n" aria-hidden="true">{m[1]}</span> : <div className="sh-ic"><Icon name={icon} /></div>}
-        <div className="sh-t"><div className="sh-tl"><h2>{m ? m[2] : no}</h2>{tier && <LockTier tier={tier} />}</div>
-          {(counts?.length || sub) ? <p className="sh-desc">{counts?.length ? <CountChips counts={counts} /> : null}{counts?.length && sub ? <span className="sh-dot" aria-hidden="true">·</span> : null}{sub ? <span>{sub}</span> : null}</p> : null}
+        <div className="sh-t"><div className="sh-tl"><h2>{m ? m[2] : no}</h2>{simple ? <SimpleDot tone={simple.tone}>{simple.text}</SimpleDot> : null}{tier && <LockTier tier={tier} />}</div>
+          {desc ? <p className="sh-desc">{counts?.length ? <CountChips counts={counts} /> : null}{counts?.length && sub ? <span className="sh-dot" aria-hidden="true">·</span> : null}{sub ? <span>{sub}</span> : null}
+            {how ? <button type="button" className="sh-how" aria-expanded={howOpen} aria-controls={howId} onClick={() => setHowOpen((o) => !o)}>How to read this</button> : null}
+            {note ? <NoteDot title={noteTitle}>{note}</NoteDot> : null}</p> : null}
         </div>
       </div>
       {aside ? <div className="sh-r">{aside}</div> : null}
     </div>
+    {how && howOpen ? <div className="sh-howb" id={howId}>{how}</div> : null}
+    </>
   );
 }
 
@@ -108,9 +119,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
   };
   return (
     <section className="block">
-      <SectionHead id="price" no="Price & technicals" icon="line" tier="basic" sub="Intraday bars from Dhan for 1D, 5D and 1M; daily closes up to one year, weekly closes beyond. Hover the chart for detail." />
-      {intra && idata?.series && chg != null && <Plain tone={chg >= 0 ? "good" : "warn"}>Since the open {idata.sessions.length > 1 ? "of " + istDay(idata.sessions[0]) : "on " + istDay(idata.session ?? "")}, the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 2)}%.</Plain>}
-      {!intra && chg != null && <Plain tone={chg >= 0 ? "good" : "warn"}>Over this period the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 1)}%.{t?.vsEma200Pct != null && <> It trades {nf(Math.abs(t.vsEma200Pct), 1)}% {t.vsEma200Pct < 0 ? "below" : "above"} its 200-day average, {longTrend(t)}.</>}</Plain>}
+      <SectionHead id="price" no="Price & technicals" icon="line" tier="basic" sub="Intraday bars from Dhan for 1D, 5D and 1M; daily closes up to one year, weekly closes beyond. Hover the chart for detail." simple={((intra && idata?.series && chg != null) ? { tone: chg >= 0 ? "good" : "warn", text: <>Since the open {idata.sessions.length > 1 ? "of " + istDay(idata.sessions[0]) : "on " + istDay(idata.session ?? "")}, the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 2)}%.</> } : (!intra && chg != null) ? { tone: chg >= 0 ? "good" : "warn", text: <>Over this period the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 1)}%.{t?.vsEma200Pct != null && <> It trades {nf(Math.abs(t.vsEma200Pct), 1)}% {t.vsEma200Pct < 0 ? "below" : "above"} its 200-day average, {longTrend(t)}.</>}</> } : null)} />
       <div className="grid g3">
         <div className="card acc acc-key span2">
           <div className="stats">
@@ -267,13 +276,11 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
   const last = tbl.periods.length - 1;
   return (
     <section className="block">
-      <SectionHead id="financials" no="Financials" icon="bars" tier="basic" sub={`${f.meta.statement === "consolidated" ? "Consolidated" : "Standalone"}, ₹ crore. L Cr = lakh crore. FY = April–March. Point at or tap a row's name for what it means.`} />
-      <HowToRead>
-        <p>Each row is a line from the company's filed statements, in ₹ crore; the newest period is on the right. Yearly shows financial years
+      <SectionHead id="financials" no="Financials" icon="bars" tier="basic" sub={`${f.meta.statement === "consolidated" ? "Consolidated" : "Standalone"}, ₹ crore. L Cr = lakh crore. FY = April–March. Point at or tap a row's name for what it means.`} simple={(() => { const [rv, np, , mg] = tiles; return rv.delta != null && np.delta != null ? { tone: np.delta >= 0 ? "good" : "warn", text: <>Sales {rv.delta >= 0 ? "grew" : "fell"} {nf(Math.abs(rv.delta), 1)}% last year and profit {np.delta >= 0 ? "rose" : "fell"} {nf(Math.abs(np.delta), 1)}%.{typeof mg.value === "number" && <> Out of every ₹100 of sales, about ₹{nf(mg.value, 1)} is kept as profit.</>}</> } : null; })()}
+        how={<>        <p>Each row is a line from the company's filed statements, in ₹ crore; the newest period is on the right. Yearly shows financial years
           (April to March), Quarterly the last quarters of the profit and loss. Consolidated counts the company with its subsidiaries; Standalone counts
           the parent company alone. Both settings are shared with 06 Trends.</p>
-        <p>Point at, tap or move the keyboard focus to a row's name to see what the line means.</p>
-      </HowToRead>
+        <p>Point at, tap or move the keyboard focus to a row's name to see what the line means.</p></>} />
       {/* developer file 47 (founder, 27 Nov 2026: "highlight the forecast in section 5, and the 4 boxes are way too big"): the forecast is a gold band under
           the heading (it sat at the heading's right, leaving the left half empty), and the four key figures are one strip of four cells with a small trend line
           (they were four 155 px tiles whose trend lines were too faint to see) */}
@@ -286,7 +293,6 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
           </div>))}
         </div>
       </div>
-      {(() => { const [rv, np, , mg] = tiles; return rv.delta != null && np.delta != null ? <Plain tone={np.delta >= 0 ? "good" : "warn"}>Sales {rv.delta >= 0 ? "grew" : "fell"} {nf(Math.abs(rv.delta), 1)}% last year and profit {np.delta >= 0 ? "rose" : "fell"} {nf(Math.abs(np.delta), 1)}%.{typeof mg.value === "number" && <> Out of every ₹100 of sales, about ₹{nf(mg.value, 1)} is kept as profit.</>}</Plain> : null; })()}
       {!chosen && wasAutomatic(sym) && basis === "standalone" && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Showing standalone accounts ({f.yearly.pl.periods.length} years) because this company's consolidated accounts cover far fewer. Press Consolidated to see the group's accounts.</p>}
       {shownBasis && shownBasis !== basis && chosen && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>This section now shows {shownBasis} accounts; the rest of this page uses {basis} accounts.</p>}
       {f.yearly.pl.periods.length > 0 && f.yearly.pl.periods.length < 5 && (chosen || !wasAutomatic(sym)) && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Only {f.yearly.pl.periods.length} year{f.yearly.pl.periods.length === 1 ? "" : "s"} of {shownBasis} statements are available for this company (it may be newly listed, or have started publishing these accounts recently).</p>}
@@ -310,7 +316,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
           : kind === "bs" ? <><span><i style={{ background: "var(--c1)" }} />Equity + reserves</span><span><i style={{ background: "var(--c2)" }} />Borrowings</span><span><i style={{ background: "var(--c4)" }} />Other liabilities</span></>
             : <><span><i style={{ background: "var(--c3)" }} />Operating</span><span><i style={{ background: "var(--c2)" }} />Investing</span><span><i style={{ background: "var(--c4)" }} />Financing</span><span><i className="ln" style={{ background: "var(--c1)" }} />Free cash flow</span></>}</div>
         </ChartZoom>
-        <div style={{ marginTop: 24 }}><HScroll className="" label="table"><table>
+        <div className="fin-tbl" style={{ marginTop: 24 }}><HScroll className="" label="table"><table>
           <thead><tr><th className="fp-l">₹ Cr</th>{tbl.periods.map((p, i) => <th key={p} className={i === last ? "latest" : ""}>{p}</th>)}{kind === "q" ? <><th>vs last qtr</th><th>vs year ago</th></> : kind !== "cf" && <th>vs last year</th>}<th>Trend</th></tr></thead>
           <tbody>{rows.map(([k, label, tot]) => { const v = tbl.rows[k], y = yoy(v), y4 = kind === "q" ? yoy(v, 4) : null; const cell = (g: number | null) => <td className={g == null ? "" : g >= 0 ? "pos" : "neg"}>{g == null ? "—" : signed(g, 1)}</td>; return (
             <tr key={k} className={tot ? "tot" : ""} data-row-key={k}><td className="fp-l">{kind === "bs" || kind === "cf" ? label : <InfoTerm g={PL_INFO[k]}>{PL_LABEL[k] ?? label}</InfoTerm>}</td>{v.map((x, i) => <td key={i} className={i === last ? "latest" : ""}>{plCell(k, x)}</td>)}{kind === "q" ? <>{cell(y)}{cell(y4)}</> : kind !== "cf" && cell(y)}<td><Spark values={v} color="var(--muted)" w={76} h={24} /></td></tr>); })}</tbody>

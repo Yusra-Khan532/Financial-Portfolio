@@ -55,16 +55,15 @@ describe("R13, 08 Ratios: the date on its own line under the value", () => {
   });
 });
 
-describe("R12, 04 Quarter: two narrow change columns, not two lines under each figure", () => {
+describe("R12, 04 Quarter, changed by task #725 (change 32): both changes in small type under each latest figure, not two columns of their own", () => {
   const src = read("stock/Sections4.tsx");
-  it("the table has 'vs last quarter' and 'vs year ago' columns after the latest figure, and no change lines under it", () => {
-    expect(src).toContain('<th className="qtt-c" scope="col">vs last quarter</th><th className="qtt-c" scope="col">vs year ago</th>');
-    expect(src).not.toContain('className="chgs"');
-    expect(src).toContain("latest quarter’s change in its own two columns");
-    expect(src).toMatch(/cell\(qoq, "vs last quarter", [^)]*\)\}\{cell\(yoyC, "vs year ago"/);
+  it("the latest heading names the two changes; each latest figure carries them under it; no change columns", () => {
+    expect(src).not.toContain('<th className="qtt-c" scope="col">vs last quarter</th>');
+    expect(src).toContain('<small className="qtt-subh">change vs last quarter · vs year ago</small>');
+    expect(src).toMatch(/<span className="qtt-chgs">\{part\(qoq, "vs last quarter", [^)]*\)\}<i aria-hidden="true">·<\/i>\{part\(yoyC, "vs year ago"/);
   });
   it("a missing change is a dash with its reason, never a blank", () => {
-    expect(src).toContain('<span className="faint" title={why} aria-label={`No figure: ${why}`}>—</span>');
+    expect(src).toContain('<span className="faint" title={why} aria-label={`${label}: no figure, ${why}`}>—</span>');
   });
 });
 

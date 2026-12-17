@@ -83,6 +83,9 @@ export function Histo({ counts, from, binWidth }: { counts: number[]; from: numb
   );
 }
 
+/** Task #725 (change 4): where a tick's label sits. Centred on its line, unless the zero line's label is closer than a label's height: then it sits just
+ *  above its line (or just below, for a line under zero), so "+1%" and "0%" no longer print on top of each other. */
+export const boxTickY = (y: number, zeroY: number | null): number => (zeroY == null || Math.abs(y - zeroY) >= 13 ? y + 3.5 : y < zeroY ? y - 3 : y + 13);
 /* ---------- box plot per year ---------- */
 export type BoxRow = { year: number; q1: number; median: number; q3: number; low: number; high: number; outliers: number[] };
 export function Box({ years }: { years: BoxRow[] }) {
@@ -98,7 +101,7 @@ export function Box({ years }: { years: BoxRow[] }) {
     <div className="mb">
       <Readout>{y ? <><b>{y.year}</b> <span>middle half {sgn(y.q1, 2)}% to {sgn(y.q3, 2)}%</span> <span>median {sgn(y.median, 2)}%</span> <span>range {sgn(y.low, 1)}% to {sgn(y.high, 1)}%</span></> : <span>Box: the middle half of the year's daily moves. Line: median. Dots: unusual days.</span>}</Readout>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Daily moves by year" onMouseLeave={() => setHv(null)}>
-        {ticks.map((x) => <g key={x}><line x1={pl} x2={W - pr} y1={Y(x)} y2={Y(x)} stroke={x === 0 ? "var(--border-strong)" : GRID} strokeDasharray={x === 0 ? "" : "3 5"} /><text x={pl - 6} y={Y(x) + 3.5} textAnchor="end" fontSize="11" fill={AX} fontFamily="var(--mono)">{sgn(x, 0)}%</text></g>)}
+        {ticks.map((x) => <g key={x}><line x1={pl} x2={W - pr} y1={Y(x)} y2={Y(x)} stroke={x === 0 ? "var(--border-strong)" : GRID} strokeDasharray={x === 0 ? "" : "3 5"} /><text x={pl - 6} y={boxTickY(Y(x), x === 0 ? null : Y(0))} textAnchor="end" fontSize="11" fill={AX} fontFamily="var(--mono)">{sgn(x, 0)}%</text></g>)}
         {years.map((b, i) => <g key={b.year} opacity={hv == null || hv === i ? 1 : 0.5} onMouseEnter={() => setHv(i)}>
           <line x1={X(i)} x2={X(i)} y1={Y(b.high)} y2={Y(b.low)} stroke="var(--faint)" />
           <rect x={X(i) - bw / 2} y={Y(b.q3)} width={bw} height={Math.max(2, Y(b.q1) - Y(b.q3))} rx="3" fill="color-mix(in srgb, var(--k1) 18%, var(--s1))" stroke="var(--k1)" />
@@ -123,7 +126,15 @@ export const labelLines = (label: string, room: number): string[] => {
 };
 /** `fit`: drawn at the box's own width when every step gets at least 64 px (a few steps, as the cash bridge's four on a phone), so it needs no
  *  sideways scroll; otherwise 1000 units across, which a phone scrolls inside the box (developer file 41). */
-export function Waterfall({ steps, fmt, height = 280, w: W0 = 1000, fit }: { steps: Step[]; fmt: (x: number) => string; height?: number; w?: number; fit?: boolean }) {
+/** Task #725 (change 26): what a cash-bridge bar means, in a short line under its name (wide boxes only). */
+export const bridgeMeaning = (name: string, neg: boolean): string =>
+  /operat/i.test(name) ? (neg ? "Cash the business used" : "Cash the business made")
+  : /invest/i.test(name) ? (neg ? "Net spent on investments" : "Net received from investments")
+  : /financ/i.test(name) ? (neg ? "Net paid to lenders and shareholders" : "Net raised from lenders and shareholders")
+  : /change/i.test(name) ? (neg ? "Cash used in the year" : "Cash added in the year") : "";
+/** `bridge` (task #725, change 26, the cash bridge in 05): wider bars with dashed links between them, every amount with ₹ and Cr and its sign
+ *  ("+₹1.92 L Cr", "−₹51,549 Cr"; `fmt` gives the number), and a short line on what each bar means where the slot is wide enough. */
+export function Waterfall({ steps, fmt, height = 280, w: W0 = 1000, fit, bridge = false }: { steps: Step[]; fmt: (x: number) => string; height?: number; w?: number; fit?: boolean; bridge?: boolean }) {
   const [hv, setHv] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null), [cw, setCw] = useState(0);
   useEffect(() => {
@@ -135,21 +146,26 @@ export function Waterfall({ steps, fmt, height = 280, w: W0 = 1000, fit }: { ste
   }, [fit]);
   const W = fit && cw && cw / steps.length >= 64 ? cw : W0;
   const svg = useRef<SVGSVGElement>(null), k = usePxPerUnit(svg, W), kk = Math.min(1, k);   // the type stays 11 px when the chart is drawn smaller (a phone)
-  const H = height, pl = 12, pr = 12, pt = 24, pb = 44 / kk, n = steps.length;
+  const H = height, pl = 12, pr = 12, pt = 24, n = steps.length, wideStep = (W - pl - pr) / n, pb = (bridge && wideStep >= 150 ? 58 : 44) / kk;
   const bars = useMemo(() => { let run = 0; return steps.map((s) => { if (s.total) { run = s.value; return { from: 0, to: s.value, end: s.value }; } const from = run; run += s.value; return { from, to: run, end: run }; }); }, [steps]);
   const all = bars.flatMap((b) => [b.from, b.to, 0]);
   const lo = Math.min(...all), hi = Math.max(...all), span = hi - lo || 1;
-  const step = (W - pl - pr) / n, bw = Math.min(54, step * 0.62), X = (i: number) => pl + (i + 0.5) * step, Y = (x: number) => pt + (1 - (x - lo) / span) * (H - pt - pb);
+  const step = (W - pl - pr) / n, bw = bridge ? Math.max(24, Math.min(112, step * 0.38)) : Math.min(54, step * 0.62), X = (i: number) => pl + (i + 0.5) * step, Y = (x: number) => pt + (1 - (x - lo) / span) * (H - pt - pb);
+  const wide = bridge && step >= 150;
+  const amount = (v: number, total?: boolean) => (bridge ? (v < 0 ? MINUS : "+") + "₹" + fmt(Math.abs(v)) + " Cr" : total ? fmt(v) : (v > 0 ? "+" : "") + fmt(v));
   return (
     <div className="mb" ref={box}>
       <svg ref={svg} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Waterfall chart" onMouseLeave={() => setHv(null)}>
         <line x1={pl} x2={W - pr} y1={Y(0)} y2={Y(0)} stroke="var(--border-strong)" />
         {steps.map((s, i) => { const b = bars[i], top = Y(Math.max(b.from, b.to)), bot = Y(Math.min(b.from, b.to)); const col = s.total ? "var(--c1)" : s.value >= 0 ? "var(--gain)" : "var(--loss)";
           return <g key={s.label + i} opacity={hv == null || hv === i ? 1 : 0.5} onMouseEnter={() => setHv(i)}>
-            {i > 0 && <line x1={X(i - 1) + bw / 2} x2={X(i) - bw / 2} y1={Y(bars[i - 1].end)} y2={Y(bars[i - 1].end)} stroke="var(--border-strong)" />}
-            <rect x={X(i) - bw / 2} y={top} width={bw} height={Math.max(2, bot - top)} rx="3" fill={col} />
-            <text x={X(i)} y={top - 6} textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--text)" fontFamily="var(--mono)">{s.total ? fmt(s.value) : (s.value > 0 ? "+" : "") + fmt(s.value)}</text>
-            {labelLines(s.label, step * k - 8).map((ln, j) => <text key={j} x={X(i)} y={H - (24 - j * 13) / kk} textAnchor="middle" fontSize="11" fill={AX}>{ln}</text>)}
+            {i > 0 && <line x1={X(i - 1) + bw / 2} x2={X(i) - bw / 2} y1={Y(bars[i - 1].end)} y2={Y(bars[i - 1].end)} stroke="var(--border-strong)" strokeDasharray={bridge ? "4 4" : undefined} />}
+            <rect x={X(i) - bw / 2} y={top} width={bw} height={Math.max(2, bot - top)} rx={bridge ? 4 : 3} fill={col} />
+            <text x={X(i)} y={top - 6} textAnchor="middle" fontSize={wide ? 12 : 11} fontWeight={bridge ? 700 : 600} fill="var(--text)" fontFamily="var(--mono)">{amount(s.value, s.total)}</text>
+            {wide
+              ? <><text x={X(i)} y={H - 38} textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--muted)">{s.label}</text>
+                <text className="wf-mean" x={X(i)} y={H - 23} textAnchor="middle" fontSize="11" fill={AX}>{bridgeMeaning(s.label, s.value < 0)}</text></>
+              : labelLines(s.label, step * k - 8).map((ln, j) => <text key={j} x={X(i)} y={H - (24 - j * 13) / kk} textAnchor="middle" fontSize="11" fontWeight={bridge ? 600 : undefined} fill={bridge ? "var(--muted)" : AX}>{ln}</text>)}
             <rect x={X(i) - step / 2} y={pt} width={step} height={H - pt} fill="transparent" /></g>; })}
       </svg>
     </div>

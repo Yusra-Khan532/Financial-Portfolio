@@ -14,9 +14,10 @@ describe("task #372: the score filter on top, headings in proportion, a crown", 
   it("the score group is the first group and comes first on the page, under Quick shortlist", () => {
     expect(GROUPS[0].id).toBe("score");
     const i = (t: string) => panel.indexOf(t);
-    expect(i('id="mfs-sec-short"')).toBeLessThan(i('<FilterGroup id="score"'));
-    expect(i('<FilterGroup id="score"')).toBeLessThan(i('id="mfs-sec-start"'));
-    expect(i('id="mfs-sec-start"')).toBeLessThan(i('<FilterGroup id="type"'));
+    // task #740: the groups are under the filter bar's "+ More filters" (Type and category moved to the bar's row; "Instrument and status" starts "Start here")
+    expect(i("id={`mfs-sec-short${sfx}`}")).toBeLessThan(i('<FilterGroup id="score"'));
+    expect(i('<FilterGroup id="score"')).toBeLessThan(i("id={`mfs-sec-start${sfx}`}"));
+    expect(i("id={`mfs-sec-start${sfx}`}")).toBeLessThan(i('<FilterGroup id="status"'));
   });
   it("section headings are bigger than the group titles, by 1.2 to 1.4 times", () => {
     const sec = /\.mfs-panel \.mfs-sec \{[^}]*font: 700 var\((--fs-\d+)\)/.exec(css)![1];

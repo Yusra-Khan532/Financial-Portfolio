@@ -3,7 +3,7 @@
 // pre-issue shareholders' 6-month and 1-year lock-ins (counted from the allotment date). Describes what was traded; never advises.
 import { Link } from "react-router";
 import { MINUS, nf } from "../../lib/format";
-import { crIn, dayIn, useStockDeals, type Deal } from "../../lib/deals";
+import { crIn, dayIn, dealsHref, useStockDeals, type Deal } from "../../lib/deals";
 import "../../styles/deals.css";
 
 export type LockIn = { key: string; label: string; date: string };
@@ -77,10 +77,10 @@ export function DealsSinceListing({ symbol, listingDate, timetable }: { symbol: 
           {once.length > 0 && <div className="bbd-cpt"><table data-pin-head className="ia-t"><caption className="sr-only">Bulk and block deals since listing</caption>
             <thead><tr><th scope="col">Date</th><th scope="col">Client</th><th scope="col">Action</th><th scope="col" className="r">Qty</th><th scope="col" className="r">Price</th><th scope="col" className="r">Value</th><th scope="col">Note</th></tr></thead>
             <tbody>{once.slice(0, 50).map((r) => <tr key={r.id}><td>{dayIn(r.day)}<small>{r.kind === "block" ? "Block" : "Bulk"}</small></td>
-              <td className="bbd-ct">{r.clientKey ? <Link to={`/ipo?view=deals&client=${encodeURIComponent(r.clientKey)}`}>{r.client}</Link> : MINUS}</td>
+              <td className="bbd-ct">{r.clientKey ? <Link to={dealsHref({ client: r.clientKey })}>{r.client}</Link> : MINUS}</td>
               <td><span className={"bbd-b " + (r.side ?? "")}>{r.side === "buy" ? "Buy" : "Sell"}</span></td><td className="r">{nf(r.qty, 0)}</td>
               <td className="r">{r.price != null ? "₹" + nf(r.price, 2) : MINUS}</td><td className="r">{crIn(r.valueCr)}</td><td>{marked.get(r.id) ?? ""}</td></tr>)}</tbody></table></div>}
-          <p className="muted bbd-irn">Source: NSE's bulk and block deal files. A block deal NSE also lists as a bulk deal is counted once. <Link to={`/ipo?view=deals&q=${encodeURIComponent(symbol)}&period=1y`}>Every deal in {symbol} →</Link></p>
+          <p className="muted bbd-irn">Source: NSE's bulk and block deal files. A block deal NSE also lists as a bulk deal is counted once. <Link to={dealsHref({ q: symbol, period: "1y" })}>Every deal in {symbol} →</Link></p>
         </>;
       })()}
     </section>

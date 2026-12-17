@@ -4,7 +4,7 @@
 import { Icon } from "../../lib/icons";
 import { PRISM_NAME, PRISM_NOTE, reportIncomeNote, incomeWord, notRatedReason, prismReview } from "../../lib/prism";
 import { istTime, LabelChip, StatusChip, type ReportActions } from "./pzr/Hero";
-import { CardTop } from "./pzr/CardTop";
+import { CardTop, Viewer } from "./pzr/CardTop";
 export { reportRef } from "./pzr/CardTop";
 import { FactorExplorer } from "./pzr/Factors";
 import { PRISM_DISCLAIMER, PzHead } from "./pzr/Shell";
@@ -13,6 +13,7 @@ import { Notes, Peers } from "./pzr/Health";
 import { HistoryCharts, HistoryTables } from "./pzr/History";
 import { Technical } from "./pzr/Technical";
 import "../../styles/prism-technical.css";
+import "../../styles/prism726.css";   // task #726 (Prism report pack of 14 Dec 2026): the 20 fixes, scoped to this report (.pzr-rep, .ph-prism)
 import type { PrismReport } from "../../lib/prism";
 import { DiscDrop } from "../DiscDrop";
 
@@ -65,6 +66,8 @@ export function PrismReportView({ report, actions = {}, example = false }: { rep
         <DiscDrop className="pzr-disc" tag="h4" lead="Information only, not investment advice.">
           <p>{PRISM_DISCLAIMER}</p><p className="pzr-disc-n">{PRISM_NOTE} Information only, not investment advice.</p></DiscDrop>
       </footer>
+      {/* task #726 (change 8): the "Prepared for" stamp at the end of the report, as small print, without the member's name or role */}
+      {!example && <Viewer report={report} />}
     </article>
   );
 }

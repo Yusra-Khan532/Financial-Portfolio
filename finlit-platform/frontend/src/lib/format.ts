@@ -1,6 +1,9 @@
 // Indian number formatting used across the site (₹, lakh/crore grouping, true minus sign).
 import { capBucket } from "./capBuckets";
 export const MINUS = "−";
+/** Task #725 (change 17): a hyphen used as a minus sign before a number in a sentence ("-0.03%") becomes the true minus sign ("−0.03%");
+ *  ranges and words ("2-3", "year-on-year") are left alone, since only a hyphen at the start or after a space, "(", ":" or "=" is changed. */
+export const trueMinus = (text: string): string => text.replace(/(^|[\s(:=])-(\d)/g, "$1" + MINUS + "$2");
 
 // One formatter per number of decimals, made once: toLocaleString with options builds a new one on every call, which was a quarter of a second of
 // a phone's time on the All IPOs list (27 Nov 2026). The output is the same.

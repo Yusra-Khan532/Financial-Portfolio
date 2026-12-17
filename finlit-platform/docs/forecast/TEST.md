@@ -259,7 +259,10 @@ These are the measured results; they describe past accuracy, not future results.
 1. **Revenue, annual, 1-5 years: the combination** (median of drift, damped trend and Theta). Lowest or within 0.5 points of the lowest MdAPE
    among the engine's models at every horizon; beats naive by 2.3-3.9 points with intervals that exclude 0 at 1-4 years (1.5 points at 5
    years, interval includes 0); level with the FinLit model at 1 and 3 years. Show it beside "Our model", not instead of it.
-2. **Profit, annual: the latest year held flat (naive) as the statistical estimate**, with its measured range. No model beat it by a reliable
+2. **Profit, annual: the latest year held flat (naive) as the statistical estimate**, with its measured range. (Superseded on 15 Dec 2026 by the
+   owner's decision, known issue "cz": a flat estimate gave every company the same 0% profit and EPS growth, so the page now shows each year's revenue
+   estimate x the company's median net margin of its latest 3 years, and the nightly test scores it against naive; docs/forecast/API.md, "Yearly net
+   profit". This part 1 test, scripts/forecast_test.py, did not include that model.) No model beat it by a reliable
    margin at any horizon, and naive is lowest at 2, 4 and 5 years. Say on the page that past tests found no statistical model better than
    the latest figure for profit. The FinLit model ("Our model") was 1.3 points closer at 1 year, so the page already shows the better 1-year
    reference; at 5 years it was 10 points further off than naive. When the latest year is a loss, show the flat estimate without a range and

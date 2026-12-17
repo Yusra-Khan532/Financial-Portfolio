@@ -15,7 +15,8 @@ export type MenuIntent = MenuState & {
   /** `force` (task #630): close after the delay even when the menu was clicked open (the side menu's flyouts). */
   hoverIn: (id: string) => void; keep: () => void; hoverOut: (force?: boolean) => void; click: (id: string) => void;
   restIntent: (id: string, x: number, y: number) => void; leaveRow: () => void; scrolled: () => void;
-  pinOpen: (id: string) => void; closeIf: (id: string) => void; closeAll: () => void;
+  /** `quiet` (task #732): the menu closed by Esc or by a second click does not open again on hover until the pointer has left its trigger. */
+  pinOpen: (id: string) => void; closeIf: (id: string) => void; closeAll: (quiet?: string) => void;
 };
 
 const isTop = (id: string | null) => !!id && id.startsWith("top:");
@@ -23,7 +24,7 @@ const isTop = (id: string | null) => !!id && id.startsWith("top:");
 export function useMenuIntent(timing: { readonly [K in keyof typeof TIMING]: number } = TIMING): MenuIntent {
   const [state, setState] = useState<MenuState>({ open: null, pinned: false });
   const cur = useRef(state);
-  const t = useRef({ open: 0, close: 0, scrollUntil: 0, hoverAt: 0, anchor: null as null | { id: string; x: number; y: number } });
+  const t = useRef({ open: 0, close: 0, scrollUntil: 0, hoverAt: 0, anchor: null as null | { id: string; x: number; y: number }, quiet: null as string | null });
   const set = (next: Partial<MenuState>) => { cur.current = { ...cur.current, ...next }; setState(cur.current); };
   const clear = () => { window.clearTimeout(t.current.open); window.clearTimeout(t.current.close); };
   useEffect(() => () => clear(), []);
@@ -31,6 +32,7 @@ export function useMenuIntent(timing: { readonly [K in keyof typeof TIMING]: num
     const openNow = (id: string) => { clear(); set({ open: id }); };
     const hoverOut = (force = false) => {
       window.clearTimeout(t.current.open);
+      t.current.quiet = null;   // the pointer left the trigger: hover may open it again
       const top = isTop(cur.current.open);
       if (cur.current.pinned && !top && !force) return;
       window.clearTimeout(t.current.close);
@@ -38,6 +40,7 @@ export function useMenuIntent(timing: { readonly [K in keyof typeof TIMING]: num
     };
     return {
       hoverIn(id: string) {
+        if (t.current.quiet === id) return;   // task #732 (QA Q01): just closed by Esc or a click: a hover never opens it again straight away
         window.clearTimeout(t.current.close);
         if ((cur.current.pinned && !isTop(id)) || cur.current.open === id) return;
         if (cur.current.open) { t.current.hoverAt = Date.now(); openNow(id); return; }          // a menu is open: switch at once, no second wait
@@ -54,8 +57,8 @@ export function useMenuIntent(timing: { readonly [K in keyof typeof TIMING]: num
           else { t.current.hoverAt = 0; set({ open: id, pinned: true }); }
           return;
         }
-        if (cur.current.open === id && cur.current.pinned) set({ open: null, pinned: false });
-        else set({ open: id, pinned: true });
+        if (cur.current.open === id && cur.current.pinned) { t.current.quiet = id; set({ open: null, pinned: false }); }
+        else { t.current.quiet = null; set({ open: id, pinned: true }); }
       },
       restIntent(id: string, x: number, y: number) {
         window.clearTimeout(t.current.close);
@@ -75,7 +78,7 @@ export function useMenuIntent(timing: { readonly [K in keyof typeof TIMING]: num
       },
       pinOpen(id: string) { clear(); set({ open: id, pinned: true }); },
       closeIf(id: string) { if (cur.current.open === id) set({ open: null, pinned: false }); },
-      closeAll() { clear(); t.current.anchor = null; if (cur.current.open || cur.current.pinned) set({ open: null, pinned: false }); },
+      closeAll(quiet?: string) { clear(); t.current.anchor = null; if (quiet) t.current.quiet = quiet; if (cur.current.open || cur.current.pinned) set({ open: null, pinned: false }); },
     };
   }, [timing]);   // eslint-disable-line react-hooks/exhaustive-deps
   return { ...state, ...api };

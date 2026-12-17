@@ -148,8 +148,9 @@ describe("raw colours: fallbacks that can never show are gone", () => {
     const bad = cssFiles().filter((f) => !KEEP.some((k) => f.replace(/\\/g, "/").endsWith(k))).filter((f) => re.test(noComments(readFileSync(f, "utf8"))));
     expect(bad.map((f) => f.slice(SRC.length))).toEqual([]);
   });
-  it("the price label on the price charts reads the Prism ink token (the same #1A1405 in both themes)", () => {
-    for (const f of ["charts/IntradayChart.tsx", "charts/PriceChart.tsx"]) { const t = read(f); expect(t).toContain('fill: css("--ui-on-prism")'); expect(t).not.toMatch(/#1A1405/i); }
+  // task #725 (change 3): the label's ink follows its gold tag (white on the light theme's dark gold, the Prism ink on the dark theme's bright gold)
+  it("the price label on the price charts takes the ink that reads on its gold tag (lib/svg inkOn)", () => {
+    for (const f of ["charts/IntradayChart.tsx", "charts/PriceChart.tsx"]) { const t = read(f); expect(t).toContain('fill: inkOn(css("--gold"))'); expect(t).not.toMatch(/#1A1405/i); }
     expect(read("styles/ui-tokens.css")).toMatch(/--ui-on-prism: #1A1405;/);
   });
 });

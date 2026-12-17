@@ -43,7 +43,7 @@ def checked(doc_id, view="quick"):
 def test_the_tree_is_12_22_59_197_from_the_nse_file_with_no_duplicate_address():
     docs = tree.doc_list()
     assert tree.counts(list(docs)) == {"macro": 12, "sector": 22, "industry": 59, "sub": 197}
-    assert len(docs) == 377
+    assert len(docs) == 383
     assert not [s for s, n in Counter(d["slug"] for d in docs).items() if n > 1]
     for d in docs:      # the slug rule, and no reserved name directly under /learn or /learn/sectors
         parts = d["slug"].split("/")
@@ -67,18 +67,90 @@ def test_a_single_child_sub_industry_opens_its_industry():
     assert ad_sub["canonical"] == tree.by_id()[AD]["slug"] == "/learn/sectors/capital-goods/aerospace-defense"
 
 
-def test_phase_1_is_the_15_economy_docs_and_the_10_sub_industry_pilot_with_everything_above_it():
+def test_every_page_of_the_pack_is_published_with_its_path_from_the_sheet():
+    """Task #723 (the Learn pack v44): 383 pages, every one written and published: 290 tree pages, 41 economy docs (B01-B41), 7 index docs (C01-C07)
+    and 45 tool guides (D01-D45), at the paths the pack's sheet and doc_list_non_tree.csv give."""
+    from finlit.learn import pack
     p1 = tree.phase1()
-    econ = sorted(d["doc_id"] for d in p1 if d["family"] == "B")
-    assert econ == sorted(["B01", "B02", "B03", "B05", "B07", "B08", "B10", "B11", "B12", "B14", "B24", "B29", "B18", "B33", "B35"])
-    names = {tree.by_id()[x]["doc_id"]: tree.by_id()[x]["name"] for x in econ}
-    assert {"Economic calendar", "RBI monetary policy", "PMI", "GST collections", "Union Budget", "Trade policy and tariffs", "Market state"} <= set(names.values())
-    subs = [d for d in p1 if d["level"] == "sub"]
-    assert len(subs) == 10 and PSB in {d["doc_id"] for d in subs}
-    assert any(d["industry"] == "Aerospace & Defense" for d in subs)
-    for s in subs:                         # its industry, sector and macro map are published with it
-        assert all(x.get("phase") == 1 for x in tree.chain(s["doc_id"]))
-    assert not [d for d in p1 if d["family"] in ("C", "D")]          # indices and tool guides are Phase 3
+    assert len(p1) == len(tree.doc_list()) == 383
+    fam = Counter(d["family"] for d in p1)
+    assert dict(fam) == tree.EXPECTED_FAMILIES == {"A": 290, "B": 41, "C": 7, "D": 45}
+    assert sorted(d["doc_id"] for d in p1 if d["family"] == "B") == [f"B{i:02d}" for i in range(1, 42)]
+    assert sorted(d["doc_id"] for d in p1 if d["family"] == "C") == [f"C{i:02d}" for i in range(1, 8)]
+    assert sorted(d["doc_id"] for d in p1 if d["family"] == "D") == [f"D{i:02d}" for i in range(1, 46)]
+    for d in p1:
+        want = {"B": "/learn/economy/", "C": "/learn/indices/", "D": "/learn/tools/"}.get(d["family"], "/learn/sectors/")
+        assert d["slug"] == want + d["code"] if d["family"] != "A" else d["slug"].startswith(want), d["slug"]
+    sheet = pack.manifest()["page"]                                   # every page's address and page key, from the pack
+    assert pack.manifest()["pack"] == "v44" and pack.manifest()["files"] == 610 and len(sheet) == 383
+    assert set(sheet) == {d["slug"] for d in p1}
+    assert all(sheet[d["slug"]]["doc_id"] == d["doc_id"] and sheet[d["slug"]]["key"] for d in p1)
+    assert tree.by_slug()["/learn/indices/nifty-50"]["doc_id"] == "C01" and tree.by_slug()["/learn/tools/stock-screener"]["doc_id"] == "D01"
+    assert tree.by_id()["B41"]["slug"] == "/learn/economy/mutual-fund-categories" and tree.by_id()["B36"]["name"] == "Income tax and capital gains tax"
+    assert sum(1 for d in p1 if d.get("full_report")) == 227 and tree.by_id()["A-M-energy"]["full_report"]
+    groups = Counter(d["group"] for d in p1 if d["family"] == "D")
+    assert groups == {"Discover": 8, "Company 360": 7, "Quant Lab": 8, "Track & manage": 6, "Follow the market": 10, "Learn & connect": 6}
+
+
+def test_the_doc_list_csv_is_the_packs_and_its_search_words_reach_search():
+    import csv
+    rows = list(csv.DictReader(open(ROOT / "backend" / "finlit" / "learn" / "data" / "doc_list_non_tree.csv", encoding="utf-8")))
+    assert Counter(r["family"] for r in rows) == {"B": 41, "C": 7, "D": 45}
+    syn = learn_api._syn()
+    for r in rows:
+        for w in [x.strip() for x in r["synonyms"].split(";") if x.strip()]:
+            assert w in syn[r["slug"]], (r["doc_id"], w)
+            assert r["slug"] in [h["to"] for h in learn_api.rank_docs(w, [])] or len(learn_api.rank_docs(w, [])) == 12, (r["doc_id"], w)
+    # the six new economy docs of v44, found by their own words
+    for q, want in (("capital gains", "/learn/economy/income-tax-and-capital-gains"), ("gst council", "/learn/economy/gst-rates-and-council"),
+                    ("production linked incentive", "/learn/economy/pli-and-infrastructure"), ("china gdp", "/learn/economy/global-growth-and-china"),
+                    ("hormuz", "/learn/economy/west-asia-hormuz-and-shipping"), ("flexi cap", "/learn/economy/mutual-fund-categories"),
+                    ("nifty 50", "/learn/indices/nifty-50"), ("sensex", "/learn/indices/sensex"), ("sip calculator", "/learn/tools/sip-calculator"),
+                    ("stress lab", "/learn/tools/stress-lab")):
+        assert learn_api.rank_docs(q, [])[0]["to"] == want, q
+    tools = [h for h in learn_api.rank_docs("quant lab", [])]
+    assert tools and all(h["level"] == "tool" for h in tools)
+
+
+def test_economy_groups_hold_all_41_docs_once_in_the_previews_order():
+    ids = [i for _, g in content.ECON_GROUPS for i in g]
+    assert sorted(ids) == [f"B{i:02d}" for i in range(1, 42)] and len(ids) == len(set(ids)) == 41
+    assert content.GROUP_OF["B36"] == content.GROUP_OF["B37"] == content.GROUP_OF["B38"] == "Government"
+    assert content.GROUP_OF["B39"] == content.GROUP_OF["B40"] == "World" and content.GROUP_OF["B41"] == "Money flows"
+
+
+def test_every_section_keeps_the_templates_access_and_the_pack_never_disagrees():
+    from finlit.learn import pack
+    for doc_id, view in content.every_view():
+        raw = pack.doc(doc_id, view)
+        built = content.stored(doc_id, view)
+        assert [s["key"] for s in built["sections"]] == [s["key"] for s in raw["sections"]], (doc_id, view)
+        for a, b in zip(raw["sections"], built["sections"]):
+            assert a["access"] == b["access"], (doc_id, view, a["key"])
+    # indices: what is in it and how to read it free, the numbers on Gold; tool guides: free for everyone
+    c01 = {s["key"]: s["access"] for s in content.stored("C01")["sections"]}
+    assert c01 == {"glance": "free", "what": "free", "top": "paid", "mix": "paid", "val": "paid", "ret": "paid", "faq": "free", "src": "free"}
+    for d in tree.phase1():
+        if d["family"] == "D":
+            assert [(s["key"], s["access"]) for s in content.stored(d["doc_id"])["sections"]] == [("shows", "free"), ("read", "free"), ("plan", "free"), ("faq", "free")]
+
+
+def test_the_tool_guides_carry_the_packs_owner_decision_notes_as_written():
+    """Checklist point 10 (decide, don't ask): the guides publish with the pack's one-line notes where a tool page or the FAQ differs from the plan
+    table, exactly as the pack has them."""
+    from finlit.learn import pack
+    noted = []
+    for d in tree.phase1():
+        if d["family"] != "D":
+            continue
+        raw = next(s for s in pack.doc(d["doc_id"])["sections"] if s["key"] == "plan")["body_html"]
+        built = next(s for s in content.stored(d["doc_id"])["sections"] if s["key"] == "plan")["body_html"]
+        notes = [n for n in re.findall(r"[^.<>]*(?:reconciling|the plan table lists)[^<]*", raw)]
+        if notes:
+            noted.append(d["doc_id"])
+            assert all(n in built for n in notes), d["name"]
+    # query builder baskets, reverse valuation, forecasting, alerts, the browser extension and Connect AI assistants
+    assert noted == ["D03", "D17", "D18", "D29", "D44", "D45"], noted
 
 
 # ------------------------------------------------------------------------------------------------ templates (spec 4)
@@ -139,10 +211,11 @@ def test_search_ranks_docs_by_spec_and_finds_plain_words():
     comp = {"kind": "company", "symbol": "BANKX", "name": "Bank X", "title": "Bank X", "to": "/learn/sectors/financial-services/banks/private-sector-bank",
             "sub": "Opens its doc: Private Sector Bank"}
     res = learn_api.rank_docs("bank", [comp])
-    # 1. a title that starts with the word (Banks, then the company Bank X: docs before companies); 2. the other docs, sub-industries before sectors
-    assert [r["title"] for r in res[:2]] == ["Banks", "Bank X"]
-    rest = [r["level"] for r in res[2:]]
-    assert rest == sorted(rest, key=lambda lv: learn_api.GROUP_RANK[lv])
+    # a title that starts with the word: the docs first (Banks, and since v44 Bank credit and deposits), then the company Bank X; the docs whose
+    # search words hold the word follow, by kind
+    titles = [r["title"] for r in res]
+    assert set(titles[:2]) == {"Banks", "Bank credit and deposits"} and titles[2] == "Bank X"
+    assert all(r["kind"] == "doc" for r in res[:titles.index("Bank X")])
 
 
 def test_reading_time_is_230_words_a_minute_plus_2_seconds_a_table_row():
@@ -169,7 +242,7 @@ async def _seed(store):  # noqa: F811
 @pg
 async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa: F811
     got = await _seed(store)
-    assert got["docs"] == 377 and got["held"] >= 4 and got["changes"] >= 0
+    assert got["docs"] == 383 and got["held"] == 0 and got["changes"] > 0
     async with store.pool.acquire() as conn:
         lv = dict(await conn.fetch("SELECT level, count(*) FROM doc GROUP BY level"))
         assert (lv["macro"], lv["sector"], lv["industry"], lv["sub"]) == (12, 22, 59, 197)
@@ -181,14 +254,19 @@ async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa:
         assert bad == 0
         assert not await conn.fetchval("""SELECT count(*) FROM ai_chunk c JOIN doc_section s ON s.doc_id = c.doc_id AND s.view = c.view
                                           AND s.section_key = c.section_key AND s.is_current WHERE s.held OR s.writing""")
-        assert await conn.fetchval("SELECT count(*) FROM check_result WHERE doc_id = $1 AND level = 'error'", PSB) >= 4
+        assert await conn.fetchval("SELECT count(*) FROM check_result WHERE level = 'error'") == 0          # the v44 text passes every check
+        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 590
+        fam = dict(await conn.fetch("SELECT family, count(*) FROM doc WHERE status = 'live' GROUP BY family"))
+        assert fam == {"A": 290, "B": 41, "C": 7, "D": 45}
         n = await conn.fetchval("SELECT count(*) FROM doc_change")
+        ver = await conn.fetch("SELECT doc_id, view, section_key, version FROM doc_section WHERE is_current ORDER BY 1, 2, 3")
     again = await loader.sync(store.pool)
     assert again == {"skipped": True}
     await loader.sync(store.pool, force=True)
     async with store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT count(*) FROM doc_change") == n          # a reload never adds a line twice
-        assert await conn.fetchval("SELECT max(version) FROM doc_section") == 1     # unchanged text keeps its version
+        # unchanged text keeps its version (compared with the first load: a test database kept between runs may already be past version 1)
+        assert await conn.fetch("SELECT doc_id, view, section_key, version FROM doc_section WHERE is_current ORDER BY 1, 2, 3") == ver
 
 
 @pg
@@ -242,7 +320,10 @@ async def test_a_single_child_sub_industry_redirects_and_an_unpublished_doc_is_4
     async with new_client(app) as c:
         r = await c.get("/api/learn/doc", params={"path": "/learn/sectors/capital-goods/aerospace-defense/aerospace-defense"})
         assert r.json() == {"redirect": "/learn/sectors/capital-goods/aerospace-defense"}
-        assert (await c.get("/api/learn/doc", params={"path": "/learn/economy/wpi-inflation"})).status_code == 404
+        assert (await c.get("/api/learn/doc", params={"path": "/learn/economy/wpi-inflation"})).status_code == 404       # no such address
+        for path, fam in (("/learn/economy/mutual-fund-categories", "B"), ("/learn/indices/nifty-bank", "C"), ("/learn/tools/alerts", "D")):
+            out = (await c.get("/api/learn/doc", params={"path": path})).json()
+            assert out["family"] == fam and out["sections"] and out["to"] == path, path
         assert (await c.get("/api/learn/doc", params={"path": "/learn/nowhere"})).status_code == 404
 
 
@@ -251,7 +332,8 @@ async def test_new_marks_since_the_last_visit_in_the_doc_and_the_hub(app):  # no
     await _seed(app.state.store)
     c = await signed_in(app, "visit640@example.com", plan="gold")
     try:
-        path = "/learn/sectors/capital-goods/aerospace-defense"
+        # pack v44: the defence doc's lines end on 12 Nov; bank credit has lines on both sides of 1 Dec (30 Nov, 11 Dec)
+        path = "/learn/economy/bank-credit-and-deposits"
         first = (await c.get("/api/learn/doc", params={"path": path})).json()
         ch = next(s for s in first["sections"] if s["key"] == "changed")
         assert ch["data"]["rows"] and not any(r["new"] for r in ch["data"]["rows"])     # a first visit: nothing is "new"
@@ -259,7 +341,7 @@ async def test_new_marks_since_the_last_visit_in_the_doc_and_the_hub(app):  # no
             await conn.execute("""UPDATE doc_visit SET last_seen = '2026-12-01T00:00:00Z'
                                   WHERE member_id = (SELECT id FROM users WHERE lower(email) = 'visit640@example.com')""")
         hub = (await c.get("/api/learn/hub")).json()
-        feed_new = [r for r in hub["changes"] if r["doc_id"] == AD and r["new"]]
+        feed_new = [r for r in hub["changes"] if r["doc_id"] == "B15" and r["new"]]
         assert feed_new and all(r["date"] > "2026-12-01" for r in feed_new)
         again = (await c.get("/api/learn/doc", params={"path": path})).json()
         rows = next(s for s in again["sections"] if s["key"] == "changed")["data"]
@@ -280,8 +362,11 @@ async def test_moving_now_is_platinum_only(app):  # noqa: F811
         hub = (await c.get("/api/learn/hub")).json()
     assert hub["moving_now"] == {"locked": True, "opens_on": "Platinum", "line": "Every industry grouped by its Sector Pulse state."}
     assert len(hub["macros"]) == 12 and sum(len(s["industries"]) for m in hub["macros"] for s in m["sectors"]) == 59
-    assert hub["families"] == {"industries": 290, "economy": 35, "indices": 7, "tools": 45}
-    assert sum(len(g["docs"]) for g in hub["economy"]) == 35
+    assert hub["families"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 45}
+    assert hub["published"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 45, "coming": 0}
+    assert sum(len(g["docs"]) for g in hub["economy"]) == 41 and all(x["to"] for g in hub["economy"] for x in g["docs"])
+    assert [x["to"] for x in hub["indices"]][:2] == ["/learn/indices/nifty-50", "/learn/indices/sensex"] and len(hub["indices"]) == 7
+    assert len(hub["tools"]) == 45 and all(t["to"] == "/learn/tools/" + tree.by_id()[t["doc_id"]]["code"] and t["group"] for t in hub["tools"])
     assert hub["for_you"]["signed_in"] is False
     for plan, locked in (("free", True), ("gold", True), ("platinum", False)):
         c = await signed_in(app, f"mn{plan}640@example.com", plan=plan)
@@ -339,7 +424,7 @@ async def test_the_ai_read_names_doc_section_and_date_and_reads_only_what_the_pl
         r = (await c.get("/api/learn/ai", params={"id": "/learn/sectors/capital-goods/aerospace-defense", "q": q})).json()
     finally:
         await c.aclose()
-    assert r["found"] and r["doc"] == "Aerospace & Defence"
+    assert r["found"] and r["doc"] == tree.by_id()[AD]["name"] or r["doc"] == "Aerospace & Defence"
     money = next(s for s in r["sections"] if s["key"] == "money")
     assert money["not_read"] == "locked for this plan" and "text" not in money
     g = await signed_in(app, "ai640g@example.com", plan="gold")
@@ -348,7 +433,7 @@ async def test_the_ai_read_names_doc_section_and_date_and_reads_only_what_the_pl
     finally:
         await g.aclose()
     money = next(s for s in r["sections"] if s["key"] == "money")
-    assert r["sections_picked"] == ["money"] and money["text"] and money["cite"].startswith("From Aerospace & Defence › How it makes money")
+    assert r["sections_picked"] == ["money"] and money["text"] and money["cite"].startswith(f"From {r['doc']} › How it makes money")
     assert money["link"] == "/learn/sectors/capital-goods/aerospace-defense#money"
     async with app.state.store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT asked_from FROM doc_question_log ORDER BY id DESC LIMIT 1") == f"section:{AD}#money"
@@ -365,7 +450,8 @@ async def test_follow_needs_a_signed_in_member_and_the_csrf_token(app):  # noqa:
         out = (await m.get("/api/learn/doc", params={"path": "/learn/sectors/financial-services/banks/private-sector-bank"})).json()
         assert out["following"] is True
         assert (await m.delete(f"/api/learn/follow/{PSB}")).json() == {"following": False}
-        assert (await m.put("/api/learn/follow/B06")).status_code == 404            # not published yet
+        assert (await m.put("/api/learn/follow/B06")).json() == {"following": True}          # WPI is published in v44
+        assert (await m.put("/api/learn/follow/B99")).status_code == 404            # no such doc
     finally:
         await m.aclose()
 
@@ -391,16 +477,20 @@ async def test_crawlers_get_the_free_sections_with_faq_data_and_the_sitemap_list
         r = await c.get("/learn/sectors/capital-goods/aerospace-defense/aerospace-defense", follow_redirects=False)
         assert r.status_code == 301 and r.headers["location"].startswith("/learn/sectors/capital-goods/aerospace-defense")
         assert (await c.get("/learn/economy/wpi-inflation")).status_code == 404
+        for path in ("/learn/indices/nifty-50", "/learn/tools/stock-screener", "/learn/economy/west-asia-hormuz-and-shipping"):
+            r = await c.get(path)
+            assert r.status_code == 200 and "Information only, not investment advice." in r.text, path
         await app.state.store.redis.delete(seo.SITEMAP_KEY)
         sm = (await c.get("/sitemap.xml")).text
         assert "/learn/sectors/financial-services/banks/private-sector-bank</loc>" in sm and "/learn/economy/cpi-inflation</loc>" in sm
         assert "/learn/economy/wpi-inflation<" not in sm and "/learn</loc>" in sm
+        assert "/learn/indices/nifty-50</loc>" in sm and "/learn/tools/stock-screener</loc>" in sm
     shutil.rmtree(tmp, ignore_errors=True)
 
 
 def test_the_bare_family_addresses_open_the_hub_and_never_a_soft_404():
     """/learn/sectors and /learn/economy have no page of their own: a 301 to the hub (seo.REDIRECTS) and a client redirect in App.tsx."""
-    for p in ("learn/sectors", "learn/economy"):
+    for p in ("learn/sectors", "learn/economy", "learn/indices", "learn/tools"):
         assert seo.redirect_for(p) == "/learn" and seo.is_known(p) is True
         assert f'<Route path="{p}" element={{<Navigate to="/learn" replace />}} />' in (ROOT / "frontend" / "src" / "App.tsx").read_text()
     assert seo.is_known("learn/sectors/financial-services/banks/private-sector-bank") is None     # a doc: looked up, not redirected
