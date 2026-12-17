@@ -27,6 +27,10 @@ import "../styles/mf.css";
 import "../styles/mfup.css";
 import { displayName } from "../lib/displayName";   // task #624 (MF-28): names from data in capitals, in title case as on /funds
 import { planLabel } from "../mf/Bits";
+import { Info } from "../components/Info";
+import { MF_TIP, partTip } from "../lib/mfTips";
+import type { Glossary } from "../lib/api";
+import "../styles/scorescreen660s.css";   // task #660 part S: the headings' i, the phone's fewer columns, 44 px sort taps, the Compare reason
 
 /** Task #624 (the Mutual funds QA audit, MF-28): a fund's Direct and Regular plans read as two different rows (the plan under the name, beside the fund
  *  house, as on /funds); an ETF has no plan. */
@@ -94,7 +98,12 @@ function Screener() {
     } finally { setBusy(false); }
   };
   const clearAll = () => setSp(new URLSearchParams());
-  const th = (k: string, label: React.ReactNode, num = true, cls = "") => <th scope="col" className={num ? "num" : cls} aria-sort={q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : "none"}><button className="mf-sort" onClick={() => sortBy(k)}>{label}{q.sort === k && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>;
+  // task #660 part S (34-i1, 34-i2): a heading may carry the shared i (the same words as the Mutual funds list); 34-ph1: `later` columns wait for
+  // "All columns" on a phone (styles/scorescreen660s.css)
+  const th = (k: string, label: React.ReactNode, num = true, cls = "", g?: Glossary, later = false) => <th scope="col" className={[num ? "num" : cls, later && !wide ? "scr-later" : ""].filter(Boolean).join(" ") || undefined} aria-sort={q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : "none"}><span className="mfu-hw"><button className="mf-sort" onClick={() => sortBy(k)}>{label}{q.sort === k && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button>{g && <Info g={g} />}</span></th>;
+  const [wide, setWide] = useState(false);
+  // the class sits on the cells themselves (not the table), so the pinned header copy, which follows the real header's cells, hides and shows them too
+  const lt = wide ? "" : "scr-later";
   const sortVal = `${q.sort}:${q.dir}`;
   const link = (it: ScreenerItem) => (it.kind === "mf" ? `/funds/${it.code}` : `/etfs/${it.symbol}`);
   const runDate = list.data?.runDate ?? facets.data?.runDate;
@@ -125,12 +134,15 @@ function Screener() {
             {list.isError && <p className="mf-count">Could not load the funds.</p>}
             <span className="sx-bulkb">
               <button type="button" className="btn sm" disabled={busy || !total} onClick={download}><Icon name="download" /> Download CSV</button>
-              <button type="button" className="btn sm" disabled={compareCodes.length < 2} onClick={() => nav(`/funds/compare?ids=${compareCodes.join(",")}`)}>Compare {compareCodes.length || ""} selected</button>
+              {/* task #660 part S (34-g1): a disabled Compare says why, in words beside it, tied to the button */}
+              <button type="button" className="btn sm" disabled={compareCodes.length < 2} aria-describedby={compareCodes.length < 2 ? "scr-cmp-why" : undefined} onClick={() => nav(`/funds/compare?ids=${compareCodes.join(",")}`)}>Compare {compareCodes.length || ""} selected</button>
+              {compareCodes.length < 2 && <span className="scr-cmp-why" id="scr-cmp-why">{compareCodes.length ? "Tick one more fund to compare" : "Tick two or more funds to compare"}</span>}
+              <button type="button" className="btn sm scr-cols660" aria-pressed={wide} onClick={() => setWide((w) => !w)}>{wide ? "Fewer columns" : "All columns (8 more)"}</button>
             </span>
           </div>
             <HScroll className="scr-tw" label="results table"><table data-pin-head className="mf-table mfu-table scr-t sx-t">
               <caption className="sr-only">Funds with their Mutual Fund Score</caption>
-              <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col" className="sx-n">#</th>{th("name", "Fund", false, "fp-l")}{th("final", <>Score<OwnModelMark /></>)}{th("perf", "Performance")}{th("risk", "Risk")}{th("cost", "Cost")}{th("quality", "Quality")}{th("category", "Category", false)}{th("plan", "Plan", false)}{th("aum", "AUM ₹ Cr")}{th("age", "Age")}{th("ter", "Expense %")}{th("r1y", "1Y %")}{th("r3y", "3Y %")}{th("r5y", "5Y %")}<th scope="col"><span className="sr-only">Open</span></th></tr></thead>
+              <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col" className="sx-n">#</th>{th("name", "Fund", false, "fp-l")}{th("final", <>Score<OwnModelMark /></>, true, "", MF_TIP.score)}{th("perf", "Performance", true, "", partTip("performance"))}{th("risk", "Risk", true, "", partTip("risk"))}{th("cost", "Cost", true, "", partTip("cost"))}{th("quality", "Quality", true, "", partTip("quality"))}{th("category", "Category", false, "", undefined, true)}{th("plan", "Plan", false, "", MF_TIP.plan, true)}{th("aum", "AUM ₹ Cr", true, "", MF_TIP.aum, true)}{th("age", "Age", true, "", MF_TIP.age, true)}{th("ter", "Expense %", true, "", undefined, true)}{th("r1y", "1Y %", true, "", undefined, true)}{th("r3y", "3Y %", true, "", undefined, true)}{th("r5y", "5Y %", true, "", undefined, true)}<th scope="col"><span className="sr-only">Open</span></th></tr></thead>
               <tbody>{(list.data?.items || []).map((it, i) => (
                 <tr key={it.key} className={picked.includes(it.key) ? "sx-sel" : ""}>
                   <td><input type="checkbox" checked={picked.includes(it.key)} disabled={it.kind !== "mf" || (!picked.includes(it.key) && picked.length >= MAX_COMPARE)} onChange={() => tick(it)} aria-label={`Compare ${displayName(it.name)}, ${planOf(it)}`} /></td>
@@ -138,9 +150,9 @@ function Screener() {
                   <th scope="row" className="mf-name stick fp-l"><Link to={link(it)} title={displayName(it.name)}>{displayName(it.name)}</Link><small>{[it.amc?.replace(/\s*mutual fund\s*$/i, ""), planOf(it)].filter(Boolean).join(" · ")}</small></th>
                   <td className="num">{it.final != null ? <FundScoreBadge score={it.final} label={it.label} provisional={it.status === "PROVISIONAL"} size="sm" /> : <b className="mfs-pv b-na">{scoreText(it.final)}</b>}</td>
                   {PILLARS.map(([k]) => <td className="num" key={k}><b className={"mfs-pv b-" + wordBand(it.pillars[k])}>{it.pillars[k] || "—"}</b></td>)}
-                  <td>{it.categoryLabel}</td><td>{it.plan}</td>
-                  <td className="num">{it.aumCr == null ? "—" : nf(it.aumCr, 0)}</td><td className="num">{it.ageYears == null ? "—" : it.ageYears.toFixed(1)}</td><td className="num">{it.ter == null ? "—" : it.ter.toFixed(2)}</td>
-                  <td className="num">{it.r1y == null ? "—" : nf(it.r1y, 1)}</td><td className="num">{it.r3y == null ? "—" : nf(it.r3y, 1)}</td><td className="num">{it.r5y == null ? "—" : nf(it.r5y, 1)}</td>
+                  <td className={lt || undefined}>{it.categoryLabel}</td><td className={lt || undefined}>{it.plan}</td>
+                  <td className={"num" + (lt ? " " + lt : "")}>{it.aumCr == null ? "—" : nf(it.aumCr, 0)}</td><td className={"num" + (lt ? " " + lt : "")}>{it.ageYears == null ? "—" : it.ageYears.toFixed(1)}</td><td className={"num" + (lt ? " " + lt : "")}>{it.ter == null ? "—" : it.ter.toFixed(2)}</td>
+                  <td className={"num" + (lt ? " " + lt : "")}>{it.r1y == null ? "—" : nf(it.r1y, 1)}</td><td className={"num" + (lt ? " " + lt : "")}>{it.r3y == null ? "—" : nf(it.r3y, 1)}</td><td className={"num" + (lt ? " " + lt : "")}>{it.r5y == null ? "—" : nf(it.r5y, 1)}</td>
                   <td className="fgx-go"><Link to={link(it)} aria-label={`Open ${it.name}`} tabIndex={-1}><Icon name="chevronRight" size={16} /></Link></td>
                 </tr>))}
                 {list.data && list.data.items.length === 0 && <tr><td colSpan={17} className="faint">No scored fund matches these filters.</td></tr>}

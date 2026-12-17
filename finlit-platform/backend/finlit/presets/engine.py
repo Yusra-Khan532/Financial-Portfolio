@@ -208,6 +208,9 @@ class Frame:
             return None if not isinstance(lab, str) else (1.0 if lab.upper() in NOT_WEAK else 0.0)
         if name == "prism_month_ago":
             return z.get("prism_before")
+        if name == "range4_adr":            # task #659 (owner's decision, 18 Dec): the four-session range in usual daily ranges (adr20, both in % of the close)
+            r4, adr = self.get(i, "range_4d"), self.get(i, "adr20")
+            return None if r4 is None or adr is None or adr <= 0 else r4 / adr
         if name == "nifty500_6m":
             return self.nifty500_6m
         if name == "adr20_median":

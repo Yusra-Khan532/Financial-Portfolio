@@ -184,9 +184,12 @@ export function Spark({ values, up, w = 360, h = 64, mini }: { values: number[];
     </svg>
   );
 }
-/** The 52-week range: the bar, where today sits, and how far below the high. */
-export function Range52({ lo, hi, v }: { lo: number | null; hi: number | null; v: number | null }) {
-  if (lo == null || hi == null || v == null || hi <= lo) return null;
+/** The 52-week range: the bar, where today sits, and how far below the high. The stored range is worked out after a close, so a price
+ *  beyond it (a new high or low today) widens it: the card never shows a high below the price (task #750, seen live on INDO-MIM, 17 Dec). */
+export function Range52({ lo: lo0, hi: hi0, v }: { lo: number | null; hi: number | null; v: number | null }) {
+  if (lo0 == null || hi0 == null || v == null) return null;
+  const lo = Math.min(lo0, v), hi = Math.max(hi0, v);
+  if (hi <= lo) return null;
   const p = Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100)), off = (v / hi - 1) * 100;
   return (
     <div className="gsp-rng">

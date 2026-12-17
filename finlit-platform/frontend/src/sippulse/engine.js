@@ -411,7 +411,7 @@ export function mountSipPulse(host, data, opts = {}) {
     const when = F ? `AMFI ${esc(F.monthName)}${F.released ? ` (released ${dayOf(F.released)})` : ""}` : "";
     return `<div class="spl-tldr" id="spl-tldr"><div class="spl-tl-h"><b>In 30 seconds</b><span class="spl-tiny">${[when, SX ? "FinLit fund data, " + fundsAsOf : ""].filter(Boolean).join(" · ")}</span></div><ul>${li.join("") || "<li>The figures have not been loaded yet.</li>"}</ul></div>
  <div class="spl-bar0" id="spl-bar0"><nav class="spl-snav" aria-label="Sections">${NAV.map(([k, l], i) => `<a href="#${k}" data-nav="${k}"><span class="spl-nn">${i + 1}</span>${l}</a>`).join("")}</nav>
- <div class="spl-bctl"><button type="button" class="spl-btn spl-primary spl-tourbtn" data-act="tour"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 4.5l4 2.5-4 2.5z" fill="currentColor"/></svg>Take the tour</button></div></div>`;
+ <div class="spl-bctl"><button type="button" class="spl-btn spl-primary spl-tourbtn" data-act="tour" aria-label="Take the tour"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 4.5l4 2.5-4 2.5z" fill="currentColor"/></svg><span class="spl-tl">Take the tour</span><span class="spl-ts" aria-hidden="true">Tour</span></button></div></div>`;
   }
   function health() {
     if (!F) return secHd("spl-health", "SIP health", "") + noData(data && data.flows ? data.flows.reason : "");
@@ -562,22 +562,42 @@ export function mountSipPulse(host, data, opts = {}) {
     });
     el.innerHTML = s + "</svg>";
   }
-  function rrChart(el) {
+  // task #660 part S (33-4): a chart drawn at a fixed height grows by the empty band left at the foot of its card when a card beside it
+  // in the same grid row is taller, so the cards in a row end level; on one column (phone) nothing is beside it and nothing changes
+  function fillRow(el, draw, h0) {
+    draw(h0);
+    const card = el && el.closest(".spl-card"), grid = card && card.parentElement; if (!grid || !card.lastElementChild) return;
+    if (![...grid.children].some((c) => c !== card && Math.abs(c.offsetTop - card.offsetTop) < 2)) return;
+    const gap = card.getBoundingClientRect().bottom - (parseFloat(win.getComputedStyle(card).paddingBottom) || 0) - card.lastElementChild.getBoundingClientRect().bottom;
+    if (gap > 4) draw(Math.round(h0 + gap));
+  }
+  function rrChart(el, hh) {
     const pts = SECT.filter((s) => s.r3 != null && s.f3 != null && s.rpf != null);
     if (!pts.length) { el.innerHTML = `<p class="spl-tiny">No group has 3 years of data yet.</p>`; return; }
-    const w = W(el), h = w < 520 ? 380 : 500, m = { l: 52, r: 20, t: 34, b: 40 }, iw = w - m.l - m.r, ih = h - m.t - m.b;
+    const w = W(el), h = hh || (w < 520 ? 380 : 500), m = { l: 52, r: 20, t: 34, b: 40 }, iw = w - m.l - m.r, ih = h - m.t - m.b;
     const xs = niceTicks(Math.max(0, Math.min(...pts.map((s) => -s.f3)) - 2), Math.max(...pts.map((s) => -s.f3)), 4), ys = niceTicks(Math.min(0, ...pts.map((s) => s.r3)), Math.max(...pts.map((s) => s.r3)), 5);
     const x = (v) => m.l + ((v - xs[0]) / (xs[xs.length - 1] - xs[0])) * iw, y = (v) => m.t + ih - ((v - ys[0]) / (ys[ys.length - 1] - ys[0])) * ih;
     let s = `<svg width="${w}" height="${h}" role="img" aria-label="Three-year return against largest fall by sector">`;
-    ys.forEach((t) => (s += `<line x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? C.bd : C.grid}" stroke-dasharray="2 4"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${tickPct(t)}</text>`));
+    // task #660 part S (33-ph2): the y label on the chart's floor sits just above the axis line, so it no longer meets the x axis's first label
+    const floorY = m.t + ih - 10;
+    ys.forEach((t) => (s += `<line x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? C.bd : C.grid}" stroke-dasharray="2 4"/><text x="${m.l - 8}" y="${y(t) > floorY ? y(t) - 5 : y(t) + 4}" text-anchor="end">${tickPct(t)}</text>`));
     xs.forEach((t) => (s += `<text x="${x(t)}" y="${h - m.b + 16}" text-anchor="middle">${t ? MINUS : ""}${t}%</text>`));
     s += `<text x="${m.l + iw / 2}" y="${h - 4}" text-anchor="middle" style="fill:${C.t2}">Largest fall in 3 years</text>`;
     const sorted = pts.slice().sort((a, b) => b.aum - a.aum), label = new Set(sorted.slice(0, 7).map((p) => p.s));
+    // task #660 part S (33-ph2: Banking, Opportunities, Business cycle and Infrastructure were printed over each other): each name takes the first free
+    // place beside its bubble (right, left, above, below), the chosen sector's first, then the largest; a name with no free place is left to its tip
+    const taken = [{ x0: m.l, y0: 0, x1: m.l + 270, y1: 20 }], fits = (b) => b.x0 >= 0 && b.x1 <= w && b.y0 >= m.t - 4 && b.y1 <= h - m.b && !taken.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
+    const spot = new Map();
+    for (const p of [...sorted.filter((q) => q.s === S.pick), ...sorted.filter((q) => q.s !== S.pick && label.has(q.s))]) {
+      const r = 5 + Math.sqrt(p.aum || 0) / 22, cx = x(-p.f3), cy = y(p.r3), tw = shortS(p.s).length * 7 + 4;
+      const opts = [[cx + r + 4, cy + 4, "start", cx + r + 2, cx + r + 4 + tw], [cx - r - 4, cy + 4, "end", cx - r - 4 - tw, cx - r - 2], [cx, cy - r - 5, "middle", cx - tw / 2, cx + tw / 2], [cx, cy + r + 13, "middle", cx - tw / 2, cx + tw / 2]];
+      for (const [tx, ty, anchor, x0, x1] of opts) { const b = { x0, x1, y0: ty - 11, y1: ty + 3 }; if (fits(b)) { taken.push(b); spot.set(p.s, [tx, ty, anchor]); break; } }
+    }
     sorted.forEach((p, i) => {
       const r = 5 + Math.sqrt(p.aum || 0) / 22, cx = x(-p.f3), cy = y(p.r3); const col = p.rpf >= 0.9 ? C.pos : p.rpf < 0.5 ? C.weak : C.mint;
       const tip = `<b>${esc(p.s)}</b><div class="spl-trow"><span>3-year return</span><b>${pc(p.r3)} a year</b></div><div class="spl-trow"><span>Largest fall</span><b>${inr(p.f3, 1)}%</b></div><div class="spl-trow"><span>Return per 1% of fall</span><b>${inr(p.rpf, 2)}</b></div><div class="spl-trow"><span>Size</span><b>${cr(p.aum)}</b></div>`;
       s += `<g class="spl-bub2" data-act="spick" data-v="${esc(p.s)}" data-tip="${esc(tip)}" style="--d:${i * 40}ms"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity=".55" stroke="${S.pick === p.s ? C.t1 : col}" stroke-width="${S.pick === p.s ? 2 : 1.5}"/>
-  ${label.has(p.s) || S.pick === p.s ? `<text x="${cx + r + 4}" y="${cy + 4}" class="spl-bl2">${esc(shortS(p.s))}</text>` : ""}</g>`;
+  ${spot.has(p.s) ? `<text x="${spot.get(p.s)[0]}" y="${spot.get(p.s)[1]}" text-anchor="${spot.get(p.s)[2]}" class="spl-bl2">${esc(shortS(p.s))}</text>` : ""}</g>`;
     });
     el.innerHTML = s + `<g transform="translate(${m.l + 8},${12})"><circle r="5" cx="5" cy="0" fill="${C.pos}" fill-opacity=".6"/><text x="14" y="4">0.9 or more</text><circle r="5" cx="96" cy="0" fill="${C.mint}" fill-opacity=".6"/><text x="105" y="4">0.5 to 0.9</text><circle r="5" cx="180" cy="0" fill="${C.weak}" fill-opacity=".6"/><text x="189" y="4">below 0.5</text></g></svg>`;
   }
@@ -597,7 +617,7 @@ export function mountSipPulse(host, data, opts = {}) {
     el.innerHTML = s + "</svg>";
   }
   function sectorCharts() {
-    rrChart($("#spl-ch-rr")); rankChart($("#spl-ch-rk"));
+    rankChart($("#spl-ch-rk")); const rr = $("#spl-ch-rr"); fillRow(rr, (h) => rrChart(rr, h), W(rr) < 520 ? 380 : 500);
     const by = (k) => SECT.filter((s) => s[k] != null).slice().sort((a, b) => b[k] - a[k]);
     hbars($("#spl-ch-size"), { rows: SECT.filter((s) => s.aum).map((s) => ({ l: s.s, short: shortS(s.s), v: [s.aum - (s.aumPas || 0), s.aumPas || 0], tip: `<b>${esc(s.s)}</b><div class="spl-trow"><span>Active funds</span><b>${cr(s.aum - (s.aumPas || 0))}</b></div><div class="spl-trow"><span>Index funds</span><b>${cr(s.aumPas || 0)}</b></div>` })), cols: [C.mint, C.s[0]], fmt: (r) => kcr(sum(r.v)).replace(" Cr", "") });
     hbars($("#spl-ch-sip3"), { rows: by("s3").map((s) => ({ l: s.s, short: shortS(s.s), v: [s.s3], c: [s.s3 < 5 ? C.weak : s.s3 >= 12 ? C.pos : C.mint], tip: `<b>${esc(s.s)}</b><div class="spl-trow"><span>SIP return, 3 years</span><b>${pc(s.s3)} a year</b></div>` })), cols: [C.mint], fmt: (r) => pc(r.v[0]) });
@@ -632,7 +652,7 @@ export function mountSipPulse(host, data, opts = {}) {
       $("#spl-sl-cap").innerHTML = `Shares of the ${nw(inB)} that went into the equity categories with a net inflow in ${esc(moFull)} (${nw(inA)} in ${esc(pmoFull)}).` +
         (out.length ? ` ${out.length} ${out.length === 1 ? "category" : "categories"} had more taken out than put in (${nw(outT)} together: ${named}), so equity funds' net inflow was ${nw(M.equity)}.` : "");
     } else { $("#spl-ch-sl").innerHTML = `<p class="spl-tiny">${esc(F.combinedWhy || "Two months of category figures are needed.")}</p>`; $("#spl-sl-cap").textContent = ""; }
-    lineChart($("#spl-ch-eh"), { labels: F.short, long: F.long, series: [{ n: "Equity funds", short: "Equity", v: F.equity }, { n: "Hybrid funds", short: "Hybrid", v: F.hybrid }], h: 260 });
+    fillRow($("#spl-ch-eh"), (h) => lineChart($("#spl-ch-eh"), { labels: F.short, long: F.long, series: [{ n: "Equity funds", short: "Equity", v: F.equity }, { n: "Hybrid funds", short: "Hybrid", v: F.hybrid }], h }), 260);
     const last4 = (id) => byId[id].v.slice(-4);
     lineChart($("#spl-ch-smf"), { h: 240, labels: F.short.slice(-4), long: F.long.slice(-4), series: [{ n: "Small cap", short: "Small", v: last4("sc") }, { n: "Mid cap", short: "Mid", v: last4("mc") }, { n: "Flexi cap", short: "Flexi", v: last4("fc") }] });
     const st = [byId.thm, byId.sec].filter((c) => c.v[I] != null && P >= 0 && c.v[P] != null).map((c) => ({ id: c.id, n: c.n, t: c.t, s: c.v[P], o: c.v[I] }));

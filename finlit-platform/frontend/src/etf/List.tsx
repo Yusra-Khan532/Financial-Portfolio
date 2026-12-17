@@ -22,6 +22,7 @@ import "../styles/task465.css";   // task #465: the Filters header fits the pane
 import "../styles/task461.css";   // task #461: each Ranges label inside its box, above the from / to inputs
 import "../styles/etfvs.css";
 import "../styles/etfbar656.css";   // task #656: the filter bar above the table, the Columns toolbar beside the count
+import "../styles/etf660s.css";   // task #660 part S: phone headings on one line, compact phone rows, the pager clear of the Tools button
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 const COLS_KEY = "etf-cols";   // versioned by lib/persist: a different version or unknown column ids fall back to the default
@@ -33,6 +34,10 @@ const saveCols = (c: ColKey[]) => { saveUi(COLS_KEY, 4, c); };
 /** Task #542 (R4): a figure column's heading and its i in one row (.etf-hw): a narrow heading ("5 years", "Expense ratio") wraps its words inside the
  *  button, and the i stays on the last word's line, 6 px after it, never alone on a line below. */
 const headCell = (label: ReactNode, i: ReactNode) => (i ? <span className="etf-hw">{label}{i}</span> : label);
+/** Task #660 part S (32-2, 32-ph2): a phone's heading for the long names, which wrapped to two and three lines in the 345 px box; the full name stays in
+ *  the heading for screen readers (styles/etf660s.css draws it off screen there). */
+const PHONE_HEAD: Partial<Record<ColKey, string>> = { ter: "Expense", premium: "vs NAV", turnover: "Traded" };
+const headWords = (c: Col, words: string) => (PHONE_HEAD[c.key] ? <><span className="etf-hl">{words}</span><span className="etf-hsh" aria-hidden="true">{PHONE_HEAD[c.key]}</span></> : words);
 
 /** Task #656 (item 2): "Header: 'Price (11 Dec)' when all rows share the date. Under each price, a small grey date when a row's date differs
  *  (suspended or thinly traded ETFs)." The header carries the list's close (the newest NSE close, `asOf`); a row whose last close is older shows its
@@ -117,10 +122,11 @@ export function EtfListPage() {
                       <thead><tr>
                         <th scope="col" className="etf-first fp-l" aria-sort={state.sort === "name" ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
                           <button className="etf-sort" onClick={() => update(nextSort(state, "name"))}>ETF{state.sort === "name" ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button></th>
-                        {shown.map((c) => (
+                        {shown.map((c, n) => (
                           <th key={c.key} scope="col" className={(c.num ? "num" : "") + ` etf-c-${c.key}` + (c.key === "category" ? " fp-l" : "")} aria-sort={c.sort && state.sort === c.sort ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
-                            {headCell(c.sort ? <button className="etf-sort" onClick={() => update(nextSort(state, c.sort!))} title={c.help}>{c.key === "price" ? priceHead(c.short, data?.asOf) : c.short}{state.sort === c.sort ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button> : <span title={c.help}>{c.short}</span>,
-                              c.term && <GlossInfo name={c.term} fallback={c.help} />)}
+                            {headCell(c.sort ? <button className="etf-sort" onClick={() => update(nextSort(state, c.sort!))} title={c.help}>{headWords(c, c.key === "price" ? priceHead(c.short, data?.asOf) : c.short)}{state.sort === c.sort ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button> : <span title={c.help}>{headWords(c, c.short)}</span>,
+                              // task #660 part S (32-if1): one i per term: 1 year and 5 years are both price returns, so only the first of them carries it
+                              c.term && !shown.slice(0, n).some((x) => x.term === c.term) && <GlossInfo name={c.term} fallback={c.help} />)}
                           </th>))}
                       </tr></thead>
                       <tbody>{items.map((i) => (
@@ -129,7 +135,7 @@ export function EtfListPage() {
                             <div className="etf-nm">
                               <label className="etf-cbl" title={!has(i.symbol) && full ? `You can compare up to ${MAX_COMPARE} ETFs` : `Add to compare (up to ${MAX_COMPARE})`}>
                                 <input type="checkbox" className="etf-cb" checked={has(i.symbol)} disabled={!has(i.symbol) && full} onChange={() => toggle(i.symbol)} aria-label={`Compare ${i.name}`} /></label>
-                              <div><Link to={`/etfs/${encodeURIComponent(i.symbol)}`}>{displayName(i.name)}</Link>
+                              <div><Link to={`/etfs/${encodeURIComponent(i.symbol)}`} title={displayName(i.name)}>{displayName(i.name)}</Link>
                                 <div className="etf-sub"><span className="mono">{i.symbol}</span><span className="etf-pricem mono">{i.price == null ? "" : rupee(i.price)}{i.price != null && <PriceDate i={i} asOf={data?.asOf} />}</span></div></div>
                             </div>
                           </th>
