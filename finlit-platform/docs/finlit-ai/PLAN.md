@@ -103,11 +103,16 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   ago, and what changed".
 - **D7. Proof you can open**: every figure opens the filing page with the line highlighted; every answer can be replayed on the same data.
 - **D8. Hindi and reader levels**, charts drawn from data in answers, voice later.
+- **D10. The AI comes to you**: a morning brief per member (new filings, results and policy moves touching their holdings and follows, each with
+  its figure and source) and alerts when a holding's measure breaks its own trend or a company reports outside what it said it would; describe only.
+- **D11. Questions without a meter**: once most answers cost nothing (B3, B6), every plan can ask far more than Multibagg's plan limits allow.
+- **D12. From reader to analyst**: each deep document with its terms, a short self-check, and "explain this table" on every table, so FinLit is
+  where a beginner learns to read an industry, not only where an expert looks one up.
 - **D9. The learning loop**: every thumbs-down and every unanswered question goes into the test sets and decides the next documents.
 
 ## Order of work (each its own task and pull request)
 A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → A3 (batches, alongside) → D2 → D3 → D5 → A4 → C3 → C4 → B5 →
-D4 → D6 → D7 → D8 → B6 (decision). Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
+D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
 asked for again on the task when a measurement shows it is needed.
 
 ## PROGRESS (keep current)
@@ -123,4 +128,4 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B3 answer cards
 - [ ] D1 portfolio exposure answers
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
-- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, B6
+- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
