@@ -27,13 +27,14 @@ describe("2.1 header option D", () => {
     expect(code("Hero.tsx")).not.toMatch(/Download/);
     expect(h).toMatch(/\{tradingLabel\(asOf\)\}/);   // task #542: the trading-details line reads "Trading details · NSE · 4 Dec, 3:59 pm IST" (tradingLabel)
     expect(h).toMatch(/const tradingLabel = [^\n]*Trading details · /);
-    for (const b of ["Set alert", '{watch ? "Watching" : "Watchlist"}', "Value (DCF)", "Share"]) expect(h.slice(h.indexOf('className="hx-acts icons"'), h.indexOf('className="hxd-strip"'))).toContain(b);
+    for (const b of ["Set alert", '<ReportWatch symbol={p.symbol} watch={watch}', "Value (DCF)", "Share"]) expect(h.slice(h.indexOf('className="hx-acts icons"'), h.indexOf('className="hxd-strip"'))).toContain(b);
   });
   it("the four actions are shared secondary small buttons in one row, labels shown at every width (task #310 F)", () => {
     const r = css("report216.css");
     const h = code("Hero.tsx");
     expect(h.match(/className="ui-btn ui-btn--secondary ui-btn--sm"/g)?.length).toBe(4);
-    expect(h).toMatch(/className="ui-btn ui-btn--secondary ui-btn--sm" aria-pressed=\{watch\}/);
+    expect(h).toMatch(/<ReportWatch [^\n]*className="ui-btn ui-btn--secondary ui-btn--sm"/);   // task #660 (06-ab2): the watch button moved to ReportWatch.tsx
+    expect(code("ReportWatch.tsx")).toMatch(/<button type="button" className=\{className\} aria-pressed=\{watch\}/);
     expect(r).toMatch(/\.hx-d \.hx-acts \.actions \{ flex-wrap: nowrap;/);
     expect(r).not.toMatch(/\.hx-acts[^{]*span \{ display: none/);
   });

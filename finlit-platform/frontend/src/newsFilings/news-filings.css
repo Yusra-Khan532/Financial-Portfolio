@@ -474,3 +474,19 @@
   .fn-root .fn-dt2 a.fn-co { display: flex; align-items: center; min-height: 24px; }
   .fn-root .fn-lk-more .fn-btn { height: auto; min-height: var(--ui-ctl-h, 44px); }
 }
+
+/* ---------- Task #660 (part V; kept small: the page has a developer pack pending, #752) ---------- */
+/* 28-i: the chosen topic's one-line description under the topic chips */
+.fn-root .fn-tdesc { margin: 2px 0 0; font-size: var(--fs-12); line-height: 1.5; color: var(--fn-tx2); }
+.fn-root .fn-tdesc b { font-weight: 600; color: var(--fn-tx); }
+/* 28-ph1: phone tap sizes. Chips, day pills, switches and the order / row-size buttons grow to 40 px; the small text links (Mark day read, Show N
+   more…) and the 30 px icon buttons keep their look and get a 40 / 44 px tap area */
+@media (max-width: 720px) {
+  .fn-root :is(.fn-gchip, .fn-dpill, .fn-sw, .fn-desk) { height: auto; min-height: 40px; }
+  .fn-root .fn-seg { height: auto; }
+  .fn-root .fn-seg button { min-height: 38px; }
+  .fn-root .fn-lnk { position: relative; }
+  .fn-root .fn-lnk::after { content: ""; position: absolute; inset: -12px -4px; }
+  .fn-root .fn-ib { position: relative; }
+  .fn-root .fn-ib::after { content: ""; position: absolute; inset: -7px; }
+}

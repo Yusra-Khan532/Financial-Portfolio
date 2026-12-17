@@ -5,6 +5,7 @@ import { Icon } from "../lib/icons";
 import { MCP_DISCLAIMER, MCP_LIMITS, MCP_TEST_PROMPT, MCP_TOOLS, claudeCodeCommand, cursorConfig, mcpEndpoint } from "../lib/mcpTools";
 import { useDocTitle } from "../lib/title";
 import "../styles/connectai.css";
+import "../styles/markethead660.css";   // task #660 (37-ph1): the title is 32 px on a phone
 
 function Copy({ text, label }: { text: string; label: string }) {
   const [done, setDone] = useState(false);
@@ -23,7 +24,7 @@ export function ConnectAIPage() {
   const url = mcpEndpoint(typeof window === "undefined" ? "https://your-finlit-site" : window.location.origin);
   return (
     <>
-      <section className="pagehead"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="about" /><div className="eyebrow">For AI assistants</div><h1 className="ui-title ui-title--marketing">Connect AI assistants to FinLit data.</h1>
+      <section className="pagehead mh660"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="about" /><div className="eyebrow">For AI assistants</div><h1 className="ui-title ui-title--marketing">Connect AI assistants to FinLit data.</h1>
         <p>A free, read-only connection that lets AI assistants look up FinLit's Indian market data.</p></div></section>
 
       <section className="sec" style={{ paddingTop: 16 }}><div className="wrap ca">

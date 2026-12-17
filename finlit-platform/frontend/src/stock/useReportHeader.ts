@@ -30,11 +30,23 @@ export function useReportHeader(s: Summary) {
   const wlState = useWatchlist(); void wlState;
   const p = s.profile, watch = wl.has(p.symbol);
   const need = (tier: "silver" | "gold", what: string) => { if (has(tier)) return true; upgrade(tier, `${what} come with the ${TIER[tier].n} plan.`); return false; };
-  const toggleWatch = () => {
-    if (!need(PLAN_FOR_WATCHLIST as "silver" | "gold", "Watchlist and portfolio tracking")) return;
-    const on = !watch;
-    if (on) { if (!has("gold") && wl.total() >= 30) { upgrade("gold", `Your plan keeps up to ${limitsFor("silver").watchlist_symbols} stocks; ${plansFromText("gold")} keep up to ${nf(limitsFor("gold").watchlist_symbols, 0)}.`); return; } wl.add(p.symbol); } else wl.remove(p.symbol);
-    toast(on ? `${p.nse || p.symbol} added to your watchlist.` : `${p.nse || p.symbol} removed from your watchlist.`);
+  // task #660 (06-ab2): adding is split out so the report's list menu can add to a chosen list; the plan checks are the same as before
+  const canAdd = () => {
+    if (!need(PLAN_FOR_WATCHLIST as "silver" | "gold", "Watchlist and portfolio tracking")) return false;
+    if (!has("gold") && wl.total() >= 30) { upgrade("gold", `Your plan keeps up to ${limitsFor("silver").watchlist_symbols} stocks; ${plansFromText("gold")} keep up to ${nf(limitsFor("gold").watchlist_symbols, 0)}.`); return false; }
+    return true;
   };
-  return { open, two, isAdmin, seesAll, prism, prismRep, effPlan, prismIn, watch, toggleWatch, need, has };
+  const addTo = (listId?: string) => {
+    if (!canAdd()) return;
+    wl.add(p.symbol, listId);
+    const named = listId && wl.get().lists.length > 1 ? wl.get().lists.find((l) => l.id === listId)?.name : undefined;
+    toast(`${p.nse || p.symbol} added to ${named ? `"${named}"` : "your watchlist"}.`);
+  };
+  const toggleWatch = () => {
+    if (!watch) { addTo(); return; }
+    if (!need(PLAN_FOR_WATCHLIST as "silver" | "gold", "Watchlist and portfolio tracking")) return;
+    wl.remove(p.symbol);
+    toast(`${p.nse || p.symbol} removed from your watchlist.`);
+  };
+  return { open, two, isAdmin, seesAll, prism, prismRep, effPlan, prismIn, watch, toggleWatch, canAdd, addTo, need, has };
 }

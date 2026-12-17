@@ -2,11 +2,13 @@
 // The Glossary as the pack draws it (board 02): breadcrumb, header with three links, search (Ctrl K), four tiles, three views, topics on the left,
 // letters, the letter's rows that open, Other letters, the page's questions and the note under them.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 vi.mock("../components/PageFaqs", () => ({ PageFaqs: ({ inline }: { inline?: boolean }) => (inline ? <section aria-label="Questions about this page" /> : null) }));
-import { GlossaryPage } from "./Glossary";
+import { GlossaryPage, PAGE_FW } from "./Glossary";
 
 afterEach(cleanup);
 const open = (path = "/glossary") => render(<MemoryRouter initialEntries={[path]}><Routes><Route path="/glossary" element={<GlossaryPage />} /><Route path="/glossary/:id" element={<GlossaryPage />} /></Routes></MemoryRouter>);
@@ -103,12 +105,46 @@ describe("Glossary, as the pack draws it", () => {
   });
   it("opens one term on its own address", () => {
     open("/glossary/company-size-bands-mega-cap-to-nano-cap");   // a renamed term keeps its old address, so links already shared still open it
-    expect(screen.getByRole("heading", { level: 2, name: "Company size (Large, Mid, Small, Micro)" })).toBeTruthy();
+    // task #660 (35-1): the term is the page's h1 (it was the h2 under an h1 "Glossary"); the h2 says what follows
+    expect(screen.getByRole("heading", { level: 1, name: "Company size (Large, Mid, Small, Micro)" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "What it means" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 1, name: "Glossary" })).toBeNull();
     expect(screen.getByText(/FinLit does not use mega or nano labels\./)).toBeTruthy();
     expect(screen.getByRole("link", { name: "All 1,261 glossary terms" })).toBeTruthy();
   });
 });
 void rows;
+
+describe("task #660 (35-g1, 35-d5, 35-4)", () => {
+  it("35-g1: the chosen letter is kept in the address (?l=C), replaced not pushed, and a link with ?l= opens on it", () => {
+    const { unmount } = open("/glossary?l=c");
+    expect(screen.getByRole("heading", { level: 2, name: "C" })).toBeTruthy();
+    expect(within(screen.getByRole("group", { name: "Letters" })).getByRole("button", { name: "C" }).getAttribute("aria-pressed")).toBe("true");
+    unmount();
+    let where = "";
+    function Spy() { const l = useLocation(); where = l.pathname + l.search; return null; }
+    render(<MemoryRouter initialEntries={["/glossary"]}><Routes><Route path="/glossary" element={<><GlossaryPage /><Spy /></>} /></Routes></MemoryRouter>);
+    fireEvent.click(within(screen.getByRole("group", { name: "Letters" })).getByRole("button", { name: "D" }));
+    expect(where).toBe("/glossary?l=D");
+    expect(screen.getByRole("heading", { level: 2, name: "D" })).toBeTruthy();
+    fireEvent.click(within(screen.getByRole("group", { name: "Letters" })).getByRole("button", { name: "A" }));
+    expect(where).toBe("/glossary");
+  });
+  it("35-d5: FinLit words shows 12 at a time with the same Show more", () => {
+    open();
+    fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^FinLit words/ }));
+    const count = () => document.querySelectorAll(".gp-list > li").length;
+    expect(PAGE_FW).toBe(12);
+    expect(count()).toBe(12);
+    expect(screen.getByText("Showing 12 of 35")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Show 12 more" }));
+    expect(count()).toBe(24);
+  });
+  it("35-4: on a phone the letters keep their 32 px look with a 40 px tap area", () => {
+    const css = readFileSync(join(__dirname, "../styles/glossary-pack.css"), "utf8");
+    expect(css).toMatch(/@media \(max-width: 640px\) \{\n {2}\.gp-letters button \{ position: relative; \}\n {2}\.gp-letters button::after \{ content: ""; position: absolute; inset: -4px -3px; \}/);
+  });
+});
 
 describe("founder, 6 Dec 2026: the Glossary's Blog link is always there", () => {
   it("shows \"Insights & blog →\" with a live post and while every post is a draft", async () => {

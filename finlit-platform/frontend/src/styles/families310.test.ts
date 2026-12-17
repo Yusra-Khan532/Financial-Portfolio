@@ -41,7 +41,9 @@ describe("family 1: company report and Prism (task #310 F, pages/01)", () => {
   it('"Set alert", "Watching", "Value (DCF)" and "Share" are four secondary small buttons in one row; Watching shows aria-pressed', () => {
     const h = read("stock/Hero.tsx");
     expect(h.match(/className="ui-btn ui-btn--secondary ui-btn--sm"/g)?.length).toBe(4);
-    expect(h).toMatch(/className="ui-btn ui-btn--secondary ui-btn--sm" aria-pressed=\{watch\}/);
+    // task #660 (06-ab2): the watch button moved to stock/ReportWatch.tsx (it reads "Add to watchlist" / "On watchlist ✓" and asks which list)
+    expect(h).toMatch(/<ReportWatch [^\n]*className="ui-btn ui-btn--secondary ui-btn--sm"/);
+    expect(read("stock/ReportWatch.tsx")).toMatch(/className=\{className\} aria-pressed=\{watch\}/);
     expect(noComments(read("styles/report216.css"))).toMatch(/\.hx-d \.hx-acts \.actions \{ flex-wrap: nowrap;/);
   });
 

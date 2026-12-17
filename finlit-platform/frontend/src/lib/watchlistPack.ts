@@ -146,19 +146,24 @@ export type Col = { k: string; t: string; c?: string; s?: string; v: View | "all
 export const VIEWS: { id: View; label: string }[] = [{ id: "price", label: "Price" }, { id: "prism", label: "Prism" }, { id: "biz", label: "Business" }, { id: "sec", label: "Sectors" }];
 export const GROUP_BTNS: { id: Exclude<GroupBy, "none">; label: string }[] = [{ id: "peers", label: "Against peers" }, { id: "industry", label: "Industry" }, { id: "size", label: "Size" }];
 export const PEERS_I = "The share price over the last 12 months against similar companies and the sector index, with its place among them.";
+// Task #660 (06-i1 to 06-i4, 13 Dec pack): the i of four Price view columns, word for word from the pack.
+export const RANGE_I = "Where today's price sits between the lowest and highest close of the last 52 weeks.";
+export const TREND_I = "Short-term price direction over the last few weeks: up, sideways or down. Describes the past.";
+export const TARGET_I = "A price you set. FinLit alerts you when the share reaches it.";
+export const SINCE_I = "Price change since you added the share to this list.";
 export const COLS: Col[] = [
   { k: "co", t: "Company", c: "c-co", s: "s", v: "all" },
   { k: "px", t: "Price · Today", c: "c-px r", s: "chgp", v: "price", title: "Sort by today's move" },
-  { k: "since", t: "Since added", c: "r", s: "since", v: "price" },
-  { k: "tg", t: "Your target", c: "c-tg", s: "dist", v: "price" },
+  { k: "since", t: "Since added", c: "r", s: "since", v: "price", i: SINCE_I },
+  { k: "tg", t: "Your target", c: "c-tg", s: "dist", v: "price", i: TARGET_I },
   { k: "m1", t: "1 month", c: "r", s: "m1", v: "price" },
-  { k: "rng", t: "52-week range", v: "price" },
-  { k: "tr", t: "Trend", c: "wl-tr", v: "price" },
+  { k: "rng", t: "52-week range", v: "price", i: RANGE_I },
+  { k: "tr", t: "Trend", c: "wl-tr", v: "price", i: TREND_I },
   { k: "prism", t: "Prism", l: "FinLit Prism", c: "wl-dv", s: "prism", v: "prism", g: "fs" },
   { k: "gp", t: "G&P", l: "Growth and profitability (G&P)", s: "gp", v: "prism", g: "fs" },
-  { k: "val", t: "Val.", l: "Valuation (strong = cheaper)", sub: "Strong = cheaper", s: "val", v: "prism", g: "fs" },
+  { k: "val", t: "Val.", l: "Valuation (strong = cheaper)", s: "val", v: "prism", g: "fs" },
   { k: "qual", t: "Qual.", l: "Quality", s: "qual", v: "prism", g: "fs" },
-  { k: "risk", t: "Risk", l: "Risk (strong = safer)", sub: "Strong = safer", s: "risk", v: "prism", g: "fs" },
+  { k: "risk", t: "Risk", l: "Risk (strong = safer)", s: "risk", v: "prism", g: "fs" },
   { k: "st", t: "Short term", c: "wl-dv", s: "stS", v: "prism", g: "tv" },
   { k: "lt", t: "Long term", s: "ltS", v: "prism", g: "tv" },
   { k: "peer", t: "Vs its peers", c: "wl-dv", s: "peerRank", v: "prism", g: "ap", i: PEERS_I },
@@ -181,7 +186,8 @@ export const COLS: Col[] = [
 /** The groups of the two-row headers, with their ⓘ. `quarter` names the latest quarter in the Business set's ⓘ ("the quarter to September 2026"). */
 export function groupHeads(quarter: string | null): Record<string, [string, string]> {
   return {
-    fs: ["FinLit Prism · Fundamental score", "The overall score and its four parts, from the company’s results, balance sheet and price."],
+    // task #660 (06-d3): the legend of Val. and Risk lives in this i, not in their headers (as task #542 did for the portfolio table)
+    fs: ["FinLit Prism · Fundamental score", "The overall score and its four parts, from the company’s results, balance sheet and price. Valuation: strong = cheaper. Risk: strong = safer."],
     tv: ["Technical view", "FinLit Prism’s short-term and long-term trend scores, from −100 to +100, with the word for each."],
     ap: ["Against peers", ""],
     vl: ["Valuation", "What the market pays: price to earnings, price to book value, and the last 12 months’ dividends against the price."],

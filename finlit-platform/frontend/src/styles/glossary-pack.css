@@ -93,3 +93,8 @@
 /* task #660 (35-d4): a long view ends with how many are shown and "Show more" */
 .gp-more { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; font-size: var(--fs-13); color: var(--sp-mute); }
 .gp-row:not(.open) .gp-rm { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }   /* task #660: a closed row previews its meaning in two lines; opening it shows all of it */
+/* task #660 (35-4): on a phone the 32 px letters keep their look and get a 40 px tap area (the bar's layout is a team question, 35-ph2) */
+@media (max-width: 640px) {
+  .gp-letters button { position: relative; }
+  .gp-letters button::after { content: ""; position: absolute; inset: -4px -3px; }
+}
