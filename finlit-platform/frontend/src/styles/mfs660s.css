@@ -1,0 +1,24 @@
+/* Task #660 part S (the 13 Dec v2 pack, rows 30-4, 30-i1 to 30-i4, 30-ph1): the Mutual fund screener's result table (/funds/screener). Scoped to its own
+   classes (.mfs-table, .mfs-cols660); tokens only, light and dark alike. */
+
+/* 30-i1 to 30-i4: a heading and its i on one line (the i is the shared InfoButton, 6 px after the words) */
+.mfs-table thead .mfs-hw { display: inline-flex; align-items: center; justify-content: center; }
+.mfs-table thead .mfs-hsh { display: none; }
+
+/* 30-ph1: on a phone the table opens with the fund, its score, the three returns and the expense ratio; "All columns" adds the rest */
+.mfs-cols660 { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+
+@media (max-width: 640px) {
+  /* 30-4: the sort buttons stay 15 px to the eye; their tap area fills the heading, now 48 px tall (it was 39 px, and the site's phone rule's tap area
+     was cut to it: 39 px); 48 px leaves 44 px clear of the heading edge */
+  :root .mfs-table thead th { height: 48px; }
+  .mfs-table thead .mf-sort { position: relative; }
+  :root:root main .mfs-table thead .mf-sort::after { content: ""; position: absolute; inset: -22px -6px -15px; }
+}
+
+@media (max-width: 640px) {
+  /* 30-ph1: with fewer columns the table no longer stretches to the desktop's 1,080 px; it is as wide as its columns (task #350's floor stays above 640 px) */
+  :root .mfs-table { min-width: 0; }
+  .mfs-table thead .mfs-hl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .mfs-table thead .mfs-hsh { display: inline; }
+}

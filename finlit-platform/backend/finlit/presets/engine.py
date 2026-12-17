@@ -213,6 +213,9 @@ class Frame:
             if not isinstance(now, (int, float)) or not isinstance(before, (int, float)) or now != now or before != before:
                 return None
             return round(round(float(now), 1) - round(float(before), 1), 1)
+        if name == "range4_adr":            # task #659 (owner's decision, 18 Dec): the four-session range in usual daily ranges (adr20, both in % of the close)
+            r4, adr = self.get(i, "range_4d"), self.get(i, "adr20")
+            return None if r4 is None or adr is None or adr <= 0 else r4 / adr
         if name == "nifty500_6m":
             return self.nifty500_6m
         if name == "adr20_median":

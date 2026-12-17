@@ -119,7 +119,7 @@ describe("task #542: the ETF table's headings", () => {
   it("every heading with an i holds the button and the i together in one row", () => {
     open();
     const withI = [...document.querySelectorAll(".etf-table thead th")].filter((th) => th.querySelector(".info"));
-    expect(withI.length).toBeGreaterThanOrEqual(5);
+    expect(withI.length).toBeGreaterThanOrEqual(4);   // task #660 part S (32-if1): Price return's i shows once (on 1 year), not again on 5 years
     for (const th of withI) {
       const hw = th.querySelector(":scope > .etf-hw")!;
       expect(hw, th.textContent!).toBeTruthy();

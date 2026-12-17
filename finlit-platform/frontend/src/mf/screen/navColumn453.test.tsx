@@ -5,6 +5,8 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { ResultTable } from "./Results";
 import { DEFAULTS, type ScreenRow, type SQ } from "../../lib/mfScreen";
+// task #660 part S: a heading now holds its i (an "i" button) and, for a phone, an aria-hidden short word; the heading's name is the rest
+const headText = (th: Element) => { const c = th.cloneNode(true) as Element; c.querySelectorAll(".info, [aria-hidden=true]").forEach((x) => x.remove()); return c.textContent!; };
 
 const row = (over: Partial<ScreenRow>): ScreenRow => ({
   code: 1, name: "Alpha Flexi Cap Fund", amc: "Alpha Mutual Fund", category: "Equity Scheme - Flexi Cap Fund", plan: "Direct", option: "Growth",
@@ -22,7 +24,7 @@ afterEach(cleanup);
 describe("task #453: the NAV column", () => {
   it("comes straight after the Mutual Fund Score, before the returns", () => {
     mount([row({})]);
-    const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.trim());
+    const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => headText(th).trim());
     expect(heads.slice(1, 4)).toEqual(["Mutual Fund Score", "NAV", "1 year"]);
   });
   it("shows the NAV and the day it is for, and the fund cell no longer repeats it", () => {

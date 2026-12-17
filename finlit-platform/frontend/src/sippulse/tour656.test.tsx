@@ -91,7 +91,10 @@ describe("task #656: the tour card is tied to its target", () => {
 
   it("the launcher sits at the right end of the section strip", () => {
     const bar = mount().querySelector("#spl-bar0")!;
-    expect(bar.lastElementChild!.querySelector("[data-act=tour]")!.textContent).toBe("Take the tour");
+    // task #660 part S (33-ph2): the launcher carries the long and the short ("Tour", for a phone) words; its name stays "Take the tour"
+    const tb = bar.lastElementChild!.querySelector("[data-act=tour]")!;
+    expect(tb.getAttribute("aria-label")).toBe("Take the tour");
+    expect(tb.querySelector(".spl-tl")!.textContent).toBe("Take the tour");
     expect(bar.firstElementChild!.matches("nav.spl-snav")).toBe(true);
   });
 });

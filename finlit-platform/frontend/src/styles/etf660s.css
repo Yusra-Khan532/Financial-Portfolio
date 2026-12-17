@@ -1,0 +1,19 @@
+/* Task #660 part S (the 13 Dec v2 pack, rows 32-2, 32-ph2, 32-g1): the ETF list (/etfs). Scoped to the list (.etf-list); tokens only, light and dark. */
+.etf-list .etf-table thead .etf-hsh { display: none; }
+
+@media (max-width: 640px) {
+  /* 32-2 / 32-ph2: headings on one line. "Price vs NAV" and "Traded a day" took three lines and "Expense ratio" two; the phone shows "vs NAV", "Traded"
+     and "Expense", the full name kept in the heading for screen readers (drawn off screen) */
+  .etf-list .etf-table thead .etf-hl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .etf-list .etf-table thead .etf-hsh { display: inline; }
+  .etf-list .etf-table thead th.num, .etf-list .etf-table thead .etf-sort { white-space: nowrap; }
+  /* compact rows (73-116 px, median 99): the symbol and the price share one line under the name, and a long name takes two lines at most (whole in
+     its hover title and on the ETF's page) */
+  .etf-list .etf-table .etf-sub { flex-wrap: nowrap; }
+  .etf-list .etf-table .etf-name a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* 32-g1: the floating Tools button (bottom right, 48 px) covered "Next 40 →" at the right end of the pager when the page scrolled up. The two buttons
+     sit centred with the count under them, so the pager ends left of the Tools button's lane */
+  .etf-list .etf-pager { justify-content: center; column-gap: 12px; row-gap: 6px; }
+  .etf-list .etf-pager > span { order: 3; flex-basis: 100%; text-align: center; }
+}

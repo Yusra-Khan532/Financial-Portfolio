@@ -7,6 +7,8 @@ import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { COLOUR_KEY, ResultTable, fallTone, rankTone, volTone } from "./Results";
 import { DEFAULTS, type ScreenRow } from "../../lib/mfScreen";
+// task #660 part S: a heading now holds its i (an "i" button) and, for a phone, an aria-hidden short word; the heading's name is the rest
+const headText = (th: Element) => { const c = th.cloneNode(true) as Element; c.querySelectorAll(".info, [aria-hidden=true]").forEach((x) => x.remove()); return c.textContent!; };
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 afterEach(cleanup);
@@ -20,7 +22,7 @@ const row = (over: Partial<ScreenRow>, x: Record<string, unknown> = {}): ScreenR
 function cells(r: ScreenRow) {
   render(<MemoryRouter><ResultTable rows={[r]} q={DEFAULTS} onSort={() => {}} loading={false}
     score={{ gold: true, items: new Map(), loading: false }} pick={{ picked: [], onPick: () => {} }} /></MemoryRouter>);
-  const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.replace(/[▲▼]/g, "").trim());
+  const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => headText(th).replace(/[▲▼]/g, "").trim());
   const tds = [...document.querySelectorAll(".mfs-table tbody tr")[0].children];
   return (label: string) => tds[heads.indexOf(label)] as HTMLElement;
 }
