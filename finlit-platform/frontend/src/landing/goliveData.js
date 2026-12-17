@@ -201,7 +201,7 @@ export const AREAS = [
     "mf",
     "Mutual funds & ETFs",
     "Free",
-    "Filter 8,500+ funds and 350+ ETFs by cost, holdings and returns.",
+    "Filter 8,300+ fund plans and 350+ ETFs by cost, holdings and returns.",
     [
      "Mutual fund screener: type, category, fund house, size, cost and risk",
      "Returns and the worst fall for every scheme",
@@ -213,7 +213,7 @@ export const AREAS = [
     false,
     [
      [
-      "8,500+ funds",
+      "8,300+ fund plans",
       "And 350+ ETFs",
       "pie"
      ],
@@ -238,9 +238,9 @@ export const AREAS = [
     "mfs",
     "Mutual Fund Score",
     "MF + ETF",
-    "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 8,500+ funds.",
+    "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 1,200+ funds.",
     [
-     "A 0–100 score for 8,500+ funds, built from NAVs, costs and holdings",
+     "A 0–100 score for 1,200+ funds, built from NAVs, costs and holdings",
      "Four parts: performance, risk, cost and quality",
      "Category leaderboards and ready-made views"
     ],
@@ -251,7 +251,7 @@ export const AREAS = [
     [
      [
       "0–100 score",
-      "For 8,500+ funds",
+      "For 1,200+ funds",
       "gauge"
      ],
      [
@@ -1976,8 +1976,8 @@ export const PLANS = {
     },
     {
      "n": "Mutual funds & ETFs",
-     "line": "Filter 8,500+ funds and 350+ ETFs by returns, risk, cost and holdings.",
-     "k": "8,500+ funds and 350+ ETFs · Returns, risk, cost, holdings",
+     "line": "Filter 8,300+ fund plans and 350+ ETFs by returns, risk, cost and holdings.",
+     "k": "8,300+ fund plans and 350+ ETFs · Returns, risk, cost, holdings",
      "added": null,
      "usp": false,
      "v": [
@@ -2020,8 +2020,8 @@ export const PLANS = {
     },
     {
      "n": "Mutual Fund Score",
-     "line": "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 8,500+ funds.",
-     "k": "0–100 score · 4 pillars · 8,500+ funds",
+     "line": "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 1,200+ funds.",
+     "k": "0–100 score · 4 pillars · 1,200+ funds",
      "added": null,
      "usp": true,
      "v": [
