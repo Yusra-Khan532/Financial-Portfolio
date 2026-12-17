@@ -358,7 +358,8 @@ async def test_the_search_list_is_served_from_memory_while_its_etag_is_the_same(
     await st.invalidate_search()                                       # a load changed the names: built again
     third = await st.search_index()
     assert len(builds) == 2 and third[0] == first[0]
-    await st.redis.hset("search-index:v3", mapping={"etag": b"another"})     # another process rebuilt it: read from Redis, not from memory
+    from finlit.store import SEARCH_KEY
+    await st.redis.hset(SEARCH_KEY, mapping={"etag": b"another"})            # another process rebuilt it: read from Redis, not from memory
     reads.clear()
     await st.search_index()
     assert reads
