@@ -161,6 +161,7 @@ async def test_search_index_carries_sector_and_market_value(api, ingested):
     async with ingested.pool.acquire() as conn:
         syms = [r["symbol"] for r in await conn.fetch("SELECT symbol FROM companies ORDER BY symbol LIMIT 6")]
         await conn.execute("UPDATE companies SET sector = NULL")
+        await conn.execute("DELETE FROM company_classification WHERE symbol = ANY($1::text[])", syms)   # task #750: test the older field's path
         for s, sec in zip(syms[:4], ["Banks", "Banks", "Information Technology", ""]):
             await conn.execute("UPDATE companies SET sector = $2 WHERE symbol = $1", s, sec)
         for s, cap in zip(syms[:4], [250000.4, 500.0, 500.2, -3]):
@@ -170,11 +171,12 @@ async def test_search_index_carries_sector_and_market_value(api, ingested):
     data = (await api.get("/api/stocks/search-index")).json()
     rows, sec, mc, names = data["rows"], data["sec"], data["mc"], data["sectors"]
     assert len(sec) == len(mc) == len(rows)
-    assert names[0] == "Banks" and "Information Technology" in names and len(set(names)) == len(names)   # most companies first, each once
+    # task #750: the older field is mapped to NSE's 12 macro sectors ("Banks" is an NSE industry of Financial Services)
+    assert names[0] == "Financial Services" and "Information Technology" in names and len(set(names)) == len(names)   # most companies first, each once
     counts = [sec.count(i) for i in range(len(names))]
     assert counts == sorted(counts, reverse=True)
     at = {r[0]: i for i, r in enumerate(rows)}
-    assert [names[sec[at[s]]] for s in syms[:3]] == ["Banks", "Banks", "Information Technology"]
+    assert [names[sec[at[s]]] for s in syms[:3]] == ["Financial Services", "Financial Services", "Information Technology"]
     assert sec[at[syms[3]]] == -1 and sec[at[syms[4]]] == -1            # empty and missing sector are unknown, never a made-up one
     assert mc[at[syms[0]]] == 250001 and mc[at[syms[1]]] == 500 and mc[at[syms[2]]] == 501   # rounded up: 500.2 stays above the 500 edge, 500.0 stays on it
     assert mc[at[syms[3]]] == 0                                         # negative value is not a market value
