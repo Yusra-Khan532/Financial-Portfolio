@@ -30,4 +30,4 @@ onnxruntime==1.20.1
 tokenizers==0.20.3
 # Part 13R: the company report PDFs for the Console's FinEdge vs FinLit Data platform comparison (finlit/report_pdf.py). Imported only by that job and
 # the Console download, never by a visitor's page. Fonts: DejaVu Sans (finlit/assets/fonts, Bitstream Vera licence) for ₹, − and ▲▼.
-reportlab==4.5.1
+reportlab==5.1.3
