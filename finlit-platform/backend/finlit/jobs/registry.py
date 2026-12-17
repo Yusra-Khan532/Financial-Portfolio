@@ -598,7 +598,15 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's document search (task #615): every kept document (results filings, presentations, call transcripts, annual reports) "
                  "split into page passages searchable by keyword, then each passage's meaning from Perplexity's contextual embeddings "
                  "(pplx-embed-v2-context-0.6b, about $0.02 per million words of text; skipped until the Perplexity key is set); newest documents first; resumable"),
-        Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=150,
+        # task #759 (FinLit AI plan B1): FinLit's own vectors, made on our own server by the image's bge-small model (no outside service). Bulk, in
+        # the night shift only, under the memory gate (measured 18 Dec 2026: 121 MB loaded, 312 MB at the peak in batches of 4), and a run stops by
+        # itself when the host's free memory falls below OWN_EMBED_MIN_FREE_MB (the website comes first); resumable, the next night continues
+        Job("own-embed", ("own-embed", "--max-minutes", "40", "--limit", "4000"), cls="bulk", priority=62, max_runtime_min=50, weight_mb=350,
+            stall_min=20, windows=(W("NIGHT", 0),), sla=Sla("none"), resumable=True, catchup=False, max_attempts=5, probe="own-embed", min_gap_min=30,
+            what="FinLit's own vectors (task #759, docs/finlit-ai/PLAN.md B1): every FinLit Learn section and every kept filing passage embedded on our "
+                 "own server by the small open model already in the image (bge-small-en-v1.5, int8), the retrieval test's pages first; night shift "
+                 "only, stops when the server's free memory is low; the weekly retrieval test compares them with Perplexity's"),
+        Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=250,
             stall_min=20, daily_at=(13, 10), day_rule=_sunday, sla=Sla("hours", 192), catchup=True, max_attempts=3,
             what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
                  "by keywords, keywords and meaning, the funnel and the funnel re-ranked; how often that page comes first and within six, by kind of "
