@@ -21,7 +21,15 @@ const show = (path: string) => render(<MemoryRouter initialEntries={[path]}><Rou
 const media = (desktop: boolean) => Object.defineProperty(window, "matchMedia", { configurable: true, value: (q: string) => ({ matches: q === DESKTOP_Q ? desktop : q.includes("min-width: 1280px") ? desktop : false, addEventListener() {}, removeEventListener() {} }) });
 
 describe("AppShell", () => {
-  it("on a computer: the side menu beside the page, in the 112px column", () => {
+  it("task #660 (SW-8): with no saved choice the page has the top bar only (no side column), for a visitor too", () => {
+    prefs.set({ navPosition: undefined, navV: 0 } as never, true);
+    expect(prefs.get().navPosition).toBe("top");
+    const { container } = show("/screener");
+    expect(container.querySelector(".nv-panel")).toBeNull();
+    expect(container.querySelector(".shell")!.className).toBe("shell nv-shell is-top");
+  });
+  it("on a computer, with the side menu chosen: the side menu beside the page, in the 112px column", () => {
+    prefs.set({ navPosition: "side" }, true);
     const { container } = show("/screener");
     expect(screen.getByRole("navigation", { name: "Main menu" })).toBeTruthy();
     expect(container.querySelector(".shell")!.className).toBe("shell nv-shell is-side");

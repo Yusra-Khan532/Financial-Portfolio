@@ -42,7 +42,8 @@ describe("task #553: the header menus are header-menus.json's", () => {
         const g = { ...g0, items: g0.items.filter((it) => it.label !== MOVED_709) };
         const sg = { ...s.cols[ci][gi], items: s.cols[ci][gi].items.filter((it) => !AFTER_JSON.has(it.label) && it.label !== MOVED_709) };
         expect(!!sg.highlight, g.title).toBe(g.highlight);
-        expect(sg.badge, g.title).toBe(g.badge);
+        // task #660 (SW-9, the 13 Dec v2 pack: "remove the 'moved' label"): the json's "Moved here from Markets" badge on Sectors is dropped on purpose
+        expect(sg.badge, g.title).toBe(g.badge === "Moved here from Markets" ? undefined : g.badge);
         expect(sg.items.map((it) => it.label), g.title).toEqual(g.items.map((it) => it.label));
         g.items.forEach((it, ii) => {
           const x = sg.items[ii];

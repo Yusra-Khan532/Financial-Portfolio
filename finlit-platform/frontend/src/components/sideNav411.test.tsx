@@ -4,9 +4,10 @@
 // left menu and in the header's menus; Sector Pulse's industry pages (/sectors/<industry>) stay under Sector Pulse. The same cause marked Company report on
 // Stress Lab (/research/stress-lab) and Mutual funds on the fund screener (/funds/screener); both are fixed the same way.
 // Task #499: the left menu is All pages and the side menu's flyouts (components/nav); the rule holds in both.
+import { prefs } from "../lib/prefs";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppShell } from "./AppShell";
 import { MENU, isHere } from "../lib/nav";
 import { ALL_PAGES_KEY, sectionOf } from "../lib/navMenu";
@@ -14,6 +15,8 @@ import { ALL_PAGES_KEY, sectionOf } from "../lib/navMenu";
 vi.mock("../lib/alerts", () => ({ useAlerts: () => ({ alerts: [] }), useNotices: () => ({ unread: 0 }) }));
 
 afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); });
+// task #660 (SW-8): the top bar is the default now; these tests are about the side menu, so they choose it (as a member can, in the account menu)
+beforeEach(() => { prefs.set({ navPosition: "side" }, true); });
 const show = (path: string) => {
   localStorage.setItem(ALL_PAGES_KEY, "open");
   return render(<MemoryRouter initialEntries={[path]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
