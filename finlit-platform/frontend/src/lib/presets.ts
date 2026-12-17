@@ -5,6 +5,7 @@ import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
 import { PLAN_FOR_PRISM } from "./planGates";
 import type { Plan } from "./auth";
+import { shownName } from "./screener659p7";
 
 export type PresetChip = { id: string; label: string; default: boolean; description: string; /** Task #325: an Emerging tech sub-theme (shown as one group with one i). */ sub?: boolean };
 export type Preset = {
@@ -262,7 +263,7 @@ export type SortState = { key: string; dir: 1 | -1 } | null;
 /** Task #659: a column the server sends a sort number for sorts on that number (the Result column on verdict_rank: Strong 5 ... Poor 1, Loss 0; On how many on ar_on_n). */
 export const SORT_NUMBER: Record<string, string> = { verdict: "verdict_rank", ar_on: "ar_on_n" };
 const val = (r: PresetRow, key: string): unknown => {
-  if (key === "symbol") return r.symbol;
+  if (key === "symbol") return shownName(r).toLowerCase();       // task #659 (fault 12): Company sorts by the name the row shows, not its code
   const n = SORT_NUMBER[key];
   return n && typeof r[n] === "number" && r[key] != null && r[key] !== "" ? r[n] : r[key];
 };
