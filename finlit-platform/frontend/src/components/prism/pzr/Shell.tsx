@@ -15,7 +15,7 @@ import "../../../styles/prism-trend-boxes.css";
 import { coTitle, shortLabel } from "../../../lib/companyLabel";
 
 /** The disclaimer, in the report's foot (task #634: once); its last sentence is the proprietary one (README 1.4). */
-export const PRISM_DISCLAIMER = "This report describes the company's financial health from its filings and market prices, with estimates where information is missing. The FinLit Prism score is calculated from many parameters, and not all of them are shown in this report. It is not an investment recommendation or a prediction of future returns. The FinLit Prism model, its parameters and how it combines them are proprietary to FinLit Ventures.";
+export const PRISM_DISCLAIMER = "This report describes the company's financial health from its filings and market prices, with estimates where information is missing. Prism Fundamental, the 0 to 100 score, is calculated from many parameters, and not all of them are shown in this report. It is not an investment recommendation or a prediction of future returns. The FinLit Prism model, its parameters and how it combines them are proprietary to FinLit Ventures.";
 
 /** The five sections and the colour of each number (README 1.1). */
 export const PZ_SECTIONS = [
