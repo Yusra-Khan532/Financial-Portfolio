@@ -12,16 +12,16 @@
 | # | What | When | Time |
 |---|---|---|---|
 | P3 | Cloudflare: AI crawlers and bots not blocked at the edge | Done 13 Dec 2026 | 20 min |
-| P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder) | 30 min |
-| P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026; its Site Scan, robots.txt tester and IndexNow page moved into P4 part D | 30 min |
+| P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder). P1-B baseline done 18 Dec 2026. | 30 min |
+| P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026; its Site Scan, robots.txt tester and IndexNow page moved into P4 part D. P2-B done 18 Dec 2026 (110 AI citations, all glossary). | 30 min |
 | P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | Parts A and B done 14 Dec 2026 (auto-renew on, lock on; **the founder decided: no 2-step verification, do not raise again**). Parts C (DNSSEC) and D (Bing Site Scan, robots.txt tester, IndexNow page) scheduled 14 Dec 21:31 IST, report not in yet. 21:30–23:00 IST only | 30 min + a day's wait |
 | P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 to 3 done 13 Dec 2026 (5 places in full; Perplexity to Q18; Copilot to Q20, both stopped by daily limits). **Resume scheduled 14 Dec 2026: Perplexity Q19, Q20 and X1–X6 (09:00 IST); Copilot Q21–Q60 and X1–X6 with personalization off (09:05 IST); then the P9 final report** (not in yet). Summary tab after parts 1 to 3 (answers / named FinLit / cited finlitventures.com): ChatGPT 60/1/2, Claude 60/1/0, Gemini 60/1/1, AI Mode 60/1/1, AI Overview 60/1/1, Copilot 20/1/1, Perplexity 18/2/2 | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | Done 13 Dec 2026: the setting is off and the card works; page titles fixed in task #692 | 20 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: **submitted by the founder at 17:15 IST, in review** (icon default, self-test not confirmed; statement 5 ticked while the old tool descriptions were live: tasks #717 and #719). Auto-approved 13 Dec 17:17 IST as a community connector. Part A3 **done 14 Dec 2026 (~06:00 IST)**: synced from the server (21 tools), icon `?v=717` accepted, saved; status Approved, **not published; the founder decided on 17 Dec: publish after part A4 shows FinLit answering the quarterly question**; email to the directory team sent. Self-test: "TCS latest quarter" still went to web search (no FinLit tool), so the server's text now names what it holds (PR #1677); **part A4** syncs again once that is live. Part B 13 Dec: **upload refused**, no verified developer identity; again after the founder's OpenAI identity check | 30 min |
-| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
+| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel). P5-B brand search done 18 Dec 2026 (tasks #755, #756). | 10 min |
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
-| P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments not searched yet | 30 min |
+| P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments (P11-B) done 18 Dec 2026: 18 rows. | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 (not live on 13 Dec 2026) | 20 min |
 | P12 | Monthly check | First Monday of each month | 30 min |
 
@@ -817,10 +817,89 @@ Given to the founder on 18 Dec 2026, from about 04:00 IST, while P9's resume ran
     5. ifmcinstitute.com (30 Oct 2025, modified 12 Feb 2026): an information email only; no rule shown.
     - The 5 competitor pages (multibagg.ai, tapetide.com, arthneeti.com, strike.money, wealthgamma.com) each promote their own product; no outreach.
 - **P1-B, Search Console baseline before S4:** page indexing reasons with examples, submitted-page counts, sitemaps, 28 days of search performance (and for /stocks/, /glossary/ and /funds/), crawl stats, Core Web Vitals, enhancements, and URL Inspection of four pages. Nothing requested or changed.
+  - *P1-B report (18 Dec 2026), Domain property, Pages report as of 14 Dec:* 9,631 indexed, 9,822 not indexed. The reasons for not indexing:
+    - noindex 2,754;
+    - Discovered, currently not indexed 2,365 (among them the /companies/<letter> lists);
+    - blocked by robots.txt 1,943;
+    - alternate page with a proper canonical 1,201;
+    - page with redirect 581;
+    - crawled, currently not indexed 393;
+    - duplicate without a user-selected canonical 295;
+    - Google chose a different canonical 166;
+    - soft 404 88;
+    - server error (5xx) 24;
+    - 404 12.
+    - **Submitted pages:** 8.34K indexed and 2.68K not, including soft 404 86 and 5xx 22. The examples are not in the report; the next Search Console run lists them.
+    - **Sitemap:** 11,379 discovered, last read 17 Dec.
+    - **Performance, 28 days:** 114 clicks, 45.1K impressions, average position 32.6; glossary pages lead.
+    - **Crawl stats:** JSON 40%, JavaScript 36%, HTML 16%; 5xx answers 2%.
+    - **Core Web Vitals:** not enough data. **Breadcrumbs:** 20 valid.
+    - **URL Inspection:** /stocks/TCS, the ROCE glossary term, /sip-calculator and /funds are all indexed.
 - **P2-B, Bing baseline and AI citations:** AI Performance against the 13 Dec reading (82 citations in 13 days), search performance, URLs Bing knows (1,794 on 13 Dec), sitemaps, crawl, recommendations and three URL inspections. No scan, robots.txt test or IndexNow change (P4 part D does those).
+  - *P2-B report (18 Dec 2026):*
+    - **AI Performance:** 110 citations from 29 Nov to 15 Dec (82 on 13 Dec), all on glossary pages.
+    - **Search:** 2 clicks and 776 impressions in 3 months.
+    - **URLs Bing knows:** 1,992, of which 1,972 are indexed (1,794 on 13 Dec); the sitemap shows 11.4K discovered.
+    - **Recommendations:** HIGH "Set up IndexNow" (S4 part 1, PR #1619, merges 18 Dec); MODERATE inbound links.
+    - **URL inspections:**
+      - /stocks/TCS is flagged for its meta description; Bing last crawled it on 27 Nov, before fix #34, and the description is 150 characters today.
+      - /sip-calculator reads "not indexed as this page is a redirect". Checked 18 Dec: the page answers 200 for bingbot, and http and www redirect with 301 to it. That reading dates from before fix #33.
+      - IndexNow will send both pages again.
 - **P11-B, YouTube comments (find only):** up to 25 recent comments asking for screeners, fundamental tools, research sites or Screener alternatives, added to "FinLit community threads Dec 2026", with any channel rule on founders mentioning their product.
+  - *P11-B report (18 Dec 2026):* 18 rows added to "FinLit community threads Dec 2026" (rows 10–27). No video mentions FinLit. The report names its top 10 comments, but only 7 to 9 fit a disclosed founder reply naturally. Other tools that come up in these comments: Innerkore, Tickertape, NSE Market Lens. Replies stay the founder's, by hand and disclosed.
 - **P5-B, brand search and look-alike names:** the top 10 Google and Bing results for six brand searches (panels, sitelinks, AI text shown), other companies with similar names (Copilot cited "Finlight Ventures Private Limited" on 13 Dec), and FinLit's listings on 12 profile and directory sites, marking any wrong name, logo or link.
+  - *P5-B report (18 Dec 2026):*
+    - **Google:**
+      - No knowledge panel.
+      - "FinLit": FinLit is #1, but the AI Overview is about financial literacy.
+      - "FinLit Ventures": #1 with sitelinks Plans, About, FinLit Learn and two others, and the snippets show the footer's SEBI/AMFI line. Fixed in task #755, PR #1708 (the line is now marked data-nosnippet, and the home description opens with "FinLit Ventures").
+      - "finlitventures": Google auto-corrects it to a similar-sounding company's name, with an AI Overview about that company.
+    - **Bing:** "FinLit" puts FinLit #6, and its AI box describes another entity.
+    - **Look-alike names:** many.
+    - **Listed on:** Crunchbase, LinkedIn, YouTube, X and Instagram.
+    - **Not listed on:** AlternativeTo (edit suggested in P5), Product Hunt, G2, Capterra, SaaSworthy, Tracxn and Wellfound.
+    - **Mismatched numbers:**
+      - Funds: the site said 8,500+, the profiles say 1,700+. Measured 18 Dec: 8,400 plans and 1,700+ Direct-plan fund pages. Task #756, PR #1709, makes the site say 8,300+ fund plans.
+      - Tools: 45 on the site, 41 on LinkedIn, 40 on Instagram.
+    - **Founder's to-dos (profiles, by hand):**
+      - The X profile shows a personal detail that should be hidden.
+      - LinkedIn's name reads "FinLitventures" and says "41+ tools"; change it to "FinLit Ventures" and 45 tools.
+      - X, Instagram and Crunchbase say "1,700+ funds"; that is true for Direct-plan funds, so keep it, or say "8,300+ fund plans" to match the home page.
 ---
+
+### P1-C. Search Console: the example pages behind the problem counts (read only)
+
+Given on 18 Dec 2026 after P1-B. P1-B counted 86 submitted pages as soft 404 and 22 as server errors, and 2,365 pages as "Discovered, currently not indexed", but gave no examples. The code fixes need the exact addresses.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to the Google account that owns FinLit's Search Console.
+
+RULES (follow all of them):
+1. Read only. Do not click "Validate fix", "Request indexing", "Remove", or change any setting.
+2. Never type or paste passwords, login codes or API keys. If a login or code appears, stop and let me do it.
+3. Never invent addresses or numbers. Copy them exactly as shown, with the "Last crawled" date where shown.
+4. Keep a numbered log. End with the FINAL REPORT exactly as asked.
+
+1. Open https://search.google.com/search-console and choose the Domain property "finlitventures.com".
+2. Indexing > Pages. At the top, switch the filter from "All known pages" to "All submitted pages". Record the indexed and not indexed counts and the date of the last update.
+3. Still on "All submitted pages", open each of these reasons in turn and copy up to 25 example addresses, each with its "Last crawled" date:
+   a. Soft 404
+   b. Server error (5xx)
+   c. Not found (404)
+   d. Crawled - currently not indexed
+   If a reason is not in the list, write "not listed".
+4. Switch back to "All known pages". Open "Discovered - currently not indexed" and copy 30 example addresses. Then count, from the examples, how many are company letter lists (addresses like https://finlitventures.com/companies/a) and what other kinds of page appear (stocks, glossary, funds, other).
+5. Still on "All known pages", open "Duplicate, Google chose different canonical than user" and copy 10 example addresses. For the first 3, run URL Inspection and copy the "User-declared canonical" and "Google-selected canonical".
+6. Run URL Inspection on the first 3 soft-404 addresses from step 3a and copy, for each: "Page fetch", "Indexing allowed?", "User-declared canonical", "Google-selected canonical", and the crawl date. Do not click "Test live URL" or "Request indexing".
+
+FINAL REPORT (plain text, in this order):
+- Submitted pages: indexed, not indexed, last update date.
+- 3a to 3d: each reason with its examples (address and last crawled date), or "not listed".
+- 4: the 30 examples; how many are /companies/<letter>; the other kinds seen.
+- 5: the 10 examples, and the two canonicals for the first 3.
+- 6: the inspection details for the 3 soft-404 pages.
+- Anything that looked wrong or unexpected, word for word.
+```
 
 ## P12. Monthly check (first Monday of each month)
 
