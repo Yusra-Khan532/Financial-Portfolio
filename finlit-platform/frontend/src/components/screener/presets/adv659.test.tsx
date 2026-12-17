@@ -596,6 +596,11 @@ describe("Lead review of the shots: the live answer shapes", () => {
     const rs = [{ symbol: "a", sr_peer: "Leader", sr_lead: 1 }, { symbol: "b", sr_peer: "In line", sr_lead: 0 }, { symbol: "c", sr_lead: 1 }] as unknown as PresetRow[];
     expect(arSummary(rs).leaders).toBe(2);
   });
+  it("17 Dec: the summary strip counts Healthy or Strong from the Prism score when a row carries no label, the word its badge shows", () => {
+    const rs = [{ symbol: "MENONBE", prism_final: 68 }, { symbol: "b", prism_final: 82 }, { symbol: "c", prism_final: 64.9 }, { symbol: "d", prism_final: 64.96 },
+      { symbol: "e", prism_final: 40, prism_label: "Healthy" }, { symbol: "f", prism_final: 90, prism_label: "Average" }, { symbol: "g" }, { symbol: "h", prism_label: "NOT RATED" }] as unknown as PresetRow[];
+    expect(arSummary(rs).sound).toBe(4);      // 68, 82, 64.96 (reads 65 Healthy, as the badge does) and the stored label Healthy; never 0 over a table of Healthy rows
+  });
   it("SPEC 4 cards: Show all NN counts the whole list, not the page of 25, and opens all of it", async () => {
     ROWS_FOR = { "combined-quality-momentum": Array.from({ length: 40 }, (_, i) => row(i)) };
     await openList("?preset=combined-quality-momentum");
