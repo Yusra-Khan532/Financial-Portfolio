@@ -103,6 +103,11 @@ export function currentPage(path: string): string | null {
   return isHere(path, DASHBOARD) ? DASHBOARD.to : null;
 }
 
+/** Task #710 send-back of 17 Dec 2026, point 6 (team's answer A): the "Results, IPO & news" group's rail entry names the page you are on: "Results" on
+ *  /results, "IPO" on /ipo, its usual "News" on /news and everywhere else. Same icon, same place, nothing added; every other group keeps its short name. */
+export const RAIL_PAGE_NAME: Record<string, Record<string, string>> = { news: { "/results": "Results", "/ipo": "IPO" } };
+export const railLabel = (s: { id: string; short: string }, page: string | null): string => (page && RAIL_PAGE_NAME[s.id]?.[page]) || s.short;
+
 /** Hover timings (pack Part D, E and F; reference/hover-intent.js). Task #553 (HEADER-SPEC "Menus"): the header's menus ("top:" ids) open after 90 ms,
  *  close 160 ms after the pointer leaves the button and the panel, and ignore a click within 450 ms of a hover-open; the side menu keeps its own. */
 export const TIMING = { openSide: 110, openTop: 90, closeTop: 160, clickGuard: 450, restPreview: 150, restSlop: 5, scrollQuiet: 200, close: 300, tipHide: 160 } as const;

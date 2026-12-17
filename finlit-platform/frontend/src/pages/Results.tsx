@@ -16,6 +16,7 @@ import { aheadRange, dueThisWeek, pickerDays, useResultsCalendar, type CalDayOut
 import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { CalendarView } from "../components/results/v710b/CalendarView710";   // task #710 part B
 import { IndustriesView710 } from "../components/results/v710b/IndustriesView710";   // task #710 part B
+import { comparableGroups } from "../components/results/v710b/logic710b";
 import { Companies710 } from "../components/results/v710/Companies";
 import { ResultsHead, Summary, TabBox, useHeaderHeight, type MineInfo, type ResView } from "../components/results/v710/Top";
 import { TipProvider } from "../components/results/v710/Tip";
@@ -95,8 +96,8 @@ export function ResultsPage() {
   const onMine = () => { const n = new URLSearchParams(sp); n.set("view", "companies"); n.set("scope", "watchlist"); n.delete("index"); setSp(n); };
   const st = useResultsStatus(), staleNote = staleResultsNote(st.data), delayedNote = resultsDelayedNote(useJobsStatus().data);
   const counts: Record<ResView, string | null> = {
-    calendar: `${n0(c.dueWeek)} due this week`,
-    industries: kpi?.industries ? n0(kpi.industries.length) : null,
+    calendar: phone ? `${n0(c.dueWeek)} due` : `${n0(c.dueWeek)} due this week`,   // a phone tab is about 115 px wide: the long form ran out of it (same-kind sweep, send-back of 17 Dec)
+    industries: kpi?.industries ? n0(comparableGroups(kpi.industries).length) : null,   // the same groups the view lists (send-back point 4)
     companies: kpi?.totals ? n0(kpi.totals.companies) : null,
   };
   return (

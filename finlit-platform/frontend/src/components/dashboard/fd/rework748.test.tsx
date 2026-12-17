@@ -8,11 +8,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { indMove, quarterOf, rankLine } from "../../../lib/fdAlerts";
 import { isLive, niftyOf, type IndexFeed, type IndexRow } from "../../../lib/indices";
-import { heatCols, heatMin } from "../../../lib/fdHeat";
+import { heatCols, heatMin, heatNeed } from "../../../lib/fdHeat";
 import { nseName } from "../../../lib/groupNames";
 import { fitFlowH, flowTicks, tickLabel, FLOW_H } from "./Flows";
 import { payTicks } from "./Income";
-import { scoreWord } from "./Money";
+import { PrismOne, prism1, scoreWord } from "./Money";
 import { SetupChip } from "../Setup";
 
 afterEach(() => { cleanup(); localStorage.clear(); });
@@ -166,6 +166,31 @@ describe("small · the sectors panel and the score word", () => {
     expect(scoreWord({ score: 65, word: "Average" })).toBe("Healthy");
     expect(scoreWord({ score: null, word: "Not rated" })).toBe("Not rated");
   });
+  // the owner's answer of 18 Dec 2026 (the site rule of #659): one decimal, and the word of the shown number
+  it("Prism shows one decimal and the word of that number: 79.6 Healthy, not 80 Strong", () => {
+    expect(prism1(79.64)).toBe(79.6);
+    expect(scoreWord({ score: 79.6, word: null })).toBe("Healthy");
+    expect(scoreWord({ score: 79.96, word: null })).toBe("Strong");   // shown as 80.0
+    expect(scoreWord({ score: 64.69, word: null })).toBe("Average");  // #659's ACUTAAS: 64.7 Average
+    expect(scoreWord({ score: 34.2, word: null })).toBe("Poor");
+    const { container, rerender } = render(<PrismOne score={79.64} />);
+    const b = container.querySelector(".sbx")!;
+    expect(b.querySelector(".sbx-n")!.textContent).toBe("79.6");
+    expect(b.querySelector(".sbx-w")!.textContent).toBe("Healthy");
+    expect(b.getAttribute("data-band")).toBe("hi");
+    expect(b.getAttribute("aria-label")).toBe("FinLit Prism 79.6 out of 100: Healthy");
+    rerender(<PrismOne score={80} />);
+    expect(container.querySelector(".sbx")!.textContent).toBe("80.0Strong");
+    rerender(<PrismOne score={42.25} />);
+    expect(container.querySelector(".sbx")!.getAttribute("data-band")).toBe("lo");
+  });
+  it("the shares tables, the watchlist strip and the shares' average use it (no whole-number Prism on the Dashboard)", () => {
+    const m = read("components/dashboard/fd/Money.tsx");
+    expect(m).not.toContain("<PrismBadge");
+    expect(m.match(/<PrismOne /g)?.length).toBe(2);
+    expect(m).toContain("prism1(p.final)");
+    expect(m).toContain("prism1(scored.reduce(");
+  });
 });
 
 describe("found in the 06 rerun", () => {
@@ -177,7 +202,18 @@ describe("found in the 06 rerun", () => {
   it("the greeting never shrinks; the tools move under it when both do not fit", () => {
     expect(css).toContain(".fd .fd-h-title { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 0 auto; max-width: 100%; }");
   });
+  it("no ticker is cut: the tile is at least as wide as the widest name needs (Compact cut 30 of the Nifty 50 at 390 px)", () => {
+    // measured on the built page: TATACONSUM is 85 px at 12 px bold; Compact phone tiles of 58 px left it 44 px
+    expect(heatNeed([85, 40, 76], 7, 7)).toBe(99);
+    expect(heatNeed([], 8, 8)).toBe(0);
+    expect(heatCols(332, 50, Math.max(heatMin(true, true), heatNeed([85], 7, 7)), 5)).toBe(3);   // was 5 a row, names cut to "BHAR…"
+    expect(heatCols(1162, 50, Math.max(heatMin(false, false), heatNeed([85], 8, 8)), 6)).toBe(10);   // 1440 Detailed stays 10 a row
+    expect(heatCols(332, 50, 101, 4)).toBe(3);   // "one fewer" never leaves 2 a row when 3 fit
+    const h = read("components/dashboard/fd/Heat.tsx");
+    expect(h).toContain("Math.max(heatMin(window.innerWidth < 640, compact), nameNeed(el))");
+    expect(h).toContain("r.selectNodeContents(b)");         // the text is measured, not its box
+  });
   it("the heatmap measures its grid once the grid is drawn (it first shows Loading…)", () => {
-    expect(read("components/dashboard/fd/Heat.tsx")).toContain("}, [el, n, compact, view]);");
+    expect(read("components/dashboard/fd/Heat.tsx")).toContain("}, [el, n, compact, view, names]);");
   });
 });

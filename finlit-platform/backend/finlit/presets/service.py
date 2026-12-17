@@ -13,7 +13,7 @@ from .. import prism_screen
 from ..looplag import off_loop
 from ..prism_candles import expected_session
 from ..screener.data import get_table
-from . import derive, engine, history as hist_mod, industry as ind_mod, listday, modellists, patterns as pat_mod, sectorread, theme_map, themes
+from . import derive, engine, freshfields, history as hist_mod, industry as ind_mod, listday, modellists, patterns as pat_mod, sectorread, theme_map, themes
 from .registry import ALL, LOW_VOL_CUT, REGISTRY_VERSION, WORDS, Preset
 
 log = logging.getLogger("finlit.presets")
@@ -60,6 +60,9 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     # weekday rule alone (24 Nov 2026, Guru Nanak Jayanti, an NSE holiday, was the date of every list); each company's close of that day comes with it
     market = await listday.load(store, table.symbols, expected)
     as_of = market.day or expected
+    # task #659, faults 1 and 2 (17 Dec 2026): the price figures every list reads, from the candles of the list's day, never the report's older ones
+    fresh = await _fresh_fields(store, table.symbols, as_of, persist)
+    table = freshfields.overlay(table, fresh)
     prism = await asyncio.to_thread(prism_screen.cards, await store.prism_cards(None))
     async with store.pool.acquire() as conn:
         overrides = {r["symbol"]: r["industry"] for r in await conn.fetch("SELECT symbol, industry FROM industry_override")}
@@ -90,9 +93,35 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     fr.patterns = await pat_mod.load(store)          # the nightly chart-pattern run (None until the first one has been made)
     await set_index_return(store, fr)                # task #659: the Nifty 500's 6-month return on the list's day (None until its close is in)
     fr.setup_hist = await setup_history(store, fr)   # task #659: the Setups and Chart patterns lists of the 4 sessions before
+    fr.fresh_note = freshfields.summary(fresh)
+    fr.trend_day = trend_day(fr.pz)                  # task #659, fault 8: the day of the trend scores the lists read (shown beside the price date when older)
     if persist:
         await _persist(store, fr, clean, ev, pos)
     return fr
+
+
+async def _fresh_fields(store, symbols: List[str], as_of: date, persist: bool) -> Optional[Dict[str, dict]]:
+    """Task #659 (faults 1, 2): symbol -> the price figures of the list's day (presets/freshfields.py). The nightly build (persist) works them out from the
+    candles and keeps them (preset_meta 'fresh_fields'); a list built on demand reads the kept ones of the same day (it never reads three years of every
+    company's candles on the website), else works them out again."""
+    if not persist:
+        try:
+            kept = await read_kept(store, "fresh_fields")
+            if isinstance(kept, dict) and kept.get("asOf") == as_of.isoformat() and kept.get("v") == FRESH_VERSION and isinstance(kept.get("by"), dict):
+                return {s: {k: f.get(k) for k in freshfields.FIELDS} | {kk: f[kk] for kk in ("why", "unadjusted") if kk in f} for s, f in kept["by"].items()}
+        except Exception:
+            log.warning("the kept price figures of the list's day were not read; working them out again", exc_info=True)
+    fresh = await freshfields.load(store, symbols, as_of)
+    if persist and fresh is not None:
+        try:      # only the figures that are there: a blank one is read back as blank
+            await _keep(store, "fresh_fields", {"asOf": as_of.isoformat(), "v": FRESH_VERSION,
+                                                "by": {s: {k: v for k, v in f.items() if v is not None} for s, f in fresh.items()}})
+        except Exception:
+            log.warning("the price figures of the list's day were not kept", exc_info=True)
+    return fresh
+
+
+FRESH_VERSION = 1
 
 
 def _apply_reading(prism: Dict[str, dict], reading: Optional[dict], labels: Any) -> None:
@@ -149,15 +178,20 @@ def band_of(score: float) -> int:
 
 
 async def _rating_changes(store, prism: Dict[str, dict], as_of: date) -> int:
-    """Puts prism_rise_30d (score change) and prism_band_up (1 or 0) on each company's Prism fields, from the oldest and newest daily Prism history rows of the last
-    30 days (consolidated first). A company with fewer than two days keeps both blank. Returns how many days the history used spans (0 when none)."""
+    """Puts prism_rise_30d (score change) and prism_band_up (1 or 0) on each company's Prism fields: today's score (the card's, else the newest daily row)
+    against the earliest daily Prism history row of the last 30 days made by the SAME scoring version as the newest row (consolidated first). A company
+    with no earlier row of that version keeps both blank. Returns how many days the history used spans (0 when none).
+    Task #659, fault 3 (the team's check of 17 Dec 2026): the rows were compared whatever version made them, so a new version's rescoring read as an
+    upgrade: 53 of the 82 companies on Rating upgrades had not risen (TAJGVK read +26.2 while it was 79.7 on 28 Nov and 79.7 now). The score-change
+    figure (_score_moves) already compared one version only; both now do."""
     try:
         async with store.pool.acquire() as conn:
             rows = await conn.fetch(
-                """WITH d AS (SELECT DISTINCT ON (symbol, day) symbol, day, final FROM prism_history WHERE final IS NOT NULL AND day >= $1::date - 30
+                """WITH d AS (SELECT DISTINCT ON (symbol, day) symbol, day, final, model_version FROM prism_history WHERE final IS NOT NULL AND day >= $1::date - 30
                               ORDER BY symbol, day, (statement = 'consolidated') DESC),
-                        a AS (SELECT DISTINCT ON (symbol) symbol, day, final FROM d ORDER BY symbol, day ASC),
-                        b AS (SELECT DISTINCT ON (symbol) symbol, day, final FROM d ORDER BY symbol, day DESC)
+                        b AS (SELECT DISTINCT ON (symbol) symbol, day, final, model_version FROM d ORDER BY symbol, day DESC),
+                        a AS (SELECT DISTINCT ON (d.symbol) d.symbol, d.day, d.final FROM d JOIN b ON b.symbol = d.symbol AND d.model_version IS NOT DISTINCT FROM b.model_version
+                              ORDER BY d.symbol, d.day ASC)
                    SELECT a.symbol, a.final AS f0, b.final AS f1, (b.day - a.day) AS span FROM a JOIN b USING (symbol) WHERE b.day > a.day""", as_of)
     except Exception:
         log.warning("prism history not read: the rating-change fields stay blank", exc_info=True)
@@ -167,10 +201,17 @@ async def _rating_changes(store, prism: Dict[str, dict], as_of: date) -> int:
         z = prism.get(r["symbol"])
         if z is None:
             continue
-        z["prism_rise_30d"] = round(float(r["f1"]) - float(r["f0"]), 1)
-        z["prism_band_up"] = 1 if band_of(float(r["f1"])) > band_of(float(r["f0"])) else 0
+        now = z.get("prism_final") if isinstance(z.get("prism_final"), (int, float)) else r["f1"]
+        z.update(rise_fields(now, r["f0"]))
         span = max(span, int(r["span"]))
     return span
+
+
+def rise_fields(now: Optional[float], before: Optional[float]) -> Dict[str, object]:
+    """Task #659 (fault 3): the Rating upgrades fields of one company from two scores of the same scoring version; {} when either is missing."""
+    if now is None or before is None:
+        return {}
+    return {"prism_rise_30d": round(float(now) - float(before), 1), "prism_band_up": 1 if band_of(float(now)) > band_of(float(before)) else 0}
 
 
 # ---- task #243 (pack R5): the score-history screens. Each company's score today against its earliest score on file in the last MOVE_DAYS days, of the SAME scoring
@@ -330,9 +371,37 @@ async def nifty500_closes(store) -> Dict[str, float]:
     return out
 
 
+TREND_SHARE = 0.9       # task #659, fault 7: the trend scores count as of a day once nine in ten rated companies have a bar of that day
+
+
+def trend_day(pz) -> Optional[str]:
+    """Task #659, fault 8: the newest day at least TREND_SHARE of the scored companies' trend scores (prism_tech_at, the technical bar date) have
+    reached, or None when no company has one. 17 Dec 2026: the lists said 17 Dec while 269 of 271 trend scores were of 16 Dec."""
+    days = sorted((str(z.get("prism_tech_at"))[:10] for z in pz if z.get("prism_tech_at") and z.get("prism_status") in engine.SCORED), reverse=True)
+    if not days:
+        return None
+    need = TREND_SHARE * len(days)
+    for i, d in enumerate(days):
+        if i + 1 >= need:
+            return d
+    return days[-1]
+
+
 async def set_index_return(store, fr) -> None:
-    fr.nifty500_6m = index_return_6m(await nifty500_closes(store), fr.as_of)
+    """The Nifty 500's 6-month return for the All-rounders on the list's day. Task #659, fault 8 (the team's check of 17 Dec 2026): when the index's
+    own close of that day is not out yet (17 Dec: still not at 23:37 IST), the return to its close of the session before is used, dated, and the list
+    says so (`nifty500Late`), instead of keeping the whole list on the day before. The presets job builds again once the index's close is in."""
+    closes = await nifty500_closes(store)
+    fr.nifty500_6m = index_return_6m(closes, fr.as_of)
     fr.nifty500_day = fr.as_of.isoformat() if fr.nifty500_6m is not None else None
+    fr.nifty500_late = False
+    if fr.nifty500_6m is None:
+        prev = [d for d in (getattr(fr.market, "sessions", None) or []) if d < fr.as_of.isoformat()]
+        day = max(prev) if prev else None
+        if day and closes.get(day):
+            v = index_return_6m(closes, date.fromisoformat(day))
+            if v is not None:
+                fr.nifty500_6m, fr.nifty500_day, fr.nifty500_late = v, day, True
 
 
 SETUP_GROUP_IDS = ("setups", "chart-patterns")
@@ -638,7 +707,7 @@ async def refresh_presets(store, settings=None) -> dict:
     """The nightly job: seed top-up, derived tables, every live screen for its common chip sets into the cache."""
     fr = await build_frame(store, persist=True)
     bench_ready = await hist_mod.ensure_bench(store, settings, fr.as_of)
-    if fr.nifty500_6m is None:          # task #659: the index copy was made (or brought up to the list's day) just now
+    if fr.nifty500_6m is None or fr.nifty500_late:          # task #659: the index copy was made (or brought up to the list's day) just now
         await set_index_return(store, fr)
     pattern_note: dict = {}
     pattern_failed = ""
@@ -656,10 +725,10 @@ async def refresh_presets(store, settings=None) -> dict:
             pattern_failed = f"patterns:candles {cov['fresh']}/{cov['universe']} below 98%"
             pattern_note = {"patternsHeld": True, "patternCoverage": round(cov["ratio"], 4), "patternsSuspended": cov["suspended"], **topped}
         else:
-            found = await pat_mod.scan_all(store, fr.t, day)           # labelled with that close's date
+            found = pat_mod.keep_held(await pat_mod.scan_all(store, fr.t, day), previous)      # labelled with that close's date; a held list keeps the last good one (fault 4)
             await pat_mod.save(store, found, previous)
             fr.patterns = found
-            pattern_note = {"patternsAsOf": day.isoformat(), "patternsChecked": found["checked"], "patternHits": {k: len(v) for k, v in found["scans"].items()}, "patternsLeftOut": len(found["left_out"]),
+            pattern_note = {"patternsHeld": found.get("held") or None, "patternsHeldAsOf": found.get("heldAsOf") or None, "longRead": found.get("longRead"), "patternsAsOf": day.isoformat(), "patternsChecked": found["checked"], "patternHits": {k: len(v) for k, v in found["scans"].items()}, "patternsLeftOut": len(found["left_out"]),
                             "patternsRuleOff": len(found.get("rule_off") or []),
                             "patternsSuspended": found.get("suspended", 0), "patternCoverage": round(cov["ratio"], 4), **topped}
     except Exception as exc:
@@ -720,7 +789,7 @@ async def refresh_presets(store, settings=None) -> dict:
         log.info("ready-made lists: %d companies left off for no trade in the last %d sessions: %s", len(fr.not_traded_off), listday.NO_TRADE_SESSIONS, sorted(fr.not_traded_off)[:50])
     summary = {"asOf": fr.as_of.isoformat(), "listDayFromCandles": fr.market.day is not None, "coverage": fr.market.loaded, "closesSig": fr.market.sig, "busiest": fr.market.busiest, "notTradedLeftOff": len(fr.not_traded_off), "results": done, "failed": failed, "themeTagged": len(fr.tags), "themeLabelsUnmatched": theme_map.unmatched_labels(fr.t.sector_label),
             "benchReady": bench_ready, "sectorsAsOf": fr.sector_dates.get("sectors"), "heldStale": sorted(set(held)), "marketLine": fr.market_line,
-            "nifty500_6m": fr.nifty500_6m, "nifty500Day": fr.nifty500_day, **low_vol_note(fr),
+            "nifty500_6m": fr.nifty500_6m, "nifty500Day": fr.nifty500_day, "nifty500Late": getattr(fr, "nifty500_late", False), "trendDay": fr.trend_day, **low_vol_note(fr), **fr.fresh_note,
                "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **history_note}
     try:        # the night's summary (counts and notes only) for the self-check page: why a pattern run was held, how many companies were left out, ...
         async with store.pool.acquire() as conn:
