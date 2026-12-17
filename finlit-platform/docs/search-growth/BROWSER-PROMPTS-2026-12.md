@@ -983,6 +983,16 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P5-C report (18 Dec 2026, about 05:00 IST):*
+    - **LinkedIn:** the name was changed from "FinLitventures" to "FinLit Ventures" and saved, with no review or limit message.
+      - The founder said **no** to changing "41+ tools" in the overview, so it stays as written. Not raised again.
+      - The tagline has no tool count.
+    - **Instagram:** no tool count, nothing changed.
+    - **X:**
+      - The birth date's visibility was already "Only you" for both month-and-day and year. The line P5-B saw is shown only to the signed-in owner. Nothing changed, and the date was not touched.
+      - The display name is "FinLit | Indian Stock & Fund Research"; this was left as it is.
+      - The bio has no tool count.
+
 ### P5-D. Directory listings: find and draft (nothing submitted)
 
 Given on 18 Dec 2026 after P5-B, which found FinLit missing from Product Hunt, G2, Capterra, SaaSworthy, Tracxn and Wellfound. Entity listings help search engines and AI assistants tell FinLit apart from look-alike names. The founder decides which to submit.
@@ -1027,6 +1037,35 @@ FINAL REPORT (plain text):
 - One block per directory: listed already yes/no (and any look-alike company); free listing yes/no and who can create it; the needs (fields, limits, image sizes, category chosen); any financial-product rule word for word; the full draft.
 - AlternativeTo: live yes/no, icon, name and fund figure shown.
 - Your suggested order (easiest and most useful first), with one line why for each.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+### P2-C. Links from other sites: what links to FinLit and to the 4 big platforms (find only)
+
+Given on 18 Dec 2026 after P2-B, whose second recommendation was MODERATE "inbound links". It feeds the outreach list (P10) with real linking sites, never paid links.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to Bing Webmaster Tools and to the Google account that owns FinLit's Search Console. This is a find-only task about links from other sites.
+
+RULES (follow all of them):
+1. Read only. The one thing you may add is comparison sites inside Bing's Backlinks tool (step 2). Change no other setting, submit nothing, disavow nothing.
+2. Never type or paste passwords, login codes or keys. If a login or code appears, stop and let me do it.
+3. Never invent sites or numbers. Copy them as shown.
+4. Do not open or contact any site you find; just list it.
+5. Keep a numbered log. End with the FINAL REPORT.
+
+1. BING WEBMASTER TOOLS > site finlitventures.com > Backlinks. Record: total backlinks, referring domains, and the full list of referring domains for FinLit (domain, number of links, the FinLit page linked).
+2. In the same Backlinks tool, use "Similar sites" (or "Compare") to add these 4 sites, one by one, if the tool allows it: screener.in, tickertape.in, trendlyne.com, valueresearchonline.com. For each, record its total backlinks and referring domains.
+3. For those 4 sites together, list up to 40 referring domains that are NOT a competing stock or fund platform and NOT spam (for example: personal finance blogs, news sites, college or course pages, finance directories, "best tools" lists, forums). For each: the domain, which of the 4 it links to, and the linking page address if shown. Skip any domain that looks like spam, a link farm, gambling or adult content.
+4. GOOGLE SEARCH CONSOLE (Domain property finlitventures.com) > Links. Record: total external links, the top 20 linking sites with counts, the top 10 linked pages, and the top 10 linking texts.
+5. From steps 1 and 4, note any linking site that looks like spam or a link farm (record only; do nothing about it).
+
+FINAL REPORT (plain text):
+- Bing, FinLit: backlinks, referring domains, the full list from step 1.
+- Bing, the 4 comparison sites: backlinks and referring domains each, or "the tool does not allow comparison".
+- Step 3: up to 40 domains (domain | links to which of the 4 | linking page), grouped as blogs, news, education, directories and lists, forums, other.
+- Google Links: external links total, top 20 linking sites, top 10 linked pages, top 10 linking texts.
+- Step 5: any spam-looking linking sites, or "none".
 - Anything that looked wrong or unexpected, word for word.
 ```
 
