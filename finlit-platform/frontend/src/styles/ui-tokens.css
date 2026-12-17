@@ -475,6 +475,7 @@
   --ui-gsp-s-strong: #17583b; --ui-gsp-s-healthy: #1f6b49; --ui-gsp-s-average: #7a5b16; --ui-gsp-s-weak: #8f4a0e; --ui-gsp-s-poor: #a12e26;
   --ui-gsp-shadow-lg: 0 24px 64px rgba(28, 26, 21, .22), 0 2px 6px rgba(28, 26, 21, .08);
   --ui-gsp-lgL: 90%; --ui-gsp-lgT: 28%; --ui-gsp-lg-edge: rgba(0, 0, 0, .04); --ui-gsp-focus: #6d5bd0;
+  --ui-gsp-logo-tile: #fff;   /* a company logo's tile: white in both themes (pack 03), so a dark or transparent logo stays visible */
   --ui-gsp-pri: #1c1a15; --ui-gsp-pri-ink: #fdfbf6; --ui-gsp-pri-hover: #34302a; --ui-gsp-tip: #1c1a15; --ui-gsp-tip-ink: #fdfbf6; --ui-gsp-on-strong: #fff;
   --ui-gsp-act-shadow: rgba(0, 0, 0, .25); --ui-gsp-act-lift: 0 -10px 14px -12px rgba(0, 0, 0, .25);
   --ui-gsp-tile-rest: 0 1px 2px rgba(28, 26, 21, .05); --ui-gsp-tile-lift: 0 12px 28px -10px rgba(28, 26, 21, .22);
@@ -493,6 +494,7 @@
   --ui-gsp-s-strong: #4ade80; --ui-gsp-s-healthy: #86d9a8; --ui-gsp-s-average: #e8c46a; --ui-gsp-s-weak: #fdba74; --ui-gsp-s-poor: #fca5a5;
   --ui-gsp-shadow-lg: 0 24px 64px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4);
   --ui-gsp-lgL: 24%; --ui-gsp-lgT: 84%; --ui-gsp-lg-edge: rgba(255, 255, 255, .06); --ui-gsp-focus: #a78bfa;
+  --ui-gsp-logo-tile: #fff;
   --ui-gsp-pri: #e8c46a; --ui-gsp-pri-ink: #1c1a15; --ui-gsp-pri-hover: #f2d58c; --ui-gsp-tip: #f3eee2; --ui-gsp-tip-ink: #0d1b15; --ui-gsp-on-strong: #fff;
   --ui-gsp-act-shadow: rgba(0, 0, 0, .25); --ui-gsp-act-lift: 0 -10px 14px -12px rgba(0, 0, 0, .25);
   --ui-gsp-tile-rest: 0 1px 2px rgba(0, 0, 0, .3); --ui-gsp-tile-lift: 0 14px 30px -12px rgba(0, 0, 0, .7);
