@@ -45,7 +45,7 @@ export function ListedTable({ rows, sortKey, dir, onSort, hover, onHover, onOpen
   rows: Listed[]; sortKey: string; dir: 1 | -1; onSort: (k: string) => void; hover: string | null; onHover: (id: string | null) => void; onOpen: (l: Listed) => void;
 }) {
   return (
-    <div className="ipd-twrap"><div className="ipd-tw ipd-scr" tabIndex={0} role="region" aria-label="Listed in the last 30 days"><table className="ipd-t" id="ipd-listed">
+    <div className="ipd-twrap"><div className="ipd-tw ipd-scr" tabIndex={0} role="region" aria-label="Listed in the last 30 days"><table data-pin-head className="ipd-t" id="ipd-listed">
       <caption className="ipd-sr">Listed in the last 30 days, sorted by {LISTED_COLS.find((c) => c[0] === sortKey)?.[1] ?? "Listed"}, {dir === 1 ? "highest or newest first" : "lowest or oldest first"}</caption>
       <thead><tr>
         <th scope="col" className="ipd-t__co">Company</th>

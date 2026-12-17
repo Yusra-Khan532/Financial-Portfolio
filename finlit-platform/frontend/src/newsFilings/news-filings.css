@@ -461,3 +461,16 @@
 @media (min-width: 761px) {
   .fn-root #fn-main :is(.fn-inp, .fn-dates input) { font-size: var(--fs-12) !important; }   /* the id outweighs typescale.css's long :not() chain */
 }
+
+/* Task #660 part R (13 Dec pack, rows 27-d2, 27-i3, 27-5, 27-ph2): the lock-ins show the first 20 and a Show all; the i on their heading; each sort
+   heading is a 40px tap target with the same look (a negative margin takes the extra height back); on a phone each link in the deals tables is at
+   least 24px tall and the Show all button 44px. */
+.fn-root .fn-lk-h { display: inline-flex; align-items: center; flex-wrap: wrap; column-gap: 0; }
+.fn-root .fn-lk-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 10px; }
+.fn-root .fn-dt2 th .fn-sorth { min-height: 40px; margin-block: -11px; }
+@media (max-width: 640px) {
+  .fn-root .fn-dt2 .fn-symb, .fn-root .fn-dt2 td > .fn-lnk:not(.fn-clb) { display: inline-flex; align-items: center; min-height: 24px; }
+  .fn-root .fn-dt2 .fn-clb { min-height: 24px; }
+  .fn-root .fn-dt2 a.fn-co { display: flex; align-items: center; min-height: 24px; }
+  .fn-root .fn-lk-more .fn-btn { height: auto; min-height: var(--ui-ctl-h, 44px); }
+}

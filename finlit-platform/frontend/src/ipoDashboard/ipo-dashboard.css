@@ -322,7 +322,7 @@
 .ipd .ipd-t tbody tr:hover .ipd-nm .ipd-tile { transform: scale(1.08); background: var(--ipd-acc); color: var(--ipd-accTx); }
 .ipd .ipd-t tbody tr:hover .ipd-nm__n { color: var(--ipd-acc); text-decoration: underline; text-underline-offset: 3px; }
 .ipd .ipd-nm__t { min-width: 0; }
-.ipd .ipd-nm__n { display: block; font-size: var(--fs-14); font-weight: 600; line-height: var(--lh-14); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ipd .ipd-nm__n { display: block; font-size: var(--fs-14); font-weight: 600; line-height: var(--lh-14); white-space: normal; overflow-wrap: anywhere; }   /* task #660 part R (27-5, 27-ph1): the full name, on two lines when it needs them (it was cut with …) */
 .ipd .ipd-nm__s { display: block; font-size: var(--fs-12); color: var(--ipd-tx3); }
 .ipd .ipd-gbar { display: inline-block; height: 6px; --r-ctl: 6px; border-radius: var(--r-ctl); vertical-align: middle; margin-left: 8px; transition: transform .2s; transform-origin: left; }
 .ipd .ipd-t tbody tr:hover .ipd-gbar { transform: scaleX(1.15); }
@@ -484,3 +484,10 @@
   .ipd .ipd-cmodal__body { padding: 12px 16px 16px; }
   .ipd .ipd-tline__row em { max-width: 45%; }
 }
+
+/* Task #660 part R (27-5, 27-ph1): each sort heading of the Listed table and the details' "How close GMP came" link is a 40px tap target; the look is the
+   same size (the extra height is taken back by a negative margin, so the header row stays 38px). The i beside Subscribed on a card (27-i2). */
+.ipd .ipd-t .ipd-sorth { min-height: 40px; margin-block: -11px; }
+.ipd button.ipd-lnk.ipd-mt4 { display: inline-flex; align-items: center; min-height: 40px; margin-block: -6px -10px; }
+.ipd .ipd-foot__k:has(.ipd-fi) { display: flex; align-items: center; }
+.ipd .ipd-fi { display: inline-flex; text-transform: none; letter-spacing: 0; }

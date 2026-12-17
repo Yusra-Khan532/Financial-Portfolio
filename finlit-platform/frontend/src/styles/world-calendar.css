@@ -177,3 +177,18 @@
 .wdc-adm-t th { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; }
 .wdc-adm-btns { white-space: nowrap; }
 .wdc-adm-btns .btn + .btn { margin-left: 6px; }
+/* Task #660 part R (24-d2): the two tiles size to their own content, so the shorter one (often Policy meetings) has no empty space at its foot. */
+.wdc-tiles { align-items: start; }
+/* (24-ph2) a phone card per event, shorter: time and country on one small line at the top (no labels), the title, then Actual, Forecast and Prior
+   side by side, and the source with its label on one line. The country chips are one row that scrolls sideways. */
+@media (max-width: 759px) {
+  .wdc-t tr { gap: 6px 10px; padding: 10px 14px; }
+  .wdc-t .wdc-c-time, .wdc-t .wdc-c-cty { order: -2; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+  .wdc-t .wdc-c-time::before, .wdc-t .wdc-c-cty::before { display: none; }
+  .wdc-t .wdc-c-time b::after { content: " IST"; font-weight: 400; }
+  .wdc-t .wdc-c-src { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 6px; }
+  .wdc-t .wdc-c-src::before { display: inline; }
+  .wdc-t .wdc-c-src small { flex-basis: 100%; }
+  .wdc-f-row[aria-label="Countries"] { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .wdc-f-row[aria-label="Countries"] > * { flex: none; }
+}

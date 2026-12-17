@@ -455,9 +455,9 @@ a.r7-nm:hover { color: var(--r7-link); text-decoration: underline; }
 .r7-pg-row .r7-gc2 select { height: 44px; width: 58px; flex: none; }
 .r7-pg-row .r7-gc2 input { height: 44px; width: 100%; min-width: 0; text-align: left; }
 .r7-ps-price { display: flex; flex-direction: column; gap: 8px; }
-.r7-ps-price .r7-mp-r { grid-template-columns: 1fr; gap: 4px; }
+.r7-ps-price .r7-mp-r { grid-template-columns: minmax(0, 1fr); gap: 4px; }   /* task #660 part R (25-n1): a 1fr track grew to the range boxes' own width (to 540px in a 375px sheet) */
 .r7-ps-price .r7-mp-r select { height: 46px; max-width: none; width: 100%; }
-.r7-ps-price .r7-rg input { height: 44px; flex: 1; width: auto; min-width: 0; }
+.r7-ps-price .r7-rg input { height: 44px; flex: 1 1 0; width: 0; min-width: 0; }
 .r7-ps-flag { display: flex; align-items: center; gap: 8px; }
 .r7-sh-f .r7-fb { flex: none; }
 .r7-show { flex: 1; height: 44px; border: 0; border-radius: var(--r-ctl); background: var(--btn-bg); color: var(--btn-fg); font-size: var(--fs-16); font-weight: 700; cursor: pointer; }

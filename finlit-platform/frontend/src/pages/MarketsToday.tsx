@@ -6,7 +6,7 @@ import { RowSkeleton } from "../components/ui";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "../lib/api";
+import { apiGet, type Glossary } from "../lib/api";
 import { useIndices } from "../lib/indices";
 import { useLevels } from "../lib/markets";
 import { useFlows } from "../lib/flows";
@@ -29,13 +29,21 @@ import "../styles/sectors.css";
 import "../styles/markets-today.css";
 import { capFirst } from "../lib/dots";
 import { SeasonLink } from "../p1/season/SeasonLink";   // task #621, pack 03: the one link to Seasonality and cycles (p1_season)
+import { Info } from "../components/Info";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const dm = (iso: string | null | undefined) => (iso ? `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}` : "");
 export const sgn = (v: number | null | undefined, d = 2, unit = "%") => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d) + unit);
 export const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? " up" : " dn");
 const crore = (v: number | null | undefined) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? MINUS : "") + "₹" + nf(v, 0) + " Cr");
-const ixName = (n: string) => n.replace(/^NIFTY /, "Nifty ").replace("BSE SENSEX", "Sensex").replace("INDIA VIX", "India VIX");
+/** The exchanges send some names in capitals ("NIFTY MIDCAP 100", "NIFTY Smallcap 100"): each is written the one way (task #660 part R, 20-1). */
+const ixName = (n: string) => n.replace(/^NIFTY /, "Nifty ").replace("BSE SENSEX", "Sensex").replace("INDIA VIX", "India VIX").replace(/\bMIDCAP\b/, "Midcap").replace(/\bSMALLCAP\b/, "Smallcap");
+/** Task #660 part R (20-i1 to 20-i3): the site's one i (components/Info.tsx) with the pack's short texts. Describes, never advises. */
+const TIP = {
+  vix: { key: "mkt-vix", label: "India VIX", what: "India's fear gauge: expected Nifty swing over the next 30 days." },
+  flows: { key: "mkt-flows", label: "FII & DII", what: "Foreign and Indian institutional buying/selling in the cash market." },
+  range: { key: "mkt-range", label: "the index tile range bar", what: "Where the index sits between its low and high for the period shown." },
+};
 
 /** A line chart drawn in the page's own colours: green when the period ended higher, red when lower. */
 export function Line({ c, h = 96, id }: { c: number[]; h?: number; id: string }) {
@@ -80,13 +88,16 @@ function IndexChips() {
   const rows = (ix.data?.key ?? []).filter((c) => c !== "NIF50").map((c) => ix.data!.items.find((x) => x.code === c)).filter(Boolean) as NonNullable<ReturnType<typeof useIndices>["data"]>["items"];
   if (!rows.length) return null;
   return (
+    <>
+    <p className="mkt-ixh">Day range under each index<Info g={TIP.range} /></p>
     <div className="mkt-hs" role="list" aria-label="Indices">
       {rows.map((x) => { const p = x.high != null && x.low != null && x.close != null && x.high > x.low ? ((x.close - x.low) / (x.high - x.low)) * 100 : 50;
-        return <div role="listitem" key={x.code} className="mkt-ix"><small>{ixName(x.name)}</small><b className="num">{x.close != null ? nf(x.close, 2) : "—"}</b>
+        return <div role="listitem" key={x.code} className="mkt-ix"><small>{ixName(x.name)}{x.code === "INDVIX" && <Info g={TIP.vix} />}</small><b className="num">{x.close != null ? nf(x.close, 2) : "—"}</b>
           <span className={"mkt-pill sm" + tone(x.changePct)}>{sgn(x.changePct)}</span>
           {x.high != null && x.low != null && <><span className="mkt-rng" aria-hidden="true"><i style={{ left: `${Math.max(0, Math.min(100, p)).toFixed(0)}%` }} /></span>
             <span className="mkt-rngl num" aria-label={`Day range ${nf(x.low, 0)} to ${nf(x.high, 0)}`}><span>{nf(x.low, 0)}</span><span>{nf(x.high, 0)}</span></span></>}</div>; })}
     </div>
+    </>
   );
 }
 
@@ -240,9 +251,9 @@ function WorldSec() {
 /** Task #542 (M9b): a card that is loading shows grey rows with what is coming, in words; it was an empty box (Market mood stayed so about 5 s). */
 const Loading = ({ label, rows }: { label: string; rows: number }) => <RowSkeleton label={label} rows={rows} rowHeight={20} />;
 
-const Sec = ({ title, to, link, children }: { title: string; to?: string; link?: string; children: React.ReactNode }) => (
+const Sec = ({ title, to, link, children, info }: { title: string; to?: string; link?: string; children: React.ReactNode; info?: Glossary }) => (
   <section className="mkt-sec" aria-label={title}>
-    <div className="mkt-sh"><h2>{title}</h2>{to && <Link to={to}>{link}</Link>}</div>
+    <div className="mkt-sh"><h2>{title}{info && <Info g={info} />}</h2>{to && <Link to={to}>{link}</Link>}</div>
     {children}
   </section>
 );
@@ -264,7 +275,7 @@ export function MarketsToday({ home = false }: { home?: boolean }) {
           <NiftyCard />
           <IndexChips />
           <Sec title="Market mood" to="/sectors" link="Sectors"><MoodCard /></Sec>
-          <Sec title="Money in and out" to="/fii-dii" link="FII & DII"><FlowsCard /></Sec>
+          <Sec title="Money in and out" to="/fii-dii" link="FII & DII" info={TIP.flows}><FlowsCard /></Sec>
           <Sec title="IPO this week" to="/ipo" link="Every IPO"><IpoCards /></Sec>
         </div>
         <div className="mkt-col">

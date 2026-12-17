@@ -6,7 +6,20 @@
 // Data: lib/gauges.ts. Styles: styles/world.css (classes wd-g-*).
 import { useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router";
+import { Info } from "../Info";
 import { changeTone, gaugeChange, gaugeDate, gaugeValue, isMonthly, useGauge, type Gauge, type GaugeExplain, type GaugeHead } from "../../lib/gauges";
+
+/** Task #660 part R (24-i2, "One line on what the gauge reads and what high/low means"): the i on each gauge's name carries its one line and what a high
+ *  or a low figure means, from each gauge's method (backend finlit/world/gauges). A gauge not listed here keeps its line alone. Describes, never advises. */
+const HIGH_LOW: Record<string, string> = {
+  overnight_india: "Above 0: India's shares rose in New York after India closed; below 0, they fell.",
+  adr_premium: "Above 0: the ADRs cost more in New York than the same shares on the NSE; below 0, less.",
+  dollar: "Higher: US dollar deposits pay more than euro, pound and yen ones; lower: the gap is narrower.",
+  import_basket: "2025 = 100. Above 100: what India imports most costs more than in 2025; below 100, less.",
+  shipping_stress: "Above 0: fewer ships pass these lanes than in 2025; below 0, more.",
+  nifty_realised_vol: "Higher: the Nifty 50 has swung more from day to day; lower: it has been calmer.",
+};
+const gaugeTip = (g: Pick<Gauge, "id" | "label" | "line">) => ({ key: "wd-g-" + g.id, label: g.label, what: [g.line, HIGH_LOW[g.id]].filter(Boolean).join(" ") });
 
 const ARROW = { up: "▲", down: "▼", flat: "■" } as const;
 const TONE_WORD = { up: "Up", down: "Down", flat: "No change" } as const;
@@ -32,7 +45,7 @@ export function GaugeTile({ g, compact = false, open = false, level = 3 }: Gauge
   return (
     <article className={"card wd-g" + (compact ? " wd-g-compact" : "") + (has ? "" : " wd-g-blank")} id={compact ? undefined : g.id} aria-labelledby={hid}>
       <div className="wd-g-head">
-        <H id={hid} className="wd-g-name">{g.label}</H>
+        <H id={hid} className="wd-g-name">{g.label}<Info g={gaugeTip(g)} /></H>
         {!compact && <span className="wd-pill wd-pill-s wd-t-info" title="How often it is worked out"><i aria-hidden="true" />{g.cadence}</span>}
       </div>
       {!compact && <p className="wd-g-line">{g.line}</p>}
