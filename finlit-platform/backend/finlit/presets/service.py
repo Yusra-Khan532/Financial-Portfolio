@@ -725,10 +725,10 @@ async def refresh_presets(store, settings=None) -> dict:
             pattern_failed = f"patterns:candles {cov['fresh']}/{cov['universe']} below 98%"
             pattern_note = {"patternsHeld": True, "patternCoverage": round(cov["ratio"], 4), "patternsSuspended": cov["suspended"], **topped}
         else:
-            found = await pat_mod.scan_all(store, fr.t, day)           # labelled with that close's date
+            found = pat_mod.keep_held(await pat_mod.scan_all(store, fr.t, day), previous)      # labelled with that close's date; a held list keeps the last good one (fault 4)
             await pat_mod.save(store, found, previous)
             fr.patterns = found
-            pattern_note = {"patternsAsOf": day.isoformat(), "patternsChecked": found["checked"], "patternHits": {k: len(v) for k, v in found["scans"].items()}, "patternsLeftOut": len(found["left_out"]),
+            pattern_note = {"patternsHeld": found.get("held") or None, "patternsHeldAsOf": found.get("heldAsOf") or None, "longRead": found.get("longRead"), "patternsAsOf": day.isoformat(), "patternsChecked": found["checked"], "patternHits": {k: len(v) for k, v in found["scans"].items()}, "patternsLeftOut": len(found["left_out"]),
                             "patternsRuleOff": len(found.get("rule_off") or []),
                             "patternsSuspended": found.get("suspended", 0), "patternCoverage": round(cov["ratio"], 4), **topped}
     except Exception as exc:
