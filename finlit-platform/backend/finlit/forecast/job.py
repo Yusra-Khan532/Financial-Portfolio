@@ -24,7 +24,8 @@ STAMP_KEY = "forecast:calibrated-at"   # Redis: when the table was last replaced
 BATCH = 100          # companies read from Postgres at a time (each financials section is tens of KB; only the series are kept)
 
 COLUMNS = ("kind", "freq", "h", "size", "q_lo", "q_hi", "level", "n", "coverage", "mdape", "beats_naive_pct", "range_checked", "companies",
-           "window_from", "window_to", "scaled_from", "method", "spread_floor", "spread_typical")
+           "window_from", "window_to", "scaled_from", "method", "spread_floor", "spread_typical", "model")
+LEGACY_COLUMNS = COLUMNS[:-1]   # before migration 248 (the model column): rows read without it are of accuracy.LEGACY_SHOWN
 INSERT = ("INSERT INTO forecast_calibration (" + ", ".join(COLUMNS) + ", computed_at) VALUES ("   # nosec B608 - fixed column names
           + ", ".join(f"${i}" for i in range(1, len(COLUMNS) + 2)) + ")")
 
@@ -102,12 +103,17 @@ async def write(pool, cal: List[A.CalRow], redis=None) -> int:
 
 async def read(pool) -> Tuple[Dict[Tuple[str, str, int, str], A.CalRow], Optional[str]]:
     """The stored table as {(kind, freq, h, size): CalRow} and when it was computed (ISO, UTC), or ({}, None) before the first run."""
+    cols = COLUMNS
     try:
         async with pool.acquire() as conn:
-            rows = await conn.fetch(f"SELECT {', '.join(COLUMNS)}, computed_at FROM forecast_calibration")  # nosec B608 - fixed column names
+            try:
+                rows = await conn.fetch(f"SELECT {', '.join(cols)}, computed_at FROM forecast_calibration")  # nosec B608 - fixed column names
+            except asyncpg.UndefinedColumnError:   # migration 248 not applied yet: the rows are of the models shown before it
+                cols = LEGACY_COLUMNS
+                rows = await conn.fetch(f"SELECT {', '.join(cols)}, computed_at FROM forecast_calibration")  # nosec B608 - fixed column names
     except asyncpg.UndefinedTableError:
         return {}, None
-    table = {(r["kind"], r["freq"], r["h"], r["size"]): A.CalRow(**{k: r[k] for k in COLUMNS}) for r in rows}
+    table = {(r["kind"], r["freq"], r["h"], r["size"]): A.CalRow(**{k: r[k] for k in cols}) for r in rows}
     at = max((r["computed_at"] for r in rows), default=None)
     return table, (at.isoformat().replace("+00:00", "Z") if at else None)
 

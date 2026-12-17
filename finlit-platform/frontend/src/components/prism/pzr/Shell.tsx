@@ -26,15 +26,20 @@ export const PZ_SECTIONS = [
   { id: "notes", no: "05", nav: "Notes", color: "var(--muted)" },
 ] as const;
 
-export function PzHead({ no, title, desc, id }: { no: string; title: string; desc?: React.ReactNode; id: string }) {
+/** `after` (task #726, change 13): grey note dots at the end of the title line; they sit beside the h3, not in it, so the section's name stays its title. */
+export function PzHead({ no, title, desc, id, after }: { no: string; title: string; desc?: React.ReactNode; id: string; after?: React.ReactNode }) {
   const color = PZ_SECTIONS.find((s) => s.no === no)?.color ?? "var(--gold)";
   return (
     <header className="pzh" style={{ "--sc": color } as React.CSSProperties}>
       <span className="pzh-n" aria-hidden="true">{no}</span><span className="pzh-rule" aria-hidden="true" />
-      <div className="pzh-t"><h3 id={id}>{title}</h3>{desc ? <p>{desc}</p> : null}</div>
+      <div className="pzh-t">{after ? <div className="pzh-tl"><h3 id={id}>{title}</h3>{after}</div> : <h3 id={id}>{title}</h3>}{desc ? <p>{desc}</p> : null}</div>
     </header>
   );
 }
+
+/** The two proprietary notes, as words for their grey dots (task #726, change 13; they were boxed lines of their own). */
+export const PZ_PROP_FACTORS = "These are some of the parameters FinLit Prism is based on. The full set of parameters, how each is read, their weights and how the model combines them are proprietary to FinLit Ventures.";
+export const PZ_PROP_SIGNALS = "These are some of the signals the technical view is based on. How the signals are weighted and combined is proprietary to FinLit Ventures.";
 
 export function PzProp({ lead, children }: { lead: string; children: React.ReactNode }) {
   return <p className="pz-prop" role="note"><span className="pz-prop-ic" aria-hidden="true"><Icon name="lock" /></span><span><b>{lead}</b> {children}</span></p>;

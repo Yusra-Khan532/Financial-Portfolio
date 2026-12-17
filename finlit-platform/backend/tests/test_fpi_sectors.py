@@ -6,7 +6,7 @@ the columns are found by their headings, never by position; the fortnight's own 
 do not add up to NSDL's total, or whose rupee rate is impossible, is refused with the reason; the job reads newest first, a few pages a run,
 never a report it already has, records a fortnight NSDL has not posted with the reason, and the route serves every fortnight with its status."""
 import os
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import httpx
@@ -252,7 +252,9 @@ async def test_the_route_serves_every_fortnight_with_its_status_and_says_dii_is_
     hc = next(x for x in f["2026-11-15"]["sectors"] if x["sector"] == "Healthcare")
     assert hc["equityNetCr"] == 4210 and hc["equityHoldingsCr"] == 50000 + 12 * 7919 and f["2026-11-15"]["total"]["equityNetCr"] is not None
     assert f["2026-11-30"]["status"] == "missing" and f["2026-11-30"]["reason"]                     # every missing fortnight carries its reason
-    assert all(x.get("reason") for x in d["fortnights"] if x["status"] != "ok") and len(d["fortnights"]) == len(F.wanted(today))
+    # task #749: the route lists the fortnights wanted as of the real date in India (build() uses today), not the refresh's 6 Dec: compare with the
+    # same date, or the test breaks each time a new fortnight falls due (it did on 16 Dec 2026, 27 against 26)
+    assert all(x.get("reason") for x in d["fortnights"] if x["status"] != "ok") and len(d["fortnights"]) == len(F.wanted(datetime.now(F.IST).date()))
     assert d["dii"]["available"] is False and "not reported by sector" in d["dii"]["reason"] and d["coverage"]["reports"] == 2
     assert "not investment advice" in d["disclaimer"]
 

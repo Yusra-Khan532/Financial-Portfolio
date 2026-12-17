@@ -16,7 +16,7 @@
 .sx-new .sp-guide-h { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
 
 /* ---- the section bar: "On this page", frozen under the site header; the section in view is black ---- */
-.sx-nav { position: sticky; top: 70px; z-index: 40; display: flex; align-items: center; gap: 8px; margin: 10px 0 14px; padding: 8px 12px; overflow-x: auto;
+.sx-nav { position: sticky; top: 70px; z-index: 30;   /* a page sticky bar: under the header and its menus (task #715 reopen) */ display: flex; align-items: center; gap: 8px; margin: 10px 0 14px; padding: 8px 12px; overflow-x: auto;
   border: 1px solid var(--sp-line); border-radius: var(--r-card); background: var(--sp-panel); box-shadow: 0 8px 18px -14px color-mix(in srgb, var(--sp-ink) 40%, transparent); }
 .sx-nav-k { flex: none; font: 700 var(--fs-12)/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--sp-mute); }
 .sx-nav ol { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; white-space: nowrap; }

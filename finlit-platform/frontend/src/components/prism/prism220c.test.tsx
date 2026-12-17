@@ -40,7 +40,7 @@ describe("01 Every factor (README 3.1)", () => {
     const { container } = render(<FactorExplorer report={R} review={prismReview(R)} />);
     const tabs = screen.getAllByRole("tab");
     expect(tabs.map((t) => t.textContent?.replace(/^\d/, "").replace(/[\d.]+$/, ""))).toEqual(["Growth & Profitability", "Valuation", "Quality", "Risk"]);
-    for (const t of tabs) expect(t.querySelector(".ct-sc")!.textContent).toMatch(/^\d{1,3}\.\d$/);      // each part's score, one decimal
+    for (const t of tabs) expect(t.querySelector(".ct-sc")!.textContent).toMatch(/^\d{1,3}$/);      // each part's score, a whole number (task #726, change 2; was one decimal)
     expect(container.querySelector(".ctabs .ct-tools .pzr-tools select")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /^Estimated or missing/ }));
     for (const t of screen.getAllByRole("tab")) expect(t.querySelector(".ct-cnt")!.textContent).toMatch(/^\d+ of \d+$/);
@@ -54,7 +54,8 @@ describe("02 Technical view and 03 Financial history (README 3.2, 3.3)", () => {
     expect(s).toContain("<TechnicalSection bare a={a}");
     expect(s).toContain("It is separate from the 0 to 100 financial-health score.</p>");
     expect(s).toMatch(/label: "Every signal", chip: a\.shortTerm\.factors\.length \+ a\.longTerm\.factors\.length[\s\S]*label: "Trend map"[\s\S]*label: "What the market shows"/);
-    expect(s).toContain('<PzProp lead="These are some of the signals the technical view is based on.">How the signals are weighted and combined is proprietary to FinLit Ventures.</PzProp>');
+    // task #726 (change 13): the proprietary note is a grey dot at the end of the line that introduces the signals (it was a boxed line)
+    expect(s).toContain('<NoteDot label="Notes: the signals"><p>{PZ_PROP_SIGNALS}</p></NoteDot>');
     expect(src("styles/prism220.css")).toMatch(/@media \(max-width: 759px\) \{ \.pzr-rep \.pzt-clone \.pcx-tp \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
   });
   it("03: Charts · Quarterly results · Annual results · Key financial ratios; each chart's colour travels into the enlarge window", () => {

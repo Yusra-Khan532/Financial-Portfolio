@@ -40,6 +40,7 @@ NEWS_DAYS = 90
 FILINGS_PER_EVENT = 12      # task #260: the page shows four, then "Show N more"
 FILINGS_PER_THEME = 12
 QUOTES = 2
+VERSION = "discovery"       # task #728: the data version the discovery job bumps when it finishes (finlit/hotcache.py); the website's kept board follows it
 
 _PRESS = re.compile(r"^a press release dated [^,]+, \d{4}, titled\s*[\"“']?", re.I)
 _LEAD = re.compile(r"^[\s\-–—·:'\"‘“]+")
@@ -343,6 +344,16 @@ FEED_MAX = 1500
 async def feed(store, event: Optional[str] = None, theme: Optional[str] = None) -> Dict[str, Any]:
     """Task #296: every event filing of the last 90 days of one event (What changed) or of the companies whose main theme it is, newest first, for the
     "Latest …" panel once the table below it is filtered (the board itself sends only the newest 12, so a filtered panel was often empty)."""
-    b = await board(store, per_event=None, per_theme=None)
-    items = (b["efil"].get(event) if event else b["thfil"].get(theme or "")) or []
-    return {"days": NEWS_DAYS, "event": event, "theme": theme, "filings": items[:FEED_MAX], "total": len(items)}
+    return feed_from(feed_lists(await board(store, per_event=None, per_theme=None)), event=event, theme=theme)
+
+
+def feed_lists(b: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """Task #728: only what feed() answers from a board built with the whole lists: each event's and theme's newest FEED_MAX filings and its total.
+    The route keeps this for every visitor (a few MB, against about 15 MB for the whole board with every filing of 90 days)."""
+    return {k: {name: (items[:FEED_MAX], len(items)) for name, items in b[k].items()} for k in ("efil", "thfil")}
+
+
+def feed_from(lists: Dict[str, Dict[str, Any]], event: Optional[str] = None, theme: Optional[str] = None) -> Dict[str, Any]:
+    """feed()'s answer from feed_lists(). `lists` is not changed."""
+    items, total = (lists["efil"].get(event) if event else lists["thfil"].get(theme or "")) or ([], 0)
+    return {"days": NEWS_DAYS, "event": event, "theme": theme, "filings": items, "total": total}

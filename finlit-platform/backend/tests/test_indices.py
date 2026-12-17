@@ -46,7 +46,9 @@ def _check(plan):
 def test_feed_shape_names_groups_and_key_order():
     out = indices.shape_feed(json.loads((FIX / "index_daily_feed.json").read_text()))
     items = {x["code"]: x for x in out["items"]}
-    assert len(out["items"]) == 229 and out["key"][:3] == ["NIF50", "SNSXSENSEX", "NIFBAN"]
+    assert len(out["items"]) == 228 and out["key"][:3] == ["NIF50", "SNSXSENSEX", "NIFBAN"]
+    # one row per index (task 748, D-01): FinEdge's stale second "BSE SENSEX" (SNSXBSE30, last dated 4 Jun) is dropped
+    assert [x["code"] for x in out["items"] if x["name"] == "BSE SENSEX"] == ["SNSXSENSEX"]
     assert [x["code"] for x in out["items"][:3]] == ["NIF50", "SNSXSENSEX", "NIFBAN"]
     assert items["NIF50"]["group"] == "Broad market" and items["NIFBAN"]["group"] == "Sector" and items["INDVIX"]["group"] == "Volatility"
     assert items["NIFIT"]["group"] == "Sector" and items["NIFMID100"]["group"] == "Broad market" and items["SNSXSENSEX"]["exchange"] == "BSE"

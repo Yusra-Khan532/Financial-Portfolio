@@ -1,32 +1,86 @@
-// Task #616 (pack 11): Index heatmap (#fd-heat). README: Index picker (14 indices), Sort (biggest gain first…), Grid · List. Grid: every stock the same
-// size, coloured by the day's move, dot on stocks you hold, BSE codes shown as names. Compact and phone: top 10 and bottom 10 with "Show all 50". List:
-// two columns, 16 rows then "Show all 50 stocks". Footer: up/down count, weighted move, legend. qa: index and sort pickers; Grid/List; folds on phone and
-// Compact; holdings dot.
-// The stocks and moves are the screener universe's (the same rows as the rest of the dashboard); an index's members are NSE's published list
-// (/api/markets/members), with the site's fallback when a list is not loaded (heatmapLogic.resolve), said under the tiles. The tiles reuse the site's
-// heatmap tile (.hmx-grid / .hmx-t: white text, dark text on a tile whose move cannot be read). Describes the day's moves; never advice.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+// Task #616 (pack 11): Index heatmap (#fd-heat), reworked by task #748 (the Dashboard developer pack of 16 Dec 2026, §11 and
+// 07_market_breadth_and_heatmap_options). Header: scope picker (Yours: My shares, My watchlist · 33 indices · 22 NSE sectors · 58 industries, each
+// with its count of stocks priced today), sort (Biggest gain first · Biggest fall first · A to Z · Market value), Grid | List, expand. Grid: tiles
+// sized to fit (min 98 px desktop / 64 px phone; Compact 86 / 58), name and move, coloured in nine steps (--hm1…9), held stocks with a dark ring and a
+// dot. A big scope shows its 120 largest in place (a sector or industry its 100 largest), the expanded view every member. List: 12 rows, then "See all".
+// Footer: "Nifty 50 · 18 up · 32 down · size-weighted −0.27% · ▢ you hold it" and the legend −1.5% … +1.5%. The choices are remembered in this
+// browser (keys hmScope, hmSort, hmView, the pack's names). An index's members are NSE's published list (/api/markets/members); the Nifty 50 falls
+// back to the 50 largest companies while the list is not loaded, said under the tiles. Describes the day's moves; never advice.
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Icon } from "../../../lib/icons";
 import { useMembers } from "../../../lib/markets";
 import { usePortfolio } from "../../../lib/portfolio";
+import { useWatchlist } from "../../../lib/watchlist";
 import type { Row } from "../../../lib/screener";
 import { MINUS } from "../../../lib/format";
 import { shortLabel, coTitle } from "../../../lib/companyLabel";
-import { useIsPhone } from "../parts";
-import { MOVE_COLOURS, PREF_KEY, byId, moveColour, priceDay, readPrefs, resolve, type Cell, type HPrefs, type HSort } from "../heatmapLogic";
-import { MINE, MORE, PACK14, SORTS, barPx, fold, foot, idxLabel, listPairs, mineCells, pc, sortFor } from "../../../lib/fdHeat";
+import { SCOPE_GROUPS, scopeRows } from "../../../lib/fdScopes";
+import { byId, priceDay, resolve } from "../heatmapLogic";
+import { LEGEND, MINE, SORTS, WATCH, capCells, cr, foot, heatLabel, hmStep, idxKey, isHeatScope, pc, sortFor, symCells, tipFor, toCell, type HCell, type Sort, type View } from "../../../lib/fdHeat";
+import { SeeAll, useFdDrawer } from "./Kit";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
-type View = "grid" | "list";
-type P = { idx: string; sort: HSort; view: View };
-/** The choice of index, sort and view is the site heatmap's own (this browser, key "fl-hm"); its Map view opens here as Grid. */
-function usePrefs(): [P, (x: Partial<P>) => void] {
-  const [p, setP] = useState<P>(() => { let r: HPrefs; try { r = readPrefs(localStorage.getItem(PREF_KEY)); } catch { r = readPrefs(null); } let idx = r.idx;
-    try { const raw = JSON.parse(localStorage.getItem(PREF_KEY) || "{}"); if (raw?.idx === MINE) idx = MINE; } catch { /* the default */ }
-    return { idx, sort: r.sort, view: r.view === "list" ? "list" : "grid" }; });
-  const set = (x: Partial<P>) => setP((o) => { const n = { ...o, ...x }; try { localStorage.setItem(PREF_KEY, JSON.stringify(n)); } catch { /* this visit only */ } return n; });
-  return [p, set];
+// ------------------------------------------------------------------------------------------------ the remembered choices
+type P = { hmScope: string; hmSort: Sort; hmView: View };
+const HM_PREF = "fd748-hm", DEF: P = { hmScope: "idx:NIFTY50", hmSort: "gain", hmView: "grid" };
+const OLD_SORT: Record<string, Sort> = { up: "gain", dn: "fall", az: "az", mc: "mcap" };
+/** This browser's choice; on a first visit, the site heatmap's own choice (key "fl-hm") carried over, so nobody loses the index they picked. */
+function readP(): P {
+  try {
+    const raw = JSON.parse(localStorage.getItem(HM_PREF) || "null");
+    if (raw && typeof raw === "object") return { hmScope: isHeatScope(raw.hmScope) ? raw.hmScope : DEF.hmScope, hmSort: SORTS.some(([k]) => k === raw.hmSort) ? raw.hmSort : DEF.hmSort, hmView: raw.hmView === "list" ? "list" : "grid" };
+    const old = JSON.parse(localStorage.getItem("fl-hm") || "null");
+    if (old && typeof old === "object") {
+      const sc = old.idx === MINE ? MINE : typeof old.idx === "string" ? `idx:${byId(old.idx).code}` : DEF.hmScope;
+      return { hmScope: isHeatScope(sc) ? sc : DEF.hmScope, hmSort: OLD_SORT[old.sort] ?? DEF.hmSort, hmView: old.view === "list" ? "list" : "grid" };
+    }
+  } catch { /* the default */ }
+  return DEF;
+}
+let cur: P | null = null;
+const subs = new Set<() => void>();
+const store = {
+  get: () => (cur ??= readP()),
+  set: (x: Partial<P>) => { cur = { ...store.get(), ...x }; try { localStorage.setItem(HM_PREF, JSON.stringify(cur)); } catch { /* this visit only */ } subs.forEach((f) => f()); },
+  sub: (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; },
+};
+/** Tests start from a clean browser. */
+export const resetHeatPrefs = () => { cur = null; };
+
+// ------------------------------------------------------------------------------------------------ the state
+export type HeatState = { p: P; set: (x: Partial<P>) => void; hasMine: boolean; hasWatch: boolean; all: HCell[]; cells: HCell[]; total: number; basis: "list" | "cap" | "none" | "yours";
+  label: string; held: Set<string>; counts: Map<string, number>; rows: readonly Row[]; names?: ReadonlyMap<string, string> };
+const tileName = (c: HCell) => shortLabel(c, 14);
+/** One state for the tools, the note and the body. `full`: the expanded view, every member. `names`: company names from Your money, so a
+ *  holding the price universe lacks (a BSE code) still shows its company (pack 05 D-05). */
+export function useHeat(rows: readonly Row[], full = false, names?: ReadonlyMap<string, string>): HeatState {
+  const members = useMembers().data?.indices, p0 = useSyncExternalStore(store.sub, store.get, store.get);
+  const holdings = usePortfolio().holdings, wl = useWatchlist();
+  const heldList = useMemo(() => holdings.filter((h) => h.owned !== false).map((h) => h.symbol.toUpperCase()), [holdings]);
+  const wlList = useMemo(() => [...new Set(wl.lists.flatMap((l) => l.symbols))], [wl]);
+  const held = useMemo(() => new Set(heldList), [heldList]), hasMine = heldList.length > 0, hasWatch = wlList.length > 0;
+  const scope = (p0.hmScope === MINE && !hasMine) || (p0.hmScope === WATCH && !hasWatch) ? DEF.hmScope : p0.hmScope;
+  const res = useMemo((): { cells: HCell[]; basis: HeatState["basis"] } => {
+    if (scope === MINE) return { cells: symCells(heldList, rows, names), basis: "yours" };
+    if (scope === WATCH) return { cells: symCells(wlList, rows), basis: "yours" };
+    const k = idxKey(scope);
+    if (k && !(members?.[k]?.length)) {
+      if (k === "NIFTY50") { const by = new Map(rows.map((r) => [r.symbol, r])); return { cells: resolve(byId("n50"), rows, undefined).cells.map((c) => ({ ...c, ind: by.get(c.symbol)?.cls_industry ?? null })), basis: "cap" }; }
+      return { cells: [], basis: "none" };
+    }
+    if (k) { const by = new Map(rows.map((r) => [r.symbol, r])); return { cells: (members?.[k] ?? []).map((s) => { const r = by.get(s); return r ? toCell(r) : { symbol: s, name: s, move: null, cap: 0, price: null, ind: null }; }), basis: "list" }; }
+    return { cells: scopeRows(scope, rows, members).map(toCell), basis: "list" };
+  }, [scope, heldList, wlList, rows, members, names]);
+  const capped = useMemo(() => capCells(res.cells, scope, full), [res, scope, full]);
+  const cells = useMemo(() => sortFor(capped.cells, p0.hmSort, tileName), [capped, p0.hmSort]);
+  // 07 options rule 3: the count beside each choice is its members with a price today
+  const counts = useMemo(() => { const m = new Map<string, number>(), priced = (r: Row) => (r.price ?? 0) > 0 && r.change_pct != null;
+    for (const g of SCOPE_GROUPS) for (const [k] of g.options) m.set(k, scopeRows(k, rows, members).filter(priced).length);
+    const by = new Map(rows.map((r) => [r.symbol, r]));
+    m.set(MINE, heldList.filter((s) => { const r = by.get(s); return !!r && priced(r); }).length); m.set(WATCH, wlList.filter((s) => { const r = by.get(s); return !!r && priced(r); }).length);
+    return m; }, [rows, members, heldList, wlList]);
+  return { p: { ...p0, hmScope: scope }, set: store.set, hasMine, hasWatch, all: res.cells, cells, total: capped.total, basis: res.basis, label: heatLabel(scope), held, counts, rows, names };
 }
 
 /** The line under the title: "Every stock the same size; colour is the day's move · Nifty 50 · 50 stocks". */
@@ -34,104 +88,102 @@ export function heatNote(label: string, n: number | null): string {
   return `Every stock the same size; colour is the day's move · ${label}${n != null ? ` · ${n} ${n === 1 ? "stock" : "stocks"}` : ""}`;
 }
 
-/** The tools: Index and Sort pickers, the Grid · List switch and the ⋯ menu. */
-export function HeatTools({ s, menu }: { s: HeatState; menu: ReactNode }) {
-  const [m, setM] = useState(false), box = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (!m) return; const f = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setM(false); }; const k = (e: KeyboardEvent) => { if (e.key === "Escape") setM(false); };
-    document.addEventListener("mousedown", f); document.addEventListener("keydown", k); return () => { document.removeEventListener("mousedown", f); document.removeEventListener("keydown", k); }; }, [m]);
-  const { p, set, hasMine } = s;
-  return (
-    <div className="fd-m-tools fd-w-tools fd-ht-tools">
-      <label className="fd-ht-sel"><small>Index</small>
-        <select value={p.idx} onChange={(e) => set({ idx: e.target.value })} aria-label="Index">
-          {hasMine && <option value={MINE}>My shares</option>}
-          <optgroup label="Indices">{PACK14.map((id) => <option key={id} value={id}>{byId(id).label}</option>)}</optgroup>
-          <optgroup label="More indices">{MORE.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</optgroup>
-        </select><Icon name="chevronDown" size={14} /></label>
-      <label className="fd-ht-sel"><small>Sort</small>
-        <select value={p.sort} onChange={(e) => set({ sort: e.target.value as HSort })} aria-label="Sort tiles">
+// ------------------------------------------------------------------------------------------------ the tools
+function Controls({ s, idp = "" }: { s: HeatState; idp?: string }) {
+  const { p, set, counts, hasMine, hasWatch } = s, n = (k: string) => (counts.get(k) ? ` (${counts.get(k)})` : "");
+  return <>
+    <label className="fd-ht-sel fd-ht-scope"><span className="sr-only">Scope</span>
+      <select id={idp + "hmScope"} value={p.hmScope} onChange={(e) => set({ hmScope: e.target.value })} aria-label="Scope">
+        {(hasMine || hasWatch) && <optgroup label="Yours">
+          {hasMine && <option value={MINE}>My shares{n(MINE)}</option>}
+          {hasWatch && <option value={WATCH}>My watchlist{n(WATCH)}</option>}
+        </optgroup>}
+        {SCOPE_GROUPS.map((g) => <optgroup key={g.group} label={g.group}>{g.options.map(([k, l]) => <option key={k} value={k}>{l}{n(k)}</option>)}</optgroup>)}
+      </select><Icon name="chevronDown" size={14} /></label>
+    <span className="fd-ht-row2">
+      <label className="fd-ht-sel"><span className="sr-only">Sort</span>
+        <select id={idp + "hmSort"} value={p.hmSort} onChange={(e) => set({ hmSort: e.target.value as Sort })} aria-label="Sort tiles">
           {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select><Icon name="chevronDown" size={14} /></label>
-      <div className="fd-seg fd-ht-seg" role="group" aria-label="View">
-        {(["grid", "list"] as const).map((v) => <button key={v} type="button" aria-pressed={p.view === v} onClick={() => set({ view: v })}>{v === "grid" ? "Grid" : "List"}</button>)}
-      </div>
+      <span className="fd-seg fd-ht-seg" role="group" aria-label="View">
+        {(["grid", "list"] as const).map((v) => <button key={v} type="button" aria-pressed={p.hmView === v} onClick={() => set({ hmView: v })}>{v === "grid" ? "Grid" : "List"}</button>)}
+      </span>
+    </span>
+  </>;
+}
+
+/** The header tools: scope, sort, Grid | List, expand and the ⋯ menu. */
+export function HeatTools({ s, menu }: { s: HeatState; menu: ReactNode }) {
+  const [m, setM] = useState(false), box = useRef<HTMLDivElement>(null), expand = useOpenHeat(s.rows, s.names);
+  useEffect(() => { if (!m) return; const f = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setM(false); }; const k = (e: KeyboardEvent) => { if (e.key === "Escape") setM(false); };
+    document.addEventListener("mousedown", f); document.addEventListener("keydown", k); return () => { document.removeEventListener("mousedown", f); document.removeEventListener("keydown", k); }; }, [m]);
+  return (
+    <div className="fd-m-tools fd-w-tools fd-ht-tools">
+      <Controls s={s} />
+      <button type="button" className="fd-ib fd-hs" aria-label="Expand Heatmap" title="Expanded view: every row and detail" onClick={expand}><Icon name="expand" size={16} /></button>
       <div className="fd-m-more" ref={box}>
-        <button type="button" className="fd-ib" aria-label="More for Index heatmap" aria-haspopup="menu" aria-expanded={m} onClick={() => setM(!m)}><Icon name="more" size={16} /></button>
+        <button type="button" className="fd-ib" aria-label="More for Heatmap" aria-haspopup="menu" aria-expanded={m} onClick={() => setM(!m)}><Icon name="more" size={16} /></button>
         {m && <div className="fd-menu fd-m-menu" role="menu" onClick={() => setM(false)}>{menu}</div>}
       </div>
     </div>
   );
 }
 
-export type HeatState = { p: P; set: (x: Partial<P>) => void; hasMine: boolean; cells: Cell[]; basis: "list" | "cap" | "sector" | "none" | "mine"; label: string; held: Set<string> };
-/** One state for the tools, the note and the body (the Dashboard calls it once). */
-export function useHeat(rows: readonly Row[]): HeatState {
-  const members = useMembers().data?.indices, [p, set] = usePrefs();
-  const holdings = usePortfolio().holdings;
-  const heldList = useMemo(() => holdings.filter((h) => h.owned !== false).map((h) => h.symbol.toUpperCase()), [holdings]);
-  const held = useMemo(() => new Set(heldList), [heldList]), hasMine = heldList.length > 0;
-  const idx = p.idx === MINE && !hasMine ? "n50" : p.idx;
-  const res = useMemo(() => (idx === MINE ? { cells: mineCells(heldList, rows), basis: "mine" as const } : resolve(byId(idx), rows, members)), [idx, heldList, rows, members]);
-  const cells = useMemo(() => sortFor(res.cells, p.sort, tileName), [res, p.sort]);
-  return { p: { ...p, idx }, set, hasMine, cells, basis: res.basis, label: idxLabel(idx), held };
+/** The expanded view in the side panel: its own controls and every member of the scope. */
+export function useOpenHeat(rows: readonly Row[], names?: ReadonlyMap<string, string>) {
+  const d = useFdDrawer();
+  return () => d.open({ title: "Heatmap", wide: true, body: <HeatFull rows={rows} names={names} /> });
+}
+function HeatFull({ rows, names }: { rows: readonly Row[]; names?: ReadonlyMap<string, string> }) {
+  const s = useHeat(rows, true, names);
+  return <div className="fd-ht-full"><div className="fd-ht-tools fd-ht-ftools"><Controls s={s} idp="m-" /></div><HeatBody s={s} loading={false} asOf={null} compact={false} full /></div>;
 }
 
-const tileName = (c: Cell) => shortLabel(c, 14);
-const tipText = (c: Cell, day: string | null, held: boolean) =>
-  `${shortLabel(c, 40)}${c.name && c.name !== c.symbol ? ` (${c.name})` : ""}: ${c.move == null ? "move not readable" : pc(c.move)}${day ? ` at the ${day}` : ""}${held ? " · you hold it" : ""} · open the company report`;
-
-function Tile({ c, held, day }: { c: Cell; held: boolean; day: string | null }) {
+// ------------------------------------------------------------------------------------------------ the body
+function Tile({ c, held }: { c: HCell; held: boolean }) {
+  const k = hmStep(c.move), name = shortLabel(c, 40);
   return (
-    <Link role="listitem" to={`/stocks/${encodeURIComponent(c.symbol)}`} className={"hmx-t fd-ht-tile" + (c.move == null ? " nm" : "")} style={{ background: moveColour(c.move) }}
-      title={tipText(c, day, held)} aria-label={`${shortLabel(c, 40)} ${c.move == null ? "move not readable" : pc(c.move)}${held ? ", you hold it" : ""}`}>
-      <span className="fd-ht-hd"><b title={coTitle(c)}>{shortLabel(c, 14)}</b>{held && <i className="fd-ht-dot" aria-hidden="true">●</i>}</span><em>{c.move == null ? MINUS : pc(c.move)}</em>
+    <Link role="listitem" to={`/stocks/${encodeURIComponent(c.symbol)}`} className={"hmx-t fd-ht-tile" + (k ? "" : " nm") + (held ? " fd-ht-held" : "")}
+      style={k ? { background: `var(--hm${k})`, color: `var(--hmf${k})` } : undefined} data-hm={k}
+      title={tipFor(c, name, held)} aria-label={`${name} ${c.move == null ? "move not readable" : pc(c.move)}${held ? ", you hold it" : ""}`}>
+      <span className="fd-ht-hd"><b title={coTitle(c)}>{tileName(c)}</b>{held && <i className="fd-ht-dot" aria-hidden="true">●</i>}</span><em>{c.move == null ? MINUS : pc(c.move)}</em>
     </Link>
   );
 }
 
-export function HeatBody({ s, loading, failed = false, asOf, compact }: { s: HeatState; loading: boolean; failed?: boolean; asOf: string | null; compact: boolean }) {
-  const phone = useIsPhone(), [all, setAll] = useState(false), [listAll, setListAll] = useState(false);
-  const { p, cells, held, basis, label } = s, day = priceDay(asOf), mine = p.idx === MINE;
-  useEffect(() => { setAll(false); setListAll(false); }, [p.idx, p.view]);
+export function HeatBody({ s, loading, failed = false, asOf, compact, full = false }: { s: HeatState; loading: boolean; failed?: boolean; asOf: string | null; compact: boolean; full?: boolean }) {
+  const { p, cells, all, total, held, basis, label } = s, day = priceDay(asOf), open = useOpenHeat(s.rows, s.names);
   if (loading) return <Waiting className="fd-wnone">Loading today's moves…</Waiting>;
   if (failed) return <p className="fd-wnone">Today's prices could not be loaded. <RetryButton /></p>;
-  if (!cells.length) return <p className="fd-wnone">{basis === "none" ? `NSE's published list of the ${label} stocks has not been loaded yet; it is fetched with the nightly index refresh. Every other index here is ready.` : "No traded stocks for this group today."}</p>;
-  const folds = (compact || phone) && cells.length > 20, f = fold(cells, folds && !all), lp = listPairs(cells, listAll ? null : 16), ft = foot(cells, mine);
-  const isHeld = (c: Cell) => !mine && held.has(c.symbol);
-  const why = basis === "cap" ? "NSE's Nifty 50 list is not loaded yet, so this shows the 50 largest listed companies by market value (not the official index)."
-    : basis === "sector" ? `NSE's ${label} list is not loaded yet, so companies are grouped by FinLit's sector classification (not the official index).` : "";
+  if (!cells.length) return <p className="fd-wnone">{basis === "none" ? `NSE's published list of the ${label} stocks has not been loaded yet; it is fetched with the nightly index refresh. Every other choice here is ready.` : "No traded stocks for this group today."}</p>;
+  const ft = foot(all), mine = p.hmScope === MINE, isHeld = (c: HCell) => !mine && held.has(c.symbol);
+  const rowsShown = full ? cells : cells.slice(0, 12);
+  const capNote = cells.length < total ? ` · largest ${cells.length} of ${total} by market value (all ${total} in the expanded view)` : "";
   return (
-    <div className="fd-ht">
-      {p.view === "grid" ? <div className="hmx">
-        <div className={"hmx-grid fd-ht-grid" + (cells.length <= 15 ? " fd-ht-few" : "")} role="list" aria-label={`${label} stocks by the day's move`} id="fd-ht-tiles">
-          {f.head.map((c) => <Tile key={c.symbol} c={c} held={isHeld(c)} day={day} />)}
-          {f.gap > 0 && <div className="fd-ht-gap" role="listitem">… {f.gap} more in between · <button type="button" className="fd-lk" aria-controls="fd-ht-tiles" aria-expanded={false} onClick={() => setAll(true)}>Show all {cells.length}</button></div>}
-          {f.tail.map((c) => <Tile key={c.symbol} c={c} held={isHeld(c)} day={day} />)}
+    <div className={"fd-ht" + (compact ? " fd-ht-c" : "")}>
+      {p.hmView === "grid" ? <div className="hmx">
+        <div className="hmx-grid fd-ht-grid" role="list" aria-label={`${label} stocks by the day's move`} id={full ? "fd-ht-tiles-m" : "fd-ht-tiles"} data-n={cells.length}>
+          {cells.map((c) => <Tile key={c.symbol} c={c} held={isHeld(c)} />)}
         </div>
-        {folds && all && <div className="fd-ht-fewer"><button type="button" className="fd-lk" aria-controls="fd-ht-tiles" aria-expanded={true} onClick={() => setAll(false)}>Show fewer</button></div>}
       </div> : <>
-        <table className="fd-ht-t" id="fd-ht-list">
-          <caption className="sr-only">{label}: each stock's move today, in two columns, {SORTS.find(([v]) => v === p.sort)?.[1].toLowerCase()}</caption>
-          <thead><tr><th scope="col">Stock</th><th scope="col">Move</th><th scope="col"><span className="sr-only">Size of the move</span></th><th scope="col">Stock</th><th scope="col">Move</th><th scope="col"><span className="sr-only">Size of the move</span></th></tr></thead>
-          <tbody>{lp.pairs.map(([a, b]) => <tr key={a.symbol}>{[a, b].map((c, i) => c ? <ListCells key={c.symbol} c={c} held={isHeld(c)} /> : <td key={"e" + i} colSpan={3} />)}</tr>)}</tbody>
+        <table className="fd-ht-t" id={full ? "fd-ht-list-m" : "fd-ht-list"}>
+          <caption className="sr-only">{label}: each stock's move today, {SORTS.find(([v]) => v === p.hmSort)?.[1].toLowerCase()}</caption>
+          <thead><tr><th scope="col">Stock</th><th scope="col" className="fd-hs">Industry</th><th scope="col" className="n">Today</th><th scope="col" className="n fd-hs">Market value</th></tr></thead>
+          <tbody>{rowsShown.map((c) => <tr key={c.symbol}>
+            <td><Link to={`/stocks/${encodeURIComponent(c.symbol)}`} title={coTitle(c)}><b>{shortLabel(c, 22)}</b></Link>{isHeld(c) && <span className="fd-tag fd-ht-tag">Held</span>}</td>
+            <td className="fd-hs">{c.ind || MINUS}</td>
+            <td className={"n" + (c.move == null ? "" : c.move > 0 ? " fd-up" : c.move < 0 ? " fd-dn" : "")}>{pc(c.move)}</td>
+            <td className="n fd-hs">{cr(c.cap)}</td></tr>)}</tbody>
         </table>
-        {(lp.more > 0 || listAll) && cells.length > 16 && <button type="button" className="fd-more" aria-controls="fd-ht-list" aria-expanded={listAll} onClick={() => setListAll(!listAll)}>{listAll ? "Show fewer ▴" : `Show all ${cells.length} stocks ▾`}</button>}
+        {!full && cells.length > 12 && <SeeAll label={`See all ${total}`} onClick={open} />}
       </>}
       <div className="fd-ht-ft">
-        <span><b className="fd-up">{ft.up} up</b> · <b className="fd-dn">{ft.down} down</b>{ft.flat ? ` · ${ft.flat} unchanged` : ""}{ft.none ? ` · ${ft.none} not readable` : ""}
-          {ft.move != null && <> · {ft.how} <b className={ft.move > 0 ? "fd-up" : ft.move < 0 ? "fd-dn" : undefined}>{pc(ft.move)}</b></>}{day ? ` · ${day}` : ""}
-          {!mine && cells.some((c) => held.has(c.symbol)) && <> · <i className="fd-ht-dot" aria-hidden="true">●</i> you hold it</>}</span>
-        <span className="fd-ht-lg" aria-hidden="true">−2% {MOVE_COLOURS.map((c) => <i key={c} style={{ background: c }} />)} +2%</span>
+        <span><b>{label}</b> · <b className="fd-up">{ft.up} up</b> · <b className="fd-dn">{ft.down} down</b>{ft.flat ? ` · ${ft.flat} unchanged` : ""}{ft.none ? ` · ${ft.none} not readable` : ""}
+          {ft.move != null && <> · size-weighted <b className={ft.move > 0 ? "fd-up" : ft.move < 0 ? "fd-dn" : undefined}>{pc(Math.round(ft.move * 100) / 100)}</b></>}{day ? ` · ${day}` : ""}{capNote}
+          {!mine && all.some((c) => held.has(c.symbol)) && <> · <span className="fd-ht-key"><i aria-hidden="true" />you hold it</span></>}</span>
+        <span className="fd-ht-lg" aria-hidden="true">−1.5% {LEGEND.map((k) => <i key={k} style={{ background: `var(--hm${k})` }} />)} +1.5%</span>
       </div>
-      {why && <p className="fd-wfine">{why}</p>}
+      {basis === "cap" && <p className="fd-wfine">NSE's Nifty 50 list is not loaded yet, so this shows the 50 largest listed companies by market value (not the official index).</p>}
     </div>
   );
-}
-
-function ListCells({ c, held }: { c: Cell; held: boolean }) {
-  return <>
-    <td><Link to={`/stocks/${encodeURIComponent(c.symbol)}`} title={coTitle(c)}><b>{shortLabel(c, 18)}</b></Link>{held && <><i className="fd-ht-dot" aria-hidden="true">●</i><span className="sr-only">, you hold it</span></>}</td>
-    <td className={c.move == null ? undefined : c.move > 0 ? "fd-up" : c.move < 0 ? "fd-dn" : undefined}>{pc(c.move)}</td>
-    <td><span className="fd-ht-mb" style={{ width: barPx(c.move), background: moveColour(c.move) }} /></td>
-  </>;
 }

@@ -499,8 +499,8 @@
               },
               {
                 "label": "Your bookmark",
-                "sub": "The words you bookmarked from Word of the Day, on your dashboard",
-                "href": "/dashboard#dsh-learn",
+                "sub": "The words you bookmarked from Word of the Day, beside the glossary",
+                "href": "/glossary#your-bookmarks",
                 "icon": "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"
               },
               {

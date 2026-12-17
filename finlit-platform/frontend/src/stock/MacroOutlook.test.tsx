@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ok from "../../public/demo/macro/company-ok.json";
@@ -98,6 +98,8 @@ describe("Macro & Sector Outlook section", () => {
     expect(screen.queryByText("How it works")).toBeNull(); expect(screen.queryByText("Formula")).toBeNull();
     expect(st.calls.some((c) => c.includes("methodology"))).toBe(false);
     // task #311 (company report row 12): one line, no drop-down; still called an estimate because it is not validated; no method detail
+    // task #725 (change 29): the estimate line is behind the grey dot at the end of the description line; tapping it shows the line
+    fireEvent.click(screen.getByRole("button", { name: "Estimate" }));
     expect(screen.getByText(/^An early estimate for the company's (main sector|sectors) · /)).toBeTruthy();
     expect(screen.queryByText("How this reading is made")).toBeNull();
     expect(document.body.textContent).not.toMatch(/model v\d|coverage \d+%|segment revenue weights|initial assumptions/);

@@ -145,7 +145,7 @@ SECTIONS = {   # name -> (route, what it is)
     "ownership_insights": ("/api/stocks/{s}/ownership-insights", "what changed in promoter, FII, DII and public holdings, and pledges"),
     "company_brief": ("/api/stocks/{s}/brief", "FinLit's written brief of the company"),
     "prism_history": ("/api/prism/history?symbol={s}", "how the FinLit Prism score and its parts have moved over time (Gold)"),
-    "forecast": ("/api/outlook/{s}", "FinLit's profit and revenue forecasting for the company (Gold)"),
+    "forecast": ("/api/outlook/{s}", "FinLit's profit and revenue forecasting for the company (Platinum)"),
     "macro_outlook": ("/api/stocks/{s}/macro-outlook", "how the economy's signals bear on the company's sector"),
     "trading_facts": ("/api/stocks/{s}/trading", "F&O lot size, margin trading eligibility, circuit limits, surveillance"),
 }

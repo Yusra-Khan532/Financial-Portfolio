@@ -30,7 +30,7 @@ describe("the section's numbers equal the stored insights (RELIANCE fixture)", (
   it("1-year bought/sold equals change_1y for every group", () => {
     const mv = movesFor(S, last, 4, ins.facts, last);
     for (const r of mv.rows) expect(r.delta!).toBeCloseTo(row(r.key).change_1y!, 2);
-    expect(mv.rows.map((r) => r.badge)).toEqual(["▲ Bought 0.4 pts", "▼ Sold 2.0 pts", "▲ Bought 1.4 pts", "▲ Bought 0.2 pts"]);
+    expect(mv.rows.map((r) => r.badge)).toEqual(["▲ Raised 0.4 pts", "▼ Cut 2.0 pts", "▲ Raised 1.4 pts", "▲ Raised 0.2 pts"]);
     expect(mv.from).toBe("Sep 2025"); expect(mv.to).toBe("Sep 2026");
   });
   it("the facts cards equal facts (shareholders, pledge, share count, lock-in) and the holders are listed", () => {
@@ -57,15 +57,15 @@ describe("rounding and wording helpers", () => {
 
 describe("who bought and who sold: the 0.5% share-count rule", () => {
   const facts = (by: Record<string, number>, y?: number) => ({ share_count_by_period: by, share_count_change_1y_pct: y });
-  it("unchanged share count: Bought / Sold and the plain note", () => {
+  it("unchanged share count: Raised / Cut (task #725 change 14) and the plain note", () => {
     const m = movesFor(S, last, 4, facts({ "Sep 2025": 1000, "Sep 2026": 1003 }), last);
-    expect(m.mode).toBe("trade"); expect(m.rows[0].badge).toBe("▲ Bought 0.4 pts"); expect(m.rows[1].badge).toBe("▼ Sold 2.0 pts");
-    expect(m.note).toBe("No new shares were issued in this period, so a rise means buying and a fall means selling.");
+    expect(m.mode).toBe("trade"); expect(m.rows[0].badge).toBe("▲ Raised 0.4 pts"); expect(m.rows[1].badge).toBe("▼ Cut 2.0 pts");
+    expect(m.note).toBe("No new shares were issued in this period, so a rise means the group added shares and a fall means it reduced them.");
   });
   it("0.5% or more: Up / Down and a note that the share count changed", () => {
     const m = movesFor(S, last, 4, facts({ "Sep 2025": 1000, "Sep 2026": 1005 }), last);
     expect(m.mode).toBe("issued"); expect(m.rows[0].badge).toBe("▲ Up 0.4 pts"); expect(m.rows[1].badge).toBe("▼ Down 2.0 pts");
-    expect(m.note).toContain("new shares were issued"); expect(m.note).not.toContain("a rise means buying");
+    expect(m.note).toContain("new shares were issued"); expect(m.note).not.toContain("a rise means the group added");
     const bb = movesFor(S, last, 4, facts({ "Sep 2025": 1000, "Sep 2026": 990 }), last);
     expect(bb.mode).toBe("issued"); expect(bb.note).toContain("bought back");
   });

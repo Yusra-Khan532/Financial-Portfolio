@@ -121,6 +121,15 @@ gone; the database refuses a score on a row that is not Scored or has no content
 keeps its compact `sentiment` ({score, band}, a routine mark, or null). The page shows an average as "+0.32 · 4 read", shows nothing when none was read,
 shows "Routine filing" for routine items and no chip for Not scored items; a score is shown to two decimals and −0.00 is shown as 0.00.
 
+**Why an item is Not scored (task #736, 14 Dec 2026).** Each `/api/feed` item with no score also carries `notScored` (null when it has a score), built
+from what the database already holds (`sentiment.not_scored`): `{"why": "routine", "routine": "<the routine table's name>"}`; `pending` (no reading yet,
+or its words arrived after the last run; `lastRun` is news-sentiment's last success from `job_state`); `no_text` (a scan, `filing_reads.status`
+no_text); `pdf_unavailable` (the archive did not give the PDF; `retry` the day it is asked again, null after the last try); `too_large`; `long_report`
+(a report the filing-text job skips); `awaiting_pdf` (only a subject line so far, its exchange PDF not fetched yet); `no_document` (no link);
+`subject_only` (a link FinLit does not fetch); `too_short` (`chars`, under 80); `too_old` (beyond the 730-day reach). News sentiments shows the
+reason in the feed row, its tooltip, the reader and the Not scored card (`frontend/src/lib/notScored.ts`, one place for the words); the dashboard's
+filings card uses it as the dash's hover text.
+
 ### Section 9: evaluation, reported by every run of the job (`/api/mf/status`, `run:score-sentiment`)
 
 | Check | In the run's result | Target |

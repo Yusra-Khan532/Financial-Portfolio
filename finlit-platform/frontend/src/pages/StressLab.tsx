@@ -1,4 +1,4 @@
-// Stress Lab (Silver and Gold): how a shock to crude, the rupee, inflation, rates or demand would move one company's earnings over the next 12 months, and two companies side by side (Gold).
+// Stress Lab (Platinum; the server answers Platinum only, stress/router.py is_platinum): how a shock to crude, the rupee, inflation, rates or demand would move one company's earnings over the next 12 months, and two companies side by side (Gold).
 // The page is the design team's reference page, drawn in a shadow root (so its own light "paper" styles cannot leak and the site's cannot reach in); the model runs in the browser
 // (stress/engine.js, a port of finlit_technicals/stress.py) so the sliders answer at once. The server decides what each plan receives. Information only, never advice (docs/STRESS.md).
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -34,7 +34,7 @@ export function StressLabIndexPage() {
   const { has } = useUI();
   // The quick picks are the six largest covered companies that have a stored page, so every one opens (never a bank, never a company outside the launch list).
   // while fewer than six companies are ready the server is getting the largest ones ready: look again every 30 seconds for a few minutes so they appear here by themselves
-  const pq = useQuery<{ picks: { symbol: string; name: string }[] }, ApiError>({ queryKey: ["stress", "quick-picks"], queryFn: () => apiGet("/api/stress/quick-picks", { signal: AbortSignal.timeout(PICKS_WAIT_MS) }), enabled: has("silver"), retry: false, staleTime: 300_000,
+  const pq = useQuery<{ picks: { symbol: string; name: string }[] }, ApiError>({ queryKey: ["stress", "quick-picks"], queryFn: () => apiGet("/api/stress/quick-picks", { signal: AbortSignal.timeout(PICKS_WAIT_MS) }), enabled: has(PLAN_FOR_STRESS_LAB), retry: false, staleTime: 300_000,
     refetchInterval: (query) => ((query.state.data?.picks.length ?? 6) < 6 && query.state.dataUpdateCount < PREPARE_CHECKS ? 30_000 : false) });
   const picks = !has(PLAN_FOR_STRESS_LAB) ? [] : pq.isPending ? null : pq.isError ? [] : pq.data.picks.map((p) => ({ symbol: p.symbol, name: p.name.replace(/\s+(Ltd|Limited)\.?$/i, "") }));
   return (
@@ -56,7 +56,7 @@ export function StressLabPage() {
   const [sp, setSp] = useSearchParams();
   const withRaw = (sp.get("with") || "").toUpperCase().replace(/[^A-Z0-9&._-]/g, "").slice(0, 24) || null;   // "Stress test" in Peer Compare opens with the two companies picked there
   const withSym = withRaw && withRaw !== sym ? withRaw : null;   // ?with= the same company would set it against itself
-  const silver = has(PLAN_FOR_STRESS_LAB), gold = has("gold");
+  const silver = has(PLAN_FOR_STRESS_LAB), gold = has(PLAN_FOR_STRESS_LAB);   // the owner (15 Dec 2026): all of Stress Lab is Platinum, Compare two and the other scenarios too
   const assumeOn = useFeature("p1_assume");   // task #621, pack 05: "What this number assumes" under the result (off: the page exactly as before)
   // "Being prepared" (503) means the server is building this company's page right now: check again by itself every 20 seconds for about five minutes, so it appears without a reload
   const q = useQuery<any, ApiError>({ queryKey: ["stress", sym], queryFn: () => page(sym), enabled: silver && !!sym, retry: false, staleTime: 300_000,
@@ -112,7 +112,7 @@ export function StressLabPage() {
         view: peer && wantPeer ? "compare" : "single", peer, peerStatus, peerReason, logoUrl: (s: string) => logoRef.current?.get(String(s).toUpperCase()) ?? "",
         search: (t: string) => searchCovered(t, [sym, ...(peerSym ? [peerSym] : [])]), onCompany: (s: string) => nav(`${BASE}/${s}`), onClose: () => nav(BASE), onPeer: (s: string) => pickRef.current(s), requestPeer: () => setWantPeer(true),
         assume: assumeOn,
-        onUpgrade: () => upgradeRef.current("gold", "Stress Lab's other scenarios, your own shocks and Compare two are part of Gold."), upgradeUrl: "/plans",
+        onUpgrade: () => upgradeRef.current(PLAN_FOR_STRESS_LAB, "Stress Lab's other scenarios, your own shocks and Compare two are part of Platinum."), upgradeUrl: "/plans",
       });
     } catch (e) {   // the data arrived but the page could not be drawn from it: say so in words (never "being prepared", never a blank body) and log it
       console.error(`Stress Lab could not be drawn for ${sym}`, e);

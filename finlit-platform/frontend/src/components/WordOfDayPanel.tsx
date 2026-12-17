@@ -103,8 +103,8 @@ export function WordPanel({ term, onClose, anchor }: { term: Term; onClose: () =
               <BookmarkIcon on={on} />{on ? "Bookmarked" : "Bookmark this word"}</button>
           </div>
           <p className="wod-note">{auth?.user
-            ? <>Your bookmarks are on your dashboard, under <Link to="/dashboard#dsh-learn" onClick={onClose}>Learn → Your bookmark</Link>.</>
-            : <>Your bookmarks are kept in this browser until you sign in; then they are on your dashboard, under Learn → Your bookmark.</>}</p>
+            ? <>Your bookmarks are in the glossary, under <Link to="/glossary#your-bookmarks" onClick={onClose}>Your bookmark</Link>.</>
+            : <>Your bookmarks are kept in this browser until you sign in; they are in the glossary, under Your bookmark.</>}</p>
         </div>
       </div>
     </>,

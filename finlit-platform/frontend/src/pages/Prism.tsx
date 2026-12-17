@@ -21,15 +21,21 @@ import { PremiumHead } from "./Premium";
 import { LogoLoader } from "../components/LogoLoader";
 import { buttonClass } from "../components/ui";
 import example from "../lib/__fixtures__/prismReport.json";
+import type { PhLink } from "../lib/pageHeader";
 
-function Head({ children }: { children?: React.ReactNode }) {
-  return <PremiumHead title={PRISM_NAME} art="rating" links={["/advanced-score-screener", "/research", "/compare"]} meta={children ? undefined : PRISM_NOTE}>{children ?? "A company's financial health in four parts, the way a prism splits light."}</PremiumHead>;
+/** `symbol` (task #726, change 6): on a company's report the "Company report" button opens that company's own report (it went to the general
+ *  Research page). `pick` (change 19): the company search sits in the empty right side of the header box; the report page's header also wraps its
+ *  buttons onto a second line on a phone (change 7) and draws without the opening animation's leftover layer (change 17): class ph-prism. */
+function Head({ children, symbol, pick }: { children?: React.ReactNode; symbol?: string; pick?: React.ReactNode }) {
+  const report: PhLink = symbol ? { to: `/stocks/${encodeURIComponent(symbol)}`, label: "Company report" } : "/research";
+  return <PremiumHead title={PRISM_NAME} art="rating" links={["/advanced-score-screener", report, "/compare"]} meta={children ? undefined : PRISM_NOTE}
+    aside={pick} className={symbol ? "ph-prism" + (pick ? " ph-haspick" : "") : undefined}>{children ?? "A company's financial health in four parts, the way a prism splits light."}</PremiumHead>;
 }
 
 function Locked({ symbol }: { symbol?: string }) {
   return (
     <>
-      <Head />
+      <Head symbol={symbol} />
       <div className="wrap" style={{ paddingBottom: 56 }}>
         <Gate tier="gold" title={`${PRISM_NAME} is part of Gold`} points={PRISM_WHAT}>
           <p className="pzr-small" style={{ margin: "0 0 12px" }}>Example only: a fictional company{symbol ? `, not ${symbol}` : ""}.</p>
@@ -75,7 +81,7 @@ function Working({ since, expected }: { since: number; expected: number }) {
   );
 }
 
-function CompanyView({ symbol, statement, picker }: { symbol: string; statement: Statement; picker: React.ReactNode }) {
+function CompanyView({ symbol, statement }: { symbol: string; statement: Statement }) {
   const latest = useLatestPrism(symbol, statement), status = usePrismStatus(), { calc, start } = usePrismCalculation(symbol, statement);
   useEffect(() => { pushPrismRecent(symbol); }, [symbol]);
   const report = latest.data ?? null;
@@ -99,9 +105,7 @@ function CompanyView({ symbol, statement, picker }: { symbol: string; statement:
   return (
     <div className="pzr-shell" aria-busy={busy || latest.isLoading}>
       {report && <PrismSecNav report={report} />}
-      <div className="pzr-pagebar">
-        {picker}
-      </div>
+      {/* task #726 (change 19): the company search left this row for the header box, so the report starts about 60 px higher */}
       {down && <div className="pzr-problem unavailable" role="note"><Icon name="alert" /><div><b>{PRISM_NAME} is not connected right now</b><p>{status.data?.reason || "The rating service is unavailable."} Stored ratings may still open.</p></div></div>}
       {latest.isLoading && <ReportSkeleton />}
       {latest.isError && !busy && <Problem_ p={prismProblem(latest.error)} onRetry={() => latest.refetch()} back={`/prism/${encodeURIComponent(symbol)}`} />}
@@ -140,10 +144,9 @@ export function PrismPage() {
   if (!gold && !showcase.includes(symbol)) return <Locked symbol={symbol} />;
   return (
     <>
-      <Head>{symbol} · {statementWord(basis)} statements. <Link to="/prism">Another company</Link></Head>
+      <Head symbol={symbol} pick={<Picker statement={statement} head />}>{symbol} · {statementWord(basis)} statements. <Link to="/prism">Another company</Link></Head>
       <div className="wrap pzr-page" style={{ paddingBottom: 56 }}>
-        <CompanyView key={symbol + statement} symbol={symbol} statement={statement}
-          picker={<Picker statement={statement} />} />
+        <CompanyView key={symbol + statement} symbol={symbol} statement={statement} />
       </div>
     </>
   );

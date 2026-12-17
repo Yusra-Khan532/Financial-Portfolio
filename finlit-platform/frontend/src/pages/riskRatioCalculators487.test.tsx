@@ -29,7 +29,8 @@ const rate = () => screen.getByLabelText(/\(annual\)$/) as HTMLInputElement;
 const guide = () => document.querySelector(".rrc-guide") as HTMLElement;
 const css = readFileSync(resolve(__dirname, "../styles/risk-ratios.css"), "utf8");
 
-beforeEach(() => { window.scrollTo = vi.fn() as never; toast.mockReset(); });
+// task #732 (QA report, guided tour): the guide is closed the first time now that the tour exists; these tests read it open, as a member who opened it
+beforeEach(() => { window.scrollTo = vi.fn() as never; toast.mockReset(); localStorage.setItem("finlit.ratios.guide.guest", "open"); });
 afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); });
 
 describe("task #487 section 2: Understanding the Sortino ratio", () => {
@@ -71,8 +72,11 @@ describe("task #487 section 2: Understanding the Sortino ratio", () => {
     const tips = within(guide()).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"));
     expect(tips).toEqual(["What is Downside deviation?", "What is Sharpe ratio?", "What is MAR?"]);
   });
-  it("is open the first time, collapses with Hide guide, and stays as the visitor left it", () => {
+  it("is closed the first time (task #732: the tour explains the page now), opens with Show guide, collapses with Hide guide, and stays as the visitor left it", () => {
+    localStorage.removeItem("finlit.ratios.guide.guest");
     page("sortino");
+    expect(guide().querySelector(".rrc-guide-b")).toBeNull();
+    fireEvent.click(within(guide()).getByRole("button", { name: /Show guide/ }));
     const tg = within(guide()).getByRole("button", { name: /Hide guide/ });
     expect(tg.getAttribute("aria-expanded")).toBe("true");
     expect(guide().querySelector(".rrc-guide-b")).toBeTruthy();
@@ -221,7 +225,8 @@ describe("task #487 section 4: the inputs (task #486's input card, kept as the t
     expect(res().querySelector(".rrc-val")!.textContent).toBe("0.7464");
     fireEvent.click(screen.getByRole("button", { name: /Calculate Sortino ratio/ }));
     expect(window.scrollTo).toHaveBeenCalled();   // to the results, under the section bar
-    expect(toast).toHaveBeenLastCalledWith("Sortino ratio: 0.7464 a year.");
+    expect(toast).not.toHaveBeenCalledWith("Sortino ratio: 0.7464 a year.");   // task #732 (Q36): no toast over the next section; the live region says it once
+    expect(document.querySelector(".rrc-go")!.previousElementSibling!.textContent).toBe("Sortino ratio: 0.7464 a year.");
   });
 });
 
@@ -329,7 +334,7 @@ describe("task #487 sections 9 and 10: methodology, disclaimer and questions", (
 
 describe("task #487: the Sharpe page, the same way", () => {
   it("has Understanding the Sharpe ratio with its own six steps, its own (i), its own method tips, and still gives 0.4755", () => {
-    page("sharpe");
+    page("sharpe", "?y=5");   // task #732 (Q35): the page opens at 6% now; the note's 5% gives its 0.4755
     expect(within(guide()).getByRole("heading", { level: 2 }).textContent).toBe("Understanding the Sharpe ratio");
     const steps = [...guide().querySelectorAll("ol.rrc-steps > li p")].map((p) => p.textContent);
     expect(steps[2]).toBe("Enter the risk-free rate, as a yearly figure.");
@@ -367,7 +372,7 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
   });
   for (const kind of ["sortino", "sharpe"] as const) {
     it(`on the ${kind} page, clicking each option changes the converted rate and the result, exactly as the maths says`, () => {
-      page(kind);
+      page(kind, kind === "sharpe" ? "?y=5" : "");   // task #732 (Q35): the Sharpe page opens at 6%; these are the note's figures at 5%
       for (const c of [FREQ_CASES[1], FREQ_CASES[2], FREQ_CASES[0]]) {   // Weekly, Daily, then back to Monthly
         fireEvent.click(within(group()).getByRole("radio", { name: c.label }));
         expect(checked()).toEqual([c.label]);
@@ -411,7 +416,7 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
     page("sortino", "?f=52");
     expect(checked()).toEqual(["Weekly"]);
     cleanup();
-    page("sharpe", "?f=252");
+    page("sharpe", "?f=252&y=5");
     expect(checked()).toEqual(["Daily"]);
     expect(res().querySelector(".rrc-val")!.textContent).toBe("6.0649");
     cleanup();

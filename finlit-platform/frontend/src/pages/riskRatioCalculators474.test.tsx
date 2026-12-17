@@ -30,9 +30,15 @@ const src = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
 afterEach(() => { cleanup(); localStorage.clear(); });
 
 describe("task #474: the two calculator pages", () => {
-  it("the Sharpe page opens on the note's worked example and gives 0.4755, with the conventions stated beside it", () => {
+  // task #732 (QA Q35): the Sharpe page opens on the note's twelve returns at the fund pages' 6% risk-free rate (independently: excess 0.1382% a month,
+  // ratio 0.3021); "Use the worked example" loads the note's 5% and gives its 0.4755
+  it("the Sharpe page opens on the note's returns at 6% (0.3021), the worked example gives 0.4755, with the conventions stated beside it", () => {
     page("sharpe");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sharpe ratio calculator");   // task #487: the title the brief gives
+    expect(value()).toBe("0.3021");
+    expect(card().querySelector(".rrc-conv")!.textContent).toBe("Worked out with: 12 monthly returns (m = 12) · Risk-free rate 6.00% a year (0.4868% a month) · Sample standard deviation (n − 1) · Simple returns");
+    expect(card().textContent).toContain("Sortino ratio on the same returns, with the same rate as the MAR: 0.4546");
+    fireEvent.click(screen.getAllByRole("button", { name: "Use the worked example" })[0]);
     expect(value()).toBe("0.4755");
     expect(card().textContent).toContain("a year, from 12 monthly returns");
     expect(card().querySelector(".rrc-conv")!.textContent).toBe("Worked out with: 12 monthly returns (m = 12) · Risk-free rate 5.00% a year (0.4074% a month) · Sample standard deviation (n − 1) · Simple returns");
@@ -174,7 +180,11 @@ describe("task #474: where the two calculators are listed", () => {
     expect(tools).toEqual(expect.arrayContaining([SHARPE, SORTINO]));
     const research = HEADER_MENUS.find((m) => m.id === "research")!.cols.flat().flatMap((g) => g.items.map((i) => i.to));
     expect(research).toEqual(expect.arrayContaining([SHARPE, SORTINO]));
-    expect(src("components/Layout.tsx")).toMatch(/\{ title: "Research", items: once\(pick\("research"\)\) \}/);   // the footer's Research column is that section (task #553: the header's Research menu)
+    // the footer's Research column is that section (task #553: the header's Research menu); task #725 (changes 40 and 54): its calculators and tools
+    // (these two included) are its second column, "Tools and calculators"
+    expect(src("components/Layout.tsx")).toMatch(/\{ title: "Tools and calculators", items: once\(pick\("research"\)\)\.filter\(\(it\) => TOOL\.test\(it\.label\)\) \}/);
+    const TOOL = /calculator|Reverse valuation|Chart builder|Correlation charts|Compare companies/i;
+    expect(HEADER_MENUS.find((m) => m.id === "research")!.cols.flat().flatMap((g) => g.items).filter((i) => [SHARPE, SORTINO].includes(i.to)).every((i) => TOOL.test(i.label))).toBe(true);
     const all = HUBS.discover.find((c) => c.to === "/tools")!;
     expect(all.also).toEqual(expect.arrayContaining([SHARPE, SORTINO]));
   });

@@ -1,13 +1,16 @@
-// The Mutual Fund Screener's filter panel: collapsible groups with an "n active" badge, checkbox lists and chips with the count beside every value,
-// and numeric filters (histogram + slider + typed boxes + quick ranges + "N of M funds have this figure"). It only edits the query; the page asks the server.
-// Groups the spec lists but whose data we do not hold are drawn at the bottom as "Needs a data source", disabled, with the reason: never hidden, never faked.
-// Task #131 (the team's 14 Nov design): a "Find a filter" box at the top jumps to the matching group and opens it; 17 groups, each showing how many
-// choices are on (task #369: none on arrival), the first five open; on a phone the groups fold behind one button, "Show the 17 filter groups".
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+// The Mutual Fund Screener's filters: collapsible groups with an "n on" badge, checkbox lists and chips with the count beside every value, and numeric
+// filters (histogram + slider + typed boxes + quick ranges + "N of M funds have this figure"). They only edit the query; the page asks the server.
+// Task #131 (the team's 14 Nov design): a "Find a filter" box jumps to the matching group and opens it; every group shows how many choices are on (task
+// #369: none on arrival). Task #740 (Chinmay Jain, 14 Dec 2026): "mkae filters in mutual fund screener at top just like we have in mutual fund in sense of
+// ui rest we need to have all filter options present". The left panel became the shared filter bar above the table (components/filterbar, as on /funds):
+// the filter row holds Search, Fund type (type and sub-category), Fund house (with the fund house size), Plan, Option and Returns; "+ More filters" opens
+// every other group, in the team's four headings, with "Find a filter" at its top. Every choice the panel had is still here, in the same words.
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Icon } from "../../lib/icons";
 import { fmtMonth, nf } from "../../lib/format";
 import { isBoolMap, loadUi, saveUi } from "../../lib/persist";
 import { CheckRow, FilterGroup, SearchBox } from "../../components/screener/FilterGroup";
+import { FbChoices, FbDrop } from "../../components/filterbar/FilterBar";
 import {
   AUMRANK_OPTS, BASIS_OPTS, CAP_OPTS, CFLOW_OPTS, CHK_EACH, CSIZE_OPTS, CSTREAK_OPTS, EXIT_OPTS, FRESH_OPTS, HOUSE_OPTS, INST_OPTS, MAT_OPTS, NUM_BY, OPTION_OPTS, PFDATE_OPTS,
   PLAN_OPTS, RK_BANDS, STATUS_OPTS, STRUCT_OPTS, STYLE_OPTS, TAG_KIND_LABEL, TICK_FALL, TYPE_OPTS, type Opt,
@@ -20,19 +23,21 @@ import "../../styles/task455.css";   // task #455: the section headings in green
 import { ScoreFilters, scoreOn } from "./ScoreFilter";
 
 
-export type PanelProps = { q: SQ; set: (fn: (q: SQ) => SQ) => void; fac?: ScreenFacets; waiting: boolean; canScore: boolean; /** a phone: the groups fold behind one button */ fold?: boolean };
+export type PanelProps = { q: SQ; set: (fn: (q: SQ) => SQ) => void; fac?: ScreenFacets; waiting: boolean; canScore: boolean };
 
-/** The 17 groups in their order, with the words "Find a filter" matches on: the group's title, its sub-headings and the measures inside it. */
-export const GROUPS: { id: string; title: string; words: string }[] = [
+/** Every filter group, in the order the team set (tasks #358 and #372), with the words "Find a filter" matches on: the group's title, its sub-headings and
+ *  the measures inside it. Task #740: `row` names the control of the bar's filter row that holds a group; the others are under "+ More filters". */
+export const GROUPS: { id: string; title: string; words: string; row?: string }[] = [
   { id: "score", title: "FinLit Mutual Fund Score", words: "finlit mutual fund score total pillar pillars performance quality rating gold" },   // task #350
-  { id: "type", title: "Type and category", words: "type equity debt hybrid solution oriented others" },
-  { id: "subcat", title: "Sub-category", words: "sub-category subcategory category index funds sectoral thematic fof fund of funds liquid flexi cap elss tax saver gilt overnight arbitrage" },
-  { id: "plan", title: "Plan, option and status", words: "plan direct regular option growth idcw dividend instrument etf mutual fund status still publishing stopped freshness family" },
+  { id: "type", title: "Type and category", words: "type equity debt hybrid solution oriented others", row: "Fund type" },
+  { id: "subcat", title: "Sub-category", words: "sub-category subcategory category index funds sectoral thematic fof fund of funds liquid flexi cap elss tax saver gilt overnight arbitrage", row: "Fund type" },
+  { id: "plan", title: "Plan and option", words: "plan direct regular unspecified option growth idcw dividend payout reinvestment other", row: "Plan and Option" },
+  { id: "status", title: "Instrument and status", words: "instrument etf mutual fund status still publishing stopped freshness nav updated family view one row" },
   { id: "risk", title: "Risk", words: "risk volatility downside deviation biggest fall worst fall worst month worst 12 months falling month time below high downside capture sharpe" },
-  { id: "returns", title: "Returns", words: "returns return 1 year 3 years 5 years category median rank short-term change calendar year monthly gain months ahead track record" },
+  { id: "returns", title: "Returns", words: "returns return 1 year 3 years 5 years category median rank short-term change calendar year monthly gain months ahead track record", row: "Returns" },
   { id: "cost", title: "Cost", words: "cost expense expense ratio ter regular direct gap fee share exit load" },
   { id: "size", title: "Size and age", words: "size aum fund size assets age launch date net assets rank by size share" },
-  { id: "house", title: "Fund house", words: "fund house amc asset management company fund house size" },
+  { id: "house", title: "Fund house", words: "fund house amc asset management company fund house size", row: "Fund house" },
   { id: "cap", title: "Cap size", words: "cap size large mid small multi flexi" },
   { id: "style", title: "Investment style", words: "investment style active passive index" },
   { id: "mat", title: "Debt maturity band", words: "debt maturity band duration sebi short long medium" },
@@ -98,16 +103,18 @@ function useUiState<T>(key: string, init: T): [T, (v: T) => void] {
   return [v, (n: T) => { setV(n); saveUi(key, 1, n); }];
 }
 
-// ------------------------------------------------------------------------------------------------ the panel
+// ------------------------------------------------------------------------------------------------ the filters
 
-export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelProps) {
+/** The pieces of the shared filter bar (mf/screen/ScreenBar.tsx): the row's controls, the More filters panel, how many More filters are on and what "Find
+ *  a filter" says. A hook (not a component), so the bar can place each piece where it belongs: on a phone the bar puts them all in its bottom sheet. */
+export function useScreenFilters({ q, set, fac, waiting, canScore }: PanelProps) {
   const [open, setOpenMap] = useState<Record<string, boolean>>(() => loadUi("mfscreen.groups", 2, isBoolMap, {}));
   const og = (id: string) => ({ open: open[id], onOpenChange: (o: boolean) => { const n = { ...open, [id]: o }; setOpenMap(n); saveUi("mfscreen.groups", 2, n); }, activeWord: "on" });
   // "Find a filter": the first matching group opens and scrolls into view while you type; Enter moves to its heading.
-  const [find, setFind] = useState(""), [showGroups, setShowGroups] = useState(false);
+  const [find, setFind] = useState("");
   const hit = findGroup(find), box = useRef<HTMLDivElement>(null);
   const reveal = (id: string, focus: boolean) => {
-    setShowGroups(true);
+    if (GROUPS.find((g) => g.id === id)?.row) return;   // task #740: a group of the filter row: the line under the box names its control
     setOpenMap((m) => { const n = { ...m, [id]: true }; saveUi("mfscreen.groups", 2, n); return n; });
     window.setTimeout(() => { const el = box.current?.querySelector<HTMLElement>(`[data-fgx="${id}"]`); el?.scrollIntoView?.({ block: "nearest" }); if (focus) el?.querySelector<HTMLButtonElement>("button.fgx-hb")?.focus(); }, 0);
   };
@@ -161,29 +168,24 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
   const subLabel = (k: string) => subsAll.find((s) => s.key === k)?.label ?? k;
   const typeCounts = fac?.type ?? {};
 
-  const groupsHidden = fold && !showGroups;
-  return (
-    <div className="mfs-panel" ref={box}>
-      <div className="mfs-find" role="search">
-        <label className="sr-only" htmlFor="mfs-find-in">Find a filter</label>
-        <input id="mfs-find-in" type="search" className="mfs-find-in" placeholder="Find a filter, e.g. ELSS" value={find} autoComplete="off"
-          onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hit) { e.preventDefault(); reveal(hit.id, true); } }} aria-describedby="mfs-find-say" />
-        <p id="mfs-find-say" className="mfs-find-say" role="status">{find.trim().length >= 2 ? (hit ? <>Opened <b>{hit.title}</b>. Press Enter to go to it.</> : <>No filter matches “{find.trim()}”.</>) : null}</p>
-      </div>
-      {fold && <button type="button" className="btn mfs-fold" aria-expanded={showGroups} aria-controls="mfs-groups" onClick={() => setShowGroups(!showGroups)}>{showGroups ? "Hide the filter groups" : `Show the ${GROUPS.length} filter groups`}</button>}
-      <div id="mfs-groups" hidden={groupsHidden}>
-      {/* Task #358 (team, 23 Nov 2026): the groups under four headings so a reader knows what each filter is for, in the team's order. */}
-      {/* Task #372 (team, 24 Nov 2026): the Mutual Fund Score is the topmost filter, marked with a gold crown (no green edge). */}
-      <p className="mfs-sec" id="mfs-sec-short">Quick shortlist</p>
-      <FilterGroup id="score" icon="crown" title="FinLit Mutual Fund Score" active={scoreOn(q.sc)} meta={canScore ? undefined : <span className="mfs-soon-n"><Icon name="lock" /> Gold</span>} {...og("score")}>
-        <ScoreFilters sc={q.sc} canScore={canScore} onSet={(f, lo, hi) => set((s) => withScore(s, f, lo, hi))} />
-      </FilterGroup>
-      <p className="mfs-sec" id="mfs-sec-start">Start here · What and how</p>
-      <FilterGroup id="type" title="Type and category" active={q.group ? 1 : 0} {...og("type")}>
-        <Tabs label="Type" value={q.group} onPick={(v) => upd({ group: v === q.group ? "" : v, subs: v === q.group ? q.subs : [] })}
-          items={[{ v: "", label: "All" }, ...TYPE_OPTS.map((t) => ({ v: t.v, label: `${t.label}${fac ? ` ${nf(typeCounts[t.v] ?? 0, 0)}` : ""}`, off: (typeCounts[t.v] ?? 1) === 0 && q.group !== t.v }))]} />
-      </FilterGroup>
-      <FilterGroup id="subcat" title="Sub-category" active={q.subs.length} {...og("subcat")}>
+  const sfx = useId();
+  const findBox = (
+    <div className="mfs-find" role="search">
+      <label className="sr-only" htmlFor={`mfs-find-in${sfx}`}>Find a filter</label>
+      <input id={`mfs-find-in${sfx}`} type="search" className="mfs-find-in" placeholder="Find a filter, e.g. ELSS" value={find} autoComplete="off"
+        onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hit) { e.preventDefault(); reveal(hit.id, true); } }} aria-describedby={`mfs-find-say${sfx}`} />
+      <p id={`mfs-find-say${sfx}`} className="mfs-find-say" role="status">{find.trim().length >= 2 ? (hit ? (hit.row ? <><b>{hit.title}</b> is in the filter row: open <b>{hit.row}</b>.</> : <>Opened <b>{hit.title}</b>. Press Enter to go to it.</>) : <>No filter matches “{find.trim()}”.</>) : null}</p>
+    </div>);
+
+  // ---------------------------------------------------------------- the filter row (task #740: as /funds' row: Fund type, Fund house, Plan, Option, Returns)
+  const typeName = q.group ? TYPE_OPTS.find((t) => t.v === q.group)?.label ?? q.group : "All funds";
+  const typeOn = (q.group ? 1 : 0) + q.subs.length;
+  const typeBody = (
+    <div className="mfs-panel mfs-fb-pop">
+      <FbChoices name="Type" items={[{ value: "", label: "All funds" }, ...TYPE_OPTS.map((t) => ({ value: t.v, label: t.label, count: fac ? typeCounts[t.v] ?? 0 : null }))]}
+        picked={[q.group]} onPick={(v) => upd({ group: v, subs: v === q.group ? q.subs : [] })} />
+      <div className="mfs-fb-sub">
+        <Sub>Sub-category</Sub>
         <SearchBox value={subQ} onChange={setSubQ} placeholder="Search sub-category" label="Search sub-categories" />
         <ul className="fgx-list mfs-opts" aria-label="Sub-categories">
           {subRows.map((s) => <li key={s.key}><CheckRow label={s.label} count={s.n} checked={q.subs.includes(s.key)} onChange={() => upd({ subs: toggleIn(q.subs, s.key) })} disabled={s.n === 0 && !q.subs.includes(s.key)} /></li>)}
@@ -191,13 +193,68 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
           {!subs.length && <li className="fgx-none">{fac ? (subQ ? `No sub-category matches “${subQ}”.` : "No sub-category in this result.") : "Loading…"}</li>}
         </ul>
         {!subQ && subs.length > 12 && <button type="button" className="fgx-link mfs-all" onClick={() => setShowAllSubs(!showAllSubs)}>{showAllSubs ? "Show fewer" : `Show all ${subs.length}`}</button>}
+      </div>
+    </div>);
+  const houseOn = q.amcs.length + q.house.length;
+  const houseVal = q.amcs.length === 0 ? "All fund houses" : q.amcs.length === 1 ? short(q.amcs[0]) : `${q.amcs.length} fund houses`;
+  const houseBody = (
+    <div className="mfs-panel mfs-fb-pop">
+      <SearchBox value={houseQ} onChange={setHouseQ} placeholder="Search fund house" label="Search fund houses" />
+      <ul className="fgx-list mfs-opts" aria-label="Fund houses">
+        {houseRows.map((a) => <li key={a.name}><CheckRow label={short(a.name)} count={a.n} checked={q.amcs.includes(a.name)} onChange={() => upd({ amcs: toggleIn(q.amcs, a.name) })} disabled={a.n === 0 && !q.amcs.includes(a.name)} /></li>)}
+        {q.amcs.filter((n) => !houses.some((a) => a.name === n)).map((n) => <li key={n}><CheckRow label={short(n)} count={0} checked onChange={() => upd({ amcs: toggleIn(q.amcs, n) })} /></li>)}
+        {!houses.length && <li className="fgx-none">{fac ? `No fund house matches “${houseQ}”.` : "Loading…"}</li>}
+      </ul>
+      {!houseQ && houses.length > 10 && <button type="button" className="fgx-link mfs-all" onClick={() => setShowAllHouses(!showAllHouses)}>{showAllHouses ? "Show fewer" : `Show all ${houses.length}`}</button>}
+      <div className="mfs-fb-sub">
+        <Sub>Fund house size</Sub>
+        <p className="fgx-note">All the house's funds together (each scheme counted once); understated where a scheme has no size.</p>
+        <Chips opts={HOUSE_OPTS} sel={q.house} counts={fac?.house} onToggle={tog("house")} label="Fund house size" />
+      </div>
+    </div>);
+  const returnsOn = nr(fieldsOf(RETURN_FIGS)) + q.rk.length + (q.tick.includes("has_hist3") ? 1 : 0) + (q.tick.includes("has_hist5") ? 1 : 0);
+  const returnsBody = (
+    <div className="mfs-panel mfs-fb-pop">
+      {figured("ret", RETURN_FIGS.map((f) => (f.label === "Calendar year" ? calendarFig(fac?.built.run) : f)))}
+      <Sub>Rank inside its category</Sub>
+      {(["1y", "3y", "5y"] as const).map((p) => (
+        <div key={p} className="mfs-rkrow"><span>{p.replace("y", " year")}</span>
+          <Chips opts={RK_BANDS} sel={q.rk.filter((r) => r.startsWith(p + ":")).map((r) => r.slice(3))} onToggle={(b) => upd({ rk: toggleIn(q.rk, `${p}:${b}`) })} label={`Rank inside the category, ${p}`} /></div>))}
+      <p className="fgx-note">Rank among funds of the same category and plan. Q1 is the top quarter.</p>
+      <Sub>Track record</Sub>
+      <CheckRow label="Has a 3-year return" count={fac?.tick.has_hist3 ?? null} checked={q.tick.includes("has_hist3")} onChange={() => upd({ tick: toggleIn(q.tick, "has_hist3") })} />
+      <CheckRow label="Has a 5-year return" count={fac?.tick.has_hist5 ?? null} checked={q.tick.includes("has_hist5")} onChange={() => upd({ tick: toggleIn(q.tick, "has_hist5") })} />
+      <p className="fgx-note">IDCW and Other options have no return figures by design: they drop out while a returns filter is set.</p>
+    </div>);
+  const row = (<>
+    <FbDrop label="Fund type" value={q.subs.length ? `${typeName} · ${q.subs.length === 1 ? subLabel(q.subs[0]) : `${q.subs.length} sub-categories`}` : typeName} on={typeOn} wide>{typeBody}</FbDrop>
+    <FbDrop label="Fund house" value={houseVal} on={houseOn} wide>{houseBody}</FbDrop>
+    <MultiSeg label="Plan" opts={PLAN_OPTS} sel={q.plans} counts={fac?.plans} onToggle={tog("plans")} onAll={() => upd({ plans: [] })} />
+    <MultiSeg label="Option" opts={OPTION_OPTS} sel={q.options} counts={fac?.options} onToggle={tog("options")} onAll={() => upd({ options: [] })} />
+    <FbDrop label="Returns" value={returnsOn ? "On" : undefined} on={returnsOn} wide>{returnsBody}</FbDrop>
+  </>);
+
+  // ---------------------------------------------------------------- More filters: every other group, under the team's four headings (tasks #358, #372)
+  const riskOn = nr(fieldsOf(RISK_FIGS)) + q.tick.filter((t) => TICK_FALL.some((o) => o.v === t)).length;
+  const costOn = nr(fieldsOf(COST_FIGS)) + q.exit.length;
+  const sizeOn = nr(["aum", "age", "aum_share", "na_chg"]) + q.aumbasis.length + q.aumrank.length + (q.launchFrom || q.launchTo ? 1 : 0);
+  const portOn = nr([...fieldsOf(PORT_FIGS), "n_hold", "top10", "max_hold"]) + (q.sector ? 1 : 0) + (q.holds ? 1 : 0) + q.pfdate.length;
+  const marketOn = nr(fieldsOf(MARKET_FIGS)) + q.cflow.length + q.cstreak.length + q.csize.length;
+  const chkOn = (q.chk ? 1 : 0) + q.chkEach.length;
+  const moreOn = scoreOn(q.sc) + statusOn(q) + riskOn + costOn + sizeOn + q.cap.length + q.style.length + q.mat.length + q.struct.length + portOn + q.tags.length + marketOn + chkOn;
+  const more = (
+    <div className="mfs-panel mfs-more740" ref={box}>
+      {findBox}
+      <div className="mfs-msec" role="group" aria-labelledby={`mfs-sec-short${sfx}`}>
+      <p className="mfs-sec" id={`mfs-sec-short${sfx}`}>Quick shortlist</p>
+      <FilterGroup id="score" icon="crown" title="FinLit Mutual Fund Score" active={scoreOn(q.sc)} meta={canScore ? undefined : <span className="mfs-soon-n"><Icon name="lock" /> Gold</span>} {...og("score")}>
+        <ScoreFilters sc={q.sc} canScore={canScore} onSet={(f, lo, hi) => set((s) => withScore(s, f, lo, hi))} />
       </FilterGroup>
-      <FilterGroup id="plan" title="Plan, option and status" autoOpen={false} active={planOn(q)} {...og("plan")}>
-        <Sub>Plan</Sub>
-        <Chips opts={PLAN_OPTS} sel={q.plans} counts={fac?.plans} onToggle={tog("plans")} label="Plan" any={() => upd({ plans: [] })} />
-        <Sub>Option</Sub>
-        <Chips opts={OPTION_OPTS} sel={q.options} counts={fac?.options} onToggle={tog("options")} label="Option" any={() => upd({ options: [] })} />
-        <p className="fgx-note">IDCW and Other options have no return figures by design: they drop out while a returns filter is set.</p>
+      </div>
+      <div className="mfs-msec" role="group" aria-labelledby={`mfs-sec-start${sfx}`}>
+      <p className="mfs-sec" id={`mfs-sec-start${sfx}`}>Start here · What and how</p>
+      <FilterGroup id="status" title="Instrument and status" autoOpen={false} active={statusOn(q)} {...og("status")}>
+        <p className="fgx-note">Plan and option are in the filter row above.</p>
         <Sub>Instrument</Sub>
         <Chips opts={INST_OPTS} sel={q.inst} counts={fac?.inst} onToggle={tog("inst")} label="Instrument" />
         <Sub>Status</Sub>
@@ -209,32 +266,26 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
         <Sub>Family view</Sub>
         <CheckRow label="One row per fund family (plans and options collapsed)" checked={q.family} onChange={() => upd({ family: !q.family })} />
       </FilterGroup>
-      <p className="mfs-sec" id="mfs-sec-rrc">Risk, returns and cost</p>
-      <FilterGroup id="risk" title="Risk" active={nr(fieldsOf(RISK_FIGS)) + q.tick.filter((t) => TICK_FALL.some((o) => o.v === t)).length} {...og("risk")}>
+      </div>
+      <div className="mfs-msec" role="group" aria-labelledby={`mfs-sec-rrc${sfx}`}>
+      <p className="mfs-sec" id={`mfs-sec-rrc${sfx}`}>Risk, returns and cost</p>
+      <FilterGroup id="risk" title="Risk" active={riskOn} {...og("risk")}>
         <p className="fgx-hint">Figures to the end of last month.</p>
         {figured("risk", RISK_FIGS)}
         <Sub>Quick ticks</Sub>
         <Opts opts={TICK_FALL} sel={q.tick} counts={fac?.tick} onToggle={tog("tick")} label="Quick risk ticks" />
       </FilterGroup>
-      <FilterGroup id="returns" title="Returns" active={nr(fieldsOf(RETURN_FIGS)) + q.rk.length + (q.tick.includes("has_hist3") ? 1 : 0) + (q.tick.includes("has_hist5") ? 1 : 0)} {...og("returns")}>
-        {figured("ret", RETURN_FIGS.map((f) => (f.label === "Calendar year" ? calendarFig(fac?.built.run) : f)))}
-        <Sub>Rank inside its category</Sub>
-        {(["1y", "3y", "5y"] as const).map((p) => (
-          <div key={p} className="mfs-rkrow"><span>{p.replace("y", " year")}</span>
-            <Chips opts={RK_BANDS} sel={q.rk.filter((r) => r.startsWith(p + ":")).map((r) => r.slice(3))} onToggle={(b) => upd({ rk: toggleIn(q.rk, `${p}:${b}`) })} label={`Rank inside the category, ${p}`} /></div>))}
-        <p className="fgx-note">Rank among funds of the same category and plan. Q1 is the top quarter.</p>
-        <Sub>Track record</Sub>
-        <CheckRow label="Has a 3-year return" count={fac?.tick.has_hist3 ?? null} checked={q.tick.includes("has_hist3")} onChange={() => upd({ tick: toggleIn(q.tick, "has_hist3") })} />
-        <CheckRow label="Has a 5-year return" count={fac?.tick.has_hist5 ?? null} checked={q.tick.includes("has_hist5")} onChange={() => upd({ tick: toggleIn(q.tick, "has_hist5") })} />
-      </FilterGroup>
-      <FilterGroup id="cost" title="Cost" active={nr(fieldsOf(COST_FIGS)) + q.exit.length} {...og("cost")}>
+      <FilterGroup id="cost" title="Cost" active={costOn} {...og("cost")}>
         {figured("cost", COST_FIGS)}
         <Sub>Exit load</Sub>
         <p className="fgx-note">Read from the fund house's wording; about three in four funds have a readable text.</p>
         <Chips opts={EXIT_OPTS} sel={q.exit} counts={fac?.exit} onToggle={tog("exit")} label="Exit load" />
       </FilterGroup>
-      <p className="mfs-sec" id="mfs-sec-narrow">Narrow down</p>
-      <FilterGroup id="size" title="Size and age" active={nr(["aum", "age", "aum_share", "na_chg"]) + q.aumbasis.length + q.aumrank.length + (q.launchFrom || q.launchTo ? 1 : 0)} {...og("size")}>
+      </div>
+      <div className="mfs-msec mfs-msec-wide" role="group" aria-labelledby={`mfs-sec-narrow${sfx}`}>
+      <p className="mfs-sec" id={`mfs-sec-narrow${sfx}`}>Narrow down</p>
+      <div className="mfs-mgrid">
+      <FilterGroup id="size" title="Size and age" active={sizeOn} {...og("size")}>
         {rf("aum")}
         <Sub>Size basis</Sub>
         <Chips opts={BASIS_OPTS} sel={q.aumbasis} counts={fac?.aumbasis} onToggle={tog("aumbasis")} label="Size basis" />
@@ -250,18 +301,6 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
         </div>
         <p className="fgx-note">A few schemes have no launch date from AMFI; they are left out while a date is set.</p>
       </FilterGroup>
-      <FilterGroup id="house" title="Fund house" active={q.amcs.length + q.house.length} {...og("house")}>
-        <SearchBox value={houseQ} onChange={setHouseQ} placeholder="Search fund house" label="Search fund houses" />
-        <ul className="fgx-list mfs-opts" aria-label="Fund houses">
-          {houseRows.map((a) => <li key={a.name}><CheckRow label={short(a.name)} count={a.n} checked={q.amcs.includes(a.name)} onChange={() => upd({ amcs: toggleIn(q.amcs, a.name) })} disabled={a.n === 0 && !q.amcs.includes(a.name)} /></li>)}
-          {q.amcs.filter((n) => !houses.some((a) => a.name === n)).map((n) => <li key={n}><CheckRow label={short(n)} count={0} checked onChange={() => upd({ amcs: toggleIn(q.amcs, n) })} /></li>)}
-          {!houses.length && <li className="fgx-none">{fac ? `No fund house matches “${houseQ}”.` : "Loading…"}</li>}
-        </ul>
-        {!houseQ && houses.length > 10 && <button type="button" className="fgx-link mfs-all" onClick={() => setShowAllHouses(!showAllHouses)}>{showAllHouses ? "Show fewer" : `Show all ${houses.length}`}</button>}
-        <Sub>Fund house size</Sub>
-        <p className="fgx-note">All the house's funds together (each scheme counted once); understated where a scheme has no size.</p>
-        <Chips opts={HOUSE_OPTS} sel={q.house} counts={fac?.house} onToggle={tog("house")} label="Fund house size" />
-      </FilterGroup>
       <FilterGroup id="cap" title="Cap size" active={q.cap.length} {...og("cap")}>
         <Chips opts={CAP_OPTS} sel={q.cap} counts={fac?.cap} onToggle={tog("cap")} label="Cap size" />
       </FilterGroup>
@@ -271,12 +310,12 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
       <FilterGroup id="mat" title="Debt maturity band" active={q.mat.length} hint="The band SEBI sets for the category, not the fund's measured duration (which is not in our data)." {...og("mat")}>
         {q.group === "" || q.group === "debt"
           ? <Chips opts={MAT_OPTS} sel={q.mat} counts={fac?.mat} onToggle={tog("mat")} label="Debt maturity band of the category" />
-          : <p className="fgx-note">Only debt funds have a maturity band. Choose All or Debt under Type and category to use it.</p>}
+          : <p className="fgx-note">Only debt funds have a maturity band. Choose All funds or Debt under Fund type to use it.</p>}
       </FilterGroup>
       <FilterGroup id="struct" title="Scheme structure" active={q.struct.length} {...og("struct")}>
         <Opts opts={STRUCT_OPTS} sel={q.struct} counts={fac?.struct} onToggle={tog("struct")} label="Scheme structure" />
       </FilterGroup>
-      <FilterGroup id="portfolio" title="Portfolio" active={nr([...fieldsOf(PORT_FIGS), "n_hold", "top10", "max_hold"]) + (q.sector ? 1 : 0) + (q.holds ? 1 : 0) + q.pfdate.length} {...og("portfolio")}>
+      <FilterGroup id="portfolio" title="Portfolio" active={portOn} {...og("portfolio")}>
         <p className="fgx-hint">From each fund's latest monthly portfolio. {fac ? <>{nf(fac.portfolio.none ?? 0, 0)} {(fac.portfolio.none ?? 0) === 1 ? "fund" : "funds"} here {(fac.portfolio.none ?? 0) === 1 ? "has" : "have"} no figure and {(fac.portfolio.none ?? 0) === 1 ? "is" : "are"} counted as “no data”.</> : null}</p>
         <Sub>Asset split</Sub>
         {figured("port", PORT_FIGS)}
@@ -311,7 +350,7 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
         })}
         {fac && !fac.tags.some((t) => t.n > 0) && <p className="fgx-note">No tagged fund in this result{fac.built.rows === 0 ? ": the nightly job that works tags out has not run yet" : ""}.</p>}
       </FilterGroup>
-      <FilterGroup id="market" title="Category market view" active={nr(fieldsOf(MARKET_FIGS)) + q.cflow.length + q.cstreak.length + q.csize.length} {...og("market")}>
+      <FilterGroup id="market" title="Category market view" active={marketOn} {...og("market")}>
         <p className="fgx-hint">What the fund's whole category is doing, from AMFI's monthly category report{fac?.built.flowMonth ? ` (${fmtMonth(fac.built.flowMonth.slice(0, 7))})` : ""}. It says nothing about the fund itself.</p>
         <Sub>Category net flow, last month</Sub>
         <Chips opts={CFLOW_OPTS} sel={q.cflow} counts={fac?.cflow} onToggle={tog("cflow")} label="Category net flow, last month" />
@@ -323,17 +362,35 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
         {/* task #367 (Chinmay, 24 Nov 2026): "Net flow of the categories in this result" left the filter list; the same bars stay in the result's own
             category market view ("Where the money is moving", pages/MfScreener.tsx), where they belong */}
       </FilterGroup>
-      <FilterGroup id="checklist" title="FinLit checklist" active={(q.chk ? 1 : 0) + q.chkEach.length} {...og("checklist")}>
+      <FilterGroup id="checklist" title="FinLit checklist" active={chkOn} {...og("checklist")}>
         <p className="fgx-hint">Five plain checks against funds of the same category and plan. It sums up past figures; it is not a rating.</p>
         <Chips opts={[{ v: "5", label: "5 of 5" }, { v: "4", label: "4 or more" }, { v: "3", label: "3 or more" }]} sel={q.chk ? [q.chk] : []} counts={fac?.chk} onToggle={(v) => upd({ chk: q.chk === v ? "" : v })} label="Checks passed" />
         <Sub>Each check</Sub>
         <Opts opts={CHK_EACH} sel={q.chkEach} counts={fac?.chk_each} onToggle={tog("chkEach")} label="Each check" />
       </FilterGroup>
+      </div></div>
       {/* task #368 (Chinmay, 24 Nov 2026): "Data quality and lists" (and its "Needs a data source" list) is off the filter list completely */}
-      </div>
-    </div>
-  );
+    </div>);
+  return { row, more, moreOn };
 }
 
-/** How many choices "Plan, option and status" has on. Task #369: nothing is chosen on arrival, so it starts at 0 (it read "4 on" with the old defaults). */
+/** Task #740: Plan and Option in the filter row as /funds draws them (a segmented control, "All" last), each choice still a toggle of its own, as the
+ *  panel's chips were: several can be on (Direct and Unspecified, say), "All" clears them. The count of each choice in the result is in its tooltip. */
+function MultiSeg({ label, opts, sel, counts, onToggle, onAll }: { label: string; opts: Opt[]; sel: string[]; counts?: Record<string, number>; onToggle: (v: string) => void; onAll: () => void }) {
+  const id = useId();
+  const word = (o: Opt) => o.label.replace(/\s*\(.*\)$/, "");   // "IDCW (payout, reinvestment)" reads "IDCW"; the full name is in its tooltip
+  return (
+    <div className="fb-seg mfs-fb-seg">
+      <span className="fb-sl" id={id}>{label}</span>
+      <div className="seg" role="group" aria-labelledby={id}>
+        {opts.map((o) => { const n = counts?.[o.v]; return (
+          <button key={o.v} type="button" aria-pressed={sel.includes(o.v)} title={`${o.label}${n != null ? `: ${nf(n, 0)} in this result` : ""}`} onClick={() => onToggle(o.v)}>{word(o)}</button>); })}
+        <button type="button" aria-pressed={sel.length === 0} onClick={onAll}>All</button>
+      </div>
+    </div>);
+}
+
+/** How many plan, option, instrument and status choices are on. Task #369: nothing is chosen on arrival, so it starts at 0 (it read "4 on" with the old defaults). */
 export const planOn = (q: SQ) => q.plans.length + q.options.length + q.inst.length + (q.status === "both" ? 0 : 1) + (q.family ? 1 : 0) + (q.fresh ? 1 : 0);
+/** Task #740: how many choices "Instrument and status" (under More filters) has on; Plan and Option are counted by the filter row's own controls. */
+export const statusOn = (q: SQ) => q.inst.length + (q.status === "both" ? 0 : 1) + (q.family ? 1 : 0) + (q.fresh ? 1 : 0);

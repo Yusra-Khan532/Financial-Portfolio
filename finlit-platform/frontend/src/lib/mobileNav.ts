@@ -15,7 +15,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/ipo", label: "IPO" },
     { to: "/results", label: "Results" },
     { to: "/fii-dii", label: "FII & DII" },
-    { to: "/news", label: "News", also: ["/documents"] },
+    { to: "/news", label: "News", also: ["/documents", "/timeline"] },   // task #709: News sentiments sits in the News group now
     { to: "/concalls", label: "Concalls" },
     { to: "/macro", label: "Economy" },
     { to: "/premium/markets", label: "Events" },
@@ -25,7 +25,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/discover", label: "Themes" },
     { to: "/funds", label: "Mutual funds", also: ["/fund-score-screener", "/methodology/mf-score"] },
     { to: "/etfs", label: "ETFs" },
-    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/timeline", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf-calculator", "/reverse-valuation", "/sip-calculator", "/xirr-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/premium/report", "/premium"] },
+    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf-calculator", "/reverse-valuation", "/sip-calculator", "/xirr-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/premium/report", "/premium"] },
   ],
   folio: [
     { to: "/watchlist", label: "Watchlist" },

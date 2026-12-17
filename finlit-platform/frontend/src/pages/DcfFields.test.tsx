@@ -236,7 +236,7 @@ describe("the page layout (tasks #302 and #396)", () => {
     expect(css).toMatch(/\.dcx \.dcx-sc tfoot th\{text-align:left\}/);                       // the "Weighted value" label spans five columns and stays a row label
     expect(css).not.toMatch(/\.dcx \.dcx-t th/);                                             // the other tables of the working are not touched
     const page = readFileSync(join(process.cwd(), "src/pages/Dcf.tsx"), "utf8");
-    expect(page).toContain('<div className="wrap dcf dcx">');                                 // the .dcx scope the rules hang from
+    expect(page).toContain('<div className={"wrap dcf dcx" + (mini ? " dcx-mini-on" : "")}>');   // the .dcx scope the rules hang from (task #732: room for the value bar)
     expect(page).toContain('<table className="dcx-t dcx-sc">');
   });
 });

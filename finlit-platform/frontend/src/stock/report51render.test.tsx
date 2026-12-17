@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Developer file 51: the industry in numbers, drawn (its states: the rows, too few companies, a failed load).
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Row } from "../lib/screener";
@@ -28,6 +28,8 @@ describe("The industry in numbers, drawn", () => {
     const pe = container.querySelectorAll(".in-row:not(.in-hd)")[0];
     expect(pe.querySelector(".in-what")!.textContent).toMatch(/^Price for each ₹1 of yearly profitP\/E/);
     expect(pe.querySelector(".in-sw b")!.textContent).toBe("Among the highest");
+    // task #725 (change 29): the source line is behind the grey dot after the disclaimer
+    fireEvent.click(container.querySelector(".in-foot .dn-dot")!);
     expect(screen.getByText(/FinLit's screener figures of 26 Nov 2026 for the 5 NSE-listed Petroleum Products companies/)).toBeTruthy();
     expect(container.querySelector(".in-dot, .in-strip")).toBeNull();   // no dot strips any more
   });

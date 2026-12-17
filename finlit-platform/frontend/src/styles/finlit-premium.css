@@ -180,7 +180,8 @@
 
 /* ---------------------------------------------------------------------
    12. Company report, Industry section, "Where it is in the cycle" (item 59):
-   the arrows sat low, under the labels; centre them, and say it is a loop
+   the arrows sat low, under the labels; centre them (the loop is the line under the cycle, .ws54-loop)
    --------------------------------------------------------------------- */
 ol.ws54-cycle > li::after { top: 50% !important; bottom: auto !important; transform: translateY(-50%) !important; }
-ol.ws54-cycle::after { content: "\21BB  Then back to below trend, and round again"; grid-column: 1 / -1; display: block; margin-top: 2px; font-size: var(--fs-12); color: var(--muted); }
+/* task #725 (change 41): the second line "Then back to below trend, and round again" is gone: it repeated the loop line under the cycle, and in
+   Against other industries the loop goes back to Behind but gaining */

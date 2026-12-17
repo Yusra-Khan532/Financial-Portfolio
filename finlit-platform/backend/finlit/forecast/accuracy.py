@@ -2,7 +2,8 @@
 
 What is tested. Only the models the page shows (docs/forecast/TEST.md, RECOMMENDATION), each from every past origin of every company (backtest.walk_forward):
   revenue, annual and quarterly   the combination (median of the members in models.py)
-  profit, annual                  the latest year held flat (naive)
+  profit, annual                  each year's revenue estimate x the company's median net margin of its latest 3 years (rev_margin; the owner's
+                                  decision of 15 Dec 2026: holding the latest year flat, shown until then, gave every company 0% profit and EPS growth)
   profit, quarterly               Theta without the quarterly pattern
 Naive's estimate at the same origin is kept on every row, so "closer than holding the latest figure flat" is measured on the same forecasts.
 
@@ -49,8 +50,13 @@ from . import calibrate as CAL
 from . import models as M
 
 SHOWN: Dict[Tuple[str, str], str] = {("revenue", "annual"): "combination", ("revenue", "quarterly"): "combination",
-                                     ("profit", "annual"): "naive", ("profit", "quarterly"): "theta_nsa"}
-LABEL = {"combination": "Combination of tested models", "naive": "Latest year held flat", "theta_nsa": "Theta method, no quarterly pattern"}
+                                     ("profit", "annual"): "rev_margin", ("profit", "quarterly"): "theta_nsa"}
+# The models shown before the table recorded its model (migration 248): a stored row without a model is of these. A row whose model is not the one
+# shown now is not used (the API then says the range appears after tonight's test), so a changed model never borrows another model's ranges.
+LEGACY_SHOWN: Dict[Tuple[str, str], str] = {("revenue", "annual"): "combination", ("revenue", "quarterly"): "combination",
+                                            ("profit", "annual"): "naive", ("profit", "quarterly"): "theta_nsa"}
+LABEL = {"combination": "Combination of tested models", "naive": "Latest year held flat", "theta_nsa": "Theta method, no quarterly pattern",
+         "rev_margin": "Revenue estimate x recent net margin"}
 LEVELS = (80, 85, 90)                                       # the nominal width of each percentile pair, in percent
 QUANTILES = {80: (0.10, 0.90), 85: (0.075, 0.925), 90: (0.05, 0.95)}
 TARGET_LEVEL = 80                                           # the share of later results the range aims to hold
@@ -88,6 +94,7 @@ class CalRow:
     method: str = "pooled"                  # 'pooled': q_lo, q_hi are of ln(actual / estimate); 'scaled': of that / (spread x sqrt(h))
     spread_floor: Optional[float] = None    # the lowest spread a scaled range uses (25th percentile of the companies' own, in the window)
     spread_typical: Optional[float] = None  # the spread used for a company whose own is not known (the median)
+    model: Optional[str] = None             # the model the row measures (SHOWN); None on rows stored before migration 248 (LEGACY_SHOWN)
 
 
 def models_for(kind: str, freq: str) -> Tuple[Dict[str, BT.ModelFn], bool]:
@@ -99,18 +106,25 @@ def models_for(kind: str, freq: str) -> Tuple[Dict[str, BT.ModelFn], bool]:
         fns = {k: (lambda name: (lambda y, h, ctx: M.run_model(name, y, h, m)))(k) for k in members}
         return {"naive": naive, **fns}, True
     if freq == "annual":
-        return {"naive": naive}, False
+        return {"naive": naive, "rev_margin": BT.rev_margin_model}, False
     return {"naive": naive, "theta_nsa": lambda y, h, ctx: M.theta(y, h, m, deseasonalise=False)}, False
 
 
-def estimate(kind: str, freq: str, y: Sequence[float], h: int) -> M.Forecast:
-    """The shown model's estimate for the next h periods (the same arithmetic the test scores)."""
+def estimate(kind: str, freq: str, y: Sequence[float], h: int, rev: Optional[BT.RevenueWindow] = None,
+             labels: Optional[Sequence[str]] = None) -> M.Forecast:
+    """The shown model's estimate for the next h periods (the same arithmetic the test scores). Yearly profit needs `rev`, the company's revenue up
+    to the same year (backtest.revenue_window); `labels` only name the margin years in the method note."""
     m = BT.PERIODS[freq]
     if kind == "revenue":
         return M.combination(y, h, m)
     if freq == "annual":
-        return M.naive(y, h)
+        return BT.profit_from_revenue(y, h, rev, labels)
     return M.theta(y, h, m, deseasonalise=False)
+
+
+def current(table: Dict[Tuple[str, str, int, str], "CalRow"]) -> Dict[Tuple[str, str, int, str], "CalRow"]:
+    """Only the rows of the models shown now (a row stored before migration 248 has no model: LEGACY_SHOWN says which it measured)."""
+    return {k: r for k, r in table.items() if (r.model or LEGACY_SHOWN.get((r.kind, r.freq))) == SHOWN.get((r.kind, r.freq))}
 
 
 def _n_companies(rows: Sequence[BT.Row]) -> int:
@@ -309,7 +323,8 @@ def calibrate(rows: Sequence[BT.Row], report: Optional[list] = None) -> List[Cal
                 if base is not None:
                     f = math.sqrt(h / base.h) if base.method == POOLED else 1.0   # a scaled score already grows with sqrt(h)
                     out.append(CalRow(kind, freq, h, ALL, base.q_lo * f, base.q_hi * f, base.level, _n_ratios(win), None, mdape_all, beats_all,
-                                      False, _n_companies(win), wf, wt, base.h, base.method, base.spread_floor, base.spread_typical))
+                                      False, _n_companies(win), wf, wt, base.h, base.method, base.spread_floor, base.spread_typical,
+                                      SHOWN[(kind, freq)]))
                 continue
             fit = [r for r, fy in hr if first - 1 <= fy <= newest - 1]
             test = [r for r, fy in hr if fy == newest]
@@ -339,7 +354,7 @@ def calibrate(rows: Sequence[BT.Row], report: Optional[list] = None) -> List[Cal
                 m = BT.metrics(srs)
                 row = CalRow(kind, freq, h, size, float(qa), float(qb), level, len(scores), _pct(held.get(size)) if held else None,
                              _pct(m.get("mdape")), None if naive_model else _pct(m.get("beat_naive")), held is not None,
-                             _n_companies(srs), wf, wt, None, method, stats[0], stats[1])
+                             _n_companies(srs), wf, wt, None, method, stats[0], stats[1], SHOWN[(kind, freq)])
                 out.append(row)
                 if size == ALL:
                     base = row

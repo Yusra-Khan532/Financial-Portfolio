@@ -86,3 +86,9 @@ D42,D,T10,tool,discussion-forums,Discussion forums,/learn/tools/discussion-forum
 D43,D,T10,tool,finlit-ai,FinLit AI,/learn/tools/finlit-ai,,no,,When the tool changes,FinLit (from the live tool page),3,Learn & connect
 D44,D,T10,tool,browser-extension,Browser extension,/learn/tools/browser-extension,,no,,When the tool changes,FinLit (from the live tool page),3,Learn & connect
 D45,D,T10,tool,connect-ai-assistants,Connect AI assistants,/learn/tools/connect-ai-assistants,,no,,When the tool changes,FinLit (from the live tool page),3,Learn & connect
+B36,B,T2,economy,income-tax-and-capital-gains,Income tax and capital gains tax,/learn/economy/income-tax-and-capital-gains,B01,no,,Each Budget,Income Tax Department; Ministry of Finance,2,income tax; tax slabs; capital gains; ltcg; stcg; stt; old vs new regime
+B37,B,T2,economy,gst-rates-and-council,GST rates and the GST Council,/learn/economy/gst-rates-and-council,B01,no,,Each Council meeting,GST Council; PIB,2,gst rates; gst council; gst slabs; gst 2.0
+B38,B,T2,economy,pli-and-infrastructure,PLI schemes and infrastructure spending,/learn/economy/pli-and-infrastructure,B01,no,,Quarterly,DPIIT; PIB; CGA,2,pli; production linked incentive; capex; infrastructure spending
+B39,B,T2,economy,global-growth-and-china,Global growth and China,/learn/economy/global-growth-and-china,B01,no,,Each IMF WEO + China GDP,IMF; NBS China,2,global growth; china gdp; imf forecast; world economy
+B40,B,T2,economy,west-asia-hormuz-and-shipping,"West Asia, Hormuz and shipping risk",/learn/economy/west-asia-hormuz-and-shipping,B01,no,,Several times a week,JMIC/UKMTO; PPAC; IMF,2,hormuz; west asia; middle east; red sea; shipping risk
+B41,B,T2,economy,mutual-fund-categories,Mutual fund categories explained,/learn/economy/mutual-fund-categories,B01,no,,When SEBI changes the rules,SEBI; AMFI,2,fund categories; large cap; flexi cap; liquid fund; hybrid fund; elss

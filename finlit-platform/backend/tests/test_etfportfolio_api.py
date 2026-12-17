@@ -143,6 +143,9 @@ async def test_add_quantities_remove_and_the_plan_limit(app, monkeypatch):  # no
     body = (await c.get(URL)).json()
     assert body["count"] == 2 and body["basis"] == "equal" and body["missingQty"] == ["GOLDBEES"]
     assert [i["weight"] for i in body["items"]] == [50.0, 50.0]
+    # task 748, D-06: an ETF without units is followed, not held, and the answer says so
+    assert {i["symbol"]: i["held"] for i in body["items"]} == {"NIFTYBEES": True, "GOLDBEES": False}
+    assert (body["heldCount"], body["followedCount"]) == (1, 1)
     r = await c.put(URL + "/quantities", json={"items": [{"symbol": "GOLDBEES", "qty": "100"}, {"symbol": "NIFTYBEES", "qty": 10}]})
     assert r.status_code == 200
     body = (await c.get(URL)).json()

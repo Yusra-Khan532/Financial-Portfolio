@@ -1,4 +1,9 @@
-// Task #616 (pack 02): 02 Your week ahead. Three panels of equal height: Results (board meetings on results, your companies first, then the whole market),
+// Task #748 P3 (the Dashboard developer pack of 16 Dec, 01 spec §03): 03 Your week ahead. A date chip "15 to 21 Dec" in the header; one line when
+// results are due ("30 of your companies report results this week · busiest day Mon 15 Dec with 9 · 18 record dates · 22 meets"); three columns of
+// equal height: Results due (your companies, soonest first, then biggest holding), Analyst and investor meets, Record dates, AGMs, bonus and splits
+// (+ "Recently passed · n"). Each: icon, title, count, line, link, 3 rows and "See all N →" (the side panel); an empty column says so in its middle.
+// The whole market's results dates are in 04 News, results and IPOs. Phone: tabs "Results · n | Meets · n | Record dates · n".
+// Before: Task #616 (pack 02): 02 Your week ahead. Three panels of equal height: Results (board meetings on results, your companies first, then the whole market),
 // Analyst and investor meets (4 rows, Show all, re-scheduled meets in a note), Record dates, AGMs, bonus and splits (the next two weeks; until one is
 // announced, the most recent record dates). Header chip "Filings to <date>". Phone: a switch shows one panel at a time.
 // Sources: POST /api/me/week-ahead (exchange filings of the member's companies) and GET /api/results/calendar. Dates only; never advice.
@@ -10,7 +15,9 @@ import { WAIT_MS, againOnError, retryQuick, useResultsCalendar } from "../../../
 import { addDays } from "../../../lib/qresults";
 import { istToday } from "../../../lib/dashboard";
 import { Icon } from "../../../lib/icons";
-import { calCount, calRows, codeLabel, dm, meetsLine, MEETS_SHOWN, pill, reschedLine, WEEK_PANELS, weekNote, whatWord, type CalRow, type WeekAnswer, type WeekPanel } from "../../../lib/fdWeek";
+import { calCount, calRows, codeLabel, dm, pill, reschedLine, weekNote, whatWord, type CalRow, type WeekAnswer, type WeekPanel } from "../../../lib/fdWeek";
+import { DrawerList, SeeAll, useFdDrawer } from "./Kit";
+import type { Held } from "./Alerts";
 import { Waiting as WaitLine } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 export type CalState = "loading" | "failed" | "ok";
@@ -44,15 +51,18 @@ export function useWeek(symbols: readonly string[]): WeekData {
     mineState: key.length ? calState(mine, true) : "ok", marketState: calState(market, true), n: key.length };
 }
 
-/** The header's chip and ⋯ menu. */
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const dayName = (iso: string) => `${DOW[new Date(iso + "T00:00:00Z").getUTCDay()]} ${dm(iso)}`;
+
+/** The header: the week's dates as a chip (the newest filing held in its tip) and the ⋯ menu. */
 export function WeekTools({ d, menu }: { d: WeekData; menu: ReactNode }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!open) return; const f = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }; const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("mousedown", f); document.addEventListener("keydown", k); return () => { document.removeEventListener("mousedown", f); document.removeEventListener("keydown", k); }; }, [open]);
-  const to = d.d?.filedTo;
+  const [wf, wt] = weekOf(istToday()), from = d.d?.from ?? wf, to = d.d?.to ?? wt, filed = d.d?.filedTo;
   return (
     <div className="fd-m-tools fd-w-tools">
-      {to && <span className="fd-asof" title="The newest exchange filing held; the lists below read the filings up to this day">Filings to {dm(to)}</span>}
+      <span className="fd-asof" title={filed ? `Exchange filings read up to ${dm(filed)}` : "The week, Monday to Sunday"}>{dm(from)} to {dm(to)}</span>
       <div className="fd-m-more" ref={box}>
         <button type="button" className="fd-ib" aria-label="More for Your week ahead" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="more" size={16} /></button>
         {open && <div className="fd-menu fd-m-menu" role="menu" onClick={() => setOpen(false)}>{menu}</div>}
@@ -63,112 +73,85 @@ export function WeekTools({ d, menu }: { d: WeekData; menu: ReactNode }) {
 
 export const weekLine = (d: WeekData) => weekNote(d.d, d.n);
 
-function Head({ icon, title, sub, link }: { icon: string; title: string; sub: string; link?: ReactNode }) {
+/** "30 of your companies report results this week · busiest day Mon 15 Dec with 9 · 18 record dates · 22 meets" (only when results are due). */
+export function weekSummary(w: Pick<WeekData, "mine" | "mineN">, d: WeekAnswer | undefined): string | null {
+  if (!w.mineN) return null;
+  const per = new Map<string, number>();
+  for (const r of w.mine) per.set(r.date, (per.get(r.date) ?? 0) + (r.more || 1));
+  const busy = [...per].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  const parts = [`${w.mineN} of your companies ${w.mineN === 1 ? "reports" : "report"} results this week`];
+  if (busy && per.size > 1) parts.push(`busiest day ${dayName(busy[0])} with ${busy[1]}`);
+  if (d) parts.push(`${d.records.length} record ${d.records.length === 1 ? "date" : "dates"}`, `${d.meets.length} ${d.meets.length === 1 ? "meet" : "meets"}`);
+  return parts.join(" · ");
+}
+
+type ColRow = { key: string; sym?: string; title: string; what: string; date: string | null; sub?: string; to: string; group: string; hot?: boolean; past?: boolean };
+const CAP = 3;
+function Row({ r }: { r: ColRow }) {
   return (
-    <header className="fd-wh">
-      <span className="fd-wi" aria-hidden="true"><Icon name={icon} size={16} /></span>
-      <span className="fd-wt"><b>{title}</b><small>{sub}</small></span>
-      {link}
-    </header>
+    <li><Link to={r.to}>
+      <span className="fd-wn"><b>{r.title}</b><small>{r.what}</small></span>
+      <span className="fd-nr"><em className={"fd-dbox" + (r.hot ? " fd-hot" : "") + (r.past ? " fd-past" : "")}>{r.date ?? "—"}</em>{r.sub && <small>{r.sub}</small>}</span></Link></li>
+  );
+}
+/** One column: icon, title, count, line, link; 3 rows and "See all N →" (the side panel, grouped by day); empty: its icon, title and a line in the middle. */
+function Col({ p, icon, title, n, sub, link, rows, empty, foot, state }: { p: WeekPanel; icon: string; title: string; n: number | null; sub: string; link: ReactNode;
+  rows: ColRow[]; empty: [string, string]; foot?: ReactNode; state?: ReactNode }) {
+  const drw = useFdDrawer();
+  return (
+    <section className="fd-wp" data-p={p} aria-label={title}>
+      <header className="fd-wh">
+        <span className="fd-wi" aria-hidden="true"><Icon name={icon} size={16} /></span>
+        <span className="fd-wt"><b>{title}{n != null && <span className="fd-nn">{n}</span>}</b><small>{sub}</small></span>
+        {link}
+      </header>
+      {state ?? (rows.length ? <>
+        <ul className="fd-wl">{rows.slice(0, CAP).map((r) => <Row key={r.key} r={r} />)}</ul>
+        {rows.length > CAP && <SeeAll label={`See all ${n ?? rows.length}`} onClick={() => drw.open({ title, body: <DrawerList rows={rows.map((r) => ({ key: r.key, group: r.group, search: `${r.title} ${r.sym ?? ""} ${r.what}`, node: <ul className="fd-wl"><Row r={r} /></ul> }))} placeholder={`Search ${title.toLowerCase()}`} noun="rows" /> })} />}
+      </> : <div className="fd-wempty"><span className="fd-wi" aria-hidden="true"><Icon name={icon} size={18} /></span><b>{empty[0]}</b><span>{empty[1]}</span></div>)}
+      {foot}
+    </section>
   );
 }
 const Go = ({ to, children }: { to: string; children: ReactNode }) => <Link className="fd-wgo" to={to}>{children} <span aria-hidden="true">→</span></Link>;
 
-function Pill({ iso, today }: { iso: string; today: string }) {
-  const p = pill(iso, today);
-  return <em className={"fd-pill" + (p.hot ? " fd-hot" : "") + (p.past ? " fd-past" : "")} title={p.past ? `Board meeting date passed (${dm(iso)})` : undefined}>{p.label}</em>;
-}
-
-function CalList({ rows, today }: { rows: CalRow[]; today: string }) {
-  return (
-    <ul className="fd-wl">
-      {rows.map((r) => r.more ? <li key={r.key} className="fd-wmore"><Link to="/results"><span className="fd-wn"><small>and {r.more} more on {dm(r.date)}</small></span></Link></li>
-        : <li key={r.key}><Link to="/results"><span className="fd-wn"><b>{r.name}</b><small>Board meets on results</small></span><Pill iso={r.date} today={today} /></Link></li>)}
-    </ul>
-  );
-}
-
-function Results({ w, today }: { w: WeekData; today: string }) {
-  const [all, setAll] = useState(false);
-  const market = all ? w.market : w.market.slice(0, MEETS_SHOWN);
-  return (
-    <section className="fd-wp" data-p="res" aria-label="Results">
-      <Head icon="calendar" title="Results" sub="Board meetings on results" link={<Go to="/results">Results</Go>} />
-      {w.n === 0 ? <p className="fd-wnone">Add shares or follow companies to see their results dates here.</p>
-        : w.mineState === "loading" ? <WaitLine className="fd-wnone">Loading your companies' results dates…</WaitLine>
-          : w.mineState === "failed" ? <p className="fd-wnone">Your companies' results dates could not be loaded just now. This tries again by itself every 30 seconds.</p>
-            : w.mine.length ? <><p className="fd-wsh">Your companies</p><CalList rows={w.mine} today={today} /></>
-              : <p className="fd-wnone">None of your companies has a results date this week.</p>}
-      <p className="fd-wsh">The whole market</p>
-      {w.marketState === "loading" ? <WaitLine className="fd-wnone">Loading the results calendar…</WaitLine>
-        : w.marketState === "failed" ? <p className="fd-wnone">The results calendar could not be loaded just now. This tries again by itself every 30 seconds.</p>
-          : w.market.length ? <><CalList rows={market} today={today} />
-            {w.market.length > MEETS_SHOWN && <button type="button" className="fd-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${w.marketN} ▾`}</button>}</>
-            : <p className="fd-wnone">No board meetings on results are in the calendar for this week.</p>}
-    </section>
-  );
-}
-
-function Meets({ d, watch }: { d: WeekAnswer; watch: ReadonlySet<string> }) {
-  const [all, setAll] = useState(false);
-  const rows = all ? d.meets : d.meets.slice(0, MEETS_SHOWN);
-  return (
-    <section className="fd-wp" data-p="meet" aria-label="Analyst and investor meets">
-      <Head icon="users" title="Analyst and investor meets" sub={meetsLine(d)} link={<Go to="/news">Filings</Go>} />
-      {d.meets.length ? <>
-        <ul className="fd-wl">
-          {rows.map((m) => (
-            <li key={m.symbol}><Link to={`/stocks/${encodeURIComponent(m.symbol)}#filings`}>
-              <span className="fd-wn"><b>{codeLabel(m.symbol, m.company)}</b><small>{m.company ?? m.symbol}{watch.has(m.symbol) ? " · watchlist" : ""}</small></span>
-              <em className="fd-when">{m.on ? `Meets ${dm(m.on)}` : `Filed ${dm(m.filed)}`}</em></Link></li>))}
-        </ul>
-        {d.meets.length > MEETS_SHOWN && <button type="button" className="fd-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${d.meets.length} ▾`}</button>}
-      </> : <p className="fd-wnone">None of your companies filed an analyst or investor meet schedule in the last {d.meetDays} days of filings.</p>}
-      {d.resched.length > 0 && <p className="fd-wfine">{reschedLine(d.resched)}</p>}
-    </section>
-  );
-}
-
-function Records({ d }: { d: WeekAnswer }) {
-  const row = (r: WeekAnswer["records"][number], k: number) => (
-    <li key={r.symbol + k}><Link to={`/stocks/${encodeURIComponent(r.symbol)}#filings`}>
-      <span className="fd-wn"><b>{codeLabel(r.symbol, r.company)}</b><small>{whatWord(r.what)}</small></span>
-      <em className="fd-when" title={r.on ? `Filed ${dm(r.filed)}` : "The filing does not give the date in its subject; open it for the date"}>{r.on ? dm(r.on) : `Filed ${dm(r.filed)}`}</em></Link></li>);
-  return (
-    <section className="fd-wp" data-p="rec" aria-label="Record dates, AGMs, bonus and splits">
-      <Head icon="book" title="Record dates, AGMs, bonus and splits" sub={`Announced for the next ${d.ahead === 14 ? "two weeks" : `${d.ahead} days`}`} />
-      {d.records.length ? <ul className="fd-wl">{d.records.map(row)}</ul> : <>
-        <p className="fd-wnone">None announced for your companies yet. You will see dividend, bonus and split record dates here as soon as they are filed.</p>
-        {d.recent.length > 0 && <><p className="fd-wsh">Most recent record dates</p><ul className="fd-wl">{d.recent.map(row)}</ul></>}
-      </>}
-    </section>
-  );
-}
-
-/** A filings panel (meets, record dates) while the week's filings are on their way or could not be loaded: its heading and the reason. */
-function Waiting({ p, icon, title, w }: { p: string; icon: "users" | "book"; title: string; w: WeekData }) {
-  return (
-    <section className="fd-wp" data-p={p} aria-label={title}>
-      <Head icon={icon} title={title} sub="From your companies' exchange filings" />
-      <p className="fd-wnone">{w.loading ? "Loading your week…" : "Your week's filings could not be loaded just now. This tries again by itself every 30 seconds."}</p>
-    </section>
-  );
-}
-
-/** The three panels; on a phone the switch shows one at a time. Task #616 rework: the Results panel reads the results calendar on its own, so a slow or
- *  failed filings answer (POST /api/me/week-ahead) only holds the two filings panels, each saying so; it no longer hides the results. */
-export function WeekBody({ w, watch }: { w: WeekData; watch: ReadonlySet<string> }) {
+/** The three columns; on a phone the tabs show one at a time. The results column reads the results calendar on its own, so a slow or failed filings
+ *  answer (POST /api/me/week-ahead) only holds the two filings columns, each saying so (task #616 rework). */
+export function WeekBody({ w, h }: { w: WeekData; watch?: ReadonlySet<string>; h?: Held }) {
   const [ph, setPh] = useState<WeekPanel>("res");
-  const d = w.loading || w.failed ? undefined : w.d;
+  const drw = useFdDrawer();
+  const d = w.loading || w.failed ? undefined : w.d, today = d?.today ?? istToday();
+  // Results due: soonest first, then the biggest holding (the calendar names companies; their value comes from Your money by name)
+  const byName = new Map<string, number>();
+  if (h) for (const [sym, v] of h.value) { const nm = h.names.get(sym)?.name; if (nm) byName.set(nm.toLowerCase(), v); }
+  const res: ColRow[] = w.mine.filter((r) => !r.more).sort((a, b) => a.date.localeCompare(b.date) || (byName.get(b.name.toLowerCase()) ?? 0) - (byName.get(a.name.toLowerCase()) ?? 0))
+    .map((r) => { const pl = pill(r.date, today); return { key: r.key, title: r.name, what: pl.past ? "Board met on results" : "Board meets on results", date: pl.label, to: "/results", group: dayName(r.date), hot: pl.hot, past: pl.past }; });
+  const meets: ColRow[] = (d?.meets ?? []).map((m) => ({ key: "m" + m.symbol + m.filed, sym: m.symbol, title: codeLabel(m.symbol, m.company), what: m.company && m.company !== m.symbol ? m.company : "Analyst or investor meet",
+    date: dm(m.on ?? m.filed), sub: m.on ? undefined : "filed", to: `/stocks/${encodeURIComponent(m.symbol)}#filings`, group: m.on ? dayName(m.on) : `Filed ${dayName(m.filed)}` }));
+  const rec = (r: WeekAnswer["records"][number], k: number, pre = "r"): ColRow => ({ key: pre + r.symbol + k, sym: r.symbol, title: codeLabel(r.symbol, r.company), what: whatWord(r.what),
+    date: dm(r.on ?? r.filed), sub: r.on ? undefined : "filed", to: `/stocks/${encodeURIComponent(r.symbol)}#filings`, group: r.on ? dayName(r.on) : `Filed ${dayName(r.filed)}` });
+  const records = (d?.records ?? []).map((r, k) => rec(r, k)), recent = (d?.recent ?? []).map((r, k) => rec(r, k, "p"));
+  const wait = () => w.loading ? <WaitLine className="fd-wnone">Loading your week…</WaitLine> : <p className="fd-wnone">Your week's filings could not be loaded just now. This tries again by itself every 30 seconds.</p>;
+  const resState = w.n === 0 ? <p className="fd-wnone">Add shares or follow companies to see their results dates here.</p>
+    : w.mineState === "loading" ? <WaitLine className="fd-wnone">Loading your companies' results dates…</WaitLine>
+      : w.mineState === "failed" ? <p className="fd-wnone">Your companies' results dates could not be loaded just now. This tries again by itself every 30 seconds.</p> : undefined;
+  const line = weekSummary(w, d);
+  const tabs: [WeekPanel, string, number | null][] = [["res", "Results", w.mineState === "ok" ? w.mineN : null], ["meet", "Meets", d ? meets.length : null], ["rec", "Record dates", d ? records.length : null]];
   return (
     <>
+      {line && <p className="fd-wsum">{line}</p>}
       <div className="fd-m-tabs fd-wsw" role="tablist" aria-label="Which part of the week">
-        {WEEK_PANELS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={ph === k} onClick={() => setPh(k)}>{l}</button>)}
+        {tabs.map(([k, l, n]) => <button key={k} type="button" role="tab" aria-selected={ph === k} onClick={() => setPh(k)}>{l}{n != null ? ` · ${n}` : ""}</button>)}
       </div>
       <div className="fd-wk" data-ph={ph}>
-        <Results w={w} today={d?.today ?? istToday()} />
-        {d ? <Meets d={d} watch={watch} /> : <Waiting p="meet" icon="users" title="Analyst and investor meets" w={w} />}
-        {d ? <Records d={d} /> : <Waiting p="rec" icon="book" title="Record dates, AGMs, bonus and splits" w={w} />}
+        <Col p="res" icon="calendar" title="Results due" n={w.mineState === "ok" ? w.mineN : null} sub={`Board meetings on results for your ${w.n.toLocaleString("en-IN")} ${w.n === 1 ? "company" : "companies"}`}
+          link={<Go to="/results">Results</Go>} rows={res} state={resState} empty={["No results dates this week", `None of your companies has a board meeting on results from ${dm(d?.from ?? weekOf(today)[0])} to ${dm(d?.to ?? weekOf(today)[1])}.`]} />
+        <Col p="meet" icon="users" title="Analyst and investor meets" n={d ? meets.length : null} sub={d ? `Meet schedules your companies filed in the last ${d.meetDays} days` : "From your companies' exchange filings"}
+          link={<Go to="/news">Filings</Go>} rows={meets} state={d ? undefined : wait()} empty={["No meets filed", "None of your companies filed an analyst or investor meet schedule lately."]}
+          foot={d && d.resched.length > 0 ? <p className="fd-wfine">{reschedLine(d.resched)}</p> : undefined} />
+        <Col p="rec" icon="book" title="Record dates, AGMs, bonus and splits" n={d ? records.length : null} sub={d ? `Announced for the next ${d.ahead === 14 ? "two weeks" : `${d.ahead} days`}` : "From your companies' exchange filings"}
+          link={<Go to="/news">Corporate actions</Go>} rows={records} state={d ? undefined : wait()} empty={["Nothing announced yet", "Record dates show here with the amount per share."]}
+          foot={recent.length ? <button type="button" className="fd-wrecent" aria-haspopup="dialog" onClick={() => drw.open({ title: `Recently passed · ${recent.length}`, body: <DrawerList noun="dates" placeholder="Search name or what" rows={recent.map((r) => ({ key: r.key, search: `${r.sym ?? ""} ${r.title} ${r.what}`, node: <ul className="fd-wl"><Row r={r} /></ul> }))} /> })}>Recently passed · {recent.length} <span aria-hidden="true">→</span></button> : undefined} />
       </div>
       {d && !d.filedTo && <p className="fd-wfine">No exchange filings are held for the last 30 days, so the meets and record dates may be missing; the filings job may not have run.</p>}
     </>

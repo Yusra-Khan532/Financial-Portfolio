@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Controls } from "./Controls";
 import { optionWords, planWords } from "./Bits";
@@ -102,7 +103,8 @@ describe("MF-17: the compare bar", () => {
     rememberName(120334, "Parag Parikh Flexi Cap Fund · Direct · Growth");
     expect(JSON.parse(localStorage.getItem("finlit-mf-compare-names-v1")!)["120334"]).toMatch(/Direct/);
     const off = vi.fn();
-    render(<MemoryRouter><CompareBar tray={[120334, 999]} onClear={() => {}} onOpen={() => {}} onRemove={off} /></MemoryRouter>);
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });   // task #697: the bar looks up the names it does not have (none here: the link stays)
+    render(<QueryClientProvider client={qc}><MemoryRouter><CompareBar tray={[120334, 999]} onClear={() => {}} onOpen={() => {}} onRemove={off} /></MemoryRouter></QueryClientProvider>);
     expect(screen.getByText("Parag Parikh Flexi Cap Fund · Direct · Growth")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Fund 999" }).getAttribute("href")).toBe("/funds/999");   // never a bare "Scheme 999"
     fireEvent.click(screen.getByRole("button", { name: "Remove Parag Parikh Flexi Cap Fund · Direct · Growth from the comparison" }));
@@ -131,9 +133,10 @@ describe("MF-08, MF-13, MF-23, MF-28, MF-35", () => {
     const t = src("mf/Summary.tsx");
     expect(t).toContain("a year on this page"); expect(t).toContain("on this page` :"); expect(t).toContain(" · On this page</>");
   });
-  it("MF-13: P R C Q are spelled out and the note opens beside the letters", () => {
+  it("MF-13: P R C Q are spelled out; each part's note opens the site's shared box (task #696: beside the letters it was covered by the NAV column)", () => {
     expect(src("pages/Funds.tsx")).toContain("<b>P</b> Performance · <b>R</b> Risk · <b>C</b> Cost · <b>Q</b> Quality");
-    expect(src("styles/mfaudit624b.css")).toMatch(/left: calc\(100% \+ 8px\); top: 50%; transform: translateY\(-50%\)/);
+    expect(src("styles/mfaudit624b.css")).not.toMatch(/\.mfs-part\[data-tip\]/);
+    expect(src("mf/ScoreCell.tsx")).toContain("partPop(p.key, p.name, parts[p.key], scores?.[p.key])");
   });
   it("MF-23: the picked section is held until the reader scrolls", () => {
     const t = src("mf/report/FundReport.tsx");

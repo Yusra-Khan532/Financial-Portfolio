@@ -63,7 +63,10 @@ export function othersRange(cos: PeerCo[], k: PeerKey, symbol: string): string |
   const vals = cos.filter((c) => c.symbol !== symbol).map((c) => c.v[k]).filter((x): x is number => x != null);
   if (!vals.length) return null;
   const lo = Math.min(...vals), hi = Math.max(...vals);
-  return lo === hi ? `others ${fmtPeer(k, lo)}` : `others ${fmtPeer(k, lo)} to ${fmtPeer(k, hi)}`;
+  if (lo === hi) return `others ${fmtPeer(k, lo)}`;
+  // Task #725 (change 15): one unit in each range: when the top is in lakh crore, the bottom is too ("₹0.18 L Cr to ₹2.07 L Cr", not "₹17,506 Cr to ₹2.07 L Cr")
+  const loText = k === "market_cap" && /L Cr/.test(fmtPeer(k, hi)) && !/L Cr/.test(fmtPeer(k, lo)) ? `₹${(lo / 1e5).toFixed(2)} L Cr` : fmtPeer(k, lo);
+  return `others ${loText} to ${fmtPeer(k, hi)}`;
 }
 
 const SAY: Record<Exclude<PeerKey, "market_cap" | "return_1y">, [string, string]> = {

@@ -75,5 +75,7 @@ export const yearChip = (a: Pick<DivAnswer, "fy" | "today">) => `${a.fy} · to $
 export const fromLine = (paid: readonly Paid[], held: number) => `from ${new Set(paid.map((p) => p.symbol)).size} of your ${held} ${held === 1 ? "company" : "companies"}`;
 /** "₹11 per share" (paise kept when there are any). */
 export const perShare = (v: number) => `₹${v.toLocaleString("en-IN", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 })} per share`;
+/** The pack's "₹7 a share". */
+export const aShare = (v: number) => `₹${v.toLocaleString("en-IN", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 })} a share`;
 export const rupees0 = (v: number) => "₹" + Math.round(v).toLocaleString("en-IN");
 export const COMING_SHOWN = 3;

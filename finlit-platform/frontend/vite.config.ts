@@ -47,11 +47,26 @@ const proxy: Record<string, ProxyOptions> = {
   "/api": { target: SITE, changeOrigin: true },
 };
 
+// Shared code pieces smaller than this (bytes before minifying) are built into the page files that use them (task #745; see build below).
+const INLINE_SHARED_BYTES = 32 * 1024;
+
 export default defineConfig({
   base: process.env.VITE_BASE || "/",
   plugins: [react(), versionFile(), themeInit()],
   define: { __APP_VERSION__: JSON.stringify(version), __BUILT_AT__: JSON.stringify(builtAt) },
   server: { port: 5173, proxy },
   preview: { port: 4173, proxy },
-  build: { target: "es2022", sourcemap: "hidden", chunkSizeWarningLimit: 300 },
+  build: {
+    target: "es2022", sourcemap: "hidden", chunkSizeWarningLimit: 300,
+    // Fewer page files (task #745). Every release renames every file, so right after a deploy no Cloudflare location has them and each one is
+    // fetched from the server in Sydney: measured live on 15 Dec 2026 with Cloudflare's copy empty, the company report needed 160 files and showed
+    // its content after 20.4 s, the dashboard (132 files) after 15.6 s. Most of those files were tiny shared pieces (72 of the report's 157 under
+    // 3 KB). A shared piece under INLINE_SHARED_BYTES is now built into each page file that uses it instead of being a file of its own: the same
+    // code, a little of it repeated across page files, about the same bytes per page, and far fewer requests (docs/AWS-DEPLOY.md section 13, task #745).
+    // The rolldown option needs strict execution order (switched on with it) and no kept entry signatures (an app, not a library).
+    rolldownOptions: {
+      preserveEntrySignatures: false,
+      output: { codeSplitting: { experimentalInlineCommonChunks: { maxSize: INLINE_SHARED_BYTES } } },
+    },
+  },
 });
