@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { apiSend, sessionReading, setCsrf, SESSION_WAIT_MS, ApiError } from "../../../lib/api";
 import { missingLine, missingShort, RELOAD_MS } from "./Money";
 import { moneySub, type TileMoney } from "./Frame";
-import { AlertsFolded, AlertsTools, type AlertsData } from "./Alerts";
+import { AlertsBody, type AlertsData } from "./Alerts";
 import { againOnError, retryQuick, RETRY_MS } from "../../../lib/resultsCalendar";
 import { priceDay } from "../heatmapLogic";
 
@@ -81,7 +81,7 @@ describe("(b) a fund or ETF list that failed is said, and the total waits for it
   it("the money tile gives the reason instead of a smaller figure", () => {
     const m: TileMoney = { today: null, todayPct: null, rose: 52, shares: 114, known: 113, loading: false, missing: "Your mutual funds could not be loaded" };
     expect(moneySub(m)).toBe("Your mutual funds could not be loaded");
-    expect(moneySub({ ...m, missing: null, today: -57081, todayPct: -0.4 })).toContain("52 of your 114 shares rose");
+    expect(moneySub({ ...m, missing: null, today: -57081, todayPct: -0.4 })).toContain("52 of your 114 shares are up");
   });
   it("section 01 blanks the total and the shares, says 'Could not be loaded' on the row, and asks again by itself", () => {
     const money = read("components/dashboard/fd/Money.tsx"), dash = read("pages/Dashboard.tsx");
@@ -89,7 +89,7 @@ describe("(b) a fund or ETF list that failed is said, and the total waits for it
     expect(money).toMatch(/total: \{ \.\.\.classes\.total, value: null, today: null, todayPct: null, week: null, month: null, y1: null \}/);
     expect(money).toMatch(/share: null/);
     expect(money).toMatch(/setInterval\(\(\) => \{ if \(failed\.mf\) void refetchMf\(\); if \(failed\.etf\) void refetchEtf\(\); \}, RELOAD_MS\)/);
-    expect(money).toMatch(/d\.failed\[r\.k\] \? "Could not be loaded"/);
+    expect(money).toMatch(/d\.failed\[k\] \? "Could not be loaded"/);
     expect(money).toMatch(/\{d\.missing && <p className="fd-wnone" role="status">\{d\.missing\}<\/p>\}/);
     expect(money).toMatch(/if \(d\.failed\.mf\) return .*Your mutual funds could not be loaded just now/);
     expect(money).toMatch(/if \(d\.failed\.etf\) return .*Your ETFs could not be loaded just now/);
@@ -121,27 +121,24 @@ describe("(c) the week's filings ask again by themselves, and the results lines 
   });
 });
 
-describe("(d) section 03's chip follows the same state as the Alerts tile", () => {
+describe("(d) section 02 follows the same state as the Alerts tile (task #748 P3: the summary bar)", () => {
   const base: AlertsData = { list: [], nNew: 0, own: 0, ready: true, failed: false, inds: { state: "none", n: 0, changed: [], total: 0, week: null } as never };
-  const draw = (d: AlertsData) => render(<MemoryRouter><AlertsTools d={d} open onToggle={() => undefined} menu={null} /></MemoryRouter>);
-  it("says Loading, not '0 new', before the alerts arrive", () => {
+  const draw = (d: AlertsData) => render(<MemoryRouter><AlertsBody d={d} h={{ value: new Map(), names: new Map() }} /></MemoryRouter>);
+  const cells = () => [...document.querySelectorAll(".fd-asum .fd-sumc")].map((c) => c.textContent);
+  it("says Loading, never 0, before the alerts arrive", () => {
     draw({ ...base, ready: false });
-    expect(screen.getByText("Loading…")).toBeTruthy();
-    expect(screen.queryByText(/0 new/)).toBeNull();
-    expect(screen.queryByText(/Automatic/)).toBeNull();
-    cleanup();
-    render(<MemoryRouter><AlertsFolded d={{ ...base, ready: false }} onOpen={() => undefined} /></MemoryRouter>);
+    expect(cells()).toEqual(["Results−Loading…", "Industry moves−Loading…", "Set by you−Loading…", "Newest−Loading…"]);
     expect(screen.getByText("Loading your alerts…")).toBeTruthy();
-    expect(screen.queryByText("No alert has triggered yet")).toBeNull();
+    expect(screen.queryByText(/No alert has triggered yet/)).toBeNull();
+    expect(screen.getByRole("button", { name: "All" })).toBeTruthy();   // no count before they arrive
   });
-  it("says Could not be loaded when they failed, and the count once they arrived", () => {
+  it("says Could not be loaded when they failed, and the counts once they arrived", () => {
     draw({ ...base, failed: true });
-    expect(screen.getByText("Could not be loaded")).toBeTruthy();
-    expect(screen.queryByText(/Set by you/)).toBeNull();
+    expect(cells()[0]).toBe("Results−Could not be loaded");
     cleanup();
     draw(base);
-    expect(screen.getByText(/0 new/)).toBeTruthy();
-    expect(screen.getByText(/Set by you/)).toBeTruthy();
+    expect(cells()[0]).toBe("Results0None this time");
+    expect(screen.getByRole("button", { name: "All · 0" })).toBeTruthy();
   });
 });
 

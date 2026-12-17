@@ -228,8 +228,8 @@ describe("where you are (point 17: aria-current)", () => {
     fireEvent.click(btn("mine"), { detail: 1 });
     expect([...panel("mine")!.querySelectorAll('[aria-current="page"]')].map((a) => a.getAttribute("href"))).toEqual(["/dashboard"]);
   });
-  it("/timeline and /sharpe-ratio-calculator are Research's; /results is Results & news'", () => {
-    for (const [path, id] of [["/timeline", "research"], ["/sharpe-ratio-calculator", "research"], ["/results", "news"]] as const) {
+  it("/sharpe-ratio-calculator is Research's; /results and (task #709) /timeline are Results & news'", () => {
+    for (const [path, id] of [["/timeline", "news"], ["/sharpe-ratio-calculator", "research"], ["/results", "news"]] as const) {
       show(path);
       expect(cur(), path).toEqual([id]);
       fireEvent.click(btn(id), { detail: 1 });

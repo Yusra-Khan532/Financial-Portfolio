@@ -152,3 +152,44 @@ async def test_nightly_run_takes_stale_ones_first_and_members_do_not_get_the_sto
         await store.redis.delete("prism:pre:fail:consolidated:BAJAJFINSV")
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM snapshots WHERE symbol IN ('BAJAJFINSV','HHH')")
+
+
+# ------------------------------------------------------------------ model 3.6.22 (owner, 15 December 2026; LTM Ltd): valuation over every report
+def valued(symbol, status="RATED", version=None, pe_hist=("A", 0.9), pe_ind=("A", 1.1), pb_hist=("A", 1.0), pb_ind=("A", 1.0), aside=None):
+    rep = report(symbol, status)
+    rep["rating"]["final"], rep["rating"]["label"] = 55.0, "AVERAGE"
+    rep["rating"]["modelVersion"] = version or prism.REQUIRED_MODEL_VERSION
+    rep["rating"]["metrics"] += [{"metric": m, "label": m, "status": s, "value": v}
+                                 for m, (s, v) in (("PE_VS_HISTORY", pe_hist), ("PE_VS_INDUSTRY", pe_ind), ("PB_VS_HISTORY", pb_hist), ("PB_VS_INDUSTRY", pb_ind))]
+    rep["benchmark"] = {"metrics": {"industry_median_pe": {"value": 22.8, **({"setAside": aside} if aside else {})}}}
+    return rep
+
+
+async def test_the_audit_lists_history_unavailable_and_implausible_benchmarks_over_every_report(store):  # noqa: F811
+    """LTM as stored under 3.6.21: P/E vs sector 17.98x (25.35 / 1.41) and P/E vs history substituted. Rated companies are counted too."""
+    await put(store, [
+        valued("LTM", version="3.6.21", pe_hist=("S", 17.98), pe_ind=("A", 17.98)),
+        valued("NEWCO", pe_hist=("S", 1.2), pb_hist=("S", 0.8)),
+        valued("CHEAPSECTOR", pb_ind=("A", 0.1)),
+        valued("FINE"),
+        valued("FIXED", aside={"provider": "Upstox", "scope": "sector", "value": 1.41, "reason": "a P/E of 1.41x is below 3x, which no sector trades at"}),
+    ])
+    out = await prism_audit.audit(store)
+    v = out["valuation"]
+    assert v["reports"] == 5 and v["byVersion"] == {"3.6.21": 1, prism.REQUIRED_MODEL_VERSION: 4}
+    assert v["historyUnavailable"]["PE"]["count"] == 2 and sorted(v["historyUnavailable"]["PE"]["symbols"]) == ["LTM", "NEWCO"]
+    assert v["historyUnavailable"]["PB"]["symbols"] == ["NEWCO"]
+    assert [(x["symbol"], x["metric"]) for x in v["implausibleBenchmark"]["items"]] == [("LTM", "PE_VS_INDUSTRY"), ("CHEAPSECTOR", "PB_VS_INDUSTRY")]
+    assert v["setAside"]["count"] == 1 and v["setAside"]["items"][0]["symbol"] == "FIXED" and v["setAside"]["items"][0]["value"] == 1.41
+    text = prism_audit.render(out)
+    assert "P/E vs own history unavailable (sector stands in):     2" in text and "LTM          PE_VS_INDUSTRY  17.98x" in text
+    assert "benchmarks set aside for the peer median (3.6.22): 1" in text
+
+
+def test_the_reader_view_keeps_a_set_aside_benchmark_and_its_reason():
+    from finlit.prism_view import _benchmark
+    b = _benchmark({"metrics": {"industry_median_pe": {"value": 22.8, "provider": "FinEdge", "method": "available peer median",
+                                                       "setAside": {"provider": "Upstox", "scope": "sector", "value": 1.41, "reason": "below 3x", "secret": "x"}},
+                                "industry_median_pb": {"value": 2.38, "provider": "Upstox"}}})
+    assert b["metrics"]["industry_median_pe"]["setAside"] == {"provider": "Upstox", "scope": "sector", "value": 1.41, "reason": "below 3x"}
+    assert "setAside" not in b["metrics"]["industry_median_pb"]

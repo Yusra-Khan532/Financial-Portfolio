@@ -1,4 +1,5 @@
-// Bulk & Block Deals (/ipo?view=deals): the filters as address parameters, the requests to /api/deals*, and the shapes they answer with.
+// Bulk & Block Deals (/news?desk=deals since task #727; /ipo?view=deals and /deals open it): the filters as address parameters, the requests to
+// /api/deals*, and the shapes they answer with.
 // The backend counts a trade once when NSE lists it in both its bulk and block files (finlit/dealsapi.py). Describes; never advises.
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "./api";
@@ -31,7 +32,7 @@ export type IpoDeals = { byId: Record<string, { symbol: string; deals: number; b
 
 // ------------------------------------------------------------------------------------------------ the filters, as the address keeps them
 export type PeriodKey = "1d" | "7d" | "30d" | "90d" | "1y" | "custom";
-export type SortKey = "value" | "day" | "qty" | "price" | "symbol" | "client" | "pct";
+export type SortKey = "value" | "day" | "qty" | "price" | "symbol" | "client" | "pct" | "since";
 export type DealFilters = { side: "all" | "buy" | "sell"; kind: "all" | DealKind; period: PeriodKey; from: string; to: string; q: string; min: string;
   sort: SortKey; dir: "asc" | "desc"; page: number; client: string };
 export const NO_FILTERS: DealFilters = { side: "all", kind: "all", period: "7d", from: "", to: "", q: "", min: "", sort: "value", dir: "desc", page: 1, client: "" };
@@ -39,7 +40,7 @@ export const PERIODS: [PeriodKey, string, number][] = [["1d", "Today", 1], ["7d"
 export const SIDES: [DealFilters["side"], string][] = [["all", "All"], ["buy", "Buy"], ["sell", "Sell"]];
 export const KINDS: [DealFilters["kind"], string][] = [["all", "All deals"], ["bulk", "Bulk"], ["block", "Block"], ["short", "Short selling"]];
 export const MINS: [string, string][] = [["", "Any value"], ["1", "₹1 Cr and more"], ["10", "₹10 Cr and more"], ["25", "₹25 Cr and more"], ["100", "₹100 Cr and more"]];
-const SORTS: SortKey[] = ["value", "day", "qty", "price", "symbol", "client", "pct"];
+const SORTS: SortKey[] = ["value", "day", "qty", "price", "symbol", "client", "pct", "since"];
 const ISO = /^\d{4}-\d\d-\d\d$/;
 
 export function filtersFromParams(p: URLSearchParams): DealFilters {
@@ -55,14 +56,28 @@ export function filtersFromParams(p: URLSearchParams): DealFilters {
   };
 }
 
-/** The address parameters for these filters (view=deals first, defaults left out, so a shared link stays short). */
+/** The address parameters for these filters (desk=deals first, defaults left out, so a shared link stays short). */
 export function paramsFromFilters(f: DealFilters): Record<string, string> {
-  const o: Record<string, string> = { view: "deals" };
+  const o: Record<string, string> = { desk: "deals" };
   (Object.keys(NO_FILTERS) as (keyof DealFilters)[]).forEach((k) => {
     if (f[k] !== NO_FILTERS[k] && f[k] !== "" && !(k === "from" || k === "to") ) o[k] = String(f[k]);
   });
   if (f.period === "custom") { if (f.from) o.from = f.from; if (f.to) o.to = f.to; }
   return o;
+}
+
+/** Task #727: the deals live on News & filings. A link to them: /news?desk=deals with these parameters (q, period, client, ...). */
+export const dealsHref = (p: Record<string, string> = {}) => {
+  const q = new URLSearchParams({ desk: "deals", ...p }).toString();
+  return "/news?" + q;
+};
+/** The old addresses (/ipo?view=deals&..., /deals?...): the same filters on News & filings; `view` is dropped, every other parameter kept. */
+export function dealsRedirectTo(search: string): string {
+  const p = new URLSearchParams(search);
+  p.delete("view");
+  p.delete("desk");
+  const rest = p.toString();
+  return "/news?desk=deals" + (rest ? "&" + rest : "");
 }
 
 const days = (f: DealFilters) => PERIODS.find(([k]) => k === f.period)?.[2] || 7;

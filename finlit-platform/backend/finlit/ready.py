@@ -24,7 +24,17 @@ log = logging.getLogger("finlit.ready")
 
 # What the first visitors and the uptime checks (deploy/aws/gatus/config.yaml) ask first. A path that fails is logged and skipped.
 WARM_PATHS = ("/api/stocks/search-index", "/api/screener/universe", "/api/screener/presets", "/api/feed?limit=1",
-              "/api/stocks/RELIANCE/brief", "/api/mf/118955", "/api/jobs/status")
+              "/api/stocks/RELIANCE/brief", "/api/mf/118955", "/api/jobs/status",
+              # task #728 (14 Dec 2026): the slowest answers of the speed test, the same for every visitor and now kept in this process
+              "/api/discovery/board", "/api/learn/hub")
+
+
+def warm_list(today) -> List[str]:
+    """WARM_PATHS and the results calendar's two whole-market ranges the pages ask first (task #728: the last three months to today, and the next
+    sixty days; both seen in the speed test of 14 Dec 2026), so the quarters behind them are built before the first visitor asks."""
+    from datetime import timedelta
+    return [*WARM_PATHS, f"/api/results/calendar?from={(today - timedelta(days=91)).isoformat()}&to={today.isoformat()}",
+            f"/api/results/calendar?from={(today + timedelta(days=1)).isoformat()}&to={(today + timedelta(days=60)).isoformat()}"]
 WARM_PATH_TIMEOUT_S = 30.0
 
 

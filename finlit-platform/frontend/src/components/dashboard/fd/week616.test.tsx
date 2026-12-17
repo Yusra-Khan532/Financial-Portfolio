@@ -7,9 +7,11 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { calCount, calRows, dm, meetsLine, pill, reschedLine, weekLine, weekNote, whatWord, type WeekAnswer } from "../../../lib/fdWeek";
+import { calCount, calRows, meetsLine, pill, reschedLine, weekLine, weekNote, whatWord, type WeekAnswer } from "../../../lib/fdWeek";
 import { FD_OWN } from "../../../lib/fdLayout";
-import { WeekBody, WeekTools, type WeekData } from "./Week";
+import { WeekBody, weekSummary, WeekTools, type WeekData } from "./Week";
+import type { Held } from "./Alerts";
+import { FdDrawerProvider } from "./Kit";
 
 afterEach(cleanup);
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
@@ -25,7 +27,6 @@ const ANSWER: WeekAnswer = { today: "2026-12-08", from: "2026-12-07", to: "2026-
 const MARKET = calRows([{ date: "2026-12-08", n: 1, names: ["HAMPTON"], due: false, quarter: "2026-09" }, { date: "2026-12-09", n: 1, names: ["Sva India Ltd"], due: true, quarter: "2026-09" },
   { date: "2026-12-10", n: 1, names: ["Ikoma Technologies Ltd"], due: true, quarter: "2026-09" }]);
 const DATA: WeekData = { d: ANSWER, loading: false, failed: false, mine: [], mineN: 0, market: MARKET, marketN: 3, mineState: "ok", marketState: "ok", n: 116 };
-const draw = (d: WeekData = DATA, watch = new Set(["LOTUSDEV"])) => render(<MemoryRouter><WeekBody w={d} watch={watch} /></MemoryRouter>);
 
 describe("the week's words (lib/fdWeek)", () => {
   it("names the week and the days", () => {
@@ -51,99 +52,91 @@ describe("the week's words (lib/fdWeek)", () => {
   });
 });
 
-describe("Your week ahead (README, qa)", () => {
-  it("draws the three panels in one grid, each as tall as its list, with the phone switch", () => {
-    draw();
+describe("03 Your week ahead (task #748 P3: the Dashboard developer pack of 16 Dec, 01 spec §03)", () => {
+  const H: Held = { value: new Map([["RELIANCE", 450_000], ["TCS", 50_000]]), names: new Map([["RELIANCE", { name: "Reliance Industries", ind: null }], ["TCS", { name: "Tata Consultancy Services", ind: null }]]) };
+  const MINE = calRows([{ date: "2026-12-11", n: 2, names: ["Tata Consultancy Services", "Reliance Industries"], due: true, quarter: null }, { date: "2026-12-09", n: 1, names: ["Infosys"], due: true, quarter: null }]);
+  const draw2 = (d: WeekData = DATA) => render(<MemoryRouter><FdDrawerProvider><WeekBody w={d} h={H} /></FdDrawerProvider></MemoryRouter>);
+  const lis = (name: string) => [...screen.getByRole("region", { name }).querySelectorAll(":scope > .fd-wl li")].map((li) => li.textContent);
+  it("C47: three equal-height columns in one grid; phone tabs with counts pick one", () => {
+    draw2();
     const grid = document.querySelector(".fd-wk")!;
-    expect([...grid.querySelectorAll(":scope > section")].map((s) => s.getAttribute("aria-label"))).toEqual(["Results", "Analyst and investor meets", "Record dates, AGMs, bonus and splits"]);
-    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Results", "Analyst meets", "Record dates"]);
+    expect([...grid.querySelectorAll(":scope > section")].map((x) => x.getAttribute("aria-label"))).toEqual(["Results due", "Analyst and investor meets", "Record dates, AGMs, bonus and splits"]);
+    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Results · 0", "Meets · 10", "Record dates · 0"]);
+    fireEvent.click(screen.getByRole("tab", { name: "Meets · 10" }));
+    expect(grid.getAttribute("data-ph")).toBe("meet");
     const css = read("components/dashboard/fd/fd.css");
-    // task #660 J (SW-n9): the panels end with their own lists (align-items: start), no longer stretched to the tallest
-    expect(css).toMatch(/\.fd \.fd-wk \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: start; \}/);
+    expect(css).toMatch(/\.fd \.fd-wk \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: stretch; \}/);
     expect(css).toMatch(/\.fd \.fd-wk\[data-ph="res"\] > \.fd-wp:not\(\[data-p="res"\]\)/);
   });
-  it("the phone switch picks the one panel to show", () => {
-    draw();
-    expect(document.querySelector(".fd-wk")!.getAttribute("data-ph")).toBe("res");
-    fireEvent.click(screen.getByRole("tab", { name: "Analyst meets" }));
-    expect(document.querySelector(".fd-wk")!.getAttribute("data-ph")).toBe("meet");
-    expect(screen.getByRole("tab", { name: "Analyst meets" }).getAttribute("aria-selected")).toBe("true");
+  it("C47: an empty column says so in its middle: icon, title and one line; each column has its count, line and link", () => {
+    draw2();
+    const p = screen.getByRole("region", { name: "Results due" });
+    expect(p.querySelector(".fd-wempty")!.textContent).toBe("No results dates this weekNone of your companies has a board meeting on results from 7 Dec to 13 Dec.");
+    expect(p.querySelector(".fd-wt")!.textContent).toBe("Results due0Board meetings on results for your 116 companies");
+    expect(within(p).getByRole("link", { name: "Results" }).getAttribute("href")).toBe("/results");
+    expect(within(screen.getByRole("region", { name: "Analyst and investor meets" })).getByRole("link", { name: "Filings" }).getAttribute("href")).toBe("/news");
+    expect(within(screen.getByRole("region", { name: "Record dates, AGMs, bonus and splits" })).getByRole("link", { name: "Corporate actions" }).getAttribute("href")).toBe("/news");
   });
-  it("Results: says none of yours, then the whole market with Today and the dates", () => {
-    draw();
-    const p = screen.getByRole("region", { name: "Results" });
-    expect(within(p).getByText("None of your companies has a results date this week.")).toBeTruthy();
-    expect(within(p).getByText("The whole market")).toBeTruthy();
-    expect([...p.querySelectorAll(".fd-wl li")].map((li) => li.textContent)).toEqual(["HAMPTONBoard meets on resultsToday", "Sva India LtdBoard meets on resultsTomorrow",
-      "Ikoma Technologies LtdBoard meets on results10 Dec"]);
-    expect(within(p).getByRole("link", { name: /^Results/ }).getAttribute("href")).toBe("/results");
+  it("C46/C47: results due are your companies, soonest first, then the biggest holding; the one-line summary", () => {
+    draw2({ ...DATA, mine: MINE, mineN: 3 });
+    expect(lis("Results due")).toEqual(["InfosysBoard meets on resultsTomorrow", "Reliance IndustriesBoard meets on results11 Dec", "Tata Consultancy ServicesBoard meets on results11 Dec"]);
+    expect(document.querySelector(".fd-wsum")!.textContent).toBe("3 of your companies report results this week · busiest day Fri 11 Dec with 2 · 0 record dates · 10 meets");
+    expect(weekSummary({ mine: [], mineN: 0 }, ANSWER)).toBeNull();
   });
-  it("Results: your companies come first when they have a date", () => {
-    draw({ ...DATA, mine: calRows([{ date: "2026-12-11", n: 1, names: ["TCS"], due: true, quarter: null }]), mineN: 1 });
-    const p = screen.getByRole("region", { name: "Results" });
-    expect([...p.querySelectorAll(".fd-wsh")].map((x) => x.textContent)).toEqual(["Your companies", "The whole market"]);
-    expect(p.querySelector(".fd-wl li")!.textContent).toBe("TCSBoard meets on results11 Dec");
-  });
-  it("meets: 4 rows, Show all 10 opens and closes, watchlist marked, re-scheduled note", () => {
-    draw();
+  it("C47: 3 rows, then See all N → opens the side panel with every row, by day", () => {
+    draw2();
+    expect(lis("Analyst and investor meets")).toEqual(["LTLarsen & Toubro2 Decfiled", "HDFCLIFEHDFC Life Insurance4 Decfiled", "BHARATFORGBharat Forge2 Decfiled"]);
     const p = screen.getByRole("region", { name: "Analyst and investor meets" });
-    expect(p.querySelectorAll(".fd-wl li")).toHaveLength(4);
-    expect(p.querySelector(".fd-wl li")!.textContent).toBe("LTLarsen & ToubroFiled 2 Dec");
     expect(p.querySelector(".fd-wl a")!.getAttribute("href")).toBe("/stocks/LT#filings");
-    const more = within(p).getByRole("button", { name: "Show all 10 ▾" });
-    fireEvent.click(more);
-    expect(p.querySelectorAll(".fd-wl li")).toHaveLength(10);
-    expect(more.getAttribute("aria-expanded")).toBe("true");
-    expect(p.querySelectorAll(".fd-wl li")[9].textContent).toBe("LOTUSDEVSri Lotus Developers & Realty · watchlistFiled 4 Dec");
-    fireEvent.click(within(p).getByRole("button", { name: "Show fewer ▴" }));
-    expect(p.querySelectorAll(".fd-wl li")).toHaveLength(4);
+    fireEvent.click(within(p).getByRole("button", { name: "See all 10" }));
+    const d = screen.getByRole("dialog", { name: "Analyst and investor meets" });
+    expect(d.querySelectorAll(".fd-wl li")).toHaveLength(10);
+    expect([...d.querySelectorAll("h4")].map((h) => h.textContent)).toEqual(["Filed Wed 2 Dec 5", "Filed Fri 4 Dec 2", "Filed Tue 1 Dec 3"]);
     expect(within(p).getByText("LICI filed a change to its analyst or investor meet (4 Dec).")).toBeTruthy();
   });
-  it("meets: a meet date the filing gives is shown in place of the filing date", () => {
-    draw({ ...DATA, d: { ...ANSWER, meets: [{ ...MEETS[0], on: "2026-12-15" }] } });
-    expect(screen.getByRole("region", { name: "Analyst and investor meets" }).querySelector(".fd-wl li")!.textContent).toBe("LTLarsen & ToubroMeets 15 Dec");
+  it("a meet date the filing gives is shown in place of the filing date", () => {
+    draw2({ ...DATA, d: { ...ANSWER, meets: [{ ...MEETS[0], on: "2026-12-15" }] } });
+    expect(lis("Analyst and investor meets")).toEqual(["LTLarsen & Toubro15 Dec"]);
   });
-  it("record dates: none announced yet, then the most recent ones; an announced one is listed with its date", () => {
-    draw();
+  it("record dates: nothing announced yet, with Recently passed · n; an announced one is listed with its date", () => {
+    draw2();
     let p = screen.getByRole("region", { name: "Record dates, AGMs, bonus and splits" });
-    expect(within(p).getByText(/None announced for your companies yet\./)).toBeTruthy();
-    expect(within(p).getByText("Most recent record dates")).toBeTruthy();
-    expect([...p.querySelectorAll(".fd-wl li")].map((li) => li.textContent)).toEqual(["ASHOKLEYDividend record date20 Nov", "VENUSPIPESDividend record date20 Nov"]);
+    expect(p.querySelector(".fd-wempty")!.textContent).toBe("Nothing announced yetRecord dates show here with the amount per share.");
+    // task 748 P7: "Recently passed" opens the side panel (01 §0 rule 2), the page does not grow
+    const rp = p.querySelector<HTMLButtonElement>("button.fd-wrecent")!;
+    expect(rp.textContent).toBe("Recently passed · 2 →");
+    expect(p.querySelectorAll("li")).toHaveLength(0);
+    fireEvent.click(rp);
+    const panel = screen.getByRole("dialog", { name: "Recently passed · 2" });
+    expect([...panel.querySelectorAll("li")].map((li) => li.textContent)).toEqual(["ASHOKLEYDividend record date20 Nov", "VENUSPIPESDividend record date20 Nov"]);
     cleanup();
-    draw({ ...DATA, d: { ...ANSWER, records: [{ symbol: "BOSCHLTD", company: "Bosch", what: "Record date · bonus", on: "2026-12-23", filed: "2026-11-27", link: null }] } });
-    p = screen.getByRole("region", { name: "Record dates, AGMs, bonus and splits" });
-    expect(within(p).queryByText("Most recent record dates")).toBeNull();
-    expect(p.querySelector(".fd-wl li")!.textContent).toBe("BOSCHLTDBonus record date23 Dec");
+    draw2({ ...DATA, d: { ...ANSWER, records: [{ symbol: "BOSCHLTD", company: "Bosch", what: "Record date · bonus", on: "2026-12-23", filed: "2026-11-27", link: null }] } });
+    expect(lis("Record dates, AGMs, bonus and splits")).toEqual(["BOSCHLTDBonus record date23 Dec"]);
   });
-  it("the chip says how fresh the filings are", () => {
+  it("C20: the header chip is the week's dates; its tip says how fresh the filings are", () => {
     render(<MemoryRouter><WeekTools d={DATA} menu={<a role="menuitem" href="/results">Open the Results calendar</a>} /></MemoryRouter>);
-    expect(screen.getByText("Filings to 4 Dec")).toBeTruthy();
-    expect(dm(ANSWER.filedTo!)).toBe("4 Dec");
+    const chip = screen.getByText("7 Dec to 13 Dec");
+    expect(chip.getAttribute("title")).toBe("Exchange filings read up to 4 Dec");
     fireEvent.click(screen.getByRole("button", { name: "More for Your week ahead" }));
     expect(screen.getByRole("menuitem", { name: "Open the Results calendar" })).toBeTruthy();
   });
-  it("says which results list is still loading or could not be loaded", () => {
-    draw({ ...DATA, mineState: "loading", marketState: "failed" });
+  it("says which list is still loading or could not be loaded; asks a member with no companies to add some", () => {
+    draw2({ ...DATA, mineState: "loading" });
     expect(screen.getByText("Loading your companies' results dates…")).toBeTruthy();
-    expect(screen.getByText("The results calendar could not be loaded just now. This tries again by itself every 30 seconds.")).toBeTruthy();
-  });
-  it("says why when nothing loads, and asks a member with no companies to add some", () => {
-    draw({ ...DATA, d: undefined, failed: true });
-    expect(screen.getAllByText("Your week's filings could not be loaded just now. This tries again by itself every 30 seconds.")).toHaveLength(2);   // the meets and record-date panels
-    expect(screen.getByText("Sva India Ltd")).toBeTruthy();                                                  // task #616 rework: the results stay
     cleanup();
-    draw({ ...DATA, n: 0, d: { ...ANSWER, companies: 0, meets: [], resched: [], recent: [] } });
+    draw2({ ...DATA, d: undefined, failed: true, mineState: "failed" });
+    expect(screen.getAllByText("Your week's filings could not be loaded just now. This tries again by itself every 30 seconds.")).toHaveLength(2);
+    expect(screen.getByText("Your companies' results dates could not be loaded just now. This tries again by itself every 30 seconds.")).toBeTruthy();
+    cleanup();
+    draw2({ ...DATA, n: 0 });
     expect(screen.getByText("Add shares or follow companies to see their results dates here.")).toBeTruthy();
-    expect(screen.getByText(/None of your companies filed an analyst or investor meet schedule in the last 7 days of filings\./)).toBeTruthy();
   });
-  it("is a section of its own on the dashboard (no longer 'being built')", () => {
+  it("is wired on the dashboard with Your money's holdings; describes dates, never advises", () => {
     expect(FD_OWN.week).toBeTruthy();
     const dash = read("pages/Dashboard.tsx");
-    expect(dash).toMatch(/\{r\.id === "week" && <WeekBody w=\{week\} watch=\{watchOnly\} \/>\}/);
-    expect(dash).toMatch(/r\.id === "week" \? weekLine\(week\)/);
-  });
-  it("describes dates, never advises", () => {
-    draw();
+    expect(dash).toContain('{r.id === "week" && <WeekBody w={week} h={alHeld} />}');
+    expect(dash).toMatch(/week: weekLine\(week\)/);
+    draw2();
     const text = document.body.textContent!.toLowerCase() + read("components/dashboard/fd/Week.tsx").toLowerCase() + read("lib/fdWeek.ts").toLowerCase();
     expect(text).not.toMatch(/\b(buy|sell|should|recommend|target price|accumulate)\b/);
   });

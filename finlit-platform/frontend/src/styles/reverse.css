@@ -271,3 +271,21 @@
 .rv-bar.h i { background: color-mix(in srgb, var(--muted) 45%, transparent); border-color: var(--muted); }
 /* The result tiles: the (i) follows the label's last word (it dropped to a line of its own when the label wrapped, so the tiles did not line up). */
 .rv-tiles small { display: block; } .rv-tiles small .info, .rv-tiles small button { vertical-align: middle; }
+
+/* Task #732 (the team's calculators QA report, 12 Dec 2026) */
+/* Q25: the assumptions grow with the page: no inner scrollbar beside the page's own */
+.rv-as { position: static; max-height: none; overflow: visible; }
+/* Q25: results update as you type, so the old Calculate button is gone; a phone (result below) keeps a link to the result */
+.rv-togo { display: none; }
+@media (max-width: 980px) { .rv-togo { display: inline-flex; } }
+/* Q21: a field with letters in it is red, and the result card lists what to fix with links to each field */
+.rv-f.bad .rv-in input { border-color: var(--loss); box-shadow: inset 0 0 0 1px var(--loss); }
+.rv-fix ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.rv-lk { all: unset; cursor: pointer; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.rv-lk:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--ui-r-mark); }
+/* Q24: the unusual-but-allowed note, as on the DCF */
+.rv-warn { margin-top: 12px; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); font-size: var(--fs-13); }
+.rv-warn ul { margin: 4px 0 0; padding-left: 18px; }
+/* Q23: the three case cards put their chance boxes on one line, at the foot of each card */
+@media (min-width: 761px) { .rv-ev .rv-wc { grid-template-rows: auto auto 1fr auto auto; } .rv-ev .rv-wc .rv-wi { align-self: end; } }
+.rv-ev .rv-wi input[aria-invalid="true"] { border-color: var(--loss); box-shadow: inset 0 0 0 1px var(--loss); }

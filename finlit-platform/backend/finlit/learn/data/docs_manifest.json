@@ -1,0 +1,2916 @@
+{
+"files": 610,
+"pack": "v44",
+"page": {
+"/learn/economy/auto-sales": {
+"doc_id": "B19",
+"key": "autosales",
+"views": [
+"quick"
+]
+},
+"/learn/economy/bank-credit-and-deposits": {
+"doc_id": "B15",
+"key": "bankcred",
+"views": [
+"quick"
+]
+},
+"/learn/economy/core-industries": {
+"doc_id": "B09",
+"key": "coreind",
+"views": [
+"quick"
+]
+},
+"/learn/economy/cpi-inflation": {
+"doc_id": "B05",
+"key": "cpi",
+"views": [
+"quick"
+]
+},
+"/learn/economy/crude-oil-and-india": {
+"doc_id": "B26",
+"key": "crude",
+"views": [
+"quick"
+]
+},
+"/learn/economy/current-account": {
+"doc_id": "B13",
+"key": "cad",
+"views": [
+"quick"
+]
+},
+"/learn/economy/digital-payments": {
+"doc_id": "B21",
+"key": "upi",
+"views": [
+"quick"
+]
+},
+"/learn/economy/economic-calendar": {
+"doc_id": "B02",
+"key": "econcal",
+"views": [
+"quick"
+]
+},
+"/learn/economy/fdi-into-india": {
+"doc_id": "B31",
+"key": "fdi",
+"views": [
+"quick"
+]
+},
+"/learn/economy/forecasts": {
+"doc_id": "B35",
+"key": "forecasts",
+"views": [
+"quick"
+]
+},
+"/learn/economy/fpi-and-dii-flows": {
+"doc_id": "B24",
+"key": "flows",
+"views": [
+"quick"
+]
+},
+"/learn/economy/fuel-demand": {
+"doc_id": "B22",
+"key": "fueldem",
+"views": [
+"quick"
+]
+},
+"/learn/economy/gdp-and-gva": {
+"doc_id": "B07",
+"key": "gdp",
+"views": [
+"quick"
+]
+},
+"/learn/economy/global-growth-and-china": {
+"doc_id": "B39",
+"key": "globalgrowth",
+"views": [
+"quick"
+]
+},
+"/learn/economy/gold-and-metals": {
+"doc_id": "B27",
+"key": "metals",
+"views": [
+"quick"
+]
+},
+"/learn/economy/government-finances": {
+"doc_id": "B17",
+"key": "govfin",
+"views": [
+"quick"
+]
+},
+"/learn/economy/gst-collections": {
+"doc_id": "B11",
+"key": "gst",
+"views": [
+"quick"
+]
+},
+"/learn/economy/gst-rates-and-council": {
+"doc_id": "B37",
+"key": "gstrates",
+"views": [
+"quick"
+]
+},
+"/learn/economy/iip": {
+"doc_id": "B08",
+"key": "iip",
+"views": [
+"quick"
+]
+},
+"/learn/economy/income-tax-and-capital-gains": {
+"doc_id": "B36",
+"key": "inctax",
+"views": [
+"quick"
+]
+},
+"/learn/economy/indian-economy-hub": {
+"doc_id": "B01",
+"key": "econhub",
+"views": [
+"quick"
+]
+},
+"/learn/economy/interest-rates-and-bond-yields": {
+"doc_id": "B04",
+"key": "bonds",
+"views": [
+"quick"
+]
+},
+"/learn/economy/jobs": {
+"doc_id": "B16",
+"key": "jobs",
+"views": [
+"quick"
+]
+},
+"/learn/economy/market-state": {
+"doc_id": "B29",
+"key": "mktstate",
+"views": [
+"quick"
+]
+},
+"/learn/economy/monsoon-and-farm-output": {
+"doc_id": "B23",
+"key": "monsoon",
+"views": [
+"quick"
+]
+},
+"/learn/economy/mutual-fund-and-sip-flows": {
+"doc_id": "B25",
+"key": "mfflows",
+"views": [
+"quick"
+]
+},
+"/learn/economy/mutual-fund-categories": {
+"doc_id": "B41",
+"key": "mfcats",
+"views": [
+"quick"
+]
+},
+"/learn/economy/order-books": {
+"doc_id": "B34",
+"key": "orderbk",
+"views": [
+"quick"
+]
+},
+"/learn/economy/pli-and-infrastructure": {
+"doc_id": "B38",
+"key": "plinfra",
+"views": [
+"quick"
+]
+},
+"/learn/economy/pmi": {
+"doc_id": "B10",
+"key": "pmi",
+"views": [
+"quick"
+]
+},
+"/learn/economy/power-demand": {
+"doc_id": "B20",
+"key": "powdem",
+"views": [
+"quick"
+]
+},
+"/learn/economy/private-capital": {
+"doc_id": "B32",
+"key": "privcap",
+"views": [
+"quick"
+]
+},
+"/learn/economy/rbi-monetary-policy": {
+"doc_id": "B03",
+"key": "rbi",
+"views": [
+"quick"
+]
+},
+"/learn/economy/results-season": {
+"doc_id": "B30",
+"key": "resseason",
+"views": [
+"quick"
+]
+},
+"/learn/economy/rupee-and-forex-reserves": {
+"doc_id": "B14",
+"key": "rupee",
+"views": [
+"quick"
+]
+},
+"/learn/economy/trade": {
+"doc_id": "B12",
+"key": "tradedata",
+"views": [
+"quick"
+]
+},
+"/learn/economy/trade-policy-and-tariffs": {
+"doc_id": "B33",
+"key": "trade",
+"views": [
+"quick"
+]
+},
+"/learn/economy/union-budget": {
+"doc_id": "B18",
+"key": "budget",
+"views": [
+"quick"
+]
+},
+"/learn/economy/us-fed-and-global-markets": {
+"doc_id": "B28",
+"key": "fed",
+"views": [
+"quick"
+]
+},
+"/learn/economy/west-asia-hormuz-and-shipping": {
+"doc_id": "B40",
+"key": "hormuz",
+"views": [
+"quick"
+]
+},
+"/learn/economy/wpi-and-producer-prices": {
+"doc_id": "B06",
+"key": "wpi",
+"views": [
+"quick"
+]
+},
+"/learn/indices/nifty-50": {
+"doc_id": "C01",
+"key": "idx50",
+"views": [
+"quick"
+]
+},
+"/learn/indices/nifty-500": {
+"doc_id": "C07",
+"key": "idx500",
+"views": [
+"quick"
+]
+},
+"/learn/indices/nifty-bank": {
+"doc_id": "C04",
+"key": "idxbank",
+"views": [
+"quick"
+]
+},
+"/learn/indices/nifty-midcap-150": {
+"doc_id": "C05",
+"key": "idxmid150",
+"views": [
+"quick"
+]
+},
+"/learn/indices/nifty-next-50": {
+"doc_id": "C03",
+"key": "idxnext50",
+"views": [
+"quick"
+]
+},
+"/learn/indices/nifty-smallcap-250": {
+"doc_id": "C06",
+"key": "idxsmall250",
+"views": [
+"quick"
+]
+},
+"/learn/indices/sensex": {
+"doc_id": "C02",
+"key": "idxsensex",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/automobile-and-auto-components": {
+"doc_id": "A-S-automobile-and-auto-components",
+"key": "autosec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/automobile-and-auto-components/auto-components": {
+"doc_id": "A-I-automobile-and-auto-components--auto-components",
+"key": "autocomp",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/automobile-and-auto-components/auto-components/auto-components-equipments": {
+"doc_id": "A-B-automobile-and-auto-components--auto-components--auto-components-equipments",
+"key": "autocomps",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/automobile-and-auto-components/auto-components/trading-auto-components": {
+"doc_id": "A-B-automobile-and-auto-components--auto-components--trading-auto-components",
+"key": "tradeauto",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/automobile-and-auto-components/auto-components/tyres-rubber-products": {
+"doc_id": "A-B-automobile-and-auto-components--auto-components--tyres-rubber-products",
+"key": "tyres",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/automobile-and-auto-components/automobiles": {
+"doc_id": "A-I-automobile-and-auto-components--automobiles",
+"key": "autos",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/automobile-and-auto-components/automobiles/2-3-wheelers": {
+"doc_id": "A-B-automobile-and-auto-components--automobiles--2-3-wheelers",
+"key": "twowh",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/automobile-and-auto-components/automobiles/auto-dealer": {
+"doc_id": "A-B-automobile-and-auto-components--automobiles--auto-dealer",
+"key": "autodealer",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/automobile-and-auto-components/automobiles/passenger-cars-utility-vehicles": {
+"doc_id": "A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles",
+"key": "pvcar",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods": {
+"doc_id": "A-S-capital-goods",
+"key": "capgsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/aerospace-defense": {
+"doc_id": "A-I-capital-goods--aerospace-defense",
+"key": "adind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/aerospace-defense/aerospace-defense": {
+"doc_id": "A-B-capital-goods--aerospace-defense--aerospace-defense",
+"key": "adsub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles": {
+"doc_id": "A-I-capital-goods--agricultural-commercial-construction-vehicles",
+"key": "cvind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles/commercial-vehicles": {
+"doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--commercial-vehicles",
+"key": "cvsub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles/construction-vehicles": {
+"doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles",
+"key": "constveh",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles/dealers-commercial-vehicles-tractors-construction-vehicles": {
+"doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--dealers-commercial-vehicles-tractors-construction-vehicles",
+"key": "dealercv",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles/tractors": {
+"doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors",
+"key": "tractors",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/electrical-equipment": {
+"doc_id": "A-I-capital-goods--electrical-equipment",
+"key": "elec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/electrical-equipment/heavy-electrical-equipment": {
+"doc_id": "A-B-capital-goods--electrical-equipment--heavy-electrical-equipment",
+"key": "heavyelec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/electrical-equipment/other-electrical-equipment": {
+"doc_id": "A-B-capital-goods--electrical-equipment--other-electrical-equipment",
+"key": "othelec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-manufacturing": {
+"doc_id": "A-I-capital-goods--industrial-manufacturing",
+"key": "indmfg",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-manufacturing/industrial-products": {
+"doc_id": "A-B-capital-goods--industrial-manufacturing--industrial-products",
+"key": "indprodsub",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-manufacturing/railway-wagons": {
+"doc_id": "A-B-capital-goods--industrial-manufacturing--railway-wagons",
+"key": "wagons",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-manufacturing/ship-building-allied-services": {
+"doc_id": "A-B-capital-goods--industrial-manufacturing--ship-building-allied-services",
+"key": "ship",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products": {
+"doc_id": "A-I-capital-goods--industrial-products",
+"key": "indprod",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/abrasives-bearings": {
+"doc_id": "A-B-capital-goods--industrial-products--abrasives-bearings",
+"key": "abrb",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/aluminium-copper-zinc-products": {
+"doc_id": "A-B-capital-goods--industrial-products--aluminium-copper-zinc-products",
+"key": "acz",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/cables-electricals": {
+"doc_id": "A-B-capital-goods--industrial-products--cables-electricals",
+"key": "cables",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/castings-forgings": {
+"doc_id": "A-B-capital-goods--industrial-products--castings-forgings",
+"key": "castfor",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/compressors-pumps-diesel-engines": {
+"doc_id": "A-B-capital-goods--industrial-products--compressors-pumps-diesel-engines",
+"key": "pumps",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/electrodes-refractories": {
+"doc_id": "A-B-capital-goods--industrial-products--electrodes-refractories",
+"key": "electrodes",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/glass-industrial": {
+"doc_id": "A-B-capital-goods--industrial-products--glass-industrial",
+"key": "glassind",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/iron-steel-products": {
+"doc_id": "A-B-capital-goods--industrial-products--iron-steel-products",
+"key": "isprod",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/other-industrial-products": {
+"doc_id": "A-B-capital-goods--industrial-products--other-industrial-products",
+"key": "othind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/packaging": {
+"doc_id": "A-B-capital-goods--industrial-products--packaging",
+"key": "packaging",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/plastic-products-industrial": {
+"doc_id": "A-B-capital-goods--industrial-products--plastic-products-industrial",
+"key": "plast",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/capital-goods/industrial-products/rubber": {
+"doc_id": "A-B-capital-goods--industrial-products--rubber",
+"key": "rubber",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/chemicals": {
+"doc_id": "A-S-chemicals",
+"key": "chemsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals": {
+"doc_id": "A-I-chemicals--chemicals-petrochemicals",
+"key": "chem",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals/carbon-black": {
+"doc_id": "A-B-chemicals--chemicals-petrochemicals--carbon-black",
+"key": "carbon",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals/commodity-chemicals": {
+"doc_id": "A-B-chemicals--chemicals-petrochemicals--commodity-chemicals",
+"key": "comchem",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals/dyes-and-pigments": {
+"doc_id": "A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments",
+"key": "dyes",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals/explosives": {
+"doc_id": "A-B-chemicals--chemicals-petrochemicals--explosives",
+"key": "explos",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals/industrial-gases": {
+"doc_id": "A-B-chemicals--chemicals-petrochemicals--industrial-gases",
+"key": "igas",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals/petrochemicals": {
+"doc_id": "A-B-chemicals--chemicals-petrochemicals--petrochemicals",
+"key": "petchem",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals/printing-inks": {
+"doc_id": "A-B-chemicals--chemicals-petrochemicals--printing-inks",
+"key": "printink",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals/specialty-chemicals": {
+"doc_id": "A-B-chemicals--chemicals-petrochemicals--specialty-chemicals",
+"key": "specchem",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/chemicals-petrochemicals/trading-chemicals": {
+"doc_id": "A-B-chemicals--chemicals-petrochemicals--trading-chemicals",
+"key": "tradechem",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/chemicals/fertilizers-agrochemicals": {
+"doc_id": "A-I-chemicals--fertilizers-agrochemicals",
+"key": "fertagro",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/fertilizers-agrochemicals/fertilizers": {
+"doc_id": "A-B-chemicals--fertilizers-agrochemicals--fertilizers",
+"key": "fert",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/chemicals/fertilizers-agrochemicals/pesticides-agrochemicals": {
+"doc_id": "A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals",
+"key": "pest",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/construction": {
+"doc_id": "A-S-construction",
+"key": "constrsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/construction-materials": {
+"doc_id": "A-S-construction-materials",
+"key": "cmsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/construction-materials/cement-cement-products": {
+"doc_id": "A-I-construction-materials--cement-cement-products",
+"key": "cement",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/construction-materials/cement-cement-products/cement-cement-products": {
+"doc_id": "A-B-construction-materials--cement-cement-products--cement-cement-products",
+"key": "cementsub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/construction-materials/other-construction-materials": {
+"doc_id": "A-I-construction-materials--other-construction-materials",
+"key": "othcm",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/construction-materials/other-construction-materials/other-construction-materials": {
+"doc_id": "A-B-construction-materials--other-construction-materials--other-construction-materials",
+"key": "othcmsub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/construction/construction": {
+"doc_id": "A-I-construction--construction",
+"key": "constr",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/construction/construction/civil-construction": {
+"doc_id": "A-B-construction--construction--civil-construction",
+"key": "civcon",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables": {
+"doc_id": "A-S-consumer-durables",
+"key": "cdursec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables": {
+"doc_id": "A-I-consumer-durables--consumer-durables",
+"key": "cdur",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/ceramics": {
+"doc_id": "A-B-consumer-durables--consumer-durables--ceramics",
+"key": "ceramics",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/consumer-electronics": {
+"doc_id": "A-B-consumer-durables--consumer-durables--consumer-electronics",
+"key": "consel",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/cycles": {
+"doc_id": "A-B-consumer-durables--consumer-durables--cycles",
+"key": "cycles",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/diversified-consumer-products": {
+"doc_id": "A-B-consumer-durables--consumer-durables--diversified-consumer-products",
+"key": "divcons",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/footwear": {
+"doc_id": "A-B-consumer-durables--consumer-durables--footwear",
+"key": "footwear",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/furniture-home-furnishing": {
+"doc_id": "A-B-consumer-durables--consumer-durables--furniture-home-furnishing",
+"key": "furn",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/gems-jewellery-and-watches": {
+"doc_id": "A-B-consumer-durables--consumer-durables--gems-jewellery-and-watches",
+"key": "gems",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/glass-consumer": {
+"doc_id": "A-B-consumer-durables--consumer-durables--glass-consumer",
+"key": "glasscons",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/granites-marbles": {
+"doc_id": "A-B-consumer-durables--consumer-durables--granites-marbles",
+"key": "granite",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/household-appliances": {
+"doc_id": "A-B-consumer-durables--consumer-durables--household-appliances",
+"key": "hhapp",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/houseware": {
+"doc_id": "A-B-consumer-durables--consumer-durables--houseware",
+"key": "house",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/leather-and-leather-products": {
+"doc_id": "A-B-consumer-durables--consumer-durables--leather-and-leather-products",
+"key": "leather",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/leisure-products": {
+"doc_id": "A-B-consumer-durables--consumer-durables--leisure-products",
+"key": "leisprod",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/paints": {
+"doc_id": "A-B-consumer-durables--consumer-durables--paints",
+"key": "paints",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/plastic-products-consumer": {
+"doc_id": "A-B-consumer-durables--consumer-durables--plastic-products-consumer",
+"key": "plastcons",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/plywood-boards-laminates": {
+"doc_id": "A-B-consumer-durables--consumer-durables--plywood-boards-laminates",
+"key": "plywood",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-durables/consumer-durables/sanitary-ware": {
+"doc_id": "A-B-consumer-durables--consumer-durables--sanitary-ware",
+"key": "sanit",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services": {
+"doc_id": "A-S-consumer-services",
+"key": "consvcsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/leisure-services": {
+"doc_id": "A-I-consumer-services--leisure-services",
+"key": "leisure",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/leisure-services/amusement-parks-other-recreation": {
+"doc_id": "A-B-consumer-services--leisure-services--amusement-parks-other-recreation",
+"key": "amuse",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/leisure-services/hotels-resorts": {
+"doc_id": "A-B-consumer-services--leisure-services--hotels-resorts",
+"key": "hotels",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/leisure-services/restaurants": {
+"doc_id": "A-B-consumer-services--leisure-services--restaurants",
+"key": "rest",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/leisure-services/tour-travel-related-services": {
+"doc_id": "A-B-consumer-services--leisure-services--tour-travel-related-services",
+"key": "travel",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/leisure-services/wellness": {
+"doc_id": "A-B-consumer-services--leisure-services--wellness",
+"key": "wellness",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-services/other-consumer-services": {
+"doc_id": "A-I-consumer-services--other-consumer-services",
+"key": "othcsvc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/other-consumer-services/e-learning": {
+"doc_id": "A-B-consumer-services--other-consumer-services--e-learning",
+"key": "elearn",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/other-consumer-services/education": {
+"doc_id": "A-B-consumer-services--other-consumer-services--education",
+"key": "edu",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-services/other-consumer-services/food-storage-facilities": {
+"doc_id": "A-B-consumer-services--other-consumer-services--food-storage-facilities",
+"key": "foodstore",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-services/other-consumer-services/other-consumer-services": {
+"doc_id": "A-B-consumer-services--other-consumer-services--other-consumer-services",
+"key": "othcons",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-services/retailing": {
+"doc_id": "A-I-consumer-services--retailing",
+"key": "retail",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/retailing/distributors": {
+"doc_id": "A-B-consumer-services--retailing--distributors",
+"key": "distrib",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-services/retailing/diversified-retail": {
+"doc_id": "A-B-consumer-services--retailing--diversified-retail",
+"key": "divret",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/retailing/e-retail-e-commerce": {
+"doc_id": "A-B-consumer-services--retailing--e-retail-e-commerce",
+"key": "ecom",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/retailing/internet-catalogue-retail": {
+"doc_id": "A-B-consumer-services--retailing--internet-catalogue-retail",
+"key": "netret",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/consumer-services/retailing/pharmacy-retail": {
+"doc_id": "A-B-consumer-services--retailing--pharmacy-retail",
+"key": "pharmacy",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/consumer-services/retailing/speciality-retail": {
+"doc_id": "A-B-consumer-services--retailing--speciality-retail",
+"key": "specret",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/diversified": {
+"doc_id": "A-S-diversified",
+"key": "diverssec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/diversified/diversified": {
+"doc_id": "A-I-diversified--diversified",
+"key": "diversind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/diversified/diversified/diversified": {
+"doc_id": "A-B-diversified--diversified--diversified",
+"key": "diverssub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods": {
+"doc_id": "A-S-fast-moving-consumer-goods",
+"key": "fmcgsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/agricultural-food-other-products": {
+"doc_id": "A-I-fast-moving-consumer-goods--agricultural-food-other-products",
+"key": "agfood",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/agricultural-food-other-products/edible-oil": {
+"doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--edible-oil",
+"key": "edoil",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/agricultural-food-other-products/other-agricultural-products": {
+"doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products",
+"key": "othagri",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/agricultural-food-other-products/sugar": {
+"doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--sugar",
+"key": "sugar",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/agricultural-food-other-products/tea-coffee": {
+"doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee",
+"key": "teacof",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/beverages": {
+"doc_id": "A-I-fast-moving-consumer-goods--beverages",
+"key": "bev",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/beverages/breweries-distilleries": {
+"doc_id": "A-B-fast-moving-consumer-goods--beverages--breweries-distilleries",
+"key": "brew",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/beverages/other-beverages": {
+"doc_id": "A-B-fast-moving-consumer-goods--beverages--other-beverages",
+"key": "othbev",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/cigarettes-tobacco-products": {
+"doc_id": "A-I-fast-moving-consumer-goods--cigarettes-tobacco-products",
+"key": "tobacco",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/cigarettes-tobacco-products/cigarettes-tobacco-products": {
+"doc_id": "A-B-fast-moving-consumer-goods--cigarettes-tobacco-products--cigarettes-tobacco-products",
+"key": "tobaccosub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/diversified-fmcg": {
+"doc_id": "A-I-fast-moving-consumer-goods--diversified-fmcg",
+"key": "divfmcg",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/diversified-fmcg/diversified-fmcg": {
+"doc_id": "A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg",
+"key": "divfmcgsub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/food-products": {
+"doc_id": "A-I-fast-moving-consumer-goods--food-products",
+"key": "foodp",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/food-products/animal-feed": {
+"doc_id": "A-B-fast-moving-consumer-goods--food-products--animal-feed",
+"key": "animfeed",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/food-products/dairy-products": {
+"doc_id": "A-B-fast-moving-consumer-goods--food-products--dairy-products",
+"key": "dairy",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/food-products/meat-products-including-poultry": {
+"doc_id": "A-B-fast-moving-consumer-goods--food-products--meat-products-including-poultry",
+"key": "meat",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/food-products/other-food-products": {
+"doc_id": "A-B-fast-moving-consumer-goods--food-products--other-food-products",
+"key": "othfood",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/food-products/packaged-foods": {
+"doc_id": "A-B-fast-moving-consumer-goods--food-products--packaged-foods",
+"key": "pfood",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/food-products/seafood": {
+"doc_id": "A-B-fast-moving-consumer-goods--food-products--seafood",
+"key": "seafood",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/household-products": {
+"doc_id": "A-I-fast-moving-consumer-goods--household-products",
+"key": "household",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/household-products/household-products": {
+"doc_id": "A-B-fast-moving-consumer-goods--household-products--household-products",
+"key": "hhprod",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/household-products/stationary": {
+"doc_id": "A-B-fast-moving-consumer-goods--household-products--stationary",
+"key": "station",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/personal-products": {
+"doc_id": "A-I-fast-moving-consumer-goods--personal-products",
+"key": "persprod",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/fast-moving-consumer-goods/personal-products/personal-care": {
+"doc_id": "A-B-fast-moving-consumer-goods--personal-products--personal-care",
+"key": "perscare",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services": {
+"doc_id": "A-S-financial-services",
+"key": "finsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/banks": {
+"doc_id": "A-I-financial-services--banks",
+"key": "banks",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/banks/other-bank": {
+"doc_id": "A-B-financial-services--banks--other-bank",
+"key": "obank",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/banks/private-sector-bank": {
+"doc_id": "A-B-financial-services--banks--private-sector-bank",
+"key": "bank",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/banks/public-sector-bank": {
+"doc_id": "A-B-financial-services--banks--public-sector-bank",
+"key": "psb",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/capital-markets": {
+"doc_id": "A-I-financial-services--capital-markets",
+"key": "capmkt",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/capital-markets/asset-management-company": {
+"doc_id": "A-B-financial-services--capital-markets--asset-management-company",
+"key": "amc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries": {
+"doc_id": "A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries",
+"key": "depo",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/capital-markets/exchange-and-data-platform": {
+"doc_id": "A-B-financial-services--capital-markets--exchange-and-data-platform",
+"key": "exch",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/capital-markets/financial-products-distributor": {
+"doc_id": "A-B-financial-services--capital-markets--financial-products-distributor",
+"key": "finprod",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/capital-markets/other-capital-market-related-services": {
+"doc_id": "A-B-financial-services--capital-markets--other-capital-market-related-services",
+"key": "othcap",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/financial-services/capital-markets/ratings": {
+"doc_id": "A-B-financial-services--capital-markets--ratings",
+"key": "ratings",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/financial-services/capital-markets/stockbroking-allied": {
+"doc_id": "A-B-financial-services--capital-markets--stockbroking-allied",
+"key": "broker",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/finance": {
+"doc_id": "A-I-financial-services--finance",
+"key": "finance",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/finance/financial-institution": {
+"doc_id": "A-B-financial-services--finance--financial-institution",
+"key": "fi",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/finance/holding-company": {
+"doc_id": "A-B-financial-services--finance--holding-company",
+"key": "holdco",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/finance/housing-finance-company": {
+"doc_id": "A-B-financial-services--finance--housing-finance-company",
+"key": "hfc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/finance/investment-company": {
+"doc_id": "A-B-financial-services--finance--investment-company",
+"key": "invco",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/finance/microfinance-institutions": {
+"doc_id": "A-B-financial-services--finance--microfinance-institutions",
+"key": "mfi",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/finance/non-banking-financial-company": {
+"doc_id": "A-B-financial-services--finance--non-banking-financial-company",
+"key": "nbfc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/finance/other-financial-services": {
+"doc_id": "A-B-financial-services--finance--other-financial-services",
+"key": "othfin",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/finance/securitisation": {
+"doc_id": "A-B-financial-services--finance--securitisation",
+"key": "securitisation",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/financial-services/financial-technology": {
+"doc_id": "A-I-financial-services--financial-technology",
+"key": "fintech",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/financial-technology/financial-technology": {
+"doc_id": "A-B-financial-services--financial-technology--financial-technology",
+"key": "fintechsub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/insurance": {
+"doc_id": "A-I-financial-services--insurance",
+"key": "insur",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/insurance/general-insurance": {
+"doc_id": "A-B-financial-services--insurance--general-insurance",
+"key": "genins",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/insurance/insurance-distributors": {
+"doc_id": "A-B-financial-services--insurance--insurance-distributors",
+"key": "insdist",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/financial-services/insurance/life-insurance": {
+"doc_id": "A-B-financial-services--insurance--life-insurance",
+"key": "lifeins",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/financial-services/insurance/other-insurance-companies": {
+"doc_id": "A-B-financial-services--insurance--other-insurance-companies",
+"key": "othins",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/forest-materials": {
+"doc_id": "A-S-forest-materials",
+"key": "forestsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/forest-materials/paper-forest-jute-products": {
+"doc_id": "A-I-forest-materials--paper-forest-jute-products",
+"key": "paperind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/forest-materials/paper-forest-jute-products/forest-products": {
+"doc_id": "A-B-forest-materials--paper-forest-jute-products--forest-products",
+"key": "forestprod",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/forest-materials/paper-forest-jute-products/jute-jute-products": {
+"doc_id": "A-B-forest-materials--paper-forest-jute-products--jute-jute-products",
+"key": "jute",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/forest-materials/paper-forest-jute-products/paper-paper-products": {
+"doc_id": "A-B-forest-materials--paper-forest-jute-products--paper-paper-products",
+"key": "paper",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare": {
+"doc_id": "A-S-healthcare",
+"key": "healthsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare/healthcare-equipment-supplies": {
+"doc_id": "A-I-healthcare--healthcare-equipment-supplies",
+"key": "hceq",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare/healthcare-equipment-supplies/medical-equipment-supplies": {
+"doc_id": "A-B-healthcare--healthcare-equipment-supplies--medical-equipment-supplies",
+"key": "medeq",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare/healthcare-services": {
+"doc_id": "A-I-healthcare--healthcare-services",
+"key": "hcsvc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare/healthcare-services/healthcare-research-analytics-technology": {
+"doc_id": "A-B-healthcare--healthcare-services--healthcare-research-analytics-technology",
+"key": "healthres",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare/healthcare-services/healthcare-service-provider": {
+"doc_id": "A-B-healthcare--healthcare-services--healthcare-service-provider",
+"key": "diag",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare/healthcare-services/hospital": {
+"doc_id": "A-B-healthcare--healthcare-services--hospital",
+"key": "hosp",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare/pharmaceuticals-biotechnology": {
+"doc_id": "A-I-healthcare--pharmaceuticals-biotechnology",
+"key": "pharma",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare/pharmaceuticals-biotechnology/biotechnology": {
+"doc_id": "A-B-healthcare--pharmaceuticals-biotechnology--biotechnology",
+"key": "biotech",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/healthcare/pharmaceuticals-biotechnology/pharmaceuticals": {
+"doc_id": "A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals",
+"key": "pharm",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/information-technology": {
+"doc_id": "A-S-information-technology",
+"key": "itsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/information-technology/it-hardware": {
+"doc_id": "A-I-information-technology--it-hardware",
+"key": "ithw",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/information-technology/it-hardware/computers-hardware-equipments": {
+"doc_id": "A-B-information-technology--it-hardware--computers-hardware-equipments",
+"key": "hweq",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/information-technology/it-services": {
+"doc_id": "A-I-information-technology--it-services",
+"key": "itsvc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/information-technology/it-services/it-enabled-services": {
+"doc_id": "A-B-information-technology--it-services--it-enabled-services",
+"key": "ites",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/information-technology/it-software": {
+"doc_id": "A-I-information-technology--it-software",
+"key": "itsw",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/information-technology/it-software/computers-software-consulting": {
+"doc_id": "A-B-information-technology--it-software--computers-software-consulting",
+"key": "itcons",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/information-technology/it-software/software-products": {
+"doc_id": "A-B-information-technology--it-software--software-products",
+"key": "softprod",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/commodities": {
+"doc_id": "A-M-commodities",
+"key": "commmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/consumer-discretionary": {
+"doc_id": "A-M-consumer-discretionary",
+"key": "cdmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/diversified": {
+"doc_id": "A-M-diversified",
+"key": "diversmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/energy": {
+"doc_id": "A-M-energy",
+"key": "energymac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/fast-moving-consumer-goods": {
+"doc_id": "A-M-fast-moving-consumer-goods",
+"key": "fmcgmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/financial-services": {
+"doc_id": "A-M-financial-services",
+"key": "finmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/healthcare": {
+"doc_id": "A-M-healthcare",
+"key": "healthmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/industrials": {
+"doc_id": "A-M-industrials",
+"key": "indmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/information-technology": {
+"doc_id": "A-M-information-technology",
+"key": "itmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/services": {
+"doc_id": "A-M-services",
+"key": "svcmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/telecommunication": {
+"doc_id": "A-M-telecommunication",
+"key": "telmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/map/utilities": {
+"doc_id": "A-M-utilities",
+"key": "utilmac",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication": {
+"doc_id": "A-S-media-entertainment-publication",
+"key": "mediasec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/entertainment": {
+"doc_id": "A-I-media-entertainment-publication--entertainment",
+"key": "entind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/entertainment/digital-entertainment": {
+"doc_id": "A-B-media-entertainment-publication--entertainment--digital-entertainment",
+"key": "digient",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/entertainment/film-production-distribution-exhibition": {
+"doc_id": "A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition",
+"key": "film",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/entertainment/media-entertainment": {
+"doc_id": "A-B-media-entertainment-publication--entertainment--media-entertainment",
+"key": "mediaent",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/entertainment/tv-broadcasting-software-production": {
+"doc_id": "A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production",
+"key": "tvbroad",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/media": {
+"doc_id": "A-I-media-entertainment-publication--media",
+"key": "mediaind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/media/advertising-media-agencies": {
+"doc_id": "A-B-media-entertainment-publication--media--advertising-media-agencies",
+"key": "advert",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/media/electronic-media": {
+"doc_id": "A-B-media-entertainment-publication--media--electronic-media",
+"key": "elecmedia",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/media/print-media": {
+"doc_id": "A-B-media-entertainment-publication--media--print-media",
+"key": "printmedia",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/media/web-based-media-and-service": {
+"doc_id": "A-B-media-entertainment-publication--media--web-based-media-and-service",
+"key": "webmedia",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/printing-publication": {
+"doc_id": "A-I-media-entertainment-publication--printing-publication",
+"key": "printpub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/media-entertainment-publication/printing-publication/printing-publication": {
+"doc_id": "A-B-media-entertainment-publication--printing-publication--printing-publication",
+"key": "printpubsub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining": {
+"doc_id": "A-S-metals-mining",
+"key": "metalsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/diversified-metals": {
+"doc_id": "A-I-metals-mining--diversified-metals",
+"key": "divmet",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/diversified-metals/diversified-metals": {
+"doc_id": "A-B-metals-mining--diversified-metals--diversified-metals",
+"key": "divmetsub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/ferrous-metals": {
+"doc_id": "A-I-metals-mining--ferrous-metals",
+"key": "ferrous",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/ferrous-metals/ferro-silica-manganese": {
+"doc_id": "A-B-metals-mining--ferrous-metals--ferro-silica-manganese",
+"key": "ferro",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/ferrous-metals/iron-steel": {
+"doc_id": "A-B-metals-mining--ferrous-metals--iron-steel",
+"key": "iron",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/ferrous-metals/pig-iron": {
+"doc_id": "A-B-metals-mining--ferrous-metals--pig-iron",
+"key": "pigiron",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/metals-mining/ferrous-metals/sponge-iron": {
+"doc_id": "A-B-metals-mining--ferrous-metals--sponge-iron",
+"key": "sponge",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/metals-minerals-trading": {
+"doc_id": "A-I-metals-mining--metals-minerals-trading",
+"key": "mtrade",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/metals-minerals-trading/trading-metals": {
+"doc_id": "A-B-metals-mining--metals-minerals-trading--trading-metals",
+"key": "trademet",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/metals-mining/metals-minerals-trading/trading-minerals": {
+"doc_id": "A-B-metals-mining--metals-minerals-trading--trading-minerals",
+"key": "trademin",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/minerals-mining": {
+"doc_id": "A-I-metals-mining--minerals-mining",
+"key": "minerals",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/minerals-mining/industrial-minerals": {
+"doc_id": "A-B-metals-mining--minerals-mining--industrial-minerals",
+"key": "indmin",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/non-ferrous-metals": {
+"doc_id": "A-I-metals-mining--non-ferrous-metals",
+"key": "nonfer",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/non-ferrous-metals/aluminium": {
+"doc_id": "A-B-metals-mining--non-ferrous-metals--aluminium",
+"key": "alu",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/non-ferrous-metals/copper": {
+"doc_id": "A-B-metals-mining--non-ferrous-metals--copper",
+"key": "copper",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/metals-mining/non-ferrous-metals/precious-metals": {
+"doc_id": "A-B-metals-mining--non-ferrous-metals--precious-metals",
+"key": "precious",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/metals-mining/non-ferrous-metals/zinc": {
+"doc_id": "A-B-metals-mining--non-ferrous-metals--zinc",
+"key": "zinc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels": {
+"doc_id": "A-S-oil-gas-consumable-fuels",
+"key": "oilsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/consumable-fuels": {
+"doc_id": "A-I-oil-gas-consumable-fuels--consumable-fuels",
+"key": "coal",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/consumable-fuels/coal": {
+"doc_id": "A-B-oil-gas-consumable-fuels--consumable-fuels--coal",
+"key": "coalsub",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/consumable-fuels/trading-coal": {
+"doc_id": "A-B-oil-gas-consumable-fuels--consumable-fuels--trading-coal",
+"key": "tradecoal",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/gas": {
+"doc_id": "A-I-oil-gas-consumable-fuels--gas",
+"key": "gasind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/gas/gas-transmission-marketing": {
+"doc_id": "A-B-oil-gas-consumable-fuels--gas--gas-transmission-marketing",
+"key": "gastx",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/gas/lpg-cng-png-ln-g-supplier": {
+"doc_id": "A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier",
+"key": "lpg",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/gas/trading-gas": {
+"doc_id": "A-B-oil-gas-consumable-fuels--gas--trading-gas",
+"key": "gastrade",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/oil": {
+"doc_id": "A-I-oil-gas-consumable-fuels--oil",
+"key": "oilind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/oil/offshore-support-solution-drilling": {
+"doc_id": "A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling",
+"key": "offshore",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/oil/oil-equipment-services": {
+"doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-equipment-services",
+"key": "oilequip",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/oil/oil-exploration-production": {
+"doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-exploration-production",
+"key": "oilep",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/oil/oil-storage-transportation": {
+"doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation",
+"key": "oilstor",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/petroleum-products": {
+"doc_id": "A-I-oil-gas-consumable-fuels--petroleum-products",
+"key": "petro",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/petroleum-products/lubricants": {
+"doc_id": "A-B-oil-gas-consumable-fuels--petroleum-products--lubricants",
+"key": "lubes",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing": {
+"doc_id": "A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing",
+"key": "refmkt",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/power": {
+"doc_id": "A-S-power",
+"key": "powersec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/power/power": {
+"doc_id": "A-I-power--power",
+"key": "power",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/power/power/integrated-power-utilities": {
+"doc_id": "A-B-power--power--integrated-power-utilities",
+"key": "ipu",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/power/power/power-distribution": {
+"doc_id": "A-B-power--power--power-distribution",
+"key": "powdist",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/power/power/power-generation": {
+"doc_id": "A-B-power--power--power-generation",
+"key": "powgen",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/power/power/power-trading": {
+"doc_id": "A-B-power--power--power-trading",
+"key": "powertrade",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/power/power/power-transmission": {
+"doc_id": "A-B-power--power--power-transmission",
+"key": "powtx",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/realty": {
+"doc_id": "A-S-realty",
+"key": "realtysec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/realty/realty": {
+"doc_id": "A-I-realty--realty",
+"key": "realty",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/realty/realty/real-estate-investment-trusts": {
+"doc_id": "A-B-realty--realty--real-estate-investment-trusts",
+"key": "reits",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/realty/realty/real-estate-related-services": {
+"doc_id": "A-B-realty--realty--real-estate-related-services",
+"key": "realsvc",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/realty/realty/residential-commercial-projects": {
+"doc_id": "A-B-realty--realty--residential-commercial-projects",
+"key": "resi",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services": {
+"doc_id": "A-S-services",
+"key": "svcsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/commercial-services-supplies": {
+"doc_id": "A-I-services--commercial-services-supplies",
+"key": "commsvc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/commercial-services-supplies/business-process-outsourcing-knowledge-process-outsourcing": {
+"doc_id": "A-B-services--commercial-services-supplies--business-process-outsourcing-knowledge-process-outsourcing",
+"key": "bpo",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/commercial-services-supplies/consulting-services": {
+"doc_id": "A-B-services--commercial-services-supplies--consulting-services",
+"key": "consult",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/commercial-services-supplies/data-processing-services": {
+"doc_id": "A-B-services--commercial-services-supplies--data-processing-services",
+"key": "dataproc",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/commercial-services-supplies/diversified-commercial-services": {
+"doc_id": "A-B-services--commercial-services-supplies--diversified-commercial-services",
+"key": "divcomm",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/commercial-services-supplies/trading-distributors": {
+"doc_id": "A-B-services--commercial-services-supplies--trading-distributors",
+"key": "trading",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/engineering-services": {
+"doc_id": "A-I-services--engineering-services",
+"key": "engsvc",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/engineering-services/dredging": {
+"doc_id": "A-B-services--engineering-services--dredging",
+"key": "dredging",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/public-services": {
+"doc_id": "A-I-services--public-services",
+"key": "pubsvc",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/public-services/development-authority": {
+"doc_id": "A-B-services--public-services--development-authority",
+"key": "devauth",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/public-services/urban-local-bodies": {
+"doc_id": "A-B-services--public-services--urban-local-bodies",
+"key": "ulb",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/transport-infrastructure": {
+"doc_id": "A-I-services--transport-infrastructure",
+"key": "trinfra",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/transport-infrastructure/airport-airport-services": {
+"doc_id": "A-B-services--transport-infrastructure--airport-airport-services",
+"key": "airport",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/transport-infrastructure/port-port-services": {
+"doc_id": "A-B-services--transport-infrastructure--port-port-services",
+"key": "ports",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/transport-infrastructure/road-assets-toll-annuity-hybrid-annuity": {
+"doc_id": "A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity",
+"key": "roadassets",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/transport-services": {
+"doc_id": "A-I-services--transport-services",
+"key": "trsvc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/transport-services/airline": {
+"doc_id": "A-B-services--transport-services--airline",
+"key": "airline",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/transport-services/logistics-solution-provider": {
+"doc_id": "A-B-services--transport-services--logistics-solution-provider",
+"key": "logis",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/transport-services/railways": {
+"doc_id": "A-B-services--transport-services--railways",
+"key": "railways",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/transport-services/road-transport": {
+"doc_id": "A-B-services--transport-services--road-transport",
+"key": "road",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/services/transport-services/shipping": {
+"doc_id": "A-B-services--transport-services--shipping",
+"key": "shipping",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/services/transport-services/transport-related-services": {
+"doc_id": "A-B-services--transport-services--transport-related-services",
+"key": "transvc",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/telecommunication": {
+"doc_id": "A-S-telecommunication",
+"key": "telsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/telecommunication/telecom-equipment-accessories": {
+"doc_id": "A-I-telecommunication--telecom-equipment-accessories",
+"key": "telequip",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/telecommunication/telecom-equipment-accessories/telecom-equipment-accessories": {
+"doc_id": "A-B-telecommunication--telecom-equipment-accessories--telecom-equipment-accessories",
+"key": "telequipsub",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/telecommunication/telecom-services": {
+"doc_id": "A-I-telecommunication--telecom-services",
+"key": "telsvc",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/telecommunication/telecom-services/other-telecom-services": {
+"doc_id": "A-B-telecommunication--telecom-services--other-telecom-services",
+"key": "othtel",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/telecommunication/telecom-services/telecom-cellular-fixed-line-services": {
+"doc_id": "A-B-telecommunication--telecom-services--telecom-cellular-fixed-line-services",
+"key": "telcell",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/telecommunication/telecom-services/telecom-infrastructure": {
+"doc_id": "A-B-telecommunication--telecom-services--telecom-infrastructure",
+"key": "telinfra",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/textiles": {
+"doc_id": "A-S-textiles",
+"key": "textsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/textiles/textiles-apparels": {
+"doc_id": "A-I-textiles--textiles-apparels",
+"key": "textiles",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/textiles/textiles-apparels/garments-apparels": {
+"doc_id": "A-B-textiles--textiles-apparels--garments-apparels",
+"key": "garm",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/textiles/textiles-apparels/other-textile-products": {
+"doc_id": "A-B-textiles--textiles-apparels--other-textile-products",
+"key": "othtex",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/textiles/textiles-apparels/trading-textile-products": {
+"doc_id": "A-B-textiles--textiles-apparels--trading-textile-products",
+"key": "tradetex",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/utilities": {
+"doc_id": "A-S-utilities",
+"key": "utilsec",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/utilities/other-utilities": {
+"doc_id": "A-I-utilities--other-utilities",
+"key": "utilind",
+"views": [
+"full",
+"quick"
+]
+},
+"/learn/sectors/utilities/other-utilities/emergency-services": {
+"doc_id": "A-B-utilities--other-utilities--emergency-services",
+"key": "emergency",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/utilities/other-utilities/multi-utilities": {
+"doc_id": "A-B-utilities--other-utilities--multi-utilities",
+"key": "multiutil",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/utilities/other-utilities/other-utilities": {
+"doc_id": "A-B-utilities--other-utilities--other-utilities",
+"key": "otherutil",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/utilities/other-utilities/waste-management": {
+"doc_id": "A-B-utilities--other-utilities--waste-management",
+"key": "waste",
+"views": [
+"quick"
+]
+},
+"/learn/sectors/utilities/other-utilities/water-supply-management": {
+"doc_id": "A-B-utilities--other-utilities--water-supply-management",
+"key": "water",
+"views": [
+"quick"
+]
+},
+"/learn/tools/advanced-stock-screener": {
+"doc_id": "D02",
+"key": "tg_advancedstockscree",
+"views": [
+"quick"
+]
+},
+"/learn/tools/alerts": {
+"doc_id": "D29",
+"key": "tg_alerts",
+"views": [
+"quick"
+]
+},
+"/learn/tools/all-my-investments": {
+"doc_id": "D24",
+"key": "tg_allmyinvestments",
+"views": [
+"quick"
+]
+},
+"/learn/tools/annual-reports-presentations": {
+"doc_id": "D11",
+"key": "tg_annualreportsprese",
+"views": [
+"quick"
+]
+},
+"/learn/tools/browser-extension": {
+"doc_id": "D44",
+"key": "tg_browserextension",
+"views": [
+"quick"
+]
+},
+"/learn/tools/chart-builder": {
+"doc_id": "D14",
+"key": "tg_chartbuilder",
+"views": [
+"quick"
+]
+},
+"/learn/tools/company-report": {
+"doc_id": "D09",
+"key": "tg_companyreport",
+"views": [
+"quick"
+]
+},
+"/learn/tools/compare-companies": {
+"doc_id": "D13",
+"key": "tg_comparecompanies",
+"views": [
+"quick"
+]
+},
+"/learn/tools/concall-monitor": {
+"doc_id": "D36",
+"key": "tg_concallmonitor",
+"views": [
+"quick"
+]
+},
+"/learn/tools/connect-ai-assistants": {
+"doc_id": "D45",
+"key": "tg_connectaiassistant",
+"views": [
+"quick"
+]
+},
+"/learn/tools/correlation-charts": {
+"doc_id": "D15",
+"key": "tg_correlationcharts",
+"views": [
+"quick"
+]
+},
+"/learn/tools/dashboard": {
+"doc_id": "D30",
+"key": "tg_dashboard",
+"views": [
+"quick"
+]
+},
+"/learn/tools/dcf-valuation-calculator": {
+"doc_id": "D16",
+"key": "tg_dcfvaluationcalcul",
+"views": [
+"quick"
+]
+},
+"/learn/tools/discover": {
+"doc_id": "D04",
+"key": "tg_discover",
+"views": [
+"quick"
+]
+},
+"/learn/tools/discussion-forums": {
+"doc_id": "D42",
+"key": "tg_discussionforums",
+"views": [
+"quick"
+]
+},
+"/learn/tools/equity-portfolio": {
+"doc_id": "D25",
+"key": "tg_equityportfolio",
+"views": [
+"quick"
+]
+},
+"/learn/tools/etf-portfolio": {
+"doc_id": "D27",
+"key": "tg_etfportfolio",
+"views": [
+"quick"
+]
+},
+"/learn/tools/fii-dii-flows-and-india-economy": {
+"doc_id": "D34",
+"key": "tg_fiidiiflowsandindi",
+"views": [
+"quick"
+]
+},
+"/learn/tools/finlit-ai": {
+"doc_id": "D43",
+"key": "tg_finlitai",
+"views": [
+"quick"
+]
+},
+"/learn/tools/finlit-prism": {
+"doc_id": "D10",
+"key": "tg_finlitprism",
+"views": [
+"quick"
+]
+},
+"/learn/tools/glossary-guides": {
+"doc_id": "D40",
+"key": "tg_glossaryguides",
+"views": [
+"quick"
+]
+},
+"/learn/tools/insights-blog": {
+"doc_id": "D41",
+"key": "tg_insightsblog",
+"views": [
+"quick"
+]
+},
+"/learn/tools/ipo": {
+"doc_id": "D37",
+"key": "tg_ipo",
+"views": [
+"quick"
+]
+},
+"/learn/tools/market-events-index": {
+"doc_id": "D33",
+"key": "tg_marketeventsindex",
+"views": [
+"quick"
+]
+},
+"/learn/tools/mf-portfolio": {
+"doc_id": "D26",
+"key": "tg_mfportfolio",
+"views": [
+"quick"
+]
+},
+"/learn/tools/mutual-fund-score": {
+"doc_id": "D07",
+"key": "tg_mutualfundscore",
+"views": [
+"quick"
+]
+},
+"/learn/tools/mutual-funds-etfs": {
+"doc_id": "D06",
+"key": "tg_mutualfundsetfs",
+"views": [
+"quick"
+]
+},
+"/learn/tools/news-filings": {
+"doc_id": "D38",
+"key": "tg_newsfilings",
+"views": [
+"quick"
+]
+},
+"/learn/tools/news-journal": {
+"doc_id": "D39",
+"key": "tg_newsjournal",
+"views": [
+"quick"
+]
+},
+"/learn/tools/news-sentiments": {
+"doc_id": "D12",
+"key": "tg_newssentiments",
+"views": [
+"quick"
+]
+},
+"/learn/tools/p-e-eps-peg-calculator": {
+"doc_id": "D19",
+"key": "tg_peepspegcalculator",
+"views": [
+"quick"
+]
+},
+"/learn/tools/profit-and-revenue-forecasting": {
+"doc_id": "D18",
+"key": "tg_profitandrevenuefo",
+"views": [
+"quick"
+]
+},
+"/learn/tools/query-builder-baskets": {
+"doc_id": "D03",
+"key": "tg_querybuilderbasket",
+"views": [
+"quick"
+]
+},
+"/learn/tools/results": {
+"doc_id": "D35",
+"key": "tg_results",
+"views": [
+"quick"
+]
+},
+"/learn/tools/reverse-valuation": {
+"doc_id": "D17",
+"key": "tg_reversevaluation",
+"views": [
+"quick"
+]
+},
+"/learn/tools/sector-pulse": {
+"doc_id": "D31",
+"key": "tg_sectorpulse",
+"views": [
+"quick"
+]
+},
+"/learn/tools/sector-rotation": {
+"doc_id": "D32",
+"key": "tg_sectorrotation",
+"views": [
+"quick"
+]
+},
+"/learn/tools/sharpe-ratio-calculator": {
+"doc_id": "D21",
+"key": "tg_sharperatiocalcula",
+"views": [
+"quick"
+]
+},
+"/learn/tools/sip-calculator": {
+"doc_id": "D20",
+"key": "tg_sipcalculator",
+"views": [
+"quick"
+]
+},
+"/learn/tools/sip-pulse": {
+"doc_id": "D08",
+"key": "tg_sippulse",
+"views": [
+"quick"
+]
+},
+"/learn/tools/sortino-ratio-calculator": {
+"doc_id": "D22",
+"key": "tg_sortinoratiocalcul",
+"views": [
+"quick"
+]
+},
+"/learn/tools/stock-screener": {
+"doc_id": "D01",
+"key": "tg_stockscreener",
+"views": [
+"quick"
+]
+},
+"/learn/tools/stress-lab": {
+"doc_id": "D23",
+"key": "tg_stresslab",
+"views": [
+"quick"
+]
+},
+"/learn/tools/superinvestor-portfolios": {
+"doc_id": "D05",
+"key": "tg_superinvestorportf",
+"views": [
+"quick"
+]
+},
+"/learn/tools/watchlists": {
+"doc_id": "D28",
+"key": "tg_watchlists",
+"views": [
+"quick"
+]
+}
+},
+"pages": 383,
+"sha256": "95f0186160766bc8879a7e62008e1d7458394f7d4bce058a5ec55e8156e923a3"
+}

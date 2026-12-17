@@ -2,6 +2,7 @@
 // Piotroski F, Beneish M and Altman Z: the published studies' formulas applied to the reported figures (GET /api/stocks/{symbol}/checks). A score is a
 // prompt to read the accounts, never a verdict. Every class is p2-/p2m-, inside <div class="p2-root" data-p2="checks">. With the switch off the endpoint
 // answers 404, the hook gives null, and section 10 is today's (three views). Describes; never advises.
+import { NoteDot } from "../../components/DotNote";
 import { useQuery } from "@tanstack/react-query";
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { apiGet } from "../../lib/api";
@@ -137,7 +138,7 @@ export function AccountingChecks({ c, alone = false }: { c: Checks; alone?: bool
     <div className="p2-root" data-p2="checks">
       <div className={"p2-acc" + (alone ? " p2m-alone" : "")} id="p2-acc" aria-label="Three accounting checks">
         <div className="p2-row p2m-head"><h3 className="p2-h3">Three accounting checks<span className="p2-new">New</span></h3><span className="p2-sp" /><span className="p2-sm p2-mut">{fy} against {vs} · {c.basis === "standalone" ? "standalone" : "consolidated"}</span></div>
-        <p className="p2-sm p2-mut p2m-lead">Published formulas from three studies, applied to the reported figures. A score is a prompt to read the accounts, not a verdict on the company.</p>
+        <p className="p2-sm p2-mut p2m-lead">Published formulas from three studies, applied to the reported figures. A score is a prompt to read the accounts, not a verdict on the company.<NoteDot>{GUARD}</NoteDot></p>
         <div className="p2-acct" role="tablist" aria-label="Three accounting checks" ref={tabsRef}>
           {tiles.map((t) => (
             <div key={t.k} className="p2-acctw" role="presentation">
@@ -149,7 +150,7 @@ export function AccountingChecks({ c, alone = false }: { c: Checks; alone?: bool
         </div>
         {tip && <p className="p2-xs p2-mut p2m-tip" role="note">{TIP[tip]}</p>}
         <div className="p2-accb" role="tabpanel" id={`${uid}-p`} aria-labelledby={`${uid}-t-${tab}`}>{body}</div>
-        <div className="p2-guard p2m-soft">{GUARD}</div>
+        {/* Task #725 (change 29): the guard note is behind the grey dot at the end of the lead line */}
       </div>
     </div>
   );

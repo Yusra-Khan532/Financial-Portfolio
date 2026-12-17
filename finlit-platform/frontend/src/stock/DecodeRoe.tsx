@@ -1,3 +1,4 @@
+import { NoteDot } from "../components/DotNote";
 import { useEffect, useId, useMemo, useState } from "react";
 import { DropChev } from "../components/DropChev";
 import { TabGroup } from "../components/TabGroup";
@@ -105,9 +106,9 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
           const total = score.total, v = total == null ? null : roeVerdict(total), b = v ? v.band : "na";
           return (
             <div className={"dp-stat dp-qs" + (v ? " " + b : " off")} data-band={b}>
-              <span className="k">ROE quality score</span>
+              <span className="k">ROE quality check</span>{/* task #725 (change 10): a check, so Prism stays the only company score on the page */}
               {total == null || !v ? <b className="dp-badge off">Not scored</b> : <>
-                <b className="dp-badge dp-qn" aria-label={`ROE quality score ${total} out of 100: ${v.colour.toLowerCase()}, ${v.word}`}>{total}<span className="dp-of"> / 100</span></b>
+                <b className="dp-badge dp-qn" aria-label={`ROE quality check ${total} out of 100: ${v.colour.toLowerCase()}, ${v.word}`}>{total}<span className="dp-of"> / 100</span></b>
                 <p className="dp-qv" role="status"><span className="dp-qm" aria-hidden="true">{v.mark}</span><span><b>{v.colour}: {v.word}</b><small>{v.range}</small></span></p>
                 <div className="dp-gauge" role="img" aria-label={`${total} on a scale of 0 to 100. Red under 50, orange 50 to 69, green 70 or more.`}>
                   <span className="dp-gz lo" /><span className="dp-gz mid" /><span className="dp-gz hi" />
@@ -126,13 +127,13 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
       <TabGroup label="Decoding ROE" hint="ROE by year shown here" views={[
         { key: "year", label: "ROE by year", content: <>
       <div className="card dp-card">
-        <div className="card-h"><h3><span className="ci"><Icon name="growth" /></span>ROE by year, reported and normalized</h3><span className="s">{view === "reported" ? "Dotted line: normalized" : "Dotted line: reported"} · ⚑ ring marks low-quality earnings</span></div>
+        <div className="card-h"><h3><span className="ci"><Icon name="growth" /></span>ROE by year, reported and normalized<NoteDot title="Normalized ROE">Normalized ROE removes exceptional items (after tax at the year's own tax rate) and profit from discontinued operations: normalized profit = net profit − exceptional items × (1 − tax rate) − discontinued profit.{years.some((y) => y.taxRateFallback && (y.exceptional ?? 0) !== 0) ? ` Where tax and pre-tax profit could not give a rate (${years.filter((y) => y.taxRateFallback && (y.exceptional ?? 0) !== 0).map((y) => y.label).join(", ")}), a ${nf(LIM.fallbackTaxRate * 100, 0)}% rate was assumed.` : ""}</NoteDot></h3><span className="s">{view === "reported" ? "Dotted line: normalized" : "Dotted line: reported"} · ⚑ ring marks low-quality earnings</span></div>
         {/* task #328 (developer file 27, change 6b): the chart at most 760 px wide; the legend and the note on normalized ROE beside it */}
         <div className="dp-roe"><div className="dp-roe-g">
         <RoeLines labels={labels} series={rowOrder} flags={years.map((y) => y.lowQuality)} notes={years.map((y) => y.why.roe?.short ?? null)} fmt={(v) => `${sg(v, 1)}%`} ariaLabel={`Return on equity by year, reported and normalized. ${years.map((y) => `${y.label}: reported ${y.roe == null ? "not available" : nf(y.roe, 1) + " per cent"}, normalized ${y.normRoe == null ? "not available" : nf(y.normRoe, 1) + " per cent"}`).join("; ")}`} />
         <div className="dp-aside">
         <ul className="dp-legend" aria-hidden="true"><li><i className="ln" style={{ background: "var(--c1)" }} />ROE, reported (circle)</li><li><i className="ln dot" style={{ color: "var(--c2)" }} />ROE, normalized (square)</li></ul>
-        <p className="faint dp-note">Normalized ROE removes exceptional items (after tax at the year's own tax rate) and profit from discontinued operations: normalized profit = net profit − exceptional items × (1 − tax rate) − discontinued profit.{years.some((y) => y.taxRateFallback && (y.exceptional ?? 0) !== 0) ? ` Where tax and pre-tax profit could not give a rate (${years.filter((y) => y.taxRateFallback && (y.exceptional ?? 0) !== 0).map((y) => y.label).join(", ")}), a ${nf(LIM.fallbackTaxRate * 100, 0)}% rate was assumed.` : ""}</p>
+        {/* Task #725 (change 29): the long note on normalized ROE is behind the grey dot at the end of the card title */}
         </div></div></div>
       </div>
         </> },

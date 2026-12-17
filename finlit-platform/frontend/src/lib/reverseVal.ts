@@ -137,15 +137,27 @@ export function growthMarginGrid(base: RvInputs, gs: number[], ms: number[]): (n
 export const around = (centre: number, step: number, each = 2): number[] => Array.from({ length: each * 2 + 1 }, (_, k) => Math.round((centre + (k - each) * step) * 100) / 100);
 
 export type Validation = { field: keyof RvInputs | "model"; text: string };
+/** Task #732 (QA Q21): each figure's name, for "Enter … as a number" when a box holds letters or is empty. */
+export const RV_NAME: Partial<Record<keyof RvInputs, string>> = { g: "revenue growth", marginN: "the final-year EBITDA margin", exitMultiple: "the exit multiple", r: "the discount rate",
+  rev0: "revenue", margin0: "today's EBITDA margin", taxPct: "the tax on operating profit", depPct: "depreciation", capexPct: "capital spending", nwcPct: "working capital", termG: "the long-run growth" };
 export function validateInputs(i: RvInputs): Validation[] {
   const out: Validation[] = [];
-  if (!(i.rev0 > 0)) out.push({ field: "rev0", text: "Revenue must be above zero." });
-  if (!(i.marginN > 0 && i.marginN <= 100)) out.push({ field: "marginN", text: "The EBITDA margin must be above 0% and at most 100%." });
-  if (!(i.margin0 > -100 && i.margin0 <= 100)) out.push({ field: "margin0", text: "Today's margin must be between −100% and 100%." });
-  if (!(i.exitMultiple > 0)) out.push({ field: "exitMultiple", text: "The exit multiple must be above zero." });
-  if (!(i.r > 0 && i.r < 100)) out.push({ field: "r", text: "The discount rate must be between 0% and 100%." });
+  // task #732 (QA Q21): a box with letters (or nothing) in it is named, instead of "The inputs give no usable value" or a range message
+  for (const k of Object.keys(RV_NAME) as (keyof RvInputs)[]) {
+    if (k === "termG" && i.terminal !== "perpetuity" && i.growthPath !== "fade") continue;
+    if (!Number.isFinite(i[k] as number)) out.push({ field: k, text: `Enter ${RV_NAME[k]} as a number.` });
+  }
+  const nan = new Set(out.map((o) => o.field));
+  const chk = (k: keyof RvInputs, bad: boolean, text: string) => { if (!nan.has(k) && bad) out.push({ field: k, text }); };
+  // task #732 (QA Q24): "above 0% and up to 100%" reads plainly; "between 0% and 100%" read as if 0 were allowed
+  chk("rev0", !(i.rev0 > 0), "Revenue must be above zero.");
+  chk("marginN", !(i.marginN > 0 && i.marginN <= 100), "The EBITDA margin must be above 0% and up to 100%.");
+  chk("margin0", !(i.margin0 > -100 && i.margin0 <= 100), "Today's margin must be above −100% and up to 100%.");
+  chk("exitMultiple", !(i.exitMultiple > 0), "The exit multiple must be above zero.");
+  chk("r", !(i.r > 0 && i.r < 100), "The discount rate must be above 0% and below 100%.");
+  chk("g", !(i.g > -100), "Revenue growth must be above −100% a year.");
   if (!(i.years === 5 || i.years === 10)) out.push({ field: "years", text: "Choose a 5 or 10 year window." });
-  if (i.terminal === "perpetuity" && !(i.r > (i.termG ?? 5))) out.push({ field: "r", text: "With a perpetuity, the discount rate must be above the long-run growth rate." });
+  if (!nan.has("r") && i.terminal === "perpetuity" && !(i.r > (i.termG ?? 5))) out.push({ field: "r", text: "With a perpetuity, the discount rate must be above the long-run growth rate." });
   if (!(i.shares > 0)) out.push({ field: "shares", text: "Shares outstanding are missing." });
   if (!(i.marketCap > 0)) out.push({ field: "marketCap", text: "The market value is missing." });
   return out;

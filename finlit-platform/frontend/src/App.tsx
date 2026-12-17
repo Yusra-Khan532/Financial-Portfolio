@@ -82,14 +82,14 @@ const Account = lazy(() => import("./pages/Account").then((m) => ({ default: m.A
 const Dashboard = lazy(() => import("./pages/Dashboard").then((m) => ({ default: m.Dashboard })));
 const Console = lazy(() => import("./pages/Console").then((m) => ({ default: m.Console })));
 const IpoPage = lazy(() => import("./pages/Ipo").then((m) => ({ default: m.IpoPage })));
-const DealsRedirect = lazy(() => import("./pages/Deals").then((m) => ({ default: m.DealsRedirect })));   // /deals -> /ipo?view=deals
+const DealsRedirect = lazy(() => import("./pages/Deals").then((m) => ({ default: m.DealsRedirect })));   // /deals -> /news?desk=deals (task #727)
 const IpoAllRedirect = lazy(() => import("./pages/IpoHistory").then((m) => ({ default: m.IpoAllRedirect })));   // task #329: /ipo/all -> /ipo?view=all
 const IpoReportPage = lazy(() => import("./pages/IpoReport").then((m) => ({ default: m.IpoReportPage })));
 const StatusPage = lazy(() => import("./pages/Status").then((m) => ({ default: m.StatusPage })));
 const ConcallMonitorPage = lazy(() => import("./pages/ConcallMonitor").then((m) => ({ default: m.ConcallMonitorPage })));
 const ResultsPage = lazy(() => import("./pages/Results").then((m) => ({ default: m.ResultsPage })));
 const QuarterResultsPage = lazy(() => import("./pages/QuarterResults").then((m) => ({ default: m.QuarterResultsPage })));
-const NewsPage = lazy(() => import("./pages/News").then((m) => ({ default: m.NewsPage })));
+const NewsPage = lazy(() => import("./newsFilings/NewsFilingsPage").then((m) => ({ default: m.NewsFilingsPage })));   // task #727: the News & filings pack, with the bulk & block deals desk
 // task #535: the FinLit News Journal (world and market news written by the team, beside the live exchange feed)
 const NewsJournalPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPage })));
 const NewsJournalPostPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPostPage })));
@@ -106,7 +106,7 @@ const WorldSectorsPage = lazy(() => import("./pages/WorldSectors").then((m) => (
 const WorldAlertsPage = lazy(() => import("./pages/WorldAlerts").then((m) => ({ default: m.WorldAlertsPage })));   // Global Desk Part 19 (docs/WORLD.md D117-D120, task #648)
 const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ default: m.WorldDigestPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
-const CompanyTimelinePage = lazy(() => import("./pages/CompanyTimeline").then((m) => ({ default: m.CompanyTimelinePage })));   // task #470
+const NewsSentimentsPage = lazy(() => import("./newsSentiments/NewsSentimentsPage").then((m) => ({ default: m.NewsSentimentsPage })));   // task #470; task #709: the V3 "Filing desk" pack
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
 const MfPortfolioPage = lazy(() => import("./pages/MfPortfolio").then((m) => ({ default: m.MfPortfolioPage })));
 const EtfPortfolioPage = lazy(() => import("./pages/EtfPortfolio").then((m) => ({ default: m.EtfPortfolioPage })));
@@ -225,8 +225,12 @@ export default function App() {
             <Route path="learn" element={<LearnHubPage />} />   {/* task #640: FinLit Learn docs (learn/) */}
             <Route path="learn/sectors" element={<Navigate to="/learn" replace />} />{/* task #640: a family has no page of its own (seo.REDIRECTS) */}
             <Route path="learn/economy" element={<Navigate to="/learn" replace />} />
+            <Route path="learn/indices" element={<Navigate to="/learn" replace />} />{/* task #723: the index docs and the tool guides, the same way */}
+            <Route path="learn/tools" element={<Navigate to="/learn" replace />} />
             <Route path="learn/sectors/*" element={<LearnDocPage />} />
             <Route path="learn/economy/*" element={<LearnDocPage />} />
+            <Route path="learn/indices/*" element={<LearnDocPage />} />
+            <Route path="learn/tools/*" element={<LearnDocPage />} />
             <Route path="fii-dii" element={<FiiDiiPage />} />
             <Route path="results" element={<ResultsPage />} />
             <Route path="results/quarter" element={<QuarterResultsPage />} />
@@ -247,9 +251,10 @@ export default function App() {
             <Route path="world/alerts" element={<WorldAlertsPage />} />{/* Global Desk Part 19: saved feeds, alerts and preferences (members; world_desk, then world_alerts) */}
             <Route path="world/digest" element={<WorldDigestPage />} />{/* Global Desk Part 19: the exposure digest (members; world_desk and world_alerts) */}
             <Route path="documents" element={<DocumentsPage />} />
-            {/* task #470: the Company timeline (filings, news, presentations, their filters and the Sentiment analysis), under Analyse a company */}
-            <Route path="timeline" element={<CompanyTimelinePage />} />
-            <Route path="timeline/:symbol" element={<CompanyTimelinePage />} />
+            {/* task #470: News sentiments (filings, news, presentations, their filters and the tone of their wording); task #709: rebuilt to the V3 "Filing desk"
+                pack and listed under Results, IPO & news; /timeline/<SYMBOL> opens it filtered to that company, with the company's own filings section below */}
+            <Route path="timeline" element={<NewsSentimentsPage />} />
+            <Route path="timeline/:symbol" element={<NewsSentimentsPage />} />
             <Route path="companies" element={<CompaniesPage />} />
             <Route path="companies/:letter" element={<CompaniesPage />} />
             <Route path="glossary" element={<GlossaryPage />} />

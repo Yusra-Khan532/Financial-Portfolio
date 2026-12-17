@@ -7,9 +7,9 @@ import type { IndexRow } from "./indices";
 
 export type LevelRow = { d: string; c: number; o?: number; h?: number; l?: number };
 export type MBar = { t: string; o: number | null; h: number | null; l: number | null; c: number; e50: number | null; e200: number | null };
-export type Range = "1M" | "6M" | "1Y" | "3Y" | "5Y";
-export const RANGES: readonly Range[] = ["1M", "6M", "1Y", "3Y", "5Y"];
-const MONTHS: Record<Range, number> = { "1M": 1, "6M": 6, "1Y": 12, "3Y": 36, "5Y": 60 };
+export type Range = "1M" | "3M" | "6M" | "1Y" | "3Y" | "5Y";
+export const RANGES: readonly Range[] = ["1M", "3M", "6M", "1Y", "3Y", "5Y"];   // task #748 P4 (01 §06): 3M added
+const MONTHS: Record<Range, number> = { "1M": 1, "3M": 3, "6M": 6, "1Y": 12, "3Y": 36, "5Y": 60 };
 export const CHART_IX = [{ code: "NIF50", label: "Nifty 50" }, { code: "SNSXSENSEX", label: "Sensex" }] as const;
 export type ChartIx = (typeof CHART_IX)[number]["code"];
 
@@ -43,9 +43,18 @@ export const rangeStart = (last: string, r: Range) => { const d = new Date(last 
 export function rangeOff(r: Range, from: string | null, to: string | null, name: string): string | null {
   if (!from || !to) return "No history stored yet";
   const start = rangeStart(to, r), grace = new Date(start + "T00:00:00Z"); grace.setUTCDate(grace.getUTCDate() + 7);
-  return from > grace.toISOString().slice(0, 10) ? `${name} history on FinLit starts ${dmy(from)}, so ${r} is not available` : null;
+  return from > grace.toISOString().slice(0, 10) ? `FinLit's stored ${name} history starts on ${dmy(from)}` : null;   // task #748 P4: the pack's words
 }
 export const inRange = <T extends { t: string }>(bars: readonly T[], r: Range): T[] => (bars.length ? bars.filter((b) => b.t >= rangeStart(bars[bars.length - 1].t, r)) : []);
+/** Task #748 P4 (01 §06 C54): today's live bar from the index feed, appended to the stored history when the feed is ahead of it. */
+export function withLive(rows: readonly LevelRow[], live: Pick<IndexRow, "date" | "close" | "open" | "high" | "low"> | undefined): LevelRow[] {
+  const last = rows[rows.length - 1];
+  if (!live?.date || live.close == null || !last || live.date <= last.d) return [...rows];
+  const ohlc = live.open != null && live.high != null && live.low != null;
+  if (ohlc) return [...rows, { d: live.date, c: live.close, o: live.open as number, h: live.high as number, l: live.low as number }];
+  // a close without its open, high and low would turn a candle chart into a line, so it is added only to a closes-only history
+  return last.o == null ? [...rows, { d: live.date, c: live.close }] : [...rows];
+}
 /** Candles or bars need each day's open, high and low; a range where any is missing draws a line. */
 export const hasOhlc = (bars: readonly MBar[]) => bars.length > 0 && bars.every((b) => b.o != null && b.h != null && b.l != null);
 
@@ -92,7 +101,8 @@ type St = { price?: number | null; change_pct?: number | null; market_cap?: numb
 export function breadth(stocks: readonly St[]): Breadth {
   const s = stocks.filter((x) => (x.price ?? 0) > 0 && x.change_pct != null);
   const up = s.filter((x) => (x.change_pct as number) > 0).length, down = s.filter((x) => (x.change_pct as number) < 0).length;
-  const w = s.filter((x) => (x.market_cap ?? 0) > 0), tw = w.reduce((a, x) => a + (x.market_cap as number), 0);
+  // task #748 P4 (07 options): size-weighted over companies above ₹100 Cr (market_cap is in ₹ crore)
+  const w = s.filter((x) => (x.market_cap ?? 0) >= 100), tw = w.reduce((a, x) => a + (x.market_cap as number), 0);
   const weighted = tw > 0 ? w.reduce((a, x) => a + (x.change_pct as number) * (x.market_cap as number), 0) / tw : null;
   // the typical member: the median move (a plain average is pulled far off by a few thin stocks that jump 20% on a small trade)
   const mv = s.map((x) => x.change_pct as number).sort((a, b) => a - b), mid = mv.length >> 1;

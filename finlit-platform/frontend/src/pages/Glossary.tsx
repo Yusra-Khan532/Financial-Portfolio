@@ -10,6 +10,7 @@ import { LETTERS, TERMS, TOPICS, search, type Term } from "../lib/glossary";
 import { DESC, EDU, FINLIT_WORDS, FOOT, SEARCH_HINT, badge, fmtCount, countLine, counts, firstLetter, letterCounts, pick, tabs, tiles, type Tab } from "../lib/glossaryPack";
 import { useDocTitle } from "../lib/title";
 import { GlossParts } from "../p1/gloss/GlossParts";
+import { YourBookmarks } from "../components/dashboard/NewsBlocks";
 import "../styles/sectors-pack.css";
 import "../styles/glossary-pack.css";
 
@@ -61,6 +62,7 @@ export function GlossaryPage() {
   }, []);
   useEffect(() => {   // a deep link #term-id opens that term at its letter
     const h = decodeURIComponent(location.hash.slice(1)), t = TERMS.find((x) => x.id === h);
+    if (h === "your-bookmarks") setTimeout(() => document.getElementById(h)?.scrollIntoView?.({ block: "start" }), 60);
     if (t) { setLetter(t.letter); setOpened(new Set([t.id])); setPages(TERMS.length); setTimeout(() => document.getElementById(t.id)?.scrollIntoView?.({ block: "start" }), 60); }
   }, []);
 
@@ -107,6 +109,8 @@ export function GlossaryPage() {
             <li><button type="button" aria-pressed={!topic} onClick={() => { setTopic(""); setTab("az"); fresh(); if (one) nav("/glossary"); }}><span>All topics</span><b>{fmtCount(C.terms)}</b></button></li>
             {TOPICS.map((tp) => <li key={tp}><button type="button" aria-pressed={topic === tp} onClick={() => { setTopic(tp); setTab("az"); fresh(); if (one) nav("/glossary"); }}><span>{tp}</span><b>{TERMS.filter((t) => t.topic === tp).length}</b></button></li>)}
           </ul>
+          {/* task #748: "Your bookmark" (task #315) moved here from the dashboard's old Learn section, which the 16 Dec pack removed; the Word of the Day link opens it */}
+          <div id="your-bookmarks" className="gp-bms"><YourBookmarks terms={TERMS} /></div>
         </aside>
 
         <section className="gp-main" aria-labelledby="gp-h">

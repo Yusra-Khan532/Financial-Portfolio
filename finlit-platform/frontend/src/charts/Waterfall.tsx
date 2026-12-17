@@ -5,6 +5,10 @@ import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 
 export type WfBar = { key: string; label: [string, string]; narrow?: [string, string]; value: number; kind: "total" | "delta" };
 
+/** Task #725 (change 18): a bar's one-word name on a narrow screen: a year-end ("Mar 2019") reads "FY19", a factor its first word ("Tax", "Interest",
+ *  "EBIT", "Asset", "Equity"); the full names stay in the formula above the chart. */
+export const oneWord = (label: [string, string]): string => { const m = /^[A-Z][a-z]{2} (?:19|20)(\d\d)$/.exec(label[0]); return m ? `FY${m[1]}` : label[0].split(" ")[0]; };
+
 /** Waterfall in plain SVG: the first ROE, one floating bar per factor (up or down, with the sign printed so colour is never the only signal), and the last ROE. */
 export function Waterfall({ bars, ariaLabel, height = 250 }: { bars: WfBar[]; ariaLabel: string; height?: number }) {
   const [wrap, W] = useWidth();
@@ -26,11 +30,15 @@ export function Waterfall({ bars, ariaLabel, height = 250 }: { bars: WfBar[]; ar
           const g = geo[i], y1 = Y(Math.max(g.from, g.to)), y2 = Y(Math.min(g.from, g.to)), fill = b.kind === "total" ? "var(--info)" : b.value >= 0 ? "var(--gain)" : "var(--loss)";
           return (
             <g key={b.key} opacity={hv == null || hv === i ? 1 : 0.5}>
-              {i > 0 && <line x1={X(i - 1) + bw / 2} x2={X(i) - bw / 2} y1={Y(geo[i - 1].to)} y2={Y(geo[i - 1].to)} stroke="var(--border-strong)" strokeDasharray="2 3" />}
+              {/* task #725 (change 11): each step is joined to the next by a solid line, and a light column runs down to zero under a step that floats */}
+              {b.kind === "delta" && Math.min(g.from, g.to) > 0 && <rect className="wf-col" x={X(i) - bw / 2} y={y2} width={bw} height={Math.max(0, Y(0) - y2)} rx={2} fill="var(--border)" opacity={0.55} />}
+              {i > 0 && <line className="wf-join" x1={X(i - 1) + bw / 2} x2={X(i) - bw / 2} y1={Y(geo[i - 1].to)} y2={Y(geo[i - 1].to)} stroke="var(--muted)" strokeWidth={1.4} />}
               <rect x={X(i) - bw / 2} y={y1} width={bw} height={Math.max(2, y2 - y1)} rx={3} fill={fill} />
               <text x={X(i)} y={y1 - 6} textAnchor="middle" fontSize="11" fontWeight={600} fill="var(--text)" stroke="var(--s1)" strokeWidth={3} paintOrder="stroke" strokeLinejoin="round" fontFamily="Inter Variable, Inter, monospace">{text(b)}</text>
-              <text x={X(i)} y={H - 22} textAnchor="middle" fontSize="11" fill="var(--muted)">{(tight && b.narrow ? b.narrow : b.label)[0]}</text>
-              <text x={X(i)} y={H - 10} textAnchor="middle" fontSize="11" fill="var(--muted)">{(tight && b.narrow ? b.narrow : b.label)[1]}</text>
+              {tight
+                ? <text className="wf-word" x={X(i)} y={i % 2 ? H - 10 : H - 22} textAnchor="middle" fontSize="11" fill="var(--muted)">{oneWord(b.label)}</text>   /* task #725 (change 18): one word, two staggered rows */
+                : <><text x={X(i)} y={H - 22} textAnchor="middle" fontSize="11" fill="var(--muted)">{b.label[0]}</text>
+                  <text x={X(i)} y={H - 10} textAnchor="middle" fontSize="11" fill="var(--muted)">{b.label[1]}</text></>}
               <rect x={X(i) - step / 2} y={pt - 14} width={step} height={H - pt + 14} fill="transparent" tabIndex={0} role="img" style={{ outline: "none" }} onMouseEnter={() => setHv(i)} onFocus={() => setHv(i)} onBlur={() => setHv(null)} aria-label={`${b.label.join(" ")}: ${b.kind === "total" ? text(b) : `${b.value > 0 ? "up " : b.value < 0 ? "down " : ""}${nf(b.value, 1)} percentage points`}`} />
             </g>
           );

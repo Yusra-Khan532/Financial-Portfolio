@@ -72,8 +72,9 @@ describe("02 Macro outlook (README 3.2)", () => {
   it("task #311: one estimate line (no method drop-down) above the backdrop; the enlarge button wraps only the chart", () => {
     const s = src("MacroOutlook.tsx");
     expect(s).not.toContain("How this reading is made");
-    expect(s.indexOf("{estimateLine(c)}")).toBeGreaterThan(0);
-    expect(s.indexOf("{estimateLine(c)}")).toBeLessThan(s.indexOf("<Backdrop"));
+    // task #725 (change 29): the one estimate line is the grey dot at the end of the section's description line, above the backdrop
+    expect(s).toContain("? estimateLine(c) : null;");
+    expect(s).toContain('note={estimate} noteTitle="Estimate"');
   });
 });
 

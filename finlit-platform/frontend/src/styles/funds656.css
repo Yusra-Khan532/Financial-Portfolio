@@ -20,7 +20,7 @@
 .fb-phone .mf-freq-bar .mf-freq-b, .fb-phone .mf-freq-bar .mf-freq-about { flex: none; min-height: 44px; }
 
 /* the search box in the filter row: its label above it, as the other filters have */
-.fbar .mf-search-w.fb-q { display: grid; gap: 4px; }
+.fbar .mf-search-w.fb-q { display: grid; gap: 6px; }   /* task #693: the same gap under the label as the row's other controls (filterbar656.css) */
 .fbar .mf-search { height: 38px; }
 .fbar .mf-search input { font-size: var(--fs-14); }
 .fb-sheet .mf-search { height: 44px; }

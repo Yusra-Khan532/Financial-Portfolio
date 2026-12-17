@@ -143,11 +143,11 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
     why: "It shows who controls the company, which affects how big decisions are made.",
   },
   "own-bought-sold": {
-    title: "Who bought and who sold",
+    title: "Who raised and who cut their stake",
     what: "For each group of owners, its share in the earliest quarter on record next to its share in the latest, with the difference spelled out.",
     x: "Share of the company's shares held, in per cent.",
     y: "The owner groups, one row each.",
-    read: "A group tagged 'Bought' holds more now than at the start, and one tagged 'Sold' holds less. The numbers are percentage points (pts).",
+    read: "A group labelled 'Raised' holds more now than at the start, and one labelled 'Cut' holds less. The numbers are percentage points (pts).",
     why: "It shows whether insiders and institutions have been adding to or cutting their stake over time.",
   },
 

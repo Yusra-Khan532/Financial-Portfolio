@@ -1,12 +1,14 @@
 """Load the docs into the database: the publish step of spec 11 (steps 5 and 7) for the content this package holds.
 
 sync(pool) runs after the migrations (Store.migrate) and whenever the package's data changes (content.content_hash). One transaction:
-  1. every doc of the list (377: 12 + 22 + 59 + 197 tree docs and the others) into `doc`; Phase 1 docs are 'live', the rest 'draft';
-  2. each Phase 1 view's sections into `doc_section`, run through the checks first: an error holds its section (or its Platinum block), a warning is
+  1. every doc of the list (383: 12 + 22 + 59 + 197 tree docs, 41 economy, 7 index and 45 tool-guide docs) into `doc`; published (phase 1, every doc
+     the Learn pack has written: all 383 in pack v44) docs are 'live', the rest 'draft';
+  2. each published view's sections (590 views: the 373 Quick views, every page but the ten single-child sub-industries, and their 217 Full reports) into `doc_section`, run through the checks first: an error holds its section (or its Platinum block), a warning is
      kept for review; every issue goes to `check_result`. A section whose text changed gets a new version; the old one stays, not current;
   3. the dated "What changed" lines into `doc_change` (once each, by line_key), held when a line fails the checks;
   4. FinLit AI's chunks (`ai_chunk`), rebuilt in the same transaction with the page's version, so the page and the AI never disagree.
-It never raises: a failure is logged and the site keeps the docs it had.
+It never raises: a failure is logged and the site keeps the docs it had. The views are built, checked and written one at a time (task #723: the pack
+holds 19 MB of text), so the sync never holds more than one doc's text at once.
 
 Rework point 5: the nightly job `learn-docs` (command refresh-learn-docs, after the morning's Sector Pulse build) calls sync(force=True) with the
 nightly data date, so the checks run again, FinLit AI's chunks carry the same date as the page, and every section that reads FinLit's data is
@@ -14,15 +16,24 @@ stamped with that night's date (doc_section.as_of).
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections import Counter
 from datetime import date, datetime, time, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from .. import jsonx
-from . import checks, chunker, content, templates, tree
+from . import checks, chunker, content, pack, templates, tree
 
 log = logging.getLogger(__name__)
+
+PACK_KEY = "learn:pack"      # flows_meta: the Learn pack the stored docs were last written from (task #723 follow-up)
+
+
+def pack_number(v: Any) -> Optional[int]:
+    """'v44' -> 44; None when there is no pack or the name has no number."""
+    digits = "".join(ch for ch in str(v or "") if ch.isdigit())
+    return int(digits) if digits else None
 
 
 def checked(doc: Dict[str, Any]) -> Tuple[Dict[str, Any], List[checks.Issue]]:
@@ -38,12 +49,11 @@ def checked(doc: Dict[str, Any]) -> Tuple[Dict[str, Any], List[checks.Issue]]:
     return doc, issues
 
 
-def views() -> List[Tuple[str, str, Dict[str, Any], List[checks.Issue]]]:
-    out = []
+def views() -> Iterator[Tuple[str, str, Dict[str, Any], List[checks.Issue]]]:
+    """Every published view, built and checked one at a time."""
     for doc_id, view in content.every_view():
         doc, issues = checked(content.stored(doc_id, view))
-        out.append((doc_id, view, doc, issues))
-    return out
+        yield doc_id, view, doc, issues
 
 
 def change_rows() -> List[Dict[str, Any]]:
@@ -84,10 +94,8 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
     dup = [s for s, n in slugs.items() if n > 1]
     if dup:
         raise ValueError(f"duplicate doc addresses: {dup[:5]}")        # spec 3: the loader stops on any duplicate address
-    built = {(doc_id, view): (doc, issues) for doc_id, view, doc, issues in views()}
-    first = {doc_id: doc for (doc_id, view), (doc, _) in built.items() if view == "quick"}
     for d in docs:
-        page = first.get(d["doc_id"]) or {}
+        page = content.head(d["doc_id"], "quick")
         status = "live" if d.get("phase") == 1 else "draft"
         await conn.execute(
             """INSERT INTO doc (doc_id, family, template, level, code, name, slug, canonical_slug, parent_ids, has_full_report, order_driven, synonyms, phase,
@@ -101,10 +109,12 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
                    classification_version = EXCLUDED.classification_version, content_hash = EXCLUDED.content_hash, updated_at = now()""",
             d["doc_id"], d["family"], d["template"], d["level"], d.get("code") or d["doc_id"], d["name"], d["slug"], d.get("canonical"),
             [d["parent_id"]] if d.get("parent_id") else [], bool(d.get("full_report")), bool(d.get("order_driven")), list(d.get("synonyms") or []),
-            d.get("phase"), status, page.get("title") or d["name"], page.get("eb") or content.eyebrow(d, "quick"), page.get("sub"), page.get("meta"),
-            content.GROUP_OF.get(d["doc_id"]), d.get("refresh"), d.get("publisher"), d.get("classification_version"), stamp)
+            d.get("phase"), status, page.get("title") or d["name"], content.eyebrow(d, "quick"), page.get("sub"), page.get("meta"),
+            content.GROUP_OF.get(d["doc_id"]) or d.get("group"), d.get("refresh"), d.get("publisher"), d.get("classification_version"), stamp)
     counts = {"docs": len(docs), "sections": 0, "new_versions": 0, "held": 0, "changes": 0, "chunks": 0}
-    for (doc_id, view), (doc, issues) in built.items():
+    # task #723 follow-up: sanitizing and checking the pack's 590 views is about 11 s of pure CPU; done in a worker thread, so the process that loads
+    # them (a new website container at start, or the nightly learn-docs job) keeps answering in the meantime instead of stalling for 11 s
+    for doc_id, view, doc, issues in await asyncio.to_thread(views):
         current = {r["section_key"]: r for r in await conn.fetch(
             "SELECT * FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current", doc_id, view)}
         keys = []
@@ -138,15 +148,13 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
         page_version = int(await conn.fetchval("SELECT coalesce(max(version), 1) FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current", doc_id, view))
         prefix = doc_id if view == "quick" else f"{doc_id}:full"
         await conn.execute("DELETE FROM ai_chunk WHERE doc_id = $1 AND view = $2", doc_id, view)
-        for c in chunker.chunks(doc, now.isoformat()):
-            if c["access"] not in ("free", "paid"):
-                continue
-            await conn.execute(
+        rows = [(f"{prefix}#{c['section_key']}", doc_id, view, c["section_key"], c["access"], now, c["answer_line"], c["text"], c["table_rows"],
+                 c["tokens_est"], page_version) for c in chunker.chunks(doc, now.isoformat()) if c["access"] in ("free", "paid")]
+        if rows:
+            await conn.executemany(
                 """INSERT INTO ai_chunk (chunk_id, doc_id, view, section_key, access, as_of, answer_line, text, table_rows, sources, tokens_est, page_version)
-                   VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'[]'::jsonb,$10,$11)""",
-                f"{prefix}#{c['section_key']}", doc_id, view, c["section_key"], c["access"], now, c["answer_line"], c["text"], c["table_rows"],
-                c["tokens_est"], page_version)
-            counts["chunks"] += 1
+                   VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'[]'::jsonb,$10,$11)""", rows)
+        counts["chunks"] += len(rows)
     # the sections that read FinLit's data carry the night's data date, written or not this time (rework point 5)
     await conn.execute("UPDATE doc_section SET as_of = $1 WHERE is_current AND cardinality(live_block_ids) > 0 AND as_of IS DISTINCT FROM $1", now)
     for r in change_rows():
@@ -163,13 +171,30 @@ async def sync(pool, force: bool = False, data_date: Optional[str] = None) -> Di
     """Write the docs when the package's content changed (or `force`), stamped with `data_date` (the nightly data date) when given. Never raises."""
     try:
         stamp = content.content_hash()
+        if not data_date:
+            # task #723 follow-up: a start-up sync (a new website or job process) stamps the live sections with the board's data date, not the
+            # clock; stamping "now" made the learn-docs probe see a date that is not the board's and run the job again after every release
+            from . import live
+            data_date = live.data_date()
+        mine = pack_number(pack.version())
         async with pool.acquire() as conn:
+            # task #723 follow-up: while a release rolls out, the website and the job processes run different code against one database. A process
+            # whose Learn pack is older than the one already written leaves the docs alone (seen live 14 Dec 2026: the old job code wrote the 52
+            # index and tool-guide docs back to draft, so they answered "no doc at this address"). The same or a newer pack writes as before.
+            held = await conn.fetchval("SELECT body->>'pack' FROM flows_meta WHERE key = $1", PACK_KEY)
+            if held is not None and mine is not None and pack_number(held) is not None and pack_number(held) > mine:
+                log.info("learn docs: pack %s already written; this process holds the older pack %s and leaves them alone", held, pack.version())
+                return {"skipped": True, "newer_pack": held}
             if not force:
                 have = await conn.fetchval("SELECT count(*) FROM doc WHERE content_hash = $1", stamp)
                 if have == len(tree.doc_list()):
                     return {"skipped": True}
             async with conn.transaction():
                 counts = await _write(conn, stamp, data_date)
+                if pack.version():
+                    await conn.execute("""INSERT INTO flows_meta (key, body, updated_at) VALUES ($1, $2::jsonb, now())
+                                          ON CONFLICT (key) DO UPDATE SET body = EXCLUDED.body, updated_at = now()""",
+                                       PACK_KEY, jsonx.dumps({"pack": pack.version(), "content_hash": stamp}).decode())
         log.info("learn docs loaded: %s", counts)
         return counts
     except Exception:
@@ -203,6 +228,8 @@ async def nightly(store) -> Dict[str, Any]:
     from . import live
     data_date = live.data_date()
     counts = await sync(store.pool, force=True, data_date=data_date)
+    from ..hotcache import bump_version          # task #728: the website's kept hub is built again on the next visit (never raises)
+    await bump_version(store, "learn")
     if counts.get("error"):
         return {"status": "failed", "error": "the docs could not be written; the stored docs stay as they were", "data_date": data_date}
     return {"status": "ok", "data_date": data_date, **counts}

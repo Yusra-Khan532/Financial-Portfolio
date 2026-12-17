@@ -9,7 +9,8 @@ const src = (p: string) => readFileSync(resolve(__dirname, "../..", p), "utf8");
 const css = src("styles/prism-trend-boxes.css");
 const rules = css.replace(/\/\*[\s\S]*?\*\//g, "");
 const rule = (sel: string) => { const i = rules.indexOf(sel + " {"); expect(i, sel).toBeGreaterThanOrEqual(0); return rules.slice(i, rules.indexOf("}", i)); };
-const S = ":root:root .pzr-rep :is(.pzr-cardtop, .pzt-clone)";
+// task #726 (change 12): the score card is laid out like the company report's card again (both views in one box), so these boxes are 02's only
+const S = ":root:root .pzr-rep .pzt-clone";
 
 describe("the Prism report's trend cards are boxes", () => {
   it("is loaded with the Prism report's shell, after its frame", () => {
@@ -46,7 +47,7 @@ describe("the Prism report's trend cards are boxes", () => {
   });
 
   it("the Trend map view is a box; on phones its padding leaves the map its width", () => {
-    expect(rule(".pzr-rep .pzt-mapblk")).toMatch(/border: 1px solid var\(--border\);.*background: var\(--s2\)/);
+    expect(rule(".pzr-rep .pzt-mapblk")).toMatch(/border: 1px solid var\(--border\);.*background: var\(--s1\)/);   // task #726 (change 9): the other boxes' light fill (was --s2)
     expect(rules).toMatch(/@media \(max-width: 560px\) \{ \.pzr-rep \.pzt-mapblk \{ padding: 14px 0 8px; \}/);
   });
 

@@ -200,6 +200,20 @@ async def test_list_filters_sorting_and_totals_counted_once(api, monkeypatch):
 
 
 @pytest.mark.integration
+async def test_sort_by_the_change_since_the_deal_727(api, monkeypatch):
+    """Task #727: the News & filings pack's deals table sorts by "Since deal". The order follows the change row() shows (IGIL +7.74%); a deal
+    whose change is not worked out (a split or bonus since, no close held) sorts last either way, never in the middle."""
+    monkeypatch.setattr(dealsapi, "today_ist", lambda: DAY)
+    for d in ("desc", "asc"):
+        j = (await api.get("/api/deals", params={"days": 7, "sort": "since", "dir": d})).json()
+        known = [x["sinceDealPct"] for x in j["rows"] if x["sinceDealPct"] is not None]
+        assert known == sorted(known, reverse=d == "desc") and known
+        firsts = [x["sinceDealPct"] is None for x in j["rows"]]
+        assert firsts == sorted(firsts), d                                       # every null after every figure
+    assert (await api.get("/api/deals", params={"sort": "bogus"})).status_code == 422
+
+
+@pytest.mark.integration
 async def test_coverage_and_csv(api, monkeypatch):
     monkeypatch.setattr(dealsapi, "today_ist", lambda: DAY)
     j = (await api.get("/api/deals", params={"days": 365})).json()
@@ -270,6 +284,7 @@ async def test_follow_a_share_and_a_client_and_get_one_notification_per_run(stor
         async with store.pool.acquire() as conn:
             n = await conn.fetch("SELECT title, body, link FROM notifications WHERE user_id = $1", uid)
         assert len(n) == 1 and n[0]["title"] == "New bulk or block deals: ACMESOLAR, IGIL"
+        assert n[0]["link"] == "/news?desk=deals&period=1d"                                              # task #727: the deals desk of News & filings
         body = n[0]["body"]
         assert body.count("IGIL:") == 3 and body.count("ACMESOLAR:") == 2 and "(block, ₹779.62 Cr)" in body        # each trade once: the bulk twins left out
         assert (await c.delete("/api/me/deal-follows/symbol/IGIL")).json()["symbols"] == []

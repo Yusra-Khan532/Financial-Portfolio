@@ -4,7 +4,7 @@ Source: the build prompt "Bulk & Block Deals (under the IPO section)", sent in t
 a sentence asking for two things is split. Status and evidence are filled in as each point is proven (see the pull request).
 
 ## Goal
-1. Add a **Bulk & Block Deals** page to finlitventures.com, opened from the IPO page as a third view next to "Now" and "All IPOs" (`/ipo?view=deals`).
+1. Add a **Bulk & Block Deals** page to finlitventures.com, opened from the IPO page as a third view next to "Now" and "All IPOs" (`/ipo?view=deals`). Since task #727 (14 Dec 2026) the page is the deals desk of News & filings, `/news?desk=deals`; the old address redirects there.
 2. `/deals` redirects there.
 3. It must be fully working on real exchange data,
 4. refreshed by a scheduled job,

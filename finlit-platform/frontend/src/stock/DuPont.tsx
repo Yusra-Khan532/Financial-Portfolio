@@ -1,3 +1,4 @@
+import { NoteDot } from "../components/DotNote";
 import { useMemo, useState } from "react";
 import { HScroll } from "../components/HScroll";
 import { Icon } from "../lib/icons";
@@ -43,7 +44,7 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
               tall beside a one-line formula, so the row was as tall as the box */}
           <div className="dp-top">
             <div className="dp-title">
-              <p className="faint dp-formula"><Icon name="info" /><span>ROE shows how efficiently a company turns equity into profit: <b>Net profit margin × Asset turnover × Equity multiplier</b></span></p>
+              <p className="faint dp-formula"><Icon name="info" /><span>ROE shows how efficiently a company turns equity into profit: <b>Net profit margin × Asset turnover × Equity multiplier</b><NoteDot>Worked out from the company's own statements, using each year-end balance sheet. Net profit is the part that belongs to the company's shareholders.</NoteDot></span></p>
             </div>
           </div>
           {/* task #502 (dev-44 R19: "Dense for most members" → "Open with the one-line read and the formula cards; tables on demand"): the read comes
@@ -106,7 +107,8 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
           {/* founder, 26 Nov 2026: "too much blank space" beside the summary. The summary runs the card's width, and its notes sit side by side under it */}
           <div className="dp-foot2">
             {d.words.slice(2).map((t, i) => <p className="dp-say faint" key={i}>{t}</p>)}
-            <p className="faint dp-note">Worked out from the company's own statements, using each year-end balance sheet. Net profit is the part that belongs to the company's shareholders. Information only, not investment advice.</p>
+            {/* Task #725 (change 29): the long note is behind the grey dot after the formula line; the disclaimer stays in view */}
+            <p className="faint dp-note">Information only, not investment advice.</p>
           </div>
           <DecodeRoe pl={f.data?.yearly.pl} bs={f.data?.yearly.bs} lender={lender} said={d.words} />
         </div>

@@ -131,7 +131,8 @@ def test_mapping_is_exact_against_dhans_file_and_the_names_the_site_shows():
             "NIF500": ("19", "Nifty 500"), "NIFMID150": ("1", "Nifty Midcap 150")}
     assert {k: (indices.DHAN_INDEX[k][0], indices.DHAN_INDEX[k][2]) for k in want} == want
     # names that only look alike are not matched: FinEdge's stale second SENSEX, and BSE rows Dhan names differently
-    for code in ("SNSXBSE30", "SNSXCOMDTY", "SNSXFINSER", "SNSXCONDIS", "SNSXSMLCAP", "SNSXMIDCAP", "NIFHEA2", "NIFLOWVOL50", "NIF50ARB"):
+    assert "SNSXBSE30" not in FEED and "SNSXBSE30" not in indices.DHAN_INDEX                              # dropped from the list (D-01)
+    for code in ("SNSXCOMDTY", "SNSXFINSER", "SNSXCONDIS", "SNSXSMLCAP", "SNSXMIDCAP", "NIFHEA2", "NIFLOWVOL50", "NIF50ARB"):
         assert code in FEED and code not in indices.DHAN_INDEX, code
 
 
@@ -191,6 +192,32 @@ def test_readings_take_the_move_from_previous_close_and_refuse_stale_or_far_leve
 
     renamed = {"items": [dict(FEED["NIF50"], name="Nifty 50 Equal Weight")]}                            # FinEdge reused the code: not followed
     assert indices.readings(got, {"NIF50": "13"}, "2885", renamed, None, now) == {}
+
+
+def test_the_move_comes_from_the_official_previous_close_when_dhans_is_wrong_or_missing():
+    """Task 748, D-01 (seen 16 Dec 2026): after the bell Dhan sent Sensex 83,536.51 with a net change of -0.81 (its "previous close" was
+    the day's own close) and several BSE indices with no change at all; FinEdge held the official 84,459.91 for 15 Dec."""
+    now = datetime(2026, 12, 16, 15, 40, tzinfo=IST)
+    sx = dict(FEED["SNSXSENSEX"], close=84459.91, points=-142.64, date="2026-12-15")
+    bx = dict(FEED["SNSXBANKEX"], close=71900.0, points=10.0, date="2026-12-15")
+    nf = dict(FEED["NIF50"], close=25900.6, points=-20.0, date="2026-12-15")
+    feed = {"items": [sx, bx, nf]}
+    ids = {"SNSXSENSEX": "51", "SNSXBANKEX": "69", "NIF50": "13"}
+    at = now - timedelta(minutes=10)
+    got = {("IDX_I", "51"): raw(83536.51, -0.81, at),
+           ("IDX_I", "69"): {"last_price": 71199.2, "net_change": 0, "last_trade_time": ltt(at), "ohlc": {"close": 71199.2}},
+           ("IDX_I", "13"): raw(25652.2, -248.4, at)}
+    out = indices.readings(got, ids, None, feed, None, now)
+    assert (out["SNSXSENSEX"]["points"], out["SNSXSENSEX"]["changePct"]) == (-923.4, -1.09)
+    assert (out["SNSXBANKEX"]["points"], out["SNSXBANKEX"]["changePct"]) == (-700.8, -0.97)
+    assert (out["NIF50"]["points"], out["NIF50"]["changePct"]) == (-248.4, -0.96)                      # Dhan agrees with FinEdge: Dhan's own
+    # FinEdge has already filed today: its close less its points is the previous close
+    filed = {"items": [dict(sx, close=83536.51, points=-923.4, date="2026-12-16")]}
+    assert indices.readings({("IDX_I", "51"): raw(83536.51, -0.81, at)}, {"SNSXSENSEX": "51"}, None, filed, None, now)["SNSXSENSEX"]["points"] == -923.4
+    # a FinEdge row too old to be the last session is not used: Dhan's figure stands
+    old = {"items": [dict(sx, date="2026-12-01")]}
+    assert indices.readings({("IDX_I", "51"): raw(83536.51, -0.81, at)}, {"SNSXSENSEX": "51"}, None, old, None, now)["SNSXSENSEX"]["points"] == -0.81
+    assert indices.stored_prev(None, now.date()) is None and indices.stored_prev(dict(sx, date="2026-12-17"), now.date()) is None
 
 
 # ------------------------------------------------------------------ the endpoint
@@ -370,3 +397,96 @@ def test_after_the_close_the_days_final_dhan_level_stays_in_place_of_a_lagging_c
     nxt = indices.overlay(feed, {"t": "2026-10-23T15:31:00+05:30", "q": q}, datetime(2026, 10, 26, 8, 0, tzinfo=IST))   # Monday morning: yesterday's
     assert nxt["items"][0]["close"] == 100.0
     assert indices.dhan_window(datetime(2026, 10, 23, 15, 40, tzinfo=IST)) and not indices.dhan_window(datetime(2026, 10, 23, 15, 41, tzinfo=IST))
+
+
+# ------------------------------------------------------------------ D-02: gaps in a stored history filled from Dhan's daily candles
+
+def _days(start: str, n: int, base: float = 80000.0, skip=lambda d: False):
+    d0, out, i = datetime.fromisoformat(start).date(), [], 0
+    while len(out) < n:
+        d = d0 + timedelta(days=i)
+        i += 1
+        if d.weekday() < 5 and not skip(d):
+            out.append(d)
+    return out
+
+
+def test_an_incomplete_history_is_told_and_filled_only_when_the_sources_agree():
+    today = datetime(2026, 12, 16).date()
+    whole = [{"d": d.isoformat(), "c": 100.0} for d in _days("2021-12-13", 1400)]
+    whole = [r for r in whole if r["d"] <= "2026-12-15"]
+    assert not indices.incomplete(whole, 5, today)
+    assert indices.incomplete(whole[-480:], 5, today)                                                   # starts Dec 2024 (Sensex)
+    holed = [r for r in whole if not ("2026-12-01" <= r["d"] <= "2026-12-10") and not ("2026-10-01" <= r["d"] <= "2026-10-20")]
+    assert indices.incomplete(holed, 5, today)                                                          # whole weeks missing lately
+    assert indices.incomplete([], 5, today)
+
+    dh = [{"d": r["d"], "c": 100.2, "o": 100.0, "h": 101.0, "l": 99.0} for r in whole]
+    rows, added = indices.fill_levels(holed, dh)
+    assert added == len(whole) - len(holed) and [r["d"] for r in rows] == [r["d"] for r in whole]
+    assert next(r for r in rows if r["d"] == "2026-12-08")["c"] == 100.2                                # a filled day: Dhan's
+    assert next(r for r in rows if r["d"] == "2026-12-15")["c"] == 100.0                                # a stored day: FinEdge's stands
+    far = [dict(x, c=110.0) for x in dh]                                                                 # 10% off: not the same index
+    assert indices.fill_levels(holed, far) == (holed, 0)
+    assert indices.fill_levels(holed[:5], dh)[1] == 0                                                   # too few shared days to tell
+    # Dhan's candles in the row shape; an inconsistent day range keeps the close only
+    c = indices.shape_candles([{"day": today, "open": 10, "high": 12, "low": 9, "close": 11}, {"day": today - timedelta(days=1), "open": 10, "high": 9, "low": 9, "close": 11},
+                               {"day": "x", "close": 1}, {"day": today, "close": 0}])
+    assert c == [{"d": "2026-12-15", "c": 11.0}, {"d": "2026-12-16", "c": 11.0, "o": 10.0, "h": 12.0, "l": 9.0}]
+
+
+class HistDhan(FakeDhan):
+    def __init__(self, candles, fail=False):
+        super().__init__(fail=fail)
+        self.candles, self.daily_asked = candles, []
+
+    async def daily(self, sid, seg, start, end, instrument="EQUITY", oi=False):
+        self.daily_asked.append((sid, seg, instrument))
+        if self.fail:
+            raise dhan.DhanError("/charts/historical: HTTP 503")
+        return self.candles
+
+
+async def test_sensex_history_gaps_are_filled_from_dhan_behind_the_first_visitor(monkeypatch):
+    now = datetime(2026, 12, 16, 18, 0, tzinfo=IST)
+    Clock(monkeypatch, now)
+    days = [d for d in _days("2021-12-13", 1400) if d.isoformat() <= "2026-12-15"]
+    stored = [d for d in days if d.isoformat() >= "2024-12-26" and not ("2026-12-01" <= d.isoformat() <= "2026-12-10")]
+
+    async def levels(app, code, years=5):
+        return {"rows": [{"quote_date": d.isoformat(), "close_price": 84000.0} for d in stored]}
+    monkeypatch.setattr(indices, "_fetch_levels", levels)
+    fake = HistDhan([{"day": d, "open": 84000.0, "high": 84100.0, "low": 83900.0, "close": 84010.0} for d in days])
+    _, c = live_app(fake)
+    first = (await c.get("/api/indices/SNSXSENSEX/history?years=5")).json()
+    assert first["from"] == "2024-12-26" and first["filled"] == 0                                       # FinEdge's at once; Dhan asked behind it
+    await settle()
+    assert fake.daily_asked == [("51", "IDX_I", "INDEX")]
+    b = (await c.get("/api/indices/SNSXSENSEX/history?years=5")).json()
+    assert b["from"] < "2022-01-01" and b["to"] == "2026-12-15" and b["filled"] == sum(1 for d in days if d.isoformat() >= b["from"] and d not in stored)
+    assert {"2026-12-08", "2026-12-09", "2026-12-10"} <= {r["d"] for r in b["rows"]}
+    assert len((await c.get("/api/indices/SNSXSENSEX/history?years=1")).json()["rows"]) < len(b["rows"])
+    await settle()
+    assert len(fake.daily_asked) == 1                                                                    # one saved copy serves every visitor
+
+
+async def test_a_whole_history_or_a_failing_dhan_leaves_finedges_rows(monkeypatch):
+    now = datetime(2026, 12, 16, 18, 0, tzinfo=IST)
+    Clock(monkeypatch, now)
+    days = [d for d in _days("2021-12-13", 1400) if d.isoformat() <= "2026-12-15"]
+
+    async def levels(app, code, years=5):
+        rows = days if code == "NIF50" else days[-300:]
+        return {"rows": [{"quote_date": d.isoformat(), "close_price": 25000.0} for d in rows]}
+    monkeypatch.setattr(indices, "_fetch_levels", levels)
+    fake = HistDhan([], fail=True)
+    _, c = live_app(fake)
+    assert (await c.get("/api/indices/NIF50/history")).json()["filled"] == 0
+    await settle()
+    assert fake.daily_asked == []                                                                        # whole: Dhan is not asked
+    await c.get("/api/indices/SNSXSENSEX/history")
+    await settle()
+    assert fake.daily_asked == [("51", "IDX_I", "INDEX")]
+    b = (await c.get("/api/indices/SNSXSENSEX/history")).json()
+    await settle()
+    assert b["filled"] == 0 and len(b["rows"]) == 300 and len(fake.daily_asked) == 1                     # the failure is saved: not asked again at once

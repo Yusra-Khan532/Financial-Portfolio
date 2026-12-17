@@ -55,8 +55,6 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "company", title: "Analyse a company", line: "One company in depth: report, rating, financials, forecasts", short: "Company", icon: "layers", items: [
     i("/research", "Company report", "A report for every listed company: score, financials, ratios", "search", { not: "/research/stress-lab" }),   // task #411 (bug 2, the same cause): Stress Lab has its own item
-    // task #470: the filings, news and presentations with their filters and the Sentiment analysis, moved here from the company report
-    i("/timeline", "News sentiments", "Filings, news and presentations with filters, and their sentiment", "notes", { added: "2026-11-29" }),
     i("/prism", "FinLit Prism", "A company’s financial health rated in four parts", "layers", { gold: true, model: true }),
     i("/outlook", "Profit and revenue forecasting", "Revenue and profit estimates from a company’s own history and its sector", "activity", { gold: true }),
     i("/research/stress-lab", "Stress Lab", "How a shock to crude, the rupee or rates would move a company’s earnings", "gauge"),
@@ -106,6 +104,9 @@ export const MENU: MenuGroup[] = [
     i("/concalls", "Concall monitor", "Earnings call investor presentations, AI summaries and upcoming result meets", "play", { added: "2026-11-21" }),   // task #278 (after the pack): joins the group whose line describes it
     i("/ipo", "IPO", "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns", "activity"),   // task #329: one page for the IPO calendar and All IPOs
     i("/news", "News & filings", "Exchange filings and headlines", "notes", { not: "/news/journal" }),   // task #535: the journal has its own item
+    // task #470: the filings, news and presentations with their filters and the tone of their wording; task #709 (Chinmay Jain, 13 Dec 2026: "remove it
+    // from analyse a company section and add it to the news section in the menu"): moved here from Analyse a company, right after News & filings
+    i("/timeline", "News sentiments", "Filings, news and presentations with filters, and their sentiment", "notes", { added: "2026-11-29" }),
     // task #535: world and market news written by the FinLit team, beside the live exchange feed
     i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "pencil", { added: "2026-12-05" }),   // task #553: the pen of header-menus.json
   ] },
@@ -121,7 +122,7 @@ export const MENU: MenuGroup[] = [
     i("/glossary", "Glossary", "Terms in plain words, with formulas", "book"),
     // MarketPulse ideas, item 6 (founder, 26 Nov 2026): lessons with quizzes, inside Learn; open to everyone like the rest of Learn
     i("/learn/fno-academy", "F&O Academy", "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator", "book", { added: "2026-11-29" }),
-    i("/dashboard#dsh-learn", "Your bookmark", "The words you bookmarked from Word of the Day, on your dashboard", "book"),   // task #315 (the team's name)
+    i("/glossary#your-bookmarks", "Your bookmark", "The words you bookmarked from Word of the Day, beside the glossary", "book"),   // task #315 (the team's name); task #748 moved it to the glossary
     // founder, 25 Nov 2026: the two Sector Pulse and Sector Rotation guides are off the Learn menu (and Find a page); they stay at their
     // addresses and open from the "full guide" link on Sector Pulse and Sector Rotation
     i("/blog", "Insights & blog", "Research notes and explainers", "spark"),

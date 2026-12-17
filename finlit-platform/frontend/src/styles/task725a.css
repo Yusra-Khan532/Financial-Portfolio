@@ -1,0 +1,153 @@
+/* Task #725 part A (company report pack of 14 Dec 2026): the page-wide rules and sections 01 to 10, under .co-report, after every sheet they adjust.
+   Each rule names its change number in the pack (01_changes.md). */
+
+/* 1. score history: 18 px of room between the date labels and the key under each chart */
+.co-report .scm216 .scm-lgd { margin-top: 18px; }
+
+/* 20. key risks: the closed bar's first line wraps onto a second line instead of being cut ("Interest cost rose 24.2% fro…") */
+@media (min-width: 701px) { .co-report .kq2 summary .lead { white-space: normal; overflow: visible; text-overflow: clip; padding: 8px 0; } }
+
+/* 32. quarter table: both changes in small type under each latest figure */
+.co-report .qtt-sub .qtt-subh { display: block; font: 500 var(--ui-fs-11)/1.3 var(--sans); color: var(--muted); text-transform: none; letter-spacing: 0; margin-top: 2px; }
+.co-report .qtt-sub .qtt-chgs { display: block; margin-top: 3px; font-size: var(--fs-12); line-height: 1.3; white-space: nowrap; }
+.co-report .qtt-sub .qtt-chgs .chg { font: 700 var(--fs-12) var(--mono); }
+.co-report .qtt-sub .qtt-chgs > i { font-style: normal; color: var(--faint); margin: 0 6px; }
+
+/* 59. no row holding only an enlarge button: the arrow sits at the right end of the row above, beside the legend (05, over the profit and loss table)
+   or beside the P/E · P/B · P/S switch (08, valuation history); the strip of its own is gone */
+.co-report .vh > .cz.cz-strip > .cz-slot { padding-top: 0; }
+.co-report .vh > .cz.cz-strip > .cz-slot > .cz-host > .tools { padding-right: 50px; }
+@media (min-width: 641px) {
+  .co-report .fin-tbl > .cz.cz-strip > .cz-slot { padding-top: 0; }
+  .co-report .fin-tbl > .cz.cz-strip > .cz-btn.cz-at-box { top: -54px; }
+  .co-report .card:has(> .fin-tbl) .legend { padding-right: 50px; }
+}
+
+/* 8. ratio history: a change of zero reads "No change", in grey */
+.co-report .dchip.flat { color: var(--muted); background: var(--s2); border-color: var(--border); font-weight: 500; }
+
+/* 47. all ratios: the nine groups stack in three columns at their own height (a 3-by-3 grid stretched a 3-ratio card to the height of a 10-ratio one) */
+@media (min-width: 900px) {
+  .co-report .grid.g3:has(> .card.rg) { display: block; column-count: 3; column-gap: 16px; }
+  .co-report .grid.g3 > .card.rg { break-inside: avoid; display: inline-block; width: 100%; box-sizing: border-box; margin: 0 0 16px; }
+}
+
+/* 44. reported vs normalized profit: an SVG with a ₹ Cr axis and grid lines; years below the base line, the normalized figure above each pair */
+.co-report .pr-chart.pr-svg { display: block; height: auto; overflow: visible; border-bottom: 0; margin-bottom: 0; padding: 6px 0 2px; }
+.co-report .pr-svg text { font-family: var(--sans); }
+.co-report .pr-svg rect.rep { fill: color-mix(in srgb, var(--text) 38%, transparent); }
+.co-report .pr-svg rect.nrm, .co-report .pr-svg text.pr-val { fill: var(--gold); }
+
+/* 45. profit tables: one box with a header row, a line after the item names, the latest year shaded, totals set apart, fold-out rows */
+.co-report table.pr-t.pr-box { border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--r-ctl); overflow: hidden; background: var(--s1); }
+.co-report table.pr-box th { background: var(--s2); border-bottom: 1px solid var(--border); padding: 9px 12px; }
+.co-report table.pr-box td { padding: 10px 12px; border-bottom: 0; border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent); }
+.co-report table.pr-box tbody tr:first-child td { border-top: 0; }
+.co-report table.pr-box :is(th, td):first-child { border-right: 1px solid var(--border-strong); padding-left: 14px; }
+@media (min-width: 900px) { .co-report table.pr-box :is(th, td):first-child { min-width: 300px; } }
+.co-report table.pr-box :is(th, td):last-child { background: color-mix(in srgb, var(--gold) 7%, var(--s1)); }
+.co-report table.pr-box th:last-child { background: color-mix(in srgb, var(--gold) 12%, var(--s2)); }
+.co-report table.pr-box tr.tot td { border-top: 1.5px solid var(--border-strong); background: color-mix(in srgb, var(--s2) 60%, var(--s1)); }
+.co-report table.pr-box tr.tot td:last-child { background: color-mix(in srgb, var(--gold) 12%, var(--s2)); }
+.co-report table.pr-box tr.sub td { font-size: var(--fs-14); padding-top: 8px; padding-bottom: 8px; }
+.co-report table.pr-box tr.sub td:first-child { padding-left: 44px; font-weight: 500; }
+.co-report table.pr-box tr:not(.sub):not(.pr-rpar) td:first-child { padding-left: 42px; }
+.co-report table.pr-box td.warn { font-weight: 700; }
+.co-report table.pr-box tr.pr-rkid[hidden] { display: none; }
+.co-report .pr-rt { all: unset; box-sizing: border-box; cursor: pointer; display: inline-grid; place-items: center; width: 20px; height: 20px; margin: -2px 8px 0 0; border-radius: var(--ui-r-mark); border: 1px solid var(--border-strong); background: var(--s1); vertical-align: middle; color: var(--text); }
+.co-report .pr-rt svg { display: block; transition: transform .2s; }
+.co-report .pr-rt[aria-expanded="true"] svg { transform: rotate(90deg); }
+.co-report .pr-rt:hover { border-color: var(--gold); }
+.co-report .pr-rt:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.co-report .pr-rt-n { cursor: pointer; display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: var(--ui-r-pill); background: var(--s2); border: 1px solid var(--border); font: 600 var(--ui-fs-11)/1.5 var(--sans); color: var(--muted); vertical-align: 2px; }
+
+/* 30. six checks: a 3-by-2 grid on a computer, each check closed until opened; a list on a phone */
+@media (min-width: 701px) {
+  .co-report .ec-checks.ec-six { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .co-report .ec-checks.ec-six > li { display: flex; min-width: 0; }
+  .co-report .ec-checks.ec-six > li > details { flex: 1; min-width: 0; }
+  .co-report .ec-checks.ec-six summary { flex-wrap: nowrap; }
+  .co-report .ec-checks.ec-six summary .nm { flex: 1 1 auto; min-width: 0; }
+  .co-report .ec-checks.ec-six .ei-facts { margin: 0; padding: 0 12px 12px 30px; font-size: var(--fs-13); line-height: 1.45; color: var(--muted); }
+}
+
+/* 51. earnings and cash: red flag, watch and investigate points two to a row, still closed until opened */
+.co-report .card.ec > .ec-flags { display: contents; }
+@media (min-width: 701px) {
+  .co-report .card.ec > .ec-flags.ec-flags2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; margin: 8px 0 14px; }
+  .co-report .card.ec > .ec-flags.ec-flags2 > details.ec-c { margin: 0; min-width: 0; }
+  .co-report .card.ec > .ec-flags.ec-flags2 > details.ec-c > summary { min-height: 44px; }
+}
+
+/* 23. forecast box (05): a light amber fill, a softer gold border, the gold left edge kept, a small shadow (light theme: the pack's values; dark theme: the same idea on the dark surface) */
+:root[data-theme="light"] .co-report .fin-top .fcst { background: linear-gradient(135deg, var(--ui-t725-fcst-a) 0%, var(--ui-t725-fcst-b) 100%); border: 1px solid var(--ui-t725-fcst-line); border-left: 5px solid var(--ui-t725-fcst-edge); box-shadow: 0 8px 22px -14px var(--ui-t725-fcst-shadow); }
+:root[data-theme="light"] .co-report .fin-top .fcst .fcst-h + .fcst-h { border-left-color: var(--ui-t725-fcst-split); }
+:root[data-theme="light"] .co-report .fin-top .fcst .fcst-chips button:not([aria-pressed="true"]) { background: var(--ui-t725-fcst-chip); }
+:root:not([data-theme="light"]) .co-report .fin-top .fcst { background: linear-gradient(135deg, color-mix(in srgb, var(--ui-t725-fcst-edge) 16%, var(--s1)) 0%, color-mix(in srgb, var(--ui-t725-fcst-edge) 9%, var(--s1)) 100%); border: 1px solid color-mix(in srgb, var(--ui-t725-fcst-line) 45%, var(--border)); border-left: 5px solid var(--ui-t725-fcst-edge); box-shadow: 0 8px 22px -14px var(--ui-t725-shadow-dark); }
+
+/* 48. side by side: the ratio tiles share the full height of the left column, so both columns end together */
+.co-report .hero .wrap > .kpis { align-self: stretch; align-content: stretch; }
+
+/* 49. Prism card: the four pillar cards grow to the bottom of the box */
+.co-report .pcx-sec.fund { display: flex; flex-direction: column; }
+.co-report .pcx-sec.fund > .pcx-fb { flex: 1 1 auto; grid-template-rows: auto 1fr; align-items: stretch; }
+.co-report .pcx-sec.fund > .pcx-fb > .pcx-cs { align-self: stretch; }
+.co-report .pcx-sec.fund > .pcx-fb > .pcx-cs > .pcx-grid { flex: 1 1 auto; grid-auto-rows: 1fr; align-content: stretch; }
+.co-report .pcx-sec.fund .pcx-grid > .pcx-card { align-content: space-between; }
+
+/* 43. segments: each insight a small tile (what it is, the segment, the key figure, a from-to line) */
+.co-report .mx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+.co-report .mx-it { display: flex; flex-direction: column; gap: 3px; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 10px 12px 11px; min-width: 0; --tc: var(--k1); }
+.co-report .mx-it.t-good { --tc: var(--gain); } .co-report .mx-it.t-warn { --tc: var(--k4); } .co-report .mx-it.t-mute { --tc: var(--faint); }
+.co-report .mx-it-l { display: flex; align-items: center; gap: 6px; font: 700 var(--ui-fs-11)/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--tc); }
+.co-report .mx-it-l i { width: 7px; height: 7px; border-radius: 50%; background: var(--tc); flex: none; }
+.co-report .mx-it-n { font: 600 var(--fs-14)/1.35 var(--sans); color: var(--text); overflow-wrap: anywhere; }
+.co-report .mx-it-f { font: 700 var(--fs-18)/1.25 var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
+.co-report .mx-it-s { font-size: var(--fs-12); line-height: 1.45; color: var(--muted); }
+@media (max-width: 700px) { .co-report .mx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .co-report .mx-tiles > .mx-it:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* 42. quarter flags card: fades in at the top middle of the screen, just under the section bar (no slide); one comparison table; insights with their meaning */
+.co-report .plf-note.plf-mid { position: fixed; top: var(--plf-top, 120px); left: 50%; right: auto; transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - var(--plf-top, 120px) - 16px); max-height: calc(100dvh - var(--plf-top, 120px) - 16px); animation: t725-fade .18s ease-out 1 backwards; }
+@keyframes t725-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .co-report .plf-note.plf-mid { animation: none; } }
+.co-report .plft { display: grid; border: 1px solid var(--border); border-radius: var(--r-ctl); overflow: hidden; background: var(--s1); margin: 10px 0 8px; }
+.co-report .plft-r { display: grid; grid-template-columns: minmax(150px, 1.15fr) repeat(var(--n), minmax(0, 1fr)); align-items: center; border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent); }
+.co-report .plft-r:first-child { border-top: 0; }
+.co-report .plft-h { background: var(--s2); align-items: end; }
+.co-report .plft-l { padding: 9px 14px; font: 600 var(--fs-13)/1.35 var(--sans); color: var(--text); }
+.co-report .plft-h .plft-l { font-size: var(--ui-fs-11); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.co-report .plft-c { padding: 9px 14px; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 1px; }
+.co-report .plft-c b { font: 700 var(--fs-13)/1.3 var(--sans); color: var(--plf-blue); }
+.co-report .plft-c.plft-c-y b { color: var(--plf-teal); }
+.co-report .plft-c small { font-size: var(--ui-fs-11-5); line-height: 1.35; color: var(--muted); }
+.co-report .plft-v { padding: 8px 14px; border-left: 1px solid var(--border); display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.co-report .plft-v svg { width: 16px; height: 16px; flex: none; }
+.co-report .plft-v b { font: 700 var(--fs-18)/1.2 var(--sans); }
+.co-report .plft-v.up { color: var(--gain); } .co-report .plft-v.dn { color: var(--loss); }
+.co-report .plft-x { background: color-mix(in srgb, var(--gold) 6%, transparent); }
+.co-report .plft-x .plft-l { font-weight: 500; color: var(--muted); }
+.co-report .plft-px em { font: 600 var(--fs-13)/1.3 var(--sans); font-style: normal; color: var(--text); }
+.co-report .plf-mid ul.plf-pis { list-style: none; margin: 8px 0 2px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.co-report .plf-mid li.plf-pi { display: flex; flex-direction: column; gap: 3px; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.co-report .plf-mid .plf-pi-l { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.co-report .plf-mid .plf-pi-l b { font: 600 var(--fs-13)/1.3 var(--sans); color: var(--text); }
+.co-report .plf-mid .plf-pi-l svg { width: 16px; height: 16px; flex: none; color: var(--gold); }
+.co-report .plf-mid .plf-pi-l .plf-tag { margin-left: auto; }
+.co-report .plf-mid .plf-pi-d { font-size: var(--ui-fs-12-5); line-height: 1.45; color: var(--muted); }
+@media (max-width: 700px) {
+  .co-report .plf-mid ul.plf-pis { grid-template-columns: minmax(0, 1fr); }
+  .co-report .plft-r { grid-template-columns: minmax(96px, 1fr) repeat(var(--n), minmax(0, 1fr)); }
+  .co-report :is(.plft-l, .plft-c, .plft-v) { padding-left: 9px; padding-right: 9px; }
+  .co-report .plft-v b { font-size: var(--ui-fs-15); }
+}
+
+/* 39. the same 32 px from the end of one section to the next section title: a section's last part adds no margin of its own below it
+   (09 ended with an 8 px margin, so the gap after it was 40 px) */
+.co-report section.block { padding-bottom: 0; }
+.co-report section.block > :last-child, .co-report section.block > :last-child > :last-child { margin-bottom: 0; }
+.co-report table.pr-box :is(th, td) { border-radius: 0; }
+.co-report .cz:has(table.pr-box) > .cz-btn { top: -44px; }   /* the enlarge button sits at the end of the table's heading line, not on the latest year */
+/* 59 in 10: the profit chart's enlarge button sits at the right end of the line above it (the chart has its own ₹ Cr axis title), not on a row of its own */
+.co-report .cz.cz-top:has(.pr-svg) > .cz-slot { padding-top: 0; }
+.co-report .cz.cz-top:has(.pr-svg) > .cz-btn { top: -46px; }
+.co-report .cz.cz-top:has(.pr-svg) { margin-top: 8px; }

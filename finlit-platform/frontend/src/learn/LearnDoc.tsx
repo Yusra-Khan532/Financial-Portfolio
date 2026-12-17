@@ -127,8 +127,10 @@ export function DocView({ doc }: { doc: DocPayload }) {
           <Link to={`${doc.to}?view=full`} aria-pressed={doc.view === "full"} className="lk-seg" replace>Full report{below && <span className="lk-acc lk-acc-gold">Gold</span>}</Link>
         </div>)}
       <div className="lk-meta">
-        {doc.as_of && <span>Data as of {new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(doc.as_of + "T00:00:00Z"))}</span>}
-        {doc.refresh && <span>Updated: {doc.refresh}</span>}
+        {/* task #723: an economy, index or tool-guide doc names its own release, date and source (the pack's meta line); a sector-family doc shows the
+            nightly data date */}
+        {doc.meta ? <span className="lk-pmeta" dangerouslySetInnerHTML={{ __html: cleanHtml(doc.meta) }} /> : doc.as_of && <span>Data as of {new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(doc.as_of + "T00:00:00Z"))}</span>}
+        {doc.refresh && !doc.meta && <span>Updated: {doc.refresh}</span>}
         <span>{doc.reading.minutes} min read · {doc.reading.sections} sections</span>
         <span className="lk-acts">
           <button type="button" className="lk-btn lk-btn-2" aria-pressed={skim} onClick={() => setSkim((x) => !x)} title="Show only the one-line answer that opens each section">Answers only · {doc.reading.answers_minutes} min</button>

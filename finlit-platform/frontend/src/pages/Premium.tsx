@@ -54,8 +54,8 @@ export function GoldLock({ title }: { title: string }) {
 }
 
 /** The heading of the Gold dashboards: the shared page header with the Gold badge. `children` is the description (inline content, not a paragraph); `meta`, a note under it (the disclaimer). */
-export function PremiumHead({ title, children, meta, art = "report", links, stats, learn, eyebrow }: { title: string; children?: ReactNode; meta?: ReactNode; art?: PhArtKind; links?: PhLink[]; stats?: PageHeaderProps["stats"]; learn?: PageHeaderProps["learn"]; eyebrow?: string }) {
-  return <PageHeader wrap plan="gold" title={title} description={children} meta={meta} art={art} links={links} stats={stats} learn={learn} eyebrow={eyebrow} />;
+export function PremiumHead({ title, children, meta, art = "report", links, stats, learn, eyebrow, aside, className }: { title: string; children?: ReactNode; meta?: ReactNode; art?: PhArtKind; links?: PhLink[]; stats?: PageHeaderProps["stats"]; learn?: PageHeaderProps["learn"]; eyebrow?: string; aside?: ReactNode; className?: string }) {
+  return <PageHeader wrap plan="gold" title={title} description={children} meta={meta} art={art} links={links} stats={stats} learn={learn} eyebrow={eyebrow} aside={aside} className={className} />;
 }
 
 export function PremiumHub() {

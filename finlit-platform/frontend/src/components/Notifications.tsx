@@ -97,29 +97,38 @@ export function AlertSummary({ items, onOpen, onClose }: { items: Notice[]; onOp
 /** Task #310 part E (05-phone.md, fix 3): a toast closes by itself after 6 seconds. */
 export const TOAST_MS = 6000;
 
+/** Task #732 (QA Q02): notices the member dismissed from a toast this visit; a page opened later in the same visit does not pop them again. */
+const DISMISSED = "finlit.alerts.dismissed";
+const readDismissed = (): Set<number> => { try { return new Set(JSON.parse(sessionStorage.getItem(DISMISSED) || "[]") as number[]); } catch { return new Set(); } };
+const addDismissed = (ids: number[]) => { try { const s = readDismissed(); ids.forEach((i) => s.add(i)); sessionStorage.setItem(DISMISSED, JSON.stringify([...s].slice(-200))); } catch { /* storage blocked: this page only */ } };
+
 export function AlertToasts() {
   const { user } = useAuth();
-  const { items, markRead } = useNotices();
+  const { items, markRead, ready } = useNotices();
   useBrowserNotify(items);
   const seen = useRef<Set<number> | null>(null);
   const [shown, setShown] = useState<Notice[]>([]);
   const nav = useNavigate();
   useEffect(() => {
     if (!user) { seen.current = null; setShown((s) => (s.length ? [] : s)); return; }
+    // task #732 (QA Q02): wait for the server's list before taking what is "already there". Seeded from the empty stand-in shown while it loads, every
+    // unread notice popped up as "new" on every page opened (the "3 new notices" card over a calculator's results), even after it was closed.
+    if (!ready) return;
     if (seen.current === null) { seen.current = new Set(items.map((n) => n.id)); return; } // what was already there when the page opened is not "new"
-    const fresh = items.filter((n) => !n.read && !seen.current!.has(n.id));
+    const gone = readDismissed();
+    const fresh = items.filter((n) => !n.read && !seen.current!.has(n.id) && !gone.has(n.id));
     if (!fresh.length) return;
     fresh.forEach((n) => seen.current!.add(n.id));
     setShown((s) => [...fresh.slice(0, 3), ...s].slice(0, 3));
     fresh.forEach((n) => setTimeout(() => setShown((s) => s.filter((x) => x.id !== n.id)), TOAST_MS));
-  }, [items, user]);
+  }, [items, user, ready]);
   if (!shown.length) return DEMO && user ? <DemoSeeder /> : null;
   return (
     <>
     {DEMO && <DemoSeeder />}
     <div className="alx-toasts" role="region" aria-label="New alerts" aria-live="polite">
       {/* QA 23 Nov (item 15): two or more at once are one card ("3 alerts triggered", the first names, Open my alerts), not a stack over the page */}
-      {shown.length > 1 ? <AlertSummary items={shown} onOpen={() => { setShown([]); nav("/alerts"); }} onClose={() => setShown([])} /> : shown.map((n) => { const lb = noticeLabels(n); return (
+      {shown.length > 1 ? <AlertSummary items={shown} onOpen={() => { setShown([]); nav("/alerts"); }} onClose={() => { addDismissed(shown.map((n) => n.id)); setShown([]); }} /> : shown.map((n) => { const lb = noticeLabels(n); return (
         <div className="alx-toast" key={n.id}>
           <span className="alx-ti"><Icon name="bell" /></span>
           <div className="alx-tb">

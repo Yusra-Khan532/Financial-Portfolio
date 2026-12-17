@@ -46,8 +46,16 @@ const C = 80, RA = 64, SW = 10, CAP = ((SW / 2) / RA) * (180 / Math.PI);   // ce
 export function SegRing({ parts, score, word, tone, hot, onHot, example = false, plain = false }: { parts: CardPart[]; score: number | null; word: string; tone: ScoreBand; hot: string | null; onHot: (k: string | null) => void; example?: boolean; plain?: boolean }) {
   const id = "pcr" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const arcs = ringArcs(parts.map((p) => ({ key: p.key, value: p.value })), 9);
+  // task #725 (change 2): the word under the number (AVERAGE) is drawn in the ring's 160-unit box, so a ring shown smaller than 160 px drew it under
+  // 11 px (9.8 px on the report). The ring's drawn scale is kept in --pcx-k (160 / its width), and the word's size never renders below 11 px.
+  const ringRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ringRef.current; if (!el || typeof ResizeObserver === "undefined") return;
+    const fit = () => { const w = el.getBoundingClientRect().width; if (w > 0) el.style.setProperty("--pcx-k", (160 / w).toFixed(3)); };
+    fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
+  }, []);
   return (
-    <span className="pcx-ring" aria-hidden="true">
+    <span className="pcx-ring" aria-hidden="true" ref={ringRef}>
       <svg viewBox="0 0 160 160">
         <defs><radialGradient id={`${id}d`} cx=".5" cy=".3" r=".85"><stop offset="0" stopColor="var(--dk-disc-1)" /><stop offset=".6" stopColor="var(--dk-disc-2)" /><stop offset="1" stopColor="var(--dk-disc-3)" /></radialGradient></defs>
         {Array.from({ length: 60 }, (_, i) => { const [x0, y0] = polar(C, C, 77.5, i * 6), [x1, y1] = polar(C, C, i % 5 === 0 ? 73.5 : 75.5, i * 6); return <line key={i} className={"pcx-tk" + (i % 5 === 0 ? " maj" : "")} x1={x0.toFixed(2)} y1={y0.toFixed(2)} x2={x1.toFixed(2)} y2={y1.toFixed(2)} />; })}

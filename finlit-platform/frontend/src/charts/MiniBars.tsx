@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { labelEvery, niceTicks } from "../lib/chartAxis";
+import { axisLabels } from "../lib/chartUnits";
 import { ChartZoom } from "../components/ChartZoom";
 
 export type BarSeries = { key: string; label: string; values: (number | null)[]; color: string };
@@ -34,15 +35,16 @@ export function MiniBars({ labels, series, mode = "single", fmt, height = 150, h
   let hi = Math.max(...labels.map((_, i) => pos(i)), 1e-9), lo = Math.min(...labels.map((_, i) => neg(i)), 0);
   const nice = fit ? niceTicks(lo, hi, H < 190 ? 3 : 4) : null;
   if (nice) { lo = nice[0]; hi = nice[nice.length - 1]; }
-  const pl = fit ? Math.max(30, Math.max(...(nice as number[]).map((t) => fmt(t).length)) * 6.6 + 10) : 46;
+  const pl = fit ? Math.max(30, Math.max(...axisLabels(nice as number[], fmt).map((t) => t.length)) * 6.6 + 10) : 46;
   const span = hi - lo || 1, X = (i: number) => pl + (i + 0.5) * ((W - pl - pr) / n), Y = (v: number) => pt + (1 - (v - lo) / span) * (H - pt - pb);
   const bw = Math.min(fit ? 24 : 15, ((W - pl - pr) / n) * (fit ? 0.62 : 0.5)), y0 = Y(0), k = series.length;
   const ticks = nice ?? (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
+  const tickText = axisLabels(ticks, fmt);   // task #725 (changes 6 and 28): one unit on the axis, no extra zeros
   const every = labelEvery(n, W - pl - pr, Math.max(...labels.map((l) => l.replace(/^(\w{3}) (\d{2})(\d{2})$/, "$1 '$3").length), 1), 6.8, fit ? 12 : 10);
   const chart = (
     <div className={"mb" + (fit ? " fit" : "")} ref={box} onMouseLeave={() => setHv(null)}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary ?? `${series.map((s) => s.label).join(", ")} by period`}>
-        {ticks.map((t, i) => <g key={i}><line x1={pl} x2={W - pr} y1={Y(t)} y2={Y(t)} stroke="var(--border)" strokeWidth={t === 0 ? 1.2 : 1} /><text x={pl - 6} y={Y(t) + 3.5} textAnchor="end" fontSize={fs} fill="var(--faint)" fontFamily="Inter Variable, Inter, monospace">{fmt(t)}</text></g>)}
+        {ticks.map((t, i) => <g key={i}><line x1={pl} x2={W - pr} y1={Y(t)} y2={Y(t)} stroke="var(--border)" strokeWidth={t === 0 ? 1.2 : 1} /><text x={pl - 6} y={Y(t) + 3.5} textAnchor="end" fontSize={fs} fill="var(--faint)" fontFamily="Inter Variable, Inter, monospace">{tickText[i]}</text></g>)}
         {labels.map((l, i) => {
           const on = hv === i || (hv == null && (highlight == null || highlight === i)) || !dim, op = on ? 1 : fit ? 0.62 : 0.38;
           let acc = 0, accN = 0;

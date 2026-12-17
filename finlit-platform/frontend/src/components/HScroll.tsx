@@ -104,7 +104,7 @@ export function HScroll({ children, className = "", label = "table", tall = fals
   const inner = (<>
       {head}
       {!barBottom && bar}
-      <div ref={box} className={"tw " + className + (tall ? " tw-tall" : "") + (pinBelow ? " tw-pin" : "") + (scrolled ? " is-scrolled" : "") + (max > 4 && pos < max - 1 ? " has-more" : "")}>{children}</div>
+      <div ref={box} className={"tw " + className + (tall ? " tw-tall" : "") + (pinBelow ? " tw-pin" : "") + (pinBelow && pinCells ? " tw-pincells" : "") + (scrolled ? " is-scrolled" : "") + (max > 4 && pos < max - 1 ? " has-more" : "")}>{children}</div>
       {barBottom && <div className="hs-bottom">{bar}</div>}
       {foot}
     </>);

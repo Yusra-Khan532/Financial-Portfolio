@@ -16,6 +16,8 @@ export type Fig = { value: number | null; why?: string | null; asOf?: string | n
 export type EtfRow = {
   symbol: string; name: string | null; gone: boolean; why?: string; isin?: string; fundHouse?: string | null; assetClass?: string | null; group?: string | null;
   category?: string | null; categoryLabel?: string | null; benchmark?: string | null; tracks: Track; twice: boolean; qty: number | null; value?: number | null; weight?: number | null;
+  /** task 748 D-06: held (units above zero) or followed only; the server's own flag, absent from an older answer */
+  held?: boolean;
   price?: number | null; previousClose?: number | null; changePct?: number | null; priceDate?: string | null;
   ret1y?: number | null; ret1yWhy?: string | null; ret3y?: number | null; ret3yWhy?: string | null; ret5y?: number | null; ret5yWhy?: string | null;
   /** task #183: Indian shares, gold, silver, shares abroad, debt or liquid (payout or growth for liquid ETFs) */ type?: EtfType;
@@ -24,7 +26,8 @@ export type EtfRow = {
 };
 export type EtfType = { key: "indian" | "gold" | "silver" | "abroad" | "debt" | "liquid"; word: string; badge: string; payout: boolean | null };
 export type Repeat = { key: string; label: string; symbols: string[] };
-export type EtfPortfolio = { plan: string; limit: number; count: number; items: EtfRow[]; basis: "value" | "equal"; repeats: Repeat[]; asOf: string | null; missingQty?: string[]; disclaimer: string };
+export type EtfPortfolio = { plan: string; limit: number; count: number; items: EtfRow[]; basis: "value" | "equal"; repeats: Repeat[]; asOf: string | null; missingQty?: string[]; disclaimer: string;
+  /** task 748 D-06 */ heldCount?: number; followedCount?: number };
 
 export type Top = { name: string; isin: string | null; symbol: string | null; /** NSE's industry, or "Listed abroad" (task #192) */ industry: string | null; w: number; etfs: string[]; abroad: boolean; size: string | null;
   score: { model: "prism"; score: number | null; label: string | null } | null; scoreWhy: string | null };

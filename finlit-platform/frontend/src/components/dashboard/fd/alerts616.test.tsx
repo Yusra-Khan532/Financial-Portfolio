@@ -4,15 +4,16 @@
 // link to Sector Pulse; Automatic N, Set by you N, Create an alert; phone switch Triggered · Your industries.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Notice } from "../../../lib/alerts";
-import { badge, counts, fired, isNew, tagOf, whenWord } from "../../../lib/fdAlerts";
+import { badge, counts, fired, isNew, stateRead, tagOf, whenWord } from "../../../lib/fdAlerts";
 import { FD_OWN, normaliseFdLayout, fdPreset } from "../../../lib/fdLayout";
 import type { YourGroup } from "../../../lib/yourSectors";
 import type { GroupRow } from "../../../lib/sectors";
-import { AlertsBody, AlertsFolded, AlertsTools, indsHead, type AlertsData, type Inds } from "./Alerts";
+import { AlertsBody, AlertsTools, indsHead, type AlertsData, type Held, type Inds } from "./Alerts";
+import { FdDrawerProvider } from "./Kit";
 
 afterEach(cleanup);
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
@@ -54,73 +55,102 @@ describe("the alerts' words (lib/fdAlerts)", () => {
   });
 });
 
-describe("Alerts (README, qa)", () => {
-  const tools = (d = DATA, open = true) => { const calls: string[] = []; render(<MemoryRouter><AlertsTools d={d} open={open} onToggle={() => calls.push("t")} menu={<a role="menuitem" href="/alerts">Open alerts</a>} /></MemoryRouter>); return calls; };
-  it("the header: N new, Automatic N, Set by you N, Create an alert, Hide", () => {
-    const calls = tools();
-    expect(screen.getByText("2 new")).toBeTruthy();
-    expect(screen.getByText("Automatic").textContent).toBe("Automatic 2");
-    expect(screen.getByText("Set by you").textContent).toBe("Set by you 1");
+describe("02 Alerts (task #748 P3: the Dashboard developer pack of 16 Dec, 01 spec §02)", () => {
+  const H: Held = { value: new Map([["RELIANCE", 450_000], ["TCS", 50_000], ["SBIN", 150_000]]),
+    names: new Map([["RELIANCE", { name: "Reliance Industries", ind: "Oil" }], ["TCS", { name: "Tata Consultancy Services", ind: "IT" }], ["526443", { name: "Ador Fontech", ind: "Welding" }]]) };
+  const more = [N(5, { symbol: "INFY", title: "INFY – revenue and profit growth are 59 points apart", body: "Revenue +35% and net profit +94% against the same quarter last year.", link: "/stocks/INFY#quarter", createdAt: "2026-12-10T06:00:00Z" })];
+  const D2: AlertsData = { ...DATA, list: fired([...NOTES, ...more]), own: 1 };
+  const many = fired([...NOTES, ...more, ...["SBIN", "526443", "HDFCBANK", "ITC", "WIPRO"].map((sym, i) => N(10 + i, { symbol: sym, title: `${sym} – revenue and profit growth are 30 points apart`, body: `Revenue +${10 + i}% and net profit −${5 + i}% against the same quarter last year.`, createdAt: `2026-12-0${2 + i}T06:00:00Z` }))]);
+  const body = (d: AlertsData = D2) => render(<MemoryRouter><FdDrawerProvider><AlertsBody d={d} h={H} /></FdDrawerProvider></MemoryRouter>);
+  const rows = () => [...document.querySelectorAll(".fd-atb tbody tr")].map((r) => [...r.querySelectorAll("td")].map((td) => td.textContent).slice(0, 5).join("|"));
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-16T09:00:00Z")); });
+  afterEach(() => { vi.useRealTimers(); try { localStorage.clear(); } catch { /* none */ } });
+
+  it("the header: Create an alert and All alerts → (01 §2 table), and the menu", () => {
+    render(<MemoryRouter><AlertsTools menu={<a role="menuitem" href="/alerts">Open alerts</a>} /></MemoryRouter>);
     expect(screen.getByRole("link", { name: "Create an alert" }).getAttribute("href")).toBe("/alerts");
-    const hide = screen.getByRole("button", { name: /^Hide/ });
-    expect(hide.getAttribute("aria-expanded")).toBe("true");
-    fireEvent.click(hide);
-    expect(calls).toEqual(["t"]);
+    expect(screen.getByRole("link", { name: "All alerts" }).getAttribute("href")).toBe("/alerts");
+    fireEvent.click(screen.getByRole("button", { name: "More for Alerts" }));
+    expect(screen.getByRole("menuitem", { name: "Open alerts" })).toBeTruthy();
   });
-  it("folded: the one line shows each alert and the industries line, and opens the section", () => {
-    let opened = 0;
-    render(<MemoryRouter><AlertsFolded d={DATA} onOpen={() => { opened++; }} /></MemoryRouter>);
-    const b = screen.getByRole("button");
-    expect(b.textContent).toMatch(/Your alertTCS.*ResultsRELIANCE.*Sector RotationRELIANCE.*5\sof your 30 industries changed state/);
-    fireEvent.click(b);
-    expect(opened).toBe(1);
+  it("C41: the summary bar: Results with profit up / down, Industry moves, Set by you, Newest", () => {
+    body();
+    const cells = [...document.querySelectorAll(".fd-asum .fd-sumc")].map((c) => c.textContent);
+    expect(cells[0]).toBe("Results21 profit up · 0 down");
+    expect(cells[1]).toBe("Industry moves1Sector Rotation alerts");
+    expect(cells[2]).toBe("Set by you11 triggered");
+    expect(cells[3]).toMatch(/^Newest/);
+    cleanup(); body({ ...D2, own: 0, list: D2.list.filter((a) => a.tag !== "Your alert") });   // none set, none triggered
+    expect(screen.getAllByRole("link", { name: "Create one" })[0].getAttribute("href")).toBe("/alerts");
   });
-  it("open: Triggered with tags, companies and date chips, the 'None set by you yet' line and Open alerts", () => {
-    render(<MemoryRouter><AlertsBody d={DATA} /></MemoryRouter>);
-    const col = document.querySelector('[data-p="fired"]') as HTMLElement;
-    const items = [...col.querySelectorAll(".fd-al li")];
-    expect(items).toHaveLength(3);
-    expect(items[1].textContent).toMatch(/^ResultsRELIANCE.*Profit grew much faster than revenue in the September quarter\.$/);
-    expect(items[1].querySelector("a")!.getAttribute("href")).toBe("/stocks/RELIANCE#quarter");
-    expect(within(col).getByText(/None set by you yet\. An alert can watch a price, a FinLit Prism score, a results date or a new filing\./)).toBeTruthy();
-    expect(within(col).getByRole("link", { name: "Open alerts →" }).getAttribute("href")).toBe("/alerts");
+  it("C42/C43: the filter counts groups; Biggest holding orders by value held, then newest; Newest by date, remembered", () => {
+    body();
+    expect(screen.getAllByRole("group", { name: "Which alerts" })[0].textContent).toBe("All · 4Results · 2Industry moves · 1Set by you · 1");
+    expect(rows()).toEqual([
+      "Results|RELIANCEReliance Industries|Profit grew much faster than revenueLatest quarter, year on year|₹4,50,000you hold|9 Dec",
+      "Industry|RELIANCEReliance Industries|Sector rotation: Petroleum ProductsIndustry|₹4,50,000you hold|20 Nov",
+      "Set by you|TCSTata Consultancy Services|TCS crossed ₹3,000Set by you|₹50,000you hold|5 days ago",
+      "Results|INFY|Profit +94% · revenue +35%Latest quarter, year on year|Following|6 days ago"]);
+    expect(document.querySelector(".fd-atb tbody tr:nth-child(4) .fd-aw .fd-up")!.textContent).toBe("Profit +94%");
+    fireEvent.click(screen.getByRole("button", { name: "Newest" }));
+    expect(rows().map((r) => r.split("|")[1])).toEqual(["TCSTata Consultancy Services", "INFY", "RELIANCEReliance Industries", "RELIANCEReliance Industries"]);
+    expect(localStorage.getItem("fd748-alert-order")).toBe("new");
+    cleanup(); body();
+    expect(screen.getByRole("button", { name: "Newest" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Results · 2" }));
+    expect(rows()).toHaveLength(2);
   });
-  it("open: the industries that changed state, from → to, with the share of the member's shares, 4 then Show all, and Sector Pulse", () => {
-    render(<MemoryRouter><AlertsBody d={DATA} /></MemoryRouter>);
-    const col = document.querySelector('[data-p="inds"]') as HTMLElement;
-    expect(col.querySelector(".fd-wsh")!.textContent).toBe("5 of your 30 industries changed state · week to 4 Dec");
-    let li = [...col.querySelectorAll(".fd-ch li")];
-    expect(li).toHaveLength(4);
-    expect(li[0].textContent).toBe("Auto Components4.8% of your sharesBouncing back→changed toBelow trend");
-    fireEvent.click(within(col).getByRole("button", { name: "Show all 5 ▾" }));
-    li = [...col.querySelectorAll(".fd-ch li")];
-    expect(li).toHaveLength(5);
-    expect(within(col).getByRole("link", { name: "Sector Pulse: your industries →" }).getAttribute("href")).toBe("/sectors");
+  it("C43: 5 rows (phone 4), then See all N alerts → and 'n more'; the panel groups by holding size, searches, and opens an alert with ← All alerts", () => {
+    body({ ...D2, list: many });
+    expect(rows()).toHaveLength(5);
+    expect(document.querySelector(".fd-amore")!.textContent).toBe("4 more · search and filter in the panel");
+    expect(read("components/dashboard/fd/fd.css")).toContain(".fd .fd-atb tbody tr:nth-child(n+5) { display: none !important; }");
+    fireEvent.click(screen.getByRole("button", { name: "See all 9 alerts" }));
+    const d = screen.getByRole("dialog", { name: "All alerts" });
+    expect([...d.querySelectorAll("h4")].map((h) => h.textContent)).toEqual(["Holdings over ₹3 lakh 2", "Holdings ₹1–3 lakh 1", "Holdings under ₹1 lakh 1", "Stocks you follow 5"]);
+    expect(within(d).getByText("Ador Fontech")).toBeTruthy();   // U-08: a BSE code is never the name
+    fireEvent.change(within(d).getByPlaceholderText("Search alerts by stock or what happened"), { target: { value: "INFY" } });
+    expect(d.querySelectorAll(".fd-arow")).toHaveLength(1);
+    fireEvent.click(d.querySelector(".fd-arow")!);
+    expect(within(d).getByText("Revenue +35% and net profit +94% against the same quarter last year.")).toBeTruthy();
+    fireEvent.click(within(d).getByRole("button", { name: "All alerts" }));
+    expect(d.querySelectorAll(".fd-arow").length).toBeGreaterThan(0);
   });
-  it("below Gold the industries column says it comes with Sector Pulse on Gold", () => {
-    render(<MemoryRouter><AlertsBody d={{ ...DATA, inds: { ...INDS, state: "locked", changed: [] } }} /></MemoryRouter>);
+  it("C43: a row opens that alert's detail in the panel", () => {
+    body();
+    fireEvent.click(document.querySelector(".fd-atb tbody tr")!);
+    const d = screen.getByRole("dialog", { name: "All alerts" });
+    expect(within(d).getByText("Profit grew much faster than revenue in the September quarter.")).toBeTruthy();
+    expect(within(d).getByRole("link", { name: "Company report" }).getAttribute("href")).toBe("/stocks/RELIANCE");
+  });
+  it("C44: the industries that changed state, sorted by your share: Industry | Your share | Last week → This week | Read; 4 rows and See all", () => {
+    body();
+    expect(screen.getByText("Your industries that changed state · week to 4 Dec")).toBeTruthy();
+    expect(screen.getByText("5 of your 30 · % = share of your shares")).toBeTruthy();
+    const tr = [...document.querySelectorAll(".fd-itb tbody tr")];
+    expect(tr).toHaveLength(4);
+    expect([...tr[0].querySelectorAll("td")].map((td) => td.textContent)).toEqual(["Auto ComponentsBouncing back → Below trend", "4.8%", "Bouncing back", "→", "Below trend", "▼ Weakened"]);
+    expect(tr[2].querySelector("td:last-child")!.textContent).toBe("● Mixed");
+    fireEvent.click(screen.getByRole("button", { name: "See all 5 industries" }));
+    expect(screen.getByRole("dialog", { name: "Your industries that changed state" }).querySelectorAll("tbody tr")).toHaveLength(5);
+    expect(stateRead("losing", "rising")).toBe("up");
+    expect(stateRead("rising", "sold_off")).toBe("down");
+    expect(stateRead(null, "rising")).toBe("mixed");
+  });
+  it("below Gold the industries part says it comes with Sector Pulse on Gold", () => {
+    body({ ...D2, inds: { ...INDS, state: "locked", changed: [] } });
     expect(screen.getByText(/How your industries moved comes with FinLit Sector Pulse, on the Gold plan\./)).toBeTruthy();
     expect(screen.getByRole("link", { name: "See plans" }).getAttribute("href")).toBe("/plans");
   });
-  it("phone: the switch Triggered · Your industries picks the column", () => {
-    render(<MemoryRouter><AlertsBody d={DATA} /></MemoryRouter>);
-    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Triggered", "Your industries"]);
-    fireEvent.click(screen.getByRole("tab", { name: "Your industries" }));
-    expect(document.querySelector(".fd-a2")!.getAttribute("data-ph")).toBe("inds");
-    expect(read("components/dashboard/fd/fd.css")).toMatch(/\.fd \.fd-a2\[data-ph="fired"\] > \.fd-ac:not\(\[data-p="fired"\]\)/);
-  });
-  it("opens by itself only on a new alert; otherwise as left; Hide / Show is kept with the account's layout", () => {
-    const dash = read("pages/Dashboard.tsx");
-    expect(dash).toMatch(/const alOpen = alSet \?\? \(al\.nNew > 0 \|\| L\.alertsOpen\);/);
-    expect(dash).toMatch(/setL\(\{ \.\.\.L, alertsOpen: next \}\)/);
-    expect(fdPreset("long").alertsOpen).toBe(false);
-    expect(normaliseFdLayout({ ...fdPreset("long"), alertsOpen: true }).alertsOpen).toBe(true);
-    expect(read("components/dashboard/fd/Alerts.tsx")).toMatch(/useLastVisit\("dash-alerts"\)/);
-    expect(FD_OWN.alerts?.has("alerts")).toBe(true);
-  });
-  it("describes what happened, never advises", () => {
-    render(<MemoryRouter><AlertsBody d={DATA} /></MemoryRouter>);
+  it("C45: the footnote; never advice; the Dashboard passes Your money's holdings", () => {
+    body();
+    expect(screen.getByText("Alerts describe reported numbers and past price moves. They are information, not investment advice.")).toBeTruthy();
     const text = document.body.textContent!.toLowerCase() + read("components/dashboard/fd/Alerts.tsx").toLowerCase() + read("lib/fdAlerts.ts").toLowerCase();
     expect(text).not.toMatch(/\b(buy|sell|should|recommend|accumulate)\b/);
+    const dash = read("pages/Dashboard.tsx");
+    expect(dash).toContain('{r.id === "alerts" && <AlertsBody d={al} h={alHeld} />}');
+    expect(read("components/dashboard/fd/Alerts.tsx")).toMatch(/useLastVisit\("dash-alerts"\)/);
+    expect(FD_OWN.alerts?.has("alerts")).toBe(true);
+    expect(normaliseFdLayout({ ...fdPreset("long"), alertsOpen: true }).alertsOpen).toBe(true);   // the saved field stays readable
   });
 });

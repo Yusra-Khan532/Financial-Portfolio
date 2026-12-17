@@ -54,14 +54,7 @@ describe("task #660 J: text at 4.5:1 or more (SW-n8)", () => {
     expect(ratio(mix(hex("#199e70"), hex("#F9F8F5"), 0.45), DPAGE)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("News sentiments: 'Report' and 'PDF' (4.27:1 light, 4.47:1 dark before)", () => {
-    const css = src("styles/company-timeline.css");
-    for (const sel of [".ctl-rep", ".ctl-open"]) expect(rule(css, sel)).toContain("color: color-mix(in srgb, var(--k1) 80%, var(--text))");
-    expect(ratio(hex("#2a78d6"), CARD)).toBeLessThan(4.5);
-    expect(ratio(mix(hex("#2a78d6"), TEXT_L, 0.8), CARD)).toBeGreaterThanOrEqual(4.5);
-    expect(ratio(mix(hex("#3987e5"), hex("#F9F8F5"), 0.8), DCARD)).toBeGreaterThanOrEqual(4.5);
-  });
-
+  // task #709: the News sentiments page was rebuilt (newsSentiments/); its colours are the pack's tokens, checked at 4.5:1 in newsSentiments/tone709.test.tsx
   it("Why we exist and Services: the step numbers 01 to 04 are in the faint text colour (2.08:1 before)", () => {
     expect(rule(src("styles/premium.css"), ".feat .num")).toContain("color: var(--faint)");
     expect(ratio(hex("#BCB093"), CARD)).toBeLessThan(4.5);
@@ -84,8 +77,7 @@ describe("task #660 J: text at 4.5:1 or more (SW-n8)", () => {
     }
   });
 
-  it("Results: the band names over the companies table ('Revenue' 3.72:1) and the 'Yours' label (3.58:1) are darkened toward the text colour", () => {
-    expect(src("styles/companies-table.css")).toContain(".cx-t thead tr.cx-bands th.kit-band { color: color-mix(in srgb, var(--cxc) 60%, var(--text));");
+  it("Results: the 'Yours' label (3.58:1) is darkened toward the text colour (the old companies table's band names left with task #710)", () => {
     expect(rule(src("styles/results-pack.css"), ".rs-yours")).toContain("color: color-mix(in srgb, var(--k1) 60%, var(--text))");
     const K1 = hex("#2a78d6");
     expect(ratio(K1, mix(K1, CARD, 0.11))).toBeLessThan(4.5);
@@ -130,8 +122,6 @@ describe("task #660 J: no empty space at the bottom of boxes in a row (SW-n9)", 
   // stretched to the tallest box in the row, the shorter boxes ended with 47 to 236 px of nothing (Dashboard 81/81/236/47, fund page 55 to 165,
   // ETF "Your portfolios" 87, EPS growth 85); each row now lets every box end with its own content
   it.each([
-    ["components/dashboard/fd/fd.css", ".fd .fd-wk"],
-    ["components/dashboard/fd/fd.css", ".fd .fd-nw"],
     ["styles/mfOtherHoldings635.css", ".msr .msr-oh-cards"],
     ["styles/mfOtherHoldings635.css", ".msr .msr-oh-three"],
     ["styles/eps.css", ".eps-top"],
@@ -141,5 +131,15 @@ describe("task #660 J: no empty space at the bottom of boxes in a row (SW-n9)", 
     expect(r).toContain("display: grid");
     expect(r).toContain("align-items: start");
     expect(r).not.toContain("align-items: stretch");
+  });
+  // Task #748 P3 (the Dashboard developer pack of 16 Dec, 01 §03/§04 and U-09 "Equal-height columns, lists that fill spare height"): the Dashboard's
+  // week and news columns are equal height again, and the space is never empty: See all sits at the foot, a column with one row fills the rest with
+  // a quiet note, and an empty column puts its icon and line in the middle.
+  it("the Dashboard's week and news columns are equal height and fill their space (task #748 P3)", () => {
+    const css = src("components/dashboard/fd/fd.css");
+    for (const sel of [".fd .fd-wk", ".fd .fd-nw"]) expect(rule(css, sel)).toContain("align-items: stretch");
+    expect(rule(css, ".fd .fd-wp > .fd-seeall")).toContain("margin-top: auto");
+    expect(rule(css, ".fd .fd-wempty")).toContain("flex: 1");
+    expect(rule(css, ".fd .fd-nfill")).toContain("flex: 1");
   });
 });

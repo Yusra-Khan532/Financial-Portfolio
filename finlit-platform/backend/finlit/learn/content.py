@@ -1,8 +1,20 @@
-"""Each Phase 1 doc's stored form: {doc_id, title, eb, sub, meta, type, sections: [...]} per view, plus its "What changed" lines.
+"""Each published doc's stored form: {doc_id, title, eb, sub, meta, type, template, sections: [...]} per view, plus its "What changed" lines.
 
-Doc text: the pack's six sample docs are used as given (data/samples/*.stored.json, cleaned by sanitize.py). Every other Phase 1 doc takes its
-structure from its template (data/templates.json). A section whose catalog block reads FinLit's own data is filled when the page is asked for
-(live.py, marked `live`); a section with no text yet is `writing`: the page says it is being written, and nothing is invented in its place.
+Doc text (task #723): the team's Learn pack v44 (pack.py), the analyst-written text of all 383 pages and both views, which replaces every earlier pack
+and the six v1 samples in full. Each section is cleaned (sanitize.py), keeps the access the template gives its key (the pack's own access for the keys
+a template does not list; the two never disagree, tests check it) and goes through the pre-publish checks in the loader.
+
+A few sections are not stored as written, because what they show must be per member or per night (the rules task #640 set for its samples, now for
+every doc):
+  - For you (`you`) is always the live block from the member's own portfolio; the pack's placeholder is never stored (the pack's README, rule 4).
+  - What changed (`changed`) is the live list of the doc's dated lines (doc_change rows, read from the pack's own lines), with "New" marks for the
+    member; on the Indian economy hub it is the feed of every doc.
+  - In a sector, industry or sub-industry Quick view, At a glance, Where it stands now and Sources read FinLit's nightly data (rework point 5), so the
+    page, the hub and FinLit AI show one data date; Sources keeps the official sources the analyst listed. A macro map's At a glance and Sources do
+    the same (the macro map block); its Where it stands now stays as written, since Sector Pulse has no macro-sector row.
+  - The economic calendar's Coming up (`up`) and the economy hub's Next releases (`next`) are the live calendar, so a date that has passed never shows
+    as coming.
+A doc the pack has not written (none in v44) is built from its template with "being written" sections; nothing is invented in their place.
 """
 from __future__ import annotations
 
@@ -12,30 +24,27 @@ from datetime import date
 from functools import lru_cache
 from typing import Any, Dict, List, Optional, Tuple
 
-from .. import jsonx
-from . import sanitize, templates, tree
+from . import pack, sanitize, templates, tree
 from .tree import DATA
 
-# The sample docs and where they live (their own ids, A-IN050102002 / A-IN070201, were the NSE codes; FinLit's ids come from the address).
+# Two docs the tests and the entry points name (acceptance check 8 runs with HDFC Bank and Bharat Electronics).
 PSB = "A-B-financial-services--banks--private-sector-bank"
 AD = "A-I-capital-goods--aerospace-defense"
-SAMPLES: Dict[str, Tuple[str, str]] = {"bank": (PSB, "quick"), "bankf": (PSB, "full"), "cpi": ("B05", "quick"), "ad": (AD, "quick"),
-                                       "adf": (AD, "full"), "trade": ("B33", "quick")}
 
-# The economy directory's groups (the hub preview's ECON list, the team's words): the question each doc answers.
+# The economy directory's groups: the v44 preview's ECON list (frontend/index.html), the question each doc answers. All 41 economy docs, each once.
 ECON_GROUPS = [
     ("RBI and rates", ["B03", "B04"]), ("Inflation", ["B05", "B06"]),
     ("Growth and activity", ["B07", "B08", "B09", "B10", "B11", "B35"]),
     ("Spending and demand", ["B19", "B21", "B22", "B20", "B23"]),
-    ("Money flows", ["B24", "B25", "B31", "B32"]),
+    ("Money flows", ["B24", "B25", "B41", "B31", "B32"]),
     ("Trade and the rupee", ["B12", "B33", "B13", "B14"]),
-    ("Government", ["B18", "B17"]), ("Banks and jobs", ["B15", "B16"]),
-    ("World", ["B28", "B26", "B27"]),
+    ("Government", ["B18", "B17", "B36", "B37", "B38"]), ("Banks and jobs", ["B15", "B16"]),
+    ("World", ["B28", "B26", "B40", "B39", "B27"]),
     ("Whole market", ["B01", "B02", "B29", "B30", "B34"]),
 ]
 GROUP_OF = {d: g for g, ids in ECON_GROUPS for d in ids}
 
-# Sections whose catalog block reads FinLit's own data (live_blocks/catalog.json), by template: filled per request by live.py.
+# Sections whose catalog block reads FinLit's own data (live_blocks/catalog.json), by template: used for a doc the pack has not written.
 LIVE: Dict[str, Dict[str, str]] = {
     "T1": {"glance": "t1_glance", "changed": "changes", "cos": "companies", "now": "now", "you": "for_you", "src": "sources"},
     "T1-M": {"glance": "macro_glance", "inside": "children", "src": "sources"},
@@ -49,53 +58,35 @@ LIVE: Dict[str, Dict[str, str]] = {
     "T11": {"src": "sources"},
     "T13": {"changed": "changes", "src": "sources"},
 }
-# In the sample docs, these sections are always the live block, whatever the sample holds: For you shows the member's own data (spec 6.9, never a
-# sample), What changed is the doc_change rows with "New" marks (spec 6.8).
-SAMPLE_LIVE = {"you": "for_you", "changed": "changes"}
-# Task #640 rework (point 5): in a sector-family sample (T1), the sections that show FinLit's own nightly data read it on every request, like any other
-# T1 doc, so their figures and dates move with the nightly data instead of staying at the day the sample was written (its tiles said "9 Dec close"
-# while the page said 8 Dec and the hub 11 Dec). At a glance and Where it stands now are the live blocks alone (the sample's frozen tiles and its
-# Platinum sample blocks are not kept); Sources and dates keeps the official sources the analyst listed and takes FinLit's own data rows, with their
-# nightly date, from the live block (the sample's own "FinLit price ... data, 9 Dec 2026 close" line is dropped).
-SAMPLE_LIVE_T1 = {"glance": "t1_glance", "now": "now", "src": "sources"}
-FINLIT_DATA_LINE = re.compile(r"<li>(?:(?!</li>)[\s\S])*?\bFinLit (?:price|company pages)(?:(?!</li>)[\s\S])*?</li>")
+# In a written doc's Quick view, the sections that are always the live block, whatever the pack holds (see the module note).
+WRITTEN_LIVE = {"you": "for_you", "changed": "changes"}
+WRITTEN_LIVE_BY_TEMPLATE = {"T6": {"changed": "hub_feed", "next": "calendar"}, "T7": {"up": "calendar"}}
+WRITTEN_LIVE_A = {"sector": {"glance": "t1_glance", "now": "now", "src": "sources"}, "industry": {"glance": "t1_glance", "now": "now", "src": "sources"},
+                  "sub": {"glance": "t1_glance", "now": "now", "src": "sources"}, "macro": {"glance": "macro_glance", "src": "sources"}}
+FINLIT_DATA_LINE = re.compile(r"<li>(?:(?!</li>)[\s\S])*?\bFinLit (?:price|company|data|screener|index|Sector Pulse|Sector Rotation|own)(?:(?!</li>)[\s\S])*?</li>")
 
-# The hub feed (importance 1, spec 11 step 5): the preview's FEED, by sample doc and date; and two lines for docs that have no sample, in the
-# preview's own words with the official source the samples give for the same fact.
-FEED = {("ad", "8 Dec"), ("bank", "8 Dec"), ("trade", "4 Dec"), ("trade", "25 Nov"), ("ad", "19 Nov"), ("cpi", "12 Nov")}
-EXTRA_CHANGES = [
-    ("B03", "2026-12-04", 'Repo rate raised by 0.50 point to <b>6.00%</b>, by a 5–1 vote. <a class="kd-lk2" href="https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116">RBI resolution</a>',
-     "policy", 1, {"publisher": "RBI", "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"}),
-    ("B12", "2026-11-13", 'Goods exports hit a record <b>$49.47 bn</b> in October; the goods deficit was $39.88 bn. <a class="kd-lk2" href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2335914">Ministry of Commerce</a>',
-     "release", 1, {"publisher": "Ministry of Commerce", "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2335914"}),
-]
+# The hub feed (importance 1, spec 11 step 5): the preview's FEED (unchanged in v44), by doc and day; the first line of that day in the doc's What changed.
+FEED = {(AD, "8 Dec"), (PSB, "8 Dec"), ("B03", "4 Dec"), ("B33", "4 Dec"), ("B33", "25 Nov"), (AD, "19 Nov"), ("B12", "13 Nov"), ("B05", "12 Nov")}
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-CONTENT_YEAR = 2026          # the samples' lines are dated "8 Dec": the pack is dated 11 Dec 2026
-
-
-@lru_cache(maxsize=None)
-def sample(key: str) -> Dict[str, Any]:
-    return jsonx.loads((DATA / "samples" / f"{key}.stored.json").read_text(encoding="utf-8"))
+CONTENT_YEAR = 2026          # the pack's lines are dated "8 Dec": the pack is dated 13-14 Dec 2026
 
 
 def published_slugs() -> Dict[str, str]:
-    """Every address a doc link may point to now (Phase 1 docs), with a single-child sub-industry's own address -> its industry page."""
-    out = {}
-    for d in tree.phase1():
-        out[d["slug"]] = d["canonical"] or d["slug"]
-    return out
+    """Every address a doc link may point to now (published docs), with a single-child sub-industry's own address -> its industry page."""
+    return _published_slugs()
+
+
+@lru_cache(maxsize=1)
+def _published_slugs() -> Dict[str, str]:
+    return {d["slug"]: d["canonical"] or d["slug"] for d in tree.phase1()}
 
 
 def link_for(path: str) -> Optional[str]:
     return published_slugs().get((path or "").split("?")[0].rstrip("/"))
 
 
-def go_for(key: str) -> Optional[str]:
-    if key not in SAMPLES:
-        return None
-    doc_id, view = SAMPLES[key]
-    d = tree.by_id()[doc_id]
-    return d["slug"] + ("?view=full" if view == "full" else "")
+def go_for(_key: str) -> Optional[str]:
+    return None                         # the v1 preview's page keys (data-go) are not used by the v44 docs, which link plainly
 
 
 def clean(h: str) -> str:
@@ -110,16 +101,24 @@ def day_of(text: str) -> Optional[date]:
     return date(int(m.group(3) or CONTENT_YEAR), MONTHS.index(m.group(2)) + 1, int(m.group(1)))
 
 
-def change_lines(key: str) -> List[Dict[str, Any]]:
-    """The dated lines of a sample's What changed section (newest first, as written), each with its own source link."""
-    s = next((x for x in sample(key)["sections"] if x["key"] == "changed"), None)
+def _template(d: Dict[str, Any], view: str) -> str:
+    if view == "full":
+        return "T1-D"
+    if d["family"] == "A" and pack.has(d["doc_id"], "quick"):
+        return "T1"                     # the pack writes every tree Quick view, macro maps included, as the T1 Quick view
+    return d["template"]
+
+
+def change_lines_of(raw: Optional[Dict[str, Any]], doc_id: str) -> List[Dict[str, Any]]:
+    """The dated lines of a written doc's What changed section (newest first, as written), each with its own source link."""
+    s = next((x for x in (raw or {}).get("sections") or [] if x["key"] == "changed"), None)
     if not s:
         return []
     out = []
     seen_dates = set()
     for li in re.findall(r"<li>([\s\S]*?)</li>", s.get("body_html") or ""):
         t = re.search(r"<time>([\s\S]*?)</time>", li)
-        when = day_of(sanitize.plain(re.sub(r'<span class="kh-new">[\s\S]*?</span>', "", t.group(1)))) if t else None
+        when = day_of(sanitize.plain(re.sub(r'<span class="k[hd]-new">[\s\S]*?</span>', "", t.group(1)))) if t else None
         body = re.sub(r"<time>[\s\S]*?</time>", "", li)
         body = re.sub(r"^\s*<span>([\s\S]*)</span>\s*$", r"\1", body)
         if not when:
@@ -128,8 +127,8 @@ def change_lines(key: str) -> List[Dict[str, Any]]:
         first_of_day = label not in seen_dates
         seen_dates.add(label)
         links = re.findall(r'href="(https?://[^"]+)"', body)
-        out.append({"happened_on": when, "text_html": clean(body), "kind": "release", "importance": 1 if ((key, label) in FEED and first_of_day) else 2,
-                    "source": {"url": links[0]} if links else {"doc": key}})
+        out.append({"happened_on": when, "text_html": clean(body), "kind": "release", "importance": 1 if ((doc_id, label) in FEED and first_of_day) else 2,
+                    "source": {"url": links[0]} if links else {"doc": doc_id}})
     return out
 
 
@@ -139,23 +138,45 @@ def line_key(doc_id: str, when: date, text_html: str) -> str:
 
 def all_changes() -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
-    for key, (doc_id, view) in SAMPLES.items():
+    for doc_id, view in every_view():
         if view != "quick":
             continue
-        for c in change_lines(key):
+        for c in change_lines_of(pack.doc(doc_id, "quick"), doc_id):
             rows.append({**c, "doc_id": doc_id})
-    for doc_id, day, text, kind, imp, src in EXTRA_CHANGES:
-        rows.append({"doc_id": doc_id, "happened_on": date.fromisoformat(day), "text_html": clean(text), "kind": kind, "importance": imp, "source": src})
     for r in rows:
         r["line_key"] = line_key(r["doc_id"], r["happened_on"], r["text_html"])
     return rows
 
 
 def eyebrow(d: Dict[str, Any], view: str) -> str:
+    raw = head(d["doc_id"], view)
+    if raw.get("eb"):
+        return raw["eb"]
     lv = {"macro": "Macro-sector map", "sector": "Sector", "industry": "Industry", "sub": "Sub-industry"}.get(d["level"])
     if d["family"] == "A":
         return lv + ("" if d["level"] in ("macro", "sector") else (" · Full report" if view == "full" else " · Quick view"))
+    if d["family"] == "C":
+        return "Indices"
+    if d["family"] == "D":
+        return "Tool guide" + (f" · {d['group']}" if d.get("group") else "")
     return "Economy · " + GROUP_OF.get(d["doc_id"], "Indian economy")
+
+
+@lru_cache(maxsize=1024)
+def head(doc_id: str, view: str = "quick") -> Dict[str, Any]:
+    """A written doc's page head (title, eyebrow, subtitle, meta line, type, as-of date, FinLit AI questions), without its sections: what each request
+    needs besides the stored sections. {} for a doc the pack has not written."""
+    raw = pack.doc(doc_id, view)
+    if not raw:
+        return {}
+    d = tree.by_id().get(doc_id) or {}
+    meta = clean(raw.get("meta") or "")
+    return {"title": raw.get("title"), "eb": raw.get("eb"), "sub": raw.get("sub"),
+            # a tree doc's own meta line dates its text to the pack's day, while its data sections read the nightly data (rework point 5): the page's
+            # meta row carries that one data date instead
+            "meta": None if d.get("family") == "A" or sanitize.sample_marks(meta) else (meta or None),
+            "type": raw.get("type") or None, "as_of": raw.get("as_of"), "reviewed": raw.get("reviewed"),
+            "questions": [q for q in raw.get("questions") or [] if isinstance(q, str)][:3], "template": _template(d, view) if d else None}
 
 
 def _template_doc(d: Dict[str, Any], view: str) -> Dict[str, Any]:
@@ -166,8 +187,7 @@ def _template_doc(d: Dict[str, Any], view: str) -> Dict[str, Any]:
     secs = []
     live = LIVE.get(tpl, {})
     for s in templates.sections(tpl, order_driven=bool(d.get("order_driven")), extras=extras):
-        title = s["title"]
-        sec = {"key": s["key"], "title": title, "short": None, "access": s["access"], "layer": s["layer"], "lead": "", "body_html": "",
+        sec = {"key": s["key"], "title": s["title"], "short": None, "access": s["access"], "layer": s["layer"], "lead": "", "body_html": "",
                "blocks": [], "lenses": [], "words": s.get("words") or 0}
         if s["key"] in live:
             sec["live"] = live[s["key"]]
@@ -178,60 +198,71 @@ def _template_doc(d: Dict[str, Any], view: str) -> Dict[str, Any]:
             "template": tpl, "sections": secs}
 
 
-def _sample_doc(key: str, d: Dict[str, Any], view: str) -> Dict[str, Any]:
-    raw = sample(key)
-    tpl = "T1-D" if view == "full" else d["template"]
+def access_of(tpl: str, key: str, given: str) -> str:
+    """The template's access for a key it lists (core sections and the industry extras), else the pack's own ('free' or 'paid')."""
+    t = templates.all_templates().get(tpl) or {}
+    for s in t.get("sections", []) + [x for v in t.get("extras", {}).values() for x in v]:
+        if s["key"] == key:
+            return s["access"]
+    return given if given in ("free", "paid") else "paid"       # an unknown access is never opened wider than Gold
+
+
+def live_map(d: Dict[str, Any], tpl: str, view: str) -> Dict[str, str]:
+    if view != "quick":
+        return {}
+    out = dict(WRITTEN_LIVE)
+    out.update(WRITTEN_LIVE_BY_TEMPLATE.get(d["template"], {}))
+    if d["family"] == "A":
+        out.update(WRITTEN_LIVE_A.get(d["level"], {}))
+    return out
+
+
+def _written_doc(raw: Dict[str, Any], d: Dict[str, Any], view: str) -> Dict[str, Any]:
+    tpl = _template(d, view)
     words = {s["key"]: s.get("words") or 0 for s in templates.all_templates()[tpl]["sections"]}
+    live = live_map(d, tpl, view)
     secs = []
     for s in raw["sections"]:
-        sec = {"key": s["key"], "title": s["title"], "short": s.get("short"), "access": s["access"], "layer": None,
+        sec = {"key": s["key"], "title": s["title"], "short": s.get("short"), "access": access_of(tpl, s["key"], s.get("access")),
+               "layer": s.get("layer") if s.get("layer") in ("primer", "quarterly", "live", "event") else None,
                "lead": clean(s.get("lead") or ""), "body_html": clean(s.get("body_html") or ""),
                "blocks": [{"id": b["id"], "title": b["title"], "access": b["access"], "html": clean(b.get("html") or "")} for b in s.get("blocks") or []],
-               "lenses": list(s.get("lenses") or []), "words": words.get(s["key"], 0)}
-        if view == "quick" and s["key"] in SAMPLE_LIVE:
-            sec["live"] = SAMPLE_LIVE[s["key"]]
-            if s["key"] == "you":
-                sec["lead"], sec["body_html"], sec["blocks"] = "", "", []     # never a sample or another member's data
-            else:
-                sec["body_html"] = ""          # the lines are doc_change rows, with "New" marks for this member (the sample's marks were a preview)
-        elif view == "quick" and tpl == "T1" and s["key"] in SAMPLE_LIVE_T1:
-            sec["live"] = SAMPLE_LIVE_T1[s["key"]]
+               "lenses": list(s.get("lenses") or []), "words": words.get(s["key"], s.get("words") or 0)}
+        kind = live.get(s["key"])
+        if kind:
+            sec["live"] = kind
             if s["key"] == "src":
-                sec["body_html"] = FINLIT_DATA_LINE.sub("", sec["body_html"])
+                sec["body_html"] = FINLIT_DATA_LINE.sub("", sec["body_html"])      # official sources stay; FinLit's own data rows come from the block
             else:
-                sec["lead"], sec["body_html"], sec["blocks"] = "", "", []     # the one-line answer is written from the nightly data (live.lead_for)
+                # never a placeholder or another member's data (you), never frozen lines (changed: doc_change rows), never frozen tiles or dates; the
+                # one-line answer is written from the data (live.lead_for)
+                sec["lead"], sec["body_html"], sec["blocks"] = "", "", []
         secs.append(sec)
-    meta = clean(raw.get("meta") or "")
+    h = head(d["doc_id"], view)
     return {"doc_id": d["doc_id"], "title": raw.get("title") or d["name"], "eb": raw.get("eb") or eyebrow(d, view), "sub": raw.get("sub"),
-            "meta": None if sanitize.sample_marks(meta) else meta, "type": raw.get("type") or None, "template": tpl, "sections": secs,
-            "sample": key}
+            "meta": h.get("meta"), "type": raw.get("type") or None, "template": tpl, "sections": secs, "pack": pack.version()}
 
 
 def stored(doc_id: str, view: str = "quick") -> Optional[Dict[str, Any]]:
-    """The stored form of one Phase 1 doc and view, before checks and live blocks."""
+    """The stored form of one published doc and view, before checks and live blocks (a new dict on every call: the loader marks held sections)."""
     d = tree.by_id().get(doc_id)
     if not d or d.get("phase") != 1:
         return None
     if view == "full" and not d.get("full_report"):
         return None
-    for key, (sid, sview) in SAMPLES.items():
-        if sid == doc_id and sview == view:
-            return _sample_doc(key, d, view)
-    return _template_doc(d, view)
+    raw = pack.doc(doc_id, view)
+    return _written_doc(raw, d, view) if raw else _template_doc(d, view)
 
 
 @lru_cache(maxsize=None)
 def written(doc_id: str) -> bool:
-    """Whether a doc's own text is loaded (rework point 3): at least one section of its Quick view holds written words, not only FinLit's live data
-    and "being written" places. Only the six sample docs have text in this package, so of the 29 sector-family pages only Private Sector Bank and
-    Aerospace & Defense are written; the others show on the hub as "Coming" until their text is loaded."""
+    """Whether a doc's own text is loaded: the pack has its Quick view with written words (task #640 rework point 3 showed an unwritten doc as
+    "Coming"; in v44 every page is written)."""
     d = tree.by_id().get(doc_id)
     if d and d.get("canonical"):
         d = tree.by_slug().get(d["canonical"])
-    built = stored(d["doc_id"], "quick") if d else None
-    if not built:
-        return False
-    return any(not s.get("writing") and not s.get("live") and sanitize.plain(s.get("body_html") or "") for s in built["sections"])
+    raw = pack.doc(d["doc_id"], "quick") if d else None
+    return bool(raw and any(sanitize.plain(s.get("body_html") or "") for s in raw.get("sections") or []))
 
 
 def every_view() -> List[Tuple[str, str]]:
@@ -246,14 +277,11 @@ def every_view() -> List[Tuple[str, str]]:
 
 
 def content_hash() -> str:
-    """Changes when any data file changes: the loader then writes the docs again (a new section version)."""
+    """Changes when any data file changes (the pack file included): the loader then writes the docs again (a new section version)."""
     h = hashlib.sha1(usedforsecurity=False)
     for p in sorted(DATA.rglob("*")):
         if p.is_file():
             h.update(p.name.encode())
             h.update(p.read_bytes())
-    h.update(jsonx.dumps(tree.PILOT))
-    h.update(jsonx.dumps(tree.PHASE1_ECONOMY))
-    h.update(jsonx.dumps(EXTRA_CHANGES, default=str))
-    h.update(b"v2")                    # v2: the rework of 11 Dec (preview sentences dropped, the sample's data sections read the nightly data)
+    h.update(b"v3")                    # v3: task #723, every doc from the Learn pack v44 (the code that shapes the stored sections changed)
     return h.hexdigest()[:16]

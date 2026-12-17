@@ -20,6 +20,7 @@ class Handle(Protocol):
     def kill(self) -> None: ...
     def last_activity(self) -> float: ...
     def rss_mb(self) -> Optional[int]: ...
+    def cpu_s(self) -> Optional[float]: ...
     def tail(self) -> str: ...
 
 
@@ -33,6 +34,40 @@ def _rss_mb(pid: int) -> Optional[int]:
     except OSError:
         pass
     return None
+
+
+try:
+    CLK_TCK = int(os.sysconf("SC_CLK_TCK"))
+except (AttributeError, ValueError, OSError):   # not Linux: the readings below simply give None
+    CLK_TCK = 100
+
+
+def _stat_path(pid: int) -> str:
+    return f"/proc/{pid}/stat"
+
+
+def parse_cpu_ticks(line: str) -> Optional[int]:
+    """task #743 (15 Dec 2026): utime + stime + cutime + cstime (fields 14 to 17 of /proc/<pid>/stat, clock ticks). Field 2 is the command name in
+    brackets and may itself hold spaces and ')', so the line is split after the LAST ')': what follows starts at field 3 (state)."""
+    end = line.rfind(")")
+    if end < 0:
+        return None
+    rest = line[end + 1:].split()
+    try:
+        return sum(int(x) for x in rest[11:15]) if len(rest) >= 15 else None
+    except ValueError:
+        return None
+
+
+def _cpu_s(pid: int) -> Optional[float]:
+    """task #743 (15 Dec 2026): CPU seconds the process has used so far, user + system, its own threads included (they are in utime/stime) and the
+    children it has waited for (cutime/cstime). Grandchildren that are still running, or ended but not yet reaped by their parent, are not counted."""
+    try:
+        with open(_stat_path(pid)) as fh:
+            ticks = parse_cpu_ticks(fh.read())
+    except OSError:
+        return None
+    return ticks / CLK_TCK if ticks is not None else None
 
 
 def pid_alive(pid: int) -> bool:
@@ -56,8 +91,17 @@ class ProcHandle:
         self.proc, self.log_path, self.hb_path, self.pid = proc, log_path, hb_path, proc.pid
         self.started = time.time()
         self._peak: Optional[int] = None
+        self._cpu: Optional[float] = None
 
     def poll(self) -> Optional[int]:
+        if self.proc.returncode is None:
+            # task #743 (15 Dec 2026): when the process has just ended, read its CPU once more BEFORE it is reaped (WNOWAIT leaves it a zombie, whose
+            # /proc/<pid>/stat still holds its final times); otherwise the CPU of the seconds since the last sample would be lost with the process.
+            try:
+                if os.waitid(os.P_PID, self.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None:
+                    self.cpu_s()
+            except (AttributeError, OSError):   # nosec B110 - no waitid here or already reaped: the last sample stands
+                pass
         return self.proc.poll()
 
     def terminate(self) -> None:
@@ -80,6 +124,15 @@ class ProcHandle:
         if v is not None:
             self._peak = max(self._peak or 0, v)
         return self._peak
+
+    def cpu_s(self) -> Optional[float]:
+        """task #743 (15 Dec 2026): total CPU seconds of the job process so far; the last good value is kept once the process is gone (like _peak)."""
+        if self.proc.returncode is not None:     # reaped: the pid may already belong to another process, so it is not read again
+            return self._cpu
+        v = _cpu_s(self.pid)
+        if v is not None:
+            self._cpu = max(self._cpu or 0.0, v)
+        return self._cpu
 
     def tail(self) -> str:
         try:
@@ -118,6 +171,11 @@ class ShardHandle:
     def rss_mb(self) -> Optional[int]:
         v = [p.rss_mb() for p in self.parts]
         return sum(x for x in v if x) or None
+
+    def cpu_s(self) -> Optional[float]:
+        """task #743 (15 Dec 2026): the CPU seconds of all the parts together; a part with no reading yet adds nothing."""
+        v = [x for x in (p.cpu_s() for p in self.parts) if x is not None]
+        return sum(v) if v else None
 
     def tail(self) -> str:
         return self.parts[0].tail()

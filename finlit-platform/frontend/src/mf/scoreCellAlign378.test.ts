@@ -21,6 +21,7 @@ describe("task #378: the score cell centred, a larger score, P R C Q apart, a na
   it("P R C Q are 8px apart", () => { expect(t371).toContain(".mfs-cell .mfs-parts { gap: 8px;"); });
   it("each part names itself, its figure and its rating on hover, focus or tap (reopened 25 Nov: the figure was missing; see scoreParts378.test.tsx)", () => {
     expect(cell).toContain("partTip(p.name, parts[p.key], scores?.[p.key])");
-    expect(cell).toMatch(/tabIndex=\{0\} title="" data-tip=\{tipLines\(tips\[i\]\)\} aria-label=\{tips\[i\]\}/);   // the box: two lines, the figure on its own
+    expect(cell).toMatch(/tabIndex=\{0\} title="" aria-label=\{tips\[i\]\}/);   // task #696: the shared explanation box shows it (partPop), the letter keeps its spoken text
+    expect(cell).toContain("partPop(p.key, p.name, parts[p.key], scores?.[p.key])");
   });
 });

@@ -42,16 +42,17 @@ describe("A1: sort by any heading", () => {
     expect(screen.getByRole("columnheader").getAttribute("aria-sort")).toBe("descending"); expect(screen.getByRole("columnheader").textContent).toBe("Revenue"); expect(mark()).toBe("M12 4.5v15M7 14.5l5 5 5-5");
   });
   it("every table on the three views sorts: calendar lists, the week, Industries and its drawer tables, Companies on the server", () => {
-    const rp = src("components/results/pack/ResultsPack.tsx"), iv = src("components/results/pack/IndustriesView.tsx"), qr = src("pages/QuarterResults.tsx");
+    const rp = src("components/results/pack/ResultsPack.tsx"), iv = src("components/results/pack/IndustriesView.tsx");
     expect(rp).toContain("const { sorted, sort, toggle } = useTableSort(rows, RT_GET);");
     expect(rp).toContain("const { sorted: weekRows, sort, toggle } = useTableSort(shown,");
     expect(iv).toContain("const { sorted: sortedRows, sort, toggle } = useTableSort(rows,");
     expect(iv).toMatch(/const big = useTableSort\(rows,[\s\S]*const typ = useTableSort\(/);
     expect(iv).toMatch(/\{sortedRows\.map\(\(\{ i, agree \}\) => \{[\s\S]*<Fragment key=\{i\.name\}>[\s\S]*rs-drawer/);   // the drawer travels with its row
-    const grid = src("components/results/CompaniesGrid.tsx");   // task #330: the Companies table is its own component; every heading with a server sort sorts
-    expect(grid).toMatch(/co: \{ h: "Company", sort: "company" \}[\s\S]*v: \{ h: "Against its industry", sort: "verdict" \}/);
-    expect(qr).toContain("<CompaniesGrid rows={d.rows} set={colSet} sort={headSort} onSort={onHead}");
-    expect(qr).toContain('if (!nx) return set({ sort: "date", dir: "desc" });');
+    // task #710: the Companies table sorts on the server from every heading (model.ts headClick), and its headings carry aria-sort
+    const co = src("components/results/v710/Companies.tsx");
+    expect(co).toContain("const n = headClick(cur, k); setSort(n.sort,");
+    expect(co).toMatch(/aria-sort=\{f\.sort === "name"[\s\S]*\{sortBtn\("name", "Company"\)\}/);
+    expect(co).toMatch(/aria-sort=\{f\.sort === "verdict"[\s\S]*\{sortBtn\("verdict"/);
   });
 });
 

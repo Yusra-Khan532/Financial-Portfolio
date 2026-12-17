@@ -107,7 +107,8 @@ describe("EPS calculator tabs (task #184)", () => {
     fireEvent.click(btn);
     expect(btn.getAttribute("aria-expanded")).toBe("true");
     expect(list.hidden).toBe(false);
-    const steps = [...list.querySelectorAll("li")].map((li) => [li.querySelector(".eps-hn")?.textContent, li.querySelector("b")?.textContent, li.querySelector("b + span")?.textContent]);
+    expect(list.querySelector("li.eps-howtour")!.textContent).toMatch(/Take the 30-second tour/);   // task #732: the tour can be replayed from here
+    const steps = [...list.querySelectorAll("li:not(.eps-howtour)")].map((li) => [li.querySelector(".eps-hn")?.textContent, li.querySelector("b")?.textContent, li.querySelector("b + span")?.textContent]);
     expect(steps).toEqual([
       ["1", "Enter company details", "Add net profit, preference dividends, share count and current share price. Choose Basic or Diluted EPS."],
       ["2", "Set your growth assumption", "Enter expected annual EPS growth or select a quick percentage to explore scenarios."],
