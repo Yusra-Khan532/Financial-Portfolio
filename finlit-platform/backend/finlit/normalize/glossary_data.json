@@ -8975,13 +8975,13 @@
   {
    "term": "IDCW (income distribution cum capital withdrawal)",
    "topic": "Mutual funds, ETFs, bonds and derivatives",
-   "meaning": "The choice under which a fund pays out part of its value to you from time to time. It replaced the older name 'dividend option'. 'Payout' sends the money to you; 'reinvestment' buys more units with it.",
+   "meaning": "A fund option that pays out part of its value ('payout') or buys more units with it ('reinvestment').",
    "why": "Each payout is taken out of the NAV, so the NAV falls when it is paid. The payout is not extra profit; it is part of your own money coming back.",
-   "how": "Never compare the NAV change of an IDCW option with a Growth option: the IDCW NAV is lower because of payouts, not because the fund did worse.",
+   "how": "Payouts lower its NAV, so that change is not a return; FinLit's returns use Growth options.",
    "formula": "",
    "id": "idcw-income-distribution-cum-capital-withdrawal",
    "letter": "I",
-   "finlit": "FinLit lists IDCW options with their own NAV but does not work out returns for them, since the payouts would be missing from a NAV-to-NAV change.",
+   "finlit": "",
    "aliases": [
     "IDCW",
     "Dividend option",
@@ -13934,13 +13934,13 @@
   {
    "term": "Premium and discount to NAV",
    "topic": "Mutual funds, ETFs, bonds and derivatives",
-   "meaning": "How far an ETF's exchange price is above (premium) or below (discount) the net asset value of its underlying holdings on the same day.",
+   "meaning": "How far an ETF's exchange price is above (premium) or below (discount) its NAV that day.",
    "why": "It shows whether people paid more or less on the exchange than the holdings were worth that day.",
-   "how": "Compare the exchange close and the NAV of the same day only; a NAV for a market holiday has no matching exchange price. Wide gaps are common for ETFs that hold overseas shares.",
+   "how": "Shown only on days the ETF traded; gaps run wider for ETFs of overseas shares.",
    "formula": "Premium / discount = (Exchange close ÷ NAV − 1) × 100",
    "id": "premium-and-discount-to-nav",
    "letter": "P",
-   "finlit": "FinLit shows it only when the ETF traded on the day of the NAV published by AMFI.",
+   "finlit": "",
    "aliases": [
     "premium to NAV",
     "discount to NAV",

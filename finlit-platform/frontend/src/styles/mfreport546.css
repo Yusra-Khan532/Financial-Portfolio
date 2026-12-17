@@ -45,7 +45,7 @@
 .msr .msr-seg { display: inline-flex; flex-wrap: wrap; background: var(--msr-side); border: 1px solid var(--msr-bd); border-radius: var(--r-ctl); padding: 2px; gap: 2px; }
 .msr .msr-seg button { height: 30px; min-width: 36px; padding: 0 12px; border-radius: var(--r-ctl); font-size: var(--fs-12); font-weight: 500; color: var(--msr-t2); }
 .msr .msr-seg button:hover { color: var(--msr-t1); }
-.msr .msr-seg button[aria-pressed="true"] { background: var(--msr-mint); color: var(--msr-ink); font-weight: 600; }
+.msr .msr-seg button[aria-pressed="true"] { background: var(--msr-t1); color: var(--msr-ink); font-weight: 600; }   /* task #660 part S (31-cr2): the selected chip is black (light text), as everywhere on the site; in dark the same pair inverts */
 .msr .msr-seg button:disabled { opacity: .45; cursor: not-allowed; }
 .msr .msr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 16px; border: 1px solid var(--msr-bd); border-radius: var(--r-ctl); font-size: var(--fs-12); font-weight: 500; white-space: nowrap; color: var(--msr-t1); background: transparent; text-decoration: none; transition: border-color 160ms ease, background 160ms ease; }
 .msr .msr-btn:hover { border-color: var(--msr-bdh); background: var(--msr-rowh); }

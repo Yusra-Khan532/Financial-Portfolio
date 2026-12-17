@@ -1,0 +1,42 @@
+/* Task #660 part S (the 13 Dec v2 pack, rows 29-1, 29-4, 29-ph1, 29-g2, 29-i1, 29-i2): the Mutual funds list (/funds). Scoped to the page (.mf-list);
+   tokens only, light and dark alike. Loaded after the list's other sheets (FundTable.tsx). */
+
+/* 29-i1 / 29-i2: a heading with its i on one line: the sort button, then the shared i 6 px after it */
+.mf-list .mf-table thead .mf-hw { display: inline-flex; align-items: center; justify-content: center; }
+.mf-list .mf-table thead .mf-hsh { display: none; }
+
+@media (max-width: 640px) {
+  /* 29-1: the long headings ("Mutual Fund Score", "Expense ratio") wrapped to three and two lines in the 345 px box; the phone shows the short form on
+     one line, and the full name stays in the heading for screen readers (drawn off screen, not removed) */
+  .mf-list .mf-table thead .mf-hl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .mf-list .mf-table thead .mf-hsh { display: inline; }
+  .mf-list .mf-table thead th .mf-sort { white-space: nowrap; }
+  /* 29-4: the sort buttons stay 15 to 19 px to the eye; their tap area is 44 px (the site's phone rule's was cut to 41 px by the 41 px "1 year",
+     "3 yrs" and "5 yrs" headings, now 48 px tall) */
+  :root .mf-list .mf-table thead tr:last-child > th { height: 48px; }
+  :root .mf-list .mf-table thead .mf-sort::after { inset: -22px -6px -15px; }
+
+  /* 29-4 / 29-ph1: compact rows. The frozen Scheme cell was 116 px with the number, the tick and star, and the name side by side, so the name had about
+     65 px and a row ran to 179-243 px (name, fund house, plan, option and NAV each broken over two or three lines). The number now sits above the tick
+     and the star in one narrow lane, and the name, its line of fund house, plan and option, and the NAV line share a wider cell (210 px; the figures slide under it) */
+  .mf-list .mf-table tbody th.mf-name { width: 210px; min-width: 210px; max-width: 210px; }
+  .mf-list .mf-table .mf-namein { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 6px; row-gap: 4px; }
+  .mf-list .mf-table .mf-namein > .mf-rn { grid-column: 1; grid-row: 1; width: auto; min-width: 22px; padding-top: 1px; text-align: center; }
+  .mf-list .mf-table .mf-namein > .mf-rowacts { grid-column: 1; grid-row: 2; }
+  .mf-list .mf-table .mf-namein:not(:has(> .mf-rn)) > .mf-rowacts { grid-row: 1; }
+  .mf-list .mf-table .mf-namein > .mf-nm { grid-column: 2; grid-row: 1 / span 2; gap: 2px; }
+  .mf-list .mf-table .mf-nm small.mf-navm { white-space: nowrap; gap: 4px; }
+  .mf-list .mf-table thead th:first-child .mf-rnh { width: 22px; }
+
+  /* 29-g2: the floating Tools button (bottom right, 48 px, 16 px from the edge) covered the right end of the full-width "Show all 50 schemes" while
+     the page scrolled up; the button now fits its words, centred, so it ends left of the Tools button's lane */
+  .mf-list .mf-showall { width: fit-content; max-width: calc(100% - 144px); margin-inline: auto; padding-inline: 20px; justify-content: center; }
+}
+
+/* 29-i1 / 29-i2 at 1440: beside its word, each i took 24 px from the Scheme column (267 to 230 px), so names wrapped and rows grew (median 83 to 104
+   px). These two headings span both header rows, with room above their word, so there the i sits over its word (a matching 6 px on its right centres
+   it) and the columns keep their widths; a phone keeps it beside the short word */
+@media (min-width: 641px) {
+  .mf-list .mf-table thead th:has(> .mf-hw > .info) .mf-hw { flex-direction: column-reverse; align-items: center; gap: 4px; }
+  .mf-list .mf-table thead .mf-hw > .info { margin-right: 6px; }
+}
