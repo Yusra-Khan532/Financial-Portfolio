@@ -69,13 +69,23 @@ export const stageCounts = (rows: Pick<DRow, "st">[]): Stages => {
   for (const r of rows) { const i = (STAGES as readonly string[]).indexOf(r.st); c[i < 0 ? 4 : i]++; }
   return c;
 };
+/** Task #660 (11-3): a theme's name as the site writes names, in sentence case: the first word keeps its capital, the others are lower case, except
+ *  acronyms and words with a capital inside them (AI, GenAI, EV, IoT, XR, SaaS, IT, MoU) and "Industry 4.0". "Financial Services & Trading" reads
+ *  "Financial services & trading". The data keeps its names (they are keys); only what is shown changes. */
+export function themeCase(s: string): string {
+  return s.split(/(\s+)/).map((w, i) => {
+    if (i === 0 || /^\s+$/.test(w) || /^[^a-z]*$/.test(w) || /[A-Z]/.test(w.slice(1)) || /^Industry$/.test(w) && /Industry\s+4\.0/.test(s)) return w;
+    return w.charAt(0).toLowerCase() + w.slice(1);
+  }).join("");
+}
+
 /** Every theme with at least one company, in the board's names (the label is the one full name, 04 §2). */
 export function themeFigures(board: Pick<Board, "themes">, rows: DRow[]): ThemeFig[] {
   const by = new Map<string, DRow[]>();
   for (const r of rows) { const a = by.get(r.th); if (a) a.push(r); else by.set(r.th, [r]); }
   return board.themes.filter((t) => (by.get(t.name)?.length ?? 0) > 0).map((t: BoardTheme) => {
     const rs = by.get(t.name) ?? [], upN = rs.filter(isUp).length, anyLt = rs.some((r) => r.lt != null);
-    return { name: t.name, label: t.label || t.name, broad: !!t.broad, n: rs.length, also: t.also ?? 0, m3: med(rs.map((r) => r.r3m)), m1y: med(rs.map((r) => r.r1y)),
+    return { name: t.name, label: themeCase(t.label || t.name), broad: !!t.broad, n: rs.length, also: t.also ?? 0, m3: med(rs.map((r) => r.r3m)), m1y: med(rs.map((r) => r.r1y)),
       fil: t.news?.filings ?? 0, pos: t.news?.positive ?? 0, neg: t.news?.negative ?? 0, upN, up: anyLt && rs.length ? Math.round((upN * 100) / rs.length) : null,
       stages: stageCounts(rs), verify: t.verify ?? [], rows: rs };
   });

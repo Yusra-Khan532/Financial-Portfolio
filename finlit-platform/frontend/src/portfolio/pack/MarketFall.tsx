@@ -74,12 +74,13 @@ export function MarketFall(p: FallProps) {
           <p className="fx-src">{x.d.beta == null ? "Not enough prices for a beta yet." : x.d.src}</p>
         </div>
         <div className="fx-r"><p className="fx-k">How deep each part would fall</p>
-          {(() => { const ch = <div className={"fx-ch" + (fb.capped ? " fx-many" : "")} role="img" style={fb.capped ? { minWidth: `${bars.length * (open ? 76 : 54)}px` } : undefined} aria-label={`If the ${idx} fell ${fs(F)}%: ${bars.map((b) => `${b.label} ${f1(b.v)}`).join("; ")}`}>
+          {(() => { const ch = <div className={"fx-ch" + (fb.capped ? " fx-many" : "")} role="img" style={fb.capped ? { minWidth: `${bars.length * (open ? 76 : 54)}px` } : { ["--fx-n" as string]: String(bars.length) }} aria-label={`If the ${idx} fell ${fs(F)}%: ${bars.map((b) => `${b.label} ${f1(b.v)}`).join("; ")}`}>
             <span className="fx-ref" style={{ top: `${x.ref}px` }} />
             {bars.map((b) => { const h = x.h(b.v); return <div key={b.label + b.k} className={"fx-c " + b.k}><div className="fx-bw"><i style={{ height: `${h}px` }} /><span className="fx-v" style={{ top: `${h + 4}px` }}>{f1(b.v)}</span></div><b>{b.label}</b><small>{b.sub}</small></div>; })}
           </div>;
             // every bar of a long list keeps a readable width: the chart scrolls sideways inside its card, never the page
-            return fb.capped ? <div className="fx-wide" role="region" aria-label={open ? "How deep each part would fall, every part" : "How deep each part would fall, the deepest"} tabIndex={0}>{ch}</div> : ch; })()}
+            // task #660 (04-ph4): on a phone every chart keeps 64 px a bar (names were squeezed to 32-64 px) and scrolls sideways in its own box (market-fall.css)
+            return <div className={"fx-wide" + (fb.capped ? "" : " fx-fit")} role="region" aria-label={open || !fb.capped ? "How deep each part would fall, every part" : "How deep each part would fall, the deepest"} tabIndex={0}>{ch}</div>; })()}
           {fb.capped && x.d.parts && <ShowAll n={x.parts.length} noun={p.cap!.noun} open={open} onToggle={() => setOpen(!open)} className="fx-more" />}
           <p className="fx-note"><span aria-hidden="true" className="fx-dash" />The {idx}’s {fs(F)}% fall. The bars scale with the size of the fall: each part falls about its beta times the {idx}’s fall. A rough guide from past betas; in big falls shares tend to move together more, so real falls can be deeper and uneven. Not a forecast.{p.extraNote ? ` ${p.extraNote}` : ""}</p>
         </div>

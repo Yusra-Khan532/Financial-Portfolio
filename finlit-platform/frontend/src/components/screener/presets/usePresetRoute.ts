@@ -2,10 +2,13 @@
 import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 import { orderGroups, presetParams, readPresetUrl, resolveChips, usePresetList, type Preset, type PresetGroup, type PresetTab } from "../../../lib/presets";
+import { mergedAddress } from "../../../lib/mergedScreens";
 
 export function usePresetRoute(tab: PresetTab = "advanced") {
   const [params, setParams] = useSearchParams();
   const url = useMemo(() => readPresetUrl(params), [params.toString()]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // task #659: an old address of a screen that was merged into another opens that screen (replacing the address, so Back does not loop)
+  useEffect(() => { const n = mergedAddress(params); if (n) setParams(n, { replace: true }); }, [params, setParams]);
   const list = usePresetList(true, tab);
   const groups: PresetGroup[] = useMemo(() => orderGroups(list.data?.groups ?? []), [list.data]);
   const preset: Preset | null = useMemo(() => groups.flatMap((g) => g.presets).find((p) => p.id === url.preset) ?? null, [groups, url.preset]);

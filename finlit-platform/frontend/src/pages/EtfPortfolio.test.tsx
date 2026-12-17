@@ -214,7 +214,7 @@ describe("8 ETF column and Tracks · Type; 3 Edit | Sell", () => {
     const heads = [...document.querySelectorAll("table.x-grp thead tr:last-child th")].map((t) => t.textContent!.replace(/[▲▼]/g, "").trim());
     expect(heads.slice(0, 3)).toEqual(["ETF", "Tracks · Type", "Qty"]);
     const mid = row("MID150BEES");
-    expect(mid.querySelector("th")!.textContent).toBe("MID150BEESNippon India ETF Nifty Midcap 150INF204KB1V68Edit|Record a sale");   // task #390 (E1)
+    expect(mid.querySelector("th")!.textContent).toBe("MID150BEESNippon India ETF Nifty Midcap 150INF204KB1V68Edit|Record a saleAdd a buy first");   // task #660 (05-g1): the reason is on screen   // task #390 (E1)
     expect(mid.querySelector(".etp-tracks")!.textContent).toBe("Nifty Midcap 150Indian shares");
     expect(row("GOLDBEES").querySelector(".etp-tracks")!.textContent).toBe("GoldCommodity");
     expect(screen.queryByRole("button", { name: /^Remove / })).toBeNull();
@@ -320,7 +320,7 @@ describe("19 What changed at the companies inside your ETFs", () => {
     expect(sec.querySelector(".wp-sub")!.textContent).toBe("From Discover: companies that make up 0.3% or more of your ETFs and filed one of these in the last 90 days. GOLDBEES and SILVERBEES hold no companies.");
     expect(sec.querySelector(".wc-ln")!.textContent).toMatch(/^Inside your ETFs · \d+ companies$/);
     const tile = within(sec).getByRole("button", { name: /Order wins/ });
-    expect(tile.textContent).toBe("Order wins2updates");   // task #390 (E7a): the count says what it counts
+    expect(tile.textContent).toBe("Order wins2 updates");   // task #660 (05-ph4): a space before the unit   // task #390 (E7a): the count says what it counts
     expect(sec.textContent).toMatch(/An update is one kind of news from one company\. Some bundle several filings; the row then says how many\./);
     const rows = [...sec.querySelectorAll(".wc-rows li")].slice(0, 2);
     expect(rows.map((r) => r.querySelector(".wc-cow")!.textContent)).toEqual(["Welspun Corp0.36% of your ETFs · SMALL250", "GE Vernova T&D India0.33% of your ETFs · MID150BEES"]);

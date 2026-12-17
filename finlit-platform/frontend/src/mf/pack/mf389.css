@@ -90,3 +90,34 @@
   .mfp .sp-sec-h:has(> .eq8k-btn) { flex-wrap: wrap; }
   .mfp .sp-sec-h > .eq8k-btn { order: 9; margin: 8px 0 0; }
 }
+
+/* Task #660 (04-5, 04-ph1; the ETF page shares these): on a phone the inline links, the fund names, Edit | Record a sale and the sort headings keep
+   their look and get a 44 px tap area (were 16 to 20 px tall). */
+@media (max-width: 760px) {
+  .mfp :is(.ptk-link, .px-partsb, .mfp-lb-go, .mfp-fund, .mff-sort, .eqs-more, .mfm-more, .eq-more), .mfp .ptk-es button { position: relative; }
+  .mfp :is(.ptk-link, .px-partsb, .mfp-lb-go, .mfp-fund, .mff-sort, .eqs-more, .mfm-more, .eq-more)::after, .mfp .ptk-es button::after {
+    content: ""; position: absolute; left: -3px; right: -3px; top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); }
+}
+/* Task #660 (05-2): on the ETF page the view cards no longer stretch to the cost card's height (112 px empty at the bottom of each) */
+@media (min-width: 761px) { .wrap.efp .px-strip { align-items: start; } }
+/* Task #660 (04-ph2, 04-ph4, 05-ph2): on a phone Your funds (Overview), Each fund's risk and Your ETFs are cards: the name, then label and figure pairs */
+.mfp .mff-pl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+.mfp .mff-pc { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.mfp .mff-pc.mff-weak { background: color-mix(in srgb, var(--sp-bad) 6%, var(--s1)); }
+.mfp .mff-pc-h { display: grid; gap: 2px; min-width: 0; font-weight: 600; }
+.mfp .mff-pc-kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 10px 0 0; }
+.mfp .mff-pc-kv > div { display: grid; gap: 2px; min-width: 0; }
+.mfp .mff-pc-kv dt { font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); }
+.mfp .mff-pc-kv dd { margin: 0; font: 400 var(--fs-14)/1.35 var(--sans); font-variant-numeric: tabular-nums; }
+.mfp .mff-pc-kv dd small { display: block; font-size: var(--fs-12); color: var(--muted); }
+.mfp .mff-pc-a:not(:empty), .mfp .mff-pc-n { margin-top: 8px; }
+.mfp .mff-pc-n .mfr-so li { white-space: normal; }   /* #660 04-ph4: a "stands out" note wraps inside its card (nowrap made the cards 499 px in a 317 px box) */
+
+/* Task #660 (04-ph4): Sectors inside each fund on a phone, one card a fund, its sectors largest first, shaded as in the grid (MfMix.tsx SectorsInside) */
+.mfp .mfm-scl { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.mfp .mfm-scl > li { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.mfp .mfm-scl > li > b { font: 600 var(--fs-14)/1.3 var(--sans); }
+.mfp .mfm-scl > li.mfm-list { background: var(--s2); }
+.mfp .mfm-scs { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.mfp .mfm-sc { padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); font: 500 var(--fs-12)/18px var(--sans); background: color-mix(in srgb, var(--k3) calc(var(--mfm-a, 0) * 100%), transparent); }
+.mfp .mfm-sc b { font-weight: 700; font-variant-numeric: tabular-nums; }

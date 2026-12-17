@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from finlit.presets import api, history, theme_map
 from finlit.presets.registry import BY_ID, PRESETS
 
-EMPTY_BEFORE = ["rating-upgrades", "momentum-leaders", "at-52-week-high", "both-views-positive", "strongsafe", "fairvalue", "weakvalue", "bothtech",
+EMPTY_BEFORE = ["rating-upgrades", "momentum-leaders", "at-52-week-high", "both-views-positive", "strongsafe", "fairvalue", "weakvalue",
                 "setup-pre-breakout", "setup-breakout-pullback", "setup-ema9-consolidation", "gainers-day", "gainers-week", "gainers-month", "low-volatility", "higher-risk-list"]
 
 
@@ -19,7 +19,7 @@ def test_no_live_screen_opens_an_empty_how_this_screen_works():
 
 def test_renames_and_wording():
     assert BY_ID["fairvalue"].name == "Growth at a reasonable valuation" and BY_ID["weakvalue"].name == "Growth with a stretched valuation"
-    assert BY_ID["both-views-positive"].name == "Uptrend on both views: large and mid caps"
+    assert BY_ID["both-views-positive"].name == "Uptrend on both views"      # task #659: one screen with a size filter
     assert "heaper" not in BY_ID["value-with-quality"].card_text + " ".join(BY_ID["value-with-quality"].how_it_works)
     for k in ("highest-rated-large", "highest-rated-mid", "highest-rated-small"):
         assert "of ₹1,000 Cr or more" not in BY_ID[k].card_text + " ".join(BY_ID[k].how_it_works), k

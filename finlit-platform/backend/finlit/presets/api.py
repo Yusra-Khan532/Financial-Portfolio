@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 from ..screener.data import get_table
 from . import engine, history, savedlists, service
-from .registry import AR_ADDED, AR_GROUP, AR_IDS, ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, WORDS, Preset, render_card
+from .registry import AR_ADDED, AR_GROUP, AR_IDS, ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, MERGED_INTO, WORDS, Preset, render_card
 from .registry import chip_by_id as registry_chip
 from .sectorread import CORNER_NAMES
 
@@ -114,8 +114,15 @@ def _card(p: Preset, gold: bool, cached: dict | None) -> dict:
             "about": _about(p), "isNew": _is_new(p), **({"meta": _meta(p), "keyCol": p.meta.get("keyCol")} if p.meta else {})}
 
 
+def _stored_as(pid: str, p: Preset, active) -> tuple:
+    """Task #659: (the screen id, the chip key) a list's stored history is read under. A merged screen's old id reads its own history, kept as it was
+    (it was stored with no chips); every other screen reads its own."""
+    return (pid, engine.chip_key([])) if pid in MERGED_INTO else (p.id, engine.chip_key(active))
+
+
 async def _resolve(request: Request, pid: str):
-    p = BY_ID.get(pid)
+    merged = MERGED_INTO.get(pid)        # task #659: a screen merged into another answers as that screen, with the chips that give its old list
+    p = BY_ID.get(merged[0] if merged else pid)
     if p is None:
         raise fail(404, "not_found", "No such screen.")
     ctx = await current(request)
@@ -125,7 +132,7 @@ async def _resolve(request: Request, pid: str):
         raise fail(409, "blocked" if p.kind == "blocked" else "not_a_server_screen",
                    p.blocked_reason or "This quick view is handled by the page itself.", blockedReason=p.blocked_reason)
     try:
-        active = engine.resolve_chips(p, request.query_params.getlist("chip") or None)
+        active = engine.resolve_chips(p, request.query_params.getlist("chip") or (list(merged[1]) if merged else None))
     except engine.UnknownChip as exc:
         raise fail(422, "unknown_chip", str(exc))
     return p, ctx, active
@@ -1072,11 +1079,21 @@ async def prices_route(request: Request, pid: str):
     syms = [x.strip().upper() for x in (request.query_params.get("symbols") or "").split(",") if x.strip()][:PRICES_MAX]
     store = request.app.state.store
     out: Dict[str, Optional[dict]] = {}
+    # Task #659, fault 5 (the team's check of 17 Dec 2026: 818 of 1,322 list companies showed "Chart is being prepared" while their own page had a chart):
+    # the exchange candles the company page and the chart-pattern scans are drawn from come first, then the series the pattern job keeps.
+    from .. import candles as exch
+    try:
+        chart = await exch.bulk(store, syms, 400) if syms else {}
+    except Exception:
+        log.warning("chart wall: exchange candles not read", exc_info=True)
+        chart = {}
     for sym in syms:
-        try:
-            sr = await candles_mod.series(store, sym)
-        except Exception:
-            sr = None
+        sr = chart.get(sym)
+        if not sr or len(sr.get("t") or []) < 2:
+            try:
+                sr = await candles_mod.series(store, sym)
+            except Exception:
+                sr = None
         t = (sr or {}).get("t") or []
         if len(t) < 2:
             out[sym] = None
@@ -1092,15 +1109,17 @@ async def history_route(request: Request, pid: str):
     if p.kind == "gainers":
         return _json({"id": p.id, "sessions": await history.gainer_sessions(request.app.state.store, p.tab, p.id.rsplit("-", 1)[-1])})
     store = request.app.state.store      # task #243 (pack P3, L7): every saved list with joined / left, and the trading days with no saved list
-    sl = await savedlists.load(store, p.id, engine.chip_key(active))
+    hid, key = _stored_as(pid, p, active)
+    sl = await savedlists.load(store, hid, key)
     return _json({"id": p.id, "sessions": savedlists.sessions_view(sl, await history._bench(store, _date.today()))})
 
 
 @router.get("/{pid}/left")
 async def left_route(request: Request, pid: str):
     p, ctx, active = await _resolve(request, pid)
-    store, key = request.app.state.store, engine.chip_key(active)      # task #243 (pack P8, L9, L15): follows the date picked, only from saved lists
-    sl = await savedlists.load(store, p.id, key)
+    store = request.app.state.store      # task #243 (pack P8, L9, L15): follows the date picked, only from saved lists
+    hid, key = _stored_as(pid, p, active)
+    sl = await savedlists.load(store, hid, key)
     if not sl.days:
         return _json({"id": p.id, "date": None, "left": [], "counts": {"on": 0, "upto": 0, "after": 0}})
     day = _as_on(request) or sl.days[-1]
@@ -1109,7 +1128,7 @@ async def left_route(request: Request, pid: str):
     mode = request.query_params.get("mode") or "on"
     if mode not in ("on", "upto", "after"):
         raise fail(422, "bad_mode", "mode must be on, upto or after.")
-    reasons = await savedlists.reasons_for(store, p.id, key)
+    reasons = await savedlists.reasons_for(store, hid, key)
     rows = savedlists.left_rows(sl, day, mode, reasons)
     for r in rows:
         r["sessions"] = r["lists_on"]       # the older name the page read
@@ -1138,18 +1157,19 @@ async def record_route(request: Request, pid: str):
         raise fail(422, "bad_scope", "scope must be all or top10.")
     if scope == "top10" and not p.top10:
         raise fail(409, "no_top10", "This list has no top 10.")
-    store, key = request.app.state.store, engine.chip_key(active)
+    store = request.app.state.store
+    hid, key = _stored_as(pid, p, active)
     bench = await history._bench(store, _date.today())
     async with store.pool.acquire() as conn:
-        last = await conn.fetchval("SELECT max(session) FROM screen_runs WHERE preset_id=$1 AND chips=$2", p.id, key)
+        last = await conn.fetchval("SELECT max(session) FROM screen_runs WHERE preset_id=$1 AND chips=$2", hid, key)
     if last is None:
         return _json({"id": p.id, "name": p.name, "scope": scope, "top10": bool(p.top10), "first": None, "latest": None, "bench_last": None, "points": [],
                       "segments": [], "summary": None, "changes": [], "members": [], "names": {}})
     bench_last = max((d for d in bench if d <= last.isoformat()), default="none")
 
     async def make():
-        return {"id": p.id, "name": p.name, **record.build_record(await record.load(store, p.id, key), bench, scope, bool(p.top10))}
-    return _json(await record.cached(store, f"{p.id}:{key}:{scope}:{last.isoformat()}:{bench_last}", make))
+        return {"id": p.id, "name": p.name, **record.build_record(await record.load(store, hid, key), bench, scope, bool(p.top10))}
+    return _json(await record.cached(store, f"{hid}:{key}:{scope}:{last.isoformat()}:{bench_last}", make))
 
 
 async def _list_alert(request: Request, pid: str):

@@ -3,7 +3,7 @@
 
 /* ===== four calm cards (task #542 R3: no crown on them) ===== */
 .eq .eqx-row2 { display: block; margin-top: 0; }
-.eq .eqc-strip { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.eq .eqc-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 12px; margin-top: 22px; } /* #660 03-3: same widths, no stretched empty space */
 .eq .eqc-c { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 16px 16px 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
 .eq .eqc-k { display: flex; align-items: center; gap: 6px; margin: 0; font: 700 var(--fs-12)/1.3 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--text); }
 .eq .eqc-k .eqc-ic { display: inline-flex; color: var(--vc, var(--text)); }
@@ -233,3 +233,40 @@ html.eqs-noscroll { overflow: hidden; }
 }
 /* the money card and Your portfolios: a change that rounds to zero is grey */
 .eq .eqx-pp.flat, .eq .eqx-flat { color: var(--muted); }
+
+/* ===== Task #660 (part Q) ===== */
+/* 03-4, 03-ph4: on a phone the inline links and the sort headings keep their look and get a 44 px tap area (were 8 to 20 px tall) */
+@media (max-width: 760px) {
+  .eq :is(.ptk-link, .eqx-lnk, .eqc-sixb, .eqc-open, .eqs-more, .pfx-sort, .eqs-sort, .pfs-indh), .eq :is(.eqc-c, .eqx-day, .eqp-ch) a { position: relative; }
+  .eq :is(.ptk-link, .eqx-lnk, .eqc-sixb, .eqc-open, .eqs-more, .pfx-sort, .eqs-sort, .pfs-indh)::after, .eq :is(.eqc-c, .eqx-day, .eqp-ch) a::after {
+    content: ""; position: absolute; left: -4px; right: -4px; top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); }
+  .eq .pfx-sort::after { left: -2px; right: -2px; }
+}
+/* 03-ph1: the five view chips stay on one row that scrolls sideways inside itself (they wrapped onto 3 rows) */
+@media (max-width: 760px) {
+  .eq #pf-shares .pfx-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .eq #pf-shares .pfx-tabs > * { flex: none; }
+}
+/* 03-ph3: the name and the quantity on their own lines; the name may take two lines */
+.eq .eqp-nm { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.eq .eqp-q { grid-column: 1; font: 400 var(--fs-12)/1.3 var(--sans); color: var(--muted); }
+/* 03-g3: the corner the green Tools button returns to stays clear of a row's figures */
+@media (max-width: 760px) { .eq .eqp-row { padding-right: 64px; } .eq .eqp-tot { padding-right: 64px; } }
+/* 03-ph2: By sector, By company size, Ratios and Financials as cards on a phone (SharesTable phoneViews); the table stays for wider screens */
+.eq .eqp-views .pfx-chipsrow { display: flex; flex-wrap: nowrap; gap: 6px; margin: 10px 0; overflow-x: auto; scrollbar-width: none; }
+.eq .eqp-views .pfx-chipsrow > * { flex: none; }
+.eq .eqp-grp + .eqp-grp { margin-top: 14px; }
+.eq .eqp-gh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 6px; font: 700 var(--fs-14)/1.3 var(--sans); }
+.eq .eqp-gh span { font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); }
+.eq .eqp-c { padding: 12px 14px; background: var(--s1); }
+.eq .eqp-ch { display: grid; gap: 2px; min-width: 0; }
+.eq .eqp-ch .eqp-sym { color: var(--text); text-decoration: none; }
+.eq .eqp-cf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 8px 0 0; }
+.eq .eqp-cf > div { display: flex; justify-content: space-between; gap: 6px; min-width: 0; font: 400 var(--fs-13)/1.35 var(--sans); }
+.eq .eqp-cf dt { color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eq .eqp-cf dd { margin: 0; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eq .eqp-cf dd small { display: none; }
+/* 04-ph5 (and the same tiles on the Equity and ETF pages): on a phone the eight "What changed" tiles are one row that scrolls sideways (they wrapped onto 4 rows) */
+@media (max-width: 760px) {
+  :is(.eq, .mfp) .wc-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; overflow-x: auto; scrollbar-width: none; }
+}

@@ -1,6 +1,7 @@
 // Task #289: following tracked investors, alert choices, the latest alerts, and "Your stocks they hold" (the developer file's screenshots 04 to 06).
 // Data: /api/me/superinvestors/* (Gold, signed in). Styles: styles/superinvestors.css (sx-). Describes, never advises.
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { Link } from "react-router";
 import { ApiError, apiGet, apiSend } from "../lib/api";
 import { useAuth } from "../lib/auth";
@@ -8,6 +9,7 @@ import { PrismTag, Ret } from "./parts";
 import type { Move, Prism } from "./types";
 import { dateFormat } from "../lib/format";
 import { Icon } from "../lib/icons";
+import { PhoneCard, PhoneSort, SI_TIPS, SortTh, TipTh, useSiPhone, useSiSort } from "./heads";   // task #660: 20 rows then "Show more", sorting, i's, phone cards
 
 type Prefs = Record<"new" | "added" | "reduced" | "exited", boolean>;
 export type FollowState = { follows: string[]; prefs: Prefs; feed: { title: string; body: string; link: string; at: string }[]; note: string };
@@ -15,6 +17,9 @@ type OverlapRow = { symbol: string; name: string; in: ("Portfolio" | "Watchlist"
 type Overlap = { rows: OverlapRow[]; empty: boolean; emptyWhy: string | null };
 
 const KEY = ["si-follows"];
+/** Task #660 (12-4, 12-d2): the list shows 20 companies, then "Show 20 more" (it drew all 116 rows, 22,837 px on a phone). */
+export const YOURS_STEP = 20;
+const YOURS_SORT = { ret: { kind: "num" as const, get: (r: OverlapRow) => r.return1y } };
 const PREFS: [keyof Prefs, string][] = [["new", "New stake"], ["added", "Stake up"], ["reduced", "Stake cut"], ["exited", "No longer named"]];
 
 /** The member's follows; nothing is asked for a visitor (a Gold page only, so the plan is already known). */
@@ -39,6 +44,11 @@ export function FollowButton({ k, name, f }: { k: string; name: string; f: Retur
 export function YourStocks() {
   const { user } = useAuth();
   const q = useQuery<Overlap, ApiError>({ queryKey: ["si-overlap"], queryFn: () => apiGet("/api/me/superinvestors/overlap"), enabled: !!user, staleTime: 120_000, retry: false });
+  const [n, setN] = useState(YOURS_STEP), all = q.data?.rows ?? [];
+  const sort = useSiSort(all, YOURS_SORT), phone = useSiPhone(), shown = sort.sorted.slice(0, n);
+  const co = (r: OverlapRow) => <><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.name.replace(/\s+(Ltd|Limited)\.?$/i, "")}</Link><small>{r.symbol}</small></>;
+  const who = (r: OverlapRow) => (r.investors.length ? r.investors.map((i) => <span key={i.key} className="sx-ov"><Link to={`/superinvestors/${i.key}`}>{i.name}</Link> <span className={"sx-mv " + (i.sourceError ? "unchanged" : i.move)}>{i.sourceError ? "No change" : i.moveText}</span></span>)
+    : <span className="sx-ts">No tracked investor named</span>);
   return (
     <section className="card si-sec sx-sec" aria-labelledby="sx-h-yours">
       <h2 id="sx-h-yours">Your stocks they hold</h2>
@@ -46,20 +56,23 @@ export function YourStocks() {
       {q.isPending ? <p className="si-wait" role="status">Checking your stocks…</p>
         : q.isError ? <p className="formerr" role="alert">Your stocks could not be checked ({q.error.status || "network"}). Please try again in a moment.</p>
         : q.data.empty ? <p className="si-empty">Add stocks to your <Link to="/holdings">portfolio</Link> or a <Link to="/watchlist">watchlist</Link> to see who else holds them.</p>
+        : <>{phone ? <><PhoneSort label="Sort your stocks" ids={[["ret", "1-year move"]]} sort={sort} tips={[SI_TIPS.prism, SI_TIPS.ret]} />
+          <ul className="sx-pl" id="sx-yours" aria-label="Your stocks they hold">{shown.map((r) => <PhoneCard key={r.symbol} title={co(r)} sub={<span className="sx-pc-p"><span className="sr-only">FinLit Prism: </span><PrismTag p={r.prism} /></span>}
+            pairs={[["Tracked investors", <span key="w" className="sx-who">{who(r)}</span>, "wide"], ["In your", r.in.join(", ")], ["1-year move", <Ret key="y" v={r.return1y} />]]} />)}</ul></>
         : <div className="si-scroll" tabIndex={0} role="region" aria-label="Your stocks they hold, scrolls sideways">
-          <table data-pin-head className="si-t sx-t">
-            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><th scope="col">FinLit Prism</th><th scope="col" className="n">1-year move</th></tr></thead>
-            <tbody>{q.data.rows.map((r) => (
+          <table data-pin-head className="si-t sx-t" id="sx-yours">
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><TipTh label="FinLit Prism" tip={SI_TIPS.prism} /><SortTh id="ret" label="1-year move" className="n" sort={sort} tip={SI_TIPS.ret} /></tr></thead>
+            <tbody>{shown.map((r) => (
               <tr key={r.symbol}>
-                <th scope="row" className="fp-l"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.name.replace(/\s+(Ltd|Limited)\.?$/i, "")}</Link><small>{r.symbol}</small></th>
+                <th scope="row" className="fp-l">{co(r)}</th>
                 <td>{r.in.join(", ")}</td>
-                <td className="sx-who">{r.investors.length ? r.investors.map((i) => <span key={i.key} className="sx-ov"><Link to={`/superinvestors/${i.key}`}>{i.name}</Link> <span className={"sx-mv " + (i.sourceError ? "unchanged" : i.move)}>{i.sourceError ? "No change" : i.moveText}</span></span>)
-                  : <span className="sx-ts">No tracked investor named</span>}</td>
+                <td className="sx-who">{who(r)}</td>
                 <td><PrismTag p={r.prism} /></td>
                 <td className="n"><Ret v={r.return1y} /></td>
               </tr>))}</tbody>
           </table>
         </div>}
+        <p className="sx-note">Showing {shown.length} of {all.length}.{n < all.length && <> <button type="button" className="sx-link" aria-controls="sx-yours" onClick={() => setN(n + YOURS_STEP)}>Show {Math.min(YOURS_STEP, all.length - n)} more</button></>}</p></>}
     </section>
   );
 }

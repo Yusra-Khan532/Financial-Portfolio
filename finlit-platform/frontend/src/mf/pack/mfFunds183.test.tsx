@@ -7,6 +7,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("../../lib/auth", () => ({ useAuth: () => ({ user: null }) }));
 import { FundsTable, typeStrip, fundsInsights } from "./MfFunds";
+import { PHONE_Q } from "../../components/header/shared";
 import type { Holding, MfSpread } from "../../lib/mfPortfolio";
 import type { MfRisk } from "../../lib/mfPack";
 globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} } as never;   // task #389: the funds table pins its heading row (HScroll)
@@ -107,5 +108,17 @@ describe("Your funds (M5)", () => {
     fireEvent.click(g);
     expect(g.getAttribute("aria-expanded")).toBe("false");
     expect(names()).toEqual(["JioBlackRock Liquid Fund"]);
+  });
+  it("task #660 (04-ph2): on a phone Your funds is a list of cards (fund, category, score and its four parts), not the 1,850 px table", () => {
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q === PHONE_Q, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+    try {
+      const { container } = view();
+      const list = screen.getByRole("list", { name: "Your funds" });
+      expect(list.querySelectorAll(":scope > li.mff-pc")).toHaveLength(HS.length);
+      expect(container.querySelector("table.mff-t")).toBeNull();
+      const dts = [...list.querySelectorAll("li.mff-pc:first-child dt")].map((x) => x.textContent);
+      expect(dts).toEqual(expect.arrayContaining(["Mutual Fund Score", "Performance", "Risk", "Cost", "Quality"]));
+      expect(within(list).getAllByRole("button", { name: /^Remove \d$/ })).toHaveLength(HS.length);   // each card keeps its row actions
+    } finally { vi.unstubAllGlobals(); }
   });
 });

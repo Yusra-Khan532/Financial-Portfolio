@@ -7,7 +7,8 @@
 // above 27 funds 25 rows then "Show all N funds ▾". The score is the Mutual Fund Score; its four parts the Score parts.
 import { FundScoreBadge } from "../../components/ScoreBadge";
 import { FilterRow, applyFilters, type Facet, type Picks } from "../../portfolio/kit/FilterRow";
-import { useMemo, useState, type ReactNode, useEffect } from "react";
+import { useMemo, useState, type ReactElement, type ReactNode, useEffect } from "react";
+import { PHONE_Q, useMedia } from "../../components/header/shared";
 import { Link } from "react-router";
 import { Section, Tip } from "../../components/sectors/pack/Common";
 import { FrozenTable, ShowAll, capRows, rankOf, type CapRule } from "../../portfolio/shared";
@@ -19,9 +20,9 @@ import { fundName, type FundRisk, type MfRisk } from "../../lib/mfPack";
 import { GroupBand, HoldingHeads, HoldingRowCells, LotRows, LotToggle, TotalRow, holdingFigs, type LotsProps } from "../../portfolio/HoldingCells";
 import { keyOf } from "../../lib/mfBook";
 import { betaRangeWord } from "../../portfolio/shared/words";   // task #389: the range names by their key (file 32, Risk 1)
-import { partLine } from "../../lib/mfScore";   // task #403: one wording for the Score parts everywhere
+import { PART_HIGH, PART_LEAD } from "../../lib/mfScore";   // task #403: one wording for the Score parts everywhere
 import "./task403.css";
-import { XIRR_HOW, XIRR_TIP, XirrCell } from "./MfXirr";   // task #629: each fund's XIRR, worked out by the server
+import { XirrCell } from "./MfXirr";   // task #629: each fund's XIRR, worked out by the server
 import { afterDot } from "../../lib/dots";
 
 export type FundsView = "overview" | "returns" | "risk" | "type";
@@ -34,6 +35,9 @@ export const rankKey = (word: string | null | undefined, v: number | null | unde
 export const BETA_ORDER = ["less", "defensive", "similar", "more", "high", "very_high"];
 export const betaKey = (key: string | null | undefined, v: number | null | undefined) => (v == null ? null : (BETA_ORDER.indexOf(key ?? "") + 1) * 1000 + v);
 const PARTS = [["performance", "Performance"], ["risk", "Risk"], ["cost", "Cost"], ["quality", "Quality"]] as const;
+/** #660 04-2 / 04-i: each part's heading says only "Higher is better" (one line); what "higher" means on each part is in the Score parts tip. */
+export const PARTS_TIP = "Each part compares the fund with funds in the same category, 0 to 100. Higher is better.";
+export const PARTS_HOW = `Strong, Fair or Weak, with the part's number under it. ${PARTS.map(([k, l]) => `${l}: ${PART_HIGH[k]}`).join(". ")}.`;
 const TONE = (w: string | null | undefined) => (/strong|healthy/i.test(w || "") ? "g" : /average|fair/i.test(w || "") ? "m" : /weak|poor/i.test(w || "") ? "b" : "n");
 const cap = (w: string | null | undefined) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : "");
 const STATUS = (s: string | null | undefined) => (s === "RATED" ? "Rated" : s === "PROVISIONAL" ? "Provisional" : s === "NOT RATED" ? "Not rated" : s === "NOT SCORED" ? "Not scored" : cap(s));
@@ -115,7 +119,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   const COLS: Record<FundsView, Col[]> = {
     overview: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category · Type", get: (h) => catName(h.categoryLabel) },
       { k: "nav", label: "NAV", num: true, get: (h) => h.nav }, { k: "score", label: "Score", num: true, get: (h) => rankKey(h.score.label, h.score.final) },
-      ...PARTS.map(([k, l]) => ({ k, label: l, num: true, hint: partLine(k) ?? undefined, wrapHint: true, get: (h: Holding) => rankKey(h.score.words?.[k], h.score.parts?.[k]) })),
+      ...PARTS.map(([k, l]) => ({ k, label: l, num: true, hint: PART_LEAD.replace(/:$/, ""), get: (h: Holding) => rankKey(h.score.words?.[k], h.score.parts?.[k]) })),
       { k: "status", label: "Status", num: true, get: (h) => (h.score.rank ? 1 - h.score.rank.rank / h.score.rank.of : null) }],
     returns: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category · Type", get: (h) => catName(h.categoryLabel) },
       { k: "r1y", label: "1 year", num: true, get: (h) => h.returns.r1y }, { k: "r3y", label: "3 years, a year", num: true, get: (h) => h.returns.r3y }, { k: "r5y", label: "5 years, a year", num: true, get: (h) => h.returns.r5y },
@@ -135,7 +139,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
       { k: "invested", label: "Invested", num: true, get: (h) => f(h).a?.invested ?? null }, { k: "price", label: "Latest NAV", num: true, get: (h) => h.nav },
       { k: "now", label: "Value now", num: true, get: (h) => f(h).now }, { k: "gain", label: "₹", num: true, get: (h) => f(h).gain }, { k: "gainPct", label: "%", num: true, get: (h) => f(h).gainPct },
       // task #629: the fund's XIRR, after Gain or loss (the server's figure for the account picked)
-      { k: "xirr", label: "XIRR", num: true, hint: "a year, on your dated buys", help: [XIRR_TIP, XIRR_HOW], get: (h) => h.xirr },
+      { k: "xirr", label: "XIRR", num: true, hint: "a year, on your dated buys", get: (h) => h.xirr },
       ...COLS.overview.slice(3)];
   }
   const cols = COLS[view];
@@ -174,6 +178,21 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   const avg = (xs: (number | null | undefined)[]) => { const v = xs.filter((x): x is number => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const listAvg = avg(hs.map((h) => h.score.final)), labelOf = () => listLabel;
   const risk = rk?.own?.list;
+  // task #660 (04-ph2): on a phone the Overview is a list of cards (the table was 1,850 px wide in a 345 px box, rows 100 px): the fund and its category,
+  // value now, gain or loss, XIRR, the Mutual Fund Score and its four parts in words, then Edit | Record a sale
+  const phone = useMedia(PHONE_Q);
+  const phoneCard = (h: Holding) => { const s = h.score, f = lots ? holdingFigs(lots, keyOf(h.id)) : null;
+    const xirr = (XirrCell({ h, busy: busy?.(h) }) as ReactElement<{ children?: ReactNode }>).props.children;
+    return <li key={h.id} className={"mff-pc" + (TONE(s.label) === "b" ? " mff-weak" : "")}>
+      <div className="mff-pc-h"><Link to={`/funds/${h.code}`} className="mfp-fund">{fundName(h.name) || `Scheme ${h.code}`}</Link><small className="mfp-sub">{catName(h.categoryLabel) || "–"}{h.category ? ` · ${typeOf(h.category)}` : ""}</small></div>
+      <dl className="mff-pc-kv">
+        {f && <><div><dt>Value now</dt><dd>{f.now == null ? "–" : rupees(f.now)}</dd></div>
+          <div><dt>Gain or loss</dt><dd>{f.gain == null ? "–" : <>{f.gain > 0 ? "+" : ""}{rupees(f.gain)} · {pct1(f.gainPct, true)}</>}</dd></div>
+          <div><dt>XIRR</dt><dd>{xirr}</dd></div></>}
+        <div><dt>Mutual Fund Score</dt><dd>{s.final == null ? <span className="sp-note">{STATUS(s.status) || "No score"}</span> : <FundScoreBadge score={s.final} label={s.label} size="sm" />}</dd></div>
+        {PARTS.map(([k, l]) => <div key={k}><dt>{l}</dt><dd>{s.parts ? <Word w={s.words?.[k] ?? null} n={s.parts[k]} /> : "–"}</dd></div>)}
+      </dl>
+      <div className="mff-pc-a">{actions(h)}</div></li>; };
   const strip = typeStrip(hs), stripShown = shown.length === hs.length ? strip : typeStrip(shown);
   return (
     <Section id="mfp-funds" title="Your funds" help="Each fund in your list with its Mutual Fund Score and four Score parts, its returns and costs, and its risk against its own benchmark." how="Pick a view on the right; click a heading to sort, again to reverse. A tinted row reads Weak."
@@ -186,8 +205,9 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
         setCol={(c) => { setView(c as FundsView); setSort({ k: "name", dir: 1 }); }} shown={shown.length} stuck={stuck} lead={lead} />
       {/* task #389 (developer file 40 v4, M2 / SHARED.md F4): every column group has its line, as Score parts has: Mutual Fund Score and Score had none
           (check-tables.js "lines"); the group heading, the column heading and the body column each carry mff-div */}
-      {view === "overview" && <Frame label="your funds"><table className={"sp-tb mff-t kit-grid" + (lots ? " x-grp" : "")}>
-        <thead><tr className="mff-groups">{lots ? <><th colSpan={2} /><GroupBand mf /><th className="mff-gh mff-div mfx-g">Your return</th></> : <th colSpan={3} />}<th className="mff-gh mff-div">Mutual Fund Score</th><th colSpan={4} className="mff-gh mff-div">Score parts<Tip text="Each part of the Mutual Fund Score against funds in the same category: performance, risk, cost and quality." how="Strong, Fair or Weak, with the part's number under it. Higher is better on all four: a strong Risk part means a calmer ride, smaller falls; a strong Cost part means lower costs." label="About “Score parts”" /></th><th className="mff-gh mff-div">Score</th><th /></tr>
+      {view === "overview" && phone && <ul className="mff-pl" aria-label="Your funds">{shownRows.map(phoneCard)}</ul>}
+      {view === "overview" && !phone && <Frame label="your funds"><table className={"sp-tb mff-t kit-grid" + (lots ? " x-grp" : "")}>
+        <thead><tr className="mff-groups">{lots ? <><th colSpan={2} /><GroupBand mf /><th className="mff-gh mff-div mfx-g">Your return</th></> : <th colSpan={3} />}<th className="mff-gh mff-div">Mutual Fund Score</th><th colSpan={4} className="mff-gh mff-div">Score parts<Tip text={PARTS_TIP} how={PARTS_HOW} label="About “Score parts”" /></th><th className="mff-gh mff-div">Score</th><th /></tr>
           {lots ? <tr>{cols.slice(0, 2).map((c) => th(c))}<HoldingHeads mf sortHead={(id, _l, cls) => th(cols.find((c) => c.k === id)!, cls)} />{th(cols[9], "mfx-h mff-div")}{th(cols[10], "mff-sc mff-div")}{cols.slice(11, 15).map((c, i) => th(c, "c" + (i === 0 ? " mff-div" : "")))}{th(cols[15], "mff-div")}</tr>
             : <tr>{cols.slice(0, 3).map((c) => th(c))}{th(cols[3], "mff-sc mff-div")}{cols.slice(4, 8).map((c, i) => th(c, "c" + (i === 0 ? " mff-div" : "")))}{th(cols[8], "mff-div")}</tr>}</thead>
         <tbody>{shownRows.map(overviewRow)}</tbody>

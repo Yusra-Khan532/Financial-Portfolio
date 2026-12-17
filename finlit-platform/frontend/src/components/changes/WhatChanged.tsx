@@ -90,7 +90,7 @@ export function WhatChanged({ symbols, listName, listRef, page, lists, activeLis
       <div className="wc-tiles" role="group" aria-label="Filter by kind of filing" hidden={empty || undefined}>
         {(watch ? withAny : KINDS).map((k) => (
           <button key={k.k} type="button" className={"wc-tile " + k.tone} aria-pressed={kind === k.k} onClick={() => { setKind(kind === k.k ? null : k.k); setAll(false); }}>
-            <span><i className={"wc-dot " + k.tone} aria-hidden="true" />{k.tile}</span><b>{tiles[k.k]}{plain && <small className="wc-unit">{tiles[k.k] === 1 ? "update" : "updates"}</small>}</b>
+            <span><i className={"wc-dot " + k.tone} aria-hidden="true" />{k.tile}</span><b>{tiles[k.k]}{plain && " "}{plain && <small className="wc-unit">{tiles[k.k] === 1 ? "update" : "updates"}</small>}</b>
           </button>))}
         {watch && <span className="wl-none">{withAny.length ? `None of the other ${KINDS.length - withAny.length} kinds in ${days} days` : `None of the ${KINDS.length} kinds in ${days} days`}</span>}
       </div>

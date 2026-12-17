@@ -63,8 +63,9 @@ describe("the Compare two figures row", () => {
     mount();
     expect(row().querySelector(".p2-cmpt")!.textContent).toBe("Compare two figures");
     expect(row().querySelector(".p2-new")!.textContent).toBe("New");
-    const i = within(row()).getByRole("button", { name: /^About Compare two figures: Builds a figure-against-figure line for you\. Only figures of the same kind can be compared/ });
+    const i = within(row()).getByRole("button", { name: "About Compare two figures" });   // #660 10-if: a short name; the text opens in the site's popover
     expect(i.className).toBe("info p2-i");
+    expect(i.getAttribute("title")).toBeNull();
     expect(row().textContent).toContain("Builds a line such as ROCE > ROE. Both figures must be the same kind: two percentages, two amounts, two prices.");
     for (const name of ["First figure", "Second figure"]) {
       expect([...sel(name).querySelectorAll("optgroup")].map((g) => g.label)).toEqual(["Valuation and size", "Returns and growth", "Debt", "Yearly figures · new", "Price averages · new", "Accounting checks · new"]);

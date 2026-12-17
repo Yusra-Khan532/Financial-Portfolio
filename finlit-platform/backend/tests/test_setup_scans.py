@@ -131,7 +131,7 @@ def _row(sym, **m):
 
 def _pz(**over):
     z = {"prism_final": 70, "prism_status": "RATED", "prism_label": "HEALTHY", "prism_fundamental": 70, "prism_valuation": 60, "prism_quality": 75, "prism_risk": 70,
-         "prism_st_score": 25, "prism_lt_score": 30, "prism_st": "Positive", "prism_lt": "Positive"}
+         "prism_st_score": 25, "prism_lt_score": 30, "prism_st": "Positive", "prism_lt": "Positive", "sh_adr20": 2.0}
     z.update(over)
     return z
 
@@ -142,7 +142,8 @@ def _frame(rows, prism):
 
 PRE = dict(ret_1y=30, vs_ema50=4, vs_ema200=9, pct_from_high=5, days_since_high=20, range_10d=5, atr_ratio=0.7, rsi14=55, market_cap=5000)
 PULL = dict(b2_vol_x=2.0, ret_1y=30, vs_ema50=3, vs_ema200=8, b2_age=8, b2_pullback=6, b2_vs_level=1, vs_ema20=-1, rsi14=50, market_cap=5000)
-EMA9 = dict(turnover20_cr=5.0, ret_1y=30, vs_ema50=6, ema_stack=1, ema9_above4=1, vs_ema9=1.5, ema9_near4=1, ema9_touch4=1, range_4d=3, rsi14=60, market_cap=5000)
+EMA9 = dict(turnover20_cr=5.0, ret_1y=30, vs_ema50=6, ema_stack=1, ema9_above4=1, vs_ema9=1.5, ema9_near4=1, ema9_touch4=1, range_4d=3, rsi14=60, market_cap=5000,
+            pct_from_high=5, ret_6m=10)       # task #659 (owner's decision, 18 Dec): near the high, six-month return above zero
 
 
 def _ids(body):
@@ -154,7 +155,7 @@ def _ids(body):
     ("setup-breakout-pullback", PULL, [dict(b2_age=2), dict(b2_age=26), dict(b2_vol_x=1.2), dict(b2_pullback=1), dict(b2_pullback=13), dict(b2_vs_level=7), dict(b2_vs_level=-4), dict(vs_ema20=-6),
                                        dict(vs_ema50=-1), dict(rsi14=70), dict(market_cap=500)]),
     ("setup-ema9-consolidation", EMA9, [dict(ema_stack=0), dict(turnover20_cr=0.5), dict(ema9_above4=0), dict(vs_ema9=3.5), dict(ema9_near4=0), dict(ema9_touch4=0), dict(range_4d=7), dict(vs_ema50=-1),
-                                        dict(market_cap=500)]),
+                                        dict(market_cap=500), dict(pct_from_high=16), dict(ret_6m=-1), dict(range_4d=4.5)]),
 ])
 def test_setup_cards_keep_a_company_that_meets_every_rule_and_drop_one_that_misses_any(card, base, fails):
     syms = ["OK", "BAD", "F0", "F1", "F2"]

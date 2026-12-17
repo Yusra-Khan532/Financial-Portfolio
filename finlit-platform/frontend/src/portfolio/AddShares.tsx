@@ -5,6 +5,7 @@
 //   Enter, Esc; no close-match work under 4 letters; a 90 ms pause before searching.
 //   Add opens the window with the picked company, Add several opens it empty, Import ▾ opens it on Paste a list or Upload a broker file or CAS.
 // The window uses the live dialog (acc-dlg). Classes: pfa- (scoped to this file). Describes; never advice.
+import { PHONE_Q, useMedia } from "../components/header/shared";
 import { useDialogFocus } from "../lib/useDialogFocus";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
@@ -145,13 +146,16 @@ export function AddSharesDialog({ tab: tab0, pre, index, isin, held, info, pfs, 
 }) {
   const priceOf = (s: string) => { const c = info(s).close; return c != null ? c.toFixed(2) : ""; };
   const [tab, setTab] = useState<AddTab>(tab0);
-  const [rows, setRows] = useState<AddRow[]>(() => [...(pre ? [{ ...blank(defaultPf), symbol: pre.symbol, name: pre.name, price: priceOf(pre.symbol) }] : []), blank(defaultPf)]);
+  // task #660 (03-ab2): on a phone no empty row is added on its own (each row is a tall card there); "+ Add another share" adds one
+  const phone = useMedia(PHONE_Q);
+  const [rows, setRows] = useState<AddRow[]>(() => { const first = pre ? [{ ...blank(defaultPf), symbol: pre.symbol, name: pre.name, price: priceOf(pre.symbol) }] : [];
+    return first.length && typeof matchMedia === "function" && matchMedia(PHONE_Q).matches ? first : [...first, blank(defaultPf)]; });
   const [typed, setTyped] = useState<Record<number, string>>({});
   const [paste, setPaste] = useState(""), [found, setFound] = useState<{ line: string; hit: CompanyHit | null }[] | null>(null);
   const box = useRef<HTMLDivElement>(null);
   useDialogFocus(box, onClose, { first: null, skipHandledEscape: true });   // task #292: once per opening; a price refresh no longer pulls the focus out to Add
   const set = (i: number, patch: Partial<AddRow>) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
-  const pickAt = (i: number, h: CompanyHit) => setRows((rs) => { const n = rs.map((r, j) => (j === i ? { ...r, symbol: h.symbol, name: h.name, price: priceOf(h.symbol) } : r)); return i === rs.length - 1 ? [...n, blank(defaultPf)] : n; });
+  const pickAt = (i: number, h: CompanyHit) => setRows((rs) => { const n = rs.map((r, j) => (j === i ? { ...r, symbol: h.symbol, name: h.name, price: priceOf(h.symbol) } : r)); return i === rs.length - 1 && !phone ? [...n, blank(defaultPf)] : n; });
   const n = rows.filter((r) => r.symbol).length;
   const issues = rows.map(rowIssues), bad = issues.some((x) => x.qty || x.price);
   const uid = useId();

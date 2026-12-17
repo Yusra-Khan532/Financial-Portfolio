@@ -303,3 +303,11 @@
 }
 @media (prefers-reduced-motion: reduce) { .qbv * { transition: none !important; } }
 
+
+/* Task #660 (10-2, 10-ph1): on a phone the inline links ("Use this", "Rules for writing a query") keep their look and get a 44 px tap area,
+   and the empty saved-queries line takes the full row under its icon instead of a 46 px column. */
+@media (max-width: 640px) {
+  .qb .lnk { position: relative; }
+  .qb .lnk::after { content: ""; position: absolute; left: -4px; right: -4px; top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); }
+  .qb-bk-empty > div { flex: 1 1 calc(100% - 54px); }
+}

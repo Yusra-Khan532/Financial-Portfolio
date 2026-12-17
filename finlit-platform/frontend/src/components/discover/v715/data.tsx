@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useMemo, type ReactNode } from "r
 import { useNavigate } from "react-router";
 import { useDsc } from "../../../discovery/ctx";
 import { broadSet, eventFigures, industryFigures, macroFigures, sectorFigures, sectorThemeMap, stripFigures, themeFigures, type EventFig, type IndustryFig, type MacroFig,
-  type SectorFig, type ThemeFig } from "./figures";
+  themeCase, type SectorFig, type ThemeFig } from "./figures";
 import { getUi, setUi } from "./store";
 import type { TipCtx } from "./tips";
 
@@ -27,7 +27,7 @@ export function FigProvider({ children }: { children: ReactNode }) {
     if (!b) return null;
     const themes = themeFigures(b, rows), broad = broadSet(themes), byName = new Map(themes.map((t) => [t.name, t]));
     const macros = macroFigures(rows, broad), industries = industryFigures(rows, broad), reading = industries.some((x) => x.reading);
-    const labelOf = (t: string) => byName.get(t)?.label ?? b.themes.find((x) => x.name === t)?.label ?? t;
+    const labelOf = (t: string) => byName.get(t)?.label ?? themeCase(b.themes.find((x) => x.name === t)?.label ?? t);   // task #660 (11-3): sentence case
     const strip = stripFigures(b, themes);
     return { themes, byName, strip, macros, sectors: sectorFigures(rows, broad), industries, events: eventFigures(b, rows), map: sectorThemeMap(rows, themes, macros), labelOf,
       reading, gold, tipCtx: { specific: strip.specific, broad: strip.broad, industries: industries.length, reading } };

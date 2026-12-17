@@ -179,11 +179,11 @@ export function SlimRows() {
   </div>;
 }
 
-/** The narrowest theme card on desktop (px): Free has 3 figures (212 px), Gold 4 (each at least 58 px, the widest, "+140.4%", included). */
-export const CARD_MIN = 212, CARD_MIN_GOLD = 260;
+/** The narrowest theme card on desktop (px): Free has 3 figures (216 px), Gold 4 (278 px; each figure column at least 60 px, the widest, "+140.4%", included). */
+export const CARD_MIN = 216, CARD_MIN_GOLD = 278;
 export function ThemesView() {
   const f = useFigs(), [ui, set] = useUiStore(), mine = useMine(), phone = usePhone();
-  // task #715 send-back of 17 Dec 2026: a Gold card has 4 figures, so it needs 260 px to show each in full on one row: 3 cards a row at 1024 px, 4 at 1440 px
+  // task #715 send-back of 17 Dec 2026: a Gold card has 4 figures, so it needs 278 px to show each in full on one row: 3 cards a row at 1024 and 1280 px, 4 at 1440 px (the 1 px overflow of "+140.4%" at 1280 px, found in the live check)
   const [ref, cols] = useCols(phone ? 150 : f.gold ? CARD_MIN_GOLD : CARD_MIN, 2, 5);
   const only = ui.only && mine.set ? mine.set : null;
   const gold = f.gold, sortKey: TSort = !gold && ui.tsort === "up" ? "n" : ui.tsort;

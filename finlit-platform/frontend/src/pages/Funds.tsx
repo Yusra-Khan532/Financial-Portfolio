@@ -256,6 +256,7 @@ export function FundListPage() {
   const ovAbout = [
     d && t && q.tab === "all" && !q.status && d.total === t.schemes ? `Of the ${t.schemes.toLocaleString("en-IN")} schemes, ${t.active.toLocaleString("en-IN")} are still publishing a NAV and ${(t.schemes - t.active).toLocaleString("en-IN")} have stopped.` : "",
     t && q.tab === "all" && q.status === "active" ? `${(t.schemes - t.active).toLocaleString("en-IN")} schemes that stopped publishing are left out by the Status filter.` : "",
+    q.status === "stopped" ? "Every scheme listed has stopped publishing NAVs; each shows its last NAV and its date." : "",
     facts?.dataDate ? `NAVs are AMFI's, as of ${dateIN(facts.dataDate)}.` : "",
     // task #656: the live schemes whose fund house has not published that day's NAV yet (their date shows in amber)
     facts?.navLate ? `${facts.navLate.toLocaleString("en-IN")} scheme${facts.navLate === 1 ? " is" : "s are"} still publishing but on an older NAV: the fund house has not published ${dateIN(facts.dataDate!)}'s yet, and the date shows in amber.` : "",
@@ -297,6 +298,8 @@ export function FundListPage() {
             {!ready && !wishing && d && t && q.tab === "all" && !q.status && d.total === t.schemes &&
               <span className="faint"> ({t.active.toLocaleString("en-IN")} still publishing a NAV, {(t.schemes - t.active).toLocaleString("en-IN")} stopped)</span>}
             {!ready && !wishing && t && q.tab === "all" && q.status === "active" && <span className="faint"> · {capFirst((t.schemes - t.active).toLocaleString("en-IN"))} schemes that stopped publishing are left out by the Status filter</span>}
+            {/* task #660 part S (29-d4): the rows of the Stopped view no longer carry the label each; this line says it once */}
+            {!ready && !wishing && q.status === "stopped" && <span className="faint"> · every one has stopped publishing NAVs and shows its last NAV</span>}
             {facts?.dataDate && <span className="faint"> · NAV as of {dateIN(facts.dataDate)}</span>}
           </p>
         </div>

@@ -182,6 +182,13 @@ def size_range(bucket: str) -> str:
             "Micro": f"below ₹{cr(SMALL_FROM)} Cr"}[bucket]
 
 
+# Task #659 (the owner's decision of 18 Dec 2026): one "Uptrend on both views" screen with a size filter. Pick any of the four sizes; none picked is the
+# list's default, large and mid caps. All four picked is the old "All caps" list and keeps its stored history (engine.chip_key).
+SIZE_CHIPS = tuple(Chip(f"size-{b.lower()}", b, f"{b} caps: a market value {size_range(b)}. Pick several to see any of them.", False, _m(size=b), (f"Size: {b.lower()} caps.",))
+                   for b in ("Large", "Mid", "Small", "Micro"))
+SIZE_IDS = tuple(c.id for c in SIZE_CHIPS)
+
+
 def _size_words(bucket: str) -> str:
     """The size sentence of a size screen, on the site's one ₹ rule (finlit/sizes.py, task #262; the old text named market-cap ranks)."""
     return f"Only {bucket.lower()} caps: a market value {size_range(bucket)}, as the site sizes every company."
@@ -231,10 +238,12 @@ PRESETS: List[Preset] = [
            ("Rated or provisional by Prism with a score of 50 or more.", "No more than 5% below the 52-week high.", "Short-term technical view +20 or more.", "Ranked by the short-term view."),
            False, None, ("provisional",), "p10 (At a 52-week high)"),
 
-    Preset("both-views-positive", "Uptrend on both views: large and mid caps", "trend", "Large and mid caps whose short-term and long-term technical views are both positive.", "rules",
+    # Task #659 (the owner's decision of 18 Dec 2026): the two "Uptrend on both views" screens are one, with a size filter (this one and the Prism views
+    # copy, `bothtech`, whose old address opens this screen at all four sizes: MERGED_INTO). Both lists' stored history is kept.
+    Preset("both-views-positive", "Uptrend on both views", "trend", "Companies whose short-term and long-term technical views are both positive; pick the sizes to see.", "rules",
            _m(rated=1, st=20, lt=20), "", (("is_large_mid = 1", "Large or mid cap"),), (("prism_final", "desc"),), 25,
-           with_status((STOCK, PRISM, STS, LTS, ST, LT, R6M, W52, SECTOR, MCAP)), (ALL_CAPS,),
-           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps by default; the All caps chip adds small and micro caps.", "Ranked by Prism score."),
+           with_status((STOCK, PRISM, STS, LTS, ST, LT, R6M, W52, SECTOR, MCAP)), SIZE_CHIPS,
+           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps unless you pick sizes: Large, Mid, Small or Micro, any of them.", "Ranked by Prism score."),
            False, None, ("provisional",), "p10 (merged with F&O stocks)"),
 
     # task #659 (RULE-CHANGES 5): sales growth in most years and over 3 years, and profit growth too; Prism 50 or more
@@ -360,6 +369,11 @@ E9_RULES = (FULL_YEAR, ("vs_ema50 > 0 and ema_stack = 1", "In an uptrend: price 
             ("ema9_above4 = 1", "The last four closes were each above the 9-day average"), ("vs_ema9 <= 3 and ema9_near4 = 1", "Within 3% of the 9-day average now, and never more than 4% above it in the last four sessions"),
             ("ema9_touch4 = 1", "Touched the 9-day average in the last four sessions"), ("range_4d <= 6", "The last four sessions moved within a 6% range")) \
            + ((("turnover20_cr >= 1", "At least Rs 1 Cr traded a day on average"),) if VOLUME_TESTS else ())
+# Task #659, the owner's decision of 18 Dec 2026: the list keeps the rules above and adds three, so a stock far under its high (HINDPETRO, 23% under it on
+# 17 Dec) or a wide, jumpy range is not read as consolidating. Built on the list day's own figures (fault 1, presets/freshfields.py).
+E9_TIGHTER = (("pct_from_high <= 15", "Within 15% of its 52-week high"), ("ret_6m > 0", "Six-month return above zero"),
+              ("range4_adr <= 2", "The last four sessions moved within twice its usual daily range (the 20-day average)"))
+E9_RULES = E9_RULES + E9_TIGHTER
 SETUP_BLOCK = "Needs the 9-day average signal, which the nightly price job does not store yet; turns on once it does."
 
 SETUPS_ADV: List[Preset] = [
@@ -382,7 +396,8 @@ SETUPS_ADV: List[Preset] = [
                        ("prism_lt_score > -20", "Long-term technical view not a downtrend")),     # task #325 (file 25, 2.2): 24% of the list was in a long-term downtrend
            (("rank_score", "desc"), ("prism_st_score", "desc")), 25, with_status((STOCK, S_V9, S_R4, S_TURN, S_E20, S_RSI, STS, LTS, PRISM, SECTOR, MCAP)), (),
            ("Rated or provisional by Prism (a Provisional rating is badged); a full year of prices; market cap Rs 1,000 Cr or more.", "In an uptrend: price above its 50-day average, with the 9-day above the 20-day above the 50-day.",
-            "Holding just above the 9-day average: four closes above it, within 3% of it now, a touch of it in the last four sessions, and a range of 6% or less.", S_NOTE),
+            "Holding just above the 9-day average: four closes above it, within 3% of it now, a touch of it in the last four sessions, and a range of 6% or less.",
+            "Near its high and rising: within 15% of the 52-week high, a six-month return above zero, and a four-session range no wider than twice its usual daily range.", S_NOTE),
            False, None, ("provisional",), "setup scans", "advanced", (("-range_4d", 0.5), ("prism_st_score", 0.5))),
 ]
 # ------------------------------------------------------------------------------------------------------------------------------ Chart patterns (task #64, both tabs)
@@ -409,8 +424,10 @@ QUICK_VIEWS: List[Preset] = [
     Preset("strongsafe", "Strong and safe", "prism-basics", "Strong on FinLit Prism, with a Risk part that reads lower risk.", "rules", _m(zmin=80, zrmin=65, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
     Preset("fairvalue", "Growth at a reasonable valuation", "prism-basics", "Strong Growth & Profitability, with a fair valuation.", "rules", _m(zfmin=65, zvmin=50, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
     Preset("weakvalue", "Growth with a stretched valuation", "prism-basics", "Strong Growth & Profitability, with a weak valuation.", "rules", _m(zfmin=65, zvbelow=50, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
-    Preset("bothtech", "Uptrend on both views", "prism-basics", "Both of Prism's technical views, short term and long term, in an uptrend.", "rules", _m(st=20, lt=20), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
 ]
+# Task #659 (the owner's decision of 18 Dec 2026): a retired screen's id -> (the screen that replaced it, the chips that give its list). Its address and API
+# calls open that screen; its stored history is kept and still read under its own id.
+MERGED_INTO: Dict[str, Tuple[str, Tuple[str, ...]]] = {"bothtech": ("both-views-positive", SIZE_IDS)}
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the Basic tab (retired)
@@ -599,9 +616,9 @@ PICK_STD: Dict[str, Tuple[str, ...]] = {"at-52-week-high": ("pct_from_high",), "
 
 # Top gainers (Today, This week, This month): companies our screens listed, ranked by the rise since the day they joined. Stored nightly (presets/history.py).
 # task #660 (09-s31): the name says what the list holds (companies that joined, by the gain since), not a day's top movers
-GAIN_WIN = (("day", "Joined today: gain since", "Companies that joined a screen of this page at the previous close, ranked by how far the price has risen since."),
-            ("week", "Joined this week: gain since", "Companies that joined a screen of this page at one of the last 5 closes, ranked by how far the price has risen since."),
-            ("month", "Joined this month: gain since", "Companies that joined a screen of this page at one of the last 21 closes, ranked by how far the price has risen since."))
+GAIN_WIN = (("day", "Joined today: gain since", "Companies that joined a screen of this page at the previous close, ranked by how far the price has risen since; a company that has left its list counts up to the close of the day it left."),
+            ("week", "Joined this week: gain since", "Companies that joined a screen of this page at one of the last 5 closes, ranked by how far the price has risen since; a company that has left its list counts up to the close of the day it left."),
+            ("month", "Joined this month: gain since", "Companies that joined a screen of this page at one of the last 21 closes, ranked by how far the price has risen since; a company that has left its list counts up to the close of the day it left."))
 GAIN_COLS = (Col("joined", "Joined", "text", "left"), Col("screen", "Screen it came from", "text", "left"), Col("closeJoined", "Close when it joined", "num1"), Col("since", "Since it joined", "pct"),
              Col("bench", "NIFTY 500, same days", "pct"), Col("highest", "Highest close since", "pct"), Col("stillOn", "Still on it", "text", "left"))
 GAINERS: List[Preset] = [

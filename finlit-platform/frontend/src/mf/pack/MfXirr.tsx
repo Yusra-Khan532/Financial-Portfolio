@@ -9,8 +9,8 @@ import { Tip } from "../../components/sectors/pack/Common";
 import type { Holding, Summary } from "../../lib/mfPortfolio";
 
 export const XIRR_LINE = "a yearly return on your dated buys";
-export const XIRR_TIP = "XIRR is the yearly rate at which your buys (money out, on their dates), your sales (money in, on theirs) and the value now (at the latest NAV) balance out: the same sum a spreadsheet's XIRR does.";
-export const XIRR_HOW = "FinLit works it out by itself each time you add, change or remove a buy or a sale. With one buy and no sale it equals the yearly growth rate (CAGR). Charges, taxes and payouts are not included. It describes the past, not what comes next.";
+export const XIRR_TIP = "Your yearly return, counting the date of every buy and sale. Add buy dates to see it.";   // #660 04-if1: one XIRR tip (the summary's), cut to its meaning
+export const XIRR_HOW = "Charges, taxes and payouts are not included. It describes the past, not what comes next.";   // #660 04-if1: the how cut to its caveat (the tip read 352 characters)
 
 /** 12.3% / −4.5% with one decimal, en-IN, the sign only when below zero (a return is not a change). */
 export function xirrText(v: number | null | undefined): string {

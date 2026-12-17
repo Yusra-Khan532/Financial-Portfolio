@@ -1,0 +1,27 @@
+/* Task #660 part S (the 13 Dec v2 pack, rows 31-i1 to 31-i6, 31-ph1, 31-4): a mutual fund's page (/funds/<code>). Scoped to the report (.msr); the
+   report's own tokens, light and dark alike. */
+
+/* 31-i1: the score's i beside its button in the band (a button cannot hold another); the band's divider moves to the pair */
+.msr .msr-bsw { display: flex; align-items: center; min-width: 0; padding-right: 16px; border-right: 1px solid var(--msr-bd); }
+.msr .msr-bsw > .msr-bscore { flex: 1 1 auto; border-right: 0; }
+.msr .msr-fl .info, .msr .msr-h3 .info { vertical-align: -3px; }
+
+@media (max-width: 640px) {
+  /* 31-ph1: in "Each part against the category median" and "Week-by-week numbers" the first column (the part, the week) moved 136 and 200 px away
+     while the table slid sideways; it stays pinned, on the page's own colour so the figures pass under it */
+  :root:root .msr .msr-tablewrap :is(th, td):first-child { position: sticky; left: 0; z-index: 1; }
+  :root:root .msr .msr-tablewrap td:first-child { background: var(--msr-card); box-shadow: 1px 0 0 var(--msr-bd); }
+  :root:root .msr .msr-tablewrap thead th:first-child { z-index: 2; box-shadow: 1px 0 0 var(--msr-bd); }
+  /* the score's part names (3 rows of chips) and the holdings' filter chips (4 rows) run in one row that slides sideways */
+  .msr .msr-legend, .msr .msr-oh-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+  .msr .msr-legend > *, .msr .msr-oh-chips > * { flex: none; }
+}
+
+/* 31-4: on a phone the Indian-share cards and the debt table start folded behind one button each (OtherHoldings.tsx); the button is a full tap
+   target, and the debt table's issuer blocks (102 to 136 px) sit closer together */
+.msr .msr-oh-more { margin-top: 8px; }
+@media (max-width: 720px) {
+  :root .msr .msr-oh-more { min-height: 44px; width: 100%; }
+  :root .msr .msr-oh-debt tbody tr { gap: 2px 8px; padding: 8px 12px; }
+  :root .msr .msr-oh-debt td:last-child { margin-top: 2px; }
+}
