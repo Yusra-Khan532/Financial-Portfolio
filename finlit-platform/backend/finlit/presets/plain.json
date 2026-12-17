@@ -108,11 +108,12 @@
   ]
  },
  "both-views-positive": {
-  "text": "Large and mid-size companies whose short-term and long-term technical views are both positive.",
+  "text": "Companies whose short-term and long-term technical views are both positive; large and mid caps unless you pick other sizes.",
   "how": [
    "Companies rated or provisional by Prism.",
    "Both technical views, short term and long term, positive.",
-   "Large and mid caps by default; the All caps chip adds small caps. Ordered by Prism score."
+   "Size filter: pick any of Large, Mid, Small and Micro; with none picked the list shows large and mid caps. Ordered by Prism score.",
+   "This screen replaces the two Uptrend on both views lists (the Trend one and the Prism views one); their earlier lists are kept."
   ]
  },
  "setup-pre-breakout": {

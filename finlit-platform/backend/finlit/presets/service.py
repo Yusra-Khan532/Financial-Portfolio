@@ -540,6 +540,9 @@ def nightly_combos(p: Preset) -> List[List[str]]:
         one = sorted(set(base) | {c.id}) if not c.default else [x for x in base if x != c.id]
         if one not in out:
             out.append(one)
+    from .registry import SIZE_IDS      # task #659: all four sizes of the merged Uptrend on both views (the old All caps list) is kept every night too
+    if set(SIZE_IDS) <= {c.id for c in p.chips}:
+        out.append(sorted(set(base) | set(SIZE_IDS)))
     return out
 
 

@@ -14,7 +14,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 from ..screener.ql import analyze, canonical
 from ..screener.qeval import Evaluator
 from . import derive, expr, listday, themes
-from .registry import AR_GROUP, AR_IDS, Col, DISCLAIMER, IDENTITY_KEYS, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, WORDS, Preset, render_card
+from .registry import AR_GROUP, AR_IDS, Col, DISCLAIMER, IDENTITY_KEYS, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, WORDS, Preset, SIZE_IDS, render_card
 from .seed import THEME
 
 EXPORT_MAX = 2000        # rows kept per screen for paging (25 at a time) and for the CSV export; a screen that passes more says so
@@ -237,6 +237,8 @@ def resolve_chips(preset: Preset, requested: Optional[Sequence[str]]) -> List[st
     if requested is None or len(requested) == 0:
         return [c.id for c in preset.chips if c.default]
     asked = [r for r in requested if r != NO_CHIPS]
+    if "all-caps" in asked and "all-caps" not in known and set(SIZE_IDS) <= known:      # task #659: an old All caps link is the four sizes
+        asked = [r for r in asked if r != "all-caps"] + list(SIZE_IDS)
     bad = [r for r in asked if r not in known]
     if bad:
         raise UnknownChip(f"unknown chip: {bad[0]}")
@@ -244,7 +246,12 @@ def resolve_chips(preset: Preset, requested: Optional[Sequence[str]]) -> List[st
 
 
 def chip_key(active: Sequence[str]) -> str:
-    return ",".join(sorted(active)) or NO_CHIPS
+    """The key a chip set's lists are stored under. Task #659: all four sizes of the merged Uptrend on both views is the old All caps list, so it keeps
+    that list's history (stored under "all-caps")."""
+    ids = set(active)
+    if set(SIZE_IDS) <= ids:
+        ids = (ids - set(SIZE_IDS)) | {"all-caps"}
+    return ",".join(sorted(ids)) or NO_CHIPS
 
 
 class Config:
@@ -257,6 +264,7 @@ class Config:
         self.derived: List[Tuple[str, str]] = list(preset.derived)
         self.rank: Tuple[Tuple[str, str], ...] = preset.rank
         self.subs: List[str] = []
+        self.sizes: List[str] = []          # task #659: the sizes picked on a screen with a size filter (any of them)
         self.small_groups = False
         self.top = 0        # task #555: a chip that keeps only the first N of the ranked list ("Top 10 only")
         self.how: List[str] = list(preset.how_it_works)
@@ -280,10 +288,14 @@ class Config:
                 self.rank = tuple(e["rank"])
             if e.get("sub"):
                 self.subs.append(e["sub"])
+            if e.get("size"):
+                self.sizes.append(e["size"])
             self.small_groups = self.small_groups or bool(e.get("small_groups"))
             if e.get("top"):
                 self.top = int(e["top"])
             self.how += list(c.how)
+        if self.sizes:          # sizes picked: they replace the default large-and-mid rule
+            self.derived = [(r, lab) for r, lab in self.derived if r != "is_large_mid = 1"]
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ rules
@@ -351,6 +363,12 @@ def tag_rule(fr: Frame, subs: Sequence[str]) -> Rule:
     return Rule("Tagged " + THEME + (": " + " or ".join(subs) if subs else ""), ok)
 
 
+def size_rule(fr: Frame, sizes: Sequence[str]) -> Rule:
+    """Task #659: the company's size is one of those picked (the site's one size rule, finlit/sizes.py)."""
+    want = set(sizes)
+    return Rule("Size: " + " or ".join(s.lower() for s in sizes) + " cap", [fr.t.cap[i] in want for i in range(fr.t.n)])
+
+
 FLOOR_RULE = ("market_cap >= 1000", "Market cap Rs 1,000 Cr or more")
 
 
@@ -369,6 +387,8 @@ def build_rules(fr: Frame, cfg: Config) -> List[Rule]:
     rules += prism_rules(fr, cfg.prism)
     rules += [ql_rule(fr, ln) for ln in cfg.ql]
     rules += [derived_rule(fr, r, lab) for r, lab in cfg.derived]
+    if cfg.sizes:
+        rules.append(size_rule(fr, cfg.sizes))
     if needs_floor(cfg):
         rules.append(derived_rule(fr, FLOOR_RULE[0], FLOOR_RULE[1]))
     return rules

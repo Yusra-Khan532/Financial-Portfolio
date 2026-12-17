@@ -180,6 +180,13 @@ def size_range(bucket: str) -> str:
             "Micro": f"below ₹{cr(SMALL_FROM)} Cr"}[bucket]
 
 
+# Task #659 (the owner's decision of 18 Dec 2026): one "Uptrend on both views" screen with a size filter. Pick any of the four sizes; none picked is the
+# list's default, large and mid caps. All four picked is the old "All caps" list and keeps its stored history (engine.chip_key).
+SIZE_CHIPS = tuple(Chip(f"size-{b.lower()}", b, f"{b} caps: a market value {size_range(b)}. Pick several to see any of them.", False, _m(size=b), (f"Size: {b.lower()} caps.",))
+                   for b in ("Large", "Mid", "Small", "Micro"))
+SIZE_IDS = tuple(c.id for c in SIZE_CHIPS)
+
+
 def _size_words(bucket: str) -> str:
     """The size sentence of a size screen, on the site's one ₹ rule (finlit/sizes.py, task #262; the old text named market-cap ranks)."""
     return f"Only {bucket.lower()} caps: a market value {size_range(bucket)}, as the site sizes every company."
@@ -229,10 +236,12 @@ PRESETS: List[Preset] = [
            ("Rated or provisional by Prism with a score of 50 or more.", "No more than 5% below the 52-week high.", "Short-term technical view +20 or more.", "Ranked by the short-term view."),
            False, None, ("provisional",), "p10 (At a 52-week high)"),
 
-    Preset("both-views-positive", "Uptrend on both views: large and mid caps", "trend", "Large and mid caps whose short-term and long-term technical views are both positive.", "rules",
+    # Task #659 (the owner's decision of 18 Dec 2026): the two "Uptrend on both views" screens are one, with a size filter (this one and the Prism views
+    # copy, `bothtech`, whose old address opens this screen at all four sizes: MERGED_INTO). Both lists' stored history is kept.
+    Preset("both-views-positive", "Uptrend on both views", "trend", "Companies whose short-term and long-term technical views are both positive; pick the sizes to see.", "rules",
            _m(rated=1, st=20, lt=20), "", (("is_large_mid = 1", "Large or mid cap"),), (("prism_final", "desc"),), 25,
-           with_status((STOCK, PRISM, STS, LTS, ST, LT, R6M, W52, SECTOR, MCAP)), (ALL_CAPS,),
-           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps by default; the All caps chip adds small caps.", "Ranked by Prism score."),
+           with_status((STOCK, PRISM, STS, LTS, ST, LT, R6M, W52, SECTOR, MCAP)), SIZE_CHIPS,
+           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps unless you pick sizes: Large, Mid, Small or Micro, any of them.", "Ranked by Prism score."),
            False, None, ("provisional",), "p10 (merged with F&O stocks)"),
 
     # task #659 (RULE-CHANGES 5): sales growth in most years and over 3 years, and profit growth too; Prism 50 or more
@@ -407,8 +416,10 @@ QUICK_VIEWS: List[Preset] = [
     Preset("strongsafe", "Strong and safe", "prism-basics", "Strong on FinLit Prism, with a Risk part that reads lower risk.", "rules", _m(zmin=80, zrmin=65, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
     Preset("fairvalue", "Growth at a reasonable valuation", "prism-basics", "Strong Growth & Profitability, with a fair valuation.", "rules", _m(zfmin=65, zvmin=50, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
     Preset("weakvalue", "Growth with a stretched valuation", "prism-basics", "Strong Growth & Profitability, with a weak valuation.", "rules", _m(zfmin=65, zvbelow=50, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
-    Preset("bothtech", "Uptrend on both views", "prism-basics", "Both of Prism's technical views, short term and long term, in an uptrend.", "rules", _m(st=20, lt=20), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
 ]
+# Task #659 (the owner's decision of 18 Dec 2026): a retired screen's id -> (the screen that replaced it, the chips that give its list). Its address and API
+# calls open that screen; its stored history is kept and still read under its own id.
+MERGED_INTO: Dict[str, Tuple[str, Tuple[str, ...]]] = {"bothtech": ("both-views-positive", SIZE_IDS)}
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the Basic tab (retired)
