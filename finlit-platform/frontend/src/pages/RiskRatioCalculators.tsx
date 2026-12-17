@@ -304,10 +304,11 @@ function FreqSwitch({ value, onChange, labelledBy, describedBy }: { value: Freq;
 
 // ------------------------------------------------------------------------------------------------------------- the result card
 
-function Metric({ label, g, value, sub, tone = "", wide = false }: { label: string; g: Glossary; value: string; sub?: string; tone?: string; wide?: boolean }) {
+/** `g`: the measure's (i). Task #660 T (19-if2): left out where the same term already has one on screen (the rate's is on its input). */
+function Metric({ label, g, value, sub, tone = "", wide = false }: { label: string; g?: Glossary; value: string; sub?: string; tone?: string; wide?: boolean }) {
   return (
     <div className={"rrc-m-card" + (wide ? " key" : "")}>
-      <dt><Term g={g}>{label}</Term></dt>
+      <dt>{g ? <Term g={g}>{label}</Term> : label}</dt>
       <dd className={tone}>{value}</dd>
       {sub && <dd className="rrc-m-sub">{sub}</dd>}
     </div>
@@ -363,7 +364,7 @@ function ResultCard({ kind, s, w, query }: { kind: Kind; s: State; w: Worked; qu
         <Metric wide label={`${c.risk} a ${f.period}`} g={kind === "sharpe" ? TIPS.sd : TIPS.dd} value={r ? pc(r.risk) : "—"}
           sub={r ? (kind === "sharpe" ? `The key risk figure · ${s.ddof === 1 ? "Sample, n − 1" : "Population, n"}` : `The key risk figure · Over ${s.denom === "all" ? `all ${r.n} periods` : `the ${r.below} periods below the MAR`}`) : "The key risk figure"} />
         <Metric label={`Mean return a ${f.period}`} g={TIPS.mean} value={r ? pc(r.meanReturn) : "—"} tone={r ? sign(r.meanReturn) : ""} />
-        <Metric label={`${kind === "sharpe" ? "Risk-free rate" : "MAR"} a ${f.period}`} g={kind === "sharpe" ? TIPS.rf : TIPS.minAcc} value={r ? pc(r.rate) : "—"} sub={r && w.rateAnnual != null ? `${num(w.rateAnnual * 100, 2)}% a year` : undefined} />
+        <Metric label={`${kind === "sharpe" ? "Risk-free rate" : "MAR"} a ${f.period}`} value={r ? pc(r.rate) : "—"} sub={r && w.rateAnnual != null ? `${num(w.rateAnnual * 100, 2)}% a year` : undefined} />
         <Metric label="Mean excess" g={kind === "sharpe" ? TIPS.excessRf : TIPS.excess} value={r ? pc(r.mean) : "—"} tone={r ? sign(r.mean) : ""} sub={r ? `a ${f.period}` : undefined} />
         <Metric label={`Ratio a ${f.period}`} g={TIPS.perPeriod} value={r ? ratioText(r.perPeriod) : "—"} sub={`before × √${s.m}`} />
         <Metric label={kind === "sharpe" ? "Below the rate" : "Below the MAR"} g={kind === "sharpe" ? TIPS.belowRf : TIPS.belowMar} value={r ? `${r.below} of ${r.n}` : "—"} tone={r && r.below > 0 ? "warn" : ""} sub={r ? `${nf((r.below / r.n) * 100, 0)}% of the periods` : undefined} />
@@ -535,12 +536,13 @@ function Disclaimer() {
 
 // ------------------------------------------------------------------------------------------------------------- page
 /** Task #487 section 7: the sticky section bar. Results sits beside the inputs on a wide screen (`beside`), so scrolling marks Calculator there. */
-export const SECTIONS = (kind: Kind): SectionItem[] => [
-  { id: "calc", label: "Calculator", icon: "pencil", about: "The returns, their frequency, the " + (kind === "sharpe" ? "risk-free rate" : "MAR") + " and the method." },
-  { id: "results", label: "Results", icon: "gauge", about: `The ${COPY[kind].name}, what it means and the figures behind it.`, beside: "calc" },
-  { id: "periods", label: "Period-wise breakdown", icon: "table", about: kind === "sharpe" ? "Each period's return, excess return and squared distance from the mean." : "Each period's return, excess return and shortfall; the periods below the MAR are marked." },
-  { id: "method", label: "Methodology", icon: "spark", about: "The exact formula this page uses, with the choices that change the answer." },
-  { id: "faq", label: "FAQ", icon: "chat", about: "Questions about this calculator, answered in plain words." },
+export const SECTIONS = (_kind?: Kind): SectionItem[] => [   // the same five on both pages since task #660 T (the kind only changed the (i) texts)
+  // task #660 T (19-if1): no (i) on the section names (they named the section and nothing more); the (i) stay on the measures
+  { id: "calc", label: "Calculator", icon: "pencil" },
+  { id: "results", label: "Results", icon: "gauge", beside: "calc" },
+  { id: "periods", label: "Period-wise breakdown", icon: "table" },
+  { id: "method", label: "Methodology", icon: "spark" },
+  { id: "faq", label: "FAQ", icon: "chat" },
 ];
 
 /** Task #487 section 3: the four related pages as navigation buttons; the page you are on is marked. The two ratio pages carry the inputs across. */
@@ -678,7 +680,7 @@ function RatioPage({ kind }: { kind: Kind }) {
                 <summary><Icon name="gear" /><span>Advanced options</span><i className="rrc-chev" aria-hidden="true" /></summary>
                 <div className="rrc-adv-b">
                   <div className="rrc-f">
-                    <span className="rrc-lbl"><span>{methodLabel}</span><Info g={kind === "sharpe" ? TIPS.sd : TIPS.dd} /></span>
+                    <span className="rrc-lbl"><span>{methodLabel}</span></span>
                     <Tabs kind="toggle" label={methodLabel} className="rrc-freq rrc-optrow">
                       {kind === "sharpe" ? <>
                         <span className="rrc-opt"><Tab kind="toggle" selected={s.ddof === 1} onClick={() => set("ddof", 1)}>Sample (n − 1)</Tab><Info g={TIPS.sample} /></span>
@@ -716,7 +718,7 @@ function RatioPage({ kind }: { kind: Kind }) {
         <section className="rrc-sec" data-snav="periods" id="rrc-periods" aria-labelledby="rrc-periods-h">
           <div className="rrc-sec-h">
             <h2 className="rrc-h2" id="rrc-periods-h">Period-wise breakdown</h2>
-            <p>{kind === "sharpe" ? "See how far each return sits from the average. Periods below the risk-free rate are marked." : <>See which individual returns pull the ratio down. Periods that fall short of the MAR are marked; only those add to the <Term g={TIPS.dd}>downside deviation</Term>.</>}</p>
+            <p>{kind === "sharpe" ? "See how far each return sits from the average. Periods below the risk-free rate are marked." : <>See which individual returns pull the ratio down. Periods that fall short of the MAR are marked; only those add to the downside deviation.</>}</p>
           </div>
           <div className="card rrc-tpane"><PeriodTable kind={kind} w={w} s={s} /></div>
         </section>

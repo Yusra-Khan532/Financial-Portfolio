@@ -237,7 +237,8 @@ describe("task #487 sections 4 and 5: the results", () => {
     for (let i = 1; i < order.length; i++) expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(res().querySelector(".rrc-m-card.key")!.textContent).toContain("Downside deviation a month");
     expect(res().querySelector(".rrc-m-card.key")!.textContent).toContain("1.0099%");
-    const labels = [...res().querySelectorAll(".rrc-m-card dt")].map((d) => d.querySelector(".rrc-term")!.firstChild!.textContent);
+    // task #660 T (19-if2): the MAR card has no (i) of its own (the rate's input carries it), so its label is plain text
+    const labels = [...res().querySelectorAll(".rrc-m-card dt")].map((d) => (d.querySelector(".rrc-term")?.firstChild ?? d).textContent);
     expect(labels).toEqual(["Downside deviation a month", "Mean return a month", "MAR a month", "Mean excess", "Ratio a month", "Below the MAR"]);
   });
   it("says what the result means, from the figures already worked out", () => {
@@ -279,7 +280,8 @@ describe("task #487 section 8: tooltips in the brief's words", () => {
     expect(TIPS.mar.what).toBe("Minimum Acceptable Return. The benchmark below which returns are treated as downside.");
     expect(TIPS.freq.what).toBe("Defines whether each observation represents a monthly, weekly or daily return.");
     page("sortino");
-    for (const n of ["Sortino ratio", "Minimum acceptable return", "Downside deviation", "Mean return", "Excess return", "MAR", "Frequency", "Minimum acceptable return (MAR) (annual)"])
+    // task #660 T (19-if2) changed this: "Minimum acceptable return" was the result card's second (i) for the MAR, which the rate's input already explains
+    for (const n of ["Sortino ratio", "Downside deviation", "Mean return", "Excess return", "MAR", "Frequency", "Minimum acceptable return (MAR) (annual)"])
       expect(screen.getAllByRole("button", { name: `What is ${n}?` }).length, n).toBeGreaterThan(0);
     // task #486's (i) on Frequency and on the rate lead with the brief's words, task #486's explanation under them
     const page487 = readFileSync(resolve(__dirname, "RiskRatioCalculators.tsx"), "utf8");

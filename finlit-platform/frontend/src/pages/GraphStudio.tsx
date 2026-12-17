@@ -10,7 +10,11 @@ import { FilterNote, SearchFilters, useIndexFilter } from "../components/SearchF
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
-import { apiGet, apiSend, ApiError } from "../lib/api";
+import { apiGet, apiSend, ApiError, useSection, type Glossary, type Ratios } from "../lib/api";
+import { Info } from "../components/Info";
+
+/** Task #660 T (18-i2): what the three ways of drawing a chart's lines mean. */
+const TF_HELP: Glossary = { key: "gx-tf", label: "Values, Period change and Index to 100", what: "Values: the figures as reported. Period change: the change from one period to the next, in per cent. Index to 100 starts every line at 100 so you can compare moves." };
 import { useIndices } from "../lib/indices";
 import { useAuth, type Plan } from "../lib/auth";
 import { DEMO } from "../lib/demo";
@@ -72,6 +76,9 @@ const name = (rows: [string, string][] | undefined, s: string) => rows?.find((r)
 
 const PANEL_KEY = "finlit-gx-panel";
 /** Task #164: open or shut chart n's markup toolbar without touching the others. */
+/** Task #660 T (18-g1): why Index to 100 is off for this chart, said under the buttons (null when it is on). */
+export const indexWhy = (chart: ChartKind, ratioUnits: boolean): string | null =>
+  ["scatter", "heatmap"].includes(chart) ? `Index to 100 is for lines over time, not a ${CHART_LABEL[chart].toLowerCase()}.` : ratioUnits ? "Index to 100 needs amounts, not ratios." : null;
 export const toggleDraw = (open: number[], n: number, on: boolean): number[] => (on ? (open.includes(n) ? open : [...open, n].sort((a, b) => a - b)) : open.filter((x) => x !== n));
 /** When chart n is removed, its toolbar goes and the charts after it move up one place, keeping theirs. */
 export const shiftDraw = (open: number[], n: number): number[] => open.filter((x) => x !== n).map((x) => (x > n ? x - 1 : x));
@@ -96,6 +103,7 @@ function Cell({ i, cell, view, bundles, active, onActive, onChange, onDrop, onRe
   const chk = chartCheck(cell.chart, facts, plan);
   const tfDefault = ["scatter", "heatmap"].includes(cell.chart) && ok.length > 0 && ok.every((r) => r.mt.grain === "price") ? "change" : "values";
   const tf = cell.tf ?? tfDefault;
+  const idxWhy = indexWhy(cell.chart, facts.ratioUnits);
   const asSet = (patch: Partial<CellSpec>) => onChange({ ...cell, ...patch });
   const title = rs.length === 0 ? `Chart ${i + 1}` : rs.length <= 2 ? rs.map((r) => r.label).join(" and ") : `${rs[0].label} and ${rs.length - 1} more`;
 
@@ -178,7 +186,9 @@ function Cell({ i, cell, view, bundles, active, onActive, onChange, onDrop, onRe
         <button aria-label={`Remove ${r.label}`} onClick={(e) => { e.stopPropagation(); onChange({ ...cell, series: cell.series.filter((_, m) => m !== n) }); }}>×</button></span>)}</div>
       {cell.chart === "scatter" && ok.length >= 2 && <div className="gx-xy"><label>X <select value={Math.min(cell.x ?? 0, ok.length - 1)} onChange={(e) => asSet({ x: +e.target.value })}>{ok.map((r, n) => <option key={n} value={n}>{r.label}</option>)}</select></label><label>Y <select value={Math.min(cell.y ?? 1, ok.length - 1)} onChange={(e) => asSet({ y: +e.target.value })}>{ok.map((r, n) => <option key={n} value={n}>{r.label}</option>)}</select></label></div>}
       {cell.chart === "heatmap" && ok.length >= 1 && <div className="gx-seg" role="group" aria-label="Heatmap kind">{(["corr", "grid"] as const).map((m) => <button key={m} aria-pressed={(cell.mode ?? (ok.length > 1 ? "corr" : "grid")) === m} onClick={() => asSet({ mode: m })}>{m === "corr" ? "Correlation" : "Period × measure"}</button>)}</div>}
-      {ok.length > 0 && !comp && !["candlestick", "bar"].includes(cell.chart) && <div className="gx-seg" role="group" aria-label="Values or changes">{([["values", "Values"], ["change", "Period change"], ["index", "Index to 100"]] as const).map(([v, l]) => <button key={v} aria-pressed={tf === v} disabled={v === "index" && (facts.ratioUnits || ["scatter", "heatmap"].includes(cell.chart))} onClick={() => asSet({ tf: v })}>{l}</button>)}</div>}
+      {ok.length > 0 && !comp && !["candlestick", "bar"].includes(cell.chart) && <div className="gx-tfrow"><div className="gx-seg" role="group" aria-label="Values or changes">{([["values", "Values"], ["change", "Period change"], ["index", "Index to 100"]] as const).map(([v, l]) => <button key={v} aria-pressed={tf === v} disabled={v === "index" && !!idxWhy} aria-describedby={v === "index" && idxWhy ? `gx-tfw-${i}` : undefined} onClick={() => asSet({ tf: v })}>{l}</button>)}</div>
+        {/* task #660 T (18-i2, 18-g1): one (i) for the three ways of drawing, and why Index to 100 waits, in view (it was disabled with no reason) */}
+        <Info g={TF_HELP} />{idxWhy && <small className="gx-why" id={`gx-tfw-${i}`}>{idxWhy}</small>}</div>}
       <div ref={ref} className="gx-body"><DrawLayer id={drawId} enabled={drawable} open={drawing} onOpenChange={onDraw} onCount={setMarks}>{body}</DrawLayer></div>
       {dualNote && <p className="gx-r">Two units, so two axes: {[...new Set(ps.map((p) => p.unit))].map((u, n) => `${n ? "right" : "left"} ${UNITS[u].label}`).join(", ")}. Compare shapes, not heights.</p>}
       {csvOnly && ps.some((p) => p.pts.filter((x) => x.v != null).length < 3) && !["scatter", "heatmap"].includes(cell.chart) && <p className="gx-r faint">Few points in this window; widen the range or switch to Quarterly.</p>}
@@ -196,6 +206,10 @@ export function GraphStudio() {
   const [sp, setSp] = useSearchParams();
   const [view, setView] = useState<View>(() => decodeView(sp.get("g"), plan) ?? defaultView(sp.get("c")?.split(",")[0]?.toUpperCase().match(/^[A-Z0-9&_.-]{1,24}$/)?.[0] ?? "RELIANCE"));
   const [companies, setCompanies] = useState<string[]>(() => [...new Set(view.cells.flatMap((c) => c.series.map((s) => s.s)))].slice(0, 6));
+  // task #660 T (18-i1): each measure's (i) carries the company report's own text (the ratios glossary, read for the first company that is not an index)
+  const gsym = companies.find((c) => !isIndexSym(c)) ?? "";
+  const gq = useSection<Ratios>(gsym, "ratios", !!gsym);
+  const helpOf = (m: Metric): Glossary | null => { const g = gq.data?.glossary?.[m.key] ?? gq.data?.glossary?.[m.id]; return g?.what ? { ...g, key: "gx." + m.id, label: m.label } : m.hint ? { key: "gx." + m.id, label: m.label, what: m.hint } : null; };
   const [drawCells, setDrawCells] = useState<number[]>([]);          // task #164: every chart keeps its own markup toolbar open or shut (was one at a time, task #124)
   const [zoom, setZoom] = useState<number | null>(null), [active, setActive] = useState(0), [tab, setTab] = useState<"list" | "drag">("list"), [group, setGroup] = useState("popular"), [q, setQ] = useState(""), [cq, setCq] = useState("");
   const [panel, setPanelState] = useState(() => { if (typeof window === "undefined") return true; if (window.innerWidth < 900) return false; try { return localStorage.getItem(PANEL_KEY) !== "shut"; } catch { return true; } });
@@ -363,8 +377,9 @@ export function GraphStudio() {
             <label className="sr" htmlFor="gx-q">Search measures</label><input id="gx-q" className="gx-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: revenue, P/E, ROE…" />
             {!q && <div className="gx-groups">{GROUPS.map((g) => <button key={g.id} aria-pressed={group === g.id} onClick={() => setGroup(g.id)}>{g.label}</button>)}</div>}
             <ul className="gx-list">{list.map((m) => { const on = activeCell.series.some((s) => s.m === m.id); return (
-              <li key={m.id} draggable={!whyOff(m)} className={whyOff(m) ? "off" : undefined} onDragStart={(e) => { e.dataTransfer.setData("text/plain", m.id); e.dataTransfer.effectAllowed = "copy"; }} title={m.hint}>
+              <li key={m.id} draggable={!whyOff(m)} className={whyOff(m) ? "off" : undefined} onDragStart={(e) => { e.dataTransfer.setData("text/plain", m.id); e.dataTransfer.effectAllowed = "copy"; }}>
                 {tab === "list" ? <label><input type="checkbox" checked={on} disabled={!!whyOff(m)} onChange={() => toggle(m.id)} /><span>{m.label}</span></label> : <><span className="grip" aria-hidden="true">⋮⋮</span><span>{m.label}</span></>}
+                {(() => { const g = helpOf(m); return g ? <Info g={g} /> : null; })()}
                 {whyOff(m) && <small className="faint">{whyOff(m)}</small>}<small>{UNITS[m.unit].label}{m.tier !== "basic" && <> · {gateTag(m.tier)}</>}</small>
                 {tab === "drag" && <select aria-label={`Add ${m.label} to a chart`} disabled={!!whyOff(m)} value="" onChange={(e) => { const v = e.target.value; if (v === "new") { placeNew(m.id); return; } const n = +v; if (v !== "" && !Number.isNaN(n)) place(n, m.id, undefined, true); }}><option value="">Add to…</option>{Array.from({ length: count }, (_, n) => <option key={n} value={n}>Chart {n + 1} · {capFirst(chartHolds(n))}</option>)}<option value="new">An empty chart</option></select>}
               </li>); })}{!list.length && <li className="faint">No measure matches.</li>}</ul>

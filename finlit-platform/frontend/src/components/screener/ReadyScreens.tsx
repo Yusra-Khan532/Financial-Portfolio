@@ -5,7 +5,7 @@
 // is FinLit's only company score).
 // Task #243 (screeners pack v4, S): the screens moved from the section above the results into the "Ready-made" tab of the left panel, as one toggle row each
 // (a box, the name, today's count and the rule); "ReadyOn" lists the screens that are on at the top of the "Your rules" tab, each with × to turn it off.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { nf } from "../../lib/format";
 import { activeCount, norm, useReady, type PState, type ReadyScreen } from "../../lib/proscreen";
 import type { SavedScreen } from "../../lib/screens";
@@ -19,13 +19,18 @@ const GROUPS: { id: "everyday" | "silver" | "model" | "mine"; label: string }[] 
 ];
 export const READY_INTRO = "Screens stack: each one you turn on joins your rules, so a company has to pass all of them. Counts are for each screen on its own, today.";
 
-export function ReadyScreens({ plan, prism = false, on, total, onToggle, onAllOff, saved, onOpenSaved, onDeleteSaved, ask, onNotify }: {
+export function ReadyScreens({ plan, prism = false, on, total, onToggle, onAllOff, saved, onOpenSaved, onDeleteSaved, ask, onNotify, mineAsk = 0, undo }: {
   plan: Plan; prism?: boolean; on: string[]; total: number | null; onToggle: (s: ReadyScreen) => void; onAllOff: () => void; saved: SavedScreen[];
   onOpenSaved: (s: SavedScreen) => void; onDeleteSaved: (name: string) => void; ask: (tier: Plan, why: string) => void;
   onNotify?: (name: string, on: boolean) => void;   // "Tell me when a company joins" on or off for a saved screen (signed-in members only)
+  /** task #660 T (08-ab4): goes up each time the page asks for My screens ("Saved screens" in the quick shortlist), which then opens on that group */
+  mineAsk?: number;
+  /** task #660 T (08-ab4): the screen just deleted, with Undo (a delete was immediate, with no way back) */
+  undo?: { name: string; run: () => void } | null;
 }) {
   const ready = useReady();
-  const [grp, setGrp] = useState<(typeof GROUPS)[number]["id"]>("everyday");
+  const [grp, setGrp] = useState<(typeof GROUPS)[number]["id"]>(mineAsk ? "mine" : "everyday");
+  useEffect(() => { if (mineAsk) setGrp("mine"); }, [mineAsk]);
   const can = (t: Plan) => ORDER.indexOf(plan) >= ORDER.indexOf(t);
   const all = ready.data?.screens ?? [];
   const groups = GROUPS.filter((g) => g.id !== "model" || prism).map((g) => (g.id === "model" ? { ...g, label: "On FinLit Prism" } : g));
@@ -45,6 +50,7 @@ export function ReadyScreens({ plan, prism = false, on, total, onToggle, onAllOf
             </button>);
         })}
       </div>
+      {grp === "mine" && undo && <p className="xsp-undo" role="status" data-testid="xsp-undo">Deleted “{undo.name}”. <button type="button" className="lnk" onClick={undo.run}>Undo</button></p>}
       {grp === "mine" ? (
         saved.length ? <ul className="xsp-mine">{saved.map((s) => (
           <li key={s.name}><b>{s.name}</b><span>{activeCount(norm(s.state as Partial<PState>))} rules</span>

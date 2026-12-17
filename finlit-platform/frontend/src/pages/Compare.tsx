@@ -23,6 +23,18 @@ import { PLAN_FOR_COMPARE, PLAN_FOR_PRISM, PLAN_FOR_STRESS_LAB } from "../lib/pl
 import { useHoverTip } from "../components/HoverTip";
 import { useClassification } from "../lib/taxonomy";
 import { afterDot, capFirst } from "../lib/dots";
+import { Info } from "../components/Info";
+import { useSection, type Glossary, type Ratios } from "../lib/api";
+import { PART_LINE } from "../stock/prismCardLogic";
+
+/** Task #660 T (17-i3): the company report's line for each Prism part (stock/prismCardLogic PART_LINE), and its spans for the two trend readings. */
+const PART_KEY: Record<string, string> = { prism_fundamental: "fundamental", prism_valuation: "valuation", prism_quality: "quality", prism_risk: "risk" };
+const TREND_SAYS: Record<string, string> = {
+  prism_st_score: "The share price's trend over the last 5–20 trading sessions, from −100 to +100. It describes the share price, not the business, and is not part of the Prism score.",
+  prism_lt_score: "The share price's trend over the last 6–18 months, from −100 to +100. It describes the share price, not the business, and is not part of the Prism score.",
+};
+/** Task #660 T (17-i2): one (i) for the tab bar, one line on what each tab compares (the TABS blurbs). */
+const TABS_HELP = (tabs: TabDef[]): Glossary => ({ key: "cmp-tabs", label: "a comparison area", what: "What each tab compares:", lines: tabs.map((t) => ({ k: t.label, t: t.blurb })) });
 
 type TabDef = { id: string; label: string; model?: boolean; blurb: string; groups: { title: string; keys: NumKey[] }[] };
 const TABS: TabDef[] = [
@@ -78,6 +90,10 @@ export function Compare() {
   const ids = sp.has("c") ? chosen : fallback;
 
   const picked = ids.map((s) => bySym.get(s)!).filter(Boolean);
+  // task #660 T (17-i1): the measures' (i) carry the company report's own texts (the ratios glossary, read for the first company), else the line here
+  const gsym = picked[0]?.symbol ?? "";
+  const gq = useSection<Ratios>(gsym, "ratios", !!gsym && !gsym.startsWith("^"));
+  const term = (k: NumKey, label: string): Glossary => { const g = gq.data?.glossary?.[k]; return g?.what ? { ...g, key: "cmp." + k, label } : { key: "cmp." + k, label, what: METRICS[k].say }; };
   const setIds = (n: string[]) => setSp((p) => { const q = new URLSearchParams(p); q.set("c", n.join(",")); return q; }, { replace: true });
   const customKeys = useMemo(() => (sp.has("m") ? decodeKeys(sp.get("m")) : null), [sp]);   // no link parameter = the default set; an empty one = the member cleared it
   const setCustomKeys = (k: string[]) => setSp((p) => { const q = new URLSearchParams(p); if (k.length) q.set("m", encodeKeys(k)); else q.set("m", ""); return q; }, { replace: true });
@@ -155,7 +171,7 @@ export function Compare() {
             </ul>
           </div>
         )}
-        <div className="cmp-tabs" role="tablist" aria-label="Comparison areas">{TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className={tab === t.id ? "on" : ""} onClick={() => pickTab(t.id)}>{t.label}{(t.model && !has(PLAN_FOR_COMPARE) || t.id === "stress" && !stressOk) && <Icon name="lock" />}</button>)}</div>
+        <div className="cmp-tabsw"><div className="cmp-tabs" role="tablist" aria-label="Comparison areas">{TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className={tab === t.id ? "on" : ""} onClick={() => pickTab(t.id)}>{t.label}{(t.model && !has(PLAN_FOR_COMPARE) || t.id === "stress" && !stressOk) && <Icon name="lock" />}</button>)}</div><Info g={TABS_HELP(TABS)} /></div>
         <p className="cmp-blurb">{T.blurb}</p>
 
         {picked.length >= 2 && !locked && tab !== "overview" && tab !== "custom" && scored > 0 && (
@@ -169,7 +185,7 @@ export function Compare() {
               <div className="cc" key={r.symbol}>
                 <div className="cc-h"><CoLogo symbol={r.symbol} name={r.name} size={44} /><div><span className="tk">Company {LETTER[i]}{isBseCode(r.symbol) ? "" : ` · ${r.symbol}`}</span><b>{r.name || r.symbol}</b><CardLevel symbol={r.symbol} /></div></div>
                 <div className="cc-p"><b>{fmt(METRICS.price, r.price)}</b><span className={(r.change_pct ?? 0) >= 0 ? "pos" : "neg"}>{fmt(METRICS.change_pct, r.change_pct)}</span></div>
-                <div className="cc-g"><div><span>Market cap</span><b>{fmt(METRICS.market_cap, r.market_cap)}</b></div><div><span>P/E</span><b>{fmt(METRICS.pe, r.pe)}</b></div><div><span>ROE</span><b>{fmt(METRICS.roe, r.roe)}</b></div><div><span>Debt/Equity</span><b>{fmt(METRICS.debt_to_equity, r.debt_to_equity)}</b></div></div>
+                <div className="cc-g"><div><span>Market cap<Info g={term("market_cap", "Market cap")} /></span><b>{fmt(METRICS.market_cap, r.market_cap)}</b></div><div><span>P/E<Info g={term("pe", "P/E")} /></span><b>{fmt(METRICS.pe, r.pe)}</b></div><div><span>ROE<Info g={term("roe", "ROE")} /></span><b>{fmt(METRICS.roe, r.roe)}</b></div><div><span>Debt/Equity<Info g={term("debt_to_equity", "Debt/Equity")} /></span><b>{fmt(METRICS.debt_to_equity, r.debt_to_equity)}</b></div></div>
                 {!showPrism && <Gate tier={PLAN_FOR_PRISM} title="See FinLit Prism" points={["FinLit's only company score, 0 to 100", "Four financial-health parts and two technical views"]}>
                   <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}<small>/100</small></b></div></div>
                 </Gate>}
@@ -189,11 +205,11 @@ export function Compare() {
                       values: [...PRISM_PARTS.map((x) => r[x.col] ?? null), ...PRISM_TREND.map((t) => trendPos(r[t.col]))],
                       tips: [...PRISM_PARTS.map((x) => r[x.col] == null ? null : `${r.name || r.symbol}\n${x.label}: ${r[x.col]} / 100`), ...PRISM_TREND.map((t) => r[t.col] == null ? null : `${r.name || r.symbol}\n${t.label}: ${trendText(r[t.col])} (${trendWord(r[t.col]) ?? ""}, from −100 to +100)`)] }))} />
                   <div>{PRISM_PARTS.map((x) => { const v = picked.map((r) => r[x.col]), top = Math.max(...v.map((n) => n ?? -1)); return (
-                    <div className="pil-r" key={x.col}><span className="pil-l">{x.label}</span>
+                    <div className="pil-r" key={x.col}><span className="pil-l">{x.label}<Info g={{ key: "cmp-p." + x.col, label: x.label, what: (PART_LINE[PART_KEY[x.col]] ?? x.say) + ".", read: x.col === "prism_risk" ? "Higher means lower risk." : undefined }} /></span>
                       <div className="pil-bars">{picked.map((r, i) => <div key={r.symbol} className={"pb k" + i + (picked.filter((q) => q[x.col] === top).length === 1 && r[x.col] === top ? " win" : "")} tabIndex={0} {...tip.bind(r[x.col] == null ? `${r.name || r.symbol}\n${x.label}: no score` : `${r.name || r.symbol}\n${x.label}: ${r[x.col]} / 100`)}><i style={{ width: `${r[x.col] ?? 0}%` }} /><b>{r[x.col] ?? "—"}</b></div>)}</div></div>); })}
                     <p className="cmp-trend-h">Price trend <span>from −100 to +100 · Not part of the Prism score</span></p>
                     {PRISM_TREND.map((t) => { const v = picked.map((r) => r[t.col]), top = Math.max(...v.map((n) => n ?? -101)); return (
-                    <div className="pil-r cmp-trend" key={t.col}><span className="pil-l">{t.label}</span>
+                    <div className="pil-r cmp-trend" key={t.col}><span className="pil-l">{t.label}<Info g={{ key: "cmp-p." + t.col, label: t.label, what: TREND_SAYS[t.col] }} /></span>
                       <div className="pil-bars">{picked.map((r, i) => { const n = r[t.col], why = n == null ? prismReason(r, true, t.key) : null; return (
                         <div key={r.symbol} className={"pb k" + i + (n != null && picked.filter((q) => q[t.col] === top).length === 1 && n === top ? " win" : "")} tabIndex={0}
                           {...tip.bind(n == null ? `${r.name || r.symbol}\n${t.label}: ${why}` : `${r.name || r.symbol}\n${t.label}: ${trendText(n)} (${trendWord(n) ?? ""}, from −100 to +100)${r.prism_tech_at ? `\nas of ${fmtDate(r.prism_tech_at.slice(0, 10))}` : ""}`)}>
@@ -246,7 +262,7 @@ export function Compare() {
                         const lo = d ? Math.min(d.p10, ...vals) : 0, hi = d ? Math.max(d.p90, ...vals) : 1, sp = hi - lo || 1, at = (v: number) => Math.max(0, Math.min(100, ((v - lo) / sp) * 100));
                         return (
                           <div className="mt-r" key={k}>
-                            <div className="mt-n"><b>{m.label}</b><small>{m.say}</small>{m.better !== "none" && <em>{m.better === "higher" ? "Higher is better" : "Lower is better"}</em>}</div>
+                            <div className="mt-n"><b>{m.label}<Info g={term(k, m.label)} /></b><small>{m.say}</small>{m.better !== "none" && <em>{m.better === "higher" ? "Higher is better" : "Lower is better"}</em>}</div>
                             {picked.map((r, i) => { const v = r[k], p = pc(r, k); return (
                               <div key={r.symbol} className={"mt-c k" + i + (w === r.symbol ? " win" : "")}>
                                 <b>{v == null ? <span className="mt-na" tabIndex={0} title="No figure: this company has not reported this measure, so no marker is drawn.">—</span> : <>{p != null && <i className={"dt " + dot(p)} title={dotWhy(p)} />}{fmt(m, v)}</>}</b>
