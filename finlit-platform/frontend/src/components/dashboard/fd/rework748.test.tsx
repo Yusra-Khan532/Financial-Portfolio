@@ -169,9 +169,9 @@ describe("small · the sectors panel and the score word", () => {
 });
 
 describe("found in the 06 rerun", () => {
-  it("'3 IPOs close' (not '3 IPO close'), and the IPO name without 'Limited'", () => {
+  it("'IPO closing today: 3' (not '3 IPO close'; the site says IPO, never IPOs, task #544), and the IPO name without 'Limited'", () => {
     const b = read("components/dashboard/fd/Brief.tsx");
-    expect(b).toContain('{ipo.length === 1 ? "IPO closes" : "IPOs close"}');
+    expect(b).toContain('{ipo.length === 1 ? "1 IPO closes" : `IPO closing today: ${ipo.length}`}');
     expect(b).toContain("${shortName(top.name)}");
   });
   it("the greeting never shrinks; the tools move under it when both do not fit", () => {

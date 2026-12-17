@@ -274,4 +274,4 @@ SMALL
 G17. [x] "'Your 17 sectors' panel opens 860 px wide (spec 430)."  _(the panel opens at its normal width)_
 G18. [x] "A score shown as 80 reads 'Healthy' (rounding: number and band disagree; Strong is 80+)."  _(the dashboard's word follows the number shown: 79.6 shows 80 Strong. Open for the team: the site-wide scoreView in lib/planScore.ts takes the server's word from the unrounded score; changing it changes every page, so it is asked on the task, not changed here)_
 
-Found in the 06 rerun and fixed: "3 IPO close" → "3 IPOs close" and the IPO's name without "Limited" (Brief); the greeting cut at 1024 (tools now wrap under it); the heatmap measure never started (the grid appears after "Loading…").
+Found in the 06 rerun and fixed: "3 IPO close" → "IPO closing today: 3" (the site says IPO, never IPOs: task #544) and the IPO's name without "Limited" (Brief); the greeting cut at 1024 (tools now wrap under it); the heatmap measure never started (the grid appears after "Loading…").

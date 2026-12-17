@@ -116,7 +116,7 @@ function ForYou({ d, onMoney }: { d: B; onMoney: () => void }) {
           <div className="fd-fy-r"><span className="fd-fy-k fd-up">▲ Lifting</span><div className="fd-fy-v">{lift.length ? lift.map((x) => <Chip key={x.sym} sym={x.sym} name={names.get(x.sym)} v={<span className="fd-up">{signRs(x.rs)}</span>} />) : <span className="fd-fy-n">Nothing you hold is up today</span>}</div></div>
           {watch && <div className="fd-fy-r"><span className="fd-fy-k">Watch</span><div className="fd-fy-v"><Chip sym={watch.sym} name={watch.name} v={<span className={cls(watch.today)}>{pct(watch.today)}</span>} /><span className="fd-fy-n">The biggest move among your shares today</span></div></div>}
           <div className="fd-fy-r"><span className="fd-fy-k">Today</span><div className="fd-fy-v">
-            <span className="fd-fy-t">{ipo.length ? <><b>{ipo.length} {ipo.length === 1 ? "IPO closes" : "IPOs close"}</b>{top?.details?.subscription?.overall != null ? ` · ${shortName(top.name)} ${top.details.subscription.overall.toFixed(2)}× subscribed` : ""}</> : "No IPO closes today"}</span>
+            <span className="fd-fy-t">{ipo.length ? <><b>{ipo.length === 1 ? "1 IPO closes" : `IPO closing today: ${ipo.length}`}</b>{top?.details?.subscription?.overall != null ? ` · ${shortName(top.name)} ${top.details.subscription.overall.toFixed(2)}× subscribed` : ""}</> : "No IPO closes today"}</span>
             <span className="fd-fy-t">{d.week.loading ? "Loading results dates…" : nRes ? `${nRes} of your companies report results this week` : "No results from your companies this week"}</span>
           </div></div>
         </div>

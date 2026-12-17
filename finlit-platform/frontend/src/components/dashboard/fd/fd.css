@@ -1051,8 +1051,8 @@
 .fd .fd-ht-sel select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .fd .fd-ht-sel svg { position: absolute; right: 10px; pointer-events: none; color: var(--muted); }
 .fd .fd-ht .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 6px; border-radius: 0; overflow: visible; }   /* above the site heatmap's .hmx .hmx-grid */
-.fd .hmx .fd-ht-grid .fd-ht-tile { min-height: 56px; padding: 8px; border-radius: var(--r-ctl); text-decoration: none; }
-.fd .hmx .fd-ht-grid .fd-ht-tile b { font-size: var(--fs-12); font-weight: 700; color: inherit; }   /* the pack's tile name: 12 px bold, so a full ticker fits a 98 px tile (".hmx" outranks dashboard.css's 14 px) */
+.fd .fd-ht .fd-ht-grid .fd-ht-tile { min-height: 56px; padding: 8px; border-radius: var(--r-ctl); text-decoration: none; }
+.fd .fd-ht .fd-ht-grid .fd-ht-tile b { font-size: var(--fs-12); font-weight: 700; color: inherit; }   /* the pack's tile name: 12 px bold, so a full ticker fits a 98 px tile (".fd-ht" outranks dashboard.css's 14 px) */
 .fd .fd-ht-grid .fd-ht-tile em { color: inherit; }
 .fd .fd-ht-grid .fd-ht-tile.nm { background: var(--surface-2); color: var(--muted); }   /* a move that cannot be read never reads as flat */
 .fd .fd-ht-grid .fd-ht-tile.fd-ht-held { box-shadow: inset 0 0 0 2px var(--ink); }
@@ -1085,7 +1085,7 @@
   .fd .fd-ht-tools .fd-ht-scope select { max-width: none; width: 100%; }
   .fd .fd-ht-row2 { flex: 1 1 auto; }
   .fd .fd-ht .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
-  .fd .hmx .fd-ht-grid .fd-ht-tile { min-height: 48px; padding: 6px 4px 6px 6px; }
+  .fd .fd-ht .fd-ht-grid .fd-ht-tile { min-height: 48px; padding: 6px 4px 6px 6px; }
   .fd .fd-ht-grid .fd-ht-tile b { letter-spacing: -.01em; }
   .fd .fd-ht-grid .fd-ht-tile b, .fd .fd-ht-grid .fd-ht-tile em { font-size: var(--ui-fs-11); }
   .fd .fd-ht.fd-ht-c .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
