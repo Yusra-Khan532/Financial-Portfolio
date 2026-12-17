@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { placeFloating, type Placement } from "../lib/floating";
+import { TAP_MS, placeFloating, type Placement } from "../lib/floating";
 import { Link, useNavigate } from "react-router";
 import { Icon } from "../lib/icons";
 import { HScroll } from "../components/HScroll";
@@ -49,11 +49,15 @@ function LeadTip({ text }: { text: string }) {
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); removeEventListener("scroll", scrolled, true); removeEventListener("resize", shut); };
   }, [open]);
   useEffect(() => () => clearTimeout(leave.current), []);
-  const hold = () => { clearTimeout(leave.current); setOpen(true); };
-  const release = () => { clearTimeout(leave.current); leave.current = window.setTimeout(() => setOpen(false), 140); };
+  // task #660 (13-d5): the hover or focus that opens the tip is part of the same press as the click that follows, so that click keeps it open
+  const isOpen = useRef(open), openedAt = useRef(0);
+  isOpen.current = open;
+  const hold = () => { clearTimeout(leave.current); if (!isOpen.current) openedAt.current = Date.now(); isOpen.current = true; setOpen(true); };
+  const touch = useRef(false);   // a tip a finger opened stays until a tap outside it, a scroll or Escape (no hover to leave)
+  const release = () => { clearTimeout(leave.current); if (touch.current) return; leave.current = window.setTimeout(() => setOpen(false), 140); };
   return (
     <span className="ld-tipw" ref={box} onMouseEnter={hold} onMouseLeave={release}>
-      <InfoButton ref={btn} label="What does this label mean?" aria-expanded={open} onClick={() => setOpen((o) => !o)} onFocus={hold} />
+      <InfoButton ref={btn} label="What does this label mean?" aria-expanded={open} onPointerDown={(e) => { touch.current = e.pointerType === "touch" || e.pointerType === "pen"; }} onClick={() => setOpen((o) => !o || Date.now() - openedAt.current < TAP_MS)} onFocus={hold} />
       {open && createPortal(
         <span ref={tip} className="ld-tip" role="tooltip" onMouseEnter={hold} onMouseLeave={release}
           style={{ position: "fixed", left: pos?.left ?? 0, top: pos?.top ?? 0, maxHeight: pos?.maxH, overflowY: "auto", overscrollBehavior: "contain", visibility: pos ? "visible" : "hidden" }}>

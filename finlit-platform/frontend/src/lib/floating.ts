@@ -58,3 +58,6 @@ export function placeFloating(anchor: HTMLElement, pop: HTMLElement, opts: Place
   const best = cands[0];
   return { left: best.left, top: best.top, side: best.side, maxH: best.maxH };
 }
+
+/** Task #660: how long after a hover or focus opened a tip its click still counts as the same press (a tap focuses, then clicks), so that click keeps it open. */
+export const TAP_MS = 500;
