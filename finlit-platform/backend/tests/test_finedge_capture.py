@@ -1213,6 +1213,26 @@ async def test_daily_quotes_years_cut_at_2018_before_the_learning_ran_are_asked_
 
 
 @pytest.mark.integration
+async def test_the_final_refresh_of_the_prices_goes_first_after_the_last_close(store):  # noqa: F811
+    # 17 Dec 2026: the final pass cannot finish by the cut-off at the pace the capture gets; from Friday 18 Dec 20:00 IST its re-checks of the daily
+    # prices and quotes go ahead of everything (lane -1), so FinLit's copy ends with the last trading day
+    await _reset(store)
+    p = fc._row(5, 1, "daily-quotes", "/daily-quotes/A", {"from": "2022", "to": "2026"}, "A", volatile=True, meta={"fmt": "year", "from_key": "from", "to_key": "to"})
+    s = fc._row(2, 1, "financials:pl:annual", "/financials/A", {"statement_type": "c"}, "A", "c")
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, [p, s])
+        await conn.execute("UPDATE finedge_plan SET state = 'pending', recheck = true, meta = meta || '{\"final\": 1}'::jsonb")
+        await fc.mark_verification(conn, fc.FINAL_PRICES_FROM - timedelta(minutes=1))
+        assert (await fc._claim(conn))["req_key"] == s["req_key"]                     # before: the tiers' own order
+        await conn.execute("UPDATE finedge_plan SET next_try_at = now(), attempts = 0")
+        await fc.mark_verification(conn, fc.FINAL_PRICES_FROM)
+        assert (await fc._claim(conn))["req_key"] == p["req_key"]                     # from then: the prices first
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false WHERE req_key = $1", p["req_key"])
+        await fc.mark_verification(conn, fc.FINAL_PRICES_FROM)
+        assert await conn.fetchval("SELECT lane FROM finedge_plan WHERE req_key = $1", p["req_key"]) == 1   # refreshed: back in its lane
+
+
+@pytest.mark.integration
 async def test_a_partial_tier_5_export_then_the_full_one_both_kept_with_matching_counts(store, tmp_path):  # noqa: F811
     await _reset(store)
     roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731
@@ -1312,6 +1332,12 @@ async def test_completeness_names_every_endpoint_and_why_and_turns_complete_only
         assert comp["byTier"]["5"]["empty"] == {"out of range (FinEdge's history does not go back that far)": 1}
         await conn.execute("UPDATE finedge_plan SET state = 'empty', reason = '404 not found' WHERE req_key = $1", c["req_key"])
         assert (await fc.completeness(conn))["complete"] is True
+        # a final re-check being refreshed already holds its answer: captured and refreshing, not left (17 Dec 2026: the page showed 0 captured)
+        await conn.execute("UPDATE finedge_plan SET state = 'pending', recheck = true, meta = meta || '{\"final\": 1}'::jsonb WHERE req_key = $1", a["req_key"])
+        comp = await fc.completeness(conn)
+        assert comp["complete"] is True and comp["refreshing"] == 1 and comp["pending"] == 0
+        assert comp["endpoints"]["company-profile"]["captured"] == 1 and comp["endpoints"]["company-profile"]["refreshing"] == 1
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false WHERE req_key = $1", a["req_key"])
         # coverage: the site's classification search, planned from the held profiles
         assert await fc.plan_classifications(conn, TODAY) == 2
         got = {(r["endpoint"], json.loads(r["params"])["value"]) for r in await conn.fetch("SELECT endpoint, params FROM finedge_plan WHERE path = '/stock-search'")}
