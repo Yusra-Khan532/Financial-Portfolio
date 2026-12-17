@@ -1,0 +1,3091 @@
+{
+ "doc_id": "A-I-financial-services--banks",
+ "industry": "Banks",
+ "path": null,
+ "as_of": "2026-12-17",
+ "fetched_at": "2026-12-17T22:22:40+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises.",
+ "aggregate": {
+  "companies": 41,
+  "companies_100cr_plus": 41,
+  "total_value_cr": 6161308,
+  "total_value_text": "61,61,308",
+  "top5_share_pct": 73.1,
+  "top10_share_pct": 84.5,
+  "median_pe": 9.2,
+  "median_pb": 1.1,
+  "median_roe": 12.6,
+  "median_roce": null,
+  "median_operating_margin": 21.7,
+  "median_sales_cagr": 12.8,
+  "median_profit_cagr": 25.7,
+  "median_return_1y": 2.9,
+  "median_dividend_yield": 0.8,
+  "median_debt_to_equity": null,
+  "rose_1y": 24,
+  "fell_1y": 16,
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 24,
+   "revenue": [
+    560320.0,
+    567366.7,
+    575518.5,
+    595561.4,
+    627938.3
+   ],
+   "net_profit": [
+    100471.9,
+    104617.8,
+    108306.4,
+    111784.8,
+    122534.4
+   ],
+   "revenue_text": [
+    "5,60,320",
+    "5,67,367",
+    "5,75,518",
+    "5,95,561",
+    "6,27,938"
+   ],
+   "net_profit_text": [
+    "1,00,472",
+    "1,04,618",
+    "1,08,306",
+    "1,11,785",
+    "1,22,534"
+   ],
+   "revenue_yoy_pct": 12.1,
+   "revenue_qoq_pct": 5.4,
+   "net_profit_yoy_pct": 22.0,
+   "net_profit_qoq_pct": 9.6,
+   "op_margin_pct": [
+    29.2,
+    30.1,
+    29.0,
+    31.1,
+    29.7
+   ]
+  },
+  "quarter_profit_grew": 22,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit).",
+  "with_return_1y": 40,
+  "with_pe": 38
+ },
+ "companies": [
+  {
+   "symbol": "HDFCBANK",
+   "name": "HDFC Bank Ltd",
+   "market_cap": 1348510.49,
+   "pe": 16.81,
+   "pb": 2.23,
+   "roe": 13.27,
+   "roce": null,
+   "dividend_yield": 1.49,
+   "debt_to_equity": null,
+   "sales_cagr": 22.08,
+   "profit_cagr": 19.02,
+   "operating_margin": 24.8,
+   "return_1y": -10.82,
+   "ret_3m": 23.07,
+   "ret_6m": 11.49,
+   "pct_from_high": 13.09,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "13,48,510",
+   "share_of_value_pct": 21.9
+  },
+  {
+   "symbol": "ICICIBANK",
+   "name": "ICICI Bank Ltd",
+   "market_cap": 1191312.94,
+   "pe": 19.83,
+   "pb": 2.85,
+   "roe": 14.4,
+   "roce": null,
+   "dividend_yield": 0.72,
+   "debt_to_equity": null,
+   "sales_cagr": 16.97,
+   "profit_cagr": 24.14,
+   "operating_margin": 26.73,
+   "return_1y": 19.57,
+   "ret_3m": 20.2,
+   "ret_6m": 22.41,
+   "pct_from_high": 1.73,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "11,91,313",
+   "share_of_value_pct": 19.3
+  },
+  {
+   "symbol": "SBIN",
+   "name": "State Bank Of India",
+   "market_cap": 999876.61,
+   "pe": 11.06,
+   "pb": 1.44,
+   "roe": 13.05,
+   "roce": null,
+   "dividend_yield": 1.6,
+   "debt_to_equity": null,
+   "sales_cagr": 13.11,
+   "profit_cagr": 30.03,
+   "operating_margin": 18.46,
+   "return_1y": 10.96,
+   "ret_3m": 9.52,
+   "ret_6m": 5.48,
+   "pct_from_high": 12.28,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "9,99,877",
+   "share_of_value_pct": 16.2
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "name": "Kotak Mahindra Bank Ltd",
+   "market_cap": 516295.04,
+   "pe": 23.9,
+   "pb": 2.64,
+   "roe": 11.03,
+   "roce": null,
+   "dividend_yield": 0.13,
+   "debt_to_equity": null,
+   "sales_cagr": 16.28,
+   "profit_cagr": 14.06,
+   "operating_margin": 27.51,
+   "return_1y": 19.41,
+   "ret_3m": 24.61,
+   "ret_6m": 28.31,
+   "pct_from_high": 3.33,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "5,16,295",
+   "share_of_value_pct": 8.4
+  },
+  {
+   "symbol": "AXISBANK",
+   "name": "Axis Bank Ltd",
+   "market_cap": 445101.95,
+   "pe": 14.84,
+   "pb": 1.93,
+   "roe": 13.04,
+   "roce": null,
+   "dividend_yield": 0.07,
+   "debt_to_equity": null,
+   "sales_cagr": 15.42,
+   "profit_cagr": 29.68,
+   "operating_margin": 27.59,
+   "return_1y": 16.74,
+   "ret_3m": 15.3,
+   "ret_6m": 5.83,
+   "pct_from_high": 3.44,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "4,45,102",
+   "share_of_value_pct": 7.2
+  },
+  {
+   "symbol": "PNB",
+   "name": "Punjab National Bank",
+   "market_cap": 165337.44,
+   "pe": 7.3,
+   "pb": 1.04,
+   "roe": 14.2,
+   "roce": null,
+   "dividend_yield": 2.08,
+   "debt_to_equity": null,
+   "sales_cagr": 9.82,
+   "profit_cagr": 48.32,
+   "operating_margin": 20.01,
+   "return_1y": 22.24,
+   "ret_3m": 26.55,
+   "ret_6m": 34.45,
+   "pct_from_high": 8.05,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,65,337",
+   "share_of_value_pct": 2.7
+  },
+  {
+   "symbol": "UNIONBANK",
+   "name": "Union Bank Of India",
+   "market_cap": 151862.95,
+   "pe": 7.14,
+   "pb": 1.09,
+   "roe": 15.26,
+   "roce": null,
+   "dividend_yield": 2.51,
+   "debt_to_equity": null,
+   "sales_cagr": 9.03,
+   "profit_cagr": 46.66,
+   "operating_margin": 23.8,
+   "return_1y": 33.81,
+   "ret_3m": 17.49,
+   "ret_6m": 20.02,
+   "pct_from_high": 9.78,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,51,863",
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "BANKBARODA",
+   "name": "Bank Of Baroda",
+   "market_cap": 150926.21,
+   "pe": 7.7,
+   "pb": 0.86,
+   "roe": 11.22,
+   "roce": null,
+   "dividend_yield": 2.91,
+   "debt_to_equity": null,
+   "sales_cagr": 12.56,
+   "profit_cagr": 65.95,
+   "operating_margin": 25.39,
+   "return_1y": 1.23,
+   "ret_3m": 25.33,
+   "ret_6m": 3.3,
+   "pct_from_high": 10.35,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,50,926",
+   "share_of_value_pct": 2.4
+  },
+  {
+   "symbol": "INDIANB",
+   "name": "Indian Bank",
+   "market_cap": 120741.8,
+   "pe": 9.46,
+   "pb": 1.44,
+   "roe": 15.22,
+   "roce": null,
+   "dividend_yield": 2.04,
+   "debt_to_equity": null,
+   "sales_cagr": 11.54,
+   "profit_cagr": 30.03,
+   "operating_margin": 27.26,
+   "return_1y": 18.62,
+   "ret_3m": 8.77,
+   "ret_6m": 12.44,
+   "pct_from_high": 10.36,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,20,742",
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "CANBK",
+   "name": "Canara Bank",
+   "market_cap": 114290.21,
+   "pe": 5.62,
+   "pb": 0.89,
+   "roe": 15.93,
+   "roce": null,
+   "dividend_yield": 3.33,
+   "debt_to_equity": null,
+   "sales_cagr": 12.47,
+   "profit_cagr": 43.96,
+   "operating_margin": 21.86,
+   "return_1y": -16.12,
+   "ret_3m": 1.69,
+   "ret_6m": -6.83,
+   "pct_from_high": 22.65,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,14,290",
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "FEDERALBNK",
+   "name": "The Federal Bank Ltd",
+   "market_cap": 85554.67,
+   "pe": 16.81,
+   "pb": 1.98,
+   "roe": 11.81,
+   "roce": null,
+   "dividend_yield": 0.35,
+   "debt_to_equity": null,
+   "sales_cagr": 15.7,
+   "profit_cagr": 21.16,
+   "operating_margin": 24.47,
+   "return_1y": 35.56,
+   "ret_3m": 2.49,
+   "ret_6m": 12.22,
+   "pct_from_high": 8.44,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "85,555",
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "IDBI",
+   "name": "IDBI Bank Ltd",
+   "market_cap": 79546.27,
+   "pe": 9.73,
+   "pb": 1.11,
+   "roe": 11.45,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 7.78,
+   "profit_cagr": 43.49,
+   "operating_margin": 27.92,
+   "return_1y": -23.94,
+   "ret_3m": -9.37,
+   "ret_6m": -2.21,
+   "pct_from_high": 37.54,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "79,546",
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "AUBANK",
+   "name": "AU Small Finance Bank Ltd",
+   "market_cap": 77943.8,
+   "pe": 22.91,
+   "pb": 3.31,
+   "roe": 14.46,
+   "roce": null,
+   "dividend_yield": 0.1,
+   "debt_to_equity": null,
+   "sales_cagr": 30.36,
+   "profit_cagr": 17.67,
+   "operating_margin": 23.4,
+   "return_1y": 0.18,
+   "ret_3m": -8.41,
+   "ret_6m": -4.5,
+   "pct_from_high": 16.39,
+   "sector": "Other Bank",
+   "market_cap_text": "77,944",
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "INDUSINDBK",
+   "name": "IndusInd Bank Ltd",
+   "market_cap": 76800.32,
+   "pe": 25.6,
+   "pb": 1.13,
+   "roe": 4.42,
+   "roce": null,
+   "dividend_yield": 0.15,
+   "debt_to_equity": null,
+   "sales_cagr": 9.79,
+   "profit_cagr": -21.22,
+   "operating_margin": 19.29,
+   "return_1y": 14.17,
+   "ret_3m": 1.6,
+   "ret_6m": 4.14,
+   "pct_from_high": 8.55,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "76,800",
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "BANKINDIA",
+   "name": "Bank Of India",
+   "market_cap": 75528.76,
+   "pe": 5.96,
+   "pb": 0.79,
+   "roe": 13.3,
+   "roce": null,
+   "dividend_yield": 2.8,
+   "debt_to_equity": null,
+   "sales_cagr": 13.1,
+   "profit_cagr": 37.69,
+   "operating_margin": 21.53,
+   "return_1y": 16.86,
+   "ret_3m": 20.07,
+   "ret_6m": 12.75,
+   "pct_from_high": 9.84,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "75,529",
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "MAHABANK",
+   "name": "Bank Of Maharashtra",
+   "market_cap": 71962.21,
+   "pe": 9.11,
+   "pb": 1.95,
+   "roe": 21.43,
+   "roce": null,
+   "dividend_yield": 2.35,
+   "debt_to_equity": null,
+   "sales_cagr": 19.8,
+   "profit_cagr": 65.13,
+   "operating_margin": 34.02,
+   "return_1y": 67.82,
+   "ret_3m": 18.25,
+   "ret_6m": 7.55,
+   "pct_from_high": 14.17,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "71,962",
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "IDFCFIRSTB",
+   "name": "IDFC First Bank Ltd",
+   "market_cap": 71310.72,
+   "pe": 23.64,
+   "pb": 1.43,
+   "roe": 6.06,
+   "roce": null,
+   "dividend_yield": 0.3,
+   "debt_to_equity": null,
+   "sales_cagr": 20.49,
+   "profit_cagr": 27.23,
+   "operating_margin": 15.78,
+   "return_1y": -1.99,
+   "ret_3m": -3.07,
+   "ret_6m": 4.94,
+   "pct_from_high": 7.68,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "71,311",
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "RBLBANK",
+   "name": "RBL Bank Ltd",
+   "market_cap": 64393.16,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": null,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": null,
+   "market_cap_text": "64,393",
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "IOB",
+   "name": "Indian Overseas Bank",
+   "market_cap": 56672.14,
+   "pe": 9.02,
+   "pb": 1.49,
+   "roe": 16.52,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 17.5,
+   "profit_cagr": 33.43,
+   "operating_margin": 26.89,
+   "return_1y": -15.89,
+   "ret_3m": -5.9,
+   "ret_6m": -4.01,
+   "pct_from_high": 22.55,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "56,672",
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "YESBANK",
+   "name": "Yes Bank Ltd",
+   "market_cap": 55652.79,
+   "pe": 13.43,
+   "pb": 1.06,
+   "roe": 7.86,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 8.55,
+   "profit_cagr": null,
+   "operating_margin": 15.95,
+   "return_1y": -17.74,
+   "ret_3m": -22.41,
+   "ret_6m": -24.73,
+   "pct_from_high": 31.2,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "55,653",
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "KARURVYSYA",
+   "name": "Karur Vysya Bank Ltd",
+   "market_cap": 31626.07,
+   "pe": 10.36,
+   "pb": 1.99,
+   "roe": 19.22,
+   "roce": null,
+   "dividend_yield": 0.79,
+   "debt_to_equity": null,
+   "sales_cagr": 13.0,
+   "profit_cagr": 31.42,
+   "operating_margin": 32.25,
+   "return_1y": 30.74,
+   "ret_3m": -1.23,
+   "ret_6m": 10.77,
+   "pct_from_high": 17.76,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "31,626",
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "CENTRALBK",
+   "name": "Central Bank Of India",
+   "market_cap": 29398.95,
+   "pe": 6.16,
+   "pb": 0.71,
+   "roe": 11.57,
+   "roce": null,
+   "dividend_yield": 2.46,
+   "debt_to_equity": null,
+   "sales_cagr": 9.64,
+   "profit_cagr": null,
+   "operating_margin": 20.04,
+   "return_1y": -9.65,
+   "ret_3m": 6.84,
+   "ret_6m": -4.1,
+   "pct_from_high": 20.61,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "29,399",
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "UCOBANK",
+   "name": "UCO Bank",
+   "market_cap": 29029.06,
+   "pe": 9.95,
+   "pb": 0.86,
+   "roe": 8.63,
+   "roce": null,
+   "dividend_yield": 1.9,
+   "debt_to_equity": null,
+   "sales_cagr": 11.67,
+   "profit_cagr": null,
+   "operating_margin": 25.0,
+   "return_1y": -18.89,
+   "ret_3m": -0.42,
+   "ret_6m": -9.78,
+   "pct_from_high": 25.97,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "29,029",
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "BANDHANBNK",
+   "name": "Bandhan Bank Ltd",
+   "market_cap": 24594.16,
+   "pe": 13.11,
+   "pb": 0.92,
+   "roe": 7.04,
+   "roce": null,
+   "dividend_yield": 0.98,
+   "debt_to_equity": null,
+   "sales_cagr": 11.61,
+   "profit_cagr": -11.12,
+   "operating_margin": 23.19,
+   "return_1y": 2.58,
+   "ret_3m": -11.57,
+   "ret_6m": -29.06,
+   "pct_from_high": 30.83,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "24,594",
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "CUB",
+   "name": "City Union Bank Ltd",
+   "market_cap": 19250.97,
+   "pe": 12.98,
+   "pb": 1.73,
+   "roe": 13.31,
+   "roce": null,
+   "dividend_yield": 1.03,
+   "debt_to_equity": null,
+   "sales_cagr": 10.69,
+   "profit_cagr": 17.47,
+   "operating_margin": 26.47,
+   "return_1y": -5.5,
+   "ret_3m": -15.88,
+   "ret_6m": -2.72,
+   "pct_from_high": 23.46,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "19,251",
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "J&KBANK",
+   "name": "The Jammu & Kashmir Bank Ltd",
+   "market_cap": 15622.5,
+   "pe": 6.86,
+   "pb": 0.92,
+   "roe": 13.46,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 10.15,
+   "profit_cagr": 40.66,
+   "operating_margin": 21.34,
+   "return_1y": 47.22,
+   "ret_3m": -0.29,
+   "ret_6m": -9.11,
+   "pct_from_high": 29.77,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "15,622",
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "SOUTHBANK",
+   "name": "The South Indian Bank Ltd",
+   "market_cap": 14496.36,
+   "pe": 9.35,
+   "pb": 1.23,
+   "roe": 13.13,
+   "roce": null,
+   "dividend_yield": 0.81,
+   "debt_to_equity": null,
+   "sales_cagr": 10.57,
+   "profit_cagr": 138.72,
+   "operating_margin": 20.38,
+   "return_1y": 41.81,
+   "ret_3m": 21.7,
+   "ret_6m": 24.01,
+   "pct_from_high": 11.53,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "14,496",
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "PSB",
+   "name": "Punjab & Sind Bank",
+   "market_cap": 14354.37,
+   "pe": 9.64,
+   "pb": 1.0,
+   "roe": 10.33,
+   "roce": null,
+   "dividend_yield": 1.93,
+   "debt_to_equity": null,
+   "sales_cagr": 11.43,
+   "profit_cagr": null,
+   "operating_margin": 16.08,
+   "return_1y": -24.89,
+   "ret_3m": -7.64,
+   "ret_6m": -20.76,
+   "pct_from_high": 32.3,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "14,354",
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "KTKBANK",
+   "name": "The Karnataka Bank Ltd",
+   "market_cap": 11518.13,
+   "pe": 7.51,
+   "pb": 0.84,
+   "roe": 11.15,
+   "roce": null,
+   "dividend_yield": 1.65,
+   "debt_to_equity": null,
+   "sales_cagr": 7.43,
+   "profit_cagr": 22.13,
+   "operating_margin": 21.0,
+   "return_1y": 56.63,
+   "ret_3m": -0.85,
+   "ret_6m": 14.87,
+   "pct_from_high": 17.94,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "11,518",
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "TMB",
+   "name": "Tamilnad Mercantile Bank Ltd",
+   "market_cap": 10847.09,
+   "pe": 7.06,
+   "pb": 1.03,
+   "roe": 14.65,
+   "roce": null,
+   "dividend_yield": 1.83,
+   "debt_to_equity": null,
+   "sales_cagr": 12.56,
+   "profit_cagr": 9.13,
+   "operating_margin": 30.27,
+   "return_1y": 36.84,
+   "ret_3m": -19.05,
+   "ret_6m": -9.21,
+   "pct_from_high": 28.25,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "10,847",
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "UJJIVANSFB",
+   "name": "Ujjivan Small Finance Bank Ltd",
+   "market_cap": 10523.5,
+   "pe": 8.82,
+   "pb": 1.35,
+   "roe": 15.26,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 19.82,
+   "profit_cagr": 142.28,
+   "operating_margin": 23.39,
+   "return_1y": -4.16,
+   "ret_3m": -18.57,
+   "ret_6m": -8.21,
+   "pct_from_high": 29.43,
+   "sector": "Other Bank",
+   "market_cap_text": "10,524",
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "DCBBANK",
+   "name": "DCB Bank Ltd",
+   "market_cap": 6861.31,
+   "pe": 8.14,
+   "pb": 0.98,
+   "roe": 12.1,
+   "roce": null,
+   "dividend_yield": 0.68,
+   "debt_to_equity": null,
+   "sales_cagr": 16.45,
+   "profit_cagr": 16.85,
+   "operating_margin": 16.03,
+   "return_1y": 25.8,
+   "ret_3m": -3.83,
+   "ret_6m": 15.6,
+   "pct_from_high": 12.27,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "6,861",
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "EQUITASBNK",
+   "name": "Equitas Small Finance Bank Ltd",
+   "market_cap": 5410.6,
+   "pe": 7.91,
+   "pb": 0.85,
+   "roe": 10.75,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 16.29,
+   "profit_cagr": -23.14,
+   "operating_margin": 17.53,
+   "return_1y": -17.64,
+   "ret_3m": -31.62,
+   "ret_6m": -37.82,
+   "pct_from_high": 43.59,
+   "sector": "Other Bank",
+   "market_cap_text": "5,411",
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "CSBBANK",
+   "name": "CSB Bank Ltd",
+   "market_cap": 4967.79,
+   "pe": 7.45,
+   "pb": 0.98,
+   "roe": 13.2,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 19.2,
+   "profit_cagr": 23.72,
+   "operating_margin": 18.34,
+   "return_1y": -23.14,
+   "ret_3m": -6.15,
+   "ret_6m": -17.06,
+   "pct_from_high": 50.17,
+   "sector": "Private Sector Bank",
+   "market_cap_text": "4,968",
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "JSFB",
+   "name": "Jana Small Finance Bank Ltd",
+   "market_cap": 4000.6,
+   "pe": 8.48,
+   "pb": 0.82,
+   "roe": 9.66,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 13.1,
+   "profit_cagr": 8.44,
+   "operating_margin": 19.26,
+   "return_1y": -11.35,
+   "ret_3m": -24.99,
+   "ret_6m": -18.66,
+   "pct_from_high": 37.66,
+   "sector": "Financial Services",
+   "market_cap_text": "4,001",
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ESAFSFB",
+   "name": "ESAF Small Finance Bank Ltd",
+   "market_cap": 2081.52,
+   "pe": 7.72,
+   "pb": 1.03,
+   "roe": 13.39,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 11.44,
+   "profit_cagr": null,
+   "operating_margin": 23.66,
+   "return_1y": 52.12,
+   "ret_3m": 3.18,
+   "ret_6m": 38.21,
+   "pct_from_high": 16.47,
+   "sector": "Other Bank",
+   "market_cap_text": "2,082",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "UTKARSHBNK",
+   "name": "Utkarsh Small Finance Bank Ltd",
+   "market_cap": 1831.13,
+   "pe": null,
+   "pb": 0.68,
+   "roe": -24.91,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 6.41,
+   "profit_cagr": null,
+   "operating_margin": 3.03,
+   "return_1y": -31.2,
+   "ret_3m": -27.32,
+   "ret_6m": -23.39,
+   "pct_from_high": 37.6,
+   "sector": "Other Bank",
+   "market_cap_text": "1,831",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "DHANBANK",
+   "name": "Dhanlaxmi Bank Ltd",
+   "market_cap": 1639.58,
+   "pe": 11.64,
+   "pb": 1.06,
+   "roe": 9.13,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 11.46,
+   "profit_cagr": 19.24,
+   "operating_margin": 14.0,
+   "return_1y": 65.23,
+   "ret_3m": 33.66,
+   "ret_6m": 31.87,
+   "pct_from_high": 11.14,
+   "sector": "Financial Services",
+   "market_cap_text": "1,640",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "SURYODAY",
+   "name": "Suryoday Small Finance Bank Ltd",
+   "market_cap": 1427.33,
+   "pe": 6.11,
+   "pb": 0.66,
+   "roe": 10.73,
+   "roce": null,
+   "dividend_yield": 1.11,
+   "debt_to_equity": null,
+   "sales_cagr": 22.72,
+   "profit_cagr": 66.55,
+   "operating_margin": 16.46,
+   "return_1y": 2.84,
+   "ret_3m": -3.63,
+   "ret_6m": -18.81,
+   "pct_from_high": 38.26,
+   "sector": "Other Bank",
+   "market_cap_text": "1,427",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "CAPITALSFB",
+   "name": "Capital Small Finance Bank Ltd",
+   "market_cap": 1252.34,
+   "pe": 7.76,
+   "pb": 0.82,
+   "roe": 10.6,
+   "roce": null,
+   "dividend_yield": 1.81,
+   "debt_to_equity": null,
+   "sales_cagr": 13.06,
+   "profit_cagr": 14.74,
+   "operating_margin": 19.38,
+   "return_1y": 3.0,
+   "ret_3m": 0.66,
+   "ret_6m": -1.73,
+   "pct_from_high": 16.12,
+   "sector": "Financial Services",
+   "market_cap_text": "1,252",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "FINOPB",
+   "name": "Fino Payments Bank Ltd",
+   "market_cap": 953.79,
+   "pe": null,
+   "pb": 1.24,
+   "roe": -1.98,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 62.46,
+   "profit_cagr": 5.26,
+   "operating_margin": -0.63,
+   "return_1y": -57.07,
+   "ret_3m": -16.39,
+   "ret_6m": -16.27,
+   "pct_from_high": 57.77,
+   "sector": "Other Bank",
+   "market_cap_text": "954",
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "HDFCBANK",
+   "name": "HDFC Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    86993.8,
+    87066.9,
+    87182.5,
+    90575.3,
+    95131.6
+   ],
+   "operating_profit": [
+    30940.7,
+    30581.8,
+    31111.7,
+    30996.0,
+    32871.5
+   ],
+   "net_profit": [
+    19610.7,
+    19806.6,
+    20350.8,
+    19244.7,
+    20700.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.4,
+   "revenue_qoq_pct": 5.0,
+   "net_profit_yoy_pct": 5.6,
+   "op_margin_pct": [
+    35.6,
+    35.1,
+    35.7,
+    34.2,
+    34.6
+   ],
+   "revenue_text": [
+    "86,994",
+    "87,067",
+    "87,182",
+    "90,575",
+    "95,132"
+   ],
+   "net_profit_text": [
+    "19,611",
+    "19,807",
+    "20,351",
+    "19,245",
+    "20,700"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    135936,
+    170754,
+    283649,
+    336367,
+    348615
+   ],
+   "net_profit_yearly": [
+    38053,
+    45997,
+    64062,
+    70792,
+    76026
+   ],
+   "revenue_cagr_4y_pct": 26.5
+  },
+  {
+   "symbol": "ICICIBANK",
+   "name": "ICICI Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    48180.9,
+    48363.8,
+    49593.8,
+    52240.8,
+    55991.9
+   ],
+   "operating_profit": [
+    19973.9,
+    20400.6,
+    21004.9,
+    22604.3,
+    24010.0
+   ],
+   "net_profit": [
+    13357.1,
+    12538.0,
+    14755.1,
+    15440.1,
+    16333.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.2,
+   "revenue_qoq_pct": 7.2,
+   "net_profit_yoy_pct": 22.3,
+   "op_margin_pct": [
+    41.5,
+    42.2,
+    42.4,
+    43.3,
+    42.9
+   ],
+   "revenue_text": [
+    "48,181",
+    "48,364",
+    "49,594",
+    "52,241",
+    "55,992"
+   ],
+   "net_profit_text": [
+    "13,357",
+    "12,538",
+    "14,755",
+    "15,440",
+    "16,333"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    95407,
+    121067,
+    159516,
+    186331,
+    195218
+   ],
+   "net_profit_yearly": [
+    25110,
+    34037,
+    44256,
+    51029,
+    54208
+   ],
+   "revenue_cagr_4y_pct": 19.6
+  },
+  {
+   "symbol": "SBIN",
+   "name": "State Bank Of India",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    128040.5,
+    130589.7,
+    131080.1,
+    136240.5,
+    141073.3
+   ],
+   "operating_profit": [
+    32117.0,
+    35615.2,
+    29736.9,
+    38631.7,
+    31591.8
+   ],
+   "net_profit": [
+    21137.3,
+    21317.1,
+    19642.9,
+    24113.0,
+    25361.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.2,
+   "revenue_qoq_pct": 3.5,
+   "net_profit_yoy_pct": 20.0,
+   "op_margin_pct": [
+    25.1,
+    27.3,
+    22.7,
+    28.4,
+    22.4
+   ],
+   "revenue_text": [
+    "1,28,040",
+    "1,30,590",
+    "1,31,080",
+    "1,36,240",
+    "1,41,073"
+   ],
+   "net_profit_text": [
+    "21,137",
+    "21,317",
+    "19,643",
+    "24,113",
+    "25,361"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    289973,
+    350845,
+    439189,
+    490938,
+    514933
+   ],
+   "net_profit_yearly": [
+    35374,
+    55648,
+    67085,
+    77561,
+    83299
+   ],
+   "revenue_cagr_4y_pct": 15.4
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "name": "Kotak Mahindra Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    17198.7,
+    17506.8,
+    17827.4,
+    18354.6,
+    19855.9
+   ],
+   "operating_profit": [
+    7017.2,
+    7472.9,
+    7660.6,
+    8273.7,
+    8350.7
+   ],
+   "net_profit": [
+    4468.3,
+    4924.3,
+    5423.1,
+    5480.5,
+    5645.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.4,
+   "revenue_qoq_pct": 8.2,
+   "net_profit_yoy_pct": 26.3,
+   "op_margin_pct": [
+    40.8,
+    42.7,
+    43.0,
+    45.1,
+    42.1
+   ],
+   "revenue_text": [
+    "17,199",
+    "17,507",
+    "17,827",
+    "18,355",
+    "19,856"
+   ],
+   "net_profit_text": [
+    "4,468",
+    "4,924",
+    "5,423",
+    "5,480",
+    "5,645"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    33740,
+    42151,
+    56237,
+    65669,
+    69781
+   ],
+   "net_profit_yearly": [
+    12089,
+    14925,
+    18213,
+    22126,
+    19288
+   ],
+   "revenue_cagr_4y_pct": 19.9
+  },
+  {
+   "symbol": "AXISBANK",
+   "name": "Axis Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    32309.8,
+    33709.2,
+    34171.0,
+    35542.0,
+    38087.5
+   ],
+   "operating_profit": [
+    11138.5,
+    11738.9,
+    10819.3,
+    12498.8,
+    12109.1
+   ],
+   "net_profit": [
+    5527.9,
+    7010.6,
+    7602.6,
+    7632.3,
+    7704.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.9,
+   "revenue_qoq_pct": 7.2,
+   "net_profit_yoy_pct": 39.4,
+   "op_margin_pct": [
+    34.5,
+    34.8,
+    31.7,
+    35.2,
+    31.8
+   ],
+   "revenue_text": [
+    "32,310",
+    "33,709",
+    "34,171",
+    "35,542",
+    "38,087"
+   ],
+   "net_profit_text": [
+    "5,528",
+    "7,011",
+    "7,603",
+    "7,632",
+    "7,705"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    68846,
+    87448,
+    112759,
+    127374,
+    132538
+   ],
+   "net_profit_yearly": [
+    14119,
+    10818,
+    26386,
+    28055,
+    26385
+   ],
+   "revenue_cagr_4y_pct": 17.8
+  },
+  {
+   "symbol": "PNB",
+   "name": "Punjab National Bank",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    32512.8,
+    32889.2,
+    32797.8,
+    33589.2,
+    35267.2
+   ],
+   "operating_profit": [
+    7154.9,
+    7570.3,
+    7521.2,
+    7662.8,
+    7563.6
+   ],
+   "net_profit": [
+    5125.3,
+    5555.9,
+    5591.6,
+    5814.7,
+    5898.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.5,
+   "revenue_qoq_pct": 5.0,
+   "net_profit_yoy_pct": 15.1,
+   "op_margin_pct": [
+    22.0,
+    23.0,
+    22.9,
+    22.8,
+    21.4
+   ],
+   "revenue_text": [
+    "32,513",
+    "32,889",
+    "32,798",
+    "33,589",
+    "35,267"
+   ],
+   "net_profit_text": [
+    "5,125",
+    "5,556",
+    "5,592",
+    "5,815",
+    "5,898"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    76242,
+    86845,
+    109065,
+    124010,
+    130772
+   ],
+   "net_profit_yearly": [
+    3861,
+    3348,
+    9107,
+    18480,
+    18393
+   ],
+   "revenue_cagr_4y_pct": 14.4
+  },
+  {
+   "symbol": "UNIONBANK",
+   "name": "Union Bank Of India",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    26664.8,
+    26819.2,
+    26676.0,
+    27427.1,
+    28377.7
+   ],
+   "operating_profit": [
+    6844.8,
+    6959.9,
+    7975.9,
+    8040.2,
+    8151.0
+   ],
+   "net_profit": [
+    4425.9,
+    5072.7,
+    5503.6,
+    5641.5,
+    5781.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.4,
+   "revenue_qoq_pct": 3.5,
+   "net_profit_yoy_pct": 30.6,
+   "op_margin_pct": [
+    25.7,
+    26.0,
+    29.9,
+    29.3,
+    28.7
+   ],
+   "revenue_text": [
+    "26,665",
+    "26,819",
+    "26,676",
+    "27,427",
+    "28,378"
+   ],
+   "net_profit_text": [
+    "4,426",
+    "5,073",
+    "5,504",
+    "5,642",
+    "5,781"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    68230,
+    81163,
+    100376,
+    108417,
+    106799
+   ],
+   "net_profit_yearly": [
+    5265,
+    8512,
+    13797,
+    18027,
+    19430
+   ],
+   "revenue_cagr_4y_pct": 11.9
+  },
+  {
+   "symbol": "BANKBARODA",
+   "name": "Bank Of Baroda",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    33318.2,
+    33599.8,
+    34513.7,
+    35114.5,
+    37020.6
+   ],
+   "operating_profit": [
+    8492.8,
+    9651.6,
+    9518.0,
+    10583.9,
+    12674.2
+   ],
+   "net_profit": [
+    5133.6,
+    5442.9,
+    5648.0,
+    1783.3,
+    6737.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.1,
+   "revenue_qoq_pct": 5.4,
+   "net_profit_yoy_pct": 31.2,
+   "op_margin_pct": [
+    25.5,
+    28.7,
+    27.6,
+    30.1,
+    34.2
+   ],
+   "revenue_text": [
+    "33,318",
+    "33,600",
+    "34,514",
+    "35,115",
+    "37,021"
+   ],
+   "net_profit_text": [
+    "5,134",
+    "5,443",
+    "5,648",
+    "1,783",
+    "6,737"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    73385,
+    94139,
+    118379,
+    127945,
+    134298
+   ],
+   "net_profit_yearly": [
+    7850,
+    14905,
+    18767,
+    20716,
+    19477
+   ],
+   "revenue_cagr_4y_pct": 16.3
+  },
+  {
+   "symbol": "INDIANB",
+   "name": "Indian Bank",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    16628.3,
+    17102.2,
+    17488.5,
+    18095.1,
+    19149.0
+   ],
+   "operating_profit": [
+    4861.5,
+    5056.5,
+    5305.8,
+    5588.1,
+    7079.6
+   ],
+   "net_profit": [
+    3108.0,
+    3146.9,
+    3173.1,
+    3356.6,
+    3540.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.2,
+   "revenue_qoq_pct": 5.8,
+   "net_profit_yoy_pct": 13.9,
+   "op_margin_pct": [
+    29.2,
+    29.6,
+    30.3,
+    30.9,
+    37.0
+   ],
+   "revenue_text": [
+    "16,628",
+    "17,102",
+    "17,488",
+    "18,095",
+    "19,149"
+   ],
+   "net_profit_text": [
+    "3,108",
+    "3,147",
+    "3,173",
+    "3,357",
+    "3,541"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    38862,
+    44985,
+    55650,
+    62039,
+    67504
+   ],
+   "net_profit_yearly": [
+    4142,
+    5572,
+    8419,
+    11261,
+    11704
+   ],
+   "revenue_cagr_4y_pct": 14.8
+  },
+  {
+   "symbol": "CANBK",
+   "name": "Canara Bank",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    32072.0,
+    30937.7,
+    31838.5,
+    32957.2,
+    35162.0
+   ],
+   "operating_profit": [
+    8704.6,
+    8796.1,
+    6635.9,
+    8646.9,
+    8767.6
+   ],
+   "net_profit": [
+    4850.0,
+    5253.7,
+    4574.2,
+    5180.7,
+    5381.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.6,
+   "revenue_qoq_pct": 6.7,
+   "net_profit_yoy_pct": 11.0,
+   "op_margin_pct": [
+    27.1,
+    28.4,
+    20.8,
+    26.2,
+    24.9
+   ],
+   "revenue_text": [
+    "32,072",
+    "30,938",
+    "31,839",
+    "32,957",
+    "35,162"
+   ],
+   "net_profit_text": [
+    "4,850",
+    "5,254",
+    "4,574",
+    "5,181",
+    "5,382"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    70614,
+    85885,
+    110519,
+    121601,
+    126371
+   ],
+   "net_profit_yearly": [
+    6125,
+    11255,
+    15279,
+    17540,
+    17873
+   ],
+   "revenue_cagr_4y_pct": 15.7
+  },
+  {
+   "symbol": "FEDERALBNK",
+   "name": "The Federal Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7216.2,
+    7360.5,
+    7946.6,
+    7861.6,
+    8382.8
+   ],
+   "operating_profit": [
+    1770.0,
+    1882.0,
+    2475.2,
+    2094.2,
+    2475.0
+   ],
+   "net_profit": [
+    991.9,
+    1094.1,
+    1341.0,
+    1256.1,
+    1498.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.2,
+   "revenue_qoq_pct": 6.6,
+   "net_profit_yoy_pct": 51.1,
+   "op_margin_pct": [
+    24.5,
+    25.6,
+    31.1,
+    26.6,
+    29.5
+   ],
+   "revenue_text": [
+    "7,216",
+    "7,360",
+    "7,947",
+    "7,862",
+    "8,383"
+   ],
+   "net_profit_text": [
+    "992",
+    "1,094",
+    "1,341",
+    "1,256",
+    "1,499"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14382,
+    17812,
+    23565,
+    28106,
+    29674
+   ],
+   "net_profit_yearly": [
+    1970,
+    3165,
+    3880,
+    4159,
+    4345
+   ],
+   "revenue_cagr_4y_pct": 19.9
+  },
+  {
+   "symbol": "IDBI",
+   "name": "IDBI Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7109.0,
+    7080.2,
+    7803.7,
+    7549.3,
+    8519.3
+   ],
+   "operating_profit": [
+    3146.9,
+    1950.1,
+    3106.8,
+    2193.3,
+    2924.6
+   ],
+   "net_profit": [
+    3229.6,
+    1954.1,
+    2007.1,
+    2127.1,
+    2214.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.8,
+   "revenue_qoq_pct": 12.8,
+   "net_profit_yoy_pct": -31.4,
+   "op_margin_pct": [
+    44.3,
+    27.5,
+    39.8,
+    29.1,
+    34.3
+   ],
+   "revenue_text": [
+    "7,109",
+    "7,080",
+    "7,804",
+    "7,549",
+    "8,519"
+   ],
+   "net_profit_text": [
+    "3,230",
+    "1,954",
+    "2,007",
+    "2,127",
+    "2,214"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    18319,
+    20592,
+    26446,
+    28917,
+    29020
+   ],
+   "net_profit_yearly": [
+    2534,
+    3706,
+    5788,
+    7631,
+    9210
+   ],
+   "revenue_cagr_4y_pct": 12.2
+  },
+  {
+   "symbol": "AUBANK",
+   "name": "AU Small Finance Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4511.3,
+    4727.5,
+    5019.1,
+    5302.7,
+    5611.8
+   ],
+   "operating_profit": [
+    1209.7,
+    1215.3,
+    1351.5,
+    1435.5,
+    1513.7
+   ],
+   "net_profit": [
+    560.9,
+    667.7,
+    831.9,
+    796.0,
+    857.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.4,
+   "revenue_qoq_pct": 5.8,
+   "net_profit_yoy_pct": 52.9,
+   "op_margin_pct": [
+    26.8,
+    25.7,
+    26.9,
+    27.1,
+    27.0
+   ],
+   "revenue_text": [
+    "4,511",
+    "4,727",
+    "5,019",
+    "5,303",
+    "5,612"
+   ],
+   "net_profit_text": [
+    "561",
+    "668",
+    "832",
+    "796",
+    "858"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5922,
+    8205,
+    10555,
+    16064,
+    18636
+   ],
+   "net_profit_yearly": [
+    1130,
+    1428,
+    1535,
+    2106,
+    2641
+   ],
+   "revenue_cagr_4y_pct": 33.2
+  },
+  {
+   "symbol": "INDUSINDBK",
+   "name": "IndusInd Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    11608.6,
+    11372.9,
+    11005.4,
+    11309.9,
+    11796.0
+   ],
+   "operating_profit": [
+    2047.3,
+    2269.6,
+    2295.3,
+    2773.4,
+    2874.4
+   ],
+   "net_profit": [
+    -436.9,
+    128.0,
+    594.2,
+    1037.0,
+    1241.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 1.6,
+   "revenue_qoq_pct": 4.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    17.6,
+    20.0,
+    20.9,
+    24.5,
+    24.4
+   ],
+   "revenue_text": [
+    "11,609",
+    "11,373",
+    "11,005",
+    "11,310",
+    "11,796"
+   ],
+   "net_profit_text": [
+    "−437",
+    "128",
+    "594",
+    "1,037",
+    "1,242"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30822,
+    36368,
+    45748,
+    48668,
+    46251
+   ],
+   "net_profit_yearly": [
+    4805,
+    7443,
+    8977,
+    2576,
+    889
+   ],
+   "revenue_cagr_4y_pct": 10.7
+  },
+  {
+   "symbol": "BANKINDIA",
+   "name": "Bank Of India",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    18521.5,
+    19051.8,
+    19573.4,
+    20096.9,
+    21369.9
+   ],
+   "operating_profit": [
+    3852.5,
+    4255.6,
+    5081.5,
+    5138.0,
+    5131.9
+   ],
+   "net_profit": [
+    2576.7,
+    2812.3,
+    3087.8,
+    3302.6,
+    3308.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.4,
+   "revenue_qoq_pct": 6.3,
+   "net_profit_yoy_pct": 28.4,
+   "op_margin_pct": [
+    20.8,
+    22.3,
+    26.0,
+    25.6,
+    24.0
+   ],
+   "revenue_text": [
+    "18,521",
+    "19,052",
+    "19,573",
+    "20,097",
+    "21,370"
+   ],
+   "net_profit_text": [
+    "2,577",
+    "2,812",
+    "3,088",
+    "3,303",
+    "3,309"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    38281,
+    47932,
+    61073,
+    71308,
+    75613
+   ],
+   "net_profit_yearly": [
+    3493,
+    3838,
+    6564,
+    9548,
+    10306
+   ],
+   "revenue_cagr_4y_pct": 18.6
+  },
+  {
+   "symbol": "MAHABANK",
+   "name": "Bank Of Maharashtra",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7128.4,
+    7344.2,
+    7755.2,
+    8034.6,
+    8606.4
+   ],
+   "operating_profit": [
+    2574.7,
+    2735.9,
+    2946.6,
+    3117.6,
+    3369.2
+   ],
+   "net_profit": [
+    1668.6,
+    1799.0,
+    2044.9,
+    2023.3,
+    2136.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.7,
+   "revenue_qoq_pct": 7.1,
+   "net_profit_yoy_pct": 28.0,
+   "op_margin_pct": [
+    36.1,
+    37.3,
+    38.0,
+    38.8,
+    39.1
+   ],
+   "revenue_text": [
+    "7,128",
+    "7,344",
+    "7,755",
+    "8,035",
+    "8,606"
+   ],
+   "net_profit_text": [
+    "1,669",
+    "1,799",
+    "2,045",
+    "2,023",
+    "2,136"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13019,
+    15899,
+    20495,
+    24948,
+    29282
+   ],
+   "net_profit_yearly": [
+    1153,
+    2603,
+    4072,
+    5542,
+    7017
+   ],
+   "revenue_cagr_4y_pct": 22.5
+  },
+  {
+   "symbol": "IDFCFIRSTB",
+   "name": "IDFC First Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9936.9,
+    10417.0,
+    10552.7,
+    11051.1,
+    11923.3
+   ],
+   "operating_profit": [
+    1875.6,
+    2009.5,
+    1070.2,
+    2625.7,
+    2551.7
+   ],
+   "net_profit": [
+    347.8,
+    478.6,
+    330.6,
+    1147.8,
+    1049.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.0,
+   "revenue_qoq_pct": 7.9,
+   "net_profit_yoy_pct": 201.7,
+   "op_margin_pct": [
+    18.9,
+    19.3,
+    10.1,
+    23.8,
+    21.4
+   ],
+   "revenue_text": [
+    "9,937",
+    "10,417",
+    "10,553",
+    "11,051",
+    "11,923"
+   ],
+   "net_profit_text": [
+    "348",
+    "479",
+    "331",
+    "1,148",
+    "1,049"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    17173,
+    22728,
+    30325,
+    36502,
+    40549
+   ],
+   "net_profit_yearly": [
+    132,
+    2485,
+    2942,
+    1490,
+    1611
+   ],
+   "revenue_cagr_4y_pct": 24.0
+  },
+  {
+   "symbol": "RBLBANK",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "IOB",
+   "name": "Indian Overseas Bank",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7850.9,
+    8172.4,
+    8489.0,
+    8777.6,
+    9201.2
+   ],
+   "operating_profit": [
+    2401.5,
+    2603.1,
+    2665.1,
+    2693.1,
+    3016.5
+   ],
+   "net_profit": [
+    1258.8,
+    1427.2,
+    1556.2,
+    1716.3,
+    1962.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.2,
+   "revenue_qoq_pct": 4.8,
+   "net_profit_yoy_pct": 55.9,
+   "op_margin_pct": [
+    30.6,
+    31.9,
+    31.4,
+    30.7,
+    32.8
+   ],
+   "revenue_text": [
+    "7,851",
+    "8,172",
+    "8,489",
+    "8,778",
+    "9,201"
+   ],
+   "net_profit_text": [
+    "1,259",
+    "1,427",
+    "1,556",
+    "1,716",
+    "1,963"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16736,
+    19407,
+    24066,
+    28144,
+    31896
+   ],
+   "net_profit_yearly": [
+    1709,
+    2104,
+    2666,
+    3396,
+    5418
+   ],
+   "revenue_cagr_4y_pct": 17.5
+  },
+  {
+   "symbol": "YESBANK",
+   "name": "Yes Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7388.8,
+    7552.8,
+    7662.3,
+    8054.5,
+    8649.5
+   ],
+   "operating_profit": [
+    1310.0,
+    1240.1,
+    1637.0,
+    1705.5,
+    1683.4
+   ],
+   "net_profit": [
+    664.3,
+    956.5,
+    1082.2,
+    1071.8,
+    1084.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.1,
+   "revenue_qoq_pct": 7.4,
+   "net_profit_yoy_pct": 63.2,
+   "op_margin_pct": [
+    17.7,
+    16.4,
+    21.4,
+    21.2,
+    19.5
+   ],
+   "revenue_text": [
+    "7,389",
+    "7,553",
+    "7,662",
+    "8,054",
+    "8,650"
+   ],
+   "net_profit_text": [
+    "664",
+    "957",
+    "1,082",
+    "1,072",
+    "1,084"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    19019,
+    22702,
+    27606,
+    30919,
+    30208
+   ],
+   "net_profit_yearly": [
+    1064,
+    736,
+    1285,
+    2446,
+    3512
+   ],
+   "revenue_cagr_4y_pct": 12.3
+  },
+  {
+   "symbol": "KARURVYSYA",
+   "name": "Karur Vysya Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2808.0,
+    2794.2,
+    2903.7,
+    3049.4,
+    3235.4
+   ],
+   "operating_profit": [
+    1017.4,
+    1005.3,
+    1246.8,
+    1095.6,
+    1162.2
+   ],
+   "net_profit": [
+    574.0,
+    690.0,
+    725.0,
+    755.7,
+    787.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.2,
+   "revenue_qoq_pct": 6.1,
+   "net_profit_yoy_pct": 37.2,
+   "op_margin_pct": [
+    36.2,
+    36.0,
+    42.9,
+    35.9,
+    35.9
+   ],
+   "revenue_text": [
+    "2,808",
+    "2,794",
+    "2,904",
+    "3,049",
+    "3,235"
+   ],
+   "net_profit_text": [
+    "574",
+    "690",
+    "725",
+    "756",
+    "788"
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7675,
+    8204,
+    9678,
+    11074
+   ],
+   "net_profit_yearly": [
+    1106,
+    1605,
+    1942,
+    2510
+   ]
+  },
+  {
+   "symbol": "CENTRALBK",
+   "name": "Central Bank Of India",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    8776.5,
+    9070.0,
+    9697.8,
+    9725.9,
+    10393.9
+   ],
+   "operating_profit": [
+    1795.4,
+    2296.9,
+    2114.4,
+    2196.2,
+    2279.3
+   ],
+   "net_profit": [
+    1231.8,
+    1264.3,
+    745.7,
+    1323.1,
+    1486.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.4,
+   "revenue_qoq_pct": 6.9,
+   "net_profit_yoy_pct": 20.6,
+   "op_margin_pct": [
+    20.5,
+    25.3,
+    21.8,
+    22.6,
+    21.9
+   ],
+   "revenue_text": [
+    "8,777",
+    "9,070",
+    "9,698",
+    "9,726",
+    "10,394"
+   ],
+   "net_profit_text": [
+    "1,232",
+    "1,264",
+    "746",
+    "1,323",
+    "1,486"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    22903,
+    25657,
+    30849,
+    33797,
+    36168
+   ],
+   "net_profit_yearly": [
+    1076,
+    1679,
+    2668,
+    3934,
+    4524
+   ],
+   "revenue_cagr_4y_pct": 12.1
+  },
+  {
+   "symbol": "UCOBANK",
+   "name": "UCO Bank",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6537.2,
+    6651.8,
+    6656.3,
+    6996.0,
+    7286.3
+   ],
+   "operating_profit": [
+    1613.2,
+    1680.2,
+    1573.2,
+    2809.5,
+    1872.4
+   ],
+   "net_profit": [
+    619.8,
+    739.5,
+    801.1,
+    656.3,
+    785.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.5,
+   "revenue_qoq_pct": 4.1,
+   "net_profit_yoy_pct": 26.8,
+   "op_margin_pct": [
+    24.7,
+    25.3,
+    23.6,
+    40.2,
+    25.7
+   ],
+   "revenue_text": [
+    "6,537",
+    "6,652",
+    "6,656",
+    "6,996",
+    "7,286"
+   ],
+   "net_profit_text": [
+    "620",
+    "740",
+    "801",
+    "656",
+    "786"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14981,
+    17651,
+    21854,
+    25067,
+    26281
+   ],
+   "net_profit_yearly": [
+    930,
+    1862,
+    1654,
+    2445,
+    2768
+   ],
+   "revenue_cagr_4y_pct": 15.1
+  },
+  {
+   "symbol": "BANDHANBNK",
+   "name": "Bandhan Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5353.8,
+    5431.2,
+    5428.4,
+    5630.6,
+    5753.6
+   ],
+   "operating_profit": [
+    1310.3,
+    1445.0,
+    1441.2,
+    1358.1,
+    1556.4
+   ],
+   "net_profit": [
+    111.9,
+    205.6,
+    534.1,
+    501.7,
+    621.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.5,
+   "revenue_qoq_pct": 2.2,
+   "net_profit_yoy_pct": 455.8,
+   "op_margin_pct": [
+    24.5,
+    26.6,
+    26.5,
+    24.1,
+    27.1
+   ],
+   "revenue_text": [
+    "5,354",
+    "5,431",
+    "5,428",
+    "5,631",
+    "5,754"
+   ],
+   "net_profit_text": [
+    "112",
+    "206",
+    "534",
+    "502",
+    "622"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13871,
+    15905,
+    18870,
+    21948,
+    21689
+   ],
+   "net_profit_yearly": [
+    126,
+    2195,
+    2230,
+    2745,
+    1224
+   ],
+   "revenue_cagr_4y_pct": 11.8
+  },
+  {
+   "symbol": "CUB",
+   "name": "City Union Bank Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1653.1,
+    1755.7,
+    1855.6,
+    1985.0,
+    2092.2
+   ],
+   "operating_profit": [
+    470.6,
+    513.2,
+    579.6,
+    580.6,
+    660.9
+   ],
+   "net_profit": [
+    328.6,
+    332.2,
+    359.6,
+    382.6,
+    415.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.6,
+   "revenue_qoq_pct": 5.4,
+   "net_profit_yoy_pct": 26.6,
+   "op_margin_pct": [
+    28.5,
+    29.2,
+    31.2,
+    29.2,
+    31.6
+   ],
+   "revenue_text": [
+    "1,653",
+    "1,756",
+    "1,856",
+    "1,985",
+    "2,092"
+   ],
+   "net_profit_text": [
+    "329",
+    "332",
+    "360",
+    "383",
+    "416"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4105,
+    4714,
+    5271,
+    5834,
+    6870
+   ],
+   "net_profit_yearly": [
+    760,
+    937,
+    1016,
+    1124,
+    1326
+   ],
+   "revenue_cagr_4y_pct": 13.7
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "41 listed banks, worth ₹62.60 lakh Cr; private banks are 65% of that and state-owned banks 33%. Combined profit rose 21% in Jul–Sep 2026; loans are growing faster than deposits.",
+     "text": "Companies 41 41 with full data, 100% of value Total market value ₹62.60 lakh Cr Largest 5 hold 73% · 11 Dec 2026 Net profit, Jul–Sep 2026 +20.9% 36 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 9.4× Companies with a profit Median 1-year move +8.8% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Loans grew 19.3% against deposits 16.4%, the RBI raised rates on 4 Dec, and state banks reported record profits.",
+     "text": "4 Dec RBI raised the repo rate by 0.5 points to 6.00% . Repo-linked loans i reprice first; deposits follow. RBI 4 Dec RBI data to 15 Nov 2026: bank credit +19.3% to ₹231.12 lakh Cr, deposits +16.4% to ₹280.47 lakh Cr. RBI 18 Nov Public sector banks earned a record ₹1,09,540 Cr in Apr–Sep 2026 (+16.9%); gross NPA i 1.69%. Ministry of Finance 17 Oct HDFC Bank : profit up 4.7% to ₹19,510 Cr; deposits up 18.8%, loans up 15.3%; Net interest margin i 3.16% of assets against 3.26% in Apr–Jun. Jul–Sep Combined profit: private banks +18.2%, state banks +22.1%, small finance banks +104.6%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Banks take deposits and lend them out; the industry has private banks, state-owned banks and small finance and payments banks.",
+     "text": "Private banks (HDFC, ICICI, Kotak, Axis) hold most of the market value; state-owned banks led by SBI hold a large share of deposits; small finance banks lend to small borrowers. All are regulated by the RBI; the government owns most of the state banks. Who does what Company What it does HDFC Bank Largest private bank ICICI Bank Second-largest private bank State Bank Of India Largest bank; state-owned Kotak Mahindra Bank Private bank with broking and insurance arms Axis Bank Private bank Punjab National Bank State-owned Union Bank Of India State-owned Bank Of Baroda State-owned Indian Bank State-owned Canara Bank State-owned The Federal Bank Private bank, Kerala-based IDBI Bank Classed by the RBI as a private bank Bank Of India State-owned Bank Of Maharashtra State-owned IndusInd Bank Private bank"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "Private banks are 65% of the value, public sector banks 33% and small finance and payments banks 1.6%.",
+     "text": "Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Private Sector Bank 19 19 ₹40.81 lakh Cr +13.5% +18.2% 13.7× Public Sector Bank 12 12 ₹20.78 lakh Cr +11.0% +22.1% 8.5× Other Bank 9 9 ₹99,624 Cr +25.6% +104.6% 7.9× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Bank credit grew 19.3% in the year to 15 Nov 2026 and deposits 16.4%, so the Credit-deposit ratio i rose to about 82%.",
+     "text": "Measure Latest Period What it tells you Bank credit ₹231.12 lakh Cr +19.3% Year to 15 Nov 2026 Loan demand: industry, services, retail Aggregate deposits ₹280.47 lakh Cr +16.4% Year to 15 Nov 2026 Funding; growing more slowly than loans Credit-deposit ratio i About 82% 15 Nov 2026 Credit divided by deposits; higher means tighter funding Non-food credit by sector Industry +18.1%, services +24.3%, personal +15.1% Oct 2026 Where loans are going Sources: RBI weekly statistical supplement ; RBI sectoral credit, October 2026 . The ratio is FinLit's arithmetic from RBI's two figures."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Banks earn the gap between loan and deposit rates plus fees, less losses on bad loans; with bad loans low, the fight is now over deposits.",
+     "text": "Margin. Net interest margin i : repo-linked loans i reprice fast after a rate change, deposits slowly. Deposits. A high CASA ratio i means cheap funding; with loans growing faster than deposits, banks pay more for term deposits. Bad loans. Gross NPA ratio i is near multi-year lows (1.69% at state banks), so provisions are small; expected-loss rules i from April 2027 will raise them. Fees and subsidiaries. Cards, insurance, asset management and broking arms add income."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Watch credit and deposit growth every fortnight, the repo rate, and bad loans each quarter.",
+     "text": "Indicator Latest Period What it means here Doc Bank credit growth 19.3% Year to 15 Nov 2026 Loan demand Bank credit Deposit growth 16.4% Year to 15 Nov 2026 Funding Bank credit RBI repo rate 6.00% From 4 Dec 2026 Loan yields first, deposit costs later RBI policy CPI inflation 6.09% Oct 2026 Keeps rates high CPI PSB gross NPA i 1.69% 30 Sep 2026 Bad loans near lows – Sources: RBI ; RBI policy, 4 Dec 2026; MoSPI; Ministry of Finance ."
+    },
+    {
+     "key": "read",
+     "title": "How to read a bank",
+     "lead": "Read margin, deposit growth, bad loans and provisions before profit; price-to-book with ROE is the usual yardstick.",
+     "text": "Check What it tells you Net interest margin i Earning power CASA ratio i Cost of funding Gross NPA ratio i Loans gone bad Credit cost What bad loans cost each year ROA and ROE Profit on assets and on equity Median P/E here is 9.4× and median P/B 1.10×. Private banks trade at higher P/B than state banks because they have earned higher returns for longer."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "20 of 40 stocks are above their 50-day average and 16 trade within 10% of their 52-week high; the median stock is 15.1% below its high and moved −1.8% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 20 of 40 11 Dec 2026 Within 10% of 52-week high 16 of 41 11 Dec 2026 Median from 52-week high −15.1% Latest price Median 3-month move −1.8% Weekly closes Value-weighted 3 months +16.4% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can banks fund loan growth without squeezing margins? Loans grow 19.3% and deposits 16.4%; the 4 Dec rate rise helps loan yields first.",
+     "text": "Supporting margins Pressuring margins Repo up 0.5 points: repo-linked loans reprice within weeks Deposits growing 3 points slower than loans Bad loans near lows; small provisions HDFC Bank's margin fell to 3.16% in Jul–Sep Record profits at state banks Expected-loss provisions from 1 Apr 2027 What would answer it: margins and deposit costs in the Oct–Dec results (by 14 Feb 2027) and RBI fortnightly deposit data."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 40 companies that reported, revenue rose 12.3% and net profit rose 20.9%. Profit grew at 35 of 40; the median company's sales grew 16.2%.",
+     "text": "Companies reported 40 of 41 Jul–Sep 2026 Revenue +12.3% ₹6,55,010 Cr combined Net profit +20.9% ₹1,24,914 Cr combined Company Revenue Revenue YoY Net profit Profit YoY HDFC Bank ₹95,132 Cr +9.3% ₹20,700 Cr +5.5% ICICI Bank ₹55,992 Cr +16.2% ₹16,333 Cr +22.3% State Bank Of India ₹1,41,073 Cr +10.2% ₹25,361 Cr +20.0% Kotak Mahindra Bank ₹19,856 Cr +15.4% ₹5,645 Cr +26.3% Axis Bank ₹38,087 Cr +17.9% ₹7,705 Cr +39.4% Punjab National Bank ₹35,267 Cr +8.5% ₹5,898 Cr +15.1% Union Bank Of India ₹28,378 Cr +6.4% ₹5,781 Cr +30.6% Bank Of Baroda ₹37,021 Cr +11.1% ₹6,737 Cr +31.2% Indian Bank ₹19,149 Cr +15.2% ₹3,541 Cr +13.9% Canara Bank ₹35,162 Cr +9.6% ₹5,382 Cr +11.0% The Federal Bank ₹8,383 Cr +16.2% ₹1,499 Cr +51.1% IDBI Bank ₹8,519 Cr +19.8% ₹2,214 Cr −31.4% Bank Of India ₹21,370 Cr +15.4% ₹3,309 Cr +28.4% Bank Of Maharashtra ₹8,606 Cr +20.7% ₹2,136 Cr +28.0% IndusInd Bank ₹11,796 Cr +1.6% ₹1,242 Cr From a loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 41 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. The largest 15 are shown."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "HDFC Bank is the largest at ₹13.34 lakh Cr, 21% of the group's value; the top five hold 73%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year HDFC Bank Largest private bank 13,33,940 16.6× 13.3% +9.3% −12.9% ICICI Bank Second-largest private bank 12,00,286 20.2× 14.4% +16.2% +22.2% State Bank Of India Largest bank 10,47,415 11.5× 13.1% +10.2% +16.6% Kotak Mahindra Bank Private bank with broking and insurance arms 5,14,803 23.6× 11.0% +15.4% +17.3% Axis Bank Private bank 4,53,166 14.8× 13.0% +17.9% +11.4% Punjab National Bank State-owned 1,71,774 7.6× 14.2% +8.5% +29.0% Union Bank Of India State-owned 1,60,924 7.4× 15.3% +6.4% +39.6% Bank Of Baroda State-owned 1,52,245 7.8× 11.2% +11.1% +2.2% Indian Bank State-owned 1,24,163 9.5× 15.2% +15.2% +16.7% Canara Bank State-owned 1,21,819 6.0× 15.9% +9.6% −8.8% The Federal Bank Private bank, Kerala-based 85,332 16.8× 11.8% +16.2% +35.6% IDBI Bank Classed by the RBI as a private bank 81,159 9.8× 11.4% +19.8% −20.5% Bank Of India State-owned 80,946 6.5× 13.3% +15.4% +26.0% Bank Of Maharashtra State-owned 80,508 10.1× 21.4% +20.7% +78.8% IndusInd Bank Private bank 75,737 25.3× 4.4% +1.6% +15.8% IDFC First Bank Private Sector Bank 72,483 23.9× 6.1% +20.0% +3.1% AU Small Finance Bank Other Bank 72,094 22.9× 14.5% +24.4% +1.9% RBL Bank Private Sector Bank 64,044 – – – – Indian Overseas Bank Public Sector Bank 59,869 9.2× 16.5% +17.2% −13.0% Yes Bank Private Sector Bank 57,097 13.6× 7.9% +17.1% −16.9% Central Bank Of India Public Sector Bank 32,304 6.7× 11.6% +18.4% −4.4% Karur Vysya Bank Private Sector Bank 30,877 11.1× 19.2% +15.2% +40.2% UCO Bank Public Sector Bank 30,296 10.3× 8.6% +11.5% −18.0% Bandhan Bank Private Sector Bank 25,243 13.8× 7.0% +7.5% +13.7% City Union Bank Private Sector Bank 20,352 13.9× 13.3% +26.6% +3.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 41 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. The largest 25 are shown; the Full report lists every one."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 29.0% (−0.77 pts in a year) and domestic institutions 33.5% (+1.67 pts); promoters hold 26.3%.",
+     "text": "Foreign institutions 29.0% −0.77 pts in a year Domestic institutions 33.5% +1.67 pts in a year Promoters 26.3% −0.17 pts in a year Over the year, foreign investors added most at IDFC First Bank (+12.03 pts); cut most at HDFC Bank (−8.99 pts); domestic institutions added most at Ujjivan Small Finance Bank (+15.88 pts). Company Promoter Change Foreign Change Domestic Change HDFC Bank 0.00% 0.00 pts 39.40% −8.99 pts 43.63% +7.37 pts ICICI Bank – – 50.44% +4.88 pts 41.78% −3.28 pts State Bank Of India 55.45% −0.05 pts 11.07% +1.50 pts 26.34% −1.44 pts Kotak Mahindra Bank 25.86% −0.02 pts 24.65% −5.10 pts 38.54% +6.53 pts Axis Bank 7.86% −0.30 pts 41.16% −0.73 pts 44.54% +1.66 pts Punjab National Bank 70.08% 0.00 pts 6.66% +0.99 pts 16.13% +0.59 pts Union Bank Of India 74.76% 0.00 pts 9.40% +1.54 pts 11.64% −0.07 pts Bank Of Baroda 63.97% 0.00 pts 10.30% +1.59 pts 17.92% −1.09 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 39 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "RBI rates, liquidity rules and the expected-loss framework matter most; the government owns the state banks.",
+     "text": "Rule What it does Source Repo rate 6.00% from 4 Dec 2026, up 0.5 points. RBI Expected credit loss i Provisions for expected, not just actual, losses from 1 Apr 2027. RBI Cash reserve and liquidity ratios Share of deposits banks must keep with the RBI or in government bonds. RBI Priority-sector lending 40% of loans to farming, small business and other priority areas (75% for small finance banks). RBI Government ownership Majority owner of 12 listed state banks. Department of Financial Services"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Deposit competition, bad loans returning from low levels, the new loss rules and bond yields are the risks that would show first.",
+     "text": "Risk The number that would show it early Deposits fall further behind loans RBI fortnightly data Bad loans rise Slippages and gross NPA Expected-loss rules Provision estimates before April 2027 Bond yields rise Treasury income Unsecured and microfinance loans Credit costs at small finance banks"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 41 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "5 short answers, each taken from a section above.",
+     "text": "How fast are bank loans growing? 19.3% in the year to 15 Nov 2026, against deposits at 16.4%, the RBI says. Does the 4 Dec rate rise help banks? Loans linked to the repo rate reprice within weeks; deposits reprice as they mature, so margins can widen first. Why do state banks trade near book value? Median P/B for state banks is lower than for private banks; investors weigh government ownership and past bad-loan cycles. What changes on 1 April 2027? Banks must provide for expected credit losses, not only for loans that have already gone bad. Which banks are largest? HDFC Bank, ICICI Bank and SBI; private banks are 65% of the industry's market value."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "RBI, weekly statistical supplement, 15 Nov 2026 ; sectoral credit, October 2026 ; monetary policy, 4 Dec 2026 Ministry of Finance , public sector bank results for Apr–Sep 2026, 18 Nov 2026 Company results for Jul–Sep 2026 (HDFC Bank 17 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Profits rose. Combined profit +20.9%, revenue +12.3% across 40 banks. Source: FinLit results data. Loans outpace deposits. Credit +19.3%, deposits +16.4% in the year to 15 Nov 2026. Source: RBI. State banks set records. ₹1,09,540 Cr profit in Apr–Sep 2026, +16.9%; gross NPA 1.69%. Source: Ministry of Finance. Margins narrowed at the largest bank. HDFC Bank margin 3.16% of assets against 3.26%; deposits +18.8%. Source: HDFC Bank, 17 Oct 2026. Rates went up. Repo 6.00% from 4 Dec 2026. Source: RBI."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +12.3%, net profit +20.9% on a year earlier, across 40 companies.",
+     "text": "Revenue ₹6,55,010 Cr +12.3% YoY Net profit ₹1,24,914 Cr +20.9% YoY Profit grew at 35 of 40 Year on year In a loss 2 of 40 Jul–Sep 2026 FinLit quarterly results data. Figures cover 41 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 40 banks side by side. ROE runs from -24.9% to 21.4%, median 12.6%; median P/B 1.10×.",
+     "text": "Bank Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year HDFC Bank 13,33,940 16.6× 2.21× 13.3% 1.50% 22.1% −12.9% ICICI Bank 12,00,286 20.2× 2.90× 14.4% 0.72% 17.0% +22.2% State Bank Of India 10,47,415 11.5× 1.51× 13.1% 1.52% 13.1% +16.6% Kotak Mahindra Bank 5,14,803 23.6× 2.61× 11.0% 0.13% 16.3% +17.3% Axis Bank 4,53,166 14.8× 1.93× 13.0% 0.07% 15.4% +11.4% Punjab National Bank 1,71,774 7.6× 1.08× 14.2% 2.01% 9.8% +29.0% Union Bank Of India 1,60,924 7.4× 1.13× 15.3% 2.37% 9.0% +39.6% Bank Of Baroda 1,52,245 7.8× 0.87× 11.2% 2.89% 12.6% +2.2% Indian Bank 1,24,163 9.5× 1.44× 15.2% 1.98% 11.5% +16.7% Canara Bank 1,21,819 6.0× 0.96× 15.9% 3.13% 12.5% −8.8% The Federal Bank 85,332 16.8× 1.98× 11.8% 0.35% 15.7% +35.6% IDBI Bank 81,159 9.8× 1.12× 11.4% 0.00% 7.8% −20.5% Bank Of India 80,946 6.5× 0.87× 13.3% 2.61% 13.1% +26.0% Bank Of Maharashtra 80,508 10.1× 2.17× 21.4% 2.10% 19.8% +78.8% IndusInd Bank 75,737 25.3× 1.12× 4.4% 0.15% 9.8% +15.8% IDFC First Bank 72,483 23.9× 1.45× 6.1% 0.30% 20.5% +3.1% AU Small Finance Bank 72,094 22.9× 3.31× 14.5% 0.10% 30.4% +1.9% RBL Bank 64,044 – – – – – – Indian Overseas Bank 59,869 9.2× 1.52× 16.5% 0.00% – −13.0% Yes Bank 57,097 13.6× 1.07× 7.9% 0.00% 8.6% −16.9% Central Bank Of India 32,304 6.7× 0.78× 11.6% 2.24% 9.6% −4.4% Karur Vysya Bank 30,877 11.1× 2.14× 19.2% 0.81% – +40.2% UCO Bank 30,296 10.3× 0.89× 8.6% 1.82% 11.7% −18.0% Bandhan Bank 25,243 13.8× 0.97× 7.0% 0.96% 11.6% +13.7% City Union Bank 20,352 13.9× 1.86× 13.3% 0.97% 10.7% +3.6% The Jammu & Kashmir Bank 15,865 6.7× 0.90× 13.5% 0.00% 10.2% +38.2% Punjab & Sind Bank 15,561 10.6× 1.10× 10.3% 1.78% 11.4% −21.0% The South Indian Bank 14,769 9.3× 1.23× 13.1% 0.80% – +41.8% The Karnataka Bank 11,917 7.7× 0.86× 11.2% 1.59% 7.4% +53.5% Tamilnad Mercantile Bank 11,647 7.3× 1.07× 14.7% 1.70% – +45.5% Ujjivan Small Finance Bank 10,149 8.9× 1.35× 15.3% 0.00% 19.8% −1.8% DCB Bank 6,964 8.2× 0.99× 12.1% 0.67% 16.4% +26.0% Equitas Small Finance Bank 5,469 7.9× 0.85× 10.8% 0.00% 16.3% −16.6% CSB Bank 4,924 7.5× 0.98× 13.2% 0.00% 19.2% −23.1% Jana Small Finance Bank 4,183 8.8× 0.85× 9.7% 0.00% – −9.9% ESAF Small Finance Bank 2,120 7.9× 1.06× 13.4% 0.00% – +61.9% Utkarsh Small Finance Bank 1,868 – 0.70× -24.9% 0.00% – −29.9% Dhanlaxmi Bank 1,672 12.2× 1.11× 9.1% 0.00% 11.5% +62.1% Suryoday Small Finance Bank 1,500 6.3× 0.68× 10.7% 1.06% 22.7% +6.3% Capital Small Finance Bank 1,251 7.8× 0.82× 10.6% 1.82% – +3.0% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 41 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 56% of the group's ₹23.54 lakh Cr of annual revenue, against 73% of its market value. State Bank Of India sells the most (22%).",
+     "text": "HDFC Bank , ICICI Bank and SBI are far larger than the rest. State banks hold a large share of deposits and loans but a smaller share of value; small finance banks are about 2% of value. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr State Bank Of India 5,14,933 21.9% 83,299 16.2% 13.1% 13.1% HDFC Bank 3,48,615 14.8% 76,026 21.8% 13.3% 22.1% ICICI Bank 1,95,218 8.3% 54,208 27.8% 14.4% 17.0% Bank Of Baroda 1,34,298 5.7% 19,477 14.5% 11.2% 12.6% Axis Bank 1,32,538 5.6% 26,385 19.9% 13.0% 15.4% Punjab National Bank 1,30,772 5.6% 18,393 14.1% 14.2% 9.8% Canara Bank 1,26,371 5.4% 17,873 14.1% 15.9% 12.5% Union Bank Of India 1,06,799 4.5% 19,430 18.2% 15.3% 9.0% Bank Of India 75,613 3.2% 10,306 13.6% 13.3% 13.1% Kotak Mahindra Bank 69,781 3.0% 19,288 27.6% 11.0% 16.3% Indian Bank 67,504 2.9% 11,704 17.3% 15.2% 11.5% IndusInd Bank 46,251 2.0% 889 1.9% 4.4% 9.8% IDFC First Bank 40,549 1.7% 1,611 4.0% 6.1% 20.5% Central Bank Of India 36,168 1.5% 4,524 12.5% 11.6% 9.6% Indian Overseas Bank 31,896 1.4% 5,418 17.0% 16.5% – FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 41 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Broad loan demand, repricing after the rate rise, fees and digital banking drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Loan demand Volume growth Credit +19.3%; services +24.3%, industry +18.1% Repricing Loan yields rise before deposit costs Repo up 0.5 points on 4 Dec Low bad loans Small provisions State bank gross NPA 1.69% Fees and subsidiaries Income beyond lending Insurance, asset management, cards"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "HDFC Bank grew deposits faster than loans; state banks reported a fifth straight year of rising profit.",
+     "text": "Company What management said When HDFC Bank Profit ₹19,510 Cr (+4.7%); net interest income ₹34,620 Cr (+9.7%); margin 3.16% of assets; deposits +18.8%, loans +15.3%; gross NPA 1.11%. Results, 17 Oct 2026 All 12 public sector banks (Ministry of Finance) Profit ₹1,09,540 Cr in Apr–Sep 2026 (+16.9%); gross NPA 1.69%, net NPA 0.33%; return on assets 1.11%. Release, 18 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 1.10×, median P/E 9.4×. Lowest P/B: Central Bank Of India (0.78×).",
+     "text": "Bank P/B ROE P/E Dividend yield HDFC Bank 2.21× 13.3% 16.6× 1.50% ICICI Bank 2.90× 14.4% 20.2× 0.72% State Bank Of India 1.51× 13.1% 11.5× 1.52% Kotak Mahindra Bank 2.61× 11.0% 23.6× 0.13% Axis Bank 1.93× 13.0% 14.8× 0.07% Punjab National Bank 1.08× 14.2% 7.6× 2.01% Union Bank Of India 1.13× 15.3% 7.4× 2.37% Bank Of Baroda 0.87× 11.2% 7.8× 2.89% Indian Bank 1.44× 15.2% 9.5× 1.98% Canara Bank 0.96× 15.9% 6.0× 3.13% The Federal Bank 1.98× 11.8% 16.8× 0.35% IDBI Bank 1.12× 11.4% 9.8× 0.00% Bank Of India 0.87× 13.3% 6.5× 2.61% Bank Of Maharashtra 2.17× 21.4% 10.1× 2.10% IndusInd Bank 1.12× 4.4% 25.3× 0.15% IDFC First Bank 1.45× 6.1% 23.9× 0.30% AU Small Finance Bank 3.31× 14.5% 22.9× 0.10% Indian Overseas Bank 1.52× 16.5% 9.2× 0.00% Yes Bank 1.07× 7.9% 13.6× 0.00% Central Bank Of India 0.78× 11.6% 6.7× 2.24% Karur Vysya Bank 2.14× 19.2% 11.1× 0.81% UCO Bank 0.89× 8.6% 10.3× 1.82% Bandhan Bank 0.97× 7.0% 13.8× 0.96% City Union Bank 1.86× 13.3% 13.9× 0.97% The Jammu & Kashmir Bank 0.90× 13.5% 6.7× 0.00% FinLit data as of 10 Dec 2026, trailing year. The largest 25 are shown."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 29.0% (−0.77 pts in a year) and domestic institutions 33.5% (+1.67 pts); promoters hold 26.3%.",
+     "text": "Over the year, foreign investors added most at IDFC First Bank (+12.03 pts); cut most at HDFC Bank (−8.99 pts); domestic institutions added most at Ujjivan Small Finance Bank (+15.88 pts). Company Promoter Change Foreign Change Domestic Change HDFC Bank 0.00% 0.00 pts 39.40% −8.99 pts 43.63% +7.37 pts ICICI Bank – – 50.44% +4.88 pts 41.78% −3.28 pts State Bank Of India 55.45% −0.05 pts 11.07% +1.50 pts 26.34% −1.44 pts Kotak Mahindra Bank 25.86% −0.02 pts 24.65% −5.10 pts 38.54% +6.53 pts Axis Bank 7.86% −0.30 pts 41.16% −0.73 pts 44.54% +1.66 pts Punjab National Bank 70.08% 0.00 pts 6.66% +0.99 pts 16.13% +0.59 pts Union Bank Of India 74.76% 0.00 pts 9.40% +1.54 pts 11.64% −0.07 pts Bank Of Baroda 63.97% 0.00 pts 10.30% +1.59 pts 17.92% −1.09 pts Indian Bank 73.84% 0.00 pts 6.86% +2.18 pts 16.77% −1.85 pts Canara Bank 62.93% 0.00 pts 12.27% +0.37 pts 12.38% +0.14 pts The Federal Bank – – 28.55% +3.01 pts 49.28% −0.43 pts IDBI Bank 94.71% 0.00 pts 0.47% 0.00 pts 0.20% +0.08 pts Bank Of India 73.38% 0.00 pts 7.58% +3.34 pts 13.39% −2.24 pts Bank Of Maharashtra 73.60% −6.00 pts 6.51% +4.17 pts 13.77% +3.72 pts IndusInd Bank 15.82% 0.00 pts 30.47% −3.85 pts 41.29% +9.34 pts IDFC First Bank 0.00% 0.00 pts 36.66% +12.03 pts 25.42% +1.10 pts AU Small Finance Bank 22.67% −0.15 pts 36.06% +1.57 pts 32.83% +0.93 pts Indian Overseas Bank 92.44% 0.00 pts 0.48% +0.13 pts 4.29% +0.04 pts Yes Bank 0.00% 0.00 pts 47.82% +2.87 pts 23.07% +2.27 pts Central Bank Of India 81.19% −8.08 pts 1.29% +0.42 pts 10.62% +5.75 pts Karur Vysya Bank 1.95% −0.15 pts 18.10% +2.29 pts 42.10% +2.13 pts UCO Bank 90.95% 0.00 pts 0.06% −0.07 pts 4.14% −0.39 pts Bandhan Bank 37.00% −3.29 pts 17.16% −6.27 pts 29.27% +11.45 pts City Union Bank – – 17.40% −8.56 pts 47.99% +11.24 pts The Jammu & Kashmir Bank 59.40% 0.00 pts 11.62% +3.77 pts 7.42% +1.66 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 73% of the group's ₹62.60 lakh Cr; HDFC Bank alone holds 21%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year HDFC Bank 13,33,940 21.3% ₹3,48,615 Cr ICICI Bank 12,00,286 19.2% ₹1,95,218 Cr State Bank Of India 10,47,415 16.7% ₹5,14,933 Cr Kotak Mahindra Bank 5,14,803 8.2% ₹69,781 Cr Axis Bank 4,53,166 7.2% ₹1,32,538 Cr Punjab National Bank 1,71,774 2.7% ₹1,30,772 Cr Union Bank Of India 1,60,924 2.6% ₹1,06,799 Cr Bank Of Baroda 1,52,245 2.4% ₹1,34,298 Cr Indian Bank 1,24,163 2.0% ₹67,504 Cr Canara Bank 1,21,819 1.9% ₹1,26,371 Cr The Federal Bank 85,332 1.4% ₹29,674 Cr IDBI Bank 81,159 1.3% ₹29,020 Cr Bank Of India 80,946 1.3% ₹75,613 Cr Bank Of Maharashtra 80,508 1.3% ₹29,282 Cr IndusInd Bank 75,737 1.2% ₹46,251 Cr IDFC First Bank 72,483 1.2% ₹40,549 Cr AU Small Finance Bank 72,094 1.2% ₹18,636 Cr RBL Bank 64,044 1.0% – Indian Overseas Bank 59,869 1.0% ₹31,896 Cr Yes Bank 57,097 0.9% ₹30,208 Cr Central Bank Of India 32,304 0.5% ₹36,168 Cr Karur Vysya Bank 30,877 0.5% ₹11,074 Cr UCO Bank 30,296 0.5% ₹26,281 Cr Bandhan Bank 25,243 0.4% ₹21,689 Cr City Union Bank 20,352 0.3% ₹6,870 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 41 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −1.8%; over a year +8.8%, against +10.7% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high HDFC Bank +8.0% +24.2% −12.9% −14.0% ICICI Bank +4.9% +20.4% +22.2% −0.6% State Bank Of India +5.9% +12.8% +16.6% −8.1% Kotak Mahindra Bank +4.8% +22.0% +17.3% −3.6% Axis Bank +8.6% +14.3% +11.4% −0.5% Punjab National Bank +14.4% +29.4% +29.0% −4.5% Union Bank Of India +3.9% +18.0% +39.6% −4.4% Bank Of Baroda +5.9% +22.3% +2.2% −9.6% Indian Bank −2.4% +7.0% +16.7% −7.8% Canara Bank +1.2% +7.9% −8.8% −17.6% The Federal Bank +2.8% +2.5% +35.6% −8.7% IDBI Bank −4.9% −7.1% −20.5% −36.3% Bank Of India +17.8% +26.7% +26.0% −3.4% Bank Of Maharashtra +13.9% +22.0% +78.8% −2.3% IndusInd Bank +9.3% −2.6% +15.8% −9.8% IDFC First Bank +7.2% −3.0% +3.1% −6.2% AU Small Finance Bank +4.5% −9.6% +1.9% −16.2% RBL Bank – – – −3.9% Indian Overseas Bank +2.4% −3.0% −13.0% −18.2% Yes Bank +7.4% −18.4% −16.9% −29.4% Central Bank Of India +9.1% +13.7% −4.4% −12.8% Karur Vysya Bank −8.0% 0.0% +40.2% −19.7% UCO Bank −3.7% −0.9% −18.0% −22.7% Bandhan Bank −5.0% −6.7% +13.7% −29.0% City Union Bank −11.7% −10.4% +3.6% −19.1% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 16 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "HDFC Bank ₹13,33,940 Cr Largest private bank Jul–Sep 2026: revenue ₹95,132 Cr ( +9.3% ), net profit ₹20,700 Cr ( +5.5% ). P/E 16.6×, ROE 13.3%, debt/equity –, 1 year −12.9% . Open the company report ICICI Bank ₹12,00,286 Cr Second-largest private bank Jul–Sep 2026: revenue ₹55,992 Cr ( +16.2% ), net profit ₹16,333 Cr ( +22.3% ). P/E 20.2×, ROE 14.4%, debt/equity –, 1 year +22.2% . Open the company report State Bank Of India ₹10,47,415 Cr Largest bank; state-owned Jul–Sep 2026: revenue ₹1,41,073 Cr ( +10.2% ), net profit ₹25,361 Cr ( +20.0% ). P/E 11.5×, ROE 13.1%, debt/equity –, 1 year +16.6% . Open the company report Kotak Mahindra Bank ₹5,14,803 Cr Private bank with broking and insurance arms Jul–Sep 2026: revenue ₹19,856 Cr ( +15.4% ), net profit ₹5,645 Cr ( +26.3% ). P/E 23.6×, ROE 11.0%, debt/equity –, 1 year +17.3% . Open the company report Axis Bank ₹4,53,166 Cr Private bank Jul–Sep 2026: revenue ₹38,087 Cr ( +17.9% ), net profit ₹7,705 Cr ( +39.4% ). P/E 14.8×, ROE 13.0%, debt/equity –, 1 year +11.4% . Open the company report Punjab National Bank ₹1,71,774 Cr State-owned Jul–Sep 2026: revenue ₹35,267 Cr ( +8.5% ), net profit ₹5,898 Cr ( +15.1% ). P/E 7.6×, ROE 14.2%, debt/equity –, 1 year +29.0% . Open the company report Union Bank Of India ₹1,60,924 Cr State-owned Jul–Sep 2026: revenue ₹28,378 Cr ( +6.4% ), net profit ₹5,781 Cr ( +30.6% ). P/E 7.4×, ROE 15.3%, debt/equity –, 1 year +39.6% . Open the company report Bank Of Baroda ₹1,52,245 Cr State-owned Jul–Sep 2026: revenue ₹37,021 Cr ( +11.1% ), net profit ₹6,737 Cr ( +31.2% ). P/E 7.8×, ROE 11.2%, debt/equity –, 1 year +2.2% . Open the company report Indian Bank ₹1,24,163 Cr State-owned Jul–Sep 2026: revenue ₹19,149 Cr ( +15.2% ), net profit ₹3,541 Cr ( +13.9% ). P/E 9.5×, ROE 15.2%, debt/equity –, 1 year +16.7% . Open the company report Canara Bank ₹1,21,819 Cr State-owned Jul–Sep 2026: revenue ₹35,162 Cr ( +9.6% ), net profit ₹5,382 Cr ( +11.0% ). P/E 6.0×, ROE 15.9%, debt/equity –, 1 year −8.8% . Open the company report The Federal Bank ₹85,332 Cr Private bank, Kerala-based Jul–Sep 2026: revenue ₹8,383 Cr ( +16.2% ), net profit ₹1,499 Cr ( +51.1% ). P/E 16.8×, ROE 11.8%, debt/equity –, 1 year +35.6% . Open the company report IDBI Bank ₹81,159 Cr Classed by the RBI as a private bank Jul–Sep 2026: revenue ₹8,519 Cr ( +19.8% ), net profit ₹2,214 Cr ( −31.4% ). P/E 9.8×, ROE 11.4%, debt/equity –, 1 year −20.5% . Open the company report Bank Of India ₹80,946 Cr State-owned Jul–Sep 2026: revenue ₹21,370 Cr ( +15.4% ), net profit ₹3,309 Cr ( +28.4% ). P/E 6.5×, ROE 13.3%, debt/equity –, 1 year +26.0% . Open the company report Bank Of Maharashtra ₹80,508 Cr State-owned Jul–Sep 2026: revenue ₹8,606 Cr ( +20.7% ), net profit ₹2,136 Cr ( +28.0% ). P/E 10.1×, ROE 21.4%, debt/equity –, 1 year +78.8% . Open the company report IndusInd Bank ₹75,737 Cr Private bank Jul–Sep 2026: revenue ₹11,796 Cr ( +1.6% ), net profit ₹1,242 Cr. P/E 25.3×, ROE 4.4%, debt/equity –, 1 year +15.8% . Open the company report IDFC First Bank ₹72,483 Cr IDFC First Bank Ltd. engages in the provision of financial and banking solutions. Jul–Sep 2026: revenue ₹11,923 Cr ( +20.0% ), net profit ₹1,049 Cr ( +201.7% ). P/E 23.9×, ROE 6.1%, debt/equity –, 1 year +3.1% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Banks short of cheap deposits and those with unsecured or microfinance loans are most exposed.",
+     "text": "Risk Most exposed Why Deposit competition Mid-sized private banks Smaller deposit franchises Expected-loss rules Banks with large unsecured books Higher provisions from April 2027 Microfinance stress Small finance banks Credit costs Bond yields State banks with large bond holdings Treasury losses"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Margins may widen after the rate rise; deposits and the new loss rules are the checks.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Private banks Repricing; fee income Deposit costs; margin fell at HDFC Bank Margin and deposit growth in Oct–Dec Public sector banks Record profits; low bad loans Expected-loss provisions Provision guidance before April 2027 Small finance banks Lower microfinance losses Funding costs; state microfinance laws Credit costs each quarter Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: fortnightly RBI data, Oct–Dec results, RBI policy in February, and the loss rules in April.",
+     "text": "Fortnightly Credit and deposit data · RBI Funding gap. By 14 Feb 2027 Oct–Dec results · Banks Margins after the rate rise. Feb 2027 RBI monetary policy · RBI Rates. 1 Apr 2027 Expected-credit-loss rules begin · RBI Higher provisions."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "5 short answers, each taken from this page.",
+     "text": "How fast are bank loans growing? 19.3% in the year to 15 Nov 2026, against deposits at 16.4%, the RBI says. Does the 4 Dec rate rise help banks? Loans linked to the repo rate reprice within weeks; deposits reprice as they mature, so margins can widen first. Why do state banks trade near book value? Median P/B for state banks is lower than for private banks; investors weigh government ownership and past bad-loan cycles. What changes on 1 April 2027? Banks must provide for expected credit losses, not only for loans that have already gone bad. Which banks are largest? HDFC Bank, ICICI Bank and SBI; private banks are 65% of the industry's market value."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Repo-linked loans Loans whose rate is tied to the RBI repo rate and changes within weeks of a policy move, unlike fixed deposits, which reprice only when they mature. Gross NPA ratio Loans in default (unpaid for 90 days or more) as a share of all loans, before provisions. Net interest margin Interest earned minus interest paid, as a share of the assets that earn interest. Credit-deposit ratio Loans as a share of deposits. When loans grow faster than deposits it rises, and banks compete harder for deposits. CASA ratio Current and savings account deposits as a share of all deposits. These pay little interest, so a high CASA ratio means cheaper funding. Expected credit loss A rule that makes banks set money aside for loans likely to go bad, not only those that already have. Applies to Indian banks from 1 April 2027."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 41 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. Bank revenue is interest and other income; operating margin is not comparable with non-financial companies. FinLit makes no forecast and no recommendation. Sources RBI, weekly statistical supplement, 15 Nov 2026 ; sectoral credit, October 2026 ; monetary policy, 4 Dec 2026 Ministry of Finance , public sector bank results for Apr–Sep 2026, 18 Nov 2026 Company results for Jul–Sep 2026 (HDFC Bank 17 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
