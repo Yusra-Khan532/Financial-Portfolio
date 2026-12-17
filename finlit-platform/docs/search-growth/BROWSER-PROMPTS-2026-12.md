@@ -799,6 +799,20 @@ FINAL REPORT: the sheet link and the 10 threads where an honest, disclosed found
 - **How to answer (the founder, by hand, one thread at a time):** start with the disclosure ("I run FinLit, finlitventures.com"); say in two or three sentences what FinLit shows that the question asks about (for example: the financial health of 5,800+ listed Indian companies explained from their filings, a free screener, FinLit AI that answers from those figures, and fund research); add one line that it is information only, not advice; and name the other tools fairly where they fit. Never "best", never a tip, never the same text pasted into two threads. Threads 1, 2 and 5 first: they are the most active, and AI answers lean on them.
 - **Still open:** Reddit, by hand in the founder's own browser with the same list of communities and sheet columns (or skipped); YouTube comments, a later run.
 
+
+---
+
+## Run on 18 Dec 2026 (in parallel, early morning IST)
+
+Given to the founder on 18 Dec 2026, from about 04:00 IST, while P9's resume ran. Each is read only, avoids the AI assistants P9 uses, and writes to its own sheet tab or none. Their reports are recorded under each part when they come in.
+
+- **P9 resume:** Perplexity to Q20 and X1–X6; Copilot to Q60 and X1–X6 with personalization off; then the P9 final report and the outreach tab refreshed with the new rows.
+- **P4 parts C and D:** first tried 18 Dec 03:56 IST; it stopped before part C because it was outside 21:30–23:00 IST (rule 5) and changed nothing. Rescheduled for 18 Dec 21:35 IST.
+- **P10-B, outreach contacts (find only):** a new tab "Outreach contacts" with, for the 10 pages of P10, the page's date, the tools it lists, whether FinLit is named, how the site takes suggestions (form, "write for us", editor's email as shown, none), and any paid-listing rule. The 5 competitor pages get no contact.
+- **P1-B, Search Console baseline before S4:** page indexing reasons with examples, submitted-page counts, sitemaps, 28 days of search performance (and for /stocks/, /glossary/ and /funds/), crawl stats, Core Web Vitals, enhancements, and URL Inspection of four pages. Nothing requested or changed.
+- **P2-B, Bing baseline and AI citations:** AI Performance against the 13 Dec reading (82 citations in 13 days), search performance, URLs Bing knows (1,794 on 13 Dec), sitemaps, crawl, recommendations and three URL inspections. No scan, robots.txt test or IndexNow change (P4 part D does those).
+- **P11-B, YouTube comments (find only):** up to 25 recent comments asking for screeners, fundamental tools, research sites or Screener alternatives, added to "FinLit community threads Dec 2026", with any channel rule on founders mentioning their product.
+- **P5-B, brand search and look-alike names:** the top 10 Google and Bing results for six brand searches (panels, sitelinks, AI text shown), other companies with similar names (Copilot cited "Finlight Ventures Private Limited" on 13 Dec), and FinLit's listings on 12 profile and directory sites, marking any wrong name, logo or link.
 ---
 
 ## P12. Monthly check (first Monday of each month)
