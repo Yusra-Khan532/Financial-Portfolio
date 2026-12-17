@@ -87,7 +87,7 @@ export function ChartHelp({ id, entry: given, label }: { id: string; entry?: Cha
           {entry.y && <p><span>Y axis (up)</span>{entry.y}</p>}
           {entry.use ? <p><span>How to use it</span>{entry.use}</p> : <>
           <p><span>How to read it</span>{entry.read}</p>
-          <p><span>Why it matters</span>{entry.why}</p></>}
+          {entry.why && <p><span>Why it matters</span>{entry.why}</p>}</>}
         </div>,
         document.body,
       )}

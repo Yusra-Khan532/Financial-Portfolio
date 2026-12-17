@@ -232,12 +232,13 @@ function exportCsv(f: Form, rows: (string | number)[][]) {
 
 // ------------------------------------------------------------------------------------------------------------- tabs and how to use (task #184)
 const TABS = [
+  // task #660 T (19-if4): the tabs carry no (i) (a tab name needs none; the (i) stay on the inputs and results)
   // task #630 (point 3): tab 1 holds no scenario tables, so it is "Inputs"; the two Scenario analysis tables are in tab 2, now "Scenarios & valuation"
-  { id: "inputs", label: "Inputs", about: "Enter the company's net profit, preference dividends, share count and price, plus your expected EPS growth. Calculates EPS, P/E, PEG and the implied 5-year EPS." },
-  { id: "valuation", label: "Scenarios & valuation", about: "The two scenario tables (PEG at other EPS growth rates, and the indicative price at other P/E multiples), then the projected EPS and implied price at your target P/E." },
-  { id: "sensitivity", label: "Sensitivity", about: "Shows how the implied price and return move when growth or the target P/E changes, so you can see which input matters most." },
-  { id: "charts", label: "Charts", about: "Turns the same numbers into charts of EPS and the implied price year by year, and sets the Bear, Base and Bull cases side by side." },
-  { id: "export", label: "Export", about: "Copy a link that opens these inputs, download the results as a CSV for Excel, or print them or save them as a PDF." },
+  { id: "inputs", label: "Inputs" },
+  { id: "valuation", label: "Scenarios & valuation" },
+  { id: "sensitivity", label: "Sensitivity" },
+  { id: "charts", label: "Charts" },
+  { id: "export", label: "Export" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 const tabFrom = (v: string | null): TabId => (TABS.find((t) => t.id === v)?.id ?? "inputs");
@@ -438,7 +439,6 @@ export function EpsCalculatorPage() {
             <div key={t.id} className={"eps-tab" + (tab === t.id ? " on" : "")} role="presentation">
               <button type="button" role="tab" id={"eps-t-" + t.id} aria-selected={tab === t.id} aria-controls={"eps-p-" + t.id} tabIndex={tab === t.id ? 0 : -1}
                 ref={(el) => { tabBtns.current[i] = el; }} onClick={() => go(t.id)}><span className="eps-tn" aria-hidden="true">{i + 1}</span>{t.label}</button>
-              <Info g={{ key: "tab-" + t.id, label: `the ${t.label} tab`, what: t.about } as Glossary} />
             </div>))}
         </div>
         <ul className="eps-kpis" aria-label="Key results">

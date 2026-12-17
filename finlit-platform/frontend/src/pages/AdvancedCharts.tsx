@@ -47,15 +47,14 @@ const allowed = (plan: Plan, t: Tier | undefined) => RANK[plan] >= RANK[(t ?? "s
 const pairLabel = (p: { xLabel: string; yLabel: string }) => `${p.xLabel} vs ${p.yLabel}`;
 const STATUS_CHIP: Record<string, string> = { ready: "Ready", adapted: "Adapted", unavailable: "Not available" };
 
-/** (?) help for a pair: the doc's "What it helps analyse" text verbatim, plus both axis definitions from the catalogue. */
-function helpFor(p: CatPair, cat: Catalog): ChartHelpEntry {
-  const def = (id: string | null, label: string) => { const m = id ? cat.metrics[id] : null; return m ? `${label}. ${m.formula ?? ""}${m.source ? ` Source: ${m.source}.` : ""}`.trim() : label; };
+/** (?) help for a pair. Task #660 T (18-1, 18-d2): short, 300 characters at most with its title: what the dots are and how to read the line. The two
+ *  measures' formulas and sources are under "How these measures are defined" below the charts (they made every popover 741-1,068 characters). */
+export function helpFor(p: CatPair, _cat?: Catalog): ChartHelpEntry {
   return {
     title: pairLabel(p),
-    what: p.status === "unavailable" ? `Not available: ${p.reason ?? "the figures are not stored."}` : "Each dot is one company (or one year or window of one company in the company views): the first measure across, the second up. A straight line is drawn only when it passes every test; otherwise the page says why.",
-    x: def(p.x, p.xLabel), y: def(p.y, p.yLabel),
-    read: "A cloud that rises to the right means higher values of the first measure tend to go with higher values of the second; falling means lower. The shaded band is the 95% band for the fitted line, not a range for individual companies. Correlation is not causation.",
-    why: p.help,
+    what: p.status === "unavailable" ? `Not available: ${p.reason ?? "the figures are not stored."}` : "Each dot is a company (or one year of one): first measure across, second up.",
+    read: "Dots rising to the right: higher first values go with higher second ones. A line shows only when it passes every test. Not causation.",
+    why: "",
   };
 }
 
@@ -206,6 +205,9 @@ function PairPicker({ pairs, priority, current, onPick, alts, onAlt, cat, st, on
   </aside>;
 }
 
+/** Task #660 T (18-g1): why "Draw" is not ready yet, or null. */
+export const drawWhy = (x: string, y: string): string | null => (!x && !y ? "Pick both measures to draw." : !x ? "Pick the measure across (X) to draw." : !y ? "Pick the measure up (Y) to draw." : x === y ? "Pick two different measures." : null);
+
 /** "Your own pair": two typo-tolerant searches over the whitelisted metrics (the server checks the ids again). */
 function CustomPair({ cat, st, onPick }: { cat: Catalog; st: AdvState; onPick: (x: string, y: string) => void }) {
   const items = useMemo(() => Object.entries(cat.metrics).map(([key, m]) => ({ key, label: m.label })), [cat]);
@@ -213,8 +215,9 @@ function CustomPair({ cat, st, onPick }: { cat: Catalog; st: AdvState; onPick: (
   return <details className="adv-custom" open={st.pair === "custom"}><summary>Your own pair</summary>
     <MetricField label="Across (X)" items={items} value={x} onChange={setX} />
     <MetricField label="Up (Y)" items={items} value={y} onChange={setY} />
-    <button className="btn ghost" disabled={!x || !y || x === y} onClick={() => onPick(x, y)}>Draw</button>
-    {x && y && x === y && <p className="faint">Pick two different measures.</p>}
+    {/* task #660 T (18-g1): why Draw waits is said in view and tied to the button (it showed only once both were picked and the same) */}
+    <button className="btn ghost" disabled={!!drawWhy(x, y)} aria-describedby={drawWhy(x, y) ? "adv-draw-why" : undefined} onClick={() => onPick(x, y)}>Draw</button>
+    {drawWhy(x, y) && <p className="faint" id="adv-draw-why">{drawWhy(x, y)}</p>}
   </details>;
 }
 

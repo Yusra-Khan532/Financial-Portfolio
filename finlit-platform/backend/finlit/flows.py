@@ -914,7 +914,7 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
     out = []
     st, ld = source_status(f_last, today, runs.get("fii"))
     out.append({"id": "fii", "label": "NSDL FPI Monitor: daily trends in FPI investments", "url": "https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
-                "covers": "FII (foreign portfolio investor) cash-market equity purchases, sales and net, stock-exchange route, Rs crore; the all-asset view (debt, hybrid) for the latest day",
+                "covers": "FII (foreign portfolio investor) cash-market equity purchases, sales and net, stock-exchange route, ₹ Cr; the all-asset view (debt, hybrid) for the latest day",
                 "status": st, "lastDate": ld,
                 "note": span(n_fii, [r.d for r in rows if r.fn is not None]) + f". NSDL's figure is used for {sum(r.fsrc == 'nsdl' for r in rows if r.fn is not None)} of them (the sessions NSE's report could not be read for). "
                         "NSDL compiles the day's provisional figures from the exchanges and revises them as custodians confirm; it posts a report in the evening, dated the day it "
@@ -926,7 +926,7 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
                     "note": "No permitted official source is publishing domestic-institution flows to us right now. The exchanges' own FII/DII report is behind bot protection that does not answer an honest crawler, so DII figures are left empty rather than estimated." + run_note("dii")})
     else:
         out.append({"id": "dii", "label": "NSDL FPI Monitor: DII report", "url": "https://www.fpi.nsdl.co.in/web/Users/DIIGenerateReport.aspx?Rep=L",
-                    "covers": "DII cash-market equity purchases, sales and net, stock-exchange route, Rs crore: banks, insurers, mutual funds, AIFs and others together",
+                    "covers": "DII cash-market equity purchases, sales and net, stock-exchange route, ₹ Cr: banks, insurers, mutual funds, AIFs and others together",
                     "status": st if d_last else "ok", "lastDate": ld,
                     "note": span(n_dii, [r.d for r in rows if r.dn is not None]) + f". NSDL's figure is used for {sum(r.dsrc == 'nsdl' for r in rows if r.dn is not None)} of them, filed under the session before NSDL's reporting day, as for FII. "
                             "NSDL began publishing this report on 1 June 2026, so there is no earlier DII history from a permitted source. "
@@ -1062,7 +1062,7 @@ async def build(store, today: date) -> dict:
         "method": METHOD,
         "reconcile": reconcile(rows, issues),
         "sources": notes_for(rows, issues, runs, positions, closes, today),
-        "disclaimer": "Figures are reproduced from the official publishers (NSE's provisional report, NSDL) in Rs crore, or worked out from them as described. Daily figures are provisional and are revised. "
+        "disclaimer": "Figures are reproduced from the official publishers (NSE's provisional report, NSDL) in ₹ Cr, or worked out from them as described. Daily figures are provisional and are revised. "
                       "A figure no permitted source publishes is left empty, never estimated. Information only, not investment advice.",
     }
     return payload

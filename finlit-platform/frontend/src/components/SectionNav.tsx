@@ -10,7 +10,7 @@ import "../styles/section-nav.css";
 import { SECTION_BAR_MIN } from "../lib/nav";
 import { activeSection } from "../lib/scrollSpy";
 
-export type SectionItem = { id: string; label: string; /** an icon before the label (optional: the DCF bar has none so all eight fit on one row) */ icon?: string; about: string; /** null when the section is there; else why it is not */ off?: string | null;
+export type SectionItem = { id: string; label: string; /** an icon before the label (optional: the DCF bar has none so all eight fit on one row) */ icon?: string; /** the (i) beside the button: optional (task #660 T 19-if1: a section title needs none, so a page may leave it out) */ about?: string; /** null when the section is there; else why it is not */ off?: string | null;
   /** task #487: the id of the section this one sits BESIDE on a wide screen (the ratio calculators' results panel beside their inputs). While the two
    *  start level (tops within 64px), scrolling marks that one and only a click on this button marks this one; stacked (a phone), each is marked as usual. */
   beside?: string };
@@ -79,7 +79,7 @@ export function SectionNav({ items, scope, label = "Sections of this page" }: { 
           <div key={n.id} className={"jumpbar-i" + (on === n.id ? " on" : "") + (n.off ? " off" : "")} data-id={n.id}>
             <button type="button" className="jumpbar-b" aria-current={on === n.id ? "true" : undefined} aria-disabled={n.off ? true : undefined}
               title={n.off ?? `Go to ${n.label}`} onClick={() => (n.off ? undefined : go(n))}>{n.icon && <Icon name={n.icon} />}<span>{n.label}</span></button>
-            <Info g={{ key: "snav-" + n.id, label: n.label, what: n.about, note: n.off ?? undefined } as Glossary} />
+            {n.about && <Info g={{ key: "snav-" + n.id, label: n.label, what: n.about, note: n.off ?? undefined } as Glossary} />}
           </div>))}
       </div>
     </nav>

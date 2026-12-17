@@ -194,3 +194,6 @@
 .dcf-grid > .dcf-sl { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: stretch; }
 .dcf-grid > .dcf-sl > * { margin: 0; } .dcf-grid > .dcf-sl > .dcf-range { margin-top: 6px; } .dcf-grid > .dcf-sl > select, .dcf-grid > .dcf-sl > .dcf-chips, .dcf-grid > .dcf-sl > .dcf-hint, .dcf-grid > .dcf-sl > .dcf-err { margin-top: 10px; }
 .dcf-grid > .dcf-sl > .dcf-range-ends { margin-top: 0; }
+
+/* task #660 T (19-3): one button standard on the calculators (--r-ctl corners, 44 px tall; pills only for tabs and chips). "Show" was a 28 px pill. */
+.dcf-hide { border-radius: var(--r-ctl); min-height: var(--ui-ctl-h); }

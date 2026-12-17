@@ -217,7 +217,7 @@
   .sip-a, .sip-wrow em, .sip-pane, .sip-opts, .sip-step { animation: none !important; }
   .sip-d-inv, .sip-tog span, .sip-tog span::after, .sip-dsc-chev { transition: none; }
 }
-.sip-page .sip-t td:first-child, .sip-page .sip-t th:first-child { background-color: transparent; position: static; } .sip-page .sip-t th:first-child { background: var(--s2); }
+.sip-page .sip-t td:first-child { background-color: transparent; position: static; } .sip-page .sip-t th:first-child { position: static; background: var(--s2); }
 /* Task #167: the ring in the enlarged dialog, as large as the room allows (SipCalculator Donut) */
 .sip-donut.fit { margin-inline: auto; overflow: hidden; }
 .sip-donut.fit .sip-d-c { transform: scale(min(var(--sd), 2.4)); }   /* the figures grow with the ring; a transform keeps them at the scale's sizes */
@@ -247,3 +247,23 @@
 .sip-wrow { grid-template-columns: 120px minmax(0, 1fr) 280px; }
 .sip-wrow b { white-space: normal; }
 @media (max-width: 720px) { .sip-wrow { grid-template-columns: minmax(0, 1fr); } }
+
+/* Task #660 T (19-i1, 19-6, 19-ph2): a field's label carries its (i); on a phone the label sits above a full-width 44 px box, so long labels read on one
+   line instead of being squeezed to 50 px beside the box, and the number fills the box; links keep their size and get a 44 px tap area; the year-by-year
+   and example tables keep their first column in place when they scroll sideways */
+.sip-fl { display: inline-flex; align-items: center; min-width: 0; }
+@media (max-width: 720px) {
+  .sip-page .sip-f-h { flex-wrap: wrap; gap: 8px; }
+  .sip-page .sip-f-h .sip-fl { flex: 1 1 100%; }
+  .sip-page .sip-f-h .sip-box { width: 100%; height: var(--ui-ctl-h); }
+  .sip-page .sip-f-h .sip-box input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { align-self: stretch; height: 100%; width: auto; }
+  .sip-page .sip-link { display: inline-flex; align-items: center; min-height: var(--ui-ctl-h); margin-block: calc((var(--fs-13) * 1.2 - var(--ui-ctl-h)) / 2); }
+  .sip-page .sip-t td:first-child, .sip-page .sip-t th:first-child, .sip-page .sip-about-tb td:first-child, .sip-page .sip-about-tb th:first-child { position: sticky; left: 0; z-index: 2; }
+  .sip-page .sip-t td:first-child, .sip-page .sip-about-tb td:first-child { background-color: var(--s1); box-shadow: inset -1px 0 0 var(--border); }
+  .sip-page .sip-t th:first-child, .sip-page .sip-about-tb th:first-child { background: var(--s2); box-shadow: inset -1px 0 0 var(--border); z-index: 3; }
+  .sip-page .sip-inf input { height: var(--ui-ctl-h); }
+}
+
+/* task #660 T (19-3): one button standard on the calculators: "More options" was a 40 px pill, the actions 40 px; now the control corner and 44 px */
+.sip-wrap .sip-more { border-radius: var(--r-ctl); min-height: var(--ui-ctl-h); }
+.sip-wrap .sip-acts .btn { min-height: var(--ui-ctl-h); }

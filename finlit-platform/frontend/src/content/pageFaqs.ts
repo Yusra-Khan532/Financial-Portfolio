@@ -727,7 +727,7 @@ export const PAGE_FAQS: PageFaq[] = [
   "items": [
    {
     "q": "What are FII and DII flows?",
-    "a": "How much foreign portfolio investors (FII/FPI) and domestic institutions (DII) bought and sold in the Indian cash market on a trading day, in ₹ crore. Net flow is what they bought minus what they sold: green and ▲ is net buying, red and ▼ net selling."
+    "a": "How much foreign portfolio investors (FII/FPI) and domestic institutions (DII) bought and sold in the Indian cash market on a trading day, in ₹ Cr. Net flow is what they bought minus what they sold: green and ▲ is net buying, red and ▼ net selling."
    },
    {
     "q": "Are these figures final?",
@@ -739,7 +739,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "How do I read the cumulative chart?",
-    "a": "Each line is a running total of daily net flow from the first session in the range, so it starts at zero. A rising line means net buying over the period, a falling line net selling. On the axis, k is thousand crore and L is lakh crore."
+    "a": "Each line is a running total of daily net flow from the first session in the range, so it starts at zero. A rising line means net buying over the period, a falling line net selling. On the axis, k is thousand Cr and L is lakh Cr."
    },
    {
     "q": "What does “Who is absorbing the selling?” mean?",

@@ -17,6 +17,26 @@ import { checkRows, dayNumber, monthlyDates, parsePasted, summarise, todayIso, x
 import "../styles/sip.css";    // the disclaimer drop-down is the SIP calculator's (task #424), the same pattern on both fund calculators
 import "../styles/xirr.css";
 import { Icon } from "../lib/icons";
+import { Info } from "../components/Info";
+
+/** Task #660 T (19-4, 19-i2): one line on each field and on the result, through the site's shared (i), as the other calculators have. */
+export const XIRR_HELP = {
+  sipAmt: "The amount put in on each instalment date. Money you put in counts as negative in the XIRR sum.",
+  sipFirst: "The date of the first instalment.",
+  sipLast: "The date of the last instalment. One instalment is counted on the same day of every month in between.",
+  lumpAmt: "The one amount you put in. It counts as negative in the XIRR sum.",
+  lumpDate: "The day the money went in.",
+  value: "What the investment is worth now. It counts as money taken out on the date beside it, so it is positive. 0 if everything was taken out.",
+  valueDate: "The date the value now is read on. The XIRR runs from the first cash flow to this date.",
+  sign: "Money you put in is negative, money you take out is positive. Choose which one each row is; the amount is always typed without a sign.",
+  xirr: "XIRR: your yearly return counting each date, the one rate at which every cash flow brought back to the first date adds up to zero.",
+  days: "The average number of days your money stayed invested, each rupee weighted by its amount.",
+  abs: "The gain as a share of the money put in, over the whole period, not made yearly.",
+} as const;
+type HelpKey = keyof typeof XIRR_HELP;
+const help = (k: HelpKey, label: string) => <Info g={{ key: "xir-" + k, label, what: XIRR_HELP[k] }} />;
+/** Task #660 T (19-d6): the table of each cash flow shows this many rows, then "Show all". */
+export const CHECK_ROWS = 12;
 
 type Mode = "sip" | "lump" | "flows";
 type Kind = "in" | "out";
@@ -94,7 +114,9 @@ const initials = (s: string) => s.trim().split(/\s+/).filter((w) => /[A-Za-z0-9]
 
 // ------------------------------------------------------------------------------------------------------------- inputs
 /** A typed rupee amount (no slider, like the SIP calculator since task #399): a value outside the range is not changed silently. */
-function Amount({ label, value, onChange, hint, allowZero = false, compact }: { label: string; value: number; onChange: (v: number) => void; hint?: string; allowZero?: boolean; compact?: boolean }) {
+function Amount({ label, value, onChange, hint, allowZero = false, compact, info, onBad }: { label: string; value: number; onChange: (v: number) => void; hint?: string; allowZero?: boolean; compact?: boolean;
+  /** task #660 T (19-i2): the field's (i) */ info?: HelpKey;
+  /** task #660 T (19-g3): told when the box holds an amount the calculation cannot use, so the result can say it still uses the last valid one */ onBad?: (bad: boolean) => void }) {
   const id = useId();
   const [text, setText] = useState(value ? nf(value, 0) : "");
   const [editing, setEditing] = useState(false);
@@ -103,10 +125,10 @@ function Amount({ label, value, onChange, hint, allowZero = false, compact }: { 
   const commit = (raw: string) => {
     setEditing(false);
     const t = raw.replace(/[,\s₹]/g, "");
-    if (!t && allowZero) { setErr(null); onChange(0); return; }
+    if (!t && allowZero) { setErr(null); onBad?.(false); onChange(0); return; }
     const v = Number(t);
-    if (!t || !Number.isFinite(v) || v < 0 || v > MAX_AMOUNT || (!allowZero && v === 0)) { setErr(`Enter an amount from ₹${allowZero ? 0 : 1} to ₹1,00,000 crore.`); return; }
-    setErr(null);
+    if (!t || !Number.isFinite(v) || v < 0 || v > MAX_AMOUNT || (!allowZero && v === 0)) { setErr(`Enter an amount from ₹${allowZero ? 0 : 1} to ₹1,00,000 crore; ${value ? rupees(value) : "the last amount"} is used until then.`); onBad?.(true); return; }
+    setErr(null); onBad?.(false);
     onChange(Math.round(v * 100) / 100);
   };
   const box = (
@@ -119,7 +141,7 @@ function Amount({ label, value, onChange, hint, allowZero = false, compact }: { 
   if (compact) return <div className="xir-cell">{box}{err && <p className="xir-err" id={id + "e"} role="alert">{err}</p>}</div>;
   return (
     <div className="xir-f">
-      <label htmlFor={id}>{label}</label>
+      <span className="xir-fl"><label htmlFor={id}>{label}</label>{info && help(info, label)}</span>
       {box}
       {err && <p className="xir-err" id={id + "e"} role="alert">{err}</p>}
       {hint && <p className="xir-hint" id={id + "h"}>{hint}</p>}
@@ -127,16 +149,16 @@ function Amount({ label, value, onChange, hint, allowZero = false, compact }: { 
   );
 }
 
-function DateField({ label, value, onChange, hint, compact }: { label: string; value: string; onChange: (v: string) => void; hint?: string; compact?: boolean }) {
+function DateField({ label, value, onChange, hint, compact, info }: { label: string; value: string; onChange: (v: string) => void; hint?: string; compact?: boolean; info?: HelpKey }) {
   const id = useId();
   const input = <input id={id} type="date" className="xir-date" min={MIN_DATE} max={MAX_DATE} value={value} aria-label={compact ? label : undefined} aria-describedby={hint ? id + "h" : undefined}
     onChange={(e) => { if (!e.target.value || dayNumber(e.target.value) != null) onChange(e.target.value); }} />;
   if (compact) return input;
-  return <div className="xir-f"><label htmlFor={id}>{label}</label>{input}{hint && <p className="xir-hint" id={id + "h"}>{hint}</p>}</div>;
+  return <div className="xir-f"><span className="xir-fl"><label htmlFor={id}>{label}</label>{info && help(info, label)}</span>{input}{hint && <p className="xir-hint" id={id + "h"}>{hint}</p>}</div>;
 }
 
 // ------------------------------------------------------------------------------------------------------------- the list of cash flows
-function FlowTable({ rows, set }: { rows: Row[]; set: (rows: Row[]) => void }) {
+function FlowTable({ rows, set, onBad }: { rows: Row[]; set: (rows: Row[]) => void; onBad: (key: string, bad: boolean) => void }) {
   const [paste, setPaste] = useState(false);
   const [text, setText] = useState("");
   const [note, setNote] = useState<string | null>(null);
@@ -168,15 +190,15 @@ function FlowTable({ rows, set }: { rows: Row[]; set: (rows: Row[]) => void }) {
                     <option value="out">Money taken out</option>
                   </select>
                 </td>
-                <td><Amount compact label={`Amount of cash flow ${i + 1}`} value={x.amount ?? 0} onChange={(v) => edit(x.id, { amount: v || null })} /></td>
-                <td><button type="button" className="xir-x" aria-label={`Remove cash flow ${i + 1}`} onClick={() => set(rows.filter((r) => r.id !== x.id))}>×</button></td>
+                <td><Amount compact label={`Amount of cash flow ${i + 1}`} value={x.amount ?? 0} onChange={(v) => edit(x.id, { amount: v || null })} onBad={(b) => onBad("row" + x.id, b)} /></td>
+                <td><button type="button" className="xir-x" aria-label={`Remove cash flow ${i + 1}`} onClick={() => { onBad("row" + x.id, false); set(rows.filter((r) => r.id !== x.id)); }}>×</button></td>
               </tr>
             ))}
             {!rows.length && <tr><td colSpan={4} className="xir-empty">No cash flows yet. Add what you put in and what you took out, each on its date.</td></tr>}
           </tbody>
         </table>
       </div>
-      <p className="xir-hint">Money put in: a SIP instalment, a lump sum or a top-up. Money taken out: a redemption, a withdrawal or a payout. What it is worth now goes below.</p>
+      <p className="xir-hint xir-sign">Money put in: a SIP instalment, a lump sum or a top-up. Money taken out: a redemption, a withdrawal or a payout. What it is worth now goes below.{help("sign", "Cash flow sign")}</p>
       <div className="xir-row-acts">
         <Button size="sm" onClick={() => add("in")} disabled={rows.length >= MAX_ROWS}>+ Money put in</Button>
         <Button size="sm" onClick={() => add("out")} disabled={rows.length >= MAX_ROWS}>+ Money taken out</Button>
@@ -199,7 +221,7 @@ function Arrow({ up }: { up: boolean }) {
   return <Icon name="arrowUpRight" size={24} className={"xir-arr" + (up ? "" : " dn")} />;   // down: the same arrow turned a quarter (xirr.css)
 }
 
-function ResultCard({ s, flows, problem }: { s: State; flows: Flow[]; problem: string | null }) {
+function ResultCard({ s, flows, problem, stale }: { s: State; flows: Flow[]; problem: string | null; /** task #660 T (19-g3) */ stale: string | null }) {
   const res = useMemo(() => (problem ? null : xirr(flows)), [flows, problem]);
   const sum = useMemo(() => summarise(flows.slice(0, s.value > 0 ? -1 : undefined), s.value, s.valueDate), [flows, s.value, s.valueDate]);
   const name = s.name.trim() || (s.mode === "sip" ? "Your SIP" : s.mode === "lump" ? "Your lump sum" : "Your investment");
@@ -209,17 +231,18 @@ function ResultCard({ s, flows, problem }: { s: State; flows: Flow[]; problem: s
   const days = ok?.days ?? 0;
   const noBack = s.value <= 0 && sum.withdrawn <= 0;   // nothing came back and no value is entered
   return (
-    <section className="xir-res" aria-label="Result" aria-live="polite">
+    <section className={"xir-res" + (stale ? " xir-stale" : "")} aria-label="Result" aria-live="polite">
+      {stale && <p className="xir-stale-note" role="status" data-testid="xir-stale">{stale}</p>}
       <div className="xir-res-h">
         <span className="xir-ini" aria-hidden="true">{ini}</span>
         <div><b className="xir-res-n">{name}</b><small>{sum.first && sum.last ? `${day(sum.first)} to ${day(sum.last)}` : "Add dated cash flows"}</small></div>
       </div>
       <dl className="xir-kvs">
-        <div className="xir-kv main"><dt>XIRR</dt>
+        <div className="xir-kv main"><dt>XIRR{help("xirr", "XIRR")}</dt>
           <dd>{ok ? <span className={"xir-rate " + (ok.rate < 0 ? "neg" : "pos")}><Arrow up={ok.rate >= 0} />{pct(ok.rate)}<small>a year</small></span>
             : <span className="xir-rate none">—</span>}</dd></div>
         <div className="xir-kv"><dt>Value now</dt><dd className="pos">{s.value > 0 ? rupees(s.value, 2) : <span className="xir-why-inline">{sum.withdrawn > 0 ? "₹0: everything was taken out" : "Not entered"}</span>}</dd></div>
-        <div className="xir-kv"><dt>Weighted average days</dt><dd>{sum.avgDays != null ? nf(sum.avgDays, 0) : "—"}</dd></div>
+        <div className="xir-kv"><dt>Weighted average days{help("days", "Weighted average days")}</dt><dd>{sum.avgDays != null ? nf(sum.avgDays, 0) : "—"}</dd></div>
       </dl>
       {why && <p className="xir-why" role="status"><b>No XIRR to show.</b> {why}</p>}
       <dl className="xir-sum">
@@ -227,8 +250,9 @@ function ResultCard({ s, flows, problem }: { s: State; flows: Flow[]; problem: s
         {sum.withdrawn > 0 && <div><dt>Taken out</dt><dd>{rupees(sum.withdrawn)}</dd></div>}
         {/* with no value and nothing taken out there is nothing to set against the money put in: a blank with its reason, never a −100% */}
         <div><dt>{noBack ? "Gain" : sum.gain < 0 ? "Loss" : "Gain"}</dt><dd className={noBack ? "" : sum.gain < 0 ? "neg" : "pos"}>{noBack ? "—" : rupees(sum.gain)}</dd></div>
-        <div><dt>Absolute return</dt><dd>{noBack || sum.absolutePct == null ? "—" : num(sum.absolutePct, 2) + "%"}</dd></div>
+        <div><dt>Absolute return{help("abs", "Absolute return")}</dt><dd>{noBack || sum.absolutePct == null ? "—" : num(sum.absolutePct, 2) + "%"}</dd></div>
       </dl>
+      {ok && days >= 365 && ok.rate >= 1 && <div className="xir-warn" data-testid="xir-unusual" role="note"><b>Worth a second look: allowed, but unusual.</b> {pct(ok.rate)} a year is far above what any stock market index has returned over long periods (most have returned about 10% to 15% a year). Check the amounts and dates above.</div>}
       {ok && days < 365 && <p className="xir-note">Under a year ({days} {days === 1 ? "day" : "days"}): XIRR scales the return up to a yearly rate, so a small move looks large. The absolute return is what actually happened over the period.</p>}
       {ok && ok.otherRates.length > 0 && <p className="xir-note">These cash flows change direction {ok.signChanges} times, so more than one rate balances them: {[ok.rate, ...ok.otherRates].map(pct).join(" and ")}. Shown is the one nearest 10%, the starting guess Excel and Google Sheets use.</p>}
       <p className="xir-foot">Money-weighted: it counts when each rupee went in and came out. Days are counted on the calendar and divided by 365, as in Excel's XIRR.</p>
@@ -238,6 +262,7 @@ function ResultCard({ s, flows, problem }: { s: State; flows: Flow[]; problem: s
 
 // ------------------------------------------------------------------------------------------------------------- tabs under the calculator
 function CheckTable({ flows, problem }: { flows: Flow[]; problem: string | null }) {
+  const [all, setAll] = useState(false);
   const res = problem ? null : xirr(flows);
   if (!res || !res.ok) return <p className="xir-note">{problem ?? (res && !res.ok ? res.message : "")} The table of each cash flow shows once there is an XIRR.</p>;
   const rows = checkRows(flows, res.rate);
@@ -248,12 +273,14 @@ function CheckTable({ flows, problem }: { flows: Flow[]; problem: string | null 
       <div className="xir-tw xir-tw-tall">
         <table data-pin-head className="xir-t">
           <thead><tr><th scope="col">Date</th><th scope="col">Cash flow</th><th scope="col">Days from the first</th><th scope="col">Years</th><th scope="col">Worth on the first date</th></tr></thead>
-          <tbody>{rows.map((x) => (
+          <tbody>{(all ? rows : rows.slice(0, CHECK_ROWS)).map((x) => (
             <tr key={x.date}><td>{day(x.date)}</td><td className={x.amount < 0 ? "neg" : "pos"}>{rupees(x.amount, 2)}</td><td>{nf(x.days, 0)}</td><td>{nf(x.years, 4)}</td><td>{rupees(x.pv, 2)}</td></tr>
           ))}</tbody>
-          <tfoot><tr><th scope="row" colSpan={4}>Sum</th><td>{rupees(Math.abs(total) < 0.005 ? 0 : total, 2)}</td></tr></tfoot>
+          <tfoot><tr><th scope="row" colSpan={4}>Sum{!all && rows.length > CHECK_ROWS ? ` of all ${nf(rows.length, 0)}` : ""}</th><td>{rupees(Math.abs(total) < 0.005 ? 0 : total, 2)}</td></tr></tfoot>
         </table>
       </div>
+      {rows.length > CHECK_ROWS && <p className="xir-more-rows"><Button size="sm" aria-expanded={all} onClick={() => setAll((v) => !v)}>{all ? `Show the first ${CHECK_ROWS}` : `Show all ${nf(rows.length, 0)}`}</Button>
+        {!all && <span className="xir-hint"> {nf(rows.length - CHECK_ROWS, 0)} more {rows.length - CHECK_ROWS === 1 ? "cash flow" : "cash flows"}; the sum counts every one.</span>}</p>}
     </>
   );
 }
@@ -307,6 +334,18 @@ function Disclaimer() {
   );
 }
 
+/** Task #660 T (19-g3): which amounts the result still uses while a box holds one it cannot (null: every box is valid). Only boxes on screen count. */
+export function staleNote(s: Pick<State, "mode" | "sipAmt" | "lumpAmt" | "value">, bad: Record<string, true>): string | null {
+  const using: string[] = [];
+  if (bad.sipAmt && s.mode === "sip") using.push(`${rupees(s.sipAmt)} a month`);
+  if (bad.lumpAmt && s.mode === "lump") using.push(`${rupees(s.lumpAmt)} put in`);
+  if (s.mode === "flows" && Object.keys(bad).some((k) => k.startsWith("row"))) using.push("the last valid amount in each cash-flow row");
+  if (bad.value) using.push(s.value > 0 ? `a value now of ${rupees(s.value)}` : "no value now");
+  if (!using.length) return null;
+  const list = using.length === 1 ? using[0] : `${using.slice(0, -1).join(", ")} and ${using[using.length - 1]}`;
+  return `These results still use ${list}: ${using.length === 1 ? "a box above holds an amount" : "boxes above hold amounts"} outside the range. They update when the box${using.length === 1 ? " holds" : "es hold"} an amount in range.`;
+}
+
 // ------------------------------------------------------------------------------------------------------------- page
 const TABS = [["check", "Each cash flow"], ["about", "About XIRR"]] as const;
 type TabKey = (typeof TABS)[number][0];
@@ -327,6 +366,10 @@ export function XirrCalculator() {
   }, [s, setSp]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const { flows, problem } = useMemo(() => flowsOf(s), [s]);
+  // task #660 T (19-g3): a box holding an amount the calculation cannot use keeps the last valid one; the result says so (as the SIP calculator does)
+  const [bad, setBad] = useState<Record<string, true>>({});
+  const flag = (k: string) => (b: boolean) => setBad((x) => { if (!!x[k] === b) return x; const n = { ...x }; if (b) n[k] = true; else delete n[k]; return n; });
+  const stale = staleNote(s, bad);
   const count = s.mode === "sip" ? monthlyDates(s.sipFirst, s.sipLast).length : 0;
 
   const toFlows = () => {
@@ -364,24 +407,24 @@ export function XirrCalculator() {
             <div role="tabpanel" className="xir-pane" aria-label={MODES.find(([k]) => k === s.mode)![1]}>
               {s.mode === "sip" && (
                 <div className="xir-grid">
-                  <Amount label="Monthly instalment" value={s.sipAmt} onChange={(v) => set("sipAmt", v)} />
+                  <Amount label="Monthly instalment" info="sipAmt" value={s.sipAmt} onChange={(v) => set("sipAmt", v)} onBad={flag("sipAmt")} />
                   <div className="xir-sp" />
-                  <DateField label="First instalment" value={s.sipFirst} onChange={(v) => set("sipFirst", v)} />
-                  <DateField label="Last instalment" value={s.sipLast} onChange={(v) => set("sipLast", v)} hint={count ? `${count} ${count === 1 ? "instalment" : "instalments"} on the same day each month (the month's last day when it is shorter).` : undefined} />
+                  <DateField label="First instalment" info="sipFirst" value={s.sipFirst} onChange={(v) => set("sipFirst", v)} />
+                  <DateField label="Last instalment" info="sipLast" value={s.sipLast} onChange={(v) => set("sipLast", v)} hint={count ? `${count} ${count === 1 ? "instalment" : "instalments"} on the same day each month (the month's last day when it is shorter).` : undefined} />
                 </div>
               )}
               {s.mode === "lump" && (
                 <div className="xir-grid">
-                  <Amount label="Amount put in" value={s.lumpAmt} onChange={(v) => set("lumpAmt", v)} />
-                  <DateField label="Date put in" value={s.lumpDate} onChange={(v) => set("lumpDate", v)} />
+                  <Amount label="Amount put in" info="lumpAmt" value={s.lumpAmt} onChange={(v) => set("lumpAmt", v)} onBad={flag("lumpAmt")} />
+                  <DateField label="Date put in" info="lumpDate" value={s.lumpDate} onChange={(v) => set("lumpDate", v)} />
                 </div>
               )}
-              {s.mode === "flows" && <FlowTable rows={s.rows} set={(rows) => set("rows", rows)} />}
+              {s.mode === "flows" && <FlowTable rows={s.rows} set={(rows) => set("rows", rows)} onBad={(k, b) => flag(k)(b)} />}
             </div>
             <div className="xir-now">
               <div className="xir-grid">
-                <Amount label="Value now" value={s.value} onChange={(v) => set("value", v)} allowZero hint="What the units are worth on the date beside it. 0 if everything was taken out." />
-                <DateField label="Value as on" value={s.valueDate} onChange={(v) => set("valueDate", v)} />
+                <Amount label="Value now" info="value" value={s.value} onChange={(v) => set("value", v)} onBad={flag("value")} allowZero hint="What the units are worth on the date beside it. 0 if everything was taken out." />
+                <DateField label="Value as on" info="valueDate" value={s.valueDate} onChange={(v) => set("valueDate", v)} />
               </div>
               <div className="xir-f xir-name">
                 <label htmlFor="xir-name">Name it (optional)</label>
@@ -394,7 +437,7 @@ export function XirrCalculator() {
               <Button size="sm" onClick={csv} disabled={!flows.length}>Download CSV</Button>
             </div>
           </div>
-          <ResultCard s={s} flows={flows} problem={problem} />
+          <ResultCard s={s} flows={flows} problem={problem} stale={stale} />
         </Card>
 
         <Card as="section" aria-label="More about this XIRR">

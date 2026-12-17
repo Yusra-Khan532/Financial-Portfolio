@@ -88,7 +88,8 @@ async def series(store, symbol: str) -> Dict[str, list]:
     fresh = await load(redis, symbol) if redis is not None else None
     last = lambda s: str((s.get("t") or [""])[-1])[:10]          # noqa: E731
     out = fresh if fresh and fresh.get("t") and (not stored.get("t") or last(fresh) > last(stored)) else stored
-    return await with_daily_closes(store, symbol, out)
+    from ..candles import adjust        # task #659, fault 6: a recorded bonus or split the stored prices still hold
+    return adjust(symbol, await with_daily_closes(store, symbol, out))
 
 
 DAILY_TAIL = 30      # at most this many sessions are added from the nightly closes

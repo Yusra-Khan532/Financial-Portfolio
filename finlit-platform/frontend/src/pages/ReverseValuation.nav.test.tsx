@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// Task #188: a bar of seven section buttons under the header, above the company search. Each scrolls to its section (nothing is hidden or moved), has an (i)
-// explaining it, and the section in view is marked. A button whose section is not on the page yet is greyed out and says why.
+// Task #188: a bar of seven section buttons under the header, above the company search. Each scrolls to its section (nothing is hidden or moved)
+// and the section in view is marked (the per-button (i) was removed by task #660 T 19-if3: the section heads carry the (i)). A button whose section is not on the page yet is greyed out and says why.
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -41,14 +41,15 @@ describe("reverse valuation section bar (task #188)", () => {
     expect(nav.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();   // the bar comes before the search
   });
 
-  it("every button has its (i) with what the section is for", async () => {
+  // task #660 T (19-if3) changed this: the bar's buttons carried an (i) each, repeating the section heads' own (i), so a term had two on screen.
+  // The bar's buttons now have none; a greyed-out button's reason is a visible line under the bar (it was only inside that (i) and a hover title).
+  it("task #660 T 19-if3: the bar's buttons carry no (i); a greyed-out button's reason is in view under the bar", async () => {
     st.fin = good(); open();
     await waitFor(() => expect(btn("Assumptions")).toBeTruthy());
-    for (const n of NAMES) {
-      const i = screen.getByRole("button", { name: `What is ${n}?` });
-      expect(i.closest(".rv-sni")?.querySelector(".rv-snb")?.getAttribute("aria-label")).toBe(n);
-      expect((i.getAttribute("data-what") ?? "").length).toBeGreaterThan(40);
-    }
+    expect(document.querySelectorAll(".rv-sn .info")).toHaveLength(0);
+    for (const n of NAMES) expect(screen.queryByRole("button", { name: `What is ${n}?` })).toBeNull();
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Miss scenarios" })).toBeTruthy());
+    expect(screen.queryByTestId("rv-sn-why")).toBeNull();            // solved: nothing is greyed out, so no line
   });
 
   it("a click scrolls to that section and marks it, and hides, replaces or changes nothing", async () => {
@@ -72,7 +73,8 @@ describe("reverse valuation section bar (task #188)", () => {
   it("before a company is chosen every button is greyed out and says why", async () => {
     st.fin = null;
     render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/reverse-valuation"]}><ReverseValuationPage /></MemoryRouter></QueryClientProvider>);
-    for (const n of NAMES) { expect(btn(n).getAttribute("aria-disabled")).toBe("true"); expect(btn(n).title).toBe("Choose a company first."); }
+    for (const n of NAMES) { expect(btn(n).getAttribute("aria-disabled")).toBe("true"); expect(btn(n).title).toBe("Choose a company first."); expect(btn(n).getAttribute("aria-describedby")).toBe("rv-sn-why"); }
+    expect(screen.getByTestId("rv-sn-why").textContent).toBe("Greyed out: every section, until a company is chosen.");   // task #660 T 19-if3: said in view, not only on hover
     const spy = vi.fn(); window.scrollTo = spy as unknown as typeof window.scrollTo;
     fireEvent.click(btn("Miss scenarios"));
     expect(spy).not.toHaveBeenCalled();

@@ -87,17 +87,30 @@ const TIPS: Record<string, [string, string]> = {
 const Tip = ({ k }: { k: keyof typeof TIPS }) => <Info g={{ key: "rv-" + k, label: TIPS[k][0], what: TIPS[k][1] } as Glossary} />;
 
 const STEP: Record<string, number> = { "%": 0.5, x: 0.5, Cr: 100 };
+/** Task #660 T (19-g5): the same limits as the "Worth a second look" list beside a solved answer, said on the field itself as it is typed. */
+export function softNote(k: "g" | "marginN" | "exitMultiple" | "r", raw: string): string | undefined {
+  const x = num(raw);
+  if (!Number.isFinite(x)) return undefined;
+  if (k === "g" && x > 30) return "Unusual: more than 30% a year for the whole window; few companies sustain that.";
+  if (k === "marginN" && x > 60) return "Unusual: above what almost any business reaches (60%).";
+  if (k === "exitMultiple" && x > 40) return "Unusual: above what almost every listed company trades at (40x EBITDA).";
+  if (k === "r" && x < 8) return "Unusual: below what Indian equities usually need (11% to 14%).";
+  if (k === "r" && x > 25) return "Unusual: very high for a listed Indian company.";
+  return undefined;
+}
 /** Task #732 (QA Q22): the input is tied to its visible label by id (aria-labelledby), its hint and error by aria-describedby, so a screen reader says
  *  "Revenue growth (CAGR), edit text, 6.6" instead of "edit text, 6.6". `fid` lets a result card take the reader to the field (Q21). */
-function Field({ label, hint, value, onChange, unit, solved, error, tip, fid }: { label: string; hint?: string; value: string; onChange: (v: string) => void; unit: string; solved?: boolean; error?: string; tip?: keyof typeof TIPS; fid?: string }) {
+function Field({ label, hint, value, onChange, unit, solved, error, tip, fid, note }: { label: string; hint?: string; value: string; onChange: (v: string) => void; unit: string; solved?: boolean; error?: string; tip?: keyof typeof TIPS; fid?: string;
+  /** task #660 T (19-g5): an allowed but unusual value is named on its field whatever the solver finds (it was only named beside a solved answer) */ note?: string }) {
   const bump = (d: number) => { const n = num(value); if (Number.isFinite(n)) onChange(String(Math.round((n + d * (STEP[unit] ?? 1)) * 100) / 100)); };
-  const id = useId(), lid = id + "l", hid = id + "h", eid = id + "e";
+  const id = useId(), lid = id + "l", hid = id + "h", eid = id + "e", nid = id + "n";
+  const soft = !solved && !error ? note : undefined;
   return (
     <div className={"rv-f" + (solved ? " solved" : "") + (error ? " bad" : "")}><label htmlFor={fid ?? id}><span><span className="rv-fl" id={lid}>{label}{tip && <Tip k={tip} />}</span>{hint && <small id={hid}>{hint}</small>}</span>
       <span className="rv-in"><input id={fid ?? id} inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} readOnly={solved} aria-invalid={!!error} aria-labelledby={lid}
-        aria-describedby={[hint ? hid : "", error ? eid : ""].filter(Boolean).join(" ") || undefined} /><em>{unit}</em></span></label>
+        aria-describedby={[hint ? hid : "", error ? eid : "", soft ? nid : ""].filter(Boolean).join(" ") || undefined} /><em>{unit}</em></span></label>
       {!solved && <span className="rv-step"><button type="button" onClick={() => bump(-1)} aria-label={`Lower ${label}`}>−</button><button type="button" onClick={() => bump(1)} aria-label={`Raise ${label}`}>+</button></span>}
-      {solved && <i className="rv-lock"><Icon name="lock" /> solved</i>}{error && <small className="rv-err" id={eid} role="alert">{error}</small>}</div>
+      {solved && <i className="rv-lock"><Icon name="lock" /> solved</i>}{error && <small className="rv-err" id={eid} role="alert">{error}</small>}{soft && <small className="rv-soft" id={nid}>{soft}</small>}</div>
   );
 }
 
@@ -194,17 +207,22 @@ export function SectionNav({ company, solved, why }: { company: boolean; solved:
     setOn(n.id);
     window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset()), behavior: reduced() ? "auto" : "smooth" });
   };
+  // task #660 T (19-if3): the bar's buttons no longer carry an (i) each (they repeated the section heads' own); why a button is greyed out is said here, in view
+  const offNames = NAV.filter((n) => off(n)).map((n) => n.label);
+  const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
   return (
+    <>
     <nav ref={bar} className="rv-sn" aria-label="Sections of this page">
       <div ref={row} className={"rv-sn-row" + (edge.l ? " fl" : "") + (edge.r ? " fr" : "")} data-fit={fit} onScroll={edges}>
         {NAV.map((n) => { const why0 = off(n); return (
           <div key={n.id} className={"rv-sni" + (on === n.id ? " on" : "") + (why0 ? " off" : "")} data-id={n.id}>
             <button type="button" className="rv-snb" data-target={".rv " + n.sel} aria-current={on === n.id ? "true" : undefined} aria-disabled={why0 ? true : undefined}
-              title={why0 ?? `Go to ${n.label}`} aria-label={n.label} onClick={() => (why0 ? undefined : go(n))}><Icon name={n.icon} /><span className="rv-snl">{n.label}</span><span className="rv-sns" aria-hidden="true">{n.short}</span></button>
-            <Info g={{ key: "rvsn-" + n.id, label: n.label, what: n.about, note: why0 ?? undefined } as Glossary} />
+              aria-describedby={why0 ? "rv-sn-why" : undefined} title={why0 ?? `Go to ${n.label}`} aria-label={n.label} onClick={() => (why0 ? undefined : go(n))}><Icon name={n.icon} /><span className="rv-snl">{n.label}</span><span className="rv-sns" aria-hidden="true">{n.short}</span></button>
           </div>); })}
       </div>
     </nav>
+    {offNames.length > 0 && <p className="rv-sn-why" id="rv-sn-why" data-testid="rv-sn-why"><b>Greyed out:</b> {company ? `${listOf(offNames)}. ${why}` : "every section, until a company is chosen."}</p>}
+    </>
   );
 }
 
@@ -365,10 +383,10 @@ export function ReverseValuationPage() {
                 <section className="card rv-as" aria-labelledby="rv-as-h">
                   <div className="rv-ash"><h2 id="rv-as-h">Your assumptions</h2><button type="button" className="rv-def" onClick={() => { setSym((x) => x); setV((o) => ({ ...o, taxPct: "25", depPct: "3", capexPct: "4", nwcPct: "10", r: "12", years: "10" })); setOpt({ terminal: "multiple", growthPath: "steady", marginPath: "straight" }); setTermG("5"); if (hist && c) { const ev = (c.marketCap ?? 0) + (c.netDebt.value ?? 0), ebitda = hist.rev0 * (hist.margin0 / 100); setV((o) => ({ ...o, rev0: String(Math.round(hist.rev0)), margin0: f1(hist.margin0, 1).replace("−", "-"), marginN: f1(hist.margin3 ?? hist.margin0, 1).replace("−", "-"), exitMultiple: ebitda > 0 && ev > 0 ? f1(ev / ebitda, 1) : o.exitMultiple, g: hist.cagr5 != null ? f1(hist.cagr5, 1).replace("−", "-") : o.g })); } }}>Reset</button></div>
                   <div className="rv-modes" role="group" aria-label="Solve for">{MODES.map((m) => <button key={m.id} type="button" aria-pressed={mode === m.id} className={mode === m.id ? "on" : ""} onClick={() => setMode(m.id)}>{m.label}</button>)}</div>
-                  <Field fid="rv-g" label="Revenue growth (CAGR)" tip="growth" hint={hist.cagr5 != null ? `last ${hist.years}Y ${f1(hist.cagr5)}%` : undefined} unit="%" value={mode === "growth" ? f1(need) : v.g} onChange={set("g")} solved={mode === "growth"} error={errOf("g")} />
-                  <Field fid="rv-marginN" label="EBITDA margin, final year" tip="margin" hint={hist.margin3 != null ? `3Y avg ${f1(hist.margin3)}%` : undefined} unit="%" value={mode === "margin" ? f1(need) : v.marginN} onChange={set("marginN")} solved={mode === "margin"} error={errOf("marginN")} />
-                  <Field fid="rv-exitMultiple" label="Exit multiple (EV/EBITDA)" tip="exit" unit="x" value={mode === "multiple" ? f1(need) : v.exitMultiple} onChange={set("exitMultiple")} solved={mode === "multiple"} error={errOf("exitMultiple")} />
-                  <Field fid="rv-r" label="Discount rate (required return)" tip="disc" unit="%" value={mode === "return" ? f1(need) : v.r} onChange={set("r")} solved={mode === "return"} error={errOf("r")} />
+                  <Field fid="rv-g" label="Revenue growth (CAGR)" tip="growth" hint={hist.cagr5 != null ? `last ${hist.years}Y ${f1(hist.cagr5)}%` : undefined} unit="%" value={mode === "growth" ? f1(need) : v.g} note={softNote("g", v.g)} onChange={set("g")} solved={mode === "growth"} error={errOf("g")} />
+                  <Field fid="rv-marginN" label="EBITDA margin, final year" tip="margin" hint={hist.margin3 != null ? `3Y avg ${f1(hist.margin3)}%` : undefined} unit="%" value={mode === "margin" ? f1(need) : v.marginN} note={softNote("marginN", v.marginN)} onChange={set("marginN")} solved={mode === "margin"} error={errOf("marginN")} />
+                  <Field fid="rv-exitMultiple" label="Exit multiple (EV/EBITDA)" tip="exit" unit="x" value={mode === "multiple" ? f1(need) : v.exitMultiple} note={softNote("exitMultiple", v.exitMultiple)} onChange={set("exitMultiple")} solved={mode === "multiple"} error={errOf("exitMultiple")} />
+                  <Field fid="rv-r" label="Discount rate (required return)" tip="disc" unit="%" value={mode === "return" ? f1(need) : v.r} note={softNote("r", v.r)} onChange={set("r")} solved={mode === "return"} error={errOf("r")} />
                   <div className="rv-f"><label><span><span className="rv-fl">Forecast window<Tip k="window" /></span></span><span className="rv-in"><select value={v.years} onChange={(e) => set("years")(e.target.value)} aria-label="Forecast window"><option value="5">5 years</option><option value="10">10 years</option></select></span></label></div>
                   {/* task #732 (QA Q25): results update as you type, so there is no "Calculate"; on a phone, where the result sits below, a link goes to it */}
                   <button type="button" className="btn rv-calc rv-togo" onClick={() => document.getElementById("rv-res-h")?.scrollIntoView({ behavior: "smooth", block: "start" })}><Icon name="gauge" /> Go to the result</button>
@@ -396,10 +414,10 @@ export function ReverseValuationPage() {
                   {out?.value != null ? <><p className="rv-head-s">{headline}</p>
                     <div className="rv-tiles">
                       <div className="hl"><b>{f1(need)}{reqUnit}</b><small>{reqLabel}</small><i className="rv-solv">Solved</i></div>
-                      <div><b>{f1(solvedInputs!.marginN)}%</b><small>EBITDA margin (year {N}) <Tip k="margin" /></small></div>
-                      <div><b>{f1(solvedInputs!.exitMultiple)}x</b><small>Exit multiple (EV/EBITDA) <Tip k="exit" /></small></div>
-                      <div><b>{f1(solvedInputs!.r)}%</b><small>Discount rate <Tip k="disc" /></small></div>
-                      <div><b>{N} years</b><small>Forecast window <Tip k="window" /></small></div>
+                      <div><b>{f1(solvedInputs!.marginN)}%</b><small>EBITDA margin (year {N})</small></div>
+                      <div><b>{f1(solvedInputs!.exitMultiple)}x</b><small>Exit multiple (EV/EBITDA)</small></div>
+                      <div><b>{f1(solvedInputs!.r)}%</b><small>Discount rate</small></div>
+                      <div><b>{N} years</b><small>Forecast window</small></div>
                     </div>
                     {unusual.length > 0 && <div className="rv-warn" role="note"><b>Worth a second look: allowed, but unusual</b><ul>{unusual.map((t) => <li key={t}>{t}</li>)}</ul></div>}</>
                     : problems.length ? <div className="rv-none rv-fix" role="status"><b>Fix {problems.length === 1 ? "this field" : `these ${problems.length} fields`} to see the result:</b>
@@ -417,7 +435,7 @@ export function ReverseValuationPage() {
                 {solvedInputs && (
                   <>
                     <section className="card rv-real" aria-labelledby="rv-real-h">
-                      <h3 id="rv-real-h">Is it realistic?<Tip k="required" /></h3>
+                      <h3 id="rv-real-h">Is it realistic?{(mode === "growth" || mode === "return") && <Tip k="required" />}</h3>
                       <p className="rv-sub">The value the price needs, against what the company has done.</p>
                       {histRef != null && need != null ? (() => { const mx = Math.max(Math.abs(histRef), Math.abs(need), 1) * 1.15; const bar = (x: number, cls: string, lab: string, tip: string) => <div className={"rv-bar " + cls} key={lab}><span className="rv-bp"><b>{f1(x)}%</b><i style={{ height: `${Math.max(3, (Math.abs(x) / mx) * 100)}%` }} /></span><span>{lab}</span><u>{tip}</u></div>;
                         return <div className="rv-bars" role="img" aria-label={`Required ${f1(need)} percent against the company's own ${f1(histRef)} percent`}>{bar(histRef, "h", mode === "growth" ? `Company (last ${hist.years}Y CAGR)` : "Company (3Y average)", "history")}{bar(need, "n", "Required", "what the price needs")}</div>; })()
@@ -425,7 +443,7 @@ export function ReverseValuationPage() {
                       {histRef != null && need != null && <p className="rv-sub rv-verdict">{need > histRef + 2 ? `The price needs ${f1(need - histRef)} points more than the company has delivered.` : need < histRef - 2 ? `The price needs ${f1(histRef - need)} points less than the company has delivered.` : "The price needs about what the company has delivered."}</p>}
                     </section>
                     <section className="card rv-irr" aria-labelledby="rv-irr-h">
-                      <h3 id="rv-irr-h">Implied return (IRR)<Tip k="irr" /></h3>
+                      <h3 id="rv-irr-h">Implied return (IRR){mode !== "return" && <Tip k="irr" />}</h3>
                       {(() => { const r = mode === "return" ? { value: need, why: null } : solve(solvedInputs, "return"); return r.value != null ? <p className="rv-big">{f1(r.value)}% <small>a year</small></p> : <p className="rv-sub">{r.why}</p>; })()}
                       <p className="rv-sub">If these assumptions ({f1(solvedInputs.g)}% growth, {f1(solvedInputs.marginN)}% margin, {f1(solvedInputs.exitMultiple)}x multiple) play out, the annual return the current price implies. An answer, not a forecast.</p>
                     </section>
@@ -436,7 +454,7 @@ export function ReverseValuationPage() {
                       {/* task #398: the scenario's name leads, its change in the assumptions sits under it; the figures are right-aligned in their own columns; a
                           wide table scrolls inside its box (the name column stays put), never the page */}
                       <div className="tw rv-mt"><table data-pin-head><colgroup><col className="c-s" /><col /><col /><col />{side === "miss" && <col />}</colgroup>
-                        <thead><tr><th scope="col">Scenario</th><th scope="col" className="r"><span className="rv-th">Value per share<Tip k="vps" /></span></th><th scope="col" className="r"><span className="rv-th">Against today<Tip k="against" /></span></th><th scope="col" className="r"><span className="rv-th">Implied return<Tip k="irr" /></span></th>{side === "miss" && <th scope="col" className="r"><span className="rv-th">Years to recover<Tip k="recover" /></span></th>}</tr></thead>
+                        <thead><tr><th scope="col">Scenario</th><th scope="col" className="r"><span className="rv-th">Value per share<Tip k="vps" /></span></th><th scope="col" className="r"><span className="rv-th">Against today<Tip k="against" /></span></th><th scope="col" className="r"><span className="rv-th">Implied return</span></th>{side === "miss" && <th scope="col" className="r"><span className="rv-th">Years to recover<Tip k="recover" /></span></th>}</tr></thead>
                         <tbody>{[...list, ...(mineRow ? [mineRow] : [])].map((m, i, all) => { const fam = family(m.key), first = i === 0 || family(all[i - 1].key) !== fam, tip = first ? FAM_TIP[fam] : undefined;
                           return <tr key={m.key} className={first && i > 0 ? "rv-g1" : undefined}><th scope="row"><span className="rv-sc"><span className={"rv-mk " + FAM_MARK[fam]} aria-hidden="true">{fam === "up" || (m.downside ?? 0) > 0 ? "▲" : fam === "combined" ? "▼▼" : "▼"}</span><span className="rv-sn2"><b>{m.label}{tip && <Tip k={tip} />}</b><small>{m.change ? m.change.split(", ").map((c, ci, all) => <Fragment key={ci}><span className="rv-chg">{c}</span>{ci < all.length - 1 ? ", " : ""}</Fragment>) : "—"}</small></span></span></th>
                             <td className="r">{pen(m.fair)}</td><td className={"r " + toneOf(m.downside)}>{signed(m.downside)}</td><td className="r">{m.irr == null ? "—" : `${f1(m.irr)}%`}</td>{side === "miss" && <td className="r">{m.recover == null ? "—" : `${f1(m.recover)} yrs`}</td>}</tr>; })}</tbody></table></div>
@@ -504,7 +522,7 @@ export function ReverseValuationPage() {
                     <tr><th scope="row">Tax, depreciation, capex, working capital</th><td className="r">{f1(inputs.taxPct, 0)}% · {capFirst(f1(inputs.depPct, 0))}% · {capFirst(f1(inputs.capexPct, 0))}% · {capFirst(f1(inputs.nwcPct, 0))}%</td><td>Defaults, editable above</td></tr>
                     <tr><th scope="row">Growth, margin, value after the last year</th><td className="r">{opt.growthPath === "fade" ? "fading" : "steady"} · {opt.marginPath === "scurve" ? "S-curve" : "Straight"} · {capFirst(opt.terminal === "multiple" ? "Exit multiple" : `Perpetuity ${termG}%`)}</td><td>Your choice</td></tr></tbody></table></div></details>
               </section>
-              <p className="faint rv-foot">Reverse valuation shows what a price assumes from the company's reported figures and the assumptions on this page. It is not a forecast, a target price or a recommendation. Information only, not investment advice. Check: the projected value at the solved inputs (intrinsic value<Tip k="intrinsic" />) is {solvedInputs ? `${rs(fairValue(solvedInputs), 2)} per share, equal to today's ${rs(price, 2)}` : "shown when a solution exists"}; enterprise value<Tip k="ev" /> {solvedInputs ? `${rs(enterpriseValue(solvedInputs))} Cr` : "—"}.</p>
+              <p className="faint rv-foot">Reverse valuation shows what a price assumes from the company's reported figures and the assumptions on this page. It is not a forecast, a target price or a recommendation. Information only, not investment advice. Check: the projected value at the solved inputs (intrinsic value<Tip k="intrinsic" />) is {solvedInputs ? `${rs(fairValue(solvedInputs), 2)} per share, equal to today's ${rs(price, 2)}` : "shown when a solution exists"}; enterprise value {solvedInputs ? `${rs(enterpriseValue(solvedInputs))} Cr` : "—"}.</p>
             </>
           )}
         </Gate>
