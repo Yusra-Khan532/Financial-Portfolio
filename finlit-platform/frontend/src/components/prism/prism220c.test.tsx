@@ -51,9 +51,9 @@ describe("01 Every factor (README 3.1)", () => {
 describe("02 Technical view and 03 Financial history (README 3.2, 3.3)", () => {
   it("02: the score card's own trend cards (the same component, bare), the verdict line under the alignment card, three tabs", () => {
     const s = src("components/prism/pzr/Technical.tsx");
-    expect(s).toContain("<TechnicalSection bare a={a}");
+    expect(s).toContain("<TechnicalSection bare alignTip={false} a={a}");   // task #660 part X (14-if): the repeat has no Trend alignment i
     expect(s).toContain("It is separate from Prism Fundamental, the 0 to 100 score.</p>");   // task #750 W-01: the score's one name
-    expect(s).toMatch(/label: "Every signal", chip: a\.shortTerm\.factors\.length \+ a\.longTerm\.factors\.length[\s\S]*label: "Trend map"[\s\S]*label: "What the market shows"/);
+    expect(s).toMatch(/label: "Every signal", chip: filterTechFactors\(\[\.\.\.a\.shortTerm\.factors, \.\.\.a\.longTerm\.factors\], "all"\)\.length[\s\S]*label: "Trend map"[\s\S]*label: "What the market shows"/);
     // task #726 (change 13): the proprietary note is a grey dot at the end of the line that introduces the signals (it was a boxed line)
     expect(s).toContain('<NoteDot label="Notes: the signals"><p>{PZ_PROP_SIGNALS}</p></NoteDot>');
     expect(src("styles/prism220.css")).toMatch(/@media \(max-width: 759px\) \{ \.pzr-rep \.pzt-clone \.pcx-tp \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);

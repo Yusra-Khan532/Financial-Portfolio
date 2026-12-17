@@ -215,7 +215,8 @@ function HorizonPanel({ title, h, index }: { title: string; h: TechHorizon; inde
 /** `bare` (task #220, README 3.2): only the two trend cards and the alignment card, with `after` under the alignment card; the Prism report's 02
  *  renders this same component again instead of a copy. */
 /** `foot` (task #328, developer file 27 change 1): the card's "Updated …" date and the full-report button close the technical panel, not a row of their own. */
-export function TechnicalSection({ a, report, onRecalculate, busy, bare = false, after, foot }: { a: TechAssessment | null; report: PrismLatest; onRecalculate?: () => void; busy?: boolean; bare?: boolean; after?: ReactNode; foot?: ReactNode }) {
+/** `alignTip` (task #660 part X, row 14-if): false drops the Trend alignment i, for the Prism report's repeat of the card (the card above keeps the one i). */
+export function TechnicalSection({ a, report, onRecalculate, busy, bare = false, after, foot, alignTip = true }: { a: TechAssessment | null; report: PrismLatest; onRecalculate?: () => void; busy?: boolean; bare?: boolean; after?: ReactNode; foot?: ReactNode; alignTip?: boolean }) {
   const al = a ? trendAlignment(a.shortTerm.score, a.longTerm.score) : null;
   return (
     <section className="pcx-sec tech" aria-label="Technical analysis, separate from Prism Fundamental">
@@ -232,7 +233,7 @@ export function TechnicalSection({ a, report, onRecalculate, busy, bare = false,
           {al && (
             <div className={"pcx-al " + al.tone} role="group" aria-label={`Trend alignment: ${al.label}. ${alignSentence(al)}`} style={{ "--pc": bandVar(vBand(al.tone)) } as CSSProperties}>
               <span className="pcx-ai" aria-hidden="true"><Icon name="bars" /></span>
-              <span className="pcx-ak">Trend alignment<InfoTip text={al.rule} /></span>
+              <span className="pcx-ak">Trend alignment{alignTip && <InfoTip text={al.rule} />}</span>
               <span className="pcx-asp" aria-hidden="true" />
               <span className="pcx-ash" aria-hidden="true">{VSHAPE[al.tone]}</span>
               <span className="pcx-at"><b>{al.label}</b><small>{alignSentence(al)}</small></span>
