@@ -129,7 +129,10 @@ export function useGspData(open: boolean, q: string, tab: string, fundF: FundFil
   const mainSet = useMemo(() => new Set(indicesQ.data?.key || []), [indicesQ.data]);
   const indices = useMemo(() => (indicesQ.data?.items || []).map((r) => indexE(r, mainSet)), [indicesQ.data, mainSet]);
   const news = useMemo(() => (newsQ.data?.items || []).map(newsE).filter((n) => now(newsQ.isPlaceholderData, n._n)), [newsQ.data, newsQ.isPlaceholderData, core]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const docs = useMemo(() => (dq.length >= 2 ? docQ.data?.results : allDocsQ.data?.results || [])?.filter((d) => d.kind === "doc" && d.to).map(docE) ?? [], [docQ.data, allDocsQ.data, dq]);
+  // a guide kept from the last query while the new one loads stays only if it matches the words typed now (as funds, ETFs and news do):
+  // on a slow answer "relaince" listed the guides of the query before it, and Enter would have opened one (task #750)
+  const docs = useMemo(() => (dq.length >= 2 ? docQ.data?.results : allDocsQ.data?.results || [])?.filter((d) => d.kind === "doc" && d.to).map(docE)
+    .filter((d) => dq.length < 2 || now(docQ.isPlaceholderData, d._n)) ?? [], [docQ.data, docQ.isPlaceholderData, allDocsQ.data, dq, core]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const lists: Lists = useMemo(() => ({
     stocks, funds: dq.length >= 2 || P.intent.fund ? funds : [], etfs: core || P.intent.etf ? etfs : [], indices, news: nq.length >= 3 ? news : [], pages: PAGES_E, docs, industries, sectors,

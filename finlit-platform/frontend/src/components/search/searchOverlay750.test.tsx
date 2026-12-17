@@ -24,6 +24,9 @@ const UNI = { listed: 4, rows: [
 ] };
 const FUNDS = { total: 1, items: [{ code: 122639, name: "Parag Parikh Flexi Cap Fund - Direct Plan - Growth", amc: "PPFAS Mutual Fund", category: "Equity Scheme - Flexi Cap Fund", plan: "Direct", option: "Growth", nav: 92.1, change: 0.3, navDate: "2026-12-16", r1y: 14.2, r3y: 21.0, r5y: 24.1, aum: 98000, ter: 0.63 }] };
 const gold = { on: false };
+/** The Learn search's answers by query; a query not listed never answers (a slow server) */
+const LEARN: Record<string, unknown[]> = { "sip": [{ kind: "doc", title: "What a SIP is", sub: "Guide · Mutual funds", to: "/learn/what-is-a-sip" }] };
+const learnAnswer = (p: string) => { const q = new URL(p, "http://x").searchParams.get("q") || ""; return q in LEARN ? Promise.resolve({ results: LEARN[q] }) : new Promise(() => undefined); };
 
 vi.mock("../../lib/api", async (orig) => ({
   ...(await orig<typeof import("../../lib/api")>()),
@@ -31,7 +34,7 @@ vi.mock("../../lib/api", async (orig) => ({
   useSearchQuotes: () => ({ data: undefined }), useSummary: () => ({ data: undefined }), prefetchStock: () => undefined,
   apiGet: async (p: string) => (p.startsWith("/api/mf/scores") ? { locked: false, total: 1, items: [{ code: 122639, symbol: null, plan: "Direct", group: null, final: 74, label: "Healthy", status: "RATED", reason: null, rank: 3, rankOf: 40 }] }
     : p.startsWith("/api/indices") ? { items: [], key: [], asOf: null, live: false, marketOpen: false }
-    : p.startsWith("/api/learn") ? { results: [] } : { items: [] }),
+    : p.startsWith("/api/learn") ? learnAnswer(p) : { items: [] }),
 }));
 vi.mock("../../lib/screener", () => ({ useUniverse: () => ({ data: UNI }) }));
 vi.mock("../../lib/premium", () => ({ useGold: () => gold.on }));
@@ -167,5 +170,17 @@ describe("task #750: the search panel", () => {
     const layout = readFileSync(join(__dirname, "..", "Layout.tsx"), "utf8");
     expect(layout).toContain('if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch("all"); }');
     expect(layout).toContain('else if ((e.ctrlKey || e.metaKey) && (e.key === "/" || e.code === "Slash")) { e.preventDefault(); openSearch("pages"); }');
+  });
+});
+
+describe("task #750: a slow answer never shows the last query's guides under the new one", () => {
+  it("'sip' lists its guide; then 'relaince' (the Learn search still loading) does not keep it", async () => {
+    const { container } = open("pages");   // Learn & pages: every page and guide, not the All tab's first three
+    await typeQ(container, "sip");
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    expect(container.textContent).toContain("What a SIP is");
+    await typeQ(container, "relaince");
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    expect(container.textContent).not.toContain("What a SIP is");
   });
 });

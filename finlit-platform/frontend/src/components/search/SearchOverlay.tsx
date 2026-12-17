@@ -14,7 +14,7 @@ import { visits, type Visit } from "../../lib/recentVisits";
 import { etfGet, type EtfList } from "../../lib/etf";
 import { todayIST } from "../../lib/globalSearch";
 import {
-  CAP_OPTIONS, GROUP_NAME, NO_STOCK_FILTER, RATING_WORD, SORTS, TABS, ago, didYouMean, emptyLine, fmtCount, groupsOf, movingMost, norm, passesStock,
+  CAP_OPTIONS, GROUP_NAME, NO_STOCK_FILTER, RATING_WORD, SORTS, TABS, ago, didYouMean, emptyLine, fmtCount, groupsOf, lastSession, movingMost, moversTitle, norm, passesStock,
   ratingKey, remember, runSearch, sortStocks, statusLine, stockFilterCount, toneWord, tries, type Ent, type FundE, type LearnE,
   type RatingKey, type StockFilter, type StockSort, type TabKey,
 } from "../../lib/searchPanel";
@@ -141,10 +141,12 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     if (empty) {
       if (tab === "all") {
         if (seenItems.length) out.push({ id: "seen", title: <>Recently viewed <em className="rvn">{seenItems.length}</em></>, aria: "Recently viewed", items: seenItems.map((x) => x.o), tiles: true });
-        const mine = movingMost(D.stocks.filter((s) => s.held));
-        if (mine.length) out.push({ id: "mine", title: "Your holdings moving most today", aria: "Your holdings moving most today", items: mine, head: "stock" });
-        const big = movingMost(D.stocks.filter((s) => s.rank <= 200 && s.date === today));
-        if (big.length) out.push({ id: "big", title: "Large companies moving most today", aria: "Large companies moving most today", items: big, head: "stock" });
+        const day = lastSession(D.stocks);   // the last session, so the two lists stay before the open, at weekends and on holidays
+        const mine = movingMost(D.stocks.filter((s) => s.held && (!day || s.date === day)));
+        const tMine = moversTitle("Your holdings", day, today), tBig = moversTitle("Large companies", day, today);
+        if (mine.length) out.push({ id: "mine", title: tMine, aria: tMine, items: mine, head: "stock" });
+        const big = day ? movingMost(D.stocks.filter((s) => s.rank <= 200 && s.date === day)) : [];
+        if (big.length) out.push({ id: "big", title: tBig, aria: tBig, items: big, head: "stock" });
         out.push({ id: "jump", title: "Jump to a page", aria: "Jump to a page", items: JUMP.map((p) => PAGES_E.find((x) => x.path === p)).filter((x): x is (typeof PAGES_E)[number] => !!x) });
       } else if (tab === "stock") {
         const arr = sortStocks(stocksF, sort);
@@ -494,7 +496,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
         </div>
         <div className="gsp-foot">
           <span className="keys"><span><span className="gsp-kbd">↑</span><span className="gsp-kbd">↓</span> move</span><span><span className="gsp-kbd">Enter</span> open</span><span><span className="gsp-kbd">Tab</span> next type</span><span><span className="gsp-kbd">Esc</span> clear · close</span></span>
-          <span className="gsp-stat" aria-live="polite">{stat}</span><span className="gsp-disc">Information only, not advice.</span>
+          <span className="gsp-stat" aria-live="polite" title={typeof stat === "string" ? stat : undefined}>{stat}</span><span className="gsp-disc">Information only, not advice.</span>
         </div>
       </div>
       {sheetItem && sheetCard && (

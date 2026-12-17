@@ -2,7 +2,7 @@
 // rows of the live search list (names, codes, market values, NSE industries as /api/stocks/search-index gave them on 17 Dec 2026).
 import { describe, expect, it } from "vitest";
 import {
-  ago, capBand, countBy, didYouMean, emptyLine, fmtCount, fundStem, groupsOf, norm, onePerFund, parseQuery, passesStock, ratingKey, remember, runSearch,
+  ago, capBand, countBy, lastSession, movingMost, moversTitle, didYouMean, emptyLine, fmtCount, fundStem, groupsOf, norm, onePerFund, parseQuery, passesStock, ratingKey, remember, runSearch,
   scoreText, sortStocks, statusLine, stocksFromIndex, toneOf, tries, NO_STOCK_FILTER, type EtfE, type FundE, type IndexE, type Lists, type PageE, type DocE,
 } from "./searchPanel";
 
@@ -191,5 +191,23 @@ describe("task #750: filters, sorts and words", () => {
     const one: { name: string; alt?: boolean }[] = onePerFund(rows);
     expect(one.map((r) => [r.name, r.alt ?? false])).toEqual([["Parag Parikh Flexi Cap Fund - Direct Plan - Growth", true], ["Quant Small Cap Fund - Regular Plan - Growth", false]]);
     expect(onePerFund(rows, "Regular").map((r) => r.plan)).toEqual(["Regular", "Regular"]);
+  });
+});
+
+describe("task #750: the empty box's movers follow the last session, not the calendar day", () => {
+  const mk = (sym: string, rank: number, date: string | null, chg: number) => ({ ...stocks[0], id: "s:" + sym, sym, rank, date, chg, held: false });
+  const list = [mk("A", 1, "2026-12-18", 1.2), mk("B", 2, "2026-12-18", -3.4), mk("C", 3, "2026-12-17", 9.9), mk("D", 900, "2026-12-19", 5)];
+  it("the last session is the newest date among the 200 largest (a small company's later date does not count)", () => {
+    expect(lastSession(list)).toBe("2026-12-18");
+    expect(lastSession([])).toBe("");
+  });
+  it("the movers are that session's, largest move first; an older price never joins them", () => {
+    const day = lastSession(list);
+    expect(movingMost(list.filter((s) => s.rank <= 200 && s.date === day)).map((s) => s.sym)).toEqual(["B", "A"]);
+  });
+  it("the title says today on the day, and names the session otherwise (before the open, weekends, holidays)", () => {
+    expect(moversTitle("Large companies", "2026-12-18", "2026-12-18")).toBe("Large companies moving most today");
+    expect(moversTitle("Your holdings", "2026-12-18", "2026-12-19")).toBe("Your holdings that moved most on Fri, 18 Dec");
+    expect(moversTitle("Large companies", "", "2026-12-19")).toBe("Large companies moving most today");
   });
 });

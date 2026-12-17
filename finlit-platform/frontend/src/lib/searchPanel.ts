@@ -277,6 +277,16 @@ export const remember = (list: readonly string[], text: string): string[] =>
   !text.trim() ? list.slice() : [text.trim(), ...list.filter((r) => r.toLowerCase() !== text.trim().toLowerCase())].slice(0, 6);
 /** The companies the visitor holds that moved most today (either way), and the largest 200 likewise. */
 export const movingMost = (arr: readonly StockE[], n = 5) => arr.filter((s) => s.chg != null).slice().sort((a, b) => Math.abs(b.chg!) - Math.abs(a.chg!)).slice(0, n);
+/** The last trading day the large companies' prices are from (the newest date among the 200 largest), "" when none has a date. The empty box's
+ *  two movers lists read this day, not the calendar day: before the market opens, at the weekend and on a holiday they still show the last
+ *  session, under a title that names it (task #750: they disappeared without a word whenever no price was dated today). */
+export const lastSession = (arr: readonly StockE[]) => arr.reduce((m, s) => (s.rank <= 200 && s.date && s.date > m ? s.date : m), "");
+/** "Large companies moving most today", or "… that moved most on Fri, 18 Dec" for an earlier session. */
+export function moversTitle(who: "Your holdings" | "Large companies", day: string, today: string): string {
+  if (!day || day === today) return `${who} moving most today`;
+  const d = new Date(`${day}T12:00:00+05:30`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+  return `${who} that moved most on ${d}`;
+}
 
 export function lev(a: string, b: string): number {
   const m = a.length, n = b.length;

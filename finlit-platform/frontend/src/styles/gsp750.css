@@ -410,7 +410,7 @@
 .gsp .gsp-foot .gsp-disc{display:none}
 }
 @media (max-height:820px) and (min-width:641px){
-.gsp .gsp-box{top:12px;height:calc(100vh - 24px)}
+.gsp .gsp-box{top:12px;height:min(780px,calc(100vh - 24px))}
 .gsp .gsp-top{padding:10px 16px 8px}
 .gsp .gsp-field{height:44px}
 .gsp .gsp-q{height:42px}
@@ -828,3 +828,6 @@
 .gsp .c-t.lock .gsp-tl::after { content: " —"; color: var(--faint); font-weight: 500; }
 /* the narrower preview card (330 to 360 px, a box under 1280 px): the four part names stay whole ("Growth & profit"), with a little less space between the two columns and the ring */
 @media (max-width:1279px){.gsp .pv-card .prism{gap:10px}.gsp .pv-card .parts{column-gap:10px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.gsp .pv-card .part .part-l{gap:6px}}
+/* the footer status is never cut (pack 05, L-06): between 960 and 1279 px the key hints keep "move" and "open" only, so the longest status line
+   ("46 companies · 19 funds · 43 ETFs · 11 indices · 6 pages and guides · 8 news items") fits beside the disclaimer */
+@media (max-width:1279px) and (min-width:960px){.gsp .gsp-foot .keys>span:nth-child(n+3){display:none}}
