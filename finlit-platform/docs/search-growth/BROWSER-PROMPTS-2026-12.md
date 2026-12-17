@@ -1040,6 +1040,17 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P5-D report (18 Dec 2026), find and draft only; nothing created or submitted:*
+    - **Product Hunt:** not listed. Free, but it must be posted by a person's own account (company accounts can't post, and new accounts need access to post). It needs a 240×240 logo and at least one 1270×760 image. No financial-product rule found.
+    - **G2:** not listed. G2 lists only business software ("It's a B2C product. G2 only lists business-to-business (B2B) software and services."), so FinLit would likely be refused.
+    - **Capterra:** sends listings through the same G2 form and rule.
+    - **SaaSworthy:** not listed. The free basic profile is only through "Talk to Us"; there is no self-serve form.
+    - **Wellfound:** not listed. Free, made from a person's own profile. Use the slug finlit-ventures: /company/finlit belongs to a different financial-literacy company in New York.
+    - **Tracxn:** not listed; India's company records show no FinLit Ventures, only look-alike names (Finlit Analytics, FinLit Consulting, Finlite Technologies, The Finlit Project and others). There is a free "list your startup" form, which an analyst reviews.
+    - **AlternativeTo:** still "waiting to be reviewed", under the name "FinLit Ventures", with the right icon and "1,700+ funds". Its description also names earnings call transcripts, FII/DII flows and its data sources. These are all on the site: the concall monitor and the FII & DII page. It says 1,200+ glossary terms, a true floor of 1,261.
+    - **Suggested order:** Wellfound, Tracxn, Product Hunt (needs a screenshot), then SaaSworthy. G2 and Capterra are skipped because of the B2B rule. Wellfound and Tracxn are next: P5-E.
+
+
 ### P2-C. Links from other sites: what links to FinLit and to the 4 big platforms (find only)
 
 Given on 18 Dec 2026 after P2-B, whose second recommendation was MODERATE "inbound links". It feeds the outreach list (P10) with real linking sites, never paid links.
@@ -1066,6 +1077,91 @@ FINAL REPORT (plain text):
 - Step 3: up to 40 domains (domain | links to which of the 4 | linking page), grouped as blogs, news, education, directories and lists, forums, other.
 - Google Links: external links total, top 20 linking sites, top 10 linked pages, top 10 linking texts.
 - Step 5: any spam-looking linking sites, or "none".
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P2-C report (18 Dec 2026, about 05:05–05:15 IST):*
+    - **Bing, links to FinLit:** 1 referring domain, abajaba.com, with one article that links /stocks/mastek. It also links the 4 big platforms, so it may be auto-generated; recorded only.
+    - **Bing, links to the 4 big platforms:** Screener 1.8K referring domains, Value Research 1.3K, Trendlyne 757, Tickertape 514. The tool compares only 2 sites at a time and gives no total backlink count for them.
+    - **39 independent domains** link to those 4. Spam and competitors were left out.
+      - Blogs: drvijaymalik, swingbulls, finstrats, wealthci, futurecaps, witpaisa, fully-faltoo, soorej, mudrakeebaat, finowings, sundaysprout, bosslevelfinance, paisasmart, moneyassist and others.
+      - News: msn, livemint, rediff, cafemutual, finshots and others.
+      - Education: learningsharks, ipleaders, two universities.
+      - Directories and lists: muckrack, dealroom, cuspera, beststartup.
+      - Forums: valuepickr, equityadda, tradingqna, team-bhp.
+    - **Google Links:** 3 external links (crunchbase, google, lnkd.in) to the home page and /browser-extension; 202,372 internal links.
+    - **Reading:** FinLit has almost no links from other sites. The levers are listings (P5-D, P5-E) and earned mentions on these independent sites (P10-C), never paid links.
+
+
+### P5-E. Wellfound and Tracxn listings (with the founder at the screen)
+
+Given on 18 Dec 2026 after P5-D. These two free listings fit FinLit best and need no B2B status. Each form is saved only after the founder's yes, and fields only the founder knows are asked at the screen.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you create two free listings: Wellfound and Tracxn. I stay at the screen and say "yes" before anything is saved or sent.
+
+RULES (follow all of them):
+1. Show me every page of the form filled in, and wait for my "yes" before you click Save, Submit or Send. Change only what this prompt lists.
+2. Never type or paste passwords, login codes or keys. When a login, sign-up, code or ID check appears, stop and let me do it, then continue.
+3. Never invent facts. Use only THE FACTS below. Where a field needs something not listed (company size, company type, a person's name, people, funding, a document), stop and ask me, and type exactly what I say.
+4. Describe, never advise: no "best", "top", "buy", "sell" or similar.
+5. Never pay, start a trial or pick a paid option. If a step needs payment, stop.
+6. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- Company: FinLit Ventures. Product: FinLit. Website: https://finlitventures.com . Company contact: contact@finlitventures.com
+- One line: Indian stock and mutual fund research platform.
+- Overview: FinLit Ventures, founded in 2026 in Jabalpur, India, makes FinLit, an Indian stock and mutual fund research platform. FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working. It has 45 tools, including a stock screener, company reports, a fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms. Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+- Plans: Free; Mutual Fund + ETF; Equity Portfolio; Gold; Platinum (paid plans not yet open for payment).
+- Logo: https://finlitventures.com/icon-512.png (square). Download it and upload that file.
+- Social links: LinkedIn https://www.linkedin.com/company/finlitventures/ ; X https://x.com/FinLitVentures ; Instagram https://www.instagram.com/finlit.ventures/ ; YouTube https://www.youtube.com/@FinlitVentures ; Blog https://finlitventures.com/blog
+- Location: Jabalpur, India.
+
+PART 1: WELLFOUND (free company profile)
+1. Open https://wellfound.com/onboarding/recruit (or the "Create a company profile" link). If it asks me to sign in or create a personal profile, stop and let me do it.
+2. Fill: Company name "FinLit Ventures"; High concept "Indian stock and mutual fund research platform"; Logo (the file above); Website; Location "Jabalpur, India"; Markets: choose the closest names Wellfound offers to Fintech, Investment Management, Personal Finance and Financial Services (up to the number allowed); Social links and Blog URL as above; Overview as above. Company size and Company type: ask me.
+3. Slug: use "finlit-ventures". Never use "finlit": https://wellfound.com/company/finlit belongs to a different company in New York.
+4. Do not post a job, add funding, invite people or start recruiting. Skip any optional step that is not listed here.
+5. Show me the full profile; save after my "yes". Then open https://wellfound.com/company/finlit-ventures and record what a visitor sees.
+
+PART 2: TRACXN (free startup listing)
+6. Open https://tracxn.com/listyourstartup . Fill: Company Name "FinLit Ventures"; Company Website https://finlitventures.com ; Additional Details: the Overview above, then "Plans:" and the plans line; Comments: "Product: FinLit. Contact: contact@finlitventures.com". Name and Business Email Address: ask me. Document upload: skip unless I give you a file.
+7. Read the Terms box text aloud to me (copy it into your log) before ticking it. Show me the form; submit after my "yes". Record the confirmation message word for word.
+
+FINAL REPORT (plain text):
+- Wellfound: saved yes/no; the profile address; the fields as saved (markets chosen, size and type as I gave them); what a visitor sees; any message word for word.
+- Tracxn: submitted yes/no; the confirmation message word for word; the Terms text.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+### P10-C. Outreach: how 18 independent sites that link to the big platforms take suggestions (find only)
+
+Given on 18 Dec 2026 after P2-C. These independent sites link to Screener, Tickertape, Trendlyne or Value Research. As with P10-B, the founder sends anything by hand, after a yes for each message.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. This is a find-only task: for independent finance sites that already link to the big research platforms, record how each takes suggestions. Contact nobody.
+
+RULES (follow all of them):
+1. Read only. Never fill a form, comment, sign up or send anything.
+2. Never type or paste passwords, login codes or keys. If a page needs a login, write "needs login" and move on.
+3. Never invent names, emails or dates. Copy them as shown. Record emails only if the site itself shows them on a contact, about or "write for us" page.
+4. Keep a numbered log. End with the FINAL REPORT.
+
+THE SITES (from Bing's backlink data of 18 Dec 2026; each links to Screener, Tickertape, Trendlyne or Value Research):
+Blogs: drvijaymalik.com, swingbulls.com, finstrats.com, wealthci.com, futurecaps.com, witpaisa.com, fully-faltoo.com, soorej.com, mudrakeebaat.com, finowings.com, sundaysprout.com, bosslevelfinance.com, paisasmart.com, moneyassist.in
+Education: learningsharks.in, ipleaders.in
+Forums: valuepickr.com, tradingqna.com
+
+For each site:
+a. Open the home page. Is it active (a post or update in the last 6 months)? Record the date of the newest post you see.
+b. Search the site (its search box, or Google: site:<domain> screener OR "stock screener" OR "tools") for a page that lists or compares stock or mutual fund research tools. Record up to 2 such pages: title, address, date, and the tools it names. Does it name FinLit? (yes/no)
+c. How the site takes suggestions: contact form address, "write for us"/guest post page, an email shown on the site, comments on posts (open/closed), or none. Copy any rule about guest posts, paid or sponsored links, or self-promotion word for word.
+d. For the 2 forums: the forum's rule on founders or companies posting about their own product, word for word, and whether there is a section for tools or platforms.
+
+FINAL REPORT (plain text):
+- One block per site: active yes/no and newest post date; up to 2 tool-list pages (title | address | date | tools named | FinLit named yes/no); how it takes suggestions; any rule word for word.
+- The forums' self-promotion rules word for word, and their tools section if any.
+- Your top 8 by fit (a recent tool-list page, an open suggestion route, no paid-link rule), one line each saying why.
 - Anything that looked wrong or unexpected, word for word.
 ```
 
