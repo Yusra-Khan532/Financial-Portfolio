@@ -5,6 +5,10 @@ import { INTRO } from "./content";
 import { dayLabel, tapeFit, type NsItem } from "./model";
 import { Tip, ToneMeter } from "./primitives";
 import { TONES, TONE_ORDER, formatScore, type ToneKey } from "./tone";
+import { Info } from "../components/Info";
+
+/** Task #660 T (15-i1): the line behind the tone cards' (i). */
+export const TONE_SAYS = "Neutral–positive, Neutral or Neutral–negative: the tone of the filing or news item, read from its own wording. Not scored: too little text to read. The tone describes the words; it is not a recommendation.";
 
 export function Masthead({ counts, countsNote, noneNote, activeTones, onToggleTone, tape, selectedId, onSelect, onJumpDay, today }: {
   counts: Record<ToneKey, number>; countsNote: string; /** task #736: what the Not scored filings loaded are, by reason */ noneNote?: string; activeTones: ToneKey[]; onToggleTone: (k: ToneKey) => void;
@@ -44,7 +48,8 @@ export function Masthead({ counts, countsNote, noneNote, activeTones, onToggleTo
           })}
         </div>
       </div>
-      <p className="ns-loaded ns-num" data-testid="ns-loaded">{countsNote}</p>
+      {/* task #660 T (15-i1): one shared (i) for the tone cards: what the tone is and what it is not (the cards had only a hover tip on each) */}
+      <p className="ns-loaded ns-num"><span data-testid="ns-loaded">{countsNote}</span><Info g={{ key: "ns-tone", label: "Tone", what: TONE_SAYS }} /></p>
 
       <div className="ns-tape" ref={ref}>
         {groups.length === 0 && <div className="ns-tape__empty">No filings in this view.</div>}

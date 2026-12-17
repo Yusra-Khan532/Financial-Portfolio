@@ -9,7 +9,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
-import { apiGet, type ApiError } from "../lib/api";
+import { apiGet, type ApiError, type Glossary } from "../lib/api";
+import { Info } from "../components/Info";
 import { Icon } from "../lib/icons";
 import { dateIN, nf, MINUS, dateFormat } from "../lib/format";
 import { downloadCsv, usePremium } from "../lib/premium";
@@ -41,6 +42,10 @@ const PAGE = 15, PAGE_BIG = 50;
 const signed = (v: number | null | undefined, d = 1) => (v == null ? MINUS : `${v >= 0 ? "+" : MINUS}${nf(Math.abs(v), d)}%`);
 const tone = (v: number | null | undefined) => (v == null ? undefined : { color: v >= 0 ? "var(--gain)" : "var(--loss)" });
 const Ret = ({ v, d = 1 }: { v: number | null | undefined; d?: number }) => <span style={tone(v)}>{signed(v, d)}</span>;
+/** Task #660 part R (21-2): index points with their sign, a true minus (nf writes the size only, so a fall read as a rise: "(691.50)"). */
+const ptsTxt = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v);
+/** Task #660 part R (21-i): the i on the P/E column, with the pack's text. */
+const PE_TIP = { key: "mk-index-pe", label: "Index P/E", what: "Price ÷ earnings for the whole index." };
 const Chg = ({ v }: { v: number | null | undefined }) => <span style={tone(v)}>{v == null ? MINUS : `${v >= 0 ? "▲ +" : "▼ " + MINUS}${nf(Math.abs(v))}%`}</span>;
 /** A thin bar with a mark at p (0 to 100): where today sits in its own range. */
 export const Meter = ({ p, cls = "", label }: { p: number | null; cls?: string; label?: string }) => p == null ? <span className="faint">{MINUS}</span>
@@ -96,7 +101,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
   const name = (r: IndexRow) => <td data-l="Index"><b>{nice(r.name)}</b><small className="faint mk-u">{r.exchange} · {r.group}</small></td>;
   const lead = (r: IndexRow) => <>{name(r)}<td className="n" data-l="Close">{r.close == null ? MINUS : nf(r.close)}</td><td className="n" data-l="Today"><Chg v={r.changePct} /></td></>;
   const last = (r: IndexRow) => <td className="mk-nw" data-l="Detail">{r.code !== "INDVIX" ? <button className="alx-link" type="button" onClick={() => open(r.code)}>Open</button> : null}</td>;
-  const sortTh = (label: string, k: string, cls = "") => <th scope="col" className={cls}><button className="pm-sort" type="button" onClick={() => setSort((s) => (s === `${k}:asc` ? `${k}:desc` : `${k}:asc`) as SortKey)}>{label}{sort === `${k}:asc` ? " ▲" : sort === `${k}:desc` ? " ▼" : ""}</button></th>;
+  const sortTh = (label: string, k: string, cls = "", tip?: Glossary) => <th scope="col" className={cls}><button className="pm-sort" type="button" onClick={() => setSort((s) => (s === `${k}:asc` ? `${k}:desc` : `${k}:asc`) as SortKey)}>{label}{sort === `${k}:asc` ? " ▲" : sort === `${k}:desc` ? " ▼" : ""}</button>{tip && <Info g={tip} />}</th>;
   const csv = () => downloadCsv("finlit-indices", ["Index", "Code", "Exchange", "Kind", "Close", "Today %", "P/E", "5-year median P/E", "Higher than on % of days", "Position", "1 week %", "1 month %", "3 months %", "1 year %", "1-year low", "1-year high", "P/B", "Div. yield %"],
     rows.map((r) => { const b = by.get(r.code); return [nice(r.name), r.code, r.exchange, r.group, r.close, r.changePct, r.pe, b?.pe?.median, b?.pe?.pctile, b?.pe ? BAND[b.pe.band] : "", b?.ret.w1, b?.ret.m1, b?.ret.m3, b?.ret.y1, b?.lo1y, b?.hi1y, r.pb, r.divYield]; }));
   return (
@@ -106,7 +111,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
         const c = r.changePct;
         return <button key={r.code} type="button" className="pm-tile" onClick={() => r.code !== "INDVIX" && open(r.code)} title={r.code === "INDVIX" ? nice(r.name) : `Open ${nice(r.name)} in detail`}
           style={{ "--tc": c == null ? "var(--faint)" : (r.code === "INDVIX" ? -c : c) >= 0 ? "var(--gain)" : "var(--loss)", "--ti": c == null ? 0 : 6 + Math.min(Math.abs(c), 3) * 7 } as React.CSSProperties}>
-          <small>{nice(r.name)}</small><b>{r.close == null ? MINUS : nf(r.close)}</b><span>{c == null ? MINUS : (c > 0 ? "▲ +" : c < 0 ? "▼ " + MINUS : "") + nf(Math.abs(c)) + "%"}{r.points != null ? ` (${r.points > 0 ? "+" : ""}${nf(r.points)})` : ""}</span>
+          <small>{nice(r.name)}</small><b>{r.close == null ? MINUS : nf(r.close)}</b><span>{c == null ? MINUS : (c > 0 ? "▲ +" : c < 0 ? "▼ " + MINUS : "") + nf(Math.abs(c)) + "%"}{r.points != null ? ` (${ptsTxt(r.points)})` : ""}</span>
           {r.pe != null && <em>P/E {nf(r.pe, 1)}</em>}</button>;
       })}</div>
       <div className="mk-vsum">
@@ -123,7 +128,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
       </div>
       <div className="mk-tw"><table data-pin-head className="pm-t mk-stack mk-ixt">
         <thead><tr>{sortTh("Index", "name")}{sortTh("Close", "close", "n")}{sortTh("Today", "changePct", "n")}
-          {cols === "val" && <>{sortTh("P/E", "pe", "n")}<th scope="col" className="n">5-year median</th>{sortTh("P/E against its own 5 years", "pct")}{sortTh("P/B", "pb", "n mk-hs")}{sortTh("Div. yield %", "divYield", "n mk-hs")}</>}
+          {cols === "val" && <>{sortTh("P/E", "pe", "n", PE_TIP)}<th scope="col" className="n">5-year median</th>{sortTh("P/E against its own 5 years", "pct")}{sortTh("P/B", "pb", "n mk-hs")}{sortTh("Div. yield %", "divYield", "n mk-hs")}</>}
           {cols === "ret" && <>{sortTh("1 week", "w1", "n")}{sortTh("1 month", "m1", "n")}<th scope="col" className="n mk-hs">3 months</th>{sortTh("1 year", "y1", "n")}<th scope="col">Between its 1-year low and high</th></>}
           {cols === "day" && <><th scope="col" className="n">Points</th><th scope="col" className="n">Day range</th></>}
           <th scope="col"><span className="sr-only">Detail</span></th></tr></thead>
@@ -134,7 +139,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
               <td className="n mk-hs" data-l="P/B">{r.pb == null ? MINUS : nf(r.pb)}</td><td className="n mk-hs" data-l="Div. yield %">{r.divYield == null ? MINUS : nf(r.divYield)}</td></>}
             {cols === "ret" && <><td className="n" data-l="1 week"><Ret v={b?.ret.w1} /></td><td className="n" data-l="1 month"><Ret v={b?.ret.m1} /></td><td className="n mk-hs" data-l="3 months"><Ret v={b?.ret.m3} /></td><td className="n" data-l="1 year"><Ret v={b?.ret.y1} /></td>
               <td data-l="Between its 1-year low and high">{b?.pos1y != null && b.lo1y != null && b.hi1y != null ? <span className="mk-pos"><Meter p={b.pos1y * 100} cls="plain" label={`${Math.round(b.pos1y * 100)}% of the way from its 1-year low to its high`} /><small className="faint">{nf(b.lo1y, 0)} – {nf(b.hi1y, 0)}</small></span> : <span className="faint">{MINUS}</span>}</td></>}
-            {cols === "day" && <><td className="n" data-l="Points">{r.points == null ? MINUS : nf(r.points)}</td><td className="n" data-l="Day range">{r.low != null && r.high != null ? `${nf(r.low)} – ${nf(r.high)}` : MINUS}</td></>}
+            {cols === "day" && <><td className="n" data-l="Points">{r.points == null ? MINUS : ptsTxt(r.points)}</td><td className="n" data-l="Day range">{r.low != null && r.high != null ? `${nf(r.low)} – ${nf(r.high)}` : MINUS}</td></>}
             {last(r)}</tr>); })}
           {!shown.length && <tr><td colSpan={9} className="mk-none">No index matches. Clear the filter or the search.</td></tr>}</tbody>
       </table></div>

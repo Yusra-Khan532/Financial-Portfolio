@@ -48,6 +48,16 @@ export function align(a: Pt[], b: Pt[]): [number, number, string][] {
   return out;
 }
 
+/** Task #660 part R (23-cr3): the pairs of the last `months` months the two series have in common, counted back from their latest common month (0 = all).
+ *  Cutting each series back from its own newest point first left 1Y with 11 common months when one ran a month ahead (the repo rate has December, CPI
+ *  ends in November), under the 12 a correlation needs, so 1Y read "Not enough months in common". */
+export function alignedCut(a: Pt[], b: Pt[], months: number): [number, number, string][] {
+  const pairs = align(a, b);
+  if (!months || !pairs.length) return pairs;
+  const end = ym(pairs[pairs.length - 1][2]);
+  return pairs.filter((p) => ym(p[2]) > end - months);
+}
+
 /** Pearson correlation of aligned pairs; null with fewer than 12 months in common or no variation. */
 export function correlation(pairs: [number, number, string][]): number | null {
   const n = pairs.length;

@@ -160,8 +160,7 @@ export function CalendarHeat({ days, side, selected, onSelect, name, publishedFr
     return [c.d, { title: w, aria: `${dlabel(c.d)}: ${name} ${c.v == null ? "no figure published" : (c.v > 0 ? "net buying " : c.v < 0 ? "net selling " : "flat ") + inr(c.v, { sign: true })}` }] as const;
   })), [cal, name, side, publishedFrom]);
   const scroller = useRef<HTMLDivElement>(null), byDate = useMemo(() => new Map(cal.cells.map((c) => [c.d, c])), [cal]);
-  useEffect(() => { const el = scroller.current; if (el) el.scrollLeft = el.scrollWidth; }, [cal]);
-  const dates = useMemo(() => cal.cells.map((c) => c.d), [cal]);
+    const dates = useMemo(() => cal.cells.map((c) => c.d), [cal]);
   const focusDate = (d: string) => { onSelect(d); requestAnimationFrame(() => scroller.current?.querySelector<HTMLButtonElement>(`[data-d="${d}"]`)?.focus()); };
   const key = (e: React.KeyboardEvent, d: string) => {
     const i = dates.indexOf(d); if (i < 0) return;
@@ -179,6 +178,9 @@ export function CalendarHeat({ days, side, selected, onSelect, name, publishedFr
     ro.observe(el);
     return () => ro.disconnect();
   }, [zref]);
+  // the latest week in view; again when the calendar first gets a width (task #660 part R: on a phone /fii-dii opens it folded, so it had none at first)
+  const shown = zw > 0;
+  useEffect(() => { const el = scroller.current; if (el) el.scrollLeft = el.scrollWidth; }, [cal, shown]);
   // the bands cover only the weeks that have days (the data can start inside the year), so no band is drawn empty
   const first = fitFirst(cal), fit = zh > 0 && zw > 0 ? calBands(cal.cols - first, zw, zh) : null;
   // task #631 FD1: the page drew all 53 weeks even when the data starts inside the year (29 May 2026), so half the row was blank and each day was 11.9px
@@ -195,7 +197,7 @@ export function CalendarHeat({ days, side, selected, onSelect, name, publishedFr
   return (
     <ChartZoom label={`${name} flow calendar`} className="cz-top"><div className={"fl-cal" + (fit ? " fit" : "")} data-chart ref={zref} style={fit ? { ["--fl-rh" as string]: `${Math.floor(fit.rh)}px` } : undefined}>
       <div className="fl-cal-sc" ref={scroller}>
-        <div className="fl-cal-in" style={fit ? undefined : { minWidth: calMinWidth(k) }} role="group" aria-label={`${name} flow by day for the last year. Press a day to read its figures. Arrow keys move between days.`}>
+        <div className="fl-cal-in" style={fit ? undefined : { minWidth: calMinWidth(k), ["--fl-wk" as string]: k }} role="group" aria-label={`${name} flow by day for the last year. Press a day to read its figures. Arrow keys move between days.`}>
           {bands.map(([start, end]) => (
             <div className="fl-cal-band" key={start}>
               <div className="fl-cal-m" style={{ gridTemplateColumns: cols }}>{bandMonths(cal, start, end).map((m) => <span key={m.col} style={{ gridColumn: `${m.col + 1} / span ${Math.max(1, Math.min(4, end - start - m.col))}` }}>{m.label}</span>)}</div>

@@ -332,11 +332,25 @@ export function ScreenerPro() {
   const openSaved = (s: SavedScreen) => { const n = norm(s.state as Partial<PState>); setF(n); setPtab("rules");   /* task #243: its rules show in Your rules */ setOrder(Object.keys(n.ranges).map(baseOf)); if (n.sort) setSort({ key: n.sort, dir: n.dir || "desc" }); if (n.cols?.length) pickCols(n.cols); setFrom(s.name); toast(`Opened “${s.name}”.`); };
   // Save screen keeps it quiet; "Tell me when a company joins" saves it with messages on: after each close the member gets a message (the site's inbox; no e-mail since 19 Nov 2026)
   // naming the companies that joined or left it (file 04 §9). Messages need an account, so a visitor is asked to sign in first.
+  // task #660 T (08-ab4): "Saved screens" opens My screens itself (it opened the Everyday group); a delete can be undone for a while
+  const [mineAsk, setMineAsk] = useState(0);
+  const [gone, setGone] = useState<{ s: SavedScreen; at: number } | null>(null);
+  const goneT = useRef<number>(0);
+  const delSaved = (n: string) => {
+    const at = saved.findIndex((x) => x.name === n); if (at < 0) return;
+    const s = saved[at]; screens.remove(n); setGone({ s, at }); toast(`Deleted “${n}”. Undo is under My screens.`);
+    window.clearTimeout(goneT.current); goneT.current = window.setTimeout(() => setGone(null), 15000);
+  };
+  const undoDel = () => { if (!gone) return; screens.restore(gone.s, gone.at); toast(`“${gone.s.name}” is back.`); window.clearTimeout(goneT.current); setGone(null); };
+  useEffect(() => () => window.clearTimeout(goneT.current), []);
   const save = () => {
-    const n = saveName.trim(); if (!n || !nActive) { toast("Add a rule and a name first."); return; }
+    const n = saveName.trim(); if (!n || !nRun) { toast("Add a rule and a name first."); return; }
     const max = limitsFor(uiPlan).screens; if (saved.length >= max && !saved.some((s) => s.name === n)) { toast(`Your plan keeps up to ${max} screens. Delete one under My screens first.`); return; }
     const tell = saveOpen === "tell";
-    screens.save(n, { ...f, sort: sort.key, dir: sort.dir, cols: cols ?? undefined } as never, max, tell); setSaveName(""); setSaveOpen(null);
+    // task #660 T (08-ab2): an accounting-check chip that is on is a rule, so it is saved too, as the number rule it stands for (the same filter the chip
+    // sends; the saved-screen messages read it from the same figures), and the screen comes back with it as a rule
+    const state = accOn.length ? { ...f, ranges: withChecks({ filters: f.ranges }, accOn).filters } : f;
+    screens.save(n, { ...state, sort: sort.key, dir: sort.dir, cols: cols ?? undefined } as never, max, tell); setSaveName(""); setSaveOpen(null);
     toast(tell ? `Saved “${n}”. After each close we send you a message naming the companies that join or leave it.` : `Saved “${n}”. It is under Ready-made screens, My screens.`);
   };
   const openSave = (mode: "save" | "tell") => {
@@ -458,7 +472,7 @@ export function ScreenerPro() {
               <p className="srt-grp">Quick shortlist</p>
               <div className="srt-quick">
                 <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Ready-made screens</b><small>{ready.data ? `${ready.data.screens.length} screens · Pick one to apply` : "Pick one to apply"}{onScreens.length ? ` · ${capFirst(onScreens.length)} on` : ""}</small></span><Icon name="chevronRight" size={16} /></button>
-                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Saved screens</b><small>{saved.length ? `${saved.length} saved` : "None saved yet"}</small></span><Icon name="chevronRight" size={16} /></button>
+                <button type="button" className="srt-qrow" onClick={() => { setMineAsk((n) => n + 1); setPtab("ready"); }}><span><b>Saved screens</b><small>{saved.length ? `${saved.length} saved` : "None saved yet"}</small></span><Icon name="chevronRight" size={16} /></button>
               </div>
               <div className="ssw-sec ssw-rulesec"><h3 className="sr">Rules on numbers</h3>
                 {onScreens.filter((x) => !x.state).map((x) => <div key={x.id} className="ssr-rule ssr-model" role="group" aria-label={`Screen on FinLit Prism: ${x.label}`}><div className="ssr-rt"><b>{x.label}</b>
@@ -492,7 +506,7 @@ export function ScreenerPro() {
             </>}
             </div>
             <div role="tabpanel" id="xsp-p-ready" aria-labelledby="xsp-t-ready" hidden={ptab !== "ready"} className="xsp-panel">
-              <ReadyScreens plan={plan} prism={prismOnly} on={f.on ?? []} total={res.data ? total : null} onToggle={toggleScreen} onAllOff={allOff} saved={saved} onOpenSaved={openSaved} onDeleteSaved={(n) => { screens.remove(n); toast(`Deleted “${n}”.`); }} ask={ask}
+              <ReadyScreens plan={plan} prism={prismOnly} on={f.on ?? []} total={res.data ? total : null} onToggle={toggleScreen} onAllOff={allOff} saved={saved} onOpenSaved={openSaved} onDeleteSaved={delSaved} ask={ask} mineAsk={mineAsk} undo={gone && { name: gone.s.name, run: undoDel }}
           onNotify={user ? (n, on) => { screens.setNotify(n, on); toast(on ? `Messages on for “${n}”: after each close we name the companies that join or leave it.` : `Messages off for “${n}”.`); } : undefined} />
             </div>
             <div role="tabpanel" id="xsp-p-ratio" aria-labelledby="xsp-t-ratio" hidden={ptab !== "ratio"} className="xsp-panel xsp-ratio">
@@ -521,9 +535,11 @@ export function ScreenerPro() {
               <div className="ssw-ttl"><h2 aria-live="polite">{res.isLoading || !res.data ? "Companies" : <><b>{nf(total, 0)}</b> {total === 1 ? "company" : "companies"}</>}</h2><p className="ssw-sub">{sub}</p></div>
               <div className="ssw-acts">
                 <span className="ssw-pop">{/* task #500: the (i) sits in the Save screen box, beside the button (not inside it), so it still opens while the button waits for a rule */}
-                  <span className="ssw-savebx"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="star" />Save screen</button>
+                  <span className="ssw-savebx"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nRun} aria-describedby={nRun ? undefined : "ssw-saveh"}><Icon name="star" />Save screen</button>
                     <SaveScreenInfo max={limitsFor(uiPlan).screens} signedIn={!!user} /></span>
-                  <button type="button" className="btn" aria-expanded={saveOpen === "tell"} onClick={() => openSave("tell")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="bell" />Tell me when a company joins</button>
+                  <button type="button" className="btn" aria-expanded={saveOpen === "tell"} onClick={() => openSave("tell")} disabled={!nRun} aria-describedby={nRun ? undefined : "ssw-saveh"}><Icon name="bell" />Tell me when a company joins</button>
+                  {/* task #660 T (08-ab2): why the two buttons wait, in view (it was only a hover title, which a phone never shows) */}
+                  {!nRun && data && <small className="ssw-saveh" id="ssw-saveh" data-testid="ssw-saveh">Add a rule first to save this screen or get messages.</small>}
                   {saveOpen && <span className="ssw-popb" role="group" aria-label={saveOpen === "tell" ? "Tell me when a company joins" : "Save screen"}>
                     {saveOpen === "tell" && <small className="ssw-popn">After each close you get a message in the site's inbox (the bell) naming the companies that joined or left this screen. Messages only; turn them off under My screens.</small>}
                     <input value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="Name this screen" aria-label="Screen name" maxLength={40} autoFocus onKeyDown={(e) => { if (e.key === "Enter") save(); if (e.key === "Escape") setSaveOpen(null); }} />

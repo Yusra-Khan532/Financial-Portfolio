@@ -98,6 +98,15 @@ export function sinceMonths<T extends { d: string }>(rows: T[], months: number):
   return rows.filter((r) => r.d > cut);
 }
 export const rangeRows = <T extends { d: string }>(rows: T[], key: RangeKey): T[] => sinceMonths(rows, RANGES.find((r) => r[0] === key)![1]);
+/** Task #660 part R (22-cr3, "MAX gives the same chart as 5Y"): the ranges that would draw exactly what a shorter range already draws, because the
+ *  data starts inside them (the first range holding every session is kept; every longer one is the same chart). None while there is no data. */
+export function sameAsShorter<T extends { d: string }>(rows: T[]): Set<RangeKey> {
+  const out = new Set<RangeKey>();
+  if (!rows.length) return out;
+  let covered = false;
+  for (const [k] of RANGES) { if (covered) out.add(k); else if (rangeRows(rows, k).length === rows.length) covered = true; }
+  return out;
+}
 
 /** Running total of daily net from the first session given. "all" adds both sides and only counts sessions where both exist. A session with
  *  no figure for that side adds nothing and is left off the line (the line never drops to zero for lack of data). */

@@ -9,6 +9,7 @@ vi.mock("../lib/ui", () => ({ useUI: () => ({ toast: vi.fn(), plan: st.plan, upg
 vi.mock("../lib/screener", async (orig) => ({ ...(await orig<typeof import("../lib/screener")>()), useUniverse: () => ({ data: { rows: st.rows, sample: true }, isLoading: false, isError: false }) }));
 vi.mock("react-router", async (orig) => ({ ...(await orig<typeof import("react-router")>()), useNavigate: () => st.go }));
 import { Compare } from "./Compare";
+import { InfoProvider } from "../components/Info";
 import { cls, withClassifications } from "../lib/taxonomyTesting";
 
 const base = { sector: "Energy", price: 100, change_pct: 1, market_cap: 1000, pe: 10, roe: 12, debt_to_equity: 0.5, overall: 66, band: "healthy", pillar_quality: 60, pillar_growth: 50, pillar_profitability: 55, pillar_balance: 70, pillar_technical: 40 };
@@ -109,5 +110,24 @@ describe("task #192: each company card names its NSE industry", () => {
     view();
     expect(screen.getAllByText("Industry · Petroleum Products").length).toBeGreaterThan(0);
     expect(screen.queryByText("Energy", { selector: "small" })).toBeNull();     // before: the row's `sector` value, unlabelled
+  });
+});
+
+describe("task #660 T (17-i1, 17-i2, 17-i3): the shared (i) on Compare", () => {
+  it("one (i) on the tab bar listing each tab; one on each Prism part and trend; one on each measure, with the company report's or the measure's own text", () => {
+    st.plan = "gold"; const { container } = view();
+    const names = [...container.querySelectorAll("button.info")].map((b) => b.getAttribute("aria-label"));
+    expect(names[0]).toBe("What is a comparison area?");                     // the tab bar: one (i) listing each tab (17-i2)
+    for (const m of ["Market cap", "P/E", "ROE", "Debt/Equity"]) expect(names.filter((n) => n === `What is ${m}?`), m).toHaveLength(2);   // each company card (17-i1)
+    for (const p of ["Growth & Profitability", "Valuation", "Quality", "Risk", "Short term trend", "Long term trend"]) expect(names, p).toContain(`What is ${p}?`);   // 17-i3
+    expect(container.querySelectorAll(".pil-l button.info").length).toBeGreaterThanOrEqual(6);
+  });
+  it("the (i) opens the popover with the text, here the tab list (the provider shows it)", async () => {
+    st.plan = "gold";
+    render(withClassifications(<InfoProvider><MemoryRouter initialEntries={["/compare?c=AAA,BBB"]}><Compare /></MemoryRouter></InfoProvider>, { AAA: null, BBB: null }));
+    fireEvent.click(screen.getByRole("button", { name: "What is a comparison area?" }));
+    const pop = document.querySelector(".pop") as HTMLElement;
+    expect(pop.textContent).toContain("What each tab compares:");
+    expect(pop.textContent).toContain("Overview");
   });
 });

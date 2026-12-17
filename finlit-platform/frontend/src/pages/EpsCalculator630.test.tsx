@@ -64,12 +64,10 @@ describe("task #630, HIGH", () => {
     expect(fig(/PEG ratio/)).toBe("—"); expect(work(/PEG ratio/)).toBe(work(/Implied 5Y EPS/));
   });
 
-  it("3. the tabs are \"Inputs\" and \"Scenarios & valuation\"; the tab (i) text and the FAQ say the same", () => {
+  // task #660 T (19-if4) changed this: the tabs no longer carry an (i), so only the tab names and the FAQ are checked
+  it("3. the tabs are \"Inputs\" and \"Scenarios & valuation\"; the FAQ says the same", () => {
     open();
     expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["1Inputs", "2Scenarios & valuation", "3Sensitivity", "4Charts", "5Export"]);
-    const about = (t: string) => screen.getByRole("button", { name: `What is the ${t} tab?` }).dataset.what ?? "";
-    expect(about("Inputs")).not.toMatch(/scenario table/i);
-    expect(about("Scenarios & valuation")).toMatch(/The two scenario tables/);
     // the scenario tables are in the tab whose name says so
     tab(/Scenarios & valuation/);
     const p2 = document.getElementById("eps-p-valuation") as HTMLElement;

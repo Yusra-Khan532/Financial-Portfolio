@@ -30,7 +30,7 @@ class Metric(NamedTuple):
 
 
 _G = "YoY growth, latest financial year against the one before: (this year / last year - 1) x 100. Defined only when both years are reported, last year is above zero and the two period ends are 330-400 days apart."
-_HIST_NOTE = "Provider's yearly ratio for the company's latest financial year (not the trailing-12-month headline)."
+_HIST_NOTE = "The reported yearly ratio for the company's latest financial year (not the trailing-12-month headline)."
 
 
 def _m(id_, label, short, unit, basis, formula, col=None, log_ok=False, lenders="ok", history="silver", digits=1) -> Metric:
@@ -40,9 +40,9 @@ def _m(id_, label, short, unit, basis, formula, col=None, log_ok=False, lenders=
 _X = "excluded"
 METRIC_LIST: List[Metric] = [
     # ---- today (price-based, as on the stock page and the screener)
-    _m("pe", "P/E ratio", "P/E", "x", "today", "Share price / earnings per share over the last 12 months (provider, re-priced to the latest quote). Loss-makers have no P/E.", "pe", True, history="gold"),
-    _m("pb", "P/B ratio", "P/B", "x", "today", "Share price / book value per share (provider, re-priced to the latest quote). Zero or negative equity: no P/B.", "pb", True, history="gold", digits=2),
-    _m("ev_ebitda", "EV/EBITDA", "EV/EBITDA", "x", "today", "Enterprise value (market cap + borrowings - cash) / EBITDA of the last 12 months (provider EBITDA).", "ev_ebitda", True, _X, None),
+    _m("pe", "P/E ratio", "P/E", "x", "today", "Share price / earnings per share over the last 12 months (as reported, re-priced to the latest quote). Loss-makers have no P/E.", "pe", True, history="gold"),
+    _m("pb", "P/B ratio", "P/B", "x", "today", "Share price / book value per share (as reported, re-priced to the latest quote). Zero or negative equity: no P/B.", "pb", True, history="gold", digits=2),
+    _m("ev_ebitda", "EV/EBITDA", "EV/EBITDA", "x", "today", "Enterprise value (market cap + borrowings - cash) / EBITDA of the last 12 months (as reported).", "ev_ebitda", True, _X, None),
     _m("ev_sales", "EV/Sales", "EV/Sales", "x", "today", "Enterprise value / sales of the latest financial year.", "ev_sales", True, _X, None, 2),
     _m("ev_cfo", "EV/CFO", "EV/CFO", "x", "today", "Enterprise value / operating cash flow of the latest financial year (the same year as the other FY figures). CFO zero or negative: not meaningful.", None, True, _X, None),
     _m("peg", "PEG ratio", "PEG", "x", "today", "P/E / 5-year yearly profit growth (%). Uses profit growth, not EPS growth. Defined only when both are above zero.", "peg", True, history=None, digits=2),
@@ -62,11 +62,11 @@ METRIC_LIST: List[Metric] = [
     _m("opm", "Operating margin (%)", "Operating margin", "%", "fy", "FinLit operating profit (before depreciation, interest and other income: this is the EBITDA margin) / revenue x 100 (a lender: / total income)."),
     _m("npm", "Net profit margin (%)", "Net margin", "%", "fy", "Net profit / revenue x 100 (a lender: / total income)."),
     _m("ebit_margin", "EBIT margin (%)", "EBIT margin", "%", "fy", "(Profit before tax + finance costs) / revenue x 100: operating earnings after depreciation.", lenders=_X),
-    _m("gross_margin", "Gross margin (%)", "Gross margin", "%", "fy", "Provider's gross margin for the latest financial year (no cost-of-goods line is stored).", lenders=_X),
+    _m("gross_margin", "Gross margin (%)", "Gross margin", "%", "fy", "The reported gross margin for the latest financial year (no cost-of-goods line is stored).", lenders=_X),
     _m("roe", "ROE (%)", "ROE", "%", "fy", "Net profit / shareholders' equity x 100. " + _HIST_NOTE),
     _m("roce", "ROCE (%)", "ROCE", "%", "fy", "Return on capital employed. " + _HIST_NOTE),
     _m("roa", "ROA (%)", "ROA", "%", "fy", "Net profit / total assets x 100. " + _HIST_NOTE, history="gold"),
-    # ---- leverage, liquidity, efficiency (provider yearly ratios at the latest FY)
+    # ---- leverage, liquidity, efficiency (reported yearly ratios at the latest FY)
     _m("de", "Debt-to-equity", "D/E", "x", "fy", "Total debt / shareholders' equity. " + _HIST_NOTE, log_ok=True, lenders=_X, history="gold", digits=2),
     _m("debt_assets", "Debt-to-assets", "Debt/assets", "x", "fy", "Total debt / total assets. " + _HIST_NOTE, lenders=_X, history="gold", digits=2),
     _m("icr", "Interest coverage ratio", "Interest cover", "x", "fy", "Operating earnings / interest cost. " + _HIST_NOTE, log_ok=True, lenders=_X, history="gold"),
@@ -77,8 +77,8 @@ METRIC_LIST: List[Metric] = [
     _m("debtor_days", "Receivables days", "Receivables days", "d", "fy", "Days customers take to pay. " + _HIST_NOTE, lenders=_X, history="gold", digits=0),
     _m("payable_days", "Payables days", "Payables days", "d", "fy", "Days taken to pay suppliers. " + _HIST_NOTE, lenders=_X, history="gold", digits=0),
     _m("ccc", "Cash conversion cycle", "Cash cycle", "d", "fy", "Inventory days + receivables days - payables days. " + _HIST_NOTE, lenders=_X, history="gold", digits=0),
-    _m("inv_turnover", "Inventory turnover", "Inventory turnover", "x", "fy", "365 / the provider's inventory days (inventory days above zero).", log_ok=True, lenders=_X, history="gold"),
-    _m("recv_turnover", "Receivables turnover", "Receivables turnover", "x", "fy", "365 / the provider's receivables days (receivables days above zero).", log_ok=True, lenders=_X, history="gold"),
+    _m("inv_turnover", "Inventory turnover", "Inventory turnover", "x", "fy", "365 / the reported inventory days (inventory days above zero).", log_ok=True, lenders=_X, history="gold"),
+    _m("recv_turnover", "Receivables turnover", "Receivables turnover", "x", "fy", "365 / the reported receivables days (receivables days above zero).", log_ok=True, lenders=_X, history="gold"),
     _m("cash_ratio", "Cash ratio", "Cash ratio", "ratio", "fy", "Cash and cash equivalents / current liabilities.", log_ok=True, lenders=_X, digits=2),
     _m("nd_ebitda", "Net debt/EBITDA", "Net debt/EBITDA", "x", "fy", "(Borrowings - cash) / EBITDA, only when EBITDA is above zero. Negative means more cash than debt.", lenders=_X, digits=2),
     _m("cfo_debt", "CFO/Total debt", "CFO/debt", "x", "fy", "Operating cash flow / borrowings, only when there are borrowings.", lenders=_X, digits=2),
@@ -142,7 +142,7 @@ METRIC_LIST: List[Metric] = [
 ]
 METRICS: Dict[str, Metric] = {m.id: m for m in METRIC_LIST}
 TECH_IDS = {m.id for m in METRIC_LIST if m.basis == "tech"}
-# Provider yearly ratios read at the company's latest FY from ratios.history (metric id -> history row key)
+# Reported yearly ratios read at the company's latest FY from ratios.history (metric id -> history row key)
 HIST_KEYS = {"gross_margin": "gross_margin", "roe": "roe", "roce": "roce", "roa": "roa", "de": "debt_to_equity", "debt_assets": "debt_to_assets",
              "icr": "interest_coverage", "current_ratio": "current_ratio", "quick_ratio": "quick_ratio", "asset_turnover": "asset_turnover",
              "inv_days": "inventory_days", "debtor_days": "debtor_days", "payable_days": "payable_days", "ccc": "cash_conversion_cycle"}
@@ -359,7 +359,7 @@ SPEC: Dict[str, tuple] = {
     "1.10": ("pb", "roa", "A", "", {}),
     "1.11": ("pb", "g_eps", "C", "", {}),
     "1.12": ("pb", "g_bv", "C", "", {}),
-    "1.13": ("ev_ebitda", "g_ebitda", "C", "L", {"notes": ["EV/EBITDA uses the provider's trailing-12-month EBITDA; EBITDA growth is FinLit's latest financial year against the year before."]}),
+    "1.13": ("ev_ebitda", "g_ebitda", "C", "L", {"notes": ["EV/EBITDA uses the reported trailing-12-month EBITDA; EBITDA growth is FinLit's latest financial year against the year before."]}),
     "1.14": ("ev_ebitda", "opm", "A", "L", {"notes": ["FinLit's operating margin is measured before depreciation, so it is the EBITDA margin."]}),
     "1.15": ("ev_ebitda", "roce", "A", "L", {}),
     "1.16": ("ev_ebitda", "fcf_yield", "A", "LM", {"mechanical": _MECH + "FCF yield divides by market capitalisation and EV/EBITDA's enterprise value is built from market capitalisation, so they share a component."}),
@@ -411,7 +411,7 @@ SPEC: Dict[str, tuple] = {
     "4.6": ("de", "vol3y", "C", "L", {}),
     "4.7": (None, None, "N", "", {"reason": _NA + "credit ratings are not stored, and the rating agencies' terms for reusing them have not been checked."}),
     "4.8": ("debt_assets", "roa", "A", "L", {}),
-    "4.9": ("nd_ebitda", "ev_ebitda", "A", "LM", {"mechanical": _MECH + "EV/EBITDA's enterprise value includes net debt, which is the numerator of net debt/EBITDA, and both divide by EBITDA.", "notes": ["Net debt/EBITDA uses the latest financial year's EBITDA; EV/EBITDA uses the provider's trailing-12-month EBITDA."]}),
+    "4.9": ("nd_ebitda", "ev_ebitda", "A", "LM", {"mechanical": _MECH + "EV/EBITDA's enterprise value includes net debt, which is the numerator of net debt/EBITDA, and both divide by EBITDA.", "notes": ["Net debt/EBITDA uses the latest financial year's EBITDA; EV/EBITDA uses the reported trailing-12-month EBITDA."]}),
     "4.10": ("nd_ebitda", "fcf", "A", "L", {"notes": ["Free cash flow is an amount in rupees crore: large companies sit far out simply because they are large. Switch to FCF yield to compare on a size-free basis."],
                                           "alt": {"x": "nd_ebitda", "y": "fcf_yield", "label": "Net debt/EBITDA vs FCF yield (%)"}}),
     "4.11": ("icr", "de", "A", "L", {"notes": ["Axes swapped from 4.3: the line of Y on X is a different line, not the same one flipped."]}),
@@ -532,7 +532,7 @@ REASONS: Dict[str, str] = {
     "lender": "Banks and lenders left out: this ratio does not apply to lenders.",
     "neg_equity": "Negative or zero equity: the ratio would mislead.",
     "no_fy": "No figure for the company's latest financial year.",
-    "non_march": "The company's financial year does not end in March, so the provider's yearly ratio is not available.",
+    "non_march": "The company's financial year does not end in March, so the reported yearly ratio is not available.",
     "no_data": "Not reported in the company's stored statements.",
     "loss": "Loss-making: a price multiple or a ratio on profit is not meaningful.",
     "np_le0": "Net profit is zero or negative: a ratio on profit is not meaningful.",
@@ -550,14 +550,14 @@ REASONS: Dict[str, str] = {
     "short_history": "Not enough daily price history.",
     "start_gap": "No close within 7 days of the start or end of the window.",
     "jump": "A split, bonus or a one-day price move of more than 80% inside the window: the return is not computed.",
-    "basis": "The stored daily closes could not be confirmed to be on the provider's split/bonus-adjusted basis for this window.",
+    "basis": "The stored daily closes could not be confirmed to be adjusted for splits and bonuses for this window.",
     "not_complete": "The 12 months after the signal date have not passed yet.",
     "no_market": "No NIFTY 50 history for these weeks.",
     "warmup": "The indicator needs more earlier prices at this date.",
     "log_le0": "Zero or negative: cannot be placed on a log scale.",
     "fy_mismatch": "Results year differs from the majority (\"Same FY only\" is on).",
     "trimmed": "Left out by \"leave out the most extreme 1%\".",
-    "no_value": "No value (not reported by the provider, or not meaningful).",
+    "no_value": "No value (not reported, or not meaningful).",
     "not_lender": "Not a bank or lender (this chart shows lenders only).",
     "no_volume": "Trading volume missing for some days in the window.",
     "no_list": "The member list of this index is not stored.",

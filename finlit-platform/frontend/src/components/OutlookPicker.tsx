@@ -65,7 +65,7 @@ export function OutlookPicker({ current, intro, base = "/outlook", introText, pi
   const cur = current?.toUpperCase();
   const search = (
     <label className="ol-search"><Icon name="search" /><span className="sr-only">Search a company by name or NSE symbol</span>
-      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={layout === "split" ? "Change company: name or NSE symbol" : "Search by company name or NSE symbol, e.g. Reliance or TCS"} autoComplete="off" spellCheck={false} maxLength={60}
+      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={layout === "split" ? "Change company: name or NSE symbol" : "Company or NSE symbol"} autoComplete="off" spellCheck={false} maxLength={60}
         aria-controls={hits.length ? lid : undefined} aria-activedescendant={hi >= 0 && hits[hi] ? `${lid}-${hi}` : undefined} onKeyDown={onSearchKey} /></label>);
   const results = (<>
     {hits.length > 0 && <ul className="ol-hits" id={lid} aria-label="Matching companies">{hits.map((h, i) => { const on = cur === h[0].toUpperCase(); return (
