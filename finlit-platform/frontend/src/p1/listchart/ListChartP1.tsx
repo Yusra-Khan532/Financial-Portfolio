@@ -13,7 +13,7 @@ import { P1Info } from "../track/Info";
 import { RankMark, restLine } from "../../components/screener/presets/RankMark";
 import { chartToMark } from "../../components/screener/chartPanelParts";
 import { nf, MINUS } from "../../lib/format";
-import { titleOf } from "../../lib/companyLabel";
+import { industryOf, shownName } from "../../lib/screener659p7";
 import type { PresetRow } from "../../lib/presets";
 import "../p1.css";
 import "../track/track.css";      // task #660 (09-s3): the key head's i note
@@ -77,7 +77,7 @@ export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = nul
               const on = r.symbol === cur.symbol, price = num(r.price), chg = num(r.ret_1d), mark = chartToMark(ends[r.symbol], listDay);
               const top = r.top === true, rank = typeof r.rank === "number" ? r.rank : first + i + 1;
               const rest = !top && i > 0 && rows.slice(0, i).every((x) => x.top === true);
-              const sector = (r.sector as string) || "";
+              const sector = industryOf(r);       // task #659 (fault 42): the industry the Industry filter names
               const cls = ["p1lc-row", on && "p1m-on", peek === r.symbol && "p1m-peek", rest && "p1m-rest"].filter(Boolean).join(" ");
               return (
                 <li key={r.symbol} role="option" aria-selected={on} className={cls} data-sym={r.symbol} data-sep={rest ? restLine(topCount ?? i, count ?? rows.length) : undefined}
@@ -85,7 +85,7 @@ export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = nul
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); keep(r.symbol, false); } }} tabIndex={on ? 0 : -1}>
                   <RankMark rank={rank} top={top} />
                   <CoLogo symbol={r.symbol} name={r.name} size={30} />
-                  <span className="p1m-nm"><b>{titleOf(r as never)}</b>{sector && <small title={sector}>{sector}</small>}</span>
+                  <span className="p1m-nm"><b title={r.symbol}>{shownName(r)}</b>{sector && <small title={sector}>{sector}</small>}</span>
                   <span className="p1m-px">{price != null ? nf(price, 2) : MINUS}
                     {chg != null && <small className={chg >= 0 ? "p1m-up" : "p1m-dn"}>{signed(chg)}</small>}
                     {chg == null && typeof r.ret_1d_note === "string" && <small title={r.ret_1d_note} aria-label={`Day change not shown: ${r.ret_1d_note}`}>{MINUS}</small>}</span>
