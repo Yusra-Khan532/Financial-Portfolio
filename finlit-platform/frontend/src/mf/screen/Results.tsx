@@ -6,7 +6,12 @@
 // below Gold a lock, never a value), and the Fund column frozen while the table scrolls sideways.
 import { NavDate } from "../NavDate";
 import { Link } from "react-router";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Info } from "../../components/Info";
+import { useIsPhone } from "../../components/PhoneFold";
+import { MF_TIP } from "../../lib/mfTips";
+import type { Glossary } from "../../lib/api";
+import "../../styles/mfs660s.css";   // task #660 part S: the phone's fewer columns, the headings' i, the 44 px sort tap area
 import { HScroll } from "../../components/HScroll";
 import { NoteFold } from "../../components/NoteFold";   // task #547: the notes under the table as a drop-down
 import "../../styles/task453.css";   // task #453: the NAV column
@@ -83,6 +88,8 @@ export function columnsFor(q: SQ): Col[] {
 
 export type ScoreProps = { gold: boolean; items: Map<number, ScoreItem>; loading: boolean };
 export type PickProps = { picked: number[]; onPick: (code: number) => void };
+/** Task #660 part S (30-ph1): the score's heading; a phone shows the short word "Score" (the full name stays for screen readers, drawn off screen). */
+const SCORE_HEAD = <><span className="mfs-hl">Mutual Fund Score</span><span className="mfs-hsh" aria-hidden="true">Score</span></>;
 const NO_SCORE = "This plan has no Mutual Fund Score yet (funds younger than a year and some categories are not scored; an IDCW option shows its same-plan Growth option's score when there is one).";
 export const COLOUR_KEY = "Colours describe where a figure sits against its category and plan: Volatility 3 yrs and Biggest fall green below 0.9x and red above 1.1x the category median; Rank 3 yrs green in the top third and red in the bottom third by 3-year return. They are not a rating or a recommendation.";
 const RET_IDS = new Set(["r1y", "r3y", "r5y"]);
@@ -114,11 +121,24 @@ function NavCell({ r, latest }: { r: ScreenRow; latest?: string | null }) {
   return <span className="mfs-navv"><span>{navText(r.nav)}</span>{r.navDate && <NavDate date={r.navDate} latest={latest} active={r.active} opts={{ day: "numeric", month: "short" }} />}</span>;
 }
 
+/** Task #660 part S (30-i1, 30-i2, 30-i3): the columns whose heading carries the shared i (tap, focus or hover), with the pack's words. */
+const HEAD_TIP: Record<string, Glossary> = { vol3: MF_TIP.vol3, fall: MF_TIP.fall, rank3: MF_TIP.rank3 };
+/** Task #660 part S (30-ph1: 11 columns, 1,220 px in a 317 px box on a phone): the columns a phone leaves for "All columns". The fund, its score, the three
+ *  returns, the expense ratio and every column a filter added stay; a column the list is sorted by stays too. */
+const PHONE_LATER = new Set(["aum", "vol3", "fall", "rank3"]);
+
 export function ResultTable({ rows, q, onSort, loading, score, pick, navLatest }: { rows: ScreenRow[]; q: SQ; onSort: (key: string) => void; loading: boolean; score: ScoreProps; pick: PickProps; navLatest?: string | null }) {
-  const cols = columnsFor(q);
+  const phone = useIsPhone();
+  const [wide, setWide] = useState(false);
+  const all = columnsFor(q);
+  const narrow = phone && !wide;
+  const cols = narrow ? all.filter((c) => !PHONE_LATER.has(c.id) || c.sort === q.sort) : all;
+  const showNav = !narrow || q.sort === "nav";
+  const later = all.length - cols.length + (showNav ? 0 : 1);
   const sorted = (k?: string) => (k && q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : k ? "none" : undefined);
   return (
     <HScroll className="mfs-tw" label="funds table" tall
+      head={phone && (later > 0 || wide) ? <p className="mfs-cols660"><button type="button" className="btn sm" aria-pressed={wide} onClick={() => setWide((w) => !w)}>{wide ? "Fewer columns" : `All columns (${later} more)`}</button></p> : undefined}
       // task #451: the notes sit under the sideways-scrolling box (they scrolled with the columns and ran past the card's edge on a phone);
       // task #454: the colour key sits there too; task #547 (team, 6 Dec 2026: "hide the red box give it a drop down"): both behind "How to read this
       // table", closed on arrival, with one line saying what is inside
@@ -129,13 +149,15 @@ export function ResultTable({ rows, q, onSort, loading, score, pick, navLatest }
         <thead>
           <tr>
             <th scope="col" className="mfs-n" aria-sort={sorted("name")}><span className="mfs-nh"><span className="mfs-tick-h" title="Tick up to 4 funds to compare them">Compare</span><button type="button" className="mf-sort" onClick={() => onSort("name")}>Fund{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></span></th>
-            <th scope="col" className="mfs-hs" title={`The Mutual Fund Score of this plan, 0 to 100, with its band. ${PLAN_SCORE_NOTE}`} aria-sort={score.gold ? sorted("score") : undefined}>
-              {score.gold ? <button type="button" className="mf-sort" onClick={() => onSort("score")}>Mutual Fund Score{q.sort === "score" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : "Mutual Fund Score"}</th>
-            <th scope="col" className="num mfs-navc" title={NAV_HINT} aria-sort={sorted("nav")}>
-              <button type="button" className="mf-sort" onClick={() => onSort("nav")}>NAV{q.sort === "nav" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
+            {/* task #660 part S (30-i4): the score's heading has the same i as the Mutual funds list (it had a hover title only) */}
+            <th scope="col" className="mfs-hs" aria-sort={score.gold ? sorted("score") : undefined}><span className="mfs-hw">
+              {score.gold ? <button type="button" className="mf-sort" onClick={() => onSort("score")}>{SCORE_HEAD}{q.sort === "score" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : SCORE_HEAD}<Info g={MF_TIP.score} /></span></th>
+            {showNav && <th scope="col" className="num mfs-navc" title={NAV_HINT} aria-sort={sorted("nav")}>
+              <button type="button" className="mf-sort" onClick={() => onSort("nav")}>NAV{q.sort === "nav" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>}
             {cols.map((c) => (
-              <th key={c.id} scope="col" className="num" title={c.hint} aria-sort={sorted(c.sort)}>
-                {c.sort ? <button type="button" className="mf-sort" onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}</th>))}
+              <th key={c.id} scope="col" className="num" title={HEAD_TIP[c.id] ? undefined : c.hint} aria-sort={sorted(c.sort)}><span className="mfs-hw">
+                {c.sort ? <button type="button" className="mf-sort" onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
+                {HEAD_TIP[c.id] && <Info g={HEAD_TIP[c.id]} />}</span></th>))}
           </tr>
         </thead>
         <tbody>
@@ -148,7 +170,7 @@ export function ResultTable({ rows, q, onSort, loading, score, pick, navLatest }
                 <small className="mfs-nav"><span className="mfs-cat" title={r.category}>{categoryShort(r.category)}</span></small></span></span>
               </th>
               <td className="mfs-hs"><ScoreCell item={score.items.get(r.code)} locked={!score.gold} why={NO_SCORE} loading={score.loading} etf={isEtfCategory(r.category)} quietInherited /></td>
-              <td className="num mfs-navc"><NavCell r={r} latest={navLatest} /></td>
+              {showNav && <td className="num mfs-navc"><NavCell r={r} latest={navLatest} /></td>}
               {cols.map((c) => { const t = c.cell(r); const g = !t && RET_IDS.has(c.id) ? <GrowthRet r={r} id={c.id as "r1y" | "r3y" | "r5y"} /> : null;
                 const tn = t && c.tone ? c.tone(r) : null;
                 const fig = t ? (tn ? <span className={"mfs-t-" + (tn.t || "plain")} title={tn.note || undefined}>{t.replace("-", MINUS)}</span> : t.replace("-", MINUS)) : null, aft = t && c.after ? c.after(r) : null;

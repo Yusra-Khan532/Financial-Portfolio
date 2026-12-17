@@ -367,6 +367,11 @@ E9_RULES = (FULL_YEAR, ("vs_ema50 > 0 and ema_stack = 1", "In an uptrend: price 
             ("ema9_above4 = 1", "The last four closes were each above the 9-day average"), ("vs_ema9 <= 3 and ema9_near4 = 1", "Within 3% of the 9-day average now, and never more than 4% above it in the last four sessions"),
             ("ema9_touch4 = 1", "Touched the 9-day average in the last four sessions"), ("range_4d <= 6", "The last four sessions moved within a 6% range")) \
            + ((("turnover20_cr >= 1", "At least Rs 1 Cr traded a day on average"),) if VOLUME_TESTS else ())
+# Task #659, the owner's decision of 18 Dec 2026: the list keeps the rules above and adds three, so a stock far under its high (HINDPETRO, 23% under it on
+# 17 Dec) or a wide, jumpy range is not read as consolidating. Built on the list day's own figures (fault 1, presets/freshfields.py).
+E9_TIGHTER = (("pct_from_high <= 15", "Within 15% of its 52-week high"), ("ret_6m > 0", "Six-month return above zero"),
+              ("range4_adr <= 2", "The last four sessions moved within twice its usual daily range (the 20-day average)"))
+E9_RULES = E9_RULES + E9_TIGHTER
 SETUP_BLOCK = "Needs the 9-day average signal, which the nightly price job does not store yet; turns on once it does."
 
 SETUPS_ADV: List[Preset] = [
@@ -389,7 +394,8 @@ SETUPS_ADV: List[Preset] = [
                        ("prism_lt_score > -20", "Long-term technical view not a downtrend")),     # task #325 (file 25, 2.2): 24% of the list was in a long-term downtrend
            (("rank_score", "desc"), ("prism_st_score", "desc")), 25, with_status((STOCK, S_V9, S_R4, S_TURN, S_E20, S_RSI, STS, LTS, PRISM, SECTOR, MCAP)), (),
            ("Rated or provisional by Prism (a Provisional rating is badged); a full year of prices; market cap Rs 1,000 Cr or more.", "In an uptrend: price above its 50-day average, with the 9-day above the 20-day above the 50-day.",
-            "Holding just above the 9-day average: four closes above it, within 3% of it now, a touch of it in the last four sessions, and a range of 6% or less.", S_NOTE),
+            "Holding just above the 9-day average: four closes above it, within 3% of it now, a touch of it in the last four sessions, and a range of 6% or less.",
+            "Near its high and rising: within 15% of the 52-week high, a six-month return above zero, and a four-session range no wider than twice its usual daily range.", S_NOTE),
            False, None, ("provisional",), "setup scans", "advanced", (("-range_4d", 0.5), ("prism_st_score", 0.5))),
 ]
 # ------------------------------------------------------------------------------------------------------------------------------ Chart patterns (task #64, both tabs)
@@ -604,9 +610,9 @@ AR_IDS = tuple(p.id for p in COMBINED_ADV)
 PRESETS = PRESETS + COMBINED_ADV
 
 # Top gainers (Today, This week, This month): companies our screens listed, ranked by the rise since the day they joined. Stored nightly (presets/history.py).
-GAIN_WIN = (("day", "Today", "Companies that joined a screen of this page at the previous close, ranked by how far the price has risen since."),
-            ("week", "This week", "Companies that joined a screen of this page at one of the last 5 closes, ranked by how far the price has risen since."),
-            ("month", "This month", "Companies that joined a screen of this page at one of the last 21 closes, ranked by how far the price has risen since."))
+GAIN_WIN = (("day", "Today", "Companies that joined a screen of this page at the previous close, ranked by how far the price has risen since; a company that has left its list counts up to the close of the day it left."),
+            ("week", "This week", "Companies that joined a screen of this page at one of the last 5 closes, ranked by how far the price has risen since; a company that has left its list counts up to the close of the day it left."),
+            ("month", "This month", "Companies that joined a screen of this page at one of the last 21 closes, ranked by how far the price has risen since; a company that has left its list counts up to the close of the day it left."))
 GAIN_COLS = (Col("joined", "Joined", "text", "left"), Col("screen", "Screen it came from", "text", "left"), Col("closeJoined", "Close when it joined", "num1"), Col("since", "Since it joined", "pct"),
              Col("bench", "NIFTY 500, same days", "pct"), Col("highest", "Highest close since", "pct"), Col("stillOn", "Still on it", "text", "left"))
 GAINERS: List[Preset] = [

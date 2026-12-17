@@ -126,3 +126,9 @@ section.mf-awr > :is(h2, h3.mf-awr-t) .mf-awr-hide:focus-visible { outline: 2px 
 .mf-awr.mf-awr-hidden .mf-awr-src { margin-top: 2px; }
 /* the chart's enlarge arrow (moved into the chart's own corner so it stays clear of Hide) gets its own strip, so it never covers the "This fund" label */
 #aum-watch.mf-awr [data-ct-panel] .cz { padding-top: 40px; }
+
+/* Task #660 part S (31-d3): the figures table opens on the latest 12 months; this button shows all of them (or the latest 12 again) */
+.mf-awr-all { display: inline-flex; align-items: center; min-height: 36px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: transparent; color: var(--text); font: 500 var(--fs-12) var(--sans); cursor: pointer; }
+.mf-awr-all:hover { background: var(--s2); }
+.mf-awr-all:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 640px) { .mf-awr-all { min-height: 44px; } }

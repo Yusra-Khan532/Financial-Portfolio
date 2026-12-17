@@ -133,11 +133,11 @@
   ]
  },
  "setup-ema9-consolidation": {
-  "text": "In an uptrend, holding a narrow range just above its 9-day average for the last few sessions, with a low touching the average.",
+  "text": "In an uptrend and within 15% of its 52-week high, holding a narrow range just above its 9-day average for the last few sessions, with a low touching the average.",
   "how": [
    "Companies of ₹1,000 Cr or more, rated or provisional by Prism, with a full year of prices.",
-   "In an uptrend, with the 9-day average above the 20-day above the 50-day.",
-   "Holding just above the 9-day average for the last few sessions, in a narrow range. A screen narrows a list; it is not a recommendation."
+   "In an uptrend, with the 9-day average above the 20-day above the 50-day; within 15% of the 52-week high, with a six-month return above zero.",
+   "Holding just above the 9-day average for the last few sessions, in a range no wider than 6% and no wider than twice its usual daily range. A screen narrows a list; it is not a recommendation."
   ]
  },
  "consistent-growers": {
@@ -544,7 +544,7 @@
   "text": "",
   "how": [
    "Companies that joined any screen on this page at the latest close.",
-   "Ordered by how far the price has risen since the close at which it joined.",
+   "Ordered by how far the price has risen since the close at which it joined. A company that has left its list counts only up to the close of the day it left, and the row says the date it left.",
    "Lists are saved from 11 Nov 2026, the day FinLit began storing them."
   ]
  },
@@ -552,7 +552,7 @@
   "text": "",
   "how": [
    "Companies that joined any screen on this page at one of the last five closes.",
-   "Ordered by how far the price has risen since the close at which it joined.",
+   "Ordered by how far the price has risen since the close at which it joined. A company that has left its list counts only up to the close of the day it left, and the row says the date it left.",
    "Lists are saved from 11 Nov 2026, the day FinLit began storing them."
   ]
  },
@@ -560,7 +560,7 @@
   "text": "",
   "how": [
    "Companies that joined any screen on this page at one of the last 21 closes.",
-   "Ordered by how far the price has risen since the close at which it joined.",
+   "Ordered by how far the price has risen since the close at which it joined. A company that has left its list counts only up to the close of the day it left, and the row says the date it left.",
    "Until 21 closes are saved (lists start on 11 Nov 2026), this list covers the closes since 11 Nov."
   ]
  }

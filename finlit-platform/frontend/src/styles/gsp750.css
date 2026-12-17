@@ -37,7 +37,7 @@
 .gsp .gsp-lg.ico { background: var(--surface-2); color: var(--ink-2); }
 .gsp .gsp-lg.img { background: var(--ui-gsp-surface); }
 .gsp .gsp-lg.img img { width: 100%; height: 100%; object-fit: contain; padding: 3px; display: block; }
-:root:not([data-theme="light"]) .gsp .gsp-lg.img, :root[data-theme="dark"] .gsp .gsp-lg.img { background: var(--ui-gsp-pri-ink); }
+:root:not([data-theme="light"]) .gsp .gsp-lg.img, :root[data-theme="dark"] .gsp .gsp-lg.img { background: var(--ui-gsp-logo-tile); }   /* pack 03: logos on a white tile in dark */
 /* score rings in the rating colour (the pack's ring(): track surface-2, arc and number in the band colour) */
 .gsp .gsp-ring { position: relative; display: inline-block; flex: none; --rc: var(--faint); }
 .gsp .gsp-ring svg { display: block; }
@@ -831,3 +831,5 @@
 /* the footer status is never cut (pack 05, L-06): between 960 and 1279 px the key hints keep "move" and "open" only, so the longest status line
    ("46 companies · 19 funds · 43 ETFs · 11 indices · 6 pages and guides · 8 news items") fits beside the disclaimer */
 @media (max-width:1279px) and (min-width:960px){.gsp .gsp-foot .keys>span:nth-child(n+3){display:none}}
+/* the phone's footer shows the status alone; it wraps rather than being cut (L-06) */
+@media (max-width:640px){.gsp .gsp-foot .gsp-stat{white-space:normal;overflow:visible;line-height:16px}}

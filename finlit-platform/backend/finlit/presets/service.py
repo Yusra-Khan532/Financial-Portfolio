@@ -706,6 +706,20 @@ async def closes_day(store, upto: date) -> Optional[date]:
     return max(full) if full else None
 
 
+def ema9_counts(fr) -> Dict[str, Any]:
+    """Task #659 (the owner's decision of 18 Dec 2026): the companies that pass Consolidating above the 9 EMA with its earlier rules and with the three
+    added (near the 52-week high, six-month return above zero, a four-session range within twice the usual daily range), and the names that dropped out."""
+    import dataclasses
+    from .registry import E9_TIGHTER
+    p = next(x for x in ALL if x.id == "setup-ema9-consolidation")
+    loose = dataclasses.replace(p, derived=tuple(r for r in p.derived if r not in E9_TIGHTER), limit=10000)
+    full = dataclasses.replace(p, limit=10000)
+    before = engine.run(fr, loose, [engine.NO_CHIPS])
+    after = engine.run(fr, full, [engine.NO_CHIPS])
+    kept = {r["symbol"] for r in after.get("rows") or []}
+    return {"before": before["count"], "after": after["count"], "dropped": sorted(r["symbol"] for r in before.get("rows") or [] if r["symbol"] not in kept)[:60]}
+
+
 async def refresh_presets(store, settings=None) -> dict:
     """The nightly job: seed top-up, derived tables, every live screen for its common chip sets into the cache."""
     fr = await build_frame(store, persist=True)
@@ -769,6 +783,12 @@ async def refresh_presets(store, settings=None) -> dict:
             except Exception as exc:
                 log.exception("preset %s %s failed", p.id, combo)
                 failed.append(f"{p.id}:{type(exc).__name__}")
+    ema9_note: dict = {}
+    try:        # task #659 (owner's decision, 18 Dec): how many pass the 9 EMA list before and after its three new rules, in the run's record
+        ema9_note = {"ema9Rule": ema9_counts(fr)}
+        log.info("9 EMA list: %s pass the earlier rules, %s with the three added", ema9_note["ema9Rule"]["before"], ema9_note["ema9Rule"]["after"])
+    except Exception:
+        log.warning("the 9 EMA rule counts were not worked out", exc_info=True)
     try:        # task #555: which lists each company is on tonight ("Also on") and the broad market line, kept for the API; never stops the lists
         await _keep(store, "also_on", {"asOf": fr.as_of.isoformat(), "by": also_on_map(on_lists)})
         if fr.market_line is not None:
@@ -793,7 +813,7 @@ async def refresh_presets(store, settings=None) -> dict:
     summary = {"asOf": fr.as_of.isoformat(), "listDayFromCandles": fr.market.day is not None, "coverage": fr.market.loaded, "closesSig": fr.market.sig, "busiest": fr.market.busiest, "notTradedLeftOff": len(fr.not_traded_off), "results": done, "failed": failed, "themeTagged": len(fr.tags), "themeLabelsUnmatched": theme_map.unmatched_labels(fr.t.sector_label),
             "benchReady": bench_ready, "sectorsAsOf": fr.sector_dates.get("sectors"), "heldStale": sorted(set(held)), "marketLine": fr.market_line,
             "nifty500_6m": fr.nifty500_6m, "nifty500Day": fr.nifty500_day, "nifty500Late": getattr(fr, "nifty500_late", False), "trendDay": fr.trend_day, **low_vol_note(fr), **fr.fresh_note,
-               "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **history_note}
+               "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **ema9_note, **history_note}
     try:        # the night's summary (counts and notes only) for the self-check page: why a pattern run was held, how many companies were left out, ...
         async with store.pool.acquire() as conn:
             await conn.execute("INSERT INTO preset_meta (key, value) VALUES ('last_run', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value=$1::jsonb, updated_at=now()",

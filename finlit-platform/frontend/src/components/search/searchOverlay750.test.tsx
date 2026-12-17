@@ -42,6 +42,7 @@ vi.mock("../../lib/mf", async (orig) => ({ ...(await orig<typeof import("../../l
 vi.mock("../../lib/etf", async (orig) => ({ ...(await orig<typeof import("../../lib/etf")>()), etfGet: async () => ({ items: [], total: 0, categories: [] }) }));
 
 import { SearchOverlay } from "./SearchOverlay";
+import { Range52 } from "./gspParts";
 
 beforeEach(() => { gold.on = false; localStorage.clear(); });
 afterEach(cleanup);
@@ -182,5 +183,18 @@ describe("task #750: a slow answer never shows the last query's guides under the
     await typeQ(container, "relaince");
     await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
     expect(container.textContent).not.toContain("What a SIP is");
+  });
+});
+
+describe("task #750: the 52-week range takes in today's price", () => {
+  it("a price above the stored high is the new high, at 52W high; one inside the range is unchanged", () => {
+    const { container, unmount } = render(<Range52 lo={701} hi={1514.8} v={1550.4} />);
+    expect(container.textContent).toContain("At 52W high");
+    expect(container.textContent).toContain("High ₹1,550.40");
+    expect(container.textContent).not.toContain("1,514.80");
+    unmount();
+    const r2 = render(<Range52 lo={668.9} hi={1006.3} v={877.5} />);
+    expect(r2.container.textContent).toContain("12.8% below high");
+    expect(r2.container.textContent).toContain("High ₹1,006.30");
   });
 });

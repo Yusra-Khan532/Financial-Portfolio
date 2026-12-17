@@ -11,6 +11,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EMPTY_QUERY, type ColId } from "../lib/mf";
 import { UIProvider } from "../lib/ui";
 import { FundTable } from "./FundTable";
+// task #660 part S: a heading now holds its i (an "i" button) and, for a phone, an aria-hidden short word; the heading's name is the rest
+const headText = (th: Element) => { const c = th.cloneNode(true) as Element; c.querySelectorAll(".info, [aria-hidden=true]").forEach((x) => x.remove()); return c.textContent!; };
 
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()),
   useAuth: () => ({ ready: true, user: null, plan: "basic", limits: {}, isAdmin: false, seesAll: false, showcase: [], prismReportsPerDay: null, refresh: async () => {}, signOut: async () => {} }) }));
@@ -30,7 +32,7 @@ describe("#481 an empty Mutual funds list keeps its columns and its edges", () =
     const { container } = draw();
     // task #624 MF-11: the first row holds Scheme and the columns outside a group (each over both rows) and the Returns heading over its three
     // columns; the second row holds those three
-    const [top, sub] = [...container.querySelectorAll("thead tr")].map((r) => [...r.querySelectorAll("th")].map((t) => t.textContent!.trim()));
+    const [top, sub] = [...container.querySelectorAll("thead tr")].map((r) => [...r.querySelectorAll("th")].map((t) => headText(t).trim()));
     expect(top.slice(0, 5)).toEqual(["Scheme", "Category", "Mutual Fund Score", "NAV", "Returns"]);
     expect(sub).toEqual(["1 year", "3 yrs p.a.", "5 yrs p.a."]);
     expect(container.querySelector(".mf-retgrp")!.textContent).toBe("Returns");

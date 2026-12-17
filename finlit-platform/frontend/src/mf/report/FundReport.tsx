@@ -30,6 +30,10 @@ import { HoldingsSec, MovesSec, CompareSec, FactsSec, Disclaimer, peekHoldings, 
 import "../../styles/mfreport546.css";
 import "../../styles/mfaudit624b.css";   // task #624 (MF-21): the glance points fill their row
 import "../../styles/mfaudit624c.css";   // task #624 part 3 (MF-19, MF-20): the NAV chart tip and the stats strip
+import "../../styles/mfreport660s.css";   // task #660 part S: the figures' i, the selected chip black, pinned first columns and one-row chips on a phone
+import { Info } from "../../components/Info";
+import { MF_TIP } from "../../lib/mfTips";
+import type { Glossary } from "../../lib/api";
 
 /** The figures of the report that several parts share. */
 export function figures(r: Report) {
@@ -184,8 +188,9 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
   const ch = d.change;
   const shown = !!s && !s.locked && s.final != null;
   const med = s?.categoryMedian?.final ?? null;
-  const cell = (l: string, v: ReactNode, sub: ReactNode, cls = "", why?: string | null) => (
-    <div {...(why ? tip(l, why) : {})}><span className="msr-fl">{l}</span>{v == null ? <b className="msr-muted" aria-label={`No figure. ${why || ""}`}>—</b> : <b className={cls}>{v}</b>}<span className="msr-fs">{v == null ? "no figure" : sub}</span></div>);
+  // task #660 part S (31-i3 to 31-i5): a figure's name may carry the shared i (tap, focus or hover; the hover-only data-tip stays for a missing figure's reason)
+  const cell = (l: string, v: ReactNode, sub: ReactNode, cls = "", why?: string | null, g?: Glossary) => (
+    <div {...(why ? tip(l, why) : {})}><span className="msr-fl">{l}{g && <Info g={g} />}</span>{v == null ? <b className="msr-muted" aria-label={`No figure. ${why || ""}`}>—</b> : <b className={cls}>{v}</b>}<span className="msr-fs">{v == null ? "no figure" : sub}</span></div>);
   const dirTer = f.terOf("Direct"), regTer = f.terOf("Regular");
   return (
     <div className="msr-hero">
@@ -225,6 +230,8 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
         </figure>
       </div>
       <div className="msr-band">
+        {/* task #660 part S (31-i1): the score's i (what it is, one line per part) sits beside the score's button, not inside it */}
+        <div className="msr-bsw">
         {shown ? (
           <button type="button" className="msr-bscore" onClick={() => go("score")}>
             <Ring score={s!.final} label={s!.label} size={76} stroke={8} color={BAND_COLOR[s!.label || ""] || "var(--msr-mint)"} />
@@ -238,14 +245,16 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
               {s?.locked ? <><b><span className="msr-lock"><LockIcon />Gold</span></b><span className="msr-fs">Part of the Gold plan</span></>
                 : r.scoreLoading ? <b className="msr-muted">…</b> : <><b className="msr-muted">Not scored</b><span className="msr-fs">{s?.reason ? "See section 01" : "No score for this fund"}</span></>}</span>
           </button>)}
+          <Info g={MF_TIP.scoreParts} />
+        </div>
         <div className="msr-bgrid">
           {cell("1 year", f.ret("1y") == null ? null : pctS(f.ret("1y")), f.idcw ? "Growth option" : "total", "msr-" + (toneOf(f.ret("1y")) || "muted"), f.ret("1y") == null ? f.retWhy("1y") : null)}
           {cell("3 years", f.ret("3y") == null ? null : pctS(f.ret("3y")), f.idcw ? "Growth option, a year" : "a year", "msr-" + (toneOf(f.ret("3y")) || "muted"), f.ret("3y") == null ? f.retWhy("3y") : null)}
           {cell("5 years", f.ret("5y") == null ? null : pctS(f.ret("5y")), f.idcw ? "Growth option, a year" : "a year", "msr-" + (toneOf(f.ret("5y")) || "muted"), f.ret("5y") == null ? f.retWhy("5y") : null)}
-          {cell("Expense ratio", f.ter == null ? null : pctU(f.ter), d.plan === "Regular" && dirTer != null ? `Direct plan ${pctU(dirTer)}` : d.plan === "Direct" && regTer != null ? `Regular plan ${pctU(regTer)}` : "this plan", "", f.ter == null ? fact(r.facts, d.plan === "Direct" ? "terDirect" : "terRegular").why || "Not in AMFI's TER file for this scheme." : null)}
-          {cell("Fund size", f.aum == null ? null : <>{croreText(f.aum)}<small> Cr</small></>, "average AUM", "", f.aum == null ? fact(r.facts, "aum").why || "Not in AMFI's AUM file for this scheme." : null)}
+          {cell("Expense ratio", f.ter == null ? null : pctU(f.ter), d.plan === "Regular" && dirTer != null ? `Direct plan ${pctU(dirTer)}` : d.plan === "Direct" && regTer != null ? `Regular plan ${pctU(regTer)}` : "this plan", "", f.ter == null ? fact(r.facts, d.plan === "Direct" ? "terDirect" : "terRegular").why || "Not in AMFI's TER file for this scheme." : null, MF_TIP.ter)}
+          {cell("Fund size", f.aum == null ? null : <>{croreText(f.aum)}<small> Cr</small></>, "average AUM", "", f.aum == null ? fact(r.facts, "aum").why || "Not in AMFI's AUM file for this scheme." : null, MF_TIP.fundSize)}
           <div {...(f.rom ? tip("SEBI risk-o-meter", `Level\t${f.level ?? "—"} of 6`, f.rom) : tip("SEBI risk-o-meter", f.romWhy || "Not in AMFI's file for this scheme."))}>
-            <span className="msr-fl">Risk-o-meter</span>{f.rom ? <b>{f.rom}</b> : <b className="msr-muted">—</b>}
+            <span className="msr-fl">Risk-o-meter<Info g={MF_TIP.riskometer} /></span>{f.rom ? <b>{f.rom}</b> : <b className="msr-muted">—</b>}
             {f.level ? <span className="msr-rommini" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((k) => <i key={k} className={k === f.level ? "on" : ""} />)}</span> : <span className="msr-fs">no figure</span>}
           </div>
         </div>
