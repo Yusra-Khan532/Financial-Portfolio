@@ -243,3 +243,35 @@ F4. [x] Each plan sees what it allows (Free, MF+ETF, Equity, combined, Gold, Pla
 F5. [x] Desktop and phone, light and dark.  _(P7 (A16))_
 F6. [x] No job is stopped or weakened.  _(P1)_
 F7. [x] i texts and FAQ word for word as 02.  _(P7 (A14))_
+
+## G. Rework of 17 Dec 2026 (the team's update, word for word, sent back after PRs #1667 to #1674)
+
+Evidence: a local build of this branch (vite build) against the live public API with saved member figures (116 holdings, 7 funds of 29 rows, 4 ETFs), measured by a headless browser at 1440 / 1024 / 390, light and dark, Detailed and Compact; "before" is main at b704d18 measured the same way. Tests: `fd/rework748.test.tsx` (23) plus the updated alerts616, flows616, income616, sectors616, week616, rework616 tests; backend `test_indices_dhan.py`, `test_week_ahead616.py`.
+
+MUST FIX
+G1. [x] "Market brief: ~520 px empty gap under the four tiles on every tab (brief body has min-height 943px). Page is 8,797 px vs 7,346 in the preview, mostly from this."  _(the preview's rule: the height is kept only when the member switches a tab on desktop (>= 900 px), measured before the switch; it resets on resize. min-height before 406 px from load, after none on load; page 7,309 px at 1440 Detailed (preview 7,346))_
+G2. [x] "First load ~30 s: Market brief and chart show 'Loading… Taking longer than usual · Retry'. ~460 API calls on load (one /api/stocks/{sym}/financials per holding); /api/indices returned 502 once. While loading, the Nifty KPI card shows the 16 Dec close (25,666.70 −0.90%) labelled 'live' and The market shows 'Live · 16 Dec'."  _(peer labels in one list call (useLeadershipList), results only for companies (no ETF codes), one shared index-history query; API calls on load 169 → 48 in the same harness. "Live" only when the market is open and the Nifty row is from the live feed (lib/indices isLive), else "Close · <day>"; a failed index load says so with Retry)_
+G3. [x] "Fund count mismatch: top line '29 funds' vs '7 funds' in the summary, tabs and table."  _(the top line uses section 01's counts: "7 funds · 4 ETFs")_
+G4. [x] "Sensex day move still looks wrong in the 17 Dec session: −1.12% (−945 pts) at 83,514.93 while Nifty is −0.11% (level ratio off too)."  _(cause: FinEdge files BSE rows a day late, so the stored "previous close" was 15 Dec's 84,459.91; a stored row older than the last NSE session is no longer used as the base (indices.stored_prev with last_session); test_a_bse_row_filed_a_day_late_is_not_the_previous_close)_
+G5. [x] "Your money Total row says 'Prices at the 17 Dec close' mid-session (preview: 'Live 10:25 IST')."  _(Total row reads "Live HH:MM IST" while the feed is live; "Prices at the <day> close" after the close)_
+G6. [x] "Week ahead range '14 Dec to 20 Dec' on Thu 17 Dec: starts on a Sunday and includes past days."  _(today and the six days after it, frontend weekOf and backend week_of: 17 Dec → "17 Dec to 23 Dec")_
+
+NOT SAME AS PREVIEW
+G7. [x] "Heatmap: 11 tiles/row at 100 px → 15 Nifty 50 tickers cut (MAXHEA…, SUNPHA…, TATACON…) at 1440 and 1510. Preview: 10/row, full tickers, no half-empty last row."  _(the pack's fitHeat (lib/fdHeat heatCols), 12 px names, 8 px padding, the held dot in the corner as the preview: 1440 Detailed 10 a row, last row 10, 0 names cut (before 11 a row, 27 cut). Phone cuts some long tickers, as the preview does at 390)_
+G8. [x] "Dividends: (i) after 'RECEIVED SINCE 1 APR' drops alone to the next line; labels in caps (preview 'Received since 1 Apr (i)' one line); 'from 94 of your 114 companies' wraps; bar chart lost its y-axis scale and gridlines."  _(plain 12 px labels on one line with the (i); the chart is an SVG with a y-axis, grid lines, counts and month labels (PayChart))_
+G9. [x] "Your money All table repeats figures: Value column repeats Today's ₹/%, and '63 up · 51 down today' is shown twice."  _(the phone-only copies (.fd-ss) were outranked by ".fd .fd-tbl .s2" and showed on desktop; now hidden above 640 px)_
+G10. [x] "Moved most today: 4th card uses 'Artificial Electronics Intelligent Material Ltd' (2 lines desktop, 5 on phone); use short names, no 'Ltd' (as in the preview)."  _(short name without Ltd, one line with "…", full name on hover)_
+G11. [x] "Alerts: industries table pills left-aligned with the arrow far right (preview centred); industry alert text differs from 02 ('Now Ahead but slowing · Rank 2 of 37 industries'); 'Latest quarter' vs 'Sep quarter'; INDUSTRY MOVES subtitle 'Sector Rotation alerts' vs 'in industries you hold'."  _(all four as the preview; fdAlerts indMove, rankLine, quarterOf)_
+G12. [x] "Sectors: 'Media Entertainment & Publication' missing its comma."  _(nseName on every sector and industry name on the dashboard)_
+G13. [x] "Flows / Global cards 600 px vs 452 in the preview; Global leaves a big empty area under a 3-row table."  _(the preview's layout and fit: chip on the title row, small figure boxes, legend above, y-axis; the chart height follows Global (140–420 px). 600 → 477 px at 1440 (Compact 389); Global's link at the card's foot)_
+
+PHONE (375)
+G14. [x] "Greeting cut 'Good afternoo…'; Customise should be icon-only; '30-second tour' and 'Setup 2 of 5' each wrap to two lines (preview 'Setup 2/5 Continue ×')."  _(greeting alone on phone (the name from 641 px up), Customise icon-only, tour one line, chip "Setup 2/5 ▬ Continue ×" (× remembered until another step is done); at 1024 the tools move under a long greeting instead of cutting it)_
+G15. [x] "Alerts filter chips overlap ('Industry moves · 1Set by you · 0')."  _(segmented buttons never shrink under their words; the row scrolls, as the preview's does)_
+G16. [x] "Moved most today: 'L' label split from its value, uneven card heights; Today cell splits '62 / down'."  _(each trend label kept with its reading, every card the same height (106 px at 390), "62 up" / "51 down" never split)_
+
+SMALL
+G17. [x] "'Your 17 sectors' panel opens 860 px wide (spec 430)."  _(the panel opens at its normal width)_
+G18. [x] "A score shown as 80 reads 'Healthy' (rounding: number and band disagree; Strong is 80+)."  _(the dashboard's word follows the number shown: 79.6 shows 80 Strong. Open for the team: the site-wide scoreView in lib/planScore.ts takes the server's word from the unrounded score; changing it changes every page, so it is asked on the task, not changed here)_
+
+Found in the 06 rerun and fixed: "3 IPO close" → "3 IPOs close" and the IPO's name without "Limited" (Brief); the greeting cut at 1024 (tools now wrap under it); the heatmap measure never started (the grid appears after "Loading…").

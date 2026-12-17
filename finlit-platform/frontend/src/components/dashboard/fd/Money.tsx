@@ -6,20 +6,23 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { apiGet, apiSend, useQuotesFor, type Financials } from "../../../lib/api";
+import { apiSend, useQuotesFor, type Financials } from "../../../lib/api";
 import { quoteMap } from "../../../lib/globalSearch";
 import { useMfPortfolio } from "../../../lib/mfPortfolio";
 import { useEtfPortfolio } from "../../../lib/etfPortfolio";
 import { usePlanModel, usePlanPrism, scoreView } from "../../../lib/planScore";
 import { capBucket } from "../../../lib/capBuckets";
-import type { Leadership } from "../../../lib/leadership";
-import { useIndices } from "../../../lib/indices";
+import { useLeadershipList } from "../../../lib/leadership";
+import { isLive, niftyOf, useIndices } from "../../../lib/indices";
+import { useIndexCloses } from "../../../lib/fdMarket";
 import { yoyLabel, quarterEndLabel, dayMonth } from "../../../lib/dashboard";
 import { aggOf } from "../../../lib/ledger";
 import type { DashPick } from "../../../lib/dashPick";
 import type { Row } from "../../../lib/screener";
 import { MINUS, nf } from "../../../lib/format";
 import { Icon } from "../../../lib/icons";
+import { shortName } from "../../../lib/companyLabel";
+import { prismWord5 } from "../../../lib/equityTop";
 import { PrismBadge, FundScoreBadge } from "../../ScoreBadge";
 import { HideAmountsButton } from "../../../p1/hide/HideAmounts";
 import {
@@ -73,21 +76,25 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
     enabled: heldSyms.length + codes.length + etfSyms.length > 0, staleTime: 10 * 60_000, retry: false,
   });
   const pm = usePlanPrism(allSyms, model);
-  const fins = useQueries({ queries: allSyms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => financialsOf<Financials>(s), staleTime: 60_000, retry: false })) });
-  const leads = useQueries({ queries: allSyms.map((s) => ({ queryKey: ["leadership", s], queryFn: () => apiGet<Leadership>(`/api/stocks/${encodeURIComponent(s)}/leadership`), staleTime: 15 * 60_000, retry: false })) });
   const bySym = useMemo(() => new Map(rows.map((r) => [r.symbol, r])), [rows]);
+  // Task #748 rework (17 Dec 2026): the first load sent ~460 requests, one /api/stocks/{symbol}/leadership per company and one /financials per ETF
+  // (the batch has none for an ETF, so each fell back to the single route). The peer labels now come in one /api/leadership/list call (300 a piece,
+  // as the Watchlists page), and results are asked only for companies (in the price universe, or a BSE code): an ETF has no results to read.
+  const isCo = (s: string) => /^\d+$/.test(s) || bySym.has(s);
+  const fins = useQueries({ queries: allSyms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => financialsOf<Financials>(s), staleTime: 60_000, retry: false, enabled: isCo(s) })) });
+  const leadList = useLeadershipList(allSyms), leadRows = leadList.data?.available ? leadList.data.rows : null;
   const nameOf = new Map(followed.map((f) => [f.symbol, f.name]));
 
   const eqRow = (s: string, i: number): EqRow => {
     const q = qm.get(s), r = bySym.get(s), v = scoreView(pm[s]), p = pm[s] && pm[s] !== "error" ? pm[s] : null;
-    const pl = fins[i]?.data?.quarterly?.pl, l = leads[i]?.data;
+    const pl = fins[i]?.data?.quarterly?.pl, l = leadRows?.[s];
     const rev = pl ? yoyLabel(pl.rows.revenue, pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
     const finWhy = fins[i]?.isError ? "Results not available for this company yet" : null;
     return {
       sym: s, name: nameOf.get(s) ?? r?.name ?? null, ind: r?.cls_industry ?? r?.nse_industry ?? null, size: (capBucket(r?.market_cap ?? null)?.short as Size | undefined) ?? null,
-      price: q?.price ?? r?.price ?? null, today: q?.chg ?? r?.change_pct ?? null, prism: model === "prism" ? v.score : null, band: model === "prism" ? v.word : null, prismWhy: v.pending ? "Loading" : v.why,
+      price: q?.price ?? r?.price ?? null, today: q?.chg ?? r?.change_pct ?? null, prism: model === "prism" ? v.score : null, band: model === "prism" ? scoreWord(v) : null, prismWhy: v.pending ? "Loading" : v.why,
       st: p?.shortTerm?.word ?? null, lt: p?.longTerm?.word ?? null,
-      peer: l && l.available ? { w: PEER_WORD[l.label], rank: l.rank, of: l.peerGroup.ranked } : null,
+      peer: l && l.available ? { w: PEER_WORD[l.label], rank: l.rank, of: l.ranked } : null,
       rev: rev ? { pct: rev.pct, text: rev.text, why: finWhy ?? rev.reason } : finWhy ? { pct: null, text: null, why: finWhy } : null,
       prof: np ? { pct: np.pct, text: np.text, why: finWhy ?? np.reason } : finWhy ? { pct: null, text: null, why: finWhy } : null,
     };
@@ -128,6 +135,8 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
   const idx = useIndices();   // the market's last close, when the quotes carry no date of their own
   const priced = [...qm.values()].map((q) => q.date).filter((d): d is string => !!d).sort().pop() ?? (idx.data?.asOf ? idx.data.asOf.slice(0, 10) : null);
   const navOn = mf.data?.dataDate ?? null;
+  // task #748 rework (17 Dec 2026): mid-session the Total row said "Prices at the 17 Dec close"; while today's levels are live it says "Live 10:25 IST"
+  const liveAt = isLive(idx.data, niftyOf(idx.data)) ? new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }) : null;
   const quarter = fins.map((f) => f.data?.quarterly?.pl?.periodEnds?.slice(-1)[0]).filter((x): x is string => !!x).sort().pop() ?? null;
   const loading = quotes.isLoading || pick.holdings === undefined;
   // Task #616 rework 2 (live check of 12 Dec 2026): when the fund or ETF list could not be loaded, section 01 showed "0 funds" and a total without
@@ -143,9 +152,9 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
   }, [missing, failed.mf, failed.etf, refetchMf, refetchEtf]);
   const shown = missing ? { rows: classes.rows.map((r) => ({ ...r, share: null })), total: { ...classes.total, value: null, today: null, todayPct: null, week: null, month: null, y1: null } } : classes;
   const etfHeld = etfRows.filter((e) => e.held).length;
-  const closes = useQuery({ queryKey: ["index-closes", "NIF50"], queryFn: () => apiGet<{ rows: { d: string; c: number }[] }>("/api/indices/NIF50/history").then((r) => r.rows), staleTime: 600_000, retry: 1 });
+  const closes = useIndexCloses("NIF50");   // task #748 rework: the chart's own query, asked once for the page (lib/fdMarket)
   const ud = { eq: upDown(eq.map((r) => r.today)), mf: upDown(mfRows.map((f) => f.chg)), etf: upDown(etfRows.filter((e) => e.held).map((e) => e.chg)) };
-  return { model, eq, wl, watch, mfRows, etfRows, ud, nifty1y: yearReturn(closes.data), classes: shown, failed, missing, mfHold, etfItems, periods: P, priced, navOn, quarter: quarter ? quarterEndLabel(quarter) : null, loading, fundsLoading: mf.isLoading || etf.isLoading,
+  return { model, eq, wl, watch, mfRows, etfRows, ud, nifty1y: yearReturn(closes.data), classes: shown, failed, missing, mfHold, etfItems, periods: P, priced, liveAt, navOn, quarter: quarter ? quarterEndLabel(quarter) : null, loading, fundsLoading: mf.isLoading || etf.isLoading,
     counts: { all: heldSyms.length + mfHold.length + etfHeld, eq: heldSyms.length, mf: mfHold.length, etf: etfItems.length, watch: watch.size, etfHeld } as Record<MoneyTab | "etfHeld", number> };
 }
 export type MoneyData = ReturnType<typeof useMoney>;
@@ -206,7 +215,7 @@ export function PfPicker({ pick, onKinds }: { pick: DashPick; onKinds?: () => vo
 function UdCell({ u }: { u: { up: number; dn: number; n: number } }) {
   if (!u.n) return <span className="fd-fa" title="No move known yet">{MINUS}</span>;
   return <div className="fd-udc"><span className="fd-udb" aria-hidden="true"><i className="u" style={{ width: `${(u.up / u.n) * 100}%` }} /><i className="d" style={{ width: `${(u.dn / u.n) * 100}%` }} /></span>
-    <span><b className="fd-up">{u.up}</b> up · <b className="fd-dn">{u.dn}</b> down</span></div>;
+    <span className="fd-udt"><span><b className="fd-up">{u.up}</b> up</span> · <span><b className="fd-dn">{u.dn}</b> down</span></span></div>;
 }
 
 /** §1 The summary bar: Value · Today · 1 year · Holdings (held ETFs only; a followed ETF is not a holding). Phone: 2 × 2. */
@@ -252,7 +261,7 @@ function AllTab({ d, onTab, picked }: { d: MoneyData; onTab: (t: MoneyTab) => vo
   };
   const subOf = (k: ClassKey, r: ClassRow) => d.failed[k] ? "Could not be loaded" : k === "mf" ? `${r.count} ${r.noun}${d.navOn ? ` · NAV ${dayMonth(d.navOn)}` : ""}` : k === "etf" ? `${d.counts.etfHeld} held${d.counts.etf > d.counts.etfHeld ? ` · ${d.counts.etf - d.counts.etfHeld} followed` : ""}` : `${r.count} ${r.noun}`;
   const U = { up: d.ud.eq.up + d.ud.mf.up + d.ud.etf.up, dn: d.ud.eq.dn + d.ud.mf.dn + d.ud.etf.dn, n: d.ud.eq.n + d.ud.mf.n + d.ud.etf.n };
-  const when = d.priced ? `Prices at the ${dayMonth(d.priced)} close` : "Prices at the last close";
+  const when = d.liveAt ? `Live ${d.liveAt} IST` : d.priced ? `Prices at the ${dayMonth(d.priced)} close` : "Prices at the last close";
   const shown = rows.filter((r) => r.k === "eq" || r.count > 0);
   return (<>
     {d.missing && <p className="fd-wnone" role="status">{d.missing}</p>}
@@ -262,7 +271,7 @@ function AllTab({ d, onTab, picked }: { d: MoneyData; onTab: (t: MoneyTab) => vo
           <th scope="col" className="fd-hs">Biggest move today</th><th scope="col" className="fd-hs">1 year</th><th scope="col" className="fd-hs">Share of total</th><th scope="col" className="fd-hs"><span className="fd-vh">Open</span></th></tr></thead>
         <tbody>{shown.map((r) => (
           <tr key={r.k} className="fd-click" tabIndex={0} aria-label={`Open the ${r.label} tab`} onClick={() => onTab(r.k)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTab(r.k); } }}>
-            <td className="l"><span className="fd-an"><i className={CLASS_DOT[r.k]} aria-hidden="true" /><span><b>{r.label}</b><small>{subOf(r.k, r)}</small><small className="fd-ss">{d.ud[r.k].up} up · {d.ud[r.k].dn} down today</small></span></span></td>
+            <td className="l"><span className="fd-an"><i className={CLASS_DOT[r.k]} aria-hidden="true" /><span><b>{r.label}</b><small>{subOf(r.k, r)}</small><small className="fd-ss fd-udt"><span>{d.ud[r.k].up} up</span> · <span>{d.ud[r.k].dn} down today</span></small></span></span></td>
             <td>{r.value == null ? <span className="fd-fa" title={d.failed[r.k] ? "This list could not be loaded just now" : r.count ? "No quantity or price yet" : "None added yet"}>{MINUS}</span> : rs(r.value)}
               <span className={"s2 fd-ss " + tone(r.today)}>{r.today == null ? MINUS : rs(r.today, true)} · {pc(r.todayPct)}</span></td>
             <td className={"fd-hs " + tone(r.today)}>{r.today == null ? MINUS : rs(r.today, true)}<span className="s2">{pc(r.todayPct)}</span></td>
@@ -473,6 +482,10 @@ function Signals({ d }: { d: MoneyData }) {
     </div>);
 }
 
+/** The band word of the score as shown: the rounded number's band (Strong 80+, Healthy 65 to 79, Average 50 to 64, Weak 35 to 49, Poor below 35), so a
+ *  79.6 shown as 80 reads "Strong", never "Healthy" beside 80 (#748 rework, 17 Dec, small point 2). No score keeps its own word ("Not rated"). */
+export const scoreWord = (v: { score: number | null; word: string | null }): string | null => (v.score != null ? prismWord5(v.score) : v.word);
+
 /** §9 Moved most today: the 2 biggest gains and the 2 biggest falls of the shares in the chosen portfolios. */
 function Movers({ d, pickName }: { d: MoneyData; pickName: string | null }) {
   const mv = moversOf(d.eq);
@@ -480,10 +493,11 @@ function Movers({ d, pickName }: { d: MoneyData; pickName: string | null }) {
   return (<>
     <div className="fd-lblrow"><span className="fd-lbl">Moved most today{pickName ? ` · ${pickName}` : ""}</span><span className="fd-fa fd-small">S = short-term trend · L = long-term trend</span></div>
     <div className="fd-movers">{mv.map((h) => (
-      <Link key={h.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(h.sym)}`}>
-        <span className="fd-kt"><span>{lab(h.sym, h.name)}</span><span className={tone(h.today)}>{pc(h.today)}</span></span>
-        <span className="fd-ki">{[h.name, h.ind].filter(Boolean).join(" · ")}</span>
-        <span className="tr"><span>S</span><Trend w={h.st} why="No trend reading yet" /><span>L</span><Trend w={h.lt} why="No trend reading yet" /></span>
+      <Link key={h.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(h.sym)}`} title={[h.name ?? h.sym, h.ind].filter(Boolean).join(" · ")}>
+        {/* #748 rework (17 Dec, points 10 and 16): short names without "Ltd" on one line (the full name on hover); each trend label kept with its reading */}
+        <span className="fd-kt"><span className="fd-kn">{lab(h.sym, shortName(h.name))}</span><span className={tone(h.today)}>{pc(h.today)}</span></span>
+        <span className="fd-ki">{[shortName(h.name), h.ind].filter(Boolean).join(" · ")}</span>
+        <span className="tr"><span className="fd-trp"><span>S</span><Trend w={h.st} why="No trend reading yet" /></span><span className="fd-trp"><span>L</span><Trend w={h.lt} why="No trend reading yet" /></span></span>
       </Link>))}</div>
   </>);
 }

@@ -220,6 +220,23 @@ def test_the_move_comes_from_the_official_previous_close_when_dhans_is_wrong_or_
     assert indices.stored_prev(None, now.date()) is None and indices.stored_prev(dict(sx, date="2026-12-17"), now.date()) is None
 
 
+def test_a_bse_row_filed_a_day_late_is_not_the_previous_close():
+    """Task 748 rework (17 Dec 2026, 10:25 IST): FinEdge's Sensex row still held 15 Dec's close (84,459.91) while Nifty's row was 16 Dec's,
+    so the dashboard showed Sensex -1.12% (-945 points) at 83,514.93 against Nifty -0.11%. Dhan's previous close (16 Dec, 83,537.32) is right."""
+    now = datetime(2026, 12, 17, 10, 25, tzinfo=IST)
+    sx = dict(FEED["SNSXSENSEX"], close=84459.91, points=-142.64, date="2026-12-15")       # filed a day late
+    nf = dict(FEED["NIF50"], close=25666.7, points=-233.9, date="2026-12-16")
+    feed = {"items": [sx, nf]}
+    at = now - timedelta(seconds=20)
+    got = {("IDX_I", "51"): raw(83514.93, -22.39, at), ("IDX_I", "13"): raw(25638.45, -28.25, at)}
+    out = indices.readings(got, {"SNSXSENSEX": "51", "NIF50": "13"}, None, feed, None, now)
+    assert (out["SNSXSENSEX"]["points"], out["SNSXSENSEX"]["changePct"]) == (-22.39, -0.03)
+    assert out["NIF50"]["points"] == -28.25
+    assert indices.last_session(feed["items"], now.date()).isoformat() == "2026-12-16"
+    assert indices.stored_prev(sx, now.date(), indices.last_session(feed["items"], now.date())) is None
+    assert indices.stored_prev(dict(sx, date="2026-12-16", close=83537.32), now.date(), indices.last_session(feed["items"], now.date())) == 83537.32
+
+
 # ------------------------------------------------------------------ the endpoint
 
 async def test_one_batched_call_serves_every_visitor_and_dhan_levels_replace_finedges(monkeypatch):

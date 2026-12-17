@@ -145,9 +145,9 @@ describe("task #748 §07 · the section", () => {
     expect(screen.getByRole("button", { name: /Sector Pulse states/ })).toBeTruthy();
     const rows = [...document.querySelectorAll(".fd-sc-t tbody tr")].map((r) => [...r.querySelectorAll("td")].map((t) => t.textContent));
     expect(rows).toEqual([
-      ["Oil Gas & Consumable Fuels1 industry · 1 share", "1", "56%", "Below trend"], ["Financial Services1 industry · 1 share", "1", "19%", "Below trend"],
+      ["Oil, Gas & Consumable Fuels1 industry · 1 share", "1", "56%", "Below trend"], ["Financial Services1 industry · 1 share", "1", "19%", "Below trend"],
       ["Information Technology1 industry · 1 share", "1", "19%", "Losing steam"], ["Power1 industry · 1 share", "1", "5.6%", "Losing steam"]]);
-    expect(screen.getByRole("link", { name: /^Oil Gas & Consumable Fuels\s*1 industry/ }).getAttribute("href")).toBe("/sectors/oil-gas?show=sectors");
+    expect(screen.getByRole("link", { name: /^Oil, Gas & Consumable Fuels\s*1 industry/ }).getAttribute("href")).toBe("/sectors/oil-gas?show=sectors");
     expect(screen.getAllByText("Below trend")[0].className).toBe("fd-tag r");
     expect(screen.getAllByText("Losing steam")[0].className).toBe("fd-tag a");
     expect(screen.getAllByText("Below trend")[1].getAttribute("title")).toBe("Last week: Losing steam");

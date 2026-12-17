@@ -77,7 +77,7 @@ describe("02 Alerts (task #748 P3: the Dashboard developer pack of 16 Dec, 01 sp
     body();
     const cells = [...document.querySelectorAll(".fd-asum .fd-sumc")].map((c) => c.textContent);
     expect(cells[0]).toBe("Results21 profit up · 0 down");
-    expect(cells[1]).toBe("Industry moves1Sector Rotation alerts");
+    expect(cells[1]).toBe("Industry moves1in industries you hold");   // #748 rework (17 Dec, point 11): the preview's words
     expect(cells[2]).toBe("Set by you11 triggered");
     expect(cells[3]).toMatch(/^Newest/);
     cleanup(); body({ ...D2, own: 0, list: D2.list.filter((a) => a.tag !== "Your alert") });   // none set, none triggered
@@ -87,10 +87,10 @@ describe("02 Alerts (task #748 P3: the Dashboard developer pack of 16 Dec, 01 sp
     body();
     expect(screen.getAllByRole("group", { name: "Which alerts" })[0].textContent).toBe("All · 4Results · 2Industry moves · 1Set by you · 1");
     expect(rows()).toEqual([
-      "Results|RELIANCEReliance Industries|Profit grew much faster than revenueLatest quarter, year on year|₹4,50,000you hold|9 Dec",
+      "Results|RELIANCEReliance Industries|Profit grew much faster than revenueSep quarter, year on year|₹4,50,000you hold|9 Dec",
       "Industry|RELIANCEReliance Industries|Sector rotation: Petroleum ProductsIndustry|₹4,50,000you hold|20 Nov",
       "Set by you|TCSTata Consultancy Services|TCS crossed ₹3,000Set by you|₹50,000you hold|5 days ago",
-      "Results|INFY|Profit +94% · revenue +35%Latest quarter, year on year|Following|6 days ago"]);
+      "Results|INFY|Profit +94% · revenue +35%Sep quarter, year on year|Following|6 days ago"]);
     expect(document.querySelector(".fd-atb tbody tr:nth-child(4) .fd-aw .fd-up")!.textContent).toBe("Profit +94%");
     fireEvent.click(screen.getByRole("button", { name: "Newest" }));
     expect(rows().map((r) => r.split("|")[1])).toEqual(["TCSTata Consultancy Services", "INFY", "RELIANCEReliance Industries", "RELIANCEReliance Industries"]);

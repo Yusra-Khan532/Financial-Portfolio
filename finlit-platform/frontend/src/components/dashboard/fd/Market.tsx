@@ -6,10 +6,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { BarSeries, CandlestickSeries, ColorType, CrosshairMode, LineSeries, LineStyle, createChart, type IChartApi, type MouseEventParams, type Time } from "lightweight-charts";
-import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { BAR_SERIES, CANDLE_SERIES } from "../../../charts/candleColours";
-import { apiGet, type ApiError } from "../../../lib/api";
-import { useIndices } from "../../../lib/indices";
+import { isLive, niftyOf, useIndices } from "../../../lib/indices";
 import { useMembers } from "../../../lib/markets";
 import { useUIMaybe } from "../../../lib/ui";
 import { Icon } from "../../../lib/icons";
@@ -19,10 +17,9 @@ import { ReadingCard, useMarketRead } from "../MarketRead";
 import { FdInfo, useFdDrawer } from "./Kit";
 import { axisPrice } from "../../screener/chartPanelParts";
 import { CHART_IX, RANGES, breadth, changeOver, dm, dmy, hasOhlc, inRange, lvl, lvl0, nextSort, pct, rangeOff, sortRows, stats, tableRows, weekly, withEmas, withLive,
-  type ChartIx, type LevelRow, type MBar, type Range, type TSort } from "../../../lib/fdMarket";
+  useIndexLevels, type ChartIx, type MBar, type Range, type TSort } from "../../../lib/fdMarket";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
-type Levels = { code: string; name: string; rows: LevelRow[]; from: string | null; to: string | null };
 type Mode = "candles" | "bars" | "line";
 type Opt = { ix: ChartIx; w: boolean; mode: Mode; range: Range };
 const MIN_BAR_SPACING = 0.05;   // as the Advanced screener chart (ChartPanel): every range fits its whole history
@@ -31,8 +28,7 @@ const readOpt = (): Opt => {
   const d: Opt = { ix: "NIF50", w: false, mode: "candles", range: "6M" };
   try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); return { ix: CHART_IX.some((x) => x.code === o.ix) ? o.ix : d.ix, w: o.w === true, mode: ["candles", "bars", "line"].includes(o.mode) ? o.mode : d.mode, range: RANGES.includes(o.range) ? o.range : d.range }; } catch { return d; }
 };
-const useHistory = (code: string) => useQuery<Levels, ApiError>({ queryKey: ["index-levels", code, 5], queryFn: () => apiGet<Levels>(`/api/indices/${encodeURIComponent(code)}/history?years=5`),
-  staleTime: 600_000, placeholderData: keepPreviousData, retry: (n, e) => e.status >= 500 && n < 1 });
+const useHistory = (code: string) => useIndexLevels(code);   // one shared query with the tile's sparkline and Your money (lib/fdMarket)
 const css = (v: string, fb: string) => { try { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || fb; } catch { return fb; } };
 const cls = (v: number | null | undefined) => (v == null || v === 0 ? undefined : v > 0 ? "fd-up" : "fd-dn");
 
@@ -41,11 +37,11 @@ export function MarketTools({ menu, rows }: { menu: ReactNode; rows: readonly Ro
   const openRead = useOpenReadings(rows), idx = useIndices(), [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!open) return; const f = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }; const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("mousedown", f); document.addEventListener("keydown", k); return () => { document.removeEventListener("mousedown", f); document.removeEventListener("keydown", k); }; }, [open]);
-  const d = idx.data, day = d?.items.find((x) => x.code === "NIF50")?.date ?? d?.asOf ?? null;
+  const d = idx.data, nifRow = niftyOf(d), day = nifRow?.date ?? d?.asOf ?? null, on = isLive(d, nifRow);   // task #748 rework: "Live" only for today's reading
   return (
     <div className="fd-m-tools fd-w-tools fd-mk-tools">
       {d && <Link className="fd-go" to="/markets">All {d.items.length} indices →</Link>}
-      {day && <span className="fd-asof" title={d?.marketOpen ? "Index levels update every minute while the market is open" : "The last close"}>{d?.marketOpen ? "Live" : "Close"} · {dm(day)}</span>}
+      {day && <span className="fd-asof" title={on ? "Index levels update every minute while the market is open" : d?.marketOpen ? "Today's levels are still loading; this is the last close" : "The last close"}>{on ? "Live" : "Close"} · {dm(day)}</span>}
       <button type="button" className="fd-ib fd-hs" aria-label="Expand The market" title="What the market adds up to" onClick={openRead}><Icon name="expand" size={16} /></button>
       <div className="fd-m-more" ref={box}>
         <button type="button" className="fd-ib" aria-label="More for The market" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="more" size={16} /></button>
