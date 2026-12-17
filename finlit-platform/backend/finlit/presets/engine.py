@@ -849,6 +849,9 @@ def run_pattern(fr: Frame, preset: Preset, cfg: Config, active: Sequence[str]) -
     # Task #394 (developer file 37): the list's day is the close the scans ran on (F3); a company whose candles end before it is left off (F4), and so
     # is a company with no trade in the last five sessions (F8)
     run_day = str(run.get("as_of") or fr.as_of.isoformat())[:10]
+    held_day = (run.get("heldAsOf") or {}).get(preset.spec)       # task #659, fault 4: the last good list, kept because tonight's read failed
+    if held_day:
+        run_day = str(held_day)[:10]
     found = [i for i in range(n) if fr.symbols[i] in hits and fr.has_prism(i)]
     if preset.spec == "tight_range":        # task #659 (RULE-CHANGES 9): a tight range counts only in a long-term uptrend (Uptrend or Strong uptrend)
         found = [i for i in found if fr.get(i, "lt_up") == 1.0]
@@ -886,6 +889,11 @@ def run_pattern(fr: Frame, preset: Preset, cfg: Config, active: Sequence[str]) -
     out["newToday"] = sum(1 for r in rows if r["new"])
     out["leftOutCount"] = len([1 for s, _ in (run.get("left_out") or []) if s in {x for x in fr.symbols}])      # a count: the companies are in the server log, not sent to the browser
     out["cardText"] = preset.card_text
+    if held_day:
+        d = date.fromisoformat(run_day)
+        out["heldNote"] = (f"Kept from the {d.day} {d.strftime('%b')} close: the three-year prices this list reads could not be read at the last run. "
+                           "It is worked out again at the next run.")
+        out["notes"] = out.get("notes", []) + [out["heldNote"]]
     if not run:
         out["emptyText"] = "The nightly chart-pattern run has not been made yet. Check back after the next evening update."
     elif not rows:
