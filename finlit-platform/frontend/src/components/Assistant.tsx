@@ -52,6 +52,7 @@ const KEY_FIGURE_QS = ["C.6.Q22", "C.5.Q18"];   // valuation ratios, then ROE / 
 /** Task #628: the conversation follows a new answer only while the reader is within this many pixels of the bottom. */
 const NEAR_END = 80;
 
+import { useBackClose } from "../lib/backClose";
 import { ASK_CONTEXT, OPEN_AI, answeredContext, askContext, clearAskContext, takePendingQuestion, type AskContext } from "./assistantEvents";
 import { AskWorldBlock } from "./world/AskWorld";   // Global Desk Part 20 (task #649): FinLit AI opened about a world story, driver, heat map or links
 import { pageForAsk } from "../lib/worldAsk";
@@ -211,10 +212,23 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
         else if (!e.shiftKey && (at === last || !win.current.contains(at))) { e.preventDefault(); first.focus(); }
         return;
       }
-      if (e.key !== "Escape") return; if (big) setBig(false); else setOpen(false);
-    };   // Esc leaves the full window first
+      if (e.key !== "Escape") return; setOpen(false);
+    };   // task #660 (GS-8): Esc closes the panel, from the full window too (it only left the full window before; the panel stayed)
     document.addEventListener("keydown", k); return () => document.removeEventListener("keydown", k);
   }, [open, big]);
+  useBackClose(open, () => setOpen(false));   // task #660 (GS-8): the phone's Back closes the panel instead of leaving the page
+  useEffect(() => {   // task #660 (GS-8): the focus moves into the panel when it opens (the question box; on a touch screen the panel itself, so the
+    if (!open) return;  // keyboard does not jump up) and back to the button that opened it when it closes
+    const from = document.activeElement as HTMLElement | null;
+    const t = window.setTimeout(() => {
+      const w = win.current;
+      if (!w || w.contains(document.activeElement)) return;
+      const touch = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+      const box = touch ? null : (field.current ?? topField.current);
+      if (box && box.offsetParent !== null) box.focus(); else w.focus();
+    }, 0);
+    return () => { window.clearTimeout(t); if (from && from !== document.body && from.isConnected) from.focus?.(); };
+  }, [open]);
   useEffect(() => {   // the page behind a full window does not scroll
     if (!open || !big) return;
     const o = document.body.style.overflow; document.body.style.overflow = "hidden"; return () => { document.body.style.overflow = o; };
@@ -512,7 +526,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     <>
       {open && big && <div className="aif-scrim" aria-hidden="true" onClick={() => setOpen(false)} />}{/* the founder, 25 Nov 2026: a pop-up over the page, not the whole page */}
       {open && (
-        <section className={"ai aif" + (big ? " full" : "") + (big && !menuOpen ? " nomenu" : "")} ref={win} role="dialog" aria-modal={big || undefined} aria-label="FinLit AI assistant">
+        <section className={"ai aif" + (big ? " full" : "") + (big && !menuOpen ? " nomenu" : "")} ref={win} tabIndex={-1} role="dialog" aria-modal={big || undefined} aria-label="FinLit AI assistant">
           {big && !menuOpen && <button type="button" className="aif-unfold" onClick={() => setMenuOpen(true)} aria-label="Show the menu" title="Show the menu"><Icon name="bars" /></button>}
           {big && menuOpen && <aside className="aif-side" aria-label="FinLit AI menu">
             <div className="aif-brand"><Icon name="bars" /><b>FinLit</b><span>AI</span><button type="button" className="aif-fold" onClick={() => setMenuOpen(false)} aria-label="Hide the menu" title="Hide the menu"><Icon name="bars" /></button></div>
