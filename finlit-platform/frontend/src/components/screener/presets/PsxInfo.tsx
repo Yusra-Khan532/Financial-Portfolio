@@ -54,7 +54,7 @@ export const INFO_ASON = "Pick any close of the last 2 months to see this screen
 export const INFO_ASON_GAINERS = "Pick any close of the last 2 months to see Top gainers as they stood that day: who had joined in the period before it, and how far each had risen by that close.";
 export const INFO_LEFT = "Companies that were on this list in the last 2 months and are not on it now: when they joined and left, how many sessions they stayed, the price change while on the list, and the reason in words.";
 export const INFO_BAND_LIST = "When each company joined this list, and how its share price has moved since, with NIFTY 500 over the same days.";
-export const INFO_BAND_SECTOR = "Each company's industry as Sector Pulse and Sector Rotation read it, and how the company compares with its peers. These come from the weekly sector run: the date is in the heading.";
+export const INFO_BAND_SECTOR = "Each company's industry as Sector Pulse and Sector Rotation read it, and how the company compares with its peers. These come from the daily sector run (daily since 5 Dec): the date is in the heading.";
 /** The industry board's i (task #243 round 3b): the four corners and the Pulse states, and how picking a chip works. */
 export const INFO_BOARD = `Each chip is one industry on this list, with how many of its companies are here. Sector Rotation's corners: Ahead and gaining, Ahead but slowing, Behind but gaining, Behind and slowing (against the average industry, over 6 months and the last month). Sector Pulse's states: ${PULSE_TOOLTIP} Pick a chip to show only that industry; pick it again, or Clear all, to show every one.`;
 export const INFO_BAND_SCREEN = "Where each company came from and how far its price has risen since it joined.";

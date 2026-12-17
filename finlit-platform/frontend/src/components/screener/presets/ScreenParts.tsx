@@ -22,6 +22,7 @@ import { useOutside } from "../../../lib/outside";
 import { SortTh } from "../../SortTh";
 import { sortRows, nextSort, type SortState, type SortVal } from "../../../lib/tableSort";
 import { afterDot, capFirst } from "../../../lib/dots";
+import { CAP_BUCKETS } from "../../../lib/capBuckets";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "16 Nov" from "2026-11-16". */
@@ -46,7 +47,8 @@ export const INFO_PAST = "A past date shows the list as it stood after that clos
 /** P3: the date bar. `sessions` latest first; `asOn` null for the latest list. */
 /** Task #504 (developer file 45, S14): the bar sits under the screen's title as one line with no box (`psx3-meta`), the eyebrow at its start; the facts
  *  ("in brief") moved to the strip under the header. For the latest list a green dot sits in the date button and the pill is hidden by CSS. */
-export function DateBar({ sessions, asOn, setAsOn, list, eyebrow }: { sessions: HistorySession[]; asOn: string | null; setAsOn: (d: string | null) => void; list: PresetDetail["list"]; eyebrow?: ReactNode }) {
+/** Task #659: `match` ("29 of 177 match", N3) stands for the count while filters are on; the (i) keeps to its last word (faults 28, 68); an empty list has no "+0 joined" (50). */
+export function DateBar({ sessions, asOn, setAsOn, list, eyebrow, match }: { sessions: HistorySession[]; asOn: string | null; setAsOn: (d: string | null) => void; list: PresetDetail["list"]; eyebrow?: ReactNode; match?: string | null }) {
   const [open, setOpen] = useState(false), [act, setAct] = useState(0);
   const btn = useRef<HTMLButtonElement>(null), box = useRef<HTMLUListElement>(null), lid = useId();
   const latest = sessions.find((s) => s.status === "latest" || s.saved !== false) ?? sessions[0];
@@ -70,6 +72,7 @@ export function DateBar({ sessions, asOn, setAsOn, list, eyebrow }: { sessions: 
   const label = (s: HistorySession) => (s.status === "latest" ? `Latest · ${capFirst(day(s.date))}` : day(s.date));
   const curS = sessions.find((s) => s.date === cur);
   const figs = list && list.date === cur ? list : null;
+  const info = <PsxInfo text={INFO_PAST} label="List as on" />;
   return (
     <div className={"psx3-date" + (eyebrow ? " psx3-meta" : "") + (past ? " is-past" : "")} role="group" aria-label="List as on">
       {eyebrow}
@@ -88,10 +91,11 @@ export function DateBar({ sessions, asOn, setAsOn, list, eyebrow }: { sessions: 
       <span className={"psx3-pill" + (past ? " is-past" : "")}>{past ? <>Past list · As it stood after the {day(cur)} close</> : sessions.filter((s) => s.saved).length === 1
         ? <><i aria-hidden="true" />New screen · First list, after the {day(cur)} close</>          /* task #243 (pack R5): the screen's only saved list */
         : <><i aria-hidden="true" />Latest list · After the {day(cur)} close</>}</span>
-      {figs && <span className="psx3-figs" aria-live="polite"><b>{nf(figs.count, 0)}</b> {figs.count === 1 ? "company" : "companies"}
-        {figs.prev && figs.rulesUpdated ? <> · Rules updated on {day(cur)} <PsxInfo text={INFO_RULES} label="Rules updated" /></>
-          : figs.prev ? <> · <span className="psx3-j">+{nf(figs.joined ?? 0, 0)} joined</span> · {capFirst(nf(figs.left ?? 0, 0))} left since {day(figs.prev)}</> : <> · First saved list</>}</span>}
-      <PsxInfo text={INFO_PAST} label="List as on" />
+      {match ? <span className="psx3-figs fl-match" aria-live="polite"><b>{match}</b> <span className="pz-nw">{info}</span></span>
+        : figs ? <span className="psx3-figs" aria-live="polite"><b>{nf(figs.count, 0)}</b> {figs.count === 1 ? "company" : "companies"}
+        {figs.count === 0 ? <> {info}</> : figs.prev && figs.rulesUpdated ? <> · Rules updated on <span className="pz-nw">{day(cur)} <PsxInfo text={INFO_RULES} label="Rules updated" /> {info}</span></>
+          : figs.prev ? <> · <span className="psx3-j">+{nf(figs.joined ?? 0, 0)} joined</span> · {capFirst(nf(figs.left ?? 0, 0))} left since <span className="pz-nw">{day(figs.prev)} {info}</span></> : <> · First saved <span className="pz-nw">list {info}</span></>}</span>
+        : info}
       {past && <button type="button" className="fgx-link psx3-back" onClick={() => setAsOn(null)}>Back to the latest list</button>}
     </div>);
 }
@@ -135,7 +139,7 @@ export function FilterMenus({ d, f, onAddRule }: { d: PresetDetail; f: FilterSet
   return (<>
     {(sizes.length > 1 || bar.sizes.length > 0) && (
       <Dropdown label={bar.sizes.length ? `Market cap · ${capFirst(bar.sizes.length === 1 ? bar.sizes[0] : bar.sizes.length)}` : "Market cap"} on={bar.sizes.length > 0}>
-        {sizes.map((z) => <Opt key={z} checked={bar.sizes.includes(z)} onChange={() => set({ ...bar, sizes: flip(bar.sizes, z) })} label={`${z} cap`} n={fc.sizes[z] ?? 0} />)}
+        {sizes.map((z) => <Opt key={z} checked={bar.sizes.includes(z)} onChange={() => set({ ...bar, sizes: flip(bar.sizes, z) })} label={`${z} cap`} n={fc.sizes[z] ?? 0} desc={CAP_BUCKETS.find((b) => b.short === z)?.range} />)}
       </Dropdown>)}
     <AdvScreenMenus d={d} bar={bar} set={set} />{/* task #258 (SPEC §2): Macro sector · Sector · Industry · Prism score */}
     <Dropdown label={nMore ? `More filters · ${capFirst(nMore)}` : "More filters"} on={nMore > 0} wide>
@@ -154,7 +158,7 @@ export function FilterMenus({ d, f, onAddRule }: { d: PresetDetail; f: FilterSet
 }
 
 /** P4: the filters that are on, as chips with ×, then Clear all. */
-export function FilterChips({ f }: { f: FilterSet }) {
+export function FilterChips({ f, once = false }: { f: FilterSet; once?: boolean }) {
   const { bar, set } = f;
   const chips: { k: string; label: string; off: () => void }[] = [
     ...(bar.q.trim() ? [{ k: "q", label: `“${bar.q.trim()}”`, off: () => set({ ...bar, q: "" }) }] : []),
@@ -172,9 +176,10 @@ export function FilterChips({ f }: { f: FilterSet }) {
     ...advChips(bar, set),           // task #258: the levels, Prism words, ranges and trend words
   ];
   if (!chips.length) return null;
+  const listed = once ? chips.filter((c) => c.k === "q") : chips;       // task #659 (N8): each filter shows once, on its button
   return (
     <div className="psx3-chips" role="group" aria-label="Filters on">
-      {chips.map((c) => <span key={c.k} className="psx3-chip">{c.label}<button type="button" onClick={c.off} aria-label={`Remove ${c.label}`}>×</button></span>)}
+      {listed.map((c) => <span key={c.k} className="psx3-chip">{c.label}<button type="button" onClick={c.off} aria-label={`Remove ${c.label}`}>×</button></span>)}
       <button type="button" className="fgx-link" onClick={() => set(NO_BAR)}>Clear all</button>
     </div>);
 }
@@ -189,6 +194,7 @@ export function IndustryBoard({ board, on, onPick }: { board: BoardChip[]; on: s
   const total = board.reduce((a, c) => a + c.n, 0);
   const top = board.slice(0, BOARD_SHOWN), more = board.slice(BOARD_SHOWN);
   const moreOn = more.find((c) => !!c.slug && c.slug === on) ?? null;
+  const [all, setAll] = useState(false);
   const chip = (c: BoardChip) => {
     const pressed = !!c.slug && on === c.slug;
     return <button key={c.slug ?? "none"} type="button" className={"fgx-chip psx-chip psx3-ind1" + (pressed ? " is-on" : "")} aria-pressed={c.slug ? pressed : undefined} disabled={!c.slug}
@@ -198,9 +204,8 @@ export function IndustryBoard({ board, on, onPick }: { board: BoardChip[]; on: s
     <div className="psx-opts psx3-board" role="group" aria-label={`Industries on this list: ${board.length}, ${total} ${total === 1 ? "company" : "companies"}`}>
       <span className="psx-optk">Industries on this list <small>{nf(board.length, 0)}</small></span>
       <span className="psx-optrow" role="presentation">{top.map(chip)}</span>
-      {more.length > 0 && <Dropdown label={moreOn ? moreOn.name : `+${nf(more.length, 0)} more`} on={!!moreOn}>
-        {more.map((c) => <Opt key={c.slug ?? "none"} type="radio" name="psx3-more-ind" checked={!!c.slug && c.slug === on} onChange={() => c.slug && onPick(c)} label={c.name} n={c.n} desc={c.slug ? reading(c) || undefined : "Not classified"} />)}
-      </Dropdown>}
+      {more.length > 0 && (all || moreOn ? <span className="psx-optrow" role="presentation">{more.map(chip)}</span>
+        : <button type="button" className="fgx-link fl-showall" onClick={() => setAll(true)}>Show all {nf(board.length, 0)}</button>)}
       <PsxInfo label="Industries on this list" text={<span className="psx3-about"><span>{INFO_BOARD}</span>
         <span role="list">{board.filter((c) => c.slug).map((c) => <span role="listitem" key={c.slug!}><b className="psx3-bname">{c.name}</b>: {reading(c) || `${MINUS} no reading`}</span>)}</span></span>} />
     </div>);
@@ -224,7 +229,8 @@ export const compareWhy = (n: number, max: number): string | null => (n > max ? 
 
 /** P10: the whole list, every column, over the full window. Esc, the bar's button or the toolbar button close it; the page scroll is held while it is open. */
 /** Task #659 (C19): one pinned header block (the bar and the table's heading rows stay at the top while the rows scroll), all rows, an "Every column" switch. */
-export function ExpandLayer({ title, line, onClose, children, every }: { title: string; line: string; onClose: () => void; children: ReactNode; every?: { on: boolean; set: (on: boolean) => void } }) {
+/** Task #659 (fault 38): `tools` puts the list's search and filters in the full table too. */
+export function ExpandLayer({ title, line, onClose, children, every, tools }: { title: string; line: string; onClose: () => void; children: ReactNode; every?: { on: boolean; set: (on: boolean) => void }; tools?: ReactNode }) {
   const close = useRef<HTMLButtonElement>(null), body = useRef<HTMLDivElement>(null);
   useScreenTable(body, ".psx3-xbody");          // task #504 (S15): the same depth cues and long headings as the page's table box
   useEffect(() => {
@@ -238,6 +244,7 @@ export function ExpandLayer({ title, line, onClose, children, every }: { title: 
       <div className="psx3-xbar"><b>{title}</b><span>{line}</span>
         {every && <label className="fl-every"><input type="checkbox" role="switch" checked={every.on} onChange={(e) => every.set(e.target.checked)} /> Every column</label>}
         <button ref={close} type="button" className="btn" onClick={onClose}>Close full table ✕</button></div>
+      {tools && <div className="psx3-tools fl-xtools" role="toolbar" aria-label="Search and filter the full table">{tools}</div>}
       <div ref={body} className="psx3-xbody">{children}</div>
     </div>);
 }
@@ -275,7 +282,7 @@ export function LeftDrop({ rows, counts, asOn, latest, first, mode, setMode }: {
         <div className="scr-tw"><table className="scr-t psx3-lt">
           <thead><tr>{LEFT_COLS.map(([k, l]) => <SortTh key={k} k={k} label={l} sort={sort} onSort={(c) => setSort((s) => nextSort(s, c))} className={k === "lists" || k === "chg" ? "num" : undefined} />)}</tr></thead>
           <tbody>{shown.map((r) => <tr key={r.symbol + r.left_on}>
-            <td><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.symbol}</Link></td><td>{day(r.added_on)}</td><td>{day(r.left_on)}</td>
+            <td><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.symbol}</Link></td><td>{day(r.added_on) || MINUS}</td><td>{day(r.left_on) || MINUS}</td>
             <td className="num">{r.lists_on ?? r.sessions ?? MINUS}</td>
             <td className="num">{r.change_pct == null ? <span title="No saved price for one of the two days">{MINUS}</span> : <span className={r.change_pct >= 0 ? "up" : "dn"}>{signed(r.change_pct)}%</span>}</td>
             <td>{r.reason || <span className="psx3-muted">Not stated</span>}</td></tr>)}</tbody>

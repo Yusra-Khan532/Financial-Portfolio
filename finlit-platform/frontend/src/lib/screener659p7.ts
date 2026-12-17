@@ -61,3 +61,6 @@ export const oneTerm = (s: string): string => s.replace(/\bNifty 500\b/g, "NIFTY
 /** N9: NSE's sector names with their commas ("Oil, Gas & Consumable Fuels", "Media, Entertainment & Publication"). */
 const COMMA: [RegExp, string][] = [[/^Oil,? Gas & Consumable Fuels$/i, "Oil, Gas & Consumable Fuels"], [/^Media,? Entertainment & Publication$/i, "Media, Entertainment & Publication"]];
 export const sectorName = (s: string | null | undefined): string => { const t = String(s ?? "").trim(); for (const [re, v] of COMMA) if (re.test(t)) return v; return t; };
+
+/** Fault 42: the industry a row shows in List + chart, the same name the Industry filter uses (cls_industry), then the older sector field. */
+export const industryOf = (r: Record<string, unknown>): string => (typeof r.cls_industry === "string" && r.cls_industry.trim() ? r.cls_industry.trim() : typeof r.sector === "string" ? sectorName(r.sector) : "");

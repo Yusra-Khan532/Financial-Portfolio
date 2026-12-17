@@ -82,10 +82,8 @@ describe("S19 on an open screen", () => {
     const h = heads(table);
     for (const gone of ["Report", "Market cap", "Added", "Prism rating", "Rating status"]) expect(h).not.toContain(gone);
     expect([...table.querySelectorAll("thead th")].some((th) => /^(3 months|Report|Chart and report)/.test(th.textContent!.trim()))).toBe(false);
-    fireEvent.click(screen.getByRole("button", { name: /^from the 4 pillars/ }));     // task #659 (C14): the pillars fold away until opened
-    expect(heads(table)).toContain("Growth");
-    const g = screen.getByRole("button", { name: "Sort by Fundamental growth score" });
-    expect(g.getAttribute("title")).toBe("Fundamental growth score");
+    // task #659 (fault 21): the pillars open from the Columns menu, not a link in the header
+    expect(screen.queryByRole("button", { name: /^from the 4 pillars/ })).toBeNull();
     expect([...table.querySelectorAll("thead tr.psx3-g th")].some((th) => th.textContent!.startsWith("On this list"))).toBe(true);
   });
   it("the rows: rank and tick box in one cell, size first in the company line, 'since 11 Nov' inside Since added, the word under the score", async () => {
@@ -100,7 +98,7 @@ describe("S19 on an open screen", () => {
     expect(tr[0].querySelector(".psx-sel, td.psx-rep")).toBeNull();
     const line = tr[0].querySelector("td.psx-co small, .psx3-co small")?.textContent ?? "";
     expect(line).toMatch(/^Large cap/);
-    expect(tr[0].querySelector(".psx3-since")!.textContent).toBe("since 11 Nov");
+    expect(tr[0].querySelector(".psx3-since")!.textContent).toBe("11 Nov");   // task #659 (faults 22, 70): the gain, then the day it was added
     // task #542 item 54: the score is the one badge, its word inside it (provisional after the word)
     expect(tr[0].querySelector(".sbx .sbx-w")!.textContent).toBe("Strong");
     expect(tr[1].querySelector(".sbx .sbx-w")!.textContent).toBe("Average");

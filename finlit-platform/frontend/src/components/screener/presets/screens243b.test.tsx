@@ -36,7 +36,7 @@ describe("P3: List as on", () => {
   it("↓ skips the day not saved, Enter picks; a past date gives the gold pill, the day's figures and Back to the latest list; Esc closes", () => {
     render(<Bar />);
     expect(document.querySelector(".psx3-pill")!.textContent).toBe("Latest list · After the 17 Nov close");
-    expect(document.querySelector(".psx3-figs")!.textContent).toBe("145 companies · +9 joined · 14 left since 16 Nov");
+    expect(document.querySelector(".psx3-figs")!.textContent).toBe("145 companies · +9 joined · 14 left since 16 Nov i");   // task #659 (faults 28, 68): the i inside the line, with its last word
     fireEvent.click(screen.getByRole("button", { name: /Latest · 17 Nov/ }));
     const box = screen.getByRole("listbox");
     fireEvent.keyDown(box, { key: "ArrowDown" });
@@ -44,7 +44,7 @@ describe("P3: List as on", () => {
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(document.querySelector(".psx3-date")!.className).toContain("is-past");
     expect(document.querySelector(".psx3-pill")!.textContent).toBe("Past list · As it stood after the 16 Nov close");
-    expect(document.querySelector(".psx3-figs")!.textContent).toBe("150 companies · +7 joined · 12 left since 13 Nov");
+    expect(document.querySelector(".psx3-figs")!.textContent).toBe("150 companies · +7 joined · 12 left since 13 Nov i");   // task #659 (faults 28, 68)
     fireEvent.click(screen.getByRole("button", { name: /16 Nov/ }));
     const b2 = screen.getByRole("listbox");
     fireEvent.keyDown(b2, { key: "ArrowDown" }); fireEvent.keyDown(b2, { key: "ArrowDown" });    // 13 Nov, then past 12 Nov (not saved) to 11 Nov
@@ -64,7 +64,7 @@ describe("P4: filters", () => {
     // task #258 (SPEC §2): an Advanced screen's row is Market cap · Macro sector · Sector · Industry · Prism score · More filters
     expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Market cap ▾", "Macro sector ▾", "Sector ▾", "Industry ▾", "Prism score ▾", "More filters ▾"]);
     fireEvent.click(screen.getByRole("button", { name: /Market cap/ }));
-    expect(screen.getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["Large cap40", "Mid cap60", "Small cap45"]);
+    expect(screen.getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["Large capAbove ₹75,000 Cr40", "Mid cap₹25,000–75,000 Cr60", "Small cap₹10,000–25,000 Cr45"]);   // task #659 (N13): each size with its ₹ range
     fireEvent.click(screen.getByRole("checkbox", { name: /Small cap/ }));
     expect(screen.getByRole("checkbox", { name: /Small cap/ })).toBeTruthy();            // still open
     expect(screen.getByRole("button", { name: /Market cap · Small/ }).className).toContain("is-on");
