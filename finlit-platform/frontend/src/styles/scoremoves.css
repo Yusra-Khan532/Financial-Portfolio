@@ -13,11 +13,8 @@
 /* every recorded day is a dot on its line and a small tick under the chart; the chart can be read with the arrow keys */
 .scm-dot { cursor: crosshair; } .scm-dot.carried { fill-opacity: 1; } .scm-rug { stroke: var(--border-strong); stroke-width: 1; }
 .scm-panel svg:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: var(--r-ctl); }
-/* on a phone the chart keeps a readable width (it scrolls sideways) so the dots, ticks and dates stay clear (task #502: the day's figures are in the legend) */
-@media (max-width: 640px) {
-  .scm-panel { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .scm-panel svg { min-width: 560px; }
-}
+/* task #725 rework (17 Dec 2026): no phone minimum width and no sideways scroll; ScoreMoves draws each chart at its card's own width, so the axis
+   values, the latest days and the whole line show at 375 px with 12 px text (it was 560 px wide in a 317 px card, the right part hidden) */
 /* task #126: one card per group. Fundamental (the four business scores, 0 to 100) and Technical (the two technical views, −100 to +100), each with its tag,
    its title, a line that says how it moves, its own key with the change in the period, its chart and, for the business scores, how to read the dots */
 .scm-grp { margin: 14px 0 0; padding: 14px 16px 12px; border: 1px solid var(--border); border-top: 3px solid var(--grp); border-radius: var(--r-ctl); background: var(--s1); }
