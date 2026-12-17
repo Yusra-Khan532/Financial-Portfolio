@@ -285,7 +285,7 @@ function Details({ r }: { r: Row }) {
 function CoCell({ r }: { r: Row }) {
   const l = coLines(r);
   return <div className="r7-coc"><span className="r7-lg" style={{ background: TINTS[(r.symbol.charCodeAt(0) + r.symbol.length) % TINTS.length] }} aria-hidden="true">{initials(r)}</span>
-    <div className="r7-co-t"><div className="r7-l1"><Link className="r7-nm" to={`/stocks/${encodeURIComponent(r.symbol)}#quarter`} title={l.title}>{l.title}</Link>{r.cap && <span className="r7-sz">{r.cap}</span>}</div>
+    <div className="r7-co-t"><div className="r7-l1"><Link className="r7-nm" to={`/stocks/${encodeURIComponent(r.symbol)}#quarter`} title={l.full}>{l.title}</Link>{r.cap && <span className="r7-sz">{r.cap}</span>}</div>
       <div className="r7-l2" title={l.sub}>{l.sub}</div></div></div>;
 }
 
@@ -432,7 +432,7 @@ function Card({ r, open, onToggle, c }: { r: Row; open: boolean; onToggle: () =>
   return <article className={"r7-card" + (open ? " on" : "")}>
     <button type="button" className="r7-pc-top" aria-expanded={open} onClick={onToggle}>
       <span className="r7-lg" style={{ background: TINTS[(r.symbol.charCodeAt(0) + r.symbol.length) % TINTS.length] }} aria-hidden="true">{initials(r)}</span>
-      <span className="r7-pc-n"><span className="r7-l1"><span className="r7-nm">{l.title}</span>{r.cap && <span className="r7-sz">{r.cap}</span>}</span><span className="r7-l2">{l.sub}</span></span>
+      <span className="r7-pc-n"><span className="r7-l1"><span className="r7-nm" title={l.full}>{l.title}</span>{r.cap && <span className="r7-sz">{r.cap}</span>}</span><span className="r7-l2">{l.sub}</span></span>
       <span className={"r7-cv" + (open ? " on" : "")}><Chevron size={16} /></span>
     </button>
     {k.kind === "none" ? <p className="r7-nofig">{noneLine(r)}</p> : locked ? <p className="r7-nofig">Figures are part of every paid plan. <LockBtn c={c} /></p> : <>

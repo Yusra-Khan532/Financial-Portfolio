@@ -23,7 +23,8 @@ import { MINUS, nf } from "../../../lib/format";
 import { Icon } from "../../../lib/icons";
 import { shortName } from "../../../lib/companyLabel";
 import { prismWord5 } from "../../../lib/equityTop";
-import { PrismBadge, FundScoreBadge } from "../../ScoreBadge";
+import { FundScoreBadge } from "../../ScoreBadge";
+import { prismWordBand } from "../../../lib/scoreBands";
 import { HideAmountsButton } from "../../../p1/hide/HideAmounts";
 import {
   CLASS_LABEL, NO_FILT, SCORE_FILTERS, biggestMove, classRow, filterEq, fundWord, isFilt, middleWord, moversOf, nounOf, peerSignal, profitSignal, scoreSpread,
@@ -87,12 +88,13 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
 
   const eqRow = (s: string, i: number): EqRow => {
     const q = qm.get(s), r = bySym.get(s), v = scoreView(pm[s]), p = pm[s] && pm[s] !== "error" ? pm[s] : null;
+    const score = v.score != null && p?.final != null ? prism1(p.final) : null;   // the stored score to one decimal (scoreView rounds it to a whole number)
     const pl = fins[i]?.data?.quarterly?.pl, l = leadRows?.[s];
     const rev = pl ? yoyLabel(pl.rows.revenue, pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
     const finWhy = fins[i]?.isError ? "Results not available for this company yet" : null;
     return {
       sym: s, name: nameOf.get(s) ?? r?.name ?? null, ind: r?.cls_industry ?? r?.nse_industry ?? null, size: (capBucket(r?.market_cap ?? null)?.short as Size | undefined) ?? null,
-      price: q?.price ?? r?.price ?? null, today: q?.chg ?? r?.change_pct ?? null, prism: model === "prism" ? v.score : null, band: model === "prism" ? scoreWord(v) : null, prismWhy: v.pending ? "Loading" : v.why,
+      price: q?.price ?? r?.price ?? null, today: q?.chg ?? r?.change_pct ?? null, prism: model === "prism" ? score : null, band: model === "prism" ? scoreWord({ score, word: v.word }) : null, prismWhy: v.pending ? "Loading" : v.why,
       st: p?.shortTerm?.word ?? null, lt: p?.longTerm?.word ?? null,
       peer: l && l.available ? { w: PEER_WORD[l.label], rank: l.rank, of: l.ranked } : null,
       rev: rev ? { pct: rev.pct, text: rev.text, why: finWhy ?? rev.reason } : finWhy ? { pct: null, text: null, why: finWhy } : null,
@@ -112,7 +114,7 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
   const mfItems: Item[] = mfHold.map((h) => ({ key: String(h.code), value: h.current, chg: h.change?.pct ?? null, w: P?.funds[String(h.code)]?.w ?? null, m: P?.funds[String(h.code)]?.m ?? null, y: h.returns?.r1y ?? null }));
   const etfIt: Item[] = etfItems.map((e) => ({ key: e.symbol, value: e.value ?? null, chg: e.changePct ?? null, w: P?.etfs[e.symbol]?.w ?? null, m: P?.etfs[e.symbol]?.m ?? null, y: e.ret1y ?? null }));
   const scored = eq.filter((r) => r.prism != null);
-  const avgPrism = scored.length ? Math.round(scored.reduce((a, r) => a + (r.prism as number), 0) / scored.length) : null;
+  const avgPrism = scored.length ? prism1(scored.reduce((a, r) => a + (r.prism as number), 0) / scored.length) : null;
   const sum = mf.data?.summary;
   // task #748 (pack 01 §5, §6): one row per fund (a second folio of the same scheme says so) and per ETF (a followed one, with no quantity, says "Followed")
   const seen = new Map<number, number>();
@@ -124,7 +126,7 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
   const etfRows = etfItems.map((e) => { const held = e.held ?? (e.qty ?? 0) > 0, v = held ? e.value ?? null : null, c = e.changePct ?? null;
     return { sym: e.symbol, name: e.name ?? null, tracks: e.tracks?.label ?? null, held, value: v, chg: c, rs: v != null && c != null ? v - v / (1 + c / 100) : null, y1: e.ret1y ?? null, y1Why: e.ret1yWhy ?? null }; });
   const classes = withShares([
-    classRow("eq", eqItems, { score: model === "prism" ? { kind: "prism", value: avgPrism, label: avgPrism == null ? null : avgPrism >= 80 ? "Strong" : avgPrism >= 65 ? "Healthy" : avgPrism >= 50 ? "Average" : "Weak", locked: false,
+    classRow("eq", eqItems, { score: model === "prism" ? { kind: "prism", value: avgPrism, label: avgPrism == null ? null : prismWord5(avgPrism), locked: false,
       why: avgPrism == null ? (!heldSyms.length ? "No shares added yet." : eq.some((r) => /could not be loaded/.test(r.prismWhy ?? "")) ? "The FinLit Prism scores could not be loaded. Try again in a moment." : eq.some((r) => r.prismWhy === "Loading") ? "Loading" : "FinLit Prism has not rated your shares yet.") : `Average of your ${scored.length} rated ${scored.length === 1 ? "share" : "shares"}` }
       : { kind: "prism", value: null, label: null, locked: true, why: "FinLit Prism comes with a plan that has it." },
       st: middleWord(eq.map((r) => r.st)), lt: middleWord(eq.map((r) => r.lt)) }),
@@ -294,7 +296,7 @@ function AllTab({ d, onTab, picked }: { d: MoneyData; onTab: (t: MoneyTab) => vo
 function Pill({ r, on }: { r: EqRow; on: boolean }) {
   if (!on) return <Link className="fd-lock" to="/plans" title="FinLit Prism comes with a plan that has it">See plans</Link>;
   if (r.prism == null) return <span className="fd-fa" title={r.prismWhy ?? "FinLit Prism has not rated this company yet"}>Not rated</span>;
-  return <PrismBadge score={r.prism} label={r.band ?? ""} size="sm" />;
+  return <PrismOne score={r.prism} />;
 }
 function Trend({ w, why }: { w: string | null; why: string }) {
   return w ? <span className={"fd-tr " + trendTone(w)}><span aria-hidden="true">{trendArrow(w)}</span> {w}</span> : <span className="fd-fa" title={why}>{MINUS}<span className="fd-vh">{why}</span></span>;
@@ -435,7 +437,7 @@ function WatchTab({ d }: { d: MoneyData }) {
     {prismOn && sv.length > 0 && <>
       <div className="fd-lblrow"><span className="fd-lbl">Strong on fundamentals and value <FdInfo about="Strong on fundamentals and value" text="Stocks you follow whose fundamental score and price check both read well today. A starting point to read the company report, not a recommendation." /></span>
         <Link className="fd-go" to="/screener">Open in screener →</Link></div>
-      <div className="fd-strip">{sv.map((r) => <Link key={r.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(r.sym)}`}><span className="fd-kt"><span>{lab(r.sym, r.name)}</span><PrismBadge score={r.prism as number} label={r.band ?? ""} size="sm" /></span><span className="fd-ki">{r.name ?? ""}</span></Link>)}</div>
+      <div className="fd-strip">{sv.map((r) => <Link key={r.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(r.sym)}`}><span className="fd-kt"><span>{lab(r.sym, r.name)}</span><PrismOne score={r.prism as number} /></span><span className="fd-ki">{r.name ?? ""}</span></Link>)}</div>
     </>}
     <div className="fd-links"><Link to="/watchlist">Open Watchlists →</Link></div>
   </div>);
@@ -482,9 +484,17 @@ function Signals({ d }: { d: MoneyData }) {
     </div>);
 }
 
-/** The band word of the score as shown: the rounded number's band (Strong 80+, Healthy 65 to 79, Average 50 to 64, Weak 35 to 49, Poor below 35), so a
- *  79.6 shown as 80 reads "Strong", never "Healthy" beside 80 (#748 rework, 17 Dec, small point 2). No score keeps its own word ("Not rated"). */
-export const scoreWord = (v: { score: number | null; word: string | null }): string | null => (v.score != null ? prismWord5(v.score) : v.word);
+/** The owner's answer of 18 Dec 2026 on task #748 (small point 2), the site rule of #659: FinLit Prism is shown to one decimal and its word is the word
+ *  of that shown number (Strong 80+, Healthy 65 to 79.9, Average 50 to 64.9, Weak 35 to 49.9, Poor below 35), so 79.6 reads "79.6 Healthy", never
+ *  "80 Strong". The shared lib/planScore.ts and PrismBadge still show a whole number (#659 and #660 are changing them); the Dashboard reads the stored
+ *  score itself. No score keeps its own word ("Not rated"). */
+export const prism1 = (v: number): number => Math.round(v * 10) / 10;
+export const scoreWord = (v: { score: number | null; word: string | null }): string | null => (v.score != null ? prismWord5(prism1(v.score)) : v.word);
+/** FinLit Prism's badge on the Dashboard: the shared badge's look (.sbx, coloured by its word), the number to one decimal, the word of that number. */
+export function PrismOne({ score }: { score: number }) {
+  const n = prism1(score), word = prismWord5(n), text = `FinLit Prism ${n.toFixed(1)} out of 100: ${word}`;
+  return <span className="sbx sbx-sm" data-band={prismWordBand(n, word)} role="img" aria-label={text} title={text}><b className="sbx-n">{n.toFixed(1)}</b><span className="sbx-w">{word}</span></span>;
+}
 
 /** §9 Moved most today: the 2 biggest gains and the 2 biggest falls of the shares in the chosen portfolios. */
 function Movers({ d, pickName }: { d: MoneyData; pickName: string | null }) {

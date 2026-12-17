@@ -2,6 +2,8 @@
 // sort ranks (04 §4), the "4 things to know" (02 §33), the panel's Typical / Market / Gap figures (04 §7, C14: margin change in points), and the calendar's
 // day states and titles (04 §6). Every figure is the server's; these only word and order them. Describes; never advice.
 import type { CalDayOut } from "../../../lib/resultsCalendar";
+import { displayName } from "../../../lib/displayName";
+import { coName, dayName } from "../v710/format";
 
 export const MINUS = "−";
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -80,6 +82,10 @@ export function sortGroups(rows: GroupRow[], s: ISort): GroupRow[] {
 }
 /** First 20 groups, then all (01 §10); an open group further down is shown by showing all. */
 export const FIRST_N = 20;
+/** The groups the Industries view compares: at least 5 companies declared with figures. The tab's count uses the same rule (send-back of 17 Dec
+ *  2026, point 4: the heading said "47 groups" while the tab said "Industries 48"). */
+export const MIN_GROUP = 5;
+export const comparableGroups = <T extends { withNumbers?: number | null; declared: number }>(inds: T[]): T[] => inds.filter((i) => (i.withNumbers ?? i.declared) >= MIN_GROUP);
 export const visibleGroups = <T,>(rows: T[], all: boolean): T[] => (all ? rows : rows.slice(0, FIRST_N));
 export const showAllLabel = (n: number, all: boolean): string | null => (n <= FIRST_N ? null : all ? "Show the first 20 ▴" : `Show all ${n0(n)} groups ▾`);
 
@@ -168,7 +174,7 @@ export function dueNextLine(ahead: readonly CalDayOut[] | undefined, today: stri
   const due = ahead.filter((d) => d.date >= tomorrow && dayCounts(d).due > 0).sort((a, b) => a.date.localeCompare(b.date));
   const week = due.filter((d) => d.date <= end).reduce((t, d) => t + dayCounts(d).due, 0);
   const next = due[0];
-  return `Due in the next 7 days: ${week ? n0(week) : "none"}${next ? ` · next: ${dayTitle(next.date)}, ${next.names[0] ?? plural(dayCounts(next).due, "company", "companies")}` : ""}`;
+  return `Due in the next 7 days: ${week ? n0(week) : "none"}${next ? ` · next: ${dayTitle(next.date)}, ${next.names[0] ? dayName(next.names[0]) : plural(dayCounts(next).due, "company", "companies")}` : ""}`;
 }
 /** The month grid, Monday first: blanks before the 1st and after the last day so the weeks are whole. */
 export function monthCells(year: number, month0: number): (string | null)[] {
@@ -178,12 +184,16 @@ export function monthCells(year: number, month0: number): (string | null)[] {
   while (out.length % 7) out.push(null);
   return out;
 }
-/** A company's second line: "Full name · Industry", or "BSE 531997 · Industry" for a BSE-only company; the sector alone when the industry is not set (C3). */
+/** A company's lines (task #710 send-back of 17 Dec 2026, point 8: the company name first, as in #246). Title: the name in the site's display form;
+ *  second line: "SYMBOL · Industry", or "BSE 531997 · Industry" for a BSE-only company; the sector alone when the industry is not set (C3). The same
+ *  rule as the Companies table (v710/format.ts coLines). */
 export function coSub(r: { symbol: string; name?: string | null; industry?: string | null; sector?: string | null }): string {
   const bse = /^\d+$/.test(r.symbol);
   const ind = r.industry && !/^(Sector|Macro sector): /.test(r.industry) ? r.industry : r.sector?.replace(/^(Sector|Macro sector): /, "") || "";
-  const first = bse ? `BSE ${r.symbol}` : r.name || "";
+  const first = displayName(r.name) ? (bse ? `BSE ${r.symbol}` : r.symbol) : "";
   return [first, ind].filter(Boolean).join(" · ");
 }
-export const coTitle = (r: { symbol: string; name?: string | null }): string => (/^\d+$/.test(r.symbol) && r.name ? r.name : r.symbol);
+/** The title drops a trailing "Ltd" / "Limited" (team note of 17 Dec 2026; v710/format coName); `coFull` is the full registered name for the hover. */
+export const coFull = (r: { symbol: string; name?: string | null }): string => displayName(r.name) || coTitle(r);
+export const coTitle = (r: { symbol: string; name?: string | null }): string => coName(r.name) || (/^\d+$/.test(r.symbol) ? `BSE ${r.symbol}` : r.symbol);
 export const initials = (s: string): string => s.replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase() || "–";

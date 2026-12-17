@@ -43,13 +43,13 @@ export function EarningsCalls715() {
 
 function TopicCard({ b, on, go }: { b: CallTopic; on: boolean; go: () => void }) {
   const sh = toneShares(b.tones);
-  const names = (b.preview ?? b.list?.slice(0, 3).map((x) => x.company) ?? []).map(shown).join(", ");
+  const raw = b.preview ?? b.list?.slice(0, 3).map((x) => x.company) ?? [], names = raw.map(shown).join(", ");
   return <button type="button" className={"d7b-cc" + (on ? " on" : "")} aria-expanded={on} onClick={go}>
     <b className="d7b-cc-t">{b.label}</b>
     <span className="d7b-cc-n"><b>{count(b.companies)}</b> {b.companies === 1 ? "company" : "companies"}</span>
     {sh.length > 0 && <span className="d7b-tnbar" aria-hidden="true">{sh.map((x) => <i key={x.k} className={"d7b-tn tn-" + x.k.toLowerCase()} style={{ flex: `${x.n} 1 0%` }} title={`${x.k}: ${count(x.n)}`} />)}</span>}
     <span className="d7b-cc-e">{count(b.withEvidence)} put a figure on it</span>
-    {names && <span className="d7b-cc-names" title={names}>{names}</span>}
+    {names && <span className="d7b-cc-names" title={raw.join("; ")}>{names}</span>}
   </button>;
 }
 
@@ -64,7 +64,7 @@ function Quote({ r, ind }: { r: CallCompany; ind: string | null }) {
   const q = cleanQuote(r.evidence[0] ?? null), tone = r.tone.label;
   const more = r.keywords.length - 1;
   return <li className="d7b-cq">
-    <div className="d7b-cq-h"><b>{shown(r.company)}</b><span className="d7b-mut d7b-sm">{r.symbol}{ind ? ` · ${ind}` : ""}</span>
+    <div className="d7b-cq-h"><b title={r.company}>{shown(r.company)}</b><span className="d7b-mut d7b-sm">{r.symbol}{ind ? ` · ${ind}` : ""}</span>
       <span className="d7b-cq-m">{r.distinct != null && <span className="d7b-kd" title="Different keywords named">{r.distinct}</span>}
         {r.keywords[0] && <span className="d7b-mut d7b-sm">{r.keywords[0]}{more > 0 ? ` +${more}` : ""}</span>}
         {r.document.date && <span className="d7b-mut d7b-sm">{dShort(r.document.date)}</span>}

@@ -42,7 +42,7 @@ export function NamesBar() {
         <span className="d7-muted">Open a theme, or a name for its row in All companies.</span></p>
       {cur.boxes.length ? <div className="d7-nb-grid">{cur.boxes.map((b) => <div key={b.theme} className="d7-nb-box">
         <div className="d7-nb-bh"><button type="button" className="d7-link" onClick={() => openTheme(b.theme)}>{b.label}</button><b>{b.names.length}</b></div>
-        <div className="d7-chips">{b.names.map((x) => <Link key={x.s} className="d7-chip" to={companiesLink({ open: x.s })}>{x.n}</Link>)}</div></div>)}</div>
+        <div className="d7-chips">{b.names.map((x) => <Link key={x.s} className="d7-chip" title={x.f} to={companiesLink({ open: x.s })}>{x.n}</Link>)}</div></div>)}</div>
         : <p className="d7-muted">{cur.total ? "None of these names is placed in a theme yet." : ui.mset === "port" ? "Your portfolio has no shares yet." : "Your watchlist is empty."}</p>}
       {cur.notPlaced.length > 0 && <p className="d7-nb-np"><b>Not placed yet ({inGroup(cur.notPlaced.length)}):</b> {cur.notPlaced.join(", ")}. <span className="d7-muted">No investor presentation in the last 12 months, or no theme’s keywords in it.</span></p>}
     </div>}
