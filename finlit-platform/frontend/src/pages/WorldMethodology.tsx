@@ -12,6 +12,7 @@ import {
   PARTS, PART_LINE, PART_NAME, V2_LINE, V2_NAME, V2_PARTS, hoursText, labellerLine, laneState, scoreLine, share, shownScore, useMethodology,
   v2Figures, v2Floor, v2Shown,
   type Correction, type GoldSummary, type LaneState, type Methodology,
+  versionText,
 } from "../lib/worldQuality";
 import { FIXED_DISCLAIMER } from "../lib/pageDisclaimer";
 import "../styles/world.css";
@@ -81,8 +82,8 @@ function Gold({ g, adminOnly }: { g: GoldSummary; adminOnly?: boolean }) {
         whether it concerns India. The desk's own rules and name list are run on the same headlines and compared with the labels. Precision is the share of
         the desk's driver labels that the gold set agrees with; recall is the share of the gold set's labels the desk found.</p>
       <p className="wq-asof">
-        {s.source === "live" ? `Scored on the server on ${s.when}` : `Measured in FinLit's build checks on ${s.when}`} · N = {s.n} stories · gold set {g.version} ·
-        {" "}{g.drivers} drivers (taxonomy {g.taxonomyVersion}) · rules {s.rules}
+        {s.source === "live" ? `Scored on the server on ${s.when}` : `Measured in FinLit's build checks on ${s.when}`} · N = {s.n} stories · gold set of {versionText(g.version)} ·
+        {" "}{g.drivers} drivers (taxonomy {g.taxonomyVersion}) · rules of {versionText(s.rules)}
       </p>
       <div className="wq-scores">
         {PARTS.map((p) => {

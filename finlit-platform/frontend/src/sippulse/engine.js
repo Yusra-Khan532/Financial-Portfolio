@@ -547,7 +547,7 @@ export function mountSipPulse(host, data, opts = {}) {
     const hm = { r1: 0, r3: 0, s3: 0, f3: 0, rpf: 0, ter: 1 };
     return `<div class="spl-tablewrap"><table class="spl-rt" data-pin-head><thead><tr>${cols.map(([k, l, r]) => `<th class="${r ? "spl-r" : ""}" aria-sort="${S.sort === k ? (S.dir < 0 ? "descending" : "ascending") : "none"}"><button type="button" class="spl-sorth" data-act="sort" data-v="${k}">${l}${S.sort === k ? `<span class="spl-ar">${S.dir < 0 ? "▼" : "▲"}</span>` : ""}</button></th>`).join("")}</tr></thead>
  <tbody>${rows.map((s) => `<tr data-act="spick" data-v="${esc(s.s)}" class="${S.pick === s.s ? "spl-sel" : ""}" tabindex="0"><td>${esc(s.s)}</td>${cols.slice(1).map(([k]) => `<td class="spl-r" ${k in hm ? heat(k, s[k], hm[k]) : ""}>${f[k](s[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
- <p class="spl-tiny" style="margin-top:8px">Size in ₹ crore. Returns are yearly for 3 years and size-weighted, Direct plans. Shading: greener is higher return, smaller fall or lower cost within each column. A dash (—) means no fund in the group has that figure yet (too young). Data: ${esc(fundsAsOf)}.</p>`;
+ <p class="spl-tiny" style="margin-top:8px">Size in ₹ Cr. Returns are yearly for 3 years and size-weighted, Direct plans. Shading: greener is higher return, smaller fall or lower cost within each column. A dash (—) means no fund in the group has that figure yet (too young). Data: ${esc(fundsAsOf)}.</p>`;
   }
   function hbars(el, { rows, fmt, cols, rowH = 22 }) {
     if (!rows.length) { el.innerHTML = `<p class="spl-tiny">No group has this figure yet.</p>`; return; }
@@ -634,7 +634,7 @@ export function mountSipPulse(host, data, opts = {}) {
     const both = EQ.filter((c) => c.v[I] != null && P >= 0 && c.v[P] != null).map((c) => ({ id: c.id, n: c.n, t: c.t, s: c.v[P], o: c.v[I] }));
     const miss = EQ.filter((c) => !both.find((b) => b.id === c.id));
     dumbbell($("#spl-ch-db"), both.slice().sort((a, b) => b.o - b.s - (a.o - a.s)));
-    $("#spl-db-cap").textContent = miss.length ? `Not shown: ${miss.map((c) => c.n).join(", ")}. ${F.combinedWhy}` : `Net inflow in ₹ crore. Sorted by the change from ${pmoFull}.`;
+    $("#spl-db-cap").textContent = miss.length ? `Not shown: ${miss.map((c) => c.n).join(", ")}. ${F.combinedWhy}` : `Net inflow in ₹ Cr. Sorted by the change from ${pmoFull}.`;
     // task #656: a share of "every ₹100 of equity buying" is taken of the money that went into the categories with a net inflow that month. Against
     // the equity net inflow it ran past 100% whenever other categories had outflows (Nov 2026: six categories made 224% of ₹6,929 Cr, so "All
     // others" read −124.1%). The categories with outflows, and their total, are named under the chart.

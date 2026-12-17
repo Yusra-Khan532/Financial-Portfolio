@@ -104,6 +104,39 @@ export function checkText(text, { css = false, isToken = false } = {}) {
   return found;
 }
 
+// Task #660 (SW-10, the 13 Dec v2 pack: "Scale 12 · 13 · 14 · 16 · 20 · 24 · 32 (+40/64 marketing)"): two ways a size off the scale still reached the
+// page past the check above. (1) The `font:` shorthand ("font: 600 11px/1.3 var(--sans)") was never read: the check reads font-size only. (2) Sizes between
+// the scale's steps that design packs added as tokens (--ui-fs-11, --ui-fs-12-5, --ui-fs-15 ... in ui-tokens.css) pass as "a token". The type-scale
+// check counts both, per file, against its own starting point (ui-baseline-type.json, next to ui-baseline.json): a file may go down, never up.
+export const TYPE_BASELINE = join(FRONTEND, "ui-baseline-type.json");
+const SHORT = /(?:^|[\s;{,(])font\s*:\s*([^;}\n]+)/i;
+const OFF_TOKEN = /var\(--ui-fs-(?!64\))[\d-]+\)/;   // --ui-fs-64 is the marketing title, on the scale
+const PX_SIZE = /(?:^|\s)(\d+(?:\.\d+)?)(px|rem|pt)(?:\s*\/|\s|$)/;
+/** Type-scale findings in one file's text: a number size in a `font:` shorthand, or an off-scale size token. Comments are skipped. */
+export function checkType(text, { css = false } = {}) {
+  const found = [];
+  let inComment = false;
+  text.split("\n").forEach((raw, i) => {
+    let line = raw;
+    if (inComment) { const end = line.indexOf("*/"); if (end < 0) return; line = line.slice(end + 2); inComment = false; }
+    line = line.replace(/\/\*.*?\*\//g, "");
+    const open = line.indexOf("/*");
+    if (open >= 0) { line = line.slice(0, open); inComment = true; }
+    if (!css) line = line.replace(/(^|\s)\/\/(\s.*)?$/, "$1");
+    const t = line.trim();
+    if (!t || t.startsWith("*") || /^\s*--[\w-]+\s*:/.test(t)) return;
+    let m;
+    if ((m = t.match(SHORT)) && PX_SIZE.test(m[1])) found.push({ line: i + 1, rule: "size in font shorthand", value: m[1].trim().slice(0, 60) });
+    else if (/font(-size)?\s*:|fontSize\s*:/.test(t) && OFF_TOKEN.test(t)) found.push({ line: i + 1, rule: "off-scale size token", value: t.match(OFF_TOKEN)[0] });
+  });
+  return found;
+}
+export function scanType(root = SRC) {
+  const results = {};
+  for (const f of walk(root)) { const found = checkType(readFileSync(f, "utf8"), { css: extname(f) === ".css" }); if (found.length) results[rel(f)] = found; }
+  return results;
+}
+
 const rel = (f) => relative(FRONTEND, f).split(sep).join("/");
 
 /** Every finding under src, keyed by the file's path relative to the frontend folder. */
@@ -136,7 +169,17 @@ function main(args) {
   if (LIST) for (const [f, a] of Object.entries(results)) for (const x of a) console.log(`${f}:${x.line}  ${x.rule}  ${x.value}`);
   console.log(`UI check: ${total} findings in ${Object.keys(results).length} files`, byRule(results));
 
-  if (WRITE) { writeFileSync(BASELINE, JSON.stringify(counts, null, 2) + "\n"); console.log(`Starting point saved to ${rel(BASELINE)}`); return 0; }
+  const typeRes = scanType(), typeCounts = countsOf(typeRes);
+  console.log(`Type scale check: ${Object.values(typeCounts).reduce((a, b) => a + b, 0)} findings in ${Object.keys(typeRes).length} files`, byRule(typeRes));
+  if (LIST) for (const [f, a] of Object.entries(typeRes)) for (const x of a) console.log(`${f}:${x.line}  ${x.rule}  ${x.value}`);
+  if (WRITE) { writeFileSync(BASELINE, JSON.stringify(counts, null, 2) + "\n"); writeFileSync(TYPE_BASELINE, JSON.stringify(typeCounts, null, 2) + "\n"); console.log(`Starting points saved to ${rel(BASELINE)} and ${rel(TYPE_BASELINE)}`); return 0; }
+  const tbase = readBaseline(TYPE_BASELINE) ?? {};
+  const tworse = worseThan(typeCounts, tbase);
+  if (tworse.length) {
+    console.error("\nSizes off the type scale (12 · 13 · 14 · 16 · 20 · 24 · 32, 40/64 marketing):");
+    for (const [f, n] of tworse) { console.error(`  ${f}: ${n} findings, starting point ${tbase[f] || 0}`); for (const x of typeRes[f].slice(0, 8)) console.error(`    line ${x.line}  ${x.rule}  ${x.value}`); }
+    return 1;
+  }
   const base = readBaseline();
   if (!base) { console.log("No starting point found. Run `npm run ui-check:baseline` once, or fix the findings."); return total ? 1 : 0; }
   const worse = worseThan(counts, base);
