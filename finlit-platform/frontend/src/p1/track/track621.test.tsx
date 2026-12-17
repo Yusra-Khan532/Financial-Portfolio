@@ -105,7 +105,7 @@ describe("switch off: the list and the strip are as before", () => {
     flags = {};
     mount();
     await screen.findByRole("button", { name: "Table" });
-    await screen.findAllByText("Aaa Ltd");
+    await screen.findAllByText("Aaa");   // task #659 (fault 17): the name without Ltd
     expect(views().map((b) => b.textContent)).toEqual(["Table", "List + chart", "Charts"]);
     // task #659 (A3): the one-line hint (GroupLine, a p1-root) is the page's own now; the switch still keeps the Track record views away
     expect(screen.queryByRole("button", { name: /Track record|Changes/ })).toBeNull();
@@ -117,7 +117,7 @@ describe("switch off: the list and the strip are as before", () => {
 describe("switch on: Track record", () => {
   it("two NEW views after Charts; the record's verdict, meter, tiles, chart, periods and who moved it", async () => {
     mount();
-    await screen.findAllByText("Aaa Ltd");
+    await screen.findAllByText("Aaa");
     const tr = await screen.findByRole("button", { name: /Track record/ });
     expect(views().map((b) => b.textContent)).toEqual(["Table", "List + chart", "Charts", "Track record New", "Changes New"]);
     expect(tr.querySelector(".p1-root .p1-new")).toBeTruthy();
@@ -153,7 +153,7 @@ describe("switch on: Track record", () => {
     fireEvent.click(screen.getByRole("button", { name: "One company" }));
     const card = (await screen.findByText(/AAA on this list/)).closest<HTMLElement>(".p1tr-stock")!;
     expect(card.querySelector(".p1tr-say")!.textContent).toBe("AAA (Aaa Ltd) has been on the list since the first saved list, 11 Nov, and has moved +21.0% since, against +2.5% for the NIFTY 500 (to 4 Dec): +18.5 pts.");
-    expect([...card.querySelectorAll(".p1-kpi b")].map((x) => x.textContent)).toEqual(["+21.0%", "81 Strong", "Strong uptrend", "Never left"]);
+    expect([...card.querySelectorAll(".p1-kpi b")].map((x) => x.textContent)).toEqual(["+21.0%", "81.0 Strong", "Strong uptrend", "Never left"]);   // task #659 (N7): Prism to one decimal with its band
     expect(within(card).getByRole("link", { name: "Open the AAA report →" }).getAttribute("href")).toBe("/stocks/AAA");
     fireEvent.change(screen.getByRole("combobox", { name: "Company" }), { target: { value: "DDD" } });
     expect((await screen.findByText(/DDD on this list/)).closest(".p1tr-stock")!.querySelector(".p1ch-path")!.textContent).toContain("13 Nov joined");
@@ -173,7 +173,10 @@ describe("switch on: Changes", () => {
     fireEvent.click(await screen.findByRole("button", { name: /Changes/ }));
     const last = (await screen.findByText(/Since you last looked/)).closest<HTMLElement>(".p1ch-last")!;
     expect(last.querySelector(".p1-cap")!.textContent).toBe("Since you last looked (5 Dec)");
-    expect(last.querySelector("p")!.textContent).toBe("0 joined, 1 left: Left: CCC (Ccc Ltd), because its trend weakened. It was on the list from 4 Dec and moved +1.5% while on it. ");   // task #660 (09-s27): "Left:" as "Joined:"
+    // task #659 (fault 48): the count, then two short lists under their headings (Joined, Left)
+    expect(last.querySelector("p")!.textContent).toBe("0 joined, 1 left");
+    expect(last.querySelector("section[aria-label='Left']")!.textContent).toBe("LeftCCC (Ccc Ltd), because its trend weakened. It was on the list from 4\u00a0Dec and moved +1.5% while on it.");
+    expect(last.querySelector("section[aria-label='Joined']")).toBeNull();
     const r = root();
     expect([...r.querySelectorAll(".p1ch-stats b")].map((x) => x.textContent)).toEqual(["3", "3", "1", "1"]);      // task #660 (09-s27): changes per close as a whole number
     const why = [...r.querySelectorAll(".p1ch-why li b")].map((x) => Number(x.textContent));
