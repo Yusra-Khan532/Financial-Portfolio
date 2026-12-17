@@ -78,6 +78,9 @@ class Frame:
         self.market = listday.Market()
         self.not_traded_off: set = set()             # the companies F8 left off a list in this frame (for the job's result)
         self.market_line: Optional[dict] = None      # task #555: the broad market line (presets/modellists.py; set by build_frame)
+        self.trend_day: Optional[str] = None         # task #659 (fault 8): the day of the trend scores (set by build_frame)
+        self.nifty500_late = False                   # task #659 (fault 8): the Nifty 500 return is to the session before the list's day
+        self.fresh_note: dict = {}                   # task #659 (faults 1, 2): how many companies have price figures of the list's day (set by build_frame)
         # task #659: the Nifty 500's 6-month return on the list's day and the day of the close it is worked out to (None: no close of that day yet),
         # and the Setups and Chart patterns lists each company was on in the 4 sessions before the list's day ({symbol: {preset id}}, set by build_frame)
         self.nifty500_6m: Optional[float] = None
@@ -697,9 +700,12 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
     if preset.tab != "basic":       # task #659: the date of the newest Prism score the list reads ("Data as of") and of the Nifty 500 close
         out["dataDates"]["prism"] = max((z.get("prism_at") for z in fr.pz if isinstance(z.get("prism_at"), str)), default=None)
         out["dataDates"]["nifty500"] = fr.nifty500_day
+        out["dataDates"]["trend"] = fr.trend_day        # task #659, fault 8: the page shows it beside the price date when it is older
     if preset.needs_index or preset.group == AR_GROUP:
         out["nifty500_6m"] = fr.nifty500_6m
         out["nifty500Day"] = fr.nifty500_day
+        if fr.nifty500_late:
+            out["nifty500Late"] = True                  # task #659, fault 8: the index's close of the list's day is not out yet
     if preset.needs_index and fr.nifty500_6m is None:
         out["waiting"] = WORDS["waitingForIndex"]      # SPEC-all-rounders 7: the nightly job keeps the last list with its date; a list built now says why it is empty
     note = rank_order_note(preset)
