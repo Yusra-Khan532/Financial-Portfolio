@@ -423,7 +423,7 @@ def rank_order_note(preset: Preset) -> Optional[str]:
     """What a list is ordered by, in plain words (no model detail): the Highest-rated lists by the Prism rating. A screen ordered by something
     else says nothing here (its own notes and columns carry it)."""
     if preset.id.startswith("highest-rated-"):
-        return "Ordered by the Prism score."
+        return "Ordered by rank score, FinLit's screen score: the Prism score with the long-term and short-term views."
     return None
 
 

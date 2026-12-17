@@ -214,7 +214,7 @@ PRESETS: List[Preset] = [
     # task #258 (SPEC §5): "Highest-rated micro caps" joins Top rated once the data has a Micro size (task #262); hidden, never an empty card, until then
     *([_top(4, "Micro", "micro")] if has_size("Micro") else []),
 
-    Preset("momentum-leaders", "Momentum leaders", "trend", "Rated stocks in an uptrend near their 52-week high, ranked by 3-, 6- and 12-month returns against the market.", "rules",
+    Preset("momentum-leaders", "Momentum leaders", "trend", "Rated stocks in an uptrend near their 52-week high, ranked by 3-, 6- and 12-month returns against the market. Stocks up more than 300% in a year are left out.", "rules",
            _m(zmin=50, rated=1, lt=20),
            "Below 52-week high <= 15\n3-month return > 0\n6-month return > 0\nMarket cap >= 1000",
            (("prism_st_score >= 0", "Short-term technical view 0 or more"), RUN_GUARD),
@@ -234,7 +234,7 @@ PRESETS: List[Preset] = [
     Preset("both-views-positive", "Uptrend on both views: large and mid caps", "trend", "Large and mid caps whose short-term and long-term technical views are both positive.", "rules",
            _m(rated=1, st=20, lt=20), "", (("is_large_mid = 1", "Large or mid cap"),), (("prism_final", "desc"),), 25,
            with_status((STOCK, PRISM, STS, LTS, ST, LT, R6M, W52, SECTOR, MCAP)), (ALL_CAPS,),
-           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps by default; the All caps chip adds small caps.", "Ranked by Prism score."),
+           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps by default; the All caps chip adds small and micro caps.", "Ranked by Prism score."),
            False, None, ("provisional",), "p10 (merged with F&O stocks)"),
 
     # task #659 (RULE-CHANGES 5): sales growth in most years and over 3 years, and profit growth too; Prism 50 or more
@@ -292,7 +292,7 @@ PRESETS: List[Preset] = [
            False, None, ("provisional",), "p13 (Low-risk compounders)"),
 
     # task #659 (RULE-CHANGES 12): the yearly price swings themselves, cut at about the calmest 15% of rated companies (LOW_VOL_CUT); Prism 50 or more
-    Preset("low-volatility", "Low-volatility names", "safety", f"Yearly price swings of {LOW_VOL_CUT}% or less (about the calmest 15%); Prism 50 or more.", "rules", _m(rated=1, zmin=50), "",
+    Preset("low-volatility", "Low-volatility names", "safety", f"Yearly price swings of {LOW_VOL_CUT}% or less (about the calmest 15% of rated companies), and a Prism score of 50 or more as well.", "rules", _m(rated=1, zmin=50), "",
            ((f"volatility <= {LOW_VOL_CUT}", f"Yearly price swings {LOW_VOL_CUT}% or less"),),
            (("prism_risk", "desc"), ("prism_final", "desc")), 25, with_status((STOCK, Col("high_over_low", "52-week range", "pct"), Col("volatility", "Volatility", "num1"), PRISM, RISK, QUAL, STS, LTS, R6M, SECTOR, MCAP)), (),
            (f"Yearly price swings (volatility) {LOW_VOL_CUT}% or less and Prism score 50 or more.", "Ranked by the Prism Risk part."), False, None, ("provisional",), "p13 (Low-volatility names)"),
@@ -531,10 +531,10 @@ SECTOR_ADV: List[Preset] = [
                    ("st_up = 1", "Short-term technical view Uptrend or Strong uptrend")),
                   (("prism_st_score", "desc"), ("sr_tailwinds", "desc")), (Col("sh_place6", "Place in ind.", "num0"), R126), _m()), own_sector=("sr_pulse",)),
     _new("sector-early-leaders", "Early leaders in weak sectors", "sectors", "advanced",
-         (("sr_flagged = 1", "A Sector Pulse leader flag: a 52-week closing high while its industry is still well below its own high (Full flag or Early flag)"),),
+         (("sr_flagged = 1", "A Sector Pulse leader flag: set a 52-week closing high recently while its industry is still well below its own high (Full flag or Early flag)"),),
          (("sr_tailwinds", "desc"), ("prism_st_score", "desc")), (C_SFLAG,), _m()),
     _new("sector-setups-behind", "Setups with the sector behind them", "sectors", "advanced",
-         (("sr_on_setup = 1", "On one of the 3 Setups or 11 Chart patterns lists tonight"), R_SEC_LEADING),
+         (("sr_on_setup = 1", "On a Setups list or one of the 12 Chart patterns lists tonight"), R_SEC_LEADING),
          (("sr_tailwinds", "desc"), ("prism_st_score", "desc")), (C_SSET,), _m()),
     # task #659 (RULE-CHANGES 8): Leaders only, in industries that climbed 6 or more places in 4 weeks, not in a long-term downtrend
     _replace(_new("sector-turning-up", "Leaders in sectors turning up", "sectors", "advanced",

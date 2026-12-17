@@ -394,12 +394,54 @@ def _first3(p: Preset, cached: dict | None, table) -> List[dict]:
     return out
 
 
+# Task #659 (fault 15): the menu of screens is kept ready-made. Building it reads every list's stored result, the universe table and the joins of the
+# last close (11 to 20 seconds on a busy night), so one copy per tab and plan level is kept for MENU_TTL seconds; an older copy is still served at
+# once while a fresh one is built in the background, so no member waits for the build after the first. The nightly refresh clears it (forget_menu).
+MENU_TTL = 120.0
+_MENU: Dict[tuple, tuple] = {}
+_MENU_BUSY: set = set()
+
+
+def forget_menu() -> None:
+    """Drop the kept menus (called after the nightly lists are written, and by tests)."""
+    _MENU.clear()
+
+
+async def _menu(store, tab: str, gold: bool) -> dict:
+    import asyncio
+    import time
+    key = (id(store), tab, gold)
+    hit = _MENU.get(key)
+    now = time.monotonic()
+    if hit and now - hit[0] < MENU_TTL:
+        return hit[1]
+    if hit:                      # stale: serve the kept copy now, build a fresh one once in the background
+        if key not in _MENU_BUSY:
+            _MENU_BUSY.add(key)
+
+            async def again():
+                try:
+                    _MENU[key] = (time.monotonic(), await _build_menu(store, tab, gold))
+                except Exception:
+                    log.warning("the menu of screens was not rebuilt", exc_info=True)
+                finally:
+                    _MENU_BUSY.discard(key)
+            asyncio.get_running_loop().create_task(again())
+        return hit[1]
+    body = await _build_menu(store, tab, gold)
+    _MENU[key] = (time.monotonic(), body)
+    return body
+
+
 @router.get("")
 async def listing(request: Request):
     ctx = await current(request)
     tab = _tab_of(request)
     gold = _allowed(ctx, tab)
-    store = request.app.state.store
+    return _json(await _menu(request.app.state.store, tab, gold))
+
+
+async def _build_menu(store, tab: str, gold: bool) -> dict:
     by_group = {g: [] for g, _ in GROUPS}
     as_of = None
     found = []
@@ -453,10 +495,10 @@ async def listing(request: Request):
                 else:
                     card["joined"] = j
     market = await _kept(store, "market_line") if gold else None      # task #555: the broad market line over the Sectors and Momentum cards (Gold, like the counts)
-    return _json({"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
-                  "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
-                              "isNew": _new_since(GROUP_ADDED.get(g))}
-                             for g, n in GROUPS if by_group[g]]})
+    return {"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
+            "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
+                        "isNew": _new_since(GROUP_ADDED.get(g))}
+                       for g, n in GROUPS if by_group[g]]}
 
 
 # Task #555 (pack v6): what the nightly job keeps in preset_meta for the page (the lists each company is on, the broad market line), read at most once a minute
@@ -500,7 +542,7 @@ GROUP_EXTRA: Dict[str, dict] = {"sectors": {
                        "The peer label compares a company with the others in its industry: Leader, In line or Laggard.",
               "use": ["Pick a screen by the question it answers: leaders in strong industries, the first stocks to rise in weak ones, or setups with the industry behind them.",
                       "Columns adds any of the five readings, one at a time, to any Advanced screen.",
-                      "The sector reading comes from a weekly run: the page says which date it is from."]}},
+                      "The sector reading comes from the daily Sector Pulse and Sector Rotation run (daily since 5 Dec): the page says which date it is from."]}},
     # Task #659 (SPEC-all-rounders 1 and 4, presets.json): the All-rounders group's words, word for word; no Columns button and no Top 10 chip on its screens
     AR_GROUP: {"intro": WORDS["group"]["intro"], "commonHowItWorks": list(WORDS["commonHowItWorks"]), "footer": WORDS["footer"], "summaryStrip": WORDS["summaryStrip"],
                "listText": WORDS["listText"], "listTextInfo": WORDS["listTextInfo"], "waitingForIndex": WORDS["waitingForIndex"], "onHowManyColumn": dict(WORDS["onHowManyColumn"]),

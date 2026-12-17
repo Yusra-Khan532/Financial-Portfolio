@@ -728,4 +728,9 @@ async def refresh_presets(store, settings=None) -> dict:
                                json.dumps({**summary, "finishedAt": datetime.now(timezone.utc).isoformat()}, default=str))
     except Exception:
         log.warning("preset job summary not saved")
+    try:        # task #659 (fault 15): the kept menu of screens is built again from tonight's lists (another process waits for its MENU_TTL)
+        from .api import forget_menu
+        forget_menu()
+    except Exception:
+        pass
     return summary

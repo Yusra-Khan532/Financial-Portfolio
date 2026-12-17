@@ -40,7 +40,7 @@
   "how": []
  },
  "shakeout": {
-  "text": "In an uptrend, a quick drop below the 50-day average that was bought back within days. The trend is still in place.",
+  "text": "In an uptrend, a quick drop below the 20-day or 50-day average that was bought back within days. The trend is still in place.",
   "how": []
  },
  "highest-rated-large": {
@@ -92,7 +92,7 @@
   ]
  },
  "momentum-leaders": {
-  "text": "Rated stocks in an uptrend near their 52-week high, ranked by how they have done against the market.",
+  "text": "Rated stocks in an uptrend near their 52-week high, ranked by how they have done against the market. Stocks up more than 300% in a year are left out.",
   "how": [
    "Companies of ₹1,000 Cr or more with a Prism score of Average or better.",
    "In an uptrend on the long-term technical view, not stretched down on the short-term one, and not far below the 52-week high; 3-month and 6-month returns both positive.",
@@ -112,7 +112,7 @@
   "how": [
    "Companies rated or provisional by Prism.",
    "Both technical views, short term and long term, positive.",
-   "Large and mid caps by default; the All caps chip adds small caps. Ordered by Prism score."
+   "Large and mid caps by default; the All caps chip adds small and micro caps. Ordered by Prism score."
   ]
  },
  "setup-pre-breakout": {
@@ -194,7 +194,7 @@
   ]
  },
  "low-volatility": {
-  "text": "Yearly price swings of 18% or less (about the calmest 15%); Prism 50 or more.",
+  "text": "Yearly price swings of 18% or less (about the calmest 15% of rated companies), and a Prism score of 50 or more as well.",
   "how": [
    "Companies with a sound Prism score.",
    "Yearly price swings (volatility) of 18% or less: about the calmest 15% of rated companies.",
@@ -454,9 +454,9 @@
   }
  },
  "sector-early-leaders": {
-  "text": "Stocks at a 52-week closing high while their industry is still well below its own high: Sector Pulse's leader flags.",
+  "text": "Stocks that set a 52-week closing high recently while their industry is still well below its own high: Sector Pulse's leader flags.",
   "how": [
-   "A Sector Pulse leader flag: the stock closed at a 52-week high while its industry index is still well below its own high.",
+   "A Sector Pulse leader flag: the stock set a 52-week closing high recently while its industry index is still well below its own high.",
    "A Full flag means the industry is 15% or more below its high; an Early flag, 10 to 15%.",
    "Ordered by Tailwinds, then by the short-term technical pillar."
   ],
