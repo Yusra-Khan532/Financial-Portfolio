@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { chip, cr, lastN, readout, runWords, things, totals } from "../../../lib/fdFlows";
 import { FD_BY, FD_OWN } from "../../../lib/fdLayout";
 import type { FlowDay, Flows } from "../../../lib/flows";
+import { FdDrawerProvider } from "./Kit";
 
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
 // 32 weekday sessions to 4 Dec 2026: FII buys 5,000 a day, then sells 1,096 on 3 Dec and 456 on 4 Dec; DII sells 1,500 a day, then buys 600 and 743.
@@ -29,7 +30,7 @@ vi.mock("../../../lib/api", async (orig) => ({ ...(await orig<typeof import("../
   apiGet: async (url: string) => { if (url !== "/api/flows") throw new Error("unexpected " + url); if (answer instanceof Error) throw answer; return answer; } }));
 const { FlowsBody, FlowsTools, FLOWS_NOTE } = await import("./Flows");
 const show = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter>
-  <section id="fd-flows"><FlowsTools menu={<a href="/fii-dii">Open</a>} /><FlowsBody /></section></MemoryRouter></QueryClientProvider>);
+  <FdDrawerProvider><section id="fd-flows"><FlowsTools menu={<a href="/fii-dii">Open</a>} /><FlowsBody /></section></FdDrawerProvider></MemoryRouter></QueryClientProvider>);
 
 beforeEach(() => { answer = FLOWS(); });
 afterEach(cleanup);
@@ -73,7 +74,15 @@ describe("task #616 pack 09 · the section", () => {
     expect(document.querySelectorAll("svg rect.fd-fl-fii")).toHaveLength(30); expect(document.querySelectorAll("svg rect.fd-fl-dii")).toHaveLength(30);
     expect(screen.getByText("26 Oct")).toBeTruthy();
     const tot = document.querySelector(".fd-fl-tot")!.textContent;
-    expect(tot).toBe("Last 30 sessions: FII +₹1,38,448 Cr · DII −₹40,657 Cr");
+    expect(tot).toBe("Last 30 sessions: FII +₹1,38,448 Cr · DII −₹40,657 Cri");   // task #748: the (i) on the totals
+    expect(screen.getByRole("button", { name: /the session totals/ })).toBeTruthy();
+    // task #748 (pack 01 §09): the 10 / 30 sessions switch, remembered
+    expect(screen.getByRole("button", { name: "30 sessions" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "10 sessions" }));
+    expect(document.querySelector(".fd-fl-tot")!.textContent).toMatch(/^Last 10 sessions: /);
+    expect(document.querySelectorAll(".fd-fl-svg rect.fd-fl-fii").length).toBeLessThanOrEqual(10);
+    expect(localStorage.getItem("fd748-flowN")).toBe("10");
+    fireEvent.click(screen.getByRole("button", { name: "30 sessions" }));
     expect(screen.getByRole("link", { name: "Full FII/DII data and history →" }).getAttribute("href")).toBe("/fii-dii");
     expect(FLOWS_NOTE).toBe("Net buying (+) or selling (−), ₹ crore, cash market");
   });
@@ -92,7 +101,8 @@ describe("task #616 pack 09 · the section", () => {
   it("the things to know open from the pill", async () => {
     show();
     fireEvent.click(await screen.findByRole("button", { name: /2 things to know/ }));
-    expect(screen.getByText("The last two days turned to foreign selling")).toBeTruthy();
+    // task 748 P7: the cards open in the side panel, not in place
+    expect(screen.getByRole("dialog", { name: "Things to know · 2" }).textContent).toContain("The last two days turned to foreign selling");
   });
   it("a day without a DII figure says why; a failed load says so and links to the page", async () => {
     answer = FLOWS({ latest: { ...FLOWS().latest!, dii: null } });
@@ -111,7 +121,7 @@ describe("task #616 pack 09 · wiring and styles", () => {
     expect([...FD_OWN.flows!]).toEqual(["flows"]);
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toContain('{r.id === "flows" && <FlowsBody />}');
-    expect(dash).toContain('r.id === "flows" ? FLOWS_NOTE');
+    expect(dash).toContain('flows: FLOWS_NOTE');   // task #748: the line shows on the folded section (sums)
   });
   it("its rules sit under .fd and its classes are fd-fl- prefixed, with the theme's chart colours", () => {
     const css = read("components/dashboard/fd/fd.css"), from = css.indexOf("(pack 09): FII / DII flows"), next = css.indexOf("/* ---------- Task #616 (pack", from), block = css.slice(from, next < 0 ? undefined : next);

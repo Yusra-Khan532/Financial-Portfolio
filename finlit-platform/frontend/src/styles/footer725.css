@@ -1,0 +1,38 @@
+/* Task #725 (company report pack of 14 Dec 2026, changes 40 and 54): the full site footer (components/Layout.tsx Footer; every page but the home page,
+   whose slim footer is unchanged). A soft gold glow on the band, gold headings with a fine line under them, links that turn gold on hover, a boxed
+   legal note; the brand line, e-mail and LinkedIn / Instagram buttons in the top card next to "Talk to the team"; six link groups side by side in one
+   row with thin gold dividers (three columns up to 1100 px, two up to 700 px). The footer is dark in both themes, so one set of colours serves both.
+   Values are the pack's (reference/fixes.css, "premium footer" and "footer v2"). On a phone the app layout hides the card and the columns
+   (mobile-app.css) and shows its own links. */
+footer.band.fx-foot{background:radial-gradient(900px 380px at 8% 0%, var(--ui-t725-ft-glow), transparent 62%), radial-gradient(700px 300px at 100% 100%, var(--ui-t725-ft-glow2), transparent 60%), linear-gradient(180deg,var(--ui-t725-ft-a) 0%,var(--ui-t725-ft-b) 100%)!important;border-top:1px solid var(--ui-t725-ft-edge)!important;color:var(--ui-t725-ft-ink)}
+footer.band.fx-foot .fcta{border:1px solid var(--ui-t725-ft-line)!important;border-radius:var(--r-card);background:linear-gradient(120deg, var(--ui-t725-ft-tint), var(--ui-t725-ft-tint2) 70%);padding:26px 30px!important;margin:36px 0 8px;box-shadow:0 24px 60px -36px var(--ui-t725-ft-shadow)}
+footer.band.fx-foot .fcta h2{font-family:var(--serif,'Source Serif 4',serif)!important;font-size:var(--ui-fs-h2)!important;line-height:1.2!important;color:var(--ui-t725-ft-h)!important;margin:10px 0 0}
+footer.band.fx-foot .fcta p{color:var(--ui-t725-ft-tag)}
+footer.band.fx-foot .fcta .btn{background:var(--ui-t725-ft-gold)!important;border-color:var(--ui-t725-ft-gold)!important;color:var(--ui-t725-ft-btn-ink)!important;font-weight:700;border-radius:var(--ui-r-pill);padding:11px 22px}
+footer.band.fx-foot .fcta .btn:hover{background:var(--ui-t725-ft-gold-hi)!important}
+footer.band.fx-foot .fx-fcols b{display:block;color:var(--ui-t725-ft-gold)!important;font-size:var(--fs-12)!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase;padding-bottom:10px;margin-bottom:12px!important;border-bottom:1px solid var(--ui-t725-ft-head-line)}
+footer.band.fx-foot .fx-fcols a,footer.band.fx-foot .fx-fcols .ck-link{display:block;color:var(--ui-t725-ft-link)!important;font-size:var(--fs-14)!important;padding:5px 0!important;transition:color .15s,transform .15s;text-decoration:none!important}
+footer.band.fx-foot .fx-fcols a:hover,footer.band.fx-foot .fx-fcols .ck-link:hover,footer.band.fx-foot .fx-fcols a:focus-visible{color:var(--ui-t725-ft-hover)!important;transform:translateX(3px)}
+footer.band.fx-foot .ffine{border-top:1px solid var(--ui-t725-ft-fine-line)!important;color:var(--ui-t725-ft-fine)!important;margin-top:8px}
+footer.band.fx-foot .ffine>span:first-child{background:var(--ui-t725-ft-box);border:1px solid var(--ui-t725-ft-box-line);border-radius:var(--r-ctl);padding:12px 14px}
+footer.band.fx-foot .ffine a,footer.band.fx-foot .ffine .ck-link{color:var(--ui-t725-ft-fine-link)!important}
+@media (prefers-reduced-motion:reduce){footer.band.fx-foot .fx-fcols a,footer.band.fx-foot .fx-fcols .ck-link{transition:none}footer.band.fx-foot .fx-fcols a:hover{transform:none}}
+
+/* six even columns, brand details in the top card */
+footer.band.fx-foot.fx-foot2 .fcta{align-items:center!important;gap:24px}
+footer.band.fx-foot.fx-foot2 .fx-ftag{margin:8px 0 0!important;color:var(--ui-t725-ft-tag)!important;font-size:var(--fs-14)!important}
+footer.band.fx-foot.fx-foot2 .cta-row.fx-frow{display:flex!important;flex-direction:column;align-items:flex-end;gap:12px}
+footer.band.fx-foot.fx-foot2 .fx-fbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+footer.band.fx-foot.fx-foot2 .fx-fcontact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+footer.band.fx-foot.fx-foot2 .fx-fcontact a[href^="mailto"]{display:inline-flex!important;align-items:center;min-height:34px;box-sizing:border-box;color:var(--ui-t725-ft-mail)!important;border:1px solid var(--ui-t725-ft-mail-line);border-radius:var(--ui-r-pill);padding:6px 12px;font-size:var(--fs-13)!important;text-decoration:none!important}
+footer.band.fx-foot.fx-foot2 .fx-fcontact a[href^="mailto"]:hover{border-color:var(--ui-t725-ft-gold);color:var(--ui-t725-ft-hover)!important}
+footer.band.fx-foot.fx-foot2 .fx-fcontact .fsoc{display:flex!important;gap:8px;margin:0!important;flex-direction:row!important}
+footer.band.fx-foot.fx-foot2 .fx-fcontact .fsoc-b{width:auto!important;min-width:0!important;min-height:0!important;height:34px;padding:0 12px!important;font-size:var(--fs-13)!important;border-radius:var(--ui-r-pill)!important;border:1px solid var(--ui-t725-ft-line)!important;background:var(--ui-t725-ft-box)!important;color:var(--ui-t725-ft-soc)!important}
+footer.band.fx-foot.fx-foot2 .fx-fcontact .fsoc-b:hover{border-color:var(--ui-t725-ft-gold)!important;background:var(--ui-t725-ft-soc-hover)!important}
+footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important;padding:30px 0 26px!important;border-top:0!important;margin-top:0}
+footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6>div{min-width:0;padding:0 18px;border-left:1px solid var(--ui-t725-ft-col-line)}
+footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6>div:first-child{padding-left:0;border-left:0}
+footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6 b{font-size:var(--fs-12)!important;letter-spacing:.13em!important;padding-bottom:9px;margin-bottom:8px!important;line-height:1.35}
+footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6 a,footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6 .ck-link{font-size:var(--fs-14)!important;line-height:1.35!important;padding:4px 0!important}
+@media (max-width:1100px){footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:26px!important}footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6>div:nth-child(3n+1){padding-left:0;border-left:0}}
+@media (max-width:700px){footer.band.fx-foot.fx-foot2 .fcta{flex-direction:column;align-items:flex-start!important}footer.band.fx-foot.fx-foot2 .cta-row.fx-frow{align-items:flex-start}footer.band.fx-foot.fx-foot2 .fx-fbtns,footer.band.fx-foot.fx-foot2 .fx-fcontact{justify-content:flex-start}footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6{grid-template-columns:repeat(2,minmax(0,1fr))!important}footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6>div{padding:0 0 0 14px;border-left:1px solid var(--ui-t725-ft-col-line)}footer.band.fx-foot.fx-foot2 .fx-fcols.fx-f6>div:nth-child(odd){padding-left:0;border-left:0}}

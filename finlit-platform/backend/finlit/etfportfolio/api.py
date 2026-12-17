@@ -257,12 +257,17 @@ async def list_etfs(request: Request, ctx: Ctx = Depends(member_ctx), pf: Option
         held = await held_of(conn, ctx.user_id, pf)
     base = {"plan": "gold" if is_gold(ctx) else ctx.plan, "limit": cap_for(ctx), "count": len(held), "disclaimer": DISCLAIMER}
     if not held:
-        return reply({**base, "items": [], "basis": "equal", "repeats": [], "asOf": None})
+        return reply({**base, "items": [], "basis": "equal", "repeats": [], "asOf": None, "heldCount": 0, "followedCount": 0})
     by, idx = await asyncio.gather(etf_rows(app), index_keys(app))
     rows = {h["symbol"]: by.get(h["symbol"]) for h in held}
     facts, ters = await asyncio.gather(asyncio.gather(*[facts_for(app, r["isin"]) if r else asyncio.sleep(0, {}) for r in rows.values()]),
                                        asyncio.gather(*[ter_for(app, r.get("isin")) if r else asyncio.sleep(0, None) for r in rows.values()]))
     items = [_view(h["symbol"], h["qty"], rows[h["symbol"]], f, idx.get(h["symbol"]), t) for h, f, t in zip(held, facts, ters)]
+    for i in items:
+        # task 748, D-06 (seen 15 Dec 2026: the dashboard counted 126 holdings for 125, a followed ETF among them): an ETF added without units is
+        # followed, not held; each row says which, and the answer counts both
+        i["held"] = bool(i.get("qty")) and float(i["qty"]) > 0
+    base.update(heldCount=sum(1 for i in items if i["held"]), followedCount=sum(1 for i in items if not i["held"]))
     tracked = [i for i in items if not i["gone"] and i["tracks"]["basis"] == "index"]
     tracks = await asyncio.gather(*[tracking_for(request, i["symbol"]) for i in tracked])
     by_sym = {i["symbol"]: t for i, t in zip(tracked, tracks)}

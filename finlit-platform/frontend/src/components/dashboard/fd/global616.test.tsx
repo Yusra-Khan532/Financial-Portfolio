@@ -2,6 +2,7 @@
 // Task #616 (pack 10): Global markets. README: half card. Region tiles US · Europe · Asia (average move); table for the chosen region: index, place, last,
 // 1D, 1W, 1M, 1-month sparkline (sorts by heading); commodities and currency/yields boxes. "N of 7 open" and local time chip.
 // qa: region tiles switch the table; table sorts.
+// Task #748 (pack 01 §10): five tabs with the region average, one table, stale feeds greyed.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -9,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { GmData, GmRow } from "../GlobalMarkets";
-import { boxItems, chip, globalLine, monthLine, nextSort, placeLine, regionAvg, regionRows, sortRows, sparkPath } from "../../../lib/fdGlobal";
+import { boxItems, chip, globalLine, monthLine, nextSort, placeLine, regionAvg, regionRows, rowLine, sortRows, sparkPath } from "../../../lib/fdGlobal";
 import { FD_BY, FD_OWN } from "../../../lib/fdLayout";
 
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
@@ -44,7 +45,7 @@ vi.mock("../../../lib/api", async (orig) => ({ ...(await orig<typeof import("../
   apiGet: async (url: string) => { if (url !== "/api/global-markets") throw new Error("unexpected " + url); if (answer instanceof Error) throw answer; return answer; } }));
 const { GlobalBody, GlobalTools } = await import("./Global");
 const show = (compact = false) => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter>
-  <section id="fd-global"><GlobalTools menu={<a href="/world/markets">Open</a>} /><GlobalBody compact={compact} /></section></MemoryRouter></QueryClientProvider>);
+  <section id="fd-global"><GlobalTools menu={<a href="/world/markets">Open</a>} /><GlobalBody compact={compact} today="2026-12-13" /></section></MemoryRouter></QueryClientProvider>);
 const names = () => [...document.querySelectorAll(".fd-gm-t tbody tr td:first-child b")].map((b) => b.textContent);
 
 beforeEach(() => { answer = DATA(); try { localStorage.clear(); } catch { /* none */ } });
@@ -89,60 +90,73 @@ describe("task #616 pack 10 · the helpers", () => {
   });
 });
 
-describe("task #616 pack 10 · the section", () => {
-  it("chip, region tiles with their average move, and the US table with place, last, 1D, 1W, 1M and a 1-month line", async () => {
+describe("task #748 D-03 · crude from the front-month futures", () => {
+  it("is dated and named as futures, not called a close, and is not stale", () => {
+    const b = ROW({ key: "brent", label: "Brent crude", group: "Commodities", unit: "US$/bbl", last: 84.01, asOf: "2026-12-16", as_of: "2026-12-16", source: "Yahoo Finance",
+      delay: "Delayed 15 min", instrument: "ICE Brent futures, front month" });
+    expect(rowLine(b, "2026-12-16")).toBe("Front-month futures · 16 Dec · Yahoo Finance");
+    expect(rowLine({ ...b, instrument: null }, "2026-12-16")).toBe("Close of 16 Dec · Yahoo Finance");
+    expect(rowLine({ ...b, as_of: "2026-12-08", asOf: "2026-12-08" }, "2026-12-16")).toBe("stale · last updated 8 Dec");
+  });
+});
+
+describe("task #748 §10 · the section", () => {
+  it("chip, five tabs (the regions with their average), and the US table: Name (date under) | Last | 1 day | 1 week | 1 month", async () => {
     show();
     expect(await screen.findByText("15:16 IST")).toBeTruthy();
-    const tiles = screen.getByRole("group", { name: "Region" });
-    expect(within(tiles).getAllByRole("button").map((b) => b.textContent)).toEqual(["US−2.05%", "Europe−1.24%", "Asia−0.07%"]);
-    expect(within(tiles).getByRole("button", { name: /US/ }).getAttribute("aria-pressed")).toBe("true");
-    expect([...document.querySelectorAll(".fd-gm-t th")].map((t) => t.textContent)).toEqual(["US", "Last", "1D", "1W", "1M", "1 month"]);
+    const tabs = screen.getByRole("tablist", { name: "Region" });
+    expect(within(tabs).getAllByRole("tab").map((b) => b.textContent)).toEqual(["US −2.1%", "Europe −1.2%", "Asia −0.1%", "Commodities", "Currency & yields"]);
+    expect(within(tabs).getByRole("tab", { name: /US/ }).getAttribute("aria-selected")).toBe("true");
+    expect([...document.querySelectorAll(".fd-gm-t th")].map((t) => t.textContent)).toEqual(["US", "Last", "1 day", "1 week", "1 month"]);
+    expect(document.querySelector(".fd-gm-t th:nth-child(4)")!.className).toBe("fd-hs");   // 1 week and 1 month leave on a phone
     const first = document.querySelector(".fd-gm-t tbody tr")!;
-    expect([...first.querySelectorAll("td")].slice(0, 5).map((t) => t.textContent)).toEqual(["S&P 500New York · closed · close of 9 Dec", "7,258.07", "+0.01%", "−1.93%", "−3.87%"]);
+    expect([...first.querySelectorAll("td")].map((t) => t.textContent)).toEqual(["S&P 500New York · closed · close of 9 Dec", "7,258.07", "+0.01%", "−1.93%", "−3.87%"]);
     expect(first.getAttribute("title")).toBe("1 month ago 7,541.40 on 10 Nov · now 7,258.07");
-    expect(document.querySelectorAll(".fd-gm-t svg.fd-gm-sk")).toHaveLength(3);
-    expect(first.querySelector("svg")!.getAttribute("class")).toContain("fd-dn");
     expect(screen.getByRole("link", { name: "Globe, every region and 1-month lines →" }).getAttribute("href")).toBe("/world/markets");
   });
-  it("a region tile switches the table (and is remembered); a row without a figure shows a dash and why", async () => {
+  it("a tab switches the table (and is remembered); a row without a figure shows a dash and why", async () => {
     show();
-    fireEvent.click(await screen.findByRole("button", { name: /Asia/ }));
+    fireEvent.click(await screen.findByRole("tab", { name: /Asia/ }));
     expect(names()).toEqual(["Nikkei 225", "Hang Seng", "Shanghai Composite"]);
     expect(document.querySelector(".fd-gm-t th")!.textContent).toBe("Asia");
     expect(screen.getByText("The source has not sent a close for 6 days")).toBeTruthy();
     expect(localStorage.getItem("fd-global-v1")).toBe("Asia");
-    fireEvent.click(screen.getByRole("button", { name: /Europe/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /Europe/ }));
     expect(names()).toEqual(["FTSE 100", "DAX", "CAC 40"]);
     expect(screen.getByText("1,062.60p")).toBeTruthy();
+  });
+  it("Commodities: a stale feed is greyed, its day move a dash, its date 'stale · last updated'", async () => {
+    show();
+    fireEvent.click(await screen.findByRole("tab", { name: "Commodities" }));
+    expect(names()).toEqual(["Gold", "Brent crude", "WTI crude"]);
+    const rows = [...document.querySelectorAll(".fd-gm-t tbody tr")];
+    expect(rows[1].className).toBe("fd-gm-stale");
+    expect([...rows[1].querySelectorAll("td")].slice(0, 3).map((t) => t.textContent)).toEqual(["Brent crudestale · last updated 8 Dec", "$101.36", "−"]);
+    expect([...rows[0].querySelectorAll("td")][0].textContent).toBe("GoldClose of 10 Dec · FRED");
+    expect(rows[0].className).toBe("");
+    fireEvent.click(screen.getByRole("tab", { name: "Currency & yields" }));
+    expect(names()).toEqual(["Rupee per US dollar", "US dollar index (broad)", "US 10-year yield", "US 2-year yield"]);
+    expect(document.querySelector(".fd-gm-t th")!.textContent).toBe("Currency & yields");
   });
   it("the table sorts by a heading, and the second press reverses it", async () => {
     show();
     await screen.findByText("15:16 IST");
     const head = (n: string) => screen.getByRole("button", { name: n });
-    fireEvent.click(head("1D"));
+    fireEvent.click(head("1 day"));
     expect(names()).toEqual(["S&P 500", "Nasdaq Composite", "Dow Jones"]);
-    expect(head("1D").closest("th")!.getAttribute("aria-sort")).toBe("descending");
-    fireEvent.click(head("1D"));
-    expect(names()).toEqual(["Dow Jones", "Nasdaq Composite", "S&P 500"]);
-    fireEvent.click(head("Last"));
+    expect(head("1 day").closest("th")!.getAttribute("aria-sort")).toBe("descending");
+    fireEvent.click(head("1 day"));
     expect(names()).toEqual(["Dow Jones", "Nasdaq Composite", "S&P 500"]);
     fireEvent.click(head("US"));
     expect(names()).toEqual(["Dow Jones", "Nasdaq Composite", "S&P 500"]);
     fireEvent.click(head("US"));
     expect(names()).toEqual(["S&P 500", "Nasdaq Composite", "Dow Jones"]);
   });
-  it("the two boxes: commodities, and currency and yields", async () => {
-    show();
-    await screen.findByText("15:16 IST");
-    const box = [...document.querySelectorAll(".fd-gm-cx > div")].map((d) => d.textContent);
-    expect(box).toEqual(["CommoditiesGold +0.78% · Brent +6.48% · WTI −0.75%", "Currency and yields₹ per $ +0.33% · Dollar index −0.02% · US 10Y −0.09 pts · US 2Y 0.00 pts"]);
-  });
-  it("Compact keeps the tiles, last and 1D, and leaves out 1W, 1M, the line and the boxes", async () => {
+  it("Compact keeps the tabs, last and 1 day", async () => {
     show(true);
     await screen.findByText("15:16 IST");
-    expect([...document.querySelectorAll(".fd-gm-t th")].map((t) => t.textContent)).toEqual(["US", "Last", "1D"]);
-    expect(document.querySelector(".fd-gm-cx")).toBeNull();
-    expect(document.querySelector(".fd-gm-t caption")!.textContent).toBe("US indices: last figure, and the day's move. Press a heading to sort.");
+    expect([...document.querySelectorAll(".fd-gm-t th")].map((t) => t.textContent)).toEqual(["US", "Last", "1 day"]);
+    expect(document.querySelector(".fd-gm-t caption")!.textContent).toBe("US: last figure, and the day's move. Press a heading to sort.");
   });
   it("a failed load says so and links to World markets", async () => {
     answer = new Error("down");
@@ -158,7 +172,7 @@ describe("task #616 pack 10 · wiring and styles", () => {
     expect([...FD_OWN.global!]).toEqual(["globalmarkets"]);
     const dash = read("pages/Dashboard.tsx");
     expect(dash).toContain('{r.id === "global" && <GlobalBody compact={L.density === "compact"} />}');
-    expect(dash).toContain('r.id === "global" ? globalNote');
+    expect(dash).toContain('global: globalNote');   // task #748: the line shows on the folded section (sums)
     expect(dash).toContain("const globalNote = useGlobalNote();");
   });
   it("its rules sit under .fd and its classes are fd-gm- prefixed, with no raw colours", () => {

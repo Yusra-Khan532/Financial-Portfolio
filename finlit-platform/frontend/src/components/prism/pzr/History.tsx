@@ -43,7 +43,8 @@ function Chart({ kind, title, unitNote, data, color, concl, valueText, tableHead
   const [box, W] = useWidth<HTMLDivElement>(320);
   const [table, setTable] = useState(false);
   const [svgRef, H] = useZoomHeight<SVGSVGElement>(190);   // task #167: in full screen it fills the height too
-  const M = { t: 26, r: 12, b: 26, l: 12 };
+  // task #726 (change 15): every year sits centred under its bar or point, so a line chart keeps room at both ends for its first and last label
+  const M = kind === "line" ? { t: 26, r: 22, b: 26, l: 22 } : { t: 26, r: 12, b: 26, l: 12 };
   const vals = data.map((d) => d.value).filter((v): v is number => v != null);
   const enough = vals.length >= 2;
   const pad = kind === "line" && vals.length ? (Math.max(...vals) - Math.min(...vals) || 1) * 0.18 : 0;
@@ -54,7 +55,7 @@ function Chart({ kind, title, unitNote, data, color, concl, valueText, tableHead
   const Y = (v: number) => M.t + (1 - (v - lo) / span) * ih;
   const scrub = useScrub(n, X);
   const last = [...data].reverse().find((d) => d.value != null);
-  const barW = Math.max(4, Math.min(34, slot * 0.62));
+  const barW = Math.max(4, Math.min(slot >= 70 ? 52 : 34, slot * 0.62));   // task #726 (change 10): a wide bar chart draws wider bars
   const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 44))));
   const showGrowthAll = growthLabel && slot >= 40;
   const sel = scrub.idx != null ? data[scrub.idx] : null;
@@ -62,7 +63,7 @@ function Chart({ kind, title, unitNote, data, color, concl, valueText, tableHead
   let path = "", pen = false;
   pts.forEach((p) => { if (!p) { pen = false; return; } path += (pen ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); pen = true; });
   return (
-    <figure className="pzr-ch" style={{ "--c": color } as React.CSSProperties}>
+    <figure className={"pzr-ch pzr-ch-" + kind} style={{ "--c": color } as React.CSSProperties}>
       <ChartZoom label={title} className="cz-r">
       {/* task #220 (README 3.3): the chart's colour travels with it into the enlarge window (which sits outside this figure) */}
       <div className="pzr-ch-in" style={{ "--c": color } as React.CSSProperties}>
@@ -87,7 +88,7 @@ function Chart({ kind, title, unitNote, data, color, concl, valueText, tableHead
                 {last && (() => { const i = data.lastIndexOf(last), p = pts[i]!; return <text x={Math.min(p[0], W - M.r)} y={p[1] - 10} textAnchor="end" className="pzr-dl">{valueText(last.value)}</text>; })()}
               </>}
               {data.map((d, i) => (i === n - 1 || (i % every === 0 && n - 1 - i >= every * 0.6)) && (
-                <text key={"x" + d.period} x={X(i)} y={H - 7} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"} className="pzr-ax">{periodLabel(d.period)}</text>
+                <text key={"x" + d.period} x={X(i)} y={H - 7} textAnchor="middle" className="pzr-ax">{periodLabel(d.period)}</text>
               ))}
               {scrub.idx != null && <line x1={X(scrub.idx)} x2={X(scrub.idx)} y1={M.t - 6} y2={M.t + ih} className="pzr-cross" />}
             </svg>
@@ -159,7 +160,8 @@ export function HistoryCharts({ report }: { report: PrismReport }) {
         </div>
         <p>{statementWord(report.statementType)} statements. Amounts in ₹ crore; EPS in ₹ per share. Percent labels compare with the same {per === "year" ? "year" : "quarter"} a year earlier.{note ? ` ${note}` : ""}</p>
       </div>
-      <div className="pzr-chs">
+      {/* task #726 (change 10): the two bar charts share the top row, drawn wide; the three line charts sit below (styles/prism726.css) */}
+      <div className="pzr-chs pzr-chs-2x3">
         <Chart basis={basis} kind="bars" title={income} unitNote={`₹ crore, oldest to newest`} data={withGrowth(s.rev, step)} color="var(--pzr-c1)" valueText={money}
           concl={trendOf(income, "revenue", s.rev)} tableHead={[basis === "annual" ? "Financial year" : "Quarter", `${income} (₹ Cr)`, "Growth on a year earlier"]} growthLabel />
         <Chart basis={basis} kind="bars" title="Net profit" unitNote="₹ crore; loss years point down" data={withGrowth(s.prof, step)} color="var(--pzr-c3)" valueText={money}
@@ -239,12 +241,13 @@ export function KeyRatios({ latest, benchmark }: { latest: Ratio[]; benchmark?: 
   return (
     <div className="pzr-htab"><h4>Key financial ratios</h4>
       <div className="pzr-kr">
-        {multiples.length > 0 && <div className="pzr-tw pzr-kr-v"><table className="pzr-t"><thead><tr><th scope="col">Valuation multiple</th><th scope="col" className="n">Company</th><th scope="col" className="n">Own 5-year median</th><th scope="col" className="n">{sector ? "Sector benchmark" : "Peer group median (FinEdge)"}</th></tr></thead>
+        {multiples.length > 0 && <div className="pzr-tw pzr-kr-v"><table className="pzr-t"><thead><tr><th scope="col">Valuation multiple</th><th scope="col" className="n">Company</th><th scope="col" className="n">Own 5-year median</th><th scope="col" className="n">{sector ? "Sector benchmark" : "Peer group median"}</th></tr></thead>
           <tbody>{multiples.map((m) => <tr key={m.label}><th scope="row">{m.label}</th><td className="n pzr-kr-co">{m.co ? ratioText(m.co) : "—"}</td><td className="n">{m.own ? ratioText(m.own) : "—"}</td><td className="n">{m.bm ? ratioText(m.bm) : "—"}</td></tr>)}</tbody></table></div>}
         {groups.map(([title, rows]) => one(title, rows))}
         {rest.length > 0 && one("Other", rest.map((r) => ({ label: r.label, r })))}
       </div>
-      <p className="pzr-small pzr-kr-note">{providers.length ? `${sector ? "Sector benchmarks" : "Benchmarks"} from ${providers.join(" and ")}. ` : ""}₹ Cr is ₹ crore.</p>
+      {/* task #726 (change 3): the provider is "the data provider" here too, never the vendor's name */}
+      <p className="pzr-small pzr-kr-note">{providers.length ? `${sector ? "Sector benchmarks" : "Benchmarks"} from the data provider. ` : ""}₹ Cr is ₹ crore.</p>
     </div>
   );
 }

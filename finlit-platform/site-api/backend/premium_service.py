@@ -6,7 +6,7 @@ try:
     from .premium_data import adapt_inputs
     from .premium_provider import fetch_inputs
     from .premium_benchmarks import resolve_report_benchmarks
-    from .premium_engine import score_company
+    from .premium_engine import score_company, trailing_eps
     from .premium_trace import build_calculation_trace
     from .premium_presentation import build_report_review
     from .premium_technical import build_technical_assessment, resolve_technical_prices, last_completed_session
@@ -15,11 +15,20 @@ except ImportError:
     from premium_data import adapt_inputs
     from premium_provider import fetch_inputs
     from premium_benchmarks import resolve_report_benchmarks
-    from premium_engine import score_company
+    from premium_engine import score_company, trailing_eps
     from premium_trace import build_calculation_trace
     from premium_presentation import build_report_review
     from premium_technical import build_technical_assessment, resolve_technical_prices, last_completed_session
     from premium_technical_sources import load_benchmark_history
+
+
+def company_multiples(inputs):
+    """The company's own P/E and P/B, as the engine calculates them (3.6.22: a reported benchmark is checked against them)."""
+    price, shares, nw = (inputs.get(k) for k in ("price", "shares", "net_worth"))
+    eps, _ = trailing_eps(inputs)
+    pe = price / eps if price and eps and price > 0 and eps > 0 else None
+    pb = price * shares / nw if price and shares and nw and price > 0 and shares > 0 and nw > 0 else None
+    return {"pe": pe, "pb": pb}
 
 
 def generate_report(get, symbol, name, statement_type, report_id, created_at, dashboard_load=None, observations=None, fallback_benchmarks=None):
@@ -39,7 +48,8 @@ def generate_report(get, symbol, name, statement_type, report_id, created_at, da
     if statement_type != requested_basis:
         warnings.append(f'The dashboard resolved {requested_basis} financials to {statement_type}; this entire report uses that same effective statement basis.')
     benchmarks, benchmark_meta = resolve_report_benchmarks(
-        get, raw, statement_type, now.date(), group, meta.get("priceAsOf"), observations, symbol=symbol, fallback=fallback_benchmarks
+        get, raw, statement_type, now.date(), group, meta.get("priceAsOf"), observations, symbol=symbol, fallback=fallback_benchmarks,
+        company=company_multiples(inputs)
     )
     inputs.setdefault("benchmark_details", {}).update(benchmark_meta["metrics"])
     inputs.update(benchmarks)

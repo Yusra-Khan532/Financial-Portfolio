@@ -28,6 +28,7 @@ import { band, BAND_WORD, freqOf, FREQS, NOISY_BELOW, NOTE_EXAMPLE, parseSeries,
 import "../styles/sip.css";          // the disclaimer drop-down is the SIP calculator's (task #424), the same pattern on every calculator
 import "../styles/risk-ratios.css";
 import { capFirst } from "../lib/dots";
+import { CalcTour, TOURS } from "../components/CalcTour";
 
 export type Kind = "sharpe" | "sortino";
 type Input = "r" | "p";
@@ -40,9 +41,12 @@ const URL_MAX_VALUES = 400;   // a link stays short enough to share; a longer se
 const exampleText = () => NOTE_EXAMPLE.returnsPct.join(", ");
 const RETURNS_HELP = "One return per period, oldest first, in per cent: 1.5 means 1.5%. Separate them with commas, spaces or new lines, or paste a column from a spreadsheet; a date column beside them is skipped.";
 const PRICES_HELP = "Prices or NAVs, oldest first: one per line, or paste two columns (date and price) from a spreadsheet. They are turned into simple returns: each price ÷ the one before − 1.";
-export const defaults = (): State => ({ input: "r", text: exampleText(), m: NOTE_EXAMPLE.m, rate: String(NOTE_EXAMPLE.ratePct), ddof: 1, denom: "all" });
-export function fromQuery(q: URLSearchParams): State {
-  const d = defaults();
+/** Task #732 (QA Q35): the Sharpe page's risk-free rate starts at 6% a year, the rate FinLit's fund pages use, so a fund's Sharpe ratio here and on its page
+ *  agree; the Sortino page's MAR keeps the method note's 5%. "Use the worked example" still loads the note's example at 5% (Sharpe 0.4755). */
+export const SHARPE_RF = 6;
+export const defaults = (kind: Kind = "sortino"): State => ({ input: "r", text: exampleText(), m: NOTE_EXAMPLE.m, rate: String(kind === "sharpe" ? SHARPE_RF : NOTE_EXAMPLE.ratePct), ddof: 1, denom: "all" });
+export function fromQuery(q: URLSearchParams, kind: Kind = "sortino"): State {
+  const d = defaults(kind);
   const m = Number(q.get("f"));
   const rate = q.get("y");
   return {
@@ -184,7 +188,7 @@ function goTo(id: string) {
 function Guide({ kind }: { kind: Kind }) {
   const c = COPY[kind], sortino = kind === "sortino";
   const member = useAuthMaybe()?.user?.id ?? null;
-  const { open, set } = useOpenPref("finlit.ratios.guide", member, true);   // open the first time, then as the member left it
+  const { open, set } = useOpenPref("finlit.ratios.guide", member, false);   // task #732: closed the first time now the guided tour exists, then as the member left it
   const body = useId();
   const what: [string, string, ReactNode][] = sortino ? [
     ["gauge", "What it measures.", <>How much return an investment earned above a minimum acceptable return, for each unit of <Term g={TIPS.dd}>downside risk</Term>.</>],
@@ -263,6 +267,8 @@ function RateField({ kind, value, onChange, m, rate }: { kind: Kind; value: stri
       <span className="sr-only" id={id + "h"}>{RATE_HELP[kind]}</span>
       <div className="rrc-f-msg">
         {problem && <p className="rrc-err" role="alert">{problem}</p>}
+        {/* task #732 (QA Q35): an unusual risk-free rate is allowed but named, as the DCF names unusual inputs */}
+        {!problem && kind === "sharpe" && rate != null && (rate < 0 || rate > 0.15) && <p className="rrc-err rrc-warn">Worth a second look: a risk-free rate of {num(rate * 100, 2)}% a year is {rate < 0 ? "below zero" : "far above the 6% FinLit's fund pages use"}; it is allowed, but check it.</p>}
         <p className="rrc-hint rrc-conv-line">{per != null
           ? <>An annual figure. Used as <b>{pc(per)} a {f.period}</b>, as <span className="rrc-nw">(1 + {COPY[kind].rateShort})<sup>1/{m}</sup> − 1</span>.</>
           : "An annual figure, turned into the rate for one period before it is used."}</p>
@@ -561,7 +567,11 @@ function RatioPage({ kind }: { kind: Kind }) {
     ? "Sharpe ratio calculator: the annualised return above the risk-free rate for each unit of volatility, from monthly, weekly or daily returns or prices, with every step shown."
     : "Sortino ratio calculator: the annualised return above a minimum acceptable return for each unit of downside deviation, from monthly, weekly or daily returns or prices, with every step shown.");
   const [sp, setSp] = useSearchParams();
-  const [s, setS] = useState<State>(() => fromQuery(sp));
+  const [s, setS] = useState<State>(() => fromQuery(sp, kind));
+  // task #732 (QA Q34): each way in keeps its own box: switching to prices no longer reads the returns list as prices (and back)
+  const stash = useRef<Record<Input, string>>({ r: "", p: "" });
+  const setMode = (m: Input) => setS((x) => { if (x.input === m) return x; stash.current[x.input] = x.text; return { ...x, input: m, text: stash.current[m] }; });
+  const [said, setSaid] = useState("");   // task #732 (QA Q36): the result is announced once, in a live region, not as a toast over the page
   const { toast } = useUI();
   const set = <K extends keyof State>(k: K, v: State[K]) => setS((x) => ({ ...x, [k]: v }));
   const textId = useId(), freqId = useId();
@@ -591,10 +601,12 @@ function RatioPage({ kind }: { kind: Kind }) {
 
   const example = () => { setS((x) => ({ ...x, input: "r", text: exampleText(), m: NOTE_EXAMPLE.m, rate: String(NOTE_EXAMPLE.ratePct), ddof: 1, denom: "all" })); goTo("rrc-calc"); };
   /** The ratio works out as you type; Calculate brings the result into view (on a phone it is below the inputs) and says it, or goes to the box when it cannot be worked out. */
+  // task #732 (QA Q34, Q36): no toast: a problem is already said under the box (the toast covered the Calculate button), and the result is announced once
+  // through a live region (the toast covered the period-wise breakdown)
   const calculate = () => {
-    if (!w.result?.ok) { textRef.current?.focus(); toast(w.problem ?? "Enter at least two returns."); return; }
+    if (!w.result?.ok) { textRef.current?.focus(); setSaid(`No ${c.name} yet: ${w.problem ?? "enter at least two returns."}`); return; }
     goTo("rrc-result");   // task #487: under the sticky section bar, not behind it
-    toast(`${c.name}: ${ratioText(w.result.ratio)} a year.`);
+    setSaid(`${c.name}: ${ratioText(w.result.ratio)} a year.`);
   };
   const copyLink = async () => {
     try { await navigator.clipboard.writeText(location.origin + location.pathname + query); toast(cut ? `Link copied with the settings. The series is over ${URL_MAX_VALUES} values, so it is not in the link: paste it again after opening.` : "Link copied: it opens the calculator with these returns."); }
@@ -620,7 +632,7 @@ function RatioPage({ kind }: { kind: Kind }) {
 
   return (
     <div className="rrc-page">
-      <PageHeader wrap plan="free" title={c.heading} art="calculator" learn={false}
+      <PageHeader wrap plan="free" title={c.heading} art="calculator" learn={false} titleAside={<CalcTour id={kind} name={c.title} steps={TOURS.ratio} />}
         description={kind === "sharpe" ? "Measure the return above the risk-free rate for each unit of volatility."
           : "Measure how much return an investment generates for each unit of downside risk."}>
         <RelatedNav kind={kind} query={query} />
@@ -637,8 +649,8 @@ function RatioPage({ kind }: { kind: Kind }) {
                   Task #487 adds: the brief's words in the (i), the periods read, the reason under the box, the MAR as the rate a period, an (i) on each method, the ratio beside Calculate. */}
               <h2 className="rrc-h">Calculate {c.name}</h2>
               <Tabs label="What you have" className="rrc-modes">
-                <Tab className="rrc-mode" selected={s.input === "r"} onClick={() => set("input", "r")}><Icon name="line" />Enter returns (%)</Tab>
-                <Tab className="rrc-mode" selected={s.input === "p"} onClick={() => set("input", "p")}><Icon name="stack" />Enter prices / NAVs</Tab>
+                <Tab className="rrc-mode" selected={s.input === "r"} onClick={() => setMode("r")}><Icon name="line" />Enter returns (%)</Tab>
+                <Tab className="rrc-mode" selected={s.input === "p"} onClick={() => setMode("p")}><Icon name="stack" />Enter prices / NAVs</Tab>
               </Tabs>
               <div className="rrc-f" role="tabpanel" aria-label={s.input === "r" ? "Enter returns (%)" : "Enter prices / NAVs"}>
                 <span className="rrc-lh"><label htmlFor={textId}>{s.input === "r" ? <>Returns<span className="sr-only">, one per period, oldest first, in per cent</span></> : <>Prices / NAVs<span className="sr-only">, oldest first</span></>}</label>
@@ -650,7 +662,7 @@ function RatioPage({ kind }: { kind: Kind }) {
                   <button type="button" className="rrc-paste" onClick={paste} aria-label={`Paste ${s.input === "r" ? "returns" : "prices"} from the clipboard`} title="Paste from the clipboard"><Icon name="clipboard" /></button>
                 </span>
                 <span className="sr-only" id={textId + "h"}>{s.input === "r" ? RETURNS_HELP : PRICES_HELP}</span>
-                {readLine && <p className="rrc-ok" role="status"><Icon name="check" />{readLine}</p>}
+                {readLine && !inputProblem && <p className="rrc-ok" role="status"><Icon name="check" />{readLine}</p>}
                 {inputProblem && <p className="rrc-err" id={textId + "e"}>{inputProblem}</p>}
                 {looksLikePrices && <p className="rrc-err rrc-warn">Every value is above 20%, so these may be prices or NAVs. They are read as returns in per cent; for prices, choose "Enter prices / NAVs" above.</p>}
               </div>
@@ -658,7 +670,7 @@ function RatioPage({ kind }: { kind: Kind }) {
                 <div className="rrc-f">
                   <span className="rrc-lh"><Icon name="calendar" /><span id={freqId}>Frequency</span><Info g={{ key: "rrc-freq", label: "Frequency", what: TIPS.freq.what, note: `How often the returns are: ${FREQS.map((f) => `${f.label.toLowerCase()} (${f.m} a year)`).join(", ")}. Only compare ratios worked out at the same frequency.` }} /></span>
                   <FreqSwitch value={s.m} onChange={(m) => set("m", m)} labelledBy={freqId} describedBy={freqId + "h"} />
-                  <div className="rrc-f-msg"><p className="rrc-hint" id={freqId + "h"}>{s.m} periods a year: each value is one {freqOf(s.m).period}'s return.</p></div>
+                  <div className="rrc-f-msg"><p className="rrc-hint" id={freqId + "h"}>{s.m} periods a year: each value is {s.input === "p" ? (freqOf(s.m).period === "trading day" ? "a day's closing price" : `a ${freqOf(s.m).period}-end price`) : `one ${freqOf(s.m).period}'s return`}.</p></div>
                 </div>
                 <RateField kind={kind} value={s.rate} onChange={(v) => set("rate", v)} m={s.m} rate={rateValue} />
               </div>
@@ -691,6 +703,7 @@ function RatioPage({ kind }: { kind: Kind }) {
                   </div>
                 </div>
               </details>
+              <p className="sr-only" role="status" aria-live="polite">{said}</p>
               <div className="rrc-go">
                 <Button variant="primary" className="rrc-calc" onClick={calculate}><Icon name="calculator" />Calculate {c.name}</Button>
                 <Button className="rrc-clear" onClick={() => { set("text", ""); textRef.current?.focus(); }} disabled={!s.text}><Icon name="refresh" />Clear</Button>

@@ -78,6 +78,13 @@ FLOOR_YEAR = 1990
 # refused from year + 1, kept only while no older from year was accepted; DAILY_FROM_YEAR is the first guess for an endpoint with no evidence yet.
 DAILY_FROM_YEAR = 2018
 DAILY_ENDPOINTS = ("daily-quotes", "daily-price-ratios")
+# Measured live later on 13 Dec 2026, once the learning ran (lastRun.fromYear.floors): daily-quotes is served from 2013 (every one of its 38,115
+# refusals was a from year before 2013, and FinEdge answered from 2013 with data), daily-price-ratios from 2018. These are the first guesses now;
+# the learned floor still wins. Until the learning ran, every daily series used 2018 (CLAMPED_FROM): refill_from_gap asks daily-quotes'
+# 2013-2017 again for the requests closed or cut at 2018 in that time.
+_FROM_DEFAULT: Dict[str, int] = {"daily-quotes": 2013, "daily-price-ratios": DAILY_FROM_YEAR}
+CLAMPED_FROM = 2018
+META_GAP = "finedge-capture:from-gap"
 FROM_YEAR_TEXT = "invalid from year"
 _FROM_FLOOR: Dict[str, int] = {}           # endpoint -> the earliest from year FinEdge accepts, as learned from its answers (this run)
 REPLAN_BATCH = 2000                         # rows closed per statement (each well inside the job's 120 s command timeout)
@@ -306,10 +313,10 @@ def limit_kind(text: str) -> Optional[str]:
 
 
 def from_floor(endpoint: str) -> Optional[int]:
-    """The earliest from year FinEdge accepts for this endpoint: learned from its answers, else DAILY_FROM_YEAR for the daily series, else None."""
+    """The earliest from year FinEdge accepts for this endpoint: learned from its answers, else _FROM_DEFAULT for the daily series, else None."""
     if endpoint in _FROM_FLOOR:
         return _FROM_FLOOR[endpoint]
-    return DAILY_FROM_YEAR if endpoint in DAILY_ENDPOINTS else None
+    return _FROM_DEFAULT.get(endpoint)
 
 
 def from_year_refused(text: str) -> bool:
@@ -897,67 +904,147 @@ async def _from_year(conn, row: Dict[str, Any], status: int, body: bytes, err: O
     return "split"
 
 
+PLAN_TIERS = list(range(0, 10))             # every tier, so the (tier, endpoint, basis, state) index serves the per-endpoint statements below
+REPLAN_BUDGET_S = 480.0                     # the re-plan's share of one run; the rest of the run captures, and the next run carries on
+
+
+def _yr(params: Dict[str, Any], key: Optional[str]) -> Optional[int]:
+    v = str((params or {}).get(key or "", ""))
+    return int(v) if re.fullmatch(r"[0-9]{4}", v) else None
+
+
+def _js(v: Any) -> Any:
+    return json.loads(v) if isinstance(v, str) else (v or {})
+
+
 async def learn_from_floors(conn) -> Dict[str, int]:
-    """Each year-window endpoint's earliest accepted from year, from FinEdge's own answers held in the plan: the highest from year it refused with
-    "invalid from year" BELOW the oldest from year it ever answered with data (state ok) for any company, plus one (an answer with no rows proves
-    nothing about where the history starts). So no from year under the floor was ever accepted,
-    and a refusal of a newer year for one company (should FinEdge refuse by company) never moves the floor for all: that request walks on by itself
-    (_from_year). Sets _FROM_FLOOR for the run and returns it."""
-    rows = await conn.fetch(
-        "WITH y AS (SELECT endpoint, (params ->> (meta ->> 'from_key'))::int AS a, state, last_status, reason FROM finedge_plan "
-        "WHERE meta ->> 'fmt' = 'year' AND (params ->> (meta ->> 'from_key')) ~ '^[0-9]{4}$'), "
-        "acc AS (SELECT endpoint, min(a) AS accepted FROM y WHERE state = 'ok' AND last_status = 200 GROUP BY endpoint) "
-        "SELECT y.endpoint, max(y.a) AS refused, min(acc.accepted) AS accepted FROM y LEFT JOIN acc ON acc.endpoint = y.endpoint "
-        "WHERE y.reason ILIKE '%' || $1 || '%' AND (acc.accepted IS NULL OR y.a < acc.accepted) GROUP BY y.endpoint", FROM_YEAR_TEXT)
+    """The daily series' earliest accepted from year, from FinEdge's own answers held in the plan: the highest from year it refused with
+    "invalid from year" BELOW the oldest from year it ever answered with data (state ok), plus one (an answer with no rows proves nothing about
+    where the history starts). So no from year under the floor was ever accepted, and a refusal of a newer year for one company (should FinEdge
+    refuse by company) never moves the floor for all: that request walks on by itself (_from_year). Sets _FROM_FLOOR for the run and returns it.
+    13 Dec 2026: one statement over the whole plan passed the job's 120 s command timeout live, so each endpoint is read by its own statements
+    through the (tier, endpoint, basis, state) index, and the comparison is done here."""
+    found: Dict[str, int] = {}
+    for ep in DAILY_ENDPOINTS:
+        refused = [_yr(_js(r["params"]), _js(r["meta"]).get("from_key")) for r in await conn.fetch(
+            "SELECT params, meta FROM finedge_plan WHERE tier = ANY($1::int[]) AND endpoint = $2 AND state IN ('failed', 'split') "
+            "AND reason ILIKE '%' || $3 || '%'", PLAN_TIERS, ep, FROM_YEAR_TEXT)]
+        accepted = [_yr(_js(r["params"]), _js(r["meta"]).get("from_key")) for r in await conn.fetch(
+            "SELECT params, meta FROM finedge_plan WHERE tier = ANY($1::int[]) AND endpoint = $2 AND state = 'ok' AND last_status = 200 "
+            "AND meta ->> 'fmt' = 'year'", PLAN_TIERS, ep)]
+        oldest = min([a for a in accepted if a is not None], default=None)
+        below = [a for a in refused if a is not None and (oldest is None or a < oldest)]
+        if below:
+            found[ep] = max(below) + 1
     _FROM_FLOOR.clear()
-    for r in rows:
-        if r["refused"] is not None:
-            _FROM_FLOOR[r["endpoint"]] = int(r["refused"]) + 1
+    _FROM_FLOOR.update(found)
     return dict(_FROM_FLOOR)
 
 
-async def replan_from_year(conn) -> Dict[str, int]:
+async def replan_from_year(conn, budget_s: float = REPLAN_BUDGET_S, clock=time.monotonic, out: Optional[Dict[str, int]] = None) -> Dict[str, int]:
     """Once a run, after learn_from_floors: requests that failed with "invalid from year" (the old code halved such a window down to single years and
     failed each) and requests still waiting whose window starts before FinEdge's earliest from year are planned again by the rule of _from_year:
     a window that ends before that year is closed as empty, beyond FinEdge's history (no call); one that reaches into it is asked from that year
-    (one request). Nothing stored is removed: the refusals FinEdge gave stay in finedge_raw. Returns the counts."""
-    out = {"beyond": 0, "reasked": 0}
-    # 13 Dec 2026: the first live runs learned no floor (an older from year answered once, e.g. with no rows, hides the refusals below it), so
-    # nothing was planned again and the 114,348 failures stayed. The daily series always use DAILY_FROM_YEAR when nothing was learned, the same
-    # floor next_window and _from_year already use; every row closed or re-asked here was refused by FinEdge with "invalid from year" itself.
+    (one request). Nothing stored is removed: the refusals FinEdge gave stay in finedge_raw. Returns the counts (also kept in `out` as it goes,
+    so a timeout keeps what was done; "left" is true when the time budget ended first and the next run carries on).
+    The daily series always use from_floor (learned, else DAILY_FROM_YEAR), the floor next_window and _from_year use: live on 13 Dec 2026 no floor
+    was learned and nothing was planned again. Every statement is short and served by an index (the job's 120 s command timeout)."""
+    out = out if out is not None else {}
+    out.setdefault("beyond", 0)
+    out.setdefault("reasked", 0)
+    start = clock()
     floors = {ep: from_floor(ep) for ep in set(_FROM_FLOOR) | set(DAILY_ENDPOINTS)}
     for ep, floor in sorted((e, f) for e, f in floors.items() if f):
-        # in batches (13 Dec 2026): the first live run had ~115,000 rows to close, and one statement that size passed the job's 120 s command
-        # timeout on the busy server ("TimeoutError"); each batch is its own short statement, and the next run carries on where one stopped
-        keys = [r["req_key"] for r in await conn.fetch(
-            "SELECT req_key FROM finedge_plan WHERE endpoint = $1 AND state IN ('failed', 'pending') AND meta ->> 'fmt' = 'year' "
-            "AND (params ->> (meta ->> 'to_key')) ~ '^[0-9]{4}$' AND (params ->> (meta ->> 'to_key'))::int < $2 "
-            "AND ((state = 'failed' AND reason ILIKE '%' || $3 || '%') OR (state = 'pending' AND NOT recheck))", ep, floor, FROM_YEAR_TEXT)]
-        for i in range(0, len(keys), REPLAN_BATCH):
-            out["beyond"] += int(await conn.fetchval(
-                "WITH u AS (UPDATE finedge_plan SET state = 'empty', done_at = now(), reason = $2, recheck = false "
-                "WHERE req_key = ANY($1::text[]) AND state IN ('failed', 'pending') RETURNING 1) SELECT count(*) FROM u",
-                keys[i:i + REPLAN_BATCH], BEYOND_HISTORY.format(floor=floor)) or 0)
-        rows = await conn.fetch(
-            "SELECT req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, state FROM finedge_plan "
-            "WHERE endpoint = $1 AND meta ->> 'fmt' = 'year' AND (params ->> (meta ->> 'from_key')) ~ '^[0-9]{4}$' "
-            "AND (params ->> (meta ->> 'to_key')) ~ '^[0-9]{4}$' AND (params ->> (meta ->> 'to_key'))::int >= $2 AND ((state = 'failed' AND reason ILIKE '%' || $3 || '%') "
-            "OR (state = 'pending' AND NOT recheck AND (params ->> (meta ->> 'from_key'))::int < $2))", ep, floor, FROM_YEAR_TEXT)
-        for r in rows:
-            d = dict(r)
-            d["params"] = json.loads(d["params"]) if isinstance(d["params"], str) else d["params"]
-            d["meta"] = json.loads(d["meta"]) if isinstance(d["meta"], str) else (d["meta"] or {})
-            a = int(str(d["params"][d["meta"]["from_key"]])[:4])
-            if a >= floor:              # refused although it starts at the learned year: asked once more by itself, the refusal rule then walks on
-                if d["meta"].get("fromyear_retry"):
+        skip: List[str] = []
+        for state in ("failed", "pending"):
+            while True:
+                if clock() - start >= budget_s:
+                    out["left"] = 1
+                    return out
+                if state == "failed":
+                    rows = await conn.fetch(
+                        "SELECT req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta FROM finedge_plan "
+                        "WHERE tier = ANY($1::int[]) AND endpoint = $2 AND state = 'failed' AND reason ILIKE '%' || $3 || '%' "
+                        "AND NOT (req_key = ANY($4::text[])) LIMIT $5", PLAN_TIERS, ep, FROM_YEAR_TEXT, skip, REPLAN_BATCH)
+                else:
+                    rows = await conn.fetch(
+                        "SELECT req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta FROM finedge_plan "
+                        "WHERE tier = ANY($1::int[]) AND endpoint = $2 AND state = 'pending' AND NOT recheck AND meta ->> 'fmt' = 'year' "
+                        "AND (params ->> (meta ->> 'from_key')) ~ '^[0-9]{4}$' AND (params ->> (meta ->> 'from_key')) < $3 "
+                        "AND NOT (req_key = ANY($4::text[])) LIMIT $5", PLAN_TIERS, ep, str(floor), skip, REPLAN_BATCH)
+                if not rows:
+                    break
+                beyond: List[str] = []
+                for r in rows:
+                    d = dict(r)
+                    d["params"], d["meta"] = _js(d["params"]), _js(d["meta"])
+                    m = d["meta"]
+                    a, b = _yr(d["params"], m.get("from_key")), _yr(d["params"], m.get("to_key"))
+                    if m.get("fmt") != "year" or a is None or b is None:
+                        skip.append(d["req_key"])               # not a year window: left as it is
+                    elif b < floor:
+                        beyond.append(d["req_key"])
+                    elif a >= floor:            # refused although it starts at the learned year: asked once more by itself, the refusal rule then walks on
+                        skip.append(d["req_key"])
+                        if state == "failed" and not m.get("fromyear_retry"):
+                            await conn.execute("UPDATE finedge_plan SET state = 'pending', attempts = 0, next_try_at = now(), done_at = NULL, "
+                                               "meta = meta || '{\"fromyear_retry\": 1}'::jsonb WHERE req_key = $1", d["req_key"])
+                            out["reasked"] += 1
+                    else:
+                        await insert_rows(conn, [_from_child(d, floor)])
+                        await conn.execute("UPDATE finedge_plan SET state = 'split', done_at = coalesce(done_at, now()), recheck = false, reason = $2 "
+                                           "WHERE req_key = $1", d["req_key"],
+                                           f"planned again from {floor}, FinEdge's earliest from year for {ep} (it refuses older ones with 'invalid from year')")
+                        out["reasked"] += 1
+                if beyond:
+                    out["beyond"] += int(await conn.fetchval(
+                        "WITH u AS (UPDATE finedge_plan SET state = 'empty', done_at = now(), reason = $2, recheck = false "
+                        "WHERE req_key = ANY($1::text[]) AND state IN ('failed', 'pending') RETURNING 1) SELECT count(*) FROM u",
+                        beyond, BEYOND_HISTORY.format(floor=floor)) or 0)
+    out.pop("left", None)
+    return out
+
+
+async def refill_from_gap(conn) -> Dict[str, int]:
+    """Once per learned floor below CLAMPED_FROM (13 Dec 2026): before the learning ran live, every daily series stopped at 2018, so a request whose
+    from year FinEdge refused was asked again from 2018 or closed as beyond FinEdge's history, and a chain stopped at its window from 2018. For
+    daily-quotes (served from 2013) that left 2013-2017 unasked for the companies walked in that time. Each such request gets the missing years
+    asked: the cut window's years from the floor to 2017 as one request, and a chain that stopped at 2018 its next window. Inserted by request
+    key, so nothing is asked twice; nothing stored is touched. Short statements through the (tier, endpoint, basis, state) index."""
+    from .flows import get_meta, set_meta
+    done = await get_meta(conn, META_GAP) or {}
+    out: Dict[str, int] = {}
+    for ep in DAILY_ENDPOINTS:
+        floor = from_floor(ep)
+        if not floor or floor >= CLAMPED_FROM or done.get(ep) == floor:
+            continue
+        new: List[Dict[str, Any]] = []
+        for state in ("split", "empty", "ok"):
+            rows = await conn.fetch(
+                "SELECT req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, reason FROM finedge_plan "
+                "WHERE tier = ANY($1::int[]) AND endpoint = $2 AND state = $3 AND meta ->> 'fmt' = 'year' "
+                "AND (reason ILIKE '%from ' || $4 || '%' OR (meta ? 'chain' AND params ->> (meta ->> 'from_key') = $4))",
+                PLAN_TIERS, ep, state, str(CLAMPED_FROM))
+            for r in rows:
+                d = dict(r)
+                d["params"], d["meta"] = _js(d["params"]), _js(d["meta"])
+                m = d["meta"]
+                a, b = _yr(d["params"], m.get("from_key")), _yr(d["params"], m.get("to_key"))
+                if a is None or b is None:
                     continue
-                await conn.execute("UPDATE finedge_plan SET state = 'pending', attempts = 0, next_try_at = now(), done_at = NULL, "
-                                   "meta = meta || '{\"fromyear_retry\": 1}'::jsonb WHERE req_key = $1", d["req_key"])
-            else:
-                await insert_rows(conn, [_from_child(d, floor)])
-                await conn.execute("UPDATE finedge_plan SET state = 'split', done_at = coalesce(done_at, now()), recheck = false, reason = $2 WHERE req_key = $1",
-                                   d["req_key"], f"planned again from {floor}, FinEdge's earliest from year for {ep} (it refuses older ones with 'invalid from year')")
-            out["reasked"] += 1
+                if f"from {CLAMPED_FROM}" in (d["reason"] or ""):
+                    lo, hi = max(a, floor), min(b, CLAMPED_FROM - 1)
+                    if lo <= hi:
+                        meta = {k: v for k, v in m.items() if k not in ("chain", "fallback_chain", "empties", "refusals", "split", "depth", "throttles")}
+                        new.append(_row(d["tier"], d["rank"], ep, d["path"], {**d["params"], m["from_key"]: str(lo), m["to_key"]: str(hi)}, d.get("symbol"),
+                                        d.get("basis"), d.get("volatile", False), {**meta, "fromyear": lo, "gap": CLAMPED_FROM}, parent=d["req_key"]))
+                elif m.get("chain") and a == CLAMPED_FROM and state in ("ok", "empty"):
+                    nxt = next_window(d)
+                    if nxt:
+                        new.append(nxt)
+        out[ep] = await insert_rows(conn, new)
+        done[ep] = floor
+        await set_meta(conn, META_GAP, done)
     return out
 
 
@@ -1491,11 +1578,23 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                 async with store.pool.acquire() as conn:
                     await give_up_killed(conn)
                     stats["retired"] = await apply_plan_changes(conn, today)
-                    try:                                  # a slow statement here never fails the run: the next run plans again
-                        stats["fromYear"] = {"floors": await learn_from_floors(conn), **await replan_from_year(conn)}
+                    # a slow statement here never fails the run: the next run plans again. Learning and re-planning are separate (13 Dec 2026: the
+                    # learning timed out live and the re-plan never ran); without a learned floor the daily series use DAILY_FROM_YEAR
+                    fy: Dict[str, Any] = {}
+                    try:
+                        fy["floors"] = await learn_from_floors(conn)
                     except (asyncio.TimeoutError, TimeoutError) as exc:
-                        stats["fromYear"] = {"floors": dict(_FROM_FLOOR), "error": type(exc).__name__}
+                        fy["floors"], fy["learnError"] = dict(_FROM_FLOOR), type(exc).__name__
+                    try:
+                        await replan_from_year(conn, out=fy)
+                    except (asyncio.TimeoutError, TimeoutError) as exc:
+                        fy["error"] = type(exc).__name__
                         log.warning("finedge capture: planning again from FinEdge's first year did not finish: %s", type(exc).__name__)
+                    try:
+                        fy["gap"] = await refill_from_gap(conn)
+                    except (asyncio.TimeoutError, TimeoutError) as exc:
+                        fy["gapError"] = type(exc).__name__
+                    stats["fromYear"] = fy
                     try:                                  # the verification set first (lane 0); a failure only leaves the tiers' own order
                         stats["verification"] = await mark_verification(conn)
                     except Exception as exc:              # nosec B110 - the order is a preference, never a reason to stop the capture

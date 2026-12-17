@@ -27,11 +27,13 @@ describe("task #399: limits", () => {
 describe("task #399: figures fit their boxes", () => {
   const r = project(toInput({ ...DEFAULT_STATE, monthly: 1_000_000, years: 50, annualReturn: 30 }));
   it("the ring reads lakh crore with Indian grouping, never a long run of digits", () => {
-    expect(short(r.value)).toMatch(/^₹[\d,]+(\.\d+)? L Cr$/);
-    expect(short(r.value).length).toBeLessThanOrEqual(13);
-    expect(short(1.0873743e14)).toBe("₹109 L Cr");
-    expect(short(5e9)).toBe("₹500 Cr");
-    expect(short(1.2345e10)).toBe("₹1,235 Cr");
+    // task #732 (QA Q28): the site's "L Cr" (task #660 SW-15), 2 decimals in every unit, and a ceiling beyond any real amount
+    expect(short(r.value)).toMatch(/^₹[\d,]+\.\d\d L Cr$/);
+    expect(short(r.value).length).toBeLessThanOrEqual(16);
+    expect(short(1.0873743e14)).toBe("₹108.74 L Cr");
+    expect(short(5e9)).toBe("₹500.00 Cr");
+    expect(short(1.2345e10)).toBe("₹1,234.50 Cr");
+    expect(short(1.3961222652e22)).toBe("> ₹1,00,000 L Cr");   // ₹10 crore a month, 60 years, 50%: it printed "₹13,96,12,22,652 L Cr"
     expect(short(Infinity)).toBe("—");
   });
   it("the multiple is grouped: 1,81,229× rather than 181229.05×", () => {
@@ -43,7 +45,7 @@ describe("task #399: figures fit their boxes", () => {
   it("a box shows the full amount up to ₹999 crore and the short form above it (the full amount stays in the title)", () => {
     expect(money(575097)).toBe("₹5,75,097");
     expect(money(9_999_999_999)).toBe(rupees(9_999_999_999));
-    expect(money(6e9 * 10)).toBe("₹6,000 Cr");
-    expect(money(1.0873743e14)).toBe("₹109 L Cr");
+    expect(money(6e9 * 10)).toBe("₹6,000.00 Cr");
+    expect(money(1.0873743e14)).toBe("₹108.74 L Cr");
   });
 });

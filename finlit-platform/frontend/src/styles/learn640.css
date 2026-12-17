@@ -268,6 +268,16 @@ a.lk-etile:hover { border-color: var(--text); }
 .kh-az > li { break-inside: avoid; }
 .kh-mine li { flex-direction: row; }
 .kh-tg > summary { cursor: pointer; padding: 4px 0; font-size: var(--fs-14); text-transform: capitalize; }
+/* task #723: the tool guides, one fold per landing-page area, each guide a chip that opens it */
+.kh-tg { border-top: 1px solid var(--border); }
+.kh-tg:first-of-type { border-top: 0; }
+.kh-tg > summary { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; text-transform: none; }
+.kh-tg > summary > small { margin-left: auto; }
+.kh-tchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 10px; }
+.kh-tchips .lk-chip { text-decoration: none; max-width: 100%; white-space: normal; text-align: left; }
+/* task #723: the pack's meta line on an economy, index or tool-guide doc: its spans sit in the meta row like the others */
+.lk-pmeta { display: contents; }
+.lk-pmeta > span { display: inline-flex; align-items: center; gap: 4px; }
 .kh-askrow { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
 .kh-askrow > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 

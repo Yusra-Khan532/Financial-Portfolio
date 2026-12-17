@@ -3,9 +3,9 @@ import { usePlanModel } from "../lib/planScore";
 import { useMemo, useState } from "react";
 import { Icon } from "../lib/icons";
 import { Gate, LockTier } from "../components/Gate";
-import { HowToRead, InfoTerm } from "../components/Info";
+import { InfoTerm } from "../components/Info";
 import { ChartHelp } from "../components/ChartHelp";
-import { Plain } from "../components/Plain";
+import { SimpleDot } from "../components/DotNote";
 import { Spark } from "../charts/Small";
 import { LineChart } from "../charts/LineChart";
 import { MINUS, fmtUnit, houseDate, nf, num } from "../lib/format";
@@ -131,7 +131,7 @@ export function HistoryTable({ r, profile }: { r: Ratios; profile?: unknown }) {
               const bg = x == null || bad ? "transparent" : t >= 0.5 ? `color-mix(in srgb, var(--gain) ${heat}%, transparent)` : `color-mix(in srgb, var(--loss) ${heat}%, transparent)`;
               return <td key={i} className={i === vals.length - 1 ? "latest" : ""} style={{ background: good == null ? undefined : bg }}>{x == null ? <span className="faint">—</span> : bad ? <NotMeaningful reason={rd.nm[i] as string} /> : num(x, r.latest[k]?.unit === "days" ? 0 : 2)}</td>;
             })}
-            <td>{ch == null ? "—" : <span className={"dchip " + (good == null ? "" : good ? "up" : "down")}>{ch.delta === 0 ? "" : up ? "▲ " : "▼ "}{ch.text}</span>}</td>
+            <td>{ch == null ? "—" : noChange(ch.text) ? <span className="dchip flat">No change</span> : <span className={"dchip " + (good == null ? "" : good ? "up" : "down")}>{ch.delta === 0 ? "" : up ? "▲ " : "▼ "}{ch.text}</span>}</td>
             <td><Spark values={vals.map((x, i) => (rd?.nm?.[i] ? null : x))} color={sc} w={84} h={30} /></td>
             <td className="rr-col fp-l"><ReadingCell reading={rd} /></td></tr>
           <ReadingMobileRow reading={rd} colSpan={colSpan} />
@@ -143,6 +143,9 @@ export function HistoryTable({ r, profile }: { r: Ratios; profile?: unknown }) {
   );
 }
 
+/** Task #725 (change 8): a change that reads as zero once rounded (0.00×, 0.0 pts, 0 days) is "No change", in grey, never a red or plain chip. */
+export const noChange = (text: string): boolean => /^[+−-]?0(?:\.0+)?\s*(?:×|%|pts|days)?$/.test(text.trim());
+
 function ValuationHistory({ r }: { r: Ratios }) {
   const [k, setK] = useState<"pe" | "pb" | "ps">("pe");
   const vh = r.valuationHistory, vals = vh.rows[k] || [], nn = vals.filter((x): x is number => x != null);
@@ -153,15 +156,14 @@ function ValuationHistory({ r }: { r: Ratios }) {
     <div className="vh">
       <ChartZoom label="Valuation history" className="cz-r">
       <div className="tools"><div><div className="label" style={{ display: "flex", alignItems: "center", gap: 8 }}>Valuation history<ChartHelp id="valuation-history" /></div><p className="faint" style={{ margin: "4px 0 0", fontSize: "var(--fs-13)" }}>How much investors paid over the years</p></div><div className="seg">{(["pe", "pb", "ps"] as const).map((x) => <button key={x} aria-pressed={k === x} onClick={() => setK(x)}>{x === "pe" ? "P/E" : x === "pb" ? "P/B" : "P/S"}</button>)}</div></div>
-      <LineChart periods={vh.periods} series={[{ key: k, label: name, color: "var(--c1)", values: vals }]} fmt={(x) => nf(x, 1) + "×"} area avg={mean} avgColor="var(--cmp)" height={250} />
+      <LineChart periods={vh.periods} series={[{ key: k, label: name, color: "var(--c1)", values: vals }]} fmt={(x) => nf(x, 1) + "×"} area avg={mean} avgColor="var(--cmp)" avgAt="start" height={250} />
       {/* task #328 (developer file 27, change 5): the chart keeps its drawn size (720 × 250); the three figures are rows beside it, In simple words under them */}
       <div className="vh-side">
       <div className="vh-top">
         <div className="vh-k"><span className="label">{name} in {vh.periods[vh.periods.length - 1]}</span><b>{nf(now, 1)}×</b></div>
         <div className="vh-k"><span className="label">{vh.periods.length}-year average</span><b>{nf(mean, 1)}×</b></div>
-        <div className={"vh-k " + (diff > 10 ? "hi" : diff < -10 ? "lo" : "")}><span className="label">Versus its history</span><b>{diff >= 0 ? "▲ " : "▼ "}{nf(Math.abs(diff), 0)}% {diff >= 0 ? "above" : "below"}</b></div>
+        <div className={"vh-k " + (diff > 10 ? "hi" : diff < -10 ? "lo" : "")}><span className="label">Versus its history<SimpleDot tone={diff > 10 ? "warn" : diff < -10 ? "good" : "info"}>{diff > 10 ? `Investors are paying more than usual for each rupee of ${k === "pe" ? "profit" : k === "pb" ? "book value" : "sales"} — about ${nf(Math.abs(diff), 0)}% above this company's own average.` : diff < -10 ? `Investors are paying less than usual — about ${nf(Math.abs(diff), 0)}% below this company's own average.` : "The price is close to what investors have usually paid for this company."}</SimpleDot></span><b>{diff >= 0 ? "▲ " : "▼ "}{nf(Math.abs(diff), 0)}% {diff >= 0 ? "above" : "below"}</b></div>
       </div>
-      <Plain tone={diff > 10 ? "warn" : diff < -10 ? "good" : "info"}>{diff > 10 ? `Investors are paying more than usual for each rupee of ${k === "pe" ? "profit" : k === "pb" ? "book value" : "sales"} — about ${nf(Math.abs(diff), 0)}% above this company's own average.` : diff < -10 ? `Investors are paying less than usual — about ${nf(Math.abs(diff), 0)}% below this company's own average.` : "The price is close to what investors have usually paid for this company."}</Plain>
       </div>
       </ChartZoom>
     </div>
@@ -178,13 +180,11 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
   return (
     <>
     <section className="block">
-      <SectionHead id="ratios" no="Ratios" icon="gauge" tier="basic" sub="Latest value with its period. Point at or tap a ratio's name for what it means and how to read it." />
-      <HowToRead>
+      <SectionHead id="ratios" no="Ratios" icon="gauge" tier="basic" sub="Latest value with its period. Point at or tap a ratio's name for what it means and how to read it." simple={{ text: "Ratios turn big numbers into fair comparisons. The meters below show where each one sits against common rules of thumb. Zones are a starting point: always compare with companies in the same industry." }}
+        how={<>
         <p>Each ratio shows its latest value and the period it comes from. Ratio history lists the same ratios year by year, so a change over time
           can be read across a row.</p>
-        <p>Point at, tap or move the keyboard focus to a ratio's name to see what it measures and how it is worked out.</p>
-      </HowToRead>
-      <Plain>Ratios turn big numbers into fair comparisons. The meters below show where each one sits against common rules of thumb. Zones are a starting point: always compare with companies in the same industry.</Plain>
+        <p>Point at, tap or move the keyboard focus to a ratio's name to see what it measures and how it is worked out.</p></>} />
       <div className="mtr-grid">{meters.map((m) => <Meter key={m.key} m={m} r={r} on={cur?.key === m.key} onSel={() => setSel(m.key)} />)}</div>
       {cur && <p className="mtr-say" aria-live="polite"><b>{r.latest[cur.key].label}</b> {cur.say(r.latest[cur.key].value)}</p>}
       {/* task #216 (README 3.9): the meters stay above; the rest is one tab group with the Key view badge. Task #222 (owner, 18 Nov: "in 09 swap 1st and 3rd tabs - bring ratio history to the front"): it opens on Ratio history */}
@@ -253,10 +253,9 @@ export function PeersSection({ p, self, s }: { p?: Peers; self: string; s: Summa
   const N = peers.length, short1 = s.profile.name.split(" ")[0];
   return (
     <section className="block">
-      <SectionHead id="peers" no="Peers" icon="layers" tier="basic" sub="Select a company to open its report." />
+      <SectionHead id="peers" no="Peers" icon="layers" tier="basic" sub="Select a company to open its report." simple={{ text: <>{peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ?? "Comparing a company with its closest rivals is the quickest way to tell whether a number is good or just normal for the industry."} {cls?.industry ? `${short1} is in NSE's ${cls.industry} industry${cls.basic_industry ? ` (basic industry: ${cls.basic_industry})` : ""}; these ${N} are the companies the data provider lists as its peers.` : ""}</> }} />
       {/* developer file 48 (founder, 27 Nov 2026: "in sections 13 and 14, check if we are missing something"): 14's peers tab said where the P/E sits among the
           peers and how the return on equity compares; nothing else on the page did, so it is this section's plain words now (it opened with a general line) */}
-      <Plain>{peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ?? "Comparing a company with its closest rivals is the quickest way to tell whether a number is good or just normal for the industry."} {cls?.industry ? `${short1} is in NSE's ${cls.industry} industry${cls.basic_industry ? ` (basic industry: ${cls.basic_industry})` : ""}; these ${N} are the companies the data provider lists as its peers.` : ""}</Plain>
       {/* developer file 52 (founder, 27 Nov 2026, 5:22 pm: "in section 13 make tabs, it is getting too long"): two tabs, the closest peers and the price
           against them (the 12-month ranking and the group leader what-if); without a ranking, the peers alone, as before. Developer file 54 (founder, 29 Nov
           2026: "remove the bubble and see how we can improve the boxes beside it, content wise"): the bubble map is gone; the first tab is the ranks on six

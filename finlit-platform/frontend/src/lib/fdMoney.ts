@@ -1,7 +1,6 @@
 // Task #616 (dashboard pack 01, Your money): the figures of the Your money section, as plain functions the card draws and the tests check.
 // All: one row per asset class (value, today in ₹ and %, 1 year, share of total, its score, the short- and long-term trend words), a total row and
-// "Moved most today". Equity: the holdings table's search, filters, sorts and columns. Mutual funds: a row per fund type. Describes; never advises.
-import { classify } from "./mfCategories";
+// the summary bar, the Equity tab's filters and sorts, the signals and "Moved most today" (task #748, pack of 16 Dec 2026). Describes; never advises.
 import { SCORE_BANDS } from "./mfScore";
 
 export type ClassKey = "eq" | "mf" | "etf";
@@ -63,17 +62,6 @@ export function withShares(rows: readonly Omit<ClassRow, "share">[]): { rows: Cl
     count: rows.reduce((a, r) => a + r.count, 0) } };
 }
 
-/** "Moved most today": the three biggest rises and the biggest fall (the pack's four chips); with no fall, the four biggest moves either way. */
-export function movedMost<T extends { chg: number | null }>(list: readonly T[], n = 4): T[] {
-  const moved = list.filter((x) => x.chg != null && x.chg !== 0);
-  const ups = moved.filter((x) => (x.chg as number) > 0).sort((a, b) => (b.chg as number) - (a.chg as number));
-  const downs = moved.filter((x) => (x.chg as number) < 0).sort((a, b) => (a.chg as number) - (b.chg as number));
-  if (!downs.length || !ups.length) return [...moved].sort((a, b) => Math.abs(b.chg as number) - Math.abs(a.chg as number)).slice(0, n);
-  const out = [...ups.slice(0, n - 1), downs[0]];
-  const rest = [...ups.slice(n - 1), ...downs.slice(1)].sort((a, b) => Math.abs(b.chg as number) - Math.abs(a.chg as number));
-  return [...out, ...rest].slice(0, n);
-}
-
 /* ---------- the Equity (and Watchlist) holdings table ---------- */
 export type Size = "Large" | "Mid" | "Small" | "Micro";
 export type PeerWord = "Leader" | "In line" | "Laggard";
@@ -82,118 +70,98 @@ export type EqRow = {
   sym: string; name: string | null; ind: string | null; size: Size | null; price: number | null; today: number | null;
   prism: number | null; band: string | null; /** why there is no Prism score (not rated, not loaded) */ prismWhy?: string | null; st: string | null; lt: string | null; peer: { w: PeerWord; rank: number; of: number } | null;
   rev: Yoy | null; prof: Yoy | null;
+  /** task #748 (pack 01 §4): quantity held, its value, today's move in rupees, the sector, FinLit Prism's valuation part, held (Watchlist tab) */
+  qty?: number | null; value?: number | null; todayRs?: number | null; sec?: string | null; val?: number | null; held?: boolean;
 };
-export const BANDS = ["Strong", "Healthy", "Average", "Weak"] as const;   // FinLit Prism's four bands (lib/planScore.tsx)
-export const SIZES: Size[] = ["Large", "Mid", "Small", "Micro"];
-export const PEERS: PeerWord[] = ["Leader", "In line", "Laggard"];
-export type EqFilter = { q: string; size: Size | ""; band: (typeof BANDS)[number] | ""; peer: PeerWord | "" };
-export const NO_FILTER: EqFilter = { q: "", size: "", band: "", peer: "" };
-export type SortKey = "move" | "name" | "size" | "price" | "today" | "prism" | "peer" | "rev" | "prof" | "st" | "lt" | "ind";
-export type Sort = { key: SortKey; dir: 1 | -1 };
-/** The Sort menu: Biggest move first, Today high/low, Prism high/low, Revenue YoY, Profit YoY, Peer standing, Name A–Z. */
-export const SORT_MENU: { id: string; label: string; sort: Sort }[] = [
-  { id: "move", label: "Biggest move first", sort: { key: "move", dir: -1 } },
-  { id: "today-hi", label: "Today, high to low", sort: { key: "today", dir: -1 } }, { id: "today-lo", label: "Today, low to high", sort: { key: "today", dir: 1 } },
-  { id: "prism-hi", label: "FinLit Prism, high to low", sort: { key: "prism", dir: -1 } }, { id: "prism-lo", label: "FinLit Prism, low to high", sort: { key: "prism", dir: 1 } },
-  { id: "rev", label: "Revenue YoY, high to low", sort: { key: "rev", dir: -1 } }, { id: "prof", label: "Profit YoY, high to low", sort: { key: "prof", dir: -1 } },
-  { id: "peer", label: "Peer standing, leaders first", sort: { key: "peer", dir: -1 } }, { id: "name", label: "Name A–Z", sort: { key: "name", dir: 1 } },
-];
-export const sortLabel = (s: Sort) => SORT_MENU.find((m) => m.sort.key === s.key && m.sort.dir === s.dir)?.label
-  ?? `${COL_LABEL[s.key as ColKey] ?? (s.key === "name" ? "Name" : s.key)}, ${s.dir === -1 ? "high to low" : "low to high"}`;
+/* ---------- Mutual funds ---------- */
+/** The Mutual Fund Score's word for a number (the fund pages' own bands, lib/mfScore.ts SCORE_BANDS). */
+export const fundWord = (v: number | null) => (v == null ? null : SCORE_BANDS.find(([, lo, hi]) => v >= lo && (v < hi || hi === 100))?.[0] ?? null);
 
-/** Words for a YoY with no number: a profit after a loss sorts above every growth, a loss that widened below every fall. */
-export function yoyValue(y: Yoy | null | undefined): number | null {
-  if (!y) return null;
-  if (y.pct != null) return y.pct;
-  const t = (y.text || "").toLowerCase();
-  return /turned profit/.test(t) ? 1e6 : /narrowed/.test(t) ? -1e5 : /widened|turned loss|turned to loss/.test(t) ? -1e6 : null;
+/* ---------- task #748 (developer pack of 16 Dec 2026, section 01 Your money) ---------- */
+/** A move under half a hundredth of a per cent counts as unchanged (the pack's own threshold). */
+const EPS = 0.005;
+/** How many rose and fell today: "43 up · 71 down" and the split bar. */
+export function upDown(chgs: readonly (number | null | undefined)[]): { up: number; dn: number; n: number } {
+  const known = chgs.filter((c): c is number => c != null && Number.isFinite(c));
+  return { up: known.filter((c) => c > EPS).length, dn: known.filter((c) => c < -EPS).length, n: known.length };
 }
-const SIZE_ORDER: Record<Size, number> = { Large: 4, Mid: 3, Small: 2, Micro: 1 };
-const PEER_ORDER: Record<PeerWord, number> = { Leader: 3, "In line": 2, Laggard: 1 };
-export function sortValue(r: EqRow, k: SortKey): number | string | null {
-  switch (k) {
-    case "move": return r.today == null ? null : Math.abs(r.today);
-    case "name": return r.sym;
-    case "ind": return r.ind;
-    case "size": return r.size ? SIZE_ORDER[r.size] : null;
-    case "price": return r.price;
-    case "today": return r.today;
-    case "prism": return r.prism;
-    case "peer": return r.peer ? PEER_ORDER[r.peer.w] * 1000 - r.peer.rank / Math.max(1, r.peer.of) : null;
-    case "rev": return yoyValue(r.rev);
-    case "prof": return yoyValue(r.prof);
-    case "st": { const x = trendRank(r.st); return x < 0 ? null : x; }
-    case "lt": { const x = trendRank(r.lt); return x < 0 ? null : x; }
-  }
+/** The holding whose move in rupees today is largest either way (the All table's "Biggest move today"). */
+export function biggestMove<T extends { label: string; rs: number | null }>(list: readonly T[]): T | null {
+  const ok = list.filter((x) => x.rs != null && x.rs !== 0);
+  return ok.length ? ok.reduce((a, x) => (Math.abs(x.rs as number) > Math.abs(a.rs as number) ? x : a)) : null;
 }
-/** Sorted rows; a row without the figure always goes last, whichever the direction. */
-export function sortRows(rows: readonly EqRow[], s: Sort): EqRow[] {
+
+/** The Equity tab's toolbar: search · All scores · Any trend · All sectors · All / Up today / Down today. */
+export const SCORE_FILTERS = ["Strong", "Healthy", "Average", "Weak", "Not rated"] as const;
+export type TrendFilter = "" | "up" | "side" | "down";
+export type DayFilter = "all" | "up" | "down";
+export type EqFilt = { q: string; band: (typeof SCORE_FILTERS)[number] | ""; trend: TrendFilter; sec: string; day: DayFilter };
+export const NO_FILT: EqFilt = { q: "", band: "", trend: "", sec: "", day: "all" };
+export const isFilt = (f: EqFilt) => !!(f.q.trim() || f.band || f.trend || f.sec || f.day !== "all");
+const bandWord = (r: EqRow) => (r.prism == null ? "Not rated" : r.band ?? "Not rated");
+export function filterEq(rows: readonly EqRow[], f: EqFilt): EqRow[] {
+  const q = f.q.trim().toLowerCase();
+  return rows.filter((r) => (!q || [r.sym, r.name, r.ind, r.sec].some((x) => (x ?? "").toLowerCase().includes(q)))
+    && (!f.band || bandWord(r).toLowerCase() === f.band.toLowerCase())
+    && (!f.trend || trendTone(r.st) === (f.trend === "side" ? "flat" : f.trend))
+    && (!f.sec || r.sec === f.sec)
+    && (f.day === "all" || (r.today != null && (f.day === "up" ? r.today > EPS : r.today < -EPS))));
+}
+/** The sectors present in the holdings, A to Z (the "All sectors" list). */
+export const sectorsOf = (rows: readonly EqRow[]) => [...new Set(rows.map((r) => r.sec).filter((x): x is string => !!x))].sort((a, b) => a.localeCompare(b));
+/** The Equity table's sortable headers. */
+export type EqSortKey = "name" | "qty" | "value" | "today" | "prism" | "price";
+export function sortEq(rows: readonly EqRow[], key: EqSortKey, dir: 1 | -1): EqRow[] {
+  const v = (r: EqRow): number | string | null => key === "name" ? r.sym : key === "qty" ? r.qty ?? null : key === "value" ? r.value ?? null : key === "today" ? r.today : key === "price" ? r.price : r.prism;
   return [...rows].sort((a, b) => {
-    const x = sortValue(a, s.key), y = sortValue(b, s.key);
+    const x = v(a), y = v(b);
     if (x == null && y == null) return a.sym.localeCompare(b.sym);
     if (x == null) return 1;
     if (y == null) return -1;
-    const c = typeof x === "string" ? x.localeCompare(String(y)) : (x as number) - (y as number);
-    return c * s.dir || a.sym.localeCompare(b.sym);
+    return (typeof x === "string" ? x.localeCompare(String(y)) : (x as number) - (y as number)) * dir || a.sym.localeCompare(b.sym);
   });
 }
-export function filterRows(rows: readonly EqRow[], f: EqFilter): EqRow[] {
-  const q = f.q.trim().toLowerCase();
-  return rows.filter((r) => (!q || r.sym.toLowerCase().includes(q) || (r.name ?? "").toLowerCase().includes(q) || (r.ind ?? "").toLowerCase().includes(q))
-    && (!f.size || r.size === f.size) && (!f.band || (r.band ?? "").toLowerCase() === f.band.toLowerCase()) && (!f.peer || r.peer?.w === f.peer));
-}
-export const isFiltered = (f: EqFilter) => !!(f.q.trim() || f.size || f.band || f.peer);
-/** How many rows show before "Show all": 10 (6 in Compact); a filtered list of 25 or fewer shows in full. */
-export const rowsToShow = (n: number, filtered: boolean, compact: boolean, all: boolean) => (all || (filtered && n <= 25) ? n : Math.min(n, compact ? 6 : 10));
-
-export type ColKey = "ind" | "size" | "price" | "today" | "prism" | "peer" | "st" | "lt" | "rev" | "prof" | "alert";
-export type Group = "co" | "px" | "fl" | "qt" | "al";
-export const COLS: { k: ColKey; label: string; group: Group; tip: string }[] = [
-  { k: "ind", label: "Industry", group: "px", tip: "The company's industry" },
-  { k: "size", label: "Size", group: "px", tip: "Large, mid, small or micro cap" },
-  { k: "price", label: "Price", group: "px", tip: "The last price" },
-  { k: "today", label: "Today", group: "px", tip: "The share price move on the latest trading day" },
-  { k: "prism", label: "FinLit Prism", group: "fl", tip: "Financial health from 0 to 100" },
-  { k: "peer", label: "Vs its peers", group: "fl", tip: "The share price over the last year against companies in the same peer group" },
-  { k: "st", label: "Short-term trend", group: "fl", tip: "The price trend over weeks, in words" },
-  { k: "lt", label: "Long-term trend", group: "fl", tip: "The price trend over months, in words" },
-  { k: "rev", label: "Revenue YoY", group: "qt", tip: "The latest quarter's revenue against the same quarter a year earlier" },
-  { k: "prof", label: "Profit YoY", group: "qt", tip: "The latest quarter's net profit against the same quarter a year earlier" },
-  { k: "alert", label: "Alert", group: "al", tip: "Your price alerts on the share" },
-];
-export const COL_LABEL = Object.fromEntries(COLS.map((c) => [c.k, c.label])) as Record<ColKey, string>;
-export type Cols = Record<ColKey, boolean>;
-export const USUAL_COLS: Cols = { ind: false, size: true, price: true, today: true, prism: true, peer: true, st: false, lt: false, rev: true, prof: true, alert: true };
-/** The group bands over the columns on: [group, title, how many columns]; a group with no column on is left out. */
-export function bands(cols: Cols, quarter: string | null): { g: Group; title: string; span: number }[] {
-  const on = COLS.filter((c) => cols[c.k]);
-  const title = (g: Group) => g === "co" ? "Company" : g === "px" ? (cols.ind ? "Industry, size & price" : "Size & price") : g === "fl" ? "FinLit reading" : g === "qt" ? `Latest quarter${quarter ? ` · ${quarter}` : ""}` : "";
-  const out: { g: Group; title: string; span: number }[] = [{ g: "co", title: title("co"), span: 1 }];
-  for (const g of ["px", "fl", "qt", "al"] as Group[]) { const n = on.filter((c) => c.group === g).length; if (n) out.push({ g, title: title(g), span: n }); }
-  return out;
+/** The score distribution of a list (the Watchlist bar): Strong · Healthy · Average · Weak · Not rated. */
+export function scoreSpread(rows: readonly EqRow[]): Record<(typeof SCORE_FILTERS)[number], number> {
+  const c = { Strong: 0, Healthy: 0, Average: 0, Weak: 0, "Not rated": 0 };
+  for (const r of rows) { const w = bandWord(r) as keyof typeof c; c[w in c ? w : "Not rated"]++; }
+  return c;
 }
 
-/* ---------- Mutual funds: one row per fund type ---------- */
-export type FundLike = { category: string | null; value: number | null; r1y: number | null; score: number | null; locked: boolean };
-const TYPE_WORD: Record<string, string> = { equity: "Equity funds", hybrid: "Hybrid funds", debt: "Debt funds", solution: "Solution-oriented funds", index: "Index funds", other: "Other funds" };
-export function fundTypeOf(category: string | null): { key: string; label: string; sub: string | null } {
-  if (!category) return { key: "other", label: TYPE_WORD.other, sub: null };
-  const c = classify(category);
-  const key = c.tab === "other" && /^index-/.test(c.key) ? "index" : c.tab;
-  return { key, label: TYPE_WORD[key] ?? TYPE_WORD.other, sub: c.label };
+/** "What your stocks say", chip 1: profit against the same quarter a year earlier, at the shares that have reported it. The rule is the dashboard's own
+ *  (lib/dashPack.ts myStockSignals): reported = a figure or words; grew = a rise, "Turned profit" or "Loss narrowed"; every other report fell. */
+export const profitReported = (r: EqRow) => !!r.prof && (r.prof.pct != null || r.prof.text != null);
+export const profitGrew = (r: EqRow) => profitReported(r) && ((r.prof!.pct != null && r.prof!.pct > 0) || r.prof!.text === "Turned profit" || r.prof!.text === "Loss narrowed");
+export function profitSignal(rows: readonly EqRow[]): { grew: number; fell: number; reported: number; waiting: number } {
+  const rep = rows.filter(profitReported), grew = rep.filter(profitGrew).length;
+  return { grew, fell: rep.length - grew, reported: rep.length, waiting: rows.length - rep.length };
 }
-export function fundTypes(funds: readonly FundLike[]): { key: string; label: string; subs: string[]; n: number; value: number | null; r1y: number | null; score: number | null; scored: number }[] {
-  const order = ["equity", "hybrid", "index", "debt", "solution", "other"];
-  const by = new Map<string, FundLike[]>();
-  for (const f of funds) { const k = fundTypeOf(f.category).key; by.set(k, [...(by.get(k) ?? []), f]); }
-  return order.filter((k) => by.has(k)).map((k) => {
-    const list = by.get(k)!, valued = list.filter((f) => f.value != null && f.value > 0);
-    const subs = [...new Set(list.map((f) => fundTypeOf(f.category).sub).filter((x): x is string => !!x))];
-    const scored = list.filter((f) => !f.locked && f.score != null);
-    const sc = weighted(scored.map((f) => ({ pct: f.score, w: f.value ?? 1 })));
-    return { key: k, label: TYPE_WORD[k], subs, n: list.length, value: valued.length ? valued.reduce((a, f) => a + (f.value as number), 0) : null,
-      r1y: weighted(list.map((f) => ({ pct: f.r1y, w: f.value }))), score: sc == null ? null : Math.round(sc), scored: scored.length };
-  });
+/** Chip 2: 12-month price strength against the same peer group (Leader / In line / Laggard). */
+export function peerSignal(rows: readonly EqRow[]): { lead: number; inLine: number; lag: number; none: number; n: number } {
+  const c = { lead: 0, inLine: 0, lag: 0, none: 0, n: rows.length };
+  for (const r of rows) { const w = r.peer?.w; if (w === "Leader") c.lead++; else if (w === "Laggard") c.lag++; else if (w === "In line") c.inLine++; else c.none++; }
+  return c;
 }
-/** The Mutual Fund Score's word for a number (the fund pages' own bands, lib/mfScore.ts SCORE_BANDS). */
-export const fundWord = (v: number | null) => (v == null ? null : SCORE_BANDS.find(([, lo, hi]) => v >= lo && (v < hi || hi === 100))?.[0] ?? null);
+/** The Watchlist strip "Strong on fundamentals and value": followed stocks whose FinLit Prism and its valuation part both read 65 or more (Healthy or
+ *  Strong), highest first, at most five. A starting point to read the company report; never a recommendation. */
+export const strongValue = (rows: readonly EqRow[], n = 5) =>
+  rows.filter((r) => r.prism != null && r.prism >= 65 && r.val != null && r.val >= 65).sort((a, b) => (b.prism as number) - (a.prism as number) || a.sym.localeCompare(b.sym)).slice(0, n);
+
+/** "Moved most today": the 2 biggest gains and the 2 biggest falls (pack 01 §9); when one side has fewer, the other fills in. */
+export function moversOf<T extends { today: number | null; sym: string }>(list: readonly T[], n = 4): T[] {
+  const ups = list.filter((x) => x.today != null && x.today > EPS).sort((a, b) => (b.today as number) - (a.today as number));
+  const dns = list.filter((x) => x.today != null && x.today < -EPS).sort((a, b) => (a.today as number) - (b.today as number));
+  const half = n / 2, u = Math.min(ups.length, Math.max(half, n - dns.length)), d = Math.min(dns.length, n - u);
+  return [...ups.slice(0, u), ...dns.slice(0, d).reverse()];
+}
+
+/** The Nifty 50 over one year, from FinLit's stored closes: the last close against the close on or before the same date a year earlier. */
+export function yearReturn(rows: readonly { d: string; c: number }[] | undefined): number | null {
+  if (!rows || rows.length < 2) return null;
+  const last = rows[rows.length - 1], t = new Date(last.d + "T00:00:00Z"); t.setUTCFullYear(t.getUTCFullYear() - 1);
+  const iso = t.toISOString().slice(0, 10);
+  if (rows[0].d > iso) return null;   // fewer than 12 months stored
+  let base: { d: string; c: number } | null = null;
+  for (const r of rows) { if (r.d <= iso) base = r; else break; }
+  return base && base.c > 0 ? (last.c / base.c - 1) * 100 : null;
+}

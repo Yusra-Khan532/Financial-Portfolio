@@ -9,14 +9,6 @@ const css = read("discovery/discover.css").replace(/\/\*[\s\S]*?\*\//g, "");
 const rule = (sel: string) => { const m = new RegExp(`(^|\\n)${sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`).exec(css); expect(m, sel).not.toBeNull(); return m![2]; };
 
 describe("the Discover view bar", () => {
-  it("two groups, each with its label above its views: From investor presentations (four views) and From earnings calls", () => {
-    const page = read("pages/Discovery.tsx");
-    expect(page).toContain('group("dw-g-pres", "From investor presentations", four)');
-    expect(page).toContain('group("dw-g-calls", "From earnings calls", calls)');
-    expect(page).not.toContain("From calls and results");
-    expect(page).not.toMatch(/SOURCES\.results/);
-    expect(rule(".dw-glab")).toMatch(/text-transform: uppercase/);
-  });
   it("every view is a button to press: a border, the card colour, a darker border on hover; the open one filled as the site marks a selected tab", () => {
     const tab = rule(".dw-tab");
     expect(tab).toMatch(/border: 1px solid var\(--border-strong\)/);

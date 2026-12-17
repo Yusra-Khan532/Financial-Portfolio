@@ -22,6 +22,11 @@ Models
                    (trailing twelve months against the twelve months before). With a loss in the last eight quarters: the same quarter a year earlier
                    plus the average change per quarter between those two twelve-month totals. `scaled=False` gives the plain version (no scaling).
   combination      the median of the members that gave an estimate (annual: drift, damped trend, Theta; quarterly: damped trend, Theta, seasonal naive).
+  rev_margin       yearly net profit only (the owner's decision of 15 Dec 2026, KNOWN-ISSUES "cz"): each year's revenue estimate (the combination) times
+                   the company's own recent net margin, the median of net profit / revenue over its latest MARGIN_YEARS reported years (fewer when fewer
+                   are reported). Where there is no revenue estimate, no margin can be worked out, or the median margin is zero or below, it holds the
+                   latest year flat (naive) and says why. The caller passes the revenue estimate (backtest.profit_from_revenue), so the page and the
+                   nightly test use one rule.
 
 Seasonality (quarters, m = 4). Damped trend and Theta remove a quarterly pattern first when the series has at least two full years (8 quarters).
 The pattern is the average gap between each quarter and a centred four-quarter moving average (log space when positive); it is added back to the
@@ -295,3 +300,69 @@ def combination(y: Sequence[float], h: int, m: int = 1, members: Optional[Sequen
     arr = np.array([list(f.values[:h]) for f in ok.values()])   # type: ignore[index]
     used = ", ".join(k.replace("_", " ") for k in ok)
     return _done("combination", np.median(arr, axis=0), f"Median of {len(ok)} models ({used}), period by period.")
+
+
+# ------------------------------------------------------------------------------------------------- net profit from revenue x margin
+# The margin is the MEDIAN of the latest three reported years' net margins (net profit without one-off items / revenue, the page's own profit basis):
+# one year alone carries that year's swings (a price cycle, a tax credit that is not marked exceptional), and older years describe an older business
+# mix. Three years is the span of the company card's middle growth rate; the median ignores one unusual year among the three. A loss year stays in the
+# three (it is part of the company's record); only when the median itself is zero or below does the estimate hold the latest year flat instead.
+MARGIN_YEARS = 3
+REV_MARGIN_FLAT = "The latest reported year's figure, held flat for every year ahead, because "
+FLAT_NO_REVENUE = "there is no revenue estimate to multiply by a margin: {why}"
+FLAT_NO_MARGIN = ("no net margin can be worked out: none of the latest reported years has both net profit and a revenue above zero.")
+FLAT_LOSS_MARGIN = ("the median net margin of the latest {n} reported years is {m}% (zero or below), so revenue times that margin would give a loss "
+                    "for every year ahead.")
+
+
+def _pct2(v: float) -> str:
+    return f"{v * 100:.1f}"
+
+
+def net_margins(profit: Sequence[Optional[float]], revenue: Sequence[Optional[float]], years: int = MARGIN_YEARS) -> List[Tuple[int, float]]:
+    """(index, net profit / revenue) for the latest `years` periods where both are reported and revenue is above zero, oldest first. `profit` and
+    `revenue` are aligned period by period (the same years)."""
+    out: List[Tuple[int, float]] = []
+    for i in range(min(len(profit), len(revenue)) - 1, -1, -1):
+        p, r = profit[i], revenue[i]
+        if isinstance(p, (int, float)) and isinstance(r, (int, float)) and math.isfinite(p) and math.isfinite(r) and r > 0:
+            out.append((i, float(p) / float(r)))
+            if len(out) == years:
+                break
+    return out[::-1]
+
+
+def rev_margin(profit: Sequence[float], revenue: Sequence[Optional[float]], revenue_fc: Forecast, h: int,
+               labels: Optional[Sequence[str]] = None) -> Forecast:
+    """Net profit k years ahead = revenue estimate k x the median net margin of the latest MARGIN_YEARS reported years (`revenue` aligned with
+    `profit`; `revenue_fc` the revenue estimate for the same years ahead). The flat fallback is returned as model 'naive' with the reason in `method`.
+    `labels` (the years of `profit`) only name the years in the method note."""
+    flat = naive(profit, h)
+    if not flat.ok:
+        return _refuse("rev_margin", flat.reason or "No reported net profit.")
+
+    def held(why: str) -> Forecast:
+        return Forecast("naive", flat.values, None, REV_MARGIN_FLAT + why)
+    if not revenue_fc.ok or revenue_fc.values is None or len(revenue_fc.values) < h:
+        return held(FLAT_NO_REVENUE.format(why=(revenue_fc.reason or "the revenue models gave no estimate.").rstrip(".") + "."))
+    ms = net_margins(list(profit), list(revenue))
+    if not ms:
+        return held(FLAT_NO_MARGIN)
+    med = float(np.median([m for _, m in ms]))
+    if not med > 0:
+        return held(FLAT_LOSS_MARGIN.format(n=len(ms), m=_pct2(med)))
+    vals = [float(v) * med for v in revenue_fc.values[:h]]
+    years = ""
+    if labels is not None and len(labels) == len(profit):
+        names = [str(labels[i]) for i, _ in ms]
+        years = f"{names[0]} to {names[-1]}: " if len(names) > 1 else f"{names[0]}: "
+    each = ", ".join(f"{_pct2(m)}%" for _, m in ms)
+    n = len(ms)
+    span = f"latest {n} reported years" if n > 1 else "latest reported year"
+    note = (f"Each year's revenue estimate times the company's median net margin (net profit without one-off items as a share of revenue) over its "
+            f"{span} ({years}{each}; median {_pct2(med)}%).")
+    if ms[-1][1] <= 0:
+        note += " The latest year's margin was zero or below; the median of the years is above zero, so it is used."
+    if n < MARGIN_YEARS:
+        note += f" Only {n} recent {'year has' if n == 1 else 'years have'} both figures reported, so the margin is from {'that year' if n == 1 else 'those'}."
+    return _done("rev_margin", vals, note)

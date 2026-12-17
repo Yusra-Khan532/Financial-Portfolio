@@ -36,7 +36,7 @@ describe("Ownership tab: bulk & block deals", () => {
     expect(container.querySelector(".bbd-tip")?.textContent).toContain("Bought 60,00,000 at ₹371.25");
     expect(container.textContent).toContain("1 older deal is not drawn: a split or bonus since");
     expect(container.textContent).toContain("Short selling reported on 1 day");
-    expect(screen.getByRole("link", { name: "Every deal in IGIL →" }).getAttribute("href")).toBe("/ipo?view=deals&q=IGIL&period=1y");
+    expect(screen.getByRole("link", { name: "Every deal in IGIL →" }).getAttribute("href")).toBe("/news?desk=deals&q=IGIL&period=1y");   // task #727: the deals desk of News & filings
     expect(container.textContent).toContain("Sign in to get an alert on new deals in IGIL.");           // a visitor: the follow button asks to sign in
   });
 });

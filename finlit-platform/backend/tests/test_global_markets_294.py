@@ -45,8 +45,27 @@ def test_rows_say_their_source_delay_and_date_or_why_they_are_empty():
     assert sp["place"]["city"] == "New York" and rows["gold"]["place"] is None
     assert rows["dax"]["last"] is None and rows["dax"]["why"].startswith("Not connected yet") and rows["dax"]["live"] == "/markets"
     assert rows["brent"]["why"] == wm.NO_DATA                                 # nothing stored yet
+    assert rows["brent"]["instrument"] is None
     assert out["summary"]["indices"] == 1 and out["summary"]["markets"] == 7 and "not investment advice" in out["disclaimer"]
     assert out["sources"].startswith("FRED graph CSV") and "Federal Reserve H.15 data download" in out["sources"]
+
+
+def test_crude_reads_the_front_month_futures_first_and_the_weekly_eia_spot_behind_them():
+    """Task 748, D-03 (seen 15 Dec 2026): the card showed Brent and WTI from EIA's weekly-published spot history (8 Dec) while /world/markets
+    had the day's futures figure."""
+    now = datetime(2026, 12, 16, 14, 0, tzinfo=timezone.utc)
+    reg = wm.seed_register()
+    spot = [(date(2026, 12, 5), 100.1), (date(2026, 12, 8), 101.36)]
+    fut = [(date(2026, 12, 14), 83.0), (date(2026, 12, 15), 83.17), (date(2026, 12, 16), 84.01)]
+    both = {"brent": {"eia-spot-hist": spot}, "brent_f": {"yahoo-chart": fut}, "wti": {"eia-spot-hist": spot}}
+    chain = {s["key"]: s for s in gm.SERIES}
+    assert chain["brent"]["chain"][0] == ("yahoo-chart", "brent_f") and chain["wti"]["chain"][0] == ("yahoo-chart", "wti_f")
+    rows = {r["key"]: r for r in gm.build({k: wm.pick(chain[k]["chain"], both, reg, now=now) for k in ("brent", "wti")}, now)["rows"]}
+    b = rows["brent"]
+    assert (b["last"], b["as_of"], b["sourceId"], b["instrument"]) == (84.01, "2026-12-16", "yahoo-chart", "ICE Brent futures, front month")
+    assert b["d1"] == round((84.01 / 83.17 - 1) * 100, 2)                    # futures against futures, never against the spot price
+    w = rows["wti"]                                                           # no futures stored: the EIA spot price, said as such
+    assert w["sourceId"] in ("eia-spot-hist", None) and w["instrument"] is None
 
 
 async def test_the_endpoint_answers_everyone_from_the_store(app, anon):  # noqa: F811

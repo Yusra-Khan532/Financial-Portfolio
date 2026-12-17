@@ -30,7 +30,7 @@ describe("segment card with history", () => {
     expect(html).toContain("Share of revenue (%)");
     expect(html).toContain("Insights");
     expect(html).toContain("Information only, not advice");
-    expect(html).toContain("sum of the segment revenues");
+    expect(html).toContain('<button type="button" class="dn-dot dn-note"');   // task #725 (change 29): the basis note (sum of the segment revenues) is behind the grey dot
     expect(html).toContain('role="img"');
     expect(html).toContain("Line chart of each segment&#x27;s share");   // developer file 43: one line a segment (was stacked bars)
     for (const y of ["FY19", "FY22", "FY26"]) expect(html).toContain(`>${y}<`);   // every year is labelled

@@ -101,7 +101,11 @@ export function pinTable(t: HTMLTableElement): () => void {
     copy.append(cols);
     wrap.append(copy);
     wrap.addEventListener("click", onClick);
-    document.body.append(wrap);
+    // Task #715 reopen (14 Dec 2026): the copy lives in the same stacking layer as its table. The site's root (#root) is its own layer (z-index 1,
+    // styles/luxe.css) and the header with its menus sits inside it at 40; a copy put straight on <body> at 30 beat the whole root, so it painted over
+    // the open "My portfolio" menu on /etfs and /ipo/all. Inside #root, 30 stays under the header and its menus. A table outside #root (a dialog
+    // drawn on <body>) keeps its copy on <body>, above that dialog as before.
+    (t.closest("#root") ?? document.body).append(wrap);
   };
 
   // the header copy, made again whenever the real header changes (a sort arrow moves, a column is switched on)

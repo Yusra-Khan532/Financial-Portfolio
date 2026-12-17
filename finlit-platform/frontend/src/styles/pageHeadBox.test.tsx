@@ -17,7 +17,7 @@ afterEach(cleanup);
 /** Every page-header family: the file that draws it and the element's class list, which must carry "card". */
 const HEADS: [string, string][] = [
   ["components/screener/ScreenerHead.tsx", 'className="sp sp-head xsh card"'],
-  ["pages/Discovery.tsx", 'className="sp sp-head xsh dsc-head card"'],
+  ["components/discover/v715/Shell.tsx", '<header className="d7-title"'],   // task #715: the Discover pack's own title box (bordered card, styles/discover715.css)
   ["components/sectors/pack/PulseHead.tsx", 'className="sp-head card"'],
   ["components/sectors/pack/SectorPage.tsx", 'className="spx-sh card"'],   // task #537: the sector and industry pages (dev-47 4.4)
   ["components/results/pack/ResultsPack.tsx", 'className="sp-head rs-head card"'],
@@ -25,7 +25,7 @@ const HEADS: [string, string][] = [
   ["pages/EtfPortfolio.tsx", 'className="ptk-head card"'],
   ["pages/Watchlist.tsx", 'className="wp-head card"'],
   ["pages/Glossary.tsx", 'className="gp-head card"'],
-  ["components/dashboard/fd/Frame.tsx", '<header className="fd-head">'],   // task #616 (pack 00): the dashboard's header is its own boxed card (fd-head)
+  ["components/dashboard/fd/Frame.tsx", '<header className="fd-head" id="fd-head">'],   // task #748: the two-row top box (pack: hero2)   // task #616 (pack 00): the dashboard's header is its own boxed card (fd-head)
   ["pages/Forum.tsx", 'className="fo-intro card"'],
   ["pages/Faqs.tsx", 'className="pfq-hub-h card"'],
   ["pages/Account.tsx", 'className="acct-h card"'],
@@ -49,7 +49,7 @@ const BOXED: [string, RegExp][] = [
 const LINES: [string, string][] = [
   ["components/screener/ScreenerHead.tsx", "Filter every listed company by size, valuation, growth, debt, ownership and price trend."],
   ["components/screener/ScreenerHead.tsx", "Every company's Prism score, its four health parts and two trend views: filter, sort, compare."],
-  ["pages/Discovery.tsx", "Companies grouped by what they are building, from their newest investor presentations."],
+  ["components/discover/v715/Shell.tsx", "Companies grouped by what they are building, from their newest investor presentations"],   // task #715: the pack's line, then " · Presentations and prices to <date>"
   ["pages/QueryBuilder.tsx", "Find companies that match your investment criteria."],   // task #501: the brief's description
   // pages/Baskets.tsx's line went with the page: My baskets is a drop-down on the Query builder page (founder, 25 Nov 2026)
   ["pages/Premium.tsx", "Gold research tools, kept up to date from the same sources our analysts use."],
@@ -70,23 +70,23 @@ const LINES: [string, string][] = [
   ["lib/watchlistPack.ts", "The companies you follow: what moved, what is near your target, and what is new."],
   ["pages/Dcf.tsx", "A company's intrinsic value from its projected cash flows, with every step shown and checked."],
   ["pages/ReverseValuation.tsx", "The growth, margin, exit multiple or return today's price assumes. It describes; it does not predict."],
-  ["pages/Outlook.tsx", "Revenue and profit by year, with a 1-, 3- or 5-year estimate from past growth; not a prediction."],
+  // pages/Outlook.tsx: task #722 (the "Forecast studio" pack) replaced the header box with the pack's intro (company switcher, title, lead, links)
   ["pages/StressLab.tsx", "How a shock to crude, the rupee, inflation, rates or demand could move next-year earnings; illustrative."],
   ["pages/Superinvestors.tsx", "What well-known investors own and changed, from shareholding filings (holders of 1% or more)."],
   ["pages/EpsCalculator.tsx", "EPS, P/E and PEG from four numbers, and the price a future EPS and target P/E would imply."],
   ["pages/SipCalculator.tsx", "What a monthly investment could grow to, year by year, with goals, delay and tax."],
   ["pages/Alerts.tsx", "Be told in the app or browser when a stock meets your price, technical, ratio, score or news rule."],
   ["pages/Forum.tsx", "Discuss, ask and share what you find in Indian companies' filings."],
-  ["pages/Ipo.tsx", "Current and recent issues and every IPO since 2020; the offer document is final."],   // task #329: one page, IPOs
-  ["pages/ConcallMonitor.tsx", "Earnings call investor presentations, AI summaries and upcoming result meets."],   // task #339
+  // pages/Ipo.tsx: task #716 (the team's IPO dashboard pack) replaced the header box with the pack's breadcrumb, title, filters and meta line
+  // pages/ConcallMonitor.tsx: task #714 (the "Deck wall" pack) replaced the header box with the pack's intro (live line, title, lead)
   ["pages/Macro.tsx", "Inflation, growth, jobs, RBI rates, reserves and the rupee, from MoSPI and the RBI, with history."],
   ["pages/SectorPulse.tsx", "Which industries are below trend, bouncing back or rising together, as of the latest close."],
   ["pages/SectorRotation.tsx", "Which industries lead the market, which lag, and which are changing places over the months."],
   ["pages/LearnSectorRotation.tsx", "What the corners, breadth and rotation rank mean, and how to use them."],
   ["pages/LearnSectorSignals.tsx", "What each Sector Pulse reading means for an NSE industry, and how to use it."],
   ["pages/FiiDii.tsx", "Net buying (bought minus sold) by FIIs and DIIs on the latest day, with streaks and history."],
-  ["pages/Results.tsx", "Who reports when, how each industry did, and every company's results for the quarter"],   // task #330: one Results page (Latest results is its Companies view)
-  ["pages/News.tsx", "Exchange announcements and results filings sorted into topics, plus market news we pick."],
+  ["components/results/v710/Top.tsx", "Who reports when, how each industry did, and every company’s results for the quarter"],   // task #330: one Results page; task #710: its header card (pack 01 §1)
+  // pages/News.tsx: task #727 (the "News & filings" pack) replaced the header box with the pack's breadcrumb, title, lead and actions (newsFilings/)
   ["pages/Documents.tsx", "Annual reports, presentations, transcripts and results filings, linked to the exchange."],
   ["pages/Companies.tsx", "Every listed Indian company, A to Z: pick a letter, then open a company's report."],
   ["lib/glossaryPack.ts", "investing terms in plain words: what each means, why it matters, how to use it, and its formula."],
@@ -175,7 +175,6 @@ describe("the one-line descriptions (founder, 22 Nov 2026)", () => {
       expect(t).toMatch(/useDocTitle\(TITLE, ((?:tw|rw)\()?DESC\)?\)/);     // rw(): Sector Rotation's own words for its two views (task #332)
       expect(t).toMatch(/desc(ription)?=\{((?:tw|rw)\()?HEAD_DESC\)?\}/);
     }
-    expect(read("pages/ConcallMonitor.tsx")).toContain('useDocTitle("Concall monitor", SUBTITLE)');
-    expect(read("pages/ConcallMonitor.tsx")).toContain("description={HEAD_DESC}");
+    expect(read("concallMonitor/ConcallMonitorPage.tsx")).toContain('useDocTitle("Concall monitor", SUBTITLE)');   // task #714: the pack's intro in place of the header box
   });
 });

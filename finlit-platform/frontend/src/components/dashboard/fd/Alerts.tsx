@@ -1,4 +1,8 @@
-// Task #616 (pack 03): 03 Alerts. Folds to one line; opens by itself only when an alert arrived since the last look (the member's last visit to this
+// Task #748 P3 (the Dashboard developer pack of 16 Dec, 01 spec §02): 02 Alerts is a summary bar (Results with profit up / down, Industry moves,
+// Set by you, Newest), the filter All · Results · Industry moves · Set by you with Order: Biggest holding | Newest (remembered), a ranked list of
+// 5 rows (phone 4; one row per stock and kind) with See all opening the side panel (search, groups by holding size or by day, each alert's detail
+// with "← All alerts"), and the member's industries that changed state as a table. Folding is the section bar's chevron (P1).
+// Before: Task #616 (pack 03): 03 Alerts. Folds to one line; opens by itself only when an alert arrived since the last look (the member's last visit to this
 // section, kept per account by the server), otherwise it stays as the member left it (Hide / Show, saved with the dashboard layout). Two columns:
 // Triggered (FinLit's automatic alerts and the member's own, with their dates) and the member's industries that changed state this week (Sector Pulse,
 // Gold), with the share of their shares. Phone: a switch shows one column. Describes what happened; never advice.
@@ -18,7 +22,8 @@ import { forYou, pct, yourGroups, type HeldShare, type YourGroup } from "../../.
 import type { StateKey } from "../../../lib/sectorHistory";
 import { Icon } from "../../../lib/icons";
 import { codeLabel } from "../../../lib/fdWeek";
-import { badge, counts, fired, isNew, SHOWN, whenWord, type AlertPanel, type Fired } from "../../../lib/fdAlerts";
+import { alertSummary, bucketOf, BUCKETS, fired, groupAlerts, isNew, KIND_TAG, orderGroups, stateRead, whenWord, type AGroup, type AKind, type AOrder, type Fired } from "../../../lib/fdAlerts";
+import { DrawerList, DrawerSearch, SeeAll, useFdDrawer } from "./Kit";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 export type Inds = { state: "locked" | "loading" | "failed" | "none" | "ok"; n: number; changed: YourGroup[]; total: number; week: string | null };
@@ -58,20 +63,23 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 const dm = (iso: string) => `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}`;
 export const indsHead = (i: Inds) => `${i.changed.length} of your ${i.n} ${i.n === 1 ? "industry" : "industries"} changed state` + (i.week ? ` · week to ${dm(i.week)}` : "");
 
-/** The title's badge and the header's counts, Create an alert, Hide / Show and the menu. */
-export function AlertsTools({ d, open, onToggle, menu }: { d: AlertsData; open: boolean; onToggle: () => void; menu: ReactNode }) {
+export type Held = { value: ReadonlyMap<string, number>; names: ReadonlyMap<string, { name: string | null; ind: string | null }> };
+const MINUS = "−";
+const rs = (v: number) => "₹" + Math.round(v).toLocaleString("en-IN");
+const pc0 = (v: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${Math.abs(Math.round(v))}%`;
+const tone = (v: number | null) => (v == null || v === 0 ? "fd-fa" : v > 0 ? "fd-up" : "fd-dn");
+const ORDER_KEY = "fd748-alert-order";
+const readOrder = (): AOrder => { try { return localStorage.getItem(ORDER_KEY) === "new" ? "new" : "held"; } catch { return "held"; } };
+
+/** The header's tools: Create an alert, All alerts → and the menu (01 spec §2 table: "Create an alert · All alerts →"). */
+export function AlertsTools({ menu }: { menu: ReactNode }) {
   const [m, setM] = useState(false), box = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!m) return; const f = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setM(false); }; const k = (e: KeyboardEvent) => { if (e.key === "Escape") setM(false); };
     document.addEventListener("mousedown", f); document.addEventListener("keydown", k); return () => { document.removeEventListener("mousedown", f); document.removeEventListener("keydown", k); }; }, [m]);
-  const c = counts(d.list);
   return (
     <div className="fd-m-tools fd-a-tools">
-      {/* task #616 rework 2: the same state as the five figures' Alerts tile; never "0 new" before the alerts have arrived */}
-      <span className={"fd-a-new" + (d.ready && !d.failed && d.nNew ? "" : " fd-quiet")}>{!d.ready ? "Loading…" : d.failed ? "Could not be loaded" : badge(d.nNew)}</span>
-      {open && d.ready && !d.failed && <span className="fd-a-cnt">Automatic <b>{c.auto}</b></span>}
-      {open && d.ready && !d.failed && <span className="fd-a-cnt">Set by you <b>{c.mine}</b></span>}
       <Link className="fd-btn fd-sm" to="/alerts"><Icon name="bell" size={14} />Create an alert</Link>
-      <button type="button" className="fd-btn fd-sm" aria-expanded={open} aria-controls="fd-alerts-body" onClick={onToggle}>{open ? "Hide" : "Show"}<span aria-hidden="true">{open ? " ▴" : " ▾"}</span></button>
+      <Link className="fd-hgo" to="/alerts">All alerts <span aria-hidden="true">→</span></Link>
       <div className="fd-m-more" ref={box}>
         <button type="button" className="fd-ib" aria-label="More for Alerts" aria-haspopup="menu" aria-expanded={m} onClick={() => setM(!m)}><Icon name="more" size={16} /></button>
         {m && <div className="fd-menu fd-m-menu" role="menu" onClick={() => setM(false)}>{menu}</div>}
@@ -85,67 +93,138 @@ function Chip({ k }: { k: StateKey | null }) {
   return <span className="fd-st" style={{ ["--fd-dot" as string]: COLOUR[k] }}><i aria-hidden="true" />{WORD[k]}</span>;
 }
 
-function FiredList({ d }: { d: AlertsData }) {
-  const [all, setAll] = useState(false);
-  const rows = all ? d.list : d.list.slice(0, SHOWN);
+const nameOf = (g: AGroup, h: Held) => (g.sym ? h.names.get(g.sym)?.name ?? null : null);
+const labelOf = (g: AGroup, h: Held) => (g.sym ? codeLabel(g.sym, nameOf(g, h)) : g.head);
+const tagCls = (k: AKind) => "fd-tag fd-atag " + (k === "res" ? "a" : k === "ind" ? "b" : k === "mine" ? "g" : "");
+
+/** What happened: profit and revenue when the alert gives them (profit coloured by its sign), else the alert's own line; and its note. */
+function What({ g }: { g: AGroup }) {
+  const n = g.items.length;
+  const note = (g.kind === "res" ? "Latest quarter, year on year" : KIND_TAG[g.kind]) + (n > 1 ? ` · ${n} alerts` : "");
   return (
-    <div className="fd-ac" data-p="fired">
-      <p className="fd-wsh">Triggered</p>
-      {!d.ready ? <Waiting className="fd-wnone">Loading your alerts…</Waiting> : d.failed ? <p className="fd-wnone">Your triggered alerts could not be loaded. <RetryButton /></p> : d.list.length ? <>
-        <ul className="fd-al">{rows.map((f) => (
-          <li key={f.id}><Link to={f.link || "/alerts"}>
-            <span className="fd-al-h"><span className="fd-tg">{f.tag}</span>{f.symbol && <b>{codeLabel(f.symbol, null)}</b>}<em className="fd-pill">{whenWord(f.at)}</em></span>
-            <span className="fd-al-t">{f.body || f.title}</span></Link></li>))}</ul>
-        {d.list.length > SHOWN && <button type="button" className="fd-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${d.list.length} ▾`}</button>}
-      </> : <p className="fd-wnone">No alert has triggered yet.</p>}
-      {d.own === 0 && <p className="fd-wfine fd-a-none"><Icon name="bell" size={14} />None set by you yet. An alert can watch a price, a FinLit Prism score, a results date or a new filing.</p>}
-      <div className="fd-ft"><Link to="/alerts">Open alerts →</Link></div>
+    <span className="fd-aw">
+      {g.profit != null || g.rev != null
+        ? <b>{g.profit != null && <span className={tone(g.profit)}>Profit {pc0(g.profit)}</span>}{g.profit != null && g.rev != null && <span className="fd-fa"> · </span>}{g.rev != null && <span className="fd-fa">revenue {pc0(g.rev)}</span>}</b>
+        : <b className="fd-a1">{g.head}</b>}
+      <small>{note}</small>
+    </span>
+  );
+}
+function Hold({ g, h }: { g: AGroup; h: Held }) {
+  const v = g.sym ? h.value.get(g.sym) : undefined;
+  return v != null && v > 0 ? <span className="fd-ah"><b data-p1-hide="">{rs(v)}</b><small>you hold</small></span> : <span className="fd-ah fd-fa">{g.sym ? "Following" : MINUS}</span>;
+}
+
+/** One alert group's detail in the side panel, with "← All alerts". */
+function Detail({ g, h, onBack }: { g: AGroup; h: Held; onBack: () => void }) {
+  const name = nameOf(g, h);
+  return (
+    <div className="fd-adt">
+      <button type="button" className="fd-btn fd-sm" onClick={onBack} data-fd-first=""><span aria-hidden="true">← </span>All alerts</button>
+      <p className="fd-adt-h"><span className={tagCls(g.kind)}>{KIND_TAG[g.kind]}</span><b>{labelOf(g, h)}</b>{name && g.sym && name !== labelOf(g, h) && <small>{name}</small>}</p>
+      <ul className="fd-adt-l">{g.items.map((f) => (
+        <li key={f.id}><span className="fd-fa">{whenWord(f.at)}</span><b>{f.title}</b>{f.body && <span>{f.body}</span>}{f.link && <Link to={f.link}>Open <span aria-hidden="true">→</span></Link>}</li>))}</ul>
+      {g.sym && <Link className="fd-hgo" to={`/stocks/${encodeURIComponent(g.sym)}`}>Company report <span aria-hidden="true">→</span></Link>}
     </div>
   );
 }
 
-function IndList({ i }: { i: Inds }) {
-  const [all, setAll] = useState(false);
-  const rows = all ? i.changed : i.changed.slice(0, SHOWN);
+/** The side panel: every alert, searchable, in groups by holding size (Biggest holding) or by day (Newest); a row opens its detail. */
+function AllAlerts({ groups, order, h, start }: { groups: AGroup[]; order: AOrder; h: Held; start?: string }) {
+  const [sel, setSel] = useState<string | null>(start ?? null);
+  const g = sel ? groups.find((x) => x.key === sel) : undefined;
+  if (g) return <Detail g={g} h={h} onBack={() => setSel(null)} />;
+  const rows = groups.map((x) => ({ key: x.key, group: order === "held" ? bucketOf(x.sym ? h.value.get(x.sym) : undefined) : whenWord(x.at),
+    search: [x.sym, nameOf(x, h), x.head, KIND_TAG[x.kind]].filter(Boolean).join(" "),
+    node: <button type="button" className="fd-arow" onClick={() => setSel(x.key)}><span className={tagCls(x.kind)}>{KIND_TAG[x.kind]}</span>
+      <span className="fd-an2"><b>{labelOf(x, h)}</b><small>{x.profit != null ? `Profit ${pc0(x.profit)}${x.rev != null ? ` · revenue ${pc0(x.rev)}` : ""}` : x.head}</small></span>
+      <span className="fd-fa">{whenWord(x.at)}</span><span aria-hidden="true">›</span></button> }));
+  if (order === "held") rows.sort((a, b) => BUCKETS.indexOf(a.group as (typeof BUCKETS)[number]) - BUCKETS.indexOf(b.group as (typeof BUCKETS)[number]));
+  return <DrawerList rows={rows} placeholder="Search alerts by stock or what happened" noun="alerts" />;
+}
+
+const SHOW = 5;
+/** Section 02: the summary bar, the filter and order, the ranked list (5 rows, phone 4) and See all, the industries table and the note. */
+export function AlertsBody({ d, h }: { d: AlertsData; h: Held }) {
+  const [f, setF] = useState<"all" | AKind>("all"), [order, setOrderS] = useState<AOrder>(readOrder);
+  const setOrder = (o: AOrder) => { setOrderS(o); try { localStorage.setItem(ORDER_KEY, o); } catch { /* the choice still holds for this visit */ } };
+  const drw = useFdDrawer();
+  const groups = useMemo(() => orderGroups(groupAlerts(d.list), order, h.value), [d.list, order, h.value]);
+  const s = alertSummary(groups, d.nNew);
+  const n = { all: groups.length, res: s.res, ind: s.ind, mine: groups.filter((x) => x.kind === "mine").length };
+  const list = f === "all" ? groups : groups.filter((x) => x.kind === f);
+  const open = (start?: string) => drw.open({ title: "All alerts", body: <AllAlerts groups={list} order={order} h={h} start={start} /> });
+  const resN = s.up + s.down, known = d.ready && !d.failed;
+  const own = Math.max(d.own, n.mine);   // an alert the member removed may still have triggered; the cell never says fewer than the list shows
   return (
-    <div className="fd-ac" data-p="inds">
-      <p className="fd-wsh">{i.state === "ok" ? indsHead(i) : "Your industries"}</p>
+    <div id="fd-alerts-body">
+      {/* task #616 rework 2 kept: never "0" before the alerts have arrived, and a failure says so */}
+      {!known ? <div className="fd-sumbar fd-asum">{["Results", "Industry moves", "Set by you", "Newest"].map((k, i) => <div key={k} className={"fd-sumc" + (i ? "" : " fd-sumc1")}><span className="k">{k}</span><b>{MINUS}</b><small>{d.ready ? "Could not be loaded" : "Loading…"}</small></div>)}</div>
+        : <div className="fd-sumbar fd-asum">
+        <div className="fd-sumc fd-sumc1"><span className="k">Results</span><b>{s.res}</b>
+          {resN > 0 ? <><span className="fd-udb" aria-hidden="true"><i className="u" style={{ width: `${(s.up / resN) * 100}%` }} /><i className="d" style={{ width: `${(s.down / resN) * 100}%` }} /></span>
+            <small><span className="fd-up">{s.up} profit up</span> · <span className="fd-dn">{s.down} down</span></small></> : <small>{s.res ? "Profit change not in the alert" : "None this time"}</small>}</div>
+        <div className="fd-sumc"><span className="k">Industry moves</span><b>{s.ind}</b><small>Sector Rotation alerts</small></div>
+        <div className="fd-sumc"><span className="k">Set by you</span>{own ? <><b>{own}</b><small>{n.mine} triggered</small></> : <><b>0</b><small><Link to="/alerts">Create one</Link></small></>}</div>
+        <div className="fd-sumc"><span className="k">Newest</span><b>{s.newest ? whenWord(s.newest) : MINUS}</b><small>{s.newest ? s.newestSub : "No alert has triggered yet"}</small></div>
+      </div>}
+      <div className="fd-tbar fd-abar">
+        <div className="fd-seg fd-sm" role="group" aria-label="Which alerts">
+          {([["all", "All"], ["res", "Results"], ["ind", "Industry moves"], ["mine", "Set by you"]] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={f === k} onClick={() => setF(k)}>{l}{known ? ` · ${n[k]}` : ""}</button>)}
+        </div>
+        <span className="fd-aord"><span className="fd-fa">Order:</span>
+          <span className="fd-seg fd-sm" role="group" aria-label="Order">{([["held", "Biggest holding"], ["new", "Newest"]] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={order === k} onClick={() => setOrder(k)}>{l}</button>)}</span></span>
+      </div>
+      {!d.ready ? <Waiting className="fd-wnone">Loading your alerts…</Waiting> : d.failed ? <p className="fd-wnone">Your triggered alerts could not be loaded. <RetryButton /></p>
+        : !list.length ? <p className="fd-empty fd-aempty"><Icon name="bell" size={16} />{f === "mine" ? "None set by you has triggered yet. An alert can watch a price, a FinLit Prism score, a results date or a new filing." : "No alert has triggered yet."} {f === "mine" || !d.own ? <Link to="/alerts">Create one</Link> : null}</p> : <>
+          <div className="fd-tbl fd-atb"><table aria-label="Your alerts">
+            <thead><tr><th scope="col" className="l">Type</th><th scope="col" className="l">Stock</th><th scope="col" className="l">What happened</th><th scope="col" className="fd-hs">What you hold</th><th scope="col">Date</th><th scope="col"><span className="fd-sr">Open</span></th></tr></thead>
+            <tbody>{list.slice(0, SHOW).map((g) => (
+              <tr key={g.key} className="fd-clk" tabIndex={0} onClick={() => open(g.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(g.key); } }}>
+                <td className="l"><span className={tagCls(g.kind)}>{KIND_TAG[g.kind]}</span></td>
+                <td className="l"><span className="fd-nm"><b>{labelOf(g, h)}</b>{nameOf(g, h) && <small>{nameOf(g, h)}</small>}</span></td>
+                <td className="l"><What g={g} /></td>
+                <td className="fd-hs"><Hold g={g} h={h} /></td>
+                <td className="fd-fa">{whenWord(g.at)}</td>
+                <td aria-hidden="true" className="fd-fa">›</td></tr>))}</tbody></table></div>
+          {list.length > SHOW && <div className="fd-morerow"><SeeAll label={`See all ${list.length} alerts`} onClick={() => open()} /><span className="fd-fa fd-amore">{list.length - SHOW} more · search and filter in the panel</span></div>}
+        </>}
+      <IndTable i={d.inds} />
+      <p className="fd-wfine">Alerts describe reported numbers and past price moves. They are information, not investment advice.</p>
+    </div>
+  );
+}
+
+const READ = { up: ["fd-up", "▲ Improved"], down: ["fd-dn", "▼ Weakened"], mixed: ["fd-fa", "● Mixed"] } as const;
+function IndRows({ rows, total }: { rows: YourGroup[]; total: number }) {
+  return (
+    <div className="fd-tbl fd-itb"><table aria-label="Your industries that changed state">
+      <thead><tr><th scope="col" className="l">Industry</th><th scope="col">Your share</th><th scope="col" className="l fd-hs">Last week</th><th scope="col" className="fd-hs"><span className="fd-sr">to</span></th><th scope="col" className="l fd-hs">This week</th><th scope="col" className="l fd-hs">Read</th></tr></thead>
+      <tbody>{rows.map((g) => { const r = READ[stateRead(g.was, g.key)]; return (
+        <tr key={g.row.slug}>
+          <td className="l"><Link to={`/sectors/${g.row.slug}`} className="fd-nm"><b>{g.row.name}</b><span className="fd-ss fd-ichg"><Chip k={g.was} /> → <Chip k={g.key} /></span></Link></td>
+          <td>{total > 0 ? pct((g.value / total) * 100) : MINUS}</td>
+          <td className="l fd-hs"><Chip k={g.was} /></td><td className="fd-hs fd-fa" aria-hidden="true">→</td><td className="l fd-hs"><Chip k={g.key} /></td>
+          <td className={"l fd-hs " + r[0]}>{r[1]}</td></tr>); })}</tbody></table></div>
+  );
+}
+
+/** "Your industries that changed state · week to 11 Dec": sorted by the member's share, 4 rows and See all (the side panel). */
+function IndTable({ i }: { i: Inds }) {
+  const drw = useFdDrawer();
+  const rows = useMemo(() => [...i.changed].sort((a, b) => b.value - a.value), [i.changed]);
+  return (
+    <>
+      <div className="fd-lblrow"><span className="fd-lbl">Your industries that changed state{i.week ? ` · week to ${dm(i.week)}` : ""}</span>
+        {i.state === "ok" && <span className="fd-fa fd-asub">{i.changed.length} of your {i.n} · % = share of your shares</span>}</div>
       {i.state === "locked" ? <p className="fd-wnone">How your industries moved comes with FinLit Sector Pulse, on the Gold plan. <Link to="/plans">See plans</Link></p>
         : i.state === "loading" ? <Waiting className="fd-wnone">Loading your industries…</Waiting>
           : i.state === "failed" ? <p className="fd-wnone">Your industries could not be loaded. <RetryButton /></p>
             : i.state === "none" ? <p className="fd-wnone">Add shares with a quantity to see how their industries moved.</p>
-              : !i.changed.length ? <p className="fd-wnone">None of your {i.n} industries changed state this week; each is where it was a week ago.</p> : <>
-                <ul className="fd-ch">{rows.map((g) => (
-                  <li key={g.row.slug}><Link to={`/sectors/${g.row.slug}`}>
-                    <span className="fd-wn"><b>{g.row.name}</b><small>{i.total > 0 ? `${pct((g.value / i.total) * 100)} of your shares` : `${g.shares.length} of your shares`}</small></span>
-                    <span className="fd-ch-s"><Chip k={g.was} /><span aria-hidden="true">→</span><span className="fd-sr">changed to</span><Chip k={g.key} /></span></Link></li>))}</ul>
-                {i.changed.length > SHOWN && <button type="button" className="fd-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${i.changed.length} ▾`}</button>}
+              : !rows.length ? <p className="fd-wnone">None of your {i.n} industries changed state this week; each is where it was a week ago.</p> : <>
+                <IndRows rows={rows.slice(0, 4)} total={i.total} />
+                {rows.length > 4 && <div className="fd-morerow"><SeeAll label={`See all ${rows.length} industries`} onClick={() => drw.open({ title: "Your industries that changed state", body: <DrawerSearch items={rows} noun="industries" placeholder="Search industries" text={(g) => `${g.row.name} ${g.row.sector ?? ""}`} group={(g) => READ[stateRead(g.was, g.key)][1].slice(2)} render={(xs) => <IndRows rows={xs} total={i.total} />} /> })} /><Link to="/sectors">Sector Pulse: your industries →</Link></div>}
               </>}
-      {i.state !== "locked" && <div className="fd-ft"><Link to="/sectors">Sector Pulse: your industries →</Link></div>}
-    </div>
-  );
-}
-
-/** The one line when folded: each triggered alert's tag and company, and the industries line. Clicking it opens the section. */
-export function AlertsFolded({ d, onOpen }: { d: AlertsData; onOpen: () => void }) {
-  return (
-    <button type="button" className="fd-a-sum" aria-expanded="false" aria-controls="fd-alerts-body" onClick={onOpen}>
-      {d.list.length ? d.list.slice(0, 3).map((f) => <span key={f.id}><span className="fd-tg">{f.tag}</span>{f.symbol && <b>{codeLabel(f.symbol, null)}</b>}<small>{whenWord(f.at)}</small></span>)
-        : <span><small>{!d.ready ? "Loading your alerts…" : d.failed ? "Your alerts could not be loaded" : "No alert has triggered yet"}</small></span>}
-      {d.inds.state === "ok" && <span><span><b>{d.inds.changed.length}</b> of your {d.inds.n} industries changed state</span></span>}
-    </button>
-  );
-}
-
-/** The open section: two columns; on a phone the switch shows one. */
-export function AlertsBody({ d }: { d: AlertsData }) {
-  const [ph, setPh] = useState<AlertPanel>("fired");
-  return (
-    <div id="fd-alerts-body">
-      <div className="fd-m-tabs fd-wsw" role="tablist" aria-label="Which part of Alerts">
-        {([["fired", "Triggered"], ["inds", "Your industries"]] as const).map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={ph === k} onClick={() => setPh(k)}>{l}</button>)}
-      </div>
-      <div className="fd-a2" data-ph={ph}><FiredList d={d} /><IndList i={d.inds} /></div>
-    </div>
+    </>
   );
 }

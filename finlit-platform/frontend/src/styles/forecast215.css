@@ -30,3 +30,12 @@
 .fin-top .fcst .fcst-y { margin: 0; }
 .fcst .fcst-n .fcst-k { color: var(--gold); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .fcst .fcst-n .fcst-k:hover, .fcst .fcst-n .fcst-k:focus-visible { text-decoration: underline; }
+/* Task #724: for a member with forecasting the card reads the Forecast studio's model in three halves (revenue, net profit, EPS), with the EPS rule under
+   the EPS half; on narrower screens the halves stack as the two did on a phone */
+.fcst .fcst-g.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fcst .fcst-g.is-3 .fcst-h { align-content: flex-start; }
+.fcst .fcst-g.is-3 .fcst-h + .fcst-h:not(:last-child) { padding-right: 14px; }
+.fcst .fcst-r.fcst-e { color: var(--faint); }
+.fin-top .fcst .fcst-r.fcst-e { order: 5; }
+.fin-top .fcst .fcst-g.is-3 .fcst-chips { flex: 1 1 100%; margin: 2px 0 4px; }   /* three halves: the chips under the figure, in the same place in each half */
+@media (max-width: 900px) { .fcst .fcst-g.is-3 { grid-template-columns: minmax(0, 1fr); gap: 12px; } .fcst .fcst-g.is-3 .fcst-h, .fcst .fcst-g.is-3 .fcst-h + .fcst-h { padding: 0; border-left: 0; } .fcst .fcst-g.is-3 .fcst-h + .fcst-h { padding-top: 12px; border-top: 1px solid var(--border); } }

@@ -53,8 +53,8 @@ describe("growthTells (task #205)", () => {
     expect(growthTells(10, 20, 12, null).basis).toBeNull();
     expect(t.rows.filter((r) => r.before != null && r.before !== r.now)).toHaveLength(t.moved);   // the count and the rows agree
   });
-  it("task #630 (6): the explainer prints EPS under ₹1 with 4 significant digits, like the cards", () => {
-    expect(row(growthTells(100 / 1000.5, 3001.5, 12, 0), "eps").now).toBe("₹0.09995");
+  it("task #630 (6), #732 (Q07): the explainer prints EPS under ₹1 with the cards' 3 decimals", () => {
+    expect(row(growthTells(100 / 1000.5, 3001.5, 12, 0), "eps").now).toBe("₹0.100");
   });
 });
 

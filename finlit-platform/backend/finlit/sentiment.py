@@ -433,6 +433,56 @@ def sentiment_json(score: Any, state: Optional[str] = None) -> Optional[Dict[str
     return {"score": v, "band": band(v)}
 
 
+# ------------------------------------------------------------------ task #736: why an item has no score (Chinmay Jain, 14 Dec 2026)
+# "give reason of not scored something rational and logical that user understands that it is not because of us". The page said only "Not read" or
+# "Routine". The database knows the real reason, and the feed now sends it beside `sentiment` (additive: `notScored`, only on an item with no score):
+#   routine        a filing that carries no news by nature; `routine` names the kind (the sentiment_routine table's names, e.g. "meet schedule")
+#   pending        no reading yet: the item arrived after the last run of news-sentiment, or its words arrived since (`lastRun`: when that run ended)
+#   no_text        the exchange's PDF has no text layer (a scan or a cover page): nothing to read
+#   pdf_unavailable the exchange's archive did not give the PDF (`retry`: the day it is asked for again, null after the last try)
+#   too_large      the PDF is over the 20 MB cap (filing_text.PDF_CAP)
+#   long_report    an annual report, prospectus or similar, whose first pages are a cover and contents (filing_text.BIG_REPORT)
+#   awaiting_pdf   only a subject line so far; its PDF on the exchange's archive is read in turn by the filing-text job
+#   no_document    only a subject line, and no document attached
+#   subject_only   only a subject line, and a document FinLit does not fetch (not on an exchange archive)
+#   too_short      its own text is shorter than MIN_CONTENT_CHARS (`chars`: how long it is)
+#   too_old        older than the job's LOOKBACK_DAYS: never read
+EXCHANGE_PDF = re.compile(r"^https://([a-z0-9-]+\.)*(nseindia\.(com|in)|bseindia\.com)/", re.I)    # the hosts filing_text.PENDING_SQL fetches from
+
+
+def not_scored(state: Optional[str], *, has_row: bool, source: Optional[str] = None, chars: Optional[int] = None, read_status: Optional[str] = None,
+               retry_after: Any = None, has_lead: bool = False, link: Optional[str] = None, item_date: Any = None, today: Any = None,
+               kind: Optional[str] = None, category: Optional[str] = None, title: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The reason an item has no score, from what the database already holds (feed_sentiment, filing_reads, the item itself), or None when it has a
+    score. Facts only: each reason is a property of the filing or the step it waits for, never a guess."""
+    if has_row and state == "read":
+        return None
+    if has_row and state == "routine":
+        return {"why": "routine", "routine": routine_reason(kind, category, title)}
+    if not has_row:
+        if item_date is not None and today is not None and (today - item_date).days > LOOKBACK_DAYS:
+            return {"why": "too_old"}
+        return {"why": "pending"}
+    # state 'empty': the content gate found no words of its own, or too few
+    if source and source != "none":
+        return {"why": "too_short", "chars": chars}
+    if has_lead:                                       # its words arrived after the last run: read at the next one
+        return {"why": "pending"}
+    if read_status == "no_text":
+        return {"why": "no_text"}
+    if read_status == "failed":
+        return {"why": "pdf_unavailable", "retry": retry_after.date().isoformat() if hasattr(retry_after, "date") else None}
+    if read_status == "too_large":
+        return {"why": "too_large"}
+    if read_status == "skipped":
+        return {"why": "long_report"}
+    if not (link or "").strip():
+        return {"why": "no_document"}
+    if EXCHANGE_PDF.match(link or "") and read_status is None:
+        return {"why": "awaiting_pdf"}
+    return {"why": "subject_only"}
+
+
 def neutral_warning(by_kind: Dict[str, Dict[str, int]]) -> Optional[str]:
     """The warning for the job's status when more than 90% of a kind read in one run is neutral (at least 50 of that kind), else None."""
     hot = [f"{k} {round(100 * v['neutral'] / v['read'])}% neutral of {v['read']}" for k, v in sorted(by_kind.items())

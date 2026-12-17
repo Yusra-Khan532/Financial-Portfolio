@@ -2,12 +2,14 @@
 // as each day's list), the four calendar tiles, the day picker and the week ahead. Pure helpers here; the page and its parts are in pages/Results.tsx and
 // components/results/pack/ResultsPack.tsx. Counts and words only; every figure is the server's. Never advice.
 import { useQuery } from "@tanstack/react-query";
-import { ApiError, apiGet } from "./api";
+import { ApiError, apiGet, apiSend } from "./api";
 import { addDays } from "./qresults";
 import { dayShort, sp, type Verdict, VERDICTS } from "./resultsPack";
 import { afterDot, capFirst } from "./dots";
 
-export type CalDayOut = { date: string; n: number; names: string[]; due: boolean; quarter: string | null };
+/** Task #710: each day also says how many companies have their figures in (`declared`), held the meeting but have no figures yet (`awaiting`) and
+ *  are still to come (`dueN`). Optional: an older server answer has `due` only (then a passed day counts as declared, see `dayCounts` in v710b). */
+export type CalDayOut = { date: string; n: number; names: string[]; due: boolean; quarter: string | null; declared?: number; awaiting?: number; dueN?: number };
 export type CalResp = { today: string; from: string; to: string; days: CalDayOut[]; meaning?: string };
 
 /** The calendar's days from `from` to `to`; `symbols` (the member's or visitor's own watchlist) keeps only those companies. */
@@ -19,14 +21,38 @@ export const RETRY_MS = 30_000;
  *  connection, a gateway error) is asked again once at once. */
 export const retryQuick = (n: number, e: unknown): boolean => n < 1 && e instanceof ApiError && e.status !== 503 && e.status !== 429 && e.status < 600 && e.status >= 500;
 export const againOnError = (q: { state: { status: string } }): number | false => (q.state.status === "error" ? RETRY_MS : false);
-export const useResultsCalendar = (from: string, to: string, symbols: string[] | null = null, enabled = true) => {
+/** Task #710 (live bug C8; pack 04 §8): a member's own list never goes into an address (the page sent 114 holdings as `symbols=` in the URL, into server and CDN
+ *  logs). With `symbols` the list goes in the body of a POST; with `scope: "mine"` the server reads the signed-in member's watchlist and holdings itself. The
+ *  plain calendar (no list) stays a GET, so it can still be cached. */
+export const calendarRequest = (from: string, to: string, symbols: string[] | null, scope: "all" | "mine" = "all"): { method: "GET" | "POST"; path: string; body?: { from: string; to: string; scope: string; symbols: string[] } } =>
+  symbols || scope === "mine" ? { method: "POST", path: "/api/results/calendar", body: { from, to, scope, symbols: symbols ? [...symbols].sort() : [] } }
+    : { method: "GET", path: `/api/results/calendar?from=${from}&to=${to}` };
+export const useResultsCalendar = (from: string, to: string, symbols: string[] | null = null, enabled = true, scope: "all" | "mine" = "all") => {
   const only = symbols ? [...symbols].sort().join(",") : "";
   return useQuery({
-    queryKey: ["results-calendar", from, to, only], staleTime: 60_000, enabled: enabled && !!from && !!to && !(symbols && !symbols.length), retry: retryQuick,
+    queryKey: ["results-calendar", from, to, only, scope], staleTime: 60_000, enabled: enabled && !!from && !!to && !(symbols && !symbols.length), retry: retryQuick,
     // A busy answer (503 while the server prepares a quarter after an update) or a timeout is asked again by itself every RETRY_MS, so the page fills in
     // without a reload.
     refetchInterval: againOnError,
-    queryFn: () => apiGet<CalResp>(`/api/results/calendar?from=${from}&to=${to}${only ? `&symbols=${encodeURIComponent(only)}` : ""}`, { signal: AbortSignal.timeout(WAIT_MS) }),
+    queryFn: () => {
+      const r = calendarRequest(from, to, symbols, scope);
+      return r.method === "GET" ? apiGet<CalResp>(r.path, { signal: AbortSignal.timeout(WAIT_MS) }) : apiSend<CalResp>("POST", r.path, r.body, { timeoutMs: WAIT_MS });
+    },
+  });
+};
+
+/** Task #710 (pack 05 C8): "Only my watchlist" without the member's companies in any address. POST /api/results/calendar with the range in the body and
+ *  either `scope` ("mine" = watchlist and holdings, "watchlist", read from the session on the server) or the visitor's own `symbols` (a visitor who is not
+ *  signed in keeps the watchlist in this browser). Same answer and the same waiting rules as useResultsCalendar. */
+export type CalScope = { scope: "mine" | "watchlist" | "portfolio" } | { symbols: string[] };
+export const calendarBody = (from: string, to: string, who: CalScope): { from: string; to: string; scope?: string; symbols?: string[] } =>
+  ("scope" in who ? { from, to, scope: who.scope } : { from, to, symbols: [...new Set(who.symbols)].sort() });
+export const useResultsCalendarMine = (from: string, to: string, who: CalScope, enabled = true) => {
+  const body = calendarBody(from, to, who);
+  return useQuery({
+    queryKey: ["results-calendar-mine", JSON.stringify(body)], staleTime: 60_000, retry: retryQuick, refetchInterval: againOnError,
+    enabled: enabled && !!from && !!to && !(body.symbols && !body.symbols.length),
+    queryFn: () => apiSend<CalResp>("POST", "/api/results/calendar", body, { timeoutMs: WAIT_MS }),
   });
 };
 

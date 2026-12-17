@@ -97,6 +97,8 @@ describe("guard: a new list cannot print a bare BSE code as a company's label", 
     "components/lab/TradingJournal.tsx": "Trading journal (Trading Lab): the symbol is what the member typed for their own trade, shown as they wrote it, never looked up",
     "etf/Compare.tsx": "ETF symbols are NSE tickers",
     "etf/pack/EtfInside.tsx": "the ETF bars: ETF symbols are NSE tickers",
+    "newsFilings/Rail.tsx": "the bulk & block deals snapshot (task #727): NSE's deals, each named by its NSE ticker as NSE's files give it (never a BSE code); the client is on the line under it",
+    "newsFilings/DealsDesk.tsx": "the bulk & block deals desk (task #727): NSE's deals, each named by its NSE ticker as NSE's files give it (never a BSE code), with the company's name under it in the table",
     "myinvest/KindTabs.tsx": "the ETFs tab (links to /etfs/): ETF symbols are NSE tickers; its stock rows use the rule",
   };
   const SRC = resolve(process.cwd(), "src");

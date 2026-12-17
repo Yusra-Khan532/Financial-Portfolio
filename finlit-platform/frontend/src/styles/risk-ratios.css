@@ -287,3 +287,10 @@
 .rrc-page .rrc-go svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 @media (max-width: 720px) { .rrc-page .rrc-in { padding: 16px; } .rrc-page .rrc-modes .rrc-mode { font-size: var(--fs-13); gap: 6px; padding-inline: 8px; } .rrc-go { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .rrc-adv > summary > .rrc-chev { transition: none; } }
+
+/* Task #732 (QA Q36): the five metric cards share the row, and a card on a shorter last row grows to fill it: never an empty slot at the right */
+.rrc-page .rrc-sum { display: flex; flex-wrap: wrap; }
+.rrc-page .rrc-sum > .rrc-m-card { flex: 1 1 140px; }
+.rrc-page .rrc-sum > .rrc-m-card.key { flex-basis: 100%; }
+/* Task #732 (QA Q35): the unusual-rate note reads as a caution, not an error */
+.rrc-page .rrc-f-msg .rrc-warn { color: var(--warn); }

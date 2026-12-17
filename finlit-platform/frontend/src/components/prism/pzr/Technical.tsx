@@ -5,7 +5,9 @@
 // Words: the model's own rating and verdict words are never shown; lib/prismTechnical.ts maps them to descriptive trend words (Positive, Neutral...).
 // Colour only decorates: every conclusion is also a word and a shape. Styles: styles/prism-technical.css (pzt-*).
 import { useMemo, useState } from "react";
-import { PzHead, PzProp } from "./Shell";
+import { PzHead, PZ_PROP_SIGNALS } from "./Shell";
+import { NoteDot } from "../../DotNote";
+import { MINUS, nf, trueMinus } from "../../../lib/format";
 import { Icon } from "../../../lib/icons";
 import type { PrismReport } from "../../../lib/prism";
 import {
@@ -46,9 +48,26 @@ export function TechGauge({ score, label }: { score: number | null; label: strin
 }
 
 
+/** Task #726 (change 4): a price in a signal's note is a rupee amount with Indian grouping (Close 1284.70 → Close ₹1,284.70; EMA 9 / 20 / 50:
+ *  a / b / c → each in ₹; the 52-week closing high / low too), and a minus sign before a number is the true minus sign (−2.6%). Readings that are not
+ *  prices (MACD, RSI, ADX, ATR, percentiles, percentages) keep their plain numbers. */
+const rupee = (x: string) => { const v = Number(x); return Number.isFinite(v) ? "₹" + nf(v, (x.split(".")[1] ?? "").length) : x; };
+const NUM = String.raw`\d+(?:\.\d+)?`;
+export function signalDetail(text: string): string {
+  let out = text;
+  // "Close 1284.70" and "EMA 20 1328.15" (a moving average named with its length, then its value)
+  out = out.replace(new RegExp(String.raw`\b(Close|EMA \d+|SMA \d+) (${NUM})(?=[;,.)\s]|$)`, "g"), (_m, k: string, v: string) => `${k} ${rupee(v)}`);
+  // "EMA 9 / 20 / 50: a / b / c", "EMA 150: a", "Closing high / low over 52 weeks: a / b"
+  out = out.replace(new RegExp(String.raw`\b((?:EMA|SMA) \d+(?: \/ \d+)*|Closing high \/ low over \d+ weeks): (${NUM}(?: \/ ${NUM})*)`, "g"),
+    (_m, k: string, vs: string) => `${k}: ${vs.split(" / ").map(rupee).join(" / ")}`);
+  return trueMinus(out).replace(/(^|[\s(:=\/])-(\d)/g, "$1" + MINUS + "$2");
+}
+/** How many signals a list shows before "Show N more signals" (task #726, change 16); a list of six or fewer shows them all. */
+export const SIGNALS_SHOWN = 5;
+
 function SignalRow({ f }: { f: TechFactor }) {
   const g = factorGroup(f) ?? "unavailable";
-  const label = safeText(f.label), detail = safeText(f.detail);
+  const label = safeText(f.label), detail = signalDetail(safeText(f.detail));
   const word = FACTOR_GROUP_WORD[g];
   return (
     <li className={"pzt-sg " + g}>
@@ -61,11 +80,18 @@ function SignalRow({ f }: { f: TechFactor }) {
 
 function SignalList({ title, h, filter }: { title: string; h: TechHorizon; filter: FactorGroup | "all" }) {
   const rows = filterTechFactors(h.factors, filter);
+  // task #726 (change 16): the first five signals, then "Show N more signals" for the rest (a new filter starts folded again)
+  const [all, setAll] = useState(false);
+  const [seen, setSeen] = useState(filter);
+  if (seen !== filter) { setSeen(filter); setAll(false); }
+  const fold = rows.length > SIGNALS_SHOWN + 1, more = rows.length - SIGNALS_SHOWN, shown = fold && !all ? rows.slice(0, SIGNALS_SHOWN) : rows;
+  const listId = `pzt-sgl-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
   return (
     <section className="pzt-col" aria-label={`${title} signals`}>
       <h5>{title} signals <small>{h.availableCount} of {h.requiredCount} available</small></h5>
-      {rows.length ? <ul className="pzt-sgl">{rows.map((f) => <SignalRow key={f.key} f={f} />)}</ul>
+      {rows.length ? <ul className="pzt-sgl" id={listId}>{shown.map((f) => <SignalRow key={f.key} f={f} />)}</ul>
         : <p className="pzt-none">{h.factors.length ? "No signal here matches the filter." : "No signals were returned for this horizon."}</p>}
+      {fold && <button type="button" className="pzt-more pzr-noprint" aria-expanded={all} aria-controls={listId} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show ${more} more signals`}</button>}
     </section>
   );
 }
@@ -164,8 +190,8 @@ export function Technical({ report, onRecalculate }: { report: PrismReport; onRe
       <TabGroup label="Technical view" sticky views={[
         { key: "signals", label: "Every signal", chip: a.shortTerm.factors.length + a.longTerm.factors.length, content: (
           <div className="pzt-blk">
-            <p className="pzt-sub">Each signal either supports the trend, works against it (adverse) or is neutral. Unavailable means it could not be calculated.</p>
-            <PzProp lead="These are some of the signals the technical view is based on.">How the signals are weighted and combined is proprietary to FinLit Ventures.</PzProp>
+            {/* task #726 (change 13): the proprietary note is a grey dot at the end of the line that introduces the signals */}
+            <p className="pzt-sub">Each signal either supports the trend, works against it (adverse) or is neutral. Unavailable means it could not be calculated.<NoteDot label="Notes: the signals"><p>{PZ_PROP_SIGNALS}</p></NoteDot></p>
             <Signals a={a} /></div>) },
         { key: "map", label: "Trend map", content: <div className="pzt-blk pzt-mapblk"><h4>Where the two trends meet</h4>{al ? <TrendMap al={al} /> : <p className="pzt-none">The trend map needs both scores.</p>}</div> },
         { key: "market", label: "What the market shows", content: (

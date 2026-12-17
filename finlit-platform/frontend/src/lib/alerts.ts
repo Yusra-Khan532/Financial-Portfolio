@@ -196,7 +196,8 @@ export function useNotices() {
     qc.setQueryData(alertKeys.notices, { notifications: [], unread: 0 });
     try { await apiSend("DELETE", "/api/notifications"); } catch { /* ignore */ }
   }, [qc]);
-  return { items, unread, markRead, clear, loading: !DEMO && q.isLoading };
+  // task #732 (QA Q02): `ready` once the server's list has arrived; before it, `items` is an empty stand-in, not "no notices"
+  return { items, unread, markRead, clear, loading: !DEMO && q.isLoading, ready: DEMO || q.data !== undefined };
 }
 
 /** Task #616 rework (11 Dec 2026): the member's triggered alerts only (GET /api/notifications?kind=alert), for the dashboard's Alerts section and its

@@ -112,13 +112,15 @@ describe("task #630, MEDIUM", () => {
     expect(changed).toEqual(["PEG ratio", "Implied 5Y EPS"]);   // the same two the headline counts
   });
 
-  it("6. EPS under ₹1 keeps 4 significant digits (₹0.09995, not ₹0.10) and the working uses the same precision", () => {
+  // Task #732 (the team's QA report, Q07 and "One standard"): under ₹1 a rupee figure has 3 decimals (it had 4 significant digits, "₹0.3125" next to
+  // "₹6.25"); the working still uses the card's own precision
+  it("6. EPS under ₹1 has 3 decimals (₹0.100) and the working uses the same precision", () => {
     open("?np=100&pd=0&sh=1000.5&px=300&g=12");
-    expect(fig(/^EPS/)).toBe("₹0.09995");
+    expect(fig(/^EPS/)).toBe("₹0.100");
     expect(fig(/P\/E ratio/)).toBe("3,001.50x");
-    expect(work(/P\/E ratio/)).toBe("Price ÷ EPS (300.00 ÷ 0.09995)");   // 300 ÷ 0.09995 = 3,001.50, as shown (the old working said ÷ 0.10)
-    expect(work(/Implied 5Y EPS/)).toBe("0.09995 × (1 + 12.00%)5");
-    expect(kpi("EPS")).toBe("₹0.09995");
+    expect(work(/P\/E ratio/)).toBe("Price ÷ EPS (300.00 ÷ 0.100)");
+    expect(work(/Implied 5Y EPS/)).toBe("0.100 × (1 + 12.00%)5");
+    expect(kpi("EPS")).toBe("₹0.100");
   });
 
   it("7. a max per field (stated in the error), compact ₹ for big results, <0.01 instead of 0.00, en-IN grouping, no break inside a number", () => {
@@ -136,7 +138,7 @@ describe("task #630, MEDIUM", () => {
     expect(fig(/P\/E ratio/)).toBe("<0.01x");
     expect(fig(/PEG ratio/)).toBe("<0.01");
     expect(fig(/Implied 5Y EPS/)).toBe("₹1,762.34 Cr");
-    expect(work(/^EPS/)).toBe("(10.00 lakh − 0.00) ÷ 0.0001000 · Basic");   // en-IN grouping and the same precision everywhere
+    expect(work(/^EPS/)).toBe("(10.00 L − 0.00) ÷ 0.000100 · Basic");   // en-IN grouping; task #732: lakh is "L" on every calculator, an input under 1 keeps 3 significant digits
     expect(document.querySelector(".eps-res")!.textContent).not.toMatch(/0\.00x|(^|[^\d.,])\d{4,}\.\d/);   // no 0.00 multiple, no ungrouped whole number (was "99999999999.90")
     expect(css).toMatch(/\.eps \.eps-tile b \{ overflow-wrap: normal; word-break: normal; \}/);
     expect(css).toMatch(/\.eps \.eps-kpis b \{[^}]*white-space: nowrap/);

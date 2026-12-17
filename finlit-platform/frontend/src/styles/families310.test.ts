@@ -24,11 +24,15 @@ export { shapeFindings, rulesFor, NUMERIC_SHAPE };
 
 describe("family 1: company report and Prism (task #310 F, pages/01)", () => {
   const SHEETS = ["stock2", "report216", "report-polish", "prism", "prism-card", "prism-compare", "prism-report", "prism-showcase", "prism-technical", "prism220",
-    "outlook", "compare", "concall", "concall-compact", "company-brief", "dth", "dupont", "earnings", "earningscash", "earningsintel", "forecast215", "industry-card",
+    "outlook", "compare", "company-brief", "dth", "dupont", "earnings", "earningscash", "earningsintel", "forecast215", "industry-card",
     "plflags", "profitreality", "ratio-reading", "revenue-cash", "scoremoves", "filing-scores", "headerscore", "ownership", "what-changed", "macro-outlook",
     "news-filings", "preparing", "minibar", "insights", "score-ring", "chartsays", "chartzoom", "charthelp", "drawlayer", "droptile"].map((n) => `styles/${n}.css`);
   const CODE = ["stock/pack/stands.css", "stress/stresslab.css", "stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/Sections4.tsx",
-    "stock/Hero.tsx", "pages/PremiumReport.tsx", "pages/Prism.tsx", "pages/Compare.tsx", "pages/Outlook.tsx", "pages/StressLab.tsx", "pages/Documents.tsx", "pages/ConcallMonitor.tsx"];
+    "stock/Hero.tsx", "pages/PremiumReport.tsx", "pages/Prism.tsx", "pages/Compare.tsx", "pages/Outlook.tsx", "pages/StressLab.tsx", "pages/Documents.tsx",
+    // task #714: the Concall monitor moved to its own folder (the "Deck wall" pack); its old sheets concall.css and concall-compact.css are gone
+    "concallMonitor/deckwall.css", "concallMonitor/ConcallMonitorPage.tsx", "concallMonitor/DeckWall.tsx", "concallMonitor/CallWindow.tsx", "concallMonitor/AiSummary.tsx",
+    // task #722: the forecasting page moved to its own folder (the "Forecast studio" pack); its old sheet forecast2.css is gone
+    "forecastStudio/studio.css", "forecastStudio/ForecastStudioPage.tsx", "forecastStudio/Panels.tsx", "forecastStudio/Chart.tsx", "forecastStudio/GrowthModel.tsx", "forecastStudio/Switcher.tsx", "forecastStudio/ui.tsx"];
 
   it("the report, Prism, compare, forecast, Stress Lab, documents and concall sheets have no hand-typed corners, sizes or weights", () => {
     expect([...SHEETS, ...CODE].flatMap(shapeFindings)).toEqual([]);
@@ -50,7 +54,7 @@ describe("family 1: company report and Prism (task #310 F, pages/01)", () => {
 
   it("documents are small cards, the Concall Monitor has the tool width, and compare has no IBM Plex", () => {
     expect(read("pages/Documents.tsx")).toMatch(/className="card ui-card ui-card--sm doc-c"/);
-    expect(read("pages/ConcallMonitor.tsx")).toMatch(/className="page ccm p4 ui-page"/);
+    expect(read("concallMonitor/ConcallMonitorPage.tsx")).toMatch(/className="page ccm ui-page cdw"/);   // task #714: the tool width kept
     for (const r of rulesFor(read("styles/tools.css"), /\.radar \.r[lr]\b/)) expect(r).not.toMatch(/Plex/);
     expect(read("components/DrawLayer.tsx")).not.toMatch(/Plex/);
   });
@@ -103,9 +107,11 @@ describe("family 3: portfolios and dashboard (task #310 F, pages/03)", () => {
   });
 });
 
+// task #727: news-page.css (the task #309 News & filings page) is gone with that page; /news is the team's pack, newsFilings/news-filings.css
 describe("family 4: markets, results and news (task #310 F, pages/04)", () => {
   const SHEETS = ["sectors", "sectors-pack", "rotation", "rotation-pack", "rotation-charts", "industry-pack", "macro", "flows", "commodities", "market-events",
-    "results-pack", "results-calendar", "results224", "qresults", "news-page", "ipo-all", "ipo-all-compact", "ipo-calendar", "ipo-gmp", "ipo-report"].map((n) => `styles/${n}.css`);
+    "results-pack", "results-calendar", "results224", "results710", "ipo-all", "ipo-all-compact", "ipo-calendar", "ipo-gmp", "ipo-report"].map((n) => `styles/${n}.css`)
+    .concat("ipoDashboard/ipo-dashboard.css", "newsFilings/news-filings.css");   // task #716: the IPO dashboard pack's sheet; task #727: the News & filings pack's
   it("Sector Pulse, Rotation, macro, FII/DII, commodities, market events, results, news and IPO sheets have no hand-typed corners, sizes or weights", () => {
     expect(SHEETS.flatMap(shapeFindings)).toEqual([]);
   });
@@ -117,10 +123,11 @@ describe("family 4: markets, results and news (task #310 F, pages/04)", () => {
   });
 
   it("news filters are ui-tab and their topic tags ui-chip; IPO cards are small cards; macro tabs take the one selected look", () => {
-    const n = read("pages/News.tsx");
-    expect(n.match(/className=\{"ui-tab chip-b" \+/g)?.length).toBe(2);
-    expect(n).toMatch(/className=\{"ui-chip p4-tp t-" \+/);
-    expect(read("pages/Ipo.tsx")).toMatch(/className="card ui-card ui-card--sm ipo-c p4-ic"/);
+    // task #727: News & filings is the team's pack now: its topic chips are the pack's own (.fn-gchip, aria-pressed), its topic tags dots (.fn-tdot)
+    const n = read("newsFilings/Feed.tsx");
+    expect(n).toMatch(/className=\{"fn-gchip" \+ \(s\.grp === g\.id \? " fn-on" : ""\)\} aria-pressed=\{s\.grp === g\.id\}/);
+    expect(n).toMatch(/className="fn-tdot"/);
+    expect(read("ipoDashboard/IpoCard.tsx")).toMatch(/className=\{`ipd-card ipd-ipc /);   // task #716: the IPO dashboard pack's card
     expect(rulesFor(read("styles/macro.css"), /\.mc-tabs button\.on/).join("")).toMatch(/background: var\(--ui-on-bg\)/);
   });
 

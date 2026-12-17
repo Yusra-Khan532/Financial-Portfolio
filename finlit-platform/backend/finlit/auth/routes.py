@@ -381,15 +381,18 @@ class DashUi(BaseModel):
 # task #616 (dashboard packs of 8 Dec 2026, pack 00): the dashboard's 14 numbered sections in the member's order, which are hidden, which half sections
 # are made full width, the "Set up for" persona ("own" once changed by hand), Compact / Detailed, "In plain words", the tab Your money opens on and
 # whether the first-visit tour was seen. The frontend uses the same names (lib/fdLayout.ts).
-FdId = Literal["money", "alerts", "news", "market", "sectors", "flows", "global", "heat", "week", "funds", "income", "screens", "learn", "tools"]
+# task #748: "brief" (05 Market brief) joins; "funds", "screens", "learn" and "tools" stay accepted so a layout saved before task #748 still saves
+FdId = Literal["money", "alerts", "news", "market", "sectors", "flows", "global", "heat", "week", "funds", "income", "screens", "learn", "tools", "brief"]
 
 
 class DashLayout(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    person: Literal["start", "long", "daily", "funds", "research", "income", "own"] = "long"
-    order: List[FdId] = Field(default_factory=list, max_length=14)
-    hidden: List[FdId] = Field(default_factory=list, max_length=14)
-    wide: List[FdId] = Field(default_factory=list, max_length=14)
+    v: int = Field(default=0, ge=0, le=99)   # task #748: the layout version (2 = the 16 Dec 2026 pack); an older layout is moved once by the page
+    person: Literal["start", "long", "daily", "funds", "research", "income", "own", "active"] = "own"   # task #748: "active" = Active trader
+    order: List[FdId] = Field(default_factory=list, max_length=15)
+    hidden: List[FdId] = Field(default_factory=list, max_length=15)
+    collapsed: List[FdId] = Field(default_factory=list, max_length=15)   # task #748: sections folded (the pack's "collapsed2")
+    wide: List[FdId] = Field(default_factory=list, max_length=15)
     density: Literal["compact", "detailed"] = "detailed"
     explain: bool = False
     tab: Literal["all", "eq", "mf", "etf", "watch"] = "all"
@@ -1322,7 +1325,20 @@ def feed_json(r: Any) -> Dict[str, Any]:
     from ..feed import topic_of
     return {"id": r["id"], "kind": r["kind"], "title": r["title"], "symbol": r["symbol"], "company": r["company"], "source": r["source"], "link": r["link"],
             "date": r["item_date"].isoformat(), "category": r["category"], "period": r["period"], "summary": r["summary"], "auto": r["auto"],
-            "topic": r["topic"] or topic_of(r["kind"], r["category"], r["title"]), "sentiment": _sentiment_json(r)}
+            "topic": r["topic"] or topic_of(r["kind"], r["category"], r["title"]), "sentiment": _sentiment_json(r), "notScored": _not_scored_json(r)}
+
+
+def _not_scored_json(r: Any) -> Optional[Dict[str, Any]]:
+    """Task #736: why the item has no score (sentiment.not_scored), or None when it has one or the row was read without the sentiment columns.
+    Additive: `sentiment` keeps its shape; a routine filing has both its routine mark and this reason."""
+    from ..sentiment import not_scored
+    keys = set(r.keys()) if hasattr(r, "keys") else set()
+    if "s_has_row" not in keys:
+        return None
+    g = (lambda k: r[k] if k in keys else None)
+    return not_scored(g("s_state"), has_row=bool(g("s_has_row")), source=g("s_source"), chars=g("s_chars"), read_status=g("r_status"),
+                      retry_after=g("r_retry"), has_lead=bool(g("has_lead")), link=g("link"), item_date=g("item_date"), today=datetime.now(IST).date(),
+                      kind=g("kind"), category=g("category"), title=g("title"))
 
 
 def _sentiment_json(r: Any) -> Optional[Dict[str, Any]]:
@@ -1375,6 +1391,9 @@ def _feed_filters(kind: str, symbol: str, q: str, filed: bool, topic: str, categ
 
 FEED_LIST_COLS = "id, kind, title, symbol, company, source, link, item_date, category, period, summary, auto, topic"   # what feed_json reads (never `lead`, the filing text)
 FEED_KIND_NAMES = ("news", "result", "document")
+# Task #736: whether the item holds its own words now (a lead from the exchange or its PDF), without reading them: an item Not scored for want of
+# words whose lead has arrived since is read at the next news-sentiment run (sentiment.not_scored "pending"). A yes or no: the text is never sent.
+FEED_HAS_LEAD = "(lead IS NOT NULL AND lead <> '') AS has_lead"
 
 
 def feed_list_sql(kinds: List[str], where: List[str], limit_arg: int, upcoming: bool) -> str:
@@ -1391,10 +1410,14 @@ def feed_list_sql(kinds: List[str], where: List[str], limit_arg: int, upcoming: 
         raise fail(400, "bad_request", "Unknown kind.")
     order = "item_date ASC, id ASC" if upcoming else "item_date DESC, id DESC"
     cond = " AND ".join(where)
-    branches = [f"(SELECT {FEED_LIST_COLS} FROM feed_items WHERE kind = '{k}' AND {cond} ORDER BY {order} LIMIT ${limit_arg})" for k in kinds]  # nosec B608 - kinds from a fixed list; values are bound
+    branches = [f"(SELECT {FEED_LIST_COLS}, {FEED_HAS_LEAD} FROM feed_items WHERE kind = '{k}' AND {cond} ORDER BY {order} LIMIT ${limit_arg})" for k in kinds]  # nosec B608 - kinds from a fixed list; values are bound
     outer = order.replace("item_date", "f.item_date").replace("id ", "f.id ")
-    return (f"SELECT f.*, s.score AS s_score, s.state AS s_state FROM (SELECT * FROM ({' UNION ALL '.join(branches)}) u ORDER BY {order} LIMIT ${limit_arg}) f "  # nosec B608
-            f"LEFT JOIN LATERAL (SELECT fs.score, fs.state FROM feed_sentiment fs WHERE fs.feed_id = f.id LIMIT 1) s ON true ORDER BY {outer}")
+    return (f"SELECT f.*, s.score AS s_score, s.state AS s_state, s.feed_id IS NOT NULL AS s_has_row, s.content_source AS s_source, "
+            f"s.content_chars AS s_chars, r.status AS r_status, r.retry_after AS r_retry "
+            f"FROM (SELECT * FROM ({' UNION ALL '.join(branches)}) u ORDER BY {order} LIMIT ${limit_arg}) f "  # nosec B608
+            f"LEFT JOIN LATERAL (SELECT fs.feed_id, fs.score, fs.state, fs.content_source, fs.content_chars FROM feed_sentiment fs WHERE fs.feed_id = f.id LIMIT 1) s ON true "
+            f"LEFT JOIN LATERAL (SELECT fr.status, fr.retry_after FROM filing_reads fr WHERE fr.feed_id = f.id AND s.state = 'empty' LIMIT 1) r ON true "
+            f"ORDER BY {outer}")
 
 
 @router.get("/feed")
@@ -1441,7 +1464,23 @@ async def _feed_body(request: Request, kind: str, symbol: str, q: str, upcoming:
     sql = feed_list_sql(list(dict.fromkeys(kind.split(","))), where, len(args), upcoming)
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch(sql, *args)
-    return json.dumps({"items": [feed_json(r) for r in rows]}).encode()
+        items = [feed_json(r) for r in rows]
+        if any((i.get("notScored") or {}).get("why") == "pending" for i in items):
+            last = await _sentiment_last_run(conn)
+            for i in items:
+                if (i.get("notScored") or {}).get("why") == "pending":
+                    i["notScored"]["lastRun"] = last
+    return json.dumps({"items": items}).encode()
+
+
+async def _sentiment_last_run(conn) -> Optional[str]:
+    """Task #736: when the news-sentiment job last finished well (job_state, one row by its key), so a filing not read yet can say it arrived after
+    that run and is read at the next; None when it cannot be read (the reason is still given, without the time)."""
+    try:
+        at = await conn.fetchval("SELECT last_success_at FROM job_state WHERE job = 'news-sentiment'")
+    except Exception:
+        return None
+    return at.isoformat() if at else None
 
 
 @router.get("/feed/sentiment")
@@ -1471,7 +1510,8 @@ async def feed_counts(request: Request, kind: str = Query("news", pattern=FEED_K
                       category: str = Query("", max_length=80), from_date: Optional[_date] = None, to_date: Optional[_date] = None):
     """Public. How many items each FinLit topic, exchange category and day holds in a date window (default: the last 7 days), for the
     News & filings page's chips and dropdowns. Topics are counted with every filter but the topic, categories with every filter but the
-    category, and days and the total with all of them, so each option says how many items it would show."""
+    category, and days and the total with all of them, so each option says how many items it would show. `day_topics` (task #727, the
+    pulse grid of the News & filings pack) is [day, topic, n] counted as the topics are."""
     from ..feed import TOPICS, topic_of
     to_date = to_date or datetime.now(IST).date()
     from_date = from_date or to_date - timedelta(days=7)
@@ -1491,11 +1531,13 @@ async def feed_counts(request: Request, kind: str = Query("news", pattern=FEED_K
     t_n: Dict[str, int] = {}
     c_n: Dict[str, int] = {}
     d_n: Dict[str, int] = {}
+    dt_n: Dict[Tuple[str, str], int] = {}   # task #727: each day's topics, for the News & filings pulse grid (counted as the topics are)
     total = 0
     for t, c, d, n in groups:
         t_ok, c_ok = (not want_t or t in want_t), (not want_c or c == want_c)
         if c_ok:
             t_n[t] = t_n.get(t, 0) + n
+            dt_n[(d.isoformat(), t)] = dt_n.get((d.isoformat(), t), 0) + n
         if t_ok and c:
             c_n[c] = c_n.get(c, 0) + n
         if t_ok and c_ok:
@@ -1504,7 +1546,8 @@ async def feed_counts(request: Request, kind: str = Query("news", pattern=FEED_K
     body = {"from": from_date.isoformat(), "to": to_date.isoformat(), "total": total,
             "topics": [[k, label, t_n[k]] for k, label in TOPICS if t_n.get(k)],
             "categories": sorted(([c, n] for c, n in c_n.items()), key=lambda x: (-x[1], x[0])),
-            "days": sorted(([d, n] for d, n in d_n.items()), reverse=True)}
+            "days": sorted(([d, n] for d, n in d_n.items()), reverse=True),
+            "day_topics": [[d, t, n] for (d, t), n in sorted(dt_n.items(), key=lambda x: (x[0][0], x[0][1]), reverse=True) if n]}
     return Response(content=json.dumps(body), media_type="application/json", headers={"Cache-Control": "public, max-age=60, stale-while-revalidate=300"})
 
 

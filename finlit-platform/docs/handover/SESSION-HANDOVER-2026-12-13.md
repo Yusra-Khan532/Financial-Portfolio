@@ -34,12 +34,12 @@
 - For each report: record it (in `PROGRESS.md`, and the file the prompt names, for example `AI-PANEL.md`), update the prompt's line in the table, open a workspace task for each fix it shows (one task, one pull request), fix and ship them, and give the founder the next prompt.
 - **The prompt page** (one card per prompt, with copy buttons) was published from the old account at a private claude.ai link that another account cannot open. Rebuild it from the repository and publish it again from the new account:
   `python3 finlit-platform/docs/search-growth/prompt-page/build.py finlit-platform/docs/search-growth/BROWSER-PROMPTS-2026-12.md /tmp/prompts.html`
-  (it rebuilds the published page byte for byte: version 17 on 13 Dec 2026, 17:40 IST). Republish after every change to the prompts file.
+  (it rebuilds the published page byte for byte: version 19 on 13 Dec 2026, 19:25 IST). Republish after every change to the prompts file.
 - **Next prompts, in order (updated 13 Dec 2026, 17:30 IST, after the founder's P6, P9, P10 and P11 reports):**
   1. **P9, resume** (the extension has reminders set): Perplexity from Q19 at 20:00 IST; Copilot from Q21 on 14 Dec at 09:05 IST, after the founder turns its personalization off. The resume line is in P9.
   2. **P4, domain safety (auto-renew, 2-step logins, DNSSEC), plus the Bing Site Scan step left from P2.** Only between 21:30 and 23:00 IST, and only when `https://finlitventures.com/api/jobs/status` shows no long job running. P4 must finish by 23:00 IST.
-  3. **P6 part A3** (finish Claude's directory) once tasks #717 (logos cross-origin, PR #1603) and #719 (tool descriptions, policy statement 5) are live: check both live first, then give it. **P6 part B** again, unchanged, only after the founder completes OpenAI's identity check (Business recommended; the upload was refused with "No verified developer identity is available for this organization").
-  4. **P10** is done; add its last rows when P9 ends. **P11** cannot run in the extension (Reddit refused, Quora needs a sign-in): skip unless the founder runs it by hand. **P7** only after code stage S9 is live. **P12** on the first Monday of each month (next: 4 Jan 2027).
+  3. **P6 part A3** (edit Claude's directory listing, which the founder submitted at 17:15 IST and is in review; then one email to the directory team) once tasks #717 (logos cross-origin, PR #1603, live) and #719 (tool descriptions, policy statement 5) are live: check both live first, fill in the time #719 went live, then give it. Give the icon as `/brand/icon-512.png?v=717`: Cloudflare and browsers keep the plain address's older copy (without `cross-origin`) up to 4 hours. **P6 part B** again, unchanged, only after the founder completes OpenAI's identity check (Business recommended; the upload was refused with "No verified developer identity is available for this organization").
+  4. **P10** is done; add its last rows when P9 ends. **P11** done for Quora on 13 Dec (8 threads; 6 fit a disclosed founder answer, written by the founder by hand); Reddit cannot be opened by the extension (by hand or skip), YouTube comments not searched. **P7** only after code stage S9 is live. **P12** on the first Monday of each month (next: 4 Jan 2027).
   - Founder-only items left from P1: steps 13–14 and one "Request indexing". From P5: the YouTube property waits for Search Console to offer the brand channel. P1 step 13 / P2 step 14 (team users): the founder's choice, or "none".
 
 ## 4. What this session finished (all merged, checked live and recorded on the workspace)
@@ -61,7 +61,7 @@ Earlier in the same session (also done and recorded): the S0 re-audit and pipeli
 
 ## 5. Work in progress
 
-### Task #712: a POST failed during a zero-downtime deploy (pull request #1602 open, CI running at 11:40 UTC)
+### Task #712: a POST failed during a zero-downtime deploy (done: pull request #1602 merged as 33a1f8e, live 13 Dec 12:52 UTC)
 
 **Branch:** `claude/zdt-post-503` (pull request #1602, with the docs). Tests in it pass locally after merging main: the 86 tests that use the ping route (including `tests/test_ready_1211.py`, 9) and `deploy/aws/test-handoff.sh` (32).
 
@@ -86,19 +86,27 @@ Earlier in the same session (also done and recorded): the S0 re-audit and pipeli
 
 **Proof loop with the fix** (same set-up, handovers only): 34 handovers in a row, 319,548 requests, 0 failed (before the fix: 3 POST failures in about 48 handovers). The local Docker engine then stopped at its 2-hour limit (round 35 failed with "connection refused" at 11:27:31 UTC, the second it stopped; not counted). To repeat it: a copy of `test-zero-downtime.sh` that, after its first deploy, loops `deploy.sh restart app` under six fast probes (three GET, three POST, 0.02 s apart) and counts failures per round.
 
-**Still to do for #712:**
-1. Docs: done in the pull request (`deploy/aws/README.md`, `docs/MONITORING.md`).
-2. CI runs the real-Docker test (`deploy (zero downtime, real Docker)`) on #1602; re-run that job so it passes more than once (re-run the job, never an empty commit).
-3. When every check is green: squash-merge #1602.
-4. Live: after the deploy, `curl -s https://finlitventures.com/api/ping?ready=1` answers `{"ok":true,"ready":true}` (no mark left behind). During the next deploy after that, a probe of `/api/ping` through the site every half second must show no failure.
-5. Workspace: done note on #712 with next ideas.
+**How it ended (13 Dec 2026):**
+1. Docs: `deploy/aws/README.md` and `docs/MONITORING.md`, in the pull request.
+2. CI's `deploy (zero downtime, real Docker)` job was re-run once and passed again, 0 failed requests in every step.
+3. Squash-merged as 33a1f8e.
+4. Live: two deploys were probed through the site (a GET to `/api/ping` every 0.5 s, a POST to `/api/portfolio/overview` every 2 s): e608bed at 12:35:44–12:36:15 UTC and fb90bac (the first with the drain code) at about 12:52:39 UTC, with no failed request. `curl -s https://finlitventures.com/api/ping?ready=1` gives `{"ok":true,"ready":true}`.
+5. Workspace: done note and next ideas on #712.
+- fb90bac's deploy drained only the new side (the old build ignored the mark). The next one, c0b91e1 at about 13:09 UTC, was the first where both sides drain: probed, no failed request. Outside deploys the probe still saw two single failures (13:18:14 UTC a dropped connection, 13:23:00 UTC a POST 503): task #720.
+- Never probe a deploy with POSTs to `/mcp`: it has a daily cap of 1000 requests per address (`MCP_DAILY_CAP`), and the container's address may be shared with Claude's own connector traffic.
+
+### Task #720: the site did not answer for about two minutes (13 Dec 2026, 12:29:33–12:31:30 UTC)
+
+While probing for #712, every request timed out for about two minutes (10 s GETs to `/api/ping`, 15 s POSTs), `/api/health` gave nothing, and one POST got a 503 after 1.6 s; there was also a 10 s stall at 12:24:32 UTC. The version stayed 42aa4ec throughout, and the next version switch (e608bed) came 6 minutes later and was clean, so this was not a deploy handover. A likely cause is the image build on the 2 GB server while heavy jobs ran; not confirmed, because the deploy log is only on the server. Workspace task #720 (high). To find the cause: the server's deploy log and `docker stats` history for that minute.
+
+The cfba96a deploy (#719) then stalled the same way: every request hung with no answer from about 13:49:07 to 13:49:50 UTC, and the new version answered from 13:49:54 UTC (first answers 5.5 s and 12.4 s). The c0b91e1 deploy at 13:09 UTC had no failed request. Likely cause, **not confirmed**: `deploy.sh`'s low-memory path. When MemAvailable + SwapFree is under app-b's 500 MB ceiling plus the 300 MB reserve, it restarts `app` in place and "visitors wait (Caddy holds their requests) until it answers", which is what the probe saw (the jobs supervisor was running `ath` and `finedge-capture`). To confirm: the deploy log at 13:49 UTC should say "WARNING: only N MB of memory and swap are free". Fix only once confirmed: wait for memory before falling back (pause the heavy job lanes for the handover), not restart `app` with visitors waiting. Single failures outside deploys too: 13:18:14 UTC (dropped connection) and 13:23:00 UTC (a POST 503).
 
 ### Tasks #717, #719 and #718: what P6 part A2 found (13 Dec 2026)
 
-- **#717, logos and icons can be shown on other sites** (branch `claude/logos-cross-origin`, pull request #1603). Claude's directory said "Couldn't load an image from this URL" for `/brand/icon-512.png`: every answer carried `Cross-Origin-Resource-Policy: same-site` (`finlit/security.py`), so a browser on another site would not draw it (checked in Chromium: width 0, while a Google logo loaded). `finlit/web.py` `shared_image()` gives everything under `/brand/`, the root favicons and icons, and the share picture `cross-origin` and `Access-Control-Allow-Origin: *`; everything else keeps `same-site`. Test: `tests/test_shared_images_717.py`. Live check: `curl -sI https://finlitventures.com/brand/icon-512.png` shows `cross-origin-resource-policy: cross-origin`, and `/stocks/TCS` still `same-site`.
-- **#719, MCP tool descriptions describe, never instruct** (branch `claude/mcp-describe-719`). The directory form's policy statement 5: "Tool descriptions contain no instructions about model behavior, other tools, or external instruction sources, and no hidden or encoded text." Two descriptions said "Use ..." and three named another tool; `get_financials` now names the latest quarters' revenue and net profit (self-test 1 had gone to web search). The server's `instructions` text was also made descriptive. FinLit's own AI reuses these descriptions, so `tests/test_ask_sectors.py` `TOOLS_SHA256` changed once, on purpose. Test: `tests/test_mcp_describe_719.py`. Live check: `tools/list` on `/mcp` shows the new wording.
-- **#718, HEAD answers like GET** (not started when this was written). HEAD gives 404 on `/.well-known/mcp.json`, `/api/health`, `/api/ping` and `/api/stocks/TCS/answers` (FastAPI `@app.get` routes do not answer HEAD, and the website catch-all then answers 404). Plan: after every route is added, give each GET route HEAD as well (uvicorn sends no body for HEAD; no GET route streams), keeping the OpenAPI listing unchanged.
-- Once #717 and #719 are live: give the founder P6 part A3.
+- **#717, logos and icons can be shown on other sites** (done: pull request #1603 merged as fb90bac, live 13 Dec 12:52 UTC). Claude's directory said "Couldn't load an image from this URL" for `/brand/icon-512.png`: every answer carried `Cross-Origin-Resource-Policy: same-site` (`finlit/security.py`), so a browser on another site would not draw it (checked in Chromium: width 0, while a Google logo loaded). `finlit/web.py` `shared_image()` gives everything under `/brand/`, the root favicons and icons, and the share picture `cross-origin` and `Access-Control-Allow-Origin: *`; everything else keeps `same-site`. Test: `tests/test_shared_images_717.py`. Live check: `curl -sI https://finlitventures.com/brand/icon-512.png` shows `cross-origin-resource-policy: cross-origin`, and `/stocks/TCS` still `same-site`. Checked live on 13 Dec: the brand icon, the app icon, the favicon and the share picture all load in Chromium from a page on another site, and `fetch()` gets 200; `/stocks/TCS`, `/robots.txt` and `/assets/` stay `same-site`.
+- **#719, MCP tool descriptions describe, never instruct** (done: pull request #1605 merged as cfba96a, live 13 Dec 13:49:54 UTC; `tools/list` read once: 21 tools, the new wording). The directory form's policy statement 5: "Tool descriptions contain no instructions about model behavior, other tools, or external instruction sources, and no hidden or encoded text." Two descriptions said "Use ..." (`search_stocks`, `get_fund_details`), and `get_fund_details` and its argument named another tool (`search_funds`); `get_financials` now names the latest quarters' revenue and net profit (self-test 1 had gone to web search). The server's `instructions` text was also made descriptive. FinLit's own AI reuses these descriptions, so `tests/test_ask_sectors.py` `TOOLS_SHA256` and `tests/test_world_ai_649.py` `OPEN_SHA256` changed once, on purpose. The notes inside tool results ("Never add up the daily figures yourself ...") are unchanged: they are results, not descriptions, and FinLit AI's tests #557 and #564 rely on them. Test: `tests/test_mcp_describe_719.py`. Live check: `tools/list` on `/mcp` shows the new wording.
+- **#718, HEAD answers like GET** (done: pull request #1606 merged as 1e9aa8e, live 13 Dec 13:32 UTC; HEAD `/.well-known/mcp.json` gives 200, `/stocks/NOSUCHCO` stays 404). HEAD gave 404 on `/.well-known/mcp.json`, `/api/health`, `/api/ping` and `/api/stocks/TCS/answers` (FastAPI `@app.get` routes do not answer HEAD, and the website catch-all then answers 404). The first plan (give each GET route HEAD) missed routes added through included routers (FastAPI nests them privately), so the fix is `finlit/head_like_get.py` `HeadLikeGet`, a small ASGI layer added after GZip in `finlit/api.py`: a HEAD request the app answers 404 or 405 is asked again as GET, and only its status and headers are sent. A real 404 (a made-up company) stays 404. Test: `tests/test_head_718.py` (5, one on the real app).
+- #717 and #719 are live: P6 part A3 was given to the founder on 13 Dec 2026 at about 19:25 IST (the listing is in review since 17:15 IST; A3 edits it and sends one email).
 
 ### Search pipeline stages (details and evidence in `docs/search-growth/PROGRESS.md`)
 
@@ -109,7 +117,7 @@ Earlier in the same session (also done and recorded): the S0 re-audit and pipeli
 
 ## 6. Other sessions' work: do not pick up
 
-- **#660** (Equity portfolio, part M, PR #1600) belongs to another session, and so do the members' UI tasks **#698, #709, #710**.
+- **#660** (Equity portfolio, part M, PR #1600) belongs to another session, and so do the members' UI tasks **#698, #709, #710, #714, #715, #716**.
 - Before taking any task, read its latest workspace notes: a task another session is working on says so there.
 
 ## 7. Scheduled tasks on the old account (they stop if that account stops)
