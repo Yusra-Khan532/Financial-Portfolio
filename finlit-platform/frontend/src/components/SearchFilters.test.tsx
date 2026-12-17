@@ -70,12 +70,13 @@ describe("pickers that use it", () => {
     const html = renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><StockPicker value="" onChange={() => undefined} /></QueryClientProvider>);
     expect(html).toContain('role="combobox"'); expect(html).toContain('aria-label="Filters: none active"'); expect(html).toContain("sf-host");
   });
-  it("palette: Sector and Market cap controls under the tabs, with the unfiltered footer count", () => {
+  it("search panel (task #750): the tabs, then the footer's count of the companies it searches", () => {
     const html = renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><StaticRouter location="/"><SearchOverlay open onClose={() => undefined} /></StaticRouter></QueryClientProvider>);
     const t = text(html);
-    expect(html.indexOf("gs-tabs")).toBeLessThan(html.indexOf("sf-bar"));
-    expect(t).toContain("Sector All"); expect(t).toContain("Market cap All"); expect(t).toContain("3 listed companies");
-    // task #499: the Pages section's lines describe what a member owns ("the mutual funds you hold"): that "hold" is a fact, not a call
-    for (const bad of [/\bbuy\b/i, /\bsell\b/i, /(?<!you )\bhold\b/i, /target price/i]) expect(t).not.toMatch(bad);
+    expect(html).toContain("gsp-tabs");
+    expect(t).toContain("Search 3 companies");
+    // task #499: the Pages section's lines describe what a member owns ("the mutual funds you hold"): that "hold" is a fact, not a call;
+    // task #750: so is the Superinvestor page's line in the preview ("What named investors of 1% or more hold")
+    for (const bad of [/\bbuy\b/i, /\bsell\b/i, /(?<!you |or more )\bhold\b/i, /target price/i]) expect(t).not.toMatch(bad);
   });
 });

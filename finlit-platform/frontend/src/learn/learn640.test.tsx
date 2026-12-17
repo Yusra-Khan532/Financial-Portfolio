@@ -223,9 +223,9 @@ describe("entry points and menus (spec 8)", () => {
     expect(hero).toMatch(/<ClassPathDoc symbol=\{p\.symbol\}/);
     expect(hero).toMatch(/className="hc-doc"><b>\{c\[l\]\}<\/b><span className="lk-etag">Doc<\/span>/);
     expect(readFileSync(join(SRC, "components/screener/ScreenerFrame.tsx"), "utf8")).toMatch(/<DocChip industry=\{r\.lv\?\.industry\} index=\{docIndex\} \/>/);
-    const so = readFileSync(join(SRC, "components/search/SearchOverlay.tsx"), "utf8");
-    expect(so).toMatch(/\/api\/learn\/search\?q=/);
-    expect(so).toMatch(/title: "Learn docs"/);
+    // task #750: the new search panel asks the same endpoint (gspData.ts) and lists the docs as "Guides in Learn"
+    expect(readFileSync(join(SRC, "components/search/gspData.ts"), "utf8")).toMatch(/\/api\/learn\/search\?q=/);
+    expect(readFileSync(join(SRC, "components/search/SearchOverlay.tsx"), "utf8")).toMatch(/"Guides in Learn"/);
     const app = readFileSync(join(SRC, "App.tsx"), "utf8");
     for (const p of ['path="learn"', 'path="learn/sectors/*"', 'path="learn/economy/*"']) expect(app).toContain(p);
   });

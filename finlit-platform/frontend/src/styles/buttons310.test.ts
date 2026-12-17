@@ -59,6 +59,9 @@ describe("the one selected look", () => {
       // the one named exception: task #504 (developer file 45, S3 point 12) asks for "Saved: gold tint, gold edge, filled bookmark" on the Advanced screener's
       // watchlist button, a saved mark rather than a selected tab
       if (p.endsWith("styles/sx45.css") && /^:is\(\.sx-root \.scr-main, \.cz-modal:has\(table\.sx-t\)\) \.sxp-act \.btn\[aria-pressed="true"\]$/.test(r.sel.trim())) continue;
+      // task #750 (the search developer pack of 16 Dec, 03_colours_and_styles.md): the search panel's selected tab is marked by a 3 px gold bar under it
+      // and a gold count pill, not filled; the tab itself keeps the ink text on the panel's surface
+      if (p.endsWith("styles/gsp750.css") && /^\.gsp \.gsp-tab\[aria-selected="true"\](::after| \.c)$/.test(r.sel.trim())) continue;
       const bg = r.body.match(/(?:^|;|\s)background(?:-color)?\s*:\s*([^;]+)/);
       if (bg && /var\(--(k\d|c\d|p-|pz-|pzr-|band-|ld-|x-tab|x-blue|va\b|rt-ag|mi-shares|dsc-teal|gp-teal|aq\b|gold\b|gold-soft)|#0e6471|#2a78d6/i.test(bg[1])) bad.push(`${p}: ${r.sel}`);
     }
