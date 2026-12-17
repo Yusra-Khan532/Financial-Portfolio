@@ -2,6 +2,7 @@
 //   The "Free for now" note, the line with its i and the tone key, the 8 topic cards from GET /api/discovery/sources?source=calls (4 per row; 2 on a
 //   phone), and the topic panel under its row (a bottom sheet on a phone): what management said (closest matches first, the top 8), keywords, what to
 //   verify, the topic page (/discover/calls/<slug>) and "See all N companies". Describes what companies said; never a pick.
+import { RetryButton } from "../../LoadState";   // task #660 (SW-2): a failed load offers Retry and the site status
 import { Fragment, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useUniverse } from "../../../lib/screener";
@@ -19,7 +20,7 @@ export function EarningsCalls715() {
   const q = useCalls(), phone = usePhone();
   const [open, setOpen] = useState<string | null>(null);
   const d = q.data;
-  if (q.isError) return <div className="d7b d7b-calls"><p className="d7b-empty" role="alert">Earnings calls could not be loaded just now. Please try again in a moment.</p></div>;
+  if (q.isError) return <div className="d7b d7b-calls"><p className="d7b-empty" role="alert">Earnings calls could not be loaded just now. <RetryButton /></p></div>;
   if (!d) return <div className="d7b d7b-calls"><p className="d7b-empty" aria-busy="true">Loading the earnings calls…</p></div>;
   const topics = d.buckets, per = phone ? 2 : 4, rows: CallTopic[][] = [];
   for (let i = 0; i < topics.length; i += per) rows.push(topics.slice(i, i + per));
@@ -81,7 +82,7 @@ function Panel({ b, close }: { b: CallTopic; close: () => void }) {
       <div className="d7b-cp-a"><Link className="d7b-pbtn" to={topicPath(b.label)}>Open the topic page →</Link><button type="button" className="d7b-x" aria-label="Close" onClick={close}>×</button></div></div>
     <div className="d7b-cp-b">
       <div className="d7b-dbx"><div className="d7b-dk">What management said <span className="d7b-mut d7b-sm">· closest matches first</span></div>
-        {t.error ? <p className="d7b-mut d7b-sm">The quotes could not be loaded just now. Please try again in a moment.</p>
+        {t.error ? <p className="d7b-mut d7b-sm">The quotes could not be loaded just now. <RetryButton /></p>
           : !t.list ? <p className="d7b-mut d7b-sm" aria-busy="true">Loading the quotes…</p>
           : <ul className="d7b-cql">{t.list.map((r) => <Quote key={r.symbol} r={r} ind={t.ind.get(r.symbol) ?? null} />)}</ul>}</div>
       <div className="d7b-cp-side">
@@ -99,7 +100,7 @@ function PanelSheet({ b, close }: { b: CallTopic; close: () => void }) {
     sub={`${plural(b.companies, "company", "companies")} · ${count(b.withEvidence)} quote a figure · ${plural(b.keywords.length, "keyword", "keywords")}${tones ? ` · tone of the call: ${tones}` : ""}`}
     foot={<Link className="d7b-main wide" to={topicPath(b.label)}>See all {plural(b.companies, "company", "companies")}</Link>}>
     <h4 className="d7b-sh-k">What management said</h4>
-    {t.error ? <p className="d7b-mut d7b-sm">The quotes could not be loaded just now. Please try again in a moment.</p>
+    {t.error ? <p className="d7b-mut d7b-sm">The quotes could not be loaded just now. <RetryButton /></p>
       : !t.list ? <p className="d7b-mut d7b-sm" aria-busy="true">Loading the quotes…</p>
       : <ul className="d7b-cql">{t.list.map((r) => <Quote key={r.symbol} r={r} ind={t.ind.get(r.symbol) ?? null} />)}</ul>}
     <h4 className="d7b-sh-k">What to verify</h4>
