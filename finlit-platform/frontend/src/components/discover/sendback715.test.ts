@@ -11,13 +11,17 @@ const src = (f: string) => readFileSync(new URL(f, import.meta.url), "utf8");
 const cols = (min: number, box: number) => Math.max(2, Math.min(5, Math.floor((box + 10) / (min + 10))));   // as store.ts useCols
 
 describe("points 1-3: theme cards, every value in full", () => {
-  it("3 cards a row at 1024 px (856 px of room) for Free and Gold; a Gold card fits 4 figures of 58 px", () => {
+  it("3 cards a row at 1024 px (856 px of room) for Free and Gold; a Gold card fits 4 figures of 60 px, also at 1280 px", () => {
     expect(cols(CARD_MIN, 856)).toBe(3);
     expect(cols(CARD_MIN_GOLD, 856)).toBe(3);
     expect(cols(CARD_MIN_GOLD, 1204)).toBe(4);                             // 1440 px: 294 px cards, "+140.4%" on one row with the other three
+    for (const box of [856, 1000, 1112, 1204, 1400]) {                      // every desktop width: the figures of a card fit their columns
+      const n = cols(CARD_MIN_GOLD, box), c = (box - 10 * (n - 1)) / n; expect(c - 26, `gold ${box}`).toBeGreaterThanOrEqual(4 * 60 + 3 * 4);
+      const m = cols(CARD_MIN, box), d = (box - 10 * (m - 1)) / m; expect(d - 26, `free ${box}`).toBeGreaterThanOrEqual(3 * 60 + 2 * 4);
+    }
     const card = (box: number, n: number) => (box - 10 * (n - 1)) / n;
-    expect(card(1204, cols(CARD_MIN_GOLD, 1204)) - 26).toBeGreaterThanOrEqual(4 * 58 + 3 * 4);
-    expect(card(856, cols(CARD_MIN, 856)) - 26).toBeGreaterThanOrEqual(3 * 58 + 2 * 4);
+    expect(card(1204, cols(CARD_MIN_GOLD, 1204)) - 26).toBeGreaterThanOrEqual(4 * 60 + 3 * 4);
+    expect(card(856, cols(CARD_MIN, 856)) - 26).toBeGreaterThanOrEqual(3 * 60 + 2 * 4);
   });
   it("the card's name, companies line and figures have no ellipsis or line clamp", () => {
     const s = css("discover715.css");
@@ -25,7 +29,7 @@ describe("points 1-3: theme cards, every value in full", () => {
       const rule = s.slice(s.indexOf(sel), s.indexOf("}", s.indexOf(sel)));
       expect(rule, sel).not.toMatch(/ellipsis|line-clamp|overflow: hidden/);
     }
-    expect(s).toMatch(/\.d715 \.d7-tc-f \{[^}]*repeat\(auto-fit, minmax\(var\(--d7-figw, 58px\), 1fr\)\)/);
+    expect(s).toMatch(/\.d715 \.d7-tc-f \{[^}]*repeat\(auto-fit, minmax\(var\(--d7-figw, 60px\), 1fr\)\)/);
   });
 });
 

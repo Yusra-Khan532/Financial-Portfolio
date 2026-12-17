@@ -175,7 +175,7 @@
 .d715 .d7-tc-n b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
 .d715 .d7-tc-n span { font-size: var(--fs-12); color: var(--d-ink2); min-width: 0; overflow-wrap: anywhere; }
 /* every figure in full (send-back of 17 Dec: "−10.…", "+140.4%"): the columns are at least one figure wide, and a narrow card puts them on a second row instead of cutting */
-.d715 .d7-tc-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--d7-figw, 58px), 1fr)); gap: 4px; margin-top: auto; padding-top: 2px; }   /* at the foot of the card, so the figures of a row line up when one name takes 2 lines */
+.d715 .d7-tc-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--d7-figw, 60px), 1fr)); gap: 4px; margin-top: auto; padding-top: 2px; }   /* at the foot of the card, so the figures of a row line up when one name takes 2 lines */
 .d715 .d7-tc-f span { display: flex; flex-direction: column; min-width: 0; }
 .d715 .d7-tc-f small { font-size: var(--ui-fs-11); color: var(--d-mut); }
 .d715 .d7-tc-f .d7-v { font-size: var(--fs-13); }
