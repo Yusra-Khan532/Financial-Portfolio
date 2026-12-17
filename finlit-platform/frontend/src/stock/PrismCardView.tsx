@@ -162,13 +162,13 @@ export function FundamentalSection({ r, parts, example = false, report = false, 
   const rated = r.status !== "NOT RATED" && r.final != null, [word] = LABEL[r.label];
   const techIn = parts.some((p) => p.key === "technical");
   const n = parts.length, hasRisk = parts.some((p) => p.key === "risk"), tone = rated ? prismWordBand(r.final, r.label) : "na";
-  const cap = <p className="pcx-cap">{techIn ? "Overall Prism score" : "Prism score"}<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>;
+  const cap = <p className="pcx-cap">Prism Fundamental<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>;
   const bo = <p className="pcx-bo">{basedOn(n, hasRisk)}</p>;
   return (
-    <section className="pcx-sec fund" aria-label={techIn ? "The Prism score and its components" : "Fundamental analysis"}>
+    <section className="pcx-sec fund" aria-label={techIn ? "Prism Fundamental and its components" : "Fundamental analysis"}>
       <header className="pcx-sh">
         <span className="pcx-ic" aria-hidden="true"><Icon name="coins" /></span>
-        <div className="pcx-ht"><h3>{techIn ? "Prism score" : "Fundamental analysis"}</h3><p>{fundSubtitle(n)}</p></div>
+        <div className="pcx-ht"><h3>{techIn ? "Prism Fundamental" : "Fundamental analysis"}</h3><p>{fundSubtitle(n)}</p></div>
         {techIn && <p className="pcx-note"><Icon name="info" /><span>{SCORE_NOTE_WITH_TECH}</span></p>}
       </header>
       <div className="pcx-fb">
@@ -178,7 +178,7 @@ export function FundamentalSection({ r, parts, example = false, report = false, 
         </div>
         <div className="pcx-cs">
           {report && !techIn ? <PillarsHead n={n} /> : <h4>{techIn ? "Components" : "Fundamental components"}</h4>}
-          <div className="pcx-grid" style={{ "--n": n } as CSSProperties} role="group" aria-label={example ? "The components of a Prism score (example numbers)" : "The components of the Prism score"}>
+          <div className="pcx-grid" style={{ "--n": n } as CSSProperties} role="group" aria-label={example ? "The components of Prism Fundamental (example numbers)" : "The components of Prism Fundamental"}>
             {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} />)}
           </div>
         </div>
@@ -218,14 +218,14 @@ function HorizonPanel({ title, h, index }: { title: string; h: TechHorizon; inde
 export function TechnicalSection({ a, report, onRecalculate, busy, bare = false, after, foot }: { a: TechAssessment | null; report: PrismLatest; onRecalculate?: () => void; busy?: boolean; bare?: boolean; after?: ReactNode; foot?: ReactNode }) {
   const al = a ? trendAlignment(a.shortTerm.score, a.longTerm.score) : null;
   return (
-    <section className="pcx-sec tech" aria-label="Technical analysis, separate from the Prism score">
+    <section className="pcx-sec tech" aria-label="Technical analysis, separate from Prism Fundamental">
       {!bare && <header className="pcx-sh">
         <span className="pcx-ic" aria-hidden="true"><Icon name="line" /></span>
         <div className="pcx-ht"><h3 className="pcx-hrow">Technical <span className="pcx-nw">analysis<InfoTip text={TECH_NOTE} /></span></h3><p>{TECH_SUBTITLE}</p></div>
       </header>}
       {a ? (
         <>
-          <div className="pcx-tp" role="group" aria-label="Technical view, separate from the Prism score: short term and long term">
+          <div className="pcx-tp" role="group" aria-label="Technical view, separate from Prism Fundamental: short term and long term">
             <HorizonPanel title="Technical short term" h={a.shortTerm} index={0} />
             <HorizonPanel title="Technical long term" h={a.longTerm} index={1} />
           </div>
@@ -254,7 +254,7 @@ export function TechCompact({ a }: { a: TechAssessment }) {
   return (
     <>
       <div className="pzs-tw">
-        <div className="pcx-tp" role="group" aria-label="Technical view, separate from the Prism score: short term and long term">
+        <div className="pcx-tp" role="group" aria-label="Technical view, separate from Prism Fundamental: short term and long term">
           <HorizonPanel title="Technical short term" h={a.shortTerm} index={0} />
           <HorizonPanel title="Technical long term" h={a.longTerm} index={1} />
         </div>

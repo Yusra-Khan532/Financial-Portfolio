@@ -76,7 +76,7 @@ export function PartCards({ report, review }: { report: PrismReport; review: Pri
       {!isRated(report.rating) && <p className="pzr-withheld">{partsSentence(report.rating)}</p>}
       <div className="pzr-parts">
         {keys.map((k, i) => <PartCard key={k} k={k} index={i} report={report} review={review} rows={report.rating.metrics.filter((m) => m.part === k)} />)}
-        {!keys.includes("technical") && <div className="pzr-part soon" role="note"><b>Technical view: separate from this score</b><span>{parseTechnical(report.technicalAssessment) ? "Short-term and long-term price trend. It is calculated on its own, is not a part of the score above and never changes it. See the Technical view below." : "Short-term and long-term price trend. It is not a part of the score above. This stored report does not include it; recalculate to add it."}</span></div>}
+        {!keys.includes("technical") && <div className="pzr-part soon" role="note"><b>Technical view: separate from this score</b><span>{parseTechnical(report.technicalAssessment) ? "Short-term and long-term price trend. It is calculated on its own, is not a part of Prism Fundamental above and never changes it. See the Technical view below." : "Short-term and long-term price trend. It is not a part of Prism Fundamental above. This stored report does not include it; recalculate to add it."}</span></div>}
       </div>
     </section>
   );

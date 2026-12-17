@@ -150,7 +150,7 @@ export function TechPointer({ report }: { report: PrismReport }) {
   const s = ratingWord(a.shortTerm.rating, a.shortTerm.score), l = ratingWord(a.longTerm.rating, a.longTerm.score);
   return (
     <p className="pzt-ptr pzr-noprint">
-      <Icon name="activity" /><span>Technical view: short term <b>{s.word.toLowerCase()}</b>, long term <b>{l.word.toLowerCase()}</b>. Separate from the score above. <a href={`#${TECH_ID}`}>See the details of the technical view</a></span>
+      <Icon name="activity" /><span>Technical view: short term <b>{s.word.toLowerCase()}</b>, long term <b>{l.word.toLowerCase()}</b>. Separate from Prism Fundamental above. <a href={`#${TECH_ID}`}>See the details of the technical view</a></span>
     </p>
   );
 }
@@ -164,7 +164,7 @@ export function Technical({ report, onRecalculate }: { report: PrismReport; onRe
         <div className="pzt-empty" role="note">
           <Icon name="activity" />
           <div><b>This stored report does not include the technical view.</b>
-            <p>It was calculated before the technical view was added. {onRecalculate ? <><button type="button" className="pzr-link pzr-noprint" onClick={onRecalculate}>Recalculate</button> to add it.</> : "Recalculate to add it."} The financial-health score above is unaffected.</p></div>
+            <p>It was calculated before the technical view was added. {onRecalculate ? <><button type="button" className="pzr-link pzr-noprint" onClick={onRecalculate}>Recalculate</button> to add it.</> : "Recalculate to add it."} Prism Fundamental above is unaffected.</p></div>
         </div>
         <p className="pzr-small pzt-line">{TECH_NOTE}</p>
       </section>
@@ -173,11 +173,11 @@ export function Technical({ report, onRecalculate }: { report: PrismReport; onRe
   const v = verdictView(a), al = trendAlignment(a.shortTerm.score, a.longTerm.score);
   return (
     <section className="pzr-sec pzt pzs" id={TECH_ID} tabIndex={-1} aria-labelledby="pzt-h" aria-describedby="pzt-lead">
-      <PzHead no="02" id="pzt-h" title="Technical view" desc={<span id="pzt-lead">How the share price has been behaving, in the recent weeks (short term) and over the past year or so (long term). It describes past prices and does not predict them. It is calculated separately from the 0 to 100 financial-health score and does not change it. Short term is {ratingWord(a.shortTerm.rating, a.shortTerm.score).word.toLowerCase()}; long term is {ratingWord(a.longTerm.rating, a.longTerm.score).word.toLowerCase()}; {v.word.toLowerCase()}.</span>} />
+      <PzHead no="02" id="pzt-h" title="Technical view" desc={<span id="pzt-lead">How the share price has been behaving, over the last 5–20 sessions (short term) and the last 6–18 months (long term). It describes past prices and does not predict them. It is calculated separately from Prism Fundamental, the 0 to 100 score, and does not change it. Short term is {ratingWord(a.shortTerm.rating, a.shortTerm.score).word.toLowerCase()}; long term is {ratingWord(a.longTerm.rating, a.longTerm.score).word.toLowerCase()}; {v.word.toLowerCase()}.</span>} />
       {/* task #220 (README 3.2): the score card's own trend cards (the same component, rendered again), the verdict sentence under the alignment card */}
       <div className="pzt-clone">
         <TechnicalSection bare a={a} report={report as unknown as PrismLatest}
-          after={al ? <p className="pzt-vd2">{alignmentSentence(a)} It is separate from the 0 to 100 financial-health score.</p> : null} />
+          after={al ? <p className="pzt-vd2">{alignmentSentence(a)} It is separate from Prism Fundamental, the 0 to 100 score.</p> : null} />
         {!al && <p className="pzt-vd2">{ALIGN_NA}: a combined trend needs both scores.</p>}
         {([["Short term", a.shortTerm], ["Long term", a.longTerm]] as const).filter(([, h]) => h.provisional).map(([n, h]) => (
           <p key={n} className="pzt-vd2 pzt-prov"><Icon name="info" /><span><span className="sr-only">Provisional score: a recent listing. </span><b>{n} is provisional.</b> {h.provisionalNote ?? "The relative-strength rating needs about two years of prices, so this score uses the other signals only."}</span></p>))}
