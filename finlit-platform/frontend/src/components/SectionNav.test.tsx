@@ -24,7 +24,7 @@ describe("DCF section bar (task #189)", () => {
   it("has the eight buttons the task names, in page order, each with a short explanation", () => {
     const items = dcfNav(true, false);
     expect(items.map((n) => n.label)).toEqual(NAMES);
-    for (const n of items) { expect(n.about.length).toBeGreaterThan(30); expect(n.off).toBeFalsy(); }
+    for (const n of items) { expect(n.about!.length).toBeGreaterThan(30); expect(n.off).toBeFalsy(); }
   });
   it("result sections say why they are not there yet", () => {
     const off = dcfNav(false, true).filter((n) => n.off).map((n) => n.id);

@@ -136,6 +136,18 @@ export function mountStressLab(root, E, D, opts) {
     { k: 'demand', label: 'Demand', min: -60, max: 30, step: 0.5, f: function (v) { return pct(v); }, hint: 'Change in volumes for the average company', tip: '' },
     { k: 'erp_bp', label: 'Investor caution', min: -300, max: 600, step: 5, f: bps, hint: 'Extra return investors ask for to own shares', tip: 'The equity risk premium. It changes only the value move, not earnings.' }
   ];
+  /* task #660 T (15-i3): each slider's (i) ends with one worked line from the engine: what a standard move in that shock alone does to next year's earnings
+     per share (profit per share) for this company, said as illustrative. A 10% move for crude, the rupee and demand; 1 point for inflation (a 10-point
+     move is far outside any year); 100 bp for rates. Investor caution changes only the value move, so it says that instead. */
+  var ILLUS = { crude: [{ crude: 10 }, 'Crude 10% higher'], rupee: [{ usdinr: E.usdinrFromRupee(-10) }, 'The rupee 10% weaker'], cpi: [{ cpi: 1, wpi: 0 }, 'Consumer inflation 1 point higher'],
+    wpi: [{ wpi: 1 }, 'Wholesale inflation 1 point higher'], rate_bp: [{ rate_bp: 100 }, 'Rates 100 bp higher'], demand: [{ demand: -10 }, 'Demand 10% lower'] };
+  function illus(co, k) {
+    if (k === 'erp_bp') return ' <i>Illustrative: it leaves next year’s profit unchanged; only the value move changes.</i>';
+    var st = ILLUS[k]; if (!st) return '';
+    var x = E.engine(co, st[0]);
+    if (!(x.eps0 > 0)) return ' <i>Illustrative: the base period has a loss, so a change in earnings per share cannot be worked out.</i>';
+    return ' <i>Illustrative: ' + st[1] + ' on its own, everything else unchanged, changes next year’s earnings per share by about ' + pct((x.eps1 / x.eps0 - 1) * 100) + '.</i>';
+  }
   function sliderVal(s, k) {
     if (k === 'rupee') return E.rupeeFromUsdinr(s.usdinr || 0);
     if (k === 'wpi') return s.wpi === null || s.wpi === undefined ? s.cpi : s.wpi;
@@ -273,6 +285,7 @@ export function mountStressLab(root, E, D, opts) {
         var v = sliderVal(s, d.k), hint = d.k === 'demand' ? 'Change in volumes for the average company; ' + poss(A) + ' move ' + q.toFixed(2) + ' times as much' : d.hint;
         var tip = d.k === 'demand' ? 'An input, not an outcome of the other shocks. ' + poss(A) + ' volumes have moved about ' + q.toFixed(2) + ' times the average company’s, estimated from its own history.' : d.tip;
         var rg = range(d);
+        tip = (tip ? tip : '') + illus(co, d.k);
         return '<div class="sl"><div class="t"><label for="s-' + d.k + '">' + d.label + ib(tip, 'lt', 'About ' + d.label) + '</label><span class="tv"><output id="o-' + d.k + '" for="s-' + d.k + '">' + d.f(v) + '</output>' +
           '<span class="numw"><input type="number" class="num" id="n-' + d.k + '" data-num="' + d.k + '" step="any" value="' + numVal(v) + '" aria-label="' + esc(d.label) + ': type any value" aria-describedby="r-' + d.k + '"><span class="u">' + UNIT[d.k] + '</span></span></span></div>' +
           '<input type="range" id="s-' + d.k + '" data-k="' + d.k + '" min="' + rg[0] + '" max="' + rg[1] + '" step="' + d.step + '" value="' + v + '" aria-describedby="h-' + d.k + '">' +

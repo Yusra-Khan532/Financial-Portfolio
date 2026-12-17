@@ -264,3 +264,12 @@
 /* One standard (Layout): numbers right-aligned in their boxes, as on the DCF and SIP calculators */
 .eps .dcf-in input { text-align: right; font-variant-numeric: tabular-nums; }
 .eps .dcf-in:has(.unit) input { padding-right: 42px; }   /* the unit (%, x, yrs) sits after the number, never on it */
+
+/* task #660 T (19-if4): the tabs lost their (i), so the button takes the room it left, the same on both sides */
+.eps .eps-tabs .eps-tab { padding-right: 0; }
+.eps .eps-tabs .eps-tab > button[role="tab"] { padding-right: 10px; }
+@media (max-width: 760px) { .eps .eps-tabs .eps-tab > button[role="tab"] { padding-right: 8px; } }
+
+/* task #660 T (19-3): one button standard on the calculators: a button has the control corner (--r-ctl, 12 px) and the control height (44 px); pills
+   are left to tabs and chips. "How to use" was a 36 px pill. */
+.eps-howto { border-radius: var(--r-ctl); min-height: var(--ui-ctl-h); }

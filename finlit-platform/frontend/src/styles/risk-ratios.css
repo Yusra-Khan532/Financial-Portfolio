@@ -294,3 +294,7 @@
 .rrc-page .rrc-sum > .rrc-m-card.key { flex-basis: 100%; }
 /* Task #732 (QA Q35): the unusual-rate note reads as a caution, not an error */
 .rrc-page .rrc-f-msg .rrc-warn { color: var(--warn); }
+
+/* task #660 T (19-3): one button standard on the calculators: Calculate and Clear were 52 px; every button is 44 px with the control corner */
+.rrc-page .rrc-go :is(.rrc-calc, .rrc-clear) { min-height: var(--ui-ctl-h); }
+.rrc-page :is(.rrc-guide-tg, .rrc-mall) { min-height: var(--ui-ctl-h); }

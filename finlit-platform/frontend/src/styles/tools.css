@@ -426,3 +426,16 @@ section.block .tr-c p.tr-in { display: flex; align-items: flex-start; gap: 8px; 
 .cc-scores .cc-tech { margin: 0; }
 @media (max-width: 560px) { .cc-scores { grid-template-columns: minmax(0, 1fr); } }
 /* Task #553: the old header menus' rows with an i beside each (.ddr, .ddq, task #299) are gone: the one header shows a row's line in the panel's footer line. */
+
+/* task #660 T (17-i2, 17-ph1): one (i) after the comparison tabs, listing what each compares; on a phone (scoped to the Compare page, .cmpw) the tabs,
+   the Popular and Peers chips and the "Compare on" measure chips each sit in one row that scrolls sideways (they wrapped into 4, 12 and 3 rows) */
+.cmpw .cmp-tabsw { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.cmpw .cmp-tabsw > .cmp-tabs { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 720px) {
+  .cmpw .cmp-tabs { flex-wrap: nowrap; scrollbar-width: thin; overscroll-behavior-x: contain; }
+  .cmpw .cmp-tabs > button { flex: none; white-space: nowrap; }
+  .cmpw .cb-pop { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; padding-bottom: 4px; }
+  .cmpw .cb-pop > * { flex: none; white-space: nowrap; }
+  .cmpw .cmp-pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; padding-bottom: 4px; }
+  .cmpw .cmp-pick > * { flex: none; white-space: nowrap; }
+}

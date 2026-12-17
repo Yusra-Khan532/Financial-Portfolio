@@ -28,7 +28,7 @@ MAX_INDICES = 3
 ROS: Dict[str, Tuple[str, str, float, str]] = {
     "pe": ("mcap", "np", 1.0, "Sum of market caps / sum of latest-FY net profits of all used members (loss-makers included, as NSE does)."),
     "pb": ("mcap", "equity", 1.0, "Sum of market caps / sum of latest-FY shareholders' equity (negative equity included)."),
-    "ev_ebitda": ("ev", "ebitda", 1.0, "Sum of enterprise values / sum of latest-FY EBITDA (company points use the provider's trailing-12-month EBITDA)."),
+    "ev_ebitda": ("ev", "ebitda", 1.0, "Sum of enterprise values / sum of latest-FY EBITDA (company points use the reported trailing-12-month EBITDA)."),
     "ev_sales": ("ev", "revenue", 1.0, "Sum of enterprise values / sum of latest-FY revenue."),
     "ev_cfo": ("ev", "cfo", 1.0, "Sum of enterprise values / sum of latest-FY operating cash flow."),
     "dy": ("div", "mcap", 100.0, "Sum of dividends paid in the last 12 months (dividend yield x market cap) / sum of market caps x 100."),

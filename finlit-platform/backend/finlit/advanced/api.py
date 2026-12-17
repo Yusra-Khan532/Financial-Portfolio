@@ -323,7 +323,7 @@ async def _history(request: Request, plan: str, symbols: List[str], x: Optional[
     if p and p.get("mechanical"):
         notes.insert(0, p["mechanical"])
     if x in ("pe", "pb") or y in ("pe", "pb"):
-        notes.append("Yearly P/E and P/B are the provider's: the average share price over the financial year / that year's EPS or book value per share.")
+        notes.append("Yearly P/E and P/B are the reported ones: the average share price over the financial year / that year's EPS or book value per share.")
     out = {"pair": p["id"] if p else None,
            "x": {"id": x, "label": xm.label if x not in ("pe", "pb") else xm.label + " (yearly, average price)", "unit": xm.unit, "basis": "fy", "scale": "lin"},
            "y": {"id": y, "label": ym.label if y not in ("pe", "pb") else ym.label + " (yearly, average price)", "unit": ym.unit, "basis": "fy", "scale": "lin"},
