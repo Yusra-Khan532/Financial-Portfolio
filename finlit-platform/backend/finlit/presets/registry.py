@@ -493,10 +493,11 @@ def _new(pid: str, name: str, group: str, tab: str, rules, rank, cols, pf: Optio
 NEW_ADV: List[Preset] = [
     _new("strong-results", "Strong results, sound rating", "growth", "advanced", R_STRONG_RES + (MCAP1000,), (("q_profit_yoy", "desc"), ("prism_final", "desc")), (C_VERDICT, C_SG, C_PG), SOUND55),
     _new("dividend-payers", "Dividend payers, sound rating", "value-income", "advanced", R_DIVIDEND + (MCAP1000,), (("dividend_yield", "desc"), ("prism_final", "desc")), (C_DY, C_DYRS), SOUND_ADV),
-    # task #659 (RULE-CHANGES 11): a turnaround starts from a weak patch: the Prism score a month ago under 55, higher now (40 or more), profit up 50% or more
+    # task #659 (RULE-CHANGES 11): a turnaround starts from a weak patch: the Prism score a month ago under 55, higher now (40 or more), profit up 50% or more.
+    # Fault 10 (17 Dec 2026: ABCAPITAL 52.4 to 52.4, GRINFRA 48.3 to 48.3 were listed): higher means up 1 point or more, not a change too small to show
     _new("turnarounds", "Turnarounds", "value-income", "advanced", (("q_profit_yoy >= 50", "Profit up 50% or more against the same quarter last year"),
                                                                     ("prism_month_ago < 55", "Prism score under 55 a month ago"),
-                                                                    ("prism_final > prism_month_ago", "Prism score higher now than a month ago"), MCAP1000),
+                                                                    ("prism_month_rise >= 1", "Prism score up 1 point or more on a month ago"), MCAP1000),
          (("prism_st_score", "desc"), ("prism_final", "desc")), (C_PG, Col("prism_change", "Prism change", "num1"), C_SG), _m(rated=1, zmin=40)),
     _new("rating-downgrades", "Rating downgrades", "safety", "advanced", ((f"prism_band_down = 1 or prism_change <= -{SHARP_FALL}", f"Prism score down a band, or score down {SHARP_FALL} points or more"), MCAP1000),
          (("prism_change", "asc"), ("prism_final", "desc")), (C_PB, C_PBR, C_PBD, C_PCH), _m(rated=1)),
