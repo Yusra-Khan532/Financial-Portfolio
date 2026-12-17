@@ -53,8 +53,7 @@ const BrowserExtensionPage = lazy(() => import("./pages/BrowserExtension").then(
 const CompaniesPage = lazy(() => import("./pages/Companies").then((m) => ({ default: m.CompaniesPage })));
 const GlossaryPage = lazy(() => import("./pages/Glossary").then((m) => ({ default: m.GlossaryPage })));
 const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.WatchlistPage })));
-const SectorPulsePage = lazy(() => import("./pages/SectorPulse").then((m) => ({ default: m.SectorPulsePage })));
-const SectorRotationPage = lazy(() => import("./pages/SectorRotation").then((m) => ({ default: m.SectorRotationPage })));
+const SectorPagesRoute = lazy(() => import("./sectorPages/SectorPages").then((m) => ({ default: m.SectorPagesRoute })));   // task #753: Sector Pulse and Sector Rotation, one frame
 const LearnSectorRotationPage = lazy(() => import("./pages/LearnSectorRotation").then((m) => ({ default: m.LearnSectorRotationPage })));
 const SectorIndustryPage = lazy(() => import("./pages/SectorIndustry").then((m) => ({ default: m.SectorIndustryPage })));
 const FnoAcademyPage = lazy(() => import("./pages/FnoAcademy").then((m) => ({ default: m.FnoAcademyPage })));   // Learn > F&O Academy
@@ -214,8 +213,8 @@ export default function App() {
             <Route path="status" element={<StatusPage />} />
             <Route path="concalls" element={<ConcallMonitorPage />} />
             <Route path="macro" element={<MacroPage />} />
-            <Route path="sectors" element={<SectorPulsePage />} />
-            <Route path="sectors/rotation" element={<SectorRotationPage />} />
+            <Route path="sectors" element={<SectorPagesRoute page="pulse" />} />
+            <Route path="sectors/rotation" element={<SectorPagesRoute page="rot" />} />
             <Route path="sector-rotation" element={<Navigate to="/sectors/rotation" replace />} />{/* task #449 Gold check: the stock page linked here until 29 Nov 2026 */}
             <Route path="sectors/:slug" element={<SectorIndustryPage />} />
             <Route path="learn/sector-rotation" element={<LearnSectorRotationPage />} />

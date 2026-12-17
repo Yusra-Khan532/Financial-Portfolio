@@ -2,6 +2,8 @@
 
     GET /api/sectors                          the board: every industry and sector group with a reading
     GET /api/sectors/status                   public, read-only: the date of the data, stocks counted, how the last nightly run ended (and why not)
+    GET /api/sectors/pages                    Sector Pulse and Sector Rotation as one data model (task #753, finlit/sector_pages.py; Gold)
+    GET /api/sectors/pages/holdings           the member's shares on those pages: company name, sector index, peer code (task #753; Gold)
     GET /api/sectors/{slug}                   one industry page
     GET /api/technicals/{symbol}/sector       a stock inside its industry (Gold)
     GET /api/rotation                         Sector Rotation: corners, ranking, paths, rank history, study (every plan)
@@ -142,6 +144,163 @@ async def status(request: Request) -> Response:
         "reason": None if board else sd.not_loaded_reason(out),
     }
     return _reply(request, body, started, cache="public, max-age=60")
+
+
+# ------------------------------------------------------------------------------------------------ the two pages as one model (task #753)
+# Both routes come before /api/sectors/{slug}, which would otherwise claim "pages" as a slug.
+PAGES_NOT_LOADED = ("Sector Pulse and Sector Rotation are not loaded yet: the current data set has no Sectors view. "
+                    "The sector job adds it on its next run.")
+PAGES_REBUILD_S = 3600        # the model is built once per release, and again at most hourly for the database parts (results, scores, peer labels)
+DB_PART_TIMEOUT_S = 30.0      # one database part that is slow is left out (null) rather than holding the page
+HOLDINGS_MAX = 500
+_pages_memo: Dict[str, Any] = {}
+
+
+async def _part(name: str, coro: Any) -> Any:
+    """One database part of the model, or None (logged) when it fails or is slow: the rest of the page still shows, with that part's blanks."""
+    try:
+        return await asyncio.wait_for(coro, DB_PART_TIMEOUT_S)
+    except Exception:  # noqa: BLE001
+        log.warning("sector pages: %s not read; shown as not available", name, exc_info=True)
+        return None
+
+
+async def _pages_extra(store: Any, rel: Any) -> Dict[str, Any]:
+    """What only the database knows, for sector_pages.build: market breadth, the latest results by industry, stored Prism scores, the weekly peer
+    labels, each stock's NSE sub-industry, market values, the company list's names, and the listed stocks of the sectors too small for a reading.
+    Each read reuses the function its own page uses."""
+    from . import sector_pages
+    syms = await asyncio.to_thread(sector_pages.symbols, rel)
+
+    async def breadth() -> Any:
+        # The pages' header and Today card read breadth whatever the old page's p2_breadth switch says: it is part of the approved design (pack 04 §8)
+        from .breadth import payload
+        return await payload(store)
+
+    async def results() -> Any:
+        from .result_verdicts import industries
+        from .results import default_quarter, get_declarations, get_entry, list_quarters, parse_quarter, quarter_info, today_ist
+        today = today_ist()
+        qkey = default_quarter(list_quarters(await get_declarations(store), today), today)       # the quarter /api/results/quarter opens on
+        if not qkey:
+            return None
+        entry = await get_entry(store, qkey)
+        return {"quarter": quarter_info(parse_quarter(qkey)), "industries": industries(entry.rows)}
+
+    async def prism() -> Any:
+        from .prism import _SCORES_SQL
+        rows = await store.pool.fetch(_SCORES_SQL, syms)
+        return {r["symbol"]: {"final": r["final"] if r["status"] != "NOT RATED" else None, "st": r["shortterm_score"], "lt": r["longterm_score"]} for r in rows}
+
+    async def peer() -> Any:
+        from . import peerlabels
+        async with store.pool.acquire() as conn:
+            if not await peerlabels.has_rows(conn):
+                return None                       # no weekly record yet: the release's own labels
+            return await peerlabels.label_words(conn, syms)
+
+    async def basic() -> Any:
+        return {s: (r.get("basic_industry") or None) for s, r in (await store.classifications(syms)).items()}
+
+    async def mcap() -> Any:
+        from .breadth_job import MCAP_SQL
+        rows = await store.pool.fetch(MCAP_SQL + " AND upper(c.nse_code) = ANY($1::text[])", syms)
+        return {r["sym"]: float(r["mcap"]) for r in rows if r["mcap"]}
+
+    async def names() -> Any:
+        rows = await store.pool.fetch("SELECT upper(nse_code) AS sym, name FROM companies WHERE nse_code <> '' AND upper(nse_code) = ANY($1::text[])", syms)
+        return {r["sym"]: r["name"] for r in rows if r["name"]}
+
+    async def listed() -> Any:
+        from .screener.data import get_table
+        board = await sd.aread_json(rel / sd.LEVELS_DIR / "sectors" / "_board.json") or {}
+        small = [g.get("name") for g in board.get("too_few_stocks") or [] if isinstance(g, dict) and g.get("name")]
+        t = await get_table(store)
+        nsec = getattr(t, "nsector", None)
+        if nsec is None:
+            return None
+        return {n: sum(1 for x in nsec if _same_name(x, n)) for n in small}       # as /api/sectors/small/{slug} counts them
+
+    keys = ("breadth", "results", "prism", "peer", "basic", "mcap", "names", "listed")
+    got = await asyncio.gather(*(_part(k, f()) for k, f in zip(keys, (breadth, results, prism, peer, basic, mcap, names, listed))))
+    return dict(zip(keys, got))
+
+
+async def _pages_model(request: Request) -> Optional[Dict[str, Any]]:
+    """The memo: the model, its bytes and ETag, and the holdings lookup, built once per release (and at most hourly), one build at a time."""
+    from . import sector_pages
+    rel = sd.live_release()
+    if rel is None or not (rel / sd.LEVELS_DIR / "sectors" / "_board.json").is_file():
+        return None
+    key = f"{rel}:{(rel / 'sectors' / '_board.json').stat().st_mtime_ns}:{(rel / sd.LEVELS_DIR / 'sectors' / '_board.json').stat().st_mtime_ns}:{int(time.time() // PAGES_REBUILD_S)}"
+    if _pages_memo.get("key") != key:
+        async with _memo_locks.setdefault("_pages_memo", asyncio.Lock()):
+            if _pages_memo.get("key") != key:
+                extra = await _pages_extra(request.app.state.store, rel)
+
+                def render() -> Tuple[Any, Any, Any, Any]:
+                    from .looplag import off_loop
+                    off_loop("sector_api pages model")
+                    value = sector_pages.build(rel, extra)
+                    if not value:
+                        return None, None, None, None
+                    body = jsonx.dumps(value)
+                    return value, body, '"' + hashlib.sha1(body).hexdigest()[:20] + '"', sector_pages.lookup(rel, value)  # nosec B324 - cache validator
+                value, body, etag, look = await asyncio.to_thread(render)
+                _pages_memo.clear()
+                _pages_memo.update(key=key, value=value, body=body, etag=etag, look=look, peer=extra.get("peer"), names=extra.get("names") or {})
+    return _pages_memo if _pages_memo.get("value") else None
+
+
+@router.get("/api/sectors/pages")
+async def sector_pages_model(request: Request) -> Response:
+    """Task #753: Sector Pulse and Sector Rotation's whole data model (D1..D7 and META, the approved preview's shapes; finlit/sector_pages.py), the same
+    for every Gold reader (the member's own shares come from /api/sectors/pages/holdings). Gold tier, private cache with an ETag."""
+    started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
+    if sd.live_release() is None:
+        return _not_loaded(request, started)
+    memo = await _pages_model(request)
+    if not memo or memo.get("body") is None:
+        return _reply(request, {"available": False, "status": "not_loaded", "reason": PAGES_NOT_LOADED, "detail": PAGES_NOT_LOADED}, started, status=503, cache=NO_STORE)
+    headers = {"Cache-Control": PRIVATE_CACHE, "Vary": "Cookie", "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}", "ETag": memo["etag"]}
+    if etag_matches(request.headers.get("if-none-match"), memo["etag"]):
+        return Response(status_code=304, headers=headers)
+    return Response(content=memo["body"], media_type="application/json", status_code=200, headers=headers)
+
+
+@router.get("/api/sectors/pages/holdings")
+async def sector_pages_holdings(request: Request, symbols: str = "") -> Response:
+    """Task #753: the member's shares on the two pages: {"date", "who": {SYMBOL: [company name, secIdx or null, peer code]}}, secIdx in the order of
+    /api/sectors/pages (D1.sectors.rows), peer code 'A' Leader, 'I' In line, 'G' Laggard, '-' no label. At most 500 symbols, NSE's character set only
+    (others are left out). Gold tier, private cache."""
+    from . import sector_pages
+    started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
+    if sd.live_release() is None:
+        return _not_loaded(request, started)
+    memo = await _pages_model(request)
+    if not memo:
+        return _reply(request, {"available": False, "status": "not_loaded", "reason": PAGES_NOT_LOADED, "detail": PAGES_NOT_LOADED}, started, status=503, cache=NO_STORE)
+    want = [s for s in dict.fromkeys(s.strip().upper() for s in symbols.split(",") if s.strip())][:HOLDINGS_MAX]
+    want = [s for s in want if sd.SYMBOL.match(s)]
+    missing = [s for s in want if s not in memo["look"]["names"] and s not in memo["names"]]
+    db_names = dict(memo["names"])
+    if missing:                                  # a share no sector page lists (not counted anywhere, or BSE-only): the company list's name
+        rows = await _part("holdings names", request.app.state.store.pool.fetch(
+            "SELECT upper(nse_code) AS sym, name FROM companies WHERE nse_code <> '' AND upper(nse_code) = ANY($1::text[])", missing)) or []
+        db_names.update({r["sym"]: r["name"] for r in rows if r["name"]})
+    peer = memo.get("peer")
+    if peer is not None and any(s not in peer for s in want):      # the weekly record's label of a share the model does not list
+        async def more() -> Any:
+            from . import peerlabels
+            async with request.app.state.store.pool.acquire() as conn:
+                return await peerlabels.label_words(conn, [s for s in want if s not in peer])
+        peer = {**peer, **(await _part("holdings peer labels", more()) or {})}
+    who = sector_pages.who(want, memo["look"], _nse_classes(), db_names, peer)
+    return _reply(request, {"date": memo["value"]["META"]["last"], "who": who}, started)
 
 
 @router.get("/api/sectors")

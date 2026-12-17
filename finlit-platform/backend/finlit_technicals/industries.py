@@ -36,12 +36,40 @@ def load_industries(extra: Optional[str | Path] = None) -> Dict[str, Tuple[str, 
     return out
 
 
+def _name_key(name: str) -> str:
+    """One key for spellings that differ only in letter case or spacing ("CHEMICALS", "Chemicals", "Chemicals ")."""
+    return " ".join(str(name).split()).casefold()
+
+
+def canonical_names(names) -> Dict[str, str]:
+    """Task #753 (fault D-03): NSE's site sends some new listings' classification in capitals ("CHEMICALS"), so the same sector arrived under two
+    spellings and became two groups (a stray "CHEMICALS" with 0 counted stocks beside "Chemicals"). Every spelling maps to one canonical spelling of
+    its case- and space-normalised key: the spelling most stocks use; on a tie the one not written in capitals, then the title-case one, then the
+    first in alphabetical order. `names` is every stock's spelling (one entry per stock, repeats counted)."""
+    counts: Dict[str, Dict[str, int]] = {}
+    for n in names:
+        by = counts.setdefault(_name_key(n), {})
+        by[n] = by.get(n, 0) + 1
+    out: Dict[str, str] = {}
+    for by in counts.values():
+        best = min(by, key=lambda s: (-by[s], s.isupper(), " ".join(s.split()) != " ".join(s.split()).title(), s))
+        for s in by:
+            out[s] = " ".join(best.split())
+    return out
+
+
 def build_groups(keys, members_now, cls: Dict[str, Tuple[str, str]], min_members: int = 10, level: str = "industry"):
     """Groups over every classified stock (history included): {name: [column, ...]} and
     {name: {"kind": "industry"|"sector", "industries": [...], "sector": ...}}.
     `members_now` is a boolean per key: in the universe on the latest day.
     FinLit patch (task #192, 22 Nov 2026): level="sector" groups every stock by its NSE sector (the 22 of taxonomy/sectors.csv), one group per
-    sector, kept under NSE's own name; a sector with too few counted stocks is left for the board to list as too small."""
+    sector, kept under NSE's own name; a sector with too few counted stocks is left for the board to list as too small.
+    FinLit patch (task #753, D-03): industry and sector names are grouped by their case- and space-normalised spelling, under one canonical
+    spelling (canonical_names), so "CHEMICALS" and "Chemicals" are one group. Only the grouping changes: no reading, rule or timing does."""
+    present = [cls[k] for k in keys if k in cls]
+    ind_name = canonical_names(c[0] for c in present)
+    sec_name = canonical_names(c[1] for c in present)
+    cls = {k: (ind_name[cls[k][0]], sec_name[cls[k][1]]) for k in keys if k in cls}
     if level == "sector":
         groups: Dict[str, list] = {}
         meta: Dict[str, dict] = {}

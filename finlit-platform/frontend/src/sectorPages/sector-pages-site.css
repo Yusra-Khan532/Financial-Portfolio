@@ -1,0 +1,22 @@
+/* Task #753: the sector pages inside the site's frame. Rules start with :is(#content.sector-pages) to weigh as much as the pack's (see the generator). sector-pages.css is the pack's style.css taken over value for value (generated); this file holds
+   only what the site's frame needs, loaded after it. --sp-hb is the site header's height, measured by SectorPages.tsx (the preview's header was 59 px on a
+   computer and 104 px with its page row on a phone). */
+
+/* the windows, tooltips, toast and pinned table head live in a layer at the end of the page: it takes the pages' colours and fonts, draws nothing itself */
+#sp-layer { display: contents; }
+
+/* the section bar sticks right under the site header (01 §0.2, F-08): the preview's 66 px is its header + 7 px, filled by the bar's ::before */
+:is(#content.sector-pages) .secbar { top: calc(var(--sp-hb, 59px) + 7px); }
+/* the sector picker bar sticks under the section bar: the preview's 120 px is 66 px + the 42 px bar + 12 px */
+:is(#content.sector-pages) .pbar { --stick: calc(var(--sp-hb, 59px) + 61px); }
+@media (max-width:640px) {
+  :is(#content.sector-pages) .secbar { top: var(--sp-hb, 104px); }
+  :is(#content.sector-pages) .pbar { --stick: calc(var(--sp-hb, 104px) + 46px); }
+}
+
+/* the page's side margins, as the preview's frame gives them (.layout: 22px beside a 76px rail and a 16px gap = the content starts 114px in; 14px from
+   1100px down, phones included: the stylesheet's phone rule of 10px is overridden by its later 1100px rule, so the preview shows 14px). The site's side menu is 112px wide with its gap and shows down to 861px. The top is the site's (sidebar.css: every
+   page's first card starts at the same place under the header). */
+.shell-main > #content.sector-pages { padding-left: 2px; padding-right: 22px; padding-bottom: 20px; }
+@media (max-width:1100px) { .shell-main > #content.sector-pages { padding-right: 14px; } }
+@media (max-width:860px) { .shell-main > #content.sector-pages { padding: 12px 14px 20px; } }

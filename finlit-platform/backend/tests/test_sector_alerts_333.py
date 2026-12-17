@@ -37,7 +37,7 @@ def test_events_from_a_release_folder(tmp_path):
     (base / "rotation" / "_map.json").write_text(json.dumps({"week_closed": True, "rows": [{"slug": "power", "ranked": 19, "weeks_in_corner": 1, "previous_corner_name": "Behind but gaining",
         "corner_name": "Ahead and gaining", "corner_since": "2026-11-20", "rank_history": [{"date": "2026-11-13", "rank": 8}, {"date": "2026-11-20", "rank": 2}]}]}))
     ev = {e["kind"]: e for e in sa.events(tmp_path, "sectors", "power")}
-    assert set(ev) == {"box", "top5", "state"}
+    assert set(ev) == {"box", "top5", "state", "top3", "bounce"}   # task #753: rank 8 -> 2 also enters the top 3; Below trend -> Bouncing back is a bounce
     assert ev["state"]["from"] == "Below trend" and ev["state"]["to"] == "Bouncing back"
     title, body = sa.message("Power", "sectors", ev["top5"])
     assert title == "Power entered the top 5 sectors by rank" and "rank 2 of 19" in body and "not investment advice" in body

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sector Pulse · FinLit</title>
+<meta name="claude:search" content="A working preview of improved Sector Pulse and Sector Rotation pages for an Indian stock-research website. Sector states (below trend, bouncing back, rising together, losing steam), weekly squares, a sector map, the market's mood week by week, rotation boxes and ranking, rank moves, your portfolio's sectors, the strongest stocks inside a sector and standout stocks. Cream-and-green finance pages with sortable tables, light and dark mode.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.20/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5.0.19/index.min.css">
+<style>/*CSS*/</style>
+<script>try{var t=JSON.parse(localStorage.getItem("flp-theme"));if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.dataset.theme=t||"light";}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body title="">
+<a class="skip" href="#content">Skip to the page</a>
+<div class="ticker" aria-label="Index levels"><span class="live">CLOSE · 16 DEC, 3:38 PM IST</span><div class="track" id="ticker"></div></div>
+<header class="top">
+ <div class="topin">
+  <a class="logo" href="#" data-go="Home"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M2 26 L13 6 L20 18 L24 12 L32 26 Z" fill="#1f7a55"/><path d="M13 6 L20 18 L16 26 L2 26 Z" fill="#2f9a6b" opacity=".8"/><path d="M24 12 L32 26 L20 26 Z" fill="#c9a24e"/></svg><span>FinLit<small>Ventures</small></span></a>
+  <nav class="menu" aria-label="Main"><a href="#" data-go="My portfolio">My portfolio</a><a href="#" class="on" data-go="Research">Research</a><a href="#" data-go="Markets">Markets</a><a href="#" data-go="Results &amp; news">Results &amp; news</a><a href="#" data-go="MF &amp; ETF">MF &amp; ETF</a><a href="#" data-go="Plans">Plans</a><a href="#" data-go="More">More ▾</a></nav>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Search companies, funds, indices" aria-label="Search FinLit" data-go="Search"><span class="kbd">⌘K</span></label>
+  <button class="askai" type="button" data-go="FinLit AI chat" aria-label="Ask FinLit AI"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Ask FinLit AI</span></button>
+  <button class="iconbtn doc" type="button" data-go="Learning hub" aria-label="Learning hub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></button>
+  <button class="themebtn" id="themeBtn" type="button" data-theme="1" aria-label="Switch to dark mode"><svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button class="iconbtn" type="button" data-go="Notifications" aria-label="Notifications, 9 or more new"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="badge">9+</span></button>
+  <button class="avatar" type="button" data-go="Account" aria-label="Account">P</button>
+ </div>
+ <nav class="pnav" aria-label="Research pages"><a href="#" data-go="Today">Today</a><a href="#" data-page="pulse">Sectors</a><a href="#" data-page="rot">Rotation</a><a href="#" data-go="IPO">IPO</a><a href="#" data-go="Results">Results</a><a href="#" data-go="FII &amp; DII">FII &amp; DII</a><a href="#" data-go="News">News</a></nav>
+</header>
+<div class="layout">
+ <aside class="side" aria-label="Research tools">
+  <div class="sidetop"><button type="button" data-go="Collapse menu" aria-label="Collapse menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><button type="button" data-go="Pin menu" aria-label="Pin menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></button></div>
+  <a href="#" data-go="Dashboard"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Dashboard</a>
+  <a href="#" data-go="Portfolio"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg>Portfolio</a>
+  <a href="#" data-go="Find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg>Find</a>
+  <a href="#" data-go="Company"><svg viewBox="0 0 24 24"><path d="M4 20V8l6-4v16M10 20h10V10l-6-2"/></svg>Company</a>
+  <a href="#" class="on" data-page="pulse" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg>Sectors</a>
+  <a href="#" data-go="Compare"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/></svg>Compare</a>
+  <a href="#" data-go="Calculators"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Calculators</a>
+  <a href="#" data-go="Markets"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Markets</a>
+  <a href="#" data-go="News"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>News</a>
+  <a href="#" data-go="Mutual funds"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg>Mutual funds</a>
+  <a href="#" data-go="Learn"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/></svg>Learn</a>
+  <a href="#" data-go="Apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><circle cx="17" cy="17" r="3"/></svg>Apps</a>
+  <a href="#" data-go="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg>Help</a>
+ </aside>
+ <main id="content" tabindex="-1"><div class="card phead skel"><div class="sk w40"></div><div class="sk w70"></div><div class="sk w90"></div></div><div class="card sec skel"><div class="sk w30"></div><div class="sk w90"></div><div class="sk w80"></div><div class="sk w60"></div></div></main>
+</div>
+<div class="disc-card"><span class="dl">DISCLAIMER</span><b>Information only, not investment advice.</b><details><summary>Details</summary><p>FinLit is not a SEBI-registered research analyst and does not recommend buying, selling or holding any security. Sector readings describe past prices. Check any figure against the company's filings before you act on it.</p></details></div>
+<footer class="site"><div class="in"><div class="brand"><span class="logo"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M2 26 L13 6 L20 18 L24 12 L32 26 Z" fill="#2f9a6b"/><path d="M24 12 L32 26 L20 26 Z" fill="#c9a24e"/></svg><span>FinLit<small>Ventures</small></span></span><p>Indian stock and fund research in plain words: the Prism score, company reports, screeners and sector views, built from filings and prices.</p></div><div><h4>Research</h4><a href="#" data-go="Stock screener">Stock screener</a><a href="#" data-go="Advanced stock screener">Advanced stock screener</a><a href="#" data-go="Discover">Discover</a><a href="#" data-go="Company report">Company report</a></div><div><h4>Markets</h4><a href="#" data-page="pulse">Sector Pulse</a><a href="#" data-page="rot">Sector Rotation</a><a href="#" data-go="Results">Results</a><a href="#" data-go="IPOs">IPOs</a></div><div><h4>Tools</h4><a href="#" data-go="Compare companies">Compare companies</a><a href="#" data-go="Chart builder">Chart builder</a><a href="#" data-go="DCF calculator">DCF calculator</a><a href="#" data-go="SIP calculator">SIP calculator</a></div><div><h4>FinLit</h4><a href="#" data-go="Plans">Plans</a><a href="#" data-go="Glossary">Glossary</a><a href="#" data-go="Help">Help</a><a href="#" data-go="Terms and privacy">Terms &amp; privacy</a></div></div><div class="bottom"><span>© 2026 FinLit Ventures</span><span>Information only, not investment advice.</span></div></footer>
+<button class="fbtab" type="button" data-go="Feedback">Feedback</button>
+<button class="fab" type="button" data-go="Add to watchlist or portfolio" aria-label="Add to your watchlist or portfolio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button>
+<nav class="bnav" aria-label="Phone navigation"><a href="#" data-go="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11 12 4l8 7v9H4z"/></svg>Home</a><a href="#" class="on" data-page="pulse"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Research</a><a href="#" data-go="Markets"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Markets</a><a href="#" data-go="Portfolio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13h2"/></svg>Portfolio</a><a href="#" data-go="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</a></nav>
+<div id="fhead" class="fhead" aria-hidden="true" hidden></div>
+<div id="ttkPop" class="ttk-pop" role="dialog" hidden></div>
+<div id="tipbox" class="tipbox" role="tooltip" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden><div id="modalCard" class="mcard" role="dialog" aria-modal="true"></div></div>
+<div id="drawer" class="drawer" hidden><div id="drawerCard" class="dcard" role="dialog" aria-modal="true" aria-label="Sector page"></div></div>
+<script>/*JS*/</script>
+</body>
+</html>
