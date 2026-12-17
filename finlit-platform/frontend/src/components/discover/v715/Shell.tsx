@@ -71,7 +71,7 @@ function Jump() {
   let i = -1;
   const opt = (h: (typeof all)[number]) => { i += 1; const k = i;
     return <button key={h.kind + (h.kind === "theme" ? h.name : h.s)} type="button" role="option" aria-selected={k === act} className={"d7-jo" + (k === act ? " on" : "")} onMouseEnter={() => setAct(k)} onClick={() => pick(k)}>
-      {h.kind === "theme" ? <><b>{h.label}</b><small>Theme · {plural(h.n, "company", "companies")}</small></> : <><b>{h.n}</b><small>{h.s} · {h.theme}</small></>}</button>; };
+      {h.kind === "theme" ? <><b>{h.label}</b><small>Theme · {plural(h.n, "company", "companies")}</small></> : <><b title={h.full}>{h.n}</b><small>{h.s} · {h.theme}</small></>}</button>; };
   return <div className="d7-jump" ref={box}>
     <label><span aria-hidden="true" className="d7-jump-i"><Icon name="search" size={16} /></span>
       <input type="search" value={q} placeholder="Jump to a theme or company" aria-label="Jump to a theme or company" autoComplete="off" role="combobox" aria-expanded={open} aria-controls="d7-jl"

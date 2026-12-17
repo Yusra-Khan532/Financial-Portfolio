@@ -158,6 +158,7 @@ async def test_status_shape_healthy_and_overdue_logic(store):
     await store.redis.set(BEAT_KEY, json.dumps({"at": NOW.timestamp() - 30, "running": ["technicals"], "dbOk": True}))
     body = await jobs_status.build(store, store.redis, NOW, env)
     assert body["healthy"] is True and body["overdue"] == [] and body["supervisor"]["alive"] and body["supervisor"]["running"] == ["technicals"]
+    assert set(body["host"]) >= {"samples", "minutesUnderPressure", "limits"}   # task #542 rework: the server's last hour, figures only
     job = {j["name"]: j for j in body["jobs"]}
     assert set(job["results"]) >= {"name", "state", "reason", "lastSuccessAt", "ageHours", "slaHours", "nextDueAt", "consecutiveFailures", "late", "overdue", "disabledByConfig"}
     assert job["results"]["slaHours"] == 1.5 and job["results"]["ageHours"] == pytest.approx(0.17, abs=0.01)

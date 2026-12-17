@@ -126,7 +126,7 @@ def test_any_advanced_screen_carries_the_sector_reading_and_its_dates():
     r = body["rows"][0]
     assert (r["sr_industry"], r["sr_rotation"], r["sr_pulse"], r["sr_peer"], r["sr_slug"], r["sr_rank"], r["sr_rank_4w"]) == ("Banks", "Ahead and gaining · 3 wk", "Rising together", "Leader", "banks", 4.0, 2.0)
     assert body["dataDates"] == {"prices": "2026-11-19", "setups": None, "sectors": "2026-11-06", "rotation": "2026-11-06",
-                                 "prism": None, "nifty500": None}      # task #659: the newest Prism score's date and the Nifty 500 close's (none here)
+                                 "prism": None, "nifty500": None, "trend": None}      # task #659: the newest Prism score's date, the Nifty 500 close's and the trend scores' (none here)
     assert "basic-strong-all-four" not in BY_ID           # task #283: the Basic tab (on the retired FinLit IQ) is gone; every screen carries the sector reading
 
 

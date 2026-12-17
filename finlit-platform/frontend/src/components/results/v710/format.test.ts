@@ -1,6 +1,6 @@
 // Task #710 (pack 04_data_rules_and_formats.md): the number formats, the Result cell's cases and the table cells, as pure rules.
 import { describe, expect, it } from "vitest";
-import { cellOf, inGroup, marks, money, noneLine, pct, plain, pts, resultOf, rupee, epsText, profitGrowth, coLines, type Row } from "./format";
+import { cellOf, inGroup, marks, metLine, money, noneLine, pct, plain, pts, resultOf, rupee, epsText, profitGrowth, coLines, type Row } from "./format";
 
 const row = (o: Partial<Row> = {}): Row => ({
   date: "2026-12-10", symbol: "TCS", name: "Tata Consultancy Services", sector: "Information Technology", industry: "IT - Software", marketCap: 1240000, cap: "Large", indices: [],
@@ -78,8 +78,20 @@ describe("the table cells (04 §3)", () => {
     expect(cellOf(row({ below52: 12.3, high52: 4100 }), "below52")).toMatchObject({ v: "12.3%", band: "10–15%", s: "High ₹4,100.00" });
     expect(cellOf(row({ belowAth: null }), "ath")).toMatchObject({ v: "–", s: "No data" });
   });
-  it("BSE-only companies lead with the name", () => {
-    expect(coLines(row({ symbol: "543210", name: "Small Co Ltd" })).title).toBe("Small Co Ltd");
-    expect(coLines(row()).title).toBe("TCS");
+  it("every company leads with its name (send-back of 17 Dec, point 8, as in #246); the code goes on the small line", () => {
+    expect(coLines(row({ symbol: "543210", name: "Small Co Ltd" }))).toMatchObject({ title: "Small Co", full: "Small Co Ltd", sub: "BSE 543210 · IT - Software" });
+    expect(coLines(row())).toMatchObject({ title: "Tata Consultancy Services", sub: "TCS · IT - Software" });
+    expect(coLines(row({ symbol: "CRYSTALCP", name: "Crystal Crop Protection Ltd", industry: "Fertilizers & Agrochemicals" }))).toMatchObject({ title: "Crystal Crop Protection", sub: "CRYSTALCP · Fertilizers & Agrochemicals" });
+    expect(coLines(row({ symbol: "MASON", name: "" }))).toMatchObject({ title: "MASON", sub: "IT - Software" });   // no stored name: the code is the title, never twice
+  });
+  it("a board meeting whose date has passed says Board met (send-back of 17 Dec, point 7)", () => {
+    const wait = row({ hasNumbers: false, status: "awaiting", date: "2026-12-14", verdict: null });
+    expect(metLine(wait, "2026-12-18")).toBe("Board met 14 Dec · figures not filed yet");
+    expect(noneLine(wait, "2026-12-18")).toBe("Board met 14 Dec · figures not filed yet");
+    expect(metLine(wait, "2026-12-14")).toBeNull();   // the meeting day itself: the figures may still come that day
+    expect(noneLine(wait, "2026-12-14")).toBe("Figures not out yet · board meeting 14 Dec");
+    expect(metLine({ ...wait, status: "due" }, "2026-12-10")).toBeNull();
+    expect(metLine({ ...wait, hasNumbers: true, status: "declared" }, "2026-12-18")).toBeNull();
+    expect(metLine({ ...wait, status: "missing" }, "2026-12-18")).toBeNull();   // figures moved on to a later quarter: not "not filed"
   });
 });

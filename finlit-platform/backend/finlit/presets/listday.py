@@ -208,6 +208,8 @@ async def has_work(store, now=None) -> bool:
         had = await conn.fetchval("SELECT value->>'coverage' FROM preset_meta WHERE key = 'last_run'")
         had_sig = await conn.fetchval("SELECT value->>'closesSig' FROM preset_meta WHERE key = 'last_run'")
         held = await conn.fetchval("SELECT jsonb_array_length(value->'heldStale') FROM preset_meta WHERE key = 'last_run' AND jsonb_typeof(value->'heldStale') = 'array'")
+        trend_built = await conn.fetchval("SELECT value->>'trendDay' FROM preset_meta WHERE key = 'last_run'")
+        late_index = await conn.fetchval("SELECT (value->>'nifty500Late')::boolean FROM preset_meta WHERE key = 'last_run'")
         day = list_day(sessions_from_counts(counts, expected), expected)
         now_sig = await closes_sig(conn, day) if day is not None and had_sig and built and built[:10] == day.isoformat() else None
     if day is None:
@@ -216,6 +218,10 @@ async def has_work(store, now=None) -> bool:
         return True
     if now_sig is not None and now_sig != had_sig:      # the same day, its closes rewritten since the build (the official close replaced the first)
         return True
+    if built[:10] == day.isoformat() and (trend_built or "") < day.isoformat() and await trend_reached(store, day):
+        return True     # task #659, fault 7 (17 Dec 2026: lists 16:51, trend scores 22:51 IST): built again once the trend scores reach the list's day
+    if built[:10] == day.isoformat() and late_index and await index_reached(store, day):
+        return True     # task #659, fault 8: built on the Nifty 500's close of the day before; built again once its close of the list's day is in
     if held and built[:10] == day.isoformat():         # task #555 (SPEC B3): a list held back for an old sector reading is built once the reading reaches its close
         from .sectorread import board_date
         fresh = board_date()
@@ -228,6 +234,31 @@ async def has_work(store, now=None) -> bool:
     except ValueError:
         had_n = None
     return had_n is not None and counts.get(day, 0) >= had_n + max(GROWTH_MIN, GROWTH_SHARE * had_n)
+
+
+async def trend_reached(store, day: date) -> bool:
+    """Task #659, fault 7: nine in ten scored companies have trend scores (the technical bar date of their Prism card) of `day` or later."""
+    from .service import TREND_SHARE
+    try:
+        async with store.pool.acquire() as conn:
+            r = await conn.fetchrow("SELECT count(*) FILTER (WHERE card->>'technicalBarDate' >= $1) AS fresh, count(*) AS n FROM prism_reports "
+                                    "WHERE status IN ('RATED', 'PROVISIONAL') AND card ? 'technicalBarDate'", day.isoformat())
+        return bool(r and r["n"] and r["fresh"] >= TREND_SHARE * r["n"])
+    except Exception:
+        log.warning("the trend scores' day was not read", exc_info=True)
+        return False
+
+
+async def index_reached(store, day: date) -> bool:
+    """Task #659, fault 8: the site's saved copy of the Nifty 500 holds the close of `day` (it is refreshed whenever a visitor opens the index)."""
+    try:
+        from .. import indices
+        from .history import bench_rows
+        raw = await store.redis.get("idx:px:NIF500")
+        rows = bench_rows((indices.read_saved(raw) or {}).get("v") or {}) if raw else []
+        return bool(rows) and rows[-1][0] >= day.isoformat()
+    except Exception:
+        return False
 
 
 def row_price(row: dict, dc: Optional[DayClose], day: str, loading: bool = False) -> None:
