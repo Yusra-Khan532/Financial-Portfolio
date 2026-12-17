@@ -208,6 +208,11 @@ class Frame:
             return None if not isinstance(lab, str) else (1.0 if lab.upper() in NOT_WEAK else 0.0)
         if name == "prism_month_ago":
             return z.get("prism_before")
+        if name == "prism_month_rise":       # task #659, fault 10: the rise of the two scores as shown, one decimal each (a change of 0 is no rise)
+            now, before = z.get("prism_final"), z.get("prism_before")
+            if not isinstance(now, (int, float)) or not isinstance(before, (int, float)) or now != now or before != before:
+                return None
+            return round(round(float(now), 1) - round(float(before), 1), 1)
         if name == "range4_adr":            # task #659 (owner's decision, 18 Dec): the four-session range in usual daily ranges (adr20, both in % of the close)
             r4, adr = self.get(i, "range_4d"), self.get(i, "adr20")
             return None if r4 is None or adr is None or adr <= 0 else r4 / adr

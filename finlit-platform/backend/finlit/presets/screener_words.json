@@ -395,7 +395,7 @@
    "id": "turnarounds",
    "name": "Turnarounds",
    "group": "Value and income",
-   "cardText": "Profit up 50% or more on a year ago, with a Prism score that was under 55 a month ago and has risen since (40 or more now).",
+   "cardText": "Profit up 50% or more on a year ago, with a Prism score that was under 55 a month ago and has risen by 1 point or more since (40 or more now).",
    "ownColumns": [
     "Profit growth",
     "Prism change",

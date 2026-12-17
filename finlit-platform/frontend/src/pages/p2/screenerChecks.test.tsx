@@ -8,6 +8,8 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Catalog, MetricInfo } from "../../lib/proscreen";
 import { CHIPS, withChecks } from "./ScreenerChecks";
+import { InfoProvider } from "../../components/Info";
+import { TIP } from "../../stock/p2/AccountingChecks";
 
 const ui = vi.hoisted(() => ({ upgrade: vi.fn(), toast: vi.fn() }));
 vi.mock("../../lib/ui", () => ({ useUI: () => ({ upgrade: ui.upgrade, toast: ui.toast, plan: "silver" }), TIER: { gold: { n: "Gold" }, silver: { n: "Silver" }, basic: { n: "Basic" } } }));
@@ -95,7 +97,7 @@ describe("the chips (README (b))", () => {
     expect(th).toHaveLength(3);
     for (const h of th) {
       expect(h.querySelector(".p2-root .p2-new")!.textContent).toBe("New");
-      expect(h.querySelector(".p2-root .p2-i")!.getAttribute("title")).toBeTruthy();
+      expect(h.querySelector(".p2-root button.info")!.getAttribute("aria-label")).toMatch(/^What is (Piotroski F|Beneish M|Altman Z)-score\?$/);   // task #660 T (08-d2): the shared (i)
     }
     fireEvent.click(th[2].querySelector("button")!);
     await waitFor(() => expect(last().sort).toEqual({ key: "altman_z", dir: "desc" }));
@@ -125,7 +127,8 @@ describe("the chips (README (b))", () => {
     expect(ui.upgrade).toHaveBeenCalledWith("silver", "The accounting checks are part of every paid plan.");
     expect(chip("F-score 7 or more").getAttribute("aria-pressed")).toBe("false");
   });
-  it("the chips never go into the address or a saved screen (saved screens and links are unchanged)", async () => {
+  // task #660 T (08-ab2) changed one part of this: a screen saved while a chip is on keeps the chip's filter (as a number rule); links are unchanged
+  it("the chips never go into the address (links are unchanged)", async () => {
     mount(); await ready();
     fireEvent.click(chip("F-score 7 or more"));
     await waitFor(() => expect(last().filters).toEqual({ piotroski_f: { min: 7 } }));
@@ -152,5 +155,60 @@ describe("withChecks", () => {
     expect(withChecks(b, [])).toBe(b);
     expect(withChecks(b, ["f7", "z"]).filters).toEqual({ pe: { max: 20 }, piotroski_f: { min: 7 }, altman_z: { min: 2.991 } });
     expect(CHIPS.map((c) => c.label)).toEqual(["F-score 7 or more", "M-score below −1.78", "Z-score above 2.99"]);
+  });
+});
+
+describe("task #660 T: the accounting checks count as rules, and their (i) opens", () => {
+  const mountI = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><InfoProvider>
+    <MemoryRouter initialEntries={["/screener"]}><Routes><Route path="/screener" element={<><ScreenerPro /><Where /></>} /></Routes></MemoryRouter></InfoProvider></QueryClientProvider>);
+  const btn = (name: string) => screen.getByRole("button", { name }) as HTMLButtonElement;
+  it("08-ab2 / 08-g3: with no rule the two buttons wait and say why in view; a chip alone is a rule, so Save works and keeps it", async () => {
+    mount(); await ready();
+    expect(btn("Save screen").disabled).toBe(true);
+    expect(btn("Tell me when a company joins").disabled).toBe(true);
+    const why = screen.getByTestId("ssw-saveh");
+    expect(why.textContent).toBe("Add a rule first to save this screen or get messages.");
+    expect(btn("Save screen").getAttribute("aria-describedby")).toBe(why.id);
+    expect(btn("Save screen").getAttribute("title")).toBeNull();          // the reason was only this hover title
+    fireEvent.click(chip("F-score 7 or more"));
+    await waitFor(() => expect(btn("Save screen").disabled).toBe(false));
+    expect(screen.queryByTestId("ssw-saveh")).toBeNull();
+    fireEvent.click(btn("Save screen"));
+    fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "Clean books" } });
+    fireEvent.click(btn("Save"));
+    const saved = JSON.parse(localStorage.getItem("finlit-saved-screens") || "[]");
+    expect(saved[0].name).toBe("Clean books");
+    expect(saved[0].state.ranges).toEqual({ piotroski_f: { min: 7 } });   // the chip's own filter, which the saved-screen messages read too
+  });
+  it("08-d2: a check column's (i) opens its explanation on a click (it had the text only in a title)", async () => {
+    mountI(); await ready();
+    fireEvent.click(chip("F-score 7 or more"));
+    await waitFor(() => expect(heads()).toContain("Sort by Piotroski F"));
+    const i = screen.getByRole("button", { name: "What is Piotroski F-score?" });
+    fireEvent.click(i);
+    await waitFor(() => expect(document.querySelector(".pop:not([hidden])")?.textContent).toContain(TIP.f));
+    expect(last().sort.key).not.toBe("piotroski_f");                       // the click did not sort the column
+  });
+  it("08-ab4: Saved screens opens My screens itself (one tap), and a delete can be undone", async () => {
+    mount(); await ready();
+    fireEvent.click(chip("Z-score above 2.99"));
+    await waitFor(() => expect(btn("Save screen").disabled).toBe(false));
+    fireEvent.click(btn("Save screen"));
+    fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "Strong books" } });
+    fireEvent.click(btn("Save"));
+    fireEvent.click(screen.getByRole("button", { name: /Saved screens/ }));
+    const mine = await screen.findByRole("tab", { name: /My screens/ });
+    expect(mine.getAttribute("aria-selected")).toBe("true");                // it opened on Everyday
+    const before = JSON.parse(localStorage.getItem("finlit-saved-screens") || "[]").map((x: { name: string }) => x.name);
+    expect(before).toContain("Strong books");
+    fireEvent.click(screen.getByRole("button", { name: "Delete Strong books" }));
+    expect(JSON.parse(localStorage.getItem("finlit-saved-screens") || "[]").map((x: { name: string }) => x.name)).not.toContain("Strong books");
+    const undo = screen.getByTestId("xsp-undo");
+    expect(undo.textContent).toContain("Deleted “Strong books”.");
+    expect(ui.toast).toHaveBeenLastCalledWith("Deleted “Strong books”. Undo is under My screens.");
+    fireEvent.click(within(undo).getByRole("button", { name: "Undo" }));
+    expect(JSON.parse(localStorage.getItem("finlit-saved-screens") || "[]").map((x: { name: string }) => x.name)).toEqual(before);   // back in its place
+    expect(screen.queryByTestId("xsp-undo")).toBeNull();
+    expect(screen.getByRole("button", { name: "Delete Strong books" })).toBeTruthy();
   });
 });

@@ -17,6 +17,26 @@ export const TOPICS: { id: string; label: string; groups: string[] }[] = [
   { id: "risk", label: "Risk & quality", groups: ["flags"] },
 ];
 const KNOWN = new Set(TOPICS.flatMap((t) => t.groups));
+/** Task #660 T (08-i): one line on what each group's filters show, behind the shared (i) beside the group's name. Describes; never says what to pick. */
+export const GROUP_SAYS: Record<string, string> = {
+  size: "Size & price: how big the company is (market cap) and where its share price stands.",
+  returns: "Returns: how much the share price has moved over a day, a month, a year and longer.",
+  valuation: "Valuation: how expensive the share is against profits, book value, sales or cash.",
+  profitability: "Profitability: how much profit the company makes from its sales and from the money in the business.",
+  growth: "Growth: how fast sales, profit and earnings per share have grown over the years.",
+  quarterly: "Quarterly results: sales, profit and earnings per share in the latest quarter, and against the same quarter a year before.",
+  health: "Financial health: how much the company borrows against what it owns and earns.",
+  liquidity: "Liquidity: whether the company has enough cash and short-term assets to pay what falls due within a year.",
+  solvency: "Solvency: how much of what the company owns is paid for with borrowed money.",
+  efficiency: "Efficiency: how quickly the company turns its assets, stock and money owed to it into sales and cash.",
+  ownership: "Ownership: who holds the shares: promoters, foreign and domestic institutions, and the public.",
+  events: "Company events: dividends, bonus issues, splits and similar actions over recent years.",
+  flags: "Red flags: signs in the accounts that deserve a closer look, such as losses, weak cash flow or high debt.",
+  banks: "Banks & lenders: the figures that apply to banks and finance companies, whose accounts read differently.",
+  trading: "Volume, range & trend: how much the share trades and where its price sits in its recent range.",
+  checks: "Accounting checks: three published scores read from the accounts (Piotroski F, Beneish M and Altman Z).",
+  prism: "FinLit Prism: the company's score from FinLit Prism and its parts.",
+};
 
 /** The groups under their topics; groups the map does not know go under "Other rules", in catalogue order. */
 export function topicsOf<G extends { id: string }>(groups: G[]): { id: string; label: string; groups: G[] }[] {
@@ -81,6 +101,7 @@ export function RuleTopics({ groups, q, has, show, hide, range, ask, rangedKeys 
             const on = all.filter(isOn).length, isOpen = t ? true : !!open[g.id];
             return (
               <div key={g.id} className={"srt-acc" + (isOpen ? " is-open" : "") + (on ? " is-on" : "")}>
+                <div className="srt-ahw">
                 <button type="button" className="srt-ah" id={`srt-a-${g.id}`} aria-expanded={isOpen} aria-controls={`srt-b-${g.id}`}
                   onClick={() => !t && setOpen((o) => ({ ...o, [g.id]: !o[g.id] }))}>
                   <span className="srt-at">{g.label}</span>
@@ -88,6 +109,8 @@ export function RuleTopics({ groups, q, has, show, hide, range, ask, rangedKeys 
                   <small className="srt-n" aria-label={t ? `${list.length} of ${all.length} filters match` : `${all.length} filters`}>{t ? `${list.length} of ${all.length}` : all.length}</small>
                   <Icon name="chevronDown" size={16} className="srt-car" />
                 </button>
+                {GROUP_SAYS[g.id] && <Info g={{ key: "srt-g." + g.id, label: g.label, what: GROUP_SAYS[g.id] }} />}
+                </div>
                 {isOpen && <ul className="srt-b" id={`srt-b-${g.id}`} role="region" aria-labelledby={`srt-a-${g.id}`}>
                   {list.map((m) => {
                     const on = isOn(m), rOpen = !!ranged[m.key], cb = `srt-c-${m.key}`, rid = `srt-r-${m.key}`;

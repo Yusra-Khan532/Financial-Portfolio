@@ -2,6 +2,7 @@
 // exit multiple or discount rate (implied return) the company must deliver for that price to be justified. A pure function of its inputs: no side effects, no network,
 // so the same code runs for the live fields, the miss scenarios and the grid. It describes what the price assumes; it predicts nothing and gives no rating.
 
+import { trueMinus } from "./calcFormat";
 export type RvInputs = {
   rev0: number;          // last full-year revenue, ₹ crore
   margin0: number;       // EBITDA margin today, % of revenue
@@ -77,7 +78,7 @@ export function solve(i: RvInputs, mode: SolveMode): Solved {
   if (fhi === 0) return { value: hi, why: null };
   if (flo * fhi > 0) {
     const above = mode === "return" ? flo < 0 : flo > 0;   // the projection already exceeds the price even at the low end (or, for the return, below it at the low rate)
-    return { value: null, why: mode === "return" ? `No return between ${lo0}% and ${hi0}% matches this price with these assumptions.` : `No ${name} between ${lo0} and ${hi0}${mode === "multiple" ? "x" : "%"} justifies this price with the other inputs held fixed (${above ? "even the lowest value already gives more than the price" : "even the highest value falls short of the price"}).` };
+    return { value: null, why: mode === "return" ? `No return between ${trueMinus(lo0)}% and ${trueMinus(hi0)}% matches this price with these assumptions.` : `No ${name} between ${trueMinus(lo0)} and ${trueMinus(hi0)}${mode === "multiple" ? "x" : "%"} justifies this price with the other inputs held fixed (${above ? "even the lowest value already gives more than the price" : "even the highest value falls short of the price"}).` };
   }
   for (let k = 0; k < 90; k++) {
     const mid = (lo + hi) / 2, fm = f(mid);

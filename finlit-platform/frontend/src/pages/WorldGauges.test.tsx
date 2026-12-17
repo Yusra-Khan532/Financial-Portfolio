@@ -53,13 +53,15 @@ const wrap = (el: ReactElement, path = "/world/gauges") => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
     <MemoryRouter initialEntries={[path]}><Routes><Route path="/world/gauges" element={el} /></Routes></MemoryRouter>
   </QueryClientProvider>);
-const tile = (name: string) => screen.getByRole("heading", { level: 3, name }).closest("article")!;
+// task #660 part R (24-i2): each gauge's name carries the shared i, so a heading's accessible name is "<name> i" (and its text "<name>i")
+const named = (name: string) => (n: string) => [name, name + " i"].includes(n) || n === name.replace(/i$/, " i");
+const tile = (name: string) => screen.getByRole("heading", { level: 3, name: named(name) }).closest("article")!;
 
 describe("FinLit gauges page (task #581)", () => {
   it("is titled FinLit gauges and shows one tile per gauge with its figure, as-of date, credit line and method", async () => {
     wrap(<WorldGaugesPage />);
     expect(await screen.findByRole("heading", { level: 1, name: "FinLit gauges" })).toBeTruthy();
-    const on = (await screen.findByRole("heading", { level: 3, name: "Overnight India signal" })).closest("article")!;
+    const on = (await screen.findByRole("heading", { level: 3, name: named("Overnight India signal") })).closest("article")!;
     expect(within(on).getByText("+0.39%")).toBeTruthy();
     expect(within(on).getByText("4 Dec 2026")).toBeTruthy();
     expect(within(on).getByText("Computed by FinLit from Yahoo Finance chart endpoint")).toBeTruthy();
@@ -153,5 +155,15 @@ describe("gauge wording (lib/gauges.ts)", () => {
     for (const m of part.matchAll(/^\.([\w-]+)/gm)) expect(m[1].startsWith("wd-")).toBe(true);
     expect(part).not.toMatch(/font-size:\s*\d/);
     expect(part).not.toMatch(/border-radius:\s*\d+px/);
+  });
+});
+
+// Task #660 part R (24-i2): each gauge's title carries the shared i with one line on what it reads and what high and low mean.
+describe("task #660 R: gauge i buttons", () => {
+  it("every gauge title has the shared i", async () => {
+    wrap(<WorldGaugesPage />);
+    const h = await screen.findByRole("heading", { level: 3, name: named("Overnight India signal") });
+    expect(within(h).getByRole("button", { name: "What is Overnight India signal?" })).toBeTruthy();
+    expect(document.querySelectorAll(".wd-g-name").length).toBe(document.querySelectorAll(".wd-g-name button.info").length);
   });
 });

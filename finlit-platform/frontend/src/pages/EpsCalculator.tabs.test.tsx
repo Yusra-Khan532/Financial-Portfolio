@@ -92,9 +92,11 @@ describe("EPS calculator tabs (task #184)", () => {
     expect(screen.getByRole("tab", { name: /Inputs/ }).getAttribute("aria-selected")).toBe("true");
   });
 
-  it("every tab has its (i)", () => {
+  // task #660 T (19-if4) changed this: every tab had an (i); the tabs now carry none (the (i) stay on the inputs and results)
+  it("no tab carries an (i)", () => {
     open();
-    for (const t of ["Inputs", "Scenarios & valuation", "Sensitivity", "Charts", "Export"]) expect(screen.getByRole("button", { name: `What is the ${t} tab?` })).toBeTruthy();
+    for (const t of ["Inputs", "Scenarios & valuation", "Sensitivity", "Charts", "Export"]) expect(screen.queryByRole("button", { name: `What is the ${t} tab?` })).toBeNull();
+    expect(document.querySelectorAll(".eps-tabs .info")).toHaveLength(0);
   });
 
   it("How to use sits with the title, is closed by default, opens four numbered steps and closes on a second click", () => {

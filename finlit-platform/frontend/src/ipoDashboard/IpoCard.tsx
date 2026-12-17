@@ -4,6 +4,10 @@
 import type { CSSProperties } from "react";
 import { crore, daysBetween, fmtDate, fmtDay, gmpText, inr, initials, isUrgent, journey, lots, nextEvent, price, priceLabel, subsWidth, type Issue } from "./model";
 import { I, Icon, Meter, Tile, Tip } from "./parts";
+import { Info } from "../components/Info";
+
+/** Task #660 part R (27-i2): the site's one i beside "Subscribed", with the pack's text. */
+const SUBSCRIBED = { key: "ipo-subscribed", label: "Subscribed (×)", what: "How many times the shares on offer were applied for." };
 
 function pill(today: string, i: Issue): [string, string] {
   if (i.status === "open") return isUrgent(today, i) ? ["var(--ipd-warn)", "var(--ipd-warnT)"] : ["var(--ipd-pos)", "var(--ipd-posT)"];
@@ -62,7 +66,7 @@ export function IpoCard({ ipo: i, today, index, watched, inCompare, compareFull,
       </span>
       <span className="ipd-foot ipd-cb">
         <span className="ipd-foot__main">
-          <span className="ipd-foot__k">{upcoming ? "Bidding opens" : "Subscribed"}</span>
+          <span className="ipd-foot__k">{upcoming ? "Bidding opens" : <>Subscribed<span className="ipd-act ipd-fi"><Info g={SUBSCRIBED} /></span></>}</span>
           <span className="ipd-foot__v ipd-num" style={{ color: upcoming || subs == null ? "var(--ipd-tx)" : subs >= 1 ? "var(--ipd-pos)" : "var(--ipd-warn)" }}>
             {upcoming ? fmtDay(i.opensOn) : subs == null ? "—" : subs.toFixed(2) + "x"}</span>
           {!upcoming && (subs == null ? <span className="ipd-foot__s">Bid count not recorded yet</span> : <Meter width={subsWidth(subs)} className="ipd-meter--card" />)}

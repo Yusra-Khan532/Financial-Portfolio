@@ -6,7 +6,7 @@
 import type { MetricInfo, ResultRow } from "../../lib/proscreen";
 import { NOT_USED, TIP, mn } from "../../stock/p2/AccountingChecks";
 import { nf } from "../../lib/format";
-import { InfoButton } from "../../components/InfoButton";
+import { Info } from "../../components/Info";
 import "../../styles/p2-checks.css";
 
 export const P2_KEYS = ["piotroski_f", "beneish_m", "altman_z"] as const;  // gitleaks:allow
@@ -49,8 +49,10 @@ export function ChecksBar({ on, toggle, n, of, locked }: { on: ChipId[]; toggle:
 }
 
 /** NEW and ⓘ beside a check's sortable header. */
+/** Task #660 T (08-d2): the (i) is the shared Info, so a click or a tap opens the check's explanation (the InfoButton here had it only in its title). */
+const HEAD_NAME: Record<P2Key, string> = { piotroski_f: "Piotroski F-score", beneish_m: "Beneish M-score", altman_z: "Altman Z-score" };
 export function HeadTag({ k }: { k: P2Key }) {
-  return <span className="p2-root" data-p2="checks-th"><span className="p2-new">New</span><InfoButton className="p2-i" title={TIP_OF[k]} label={`About this column: ${TIP_OF[k]}`} onClick={(e) => e.stopPropagation()} /></span>;
+  return <span className="p2-root" data-p2="checks-th" onClick={(e) => e.stopPropagation()}><span className="p2-new">New</span><Info g={{ key: "p2-" + k, label: HEAD_NAME[k], what: TIP_OF[k] }} /></span>;
 }
 
 /** A check's cell: F as a small badge; M and Z to two decimals; "n/a" for a bank or finance company; "–" when the figures are not there. */
