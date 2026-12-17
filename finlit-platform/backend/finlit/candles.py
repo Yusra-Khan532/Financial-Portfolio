@@ -11,6 +11,7 @@ A company with no Dhan row, or with too few candles, keeps the provider's series
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import time
 from datetime import date, timedelta
@@ -66,11 +67,98 @@ def merge(provider: Any, candles: List[dict]) -> Dict[str, List[dict]]:
     return {"price": older + new}
 
 
+# Task #659, fault 6 (the team's check of 17 Dec 2026): the charts of TECHM and SPAL showed a crash that did not happen. The nightly load fetches only the
+# sessions since a company's last stored day, so the days before a bonus or split stay at the old price. Each action here is confirmed from the exchange
+# announcement as reported in the press, never guessed from the prices: (ex-date near, price ratio, what it was). A stored series is put on today's footing
+# only where it really falls by about that ratio within ACTION_DAYS of the date.
+ACTIONS: Dict[str, List[tuple]] = {
+    "TECHM": [("2026-11-30", 2.0, "1:1 bonus, record date 30 Nov 2026")],
+    "SPAL": [("2026-12-10", 5.0, "1:5 split, record date 10 Dec 2026")],
+}
+ACTION_DAYS = 15        # the stored fall may sit a few sessions from the record date (the ex-date, a late load)
+ACTION_FIT = 0.15       # the fall must be within 15% of the action's ratio
+FALL_FLAG = 0.6         # a one-day close below 60% of the one before (a fall of more than 40%) is flagged for a check
+
+
+def adjust(symbol: str, s: Dict[str, list]) -> Dict[str, list]:
+    """Task #659, fault 6: the series {"t", "o", "h", "l", "c", "v", ...} with the days before a recorded bonus or split divided by its ratio (volumes
+    multiplied), when the series still holds the unadjusted fall. Unchanged otherwise (a series already adjusted has no such fall)."""
+    acts = ACTIONS.get(str(symbol or "").upper())
+    t, c = (s or {}).get("t") or [], (s or {}).get("c") or []
+    if not acts or len(t) < 2 or len(c) != len(t):
+        return s
+    out = s
+    for ex, ratio, _ in acts:
+        ex_d = date.fromisoformat(ex)
+        for i in range(1, len(t)):
+            a, b = out["c"][i - 1], out["c"][i]
+            if not a or not b or abs(date.fromisoformat(str(t[i])[:10]) - ex_d).days > ACTION_DAYS:
+                continue
+            if abs((a / b) / ratio - 1) <= ACTION_FIT:
+                out = {k: (list(v) if isinstance(v, list) else v) for k, v in out.items()}
+                for k in ("o", "h", "l", "c"):
+                    col = out.get(k)
+                    if isinstance(col, list):
+                        for j in range(i):
+                            if isinstance(col[j], (int, float)):
+                                col[j] = round(col[j] / ratio, 2)
+                vol = out.get("v")
+                if isinstance(vol, list):
+                    for j in range(i):
+                        if isinstance(vol[j], (int, float)):
+                            vol[j] = int(round(vol[j] * ratio))
+                break
+    return out
+
+
+def adjust_rows(symbol: str, rows: List[dict]) -> List[dict]:
+    """adjust() for rows of {day, open, high, low, close, volume, ...}."""
+    if str(symbol or "").upper() not in ACTIONS or len(rows) < 2:
+        return rows
+    s = {"t": [r["day"].isoformat() if hasattr(r["day"], "isoformat") else str(r["day"]) for r in rows],
+         "o": [r.get("open") for r in rows], "h": [r.get("high") for r in rows], "l": [r.get("low") for r in rows],
+         "c": [r.get("close") for r in rows], "v": [r.get("volume") for r in rows]}
+    a = adjust(symbol, s)
+    if a is s:
+        return rows
+    return [{**r, "open": a["o"][k], "high": a["h"][k], "low": a["l"][k], "close": a["c"][k], "volume": a["v"][k]} for k, r in enumerate(rows)]
+
+
+def falls(t: List[str], c: List[Any], limit: float = FALL_FLAG) -> List[tuple]:
+    """The one-day falls of more than 40% in a series: [(day before, close, day, close)]."""
+    return [(t[i - 1], c[i - 1], t[i], c[i]) for i in range(1, len(t)) if c[i - 1] and c[i] and c[i] / c[i - 1] < limit]
+
+
+async def big_falls(store, days: int = 400) -> List[dict]:
+    """Task #659, fault 6: every company whose stored candles hold a one-day fall of more than 40% in the last `days` that no recorded action explains,
+    for a check (a bonus or split not adjusted, or a real crash). Read-only."""
+    async with store.pool.acquire() as conn:
+        recs = await conn.fetch(
+            "SELECT symbol, day, close, prev_day, prev FROM (SELECT symbol, day, close, lag(close) OVER w AS prev, lag(day) OVER w AS prev_day FROM daily_candles "
+            "WHERE day >= $1 AND close > 0 WINDOW w AS (PARTITION BY symbol ORDER BY day)) x WHERE prev > 0 AND close < prev * $2 ORDER BY symbol, day",
+            date.today() - timedelta(days=days), FALL_FLAG)
+    out = []
+    for r in recs:
+        acts = ACTIONS.get(r["symbol"]) or []
+        if any(abs((r["day"] - date.fromisoformat(ex)).days) <= ACTION_DAYS and abs((r["prev"] / r["close"]) / ratio - 1) <= ACTION_FIT for ex, ratio, _ in acts):
+            continue
+        out.append({"symbol": r["symbol"], "from": r["prev_day"].isoformat(), "fromClose": float(r["prev"]), "day": r["day"].isoformat(), "close": float(r["close"]),
+                    "fall": round(100 * (1 - float(r["close"]) / float(r["prev"])), 1)})
+    return out
+
+
+def overlap_moved(stored: Dict[date, float], rows: List[dict], tol: float = 0.02) -> bool:
+    """Task #659, fault 6: the provider's candles for days already stored disagree with them by more than `tol` on the median (it has put its history
+    on a new footing after a bonus or split), so the whole history is loaded again instead of only the new days."""
+    ratios = [float(r["close"]) / stored[r["day"]] for r in rows if r.get("day") in stored and stored[r["day"]] and r.get("close")]
+    return len(ratios) >= 2 and abs(median(ratios) - 1) > tol
+
+
 async def rows_for(store, symbol: str, days: int = DEFAULT_DAYS) -> List[dict]:
     async with store.pool.acquire() as conn:
         recs = await conn.fetch("SELECT day, open, high, low, close, volume, exch FROM daily_candles WHERE symbol = $1 AND day >= $2 ORDER BY day",
                                 symbol.upper(), date.today() - timedelta(days=days))
-    return [dict(r) for r in recs]
+    return adjust_rows(symbol, [dict(r) for r in recs])
 
 
 async def apply(store, bundle: dict, symbol: str) -> Optional[str]:
@@ -96,7 +184,7 @@ async def bulk(store, symbols: List[str], days: int = 400) -> Dict[str, Dict[str
     for r in recs:
         o = out.setdefault(r["symbol"], {"t": [], "o": [], "h": [], "l": [], "c": [], "v": [], "exch": r["exch"]})
         o["t"].append(r["day"].isoformat()); o["o"].append(r["open"]); o["h"].append(r["high"]); o["l"].append(r["low"]); o["c"].append(r["close"]); o["v"].append(r["volume"])
-    return out
+    return {sym: adjust(sym, o) for sym, o in out.items()}
 
 
 async def newest_session(store, min_companies: int = 50) -> Optional[str]:
@@ -156,6 +244,15 @@ async def refresh(store, dhan, symbols: Optional[List[str]] = None, days: int = 
             start = (last[sym] - timedelta(days=5)) if last.get(sym) else today - timedelta(days=days)
             try:
                 rows = await dhan.daily(sid, seg, start, today + timedelta(days=1))
+                if last.get(sym) and rows:      # task #659, fault 6: the provider moved its history (a bonus or split): load all of it again
+                    async with store.pool.acquire() as conn:
+                        had = {r["day"]: float(r["close"]) for r in await conn.fetch(
+                            "SELECT day, close FROM daily_candles WHERE symbol = $1 AND day >= $2 AND close > 0", sym, start)}
+                    if overlap_moved(had, rows):
+                        log.warning("daily candles of %s moved on days already stored (a bonus or split): loading its whole history again", sym)
+                        await asyncio.sleep(CALL_GAP)
+                        rows = await dhan.daily(sid, seg, today - timedelta(days=days), today + timedelta(days=1))
+                        out["reloaded"] = out.get("reloaded", 0) + 1
             except Exception:
                 log.exception("daily candles failed for %s", sym); out["failed"] += 1
                 await asyncio.sleep(CALL_GAP)
@@ -174,4 +271,17 @@ async def refresh(store, dhan, symbols: Optional[List[str]] = None, days: int = 
                 out["loaded"] += 1; out["rows"] += len(rows); out["nse" if exch == "NSE" else "bse"] += 1
             await asyncio.sleep(CALL_GAP)
     out["newestSession"] = await newest_session(store)
+    try:        # task #659, fault 6: one-day falls of more than 40% no recorded action explains, kept for a check (never stops the job)
+        flagged = await big_falls(store)
+        out["bigFalls"] = len(flagged)
+        out["bigFallNames"] = sorted({f["symbol"] for f in flagged})[:40]
+        await store.redis.set(FALLS_KEY, json.dumps({"checked": today.isoformat(), "falls": flagged}), ex=8 * 86400)
+        if flagged:
+            log.warning("daily candles: %d one-day falls of more than 40%% to check (bonus or split not adjusted, or a real fall): %s",
+                        len(flagged), ", ".join(out["bigFallNames"]))
+    except Exception:
+        log.warning("daily candles: the big-fall check was not made", exc_info=True)
     return out
+
+
+FALLS_KEY = "cdl:falls"

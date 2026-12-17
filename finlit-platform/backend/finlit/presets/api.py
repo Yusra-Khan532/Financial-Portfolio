@@ -988,11 +988,21 @@ async def prices_route(request: Request, pid: str):
     syms = [x.strip().upper() for x in (request.query_params.get("symbols") or "").split(",") if x.strip()][:PRICES_MAX]
     store = request.app.state.store
     out: Dict[str, Optional[dict]] = {}
+    # Task #659, fault 5 (the team's check of 17 Dec 2026: 818 of 1,322 list companies showed "Chart is being prepared" while their own page had a chart):
+    # the exchange candles the company page and the chart-pattern scans are drawn from come first, then the series the pattern job keeps.
+    from .. import candles as exch
+    try:
+        chart = await exch.bulk(store, syms, 400) if syms else {}
+    except Exception:
+        log.warning("chart wall: exchange candles not read", exc_info=True)
+        chart = {}
     for sym in syms:
-        try:
-            sr = await candles_mod.series(store, sym)
-        except Exception:
-            sr = None
+        sr = chart.get(sym)
+        if not sr or len(sr.get("t") or []) < 2:
+            try:
+                sr = await candles_mod.series(store, sym)
+            except Exception:
+                sr = None
         t = (sr or {}).get("t") or []
         if len(t) < 2:
             out[sym] = None

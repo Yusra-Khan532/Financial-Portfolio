@@ -783,6 +783,13 @@ async def refresh_presets(store, settings=None) -> dict:
             except Exception as exc:
                 log.exception("preset %s %s failed", p.id, combo)
                 failed.append(f"{p.id}:{type(exc).__name__}")
+    chart_note: dict = {}
+    try:        # task #659, fault 5: the companies on tonight's lists with no chart series get one; never stops the lists
+        listed = sorted({str(r.get("symbol")) for _, b in on_lists for r in ((b or {}).get("exportRows") or (b or {}).get("rows") or []) if r.get("symbol")})
+        chart_note = await pat_mod.fill_charts(store, settings, listed)
+    except Exception as exc:
+        log.exception("chart series of the listed companies not filled")
+        chart_note = {"chartsError": type(exc).__name__}
     ema9_note: dict = {}
     try:        # task #659 (owner's decision, 18 Dec): how many pass the 9 EMA list before and after its three new rules, in the run's record
         ema9_note = {"ema9Rule": ema9_counts(fr)}
@@ -813,7 +820,7 @@ async def refresh_presets(store, settings=None) -> dict:
     summary = {"asOf": fr.as_of.isoformat(), "listDayFromCandles": fr.market.day is not None, "coverage": fr.market.loaded, "closesSig": fr.market.sig, "busiest": fr.market.busiest, "notTradedLeftOff": len(fr.not_traded_off), "results": done, "failed": failed, "themeTagged": len(fr.tags), "themeLabelsUnmatched": theme_map.unmatched_labels(fr.t.sector_label),
             "benchReady": bench_ready, "sectorsAsOf": fr.sector_dates.get("sectors"), "heldStale": sorted(set(held)), "marketLine": fr.market_line,
             "nifty500_6m": fr.nifty500_6m, "nifty500Day": fr.nifty500_day, "nifty500Late": getattr(fr, "nifty500_late", False), "trendDay": fr.trend_day, **low_vol_note(fr), **fr.fresh_note,
-               "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **ema9_note, **history_note}
+               "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **chart_note, **ema9_note, **history_note}
     try:        # the night's summary (counts and notes only) for the self-check page: why a pattern run was held, how many companies were left out, ...
         async with store.pool.acquire() as conn:
             await conn.execute("INSERT INTO preset_meta (key, value) VALUES ('last_run', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value=$1::jsonb, updated_at=now()",
