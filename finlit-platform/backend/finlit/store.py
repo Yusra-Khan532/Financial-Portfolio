@@ -48,7 +48,7 @@ def house_dates(body: bytes, etag: str) -> Tuple[bytes, str]:
 
 log = logging.getLogger("finlit.store")
 MIGRATIONS = Path(__file__).parent / "migrations"
-SEARCH_KEY = "search-index:v3"   # v3 (23 Nov 2026, task #336): the list carries each company's NSE industry (`industries`, `ind`); v2 added `bseId`. A new key makes every server build it at once
+SEARCH_KEY = "search-index:v4"   # v4 (17 Dec 2026, task #750): NSE's 12 macro sectors and industries from the stored classification; v3 (23 Nov 2026, task #336): the list carries each company's NSE industry (`industries`, `ind`); v2 added `bseId`. A new key makes every server build it at once
 STOCK_TTL = 6 * 3600
 SEARCH_TTL = 6 * 3600   # the name list (~350 KB read from Postgres to build); a load or a universe refresh drops it sooner
 QUOTE_SYMBOLS_KEY = "quotes:symbols"   # who the minute-by-minute quote job updates: the list changes when a report is first loaded or pruned, not every minute
@@ -1312,6 +1312,7 @@ class Store:
                 """SELECT c.symbol, c.name, c.nse_code, c.bse_code,
                           EXISTS(SELECT 1 FROM snapshots s WHERE s.symbol = c.symbol AND s.section = 'summary') AS ready,
                           COALESCE(NULLIF(m.macro_sector, ''), NULLIF(m.sector, ''), NULLIF(c.sector, '')) AS sector,
+                          NULLIF(k.macro_sector, '') AS cls_macro, NULLIF(k.industry, '') AS cls_industry,
                           COALESCE(NULLIF(l.market_cap, 0), x.market_cap)::float8 AS mcap,
                           COALESCE((SELECT n.isin FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol = c.nse_code AND c.nse_code <> '' AND n.isin IS NOT NULL
                                      ORDER BY (n.series = 'EQ') DESC, n.series LIMIT 1),
@@ -1321,6 +1322,7 @@ class Store:
                             ORDER BY b.symbol LIMIT 1) AS bse_id
                    FROM companies c
                    LEFT JOIN listing_quotes l ON l.symbol = c.symbol
+                   LEFT JOIN company_classification k ON k.symbol = c.symbol
                    LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap > 0 ORDER BY updated_at DESC LIMIT 1) x ON true
                    LEFT JOIN LATERAL (SELECT macro_sector, sector FROM scores WHERE symbol = c.symbol AND model = 'v1'
                                       ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) m ON true
@@ -1421,20 +1423,33 @@ class Store:
         return status
 
 
+def _get(row, name: str):
+    """A column of a database row, or None when the row does not carry it (a test hands plain rows)."""
+    try:
+        return row[name]
+    except (KeyError, IndexError):
+        return None
+
+
 def _search_body(rows) -> Tuple[bytes, bytes]:
     """The search list's JSON and its gzip copy from the companies query (runs in a worker thread: Store.search_index)."""
     from .looplag import off_loop
     off_loop("search index body")
+    # Task #750 (search pack 05, D-01 and D-02): the sector is one of NSE's 12 macro sectors and the industry one of NSE's industries, read first from the
+    # stored classification (company_classification, task #192: placed for about 5,800 companies), else from NSE's quote pages (industry) or the older
+    # mixed field mapped to its macro sector (" Industrials", "SERVICES", "Banks" -> Financial Services). A name that cannot be placed is unknown (-1),
+    # never shown as a sector of its own. Before: 32 sector names (duplicates, stray spaces, one-company groups) and 3,248 companies without industry.
+    from .taxonomy import industry_name, macro_of, quote_pages
+    sec_of = [_get(r, "cls_macro") or macro_of(r["sector"]) for r in rows]
     counts: dict = {}
-    for r in rows:
-        if r["sector"]:
-            counts[r["sector"]] = counts.get(r["sector"], 0) + 1
+    for v in sec_of:
+        if v:
+            counts[v] = counts.get(v, 0) + 1
     sectors = sorted(counts, key=lambda k: (-counts[k], k))      # code 0 = the sector with most companies
     code = {name: i for i, name in enumerate(sectors)}
-    # task #336: each company's NSE industry (NSE's quote pages, the classification Sector Pulse groups by), as a table of names and a code per row
-    from .taxonomy import quote_pages
+    # task #336: each company's NSE industry (the classification Sector Pulse groups by), as a table of names and a code per row
     nse_ind = quote_pages()
-    ind_of = [nse_ind.get(str(r["symbol"]).upper()) or nse_ind.get(str(r["nse_code"] or "").upper()) for r in rows]
+    ind_of = [_get(r, "cls_industry") or industry_name(nse_ind.get(str(r["symbol"]).upper()) or nse_ind.get(str(r["nse_code"] or "").upper())) for r in rows]
     icount: dict = {}
     for v in ind_of:
         if v:
@@ -1443,7 +1458,7 @@ def _search_body(rows) -> Tuple[bytes, bytes]:
     icode = {name: i for i, name in enumerate(industries)}
     ind = [icode.get(v, -1) if v else -1 for v in ind_of]     # -1: industry not known
     out, sec, mc, isin, bse_id = [], [], [], [], []
-    for r in rows:
+    for r, sector in zip(rows, sec_of):
         isin.append(r["isin"] or "")
         bid = (r["bse_id"] or "").strip().upper()
         bse_id.append(bid if bid and bid not in (r["symbol"], r["nse_code"], r["bse_code"]) else "")   # only when it adds a name the row lacks      # the current ISIN: the exchanges' (NSE, else BSE), else the funds' disclosure files ("" when none knows it); task #128
@@ -1451,7 +1466,7 @@ def _search_body(rows) -> Tuple[bytes, bytes]:
         if r["nse_code"] and r["nse_code"] != r["symbol"]:
             row.append(r["nse_code"])
         out.append(row)
-        sec.append(code.get(r["sector"], -1))                       # -1: sector not known
+        sec.append(code.get(sector, -1) if sector else -1)          # -1: sector not known
         mc.append(int(math.ceil(r["mcap"])) if r["mcap"] and r["mcap"] > 0 else 0)   # market value in rupees crore, rounded up (every band edge is a whole number, so the band is unchanged); 0: not known
     body = dumps({"fields": ["symbol", "name", "bse", "ready", "nse"], "rows": out, "sectors": sectors, "sec": sec, "mc": mc, "isin": isin, "bseId": bse_id,
                   "industries": industries, "ind": ind})

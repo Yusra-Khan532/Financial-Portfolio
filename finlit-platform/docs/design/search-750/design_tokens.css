@@ -1,0 +1,36 @@
+/* FinLit search panel — design tokens (light + dark). Same values as the dashboard pack plus the search-specific ones at the end. */
+:root{
+  color-scheme:light;
+  --bg:#f5f0e4;--surface:#fdfbf6;--surface-2:#efe8d7;--soft:#f7f3ea;--hover:#f6efe0;--sel:#f1e6c8;
+  --border:#ddd3bd;--border-soft:#e9e1cf;--border-strong:#b09d72;
+  --ink:#1c1a15;--ink-2:#4a463b;--muted:#5f574a;--faint:#6a6354;
+  --gold:#7a5b16;--gold-2:#c9a24e;--gold-bg:#fbf0d4;
+  --green:#1f6b49;--green-2:#1f7a55;--green-bg:#e8efe6;
+  --red:#a12e26;--red-2:#a12e26;--red-bg:#fbe4e4;
+  --amber:#8f5400;--amber-bg:#fbeedd;
+  --teal:#12727a;--teal-bg:#e2f0f0;
+  --on-accent:#fff;--mark:#f6e3a8;--scrim:rgba(28,24,14,.42);
+  --s-strong:#17583b;--s-healthy:#1f6b49;--s-average:#7a5b16;--s-weak:#8f4a0e;--s-poor:#a12e26;
+  --serif:"Source Serif 4 Variable","Source Serif 4",Georgia,serif;
+  --sans:"Inter Variable",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow-lg:0 24px 64px rgba(28,26,21,.22),0 2px 6px rgba(28,26,21,.08);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#173125;--surface:#0d1b15;--surface-2:#14241d;--soft:#14241d;--hover:#172b22;--sel:#20382d;
+  --border:#254135;--border-soft:#1f382d;--border-strong:#39604f;
+  --ink:#f3eee2;--ink-2:#dce4de;--muted:#c3d0c7;--faint:#a6b8ad;
+  --gold:#e8c46a;--gold-2:#c6a76a;--gold-bg:#2c2814;
+  --green:#4ade80;--green-2:#22764f;--green-bg:#0f3a2a;
+  --red:#fca5a5;--red-2:#c2343d;--red-bg:#4a1d24;
+  --amber:#fdba74;--amber-bg:#4a2a12;
+  --teal:#7cc7d2;--teal-bg:#13343a;
+  --on-accent:#0d1b15;--mark:#5a4a1a;--scrim:rgba(0,0,0,.62);
+  --s-strong:#4ade80;--s-healthy:#86d9a8;--s-average:#e8c46a;--s-weak:#fdba74;--s-poor:#fca5a5;
+  --shadow-lg:0 24px 64px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4);
+}
+:root[data-theme="dark"]{--lgL:24%;--lgT:84%}
+/* search-specific */
+:root{--tsr-track:var(--surface-2);--lgL:90%;--lgT:28%}           /* trend ring track; logo-initials tile lightness */
+:root[data-theme="dark"]{--lgL:24%;--lgT:84%}
+/* trend ring fill: up = color-mix(--green-bg 70%), down = color-mix(--red-bg 70%), strong = full --green-bg / --red-bg, sideways = transparent */
