@@ -42,8 +42,8 @@ function draw(page: PageKey, search: string, o: Withheld = {}) {
   const went: string[] = [];
   const host: Host = {
     page, data: model, handoff: null,
-    go: (p, q) => { went.push(p + "?" + q); },
-    openCompany: () => {}, openGroup: () => {}, nav: (p) => { went.push(p); },
+    go: (p: PageKey, q: string) => { went.push(p + "?" + q); },
+    openCompany: () => {}, openGroup: () => {}, nav: (p: string) => { went.push(p); },
     alerts: { save: async () => true, bell: async () => true },
   } as unknown as Host;
   eng = createSectorPages(host);
