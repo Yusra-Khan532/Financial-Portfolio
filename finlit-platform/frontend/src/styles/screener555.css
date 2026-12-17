@@ -94,7 +94,7 @@
 /* ---------- S22. A trend shows its label only ---------- */
 .fl-tl { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: var(--ui-r-mark);
   font: 600 var(--ui-fs-12-5)/1.3 var(--sans); white-space: nowrap; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--muted); }
-.fl-tl > span { font-size: var(--ui-fs-11); }
+.fl-tl > span { font-size: var(--fs-12); }      /* task #660 (09-2): the trend arrows on the type scale's smallest step, as the sort arrows */
 .fl-tl.hi { color: var(--fl-up-ink); background: var(--fl-up-bg); }
 .fl-tl.hi.is-strong { color: var(--fl-up2-ink); background: var(--fl-up2-bg); }
 .fl-tl.lo { color: var(--fl-dn-ink); background: var(--fl-dn-bg); }

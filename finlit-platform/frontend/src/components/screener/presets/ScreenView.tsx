@@ -45,7 +45,8 @@ import { DateBar, ExpandLayer, FilterChips, FilterMenus, IndustryBoard, LeftDrop
 import { GroupTip, PRISM_TIP } from "../GroupTip";
 import { TrendChip, trendTitle } from "../TrendChip";
 import { ColumnsButton, type ColItem, type ColSection } from "./ColumnsPanel";
-import { OPT_COLS, SECTOR_KEYS, optOfKey, toggleOpt, toggleShow, useScreenCols, type OptCol, type OptDef, type ScreenCols, type ShowCol } from "../../../lib/screenCols";
+import { FigurePicker } from "./FigurePicker";
+import { OPT_COLS, SECTOR_KEYS, optOfKey, toggleFig, toggleOpt, toggleShow, useScreenCols, type OptCol, type OptDef, type ScreenCols, type ShowCol } from "../../../lib/screenCols";
 import { afterDot, capFirst } from "../../../lib/dots";
 import { AR_FOOTER, AR_GROUP, AR_LIST_INFO, AR_ON_FULL, PTS_KEYS, WIDTH_CLASS, arFund, arSummary, fromHighText, isAllRounder, keySpec, onText, ptsText, setupsText, shortLabel, verdictCell, wraps, type KeySpec } from "./listKey";
 import { pillarsOpen, usePillars } from "../../../lib/screenCols";
@@ -129,11 +130,11 @@ function ThemeCards({ themes, on, onPick }: { themes: Theme[]; on: string | null
 // ---------- the table (pack P5) ----------
 const HIDDEN = new Set(["symbol", "name", "stock", "badges", "rank", "position", "sector", "ret_1d"]);   // shown inside the Company and Price cells, not as columns of their own
 const sizeOf = (r: PresetRow) => { const m = r.market_cap; return typeof m !== "number" || !(m > 0) ? null : capBucket(m)?.short ?? null; };   // the site's one rule (lib/capBuckets.ts)
-type Group = "price" | "score" | "returns" | "list" | "after" | "sector" | "discover" | "screen";
+type Group = "price" | "score" | "returns" | "list" | "after" | "sector" | "discover" | "screen" | "mine";
 const groupOf = (c: PresetColumn): Group => {
   const b = (c.band ?? "").toLowerCase();
   return b.startsWith("price") ? "price" : b === "finlit prism" || b === "technical views" || b === "technical" ? "score" : b === "returns" ? "returns"
-    : b === "on this list" ? "list" : b === "after this list" ? "after" : b === "sector reading" ? "sector" : b === "from discover" ? "discover" : "screen";
+    : b === "on this list" ? "list" : b === "after this list" ? "after" : b === "sector reading" ? "sector" : b === "from discover" ? "discover" : b === "your figures" ? "mine" : "screen";
 };
 type Kind = "score" | "fund" | "tech";
 const kindOf = (c: PresetColumn): Kind | null => groupOf(c) !== "score" || c.key.startsWith("fl_") ? null : c.key === "prism_final" ? "score" : /_(st|lt)_score$/.test(c.key) ? "tech" : "fund";
@@ -240,7 +241,7 @@ export function listColumns(cols: PresetColumn[], sc: ScreenCols, o: ColsOpts): 
 }
 
 /** Task #555 (A3): the group names, without dates (the date is at the top of the page and in "List as on"). */
-const GROUP_NAME: Record<Group, string> = { price: "Price", score: "FinLit Prism", returns: "Returns", list: "On this list", after: "After this list", sector: "Sector reading", discover: "From Discover", screen: "This screen" };
+const GROUP_NAME: Record<Group, string> = { price: "Price", score: "FinLit Prism", returns: "Returns", list: "On this list", after: "After this list", sector: "Sector reading", discover: "From Discover", screen: "This screen", mine: "Your figures" };
 /** A3: the (i) on each group but Company and Returns (From Discover keeps its own). */
 export const GROUP_TIP: Partial<Record<Group, string>> = {
   price: "The last close, and that day's change.",
@@ -248,12 +249,32 @@ export const GROUP_TIP: Partial<Record<Group, string>> = {
   sector: "Each company's industry as Sector Pulse and Sector Rotation read it, and how the company compares with its peers. These come from the weekly sector run.",
   list: "When the company joined this list, and how its price has moved since, beside the NIFTY 500 over the same days.",
   screen: "What puts the company on this screen. Rank score is the order of the list: the highest comes first.",
+  mine: "The figures you added in Columns › Any figure, from the Query builder’s list. Each shows its latest value, whatever day the list shows.",      // task #660 (09-s11)
 };
+/** task #660 (09-i1): what the Prism score and each of its four parts reads (lib/scoreBands.ts and the company report's own words). */
+export const PILLAR_TIP: Record<string, string> = {
+  prism_final: "FinLit Prism Fundamental: one score from 0 to 100 made from the four parts (Growth & Profitability, Valuation, Quality and Risk). Higher is better: a higher score is a stronger result.",
+  prism_fundamental: "Growth & Profitability, a part of Prism from 0 to 100: how steadily the company's sales and profit have grown. Higher is better: a higher score is a stronger result.",
+  prism_valuation: "Valuation, a part of Prism from 0 to 100: the price against earnings, book value and the company's own history. Higher is better: a higher score means a more modest price.",
+  prism_quality: "Quality, a part of Prism from 0 to 100: borrowing, interest cover, returns on capital and how well profit is backed by cash. Higher is better: a higher score is a stronger result.",
+  prism_risk: "Risk, a part of Prism from 0 to 100: price swings, the largest fall, trading activity and pledged shares. Higher is better: a higher Risk score means lower risk.",
+};
+/** 09-i2: the trend views. */
+export const ST_TIP = "Short term: Prism's reading of the price trend over the last 5 to 20 sessions, from −100 to +100 (Uptrend, Sideways or Downtrend). It describes past price moves.";
+export const LT_TIP = "Long term: Prism's reading of the price trend over the last 6 to 18 months, from −100 to +100 (Uptrend, Sideways or Downtrend). It describes past price moves.";
 /** A8: the (i) of the three new columns. */
-const COL_TIP: Record<string, string> = {
+export const COL_TIP: Record<string, string> = {
   fl_pchg: "How the company's Prism Fundamental score moved over the last month, in points. “No big change”: it neither moved a band nor rose or fell sharply.",
   fl_sec: "The broad sector the company belongs to, with its macro sector under it. Industry, beside it, is the narrower group that Sector Pulse reads.",
   fl_also: "The other ready-made lists the company is on today (Top gainers not counted). A warning list, such as Higher-risk list or Rating downgrades, shows in red first.",
+  // task #660 (09-i1): the Prism score and its four parts, as the company report describes them
+  ...PILLAR_TIP,
+  // 09-i2: the two trend views, what each reads and over what period
+  prism_st_score: ST_TIP, prism_st: ST_TIP, prism_lt_score: LT_TIP, prism_lt: LT_TIP,
+  // 09-s10: the figures some screens now show for what they pick on
+  risk_why: "Which of this list's three rules the company meets: a Risk score below 40, a Prism score below 35, or 40% or more below its 52-week high with a long-term downtrend.",
+  volatility: "How much the share price has swung over the last year, as a yearly figure in %. A lower figure means calmer past price moves.",
+  max_drawdown: "The largest fall from a high to a later low in the price history FinLit holds for the company.",
 };
 /** A3/A4: the headings that change name in a list's table (the full name is in the sort label). */
 const HEAD_NAME: Record<string, string> = { price: "Close (₹)", prism_final: "Prism Fundamental" };
@@ -297,6 +318,8 @@ function alsoCell(r: PresetRow, self: string, names: Record<string, string>): Re
     {calm.length > 0 && <small>{calm.slice(0, 2).map(afterDot).join(" · ")}{calm.length > 2 ? ` · +${calm.length - 2}` : ""}</small>}</td>;
 }
 
+/** task #660 (09-4): on a touch screen the whole # cell (40 px or more each way) picks the row, not only its 16 px box; with a mouse a click there opens the chart as before. */
+const touchPick = () => { try { return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(hover: none) and (pointer: coarse)").matches; } catch { return false; } };
 function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked, openChart, chartOn, first, newDay, empty, spark, slim, trnum = false, names = {}, pillars = null }: TableProps) {
   const cols = slim ? tableColumns(given) : given, sinceIn = slim && given.some((c) => c.key === "since_added_pct");
   const sparkOn = !!spark;          // task #504 (S19): the 3-month column only when switched on in Columns (it was an empty column wherever no prices were asked for)
@@ -369,7 +392,7 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
   };
   return (
     <table className={"scr-t psx-t psx3-t psx3-hfix psx3-one fl-two" + (banded && !pil.length ? " fl-nopil" : "")}>
-      <caption className="sr">{d.name}: {rows.length} {rows.length === 1 ? "company" : "companies"} shown{first ? `, from number ${first + 1}` : ""}. Select a column heading to sort the shown rows.</caption>
+      <caption className="sr">{d.name}: {rows.length} {rows.length === 1 ? "company" : "companies"} shown{first ? `, from number ${first + 1}` : ""}. Select a column heading to sort the whole list.</caption>
       <thead>
         {/* task #504 (S15 a): the Company group spans the three frozen columns only, and "3 months" joins the price group (a separate cell when the
             first group is not the price); each group's name rides along beside the frozen columns (span.psx3-gl). Task #555 (A3): two rows, the groups
@@ -397,7 +420,7 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
         return (
           <tr key={r.symbol} className={(chartOn === r.symbol ? "cp-row" : "") + (picked.includes(r.symbol) ? " is-picked" : "") + (top ? " is-top" : "")}
             onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button,input,select")) openChart(r); }}>
-            <td className="psx3-stk psx-n">{top ? <b className="psx-gold">{typeof r.rank === "number" ? r.rank : first + i + 1}</b> : <span>{typeof r.rank === "number" ? r.rank : first + i + 1}</span>}
+            <td className="psx3-stk psx-n" onClick={(e) => { if (touchPick() && !(e.target as HTMLElement).closest("input")) { e.stopPropagation(); setPicked((p) => (p.includes(r.symbol) ? p.filter((y) => y !== r.symbol) : [...p, r.symbol])); } }}>{top ? <b className="psx-gold">{typeof r.rank === "number" ? r.rank : first + i + 1}</b> : <span>{typeof r.rank === "number" ? r.rank : first + i + 1}</span>}
               <input type="checkbox" className="psx-pick" checked={picked.includes(r.symbol)} onChange={() => setPicked((p) => (p.includes(r.symbol) ? p.filter((y) => y !== r.symbol) : [...p, r.symbol]))} aria-label={`Select ${r.symbol}`} /></td>
             <td className="psx3-stk psx3-co psx-stock"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} className="psx-co" title={[r.symbol, [subOf(r), sizeOf(r) && `${sizeOf(r)} cap`].filter(Boolean).map(afterDot).join(" · ")].filter(Boolean).join(" ")}><CoLogo symbol={r.symbol} name={r.name} size={24} />
               <span className="psx-cn"><span className="psx3-cl"><b title={codeNote(r)}>{titleOf(r)}</b>{isNew && <span className="psx3-tag new">New</span>}{(r.badges ?? []).some((b) => b.toLowerCase() === "provisional") && <span className="psx3-tag prov">Provisional</span>}
@@ -609,7 +632,8 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
     setParams((prev) => { const n = stateParams(prev, { bar, view: viewWord, asOn, sort, page: pageNo }); return n.toString() === prev.toString() ? prev : n; }, { replace: true });
   }, [id, bar, viewWord, asOn, sort, pageNo, setParams]);
   const enabled = listReady && !unknown && !blocked && !lockedList;
-  const q = usePresetDetail(id, chips, enabled, offset, asOn, bar);
+  const figs = useMemo(() => sc.figs ?? [], [sc.figs]);      // task #660 (09-s11): the figures added in Columns › Any figure
+  const q = usePresetDetail(id, chips, enabled, offset, asOn, bar, figs);
   const hist = usePresetHistory(id, chips, enabled && preset?.kind !== "themes");
   const gainers = preset?.kind === "gainers";
   const leftQ = usePresetLeft(id, chips, enabled && preset?.kind !== "themes" && !gainers, asOn, leftMode);
@@ -619,8 +643,8 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const sortAll = !!sort && longList;
   const groupName = route.groups.find((g) => g.id === groupId)?.name ?? null, allRounder = isAllRounder(id) || groupName === AR_GROUP;
   // P10: every row that passes the filters, every column, on one page
-  const fullQ = useQuery<PresetDetail, ApiError>({ queryKey: ["preset-full", id, [...chips].sort().join(","), asOn, JSON.stringify(bar)], enabled: (expand || sortAll || (allRounder && longList)) && !!id, staleTime: 300_000,
-    queryFn: async () => liftMeta(await apiGet<PresetDetail>(detailPath(id!, chips, 0, 2000, asOn, bar))) });
+  const fullQ = useQuery<PresetDetail, ApiError>({ queryKey: ["preset-full", id, [...chips].sort().join(","), asOn, JSON.stringify(bar), figs.join(",")], enabled: (expand || sortAll || (allRounder && longList)) && !!id, staleTime: 300_000,
+    queryFn: async () => liftMeta(await apiGet<PresetDetail>(detailPath(id!, chips, 0, 2000, asOn, bar, figs))) });
   const resetPage = () => setPg({ key: pageKey, offset: 0 });
   const setBar = (b: BarFilter) => { setBarState(b); resetPage(); };
   const setAsOn = (x: string | null) => { setAsOnDay(x); setPicked([]); resetPage(); };          // P3.6: the whole screen changes with the date; the selection is cleared
@@ -736,7 +760,8 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
           {banded && <span className="psx3-tr">
             {restInBar && <OptChips chips={restChips} on={chips} toggle={route.toggleChip} />}
             <button type="button" className="psx3-ddb" onClick={() => setExpand(true)} title="The whole list over the window"><Icon name="expand" /> Expand</button>
-            {!allRounder && <ColumnsButton sections={sections} added={added} onReset={resetSc} changed={scChanged} />}
+            {!allRounder && <ColumnsButton sections={sections} added={added + figs.length} onReset={resetSc} changed={scChanged}
+              extra={<FigurePicker chosen={figs} set={(k, on) => setSc((c) => toggleFig(c, k, on))} />} />}
           </span>}
           {(barParams(bar).length > 0 || !!sort || scChanged) && <SaveScreenOff />}
         </div>)}
@@ -763,7 +788,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
             <p className="sr" role="status" aria-live="polite">{rows.length} {rows.length === 1 ? "company" : "companies"} shown.</p>
             {view === "charts" && banded ? <>
               <div className="psx-wallbar" role="group" aria-label="Chart wall">
-                <span className="psx3-seg2" role="group" aria-label="Charts a row">{([2, 3, 4] as const).map((n) => <button key={n} type="button" aria-pressed={perRow === n} onClick={() => setPerRow(n)}>{n} a row</button>)}</span>
+                <span className="psx3-seg2 fl-perrow" role="group" aria-label="Charts a row">{([2, 3, 4] as const).map((n) => <button key={n} type="button" aria-pressed={perRow === n} onClick={() => setPerRow(n)}>{n} a row</button>)}</span>
                 <span className="psx3-seg2" role="group" aria-label="Period">{(["3M", "6M"] as const).map((x) => <button key={x} type="button" aria-pressed={period === x} onClick={() => setPeriod(x)}>{x === "3M" ? "3 months" : "6 months"}</button>)}</span>
                 <span className="psx-wallc">{nf(cardPage * CARDS + 1, 0)}–{nf(Math.min(rows.length, cardPage * CARDS + CARDS), 0)} of {nf(rows.length, 0)}</span></div>
               <ChartCards perRow={perRow} series={prices.data} loading={prices.isLoading} onOpen={(r) => setChart(r)}

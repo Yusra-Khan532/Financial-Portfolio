@@ -961,8 +961,57 @@ async def detail(request: Request, pid: str):
     body = _page(request, body, table)
     if p.kind not in ("themes", "gainers"):
         with_also_on(body.get("rows") or [], p.id, await _kept(request.app.state.store, "also_on"))
+        body = with_figures(body, table, request.query_params.get("fig"), ctx.plan if ctx.authed else "basic")
     await service.log_usage(request.app.state.store, p.id, "open")
     return _json({k: v for k, v in body.items() if k not in API_ONLY})
+
+
+# task #660 (09-s11): any figure of the Query builder's list as a column of an open screen (Columns > Any figure). Up to FIG_MAX keys, each one the reader's
+# plan is shown in the Query builder (screener/catalog: offered and allowed); the value is the latest in the screener table, whatever day the list shows.
+FIG_MAX = 8
+FIG_BAND = "Your figures"
+FIG_FORMAT = {"%": "pct", "x": "num2", "Cr": "cr", "Rs": "num2", "d": "num0", "n": "num0", "pts": "num1", "flag": "text"}
+
+
+def fig_keys(raw: Optional[str], plan: str) -> List[str]:
+    """The figure keys asked for (`fig=roe,pe`), in order, without repeats or unknown, retired or locked ones, at most FIG_MAX."""
+    from ..screener.catalog import BY_KEY as FIG_BY_KEY, CATALOG, allowed as fig_allowed, offered as fig_offered
+    known = {m.key for m in CATALOG}
+    out: List[str] = []
+    for k in (raw or "").split(","):
+        k = k.strip()
+        m = FIG_BY_KEY.get(k)
+        if not k or k in out or k not in known or m is None or not fig_offered(plan, m.group) or not fig_allowed(plan, m.tier):
+            continue
+        out.append(k)
+        if len(out) >= FIG_MAX:
+            break
+    return out
+
+
+def fig_format(m) -> str:
+    f = FIG_FORMAT.get(m.unit, "num1")
+    return "num0" if f in ("num1", "num2") and m.digits == 0 else "num1" if f == "num2" and m.digits == 1 else f
+
+
+def with_figures(body: dict, table, raw: Optional[str], plan: str) -> dict:
+    """The answer with the figures asked for: a column each (band "Your figures", after the screen's own) and each row's value from the screener table."""
+    keys = fig_keys(raw, plan)
+    if not keys:
+        return body
+    from ..screener.catalog import BY_KEY as FIG_BY_KEY
+    have = {c.get("key") for c in body.get("columns") or []}
+    cols = [{"key": k, "label": FIG_BY_KEY[k].label, "format": fig_format(FIG_BY_KEY[k]), "align": "right", "band": FIG_BAND} for k in keys if k not in have]
+    rows = []
+    for r in body.get("rows") or []:
+        r = dict(r)
+        at = table.pos.get(r.get("symbol")) if table is not None else None
+        for c in cols:
+            k = c["key"]
+            v = _num(table.cols[k][at]) if at is not None and k in table.cols else None
+            r[k] = ("Yes" if v else "No") if c["format"] == "text" and v is not None else v
+        rows.append(r)
+    return {**body, "columns": list(body.get("columns") or []) + cols, "rows": rows, "figures": keys}
 
 
 PRICE_SESSIONS = {"3M": 63, "6M": 126, "1Y": 252}

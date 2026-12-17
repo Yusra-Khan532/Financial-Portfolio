@@ -391,7 +391,11 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     except Exception:   # one odd series must never stop the screener build
         logging.getLogger("finlit.screener").exception("setup price fields not computed")
     out["volatility"] = _n((stats.get("volatility") or {}).get("current"))
-    out["max_drawdown"] = _n((stats.get("drawdown") or {}).get("max"))
+    # task #660 (09-s10, Worst fall on Low-risk compounders): the snapshot's stats keep the worst fall as {"pct": -45.2, "date": ...}
+    # (analytics/pricestats.drawdown), which read as no number at all; a bare number (an older stored section) still counts. No METRICS_VERSION
+    # bump, as with the setup-scan fields: the nightly rebuild fills it in.
+    dd_max = (stats.get("drawdown") or {}).get("max")
+    out["max_drawdown"] = _n(dd_max.get("pct") if isinstance(dd_max, dict) else dd_max)
 
     # ---------------- banks
     is_bank = bool((summary.get("dataQuality") or {}).get("isBank"))

@@ -38,6 +38,8 @@ function Faq() {
 }
 
 /** The two views, mounted by the screen view in place of its table while the switch is on. */
+/** task #660 (09-s27): changes per close as a whole number ("180", not "179.8"); a rate below one reads "under 1", never "0". */
+export const perClose = (v: number | null | undefined) => (v == null ? "—" : v > 0 && v < 0.5 ? "under 1" : nf(Math.round(v), 0));
 export function P1Track({ view, ...p }: Props & { view: TrackView }) {
   return <div className="p1-root" data-p1="track">{view === "track" ? <TrackRecord {...p} /> : <Changes {...p} />}<Faq /></div>;
 }
@@ -138,7 +140,7 @@ function WholeRecord({ rec, whole, name, top, mode, setMode }: { rec: TrackRec; 
           <span>{benchIn ? `${pct(s.list_pct)} vs ${pct(s.bench_pct)}, ${first} to ${to}` : "NIFTY 500 not in yet"}</span></div>
         <div className="p1-kpi"><small>Sessions it did better</small><b>{benchIn ? `${nf(s.beat, 0)} of ${nf(s.compared, 0)}` : "—"}</b><span>{benchIn ? `closes ${top ? "the top 10" : "the list"} beat the NIFTY 500` : "NIFTY 500 not in yet"}</span></div>
         <div className="p1-kpi"><small>Biggest dip from a high</small><b className={(s.dip_list ?? 0) < -0.05 ? "p1m-dn" : ""}>{pct(s.dip_list)}</b><span>NIFTY 500: {s.dip_bench == null ? "not in yet" : pct(s.dip_bench)}</span></div>
-        <div className="p1-kpi"><small>How much it changes</small><b>{s.per_close == null ? "—" : nf(s.per_close, 1)}</b><span>companies join or leave the whole list per close</span></div>
+        <div className="p1-kpi"><small>How much it changes</small><b>{perClose(s.per_close)}</b><span>companies join or leave the whole list per close</span></div>
       </div>
       <div className="p1-card p1tr-chart">
         <div className="p1-row">
@@ -261,11 +263,11 @@ function Changes({ id, chips }: Props) {
         {fresh.length === 0 ? <p>No company joined or left after {seenDay ? "that day" : "the latest close"}.</p>
           : <p><b>{fj.length} joined, {fl.length} left{fj.length + fl.length ? ":" : "."}</b>{" "}
             {fj.length > 0 && <>Joined: {fj.slice(0, 6).map((x, i) => <span key={x}>{i ? ", " : ""}{say(x)}</span>)}{fj.length > 6 ? ` and ${fj.length - 6} more` : ""}. </>}
-            {fl.slice(0, 3).map((l) => <span key={l.symbol + l.added_on}>{leftWords(l)} </span>)}{fl.length > 3 ? `And ${fl.length - 3} more left.` : ""}</p>}
+            {fl.length > 0 && <>Left: {fl.slice(0, 3).map((l) => <span key={l.symbol + l.added_on}>{leftWords(l)} </span>)}{fl.length > 3 ? `And ${fl.length - 3} more left.` : ""}</>}</p>}
       </div>
       <div className="p1ch-stats">
         <div><b>{nf(s.joins, 0)}</b><span>joins since {dd(rec.first)}</span></div><div><b>{nf(s.leaves, 0)}</b><span>leaves</span></div>
-        <div><b>{s.per_close == null ? "—" : nf(s.per_close, 1)}</b><span>changes per close</span></div><div><b>{nf(s.rule_changes, 0)}</b><span>rule changes</span></div>
+        <div><b>{perClose(s.per_close)}</b><span>changes per close</span></div><div><b>{nf(s.rule_changes, 0)}</b><span>rule changes</span></div>
       </div>
     </div>);
   const why = (

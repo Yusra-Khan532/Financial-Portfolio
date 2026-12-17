@@ -18,6 +18,7 @@ import { usePresetRoute } from "./usePresetRoute";
 import { TrendChip, trendTitle } from "../TrendChip";
 import { resetScreenColsCache } from "../../../lib/screenCols";
 import type { PresetRow } from "../../../lib/presets";
+import { FIG_TITLE } from "./FigurePicker";
 
 const P = (id: string, name: string, group: string, o = {}) => ({ id, name, group, cardText: name + " text", count: 20, asOf: "2026-12-04", status: "live", blockedReason: null, chips: [], howItWorks: ["Rule one"], locked: false, ...o });
 const PROV = { id: "include-provisional", label: "Include provisional", default: false, description: "Also lists companies whose rating is Provisional." };
@@ -197,7 +198,8 @@ describe("A3-A5: the list's table header", () => {
     expect(headRow().filter((c) => c.classList.contains("fl-pil"))).toHaveLength(0);
     fireEvent.click(fold);
     expect(within(headRow().find((c) => c.classList.contains("fl-pf"))!).getByRole("button", { name: /^hide the 4 pillars/ }).getAttribute("aria-expanded")).toBe("true");
-    expect(headRow().filter((c) => c.classList.contains("fl-pil")).map((c) => [c.textContent!.replace(/[↕\s]+$/, ""), c.classList.contains("fl-pil-a"), c.classList.contains("fl-pil-z")]))
+    // task #660 (09-i1): each pillar head also has an i now, so its name is read from its sort button
+    expect(headRow().filter((c) => c.classList.contains("fl-pil")).map((c) => [c.querySelector("button")!.textContent!.replace(/[↕\s]+$/, ""), c.classList.contains("fl-pil-a"), c.classList.contains("fl-pil-z")]))
       .toEqual([["Growth", true, false], ["Valuation", false, false], ["Quality", false, false], ["Risk", false, true]]);
     expect(headRow().filter((c) => c.classList.contains("fl-gs")).map((c) => heads()[headRow().indexOf(c)])).toEqual(["Close (₹)", "Prism Fundamental", "Since added"]);
     expect(headRow().filter((c) => c.classList.contains("fl-ss")).map((c) => heads()[headRow().indexOf(c)])).toEqual(["Short term"]);
@@ -253,7 +255,8 @@ describe("A8: Columns, one column at a time", () => {
       ["FinLit Prism", [["Prism change", false]]],
       ["Sector reading", [["Sector", false], ["Industry", false], ["Rotation", false], ["Pulse", false], ["Vs peers", false], ["Tailwinds", false]]],
       ["On this list", [["Also on", false]]],
-      ["Price and returns", [["Market cap", false], ["3-month return", false], ["6-month return", false], ["1-year return", false], ["Down from 52-week high", false], ["3-month chart", false]]]]);
+      ["Price and returns", [["Market cap", false], ["3-month return", false], ["6-month return", false], ["1-year return", false], ["Down from 52-week high", false], ["3-month chart", false]]],
+      [FIG_TITLE, []]]);   // task #660 (09-s11): then Any figure, a search with no figure ticked yet
     expect(panel().querySelector("label")!.querySelector("small")!.textContent).toBe("The list is already in this order");
     expect(panel().querySelector(".fl-cp-foot")!.firstChild!.textContent).toBe("Your choice stays with this screen, and for your next visit.");   // task #659 (C18)
     expect(document.body.textContent).not.toMatch(/\+4 columns|\+5 columns|Returns and 52-week high/);
