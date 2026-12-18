@@ -98,6 +98,17 @@ start; echo NEW > "$T/current"; printf 'MemAvailable: 400000 kB\nSwapFree: 31680
 ok "700 MB free (under 500 MB ceiling + 300 MB): in place, never a second container" "0:up app" "$rc:$(ups)"
 start; echo NEW > "$T/current"; printf 'MemAvailable: 500000 kB\nSwapFree: 320000 kB\n' > "$T/meminfo"; handoff_app; rc=$?
 ok "800 MB free: the handover runs" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+# 9d. (18 Dec 2026) swap is not room to run in: 200 MB of RAM free with 1.8 GB of swap free passes memory + swap, but app-b would run from swap
+start; echo NEW > "$T/current"; printf 'MemAvailable: 204800 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "200 MB of RAM free, lots of swap: app restarted in place, no app-b" "0:up app" "$rc:$(ups)"
+ok "...and the log says why, with the figures" "1" "$(grep -c 'only 200 MB of RAM is free, under the 400 MB a second website container needs to run outside swap' "$T/calls")"
+start; echo NEW > "$T/current"; printf 'MemAvailable: 409600 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "400 MB of RAM free: the handover runs" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+echo "HANDOFF_RAM_MB=600" > "$T/env"
+start; echo NEW > "$T/current"; printf 'MemAvailable: 512000 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "HANDOFF_RAM_MB=600 in the env file: 500 MB of RAM is not enough" "0:up app" "$rc:$(ups)"
+for v in 600:600 junk:400 '':400; do echo "HANDOFF_RAM_MB=${v%%:*}" > "$T/env"; ok "HANDOFF_RAM_MB=${v%%:*} reads as ${v##*:} MB" "${v##*:}" "$(handoff_ram_mb)"; done
+rm -f "$T/env"
 # 9c. a larger APP_MEM_LIMIT in .env.aws raises what is needed (1g -> 1024 + 300)
 echo "APP_MEM_LIMIT=1g" > "$T/env"
 start; echo NEW > "$T/current"; printf 'MemAvailable: 900000 kB\nSwapFree: 300000 kB\n' > "$T/meminfo"; handoff_app; rc=$?
