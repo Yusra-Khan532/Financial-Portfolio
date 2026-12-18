@@ -937,6 +937,12 @@ tools) or the Nifty IT vs USD/INR correlation (no rupee series). Two read-only t
   (default 5, 20 and 60 sessions). A case within the longest horizon of the one before is the same episode and is not counted again. Every case
   is listed with its date (the latest 40), and per horizon the count, how many ended higher, the median, lowest and highest; a window not yet
   passed is "not yet", fewer than 5 cases are said to be too few. Up to 5 years for indices, 3 for shares and USD/INR. History, never a forecast.
+- `cost_sensitivity(symbol, cost_line, change_pct, linked_share_pct, pass_through_pct)` and `rate_sensitivity(symbol, change_bps,
+  loans_repricing_pct, funds_repricing_pct)` (task #835, plan D2 part 2; `ask/sensitivity.py`): a scenario's arithmetic on the latest full year as
+  filed, every step listed. Measured from the filing (the cost lines are kept in the stored statements from this release on: materials, employee
+  costs, other expenses, interest earned; a lender's advances and deposits; not shown in the statement table): revenue, operating profit, the
+  cost line, loans, deposits and borrowings, interest earned and paid. Assumed, from the question and never guessed: the share of a cost line
+  that follows the input, the share passed on in prices, the shares of loans and funds that reprice within the year. Not a forecast.
 - Every result states its `basis`: lookback (6m, 1y default, 2y, 3y), frequency (daily default, or weekly by each ISO week's last close), the
   first and last dates, the number of returns and the as-of date (the last date every series shares). Share prices: `/api/stocks/{s}/price`
   (NSE closes adjusted for splits and bonuses; three years on daily candles with `grain=daily`). The sums: simple returns on the shared dates,

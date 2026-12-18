@@ -344,5 +344,5 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
-- [ ] D2 part 1 built (task #835): the history test tool `history_test` (what happened after past cases of a move, every case dated, never a forecast). Open: sensitivity from measured cost shares, plain-language screens returning tables
+- [ ] D2 part 1 built (task #835): the history test tool `history_test` (what happened after past cases of a move, every case dated, never a forecast). Part 2 built: `cost_sensitivity` and `rate_sensitivity` (cost shares and a lender's book measured from the filing, assumptions from the question, every step shown). Open: plain-language screens returning tables
 - [ ] D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
