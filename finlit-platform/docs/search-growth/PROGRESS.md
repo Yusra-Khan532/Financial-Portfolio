@@ -77,7 +77,7 @@
   - F&O Academy tool pages (13 Dec 2026, PR #1586): the payoff diagram, Greeks explorer and costs calculator each say what goes in and what comes out (the app's tool page shows the same two sentences), name the lesson that explains the tool, and end with "This tool is education only, not investment advice." Live on `/learn/fno-academy/costs-calculator`.
   - Crawler pages when the database is busy (task #708, 13 Dec 2026, PR #1592): a crawler whose page lookup finds the database busy twice now gets 503 with `Retry-After: 120` instead of the plain app shell titled like the home page (which the audit counted as a page with 0 words of its own). Visitors and real bugs still get the plain app.
   - Still to come in S5: the shorter shared block, and the audit re-run against "no public page under 120 words of its own".
-- [ ] **S6 (workspace task #666). Speed.**
+- [ ] **S6 (workspace task #666). Speed.** (18 Dec 2026: real visitors' LCP, INP, CLS, FCP and TTFB are now measured per page type, launch task #672 part 1, Console → Visitors, "Page speed for real visitors"; read S6's before and after there as well as from the phone check.)
   - Measured on 12 Dec: home 4.5 s to main content, 3.1 MB, 81 requests; company page 9.4 s, 184 requests, layout shift 0.23.
   - The home page first, then the company page, then glossary and sectors, each with before and after numbers from the same phone check.
   - Done when home is under 2.5 s, the company page makes 60 requests or fewer (then 30) and layout shift is under 0.1.
