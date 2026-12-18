@@ -139,7 +139,7 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 | Claude connectors directory | Approved, not published | **Founder publishes after A4 shows FinLit's tool answering** |
 | ChatGPT apps directory (P6 part B) | Founder | After the founder's OpenAI identity check |
 | Pages work without JavaScript | Done (S5) and S3 | |
-| Labelled buttons and fields (accessibility tree) | Queued | L5 accessibility audit (#671) |
+| Labelled buttons and fields (accessibility tree) | Building | L5 accessibility audit (#671), worker 6 (given 18 Dec, 14:00 IST) |
 | No bot challenge on public pages | Done (P3) | |
 
 ## G. Speed and the visit (SXO)
@@ -147,7 +147,7 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 | Item | Status | Next |
 |---|---|---|
 | Home 4.5 s, company page 9.4 s and 184 requests (S6, #666) | Building | Worker 3, one PR per page |
-| Real-visitor Core Web Vitals (L6, #672) | Queued | Launch pipeline |
+| Real-visitor Core Web Vitals and error counts (L6, #672) | Building | Worker 1 (given 18 Dec, 14:00 IST); two PRs |
 | Edge caching of public HTML (L7, #673) | Queued | Launch pipeline |
 | Server memory pressure and the deploy cut-off (#720) | Open (deploy work is held by another session) | Reported 18 Dec; window checks health first |
 | Server in Mumbai (L4, #670) | Founder decision | |
@@ -183,6 +183,19 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 | DNSSEC (P4 part C) | Founder | **18 Dec 21:35 IST** in the quiet window |
 | SPF, DKIM, DMARC, security.txt, CAA | Done | |
 | MTA-STS, TLS reports, BIMI | Later (BIMI needs a registered trademark) | |
+
+## L. Launch pipeline items outside search (listed here so nothing is forgotten)
+
+| Item | Status | Next |
+|---|---|---|
+| One-click unsubscribe on the five member mails (L2, #668) | Queued | Next free worker |
+| Privacy notice and terms drafts for the lawyer (L3, #669) | Founder (lawyer's read) | Same as #689 above |
+| Incident plan and Mumbai plan (L4, #670) | Founder decision on Mumbai | The one-page incident plan can be written first |
+| Accessibility audit (L5, #671) | Building | See F |
+| Real-visitor speed and error counts (L6, #672) | Building | See G |
+| Edge caching at Cloudflare (L7, #673) | Queued | After #720 (memory) is settled; Cloudflare setting needs a founder browser step |
+| Server alerts that reach a person (L8, #674) | Held | Server work belongs to the deploy session (#720) |
+| Data checks: 20 companies against a second source, splits and bonuses, "last updated" (L9, #675) | Queued | Next free worker, measured locally first |
 
 ## Dated steps (each has a reminder)
 
