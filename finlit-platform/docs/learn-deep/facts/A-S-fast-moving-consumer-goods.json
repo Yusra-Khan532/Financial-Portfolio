@@ -3,7 +3,7 @@
  "industry": "Fast Moving Consumer Goods",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T08:57:45+00:00",
+ "fetched_at": "2026-12-18T10:26:52+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -396,10 +396,21 @@
   ],
   "companies": 430,
   "companies_100cr_plus": 240,
-  "total_value_cr": 2710650,
-  "total_value_text": "27,10,650",
-  "top5_share_pct": 51.8,
-  "top10_share_pct": 69.9,
+  "total_value_cr": 2702110,
+  "total_value_text": "27,02,110",
+  "top5_share_pct": 52.0,
+  "top10_share_pct": 70.1,
+  "total_value_cr_with_overlap": 2710650,
+  "total_value_text_with_overlap": "27,10,650",
+  "overlap": [
+   {
+    "leave_out": "BBTC",
+    "inside": "BRITANNIA",
+    "why": "The Bombay Burmah Trading Corporation is the holding company that controls Britannia Industries: its consolidated results and its market value include Britannia's.",
+    "source": "FinLit pack v44, food products ('Holding company that controls Britannia'); Bombay Burmah's consolidated results; found by A3 batch 4 (task #817)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
   "median_pe": 20.3,
   "median_pb": 2.1,
   "median_roe": 12.7,
@@ -410,8 +421,8 @@
   "median_return_1y": -6.6,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.3,
-  "median_pe_ttm": 33.4,
-  "with_pe_ttm": 51,
+  "median_pe_ttm": 31.7,
+  "with_pe_ttm": 66,
   "rose_1y": 89,
   "fell_1y": 123,
   "with_return_1y": 212,
@@ -467,6 +478,12 @@
     "differs_pct": 5.5
    },
    {
+    "symbol": "HATSUN",
+    "pe_stored": 67.12,
+    "pe_ttm": 62.38,
+    "differs_pct": 7.6
+   },
+   {
     "symbol": "HONASA",
     "pe_stored": 64.29,
     "pe_ttm": 66.46,
@@ -503,10 +520,22 @@
     "differs_pct": 3.8
    },
    {
+    "symbol": "BBTC",
+    "pe_stored": 7.02,
+    "pe_ttm": 6.59,
+    "differs_pct": 6.5
+   },
+   {
     "symbol": "JYOTHYLAB",
     "pe_stored": 36.07,
     "pe_ttm": 37.08,
     "differs_pct": -2.7
+   },
+   {
+    "symbol": "DODLA",
+    "pe_stored": 29.09,
+    "pe_ttm": 28.39,
+    "differs_pct": 2.5
    },
    {
     "symbol": "GAEL",
@@ -545,6 +574,12 @@
     "differs_pct": 7.0
    },
    {
+    "symbol": "HMAAGRO",
+    "pe_stored": 8.72,
+    "pe_ttm": 8.34,
+    "differs_pct": 4.6
+   },
+   {
     "symbol": "SANSTAR",
     "pe_stored": 35.41,
     "pe_ttm": 37.85,
@@ -563,6 +598,12 @@
     "differs_pct": 3.9
    },
    {
+    "symbol": "MVKAGRO",
+    "pe_stored": 17.33,
+    "pe_ttm": 15.75,
+    "differs_pct": 10.0
+   },
+   {
     "symbol": "ELITECON",
     "pe_stored": 3.34,
     "pe_ttm": 2.56,
@@ -578,7 +619,7 @@
      "companies": 5,
      "value_cr": 890749,
      "value_text": "8,90,749",
-     "share_of_value_pct": 32.9,
+     "share_of_value_pct": 33.0,
      "median_pe_ttm": 26.8,
      "with_pe_ttm": 2,
      "symbols": [
@@ -593,11 +634,11 @@
     {
      "label": "Food Products",
      "companies": 145,
-     "value_cr": 579707,
-     "value_text": "5,79,707",
-     "share_of_value_pct": 21.4,
-     "median_pe_ttm": 38.8,
-     "with_pe_ttm": 8,
+     "value_cr": 571167,
+     "value_text": "5,71,167",
+     "share_of_value_pct": 21.1,
+     "median_pe_ttm": 36.8,
+     "with_pe_ttm": 21,
      "symbols": [
       "NESTLEIND",
       "BRITANNIA",
@@ -745,16 +786,18 @@
       "ANNAPURNA",
       "GREENASIA"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "BBTC"
+     ]
     },
     {
      "label": "Agricultural Food & other Products",
      "companies": 195,
      "value_cr": 428455,
      "value_text": "4,28,455",
-     "share_of_value_pct": 15.8,
-     "median_pe_ttm": 21.6,
-     "with_pe_ttm": 22,
+     "share_of_value_pct": 15.9,
+     "median_pe_ttm": 20.8,
+     "with_pe_ttm": 23,
      "symbols": [
       "MARICO",
       "TATACONSUM",
@@ -1007,8 +1050,8 @@
      "value_cr": 355013,
      "value_text": "3,55,013",
      "share_of_value_pct": 13.1,
-     "median_pe_ttm": 34.8,
-     "with_pe_ttm": 8,
+     "median_pe_ttm": 33.9,
+     "with_pe_ttm": 9,
      "symbols": [
       "GODREJCP",
       "DABUR",
@@ -1099,49 +1142,49 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 22,
+   "companies": 24,
    "revenue": [
-    121991.4,
-    126870.8,
-    135522.3,
-    146600.4,
-    150361.1
+    125522.9,
+    130447.3,
+    139041.2,
+    150582.4,
+    154403.8
    ],
    "net_profit": [
-    14313.8,
-    18339.8,
-    15801.2,
-    15040.0,
-    14235.1
+    14643.9,
+    18708.4,
+    16005.2,
+    15300.0,
+    14546.6
    ],
    "revenue_text": [
-    "1,21,991",
-    "1,26,871",
-    "1,35,522",
-    "1,46,600",
-    "1,50,361"
+    "1,25,523",
+    "1,30,447",
+    "1,39,041",
+    "1,50,582",
+    "1,54,404"
    ],
    "net_profit_text": [
-    "14,314",
-    "18,340",
-    "15,801",
-    "15,040",
-    "14,235"
+    "14,644",
+    "18,708",
+    "16,005",
+    "15,300",
+    "14,547"
    ],
-   "revenue_yoy_pct": 23.3,
-   "revenue_qoq_pct": 2.6,
-   "net_profit_yoy_pct": -0.5,
-   "net_profit_qoq_pct": -5.4,
+   "revenue_yoy_pct": 23.0,
+   "revenue_qoq_pct": 2.5,
+   "net_profit_yoy_pct": -0.7,
+   "net_profit_qoq_pct": -4.9,
    "op_margin_pct": [
     16.6,
     16.2,
     15.9,
     14.3,
-    13.8
+    13.9
    ]
   },
   "quarter_profit_grew": 16,
-  "quarter_profit_fell": 6,
+  "quarter_profit_fell": 8,
   "quarter_in_loss": 0
  },
  "companies": [
@@ -1181,7 +1224,7 @@
    "pe_ttm": 33.56,
    "pe_stored_vs_ttm_pct": 42.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 18.6
+   "share_of_value_pct": 18.7
   },
   {
    "symbol": "ITC",
@@ -1219,7 +1262,7 @@
    "pe_ttm": 19.99,
    "pe_stored_vs_ttm_pct": 0.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 13.9
+   "share_of_value_pct": 14.0
   },
   {
    "symbol": "NESTLEIND",
@@ -1333,7 +1376,7 @@
    "pe_ttm": 60.93,
    "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.5
+   "share_of_value_pct": 4.6
   },
   {
    "symbol": "BRITANNIA",
@@ -1850,11 +1893,16 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Dairy Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 367.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 62.38,
+   "pe_stored_vs_ttm_pct": 7.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.8
   },
   {
@@ -1921,10 +1969,15 @@
    "cls_industry": "Personal Products",
    "nse_industry": "Personal Products",
    "basic_industry": "Personal Care",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 776.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.65,
+   "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.8
   },
@@ -2040,7 +2093,7 @@
    "pe_ttm": 23.66,
    "pe_stored_vs_ttm_pct": 2.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.6
+   "share_of_value_pct": 0.7
   },
   {
    "symbol": "LTFOODS",
@@ -2296,10 +2349,15 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Packaged Foods",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 249.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 50.31,
+   "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.5
   },
@@ -2557,12 +2615,17 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Packaged Foods",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "ttm_net_profit": 1296.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.59,
+   "pe_stored_vs_ttm_pct": 6.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": null
   },
   {
    "symbol": "JYOTHYLAB",
@@ -2666,10 +2729,15 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Packaged Foods",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 158.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 42.75,
+   "pe_stored_vs_ttm_pct": -0.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -2732,11 +2800,16 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Dairy Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 215.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.39,
+   "pe_stored_vs_ttm_pct": 2.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -2874,10 +2947,15 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Dairy Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 240.44,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.6,
+   "pe_stored_vs_ttm_pct": 1.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -2907,10 +2985,15 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Dairy Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 125.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 36.8,
+   "pe_stored_vs_ttm_pct": 1.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3206,10 +3289,15 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Packaged Foods",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 104.15,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.7,
+   "pe_stored_vs_ttm_pct": 1.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3239,10 +3327,15 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Dairy Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 114.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.56,
+   "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3343,10 +3436,15 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Packaged Foods",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 90.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.71,
+   "pe_stored_vs_ttm_pct": -1.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3475,10 +3573,15 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Packaged Foods",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 4.36,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 570.91,
+   "pe_stored_vs_ttm_pct": -0.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3579,10 +3682,15 @@
    "cls_industry": "Food Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 41.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 56.33,
+   "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3787,11 +3895,16 @@
    "cls_industry": "Food Products",
    "nse_industry": "Food Products",
    "basic_industry": "Meat Products including Poultry",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 229.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.34,
+   "pe_stored_vs_ttm_pct": 4.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -4637,11 +4750,16 @@
    "cls_industry": "Agricultural Food & other Products",
    "nse_industry": "Agricultural Food & other Products",
    "basic_industry": "Sugar",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 55.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.75,
+   "pe_stored_vs_ttm_pct": 10.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -17778,19 +17896,126 @@
    "name": "Hatsun Agro Product Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2381.3,
+    2314.6,
+    2577.6,
+    3090.5,
+    2897.6
+   ],
+   "operating_profit": [
+    330.7,
+    257.1,
+    235.3,
+    350.7,
+    331.4
+   ],
+   "net_profit": [
+    120.2,
+    67.1,
+    50.9,
+    133.7,
+    115.7
+   ],
+   "other_income": [
+    4.1,
+    2.5,
+    2.6,
+    2.9,
+    4.8
+   ],
+   "total_income": [
+    2385.4,
+    2317.1,
+    2580.2,
+    3093.4,
+    2902.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.7,
+   "revenue_qoq_pct": -6.2,
+   "net_profit_yoy_pct": -3.7,
+   "op_margin_pct": [
+    13.9,
+    11.1,
+    9.1,
+    11.3,
+    11.4
+   ],
+   "revenue_text": [
+    "2,381",
+    "2,315",
+    "2,578",
+    "3,090",
+    "2,898"
+   ],
+   "net_profit_text": [
+    "120",
+    "67",
+    "51",
+    "134",
+    "116"
+   ],
+   "other_income_text": [
+    "4",
+    "2",
+    "3",
+    "3",
+    "5"
+   ],
+   "total_income_text": [
+    "2,385",
+    "2,317",
+    "2,580",
+    "3,093",
+    "2,902"
+   ],
+   "total_income_yoy_pct": 21.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6370,
+    7247,
+    7990,
+    8667,
+    9959
+   ],
+   "net_profit_yearly": [
+    218,
+    166,
+    267,
+    285,
+    356
+   ],
+   "operating_profit_yearly": [
+    721,
+    701,
+    899,
+    1014,
+    1177
+   ],
+   "op_margin_yearly_pct": [
+    11.3,
+    9.7,
+    11.3,
+    11.7,
+    11.8
+   ],
+   "revenue_cagr_4y_pct": 11.8,
+   "ttm_net_profit": 367.41,
+   "pe_ttm": 62.38
   },
   {
    "symbol": "ABDL",
@@ -17912,19 +18137,126 @@
    "name": "Procter & Gamble Hygiene & Health Care Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1150.2,
+    1261.9,
+    941.3,
+    891.5,
+    1145.1
+   ],
+   "operating_profit": [
+    284.8,
+    401.8,
+    218.3,
+    170.1,
+    260.1
+   ],
+   "net_profit": [
+    209.9,
+    301.5,
+    153.1,
+    126.3,
+    195.8
+   ],
+   "other_income": [
+    9.9,
+    12.4,
+    12.5,
+    9.4,
+    17.0
+   ],
+   "total_income": [
+    1160.1,
+    1274.3,
+    953.8,
+    900.9,
+    1162.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -0.4,
+   "revenue_qoq_pct": 28.4,
+   "net_profit_yoy_pct": -6.7,
+   "op_margin_pct": [
+    24.8,
+    31.8,
+    23.2,
+    19.1,
+    22.7
+   ],
+   "revenue_text": [
+    "1,150",
+    "1,262",
+    "941",
+    "891",
+    "1,145"
+   ],
+   "net_profit_text": [
+    "210",
+    "301",
+    "153",
+    "126",
+    "196"
+   ],
+   "other_income_text": [
+    "10",
+    "12",
+    "12",
+    "9",
+    "17"
+   ],
+   "total_income_text": [
+    "1,160",
+    "1,274",
+    "954",
+    "901",
+    "1,162"
+   ],
+   "total_income_yoy_pct": 0.2,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3901,
+    3918,
+    4206,
+    3374,
+    4290
+   ],
+   "net_profit_yearly": [
+    576,
+    678,
+    675,
+    637,
+    856
+   ],
+   "operating_profit_yearly": [
+    830,
+    869,
+    970,
+    871,
+    1171
+   ],
+   "op_margin_yearly_pct": [
+    21.3,
+    22.2,
+    23.1,
+    25.8,
+    27.3
+   ],
+   "revenue_cagr_4y_pct": 2.4,
+   "ttm_net_profit": 776.7,
+   "pe_ttm": 28.65
   },
   {
    "symbol": "AWL",

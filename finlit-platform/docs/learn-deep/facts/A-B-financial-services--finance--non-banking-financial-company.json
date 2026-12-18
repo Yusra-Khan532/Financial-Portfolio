@@ -433,11 +433,11 @@
    },
    {
     "company": "hero_fincorp",
-    "measure": "net_loss",
-    "label": "Net loss, consolidated, Apr-Dec 2025 (₹232 crore)",
+    "measure": "net_profit",
+    "label": "Net profit, consolidated, Apr-Dec 2025 (₹232 crore)",
     "period": "9M FY26 (Apr-Dec 2025)",
     "period_end": "2025-12-31",
-    "value": 232,
+    "value": -232,
     "unit": "₹ crore",
     "source_kind": "rating_rationale",
     "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HeroFinCorpLimited_April%2020_%202026_RR_392718.html",
@@ -967,7 +967,8 @@
     "source_kind": "regulator_table",
     "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23641",
     "page": null,
-    "quote": "2. Bank borrowings 13,38,088 15,56,648 16,59,501 18.8 16.3 (38.6) (37.2) (36.9)"
+    "quote": "2. Bank borrowings 13,38,088 15,56,648 16,59,501 18.8 16.3 (38.6) (37.2) (36.9)",
+    "brackets": "share"
    },
    {
     "measure": "debentures",
@@ -989,7 +990,8 @@
     "source_kind": "regulator_table",
     "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23641",
     "page": null,
-    "quote": "1. Debentures 12,32,999 14,76,698 16,20,223 11.3 19.8 (35.6) (35.3) (36.0)"
+    "quote": "1. Debentures 12,32,999 14,76,698 16,20,223 11.3 19.8 (35.6) (35.3) (36.0)",
+    "brackets": "share"
    },
    {
     "measure": "total_borrowings",
