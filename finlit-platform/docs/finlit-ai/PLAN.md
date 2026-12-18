@@ -18,6 +18,7 @@ current in the same pull request as each step. How FinLit AI works today is in `
 - "Reverse engineering the multi-bag AI's system … and then compare to ours, in which manner we are best and where we are falling": a
   comparison from public pages only (18 Dec) gave steps A9, B8 and D14.
 - The team (18 Dec): "Try to inbuilt every aspect for each sector, industry, sub industry etc" (step A11).
+- "In the deep documents there should be also unlisted companies, not only listed companies; apply this update everywhere" (step A12).
 - "Make also the very best plan according to it that our Finlit AI should not be behind in any case": the "Never behind" table below.
 - "We have to remove all our dependencies from the AI ... maybe in future we will be removing the API of all AIs, just depending on ourselves,
   and our pipeline will update our documents regularly ... AI will be very costly upcoming ... so do set up like that." (Track F, `NO-API.md`)
@@ -115,6 +116,34 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   4. *Proof*: the audit checks every applicable aspect is present with its evidence, or says "not applicable" or "no data yet" with the
      reason, never silently missing; each document's aspect coverage (target 100%) and its gaps on the scorecard; the 5 pilot reports re-checked
      and filled first; every A3 batch built to it from the start.
+- **A12. Unlisted companies too** (the owner, 18 Dec 2026: "in the deep documents there should be also unlisted companies, not only listed
+  companies; apply this update everywhere"): every deep document, at every level, covers the industry's unlisted players (private, foreign-owned,
+  government-owned, cooperatives, subsidiaries of listed groups, IPO candidates) beside the listed ones, and FinLit AI can answer about them.
+  1. *Sources, free only* (zero budget), each figure with its source link, period and page: the company's own results where it files them
+     although its shares are unlisted (listed debt on BSE and NSE); its offer document (DRHP, RHP) on SEBI; regulators' company-wise tables
+     (RBI for every bank, NBFC and payments bank; IRDAI for insurers; AMFI for fund houses; TRAI for telecom; PNGRB and PPAC for fuel; CEA and
+     Grid-India for power); industry bodies' maker-wise figures already in the official list (SIAM, FADA, ACMA, Pharmexcil, NASSCOM); MCA's free
+     company master data (status, incorporation, capital; never the paid documents); the company's own annual report on its own site; and the
+     SEBI-registered rating agencies' published rationales (CRISIL, ICRA, CARE, India Ratings, Acuité, Infomerics, Brickwork), added to the
+     checks as "regulated disclosure" hosts, allowed for an unlisted company's reported figures only. Never: unlisted-share dealers, paid
+     databases, news estimates or another research site.
+  2. *Data*: one table of unlisted companies (name, CIN, industry and sub-industry, ownership, what it does) and one of their reported figures
+     (measure, period, value, unit, source kind, link, page, quote, fetched), filled by rule-based readers per source family (no outside model,
+     Track F) and refreshed by the C1 and C2 pipelines as each source publishes (monthly for SIAM, FADA, AMFI, TRAI; quarterly for RBI, IRDAI
+     and listed-debt results; on filing for offer documents; yearly for annual reports and rating rationales). Until the readers run, a deep
+     report's unlisted figures come from a checked, source-cited file per industry (`docs/learn-deep/unlisted/<doc_id>.json`), read by the fact
+     builder like every other fact.
+  3. *In the documents*: the overview's shape counts listed and unlisted players where an official total exists; "Scale and peers" adds a table
+     of the major unlisted players (revenue, profit, size measures, market share from the industry body or regulator, with the period and
+     source of each); market shares use the official industry total, so listed and unlisted sit in one picture; "Company snapshots" adds the
+     largest unlisted players (no share-price figures); A11's "players" group gains the aspect "unlisted and foreign-owned players". Rules: an
+     unlisted company never gets a market value, P/E, P/B or return (it has no price); its figures are reported figures with their period, never
+     estimated and never live; listed-only sums and medians stay listed-only and say so, a "listed and unlisted" total is labelled as one; a
+     snapshot links to its source, not to a stock page. The audit checks each unlisted figure against its source file and its link host.
+  4. *Everywhere else*: FinLit AI's search and entity names include the unlisted companies (an answer names them as unlisted and gives the
+     source and period); the Learn search and the industry pages list them; A8's coverage table and the scorecard count them; C1 flags a
+     document when an unlisted figure is updated; a sub-industry document goes deepest on them. The 5 pilots and every A3 batch include them
+     before they ship.
 - **A9. Official alternate data** (from the public comparison of 18 Dec): UPI volumes (NPCI), vehicle registrations (VAHAN), GST collections
   (GSTN / Finance Ministry), mutual fund flows (AMFI), each from its official page with its link and date, stored by month, in the economy
   documents and readable by FinLit AI; linked to the industries each one describes (vehicles to autos, UPI to payments and banks).
@@ -240,7 +269,7 @@ New steps from this table (each its own task and pull request, like every step):
 - **D18. Memory and history**: the facts FinLit AI keeps about the member, shown and editable; search over past chats.
 
 ## Order of work (each its own task and pull request)
-A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → C0 (urgent) → B7 → F0 → F1 (urgent: while the keys work) → F2 → B8 → A11 (before the A3 batches) → E1 → F5 → F3 (by feature family, alongside) → A8 → A6 → A7 → A9 → A10 → D13 → C5 → D16 → D17 → D18 → D15 → A3 (batches, alongside) → D2 → D3 →
+A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → C0 (urgent) → B7 → F0 → F1 (urgent: while the keys work) → F2 → B8 → A11 and A12 (before the A3 batches) → E1 → F5 → F3 (by feature family, alongside) → A8 → A6 → A7 → A9 → A10 → D13 → C5 → D16 → D17 → D18 → D15 → A3 (batches, alongside) → D2 → D3 →
 D5 → A4 → D14 → C3 → C4 → B5 and F4 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, free routes only), then D11 → F8 (the owner removes the keys). F6 and F7 start once F1 has pairs and F2's drill runs; they do not wait for a bigger server. Since 18 Dec several sessions build in parallel, each with
 its own queue; the order above is the priority when a session takes its next step. Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
 asked for again on the task when a measurement shows it is needed.
@@ -288,6 +317,7 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
+- [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
