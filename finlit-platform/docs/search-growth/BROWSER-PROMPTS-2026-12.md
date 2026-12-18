@@ -22,7 +22,7 @@
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel). P5-B brand search done 18 Dec 2026 (tasks #755, #756). P5-C to P5-H done 18 Dec 2026: one description, the same links and numbers on YouTube, Crunchbase, LinkedIn and X; Wellfound live; Tracxn submitted (claim it once added); X birth date set to "Only you". | 10 min |
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
 | P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments (P11-B) done 18 Dec 2026: 18 rows. | 30 min |
-| P13 | Structured data: Rich Results Test and Schema.org validator on 7 pages (read only) | Given 18 Dec 2026, report not in yet | 30 min |
+| P13 | Structured data: Rich Results Test and Schema.org validator on 7 pages (read only) | Done 18 Dec 2026: all valid, 0 errors; Wellfound added to sameAs (task #765, PR #1736) | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 (not live on 13 Dec 2026) | 20 min |
 | P12 | Monthly check | First Monday of each month | 30 min |
 
@@ -1698,6 +1698,22 @@ FINAL REPORT (plain text):
 - Any page a tool could not fetch, with the message.
 - Anything that looked wrong or unexpected, word for word.
 ```
+
+*P13 report (18 Dec 2026, 09:05–09:25 IST), read only: all 7 pages are valid in both tools, with no errors and no warnings.*
+- **Google's Rich Results Test:** every page crawled fine (page 4 on a second run).
+  - Breadcrumbs: valid on pages 2–7.
+  - Organization: valid on the home page.
+  - /sip-calculator: "Software Apps", valid, with one non-critical issue: Missing field "aggregateRating" (optional). We have no real ratings, and none will be made up, so it stays.
+  - The blog post: "Articles", plus "Paywalled Content: 1 valid item detected". That item comes from `isAccessibleForFree: true`, Google's way of reading "free to read", so it is correct.
+- **Items Google lists no result for:** FAQPage, WebSite, Corporation, DefinedTerm and InvestmentFund. Google offers no rich result for these types, and since 2023 FAQ results only for government and health sites. The Schema.org validator reads them all with 0 errors, and search engines and AI answer engines still read them.
+- **Schema.org validator:** 0 errors and 0 warnings on all 7 pages. Pages 3 and 6 timed out on the first try and worked on the second ("The URL timed out…"), during the server's slow spell (#720).
+- **The home page's values:**
+  - name "FinLit", alternateName "FinLit Ventures" (the live build predates PR #1708, which adds "finlitventures");
+  - logo icon-512.png;
+  - foundingDate "2026-12", the owner's fact of 27 Nov 2026 (founded December 2026);
+  - founder: the owner's fact.
+  - sameAs: five profiles, without Wellfound. Task #765, PR #1736 adds it; Tracxn is added once its profile is up.
+
 
 ## P12. Monthly check (first Monday of each month)
 
