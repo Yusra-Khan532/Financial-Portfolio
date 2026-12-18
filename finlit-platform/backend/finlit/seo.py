@@ -1262,7 +1262,6 @@ def _term_parts(t: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
     return out, tuple(used)
 
 
-
 JOURNAL_DISCLAIMER = ("Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. "
                       "Information only, not investment advice.")
 
