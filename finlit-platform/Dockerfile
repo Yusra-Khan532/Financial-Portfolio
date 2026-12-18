@@ -35,6 +35,8 @@ RUN pip install -r requirements.txt
 COPY site-api/backend/requirements.txt /tmp/site-requirements.txt
 RUN python -m venv /opt/site-venv && /opt/site-venv/bin/pip install -r /tmp/site-requirements.txt
 COPY backend/finlit ./finlit
+# task #791: the checked per-industry files of unlisted companies (A12a writes them, the `unlisted` job loads them; finlit/unlisted/files.py)
+COPY docs/learn-deep/unlisted ./finlit/unlisted/files
 COPY backend/finlit_technicals ./finlit_technicals
 COPY backend/scripts ./scripts
 COPY backend/tests/fixtures ./tests/fixtures

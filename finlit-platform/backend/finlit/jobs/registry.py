@@ -281,6 +281,7 @@ class JobsConfig:
 SECTORS_WEIGHT_MB = 450         # measured on a synthetic folder of the real size (docs/SECTORS.md, section 8): the staged job's largest moment was 364 MB (job process + the stage working), 450 leaves a margin for real NSE files having more securities
 BREADTH_WEIGHT_MB = 400        # the sector job's prepare stage (panel memory-mapped + the universe: 268 MB measured, docs/SECTORS.md section 8) plus the counted stocks' prices for two years
 ROTATION_SETS_WEIGHT_MB = 600   # measured on big_fixture.py's real-size folder (2,820 stocks): 459 MB at its peak and 98 s on a busy machine (the industry rotation as the sector job builds it, the four size groups, then 300 one-stock groups at a time); 600 leaves a margin
+UNLISTED_WEIGHT_MB = 200       # task #791: the unlisted job's measured peak (docs/JOBS.md row "unlisted")
 FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: set FUND_LOADS_ENABLED=1 in /opt/finlit/.env.aws and restart", wants="1", default="1", forced=True)
 
 
@@ -306,6 +307,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "quotes": "deadline: no new slice after --max-minutes 7 (each slice followed up inside it), Dhan phase 90 s, a company 30 s (limit 10)",
     "alerts-live": "fixed: members' own alerts only; measured about 3 s",
     "market-mood": "fixed: eight Google News topics, about 100 new headlines scored by the sentiment model; measured about 30 s",
+    "unlisted": "deadline: no new source family is started after --max-minutes 5 (limit 12); each request has 15 s, at least 2 s apart to a host, at most 10 to a host a run; AMFI: 4 small JSON answers (about 10 KB each), weekly; TRAI: one list page (about 420 KB) every 3 days and its release PDF (about 6 MB, streamed to a temporary file, the first 6 pages read) only when a new month is out; then a few hundred rows at most",
     "world-entities": "deadline: no new Wikidata batch and no GDELT step after --max-minutes 12 (limit 18); each request has 15 s, at least 5 s apart to a host, at most 300 to a host a run; NSE's two rename files through the relay, the dictionary rebuilt from FinLit's own tables (seconds), Wikidata in batches of 100 codes and 80 items (the first nights about 140 queries each until every entity was tried, continuing where the last run stopped; then only entities not read in 30 days; a 429 ends the Wikidata step for that run), one GDELT file of about 2 MB",
     "world-gdelt": "deadline: no new file and no DOC API call after --max-minutes 5 (limit 10); each request has 15 s, one at a time to a host, at least 1 s apart; per lane (English, translingual) one manifest and at most 4 files a run, newest first, only files from the last 12 hours not counted yet and never one newer than GDELT's manifest names (about 2.5 MB and 4 to 8 MB zipped, streamed to a temporary file and read line by line; measured 0.2 s and 0.3 s of counting a file on 7 Dec 2026); then at most 2 drivers' DOC API timelines (2 calls each, 7 s apart, one 30 s pause after a 429, then the rest wait for the next run); with each new file, the media lane's GDELT articles picked in the same pass (at most 60 English and 30 translingual a file) written as media items (Part 4)",
     "world-gold": "deadline: --max-minutes 2 (limit 5); 300 headlines through the dictionary and the rules held in memory (measured on 10 Dec 2026 with the offline dictionary: 0.1 s to score, plus loading the dictionary), one insert; no outside request at all; then the desk's housekeeping (Part 16, world/retention.py): six tables, at most 4 deletes of 5,000 rows each a table, every statement under 30 s (an empty night: six small index reads)",
@@ -909,6 +911,15 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "500 largest companies), chooses pages by keyword and table cues for segment and geographic revenue, exports, imports, FX and "
                  "hedging, customer concentration, US FDA sites, foreign-currency borrowings and pricing, asks the AI router for figures with "
                  "exact quotes and keeps only quote-checked figures as waiting rows for review (world/exposure_extract.py)"),
+        # FinLit AI plan A12b (task #791, part of #790): unlisted companies and their reported figures. Weekday nights, once a night (interval 20 h),
+        # light: the register, the per-industry files, the listed check, then each source family only when due on its own publication rhythm
+        # (AMFI's quarter weekly, TRAI's monthly release every 3 days). Rules only, no outside AI model; free official sources; each request 15 s,
+        # at least 2 s apart to a host, at most 10 to a host a run. weight_mb: the measured peak, LIMIT_POLICY.
+        Job("unlisted", ("refresh-unlisted", "--max-minutes", "5"), priority=29, max_runtime_min=12, weight_mb=UNLISTED_WEIGHT_MB, interval_min=20 * 60,
+            time_rule=WEEKDAY_NIGHTS, sla=Sla("hours", 96), catchup=False, deploy_hold_exempt=True,
+            what="Unlisted companies (FinLit AI A12b): the editor's register and the checked per-industry files, the listed check against FinLit's "
+                 "universe, then AMFI's fund-house average AUM and TRAI's operator-wise broadband tables when each is due; every figure with its link, "
+                 "period and exact quote, never estimated; a new or changed figure flags its documents (finlit/unlisted/job.py)"),
         Job("macro-outlook", ("refresh-macro-outlook",), priority=22, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 8, (19, 40)), W("MORNING", 8)),
             interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
             what="Macro & Sector Outlook: sector scores from the stored macro, flows and commodity series (database only; also when new data arrives)"),
