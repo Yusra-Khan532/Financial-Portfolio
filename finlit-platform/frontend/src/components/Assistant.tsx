@@ -11,6 +11,8 @@ import { AskRefused, DEPTHS, INTERRUPTED, TIMED_OUT, aboutPinned, askAi, disclai
 import { AskSince } from "./AskSince";   // task #349 PR 3: "since you last asked"
 import { AskRelation } from "./AskRelation";   // task #349 PR 4: holdings-aware answers
 import { AskFigureCheck, safeFigureCheck, type FigureCheck } from "./AskFigureCheck";   // task #762: every figure checked
+import { AskChart } from "./AskChart";   // task #779 (D17): charts from the figures the answer read
+import { safeCharts, type AskChart as AnswerChart } from "../lib/askCharts";
 import { useAuth } from "../lib/auth";
 import { AskHistoryButton, AskHistoryView, AskMemoryNotice } from "./AskHistory";   // task #349 PR 2: question memory
 import { memoryApplies } from "../lib/askMemory";
@@ -77,7 +79,9 @@ type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "no
   /** task #349 fix C: what a written answer is about (meta.subject); the pinned company's tag, links and related questions only for a company answer */
   subject?: AskSubject;
   /** Global Desk Part 20: a pre-answered story question's label (the impact card's, where it quotes one) */
-  tag?: string };
+  tag?: string;
+  /** task #779 (D17): charts drawn from the figures this answer's own tools returned, with their source and date */
+  charts?: AnswerChart[] };
 type View = "home" | "segments" | "topic" | "company" | "chat" | "history" | "saved" | "funds" | "discovery";
 
 let indexPromise: Promise<SearchIndex> | null = null;
@@ -351,6 +355,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
           return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
+        else if (e.type === "charts") { const c = safeCharts(e); if (c.length) patch((m) => ({ ...m, charts: c })); }   // task #779
         else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
           ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
       }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: pageForAsk(worldCtx, loc.pathname) });   // task #614: the page asked from (Part 20: the world subject's page)
@@ -724,6 +729,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.ai?.retry && i === msgs.length - 1 && !busy && <p className="aif-retry"><Button size="sm" onClick={() => retry(i, m.ai!.retry!)}>Ask again</Button></p>}
                 {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}
+                {m.charts?.map((c) => <AskChart key={c.id} chart={c} onLeave={() => { if (!big) setOpen(false); }} />)}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}
                 {m.suggest && m.suggest.length > 0 && <ul className="aif-qs aif-sugq" aria-label="Closest listed questions">{m.suggest.map((q) => row(q))}</ul>}</div>)}
               {streaming && <p className="aif-stopw"><Button size="sm" onClick={() => run.current?.abort()} aria-label="Stop this answer">Stop</Button></p>}

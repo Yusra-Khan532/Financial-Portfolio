@@ -155,5 +155,12 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
 - [ ] D1 portfolio exposure answers
+- [ ] D17 charts in answers: built (task #779): after an answer, the tool results it read (`memory.tool_results_of`) give at most two charts
+  (`ask/charts.py`): revenue and net profit by quarter or year (bars), the closing price (a line, at most 120 points), the ratios the question
+  names or ROE and ROCE (lines), promoters, FII and DII (lines); the question's own kind first. Every value is a value of a tool result, a gap
+  stays a gap, nothing is drawn from the model's words or from fewer than three figures; each chart says its source and date and links the
+  company page; a table view ("See the figures"), a hover tooltip, a legend for two or more series (`components/AskChart.tsx`), colours checked
+  for colour blindness and contrast in light and dark (`--ui-achart-*`). Sent as the `charts` event before `done`, also from the answer cache.
+  No table needed (migration 275 not used). Open: the live check signed in (the team)
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11

@@ -23,7 +23,9 @@ export type AskEvent =
       /** task #621 (pack 07): an advice question answered with the fixed reply, before the model; not counted in the member's answers */
       refusal?: boolean; note?: string; fixed?: string; counted?: boolean;
       /** Global Desk Part 20 (task #649): "AI-assisted · not reviewed" on an answer that read the Global Desk */ label?: string }
-  | { type: "error"; code: string; text: string };
+  | { type: "error"; code: string; text: string }
+  /** task #779 (D17): charts drawn from the figures the answer's own tools returned (lib/askCharts.ts safeCharts) */
+  | { type: "charts"; charts?: unknown };
 
 /** A FinLit page an answer read (task #218): shown under the answer as "Read on FinLit" links. */
 export type AskPage = { to: string; label: string };

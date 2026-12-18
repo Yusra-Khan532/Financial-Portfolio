@@ -10,6 +10,8 @@ Silver and Gold members only (Basic keeps the instant listed questions); each pl
     text    {"text"}                                         pieces of the answer as they are written
     replace {"text"}                                         the answer so far is replaced (withdrawn as advice-like; "" clears a tool round's lead-in)
     ping    {}                                               a keep-alive after 10 s of quiet, while FinLit data is read or the model thinks
+    charts  {"charts": [{"id", "kind", "title", "unit", "x", "series": [{"name", "values"}], "source", "asOf", "link", "note"?}]}   task #779 (D17):
+                                                             before done, at most two, drawn only from what the answer's tools returned
     done    {"disclaimer", "sources", "pages", "figures"?}   last, on success; pages: the FinLit pages the answer read, [{"to", "label"}] (task #218);
                                                              figures: what the answer read, with dates, for a follow-up to send back (task #349 PR 5)
     error   {"code", "text"}                                 last, on failure (the question is given back when nothing was written)
@@ -53,6 +55,7 @@ from . import guard, qbank         # task #538: the team's question bank (the no
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
 from . import advice               # task #621, pack 07: advice questions get a fixed reply, before the model
+from . import charts as answer_charts   # task #779 (D17): charts from the figures the answer's tools returned
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
@@ -413,6 +416,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             subj = cached.get("subject") if isinstance(cached.get("subject"), dict) else subject
             yield sse("meta", {**quota.status(cap, n, month), "cached": True, **({"subject": subj} if subj else {})})
             yield sse("text", {"text": cached["text"]})
+            if isinstance(cached.get("charts"), list) and cached["charts"]:      # task #779: the same charts, from the same figures
+                yield sse("charts", {"charts": cached["charts"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subj or {}).get("kind")), "sources": cached.get("tools", []), "pages": cached.get("pages", []),
                                "engine": cached.get("engine") or eng, **({"level": cached["level"]} if cached.get("level") else {}),
                                **({"label": cached["label"]} if cached.get("label") else {}),
@@ -866,10 +871,16 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         snap = memory.after_answer(store.pool, ctx, kind=kind, question=question, result=result, named=done_["named"], page=done_["page"],
                                    kinds=done_["kinds"], messages=done_["messages"], cards=done_["cards"], figures=done_.get("wnFigures"))
         # Task #349 PR 5: the figures this answer read, with their dates, for the panel to send back with a follow-up.
-        figs = followup.summary(memory.tool_results_of(done_["messages"], done_["cards"])) if kind == "question" else ""
+        reads_ = memory.tool_results_of(done_["messages"], done_["cards"]) if kind == "question" else []
+        figs = followup.summary(reads_) if kind == "question" else ""
+        # Task #779 (D17): charts drawn from the figures this answer's own tools returned (never the model's words), each with its source and date
+        drawn = answer_charts.build(reads_, question) if result["text"] and result["stop"] not in ("withdrawn", "withheld") else []
+        if drawn:
+            yield sse("charts", {"charts": drawn})
         if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on:
             try:
                 await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, "level": level, **({"figures": figs} if figs else {}),
+                                                       **({"charts": drawn} if drawn else {}),
                                                        **({"label": world_label} if world_label else {}),
                                                        **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {}),
                                                        **({"memory": snap} if snap else {})}, default=str),
