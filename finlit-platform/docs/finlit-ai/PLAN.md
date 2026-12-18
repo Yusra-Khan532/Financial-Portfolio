@@ -314,7 +314,18 @@ asked for again on the task when a measurement shows it is needed.
   sections no longer change with prices. Old section versions measured every night (`/api/admin/learn/versions`), taken out with a checked
   copy (`doc_section_archive`) once the switch `learn_version_trim` is on. Open: the live check after the first night; the team reads the
   counts and switches the trim on
+- [ ] B7 never a dead end: built (task #771): the fallback ladder (`ask/ladder.py`, ASK-AI.md "Never a dead end"): main engine, stand-in (also
+  after a refusal, an empty answer and a failure after the first words), one retry, then an answer from FinLit's own data without a model, then
+  "what FinLit has on this"; no key, Free, the month used, Redis down and Postgres down all answer; withdrawn answers keep their facts; every error
+  can be asked again; every failure counted (`ask:failed:<day>`, the scorecard's Unanswered row, target 0); a refused key alerts the bell; the
+  nightly drill `ai-never-dead-end` (every engine off in-process, no API cost; 40 of 40 answered, peak 185 MB). Open: the live check and the first
+  week's counts; plugging the B3 answer cards into `ladder.card_hook` when B3 lands
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
+- [ ] F2 one switch and the daily no-model drill: built (task #794): a mode per outside-AI feature (outside / local / off) and the global
+  `ai_outside` switch in Console > Data health > FinLit AI modes (`finlit/ai_modes.py`, migration 286); local never reaches an outside AI host
+  (a network guard on both HTTP stacks, proved with the real SDKs); the drill runs with outside AI off and scores correctness against outside
+  mode by the bank's code checks; ai-h2h-check skipped (not failed) with no key; the retrieval test asks its frozen set with no key. Open: the
+  live check; the first night's drill with correctness; F3 builds each feature's real local way
 - [ ] B8 the head-to-head again: built (task #799): the 11 Dec run passed 10 of the 13 Iris prompts in the file (Iris: 12 of all 26); Q7 (JLR read no
   company: now TMPV), T2 and N3 (the code check misread a table header's period and dates as no figure) fixed at their cause; the set grown to 100
   with 87 question-bank prompts (totals apart), run in the quiet hours. Open: the other 13 Iris prompts (the team's file is not in the

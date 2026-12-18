@@ -12,6 +12,8 @@ about $0.001 a search, counted per day in Redis (ask:usage:<day>:rerank)."""
 
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import logging
 import os
 import re
@@ -122,6 +124,7 @@ def client_for(key: str) -> Any:
     return c
 
 
+@_ai_feature("rerank")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def rerank(question: str, items: Sequence[Dict[str, Any]], k: int, key: str, client: Any = None,
                  env: Optional[Dict[str, str]] = None, redis: Any = None) -> Tuple[Optional[List[int]], Dict[str, Any]]:
     """The new order of `items` (positions; every item kept) and what happened. None when the fused order stands; `info` says why."""
@@ -130,6 +133,9 @@ async def rerank(question: str, items: Sequence[Dict[str, Any]], k: int, key: st
         return None, {"used": False, "why": "switched off (DOC_RERANK=off)"}
     if not key and client is None:
         return None, {"used": False, "why": "no Anthropic key"}
+    from .. import ai_modes
+    if not ai_modes.outside("rerank"):              # task #794 (F2): local mode, no outside reader (and no retries against the guard)
+        return None, {"used": False, "why": f"outside AI is {ai_modes.mode_of('rerank')} for the re-ranker; fused order kept"}
     if len(items) < 2:
         return None, {"used": False, "why": "fewer than two pages"}
     from .engine import cost
