@@ -1550,6 +1550,45 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+### P1-E. Search Console: the HTTPS report, sitemap errors, and what Google renders for a soft-404 stock page (read only)
+
+Given on 18 Dec 2026 (about 09:00 IST), in parallel with P5-G. It follows up the founder's notes in P1-C. It also checks the cause of task #758 (soft 404s), as Google's renderer sees it, before the fix.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform. This is a READ-ONLY check in Google Search Console. It looks at three warnings from the last runs. It also shows what Google actually sees when it renders one of the 86 "soft 404" stock pages. We are fixing that page in code now.
+
+RULES (follow all of them):
+1. Read only. Never click "Request indexing", "Validate fix", "Remove", "Submit" or any setting. "Test live URL" is allowed: it only reads.
+2. Never type or paste passwords, codes or keys. If a login or code check appears, stop and let me do it.
+3. Use the Domain property (sc-domain:finlitventures.com). If it is not there, use https://finlitventures.com/ and say so.
+4. Copy messages word for word. Keep a numbered log. End with the FINAL REPORT.
+
+PART A: HTTPS REPORT (a past inspection said "Page is not served over HTTPS" on indexed /learn pages)
+1. Open Experience > HTTPS. Record the HTTPS and non-HTTPS counts, the "last updated" date, and each reason for non-HTTPS URLs with its count.
+2. For each reason, record up to 10 example URLs.
+3. Inspect the first 2 examples with URL Inspection (the indexed version, not live). For each, record: indexed yes/no; the HTTPS section text word for word; "Page fetch"; "User-declared canonical"; "Google-selected canonical"; "Last crawl"; and "Crawled as".
+
+PART B: SITEMAPS (two inspections showed "Temporary processing error" in the Sitemaps field)
+4. Open Indexing > Sitemaps. For every sitemap listed, record: its address, type, submitted date, last read, status, and discovered pages (and discovered videos if shown).
+5. Click into any sitemap whose status is not "Success" and record its error text word for word. Do not resubmit anything.
+
+PART C: WHAT GOOGLE RENDERS FOR A SOFT-404 STOCK PAGE
+6. In URL Inspection, enter https://finlitventures.com/stocks/539149 . First record the indexed result: coverage reason, last crawl, and Google-selected canonical.
+7. Click "Test live URL" and wait. Record: "Page availability", and the "Page fetch" and "Indexing allowed" values.
+8. Click "View tested page":
+   a. SCREENSHOT tab: write out the visible text from the top of the page down to the first chart or table. Include the page heading and any message such as "Preparing this report" or "not one of the companies we keep ready". Say whether company numbers (revenue, profit, price) are shown.
+   b. HTML tab: copy the <title> line, and say whether the text "Preparing" appears in the HTML (use the search box if there is one).
+   c. MORE INFO tab: record "Page resources", counted as loaded and "couldn't be loaded". For every resource that couldn't be loaded, record its address, type and the reason shown, word for word (for example "Blocked by robots.txt" or "Other error"). Also record any JavaScript console messages, word for word (up to 10).
+9. Repeat steps 7 and 8 for https://finlitventures.com/stocks/TCS as the comparison (a page Google indexes fine).
+10. Repeat steps 6 to 8 for https://finlitventures.com/stocks/TALBROAUTO (another soft-404 example). For this one, only the screenshot text, the <title> and the failed resources are needed.
+
+FINAL REPORT (plain text):
+- Part A: the HTTPS counts and date; each reason with its count and examples; the 2 inspections.
+- Part B: one line per sitemap (address, last read, status, discovered); any error text word for word.
+- Part C: for 539149, TCS and TALBROAUTO each: the indexed reason; the live test result; the screenshot text; the <title>; whether "Preparing" is in the HTML; resources loaded vs couldn't be loaded, each failed one with its type and reason; the console messages.
+- Anything that looked wrong or unexpected, word for word.
+```
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
