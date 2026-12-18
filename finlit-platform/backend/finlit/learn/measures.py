@@ -84,14 +84,44 @@ OVERLAP: List[Dict[str, str]] = [
     {"leave_out": "ACC", "inside": "AMBUJACEM",
      "why": "ACC is a subsidiary of Ambuja Cements, being merged into it: Ambuja's consolidated results include ACC's.",
      "source": "FinLit pack v44, cement ('being merged into Ambuja'); Ambuja Cements' consolidated results"},
+    {"leave_out": "BAJAJFINSV", "inside": "BAJFINANCE",
+     "why": "Bajaj Finserv is the holding company of Bajaj Finance (and of the Bajaj insurance companies): its consolidated results and its market "
+            "value include Bajaj Finance's.",
+     "source": "FinLit pack v44, financial services ('Holding company for Bajaj Finance and Bajaj insurance'); Bajaj Finserv's consolidated results"},
 ]
-# Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
+# Not yet listed (their filings to be read first): Cholamandalam Financial Holdings (A3 batch 1), Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
 
 def left_out(symbols: Iterable[str]) -> List[Dict[str, str]]:
     """The overlap entries that apply to a group of companies: both the company to leave out and the one it is inside are in the group."""
     have = set(symbols)
     return [dict(e) for e in OVERLAP if e["leave_out"] in have and e["inside"] in have]
+
+
+def listed_twice(rows: Iterable[Dict[str, Any]]) -> Dict[str, str]:
+    """Task #776 (found by the A3 batch 1 writers, 18 Dec 2026: Bondada Engineering as 543971 and BONDADA): one company listed under two
+    symbols (its BSE code and its NSE symbol), the same ISIN. Returns {symbol left out: symbol kept}: the NSE symbol is kept (a symbol that is not
+    all digits), else the larger market value, else the first by name. A group counts the company once, in its counts, medians and sums."""
+    by: Dict[str, List[Dict[str, Any]]] = {}
+    for r in rows:
+        isin = (r.get("isin") or "").strip()
+        if isin:
+            by.setdefault(isin, []).append(r)
+    out: Dict[str, str] = {}
+    for same in by.values():
+        if len(same) < 2:
+            continue
+        keep = sorted(same, key=lambda r: (str(r.get("symbol") or "").isdigit(), -(float(r.get("market_cap") or 0)), str(r.get("symbol"))))[0]
+        for r in same:
+            if r is not keep:
+                out[r["symbol"]] = keep["symbol"]
+    return out
+
+
+def once(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The rows with each company once (listed_twice's left-out symbols dropped)."""
+    drop = listed_twice(rows)
+    return [r for r in rows if r.get("symbol") not in drop]
 
 
 def counted(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

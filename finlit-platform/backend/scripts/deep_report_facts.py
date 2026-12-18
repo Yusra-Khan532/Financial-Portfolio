@@ -112,15 +112,20 @@ def split_of(companies: List[Dict[str, Any]], industry: str, by: str = "basic_in
     real = [k for k in groups if k != NOT_SPLIT]
     if len(real) < 2:
         return None
-    total = sum(c.get("market_cap") or 0 for c in companies)
+    from finlit.learn import measures
+    summed = {c["symbol"] for c in measures.counted(companies)}     # task #776: values and shares leave out a company inside another's results
+    total = sum(c.get("market_cap") or 0 for c in companies if c["symbol"] in summed)
     rows = []
-    for lab in sorted(real, key=lambda k: -sum(c.get("market_cap") or 0 for c in groups[k])) + ([NOT_SPLIT] if NOT_SPLIT in groups else []):
+
+    def value(cs):
+        return sum(c.get("market_cap") or 0 for c in cs if c["symbol"] in summed)
+    for lab in sorted(real, key=lambda k: -value(groups[k])) + ([NOT_SPLIT] if NOT_SPLIT in groups else []):
         cs = groups[lab]
-        v = sum(c.get("market_cap") or 0 for c in cs)
+        v = value(cs)
         big = [c for c in cs if (c.get("market_cap") or 0) >= figures.BIG_CR]
         rows.append({"label": lab, "companies": len(cs), "value_cr": round(v), "value_text": inr(v), "share_of_value_pct": round(100 * v / total, 1) if total else None,
                      "median_pe_ttm": med([c.get("pe_ttm") for c in big]), "with_pe_ttm": sum(1 for c in big if c.get("pe_ttm") is not None),
-                     "symbols": [c["symbol"] for c in cs]})
+                     "symbols": [c["symbol"] for c in cs], "left_out_of_value": [c["symbol"] for c in cs if c["symbol"] not in summed]})
     assert sum(r["companies"] for r in rows) == len(companies)
     return {"by": f"NSE's {by.replace('_', ' ')} (FinLit's classification table)", "total": len(companies), "rows": rows,
             "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included."}
@@ -214,8 +219,10 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         as_of = old["as_of"]
     else:
         rows = list(now_rows.values())
+    twice = measures.listed_twice(rows)        # task #776: one company under its BSE code and its NSE symbol (same ISIN) counts once
+    rows = [r for r in rows if r["symbol"] not in twice]
     rows.sort(key=lambda r: -(r.get("market_cap") or 0))
-    cols = ("symbol", "name", "market_cap", "pe", "pb", "roe", "roce", "dividend_yield", "debt_to_equity", "sales_cagr", "profit_cagr",
+    cols = ("symbol", "isin", "name", "market_cap", "pe", "pb", "roe", "roce", "dividend_yield", "debt_to_equity", "sales_cagr", "profit_cagr",
             "operating_margin", "return_1y", "ret_3m", "ret_6m", "pct_from_high", "sector")
     companies = []
     for r in rows:
@@ -242,7 +249,9 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         c["share_of_value_pct"] = per_co[c["symbol"]]["share_of_value_pct"]
     big = [c for c in companies if (c["market_cap"] or 0) >= figures.BIG_CR]
     total, gross = grp["total_value_cr"], grp["total_value_cr_gross"]
-    agg = {"companies": grp["companies"], "companies_100cr_plus": grp["companies_100cr_plus"], "total_value_cr": total, "total_value_text": inr(total),
+    agg = {"listed_twice": [{"left_out": k, "kept": v, "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"}
+                            for k, v in sorted(twice.items())],
+           "companies": grp["companies"], "companies_100cr_plus": grp["companies_100cr_plus"], "total_value_cr": total, "total_value_text": inr(total),
            "top5_share_pct": grp["top5_share_pct"], "top10_share_pct": grp["top10_share_pct"]}
     overlap = measures.left_out(c["symbol"] for c in companies)
     if overlap:
@@ -262,6 +271,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     for by in groups.splits(g):     # the next level down that splits the group in two or more (a macro sector with one sector: by industry)
         split = split_of(companies, g["value"], by)
         if split:
+            split["level"] = by
             break
     if split:
         agg["split"] = split
@@ -353,7 +363,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                      "'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: "
                      "its revenue is its interest earned).",
             "group": {"level": g["level"], "word": g["word"], "name": g["name"], "column": g["column"], "value": g["value"],
-                      "industry": g["industry"], "split_by": g["split"],
+                      "industry": g["industry"], "split_by": ((agg.get("split") or {}).get("level")),
                       "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly "
                               "figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."},
             "measures": measures.of_group(c.get("cls_industry") for c in companies) if g["level"] in ("macro", "sector") else measures.of(industry),

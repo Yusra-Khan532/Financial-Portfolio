@@ -162,3 +162,62 @@ async def test_the_loader_reads_a_sub_docs_own_group(store, monkeypatch):  # noq
 def test_a_fact_file_of_the_pilot_still_reads_with_its_own_basis():
     facts = json.loads((Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts" / "A-I-financial-services--banks.json").read_text("utf-8"))
     assert facts["measures"]["revenue"] == measures.LENDER["revenue"]
+
+
+# ------------------------------------------------------------------------------------- 3. a company listed twice counts once
+def test_a_company_under_its_bse_code_and_its_nse_symbol_counts_once():
+    rows = [{"symbol": "543971", "isin": "INE0Q0001", "market_cap": 3127.0, "pe": 20.0, "return_1y": 5.0},
+            {"symbol": "BONDADA", "isin": "INE0Q0001", "market_cap": 2657.0, "pe": 20.0, "return_1y": 5.0},
+            {"symbol": "OTHER", "isin": "INE0Q0002", "market_cap": 1000.0, "pe": 10.0, "return_1y": -2.0},
+            {"symbol": "NOISIN", "isin": None, "market_cap": 500.0}]
+    assert measures.listed_twice(rows) == {"543971": "BONDADA"}          # the NSE symbol is kept, whatever the values say
+    g = figures.group_of(rows)
+    assert g["companies"] == 3 and g["total_value_cr"] == 4157 and g["rose_1y"] == 1 and g["fell_1y"] == 1
+    c = figures.companies_of(rows)
+    assert c["543971"]["share_of_value_pct"] is None and c["BONDADA"]["share_of_value_pct"] == 63.9
+
+
+@pg
+async def test_the_night_counts_a_company_listed_twice_once(store):  # noqa: F811
+    async with store.pool.acquire() as conn:
+        try:
+            for sym, cap in (("T776BSE1", 3127.0), ("T776NSE1", 2657.0)):
+                await conn.execute("INSERT INTO companies (symbol, name) VALUES ($1, $1) ON CONFLICT (symbol) DO NOTHING", sym)
+                await conn.execute("""INSERT INTO company_classification (symbol, isin, macro_sector, sector, industry, basic_industry, source, rule_version)
+                                      VALUES ($1, 'INE776TWICE', 'T776 M', 'T776 S', 'T776 Twice', 'T776 B', 'test', 1)
+                                      ON CONFLICT (symbol) DO UPDATE SET isin = EXCLUDED.isin, industry = EXCLUDED.industry""", sym)
+                await conn.execute("""INSERT INTO scores (symbol, statement, model, name, market_cap, pe, metrics, updated_at)
+                                      VALUES ($1, 'consolidated', 'v1', $1, $2, 15.0, '{}'::jsonb, '2026-12-18 10:00+00')
+                                      ON CONFLICT (symbol, statement, model) DO UPDATE SET market_cap = EXCLUDED.market_cap""", sym, cap)
+            got = await figures.compute(conn, "T776 Twice")
+            # neither symbol is all digits here, so the larger value is kept
+            assert got["group"]["companies"] == 1 and got["group"]["total_value_cr"] == 3127
+            assert got["companies"]["T776NSE1"]["share_of_value_pct"] is None
+        finally:
+            await conn.execute("DELETE FROM scores WHERE symbol LIKE 'T776%'")
+            await conn.execute("DELETE FROM company_classification WHERE symbol LIKE 'T776%'")
+
+
+def test_a_splits_values_leave_out_a_company_inside_anothers_results():
+    cos = [{"symbol": "ULTRACEMCO", "market_cap": 300, "cls_sector": "Construction Materials", "pe_ttm": 40.0},
+           {"symbol": "GRASIM", "market_cap": 200, "cls_sector": "Construction Materials", "pe_ttm": 30.0},
+           {"symbol": "TATASTEEL", "market_cap": 500, "cls_sector": "Metals & Mining", "pe_ttm": 20.0}]
+    sp = deep_report_facts.split_of(cos, "Commodities", "sector")
+    rows = {r["label"]: r for r in sp["rows"]}
+    assert rows["Construction Materials"]["companies"] == 2 and rows["Construction Materials"]["value_cr"] == 300
+    assert rows["Construction Materials"]["left_out_of_value"] == ["GRASIM"] and rows["Metals & Mining"]["share_of_value_pct"] == 62.5
+
+
+# --------------------------------------------------------------------- 4. tool fixes found by the batch 1 writers
+def test_the_converter_never_moves_the_day_a_kept_sentence_is_of_and_reads_ampersand_names():
+    import deep_report_live as live
+    h = "<p>The highest P/E is 90.1× (prices of 18 Dec 2026). Figures as of 18 Dec 2026.</p>"
+    out = live.mark_date(h, "2026-12-18")
+    assert "prices of 18 Dec 2026)" in out and out.count('data-lv="d"') == 1
+    assert "Larsen &amp; Toubro" in live.Facts.names_of("Larsen & Toubro Ltd")
+
+
+def test_the_audit_refuses_a_moving_date_in_a_kept_sentence():
+    doc = {"sections": [{"key": "peer", "lead": "", "body_html": '<p>The highest is X (prices of <span class="lv" data-lv="d">18 Dec 2026</span>).</p>'}]}
+    assert deep_report_audit.frozen_dates(doc)
+    assert "worth" in deep_report_audit.GENERIC

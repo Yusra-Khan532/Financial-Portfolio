@@ -77,7 +77,7 @@ def group_of(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     Task #766 (point 6): the sums (total value, top-5 and top-10 shares) leave out a company whose value is already inside another's
     (learn/measures.OVERLAP: Grasim Industries holds UltraTech Cement); `total_value_cr_gross` is the plain sum, named so. Counts and medians keep
     every company."""
-    rows = sorted(rows, key=lambda r: -(_num(r.get("market_cap")) or 0))
+    rows = sorted(measures.once(rows), key=lambda r: -(_num(r.get("market_cap")) or 0))      # task #776: a company listed twice counts once
     summed = measures.counted(rows)
     total = sum(_num(r.get("market_cap")) or 0 for r in summed)
     big = [r for r in rows if (_num(r.get("market_cap")) or 0) >= BIG_CR]
@@ -101,7 +101,7 @@ def group_of(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def companies_of(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     """Each company's price-moved figures by symbol, with its share of the group's value (None for a company an overlap leaves out of the sums)."""
-    summed = measures.counted(rows)
+    summed = measures.counted(measures.once(rows))
     inside = {r.get("symbol") for r in summed}
     total = sum(_num(r.get("market_cap")) or 0 for r in summed)
     out = {}
@@ -118,7 +118,7 @@ def companies_of(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
 # listing's), for every scored company NSE classifies in the doc's group (task #776: macro sector, sector, industry or basic industry,
 # learn/groups.py): the rows /api/screener/universe gives deep_report_facts.py
 ROWS_SQL = """
-SELECT k.symbol, COALESCE(NULLIF(s.market_cap, 0), NULLIF(l.market_cap, 0))::float8 AS market_cap, s.pe::float8 AS pe, s.pb::float8 AS pb,
+SELECT k.symbol, k.isin, COALESCE(NULLIF(s.market_cap, 0), NULLIF(l.market_cap, 0))::float8 AS market_cap, s.pe::float8 AS pe, s.pb::float8 AS pb,
        s.dividend_yield::float8 AS dividend_yield, s.return_1y::float8 AS return_1y,
        NULLIF(s.metrics ->> 'ret_3m', '')::float8 AS ret_3m, NULLIF(s.metrics ->> 'ret_6m', '')::float8 AS ret_6m,
        NULLIF(s.metrics ->> 'pct_from_high', '')::float8 AS pct_from_high, s.updated_at

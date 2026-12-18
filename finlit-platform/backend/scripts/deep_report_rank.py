@@ -24,6 +24,8 @@ DEEP = Path(__file__).resolve().parents[1] / "finlit" / "learn" / "data" / "deep
 
 def rank(rows: List[Dict[str, Any]], cls: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
     from finlit.learn import groups, tree
+    from finlit.learn import measures
+    rows = measures.once([dict(r, isin=r.get("isin") or (cls.get(r["symbol"]) or {}).get("isin")) for r in rows])   # one company, one count
     cap = {r["symbol"]: r.get("market_cap") or 0 for r in rows}
     out = []
     for d in tree.by_id().values():
