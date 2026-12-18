@@ -8,11 +8,14 @@ Unknown paths fall back to the app shell so client-side routes (/stocks/TCS) wor
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
+import mimetypes
+import re
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Optional
+from typing import Dict, Optional
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
@@ -99,6 +102,65 @@ def _cache_control(rel: str) -> str:
     return "public, max-age=3600"
 
 
+def _accepts_br(accept_encoding: str) -> bool:
+    """True when the browser lists br in Accept-Encoding without refusing it (q=0)."""
+    for part in accept_encoding.lower().split(","):
+        name, _, params = part.strip().partition(";")
+        if name.strip() == "br":
+            return params.replace(" ", "") not in ("q=0", "q=0.0", "q=0.00", "q=0.000")
+    return False
+
+
+def _media_type(path: Path) -> str:
+    return mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+
+
+def brotli_copies(root: Path) -> Dict[str, Path]:
+    """The build's Brotli copies, listed once when the website starts (the build inside the image never changes): "assets/<file>" -> its .br copy."""
+    assets = root / "assets"
+    if not assets.is_dir():
+        return {}
+    return {f"assets/{p.name[:-3]}": p for p in assets.iterdir() if p.name.endswith(".br") and p.is_file() and (assets / p.name[:-3]).is_file()}
+
+
+def precompressed(copies: Dict[str, Path], rel: str, accept_encoding: str) -> Optional[Path]:
+    """S6 (task #666): a build file's copy compressed once at build time with Brotli at its strongest (frontend/scripts/precompress.mjs, run by the
+    Dockerfile), sent when the browser takes br. Caddy's on-the-fly gzip made the home page's code and styles 450 KB; these copies are 369 KB, so a
+    phone on a slow line has the first view about 0.4 s sooner. Caddy leaves an answer that is already encoded as it is, and Cloudflare passes br
+    through. Only /assets files have copies (`copies`, from brotli_copies); a missing copy, or a browser without br, gets the file as before."""
+    return copies.get(rel) if _accepts_br(accept_encoding) else None
+
+
+def critical_plan(root: Path) -> Optional[dict]:
+    """S6 (task #666): which pages have their own first style sheet (frontend/scripts/critical-css.mjs writes critical-css.json in the build); None
+    when the build has none, or the file is not what this code reads (then every page links the whole sheet, as before)."""
+    try:
+        plan = json.loads((root / "critical-css.json").read_text(encoding="utf-8"))
+        routes = [(re.compile(r["path"]), r["sheet"]) for r in plan["routes"]]
+        full, later = plan["full"], plan["later"]
+        if not all(isinstance(x, str) and x.startswith("/assets/") for x in [full, later] + [sheet for _, sheet in routes]):
+            return None
+        return {"full": full, "later": later, "routes": routes}
+    except (OSError, ValueError, KeyError, TypeError, re.error):
+        return None
+
+
+def critical_shell(html: str, plan: Optional[dict], path: str) -> str:
+    """S6 (task #666): on a page with its own first sheet, the page links that sheet, then the whole sheet without holding the first paint
+    (media="print", turned on by css-later.js the moment it runs). The whole sheet comes after the page's own, so once it is in every rule wins
+    exactly where it did before (scripts/critical-css.mjs says why). Any other page, or a shell that does not link the whole sheet as the build
+    wrote it, is sent unchanged."""
+    if not plan:
+        return html
+    sheet = next((s for rx, s in plan["routes"] if rx.match(path)), None)
+    whole = f'<link rel="stylesheet" crossorigin href="{plan["full"]}">'
+    if sheet is None or html.count(whole) != 1:
+        return html
+    return html.replace(whole, f'<link rel="stylesheet" crossorigin href="{sheet}">'
+                               f'<link rel="stylesheet" crossorigin href="{plan["full"]}" media="print" data-css-later>'
+                               f'<script src="{plan["later"]}" async></script>', 1)
+
+
 def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> bool:
     """Add the sitemap and the catch-all website route. Call last, after every /api route exists. Returns False when there is no build.
     `archive`: where old build files are kept after a deploy (task #682, finlit/asset_archive.py); this build's files are added to it now."""
@@ -108,6 +170,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         return False
     if archive is not None:
         asset_archive.archive_build(root / "assets", archive)
+    copies = brotli_copies(root)   # S6 (task #666)
+    plan = critical_plan(root)     # S6 (task #666): each page's own first style sheet
     shell: dict = {"mtime": 0.0, "text": ""}
 
     def shell_text() -> str:
@@ -330,10 +394,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return Response("FinLit is busy for a moment. Please try this page again in two minutes.\n", status_code=503, media_type="text/plain",
                             headers={"Retry-After": str(BUSY_RETRY_AFTER_S), "Cache-Control": "no-store", **SITE_HEADERS})
         if r is None:
+            if plan and any(rx.match(request.url.path) for rx, _ in plan["routes"]):   # S6: the plain shell with the page's own first sheet
+                return Response(critical_shell(shell_text(), plan, request.url.path), media_type="text/html", headers=headers)
             return FileResponse(index, headers=headers)
         if r.robots == "noindex":
             headers["X-Robots-Tag"] = "noindex, nofollow"
-        return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
+        return Response(critical_shell(seo.inject(shell_text(), r), plan, request.url.path), status_code=r.status, media_type="text/html", headers=headers)
 
     async def markdown_copy(request: Request, p: str) -> Response:
         """Task #678: a public page's own crawler text as Markdown (finlit/seo_md.py), at its address with ".md" added. Only a page answering
@@ -380,6 +446,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         else:
             return await page(request, path)
         response: Response = FileResponse(target)
+        squeezed = precompressed(copies, rel, request.headers.get("accept-encoding", ""))
+        if squeezed is not None:            # S6 (task #666): the build's Brotli copy, from the list made at start (brotli_copies)
+            response = FileResponse(squeezed, media_type=_media_type(target))
+            response.headers["Content-Encoding"] = "br"
+        if rel.startswith("assets/"):
+            response.headers["Vary"] = "Accept-Encoding"
         if rel.startswith(".well-known/") and "." not in rel.rsplit("/", 1)[-1]:
             # an extensionless file under .well-known (the MCP Registry's domain proof, task #678) is one plain-text line, not a download
             response.headers["content-type"] = "text/plain; charset=utf-8"
