@@ -3,6 +3,7 @@
 // replaced by the real filings of the period: every count on the page comes from this one list, so the counts agree with each other and with the
 // feed (the task: "all chip counts should come from one query"). The rows' words are read by id (GET /api/filings/items) and built by model.ts.
 // Describes; never advises: impact and "worth a look" are a sorting aid from the type of filing, the tone describes the wording, not the share.
+import { shortName } from "../lib/feed";
 import { GROUPS, type GroupId, type TopicKey } from "./content";
 
 export type Range = 7 | 30 | 90;
@@ -34,12 +35,13 @@ export function impactOf(f: { lv: Lv; tp: string }): Imp {
   return MEDIUM.includes(f.tp) ? "md" : "lo";
 }
 
+/** The facets as the pack's rows; the company names as the site shows them (lib/feed shortName: no "Ltd" or "Limited", title case). */
 export function rowsOf(x: DeskData): Fx[] {
-  const out: Fx[] = new Array(x.n);
+  const out: Fx[] = new Array(x.n), cos = x.cos.map((c) => shortName(c));
   for (let i = 0; i < x.n; i++) {
     const tp = (x.topics[x.tp[i]] || "other") as TopicKey, lv = LV[x.lv[i]] ?? "std", sym = x.s[i] >= 0 ? x.syms[x.s[i]] : null;
     out[i] = { i, id: x.id[i], d: x.d[i], tp, g: GOF[tp] ?? GOF.other, lv, tone: TN[x.tn[i]] ?? "", imp: impactOf({ lv, tp }), sym,
-      co: x.s[i] >= 0 ? x.cos[x.s[i]] : "", res: x.res[i] === 1, cat: x.cats?.[x.c?.[i]] ?? "" };
+      co: x.s[i] >= 0 ? cos[x.s[i]] : "", res: x.res[i] === 1, cat: x.cats?.[x.c?.[i]] ?? "" };
   }
   return out;
 }

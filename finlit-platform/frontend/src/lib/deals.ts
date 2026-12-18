@@ -1,4 +1,5 @@
-// Bulk & Block Deals (/news?desk=deals since task #727; /ipo?view=deals and /deals open it): the filters as address parameters, the requests to
+// Bulk & Block Deals (/deals: its own page again since task #752, after a stay on News & filings as /news?desk=deals in task #727; /ipo?view=deals and
+// /news?desk=deals open it): the filters as address parameters, the requests to
 // /api/deals*, and the shapes they answer with.
 // The backend counts a trade once when NSE lists it in both its bulk and block files (finlit/dealsapi.py). Describes; never advises.
 import { useQuery } from "@tanstack/react-query";
@@ -56,9 +57,9 @@ export function filtersFromParams(p: URLSearchParams): DealFilters {
   };
 }
 
-/** The address parameters for these filters (desk=deals first, defaults left out, so a shared link stays short). */
+/** The address parameters for these filters (defaults left out, so a shared link stays short). */
 export function paramsFromFilters(f: DealFilters): Record<string, string> {
-  const o: Record<string, string> = { desk: "deals" };
+  const o: Record<string, string> = {};
   (Object.keys(NO_FILTERS) as (keyof DealFilters)[]).forEach((k) => {
     if (f[k] !== NO_FILTERS[k] && f[k] !== "" && !(k === "from" || k === "to") ) o[k] = String(f[k]);
   });
@@ -66,18 +67,18 @@ export function paramsFromFilters(f: DealFilters): Record<string, string> {
   return o;
 }
 
-/** Task #727: the deals live on News & filings. A link to them: /news?desk=deals with these parameters (q, period, client, ...). */
+/** Task #752: the deals have their own page again, /deals. A link to them with these parameters (q, period, client, ...). */
 export const dealsHref = (p: Record<string, string> = {}) => {
-  const q = new URLSearchParams({ desk: "deals", ...p }).toString();
-  return "/news?" + q;
+  const q = new URLSearchParams(p).toString();
+  return "/deals" + (q ? "?" + q : "");
 };
-/** The old addresses (/ipo?view=deals&..., /deals?...): the same filters on News & filings; `view` is dropped, every other parameter kept. */
+/** The old addresses (/ipo?view=deals&..., /news?desk=deals&...): the same filters on /deals; `view` and `desk` are dropped, every other parameter kept. */
 export function dealsRedirectTo(search: string): string {
   const p = new URLSearchParams(search);
   p.delete("view");
   p.delete("desk");
   const rest = p.toString();
-  return "/news?desk=deals" + (rest ? "&" + rest : "");
+  return "/deals" + (rest ? "?" + rest : "");
 }
 
 const days = (f: DealFilters) => PERIODS.find(([k]) => k === f.period)?.[2] || 7;

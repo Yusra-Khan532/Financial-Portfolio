@@ -1,5 +1,6 @@
-// Task #727: the Bulk & block deals desk (pack src/components/DealsDesk.jsx), moved here from the IPO section (it was /ipo?view=deals, task #716;
-// /deals and that address now open this desk with their filters). NSE's bulk, block and short-selling deals, each trade counted once, from
+// Task #727: the Bulk & block deals desk (pack src/components/DealsDesk.jsx), moved here from the IPO section (it was /ipo?view=deals, task #716).
+// Task #752: the News & filings pack takes the deals off /news, so this desk is the page /deals (pages/Deals.tsx); /ipo?view=deals and
+// /news?desk=deals open it with their filters. NSE's bulk, block and short-selling deals, each trade counted once, from
 // GET /api/deals (the list: filtered, sorted, 50 a page) and GET /api/deals/summary (the most active shares and clients), read by the `deals` job.
 //   The pack's parts: the summary cards (bulk bought / sold, block bought / sold, short selling), the filters (search, side, kind) with the CSV, the
 //   table (sticky stock column; sort by date, qty, price, value, % of equity or the change since the deal; a stock or client filters), most active
@@ -7,7 +8,7 @@
 //   Kept from the deals page that was on /ipo (so nothing is lost and every old link opens the same thing): the period (today, 7, 30, 90 days, a year
 //   or two dates), the value filter, short selling as a kind, paging, a client's own card (every deal by one client, net per share, alerts on new
 //   deals), the stock's company report link, the anchor lock-ins ahead, what bulk and block deals are, the source and the note.
-// Every filter is in the address (desk=deals&q=…&period=…&client=…), so a view can be shared. Describes what was traded; never advises.
+// Every filter is in the address (/deals?q=…&period=…&client=…), so a view can be shared. Describes what was traded; never advises.
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { apiUrl } from "../lib/api";

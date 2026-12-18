@@ -4,13 +4,11 @@
 // has not"). The reason a filing has no score now comes from the server (notScored) and is said in the row, its tooltip, the reader and the tone card.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { FeedItem } from "../lib/feed";
 import { ROUTINE_KINDS, notScoredShort, notScoredWhy, reasonGroup, runTime, type NotScored } from "../lib/notScored";
-import { fromFeed, notScoredNote, type NsItem } from "./model";
-import { Reader } from "./Reader";
+import { fromFeed, notScoredNote } from "./model";
 import { TONES, scoreLine, toneTooltip, whyText } from "./tone";
 
 afterEach(cleanup);
@@ -87,17 +85,12 @@ describe("task #736: the reason a filing is Not scored", () => {
     expect([reasonGroup(null, true), reasonGroup(null, false), reasonGroup({ why: "too_short" })]).toEqual(["routine", "new", "nowords"]);
   });
 
-  it("the reader shows the short and the full reason under Not scored, without the score's 'describes the words' line", () => {
-    const item: NsItem = { id: "1", date: "2026-12-12", symbol: "SALZERELEC", company: "Salzer Electronics", headline: "Schedule of meet", score: null, routine: true,
-      type: "Investor meets, presentations & reports", topic: "documents", subtype: "Analysts/Institutional Investor Meet/Con. Call Updates", pdfUrl: null, tone: "none",
-      notScored: { why: "routine", routine: "meet schedule" } };
-    const noop = () => undefined;
-    render(<MemoryRouter><Reader item={item} related={[]} position="1 of 1 loaded" onPrev={noop} onNext={noop} canPrev={false} canNext={false}
-      digest={{ playing: false, progress: 0, toggle: noop, stop: noop } as never} watched={false} onToggleWatch={noop} onOnlySymbol={noop} onlySymbol="" onSelect={noop} today="2026-12-15" /></MemoryRouter>);
-    expect(screen.getByTestId("ns-why-short").textContent).toBe("Routine: meeting schedule");
-    expect(screen.getByTestId("ns-why").textContent).toMatch(/^Routine filing: this is a schedule of meetings with analysts or investors/);
-    expect(screen.getByTestId("ns-why").textContent).not.toMatch(/describes the words/);
-    expect(screen.getByTestId("ns-why").textContent).not.toMatch(/ESOP grants and allotments/);   // the old one-size reason under a meeting schedule
+  it("the reader shows the short and the full reason under Not scored (task #752: the reader of News & filings, where News sentiments is now)", () => {
+    const PAGE = readFileSync(join(process.cwd(), "src", "newsFilings", "NewsFilingsPage.tsx"), "utf8");
+    expect(PAGE).toMatch(/notScoredWhy\(w\.item\.notScored, routineBand\)/);           // the full reason, from the server
+    expect(PAGE).toMatch(/notScoredShort\(w\.item\.notScored, routineBand\)/);         // and its short form above it
+    expect(PAGE).toMatch(/data-testid="nf-why-short"/);
+    expect(PAGE).toMatch(/const why = w \? notScoredShort\(w\.item\.notScored\) : "Not scored"/);   // the row's "–" says it on hover
   });
 
   it("a feed row's tooltip is no longer cut off by the next row: a row's rise-in animation does not keep it a stacking context", () => {

@@ -76,7 +76,7 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
     void client.prefetchQuery({ queryKey: ["ipo-history"], queryFn: () => apiGet("/api/ipos/history"), staleTime: 600_000 });
     void client.prefetchQuery({ queryKey: ["ipos", false], queryFn: () => apiGet<{ ipos: unknown[] }>("/api/ipos").then((d) => d.ipos), staleTime: 120_000 });
   }
-  // Bulk & block deals (/news?desk=deals since task #727; /ipo?view=deals and /deals lead there): the list and the summary for the filters in the
+  // Bulk & block deals (/deals, its own page again since task #752; /ipo?view=deals and /news?desk=deals lead there): the list and the summary for the filters in the
   // address, under the keys lib/deals.ts uses
   const sp0 = new URLSearchParams(window.location.search);
   if (/^\/(ipo\/?|deals\/?|news\/?)$/.test(path) && (path.startsWith("/deals") || (path.startsWith("/news") ? sp0.get("desk") === "deals" : sp0.get("view") === "deals"))) {

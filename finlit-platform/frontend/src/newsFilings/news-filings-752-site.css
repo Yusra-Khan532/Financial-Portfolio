@@ -1,0 +1,30 @@
+/* Task #752: the News & filings page inside the site's frame. news-filings-752.css is the pack's styles.css taken over value for value (generated);
+   this file holds only what the site's frame needs, loaded after it. Rules start with :is(#content.nf752,...) to weigh as much as the pack's.
+   --nf-hb is the site header's height, measured by NewsFilingsPage.tsx. */
+
+/* the windows and the toast live in a layer at the end of <body>: it takes the page's colours and fonts, draws nothing itself */
+#nf752-layer { display: contents; }
+
+/* the pack's boxed header sticks 12 px from the top of the preview; here, 12 px under the site's own sticky header. The day bars and the reader
+   stick under both, as in the preview (108 px and 112 px from its top) */
+:is(#content.nf752) .mast { top: calc(var(--nf-hb, 59px) + 12px); z-index: 20; }
+:is(#content.nf752) .mid .dayh { top: calc(var(--nf-hb, 59px) + 108px); }
+:is(#content.nf752) .rpane { top: calc(var(--nf-hb, 59px) + 112px); max-height: min(820px, calc(100vh - var(--nf-hb, 59px) - 124px)); }
+
+/* the page's side margins: the pack's frame is 1440 px with 16 px inside; the site's side menu already stands beside it */
+.shell-main > #content.nf752 { padding-bottom: 20px; }
+
+/* loading: grey bars where the words will be (the rows' words come after the list, 60 at a time) */
+:is(#content.nf752,#nf752-layer) .nfskl { display: inline-block; vertical-align: middle; width: min(320px, 70%); height: .8em; border-radius: 4px; background: var(--line); animation: nf752-shim 1.2s ease-in-out infinite; }
+:is(#content.nf752,#nf752-layer) .nfskel { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+:is(#content.nf752,#nf752-layer) .nfskel i { display: block; height: 14px; border-radius: 6px; background: var(--line); animation: nf752-shim 1.2s ease-in-out infinite; }
+:is(#content.nf752,#nf752-layer) .nfskel i:nth-child(2n) { width: 72%; }
+:is(#content.nf752,#nf752-layer) .pdfb:disabled, :is(#content.nf752,#nf752-layer) .btn:disabled { opacity: .45; cursor: default; }
+
+/* a company picked (/news?co=SYMBOL, the old /timeline/SYMBOL): its own filings section below the page, as News sentiments drew it */
+.nf752-co { margin-top: 8px; }
+
+@media (max-width:720px) {
+  :is(#content.nf752) .mid .dayh { top: auto; }
+  :is(#content.nf752) .mast { top: var(--nf-hb, 104px); }
+}

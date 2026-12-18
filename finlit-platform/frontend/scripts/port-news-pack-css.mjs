@@ -13,7 +13,9 @@
 //   3. writes the values the site's UI check (scripts/check-ui.mjs) reads through variables: a font size through --ui-fs-nf-*, a font weight
 //      outside 400-700 through --ui-fw-nf-*, a raw colour through --nf-c*, each defined once on ROOT with the pack's exact value, and a corner as
 //      `--r-ctl: <the pack's value>; border-radius: var(--r-ctl)` in the same rule. The computed values are the pack's to the digit;
-//   4. puts the site's own rules for the same class names (.card, .btn, .chip, .pill, inputs) out of reach, as the sector pages do (see 4 below).
+//   4. names the fonts as the site loads them (main.tsx: @fontsource-variable, "Inter Variable" and "Source Serif 4 Variable"), the pack's own
+//      names kept after them: the pack's fonts.html links Google Fonts, which the site does not load;
+//   5. puts the site's own rules for the same class names (.card, .btn, .chip, .pill, inputs) out of reach, as the sector pages do (see 5 below).
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -98,6 +100,7 @@ export function port(css) {
   //    the reset is too, so again the pack's value or the browser's default applies, as in the preview.
   //    The pack's "font: inherit" (buttons, inputs) also sets the size, the digits and the line height, so it gets firm ones ("inherit") beside it.
   //    The root itself inherits from the site's <body> (tabular digits, letter spacing): those inherited properties start again from the defaults.
+  root.walkDecls("font-family", (d) => { d.value = d.value.replace("'Source Serif 4'", "'Source Serif 4 Variable','Source Serif 4'").replace(/^Inter,/, "'Inter Variable',Inter,"); });
   root.walkDecls("font", (d) => { if (d.value === "inherit") d.after({ prop: "line-height", value: "inherit" }).after({ prop: "font-variant-numeric", value: "inherit" }).after({ prop: "font-size", value: "inherit" }); });
   //    A pack frame (.tw) whose padding starts at 0 says so to the site's frames too (--tw-pad: 0px, the site's inset of a frozen column; portfolio/pack/tables38).
   root.walkRules((r) => { if (r.selectors.some((x) => /\.tw(?![\w-])[^\s>+~]*$/.test(x)) && r.some((d) => d.type === "decl" && /^padding(-left|-right)?$/.test(d.prop) && /^0(px)?(\s|$)/.test(d.value)) && !r.some((d) => d.prop === "--tw-pad")) r.append({ prop: "--tw-pad", value: "0px" }); });
