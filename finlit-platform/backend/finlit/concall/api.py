@@ -351,8 +351,12 @@ async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str]
             messages=[{"role": "user", "content": "\n\n".join(body)}])
         from ..ai import costlog   # 12 Dec 2026: what the summary cost, from the tokens the reply reports (it was not kept anywhere)
         await costlog.log_call("concall-summary", "claude", model, costlog.anthropic_usage(msg), getattr(getattr(request.app.state, "store", None), "pool", None))
-        checked = clean_summary("".join(getattr(b, "text", "") for b in msg.content), sent)
+        raw = "".join(getattr(b, "text", "") for b in msg.content)
+        checked = clean_summary(raw, sent)
         text = trim_cut(checked)
+        from ..ai import pairs     # task #782 (plan F1): the public document's pages and the reply kept as a training pair (no member data in either)
+        pairs.keep("concall-summary", model, f"{system + extra}\n\n" + "\n\n".join(body), raw, "passed" if text else "failed",
+                   {"rawChars": len(raw), "keptChars": len(text)}, {"symbol": row.get("symbol"), "kind": row.get("kind"), "link": row.get("link"), "pages": len(sent)})
         # task #432 rework: an answer stopped by its length ends mid-point ("... costs and SA"); that point is dropped, never stored or shown
         return text, getattr(msg, "stop_reason", None) == "max_tokens" or text != checked
 

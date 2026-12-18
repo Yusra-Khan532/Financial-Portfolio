@@ -8,7 +8,7 @@ exact input, the model's exact reply and what FinLit's own checks said of it. Th
 - verdict: "passed" (FinLit's checks kept it), "failed" (they did not, or the reply was unusable: a failure teaches too), "unchecked" (no
   check exists for it). grade: the check's own counts (points kept and dropped, citations found), never free text about a member.
 - refs: where the input came from (the document's link, the company, the period), so a pair can be traced and rebuilt.
-- Only features whose input is public: filing documents, company and fund data, news. Nothing a member wrote or owns (their questions, holdings,
+- Only features whose input is public: filing documents, earnings-call transcripts, company and fund data, news. Nothing a member wrote or owns (their questions, holdings,
   watchlists) and no member id is ever kept; FinLit AI's own answers are left to a later step that keeps only question-bank questions.
 - Stored compressed (zlib) and once: a pair whose input and reply are the same as one already kept is not stored again (training_pairs
   unique on feature, input sha, output sha). Written in batches like the ledger; never raises; never slows a feature.
@@ -32,7 +32,8 @@ MAX_TEXT = 400_000            # a prompt longer than this (a whole annual report
 FLUSH_ROWS = 10
 FLUSH_SECONDS = 20.0
 MAX_BUFFER = 300              # rows are large: a database that does not answer never grows memory far
-PUBLIC_FEATURES = {"doc-articles", "doc-kpis", "company-brief", "earnings-call", "mf-swot", "concall-summary", "router"}
+PUBLIC_FEATURES = {"doc-articles", "doc-kpis", "company-brief", "earnings-call", "mf-swot", "concall-summary", "router",
+                   "ask-qbank"}      # ask-qbank: FinLit AI's answers to its own fixed question sets (ask/check.py), never a member's question
 
 CAP_CHECK_SECONDS = 600       # how often the table's size is read (pg_total_relation_size: cheap)
 _cap = {"at": 0.0, "over": False}

@@ -72,3 +72,17 @@ async def test_a_filing_article_keeps_its_pair_with_the_checks_verdict():
         assert P.unpack(rows[0][5]) == GOOD and "HDFCBANK" in P.unpack(rows[0][4]) and json.loads(rows[0][8])["link"] == "https://t782/a.pdf"
     finally:
         P._buf[:] = []
+
+
+def test_question_bank_answers_are_kept_with_the_runs_own_score():
+    from finlit.ask.check import qbank_pair
+    P._buf[:] = []
+    try:
+        qbank_pair("bank", "b-1", "What is HDFC Bank's CASA ratio?", "HDFC Bank's CASA ratio was 34%.", 86, {"model": "m", "engine": "claude"})
+        qbank_pair("bank", "b-2", "What is TCS's margin?", "No data.", 40, {"model": "m"})
+        qbank_pair("bank", "b-3", "What is X?", "", 0, {})                      # no answer, no pair
+        assert [(r[0], r[6]) for r in P._buf] == [("ask-qbank", "passed"), ("ask-qbank", "failed")]
+        assert json.loads(P._buf[0][8]) == {"set": "bank", "qid": "b-1", "level": None}
+    finally:
+        P._buf[:] = []
+
