@@ -91,6 +91,9 @@ OVERLAP: List[Dict[str, str]] = [
     {"leave_out": "BHARATCOAL", "inside": "COALINDIA",
      "why": "Bharat Coking Coal is a subsidiary of Coal India: Coal India's consolidated results and its market value include Bharat Coking Coal's.",
      "source": "Ministry of Coal, coal statistics (coal.gov.in): Bharat Coking Coal listed under Coal India; found by A3 batch 1 (task #778)"},
+    {"leave_out": "BHARTIHEXA", "inside": "BHARTIARTL",
+     "why": "Bharti Hexacom is Bharti Airtel's mobile business in Rajasthan and the North East, a subsidiary: Airtel's consolidated results and its market value include Bharti Hexacom's.",
+     "source": "FinLit pack v44, telecom ('Airtel's mobile business in Rajasthan and the North East'); Bharti Airtel's consolidated results; found by A3 batch 2 (task #803)"},
 ]
 # Not yet listed (their filings to be read first): Cholamandalam Financial Holdings (A3 batch 1), Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 

@@ -3,7 +3,7 @@
  "industry": "Telecommunication",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T07:49:21+00:00",
+ "fetched_at": "2026-12-18T09:13:45+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -28,25 +28,302 @@
  "kpis": {
   "status": "not at the macro level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
  },
- "aggregate": {
-  "listed_twice": [
+ "unlisted": {
+  "doc_id": "A-M-telecommunication",
+  "checked_on": "2026-12-18",
+  "companies": [
    {
-    "left_out": "543971",
-    "kept": "BONDADA",
-    "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
+    "key": "bsnl",
+    "name": "Bharat Sanchar Nigam Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Cellular & Fixed line services",
+    "ownership": [
+     "government"
+    ],
+    "parent": null,
+    "what": "The state-owned telecom operator, selling mobile, fixed-line, broadband and enterprise services across India; its bonds carry a Government of India guarantee.",
+    "aliases": [
+     "BSNL"
+    ],
+    "site": null
    },
    {
-    "left_out": "UMIYA-MRO",
-    "kept": "MROTEK",
-    "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
+    "key": "sdil",
+    "name": "Summit Digitel Infrastructure Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Infrastructure",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Altius Telecom Infrastructure Trust (an InvIT sponsored by Brookfield)",
+    "what": "A tower company operating the towers transferred from Reliance Jio Infocomm, its anchor tenant under a 30-year agreement.",
+    "aliases": [
+     "Summit Digitel",
+     "SDIL"
+    ],
+    "site": null
+   },
+   {
+    "key": "edipl",
+    "name": "Elevar Digitel Infrastructure Private Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Infrastructure",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Altius Telecom Infrastructure Trust (an InvIT sponsored by Brookfield)",
+    "what": "A tower company, formerly ATC Telecom Infrastructure, the Indian arm of American Tower Corporation, renting tower space to all major operators.",
+    "aliases": [
+     "Elevar Digitel",
+     "EDIPL",
+     "ATC Telecom Infrastructure"
+    ],
+    "site": null
+   },
+   {
+    "key": "ttsl",
+    "name": "Tata Teleservices Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Cellular & Fixed line services",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Tata Sons Pvt Ltd",
+    "what": "The Tata group's telecom company, running enterprise, fixed-line and broadband services after its mobile business merged with Bharti Airtel; an associate of the listed Tata Teleservices (Maharashtra).",
+    "aliases": [],
+    "site": null
+   },
+   {
+    "key": "svarn",
+    "name": "Svarn Infratel Private Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Equipment & Accessories",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A maker of passive telecom equipment such as copper, data and optical fibre cables, and of sheet metal components such as racks and cabinets.",
+    "aliases": [
+     "Svarn Infratel"
+    ],
+    "site": null
    }
   ],
+  "figures": [
+   {
+    "company": "bsnl",
+    "measure": "wireless_subscribers",
+    "label": "Wireless (mobile) subscribers",
+    "period": "end of October 2026",
+    "period_end": "2026-10-31",
+    "value": 94796509,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 20,
+    "quote": "Total 494,291,213 496,914,062 23 - 200,119,470 200,422,259 94,296,332 94,796,509 148,226 145,539 511,144,537 513,713,203 1,299,999,801 1,305,991,572"
+   },
+   {
+    "company": "bsnl",
+    "measure": "wireline_subscribers",
+    "label": "Wireline subscribers",
+    "period": "end of October 2026",
+    "period_end": "2026-10-31",
+    "value": 6698446,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 19,
+    "quote": "Total 6,661,855 6,698,446 1,018,964 987,452 12,409,254 12,592,305"
+   },
+   {
+    "company": "bsnl",
+    "measure": "revenue",
+    "label": "Total revenue",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 19481,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatSancharNigamLimited_February%2025_%202025_RR_363438.html",
+    "page": null,
+    "quote": "BSNL’s total revenue increased to Rs 19,481 crore in FY24 (FY23: Rs 19,115 crore; FY22: Rs 16,749 crore)"
+   },
+   {
+    "company": "sdil",
+    "measure": "towers",
+    "label": "Towers",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 174451,
+    "unit": "towers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+    "page": 1,
+    "quote": "As on September 30, 2025, SDIL had 1,74,451 towers, wherein RJIL is the anchor tenant."
+   },
+   {
+    "company": "sdil",
+    "measure": "operating_income",
+    "label": "Operating income (standalone)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 8603,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+    "page": 3,
+    "quote": "Operating income* 7,966 8,603"
+   },
+   {
+    "company": "sdil",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": -2995,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+    "page": 3,
+    "quote": "PAT -3,038 -2,995"
+   },
+   {
+    "company": "edipl",
+    "measure": "towers",
+    "label": "Towers",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 76130,
+    "unit": "towers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AltiusTelecomInfrastructureTrust_December%2030_%202025_RR_385630.html",
+    "page": null,
+    "quote": "As of September 30, 2025, EDIPL had around 76,130 telecom towers across India, with tenancies contracted with all major MNOs."
+   },
+   {
+    "company": "edipl",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 6805.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=133830",
+    "page": 2,
+    "quote": "Operating income 5063.9 6805.6"
+   },
+   {
+    "company": "ttsl",
+    "measure": "revenue",
+    "label": "Consolidated revenue (Tata Tele)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 3629,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataTeleservicesLimited_October%2029_%202025_RR_380309.html",
+    "page": null,
+    "quote": "Consolidated revenue stood at Rs 3,629 crore and operating margin was healthy at 34.6% for fiscal 2025"
+   },
+   {
+    "company": "ttsl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Tata Tele)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": -1653,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataTeleservicesLimited_October%2029_%202025_RR_380309.html",
+    "page": null,
+    "quote": "Revenue Rs crore 3629 3294 Profit after tax (PAT) Rs crore -1653 -1606"
+   },
+   {
+    "company": "svarn",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 871.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143352",
+    "page": 3,
+    "quote": "Operating income 708.3 871.5"
+   },
+   {
+    "company": "svarn",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 42.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143352",
+    "page": 3,
+    "quote": "PAT 29.1 42.5"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "wireless_subscribers",
+    "label": "Wireless (mobile) subscribers, all providers",
+    "period": "end of October 2026",
+    "value": 1305991572,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 20,
+    "quote": "Total 494,291,213 496,914,062 23 - 200,119,470 200,422,259 94,296,332 94,796,509 148,226 145,539 511,144,537 513,713,203 1,299,999,801 1,305,991,572"
+   },
+   {
+    "measure": "psu_wireless_share",
+    "label": "Wireless market share of PSU providers (BSNL and MTNL)",
+    "period": "end of October 2026",
+    "value": 7.27,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 8,
+    "quote": "At the end of October 2026, the private access service providers held 92.73% of the market share in terms of wireless (mobile) subscribers, whereas PSU access service providers viz. BSNL and MTNL together held a market share of 7.27%."
+   },
+   {
+    "measure": "telephone_subscribers",
+    "label": "Total telephone subscribers (wireless and wireline)",
+    "period": "end of October 2026",
+    "value": 1374.69,
+    "unit": "million",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 1,
+    "quote": "Total Telephone Subscribers (Million) 1325.52 49.18 1374.69"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
   "companies": 44,
   "companies_100cr_plus": 30,
-  "total_value_cr": 2995947,
-  "total_value_text": "29,95,947",
-  "top5_share_pct": 93.9,
-  "top10_share_pct": 98.5,
+  "total_value_cr": 2921402,
+  "total_value_text": "29,21,402",
+  "top5_share_pct": 95.5,
+  "top10_share_pct": 98.7,
+  "total_value_cr_with_overlap": 2995947,
+  "total_value_text_with_overlap": "29,95,947",
+  "overlap": [
+   {
+    "leave_out": "BHARTIHEXA",
+    "inside": "BHARTIARTL",
+    "why": "Bharti Hexacom is Bharti Airtel's mobile business in Rajasthan and the North East, a subsidiary: Airtel's consolidated results and its market value include Bharti Hexacom's.",
+    "source": "FinLit pack v44, telecom ('Airtel's mobile business in Rajasthan and the North East'); Bharti Airtel's consolidated results; found by A3 batch 2 (task #803)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
   "median_pe": 34.6,
   "median_pb": 3.4,
   "median_roe": 14.9,
@@ -121,8 +398,8 @@
     {
      "label": "Telecom - Services",
      "companies": 28,
-     "value_cr": 2921663,
-     "value_text": "29,21,663",
+     "value_cr": 2847118,
+     "value_text": "28,47,118",
      "share_of_value_pct": 97.5,
      "median_pe_ttm": 12.9,
      "with_pe_ttm": 14,
@@ -156,7 +433,9 @@
       "UNIINFO",
       "538674"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "BHARTIHEXA"
+     ]
     },
     {
      "label": "Telecom - Equipment & Accessories",
@@ -198,48 +477,69 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 21,
+   "companies": 20,
    "revenue": [
-    87211.2,
-    89891.5,
-    93946.0,
-    97335.7,
-    102299.9
+    84893.9,
+    87531.7,
+    91532.3,
+    94825.8,
+    99718.1
    ],
    "net_profit": [
-    2090.4,
-    3061.7,
-    64082.7,
-    6372.4,
-    5938.7
+    1669.2,
+    2588.0,
+    63636.0,
+    5890.0,
+    5372.6
    ],
    "revenue_text": [
-    "87,211",
-    "89,892",
-    "93,946",
-    "97,336",
-    "1,02,300"
+    "84,894",
+    "87,532",
+    "91,532",
+    "94,826",
+    "99,718"
    ],
    "net_profit_text": [
-    "2,090",
-    "3,062",
-    "64,083",
-    "6,372",
-    "5,939"
+    "1,669",
+    "2,588",
+    "63,636",
+    "5,890",
+    "5,373"
    ],
-   "revenue_yoy_pct": 17.3,
-   "revenue_qoq_pct": 5.1,
-   "net_profit_yoy_pct": 184.1,
-   "net_profit_qoq_pct": -6.8,
+   "revenue_yoy_pct": 17.5,
+   "revenue_qoq_pct": 5.2,
+   "net_profit_yoy_pct": 221.9,
+   "net_profit_qoq_pct": -8.8,
    "op_margin_pct": [
+    48.0,
+    48.4,
+    47.5,
     48.1,
-    48.5,
-    47.6,
-    48.2,
-    48.5
-   ]
+    48.4
+   ],
+   "left_out": [
+    "BHARTIHEXA"
+   ],
+   "with_overlap": {
+    "companies": 21,
+    "revenue_text": [
+     "87,211",
+     "89,892",
+     "93,946",
+     "97,336",
+     "1,02,300"
+    ],
+    "net_profit_text": [
+     "2,090",
+     "3,062",
+     "64,083",
+     "6,372",
+     "5,939"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
   },
-  "quarter_profit_grew": 10,
+  "quarter_profit_grew": 9,
   "quarter_profit_fell": 3,
   "quarter_in_loss": 6
  },
@@ -280,7 +580,7 @@
    "pe_ttm": 40.8,
    "pe_stored_vs_ttm_pct": -2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 42.2
+   "share_of_value_pct": 43.3
   },
   {
    "symbol": "JPL",
@@ -313,7 +613,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 41.9
+   "share_of_value_pct": 43.0
   },
   {
    "symbol": "IDEA",
@@ -351,7 +651,7 @@
    "pe_ttm": 3.26,
    "pe_stored_vs_ttm_pct": 3.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 4.0
+   "share_of_value_pct": 4.1
   },
   {
    "symbol": "INDUSTOWER",
@@ -427,7 +727,7 @@
    "pe_ttm": 37.86,
    "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.5
+   "share_of_value_pct": null
   },
   {
    "symbol": "TATACOMM",
@@ -465,7 +765,7 @@
    "pe_ttm": 46.54,
    "pe_stored_vs_ttm_pct": 4.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.7
+   "share_of_value_pct": 1.8
   },
   {
    "symbol": "STLTECH",
@@ -503,7 +803,7 @@
    "pe_ttm": 37.57,
    "pe_stored_vs_ttm_pct": 4.1,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 1.0
   },
   {
    "symbol": "HFCL",
@@ -4871,282 +5171,5 @@
     }
    ]
   }
- },
- "unlisted": {
-  "doc_id": "A-M-telecommunication",
-  "checked_on": "2026-12-18",
-  "companies": [
-   {
-    "key": "bsnl",
-    "name": "Bharat Sanchar Nigam Limited",
-    "cin": null,
-    "basic_industry": "Telecom - Cellular & Fixed line services",
-    "ownership": [
-     "government"
-    ],
-    "parent": null,
-    "what": "The state-owned telecom operator, selling mobile, fixed-line, broadband and enterprise services across India; its bonds carry a Government of India guarantee.",
-    "aliases": [
-     "BSNL"
-    ],
-    "site": null
-   },
-   {
-    "key": "sdil",
-    "name": "Summit Digitel Infrastructure Limited",
-    "cin": null,
-    "basic_industry": "Telecom - Infrastructure",
-    "ownership": [
-     "private"
-    ],
-    "parent": "Altius Telecom Infrastructure Trust (an InvIT sponsored by Brookfield)",
-    "what": "A tower company operating the towers transferred from Reliance Jio Infocomm, its anchor tenant under a 30-year agreement.",
-    "aliases": [
-     "Summit Digitel",
-     "SDIL"
-    ],
-    "site": null
-   },
-   {
-    "key": "edipl",
-    "name": "Elevar Digitel Infrastructure Private Limited",
-    "cin": null,
-    "basic_industry": "Telecom - Infrastructure",
-    "ownership": [
-     "private"
-    ],
-    "parent": "Altius Telecom Infrastructure Trust (an InvIT sponsored by Brookfield)",
-    "what": "A tower company, formerly ATC Telecom Infrastructure, the Indian arm of American Tower Corporation, renting tower space to all major operators.",
-    "aliases": [
-     "Elevar Digitel",
-     "EDIPL",
-     "ATC Telecom Infrastructure"
-    ],
-    "site": null
-   },
-   {
-    "key": "ttsl",
-    "name": "Tata Teleservices Limited",
-    "cin": null,
-    "basic_industry": "Telecom - Cellular & Fixed line services",
-    "ownership": [
-     "private"
-    ],
-    "parent": "Tata Sons Pvt Ltd",
-    "what": "The Tata group's telecom company, running enterprise, fixed-line and broadband services after its mobile business merged with Bharti Airtel; an associate of the listed Tata Teleservices (Maharashtra).",
-    "aliases": [],
-    "site": null
-   },
-   {
-    "key": "svarn",
-    "name": "Svarn Infratel Private Limited",
-    "cin": null,
-    "basic_industry": "Telecom - Equipment & Accessories",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "A maker of passive telecom equipment such as copper, data and optical fibre cables, and of sheet metal components such as racks and cabinets.",
-    "aliases": [
-     "Svarn Infratel"
-    ],
-    "site": null
-   }
-  ],
-  "figures": [
-   {
-    "company": "bsnl",
-    "measure": "wireless_subscribers",
-    "label": "Wireless (mobile) subscribers",
-    "period": "end of October 2026",
-    "period_end": "2026-10-31",
-    "value": 94796509,
-    "unit": "subscribers",
-    "source_kind": "regulator_table",
-    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
-    "page": 20,
-    "quote": "Total 494,291,213 496,914,062 23 - 200,119,470 200,422,259 94,296,332 94,796,509 148,226 145,539 511,144,537 513,713,203 1,299,999,801 1,305,991,572"
-   },
-   {
-    "company": "bsnl",
-    "measure": "wireline_subscribers",
-    "label": "Wireline subscribers",
-    "period": "end of October 2026",
-    "period_end": "2026-10-31",
-    "value": 6698446,
-    "unit": "subscribers",
-    "source_kind": "regulator_table",
-    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
-    "page": 19,
-    "quote": "Total 6,661,855 6,698,446 1,018,964 987,452 12,409,254 12,592,305"
-   },
-   {
-    "company": "bsnl",
-    "measure": "revenue",
-    "label": "Total revenue",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": 19481,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatSancharNigamLimited_February%2025_%202025_RR_363438.html",
-    "page": null,
-    "quote": "BSNL’s total revenue increased to Rs 19,481 crore in FY24 (FY23: Rs 19,115 crore; FY22: Rs 16,749 crore)"
-   },
-   {
-    "company": "sdil",
-    "measure": "towers",
-    "label": "Towers",
-    "period": "30 Sep 2025",
-    "period_end": "2025-09-30",
-    "value": 174451,
-    "unit": "towers",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
-    "page": 1,
-    "quote": "As on September 30, 2025, SDIL had 1,74,451 towers, wherein RJIL is the anchor tenant."
-   },
-   {
-    "company": "sdil",
-    "measure": "operating_income",
-    "label": "Operating income (standalone)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 8603,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
-    "page": 3,
-    "quote": "Operating income* 7,966 8,603"
-   },
-   {
-    "company": "sdil",
-    "measure": "net_profit",
-    "label": "Profit after tax (standalone)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": -2995,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
-    "page": 3,
-    "quote": "PAT -3,038 -2,995"
-   },
-   {
-    "company": "edipl",
-    "measure": "towers",
-    "label": "Towers",
-    "period": "30 Sep 2025",
-    "period_end": "2025-09-30",
-    "value": 76130,
-    "unit": "towers",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AltiusTelecomInfrastructureTrust_December%2030_%202025_RR_385630.html",
-    "page": null,
-    "quote": "As of September 30, 2025, EDIPL had around 76,130 telecom towers across India, with tenancies contracted with all major MNOs."
-   },
-   {
-    "company": "edipl",
-    "measure": "operating_income",
-    "label": "Operating income",
-    "period": "FY2024",
-    "period_end": "2024-03-31",
-    "value": 6805.6,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=133830",
-    "page": 2,
-    "quote": "Operating income 5063.9 6805.6"
-   },
-   {
-    "company": "ttsl",
-    "measure": "revenue",
-    "label": "Consolidated revenue (Tata Tele)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 3629,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataTeleservicesLimited_October%2029_%202025_RR_380309.html",
-    "page": null,
-    "quote": "Consolidated revenue stood at Rs 3,629 crore and operating margin was healthy at 34.6% for fiscal 2025"
-   },
-   {
-    "company": "ttsl",
-    "measure": "net_profit",
-    "label": "Profit after tax (Tata Tele)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": -1653,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataTeleservicesLimited_October%2029_%202025_RR_380309.html",
-    "page": null,
-    "quote": "Revenue Rs crore 3629 3294 Profit after tax (PAT) Rs crore -1653 -1606"
-   },
-   {
-    "company": "svarn",
-    "measure": "operating_income",
-    "label": "Operating income (consolidated)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 871.5,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143352",
-    "page": 3,
-    "quote": "Operating income 708.3 871.5"
-   },
-   {
-    "company": "svarn",
-    "measure": "net_profit",
-    "label": "Profit after tax (consolidated)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 42.5,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143352",
-    "page": 3,
-    "quote": "PAT 29.1 42.5"
-   }
-  ],
-  "totals": [
-   {
-    "measure": "wireless_subscribers",
-    "label": "Wireless (mobile) subscribers, all providers",
-    "period": "end of October 2026",
-    "value": 1305991572,
-    "unit": "subscribers",
-    "source_kind": "regulator_table",
-    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
-    "page": 20,
-    "quote": "Total 494,291,213 496,914,062 23 - 200,119,470 200,422,259 94,296,332 94,796,509 148,226 145,539 511,144,537 513,713,203 1,299,999,801 1,305,991,572"
-   },
-   {
-    "measure": "psu_wireless_share",
-    "label": "Wireless market share of PSU providers (BSNL and MTNL)",
-    "period": "end of October 2026",
-    "value": 7.27,
-    "unit": "per cent",
-    "source_kind": "regulator_table",
-    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
-    "page": 8,
-    "quote": "At the end of October 2026, the private access service providers held 92.73% of the market share in terms of wireless (mobile) subscribers, whereas PSU access service providers viz. BSNL and MTNL together held a market share of 7.27%."
-   },
-   {
-    "measure": "telephone_subscribers",
-    "label": "Total telephone subscribers (wireless and wireline)",
-    "period": "end of October 2026",
-    "value": 1374.69,
-    "unit": "million",
-    "source_kind": "regulator_table",
-    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
-    "page": 1,
-    "quote": "Total Telephone Subscribers (Million) 1325.52 49.18 1374.69"
-   }
-  ],
-  "status": "ok",
-  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  }
 }
