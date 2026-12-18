@@ -91,3 +91,16 @@ async def test_visitors_cannot_and_a_free_member_gets_what_their_own_page_shows(
     g = await signed_in(app, "r804g@example.com", plan="gold")
     gold = (await g.post("/api/research", json={"kind": "company", "symbols": ["RELIANCE"]})).json()
     assert gold["id"] != rep["id"]                                                                   # each member and plan: its own report
+
+
+def test_the_figure_check_reads_hostile_text_in_linear_time():
+    # CodeQL (polynomial regex on uncontrolled data): a report is built from a member's request, and its text goes through the figure check.
+    # Text full of "](" or of spaces once took time growing with its square; now each is read once.
+    import time as _t
+    from finlit.ask import figcheck
+    for bad in ["](" * 100_000, " " * 200_000 + "x", "- " + " " * 200_000 + "5%"]:
+        t0 = _t.perf_counter()
+        figcheck.figures_in(bad)
+        assert _t.perf_counter() - t0 < 0.5
+    got = figcheck.figures_in("1. Revenue rose 12.5% to ₹4,200 Cr [link](https://x.com/a/2025/99) on 17 Dec\n   - Margin 21.1%\n## Profit 7,364 crore")
+    assert [f["text"] for f in got] == ["12.5%", "₹4,200 Cr", "21.1%", "7,364 crore"]
