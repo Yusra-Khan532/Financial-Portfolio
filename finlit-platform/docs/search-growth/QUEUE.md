@@ -114,7 +114,7 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 | Google auto-corrects "finlitventures" to another company's name; Bing ranks FinLit #6 for "FinLit" | Later | Grows with the entity signals above, outreach and mentions; P12 measures |
 | Wikidata | Later | Only after independent press coverage |
 | Extension icons and store pictures on the new logo (S9, #677) | In PR #1763 (green) | After merge: check the site download says version 1.6.0, then the founder runs prompt P7 (`P7-CHROME-STORE.md`) |
-| Website pictures still on the 28 Nov logo and the retired FinLit IQ name (landing tools extension picture; the golive clip and poster) | Building (worker 1, 18:15 IST) | Files #1773 or #1819 change wait for those merges |
+| Website pictures still on the 28 Nov logo and the retired FinLit IQ name (landing tools extension picture; the golive clip and poster), task #849 | Building (worker 1): every picture and video frame checked, replaced in place at the same name, size and format | One PR |
 
 ## E. Named and cited by AI (GEO, AIO)
 
