@@ -61,3 +61,11 @@ answer this just now. Please try again in a few minutes." (`frontend/src/lib/api
 guards that no concall route answers 502/504), `frontend/src/pages/ConcallMonitor.test.tsx`.
 
 A button with nothing to open is greyed and, when pressed, says why (for example "Companies file the transcript within 5 working days of the call (SEBI LODR)").
+
+## Without the model key (FinLit AI plan F3, 18 Dec 2026)
+When the server has no model key, `POST /api/concalls/summary` no longer answers 503 "AI summaries are not switched on yet" for a document FinLit
+has kept: it answers with a summary in the same shape (`## heading`, `- point. (p. N)`) made from the document's checked article (the model's,
+task #620, when FinLit has one; else the article written from the document's own sentences, `ask/articles_local.py`), marked `local: true` with
+the note "Written from the document's own sentences, without an AI model." (`concall/local.py`). Nothing is written by anyone: every point is a
+sentence the company filed (or the model's checked point) on the page it cites. It is not stored and uses none of the member's monthly
+allowance; once the key is set, the model's summary is written and kept as before. Tests: `backend/tests/test_concall_local_f3.py`.
