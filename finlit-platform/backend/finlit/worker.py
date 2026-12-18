@@ -1234,6 +1234,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
+    p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
+    p_la.add_argument("--max-minutes", type=float, default=15.0, help="start no new document after this many minutes")
+    p_la.add_argument("--limit", type=int, default=400, help="documents written in this run")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
@@ -2370,6 +2373,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
             await record_run(store, args.cmd, {k: v for k, v in res.items() if k != "summary"} | {"verdict": res["summary"]["verdict"].get("state")})
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "write-local-articles":
+            from .ask import articles_local
+            from .mf import record_run
+            try:
+                res = await articles_local.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
         if args.cmd == "write-doc-articles":

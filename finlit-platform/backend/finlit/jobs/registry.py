@@ -688,6 +688,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "source with when it was first seen; counts, companies and delay from the exchange's time per day and source, what one source "
                  "has that the other has not, and the verdict on switching Announcements (the team switches it in Console > Data source); "
                  "every hour 16:00 to 02:00 IST and at 08:00 (/api/jobs/filing-feed)"),
+        # FinLit AI plan F3 (local modes): each kept document's article from its own sentences by rules, no outside model, compared with the
+        # model's article of the same document; database and regular expressions only; at most 40 documents a run in market hours
+        Job("doc-articles-local", ("write-local-articles", "--max-minutes", "15", "--limit", "400"), cls="light", priority=63, max_runtime_min=25,
+            weight_mb=200, stall_min=15, interval_min=60, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5, probe="doc-articles-local",
+            min_gap_min=30,
+            what="Filing articles without an outside model (docs/finlit-ai/PLAN.md F3): each kept document's article written from its own "
+                 "sentences by section cues and checked like the model's (quote on its page, figures printed there), compared with the model's "
+                 "article of the same document; FinLit AI reads it only where no model article exists"),
         Job("doc-articles", ("write-doc-articles", "--max-minutes", "20", "--limit", "60"), cls="light", priority=61, max_runtime_min=30, weight_mb=150,
             stall_min=15, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="doc-articles", min_gap_min=30,
             what="FinLit AI's document articles (task #620, Multibagg's articles from long documents): a page-cited article for each kept document "
