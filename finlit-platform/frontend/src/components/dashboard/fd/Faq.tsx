@@ -14,8 +14,10 @@ export function faqItems(navOn: string | null, stale: { label: string; on: strin
   return [
     { q: "Why is “Your money today” different from my broker app?",
       a: `FinLit uses live exchange prices for shares and ETFs and the latest NAV${navOn ? ` (${dm(navOn)})` : ""} for mutual funds. Brokers may show yesterday’s close until they refresh.` },
+    // the owner's decision of 18 Dec 2026 (task #748): the five Prism words of the site, not the pack's four ("Weak (below 50)"); the edges to one decimal,
+    // as the Dashboard shows Prism (79.6 reads Healthy)
     { q: "What is the fundamental score?",
-      a: "The FinLit Prism score, out of 100, reads a company’s reported fundamentals: Strong (80+), Healthy (65–79), Average (50–64) or Weak (below 50). It describes; it does not recommend." },
+      a: "The FinLit Prism score, out of 100, reads a company’s reported fundamentals: Strong (80+), Healthy (65–79.9), Average (50–64.9), Weak (35–49.9) or Poor (below 35). It describes; it does not recommend." },
     { q: "How do I see only one portfolio?",
       a: "Use the “All portfolios” picker just above the table in Your money. The summary, table and movers switch to that portfolio." },
     { q: "What do Short-term and Long-term trend mean?",
