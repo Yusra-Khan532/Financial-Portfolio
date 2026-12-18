@@ -336,6 +336,13 @@ asked for again on the task when a measurement shows it is needed.
   intent; B3's measure replaces the estimate); our own writer costs nil and is safe only on packs that hold the question's subject; Workers
   AI's free 10,000 Neurons a day give about 1,200 answers a day from Apache-2.0 Qwen3 30B-A3B (official rates), the next comparison writer to
   build; Groq's free plan is reported cut to 100 requests a day per model (unconfirmed): spare only; no paid fallback; F7 starts at 2,000 F1 pairs
+- [ ] D11 questions without a meter: built (task #850, migration 305, docs/finlit-ai/NO-METER.md): behind the Console switch `ask_no_meter`
+  (off; the owner flips it): a question is taken from the plan's month only when an outside model wrote its answer (`ask/meter.py counts`); with
+  the switch on, a first question is answered first by the free routes on every plan (the own writer's ready answer to that very question once its
+  14-day gate has passed, else the B3 answer card), without a model and without using a question; the panel tags each such answer "Free answer ·
+  did not use a question" and the allowance box says so; the free answers keep their own limits (300 a member a day, 600 an address an hour, Redis,
+  fail closed) on top of the 6 a minute. Measured: 12,000 questions (1,000 members x 12) at 0.14 ms each, 2,000 Redis keys, 99 MB peak. Open:
+  the owner's switch; the share served free once B3 and F6's gate are live (`ask:free:served:<day>`)
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
 - [ ] B3 answer cards

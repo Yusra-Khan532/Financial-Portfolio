@@ -58,6 +58,14 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `company_kpis` (migration 253): industry KPIs by company, period and measure; from filings (with document, page and quote) and from the yearly statements (cash flow, capex, net debt of every company) | new table; measured on a local copy filled to full coverage (510 companies of the five industries with six years of quarters and 12 measures each, plus 5,000 companies with 8 years of the three statement measures: 266,880 rows): 82 MB with its indexes. The statement rows are written afresh once a day (about 120,000 rows replaced; autovacuum reclaims the old ones) | the database | `DROP TABLE company_kpis` (the filing values are read again by the job, at its daily cap; the statement rows are made again the same day) |
 | `doc_kpi_reads` (migration 253): one row a document read for its KPIs (status, why values were dropped, cost) | new table, a few hundred bytes a document (at most the kept documents of the five industries) | the database | `DROP TABLE doc_kpi_reads` (every document would be read again) |
+**18 Dec 2026, task #850** (FinLit AI plan D11, questions without a meter: one switch row and three Redis keys, nothing removed or moved; the row is added at the first deploy of this change, `worker migrate`; migration `305_ask_no_meter.sql`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `feature_flags` row `ask_no_meter` (off) | added; the owner switches it in Console > Data health > Features | Postgres `feature_flags` | switch it off in Console (the plan allowance works exactly as before) |
+| Redis `ask:free:u:<day>:<member>` and `ask:free:ip:<hour>:<address>` | counters for the free answers' own limits (300 a member a day, 600 an address an hour), only while the switch is on | Redis; each expires itself (2 days, 2 hours); measured for 1,000 members' busy day: 2,000 keys | none needed (they expire) |
+| Redis `ask:free:served:<day>` | free answers served, by route (ready, card); no member, no words | Redis, kept 40 days | none needed |
+
 **18 Dec 2026, task #814** (FinLit AI plan F6, our own writer: three new tables and one Redis key a day, nothing removed or moved; created at the first deploy of this change, `worker migrate`; migration `297_own_writer.sql`):
 
 | What | Done | Where it is now | Undo |

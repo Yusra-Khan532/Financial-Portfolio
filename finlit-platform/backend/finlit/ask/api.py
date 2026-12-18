@@ -65,6 +65,7 @@ from . import facts as member_facts   # task #781 (D18): the facts FinLit AI kee
 from . import actions, clarify     # task #775 (D16): actions from chat (confirmed by the member) and a clarifying question when ambiguous
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
 from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
+from . import meter                # task #850 (FinLit AI D11): questions without a meter (switch ask_no_meter)
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
@@ -260,7 +261,8 @@ async def get_quota(request: Request):
     m, pool = quota.month_of(), request.app.state.store.pool
     n, ns = await quota.used(pool, ctx.user_id, m), await quota.used(pool, ctx.user_id, m, "summary")
     return JSONResponse({"enabled": any_key(st), "signedIn": True, "plan": ctx.plan, **quota.status(quota.allowance(ctx), n, m),
-                         "summary": quota.status(quota.allowance(ctx, "summary"), ns, m)}, headers=NO_STORE)   # task #228: AI summaries, counted apart
+                         "summary": quota.status(quota.allowance(ctx, "summary"), ns, m),   # task #228: AI summaries, counted apart
+                         "noMeter": await meter.on(pool)}, headers=NO_STORE)   # task #850 (D11): answers without an outside model are free
 
 
 async def advice_company(request: Request, st, ctx: Ctx, question: str, page_symbol: Optional[str]) -> Optional[str]:
@@ -396,6 +398,14 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                **({"check": {"style": "v2" if v2 else "v1", "engine": "refusal", "model": None, "kind": None, "stop": "refusal",
                                              "usage": {}, "rule": rule, "bank": qbank.classify(question).as_dict()}} if checking else {})})
         return StreamingResponse(refused(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+    # Task #850 (FinLit AI D11, ask/meter.py): with the switch ask_no_meter on, a first question that a free route answers (the own writer's ready
+    # answer once its gate has passed, else the B3 answer card) is answered here, on every plan, without a model and without using a question.
+    if kind == "question" and not checking and not body.history and body.depth != "deep" and not memory.asks_whatsnew(question) \
+            and await meter.on(store.pool):
+        fr = await free_route(request, st, store, ctx, body, question)
+        if fr is not None:
+            return fr
 
     # Task #771: no engine key, or the Free plan: the answer from FinLit's own data, without a model, not counted (the guard and the advice reply
     # above still come first).
@@ -1153,6 +1163,34 @@ async def swot_lookup(app, ctx: Ctx, question: str, history: List[Any]) -> Optio
     except Exception:
         log.warning("ask: the portfolio summary could not be read", exc_info=True)
         return None
+
+
+async def free_route(request: Request, st, store, ctx: Ctx, body: "AskIn", question: str) -> Optional[StreamingResponse]:
+    """Task #850 (FinLit AI D11, ask/meter.py): the free routes, with the switch on: the own writer's ready answer to this very question (its gate
+    passed), else the B3 answer card. Within the free answers' own limits (a member a day, an address an hour); otherwise None and the question
+    goes on as usual. Without a model and without using a question; `meter: "free"` tells the panel to say so. Never breaks an answer."""
+    try:
+        if not await meter.allow(store.redis, str(ctx.user_id), ip_of(request)):
+            return None
+        fr = await meter.free_answer(store, gateway_of(request, st, ctx), question, body.symbol)
+    except Exception:
+        log.warning("ask: the free route failed; the question goes on as usual", exc_info=True)
+        return None
+    if fr is None:
+        return None
+    month, kind = quota.month_of(), "question"
+    cap = quota.allowance(ctx, kind)
+    n = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
+    await served(store, "computed")
+    await meter.served(store.redis, fr["route"])
+
+    async def gen() -> AsyncIterator[bytes]:
+        yield sse("meta", {**quota.status(cap, n, month), "cached": False, "noMeter": True})
+        yield sse("text", {"text": fr["text"]})
+        yield sse("done", {"disclaimer": service.disclaimer_for(None), "sources": fr.get("tools") or [], "pages": fr.get("pages") or [],
+                           "engine": "own-writer" if fr["route"] == "ready" else "finlit-data", "free": fr["route"], "counted": False,
+                           "meter": "free"})
+    return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
 
 async def whatsnew_lookup(store, ctx: Ctx, question: str) -> Optional[Dict[str, Any]]:

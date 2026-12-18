@@ -169,6 +169,19 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
   card's own summary with the reason (never "Written by FinLit AI").
 - Tests: `backend/tests/test_ask_771.py` (every gap), `frontend/src/components/AssistantNeverDeadEnd771.test.tsx`.
 
+## Questions without a meter (task #850, FinLit AI plan D11, 18 Dec 2026)
+
+`backend/finlit/ask/meter.py`, behind the switch `ask_no_meter` (Console > Data health > Features; off until the owner turns it on). The rule:
+a question is taken from the plan's month only when an outside AI model wrote its answer. Free of the meter: the answer cards (B3), the own
+writer's ready answers (F6), the local mode and the no-model answers (F2, B7), a repeated question from the cache, the guard and the advice
+reply. With the switch on, a first question (not a follow-up, not "Go deeper", not a test question) is tried on the free routes before the
+plan's allowance, on every plan including Free and a member whose month is used up: the own writer's ready answer to that very question (the
+same words once the small words are set aside, never a near question; only once its 14-day gate has passed), else the B3 answer card. The
+`done` event then carries `meter: "free"` and `counted: false`, `/api/ask/quota` carries `noMeter: true`, and the panel shows "Free answer ·
+did not use a question" under the answer and a line in the allowance box. Free answers keep their own limits on top of the 6 a minute every
+question has: 300 a member a day and 600 an address an hour (Redis; fail closed: Redis down means the usual path). Details and the measured load:
+`docs/finlit-ai/NO-METER.md`.
+
 ## AI modes: outside, local or off (task #794, FinLit AI plan F2, docs/finlit-ai/NO-API.md "The switch")
 
 - Every feature that can call an outside AI model (the 21 rows of NO-API.md's audit, `finlit/ai_modes.py` `FEATURES`) runs **outside** (today's
