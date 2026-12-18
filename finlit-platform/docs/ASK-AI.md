@@ -943,6 +943,12 @@ tools) or the Nifty IT vs USD/INR correlation (no rupee series). Two read-only t
   costs, other expenses, interest earned; a lender's advances and deposits; not shown in the statement table): revenue, operating profit, the
   cost line, loans, deposits and borrowings, interest earned and paid. Assumed, from the question and never guessed: the share of a cost line
   that follows the input, the share passed on in prices, the shares of loans and funds that reprice within the year. Not a forecast.
+- `screen_in_words(text, limit)` (task #835, plan D2 part 3; `ask/plain_screen.py`): a screen written in plain words ("debt-free large caps with
+  ROE above 20% and sales growth over 15%, sorted by ROCE") read by fixed rules (no model) into the free screener's filters and run through
+  `screen_stocks` (`POST /api/screener/query`; nothing in the Advanced screener changed). Each phrase is listed with the filter it became and
+  whether a stated default was used ("high ROE" = at least 20%, "debt-free" = debt to equity at most 0.05, "low P/E" = at most 15, "high
+  dividend" = at least 3%, growth without a number = at least 15% a year over 5 years); numbers in the words win ("5,000 crore", "1,00,000 cr").
+  Judgement words (best, undervalued, cheap, multibagger, safe, buy, sell ...) are never screened and are listed as not screened.
 - Every result states its `basis`: lookback (6m, 1y default, 2y, 3y), frequency (daily default, or weekly by each ISO week's last close), the
   first and last dates, the number of returns and the as-of date (the last date every series shares). Share prices: `/api/stocks/{s}/price`
   (NSE closes adjusted for splits and bonuses; three years on daily candles with `grain=daily`). The sums: simple returns on the shared dates,
