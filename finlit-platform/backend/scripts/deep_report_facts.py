@@ -192,7 +192,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         raise SystemExit(f"no Learn doc {doc_id}")
     industry = d.get("industry") or d["name"]
     uni = get(base, "/api/screener/universe")
-    now_rows = {r["symbol"]: r for r in uni["rows"] if (r.get("cls_industry") or r.get("nse_industry")) == industry}
+    now_rows = {r["symbol"]: r for r in uni["rows"] if (r.get("cls_industry") or r.get("nse_industry")) == industry
+                and not r.get("not_trading")}      # task #789: a listing that no longer trades is not a company of the industry
     as_of = uni.get("as_of")
     if prices_from:        # task #766: the results and measures of today over the prices of the fact file the report was written from
         old = json.loads(prices_from.read_text(encoding="utf-8"))

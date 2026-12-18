@@ -173,6 +173,13 @@ Where that server is (measured 13 Dec 2026, task #700): the FinData server, like
 
 The app image is built on GitHub and pulled, so the server seldom builds. The daily clean keeps `BUILD_CACHE_KEEP` (512mb, was 2gb) of build cache.
 
+## Listings that no longer trade (task #789, 18 Dec 2026)
+`listing_seen` (migration 312): one row per listed symbol: the last night the provider's whole-market quote list held it (`last_seen`), the first
+day it was missing after that (`missing_since`, the day after its last stored close when FinLit holds one), that last close (`last_close`) and the
+night it was first counted as not trading (`stopped_on`). Written by the `listing` job inside its own transaction (`screener/trading.py`
+`record`); about 5,900 small rows, never pruned (a row is overwritten, never added twice). Nothing is deleted: a listing missing for more than 14
+days is only left out of counts, sums, medians and screens, and comes back the night the list holds it again.
+
 ## Next steps (not done yet)
 
 1. **Compress the price history.** `price_daily` is a TimescaleDB table with no compression. TimescaleDB compression usually makes past days 80–90% smaller and they read the same. It is not switched on yet because the price writer (`store._upsert_prices`) rewrites a company's whole six-year series on every report save, since splits and bonuses change past prices. With old days compressed, every save would unpack and repack them and slow the nightly jobs. First the writer must update only the recent days, rewriting old days only when the series changed (a split or bonus). Then a compression policy for days older than 30 days can be added.

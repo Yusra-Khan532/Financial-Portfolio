@@ -34,6 +34,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
 from . import measures
+from ..screener import trading
 
 log = logging.getLogger(__name__)
 
@@ -126,7 +127,8 @@ JOIN LATERAL (SELECT market_cap, pe, pb, dividend_yield, return_1y, metrics, upd
               WHERE symbol = k.symbol AND model = 'v1' ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true
 LEFT JOIN listing_quotes l ON l.symbol = k.symbol AND l.market_cap > 0
 WHERE k.industry = $1
-"""
+  AND NOT EXISTS (SELECT 1 FROM listing_seen n WHERE n.symbol = k.symbol AND n.missing_since <= current_date - %d)
+""" % trading.GRACE_DAYS     # task #789: a listing that no longer trades is not a company of the group (screener/trading.py)
 
 
 # Task #766 (point 4): the last four quarters' profit attributable to shareholders, from the stored financials (the section
