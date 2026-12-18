@@ -500,4 +500,13 @@
   --ui-gsp-tile-rest: 0 1px 2px rgba(0, 0, 0, .3); --ui-gsp-tile-lift: 0 14px 30px -12px rgba(0, 0, 0, .7);
   --ui-gsp-tile-shadow: rgba(0, 0, 0, .3); --ui-gsp-tile-shadow-hover: rgba(0, 0, 0, .7);
 }
+/* Task #751 A2 (Chinmay Jain, 16 Dec 2026: "Make the top section slider (01 Score ... 09 Facts) dark in light mode"): the fund page's section bar takes,
+   in light mode only, the colours its own dark theme already uses (styles/mfreport546.css, :root[data-theme="dark"] .msr): the bar #0C1B16, its
+   border #30483B, the open section's pill #1e3b30 with the mint outline #8FD9B5, hover #193329, labels #A1B5A9 (8.2:1 on the bar), the open and hovered
+   label #E8F0EA, the numbers #a6e4c6. Used only by styles/mfreport751.css; dark mode keeps its own values. */
+:root { --ui-t751-bar: #0C1B16; --ui-t751-bar-bd: #30483B; --ui-t751-on: #1e3b30; --ui-t751-ring: #8FD9B5; --ui-t751-hover: #193329;
+  --ui-t751-t2: #A1B5A9; --ui-t751-t1: #E8F0EA; --ui-t751-num: #a6e4c6; }
+/* Task #751 A4 / E3: the "Hide ▴" of an opened panel in the colour of the questions line's "Show ▾" (styles/ai-top.css .pfq-card .pfq-show). */
+:root { --ui-t751-show: #0E6471; }
+:root[data-theme="dark"] { --ui-t751-show: #7CC7D2; }
 :root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }

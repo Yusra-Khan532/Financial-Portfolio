@@ -52,6 +52,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | The 6 sample docs of pack v1 (`backend/finlit/learn/data/samples/*.stored.json`, 319,013 bytes) | removed from the tree: v44 replaces them in full | git history, commit a0b894a15 (`git show a0b894a15:finlit-platform/backend/finlit/learn/data/samples/ad.stored.json`) | `git checkout a0b894a15 -- finlit-platform/backend/finlit/learn/data/samples` |
 | Rows of `doc`, `doc_section`, `doc_change` and the FinLit AI doc chunks | rewritten by the next `learn-docs` run (383 docs, 590 views) because the content hash changed; how many rows is not measured on the live database | the database | revert the PR; the next run writes the old docs back |
 
+**18 Dec 2026, task #762** (FinLit AI plan B4: one switch row and one Redis key a day, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `feature_flags` row `ask_figure_check_hold` (migration 252) | new row, off: when on, FinLit AI leaves out a point whose figure was not found in what the answer read | the database | `DELETE FROM feature_flags WHERE name = 'ask_figure_check_hold'` (the code reads a missing row as off) |
+| Redis `ask:figcheck:<day>` (a hash: answers, figures, found, notFound, cut) | one key a day, five numbers, kept 120 days | Redis (counts only: nothing personal, no question or answer text) | `DEL` the keys; nothing else reads them yet |
+| The figure check kept with a cached answer (`figureCheck` in the existing `ask:*` answer cache) | at most 40 figures and their page names, a few KB, in keys that already exist and expire as before | Redis | none needed (the cache rebuilds itself) |
 **18 Dec 2026, task #761** (the FinLit AI scorecard; a new column and new Redis keys, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
@@ -74,6 +81,17 @@ Every change to what the server keeps is written here: what changed, what was re
 | `doc_section_archive` (migration 254): the copies of old Learn section versions taken out of `doc_section` | new table, empty until the switch is on; each batch of up to 500 versions is gzip-compressed NDJSON of every column as stored, with its SHA-256 and row count | the database | `finlit.learn.versions.restore(conn, id)` writes a batch back (it refuses a batch whose SHA-256 does not match) |
 | Old Learn section versions (`doc_section`, not current) | measured every night (flows_meta `learn:versions`, `GET /api/admin/learn/versions`); **removed only while `learn_version_trim` is on** (off at deploy), at most 10,000 a night, each batch only after its copy in `doc_section_archive` is read back and its SHA-256 and count match, in the same transaction. Kept always: the current version, the newest 5 of each section, the newest of each calendar quarter, and every version of the last 30 days | the copies in `doc_section_archive`; also the nightly backups (14 days on the FinData server) | switch `learn_version_trim` off (Console > Data health > Features); restore any batch as above |
 | The 5 deep reports (`finlit/learn/data/deep/*.json`) | their price-moved figures wrapped in marks (`<span class="lv" data-lv="…">`); the text is unchanged except 2 wordings ("rose 53.9%", "15 of the 40"), and 39 of the 46 ranking sentences kept as written now say "(prices of 17 Dec 2026)" (the other 7 already named their date); the next `learn-docs` run writes one new version of each changed section | the repository and the database | revert the PR; the next run writes the old text back |
+
+**18 Dec 2026, the server's RAM** (the server swapped every minute: 157 to 274 MB of RAM free, 1.6 GB of swap used, compressed swap `zram0` 950 of 953 MB full, the disk busy 85 to 99%, a page's first byte 13.2 s; measured with `/api/jobs/status` and the owner's read-only commands at 08:40 to 09:20 IST):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The second website container `app-b` (build 774ec79, left by the handover of 06:44 to 06:59 IST that was cut off; 46 MB RAM and 334 MB swap) | retired by hand at 09:25 IST, the deploy script's own way (`deploy.lock` held, marked as leaving for Caddy, stopped with 30 s to finish, removed); Caddy no longer sent visitors to it | nothing kept: a container holds no data | the next deploy makes app-b again when it hands over |
+| The website container `app` (about 870 MB: 434 MB of its own memory in RAM and its whole 500 MB of swap) | restarted at 09:41 IST with `deploy.sh restart app` (a zero-downtime handover, ready after 59 s); it came back on the image already marked current, build 774ec79, whose changes against 0abe85c are Learn files only (no migration) | the same container, about 200 MB after the start | nothing to undo (`deploy.sh rollback` goes back a build) |
+| Automatic deploys | paused at 09:34 IST by someone else; every deploy since 06:44 IST was stopped by systemd after 45 minutes (`TimeoutStartSec`) while its database backup was still running in the swap; resumed by the owner at 09:59 IST | `/opt/finlit/state` (`auto_paused` removed) | `auto-deploy.sh pause` |
+| What the website loads at start | pandas, scipy (#1730), the AI libraries and numpy (#1733) on first use only: 278 MB to 134 MB at start, measured locally | the code | revert the PRs |
+| The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
+
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
 
 | What | Done | Where it is now | Undo |

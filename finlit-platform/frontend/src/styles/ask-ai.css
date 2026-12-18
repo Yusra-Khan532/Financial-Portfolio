@@ -617,3 +617,16 @@
 
 /* task #660 (GS-8): the panel takes the focus when it opens (tabindex -1 on the dialog, on a touch screen); no ring on the panel itself */
 .ai.aif:focus { outline: none; }
+/* Task #762 (FinLit AI B4): the figure check under an answer (components/AskFigureCheck.tsx). Tokens only; closed by default. */
+.afc { margin: 8px 0 0; font-size: var(--fs-12); color: var(--muted); }
+.afc summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-height: 24px; list-style: none; }
+.afc summary::-webkit-details-marker { display: none; }
+.afc summary::after { content: "▾"; font-size: var(--fs-12); }
+.afc[open] summary::after { content: "▴"; }
+.afc .afc-mark { display: inline-block; width: 1.2em; text-align: center; color: var(--gold); }
+.afc.afc-all > summary .afc-mark, .afc .afc-ok .afc-mark { color: var(--gain); }
+.afc-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
+.afc-list li { overflow-wrap: anywhere; color: var(--text); }
+.afc-list b { font-variant-numeric: tabular-nums; }
+.afc-list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.afc-why { color: var(--muted); }

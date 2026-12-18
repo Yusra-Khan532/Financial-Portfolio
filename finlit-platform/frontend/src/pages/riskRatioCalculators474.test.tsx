@@ -11,13 +11,17 @@ import { resolve } from "node:path";
 
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ toast: () => undefined }) }));
 import { RATIO_DISCLAIMER_LEAD, RATIO_DISCLAIMER_REST, SharpeRatioCalculator, SortinoRatioCalculator, defaults, fromQuery, readRate, toQuery, work } from "./RiskRatioCalculators";
+import { NOTE_EXAMPLE } from "../lib/riskRatios";
 import { HEADER_MENUS, MENU, SIBLINGS } from "../lib/nav";
 import { HUBS, TOOL_GROUPS, toolsForPage } from "../lib/mobileNav";
 import { PAGE_FAQS } from "../content/pageFaqs";
 import { faqForPath } from "../lib/pageFaqs";
 
 const SHARPE = "/sharpe-ratio-calculator", SORTINO = "/sortino-ratio-calculator";
-const page = (kind: "sharpe" | "sortino", q = "") => render(
+// task #751 C1: the page opens with an empty Returns box; these checks open it on the note's example through its share link (?d=), the same state as before
+const EX = "?d=" + NOTE_EXAMPLE.returnsPct.join(",");
+const EXT = NOTE_EXAMPLE.returnsPct.join(", ");
+const page = (kind: "sharpe" | "sortino", q = EX) => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, enabled: false } } })}>
     <MemoryRouter initialEntries={[(kind === "sharpe" ? SHARPE : SORTINO) + q]}>{kind === "sharpe" ? <SharpeRatioCalculator /> : <SortinoRatioCalculator />}</MemoryRouter>
   </QueryClientProvider>);
@@ -140,7 +144,7 @@ describe("task #474: the two calculator pages", () => {
   it("work() and readRate() give the same reasons outside the page", () => {
     expect(readRate("abc", "sortino").problem).toBe('The minimum acceptable return (MAR) "abc" is not a number. Enter it in per cent a year, such as 6.');
     expect(work({ ...defaults(), text: "" }, "sharpe").problem).toMatch(/^Enter the returns/);
-    const w = work(defaults(), "sharpe");
+    const w = work({ ...defaults(), text: EXT }, "sharpe");
     expect(w.result?.ok && Number(w.result.ratio.toFixed(4))).toBe(0.4755);
   });
   it("has the SIP calculator's disclaimer drop-down, closed at first, with its lead visible", () => {

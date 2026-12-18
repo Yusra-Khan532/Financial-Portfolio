@@ -1,0 +1,14 @@
+/* Task #751 (Chinmay Jain, 16 Dec 2026, the change spec): the fund report's changes, scoped under .msr (every class msr-, so nothing reaches another page).
+   A2: in light mode only, the section bar (01 Score ... 09 Facts) is dark, in the colours the bar already has in dark mode (tokens --ui-t751-*), with
+   light labels; the open section keeps its pill with the mint outline; hover and keyboard focus show on the dark bar. Size, place, sticking, labels and
+   the dark theme are unchanged. */
+:root:not([data-theme="dark"]) .msr .msr-secbar { background: var(--ui-t751-bar); border-color: var(--ui-t751-bar-bd); }
+:root:not([data-theme="dark"]) .msr .msr-secbar button { color: var(--ui-t751-t2); }
+:root:not([data-theme="dark"]) .msr .msr-secbar button i { color: var(--ui-t751-num); }
+:root:not([data-theme="dark"]) .msr .msr-secbar button:hover { color: var(--ui-t751-t1); background: var(--ui-t751-hover); }
+:root:not([data-theme="dark"]) .msr .msr-secbar button.on { color: var(--ui-t751-t1); background: var(--ui-t751-on); box-shadow: inset 0 0 0 1px var(--ui-t751-ring); }
+:root:not([data-theme="dark"]) .msr .msr-secbar button:focus-visible { outline: 2px solid var(--ui-t751-ring); outline-offset: -2px; }
+
+/* A3: the questions line is its own block at the foot of the page, after the nine sections and the disclaimer, set apart by a rule. */
+.msr .msr-faqblk { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--msr-bd); }
+.msr .msr-faqblk .pfq-card { margin: 0; }

@@ -1,0 +1,281 @@
+"""Task #762 (FinLit AI plan, step B4): every figure of an answer checked against what that answer read, before it is kept.
+
+The answer's figures are found in its text (a number with its unit: "41.2%", "₹1,95,550 Cr", "18.3x", "₹2.4 lakh crore"; never a year, a quarter
+or financial-year name, a date, a list number or a lone digit) and each is looked for in the tool results of the same answer (memory.tool_results_of:
+the company cards read first, the reads made before the model and the model's own rounds). A figure is "found" when one of the numbers read, in
+one of the scales a writer uses (as read; x100 for a fraction written as a percent; /100; rupees as thousand, lakh or crore; crore as lakh crore;
+millions and billions), rounds or cuts to the figure as written. What is not found was worked out from what was read (a growth rate, a sum), came
+from the web search, or is not in FinLit's data: it is said as "not found in what FinLit read", never called wrong.
+
+What the member sees (the done event's `figureCheck`, components/Assistant.tsx): "12 of 14 figures found in the data FinLit read for this answer", opening
+to each figure with where it was found (the FinLit page of that read) or that it was not found. Kept with the cached answer, so a repeat shows it too.
+
+Removing (switch "ask_figure_check_hold", Console > Data health > Features, off until the counts show how often a worked-out figure is caught): a
+point ("- ...") whose figure was not found is taken out of the answer, with a line saying how many points were left out and why. The lead line and
+tables are never cut. Every fresh answer is counted (Redis ask:figcheck:<day>: answers, figures, found, notFound, cut), so the switch is turned on
+numbers, not on a guess.
+
+Pure functions, no model and no reading: a few milliseconds and well under 1 MB for an answer that read 200 KB (tests/test_ask_figcheck_762.py).
+"""
+from __future__ import annotations
+
+import bisect
+import json
+import logging
+import math
+import re
+import time
+from datetime import datetime
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+log = logging.getLogger("finlit.ask.figcheck")
+
+FLAG = "ask_figure_check_hold"
+COUNT_KEY = "ask:figcheck:{day}"
+MAX_ITEMS = 40                 # figures listed under an answer (all are counted)
+MAX_SOURCE_CHARS = 2_000_000   # the reads looked at, at most (an answer reads far less)
+_flag = {"on": False, "at": 0.0}
+
+MONTHS = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+# a number as written: Indian or Western grouping, or plain; with its unit around it
+_NUM = r"\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+FIGURE = re.compile(
+    r"(?P<pre>(?:₹|rs\.?\s?|inr\s?|\$|us\$)\s?)?"
+    r"(?<![\w.,/-])(?P<sign>[-−+])?(?P<num>" + _NUM + r")(?!\d)"
+    r"(?P<post>\s?(?:%|per\s?cent\b|percent\b|x\b|times\b|bps\b|basis points\b|lakh crore\b|lakh cr\b|l\s?cr\b|crore\b|cr\b|lakh\b|lac\b|"
+    r"bn\b|billion\b|mn\b|million\b|tn\b|trillion\b|k\b))?", re.I)
+SOURCE_NUM = re.compile(r"(?<![\w.])-?(?:" + _NUM + r")(?:[eE][-+]?\d+)?")
+YEAR = re.compile(r"(19|20)\d\d")
+DATE_AFTER = re.compile(r"^\s?(?:" + MONTHS + r")\b", re.I)
+DATE_BEFORE = re.compile(r"\b(?:" + MONTHS + r")\.?\s?$", re.I)   # a month, never "Margin" or "Market"
+TABLE_RULE = re.compile(r"^\s*\|?\s*:?-{2,}")
+LINK = re.compile(r"\]\([^)]*\)|https?://\S+")
+
+
+def _value(num: str) -> float:
+    return float(num.replace(",", ""))
+
+
+def _decimals(num: str) -> int:
+    return len(num.split(".", 1)[1]) if "." in num else 0
+
+
+def figures_in(text: str) -> List[Dict[str, Any]]:
+    """The figures an answer states, in order: {text (as written), value, decimals, unit, line (its line number), lead (on the lead line), table
+    (in a table row)}. A year (2026), a quarter or year name (Q2, FY26, H1), a date (17 Dec), a list number ("1."), a lone digit, a figure in a link,
+    are not figures to check. Pure: tested."""
+    out: List[Dict[str, Any]] = []
+    lead_at: Optional[int] = None
+    for i, raw in enumerate((text or "").split("\n")):
+        line = LINK.sub(" ", raw)
+        s = line.strip()
+        if not s or TABLE_RULE.match(s):
+            continue
+        is_table = s.startswith("|")
+        marked = s.startswith(("- ", "* ", "#", "|")) or bool(re.match(r"^\d{1,2}\.\s", s))
+        if lead_at is None and not marked:
+            lead_at = i
+        body = re.sub(r"^\s*(?:\d{1,2}\.|[-*]|#+)\s+", "", line)        # the list number, bullet or heading mark of the line
+        for m in FIGURE.finditer(body):
+            num = m.group("num")
+            pre, post = (m.group("pre") or ""), (m.group("post") or "").strip().lower()
+            after = body[m.end():]
+            if not post and re.match(r"[A-Za-z]", after):
+                continue                                              # 3rd, 5G, 2W: a name, not a figure
+            plain = num.replace(",", "")
+            if len(plain.replace(".", "")) < 2 and not pre and not post:
+                continue                                              # a lone digit ("3 companies") is not checked
+            if YEAR.fullmatch(plain) and not pre and not post:
+                continue
+            if not pre and not post and (DATE_AFTER.match(after) or DATE_BEFORE.search(body[:m.start()])):
+                continue                                              # 17 Dec, Dec 17
+            out.append({"text": m.group(0).strip(), "value": _value(num), "decimals": _decimals(num), "unit": post, "money": bool(pre),
+                        "line": i, "lead": i == lead_at, "table": is_table, "negative": (m.group("sign") or "") in ("-", "−")})
+    return out
+
+
+# the scales a figure as written can be of a number as read, by the figure's unit: a percent may be read as a fraction (x100), crore as rupees
+# (x1e-7) or lakh crore (x1e5), lakh crore as crore (x1e-5), and so on. Only the few scales of the figure's own unit are tried, so a figure is not
+# "found" by chance in a large read: with every scale for every figure, 40 of 41 random figures were "found" in 240 KB of random numbers; with
+# these, none (tests/test_ask_figcheck_762.py), in 25 ms.
+SCALES: Dict[str, Tuple[float, ...]] = {
+    "%": (1.0, 100.0), "bps": (1.0, 1e4, 100.0),           # as read; a fraction (x100); bps as a fraction or as a percent
+    "x": (1.0,),
+    "lakh crore": (1.0, 1e-5, 1e-12),                      # as read; crore (FinLit's own unit); rupees
+    "crore": (1.0, 1e-7, 1e5),                             # as read; rupees; lakh crore
+    "lakh": (1.0, 1e-5, 100.0),                            # as read; rupees; crore
+    "billion": (1.0, 1e-9, 0.01),                          # as read; units; crore
+    "million": (1.0, 1e-6, 10.0),                          # as read; units; crore
+    "trillion": (1.0, 1e-12, 1e-5),                        # as read; units; crore
+    "k": (1.0, 1e-3),
+    "money": (1.0,),                                       # a rupee or dollar amount with no unit (a share price): as read
+    "": (1.0, 100.0, 0.01),                                # a plain figure (a ratio): as read, or a fraction and a percent of each other
+}
+UNIT_OF = {"%": "%", "per cent": "%", "percent": "%", "bps": "bps", "basis points": "bps", "x": "x", "times": "x", "lakh crore": "lakh crore",
+           "lakh cr": "lakh crore", "crore": "crore", "cr": "crore", "lakh": "lakh", "lac": "lakh", "bn": "billion", "billion": "billion",
+           "mn": "million", "million": "million", "tn": "trillion", "trillion": "trillion", "k": "k"}
+
+
+def scale_key(unit: str, money: bool) -> str:
+    """The SCALES row of a figure's unit as written ("per cent" -> "%", "l cr" -> "lakh crore"). Pure."""
+    u = re.sub(r"\s+", " ", (unit or "").strip().lower())
+    if u in ("l cr", "lcr"):
+        u = "lakh crore"
+    key = UNIT_OF.get(u, "")
+    return key or ("money" if money else "")
+
+
+class Sources:
+    """The numbers an answer read, with the read each came from, sorted once per scale for quick look-ups."""
+
+    def __init__(self, reads: Sequence[Tuple[str, Dict[str, Any], Any]]):
+        self.reads: List[Tuple[str, Dict[str, Any]]] = []
+        vals: List[Tuple[float, int]] = []
+        seen = 0
+        for idx, (name, args, res) in enumerate(reads):
+            txt = res if isinstance(res, str) else json.dumps(res, default=str, ensure_ascii=False) if res is not None else ""
+            if seen >= MAX_SOURCE_CHARS:
+                break
+            txt = txt[: MAX_SOURCE_CHARS - seen]
+            seen += len(txt)
+            self.reads.append((name, args or {}))
+            for m in SOURCE_NUM.finditer(txt):
+                try:
+                    v = abs(float(m.group(0).replace(",", "")))
+                except ValueError:
+                    continue
+                if math.isfinite(v):
+                    vals.append((v, len(self.reads) - 1))
+        vals.sort()
+        self.values = [v for v, _ in vals]
+        self.owner = [o for _, o in vals]
+        self.count = len(self.values)
+
+    def find(self, value: float, decimals: int, scales: Sequence[float] = SCALES[""]) -> Optional[int]:
+        """The read holding a number that, in one of `scales` (the figure's unit's row of SCALES), rounds or cuts to `value` at `decimals`
+        places; None when no read does."""
+        v = abs(value)
+        unit = 10.0 ** (-decimals)
+        for k in scales:
+            lo, hi = (v - unit) / k, (v + unit) / k
+            if lo > hi:
+                lo, hi = hi, lo
+            i = bisect.bisect_left(self.values, lo)
+            while i < self.count and self.values[i] <= hi:
+                c = self.values[i] * k
+                if _same(c, v, decimals):
+                    return self.owner[i]
+                i += 1
+        return None
+
+
+def _same(c: float, v: float, decimals: int) -> bool:
+    """c rounds or cuts to v at `decimals` places. Pure."""
+    eps = 1e-9 * max(1.0, abs(v))
+    if abs(round(c, decimals) - v) <= eps:
+        return True
+    f = 10 ** decimals
+    return abs(math.floor(c * f + 1e-9) / f - v) <= eps
+
+
+def check(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]], link_of=None) -> Dict[str, Any]:
+    """Each figure of `text` against the reads. Returns {figures, found, notFound, items: [{text, found, source?: {label, to?}}], lines: the line
+    numbers of points with a figure not found}. `link_of(name, args)` gives the FinLit page of a read ({label, to}) or None. Pure: tested."""
+    figs = figures_in(text)
+    src = Sources(reads)
+    items: List[Dict[str, Any]] = []
+    found = 0
+    missing_lines: List[int] = []
+    for f in figs:
+        who = src.find(f["value"], f["decimals"], SCALES[scale_key(f["unit"], f["money"])]) if src.count else None
+        it: Dict[str, Any] = {"text": f["text"][:40], "found": who is not None}
+        if who is not None:
+            found += 1
+            name, args = src.reads[who]
+            page = None
+            try:
+                page = link_of(name, args) if link_of else None
+            except Exception:
+                page = None
+            it["source"] = page or {"label": source_label(name, args)}
+        elif not f["lead"] and not f["table"]:
+            missing_lines.append(f["line"])
+        items.append(it)
+    return {"figures": len(figs), "found": found, "notFound": len(figs) - found, "items": items[:MAX_ITEMS],
+            "lines": sorted(set(missing_lines)), "reads": len(src.reads)}
+
+
+def source_label(name: str, args: Dict[str, Any]) -> str:
+    """A read named for the member ("TCS: get ratios" -> "TCS ratios"). Pure."""
+    from . import tools as T
+    try:
+        label = T.label(name, args or {})
+    except Exception:
+        label = ""
+    label = re.sub(r"^(Reading|Looking up|Searching|Checking|Opening)\s+", "", label or "").strip()
+    return label[:1].upper() + label[1:] if label else "FinLit's data"
+
+
+LEFT_OUT = "{n} point{s} left out: {its} figure{fs} could not be found in what FinLit read for this answer."
+
+
+def cut(text: str, result: Dict[str, Any]) -> Tuple[str, int]:
+    """With the switch on: the points whose figure was not found taken out of the answer (never the lead line or a table), and one line saying how
+    many and why. Returns (text, points cut). Pure: tested."""
+    drop = set(result.get("lines") or [])
+    if not drop:
+        return text, 0
+    lines = text.split("\n")
+    kept = [l for i, l in enumerate(lines) if i not in drop or not re.match(r"^\s*(?:[-*]|\d{1,2}\.)\s+", l)]
+    n = len(lines) - len(kept)
+    if not n:
+        return text, 0
+    note = LEFT_OUT.format(n=n, s="" if n == 1 else "s", its="its" if n == 1 else "their", fs="" if n == 1 else "s")
+    return "\n".join(kept).rstrip() + "\n\n" + note, n
+
+
+def summary_line(result: Dict[str, Any]) -> str:
+    """The line under an answer ("12 of 14 figures found in the data FinLit read for this answer"). Pure: tested."""
+    n, f = int(result.get("figures") or 0), int(result.get("found") or 0)
+    if not n:
+        return ""
+    if f == n:
+        return f"All {n} figure{'s' if n != 1 else ''} found in the data FinLit read for this answer"
+    return f"{f} of {n} figures found in the data FinLit read for this answer"
+
+
+async def hold_on(pool) -> bool:
+    """The switch, read at most once a minute; off when it cannot be read."""
+    if time.monotonic() - _flag["at"] < 60:
+        return bool(_flag["on"])
+    try:
+        async with pool.acquire() as conn:
+            _flag["on"] = bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FLAG))
+    except Exception:
+        _flag["on"] = False
+    _flag["at"] = time.monotonic()
+    return bool(_flag["on"])
+
+
+def reset() -> None:
+    _flag["at"] = 0.0
+
+
+async def count(redis, result: Dict[str, Any], cut_points: int, tz) -> None:
+    """One day's totals for the scorecard (Redis ask:figcheck:<day>, kept 120 days); never breaks an answer."""
+    try:
+        k = COUNT_KEY.format(day=datetime.now(tz).date().isoformat())
+        async with redis.pipeline(transaction=False) as p:
+            p.hincrby(k, "answers", 1)
+            for f, v in (("figures", result.get("figures")), ("found", result.get("found")), ("notFound", result.get("notFound")), ("cut", cut_points)):
+                if v:
+                    p.hincrby(k, f, int(v))
+            p.expire(k, 120 * 86400)
+            await p.execute()
+    except Exception:   # nosec B110 - a counter must never break an answer
+        pass
+
+
+def public(result: Dict[str, Any]) -> Dict[str, Any]:
+    """What the done event carries: the counts, the line and the figures (no line numbers)."""
+    return {"figures": result["figures"], "found": result["found"], "line": summary_line(result), "items": result["items"]}
