@@ -1134,6 +1134,20 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P5-E report (18 Dec 2026).* Names, personal emails and bios are kept out of this file.
+    - **Wellfound: live at https://wellfound.com/company/finlit-ventures.**
+      - Saved: name "FinLit Ventures", the one-line pitch, 1–10 people, Jabalpur, the website, the blog, X and LinkedIn links, and the About text from THE FACTS (572 characters).
+      - Markets: Financial Services, Investment Management, Personal Finance, Fin Tech.
+      - Company type: B2B and B2C (Wellfound has no fintech type), which its page shows as "B2 BB2 C".
+      - Logo: taken from the site.
+      - Wellfound changed the X link on save; it was corrected to https://twitter.com/finlitventures.
+      - Wellfound offers only "Founder" or "Team member" as a role. The team member's personal Wellfound bio shows on the company page; that is the founder's call.
+      - Logged out, the About text was not shown yet.
+    - **Tracxn: submitted.** The site said: "Success! Thanks! Your response has been recorded! Our team will look into this on priority and revert back to you".
+      - Tracxn rejected "+" and ";" in the description, so it reads "5,800 plus" and "1,700 plus", and the plans line went into Comments.
+      - "Claim Profile" was not clicked: do that once Tracxn adds the profile.
+
+
 ### P10-C. Outreach: how 18 independent sites that link to the big platforms take suggestions (find only)
 
 Given on 18 Dec 2026 after P2-C. These independent sites link to Screener, Tickertape, Trendlyne or Value Research. As with P10-B, the founder sends anything by hand, after a yes for each message.
