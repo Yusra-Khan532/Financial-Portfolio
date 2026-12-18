@@ -42,6 +42,8 @@ state to #796. The newest version on `main` wins.
   way. Find out multiple ways how it can be done." No paid server, GPU or service; at least two free routes for every need.
 - "In the deep documents there should be also unlisted companies, not only listed companies. Apply this update to everywhere." (A12)
 - The team (18 Dec): "Try to inbuilt every aspect for each sector, industry, sub industry etc" (A11).
+- 18 Dec, 13:00 UTC: "all permissions are allowed so do whatever you recommend. If blocked from one, so apply multiple parallel things, so
+  that we should not lose anything in any way." (Merges that a layer refuses still go per PR number; see Merging.)
 - "Keep a handover document in the repo … so that if this Claude's weekly limit ends I can continue from another Claude" (this file).
 - The NEVER list: never call a task done from reading code or before the live page is checked; never drop, merge or reinterpret a point from
   the task or the team's notes (if you did not do it, say so); never change anything outside the task; never push with a failing or skipped
@@ -88,45 +90,125 @@ desktop 1440 and phone 390, light and dark (the site's theme is `localStorage["f
   `npx vitest run <path>`, `npx tsc -b --noEmit`; `bandit -r finlit-platform/backend/finlit -ll`.
 
 ### Merging
-The coordinator merges its own PRs on green, and PRs the owner approved by number, with the watcher above (it stops at the 2-hour background
-limit: restart it; `wait1781.sh` style wrappers wait for a PR's base to merge first). Each child session merges its own PRs on green at its
-check-ins or when a GitHub event wakes it. If a session's layer refuses its merge, the PR goes on the "Owner approvals waiting" list on #796
-and in the next message to the owner; it is merged only on the owner's word for that PR (approved so far: #1756, #1781, #1788). The work
-never waits for it.
+The coordinator merges its own PRs on green, and PRs the owner approved **by number**, with the watcher above. A watcher stops at the
+2-hour background limit: restart it. A watcher for a stacked PR waits for its base to become `main` first. Each child session merges its
+own PRs on green at its check-ins or when a GitHub event wakes it.
 
-**CI capacity (18 Dec):** GitHub runs about 11 jobs at a time and the queue reached 145 runs. Every push restarts a PR's full run. Rule for
-all sessions: push a PR only when it is ready; do not merge main into an open PR unless GitHub shows a conflict; keep building locally.
+If a session's layer refuses its merge, the PR goes on the "Owner approvals waiting" list on #796 and in the next message to the owner.
+It is merged only on the owner's word **for that PR number**. A blanket approval was refused twice by the coordinator's own permission
+layer (18 Dec), even after the owner wrote "all permissions are allowed so do whatever you recommend", so ask per PR. A change to the job
+scheduler, or anything on the server, also needs the owner's word. The work never waits for an approval.
 
-## The parallel sessions (18 Dec 2026, 11:15 UTC)
-All tagged `finlit-ai` and `parallel`, in the owner's account, created from repo `Yusra-Khan532/Financial-Portfolio`. Migration numbers are
-handed out by the coordinator only (two branches once picked the same one): 284 F0, 285 F1, 286 F2, 287 F3-world, 288 F3-filings p1, 289 F5,
-290 F3-prism, 291 #789, 292-293 A12b, 294 F3-filings p2, 295 A12b reserve, 296 D4, 297 F6, 298 (unused), 299 D8 Hindi, 300 D14, 301 A10,
-302 D9, 303 A8, 304 C4, 305 B2, 306 A6, 307 A7, 308 A9, 309 D2, 310 E1, 311 not-trading listings. **The next free number is 312.**
+**Owner-approved, merging on green (18 Dec):**
+- #1756 (B7), then #1781 (F2) after it;
+- #1788 (B8, merged);
+- the 10 of the B7 session: #1793 (B5 re-ranker; gates F5), #1800 (D5), #1802 (A4), #1803, #1805, #1807 (D4), #1809 (D6), #1818 and
+  #1820 (F6 and B6, stacked on #1781: retarget each to `main` after its base merges), #1823 (D8 reader levels);
+- #1860 (B2 row pieces);
+- #1861 (C0 job priority until 21 Dec).
 
-| Session | Open PRs | Doing now, then |
+At 13:05 UTC: #1756 and #1793 conflicted with main (the B7 session is merging main in), and #1807 had a real test failure
+(`test_connections_811`, a foreign-key error on `doc_passages`). **Owner approvals waiting: none.**
+
+**CI capacity (18 Dec):** GitHub runs about 11 jobs at a time, and the queue reached about 180 runs. Every push restarts a PR's full run.
+The rule for all sessions:
+- push a PR only when it is ready;
+- don't merge main into an open PR unless GitHub shows a conflict;
+- keep building locally;
+- never poll for CI or a deploy: start the next step.
+
+A known flaky test, `src/sectorPages/sectorPages753.test.ts` H-1 (it times out at 5 s), is fixed by #1851. Until #1851 merges, one
+re-run per PR is fine: `gh api -X POST repos/Yusra-Khan532/Financial-Portfolio/actions/runs/<run_id>/rerun-failed-jobs`.
+
+### Decisions made on 18 Dec (keep them)
+- **Fetching sources (rule b, all sessions):** no fetch may get round any site's refusal, official exchanges included (NSE archive, BSE,
+  CRISIL, dbs.com). No browser user-agent, no evasive retries. An honest user-agent naming FinLit is fine. Fetch politely: one request at
+  a time per site, a few seconds apart, shared caches, and stop at the first refusal.
+- **Figures dropped under rule b** go to a shared "re-source queue" file on #1776's branch. Each one is tried in parallel through
+  CareEdge, India Ratings, Acuite, Infomerics and Brickwork, the company's own annual report, MCA, the regulators, and FinLit's own filing
+  store (cite the `/filing/<id>/<page>` page and the exchange reference). Each is restored as soon as any route works.
+- **ICRA** has blocked our network since 18 Dec 12:40 UTC, probably on rate. Keep an ICRA row only with evidence of a plain read, noted as
+  "read <date time> IST". Make no ICRA requests until 19 Dec 13:00 UTC, then at most one a minute.
+- **Shared list** (measures OVERLAP and GONE, the one copy on #1776's branch): PEL is out (worded from FinLit's own last close, with no
+  merger claim). The list also covers:
+  - REC inside PFC;
+  - JB, ISEC, ACLGATI, GSPL and IWEL gone;
+  - SNOWMAN and RECLTD;
+  - BUTTERFLY inside CROMPTON (75%);
+  - VARDHACRLC inside VTL (70.74%);
+  - WAAREERTL and WAAREEINDO inside WAAREEENER (from their own annual reports).
+
+  Bracketed losses mean negative; values are stored signed.
+- **F5** (answers from quoted sentences) is parked at about 6 in 10 relevant answers. It is re-measured with B5 (#1793) using
+  `scripts/quoted_eval.py` on branch `claude/f5-quoted-answers`, and ships only at 9 in 10 or better.
+- **F0/F1 storage:** raw rows are never deleted (the owner's rule of 11 Dec). F1's pair store is capped by `PAIRS_STORE_CAP_MB=3000` (the
+  default; the team can raise it in `.env.aws`). Past the cap, a pair keeps its reply and refs only. The Console warns from 80%.
+- **D7 part 2** (answer replay) is off by default: about 13 KB per answer, which passes 50 MB a month above about 130 answers a day.
+- **D11** (questions without a meter) is built behind a Console switch, default OFF; the owner flips it.
+- **D1** session `session_01RdUi2mMsu2yvazBJJXrb5H` takes one step only; it does #769's live check when 91f1d59 is live.
+
+## The parallel sessions (18 Dec 2026, 13:05 UTC)
+All are tagged `finlit-ai` and `parallel`, in the owner's account, created from repo `Yusra-Khan532/Financial-Portfolio`. Only the
+coordinator hands out migration numbers. **The next free number is 321.** The numbers handed out so far:
+
+| No. | Use | No. | Use | No. | Use |
+|---|---|---|---|---|---|
+| 284 | F0 (#1853) | 296 | D4 | 308 | A9 |
+| 285 | F1 (#1858) | 297 | F6 | 309 | D2 (none needed) |
+| 286 | F2 | 298 | unused | 310 | D10 (#1837) |
+| 287 | F3-world | 299 | D8 Hindi | 311 | #789 not-trading (#1839) |
+| 288 | F3-filings p1 | 300 | D14 | 312 | C3 (#1850) |
+| 289 | F5 | 301 | A10 | 313 | D3 (#1844) |
+| 290 | F3-prism | 302 | D9 | 314 | E1 (#1833; moved from 310) |
+| 291 | #789 | 303 | A8 | 315 | D7 part 1 (#1848) |
+| 292-293 | A12b | 304 | A6 (#1829) | 316 | D7 part 2 (#1852) |
+| 294 | F3-filings p2 | 305 | free (B2 needed none) | 317 | A9/A10 reserve |
+| 295 | A12b reserve | 306 | C4 (#1863) | 318 | B3 coverage reserve |
+| | | 307 | A7 | 319 | D15 |
+| | | | | 320 | F7 (#1859) |
+
+| Session | Open PRs (newest work) | Doing now, then |
 |---|---|---|
-| `session_01RdUi2mHw1w9n4HviF6T9Tr` (#766 fixes, A3 even) | #1766, #1779, #1787, #1790 (C1), #1808 (splits), #1816 (Banks sections), #1817 (A3 even batch 1) | the shared GONE commit onto #1776's branch; A3 even batch 2 (#822); the universe marks not-trading listings (311) |
-| `session_01RdUi2qbsddP4SvRhqdW33t` (A3 odd) | #1753, #1764 (A11), #1776 (A12a, the shared base), #1804, #1814, #1821 | batches 4-5, then on; adds SNOWMAN inside GATEWAY after the GONE commit |
-| `session_01RdUi2o1rwVETRzim49CRgq` (A12b and data readers) | #1774, #1783, #1794, #1810, #1815 (D14), #1822 (D9), #1827 (A10) | A9 official alternate data (308); C3 after #1790; A10 exchange route after #820 |
-| `session_01RdUi2nhyetuDcynPbGTpG7` (C2, filings) | #1746, #1789, #1791, #1796, #1798, #1813, #1824, #1825, #1826 (A8) | A6 (306), A7 (307), D2 (309) |
-| `session_01RdUi2qabzQpGY7Xyqh9LQz` (B3) | #1748 | E1 (310), F5 (289), F3-prism (290), D3, D7 |
-| `session_01RdUi2mMsu2yvazBJJXrb5H` (D1) | #1744 | F0 (284), F1 URGENT (285), D10, D15 |
-| `session_01RdUi2nEMVuTPDZvPDCkHLT` (B7, own AI) | #1756, #1781, #1788 (owner approved); #1793, #1800, #1802, #1803, #1805, #1807, #1809, #1818, #1820, #1823 (owner approval waiting) | B2 (305), C4 (304), D8 Hindi (299) |
-| `session_01RdUi2neR6YXMge5zN8A2uH` (D16-D18) | #1755, #1775 | StressLab test timeout fix, F3-world (287) |
+| `session_01RdUi2mHw1w9n4HviF6T9Tr` (#766 / #789 data, A3 even) | #1787, #1790 (C1), #1816, #1817, #1835 (A3 even batch 2), #1839 (not-trading), #1840 (TTM back-to-back), #1841 (unbroken years), #1845 (lender margin after interest) | host-by-host source check, shared-list edits (IWEL, Waaree, DBS) on #1776, re-source queue; rebuild Finance and FS reports once #1845 is live; push the year-end and Indo Thai guard tests when #1787 is green; next even batch |
+| `session_01RdUi2qbsddP4SvRhqdW33t` (A3 odd) | #1753, #1764 (A11), #1776 (A12a, shared base), #1804, #1814, #1821, #1856 (batch 4), #1857 (batch 5) | batch 6 (#846, odd ranks 105 and up); host source check; rebuild its lender reports after #1845 is live. 55 of 227 reports pass |
+| `session_01RdUi2o1rwVETRzim49CRgq` (data, A12b) | #1774, #1783, #1794, #1810, #1815, #1822, #1827, #1832, #1837 (D10), #1850 (C3, stacked on #1790), #1851 (flaky test fix), #1855 (A9/A10 part 2), #1863 (C4) | D11 behind a switch (305 if needed) |
+| `session_01RdUi2nhyetuDcynPbGTpG7` (C2, filings, Track F) | #1789, #1791, #1796, #1798, #1813, #1824, #1825, #1826 (A8), #1829 (A6), #1831, #1838 (A7), #1842 and #1849 (D2), #1853 (F0), #1858 (F1), #1859 (F7), #1861 (C0 job priority) | TOP: the scheduler fix (light jobs run between heavy run-alone jobs, simulated, nothing weakened), its own PR; then D8 Hindi (299); the C0 done note once `filing-feed-check` has run |
+| `session_01RdUi2qabzQpGY7Xyqh9LQz` (B3) | #1748 (base), #1833 (E1), #1834 (F3-prism), #1836 (graders), #1844 (D3), #1848 and #1852 (D7) | no-model card coverage (#843, branch `claude/843-card-coverage`) in its test run |
+| `session_01RdUi2nEMVuTPDZvPDCkHLT` (B7, own AI) | #1756, #1781, the 10 above, #1860 | fix #1756 and #1793 conflicts and #1807's failure; retarget #1818/#1820; live checks; then F6 (#814) |
+| `session_01RdUi2neR6YXMge5zN8A2uH` (D16-D18) | #1755 (D17), #1775 (D12) | StressLab A4.7 timeout fix, F3-world (287), D15 (319) |
+| `session_01RdUi2mMsu2yvazBJJXrb5H` (D1) | none (#1744 merged as 91f1d59) | done; #769's live check when deployed |
 
-Still unassigned: F7 (training, once F1 holds 2,000 checked pairs), F8 (switch off), D11.
+Still to start: F8 (the switch-off, last), B8's 13 missing Iris prompts (when the team sends them, #799), and comparison 3.
 
-## Where things stand (18 Dec 2026, 11:15 UTC)
-- **Live**: dee922f (D16 actions from chat; #766 fixes 1-6 checked live; the Banks missing sections fix is #1816).
-- **Merged on 18 Dec**: #1740, #1747, #1749 (C0), #1754 (D16), #1757 (Track F + A12 plan), #1765, #1769 (D18), #1770 (#764 lead text,
-  waiting for deploy), #1777 (this file).
-- **Urgent**: FinEdge ends 20 Dec 23:59 IST. C0 is merged but not live yet; switch order on #773. If anything about C0 is open at
-  20 Dec 12:00 IST, it becomes two sessions' top priority.
-- **Data**: wrong returns from unadjusted splits fixed in #1808 (6 unexplained breaks listed on #812); 118 universe rows don't trade (PEL,
-  ISEC, IWEL, JBCHEPHARM, ACLGATI confirmed; GSPL being checked); double counts listed in measures.OVERLAP.
-- **For the team**: #820 (one read-only server command for the exchanges' insider data), #799 (13 Iris prompts missing from the repo),
-  #816 (Upstox keys if broker import is wanted), #766 paid sections need a Gold sign-in check, #542 (2 GB server).
-- **Owed done notes** (after live checks): #764 (after #1770 deploys), #761, #762, #763, #760, #759.
+## Where things stand (18 Dec 2026, 13:05 UTC)
+- **Live**: 90394db. #1770 (5b9b03c, the #764 lead text) and #1744 (D1) are merged but not live yet; main's CI is queued. C0 (a3b2b07) is
+  live.
+- **Merged on 18 Dec**: #1740, #1744 (D1), #1747, #1749 (C0), #1754 (D16), #1757, #1765, #1769 (D18), #1770, #1777, #1788 (B8).
+- **Jobs (urgent, #542)**: the 2 GB server starves jobs. Since the jobs moved at 12:10 UTC, run-alone jobs go one at a time with an
+  8-10 minute memory settle (calendars ran at 12:29, results at 12:42, world-news next), and light jobs wait for hours behind them
+  (market-mood since 07:45 UTC, offload-dispatch since 04:25). Host: about 250-300 MB available and 1.25 GB of swap. Fixes:
+  - #1861 (C0 first) is approved;
+  - the scheduler fix is being built (C2 session);
+  - a bigger server is the owner's decision.
+
+  Read the state with `/api/jobs/status`, read-only. Never touch the server.
+- **C0 (FinEdge ends 20 Dec 23:59 IST)**: the job `filing-feed-check` has never run yet (memory). If anything about C0 is open at
+  20 Dec 12:00 IST, it becomes two sessions' top priority. Optionally, the team can force one run on the server
+  (`docker exec finlit-jobs-1 python -m finlit.worker filing-feed-check`; the team, not a session).
+- **Data**: the #789 issues are fixed at their root (#1839 to #1845). Kansai Nerolac is not a fault (exceptional gains), and Indo Thai's
+  -93.6% is a real fall, not a split. Splits are fixed in #1808.
+- **For the team**:
+  - #820: one read-only server command for the exchanges' insider data;
+  - #799: 13 Iris prompts missing from the repo;
+  - #816: Upstox keys if broker import is wanted;
+  - #766: the paid sections need a Gold sign-in check;
+  - #542: the 2 GB server;
+  - UPI: refused on every free route;
+  - #836 and #837: data fixes from another session.
+- **Owed done notes** (after live checks): #764 (once 5b9b03c is live: re-check the 5 deep reports in 4 views, with no `<span`,
+  `class=` or `data-lv` text), #761, #762, #763, #760, #759, #769, #773.
+- **Progress**: of about 54 plan steps, about 11 are merged, about 33 are built with a PR open, about 6 are being built, and 4 are not
+  started or blocked (D11 is now being built; F5 is parked; F8 is last). A3: 55 of 227 reports.
 
 ## Reports and files made for the owner (18 Dec)
 Made by the coordinator, outside the repo (in its scratchpad, sent to the owner): the AI system map and diagrams (pipeline flowchart,
@@ -144,9 +226,16 @@ A scheduled task fires into the coordinator session every hour at minute 48 with
 4. Merge the coordinator's own PRs on green; after a merge, tell the sessions waiting on it.
 5. Post the live state to task #796 (sessions and current steps, PRs, merged, live, blockers, owner decisions waiting).
 6. When rows of the "Never behind" table land, note them for comparison 3. Never ask the owner anything.
+Its stored prompt was last rewritten at 18 Dec 12:49 UTC with the queues, watchers and register above; `get_trigger` shows it, so a new
+coordinator can copy it. The watcher scripts it names (`mergewait.sh`, `wait1781.sh`, `approved10.sh`, `livewait.sh`) lived in the old
+coordinator's scratchpad. A new coordinator rewrites them from the watcher shown under "Tools and commands". `approved10.sh` loops over the
+approved PR numbers and merges each when its base is `main`, every check is green and it has no conflict. `livewait.sh <commit>` waits until
+`/api/health`'s version contains the commit.
 The scheduled task of 18 Dec is `trig_01WiVAgHkpQPDPDLDgRho2yx` (fires into session `session_01RdUi2n4E3M1wqAVgHzBvf9`). A new
 coordinator creates its own (cron `48 * * * *`, into its own session) and disables that one with `update_trigger` (`enabled: false`).
 
 ## History
 - 18 Dec 2026: handover started by session `session_01RdUi2n4E3M1wqAVgHzBvf9` (the coordinator since the plan began).
 - 18 Dec 2026, 11:15 UTC: refreshed (sessions, migration register, approvals, CI capacity rule).
+- 18 Dec 2026, 13:05 UTC: full refresh before the coordinator session ends (approved PRs, decisions on sources, ICRA, F5, storage,
+  jobs starvation, the register to 320, every session's queue).
