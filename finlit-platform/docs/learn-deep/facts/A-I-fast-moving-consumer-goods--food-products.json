@@ -50,22 +50,6 @@
     "site": null
    },
    {
-    "key": "banas",
-    "name": "Banaskantha District Co-operative Milk Producers Union",
-    "cin": null,
-    "basic_industry": "Dairy Products",
-    "ownership": [
-     "cooperative"
-    ],
-    "parent": "Gujarat Co-operative Milk Marketing Federation",
-    "what": "The largest district milk union under GCMMF (Banas Dairy), which buys milk from member farmers, processes it and sells most of its output to GCMMF for the Amul brand.",
-    "aliases": [
-     "Banaskantha District Co-Operative Milk Producers Union Limited",
-     "Banas Dairy"
-    ],
-    "site": null
-   },
-   {
     "key": "kmf",
     "name": "Karnataka Co-operative Milk Producers' Federation",
     "cin": null,
@@ -96,245 +80,112 @@
      "Mother Dairy"
     ],
     "site": null
-   },
-   {
-    "key": "haldiram",
-    "name": "Haldiram Snacks Food",
-    "cin": null,
-    "basic_industry": "Packaged Foods",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "The maker of Haldiram's namkeen, sweets and packaged foods, which started operations in FY2025; its promoters are third-generation entrepreneurs.",
-    "aliases": [
-     "Haldiram Snacks Food Private Limited",
-     "HSFPL"
-    ],
-    "site": null
    }
   ],
   "figures": [
    {
     "company": "gcmmf",
     "measure": "revenue",
-    "label": "Revenue (Crisil)",
+    "label": "Total operating income (CareEdge)",
     "period": "FY2024",
     "period_end": "2024-03-31",
-    "value": 59302,
+    "value": 59286,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/GujaratCo_OperativeMilkMarketingFederationLimited_July%2003_%202025_RR_371228.html",
-    "page": null,
-    "quote": "Revenue Rs crore 59,302 55,125"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 55,111 59,286"
    },
    {
     "company": "gcmmf",
     "measure": "revenue",
-    "label": "Revenue (Crisil)",
+    "label": "Total operating income (CareEdge)",
     "period": "FY2023",
     "period_end": "2023-03-31",
-    "value": 55125,
+    "value": 55111,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/GujaratCo_OperativeMilkMarketingFederationLimited_July%2003_%202025_RR_371228.html",
-    "page": null,
-    "quote": "Revenue Rs crore 59,302 55,125"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 55,111 59,286"
    },
    {
     "company": "gcmmf",
     "measure": "net_profit",
-    "label": "Profit after tax (Crisil)",
+    "label": "Profit after tax (CareEdge)",
     "period": "FY2024",
     "period_end": "2024-03-31",
     "value": 123,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/GujaratCo_OperativeMilkMarketingFederationLimited_July%2003_%202025_RR_371228.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 123 82"
-   },
-   {
-    "company": "gcmmf",
-    "measure": "pat_margin",
-    "label": "PAT margin (Crisil)",
-    "period": "FY2024",
-    "period_end": "2024-03-31",
-    "value": 0.21,
-    "unit": "%",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/GujaratCo_OperativeMilkMarketingFederationLimited_July%2003_%202025_RR_371228.html",
-    "page": null,
-    "quote": "PAT margin % 0.21 0.15"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 83 123"
    },
    {
     "company": "gcmmf",
     "measure": "member_farmers",
-    "label": "Member farmers (Crisil)",
-    "period": "as of 3 Jul 2025",
-    "period_end": "2025-07-03",
-    "value": 36,
+    "label": "Member farmers (CareEdge)",
+    "period": "as of 27 May 2025",
+    "period_end": "2025-05-27",
+    "value": 36.48,
     "unit": "lakh farmers",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/GujaratCo_OperativeMilkMarketingFederationLimited_July%2003_%202025_RR_371228.html",
-    "page": null,
-    "quote": "It procures milk from over 36 lakh member farmers"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+    "page": 2,
+    "quote": "This federation has built a strong milk procurement network of over 36.48 lakh farmers across 18,164 VCS ensuring a stable milk supply."
    },
    {
     "company": "gcmmf",
     "measure": "member_unions",
-    "label": "District milk unions (Crisil)",
-    "period": "as of 3 Jul 2025",
-    "period_end": "2025-07-03",
+    "label": "District milk unions (CareEdge)",
+    "period": "as of 27 May 2025",
+    "period_end": "2025-05-27",
     "value": 18,
     "unit": "unions",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/GujaratCo_OperativeMilkMarketingFederationLimited_July%2003_%202025_RR_371228.html",
-    "page": null,
-    "quote": "is the apex marketing federation of 18 district cooperative milk unions in Gujarat"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+    "page": 4,
+    "quote": "Currently there are 18 DCMPUs affiliated to GCMMF which procures milk supplied by over 36.40 lakh farmer members via 18,164 VCS."
    },
    {
     "company": "gcmmf",
     "measure": "capacity",
-    "label": "Standalone processing capacity (Crisil)",
-    "period": "as of 3 Jul 2025",
-    "period_end": "2025-07-03",
+    "label": "Standalone processing capacity (CareEdge)",
+    "period": "as of 27 May 2025",
+    "period_end": "2025-05-27",
     "value": 50,
     "unit": "lakh litres a day",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/GujaratCo_OperativeMilkMarketingFederationLimited_July%2003_%202025_RR_371228.html",
-    "page": null,
-    "quote": "This will increase the standalone capacity of GCMMF from 50 LLPD to 70 LLPD"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+    "page": 4,
+    "quote": "GCMMF also operates a manufacturing facility with a capacity of 50 LLPD, at Gandhinagar, Gujarat in which it processes surplus milk collected by its DCMPUs."
    },
    {
     "company": "gcmmf",
     "measure": "capex",
-    "label": "Milk plant under construction (Crisil)",
-    "period": "as of 3 Jul 2025",
-    "period_end": "2025-07-03",
-    "value": 1200,
+    "label": "Planned capex: a 20 LLPD milk plant at Rajkot and a polyfilm plant at Gandhinagar, FY24-FY27 (CareEdge)",
+    "period": "FY24-FY27 plan, as of 27 May 2025",
+    "period_end": "2025-05-27",
+    "value": 1450,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/GujaratCo_OperativeMilkMarketingFederationLimited_July%2003_%202025_RR_371228.html",
-    "page": null,
-    "quote": "GCMMF is currently undertaking capital expenditure (capex) of Rs 1,200 crore to set up a milk processing plant with capacity of 20 lakh litre per day (LLPD)"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+    "page": 3,
+    "quote": "GCMMF has capex plans of over ~₹1,450 crore towards setting up a milk processing facility (20 LLPD) at Rajkot, Gujarat and a polyfilm plant at Gandhinagar, Gujarat over FY24-FY27"
    },
    {
     "company": "gcmmf",
     "measure": "debt",
-    "label": "Debt including loans it guarantees (Crisil)",
+    "label": "Debt including loans it guarantees (CareEdge)",
     "period": "31 Mar 2024",
     "period_end": "2024-03-31",
     "value": 3706,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/GujaratCo_OperativeMilkMarketingFederationLimited_July%2003_%202025_RR_371228.html",
-    "page": null,
-    "quote": "The federation had debt of Rs 3,706 crore (including loans guaranteed by the federation) and gearing of 3.4 times as on March 31, 2024."
-   },
-   {
-    "company": "banas",
-    "measure": "revenue",
-    "label": "Revenue (Crisil-adjusted)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 21300,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BanaskanthaDistrictCo_OperativeMilkProducersUnionLimited_January%2007_%202026_RR_386583.html",
-    "page": null,
-    "quote": "Revenue Rs crore 21300 19008"
-   },
-   {
-    "company": "banas",
-    "measure": "revenue",
-    "label": "Revenue (Crisil-adjusted)",
-    "period": "FY2024",
-    "period_end": "2024-03-31",
-    "value": 19008,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BanaskanthaDistrictCo_OperativeMilkProducersUnionLimited_January%2007_%202026_RR_386583.html",
-    "page": null,
-    "quote": "Revenue Rs crore 21300 19008"
-   },
-   {
-    "company": "banas",
-    "measure": "net_profit",
-    "label": "Profit after tax (Crisil-adjusted)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 2187,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BanaskanthaDistrictCo_OperativeMilkProducersUnionLimited_January%2007_%202026_RR_386583.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 2187 2023"
-   },
-   {
-    "company": "banas",
-    "measure": "pat_margin",
-    "label": "PAT margin (Crisil-adjusted)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 10.3,
-    "unit": "%",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BanaskanthaDistrictCo_OperativeMilkProducersUnionLimited_January%2007_%202026_RR_386583.html",
-    "page": null,
-    "quote": "PAT margin % 10.3 10.6"
-   },
-   {
-    "company": "banas",
-    "measure": "milk_procured",
-    "label": "Milk procured a day (Crisil)",
-    "period": "as of 31 Mar 2025",
-    "period_end": "2025-03-31",
-    "value": 83,
-    "unit": "lakh litres a day",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BanaskanthaDistrictCo_OperativeMilkProducersUnionLimited_January%2007_%202026_RR_386583.html",
-    "page": null,
-    "quote": "which procures 83 lakh litres per day (llpd) across 6 states as of March 31, 2025"
-   },
-   {
-    "company": "banas",
-    "measure": "capacity",
-    "label": "Processing capacity (Crisil)",
-    "period": "as of 7 Jan 2026",
-    "period_end": "2026-01-07",
-    "value": 125,
-    "unit": "lakh litres a day",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BanaskanthaDistrictCo_OperativeMilkProducersUnionLimited_January%2007_%202026_RR_386583.html",
-    "page": null,
-    "quote": "It has capacity to process around 125 llpd."
-   },
-   {
-    "company": "banas",
-    "measure": "share_of_gcmmf_sales",
-    "label": "Share of GCMMF's sales (Crisil)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 27,
-    "unit": "%",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BanaskanthaDistrictCo_OperativeMilkProducersUnionLimited_January%2007_%202026_RR_386583.html",
-    "page": null,
-    "quote": "It contributed to ~27% of GCMMF’s sales in fiscal 2025."
-   },
-   {
-    "company": "banas",
-    "measure": "sales_to_gcmmf",
-    "label": "Share of its sales made to GCMMF (Crisil)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 83,
-    "unit": "%",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BanaskanthaDistrictCo_OperativeMilkProducersUnionLimited_January%2007_%202026_RR_386583.html",
-    "page": null,
-    "quote": "Around 83% of Banas sales in fiscal 2025 were to GCMMF."
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+    "page": 2,
+    "quote": "Total debt including corporate guarantees stood at ~₹3,706 crore crore as on March 31, 2024."
    },
    {
     "company": "kmf",
@@ -452,45 +303,6 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
     "page": 4,
     "quote": "Profit after tax (PAT) 296.59 94.81"
-   },
-   {
-    "company": "haldiram",
-    "measure": "revenue",
-    "label": "Revenue (Crisil)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 12977,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
-    "page": null,
-    "quote": "The scale of operations has increased to ~ Rs 12977 crores in fiscal 2025"
-   },
-   {
-    "company": "haldiram",
-    "measure": "net_profit",
-    "label": "Profit after tax (Crisil)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 1195,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs. Crore 1195 NA"
-   },
-   {
-    "company": "haldiram",
-    "measure": "revenue",
-    "label": "Revenue (Crisil)",
-    "period": "Apr–Sep 2025 (H1 FY2026)",
-    "period_end": "2025-09-30",
-    "value": 7762,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
-    "page": null,
-    "quote": "7,762 crores in H1-FY26 with operating margins of ~19%"
    }
   ],
   "totals": [],

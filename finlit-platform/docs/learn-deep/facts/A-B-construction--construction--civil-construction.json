@@ -61,7 +61,7 @@
     "aliases": [
      "Tata Projects"
     ],
-    "site": null
+    "site": "tataprojects.com"
    },
    {
     "key": "spcpl",
@@ -115,54 +115,54 @@
    {
     "company": "meil",
     "measure": "revenue",
-    "label": "Revenue",
+    "label": "Operating income (standalone)",
     "period": "FY25",
     "period_end": "2025-03-31",
-    "value": 32580,
+    "value": 32579.68,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MeghaEngineeringandInfrastructuresLimited_January%2030_%202026_RR_387088.html",
-    "page": null,
-    "quote": "Revenue Rs crore 32580 31,947"
+    "link": "https://www.acuite.in/documents/ratings/revised/29769-RR-20260129.pdf",
+    "page": 6,
+    "quote": "Operating Income Rs. Cr. 32579.68 31904.29"
    },
    {
     "company": "meil",
     "measure": "net_profit",
-    "label": "Profit after tax",
+    "label": "Profit after tax (standalone)",
     "period": "FY25",
     "period_end": "2025-03-31",
-    "value": 2683,
+    "value": 2682.7,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MeghaEngineeringandInfrastructuresLimited_January%2030_%202026_RR_387088.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 2683 2,600"
+    "link": "https://www.acuite.in/documents/ratings/revised/29769-RR-20260129.pdf",
+    "page": 6,
+    "quote": "PAT Rs. Cr. 2682.70 2600.09"
    },
    {
     "company": "tpl",
     "measure": "revenue",
-    "label": "Operating income",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 17495,
+    "label": "Revenue from operations (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 16539.95,
     "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataProjectsLimited_January%2029_%202026_RR_386097.html",
-    "page": null,
-    "quote": "Operating income Rs crore 17,495 17,803"
+    "source_kind": "annual_report",
+    "link": "https://tataprojects.com/annual-report/25-26/pdf/Board%E2%80%99s%20Report.pdf",
+    "page": 1,
+    "quote": "On a consolidated basis, the revenue from operations for the Financial Year 2025-26 stood at ₹ 16,539.95 Crore as compared to ₹ 16,930.50 Crore in the Financial Year 2024-25."
    },
    {
     "company": "tpl",
     "measure": "net_profit",
-    "label": "Profit after tax",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": -696,
+    "label": "Profit after tax (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -890.94,
     "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataProjectsLimited_January%2029_%202026_RR_386097.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore -696 82"
+    "source_kind": "annual_report",
+    "link": "https://tataprojects.com/annual-report/25-26/pdf/Board%E2%80%99s%20Report.pdf",
+    "page": 1,
+    "quote": "Profit / (Loss) After Tax (863.46) (750.66) (890.94) (696.57)"
    },
    {
     "company": "spcpl",

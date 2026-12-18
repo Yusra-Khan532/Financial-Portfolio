@@ -49,21 +49,6 @@
     "site": null
    },
    {
-    "key": "joyalukkas",
-    "name": "Joyalukkas India Limited",
-    "cin": null,
-    "basic_industry": "Gems, Jewellery And Watches",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "A family-owned jewellery retailer selling mainly 22-carat gold jewellery through its own Joyalukkas showrooms, most of them in South India.",
-    "aliases": [
-     "Joyalukkas"
-    ],
-    "site": null
-   },
-   {
     "key": "bhima",
     "name": "Bhima Jewels Private Limited",
     "cin": null,
@@ -166,71 +151,6 @@
     "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
     "page": 4,
     "quote": "Operating income (Rs. crore) 19,563.9 21595.5"
-   },
-   {
-    "company": "joyalukkas",
-    "measure": "revenue",
-    "label": "Operating income (Crisil Ratings)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 20213,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_April%2024_%202026_RR_393224.html",
-    "page": null,
-    "quote": "Operating income Rs crore 20,213 16,903"
-   },
-   {
-    "company": "joyalukkas",
-    "measure": "net_profit",
-    "label": "Adjusted profit after tax (Crisil Ratings)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 1691,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_April%2024_%202026_RR_393224.html",
-    "page": null,
-    "quote": "Adjusted profit after tax (PAT) Rs crore 1,691 1,020"
-   },
-   {
-    "company": "joyalukkas",
-    "measure": "revenue",
-    "label": "Operating income (Crisil Ratings)",
-    "period": "FY2024",
-    "period_end": "2024-03-31",
-    "value": 16903,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_April%2024_%202026_RR_393224.html",
-    "page": null,
-    "quote": "Operating income Rs crore 20,213 16,903"
-   },
-   {
-    "company": "joyalukkas",
-    "measure": "showrooms",
-    "label": "Showrooms",
-    "period": "31 Mar 2026",
-    "period_end": "2026-03-31",
-    "value": 116,
-    "unit": "showrooms",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_April%2024_%202026_RR_393224.html",
-    "page": null,
-    "quote": "The company is a leading retailer of 22-carat jewellery in India, with 116 showrooms as of March 31, 2026."
-   },
-   {
-    "company": "joyalukkas",
-    "measure": "debt",
-    "label": "Debt (Crisil Ratings)",
-    "period": "31 Mar 2026",
-    "period_end": "2026-03-31",
-    "value": 3040,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_April%2024_%202026_RR_393224.html",
-    "page": null,
-    "quote": "Debt increased to around Rs 3040 crore as on March 31, 2026 from Rs 1,562 crore as on March 31, 2022 to support higher sales, fund inventory in new stores and increase in gold prices."
    },
    {
     "company": "bhima",

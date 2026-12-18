@@ -47,37 +47,7 @@
    "aliases": [
     "Tata Projects"
    ],
-   "site": null
-  },
-  {
-   "key": "seipl",
-   "name": "Schneider Electric India Pvt Ltd",
-   "cin": null,
-   "basic_industry": "Other Electrical Equipment",
-   "ownership": [
-    "foreign_owned"
-   ],
-   "parent": "Schneider Electric SE (65%)",
-   "what": "Schneider Electric's largest Indian subsidiary, making low and medium voltage electrical products and automation systems, including the former L&T electrical business (Lauritz Knudsen).",
-   "aliases": [
-    "SEIPL"
-   ],
-   "site": null
-  },
-  {
-   "key": "tafe",
-   "name": "Tractors and Farm Equipment Ltd",
-   "cin": null,
-   "basic_industry": "Tractors",
-   "ownership": [
-    "private"
-   ],
-   "parent": "Amalgamations group",
-   "what": "A Chennai tractor maker of the Amalgamations group, with plants in Madurai and Doddaballapur.",
-   "aliases": [
-    "TAFE"
-   ],
-   "site": null
+   "site": "tataprojects.com"
   },
   {
    "key": "itl",
@@ -161,28 +131,28 @@
   {
    "company": "meil",
    "measure": "revenue",
-   "label": "Revenue",
+   "label": "Operating income (standalone)",
    "period": "FY25",
    "period_end": "2025-03-31",
-   "value": 32580,
+   "value": 32579.68,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MeghaEngineeringandInfrastructuresLimited_January%2030_%202026_RR_387088.html",
-   "page": null,
-   "quote": "Revenue Rs crore 32580 31,947"
+   "link": "https://www.acuite.in/documents/ratings/revised/29769-RR-20260129.pdf",
+   "page": 6,
+   "quote": "Operating Income Rs. Cr. 32579.68 31904.29"
   },
   {
    "company": "meil",
    "measure": "net_profit",
-   "label": "Profit after tax",
+   "label": "Profit after tax (standalone)",
    "period": "FY25",
    "period_end": "2025-03-31",
-   "value": 2683,
+   "value": 2682.7,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MeghaEngineeringandInfrastructuresLimited_January%2030_%202026_RR_387088.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore 2683 2,600"
+   "link": "https://www.acuite.in/documents/ratings/revised/29769-RR-20260129.pdf",
+   "page": 6,
+   "quote": "PAT Rs. Cr. 2682.70 2600.09"
   },
   {
    "company": "vecv",
@@ -213,80 +183,28 @@
   {
    "company": "tpl",
    "measure": "revenue",
-   "label": "Operating income",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 17495,
+   "label": "Revenue from operations (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 16539.95,
    "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataProjectsLimited_January%2029_%202026_RR_386097.html",
-   "page": null,
-   "quote": "Operating income Rs crore 17,495 17,803"
+   "source_kind": "annual_report",
+   "link": "https://tataprojects.com/annual-report/25-26/pdf/Board%E2%80%99s%20Report.pdf",
+   "page": 1,
+   "quote": "On a consolidated basis, the revenue from operations for the Financial Year 2025-26 stood at ₹ 16,539.95 Crore as compared to ₹ 16,930.50 Crore in the Financial Year 2024-25."
   },
   {
    "company": "tpl",
    "measure": "net_profit",
-   "label": "Profit after tax",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": -696,
+   "label": "Profit after tax (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -890.94,
    "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataProjectsLimited_January%2029_%202026_RR_386097.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore -696 82"
-  },
-  {
-   "company": "seipl",
-   "measure": "revenue",
-   "label": "Operating income",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 17507,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
-   "page": null,
-   "quote": "Operating income Rs crore 17,507 14,713"
-  },
-  {
-   "company": "seipl",
-   "measure": "net_profit",
-   "label": "Profit after tax",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 1252,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore 1,252 935"
-  },
-  {
-   "company": "tafe",
-   "measure": "revenue",
-   "label": "Net sales",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 12632,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
-   "page": null,
-   "quote": "Net sales Rs crore 12632 12285"
-  },
-  {
-   "company": "tafe",
-   "measure": "net_profit",
-   "label": "Profit after tax",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 1655,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore 1655 1827"
+   "source_kind": "annual_report",
+   "link": "https://tataprojects.com/annual-report/25-26/pdf/Board%E2%80%99s%20Report.pdf",
+   "page": 1,
+   "quote": "Profit / (Loss) After Tax (863.46) (750.66) (890.94) (696.57)"
   },
   {
    "company": "itl",

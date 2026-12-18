@@ -58,41 +58,41 @@
   {
    "company": "amns",
    "measure": "revenue",
-   "label": "Operating income, consolidated (Crisil Ratings adjusted, excluding gas hedging gains)",
+   "label": "Total operating income, consolidated (Brief Financials table, column 'FY2024 (Prov.)')",
    "period": "FY24",
    "period_end": "2024-03-31",
-   "value": 54605,
+   "value": 54604.86,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ArcelormittalNipponSteelIndiaPrivateLimited_June%2018_%202025_RR_370613.html",
-   "page": null,
-   "quote": "(Rs 54,605 in fiscal 2024 [excluding gas hedging gains])"
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 5,
+   "quote": "54,604.86"
   },
   {
    "company": "amns",
    "measure": "net_profit",
-   "label": "Profit after tax, consolidated (Key Financial Indicators table, column 2024)",
+   "label": "Profit after tax, consolidated (Brief Financials table, row 'PAT', column 'FY2024 (Prov.)')",
    "period": "FY24",
    "period_end": "2024-03-31",
-   "value": 7325,
+   "value": 7324.54,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ArcelormittalNipponSteelIndiaPrivateLimited_June%2018_%202025_RR_370613.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore 7,325 2,701"
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 5,
+   "quote": "7,324.54"
   },
   {
    "company": "amns",
    "measure": "capacity",
-   "label": "Installed crude steelmaking capacity",
-   "period": "as of 18 Jun 2025",
-   "period_end": "2025-06-18",
-   "value": 8.8,
+   "label": "Finished steel capacity",
+   "period": "as of 15 Oct 2024",
+   "period_end": "2024-10-15",
+   "value": 8.6,
    "unit": "million tonnes per annum",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ArcelormittalNipponSteelIndiaPrivateLimited_June%2018_%202025_RR_370613.html",
-   "page": null,
-   "quote": "installed crude steelmaking capacity of 8.8 MTPA"
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 5,
+   "quote": "flat carbon steel manufacturer with 8.6 MTPA finished steel capacity"
   },
   {
    "company": "rinl",
