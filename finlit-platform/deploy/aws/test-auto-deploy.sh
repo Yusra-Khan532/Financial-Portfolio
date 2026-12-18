@@ -13,9 +13,16 @@ printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_H
 echo imgA > "$T/image"; : > "$T/calls"
 cat > "$FINLIT_HOME/src/sub/deploy/aws/deploy.sh" <<FAKE
 #!/usr/bin/env bash
-[ "\$1" = backup-newest ] && { echo "\${FAKE_NEWEST:-}"; exit 0; }   # asked by the backup rule (section 15), not a step: not recorded
-echo "\$1" >> "$T/calls"
+# asked by the backup rules (sections 15 and 16), not steps: not recorded. The newest copy is the one backup-start saved, else FAKE_NEWEST.
+[ "\$1" = backup-newest ] && { if [ -s "$T/newest" ]; then cat "$T/newest"; else echo "\${FAKE_NEWEST:-}"; fi; exit 0; }
+[ "\$1" = backup-running ] && { if [ -n "\${FAKE_RUNNING_UNKNOWN:-}" ]; then echo "?"; elif [ -e "$T/running" ]; then echo 1; else echo 0; fi; exit 0; }
+if [ "\$1" = backup-start ]; then echo backup >> "$T/calls"; else echo "\$1" >> "$T/calls"; fi   # a backup started in the container counts as "backup"
 case "\$1" in
+  backup-start) case "\${FAKE_BACKUP:-ok}" in
+                  slow) : > "$T/running" ;;                      # it runs on: no copy yet
+                  fail) ;;                                      # it ended at once without a copy
+                  *) date -u '+finlit-%Y-%m-%d_%H%M%S.dump' > "$T/newest" ;;
+                esac; exit 0 ;;
   backup) exit 0 ;;
   clean) exit 0 ;;
   rollback) echo imgA > "$T/image"; exit 0 ;;
@@ -43,12 +50,13 @@ runs() {
 }
 runs "Platform CI|completed|success" "Security|completed|success" "codeql|completed|success" "platform-image|completed|success"
 export DEPLOY_SH="$FINLIT_HOME/src/sub/deploy/aws/deploy.sh" IMAGE_ID_CMD="cat $T/image" DISK_PCT_CMD="echo 40" CI_RUNS_CMD="echo \$CI_SHA > $T/ci.sha; if [ -f $T/ci-\$CI_SHA.json ]; then cat $T/ci-\$CI_SHA.json; else cat $T/ci.json; fi"
+export BACKUP_POLL_SECONDS=0 BACKUP_WAIT_SECONDS=0     # the backup wait (section 16) looks once more after starting a copy, then leaves
 export AUTO_DEPLOY_MIN_GAP_MIN=0                       # every section but 14 deploys back to back: the deploy slot (one deploy every N minutes) is off
 A="${AUTO_DEPLOY_SH:-$HERE/auto-deploy.sh}"           # AUTO_DEPLOY_SH=<another copy> runs these tests against it (an older version, say)
 mkdir -p "$FINLIT_HOME/state"; date +%s > "$FINLIT_HOME/state/last_daily_clean"   # today's daily cleaning is done, so the tests below only see what they ask for
 fail=0; ok() { if [ "$2" = "$3" ]; then echo "PASS  $1"; else echo "FAIL  $1 (wanted '$2', got '$3')"; fail=1; fi; }
 calls() { tr '\n' ' ' < "$T/calls" | sed 's/ $//'; }
-reset() { : > "$T/calls"; }
+reset() { : > "$T/calls"; rm -f "$T/newest" "$T/running"; }
 
 # 1. nothing deployed yet and the checkout is not at the remote commit: the first run deploys
 FAKE_MODE=ok bash "$A" >/dev/null 2>&1;            ok "first new commit is deployed (backup, then deploy)" "backup deploy" "$(calls)"
@@ -312,4 +320,43 @@ commit r8; at HEAD green; bk "$(copy_at 45)"
 ok "a shorter BACKUP_REUSE_MIN from the configuration file is kept" "backup deploy" "$(calls)"
 commit r9; at HEAD green; bk "$(copy_at 10)"
 ok "...and a copy inside it is reused" "deploy" "$(calls)"
+# 16. the backup before a deploy runs on its own (18 Dec 2026, live: a copy over 37 minutes on a loaded server; systemd stopped each check at 45 minutes, the
+#     next check began a new copy, nothing was deployed for over five hours): the copy is started in the backup container, a check that cannot wait for it
+#     leaves, the next check waits for the SAME copy (never a second one) and deploys once it is saved; a copy that ends without a file: the deploy goes on
+#     with a warning, as before
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nBACKUP_REUSE_MIN=0\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+S="$FINLIT_HOME/state"
+run16() { : > "$T/calls"; : > "$L"; FAKE_MODE=ok "$@" >/dev/null 2>&1; }
+echo 12345 > "$S/last_deploy_at"
+reset; commit b1; at HEAD green; FAKE_BACKUP=slow run16 bash "$A"; rc=$?
+ok "a slow copy: started once, no deploy in this check" "backup" "$(calls)"
+ok "...the check ends cleanly (exit 0), the deployed commit is unchanged" "0 $(cat "$D")" "$rc $(cat "$D")"
+ok "...the request is kept for the next check" "yes" "$([ -s "$S/backup_asked_at" ] && [ -s "$S/backup_started_at" ] && echo yes || echo no)"
+ok "...the log says the deploy waits for it" "1" "$(grep -c 'the backup before the deploy is still running (asked [0-9][0-9]:[0-9][0-9]); the deploy waits for it' "$L")"
+ok "...the deploy slot is not taken while it waits" "12345" "$(cat "$S/last_deploy_at")"
+ok "status shows the wait" "1" "$(bash "$A" status 2>/dev/null | grep -c '^backup:         the deploy waits for the backup asked at .*, started in the backup container')"
+FAKE_BACKUP=slow run16 bash "$A"
+ok "the next check, the copy still running: no second copy, no deploy" "" "$(calls)"
+ok "...and nothing new in the log about it" "0" "$(grep -c 'still running' "$L")"
+asked="$(cat "$S/backup_asked_at")"; rm -f "$T/running"; date -u -d "@$(( asked + 1 ))" '+finlit-%Y-%m-%d_%H%M%S.dump' > "$T/newest"; run16 bash "$A"
+ok "the copy is saved: the next check deploys, without a new copy" "deploy:$(rev HEAD)" "$(calls):$(cat "$D")"
+ok "...the log names it" "1" "$(grep -c "the backup before the deploy is saved: $(cat "$T/newest")" "$L")"
+ok "...and the request is cleared" "none" "$([ -e "$S/backup_asked_at" ] || [ -e "$S/backup_started_at" ] && echo left || echo none)"
+reset; commit b2; at HEAD green; FAKE_NEWEST="$(copy_at 1)" run16 bash "$A"
+ok "a copy saved BEFORE the request does not count: a new copy, then the deploy" "backup deploy:$(rev HEAD)" "$(calls):$(cat "$D")"
+reset; commit b3; at HEAD green; : > "$T/running"; FAKE_BACKUP=slow run16 bash "$A"
+ok "a copy already running (the nightly one, say): waited for, no second copy started" "" "$(calls)"
+rm -f "$T/running"; FAKE_BACKUP=slow run16 bash "$A"
+ok "...it ends with no copy from after the request: ours starts then" "backup" "$(calls)"
+rm -f "$T/running"; run16 bash "$A"
+ok "...ours ends without a saved copy: the deploy goes on" "deploy:$(rev HEAD)" "$(calls):$(cat "$D")"
+ok "...with a warning in the log" "1" "$(grep -c 'WARNING: the backup before the deploy ended without a saved copy' "$L")"
+reset; commit b4; at HEAD green; FAKE_RUNNING_UNKNOWN=1 FAKE_BACKUP=slow run16 bash "$A"
+ok "whether a copy runs cannot be told: no copy started, no deploy, the log says so" "|1" "$(calls)|$(grep -c 'whether a backup is running cannot be told' "$L")"
+echo $(( $(date +%s) - 181 * 60 )) > "$S/backup_asked_at"; FAKE_RUNNING_UNKNOWN=1 run16 bash "$A"
+ok "...after BACKUP_GIVE_UP_MIN (180) minutes the deploy goes on, with a warning" "deploy:$(rev HEAD):1" "$(calls):$(cat "$D"):$(grep -c 'WARNING: no saved copy 181 minutes after the backup before the deploy was asked' "$L")"
+reset; commit b5; at HEAD green; FAKE_BACKUP=slow run16 bash "$A"
+ok "(set-up) a request waits" "yes" "$([ -s "$S/backup_asked_at" ] && echo yes || echo no)"
+git -C "$W" reset -q --hard HEAD~1; git -C "$W" push -q -f origin main 2>/dev/null; echo "$(rev HEAD)" > "$S/auto_deployed_sha"; run16 bash "$A"
+ok "nothing left to deploy (deployed by hand meanwhile): the request is dropped" "none" "$([ -e "$S/backup_asked_at" ] && echo left || echo none)"
 exit $fail

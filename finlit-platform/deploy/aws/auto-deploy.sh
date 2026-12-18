@@ -46,7 +46,7 @@
 # Configuration: $FINLIT_HOME/auto-deploy.conf, lines NAME=value (read, never executed): REPO_URL, REPO_BRANCH, REPO_SUBDIR; for the checks: CI_GATE (on/off,
 # default on), CI_REPO (owner/name, default read from a github.com REPO_URL), CI_REQUIRE (comma-separated workflow names that must have run, default
 # "Platform CI,Security"), CI_IGNORE (default "platform-image"), CI_WAIT_WARN_MIN, AUTO_DEPLOY_LOOKBACK (default 20), CI_ASK_MAX (default 12),
-# AUTO_DEPLOY_MIN_GAP_MIN (default 15).
+# AUTO_DEPLOY_MIN_GAP_MIN (default 15); for the backup before a deploy: BACKUP_REUSE_MIN (120), BACKUP_WAIT_MIN (20), RUN_BUDGET_MIN (25), BACKUP_GIVE_UP_MIN (180).
 # A private repository: put a read-only token alone in $FINLIT_HOME/git-token (chmod 600); it is handed to git for this run only, never printed.
 set -uo pipefail
 
@@ -80,6 +80,7 @@ case "${1:-check}" in
     echo "failed sha:     $(cat "$STATE/auto_failed_sha" 2>/dev/null || echo none)"
     echo "checks gate:    $(conf CI_GATE on) (asks ${CI_REPO:-no GitHub repository}); last verdict: $(cat "$STATE/ci_note" 2>/dev/null || echo none)"
     echo "deploy slot:    at most one website deploy every ${AUTO_DEPLOY_MIN_GAP_MIN:-$(conf AUTO_DEPLOY_MIN_GAP_MIN 15)} minutes; last one started $(d="$(cat "$STATE/last_deploy_at" 2>/dev/null)"; [ -n "$d" ] && date -d "@$d" '+%F %T' 2>/dev/null || echo never)"
+    echo "backup:         $([ -s "$STATE/backup_asked_at" ] && echo "the deploy waits for the backup asked at $(date -d "@$(cat "$STATE/backup_asked_at")" '+%F %T' 2>/dev/null)$([ -s "$STATE/backup_started_at" ] && echo ", started in the backup container")" || echo "none waited for")"
     echo "jobs container: $([ -s "$STATE/jobs_pending" ] && echo "waiting to move to the new job code: $(cat "$STATE/jobs_note" 2>/dev/null)" || echo "up to date")"
     command -v systemctl >/dev/null && systemctl list-timers finlit-auto-deploy.timer --no-pager 2>/dev/null | head -3
     echo "--- last log lines"; tail -n 12 "$LOG" 2>/dev/null
@@ -90,6 +91,7 @@ esac
 
 exec 8>"$STATE/auto_deploy.lock"
 flock -n 8 || exit 0                                    # a check is already running
+RUN_STARTED="$(date +%s)"                               # systemd stops a check after 45 minutes: the backup wait keeps inside RUN_BUDGET_MIN of it
 
 # Housekeeping: when the disk is DISK_CLEAN_PCT full (default 78) or more, free build cache and unused images, at most once every 30 minutes. This runs on the
 # server itself, before anything else, so it also works while deploys are paused or nothing new has been committed.
@@ -207,6 +209,7 @@ fi
 failed_before() { [ -n "$1" ] && { [ "$1" = "$failed" ] || grep -qx "$1" "$STATE/auto_failed_list" 2>/dev/null; }; }
 if [ "$remote" = "$deployed" ]; then
   [ "${1:-check}" = now ] && echo "nothing to do: $remote is already deployed"
+  rm -f "$STATE/backup_asked_at" "$STATE/backup_started_at" "$STATE/backup_note"   # no deploy waits for a backup any more
   if [ "${1:-check}" = force ] && [ -f "$DEPLOY_SH" ]; then
     log "force: moving the jobs container to the deployed code at once"; bash "$DEPLOY_SH" jobs force >> "$LOG" 2>&1
   else
@@ -344,6 +347,74 @@ backup_reusable() {   # prints why; 0 = the newest saved copy is this deploy's r
   echo "the newest copy, $name ($age minutes old, under BACKUP_REUSE_MIN=$max), is this deploy's restore point; it changes no migration or start-up data step"
   return 0
 }
+# The new copy runs on its own (18 Dec 2026). It used to run inside this check, and systemd stops the check at its 45-minute limit (TimeoutStartSec in
+# install-auto-deploy.sh). Measured on the live server on 18 Dec 2026: with the server loaded (load 14 on 2 CPUs, 167 MB of memory free) a copy took more than
+# 37 minutes, so systemd stopped the check at 03:13 and 03:59 UTC with the copy unfinished; the next check began a new copy from nothing, which was stopped
+# too, and nothing was deployed for over five hours while each attempt loaded the database again. Now the copy is started inside the backup container
+# (deploy.sh backup-start), where stopping this check does not stop it, and its request time is kept in $STATE/backup_asked_at:
+#   - a saved copy that began at or after the request is this deploy's restore point: the deploy goes on (as soon as it is there, in this check or a later one);
+#   - a copy is running (deploy.sh backup-running): this check waits for it at most BACKUP_WAIT_MIN minutes (default 20) and never past RUN_BUDGET_MIN
+#     minutes (default 25) since it began, so the deploy keeps the rest of the 45 minutes; then it leaves, and the next check waits again for the SAME copy;
+#   - no copy runs and none was started for this request: one is started (never two at once: a running copy, the nightly one too, is waited for first);
+#   - the copy started for this request ended without a saved file, or no answer comes for BACKUP_GIVE_UP_MIN minutes (default 180): the deploy goes on with
+#     a warning, as it always did when the backup failed (the nightly backup and the hourly copies on the other server exist).
+backup_running() {   # 0 = a pg_dump copy runs, 1 = none, 2 = it cannot be told (BACKUP_RUNNING_CMD replaces the call in tests)
+  local n
+  if [ -n "${BACKUP_RUNNING_CMD:-}" ]; then n="$(sh -c "$BACKUP_RUNNING_CMD" 2>/dev/null)"; else n="$(timeout 60 bash "$DEPLOY_SH" backup-running 2>/dev/null)"; fi
+  n="$(printf '%s' "$n" | tail -n 1 | tr -dc '0-9')"
+  [ -n "$n" ] || return 2
+  [ "$n" -gt 0 ] && return 0
+  return 1
+}
+copy_started_at() {   # copy_started_at NAME: the epoch second a saved copy began (from its name), or nothing
+  local stamp; stamp="$(printf '%s' "$1" | sed -nE 's/^finlit-([0-9]{4}-[0-9]{2}-[0-9]{2})_([0-9]{2})([0-9]{2})([0-9]{2})\.dump$/\1 \2:\3:\4/p')"
+  [ -n "$stamp" ] && date -u -d "$stamp" +%s 2>/dev/null
+}
+backup_note() {   # backup_note TEXT: log TEXT once per request (the same text is not logged again)
+  [ "$1" != "$(cat "$STATE/backup_note" 2>/dev/null)" ] || return 0
+  printf '%s\n' "$1" > "$STATE/backup_note"; log "$1"
+}
+backup_done() { rm -f "$STATE/backup_asked_at" "$STATE/backup_started_at" "$STATE/backup_note"; }
+fresh_backup() {   # 0 = go on with the deploy (a fresh copy is saved, or the backup failed: said in the log); 1 = not yet, the next check looks again
+  local asked started now name at waited_to r
+  asked="$(cat "$STATE/backup_asked_at" 2>/dev/null)"; case "$asked" in ''|*[!0-9]*) asked="" ;; esac
+  if [ -z "$asked" ]; then asked="$(date +%s)"; echo "$asked" > "$STATE/backup_asked_at"; rm -f "$STATE/backup_started_at" "$STATE/backup_note"; fi
+  waited_to=$(( $(date +%s) + $(conf BACKUP_WAIT_MIN 20) * 60 ))
+  [ -z "${BACKUP_WAIT_SECONDS:-}" ] || waited_to=$(( $(date +%s) + BACKUP_WAIT_SECONDS ))
+  [ "$waited_to" -le $(( RUN_STARTED + $(conf RUN_BUDGET_MIN 25) * 60 )) ] || waited_to=$(( RUN_STARTED + $(conf RUN_BUDGET_MIN 25) * 60 ))
+  local first=1
+  while :; do
+    name="$(newest_backup | tail -n 1 | tr -d '[:space:]')"
+    at="$(copy_started_at "$name")"
+    if [ -n "$at" ] && [ "$at" -ge "$asked" ] && [ "$at" -le $(( $(date +%s) + 60 )) ]; then   # begun after the request, not dated in the future
+      log "the backup before the deploy is saved: $name (asked $(( ( $(date +%s) - asked ) / 60 )) minutes ago)"; backup_done; return 0
+    fi
+    if [ -z "$first" ] && [ "$(date +%s)" -ge "$waited_to" ]; then
+      backup_note "the backup before the deploy is still running (asked $(date -d "@$asked" '+%H:%M' 2>/dev/null)); the deploy waits for it and the next check looks again"
+      return 1
+    fi
+    first=""
+    backup_running; r=$?
+    started="$(cat "$STATE/backup_started_at" 2>/dev/null)"
+    now="$(date +%s)"
+    if [ "$r" = 1 ] && [ -n "$started" ]; then
+      log "WARNING: the backup before the deploy ended without a saved copy (the deploy goes on: the nightly backup and the copies on the other server exist)"
+      backup_done; return 0
+    fi
+    if [ $(( now - asked )) -ge $(( $(conf BACKUP_GIVE_UP_MIN 180) * 60 )) ]; then
+      log "WARNING: no saved copy $(( (now - asked) / 60 )) minutes after the backup before the deploy was asked (the deploy goes on: the nightly backup and the copies on the other server exist)"
+      backup_done; return 0
+    fi
+    if [ "$r" = 1 ]; then                          # nothing runs and nothing was started for this request: start it, in the backup container
+      echo "$now" > "$STATE/backup_started_at"
+      if bash "$DEPLOY_SH" backup-start >> "$LOG" 2>&1; then backup_note "the backup before the deploy started in the backup container"
+      else log "WARNING: the backup before the deploy could not be started (the deploy goes on: the nightly backup and the copies on the other server exist)"; backup_done; return 0; fi
+    elif [ "$r" = 2 ]; then
+      backup_note "whether a backup is running cannot be told (deploy.sh backup-running); waiting, at most BACKUP_GIVE_UP_MIN minutes in all"
+    fi
+    sleep "${BACKUP_POLL_SECONDS:-15}"
+  done
+}
 
 # The checks gate: deploy the newest commit whose checks are green (see the header)
 target="$remote"
@@ -375,6 +446,7 @@ elif [ "$(conf CI_GATE on)" != off ]; then
   fi
   if [ -z "$target" ]; then
     [ "${1:-check}" = now ] && echo "nothing to do: no commit newer than ${deployed:-none} has green checks yet"
+    rm -f "$STATE/backup_asked_at" "$STATE/backup_started_at" "$STATE/backup_note"
     jobs_pending
     exit 0
   fi
@@ -386,16 +458,20 @@ fi
 if [ "$target" = "$remote" ]; then rm -f "$STATE/ci_wait_since" "$STATE/ci_wait_warned"; fi
 rm -f "$STATE/deploy_wait_note" "$STATE/deploy_now" "$STATE/jobs_note"   # deploy_* are notes of the old whole-deploy hold; nothing writes them now
 
-log "new commit $target on $REPO_BRANCH (deployed: ${deployed:-none}): deploying"
-date +%s > "$STATE/last_deploy_at"                  # the deploy slot starts now (a failed deploy took its slot too)
 DEPLOY_SHA="$target"
 export REPO_URL REPO_BRANCH REPO_SUBDIR FINLIT_HOME DEPLOY_SHA
-if why="$(backup_reusable)"; then
+if [ -s "$STATE/backup_asked_at" ]; then           # a backup asked by an earlier check: wait for it (see "The new copy runs on its own")
+  fresh_backup || { jobs_pending; exit 0; }
+  log "new commit $target on $REPO_BRANCH (deployed: ${deployed:-none}): deploying"
+elif why="$(backup_reusable)"; then
+  log "new commit $target on $REPO_BRANCH (deployed: ${deployed:-none}): deploying"
   log "no new backup before the deploy: $why"
 else
+  log "new commit $target on $REPO_BRANCH (deployed: ${deployed:-none}): deploying"
   log "backup before the deploy${why:+ ($why)}"
-  bash "$DEPLOY_SH" backup >> "$LOG" 2>&1 || log "WARNING: the backup before the deploy failed (the deploy goes on: a nightly backup exists)"
+  fresh_backup || { jobs_pending; exit 0; }
 fi
+date +%s > "$STATE/last_deploy_at"                  # the deploy slot starts now, once the backup is there (a failed deploy took its slot too)
 before="$(image_id)"
 bash "$DEPLOY_SH" deploy >> "$LOG" 2>&1
 rc=$?
