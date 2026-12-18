@@ -209,8 +209,8 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
                  model: Optional[str] = None, symbols: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
     levels = access_levels(plan)
     docs = list(doc_ids) if doc_ids else None
-    where = "p.access = ANY($1::text[])" + (" AND p.doc_id = ANY($2::text[])" if docs else "")
-    args: List[Any] = [levels] + ([docs] if docs else [])
+    # every query is a fixed text with bound values: $1 the access levels the plan opens, $2 the docs (NULL: every doc)
+    args: List[Any] = [levels, docs]
     lists: List[List[str]] = []
     terms = ["'" + w.replace("'", "") + "'" for w in words_of(question)]
     if terms:
@@ -223,10 +223,11 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
         kept = [(r["term"], idf(n, r["df"])) for r in stats if r["df"]]
         if kept:
             rows = await conn.fetch(
-                f"SELECT p.piece_id, sum(t.w * ts_rank(p.tsv, t.q)) AS s FROM ai_piece p "
-                f"JOIN (SELECT to_tsquery('english', x.term) AS q, x.w FROM unnest(${len(args) + 1}::text[], ${len(args) + 2}::float8[]) x(term, w)) t "
-                f"ON p.tsv @@ t.q WHERE {where} GROUP BY p.piece_id ORDER BY s DESC, p.piece_id LIMIT {CANDIDATES}",
-                *args, [k[0] for k in kept], [k[1] for k in kept])
+                "SELECT p.piece_id, sum(t.w * ts_rank(p.tsv, t.q)) AS s FROM ai_piece p "
+                "JOIN (SELECT to_tsquery('english', x.term) AS q, x.w FROM unnest($3::text[], $4::float8[]) x(term, w)) t ON p.tsv @@ t.q "
+                "WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) "
+                "GROUP BY p.piece_id ORDER BY s DESC, p.piece_id LIMIT $5",
+                *args, [k[0] for k in kept], [k[1] for k in kept], CANDIDATES)
             lists.append([r["piece_id"] for r in rows])
     named = [x.upper() for x in (symbols or [])]
     if not named:
@@ -237,12 +238,14 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
         named += [x for x in names_in(question, await company_names(conn)) if x not in named]
     if named:
         rows = await conn.fetch(
-            f"SELECT p.piece_id FROM ai_piece p WHERE {where} AND p.symbols && ${len(args) + 1}::text[] "
-            f"ORDER BY cardinality(p.symbols), p.view DESC, p.piece_id LIMIT {CANDIDATES}", *args, [s.upper() for s in named])
+            "SELECT p.piece_id FROM ai_piece p WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) "
+            "AND p.symbols && $3::text[] ORDER BY cardinality(p.symbols), p.view DESC, p.piece_id LIMIT $4",
+            *args, [s.upper() for s in named], CANDIDATES)
         lists.append([r["piece_id"] for r in rows])
     if qv is not None and model:
         from ..ask import ownvec
-        allowed = [r["piece_id"] for r in await conn.fetch(f"SELECT p.piece_id FROM ai_piece p WHERE {where}", *args)]
+        allowed = [r["piece_id"] for r in await conn.fetch(
+            "SELECT p.piece_id FROM ai_piece p WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[]))", *args)]
         if allowed:
             lists.append([ref for ref, _ in await ownvec.search(conn, "learn", qv, model, allowed, top=CANDIDATES)])
     picked = spread(fuse(*lists), limit)
