@@ -52,6 +52,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | The 6 sample docs of pack v1 (`backend/finlit/learn/data/samples/*.stored.json`, 319,013 bytes) | removed from the tree: v44 replaces them in full | git history, commit a0b894a15 (`git show a0b894a15:finlit-platform/backend/finlit/learn/data/samples/ad.stored.json`) | `git checkout a0b894a15 -- finlit-platform/backend/finlit/learn/data/samples` |
 | Rows of `doc`, `doc_section`, `doc_change` and the FinLit AI doc chunks | rewritten by the next `learn-docs` run (383 docs, 590 views) because the content hash changed; how many rows is not measured on the live database | the database | revert the PR; the next run writes the old docs back |
 
+**18 Dec 2026, task #762** (FinLit AI plan B4: one switch row and one Redis key a day, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `feature_flags` row `ask_figure_check_hold` (migration 252) | new row, off: when on, FinLit AI leaves out a point whose figure was not found in what the answer read | the database | `DELETE FROM feature_flags WHERE name = 'ask_figure_check_hold'` (the code reads a missing row as off) |
+| Redis `ask:figcheck:<day>` (a hash: answers, figures, found, notFound, cut) | one key a day, five numbers, kept 120 days | Redis (counts only: nothing personal, no question or answer text) | `DEL` the keys; nothing else reads them yet |
+| The figure check kept with a cached answer (`figureCheck` in the existing `ask:*` answer cache) | at most 40 figures and their page names, a few KB, in keys that already exist and expire as before | Redis | none needed (the cache rebuilds itself) |
 **18 Dec 2026, task #761** (the FinLit AI scorecard; a new column and new Redis keys, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
@@ -74,6 +81,16 @@ Every change to what the server keeps is written here: what changed, what was re
 | `doc_change` rows of kind `filing` (line key `filing:<symbol>:<fy>Q<q>`): one line per company and quarter in its industry's and sub-industry's Learn doc | new rows, rewritten in place when the quarter's figures arrive or another filing of the quarter is kept (never a second row); the Learn loader leaves them alone (it writes only the pack's own lines) | the database | `DELETE FROM doc_change WHERE kind = 'filing'` after a copy |
 | The filings' pages, passages and articles (`document_pages`, `doc_passages`, `doc_articles`, `doc_history`) | the same rows doc-history, doc-index and doc-articles write, only earlier in the evening; measured on 30 real filings of 12 companies: 923 pages kept | the database | as for those jobs |
 | `flows_meta` keys `filing-day:cursor` (the newest feed id read) and `filing-day:last` (the last run's summary) | two small rows | the database | delete the rows: the next run starts from the last 48 hours |
+
+**18 Dec 2026, the server's RAM** (the server swapped every minute: 157 to 274 MB of RAM free, 1.6 GB of swap used, compressed swap `zram0` 950 of 953 MB full, the disk busy 85 to 99%, a page's first byte 13.2 s; measured with `/api/jobs/status` and the owner's read-only commands at 08:40 to 09:20 IST):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The second website container `app-b` (build 774ec79, left by the handover of 06:44 to 06:59 IST that was cut off; 46 MB RAM and 334 MB swap) | retired by hand at 09:25 IST, the deploy script's own way (`deploy.lock` held, marked as leaving for Caddy, stopped with 30 s to finish, removed); Caddy no longer sent visitors to it | nothing kept: a container holds no data | the next deploy makes app-b again when it hands over |
+| The website container `app` (about 870 MB: 434 MB of its own memory in RAM and its whole 500 MB of swap) | restarted at 09:41 IST with `deploy.sh restart app` (a zero-downtime handover, ready after 59 s); it came back on the image already marked current, build 774ec79, whose changes against 0abe85c are Learn files only (no migration) | the same container, about 200 MB after the start | nothing to undo (`deploy.sh rollback` goes back a build) |
+| Automatic deploys | paused at 09:34 IST by someone else; every deploy since 06:44 IST was stopped by systemd after 45 minutes (`TimeoutStartSec`) while its database backup was still running in the swap; resumed by the owner at 09:59 IST | `/opt/finlit/state` (`auto_paused` removed) | `auto-deploy.sh pause` |
+| What the website loads at start | pandas, scipy (#1730), the AI libraries and numpy (#1733) on first use only: 278 MB to 134 MB at start, measured locally | the code | revert the PRs |
+| The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
 
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
 

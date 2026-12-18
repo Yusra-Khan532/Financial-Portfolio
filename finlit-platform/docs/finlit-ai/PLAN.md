@@ -132,7 +132,13 @@ asked for again on the task when a measurement shows it is needed.
   read from what FinLit records with its date and source, or said to be not measured yet. New records for it: every answer counted by how it was
   served and the figure lines of fresh answers (`ask:served:<day>`), and the seconds to the first words (`ask_cost_log.first_seconds`). Open: the
   live check; the correctness test has no schedule (a weekly run is a next step, with its model cost measured first)
-- [ ] B4 answer figure check
+- [ ] B4 answer figure check: built (task #762): every fresh answer's figures are looked for in what that answer read (the cards read first,
+  every tool round, the document pieces), in the scales of each figure's unit; the line under the answer ("12 of 14 figures found in the data
+  FinLit read for this answer") opens to each figure with a mark and the FinLit page it was found in, or "not found in what FinLit read".
+  Counted every day (Redis `ask:figcheck:<day>`). Leaving out a point whose figure was not found is built and tested but switched off
+  (Console > Data health > Features, "ask_figure_check_hold") until a week of counts shows how often a worked-out figure (a growth rate, a sum)
+  would be cut. Open: the live check; switching the cut on from the counts; the scorecard (task #761) reading `ask:figcheck` for its
+  "untraced figures" row beside the check runs
 - [ ] A2 industry KPIs from filings
 - [ ] A5 live numbers and version trimming
 - [ ] C1 nightly facts

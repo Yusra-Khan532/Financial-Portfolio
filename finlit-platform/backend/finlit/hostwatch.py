@@ -12,6 +12,8 @@ nothing. Off with HOST_WATCH=0.
 Each sample: t (UTC, ISO), memAvailMb, swapUsedMb, swapInPerS and swapOutPerS (pages a second since the last sample: swapping in is what makes
 pages wait), cpuStealPct and cpuIoWaitPct (share of the CPU time since the last sample), load1, and the pressure figures (avg10, the share of the
 last 10 s some or all tasks waited for that resource): cpuSome, memSome, memFull, ioSome, ioFull. A figure the kernel does not give is left out.
+Since 18 Dec 2026 each sample also carries the website's own memory (webRssMb, webSwapMb, webCgMb, webCgSwapMb, webAnonMb, pyBlocksK, webUpMin), and
+once an hour what in the website holds the most is kept beside them (finlit/webmem.py).
 """
 from __future__ import annotations
 
@@ -23,6 +25,8 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
+from . import webmem          # imported with the website's start, so its clock (webUpMin) starts with the process
+
 log = logging.getLogger("finlit.hostwatch")
 
 INTERVAL_S = 60.0
@@ -30,6 +34,8 @@ SAMPLES_MAX = 2880           # two days of one-minute samples (about 0.5 MB in R
 REDIS_KEY = "hostwatch:samples"
 PROC = "/proc"
 # A sample is "under pressure" when one of these is reached; summary() counts such minutes and names the worst one.
+HOLDERS_EVERY = 60           # samples between two snapshots of what the website holds (finlit/webmem.py): hourly
+HOLDERS_FIRST = 10           # the first one 10 minutes after the start
 LIMITS = {"memFull": 5.0, "ioFull": 20.0, "swapInPerS": 200.0, "cpuStealPct": 20.0}
 
 
@@ -138,6 +144,11 @@ class HostSampler:
                 s["cpuIoWaitPct"] = round(100.0 * max(cpu[1] - cpu0[1], 0) / tot, 1)
                 s["cpuStealPct"] = round(100.0 * max(cpu[2] - cpu0[2], 0) / tot, 1)
         self._prev = (now, vm, cpu)
+        if self.proc == PROC:        # the website's own memory (finlit/webmem.py, 18 Dec 2026); not when a test reads a made-up /proc
+            try:
+                s.update(webmem.process())
+            except Exception:   # noqa: BLE001
+                pass
         return s
 
 
@@ -169,7 +180,8 @@ def summary(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
 def public(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
     """The last hour for /api/jobs/status: the figures only (no names, paths or addresses), newest first."""
     return {"samples": samples, "minutesUnderPressure": sum(1 for s in samples if under_pressure(s)), "limits": LIMITS,
-            "note": "the whole server's free memory and swap, CPU and disk waits, one sample a minute, newest first (finlit/hostwatch.py)"}
+            "note": "the whole server's free memory and swap, CPU and disk waits, one sample a minute, newest first (finlit/hostwatch.py); "
+                    "web*: the website process and its container (finlit/webmem.py)"}
 
 
 async def recent(redis: Any, n: int = SAMPLES_MAX) -> List[Dict[str, Any]]:
@@ -191,8 +203,10 @@ async def run(redis: Any, sampler: Optional[HostSampler] = None, interval: float
     minute and never ends the watch."""
     sampler = sampler or HostSampler()
     sampler.sample()                       # the first reading only sets the base for the rates
+    n = 0
     while True:
         await asyncio.sleep(interval)
+        n += 1
         try:
             s = sampler.sample()
             await redis.lpush(REDIS_KEY, json.dumps(s, separators=(",", ":")))
@@ -201,6 +215,13 @@ async def run(redis: Any, sampler: Optional[HostSampler] = None, interval: float
             raise
         except Exception as exc:   # noqa: BLE001
             log.warning("host watch: sample not kept: %s", type(exc).__name__)
+        if n % HOLDERS_EVERY == HOLDERS_FIRST:   # what in the website holds the most: 10 minutes after the start, then hourly (finlit/webmem.py)
+            try:
+                await webmem.keep(redis, await asyncio.to_thread(webmem.snapshot))
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:   # noqa: BLE001
+                log.warning("host watch: memory holders not kept: %s", type(exc).__name__)
 
 
 def enabled() -> bool:
