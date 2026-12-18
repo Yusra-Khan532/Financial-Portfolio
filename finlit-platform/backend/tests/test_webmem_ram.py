@@ -88,11 +88,17 @@ class KeyedRedis:
 def test_the_watch_keeps_a_holders_snapshot_beside_the_samples(tmp_path, monkeypatch):
     monkeypatch.setattr(H, "HOLDERS_EVERY", 3)
     monkeypatch.setattr(H, "HOLDERS_FIRST", 1)
+    # the census walks every object of the process: in a test process holding thousands of tests it takes longer than the watch's interval,
+    # so this test (about the keeping, not the census) counts nothing and waits for the first snapshot instead of a fixed time
+    monkeypatch.setattr(W, "census", lambda top=W.CENSUS_TOP: {"tracked": 0, "types": [], "uncollected": 0, "gcCounts": [0, 0, 0]})
     r = KeyedRedis()
 
     async def go():
         t = asyncio.create_task(H.run(r, H.HostSampler(str(tmp_path)), interval=0.01))
-        await asyncio.sleep(0.3)
+        for _ in range(500):
+            await asyncio.sleep(0.02)
+            if r.lists.get(W.HOLDERS_KEY):
+                break
         t.cancel()
 
     asyncio.run(go())
