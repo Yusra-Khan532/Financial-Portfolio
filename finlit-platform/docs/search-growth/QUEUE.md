@@ -43,7 +43,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page | building |
 | #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples) green 05466258, merge first; #1771 (paths) CI running |
 | #788, #787 | `session_01RdUi2ovJbfSHXVXHoZjUh9` | Product Hunt pictures and texts; data story 1 | #1759 (Product Hunt, docs only) green 6ca6ad66; #1767 (data story) CI running; #1780 (L9 data checks) CI running |
-| #706 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site (API, MCP and well-known paths kept) | #1760, CI running |
+| #706 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site (API, MCP and well-known paths kept) | #1760 green 9df0c550 (live checks in the PR; signed-in members on the app host sign in again once) |
 
 Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, after its CI is green and its diff is reviewed.
 
@@ -60,7 +60,7 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 | Soft 404s on company pages not kept ready, 86 pages (#758) | In PR #1735 | After live: Test live URL on `/stocks/539149`, then "Validate fix" in Search Console |
 | IPO pages 18–35 s for crawlers, 21 server errors (#757) | In PR #1713 | After live: "Validate fix" on Server error (5xx) |
 | `/etfs/NIFTYBEES` slow during the memory spell | Founder | Request indexing once the server is healthy (prompt given after the window) |
-| `app.finlitventures.com` full copies (#706) | Building | Worker 6; 301 for pages only |
+| `app.finlitventures.com` full copies (#706) | In PR #1760 (green) | Merge in the window; 301 checks on 3 pages, 200 on /api/health, /.well-known/mcp.json, /sw.js |
 | Discovered, not indexed: 2,365 pages | Later | S4 parts 1–3 and S3 address it; P12 measures |
 | Search Console's HTTPS note and sitemap error (P1-C) | Done 18 Dec (P1-E: not reproduced, closed) | |
 | Old build files 404 after a deploy (#682) | Done | |
