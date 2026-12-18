@@ -1,0 +1,4875 @@
+{
+ "doc_id": "A-M-telecommunication",
+ "industry": "Telecommunication",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T07:49:21+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "macro",
+  "word": "macro sector",
+  "name": "Telecommunication",
+  "column": "macro_sector",
+  "value": "Telecommunication",
+  "industry": null,
+  "split_by": "industry",
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "not at the macro level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
+ },
+ "aggregate": {
+  "listed_twice": [
+   {
+    "left_out": "543971",
+    "kept": "BONDADA",
+    "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
+   },
+   {
+    "left_out": "UMIYA-MRO",
+    "kept": "MROTEK",
+    "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
+   }
+  ],
+  "companies": 44,
+  "companies_100cr_plus": 30,
+  "total_value_cr": 2995947,
+  "total_value_text": "29,95,947",
+  "top5_share_pct": 93.9,
+  "top10_share_pct": 98.5,
+  "median_pe": 34.6,
+  "median_pb": 3.4,
+  "median_roe": 14.9,
+  "median_roce": 15.5,
+  "median_operating_margin": 11.6,
+  "median_sales_cagr": 14.7,
+  "median_profit_cagr": 19.1,
+  "median_return_1y": -10.6,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 21.2,
+  "with_pe_ttm": 22,
+  "rose_1y": 11,
+  "fell_1y": 16,
+  "with_return_1y": 27,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 26,
+  "pe_stored_differs": [
+   {
+    "symbol": "IDEA",
+    "pe_stored": 3.38,
+    "pe_ttm": 3.26,
+    "differs_pct": 3.7
+   },
+   {
+    "symbol": "INDUSTOWER",
+    "pe_stored": 14.15,
+    "pe_ttm": 13.75,
+    "differs_pct": 2.9
+   },
+   {
+    "symbol": "TATACOMM",
+    "pe_stored": 48.72,
+    "pe_ttm": 46.54,
+    "differs_pct": 4.7
+   },
+   {
+    "symbol": "STLTECH",
+    "pe_stored": 39.11,
+    "pe_ttm": 37.57,
+    "differs_pct": 4.1
+   },
+   {
+    "symbol": "HFCL",
+    "pe_stored": 32.73,
+    "pe_ttm": 31.54,
+    "differs_pct": 3.8
+   },
+   {
+    "symbol": "ITI",
+    "pe_stored": 71.5,
+    "pe_ttm": 68.65,
+    "differs_pct": 4.2
+   },
+   {
+    "symbol": "BIRLACABLE",
+    "pe_stored": 9.65,
+    "pe_ttm": 10.13,
+    "differs_pct": -4.7
+   },
+   {
+    "symbol": "FROG",
+    "pe_stored": 1216.19,
+    "pe_ttm": 18.93,
+    "differs_pct": 6324.7
+   }
+  ],
+  "split": {
+   "by": "NSE's industry (FinLit's classification table)",
+   "total": 44,
+   "rows": [
+    {
+     "label": "Telecom - Services",
+     "companies": 28,
+     "value_cr": 2921663,
+     "value_text": "29,21,663",
+     "share_of_value_pct": 97.5,
+     "median_pe_ttm": 12.9,
+     "with_pe_ttm": 14,
+     "symbols": [
+      "BHARTIARTL",
+      "JPL",
+      "IDEA",
+      "INDUSTOWER",
+      "BHARTIHEXA",
+      "TATACOMM",
+      "HFCL",
+      "RAILTEL",
+      "TTML",
+      "PACEDIGITK",
+      "ROUTE",
+      "BONDADA",
+      "STLNETWORK",
+      "MTNL",
+      "GTLINFRA",
+      "SUYOG",
+      "SARTELE",
+      "RCOM",
+      "RTL",
+      "GTL",
+      "543622",
+      "ACCORD",
+      "511116",
+      "VIVO",
+      "KDL",
+      "511658",
+      "UNIINFO",
+      "538674"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Telecom - Equipment & Accessories",
+     "companies": 16,
+     "value_cr": 74285,
+     "value_text": "74,285",
+     "share_of_value_pct": 2.5,
+     "median_pe_ttm": 42.5,
+     "with_pe_ttm": 8,
+     "symbols": [
+      "STLTECH",
+      "ITI",
+      "TEJASNET",
+      "OPTIEMUS",
+      "ORIENTCABL",
+      "526775",
+      "523411",
+      "BIRLACABLE",
+      "FROG",
+      "MROTEK",
+      "AKSHOPTFBR",
+      "532975",
+      "500346",
+      "TNTELE",
+      "517564",
+      "542683"
+     ],
+     "left_out_of_value": []
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
+   "level": "industry"
+  },
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 21,
+   "revenue": [
+    87211.2,
+    89891.5,
+    93946.0,
+    97335.7,
+    102299.9
+   ],
+   "net_profit": [
+    2090.4,
+    3061.7,
+    64082.7,
+    6372.4,
+    5938.7
+   ],
+   "revenue_text": [
+    "87,211",
+    "89,892",
+    "93,946",
+    "97,336",
+    "1,02,300"
+   ],
+   "net_profit_text": [
+    "2,090",
+    "3,062",
+    "64,083",
+    "6,372",
+    "5,939"
+   ],
+   "revenue_yoy_pct": 17.3,
+   "revenue_qoq_pct": 5.1,
+   "net_profit_yoy_pct": 184.1,
+   "net_profit_qoq_pct": -6.8,
+   "op_margin_pct": [
+    48.1,
+    48.5,
+    47.6,
+    48.2,
+    48.5
+   ]
+  },
+  "quarter_profit_grew": 10,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 6
+ },
+ "companies": [
+  {
+   "symbol": "BHARTIARTL",
+   "isin": "INE397D01024",
+   "name": "Bharti Airtel Ltd",
+   "market_cap": 1265331.61,
+   "pe": 39.97,
+   "pb": 7.79,
+   "roe": 19.62,
+   "roce": 19.35,
+   "dividend_yield": 1.18,
+   "debt_to_equity": 0.77,
+   "sales_cagr": 15.96,
+   "profit_cagr": null,
+   "operating_margin": 33.59,
+   "return_1y": -3.46,
+   "ret_3m": 10.84,
+   "ret_6m": 8.49,
+   "pct_from_high": 6.7,
+   "sector": "Telecom - Cellular & Fixed line services",
+   "market_cap_text": "12,65,332",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": 31010.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.8,
+   "pe_stored_vs_ttm_pct": -2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 42.2
+  },
+  {
+   "symbol": "JPL",
+   "isin": "INE0BJO01010",
+   "name": "Jio Platforms Ltd",
+   "market_cap": 1255559.22,
+   "pe": 41.78,
+   "pb": 3.72,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 16.59,
+   "profit_cagr": 18.41,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 8.5,
+   "sector": "Telecommunication",
+   "market_cap_text": "12,55,559",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 41.9
+  },
+  {
+   "symbol": "IDEA",
+   "isin": "INE669E01016",
+   "name": "Vodafone Idea Ltd",
+   "market_cap": 120585.83,
+   "pe": 3.38,
+   "pb": null,
+   "roe": null,
+   "roce": 38.47,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 1.36,
+   "profit_cagr": null,
+   "operating_margin": -3.08,
+   "return_1y": 1.32,
+   "ret_3m": -20.42,
+   "ret_6m": -23.08,
+   "pct_from_high": 29.47,
+   "sector": "Telecom - Cellular & Fixed line services",
+   "market_cap_text": "1,20,586",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": 36955.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 3.26,
+   "pe_stored_vs_ttm_pct": 3.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 4.0
+  },
+  {
+   "symbol": "INDUSTOWER",
+   "isin": "INE121J01017",
+   "name": "Indus Towers Ltd",
+   "market_cap": 97730.78,
+   "pe": 14.15,
+   "pb": 2.55,
+   "roe": 18.01,
+   "roce": 18.2,
+   "dividend_yield": 3.78,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 18.42,
+   "profit_cagr": 13.59,
+   "operating_margin": 33.92,
+   "return_1y": -5.21,
+   "ret_3m": 2.4,
+   "ret_6m": -10.36,
+   "pct_from_high": 23.07,
+   "sector": "Telecom - Infrastructure",
+   "market_cap_text": "97,731",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Infrastructure",
+   "ttm_net_profit": 7107.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.75,
+   "pe_stored_vs_ttm_pct": 2.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 3.3
+  },
+  {
+   "symbol": "BHARTIHEXA",
+   "isin": "INE343G01021",
+   "name": "Bharti Hexacom Ltd",
+   "market_cap": 74545.0,
+   "pe": 37.85,
+   "pb": 10.19,
+   "roe": 26.92,
+   "roce": 23.83,
+   "dividend_yield": 1.21,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 11.66,
+   "profit_cagr": 46.68,
+   "operating_margin": 31.11,
+   "return_1y": -12.23,
+   "ret_3m": -0.87,
+   "ret_6m": 1.14,
+   "pct_from_high": 19.36,
+   "sector": "Telecom - Cellular & Fixed line services",
+   "market_cap_text": "74,545",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": 1968.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 37.86,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "TATACOMM",
+   "isin": "INE151A01013",
+   "name": "Tata Communications Ltd",
+   "market_cap": 51372.41,
+   "pe": 48.72,
+   "pb": 15.81,
+   "roe": 32.45,
+   "roce": 15.49,
+   "dividend_yield": 0.97,
+   "debt_to_equity": 3.49,
+   "sales_cagr": 7.72,
+   "profit_cagr": -4.34,
+   "operating_margin": 9.61,
+   "return_1y": 3.47,
+   "ret_3m": 6.09,
+   "ret_6m": -4.1,
+   "pct_from_high": 14.59,
+   "sector": "Telecom - Cellular & Fixed line services",
+   "market_cap_text": "51,372",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": 1103.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 46.54,
+   "pe_stored_vs_ttm_pct": 4.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "STLTECH",
+   "isin": "INE089C01029",
+   "name": "Sterlite Technologies Ltd",
+   "market_cap": 28401.69,
+   "pe": 39.11,
+   "pb": 6.28,
+   "roe": 16.64,
+   "roce": 23.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": -0.33,
+   "profit_cagr": -27.29,
+   "operating_margin": 17.19,
+   "return_1y": 497.87,
+   "ret_3m": -34.82,
+   "ret_6m": 2.9,
+   "pct_from_high": 47.6,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "28,402",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": 756.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 37.57,
+   "pe_stored_vs_ttm_pct": 4.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "HFCL",
+   "isin": "INE548A01028",
+   "name": "HFCL Ltd",
+   "market_cap": 27367.16,
+   "pe": 32.73,
+   "pb": 5.03,
+   "roe": 15.36,
+   "roce": 22.73,
+   "dividend_yield": 0.11,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 2.27,
+   "profit_cagr": 5.46,
+   "operating_margin": 19.62,
+   "return_1y": 163.84,
+   "ret_3m": -24.54,
+   "ret_6m": 7.74,
+   "pct_from_high": 36.62,
+   "sector": "Telecom - Infrastructure",
+   "market_cap_text": "27,367",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Infrastructure",
+   "ttm_net_profit": 867.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.54,
+   "pe_stored_vs_ttm_pct": 3.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "ITI",
+   "isin": "INE248A01017",
+   "name": "ITI Ltd",
+   "market_cap": 23825.76,
+   "pe": 71.5,
+   "pb": 13.46,
+   "roe": 18.85,
+   "roce": 24.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.59,
+   "sales_cagr": -1.56,
+   "profit_cagr": 98.6,
+   "operating_margin": 2.5,
+   "return_1y": -16.03,
+   "ret_3m": -3.35,
+   "ret_6m": -12.03,
+   "pct_from_high": 25.33,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "23,826",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": 347.08,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 68.65,
+   "pe_stored_vs_ttm_pct": 4.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "RAILTEL",
+   "isin": "INE0DD101019",
+   "name": "Railtel Corporation Of India Ltd",
+   "market_cap": 7615.87,
+   "pe": 22.96,
+   "pb": 3.29,
+   "roe": 14.35,
+   "roce": 17.59,
+   "dividend_yield": 1.37,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 26.18,
+   "profit_cagr": 19.79,
+   "operating_margin": 11.0,
+   "return_1y": -27.22,
+   "ret_3m": -10.45,
+   "ret_6m": -26.46,
+   "pct_from_high": 39.31,
+   "sector": "Other Telecom Services",
+   "market_cap_text": "7,616",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Other Telecom Services",
+   "ttm_net_profit": 338.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.5,
+   "pe_stored_vs_ttm_pct": 2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "TEJASNET",
+   "isin": "INE010J01012",
+   "name": "Tejas Networks Ltd",
+   "market_cap": 6979.63,
+   "pe": null,
+   "pb": 2.85,
+   "roe": -32.33,
+   "roce": -21.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.91,
+   "sales_cagr": 15.94,
+   "profit_cagr": null,
+   "operating_margin": -55.07,
+   "return_1y": -14.13,
+   "ret_3m": -22.71,
+   "ret_6m": -30.81,
+   "pct_from_high": 39.23,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "6,980",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": -817.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "OPTIEMUS",
+   "isin": "INE350C01017",
+   "name": "Optiemus Infracom Ltd",
+   "market_cap": 6574.04,
+   "pe": 85.68,
+   "pb": 7.33,
+   "roe": 8.6,
+   "roce": 9.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 57.67,
+   "profit_cagr": -7.25,
+   "operating_margin": 4.08,
+   "return_1y": 41.93,
+   "ret_3m": 20.7,
+   "ret_6m": 63.21,
+   "pct_from_high": 21.24,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "6,574",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": 76.89,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 85.5,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "TTML",
+   "isin": "INE517B01013",
+   "name": "Tata Teleservices (Maharashtra) Ltd",
+   "market_cap": 5984.03,
+   "pe": 20.16,
+   "pb": null,
+   "roe": null,
+   "roce": -7.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 2.14,
+   "profit_cagr": -35.95,
+   "operating_margin": 44.77,
+   "return_1y": -38.66,
+   "ret_3m": -14.33,
+   "ret_6m": -31.81,
+   "pct_from_high": 42.39,
+   "sector": "Telecom - Cellular & Fixed line services",
+   "market_cap_text": "5,984",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": 299.15,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.0,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "ORIENTCABL",
+   "isin": "INE0J1N01028",
+   "name": "Orient Cables (India) Ltd",
+   "market_cap": 3969.9,
+   "pe": 74.12,
+   "pb": 16.83,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 25.03,
+   "sector": "Telecommunication",
+   "market_cap_text": "3,970",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "PACEDIGITK",
+   "isin": "INE0S3G01027",
+   "name": "Pace Digitek Ltd",
+   "market_cap": 3696.45,
+   "pe": 11.13,
+   "pb": 1.56,
+   "roe": 14.01,
+   "roce": 16.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.58,
+   "sales_cagr": 72.49,
+   "profit_cagr": 162.08,
+   "operating_margin": 18.25,
+   "return_1y": -13.2,
+   "ret_3m": 9.66,
+   "ret_6m": -6.54,
+   "pct_from_high": 22.16,
+   "sector": "Telecommunication",
+   "market_cap_text": "3,696",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Infrastructure",
+   "ttm_net_profit": 333.15,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.1,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ROUTE",
+   "isin": "INE450U01017",
+   "name": "Route Mobile Ltd",
+   "market_cap": 2683.93,
+   "pe": 7.74,
+   "pb": 0.93,
+   "roe": 11.99,
+   "roce": 15.5,
+   "dividend_yield": 3.05,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 25.67,
+   "profit_cagr": 12.39,
+   "operating_margin": 10.22,
+   "return_1y": -41.64,
+   "ret_3m": -8.27,
+   "ret_6m": -20.85,
+   "pct_from_high": 44.76,
+   "sector": "Other Telecom Services",
+   "market_cap_text": "2,684",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Other Telecom Services",
+   "ttm_net_profit": 349.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.69,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "BONDADA",
+   "isin": "INE0Q8P01029",
+   "name": "Bondada Engineering Ltd",
+   "market_cap": 2680.67,
+   "pe": 11.97,
+   "pb": 3.31,
+   "roe": 27.65,
+   "roce": 35.23,
+   "dividend_yield": 0.12,
+   "debt_to_equity": 0.72,
+   "sales_cagr": 97.15,
+   "profit_cagr": 128.17,
+   "operating_margin": 11.51,
+   "return_1y": -33.17,
+   "ret_3m": -10.96,
+   "ret_6m": -30.25,
+   "pct_from_high": 37.81,
+   "sector": "Telecommunication",
+   "market_cap_text": "2,681",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Infrastructure",
+   "ttm_net_profit": 221.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.12,
+   "pe_stored_vs_ttm_pct": -1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "STLNETWORK",
+   "isin": "INE1VXE01018",
+   "name": "STL Networks Ltd",
+   "market_cap": 1995.57,
+   "pe": null,
+   "pb": 2.49,
+   "roe": -12.05,
+   "roce": 2.12,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.98,
+   "sales_cagr": -19.19,
+   "profit_cagr": null,
+   "operating_margin": 2.55,
+   "return_1y": 82.54,
+   "ret_3m": -4.84,
+   "ret_6m": 43.66,
+   "pct_from_high": 27.74,
+   "sector": "Telecommunication",
+   "market_cap_text": "1,996",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Other Telecom Services",
+   "ttm_net_profit": -95.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "526775",
+   "isin": "INE760B01019",
+   "name": "Valiant Communications Ltd",
+   "market_cap": 1770.53,
+   "pe": 60.4,
+   "pb": 14.1,
+   "roe": 23.24,
+   "roce": 31.23,
+   "dividend_yield": 0.1,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 31.38,
+   "profit_cagr": 72.07,
+   "operating_margin": 39.49,
+   "return_1y": 88.36,
+   "ret_3m": 8.86,
+   "ret_6m": 26.33,
+   "pct_from_high": 19.94,
+   "sector": "Telecommunication",
+   "market_cap_text": "1,771",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": 29.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 60.43,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "MTNL",
+   "isin": "INE153A01019",
+   "name": "Mahanagar Telephone Nigam Ltd",
+   "market_cap": 1549.8,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -1.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -7.17,
+   "profit_cagr": 4.77,
+   "operating_margin": 6.27,
+   "return_1y": -31.53,
+   "ret_3m": 3.36,
+   "ret_6m": -23.22,
+   "pct_from_high": 36.48,
+   "sector": "Telecom - Cellular & Fixed line services",
+   "market_cap_text": "1,550",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": -2881.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "GTLINFRA",
+   "isin": "INE221H01019",
+   "name": "GTL Infrastructure Ltd",
+   "market_cap": 1306.53,
+   "pe": 0.85,
+   "pb": null,
+   "roe": null,
+   "roce": -7112.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -0.54,
+   "profit_cagr": null,
+   "operating_margin": 12.76,
+   "return_1y": -15.7,
+   "ret_3m": -11.3,
+   "ret_6m": -33.33,
+   "pct_from_high": 38.92,
+   "sector": "Telecom - Infrastructure",
+   "market_cap_text": "1,307",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Infrastructure",
+   "ttm_net_profit": 1537.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 0.85,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "523411",
+   "isin": "INE833A01016",
+   "name": "Adc India Communications Ltd",
+   "market_cap": 995.95,
+   "pe": 36.39,
+   "pb": 10.69,
+   "roe": 29.38,
+   "roce": 38.71,
+   "dividend_yield": 1.15,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 27.29,
+   "profit_cagr": 39.18,
+   "operating_margin": 14.54,
+   "return_1y": 83.46,
+   "ret_3m": -4.66,
+   "ret_6m": -6.87,
+   "pct_from_high": 19.16,
+   "sector": "Telecommunication",
+   "market_cap_text": "996",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": 27.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 36.52,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "BIRLACABLE",
+   "isin": "INE800A01015",
+   "name": "Birla Cable Ltd",
+   "market_cap": 844.5,
+   "pe": 9.65,
+   "pb": 2.02,
+   "roe": 20.89,
+   "roce": 26.94,
+   "dividend_yield": 0.44,
+   "debt_to_equity": 0.26,
+   "sales_cagr": -0.9,
+   "profit_cagr": -19.95,
+   "operating_margin": 11.61,
+   "return_1y": 107.89,
+   "ret_3m": -31.26,
+   "ret_6m": 30.01,
+   "pct_from_high": 32.66,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "844",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": 83.33,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.13,
+   "pe_stored_vs_ttm_pct": -4.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "SUYOG",
+   "isin": "INE442P01014",
+   "name": "Suyog Telematics Ltd",
+   "market_cap": 675.26,
+   "pe": 11.51,
+   "pb": 1.34,
+   "roe": 11.62,
+   "roce": 12.56,
+   "dividend_yield": 0.17,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 15.2,
+   "profit_cagr": 54.77,
+   "operating_margin": 40.99,
+   "return_1y": -10.57,
+   "ret_3m": -11.26,
+   "ret_6m": -28.43,
+   "pct_from_high": 37.36,
+   "sector": "Telecommunication",
+   "market_cap_text": "675",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Infrastructure",
+   "ttm_net_profit": 59.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.44,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "FROG",
+   "isin": "INE385O01018",
+   "name": "Frog Innovations Ltd",
+   "market_cap": 445.63,
+   "pe": 1216.19,
+   "pb": 2.49,
+   "roe": 0.2,
+   "roce": -1.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.08,
+   "sales_cagr": -8.01,
+   "profit_cagr": null,
+   "operating_margin": -1.39,
+   "return_1y": 79.06,
+   "ret_3m": 1.7,
+   "ret_6m": 75.87,
+   "pct_from_high": 16.9,
+   "sector": "Telecommunication",
+   "market_cap_text": "446",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": 23.54,
+   "ttm_quarters": [
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "pe_ttm": 18.93,
+   "pe_stored_vs_ttm_pct": 6324.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "SARTELE",
+   "isin": "INE0PUC01020",
+   "name": "Sar Televenture Ltd",
+   "market_cap": 308.66,
+   "pe": 6.51,
+   "pb": 0.46,
+   "roe": 7.1,
+   "roce": 8.34,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 152.3,
+   "profit_cagr": 164.53,
+   "operating_margin": 13.36,
+   "return_1y": -72.39,
+   "ret_3m": -18.1,
+   "ret_6m": -61.2,
+   "pct_from_high": 76.76,
+   "sector": "Telecommunication",
+   "market_cap_text": "309",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Infrastructure",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "RCOM",
+   "isin": "INE330H01018",
+   "name": "Reliance Communications Ltd",
+   "market_cap": 199.14,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -0.1,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -16.2,
+   "profit_cagr": 13.95,
+   "operating_margin": -58.7,
+   "return_1y": -36.13,
+   "ret_3m": -24.75,
+   "ret_6m": -20.83,
+   "pct_from_high": 40.5,
+   "sector": "Telecommunication",
+   "market_cap_text": "199",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": -9712.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "MROTEK",
+   "isin": "INE398B01018",
+   "name": "MRO-TEK Networks Ltd",
+   "market_cap": 183.86,
+   "pe": 47.83,
+   "pb": 1.58,
+   "roe": 3.3,
+   "roce": 6.87,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.04,
+   "sales_cagr": 29.47,
+   "profit_cagr": null,
+   "operating_margin": 23.99,
+   "return_1y": null,
+   "ret_3m": -0.56,
+   "ret_6m": 12.5,
+   "pct_from_high": 3.34,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "184",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": 3.87,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 47.51,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "RTL",
+   "isin": "INE14W901010",
+   "name": "Rama Telecom Ltd",
+   "market_cap": 150.87,
+   "pe": 46.14,
+   "pb": 3.55,
+   "roe": 7.7,
+   "roce": 11.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 14.69,
+   "profit_cagr": 39.15,
+   "operating_margin": 8.51,
+   "return_1y": 81.28,
+   "ret_3m": 45.61,
+   "ret_6m": 34.23,
+   "pct_from_high": 7.07,
+   "sector": "Telecommunication",
+   "market_cap_text": "151",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Infrastructure",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "GTL",
+   "isin": "INE043A01012",
+   "name": "GTL Ltd",
+   "market_cap": 100.67,
+   "pe": 0.09,
+   "pb": null,
+   "roe": null,
+   "roce": -24.75,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 0.31,
+   "profit_cagr": 54.01,
+   "operating_margin": -5.18,
+   "return_1y": -20.1,
+   "ret_3m": -9.73,
+   "ret_6m": -21.95,
+   "pct_from_high": 31.48,
+   "sector": "Other Telecom Services",
+   "market_cap_text": "101",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Other Telecom Services",
+   "ttm_net_profit": 1127.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 0.09,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "AKSHOPTFBR",
+   "isin": "INE523B01011",
+   "name": "Aksh Optifibre Ltd",
+   "market_cap": 94.69,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 11.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -14.11,
+   "profit_cagr": -12.43,
+   "operating_margin": 2.08,
+   "return_1y": -10.87,
+   "ret_3m": -25.77,
+   "ret_6m": -19.61,
+   "pct_from_high": 35.76,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "95",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532975",
+   "isin": "INE778I01024",
+   "name": "Telogica Ltd",
+   "market_cap": 58.14,
+   "pe": 31.37,
+   "pb": 1.64,
+   "roe": 5.21,
+   "roce": 13.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 26.1,
+   "profit_cagr": null,
+   "operating_margin": 8.74,
+   "return_1y": -35.54,
+   "ret_3m": -3.86,
+   "ret_6m": -29.3,
+   "pct_from_high": 43.95,
+   "sector": "Telecommunication",
+   "market_cap_text": "58",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543622",
+   "isin": "INE0MSK01016",
+   "name": "Steelman Telecom Ltd",
+   "market_cap": 58.06,
+   "pe": 32.79,
+   "pb": 1.66,
+   "roe": 5.08,
+   "roce": 15.79,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.44,
+   "sales_cagr": 19.51,
+   "profit_cagr": null,
+   "operating_margin": 5.66,
+   "return_1y": -43.39,
+   "ret_3m": -16.67,
+   "ret_6m": -10.38,
+   "pct_from_high": 45.33,
+   "sector": "Telecommunication",
+   "market_cap_text": "58",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Other Telecom Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "500346",
+   "isin": "INE609A01010",
+   "name": "Punjab Communications Ltd",
+   "market_cap": 56.5,
+   "pe": null,
+   "pb": 1.83,
+   "roe": -1.74,
+   "roce": -1.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 5.46,
+   "profit_cagr": null,
+   "operating_margin": -1.56,
+   "return_1y": -21.46,
+   "ret_3m": -18.77,
+   "ret_6m": -0.72,
+   "pct_from_high": 31.65,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "56",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "TNTELE",
+   "isin": "INE141D01018",
+   "name": "Tamilnadu Telecommunication Ltd",
+   "market_cap": 43.26,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 668.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -30.89,
+   "profit_cagr": 1.13,
+   "operating_margin": -93923.68,
+   "return_1y": -5.21,
+   "ret_3m": 6.88,
+   "ret_6m": 4.3,
+   "pct_from_high": 33.96,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "43",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "517564",
+   "isin": null,
+   "name": "Clenon Enterprises Ltd",
+   "market_cap": 40.7,
+   "pe": null,
+   "pb": 5.02,
+   "roe": -27.11,
+   "roce": -12.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.1,
+   "sales_cagr": 80.61,
+   "profit_cagr": null,
+   "operating_margin": -51.75,
+   "return_1y": -33.82,
+   "ret_3m": -15.75,
+   "ret_6m": -24.19,
+   "pct_from_high": 40.91,
+   "sector": "Telecommunication",
+   "market_cap_text": "41",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ACCORD",
+   "isin": "INE113X01015",
+   "name": "Accord Synergy Ltd",
+   "market_cap": 36.55,
+   "pe": 110.14,
+   "pb": 2.78,
+   "roe": 2.68,
+   "roce": 3.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 21.66,
+   "profit_cagr": 64.28,
+   "operating_margin": 1.41,
+   "return_1y": 258.25,
+   "ret_3m": null,
+   "ret_6m": -9.71,
+   "pct_from_high": 55.26,
+   "sector": "Telecommunication",
+   "market_cap_text": "37",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Other Telecom Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "511116",
+   "isin": "INE527B01020",
+   "name": "Quadrant Televentures Ltd",
+   "market_cap": 33.67,
+   "pe": 2.5,
+   "pb": null,
+   "roe": null,
+   "roce": -0.55,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -13.35,
+   "profit_cagr": -39.86,
+   "operating_margin": 8.58,
+   "return_1y": 66.67,
+   "ret_3m": -27.63,
+   "ret_6m": 44.74,
+   "pct_from_high": 93.96,
+   "sector": "Telecommunication",
+   "market_cap_text": "34",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "VIVO",
+   "isin": "INE0IA701014",
+   "name": "Vivo Collaboration Solutions Ltd",
+   "market_cap": 29.08,
+   "pe": 24.14,
+   "pb": 2.83,
+   "roe": 11.71,
+   "roce": 11.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 25.0,
+   "profit_cagr": null,
+   "operating_margin": 14.83,
+   "return_1y": 85.0,
+   "ret_3m": null,
+   "ret_6m": 86.19,
+   "pct_from_high": 14.87,
+   "sector": "Telecommunication",
+   "market_cap_text": "29",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Other Telecom Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "KDL",
+   "isin": "INE0O4R01018",
+   "name": "Kore Digital Ltd",
+   "market_cap": 25.61,
+   "pe": 2.56,
+   "pb": 0.23,
+   "roe": 9.18,
+   "roce": 12.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 24.58,
+   "profit_cagr": 14.81,
+   "operating_margin": 11.42,
+   "return_1y": -87.71,
+   "ret_3m": -72.95,
+   "ret_6m": -83.27,
+   "pct_from_high": 89.08,
+   "sector": "Telecommunication",
+   "market_cap_text": "26",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Infrastructure",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "511658",
+   "isin": "INE027D01019",
+   "name": "Nettlinx Ltd",
+   "market_cap": 24.13,
+   "pe": 21.06,
+   "pb": 0.41,
+   "roe": 1.94,
+   "roce": 3.51,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": -9.93,
+   "profit_cagr": 40.58,
+   "operating_margin": 10.71,
+   "return_1y": -47.47,
+   "ret_3m": -0.6,
+   "ret_6m": -40.24,
+   "pct_from_high": 51.88,
+   "sector": "Telecommunication",
+   "market_cap_text": "24",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Other Telecom Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "UNIINFO",
+   "isin": "INE481Z01011",
+   "name": "Uniinfo Telecom Services Ltd",
+   "market_cap": 12.11,
+   "pe": null,
+   "pb": 0.39,
+   "roe": -6.4,
+   "roce": -5.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.13,
+   "sales_cagr": 1.14,
+   "profit_cagr": null,
+   "operating_margin": -2.81,
+   "return_1y": -33.69,
+   "ret_3m": 0.36,
+   "ret_6m": -0.44,
+   "pct_from_high": 35.71,
+   "sector": "Telecommunication",
+   "market_cap_text": "12",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Other Telecom Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "538674",
+   "isin": null,
+   "name": "City Online Services Ltd",
+   "market_cap": 3.99,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 57.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -1.41,
+   "profit_cagr": -15.85,
+   "operating_margin": -5.39,
+   "return_1y": -3.86,
+   "ret_3m": -5.96,
+   "ret_6m": 20.78,
+   "pct_from_high": 16.61,
+   "sector": "Telecommunication",
+   "market_cap_text": "4",
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Services",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "542683",
+   "isin": null,
+   "name": "Suich Industries Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": null,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": null,
+   "cls_macro": "Telecommunication",
+   "cls_sector": "Telecommunication",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Telecom - Equipment & Accessories",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": "Telecom - Equipment & Accessories",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "BHARTIARTL",
+   "name": "Bharti Airtel Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    52145.4,
+    53981.6,
+    55383.2,
+    58539.1,
+    60877.5
+   ],
+   "operating_profit": [
+    29561.4,
+    30782.8,
+    31491.6,
+    33302.8,
+    34945.9
+   ],
+   "net_profit": [
+    6791.7,
+    6630.5,
+    7325.1,
+    8167.4,
+    8887.5
+   ],
+   "other_income": [
+    727.7,
+    702.3,
+    878.5,
+    906.6,
+    876.9
+   ],
+   "total_income": [
+    52873.1,
+    54683.9,
+    56261.7,
+    59445.7,
+    61754.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.7,
+   "revenue_qoq_pct": 4.0,
+   "net_profit_yoy_pct": 30.9,
+   "op_margin_pct": [
+    56.7,
+    57.0,
+    56.9,
+    56.9,
+    57.4
+   ],
+   "revenue_text": [
+    "52,145",
+    "53,982",
+    "55,383",
+    "58,539",
+    "60,878"
+   ],
+   "net_profit_text": [
+    "6,792",
+    "6,630",
+    "7,325",
+    "8,167",
+    "8,888"
+   ],
+   "other_income_text": [
+    "728",
+    "702",
+    "878",
+    "907",
+    "877"
+   ],
+   "total_income_text": [
+    "52,873",
+    "54,684",
+    "56,262",
+    "59,446",
+    "61,754"
+   ],
+   "total_income_yoy_pct": 16.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    116547,
+    139145,
+    149982,
+    172985,
+    210973
+   ],
+   "net_profit_yearly": [
+    4255,
+    8346,
+    7467,
+    33556,
+    26695
+   ],
+   "operating_profit_yearly": [
+    57534,
+    71274,
+    78292,
+    93159,
+    119674
+   ],
+   "op_margin_yearly_pct": [
+    49.4,
+    51.2,
+    52.2,
+    53.9,
+    56.7
+   ],
+   "revenue_cagr_4y_pct": 16.0,
+   "ttm_net_profit": 31010.5,
+   "pe_ttm": 40.8
+  },
+  {
+   "symbol": "JPL",
+   "name": "Jio Platforms Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    40475.0
+   ],
+   "operating_profit": [
+    20901.0
+   ],
+   "net_profit": [
+    8389.0
+   ],
+   "other_income": [
+    978.0
+   ],
+   "total_income": [
+    41453.0
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    110175,
+    129333,
+    149759
+   ],
+   "net_profit_yearly": [
+    21434,
+    26120,
+    30053
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "IDEA",
+   "name": "Vodafone Idea Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    11194.7,
+    11323.0,
+    11332.0,
+    11689.0,
+    11884.0
+   ],
+   "operating_profit": [
+    4685.1,
+    4817.0,
+    4889.0,
+    5034.0,
+    4981.0
+   ],
+   "net_profit": [
+    -5524.2,
+    -5286.0,
+    51970.0,
+    -3754.0,
+    -5975.0
+   ],
+   "other_income": [
+    101.9,
+    193.0,
+    104.0,
+    195.0,
+    376.0
+   ],
+   "total_income": [
+    11296.6,
+    11516.0,
+    11436.0,
+    11884.0,
+    12260.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.2,
+   "revenue_qoq_pct": 1.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    41.9,
+    42.5,
+    43.1,
+    43.1,
+    41.9
+   ],
+   "revenue_text": [
+    "11,195",
+    "11,323",
+    "11,332",
+    "11,689",
+    "11,884"
+   ],
+   "net_profit_text": [
+    "−5,524",
+    "−5,286",
+    "51,970",
+    "−3,754",
+    "−5,975"
+   ],
+   "other_income_text": [
+    "102",
+    "193",
+    "104",
+    "195",
+    "376"
+   ],
+   "total_income_text": [
+    "11,297",
+    "11,516",
+    "11,436",
+    "11,884",
+    "12,260"
+   ],
+   "total_income_yoy_pct": 8.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    38516,
+    42177,
+    42555,
+    43571,
+    44873
+   ],
+   "net_profit_yearly": [
+    -28245,
+    -29301,
+    -31238,
+    -27383,
+    34552
+   ],
+   "operating_profit_yearly": [
+    16036,
+    16817,
+    17029,
+    18127,
+    19003
+   ],
+   "op_margin_yearly_pct": [
+    41.6,
+    39.9,
+    40.0,
+    41.6,
+    42.3
+   ],
+   "revenue_cagr_4y_pct": 3.9,
+   "ttm_net_profit": 36955.0,
+   "pe_ttm": 3.26
+  },
+  {
+   "symbol": "INDUSTOWER",
+   "name": "Indus Towers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    8188.2,
+    8146.3,
+    8101.0,
+    8431.1,
+    8515.6
+   ],
+   "operating_profit": [
+    4658.7,
+    4551.4,
+    4516.8,
+    4605.3,
+    4703.4
+   ],
+   "net_profit": [
+    1839.3,
+    1775.9,
+    1792.9,
+    1745.8,
+    1792.8
+   ],
+   "other_income": [
+    82.9,
+    153.8,
+    155.2,
+    121.2,
+    106.2
+   ],
+   "total_income": [
+    8271.1,
+    8300.1,
+    8256.2,
+    8552.3,
+    8621.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.0,
+   "revenue_qoq_pct": 1.0,
+   "net_profit_yoy_pct": -2.5,
+   "op_margin_pct": [
+    56.9,
+    55.9,
+    55.8,
+    54.6,
+    55.2
+   ],
+   "revenue_text": [
+    "8,188",
+    "8,146",
+    "8,101",
+    "8,431",
+    "8,516"
+   ],
+   "net_profit_text": [
+    "1,839",
+    "1,776",
+    "1,793",
+    "1,746",
+    "1,793"
+   ],
+   "other_income_text": [
+    "83",
+    "154",
+    "155",
+    "121",
+    "106"
+   ],
+   "total_income_text": [
+    "8,271",
+    "8,300",
+    "8,256",
+    "8,552",
+    "8,622"
+   ],
+   "total_income_yoy_pct": 4.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    27717,
+    28382,
+    28601,
+    30123,
+    32493
+   ],
+   "net_profit_yearly": [
+    6373,
+    2040,
+    6036,
+    9932,
+    7145
+   ],
+   "operating_profit_yearly": [
+    14901,
+    9669,
+    14557,
+    20650,
+    18155
+   ],
+   "op_margin_yearly_pct": [
+    53.8,
+    34.1,
+    50.9,
+    68.6,
+    55.9
+   ],
+   "revenue_cagr_4y_pct": 4.1,
+   "ttm_net_profit": 7107.4,
+   "pe_ttm": 13.75
+  },
+  {
+   "symbol": "BHARTIHEXA",
+   "name": "Bharti Hexacom Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2317.3,
+    2359.8,
+    2413.7,
+    2509.9,
+    2581.8
+   ],
+   "operating_profit": [
+    1208.1,
+    1254.4,
+    1267.2,
+    1322.2,
+    1377.1
+   ],
+   "net_profit": [
+    421.2,
+    473.7,
+    446.7,
+    482.4,
+    566.1
+   ],
+   "other_income": [
+    61.2,
+    37.5,
+    77.6,
+    72.1,
+    63.9
+   ],
+   "total_income": [
+    2378.5,
+    2397.3,
+    2491.3,
+    2582.0,
+    2645.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.4,
+   "revenue_qoq_pct": 2.9,
+   "net_profit_yoy_pct": 34.4,
+   "op_margin_pct": [
+    52.1,
+    53.2,
+    52.5,
+    52.7,
+    53.3
+   ],
+   "revenue_text": [
+    "2,317",
+    "2,360",
+    "2,414",
+    "2,510",
+    "2,582"
+   ],
+   "net_profit_text": [
+    "421",
+    "474",
+    "447",
+    "482",
+    "566"
+   ],
+   "other_income_text": [
+    "61",
+    "38",
+    "78",
+    "72",
+    "64"
+   ],
+   "total_income_text": [
+    "2,378",
+    "2,397",
+    "2,491",
+    "2,582",
+    "2,646"
+   ],
+   "total_income_yoy_pct": 11.2,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6719,
+    7089,
+    8548,
+    9354
+   ],
+   "net_profit_yearly": [
+    549,
+    504,
+    1494,
+    1733
+   ],
+   "operating_profit_yearly": [
+    null,
+    3361,
+    4197,
+    4890
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    47.4,
+    49.1,
+    52.3
+   ],
+   "ttm_net_profit": 1968.9,
+   "pe_ttm": 37.86
+  },
+  {
+   "symbol": "TATACOMM",
+   "name": "Tata Communications Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6099.8,
+    6189.0,
+    6554.1,
+    6582.8,
+    6687.9
+   ],
+   "operating_profit": [
+    1173.6,
+    1228.1,
+    1283.9,
+    1230.1,
+    1421.9
+   ],
+   "net_profit": [
+    183.1,
+    365.3,
+    263.2,
+    134.2,
+    341.0
+   ],
+   "other_income": [
+    -17.2,
+    259.3,
+    42.6,
+    12.9,
+    16.4
+   ],
+   "total_income": [
+    6082.5,
+    6448.3,
+    6596.7,
+    6595.8,
+    6704.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.6,
+   "revenue_qoq_pct": 1.6,
+   "net_profit_yoy_pct": 86.3,
+   "op_margin_pct": [
+    19.2,
+    19.8,
+    19.6,
+    18.7,
+    21.3
+   ],
+   "revenue_text": [
+    "6,100",
+    "6,189",
+    "6,554",
+    "6,583",
+    "6,688"
+   ],
+   "net_profit_text": [
+    "183",
+    "365",
+    "263",
+    "134",
+    "341"
+   ],
+   "other_income_text": [
+    "−17",
+    "259",
+    "43",
+    "13",
+    "16"
+   ],
+   "total_income_text": [
+    "6,083",
+    "6,448",
+    "6,597",
+    "6,596",
+    "6,704"
+   ],
+   "total_income_yoy_pct": 10.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16725,
+    17838,
+    20969,
+    23109,
+    24803
+   ],
+   "net_profit_yearly": [
+    1482,
+    1796,
+    968,
+    1836,
+    1002
+   ],
+   "operating_profit_yearly": [
+    4227,
+    4318,
+    4230,
+    4569,
+    4822
+   ],
+   "op_margin_yearly_pct": [
+    25.3,
+    24.2,
+    20.2,
+    19.8,
+    19.4
+   ],
+   "revenue_cagr_4y_pct": 10.4,
+   "ttm_net_profit": 1103.78,
+   "pe_ttm": 46.54
+  },
+  {
+   "symbol": "STLTECH",
+   "name": "Sterlite Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1034.0,
+    1257.0,
+    1441.0,
+    1910.0,
+    2529.0
+   ],
+   "operating_profit": [
+    129.0,
+    120.0,
+    195.0,
+    385.0,
+    812.0
+   ],
+   "net_profit": [
+    4.0,
+    -17.0,
+    59.0,
+    197.0,
+    517.0
+   ],
+   "other_income": [
+    12.0,
+    9.0,
+    23.0,
+    12.0,
+    34.0
+   ],
+   "total_income": [
+    1046.0,
+    1266.0,
+    1464.0,
+    1922.0,
+    2563.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 144.6,
+   "revenue_qoq_pct": 32.4,
+   "net_profit_yoy_pct": 12825.0,
+   "op_margin_pct": [
+    12.5,
+    9.5,
+    13.5,
+    20.2,
+    32.1
+   ],
+   "revenue_text": [
+    "1,034",
+    "1,257",
+    "1,441",
+    "1,910",
+    "2,529"
+   ],
+   "net_profit_text": [
+    "4",
+    "−17",
+    "59",
+    "197",
+    "517"
+   ],
+   "other_income_text": [
+    "12",
+    "9",
+    "23",
+    "12",
+    "34"
+   ],
+   "total_income_text": [
+    "1,046",
+    "1,266",
+    "1,464",
+    "1,922",
+    "2,563"
+   ],
+   "total_income_yoy_pct": 145.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5754,
+    6925,
+    5478,
+    3996,
+    4745
+   ],
+   "net_profit_yearly": [
+    62,
+    141,
+    -51,
+    -123,
+    56
+   ],
+   "operating_profit_yearly": [
+    535,
+    890,
+    570,
+    416,
+    569
+   ],
+   "op_margin_yearly_pct": [
+    9.3,
+    12.9,
+    10.4,
+    10.4,
+    12.0
+   ],
+   "revenue_cagr_4y_pct": -4.7,
+   "ttm_net_profit": 756.0,
+   "pe_ttm": 37.57
+  },
+  {
+   "symbol": "HFCL",
+   "name": "HFCL Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1043.3,
+    1210.8,
+    1824.1,
+    1915.0,
+    2541.8
+   ],
+   "operating_profit": [
+    190.3,
+    228.1,
+    313.9,
+    414.1,
+    630.5
+   ],
+   "net_profit": [
+    67.9,
+    97.6,
+    178.5,
+    228.6,
+    362.9
+   ],
+   "other_income": [
+    13.0,
+    15.4,
+    22.3,
+    31.1,
+    27.5
+   ],
+   "total_income": [
+    1056.4,
+    1226.2,
+    1846.4,
+    1946.1,
+    2569.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 143.6,
+   "revenue_qoq_pct": 32.7,
+   "net_profit_yoy_pct": 434.8,
+   "op_margin_pct": [
+    18.2,
+    18.8,
+    17.2,
+    21.6,
+    24.8
+   ],
+   "revenue_text": [
+    "1,043",
+    "1,211",
+    "1,824",
+    "1,915",
+    "2,542"
+   ],
+   "net_profit_text": [
+    "68",
+    "98",
+    "178",
+    "229",
+    "363"
+   ],
+   "other_income_text": [
+    "13",
+    "15",
+    "22",
+    "31",
+    "27"
+   ],
+   "total_income_text": [
+    "1,056",
+    "1,226",
+    "1,846",
+    "1,946",
+    "2,569"
+   ],
+   "total_income_yoy_pct": 143.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4727,
+    4743,
+    4465,
+    4065,
+    4949
+   ],
+   "net_profit_yearly": [
+    313,
+    301,
+    330,
+    177,
+    312
+   ],
+   "operating_profit_yearly": [
+    650,
+    619,
+    582,
+    449,
+    762
+   ],
+   "op_margin_yearly_pct": [
+    13.8,
+    13.0,
+    13.0,
+    11.0,
+    15.4
+   ],
+   "revenue_cagr_4y_pct": 1.2,
+   "ttm_net_profit": 867.63,
+   "pe_ttm": 31.54
+  },
+  {
+   "symbol": "ITI",
+   "name": "ITI Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    543.4,
+    514.6,
+    627.6,
+    425.0,
+    482.0
+   ],
+   "operating_profit": [
+    -1.2,
+    25.3,
+    26.8,
+    1.8,
+    6.5
+   ],
+   "net_profit": [
+    -54.4,
+    -25.3,
+    436.1,
+    -32.2,
+    -31.4
+   ],
+   "other_income": [
+    14.8,
+    12.3,
+    13.2,
+    8.4,
+    13.3
+   ],
+   "total_income": [
+    558.2,
+    527.0,
+    640.9,
+    433.4,
+    495.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -11.3,
+   "revenue_qoq_pct": 13.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.2,
+    4.9,
+    4.3,
+    0.4,
+    1.4
+   ],
+   "revenue_text": [
+    "543",
+    "515",
+    "628",
+    "425",
+    "482"
+   ],
+   "net_profit_text": [
+    "−54",
+    "−25",
+    "436",
+    "−32",
+    "−31"
+   ],
+   "other_income_text": [
+    "15",
+    "12",
+    "13",
+    "8",
+    "13"
+   ],
+   "total_income_text": [
+    "558",
+    "527",
+    "641",
+    "433",
+    "495"
+   ],
+   "total_income_yoy_pct": -11.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1861,
+    1395,
+    1264,
+    3616,
+    2184
+   ],
+   "net_profit_yearly": [
+    120,
+    -360,
+    -569,
+    -215,
+    293
+   ],
+   "operating_profit_yearly": [
+    109,
+    -154,
+    -319,
+    -60,
+    44
+   ],
+   "op_margin_yearly_pct": [
+    5.8,
+    -11.0,
+    -25.2,
+    -1.7,
+    2.0
+   ],
+   "revenue_cagr_4y_pct": 4.1,
+   "ttm_net_profit": 347.08,
+   "pe_ttm": 68.65
+  },
+  {
+   "symbol": "RAILTEL",
+   "name": "Railtel Corporation Of India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    951.4,
+    913.5,
+    1668.9,
+    893.3,
+    1146.1
+   ],
+   "operating_profit": [
+    154.5,
+    133.4,
+    232.7,
+    131.6,
+    176.0
+   ],
+   "net_profit": [
+    76.1,
+    62.4,
+    141.8,
+    65.8,
+    68.6
+   ],
+   "other_income": [
+    14.4,
+    10.6,
+    10.8,
+    16.3,
+    2.9
+   ],
+   "total_income": [
+    965.7,
+    924.0,
+    1679.7,
+    909.6,
+    1149.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.5,
+   "revenue_qoq_pct": 28.3,
+   "net_profit_yoy_pct": -9.9,
+   "op_margin_pct": [
+    16.2,
+    14.6,
+    13.9,
+    14.7,
+    15.4
+   ],
+   "revenue_text": [
+    "951",
+    "913",
+    "1,669",
+    "893",
+    "1,146"
+   ],
+   "net_profit_text": [
+    "76",
+    "62",
+    "142",
+    "66",
+    "69"
+   ],
+   "other_income_text": [
+    "14",
+    "11",
+    "11",
+    "16",
+    "3"
+   ],
+   "total_income_text": [
+    "966",
+    "924",
+    "1,680",
+    "910",
+    "1,149"
+   ],
+   "total_income_yoy_pct": 19.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1522,
+    1947,
+    2568,
+    3478,
+    4277
+   ],
+   "net_profit_yearly": [
+    208,
+    187,
+    246,
+    300,
+    346
+   ],
+   "operating_profit_yearly": [
+    367,
+    378,
+    464,
+    533,
+    636
+   ],
+   "op_margin_yearly_pct": [
+    24.1,
+    19.4,
+    18.1,
+    15.3,
+    14.9
+   ],
+   "revenue_cagr_4y_pct": 29.5,
+   "ttm_net_profit": 338.49,
+   "pe_ttm": 22.5
+  },
+  {
+   "symbol": "TEJASNET",
+   "name": "Tejas Networks Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    261.8,
+    306.8,
+    332.7,
+    402.2,
+    405.7
+   ],
+   "operating_profit": [
+    -293.7,
+    -134.3,
+    -118.2,
+    -100.4,
+    -106.6
+   ],
+   "net_profit": [
+    -307.1,
+    -196.6,
+    -211.3,
+    -202.2,
+    -206.9
+   ],
+   "other_income": [
+    6.0,
+    7.5,
+    10.3,
+    9.0,
+    7.8
+   ],
+   "total_income": [
+    267.8,
+    314.3,
+    343.0,
+    411.1,
+    413.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 54.9,
+   "revenue_qoq_pct": 0.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -112.2,
+    -43.8,
+    -35.5,
+    -25.0,
+    -26.3
+   ],
+   "revenue_text": [
+    "262",
+    "307",
+    "333",
+    "402",
+    "406"
+   ],
+   "net_profit_text": [
+    "−307",
+    "−197",
+    "−211",
+    "−202",
+    "−207"
+   ],
+   "other_income_text": [
+    "6",
+    "8",
+    "10",
+    "9",
+    "8"
+   ],
+   "total_income_text": [
+    "268",
+    "314",
+    "343",
+    "411",
+    "413"
+   ],
+   "total_income_yoy_pct": 54.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    551,
+    920,
+    2471,
+    8923,
+    1103
+   ],
+   "net_profit_yearly": [
+    -63,
+    -36,
+    63,
+    447,
+    -909
+   ],
+   "operating_profit_yearly": [
+    -80,
+    14,
+    266,
+    1258,
+    -682
+   ],
+   "op_margin_yearly_pct": [
+    -14.6,
+    1.5,
+    10.8,
+    14.1,
+    -61.8
+   ],
+   "revenue_cagr_4y_pct": 19.0,
+   "ttm_net_profit": -817.07,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "OPTIEMUS",
+   "name": "Optiemus Infracom Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    418.3,
+    430.0,
+    485.0,
+    883.0,
+    983.2
+   ],
+   "operating_profit": [
+    33.6,
+    30.2,
+    7.1,
+    30.4,
+    40.1
+   ],
+   "net_profit": [
+    16.8,
+    12.2,
+    22.5,
+    21.2,
+    21.0
+   ],
+   "other_income": [
+    2.2,
+    2.6,
+    18.3,
+    10.9,
+    3.1
+   ],
+   "total_income": [
+    420.5,
+    432.6,
+    503.3,
+    893.9,
+    986.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 135.1,
+   "revenue_qoq_pct": 11.3,
+   "net_profit_yoy_pct": 25.2,
+   "op_margin_pct": [
+    8.0,
+    7.0,
+    1.5,
+    3.4,
+    4.1
+   ],
+   "revenue_text": [
+    "418",
+    "430",
+    "485",
+    "883",
+    "983"
+   ],
+   "net_profit_text": [
+    "17",
+    "12",
+    "22",
+    "21",
+    "21"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "18",
+    "11",
+    "3"
+   ],
+   "total_income_text": [
+    "420",
+    "433",
+    "503",
+    "894",
+    "986"
+   ],
+   "total_income_yoy_pct": 134.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    472,
+    1174,
+    1528,
+    1890,
+    1769
+   ],
+   "net_profit_yearly": [
+    0,
+    42,
+    57,
+    63,
+    66
+   ],
+   "operating_profit_yearly": [
+    -19,
+    25,
+    79,
+    108,
+    98
+   ],
+   "op_margin_yearly_pct": [
+    -4.0,
+    2.1,
+    5.2,
+    5.7,
+    5.5
+   ],
+   "revenue_cagr_4y_pct": 39.2,
+   "ttm_net_profit": 76.89,
+   "pe_ttm": 85.5
+  },
+  {
+   "symbol": "TTML",
+   "name": "Tata Teleservices (Maharashtra) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    286.1,
+    294.3,
+    295.5,
+    301.6,
+    309.6
+   ],
+   "operating_profit": [
+    139.8,
+    175.3,
+    163.4,
+    164.9,
+    164.2
+   ],
+   "net_profit": [
+    -320.8,
+    -150.4,
+    580.9,
+    -72.2,
+    -59.2
+   ],
+   "other_income": [
+    1.9,
+    1.8,
+    1.7,
+    2.3,
+    1.7
+   ],
+   "total_income": [
+    288.0,
+    296.1,
+    297.3,
+    303.9,
+    311.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.2,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    48.9,
+    59.6,
+    55.3,
+    54.7,
+    53.0
+   ],
+   "revenue_text": [
+    "286",
+    "294",
+    "296",
+    "302",
+    "310"
+   ],
+   "net_profit_text": [
+    "−321",
+    "−150",
+    "581",
+    "−72",
+    "−59"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "288",
+    "296",
+    "297",
+    "304",
+    "311"
+   ],
+   "total_income_yoy_pct": 8.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1094,
+    1106,
+    1192,
+    1308,
+    1160
+   ],
+   "net_profit_yearly": [
+    -1215,
+    -1145,
+    -1228,
+    -1275,
+    -215
+   ],
+   "operating_profit_yearly": [
+    473,
+    502,
+    535,
+    579,
+    625
+   ],
+   "op_margin_yearly_pct": [
+    43.3,
+    45.4,
+    44.9,
+    44.2,
+    53.9
+   ],
+   "revenue_cagr_4y_pct": 1.5,
+   "ttm_net_profit": 299.15,
+   "pe_ttm": 20.0
+  },
+  {
+   "symbol": "ORIENTCABL",
+   "name": "Orient Cables (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    529.3
+   ],
+   "operating_profit": [
+    63.3
+   ],
+   "net_profit": [
+    39.6
+   ],
+   "other_income": [
+    1.7
+   ],
+   "total_income": [
+    531.0
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1182
+   ],
+   "net_profit_yearly": [
+    54
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PACEDIGITK",
+   "name": "Pace Digitek Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    533.5,
+    644.0,
+    1096.8,
+    555.4,
+    808.2
+   ],
+   "operating_profit": [
+    94.1,
+    117.9,
+    163.2,
+    86.1,
+    158.6
+   ],
+   "net_profit": [
+    64.1,
+    78.8,
+    99.2,
+    61.3,
+    93.9
+   ],
+   "other_income": [
+    10.1,
+    10.2,
+    20.1,
+    28.3,
+    13.2
+   ],
+   "total_income": [
+    543.6,
+    654.1,
+    1116.9,
+    583.7,
+    821.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 51.5,
+   "revenue_qoq_pct": 45.5,
+   "net_profit_yoy_pct": 46.5,
+   "op_margin_pct": [
+    17.6,
+    18.3,
+    14.9,
+    15.5,
+    19.6
+   ],
+   "revenue_text": [
+    "533",
+    "644",
+    "1,097",
+    "555",
+    "808"
+   ],
+   "net_profit_text": [
+    "64",
+    "79",
+    "99",
+    "61",
+    "94"
+   ],
+   "other_income_text": [
+    "10",
+    "10",
+    "20",
+    "28",
+    "13"
+   ],
+   "total_income_text": [
+    "544",
+    "654",
+    "1,117",
+    "584",
+    "821"
+   ],
+   "total_income_yoy_pct": 51.1,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    515,
+    2460,
+    2462,
+    2641
+   ],
+   "net_profit_yearly": [
+    17,
+    230,
+    279,
+    298
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    455
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    17.2
+   ],
+   "ttm_net_profit": 333.15,
+   "pe_ttm": 11.1
+  },
+  {
+   "symbol": "ROUTE",
+   "name": "Route Mobile Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1119.4,
+    1107.1,
+    1130.9,
+    1151.5,
+    1179.7
+   ],
+   "operating_profit": [
+    135.9,
+    146.4,
+    136.2,
+    105.5,
+    115.0
+   ],
+   "net_profit": [
+    -21.2,
+    97.7,
+    109.3,
+    62.6,
+    79.6
+   ],
+   "other_income": [
+    27.2,
+    12.9,
+    27.9,
+    11.1,
+    12.2
+   ],
+   "total_income": [
+    1146.6,
+    1119.9,
+    1158.8,
+    1162.6,
+    1191.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.4,
+   "revenue_qoq_pct": 2.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    12.1,
+    13.2,
+    12.0,
+    9.2,
+    9.8
+   ],
+   "revenue_text": [
+    "1,119",
+    "1,107",
+    "1,131",
+    "1,152",
+    "1,180"
+   ],
+   "net_profit_text": [
+    "−21",
+    "98",
+    "109",
+    "63",
+    "80"
+   ],
+   "other_income_text": [
+    "27",
+    "13",
+    "28",
+    "11",
+    "12"
+   ],
+   "total_income_text": [
+    "1,147",
+    "1,120",
+    "1,159",
+    "1,163",
+    "1,192"
+   ],
+   "total_income_yoy_pct": 4.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2002,
+    3569,
+    4023,
+    4576,
+    4408
+   ],
+   "net_profit_yearly": [
+    166,
+    327,
+    375,
+    319,
+    239
+   ],
+   "operating_profit_yearly": [
+    219,
+    444,
+    511,
+    528,
+    537
+   ],
+   "op_margin_yearly_pct": [
+    10.9,
+    12.4,
+    12.7,
+    11.5,
+    12.2
+   ],
+   "revenue_cagr_4y_pct": 21.8,
+   "ttm_net_profit": 349.2,
+   "pe_ttm": 7.69
+  },
+  {
+   "symbol": "BONDADA",
+   "name": "Bondada Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    712.3,
+    913.9,
+    691.6,
+    723.7
+   ],
+   "operating_profit": [
+    85.0,
+    96.2,
+    78.2,
+    84.1
+   ],
+   "net_profit": [
+    53.1,
+    59.2,
+    52.9,
+    56.0
+   ],
+   "other_income": [
+    4.6,
+    2.4,
+    7.2,
+    4.4
+   ],
+   "total_income": [
+    716.9,
+    916.2,
+    698.9,
+    728.1
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    371,
+    801,
+    1571,
+    2843
+   ],
+   "net_profit_yearly": [
+    17,
+    45,
+    112,
+    203
+   ],
+   "operating_profit_yearly": [
+    null,
+    68,
+    175,
+    327
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    8.6,
+    11.1,
+    11.5
+   ],
+   "ttm_net_profit": 221.14,
+   "pe_ttm": 12.12
+  },
+  {
+   "symbol": "STLNETWORK",
+   "name": "STL Networks Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    230.8,
+    335.1,
+    203.1,
+    176.2,
+    270.1
+   ],
+   "operating_profit": [
+    6.4,
+    22.8,
+    5.1,
+    8.3,
+    12.0
+   ],
+   "net_profit": [
+    -19.3,
+    -10.5,
+    -46.9,
+    -21.9,
+    -16.1
+   ],
+   "other_income": [
+    1.1,
+    2.5,
+    1.7,
+    1.2,
+    4.1
+   ],
+   "total_income": [
+    231.9,
+    337.6,
+    204.8,
+    177.3,
+    274.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.0,
+   "revenue_qoq_pct": 53.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    2.8,
+    6.8,
+    2.5,
+    4.7,
+    4.4
+   ],
+   "revenue_text": [
+    "231",
+    "335",
+    "203",
+    "176",
+    "270"
+   ],
+   "net_profit_text": [
+    "−19",
+    "−11",
+    "−47",
+    "−22",
+    "−16"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "2",
+    "1",
+    "4"
+   ],
+   "total_income_text": [
+    "232",
+    "338",
+    "205",
+    "177",
+    "274"
+   ],
+   "total_income_yoy_pct": 18.2,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1187,
+    959
+   ],
+   "net_profit_yearly": [
+    -32,
+    -99
+   ],
+   "operating_profit_yearly": [
+    null,
+    38
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    4.0
+   ],
+   "ttm_net_profit": -95.41,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526775",
+   "name": "Valiant Communications Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    20.2,
+    22.1,
+    24.2,
+    25.4,
+    24.1
+   ],
+   "operating_profit": [
+    6.9,
+    7.7,
+    9.3,
+    10.9,
+    10.0
+   ],
+   "net_profit": [
+    5.3,
+    6.0,
+    8.1,
+    7.8,
+    7.3
+   ],
+   "other_income": [
+    0.8,
+    1.2,
+    2.3,
+    0.5,
+    1.2
+   ],
+   "total_income": [
+    21.0,
+    23.4,
+    26.5,
+    25.9,
+    25.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.3,
+   "revenue_qoq_pct": -5.3,
+   "net_profit_yoy_pct": 38.9,
+   "op_margin_pct": [
+    34.4,
+    34.8,
+    38.2,
+    42.7,
+    41.4
+   ],
+   "revenue_text": [
+    "20",
+    "22",
+    "24",
+    "25",
+    "24"
+   ],
+   "net_profit_text": [
+    "5",
+    "6",
+    "8",
+    "8",
+    "7"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "21",
+    "23",
+    "27",
+    "26",
+    "25"
+   ],
+   "total_income_yoy_pct": 20.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13,
+    32,
+    46,
+    51,
+    85
+   ],
+   "net_profit_yearly": [
+    -3,
+    2,
+    6,
+    10,
+    24
+   ],
+   "operating_profit_yearly": [
+    -3,
+    4,
+    10,
+    14,
+    30
+   ],
+   "op_margin_yearly_pct": [
+    -23.9,
+    13.6,
+    22.2,
+    27.1,
+    35.6
+   ],
+   "revenue_cagr_4y_pct": 59.2,
+   "ttm_net_profit": 29.3,
+   "pe_ttm": 60.43
+  },
+  {
+   "symbol": "MTNL",
+   "name": "Mahanagar Telephone Nigam Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    189.8,
+    197.5,
+    370.5,
+    216.9,
+    242.4
+   ],
+   "operating_profit": [
+    -108.4,
+    -40.7,
+    60.1,
+    -33.0,
+    -16.8
+   ],
+   "net_profit": [
+    -960.2,
+    -896.9,
+    -306.9,
+    -842.4,
+    -835.5
+   ],
+   "other_income": [
+    31.4,
+    33.6,
+    511.1,
+    75.2,
+    73.4
+   ],
+   "total_income": [
+    221.2,
+    231.2,
+    881.6,
+    292.0,
+    315.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 27.7,
+   "revenue_qoq_pct": 11.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -57.1,
+    -20.6,
+    16.2,
+    -15.2,
+    -6.9
+   ],
+   "revenue_text": [
+    "190",
+    "198",
+    "371",
+    "217",
+    "242"
+   ],
+   "net_profit_text": [
+    "−960",
+    "−897",
+    "−307",
+    "−842",
+    "−835"
+   ],
+   "other_income_text": [
+    "31",
+    "34",
+    "511",
+    "75",
+    "73"
+   ],
+   "total_income_text": [
+    "221",
+    "231",
+    "882",
+    "292",
+    "316"
+   ],
+   "total_income_yoy_pct": 42.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1149,
+    935,
+    799,
+    698,
+    956
+   ],
+   "net_profit_yearly": [
+    -2603,
+    -2915,
+    -3268,
+    -3328,
+    -3107
+   ],
+   "operating_profit_yearly": [
+    -319,
+    -446,
+    -488,
+    -480,
+    -142
+   ],
+   "op_margin_yearly_pct": [
+    -27.7,
+    -47.7,
+    -61.1,
+    -68.8,
+    -14.8
+   ],
+   "revenue_cagr_4y_pct": -4.5,
+   "ttm_net_profit": -2881.69,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GTLINFRA",
+   "name": "GTL Infrastructure Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    356.5,
+    350.6,
+    330.4,
+    327.3,
+    332.5
+   ],
+   "operating_profit": [
+    113.4,
+    94.5,
+    49.8,
+    142.8,
+    81.0
+   ],
+   "net_profit": [
+    -193.5,
+    19.6,
+    1185.6,
+    69.4,
+    262.9
+   ],
+   "other_income": [
+    18.8,
+    8.2,
+    15.1,
+    5.1,
+    2.6
+   ],
+   "total_income": [
+    375.2,
+    358.8,
+    345.4,
+    332.4,
+    335.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -6.7,
+   "revenue_qoq_pct": 1.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    31.8,
+    27.0,
+    15.1,
+    43.6,
+    24.4
+   ],
+   "revenue_text": [
+    "356",
+    "351",
+    "330",
+    "327",
+    "333"
+   ],
+   "net_profit_text": [
+    "−193",
+    "20",
+    "1,186",
+    "69",
+    "263"
+   ],
+   "other_income_text": [
+    "19",
+    "8",
+    "15",
+    "5",
+    "3"
+   ],
+   "total_income_text": [
+    "375",
+    "359",
+    "345",
+    "332",
+    "335"
+   ],
+   "total_income_yoy_pct": -10.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1463,
+    1458,
+    1372,
+    1344,
+    1372
+   ],
+   "net_profit_yearly": [
+    -1475,
+    -1817,
+    -681,
+    -875,
+    779
+   ],
+   "operating_profit_yearly": [
+    412,
+    28,
+    366,
+    276,
+    334
+   ],
+   "op_margin_yearly_pct": [
+    28.1,
+    1.9,
+    26.7,
+    20.5,
+    24.3
+   ],
+   "revenue_cagr_4y_pct": -1.6,
+   "ttm_net_profit": 1537.46,
+   "pe_ttm": 0.85
+  },
+  {
+   "symbol": "523411",
+   "name": "Adc India Communications Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    45.8,
+    48.0,
+    61.2,
+    63.4,
+    72.2
+   ],
+   "operating_profit": [
+    4.5,
+    5.7,
+    4.5,
+    10.8,
+    11.2
+   ],
+   "net_profit": [
+    4.3,
+    6.1,
+    3.5,
+    8.6,
+    9.1
+   ],
+   "other_income": [
+    1.0,
+    2.0,
+    0.5,
+    0.8,
+    1.0
+   ],
+   "total_income": [
+    46.7,
+    50.0,
+    61.8,
+    64.2,
+    73.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 57.9,
+   "revenue_qoq_pct": 13.9,
+   "net_profit_yoy_pct": 110.0,
+   "op_margin_pct": [
+    9.8,
+    11.9,
+    7.3,
+    17.1,
+    15.6
+   ],
+   "revenue_text": [
+    "46",
+    "48",
+    "61",
+    "63",
+    "72"
+   ],
+   "net_profit_text": [
+    "4",
+    "6",
+    "4",
+    "9",
+    "9"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "47",
+    "50",
+    "62",
+    "64",
+    "73"
+   ],
+   "total_income_yoy_pct": 56.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    119,
+    143,
+    179,
+    187,
+    200
+   ],
+   "net_profit_yearly": [
+    8,
+    8,
+    21,
+    24,
+    19
+   ],
+   "operating_profit_yearly": [
+    11,
+    10,
+    26,
+    29,
+    21
+   ],
+   "op_margin_yearly_pct": [
+    8.9,
+    7.2,
+    14.6,
+    15.6,
+    10.3
+   ],
+   "revenue_cagr_4y_pct": 13.9,
+   "ttm_net_profit": 27.27,
+   "pe_ttm": 36.52
+  },
+  {
+   "symbol": "BIRLACABLE",
+   "name": "Birla Cable Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    176.1,
+    204.5,
+    214.1,
+    266.6,
+    354.8
+   ],
+   "operating_profit": [
+    7.2,
+    10.9,
+    20.2,
+    46.0,
+    54.7
+   ],
+   "net_profit": [
+    0.7,
+    4.0,
+    10.8,
+    30.7,
+    37.8
+   ],
+   "other_income": [
+    0.4,
+    0.6,
+    1.3,
+    0.6,
+    1.3
+   ],
+   "total_income": [
+    176.5,
+    205.1,
+    215.4,
+    267.2,
+    356.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 101.5,
+   "revenue_qoq_pct": 33.1,
+   "net_profit_yoy_pct": 5225.4,
+   "op_margin_pct": [
+    4.1,
+    5.3,
+    9.5,
+    17.2,
+    15.4
+   ],
+   "revenue_text": [
+    "176",
+    "205",
+    "214",
+    "267",
+    "355"
+   ],
+   "net_profit_text": [
+    "1",
+    "4",
+    "11",
+    "31",
+    "38"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "176",
+    "205",
+    "215",
+    "267",
+    "356"
+   ],
+   "total_income_yoy_pct": 101.8,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    792,
+    686,
+    662,
+    771
+   ],
+   "net_profit_yearly": [
+    33,
+    22,
+    5,
+    17
+   ],
+   "operating_profit_yearly": [
+    63,
+    40,
+    33,
+    47
+   ],
+   "op_margin_yearly_pct": [
+    8.0,
+    5.9,
+    4.9,
+    6.1
+   ],
+   "ttm_net_profit": 83.33,
+   "pe_ttm": 10.13
+  },
+  {
+   "symbol": "SUYOG",
+   "name": "Suyog Telematics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    55.4,
+    55.9,
+    56.0,
+    71.0,
+    71.7
+   ],
+   "operating_profit": [
+    41.7,
+    39.5,
+    41.8,
+    42.1,
+    43.1
+   ],
+   "net_profit": [
+    16.6,
+    14.6,
+    14.6,
+    14.5,
+    15.3
+   ],
+   "other_income": [
+    1.5,
+    1.4,
+    1.1,
+    2.2,
+    2.8
+   ],
+   "total_income": [
+    56.9,
+    57.2,
+    57.1,
+    73.2,
+    74.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.4,
+   "revenue_qoq_pct": 1.1,
+   "net_profit_yoy_pct": -7.7,
+   "op_margin_pct": [
+    75.2,
+    70.8,
+    74.6,
+    59.3,
+    60.1
+   ],
+   "revenue_text": [
+    "55",
+    "56",
+    "56",
+    "71",
+    "72"
+   ],
+   "net_profit_text": [
+    "17",
+    "15",
+    "15",
+    "14",
+    "15"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "57",
+    "57",
+    "57",
+    "73",
+    "75"
+   ],
+   "total_income_yoy_pct": 31.0,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    193,
+    222
+   ],
+   "net_profit_yearly": [
+    41,
+    63
+   ],
+   "operating_profit_yearly": [
+    110,
+    164
+   ],
+   "op_margin_yearly_pct": [
+    57.2,
+    74.0
+   ],
+   "ttm_net_profit": 59.02,
+   "pe_ttm": 11.44
+  },
+  {
+   "symbol": "FROG",
+   "name": "Frog Innovations Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "revenue": [
+    36.2,
+    46.3,
+    91.0,
+    48.7
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    1.2,
+    4.1,
+    15.2,
+    3.0
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    136,
+    161,
+    219,
+    106
+   ],
+   "net_profit_yearly": [
+    15,
+    16,
+    24,
+    -2
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    35,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    16.1,
+    -1.5
+   ],
+   "ttm_net_profit": 23.54,
+   "pe_ttm": 18.93
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "46 listed companies, worth ₹30.40 lakh Cr; Jio Platforms, listed on 28 Oct 2026, is 42% of that but has no quarter in FinLit's data yet. Without it, revenue rose 18% in Jul–Sep 2026 and profit 34%, led by Airtel.",
+     "text": "Companies 46 26 with full data, 100% of value Total market value ₹30.40 lakh Cr Largest 5 hold 93% · 11 Dec 2026 Net profit, Jul–Sep 2026 +34.4% 13 companies, on a year earlier Median P/E i 26.6× Companies with a profit Median 1-year move −12.8% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Jio listed, Airtel's ARPU kept rising, and Vodafone Idea's loss widened on a one-off.",
+     "text": "28 Oct Jio Platforms listed after raising ₹30,188 Cr at ₹1,119 a share; it opened 21.4% higher. 5 Nov Airtel : profit +31%; India mobile ARPU i ₹271 from ₹256. 12 Nov Vodafone Idea : loss ₹5,975 Cr including a ₹462 Cr exceptional item; ARPU ₹198 from ₹180. 30 Oct Jio's ARPU rose to ₹218.8 from ₹211.4; profit +14% (Reliance filing)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that run mobile and broadband networks and rent out towers and fibre.",
+     "text": "Three private operators serve almost all mobile users: Jio, Airtel and Vodafone Idea. Their earnings rise with ARPU i , which tracks tariffs and upgrades. Tower companies rent space to operators ( tenancy i ). Operators carry heavy spectrum and network costs, and Vodafone Idea owes large AGR dues i . Who does what Company What it does Jio Platforms Jio: largest mobile operator; listed Oct 2026 (Reliance group) Bharti Airtel Airtel: mobile, broadband, Africa Vodafone Idea Vodafone Idea: third mobile operator; loss-making Indus Towers Mobile towers (Bharti group) Bharti Hexacom Airtel's mobile business in Rajasthan and the North East Tata Communications Data networks and cloud for businesses HFCL Optical fibre and telecom equipment Sigma ADVANCED Systems Telecom services (small revenue base) Railtel Corporation Of India Railway telecom network; state-owned Tata Teleservices (Maharashtra) Tata Teleservices business services Pace Digitek Telecom tower and network services Sterlite Technologies Optical fibre and cable ITI Telecom equipment; state-owned Tejas Networks Telecom network equipment (Tata group) Optiemus Infracom Phone and electronics manufacturing Bondada Engineering Telecom and solar engineering services"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this map",
+     "lead": "Mobile and fixed-line operators are most of the value; tower and infrastructure firms next.",
+     "text": "Industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Telecom - Services 29 19 ₹29.67 lakh Cr +15.5% +28.6% 17.6× Telecom - Equipment & Accessories 17 7 ₹73,455 Cr +94.5% +1948.5% 60.7× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Airtel's ARPU rose 6% in a year to ₹271; Jio's 3.5% to ₹218.8; Vodafone Idea's 10% to ₹198.",
+     "text": "Measure Latest A year earlier What it tells you Airtel India mobile ARPU ₹271 ₹256 Pricing and upgrades Jio ARPU ₹218.8 ₹211.4 Largest operator Vodafone Idea ARPU ₹198 ₹180 Upgrades and tariffs Airtel India revenue ₹42,308 Cr +9.4% Jul–Sep 2025 Mobile, homes, business Jio revenue ₹40,475 Cr +11.4% Jul–Sep 2025 From Reliance filing Company filings for Jul–Sep 2026. Subscriber data: TRAI monthly reports."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Operators earn ARPU times subscribers, minus network, spectrum and interest costs; margins are high once networks are built.",
+     "text": "ARPU i . Up with tariffs and plan upgrades. Subscribers. Mostly from rural users and smartphone upgrades now. Costs. Spectrum, towers, power and interest. Capital spending. 5G networks; Airtel's India mobile capex fell 16% in Jul–Sep. Debts to government. AGR dues i weigh on Vodafone Idea."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Watch ARPU (₹271 at Airtel), TRAI subscriber data and tariff changes.",
+     "text": "Indicator Latest Period What it means here Doc Airtel ARPU i ₹271 Jul–Sep 2026 Pricing – Subscribers Monthly TRAI Share shifts – CPI inflation 6.09% Oct 2026 Room for tariff rises CPI Sources: company filings; TRAI; MoSPI."
+    },
+    {
+     "key": "read",
+     "title": "How to read a telecom company",
+     "lead": "Read ARPU, subscribers, EBITDA margin and debt before profit.",
+     "text": "Check What it tells you ARPU i Pricing power Subscriber adds Share EBITDA margin Network costs Net debt and AGR dues Balance-sheet strain Capex Network spending Median P/E here is 26.6×; Jio's listing value is not yet in FinLit's valuation tables."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "8 of 24 stocks are above their 50-day average and 2 trade within 10% of their 52-week high; the median stock is 28.0% below its high and moved −7.2% in three months.",
+     "text": "Above 50-day average i 8 of 24 11 Dec 2026 Within 10% of 52-week high 2 of 26 11 Dec 2026 Median from 52-week high −28.0% Latest price Median 3-month move −7.2% Weekly closes Value-weighted 3 months +3.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Is there room for more tariff rises? ARPUs are rising at all three operators, but Vodafone Idea still loses money every quarter.",
+     "text": "Supporting Pressuring ARPU up 3.5–10% at all three Vodafone Idea loss ₹5,975 Cr Airtel profit +31% Spectrum and AGR dues Jio listed; more scrutiny on returns Rural users price-sensitive What would answer it: Oct–Dec ARPU and any tariff changes."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 22 companies that reported, revenue rose 17.7% and net profit rose 34.4%. Profit grew at 9 of 22; the median company's sales grew 16.9%.",
+     "text": "Companies reported 22 of 26 Jul–Sep 2026 Revenue +17.7% ₹1,02,718 Cr combined Operating profit +17.7% Margin 50.7% (was 50.4%) Net profit +34.4% ₹12,748 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Bharti Airtel ₹60,878 Cr +16.8% +18.2% 57.4% ₹8,888 Cr +30.9% Vodafone Idea ₹11,884 Cr +6.2% +6.3% 41.9% ₹−5,975 Cr Loss Indus Towers ₹8,516 Cr +4.0% +1.0% 55.2% ₹1,793 Cr −2.5% Bharti Hexacom ₹2,582 Cr +11.4% +14.0% 53.3% ₹566 Cr +34.4% Tata Communications ₹6,688 Cr +9.6% +21.2% 21.3% ₹341 Cr +86.3% Sterlite Technologies ₹2,529 Cr +144.6% +529.5% 32.1% ₹517 Cr +12825.0% HFCL ₹2,542 Cr +143.6% +231.3% 24.8% ₹363 Cr +434.8% ITI ₹482 Cr −11.3% +638.0% 1.4% ₹−31 Cr Loss Sigma ADVANCED Systems ₹417 Cr +11453.2% +4451.5% 20.7% ₹42 Cr +7482.1% Railtel Corporation Of India ₹1,146 Cr +20.5% – 15.4% ₹69 Cr −9.9% Tejas Networks ₹406 Cr +55.0% – -26.3% ₹−207 Cr Loss Optiemus Infracom ₹983 Cr +135.1% – 4.1% ₹21 Cr +25.2% Tata Teleservices (Maharashtra) ₹310 Cr +8.2% – 53.0% ₹−59 Cr Loss Pace Digitek ₹808 Cr +51.5% – 19.6% ₹94 Cr +46.5% Route Mobile ₹1,180 Cr +5.4% – 9.8% ₹80 Cr From a loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 26 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. The largest 15 are shown. Also left out, because one quarter's profit was larger than half the company's market value (a one-off or a data error): GTL Ltd."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Jio Platforms is the largest at ₹12.84 lakh Cr, 42% of the group's value; the top five hold 93%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Jio Platforms Jio: largest mobile operator 12,84,199 42.7× – – – Bharti Airtel Airtel: mobile, broadband, Africa 12,58,030 39.9× 19.6% +16.8% −3.3% Vodafone Idea Vodafone Idea: third mobile operator 1,26,328 3.5× – +6.2% +10.2% Indus Towers Mobile towers (Bharti group) 98,364 14.2× 18.0% +4.0% −5.2% Bharti Hexacom Airtel's mobile business in Rajasthan and the North East 75,480 38.6× 26.9% +11.4% −12.4% Tata Communications Data networks and cloud for businesses 49,402 45.7× 32.5% +9.6% −2.2% Sterlite Technologies Optical fibre and cable 30,067 39.4× 16.6% +144.6% +514.5% HFCL Optical fibre and telecom equipment 27,017 30.2× 15.4% +143.6% +159.8% ITI Telecom equipment 24,509 73.6× 18.9% −11.3% −13.2% Sigma ADVANCED Systems Telecom services (small revenue base) 18,822 93.7× 19.4% +11453.2% +445.6% Railtel Corporation Of India Railway telecom network 7,797 23.0× 14.3% +20.5% −23.6% Tejas Networks Telecom network equipment (Tata group) 7,225 – -32.3% +55.0% −13.1% Optiemus Infracom Phone and electronics manufacturing 6,656 87.1× 8.6% +135.1% +36.2% Tata Teleservices (Maharashtra) Tata Teleservices business services 6,293 21.0× – +8.2% −36.5% Orient Cables (India) None 4,032 75.3× – – – Pace Digitek Telecom tower and network services 3,540 10.6× 14.0% +51.5% −22.4% Bondada Engineering Telecom and solar engineering services 2,881 13.0× 27.6% – −25.9% Route Mobile None 2,743 7.6× 12.0% +5.4% −39.0% STL Networks None 2,249 – -12.1% +17.0% +106.8% Mahanagar Telephone Nigam None 1,596 – – +27.7% −34.4% GTL Infrastructure None 1,294 0.9× – −6.7% −22.0% Birla Cable None 786 9.8× 20.9% +101.5% +102.3% Suyog Telematics Telecom - Infrastructure 505 8.3× 11.6% +29.4% −32.3% Reliance Communications None 216 – – −9.2% −33.9% UMIYA Buildcon None 179 47.8× 3.3% −8.7% +10.2% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 26 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. The largest 25 are shown; the Full report lists every one."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 21.1% (−1.45 pts in a year) and domestic institutions 18.9% (+2.08 pts); promoters hold 50.1%.",
+     "text": "Foreign institutions 21.1% −1.45 pts in a year Domestic institutions 18.9% +2.08 pts in a year Promoters 50.1% +0.14 pts in a year Over the year, foreign investors added most at HFCL (+9.76 pts); cut most at Pace Digitek (−4.70 pts); domestic institutions added most at Indus Towers (+4.73 pts). Company Promoter Change Foreign Change Domestic Change Jio Platforms 64.48% – 32.54% – 0.71% – Bharti Airtel 50.07% −0.20 pts 25.45% −1.97 pts 21.74% +2.23 pts Vodafone Idea 25.64% +0.07 pts 5.82% −0.17 pts 6.65% +1.90 pts Indus Towers 51.26% +0.23 pts 21.72% −4.48 pts 22.97% +4.73 pts Bharti Hexacom 70.00% 0.00 pts 3.25% −0.69 pts 11.03% +0.79 pts Tata Communications 58.85% −0.01 pts 13.54% −0.07 pts 20.21% +1.18 pts Sterlite Technologies 42.29% −2.16 pts 17.77% +6.49 pts 13.74% +2.95 pts HFCL 28.29% −1.73 pts 17.24% +9.76 pts 10.38% −3.20 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 24 companies. The largest 8 are shown."
+    },
+    {
+     "key": "flows",
+     "title": "Where money is moving",
+     "lead": "Over a year, foreign institutions added most in Telecom - Equipment & Accessories (+2.96 pts) and cut most in Telecom - Services (−1.64 pts), weighted by value.",
+     "text": "Industry Foreign Change Domestic Change Telecom - Equipment & Accessories 8.7% +2.96 pts 6.9% +1.53 pts Telecom - Services 21.6% −1.64 pts 19.4% +2.10 pts Shareholding at 30 Sep 2026 against a year earlier, weighted by market value. FinLit shareholding data."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Spectrum, AGR dues and satellite rules are set by the government and TRAI.",
+     "text": "Rule What it does Source AGR dues i Dues owed by operators; Vodafone Idea's are the largest. DoT Spectrum auctions Set the cost of airwaves. DoT Tariff and quality rules TRAI sets reporting and quality rules. TRAI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A price war, Vodafone Idea's finances and spectrum costs would show first.",
+     "text": "Risk The number that would show it early Price war ARPU Vodafone Idea funding Losses; dues Spectrum costs Auctions Satellite competition Rural subscribers"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 46 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "4 short answers, each taken from a section above.",
+     "text": "Has Jio listed? Yes: Jio Platforms listed on 28 Oct 2026 after raising ₹30,188 Cr of new money at ₹1,119 a share. What is Airtel's ARPU? ₹271 in Jul–Sep 2026, up from ₹256 a year earlier. Is Vodafone Idea still losing money? Yes: ₹5,975 Cr in Jul–Sep 2026, including a ₹462 Cr exceptional item. Why does Jio show no results here? It listed in October; FinLit's data has no quarter for it yet."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Company results for Jul–Sep 2026 (Airtel 5 Nov, Vodafone Idea 12 Nov) on NSE Reliance Industries and Jio Platforms filings (Oct 2026) TRAI DoT FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Jio listed. On 28 Oct 2026. Source: NSE; company. ARPU up. Airtel ₹271, Jio ₹218.8, Vi ₹198. Source: filings. Airtel profit up. +31%. Source: Airtel. Vi loss. ₹5,975 Cr. Source: Vodafone Idea. Profit growth. Group profit +34.4% without Jio. Source: FinLit results data."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +17.7%, operating profit +17.7%, net profit +34.4% on a year earlier, across 22 companies; operating margin 50.7% against 50.4%.",
+     "text": "Revenue ₹1,02,718 Cr +17.7% YoY Operating profit ₹49,008 Cr +17.7% YoY Operating margin 50.7% was 50.4% Net profit ₹12,748 Cr +34.4% YoY Profit grew at 9 of 22 Year on year In a loss 7 of 22 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +4.5% and operating profit +5.6%. FinLit quarterly results data. Figures cover 26 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 26 companies side by side. ROE runs from -32.3% to 32.5%, median 16.0%; median P/E 26.6×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Jio Platforms 12,84,199 42.7× 3.81× – – – – – – – Bharti Airtel 12,58,030 39.9× 7.77× 10.5× 19.6% 19.4% 0.77 56.7% 16.0% −3.3% Vodafone Idea 1,26,328 3.5× – 3.4× – 38.5% – 42.4% 1.4% +10.2% Indus Towers 98,364 14.2× 2.55× 5.2× 18.0% 18.2% 0.03 55.9% 18.4% −5.2% Bharti Hexacom 75,480 38.6× 10.38× 14.4× 26.9% 23.8% 0.36 52.3% – −12.4% Tata Communications 49,402 45.7× 14.84× 11.2× 32.5% 15.5% 3.49 19.4% 7.7% −2.2% Sterlite Technologies 30,067 39.4× 6.33× 19.7× 16.6% 23.4% 0.19 12.0% -0.3% +514.5% HFCL 27,017 30.2× 4.64× 17.1× 15.4% 22.7% 0.33 15.4% 2.3% +159.8% ITI 24,509 73.6× 13.87× 44.9× 18.9% 25.0% 0.59 2.0% -1.6% −13.2% Sigma ADVANCED Systems 18,822 93.7× 17.72× 61.1× 19.4% 22.8% 0.44 9.7% – +445.6% Railtel Corporation Of India 7,797 23.0× 3.30× 11.2× 14.3% 17.6% 0.00 14.9% 26.2% −23.6% Tejas Networks 7,225 – 2.88× – -32.3% -21.2% 1.91 -61.8% 15.9% −13.1% Optiemus Infracom 6,656 87.1× 7.45× 48.6× 8.6% 9.0% 0.40 5.5% 57.7% +36.2% Tata Teleservices (Maharashtra) 6,293 21.0× – 20.2× – -7.9% – 53.9% 2.1% −36.5% Orient Cables (India) 4,032 75.3× 17.10× – – – – – – – Pace Digitek 3,540 10.6× 1.49× 7.1× 14.0% 16.7% 0.58 17.2% – −22.4% Bondada Engineering 2,881 13.0× 4.15× 8.3× 27.6% 35.2% 0.72 11.5% – −25.9% Route Mobile 2,743 7.6× 0.91× 3.3× 12.0% 15.5% 0.00 12.2% 25.7% −39.0% STL Networks 2,249 – 2.84× 59.0× -12.1% 2.1% 0.98 4.0% – +106.8% Mahanagar Telephone Nigam 1,596 – – 55.6× – -1.4% – -14.8% -7.2% −34.4% GTL Infrastructure 1,294 0.9× – 3.5× – -7112.4% – 24.3% -0.5% −22.0% Birla Cable 786 9.8× 2.06× 6.8× 20.9% 26.9% 0.26 6.1% – +102.3% Suyog Telematics 505 8.3× 0.96× 3.6× 11.6% 12.6% 0.28 74.0% – −32.3% Reliance Communications 216 – – 233.9× – -0.1% – -59.9% -16.2% −33.9% UMIYA Buildcon 179 47.8× 1.58× 14.2× 3.3% 6.9% 1.04 35.9% – +10.2% GTL 103 0.1× – 4.4× – -24.8% – -9.9% 0.3% −20.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 26 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 91% of the group's ₹5.09 lakh Cr of annual revenue, against 93% of its market value. Bharti Airtel sells the most (41%).",
+     "text": "Jio and Airtel hold most mobile subscribers and almost all industry profit; Vodafone Idea is third and loss-making; state-owned BSNL is unlisted. Indus Towers is the largest tower company. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Bharti Airtel 2,10,973 41.5% 26,695 12.7% 19.4% 16.0% Jio Platforms 1,49,759 29.4% 30,053 20.1% – – Vodafone Idea 44,873 8.8% 34,552 77.0% 38.5% 1.4% Indus Towers 32,493 6.4% 7,145 22.0% 18.2% 18.4% Tata Communications 24,803 4.9% 1,002 4.0% 15.5% 7.7% Bharti Hexacom 9,354 1.8% 1,733 18.5% 23.8% – HFCL 4,949 1.0% 312 6.3% 22.7% 2.3% Sterlite Technologies 4,745 0.9% 56 1.2% 23.4% -0.3% Route Mobile 4,408 0.9% 239 5.4% 15.5% 25.7% Railtel Corporation Of India 4,277 0.8% 346 8.1% 17.6% 26.2% Bondada Engineering 2,843 0.6% 203 7.2% 35.2% – Pace Digitek 2,641 0.5% 298 11.3% 16.7% – ITI 2,184 0.4% 293 13.4% 25.0% -1.6% Optiemus Infracom 1,769 0.3% 66 3.7% 9.0% 57.7% GTL Infrastructure 1,372 0.3% 779 56.8% -7112.4% -0.5% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 26 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 20 companies with a figure hold more cash than debt; median debt is 0.42× equity. Most stretched: Tata Teleservices (Maharashtra), with net debt 33.0× a year's operating profit.",
+     "text": "Operators carry large spectrum and lease liabilities; Vodafone Idea's equity is negative; tower companies carry moderate debt. Company Debt / equity Net debt / EBITDA ROCE ROE Bharti Airtel 0.77× 0.9× 19.4% 19.6% Vodafone Idea – 7.8× 38.5% – Indus Towers 0.03× 0.1× 18.2% 18.0% Bharti Hexacom 0.36× 0.5× 23.8% 26.9% Tata Communications 3.49× 2.1× 15.5% 32.5% Sterlite Technologies 0.19× 2.7× 23.4% 16.6% HFCL 0.33× 2.2× 22.7% 15.4% ITI 0.59× 17.0× 25.0% 18.9% Sigma ADVANCED Systems 0.44× 5.8× 22.8% 19.4% Railtel Corporation Of India 0.00× Net cash 17.6% 14.3% Tejas Networks 1.91× – -21.2% -32.3% Optiemus Infracom 0.40× 2.8× 9.0% 8.6% Tata Teleservices (Maharashtra) – 33.0× -7.9% – Pace Digitek 0.58× 1.5× 16.7% 14.0% Bondada Engineering 0.72× 0.3× 35.2% 27.6% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. The largest 15 by market value are shown. Figures cover 26 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "ARPU, data use, 5G and enterprise services drive this group.",
+     "text": "Driver What it means for companies here The evidence so far ARPU i Pricing ₹271 at Airtel Postpaid upgrades Higher-paying users Airtel added a record 1.2 million postpaid users Enterprise and homes New revenue Airtel India revenue +9.4%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Airtel and Jio grew; Vodafone Idea narrowed its underlying loss.",
+     "text": "Company What management said When Bharti Airtel Revenue ₹60,878 Cr (+16.7%); profit ₹8,888 Cr (+31%); India mobile ARPU ₹271 (₹256 a year ago); India revenue +9.4%; record 1.2 million postpaid additions. Results, 5 Nov 2026 Jio Platforms Listed 28 Oct 2026 after raising ₹30,188 Cr of new money at ₹1,119 a share. Jul–Sep revenue ₹40,475 Cr (+11.4%), EBITDA ₹21,879 Cr (+16.6%), profit ₹8,387 Cr (+14%); ARPU ₹218.8 (₹211.4 a year ago). Reliance and Jio filings, Oct 2026 Vodafone Idea Revenue ₹11,884 Cr (+6.2%); loss ₹5,975 Cr, including a ₹462 Cr exceptional item; ARPU ₹198 (₹180 a year ago); 19.4 crore subscribers. Results, 12 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 26.6×, median P/B 3.98×, median EV/EBITDA 11.2×. Lowest P/B: Route Mobile (0.91×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Jio Platforms 42.7× 3.81× – 0.00% Bharti Airtel 39.9× 7.77× 10.5× 1.19% Vodafone Idea 3.5× – 3.4× 0.00% Indus Towers 14.2× 2.55× 5.2× 3.75% Bharti Hexacom 38.6× 10.38× 14.4× 1.19% Tata Communications 45.7× 14.84× 11.2× 1.01% Sterlite Technologies 39.4× 6.33× 19.7× 0.00% HFCL 30.2× 4.64× 17.1× 0.12% ITI 73.6× 13.87× 44.9× 0.00% Sigma ADVANCED Systems 93.7× 17.72× 61.1× 0.00% Railtel Corporation Of India 23.0× 3.30× 11.2× 1.34% Tejas Networks – 2.88× – 0.00% Optiemus Infracom 87.1× 7.45× 48.6× 0.00% Tata Teleservices (Maharashtra) 21.0× – 20.2× 0.00% Orient Cables (India) 75.3× 17.10× – 0.00% Pace Digitek 10.6× 1.49× 7.1× 0.00% Bondada Engineering 13.0× 4.15× 8.3× 0.11% Route Mobile 7.6× 0.91× 3.3× 2.99% STL Networks – 2.84× 59.0× 0.00% GTL Infrastructure 0.9× – 3.5× 0.00% Birla Cable 9.8× 2.06× 6.8× 0.48% Suyog Telematics 8.3× 0.96× 3.6× 0.23% UMIYA Buildcon 47.8× 1.58× 14.2× 0.00% GTL 0.1× – 4.4× 0.00% FinLit data as of 10 Dec 2026, trailing year. The largest 25 are shown."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 21.1% (−1.45 pts in a year) and domestic institutions 18.9% (+2.08 pts); promoters hold 50.1%.",
+     "text": "Over the year, foreign investors added most at HFCL (+9.76 pts); cut most at Pace Digitek (−4.70 pts); domestic institutions added most at Indus Towers (+4.73 pts). Company Promoter Change Foreign Change Domestic Change Jio Platforms 64.48% – 32.54% – 0.71% – Bharti Airtel 50.07% −0.20 pts 25.45% −1.97 pts 21.74% +2.23 pts Vodafone Idea 25.64% +0.07 pts 5.82% −0.17 pts 6.65% +1.90 pts Indus Towers 51.26% +0.23 pts 21.72% −4.48 pts 22.97% +4.73 pts Bharti Hexacom 70.00% 0.00 pts 3.25% −0.69 pts 11.03% +0.79 pts Tata Communications 58.85% −0.01 pts 13.54% −0.07 pts 20.21% +1.18 pts Sterlite Technologies 42.29% −2.16 pts 17.77% +6.49 pts 13.74% +2.95 pts HFCL 28.29% −1.73 pts 17.24% +9.76 pts 10.38% −3.20 pts ITI 90.02% 0.00 pts 0.02% +0.01 pts 0.07% +0.02 pts Sigma ADVANCED Systems 66.09% +31.02 pts 0.52% +0.01 pts 1.62% +1.62 pts Railtel Corporation Of India 72.84% 0.00 pts 3.98% +0.43 pts 1.03% +0.25 pts Tejas Networks 53.28% −0.38 pts 6.63% +0.39 pts 4.00% −0.79 pts Optiemus Infracom 71.11% −1.45 pts 3.43% +1.00 pts 4.96% +3.40 pts Tata Teleservices (Maharashtra) 74.36% 0.00 pts 2.43% −0.21 pts 0.18% +0.05 pts Orient Cables (India) 80.71% – 2.06% – 7.80% – Pace Digitek 69.52% +0.02 pts 0.19% −4.70 pts 4.82% −0.14 pts Bondada Engineering 61.52% −0.03 pts 0.44% −0.86 pts 0.16% −0.08 pts Route Mobile 74.85% −0.01 pts 1.64% −1.34 pts 2.20% −4.99 pts STL Networks 44.12% −0.04 pts 0.98% −0.61 pts 2.54% −7.57 pts Mahanagar Telephone Nigam 56.25% 0.00 pts 0.01% −0.03 pts 13.43% −0.02 pts GTL Infrastructure 3.28% 0.00 pts 0.44% +0.43 pts 31.20% −1.67 pts Birla Cable 66.35% 0.00 pts 0.87% +0.86 pts 0.06% +0.05 pts Suyog Telematics 51.64% +1.87 pts 0.59% −0.70 pts 0.00% −0.61 pts Reliance Communications 0.77% 0.00 pts 0.07% 0.00 pts 4.29% −0.09 pts UMIYA Buildcon 65.74% +1.56 pts 0.00% 0.00 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 93% of the group's ₹30.40 lakh Cr; Jio Platforms alone holds 42%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Jio Platforms 12,84,199 42.2% ₹1,49,759 Cr Bharti Airtel 12,58,030 41.4% ₹2,10,973 Cr Vodafone Idea 1,26,328 4.2% ₹44,873 Cr Indus Towers 98,364 3.2% ₹32,493 Cr Bharti Hexacom 75,480 2.5% ₹9,354 Cr Tata Communications 49,402 1.6% ₹24,803 Cr Sterlite Technologies 30,067 1.0% ₹4,745 Cr HFCL 27,017 0.9% ₹4,949 Cr ITI 24,509 0.8% ₹2,184 Cr Sigma ADVANCED Systems 18,822 0.6% ₹492 Cr Railtel Corporation Of India 7,797 0.3% ₹4,277 Cr Tejas Networks 7,225 0.2% ₹1,103 Cr Optiemus Infracom 6,656 0.2% ₹1,769 Cr Tata Teleservices (Maharashtra) 6,293 0.2% ₹1,160 Cr Orient Cables (India) 4,032 0.1% ₹1,182 Cr Pace Digitek 3,540 0.1% ₹2,641 Cr Bondada Engineering 2,881 0.1% ₹2,843 Cr Route Mobile 2,743 0.1% ₹4,408 Cr STL Networks 2,249 0.1% ₹959 Cr Mahanagar Telephone Nigam 1,596 0.1% ₹956 Cr GTL Infrastructure 1,294 0.0% ₹1,372 Cr Birla Cable 786 0.0% ₹771 Cr Suyog Telematics 505 0.0% ₹222 Cr Reliance Communications 216 0.0% ₹314 Cr UMIYA Buildcon 179 0.0% ₹72 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 26 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.2%; over a year −12.8%, against +13.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Jio Platforms −1.3% – – −6.4% Bharti Airtel −3.6% +8.7% −3.3% −7.2% Vodafone Idea −6.8% −20.7% +10.2% −26.1% Indus Towers +0.0% +2.4% −5.2% −22.6% Bharti Hexacom −11.5% −2.4% −12.4% −18.4% Tata Communications +3.9% −0.3% −2.2% −17.9% Sterlite Technologies −16.6% −28.6% +514.5% −44.5% HFCL −20.2% −31.1% +159.8% −37.4% ITI +1.1% −1.4% −13.2% −23.2% Sigma ADVANCED Systems +7.5% +19.1% +445.6% −14.9% Railtel Corporation Of India −2.3% −7.6% −23.6% −37.9% Tejas Networks −3.6% −26.7% −13.1% −37.1% Optiemus Infracom +0.8% +34.5% +36.2% −20.3% Tata Teleservices (Maharashtra) −18.3% −10.4% −36.5% −41.2% Orient Cables (India) +0.4% – – −23.9% Pace Digitek +2.0% −2.0% −22.4% −25.4% Bondada Engineering +2.4% +1.7% −25.9% −39.4% Route Mobile −2.6% −12.7% −39.0% −43.5% STL Networks +24.4% +59.5% +106.8% −18.6% Mahanagar Telephone Nigam +4.1% −6.8% −34.4% −35.9% GTL Infrastructure +4.0% −10.4% −22.0% −39.5% Birla Cable −20.9% −27.1% +102.3% −37.3% Suyog Telematics −18.7% −37.8% −32.3% −53.2% Reliance Communications −8.2% −19.6% −33.9% −36.6% UMIYA Buildcon +13.0% +9.9% +10.2% −10.6% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 16 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Jio Platforms ₹12,84,199 Cr Jio: largest mobile operator; listed Oct 2026 (Reliance group) P/E 42.7×, ROE –, debt/equity –, 1 year –. Open the company report Bharti Airtel ₹12,58,030 Cr Airtel: mobile, broadband, Africa Jul–Sep 2026: revenue ₹60,878 Cr ( +16.8% ), operating profit ₹34,946 Cr ( +18.2% ), net profit ₹8,888 Cr ( +30.9% ). P/E 39.9×, ROE 19.6%, debt/equity 0.77, 1 year −3.3% . Open the company report Vodafone Idea ₹1,26,328 Cr Vodafone Idea: third mobile operator; loss-making Jul–Sep 2026: revenue ₹11,884 Cr ( +6.2% ), operating profit ₹4,981 Cr ( +6.3% ), net profit ₹−5,975 Cr. P/E 3.5×, ROE –, debt/equity –, 1 year +10.2% . Open the company report Indus Towers ₹98,364 Cr Mobile towers (Bharti group) Jul–Sep 2026: revenue ₹8,516 Cr ( +4.0% ), operating profit ₹4,703 Cr ( +1.0% ), net profit ₹1,793 Cr ( −2.5% ). P/E 14.2×, ROE 18.0%, debt/equity 0.03, 1 year −5.2% . Open the company report Bharti Hexacom ₹75,480 Cr Airtel's mobile business in Rajasthan and the North East Jul–Sep 2026: revenue ₹2,582 Cr ( +11.4% ), operating profit ₹1,377 Cr ( +14.0% ), net profit ₹566 Cr ( +34.4% ). P/E 38.6×, ROE 26.9%, debt/equity 0.36, 1 year −12.4% . Open the company report Tata Communications ₹49,402 Cr Data networks and cloud for businesses Jul–Sep 2026: revenue ₹6,688 Cr ( +9.6% ), operating profit ₹1,422 Cr ( +21.2% ), net profit ₹341 Cr ( +86.3% ). P/E 45.7×, ROE 32.5%, debt/equity 3.49, 1 year −2.2% . Open the company report Sterlite Technologies ₹30,067 Cr Optical fibre and cable Jul–Sep 2026: revenue ₹2,529 Cr ( +144.6% ), operating profit ₹812 Cr ( +529.5% ), net profit ₹517 Cr ( +12825.0% ). P/E 39.4×, ROE 16.6%, debt/equity 0.19, 1 year +514.5% . Open the company report HFCL ₹27,017 Cr Optical fibre and telecom equipment Jul–Sep 2026: revenue ₹2,542 Cr ( +143.6% ), operating profit ₹631 Cr ( +231.3% ), net profit ₹363 Cr ( +434.8% ). P/E 30.2×, ROE 15.4%, debt/equity 0.33, 1 year +159.8% . Open the company report ITI ₹24,509 Cr Telecom equipment; state-owned Jul–Sep 2026: revenue ₹482 Cr ( −11.3% ), operating profit ₹7 Cr ( +638.0% ), net profit ₹−31 Cr. P/E 73.6×, ROE 18.9%, debt/equity 0.59, 1 year −13.2% . Open the company report Sigma ADVANCED Systems ₹18,822 Cr Telecom services (small revenue base) Jul–Sep 2026: revenue ₹417 Cr ( +11453.2% ), operating profit ₹86 Cr ( +4451.5% ), net profit ₹42 Cr ( +7482.1% ). P/E 93.7×, ROE 19.4%, debt/equity 0.44, 1 year +445.6% . Open the company report Railtel Corporation Of India ₹7,797 Cr Railway telecom network; state-owned Jul–Sep 2026: revenue ₹1,146 Cr ( +20.5% ), operating profit ₹176 Cr (–), net profit ₹69 Cr ( −9.9% ). P/E 23.0×, ROE 14.3%, debt/equity 0.00, 1 year −23.6% . Open the company report Tejas Networks ₹7,225 Cr Telecom network equipment (Tata group) Jul–Sep 2026: revenue ₹406 Cr ( +55.0% ), operating profit ₹−107 Cr (–), net profit ₹−207 Cr. P/E –, ROE -32.3%, debt/equity 1.91, 1 year −13.1% . Open the company report Optiemus Infracom ₹6,656 Cr Phone and electronics manufacturing Jul–Sep 2026: revenue ₹983 Cr ( +135.1% ), operating profit ₹40 Cr (–), net profit ₹21 Cr ( +25.2% ). P/E 87.1×, ROE 8.6%, debt/equity 0.40, 1 year +36.2% . Open the company report Tata Teleservices (Maharashtra) ₹6,293 Cr Tata Teleservices business services Jul–Sep 2026: revenue ₹310 Cr ( +8.2% ), operating profit ₹164 Cr (–), net profit ₹−59 Cr. P/E 21.0×, ROE –, debt/equity –, 1 year −36.5% . Open the company report Orient Cables (India) ₹4,032 Cr . P/E 75.3×, ROE –, debt/equity –, 1 year –. Open the company report Pace Digitek ₹3,540 Cr Telecom tower and network services Jul–Sep 2026: revenue ₹808 Cr ( +51.5% ), operating profit ₹159 Cr (–), net profit ₹94 Cr ( +46.5% ). P/E 10.6×, ROE 14.0%, debt/equity 0.58, 1 year −22.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Vodafone Idea carries most of the risk; tower companies depend on its payments.",
+     "text": "Risk Most exposed Why Funding and dues Vodafone Idea Loss ₹5,975 Cr Tenant payments Tower companies Indus profit −2.5% Price war All operators ARPU"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Airtel and Jio are growing profit; Vodafone Idea depends on funding.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Mobile operators ARPU rising Vi losses Oct–Dec ARPU Towers More tenants Vi payments Tenancy Enterprise data Cloud and networks Competition Order wins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: TRAI subscriber data, Oct–Dec results (Jio's first as a listed company).",
+     "text": "Monthly Subscriber data · TRAI Share shifts. Jan–Feb 2027 Oct–Dec results · Companies ARPU and profit."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "4 short answers, each taken from this page.",
+     "text": "Has Jio listed? Yes: Jio Platforms listed on 28 Oct 2026 after raising ₹30,188 Cr of new money at ₹1,119 a share. What is Airtel's ARPU? ₹271 in Jul–Sep 2026, up from ₹256 a year earlier. Is Vodafone Idea still losing money? Yes: ₹5,975 Cr in Jul–Sep 2026, including a ₹462 Cr exceptional item. Why does Jio show no results here? It listed in October; FinLit's data has no quarter for it yet."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "ARPU Average revenue per user per month. The main measure of telecom pricing; it rises with tariff increases and when users move to bigger plans. Tenancy The number of operators renting space on one tower. More tenants per tower means higher returns for tower companies. AGR dues Adjusted gross revenue dues: licence fees and spectrum charges owed to the government, which the Supreme Court in 2019 ruled must include non-telecom revenue. Vodafone Idea owes the most."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 26 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources Company results for Jul–Sep 2026 (Airtel 5 Nov, Vodafone Idea 12 Nov) on NSE Reliance Industries and Jio Platforms filings (Oct 2026) TRAI DoT FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
