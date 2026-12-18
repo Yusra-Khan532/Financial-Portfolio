@@ -7,7 +7,7 @@
 //
 // A copy that would not be smaller than the gzip the server would send anyway is not written. Files under 1 KB are left alone.
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = process.argv[2];
@@ -15,9 +15,9 @@ if (!dir) { console.error("usage: node scripts/precompress.mjs <assets dir>"); p
 const TEXT = /\.(js|mjs|css|svg|json|txt|xml|html)$/;
 let files = 0, plain = 0, gz = 0, br = 0;
 const started = Date.now();
-for (const name of readdirSync(dir).sort()) {
-  const path = join(dir, name);
-  if (!TEXT.test(name) || !statSync(path).isFile()) continue;
+for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+  if (!entry.isFile() || !TEXT.test(entry.name)) continue;
+  const path = join(dir, entry.name);
   const body = readFileSync(path);
   if (body.length < 1024) continue;
   const squeezed = brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 11, [constants.BROTLI_PARAM_SIZE_HINT]: body.length } });

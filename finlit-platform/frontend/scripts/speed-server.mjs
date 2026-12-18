@@ -7,7 +7,7 @@
 //
 // An API address the HAR does not have answers 404 and is printed, so a page that asks for something new is visible.
 import http2 from "node:http2";
-import { readFileSync, existsSync, statSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, extname, resolve } from "node:path";
@@ -93,15 +93,18 @@ server.on("stream", (stream, headers) => {
   }
   const rel = path.replace(/^\/+/, "");
   const file = join(dist, rel);
-  if (rel && file.startsWith(dist) && existsSync(file) && statSync(file).isFile()) {
+  // read, not checked first (a check and a later read can see two different files)
+  const read = (f) => { try { return readFileSync(f); } catch { return null; } };   // missing, or a folder
+  const plainBody = rel && file.startsWith(dist + "/") ? read(file) : null;
+  if (plainBody) {
     const type = TYPES[extname(file)] || "application/octet-stream";
     // the build's Brotli copy, as the site sends it (backend/finlit/web.py precompressed); otherwise compressed here, like Caddy
-    if (rel.startsWith("assets/") && existsSync(file + ".br") && /\bbr\b/.test(headers["accept-encoding"] || "")) {
-      const body = readFileSync(file + ".br");
-      stream.respond({ ":status": 200, "content-type": type, "content-encoding": "br", "content-length": body.length, "cache-control": cacheControl(rel), vary: "Accept-Encoding" });
-      return stream.end(body);
+    const brBody = rel.startsWith("assets/") && /\bbr\b/.test(headers["accept-encoding"] || "") ? read(file + ".br") : null;
+    if (brBody) {
+      stream.respond({ ":status": 200, "content-type": type, "content-encoding": "br", "content-length": brBody.length, "cache-control": cacheControl(rel), vary: "Accept-Encoding" });
+      return stream.end(brBody);
     }
-    return send(stream, headers, 200, type, readFileSync(file), file, { "cache-control": cacheControl(rel) });
+    return send(stream, headers, 200, type, plainBody, file, { "cache-control": cacheControl(rel) });
   }
   if (rel.startsWith("assets/") || /\.[a-z0-9]+$/i.test(rel)) return send(stream, headers, 404, "text/plain", Buffer.from("not found"), "nf", { "cache-control": "no-store" });
   const html = Buffer.from(page(path), "utf8");
