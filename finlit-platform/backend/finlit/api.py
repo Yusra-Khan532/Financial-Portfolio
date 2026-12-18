@@ -236,11 +236,15 @@ def _universe_head(rows: list, light: list, isins: Optional[dict] = None) -> tup
     scored = {r["symbol"] for r in rows if r.get("overall") is not None}
     stamps = [r["updated_at"] for r in rows if r.get("overall") is not None and hasattr(r.get("updated_at"), "date")]
     as_of = max(stamps).date().isoformat() if stamps else None     # when the newest score in this list was computed
-    from .screener.data import dedupe
-    # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page; task #789: the
-    # list itself holds one row per company (one share ISIN under two symbols counted twice in every page's sums), so the count is its length
-    rows = dedupe(rows + light, isins)
-    listed = len(rows)
+    from .screener.data import twins
+    # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page; the twin row stays
+    # in the list for pages that look a code up. Task #789: a share ISIN under two symbols is one company too, and each twin row now says which
+    # row stands for its company (`twin_of`), so a page that adds the list up counts each company once
+    rows = rows + light
+    tw = twins(rows, isins)
+    if tw:
+        rows = [dict(r, twin_of=tw[id(r)]) if id(r) in tw else r for r in rows]
+    listed = len(rows) - len(tw)
     return scored, as_of, rows, listed
 
 

@@ -2,7 +2,7 @@
 screener universe (/api/screener/universe), Rs 37,057 Cr counted twice in every sum a page made from it. The old rule (task #64) dropped a BSE
 code only when an NSE row had the very same name, and only in the screener's own table and count; the universe list itself kept both rows.
 Several pairs are not BSE+NSE at all but an old symbol left after a rename (BAJAJNIV/MAHSCOOTER, EVONILE/NOVARTIND). Now rows that share an
-ISIN are one company everywhere the list is built: the universe every page reads, and the screener's table."""
+ISIN are one company: the screener's table and count leave the twin out, and the universe list keeps the twin row (task #542: pages look a code up) marked `twin_of` the row kept, so a sum skips it."""
 
 import json
 from datetime import datetime, timedelta, timezone
@@ -40,10 +40,12 @@ def test_a_row_with_a_report_beats_a_light_listing_row_of_the_same_share():
     assert [r["symbol"] for r in dedupe(rows)] == ["NEWSYM"]
 
 
-def test_the_universe_list_itself_holds_one_row_per_company_and_its_count_is_its_length():
+def test_the_universe_list_names_each_twin_row_and_counts_each_company_once():
     rows = [_row("BAJAJNIV", "Bajaj Nivesh Ltd", 18200), _row("INDTONER", "Indian Toners & Developers Ltd.", 300)]
     light = [_row("MAHSCOOTER", "Maharashtra Scooters Ltd", 18000, scored=False), _row("523586", "Indian Toners and Developers Ltd", 300, scored=False)]
     isins = {"BAJAJNIV": "INE288A01013", "MAHSCOOTER": "INE288A01013", "INDTONER": "INE826B01026", "523586": "INE826B01026"}
     scored, as_of, out, listed = _universe_head(rows, light, isins)
-    assert [r["symbol"] for r in out] == ["BAJAJNIV", "INDTONER"] and listed == 2
-    assert sum(r["market_cap"] for r in out) == 18500                # each company's value once
+    assert [r["symbol"] for r in out] == ["BAJAJNIV", "INDTONER", "MAHSCOOTER", "523586"]    # task #542: a page can still look a code up
+    assert {r["symbol"]: r.get("twin_of") for r in out} == {"BAJAJNIV": None, "INDTONER": None, "MAHSCOOTER": "BAJAJNIV", "523586": "INDTONER"}
+    assert listed == 2
+    assert sum(r["market_cap"] for r in out if not r.get("twin_of")) == 18500                 # each company's value once

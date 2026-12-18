@@ -131,34 +131,39 @@ def _hist30(xs: List[float]) -> dict:
     return out
 
 
-def dedupe(rows: List[dict], isins: Optional[Dict[str, str]] = None) -> List[dict]:
-    """One row per company (task #64, file 04, data fix 5): a company listed under both its NSE symbol and its BSE code keeps the NSE row.
-    A BSE code (all digits) is dropped only when an NSE row carries the very same company name.
+def twins(rows: List[dict], isins: Optional[Dict[str, str]] = None) -> Dict[int, str]:
+    """The rows that repeat a company another row already stands for, as {id(row): the symbol of the row kept} (task #789).
 
-    Task #789 (18 Dec 2026): rows that share a share ISIN are one company too. 17 ISINs sat under two symbols (Rs 37,057 Cr counted twice in
-    every sum): BSE codes whose name differs from the NSE row's, and old symbols left after a rename (BAJAJNIV/MAHSCOOTER, EVONILE/NOVARTIND).
-    The row kept: an NSE symbol before a BSE code, then the one with a stored report, then the newest score, then the larger market value."""
+    Task #64 (file 04, data fix 5): a company listed under both its NSE symbol and its BSE code keeps the NSE row; a BSE code (all digits) is a
+    twin only when an NSE row carries the very same company name. Task #789 (18 Dec 2026): rows that share a share ISIN are one company too.
+    17 ISINs sat under two symbols (Rs 37,057 Cr counted twice in a sum): BSE codes whose name differs from the NSE row's, and old symbols left
+    after a rename (BAJAJNIV/MAHSCOOTER, EVONILE/NOVARTIND). The row kept: an NSE symbol before a BSE code, then the one with a stored report,
+    then the newest score, then the larger market value."""
     def key(r: dict) -> str:
         return " ".join((r.get("name") or "").lower().replace(".", " ").replace("&", " and ").split())
-    nse = {key(r) for r in rows if not str(r["symbol"]).isdigit() and r.get("name")}
-    rows = [r for r in rows if not (str(r["symbol"]).isdigit() and r.get("name") and key(r) in nse)]
+    nse = {key(r): r["symbol"] for r in rows if not str(r["symbol"]).isdigit() and r.get("name")}
+    out: Dict[int, str] = {id(r): nse[key(r)] for r in rows if str(r["symbol"]).isdigit() and r.get("name") and key(r) in nse}
     isins = isins or {}
     groups: Dict[str, List[dict]] = {}
     for r in rows:
         i = r.get("isin") or isins.get(r["symbol"])
-        if i:
+        if i and id(r) not in out:
             groups.setdefault(i, []).append(r)
-    drop = set()
-    for g in groups.values():
-        if len(g) < 2:
-            continue
 
-        def rank(r: dict):
-            stamp = r.get("updated_at")
-            return (not str(r["symbol"]).isdigit(), r.get("overall") is not None or bool(r.get("metrics")),
-                    stamp.timestamp() if hasattr(stamp, "timestamp") else 0.0, float(r.get("market_cap") or 0))
-        keep = max(g, key=rank)
-        drop.update(id(r) for r in g if r is not keep)
+    def rank(r: dict):
+        stamp = r.get("updated_at")
+        return (not str(r["symbol"]).isdigit(), r.get("overall") is not None or bool(r.get("metrics")),
+                stamp.timestamp() if hasattr(stamp, "timestamp") else 0.0, float(r.get("market_cap") or 0))
+    for g in groups.values():
+        if len(g) > 1:
+            keep = max(g, key=rank)
+            out.update({id(r): keep["symbol"] for r in g if r is not keep})
+    return out
+
+
+def dedupe(rows: List[dict], isins: Optional[Dict[str, str]] = None) -> List[dict]:
+    """One row per company (task #64; task #789: by share ISIN too): the rows `twins` names are left out."""
+    drop = twins(rows, isins)
     return [r for r in rows if id(r) not in drop] if drop else rows
 
 
