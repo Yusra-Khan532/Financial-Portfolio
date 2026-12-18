@@ -61,6 +61,7 @@ from . import guard, qbank         # task #538: the team's question bank (the no
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
 from . import advice               # task #621, pack 07: advice questions get a fixed reply, before the model
+from . import facts as member_facts   # task #781 (D18): the facts FinLit AI keeps about the member, in their own words
 from . import actions, clarify     # task #775 (D16): actions from chat (confirmed by the member) and a clarifying question when ambiguous
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
 from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
@@ -326,6 +327,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
+    # Task #781 (D18): "remember that ...", "forget ...", "what do you remember about me?" keep, delete or list the member's own facts, at once,
+    # without the model and without using a question (on the plans with written answers, where the facts are used)
+    if kind == "question" and not checking and cap > 0 and not guard.find(question):
+        mem_ask = member_facts.detect(question)
+        if mem_ask is not None:
+            return await facts_reply(request, store, ctx, mem_ask, cap, month)
     # Task #775 (D16): an action ("add TCS to my watchlist", "alert me when ...") is proposed with a button, and an ambiguous first question is asked
     # back with one-tap choices; both before anything is counted, without the model. An action works on every plan (the site's own route decides
     # when the member presses the button); asking back only on a plan with written answers.
@@ -424,6 +431,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # Task #349 fix C: what the answer is about ({kind, id}), sent with meta; the company's tag, links and disclaimer only for a company question
     subject = answer_subject(kind, question, early, body.symbol, wn) if early is not None or kind == "summary" else None
     rel_on = bool(rel and rel["rel"]) and (subject or {}).get("kind") == "company"
+    # Task #781 (D18): the facts the member asked FinLit AI to remember go with the question; such an answer is the member's own (never cached)
+    kept_facts = await member_facts.for_answer(store.pool, ctx.user_id) if kind == "question" and not checking else []
+    facts_on = bool(kept_facts)
 
     # A repeated first question (same words, same page, same plan, same day) is answered from the cache, at once and without using the allowance.
     # Not when "since you last asked" applies: that answer is the member's own (task #349 PR 3), like the answers about their own lists; nor when
@@ -432,7 +442,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     if key and world_open:
         key += ":w"                         # Part 20: an answer that could read the desk is its own answer (the desk's list of tools)
     hit = None
-    if key and not since_on and not rel_on:
+    if key and not since_on and not rel_on and not facts_on:
         try:
             hit = await store.redis.get(key)
         except Exception:
@@ -795,6 +805,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 note = (note + "\n" if note else "") + memory.since_note(prev, facts, items)
             if rel_on:                       # task #349 PR 4: the member's own link to the company, in the note with the question
                 note = (note + "\n" if note else "") + mine.note(rel["rel"])
+            if facts_on:                     # task #781 (D18): the member's own facts, in their words, after the cached prefix
+                note = (note + "\n" if note else "") + member_facts.note(kept_facts)
             if carried:                      # task #349 PR 5: the figures the earlier answers of this chat read, with their dates
                 note = (note + "\n" if note else "") + carried
             wn_figures = None
@@ -985,7 +997,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("action", await actions.screen_action(store.pool, ctx.user_id, scr))
             except Exception:
                 log.exception("ask: the save-screen offer could not be made")
-        if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on:
+        if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on and not facts_on:
             try:
                 await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, "level": level, **({"figures": figs} if figs else {}),
                                                        **({"screen": scr} if scr else {}),
@@ -1290,8 +1302,51 @@ async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "qu
                                qtypes, seconds, first_seconds)
 
 
+
+# ------------------------------------------------------------------------------------------------ task #781 (D18): the member's facts from the chat
+async def facts_reply(request: Request, store, ctx: Ctx, ask_: Dict[str, str], cap: int, month) -> StreamingResponse:
+    """Keeps, deletes or lists the member's facts and says so in plain words, with the way to see and edit them (Account > FinLit AI)."""
+    await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)
+    pool, op = store.pool, ask_["op"]
+    page = [{"to": "/account/ai", "label": "See and edit what FinLit AI keeps"}]
+    remember_on = await memory.remembers(pool, ctx.user_id)
+    if op == "remember" and not remember_on:
+        text = ("Remembering is switched off, so this was not kept. Switch \"Remember my FinLit AI questions\" on in Account > FinLit AI to let "
+                "FinLit AI keep facts you give it.")
+    elif op == "remember":
+        try:
+            f = await member_facts.add(pool, ctx.user_id, ask_["fact"], None, "chat")
+            text = (f"Kept: \u201c{f['text']}\u201d ({f['label'].lower()}). FinLit AI uses it in your own answers where it helps describe, never to "
+                    "advise. You can see, edit or delete it any time.")
+        except member_facts.Full:
+            text = f"FinLit AI already keeps {member_facts.MAX_FACTS} facts about you, the most it keeps. Delete one in Account, then ask again."
+    elif op == "forget_all":
+        n = await member_facts.clear(pool, ctx.user_id)
+        text = "Deleted every fact FinLit AI kept about you." if n else "FinLit AI keeps no facts about you."
+    elif op == "forget":
+        gone = await member_facts.forget(pool, ctx.user_id, ask_["fact"])
+        text = ("Deleted: " + "; ".join(f"\u201c{g}\u201d" for g in gone) + ".") if gone else \
+            f"FinLit AI keeps no fact with \u201c{ask_['fact'][:80]}\u201d. Your kept facts are listed in Account > FinLit AI."
+    else:
+        kept = await member_facts.list(pool, ctx.user_id)
+        text = ("FinLit AI keeps these facts you gave it:\n" + "\n".join(f"- {f['text']} ({f['label'].lower()})" for f in kept)
+                + ("" if remember_on else "\n\nRemembering is switched off, so they are not used in answers now.")) if kept else \
+            ("FinLit AI keeps no facts about you. Say \u201cremember that ...\u201d to keep one (your goal, how long you invest for, what you "
+             "avoid), or add it in Account > FinLit AI. Your past questions are in Chat History.")
+    n = await quota.used(pool, ctx.user_id, month, "question")
+    await served(store, "facts")
+
+    async def stream() -> AsyncIterator[bytes]:
+        yield sse("meta", {**quota.status(cap, n, month), "cached": False, "subject": dict(MINE)})
+        yield sse("text", {"text": text})
+        yield sse("done", {"disclaimer": service.disclaimer_for("mine"), "sources": [], "pages": page, "engine": "facts", "counted": False})
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
 # ------------------------------------------------------------------------------------------------ task #775 (D16): actions and asking back
 CLARIFY_SECONDS = 1.5    # asking back is a help, never a wait: past this the question is answered as before
+
+
 def _gateway(request: Request, st, ctx: Ctx) -> MemberGateway:
     return MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
                          cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",

@@ -127,6 +127,9 @@ async def test_the_head_to_head_is_skipped_not_failed_without_a_key(app):  # noq
 
 
 async def test_the_retrieval_test_writes_no_question_without_a_writer(app):  # noqa: F811
+    # its own starting state: no frozen set kept by an earlier run (a shared test database may hold one)
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM mf_meta WHERE key = $1", passages.TESTSET_KEY)
     items, made = await passages.frozen_questions(app.state.store, None, "claude-haiku-5-5", 5)
     assert made == 0 and items == []
 
