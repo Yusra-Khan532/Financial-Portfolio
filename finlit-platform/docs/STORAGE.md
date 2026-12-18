@@ -135,6 +135,13 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `ai_member_facts` (migration `276_ai_member_facts.sql`): the facts a member asked FinLit AI to remember, in their own words (at most 30 of 200 characters per member), shown and editable in Account > FinLit AI | new table; at most about 7 KB per member; deleted with the account (`ON DELETE CASCADE`) and by the member (one, or all). Size on the live database not measured yet (empty at deploy) | the database | `DROP TABLE ai_member_facts` (the members' facts go; take a copy first with `pg_dump -t ai_member_facts` and check its checksum) |
 
+**18 Dec 2026, task #826** (FinLit AI plan A9, official alternate data: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `alt_point` (migration `308_alt_data.sql`): one value per series and month (GST collections, vehicle registrations, mutual fund flows) with its official link and date; a revised value adds a row and marks the old one superseded | new table; about 15 series x 12 months a year, a few hundred rows a year (kilobytes); a first live run stored 78 | the database | `DROP TABLE alt_point` and revert the PR |
+| `alt_source` (same migration): each family's state (ok, refused with the reason, ...) and the release links already read | new table; four rows | the database | `DROP TABLE alt_source` |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.

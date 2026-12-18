@@ -1214,6 +1214,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
+    p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows; UPI recorded as refused (task #826; finlit/altdata/)")
+    p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi"), help="only this family (repeatable)")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -2298,6 +2300,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             if res.get("status") == "partial":     # task #469: the exchange refused files; what was read is stored: degraded with the reason, never a failure
                 from .jobs.reasons import PARTIAL_EXIT
                 log.warning("read-filings: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
+        if args.cmd == "alt-data":
+            from .altdata import job as alt_job
+            from .mf import record_run
+            res = await alt_job.run(store, families=args.family)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # no family could be read: degraded with the reason, never a failure; the next run tries again
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("alt-data: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
         if args.cmd == "refresh-discovery":
