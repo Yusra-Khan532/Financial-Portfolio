@@ -1,6 +1,6 @@
 import { AdminViewStrip } from "./AdminViewSwitch";
 import { ExtensionBanner } from "./ExtensionBanner";
-import { Suspense, useEffect, useState } from "react";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
+import { Suspense, lazy, useEffect, useState } from "react";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
 import { initDepth } from "../lib/depth";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Link, Outlet, useLocation } from "react-router";
@@ -11,7 +11,9 @@ import { SearchPalette } from "./SearchPalette";
 import { useWarmMyCompanies } from "../lib/mycompanies";
 import { AccountNotice, AlertToasts } from "./Notifications";
 import { AssistantLauncher } from "./AssistantLauncher";
-import { PageFaqs } from "./PageFaqs";
+// S6 (task #666): "Questions about this page" sits at the foot of every page, so its code and the site's question sets (about 24 KB compressed) load
+// after the first view instead of in it; the box draws the moment they arrive, below the page.
+const PageFaqs = lazy(() => import("./PageFaqs").then((m) => ({ default: m.PageFaqs })));
 import { PageLoading } from "./LogoLoader";
 import { PageDisclaimer } from "./PageDisclaimer";   // tasks #593 / #627: the Disclaimer drop-down under every feature page
 import { LogoCredit } from "./CoLogo";
@@ -163,7 +165,7 @@ export function Layout() {
         <SiteHeader onSearch={() => openSearch("all")} />
         {!bare && <ExtensionBanner />}
         <AdminViewStrip />
-        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Suspense fallback={<PageLoading label="Loading the page" route />}><Outlet /></Suspense></ErrorBoundary><PageDisclaimer /><PageFaqs /></main>
+        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Suspense fallback={<PageLoading label="Loading the page" route />}><Outlet /></Suspense></ErrorBoundary><PageDisclaimer /><Suspense fallback={null}><PageFaqs /></Suspense></main>
         {!bare && <Footer />}
         <SearchPalette open={search} onClose={() => setSearch(false)} tab={searchTab.tab} req={searchTab.n} />
         <AlertToasts />
