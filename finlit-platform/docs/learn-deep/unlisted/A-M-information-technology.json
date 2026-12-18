@@ -1,0 +1,653 @@
+{
+ "doc_id": "A-M-information-technology",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "ibm",
+   "name": "IBM India Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "International Business Machines Corporation (USA)",
+   "what": "The Indian arm of IBM: sells computer systems, software, consulting and IT services in India and delivers services to IBM companies abroad.",
+   "aliases": [
+    "IBM India"
+   ],
+   "site": null
+  },
+  {
+   "key": "ust",
+   "name": "US Technology International Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "UST Holdings Limited (Bermuda), the UST Global group",
+   "what": "UST group's main Indian company: offshore software development and support for UST Global's clients, rated together with four group companies as UST-India.",
+   "aliases": [
+    "UST-India",
+    "UST India",
+    "US Technology International"
+   ],
+   "site": null
+  },
+  {
+   "key": "sds",
+   "name": "Samsung Data Systems India Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Samsung SDS (Samsung Group, South Korea)",
+   "what": "Provides IT consultancy and services and logistics services, mainly to Samsung Group companies in India.",
+   "aliases": [
+    "Samsung Data Systems India",
+    "SDS India"
+   ],
+   "site": null
+  },
+  {
+   "key": "ascendion",
+   "name": "Ascendion Digital Solutions Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Collabera group",
+   "what": "Moving from IT staffing to IT managed and digital engineering services for enterprise clients.",
+   "aliases": [
+    "Ascendion Digital Solutions",
+    "Ascendion"
+   ],
+   "site": null
+  },
+  {
+   "key": "indium",
+   "name": "Indium Software (India) Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Digital engineering, data and AI, quality engineering and gaming services, mostly for clients in the US.",
+   "aliases": [
+    "Indium Software"
+   ],
+   "site": null
+  },
+  {
+   "key": "sify",
+   "name": "Sify Digital Services Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Sify Technologies Limited (its shares trade on Nasdaq, US)",
+   "what": "Sify group's digital services arm: cloud and IT managed services, enterprise cloud infrastructure and related services.",
+   "aliases": [
+    "Sify Digital Services"
+   ],
+   "site": null
+  },
+  {
+   "key": "htl",
+   "name": "Hinduja Tech Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Ashok Leyland Limited and Hinduja Automotive Limited (Hinduja Group)",
+   "what": "Automotive engineering and product development services: vehicle engineering, simulation, testing, propulsion and electronics.",
+   "aliases": [
+    "Hinduja Tech"
+   ],
+   "site": null
+  },
+  {
+   "key": "perfios",
+   "name": "Perfios Software Solutions Private Limited",
+   "cin": null,
+   "basic_industry": "Software Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Software for financial data analysis, used mainly by banks and other lenders.",
+   "aliases": [
+    "Perfios Software Solutions",
+    "Perfios"
+   ],
+   "site": null
+  },
+  {
+   "key": "ingram",
+   "name": "Ingram Micro India Private Limited",
+   "cin": null,
+   "basic_industry": "Computers Hardware & Equipments",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Ingram Micro Inc. (USA)",
+   "what": "Distributes computer systems, components, peripherals, networking and storage equipment, software and mobile phones from over 100 makers to resellers across India.",
+   "aliases": [
+    "Ingram Micro India",
+    "IMIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ctrls",
+   "name": "CtrlS Datacenters Limited",
+   "cin": null,
+   "basic_industry": "IT Enabled Services",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs data centres in India and provides co-location and managed infrastructure services to global and domestic clients.",
+   "aliases": [
+    "CtrlS Datacenters",
+    "CtrlS"
+   ],
+   "site": null
+  },
+  {
+   "key": "nxtra",
+   "name": "Nxtra Data Limited",
+   "cin": null,
+   "basic_industry": "IT Enabled Services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bharti Airtel Limited",
+   "what": "Sets up data centres and provides co-location and managed services to enterprises, hyperscalers, startups and governments.",
+   "aliases": [
+    "Nxtra Data",
+    "Nxtra"
+   ],
+   "site": null
+  },
+  {
+   "key": "stt",
+   "name": "STT Global Data Centres India Private Limited",
+   "cin": null,
+   "basic_industry": "IT Enabled Services",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "STT GDC Pte. Ltd. (Singapore), 74%",
+   "what": "Builds and runs data centres in major Indian cities, leasing capacity to enterprises and cloud providers.",
+   "aliases": [
+    "STT GDC India",
+    "STT Global Data Centres India"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "ibm",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 32935.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
+   "page": 1,
+   "quote": "The company reported a consolidated operating income of Rs. 32,935.1 crore in FY2025 and Rs. 17,520 crore in H1 FY2026"
+  },
+  {
+   "company": "ibm",
+   "measure": "operating_income_half_year",
+   "label": "Operating income (consolidated, unaudited), half year",
+   "period": "H1 FY2026 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 17520,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
+   "page": 1,
+   "quote": "The company reported a consolidated operating income of Rs. 32,935.1 crore in FY2025 and Rs. 17,520 crore in H1 FY2026"
+  },
+  {
+   "company": "ibm",
+   "measure": "operating_margin",
+   "label": "Operating profit margin",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 18.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
+   "page": 1,
+   "quote": "operating profit margins (OPM) remained healthy at 15.1% in H1 FY2026 and 18.2% in FY2025 (FY2024: 17.7%)"
+  },
+  {
+   "company": "ibm",
+   "measure": "pat_to_operating_income",
+   "label": "Profit after tax as a share of operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 12.0,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
+   "page": 3,
+   "quote": "PAT/OI 9.2% 12.0%"
+  },
+  {
+   "company": "ibm",
+   "measure": "revenue_share_from_ibm_group",
+   "label": "Share of revenue from services to IBM Corporation and fellow subsidiaries (more than)",
+   "period": "FY2026 rationale (9 Feb 2026)",
+   "period_end": "2026-02-09",
+   "value": 70,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
+   "page": 1,
+   "quote": "IBM India derives more than 70% of its revenues from services provided to the parent and fellow subsidiaries"
+  },
+  {
+   "company": "ust",
+   "measure": "total_income",
+   "label": "Total income, UST-India (five group companies combined)",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 3866.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130459_US_Technology_International_Private_Limited.pdf",
+   "page": 2,
+   "quote": "The total income for UST-India remains stable at ₹3,866.3 crore in FY24 (refers to April 1 to March 31) compared to ₹3,875.60 crore in FY23."
+  },
+  {
+   "company": "sds",
+   "measure": "revenue",
+   "label": "Revenue (standalone, provisional)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 2437.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+   "page": 1,
+   "quote": "SDS India has a moderate scale (revenues of Rs. 2,437.9 crore in FY2026, as per provisional figures)"
+  },
+  {
+   "company": "sds",
+   "measure": "it_services_share",
+   "label": "IT consultancy and services as a share of revenue",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 49,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+   "page": 1,
+   "quote": "with revenues derived from both logistics services (~51%) and IT consultancy/services (~49%)"
+  },
+  {
+   "company": "ascendion",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 1320,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+   "page": null,
+   "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 1320"
+  },
+  {
+   "company": "ascendion",
+   "measure": "pat",
+   "label": "Reported profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 32.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+   "page": null,
+   "quote": "Reported Profit after tax (PAT) Rs crore 32.7"
+  },
+  {
+   "company": "ascendion",
+   "measure": "revenue_half_year",
+   "label": "Revenue, half year",
+   "period": "H1 FY2026 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 775,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+   "page": null,
+   "quote": "In the first half of fiscal 2026, the company achieved revenue of Rs 775 crore"
+  },
+  {
+   "company": "ascendion",
+   "measure": "operating_margin_half_year",
+   "label": "Operating margin, half year",
+   "period": "H1 FY2026 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 8.9,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+   "page": null,
+   "quote": "Operating margin improved to 8.9% in the first half of fiscal 2026 from less than 1% in the corresponding period of fiscal 2025"
+  },
+  {
+   "company": "indium",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 1176.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+   "page": 1,
+   "quote": "consolidated operating income increased by around 70% to Rs. 1,176.5 crore in FY2026 from Rs. 692.4 crore in FY2025"
+  },
+  {
+   "company": "indium",
+   "measure": "operating_margin",
+   "label": "Operating profit margin",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 16.4,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+   "page": 1,
+   "quote": "operating profit margin to 16.4% in FY2026 from 13.2% in FY2025"
+  },
+  {
+   "company": "indium",
+   "measure": "us_revenue_share",
+   "label": "Share of revenue from the US (around)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 83,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+   "page": 1,
+   "quote": "The US market accounted for around 83% of revenues in FY2026"
+  },
+  {
+   "company": "sify",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 977,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601120118_Sify_Digital_Services_Limited.pdf",
+   "page": 2,
+   "quote": "Revenue remained flat at ₹977 crore in FY25 (FY24: ₹977 crore), and the segment reported operating losses in FY25 and H1FY26."
+  },
+  {
+   "company": "htl",
+   "measure": "total_operating_income",
+   "label": "Total operating income (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 858.38,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+   "page": 2,
+   "quote": "HTL’s consolidated TOI increased by ~25% to ₹858.38 crore in FY26 from ₹688.78 crore in FY25"
+  },
+  {
+   "company": "htl",
+   "measure": "promoter_holding",
+   "label": "Share of equity held by Ashok Leyland and Hinduja Automotive together (about)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 80,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+   "page": 2,
+   "quote": "As on March 31, 2026, Ashok Leyland and HAL collectively held ~80% of HTL’s equity"
+  },
+  {
+   "company": "perfios",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 669.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+   "page": 2,
+   "quote": "With an operating income of Rs. 669.5 crore in FY2025, Perfios’ scale of operations remains moderate."
+  },
+  {
+   "company": "perfios",
+   "measure": "operating_margin",
+   "label": "Operating profit margin",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 23.3,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+   "page": 1,
+   "quote": "In FY2025, Perfios achieved a healthy year-over-growth (YoY) growth of 20% and operating profit margins (OPM) of 23.3% (as against 19% in FY2024)"
+  },
+  {
+   "company": "ingram",
+   "measure": "operating_income",
+   "label": "Operating income (revenue from operations)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 43050.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "page": 4,
+   "quote": "Operating income (Revenue from Operations) 40,206.3 43,050.4"
+  },
+  {
+   "company": "ingram",
+   "measure": "pat",
+   "label": "Profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 484.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "page": 4,
+   "quote": "PAT 515.1 484.6"
+  },
+  {
+   "company": "ingram",
+   "measure": "operating_margin",
+   "label": "Operating profit margin",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 1.8,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "page": 2,
+   "quote": "operating margins declined to 1.8% in FY2025 from 2.0% in FY2024 (3.1% in FY2023)"
+  },
+  {
+   "company": "ingram",
+   "measure": "top_vendors_share",
+   "label": "Share of revenue from Apple, HP, Cisco, Lenovo and Dell together (around)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 72,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "page": 2,
+   "quote": "Apple, Hewlett-Packard (HP), Cisco, Lenovo and Dell collectively generating around 72% of revenues in FY2025"
+  },
+  {
+   "company": "ctrls",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 1943.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146131",
+   "page": 4,
+   "quote": "Operating income 1,561.8 1,943.2"
+  },
+  {
+   "company": "ctrls",
+   "measure": "pat",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 263.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146131",
+   "page": 4,
+   "quote": "PAT 248.1 263.1"
+  },
+  {
+   "company": "ctrls",
+   "measure": "operational_capacity",
+   "label": "Operational data centre capacity",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 150,
+   "unit": "megawatts",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146131",
+   "page": 2,
+   "quote": "950-1,000 MW by FY2029 from 150 MW in FY2026"
+  },
+  {
+   "company": "nxtra",
+   "measure": "operating_income",
+   "label": "Operating revenue",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 2434,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
+   "page": null,
+   "quote": "In fiscal 2026, the operating revenue grew ~18% to Rs 2,434 crore from Rs 2,079 crore in fiscal 2025"
+  },
+  {
+   "company": "nxtra",
+   "measure": "operating_margin",
+   "label": "Operating margin",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 40.3,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
+   "page": null,
+   "quote": "The operating margin remained healthy at 40.3% in fiscal 2026."
+  },
+  {
+   "company": "nxtra",
+   "measure": "pat",
+   "label": "Adjusted profit after tax",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 241,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
+   "page": null,
+   "quote": "Adjusted profit after tax (PAT) Rs crore 241 224"
+  },
+  {
+   "company": "stt",
+   "measure": "operating_income",
+   "label": "Operating income (standalone)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 2354.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+   "page": 2,
+   "quote": "Operating income (OI) 1,997.5 2,354.2"
+  },
+  {
+   "company": "stt",
+   "measure": "pat",
+   "label": "Profit after tax (standalone)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 182.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+   "page": 2,
+   "quote": "PAT 107.7 182.7"
+  },
+  {
+   "company": "stt",
+   "measure": "operational_capacity",
+   "label": "Operational data centre capacity",
+   "period": "Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 205,
+   "unit": "megawatts",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+   "page": 2,
+   "quote": "As of March 2025, the company has 205 MW operational capacity spread across nine cities."
+  },
+  {
+   "company": "stt",
+   "measure": "parent_holding",
+   "label": "Share held by STT GDC Pte.",
+   "period": "Feb 2026 rationale (13 Feb 2026)",
+   "period_end": "2026-02-13",
+   "value": 74,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+   "page": 1,
+   "quote": "is a step-down subsidiary (74% shareholding) of STT GDC Pte."
+  },
+  {
+   "company": "stt",
+   "measure": "operating_margin",
+   "label": "Operating profit before depreciation, interest and tax as a share of operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 46.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+   "page": 2,
+   "quote": "OPBDIT/OI 43.6% 46.2%"
+  }
+ ]
+}

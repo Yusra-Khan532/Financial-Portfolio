@@ -1,0 +1,356 @@
+{
+ "doc_id": "A-S-fast-moving-consumer-goods",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "mother_dairy",
+   "name": "Mother Dairy Fruit and Vegetable",
+   "cin": null,
+   "basic_industry": "Dairy Products",
+   "ownership": [
+    "government"
+   ],
+   "parent": "National Dairy Development Board",
+   "what": "A Delhi-NCR dairy and foods company wholly owned by the National Dairy Development Board (NDDB), selling milk and dairy products as Mother Dairy, edible oils as Dhara and fruit and vegetables as Safal.",
+   "aliases": [
+    "Mother Dairy Fruit And Vegetable Private Limited",
+    "Mother Dairy"
+   ],
+   "site": null
+  },
+  {
+   "key": "hccb",
+   "name": "Hindustan Coca-Cola Beverages",
+   "cin": null,
+   "basic_industry": "Other Beverages",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "The Coca-Cola Company group",
+   "what": "The largest Indian Coca-Cola bottler, with bottling rights in some states of west and south India; a wholly owned subsidiary of Hindustan Coca-Cola Holdings, in which Jubilant Beverages bought a 40% stake from The Coca-Cola Company group.",
+   "aliases": [
+    "Hindustan Coca-Cola Beverages Private Limited",
+    "Hindustan Coca-Cola Beverages Pvt Ltd",
+    "HCCB"
+   ],
+   "site": null
+  },
+  {
+   "key": "haldiram",
+   "name": "Haldiram Snacks Food",
+   "cin": null,
+   "basic_industry": "Packaged Foods",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The maker of Haldiram's namkeen, sweets and packaged foods, which started operations in FY2025; its promoters are third-generation entrepreneurs.",
+   "aliases": [
+    "Haldiram Snacks Food Private Limited",
+    "HSFPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ds_group",
+   "name": "Dharampal Satyapal",
+   "cin": null,
+   "basic_industry": "Other Food Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The largest company of the Dharampal Satyapal (DS) group, selling pan masala (Rajnigandha), perfumery, dairy products and hospitality.",
+   "aliases": [
+    "Dharampal Satyapal Limited",
+    "DS Group"
+   ],
+   "site": null
+  },
+  {
+   "key": "parle_agro",
+   "name": "Parle Agro",
+   "cin": null,
+   "basic_industry": "Other Beverages",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A family-owned maker of ready-to-serve drinks such as Frooti, Appy and Appy Fizz, and of packaged drinking water, with 10 plants across India.",
+   "aliases": [
+    "Parle Agro Private Limited"
+   ],
+   "site": null
+  },
+  {
+   "key": "rspl",
+   "name": "RSPL",
+   "cin": null,
+   "basic_industry": "Household Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The maker of Ghadi detergent powder and cake, with other brands such as Uniwash and Venus, and a soda ash plant in Gujarat.",
+   "aliases": [
+    "RSPL Limited",
+    "Ghadi"
+   ],
+   "site": null
+  },
+  {
+   "key": "gtppl",
+   "name": "Gujarat Tea Processors and Packers",
+   "cin": "U01132GJ1980PLC003946",
+   "basic_industry": "Tea & Coffee",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The Wagh Bakri tea company of Ahmedabad's Desai family, the third-largest player in India's organised packet tea market.",
+   "aliases": [
+    "Gujarat Tea Processors and Packers Limited",
+    "Wagh Bakri"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "mother_dairy",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2026 (provisional)",
+   "period_end": "2026-03-31",
+   "value": 20253.09,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 17,353.34 20,253.09"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2026 (provisional)",
+   "period_end": "2026-03-31",
+   "value": 94.81,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 296.59 94.81"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 17353.34,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 17,353.34 20,253.09"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 296.59,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 296.59 94.81"
+  },
+  {
+   "company": "hccb",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 12751,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JubilantBeveragesLimited_May%2007_%202026_RR_369534.html",
+   "page": null,
+   "quote": "For fiscal 2025, HCCB registered revenue of Rs 12,751 crore (Rs 14,022 crore in fiscal 2024)"
+  },
+  {
+   "company": "hccb",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 14022,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JubilantBeveragesLimited_May%2007_%202026_RR_369534.html",
+   "page": null,
+   "quote": "For fiscal 2025, HCCB registered revenue of Rs 12,751 crore (Rs 14,022 crore in fiscal 2024)"
+  },
+  {
+   "company": "haldiram",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 12977,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "The scale of operations has increased to ~ Rs 12977 crores in fiscal 2025"
+  },
+  {
+   "company": "haldiram",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1195,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs. Crore 1195 NA"
+  },
+  {
+   "company": "haldiram",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "Apr–Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 7762,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "7,762 crores in H1-FY26 with operating margins of ~19%"
+  },
+  {
+   "company": "ds_group",
+   "measure": "revenue",
+   "label": "Revenue, Crisil-adjusted",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 5607,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DharampalSatyapalLimited_December%2023_%202025_RR_385330.html",
+   "page": null,
+   "quote": "Revenue Rs crore 5607 5308"
+  },
+  {
+   "company": "ds_group",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 316,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DharampalSatyapalLimited_December%2023_%202025_RR_385330.html",
+   "page": null,
+   "quote": "Reported PAT Rs crore 316 927"
+  },
+  {
+   "company": "parle_agro",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 3497,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ParleAgroPrivateLimited_January%2020_%202026_RR_385155.html",
+   "page": null,
+   "quote": "Revenue Rs crore 3497 3329"
+  },
+  {
+   "company": "parle_agro",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 115,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ParleAgroPrivateLimited_January%2020_%202026_RR_385155.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 115 22"
+  },
+  {
+   "company": "rspl",
+   "measure": "revenue",
+   "label": "Operating income (Crisil)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 4168,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSPLLIMITED_September%2023_%202026_RR_405835.html",
+   "page": null,
+   "quote": "with revenue and Ebitda declining to Rs 4,168 crore and Rs 540 crore, respectively, in fiscal 2026"
+  },
+  {
+   "company": "rspl",
+   "measure": "revenue",
+   "label": "Operating income (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 4543,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSPLLIMITED_September%2023_%202026_RR_405835.html",
+   "page": null,
+   "quote": "from Rs 4,543 crore and Rs 594 crore, respectively, in fiscal 2025"
+  },
+  {
+   "company": "rspl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 247,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSPLLIMITED_September%2023_%202026_RR_405835.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 247 240"
+  },
+  {
+   "company": "gtppl",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 2465,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,295 2,465 637"
+  },
+  {
+   "company": "gtppl",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 178,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 151 178 NA"
+  }
+ ],
+ "totals": []
+}
