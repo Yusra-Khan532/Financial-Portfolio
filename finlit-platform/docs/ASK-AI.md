@@ -651,7 +651,8 @@ page, and answers from those articles.
   each article kept (`cost_micro`); `DOC_ARTICLE_MODEL` changes the writer; without `ANTHROPIC_API_KEY` nothing is written.
 - **FinLit AI reads them first**: `search_documents` returns `articles`, the checked article of the (up to two) documents its best pages come
   from, as section, point and page; the model cites a point like a page.
-- Tests: `backend/tests/test_ask_620.py`.
+- **The same evening (task #768, plan C2)**: the `filing-day` job (`finlit/filingday.py`, docs/JOBS.md) reads a new results filing, presentation or transcript of the 500 largest companies as soon as FinLit stores it (outside market hours), and asks this writer for its article at once (`articles.run(links=...)`, the same caps), so FinLit AI can cite it the same evening; its industry's Learn "What changed" gets a line too.
+- Tests: `backend/tests/test_ask_620.py`, `backend/tests/test_filing_day_768.py`.
 
 ## The best pages re-ranked by a reader (task #622, the owner, 7 Dec 2026)
 
