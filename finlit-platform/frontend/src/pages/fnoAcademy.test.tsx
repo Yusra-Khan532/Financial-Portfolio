@@ -35,11 +35,12 @@ beforeEach(() => { auth.value = null; localStorage.clear(); prefs.set({ academyD
 afterEach(cleanup);
 
 describe("F&O Academy: routing", () => {
-  it("is routed in App.tsx under Learn and listed in the Learn menu, open to everyone (no Lab gate)", () => {
+  it("is routed in App.tsx under Learn, open to everyone (no Lab gate), and off the Learn menu since task #751", () => {
     const app = readFileSync("src/App.tsx", "utf8");
     expect(app).toContain('<Route path="learn/fno-academy" element={<FnoAcademyPage />} />');
     expect(app).toContain('<Route path="learn/fno-academy/:slug" element={<FnoAcademyPage />} />');
-    expect(MENU.find((g) => g.id === "learn")!.items.map((i) => i.to)).toContain("/learn/fno-academy");
+    // task #751 D1 (Chinmay Jain, the change spec): off the Learn menu; the page stays at its address
+    expect(MENU.find((g) => g.id === "learn")!.items.map((i) => i.to)).not.toContain("/learn/fno-academy");
     expect(readFileSync("src/pages/FnoAcademy.tsx", "utf8")).not.toMatch(/LabGate|labAccess/);
   });
   it("the hub lists all ten modules with a progress bar each and the three tools", () => {

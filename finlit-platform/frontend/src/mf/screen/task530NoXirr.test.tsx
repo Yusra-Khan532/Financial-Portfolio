@@ -93,6 +93,7 @@ describe("task #530: no XIRR on the Mutual Fund Screener", { timeout: 20000 }, (
   it("a saved screen from before the change opens the same way", async () => {
     storeSaved([{ name: "My SIP screen", query: "rng=sip5y:10:&plans=Direct" }]);
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
+    fireEvent.click(screen.getByRole("button", { name: /^Preset screens/ }));   // task #751 A4: the presets open on request
     fireEvent.click(screen.getByRole("button", { name: "My SIP screen" }));
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toBe("?plans=Direct"));
     expect(st.toast).toEqual([XIRR_GONE_NOTE]);
