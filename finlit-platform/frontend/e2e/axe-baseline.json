@@ -4,8 +4,6 @@
   "measured": "2026-12-18",
   "pages": {
     "home": [
-      "aria-allowed-attr",
-      "aria-required-children",
       "label-content-name-mismatch",
       "nested-interactive"
     ],
@@ -28,9 +26,7 @@
     "global-desk": [],
     "calculators": [],
     "sip-calculator": [],
-    "plans": [
-      "aria-required-children"
-    ],
+    "plans": [],
     "about": [],
     "contact": [],
     "login": []
