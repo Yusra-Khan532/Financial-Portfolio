@@ -3,7 +3,7 @@ behind a Console switch, with daily and monthly limits; written answers stay on 
 
     POST /api/ask/card   {"question", "symbol"?}  ->  {"card": {...} | null, "used", "limit", "left", "per", "resets"?, "note"?, "pages"?}
 
-Off until the team switches it on: Console > Features, `ai_cards_open` (migration 273, default off). While it is off the route answers 404
+Off until the team switches it on: Console > Features, `ai_cards_open` (migration 310, default off). While it is off the route answers 404
 "not_open" and the panel keeps its listed questions, exactly as before. Administrators can always try it.
 
 Who and how many (the plan's recommended limits):
