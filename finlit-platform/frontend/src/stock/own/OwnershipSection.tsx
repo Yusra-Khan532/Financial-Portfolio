@@ -22,7 +22,7 @@ export function seriesOf(o?: Ownership, ins?: OwnInsights): OwnSeries | null {
 }
 
 /** Section 10. `ins` is the stored ownership insights (never the premium endpoint); `insWhy` is the reason when they cannot be had. `symbol` (the
- *  report's share) adds the tab "Bulk & block deals": NSE's deals in the share, dots on its price chart (the deals desk of News & filings, /news?desk=deals, has every share; task #727). */
+ *  report's share) adds the tab "Bulk & block deals": NSE's deals in the share, dots on its price chart (the Block and Bulk Deals page, /markets/block-bulk-deals, has every share; tasks #727, #751). */
 export function OwnershipSection({ o, ins, insWhy, symbol }: { o?: Ownership; ins?: OwnInsights; insWhy?: string | null; symbol?: string }) {
   const [pick, setPick] = useState<number | null>(null);
   const [q, setQ] = useState(CMP_OPTIONS[1].q);

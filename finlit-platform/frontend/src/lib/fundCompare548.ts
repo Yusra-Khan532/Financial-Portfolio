@@ -8,6 +8,8 @@ import { MINUS, dateIN, nf } from "./format";
 import { displayName } from "./displayName";
 import { FUND_SLOT_COLOURS } from "./palettes";
 import { computeOverlap, overlapBand, type Band, type FundIn, type Overlap } from "./fundOverlap";
+import { categoryShort, navText } from "./mf";
+import { isPortfolio } from "../holdings/types";
 
 // ------------------------------------------------------------------------------------------------ fund identity (design-tokens.json fund_identity)
 
@@ -67,7 +69,11 @@ export type Fund = {
   uq: Val & { n: number | null };
   /** the 1-year growth of ₹100 series for the column head's sparkline */
   spark: number[] | null;
+  /** task #751 B1 (Chinmay Jain's change spec: "category, ... NAV, ... manager, top holdings"): the fund page's own figures, read only */
+  mgr: Val<string>; top: Val<string> & { list: { name: string; pct: number }[] };
 };
+/** Task #751 B1: how many of the largest holdings the "Top holdings" row lists. */
+export const TOP_N = 5;
 
 export const PARTS = [["performance", "Performance"], ["risk", "Risk"], ["cost", "Cost"], ["quality", "Quality"]] as const;
 export const PART_MEANS: Record<string, string> = { performance: "Did better than similar funds", risk: "A calmer ride, smaller falls", cost: "Lower costs", quality: "Proven, large enough, soundly built" };
@@ -139,6 +145,18 @@ export function buildFunds(inp: Inputs, picked?: number[]): { funds: Fund[]; ove
     const pf = oi < 0 ? undefined : overlap.perFund.find((u) => u.index === oi);
     const uq = pf && others.length ? { v: pf.pct, why: null, n: pf.count } : { v: null, why: noPair, n: null };
     const sp = inp.spark?.series.find((x) => x.code === f.code);
+    // task #751 B1: the manager as the fund page's 09 Facts shows it (or its reason), and the largest holdings of the same disclosure the overlap reads
+    const mg = fx.managers;
+    const mgr: Val<string> = fs !== "ok" ? { v: null, why: fs === "error" ? FACTS_ERR : "Loading." }
+      : !mg ? { v: null, why: "The fund manager is not published in the sources loaded for this scheme." }
+      : "unavailable" in mg ? { v: null, why: mg.unavailable }
+      : { v: Array.isArray(mg.value) ? mg.value.join(", ") : mg.value == null ? null : String(mg.value), why: mg.value == null || (Array.isArray(mg.value) && !mg.value.length) ? "The source names no manager." : null, asOf: mg.asOf ?? null, source: mg.source ?? null };
+    const pf0 = inp.portfolios[i];
+    const list = isPortfolio(pf0) ? [...pf0.holdings].filter((h) => h.pct != null).sort((a, b) => b.pct! - a.pct!).slice(0, TOP_N).map((h) => ({ name: h.name, pct: h.pct! })) : [];
+    const top: Fund["top"] = pf0 === undefined ? { v: null, why: "Loading the holdings.", list }
+      : !isPortfolio(pf0) ? { v: null, why: (pf0 && "unavailable" in pf0 ? pf0.unavailable : null) || "No portfolio is published for this scheme in the sources loaded.", list }
+      : !list.length ? { v: null, why: "The disclosure lists no holding with a weight.", list }
+      : { v: list.map((h) => `${h.name} ${pctPlain(h.pct)}`).join(", "), why: null, asOf: pf0.asOf, source: pf0.source, list };
     return {
       code: f.code, name: displayName(f.name), short: shorts[i], amc: amcShort(f.amc), plan: pw, option: f.option, category: f.category,
       slot: i, color: slot.color, shape: slot.shape, nav: f.nav, navDate: f.navDate, retDate: f.retDate ?? f.navDate,
@@ -147,7 +165,7 @@ export function buildFunds(inp: Inputs, picked?: number[]): { funds: Fund[]; ove
       dd: { v: f.risk.maxDrawdown.value, why: f.risk.maxDrawdown.value == null ? f.risk.maxDrawdown.why || "No figure on file." : null, peak: f.risk.maxDrawdown.peak, trough: f.risk.maxDrawdown.trough, since: f.risk.maxDrawdown.since },
       score: { state: sstate, v: sstate === "ok" ? s!.final : null, label: sstate === "ok" ? s!.label : null, why: swhy, parts, rank: sstate === "ok" ? s!.rank ?? null : null, rankOf: sstate === "ok" ? s!.rankOf ?? null : null },
       facts: fs, terReg, terDir, terOwn: { ...own, plan: pw }, exit, aum: factVal(fx.aum, fs, "Fund size"), hold, ov, uq,
-      spark: sp && sp.v.length > 1 ? sp.v : null,
+      spark: sp && sp.v.length > 1 ? sp.v : null, mgr, top,
     };
   });
   return { funds, overlap, at };
@@ -156,12 +174,12 @@ export function buildFunds(inp: Inputs, picked?: number[]): { funds: Fund[]; ove
 // ------------------------------------------------------------------------------------------------ the measures (the pack's GROUPS), each with a direction
 
 export type Dir = "hi" | "lo" | "abslo" | null;
-export type Viz = "ret" | "risk" | "dd" | "score" | "part" | "cost" | "hold";
+export type Viz = "ret" | "risk" | "dd" | "score" | "part" | "cost" | "hold" | "about";
 export type Row = {
   k: string; g: GroupKey; l: string; rd?: string; dir: Dir; dp: number; unit: "%" | "" | "₹" | "rank";
   get: (f: Fund) => Val<number | string>; fmt: (v: number | string, f?: Fund) => string; viz: Viz; bar?: boolean; signed?: boolean; info?: string; part?: number;
 };
-export type GroupKey = "returns" | "risk" | "score" | "cost" | "hold";
+export type GroupKey = "returns" | "risk" | "score" | "cost" | "hold" | "about";
 export type Group = { k: GroupKey; t: string; tab: string; sub: string; rows: Row[] };
 
 const num = (v: number | string) => (typeof v === "number" ? v : Number(v));
@@ -200,7 +218,15 @@ export const GROUPS: Group[] = [
     { k: "hdate", g: "hold", l: "Holdings disclosed", dir: null, dp: 0, unit: "", info: "overlap", viz: "hold",
       get: (f) => (f.hold.state === "ok" ? { v: f.hold.asOf ? dateIN(f.hold.asOf) : "Date not stated", why: null, source: f.hold.source } : { v: null, why: f.hold.state === "loading" ? "Loading." : `Not loaded yet: ${f.hold.why ?? "no portfolio on file."}` }), fmt: (v) => String(v) },
     { k: "ov", g: "hold", l: "Overlap with the others", dir: null, dp: 1, unit: "%", viz: "hold", get: (f) => f.ov, fmt: (v, f) => `${nf(num(v), 1)}%${f?.ov.band ? `, ${f.ov.band.toLowerCase()}` : ""}` },
-    { k: "uq", g: "hold", l: "In stocks only it holds", dir: null, dp: 2, unit: "%", info: "unique", viz: "hold", bar: true, get: (f) => f.uq, fmt: (v) => pctPlain(num(v)) }] },
+    { k: "uq", g: "hold", l: "In stocks only it holds", dir: null, dp: 2, unit: "%", info: "unique", viz: "hold", bar: true, get: (f) => f.uq, fmt: (v) => pctPlain(num(v)) },
+    // task #751 B1: the largest holdings, by weight, from the same monthly disclosure
+    { k: "top", g: "hold", l: `Top ${TOP_N} holdings`, dir: null, dp: 0, unit: "", viz: "hold", get: (f) => f.top, fmt: (v) => String(v) }] },
+  // task #751 B1 (the change spec's rows the pack's table did not have): what the scheme is, its latest NAV and who manages it, as on its own page.
+  // Facts only: no direction, so they are never ranked or counted in "Leads on".
+  { k: "about", t: "Fund details", tab: "Details", sub: "Category, NAV and manager", rows: [
+    { k: "cat", g: "about", l: "Category", dir: null, dp: 0, unit: "", viz: "about", get: (f) => ({ v: f.category ? categoryShort(f.category) : null, why: f.category ? null : "AMFI gives no category for this scheme.", note: f.category || null }), fmt: (v) => String(v) },
+    { k: "nav", g: "about", l: "NAV", dir: null, dp: 4, unit: "₹", viz: "about", get: (f) => ({ v: f.nav, why: f.nav == null ? "AMFI has no NAV on file for this scheme." : null, asOf: f.navDate }), fmt: (v) => navText(num(v)) },
+    { k: "mgr", g: "about", l: "Fund manager", dir: null, dp: 0, unit: "", viz: "about", get: (f) => f.mgr, fmt: (v) => String(v) }] },
 ];
 export const ROWS: Row[] = GROUPS.flatMap((g) => g.rows);
 export const rowOf = (k: string) => ROWS.find((r) => r.k === k) ?? ROWS[2];

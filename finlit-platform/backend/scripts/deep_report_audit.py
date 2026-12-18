@@ -10,6 +10,9 @@ Three checks, each printed with where it failed:
   3. Numbers: every figure in the report (₹ amounts, percentages, multiples, counts) must appear in the fact file it names, as a value or a display
      text, or in the pack text the fact file carries; a figure found nowhere is an error. Years, quarter and FY labels and section numbers are not
      figures. Rounding is allowed: 12.34 in the facts covers 12.3 and 12.
+  4. Live figures (task #764, plan A5): every price-moved figure marked in the report (<span class="lv" data-lv="...">) is a mark the site can
+     fill (finlit/learn/figures.py), and filled with the fact file's own figures it reads exactly as written, so the report says on the day it is
+     added what it was written to say. A report with no marks gets a warning (its prices would never move: STANDARD.md, "Live figures").
 """
 from __future__ import annotations
 
@@ -22,7 +25,7 @@ from typing import Any, Dict, Iterable, List, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finlit.learn import checks, sanitize   # noqa: E402
+from finlit.learn import checks, figures, sanitize   # noqa: E402
 
 REQUIRED = ("key", "overview", "demand", "money", "quarter", "peer", "profit", "bs", "drivers", "policy", "val", "risk", "watch", "cos", "faq",
             "gloss", "meth")
@@ -143,6 +146,24 @@ def depth(doc: Dict[str, Any]) -> List[str]:
     return out
 
 
+def live_marks(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], int]:
+    """Every live figure mark: readable, and with the fact file's figures it reads as written. Returns (errors, marks)."""
+    rows = facts.get("companies") or []
+    figs = {"as_of": facts.get("as_of"), "group": figures.group_of(rows), "companies": figures.companies_of(rows)}
+    out, n = [], 0
+    for s in doc["sections"]:
+        for where, h in (("lead", s.get("lead")), ("body", s.get("body_html"))):
+            for key, was in figures.marks(h or ""):
+                n += 1
+                if not figures.check_key(key):
+                    out.append(f"{s['key']} {where}: a live figure mark the site cannot read: {key!r}")
+                    continue
+                now = figures.text_for(key, figs)
+                if now != was:
+                    out.append(f"{s['key']} {where}: live figure {key} reads {now!r} with the fact file's figures, written {was!r}")
+    return out, n
+
+
 def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Dict[str, int]]:
     doc = json.loads(report.read_text(encoding="utf-8"))
     facts_path = facts_path or (Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts" / f"{doc['doc_id']}.json")
@@ -152,7 +173,11 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
         (errors if line.startswith("error") else warns).append(line)
     errors += depth(doc)
     errors += audit_numbers(doc, facts)
-    stats = {"sections": len(doc["sections"]), "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),
+    live_errors, marks = live_marks(doc, facts)
+    errors += live_errors
+    if not marks:
+        warns.append("warn: no live figure marks: its prices and returns stay as written (scripts/deep_report_live.py marks them)")
+    stats = {"sections": len(doc["sections"]), "live_marks": marks, "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),
              "tables": sum((s.get("body_html") or "").count("<table") for s in doc["sections"])}
     return errors, warns, stats
 

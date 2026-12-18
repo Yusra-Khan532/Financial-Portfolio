@@ -9,7 +9,7 @@ const SHORT: Record<string, string> = {
   "/premium/report": "Premium reports", "/eps-calculator": "P/E, EPS & PEG calculator", "/dcf-calculator": "DCF calculator", "/sip-calculator": "SIP calculator", "/xirr-calculator": "XIRR calculator",
   "/graphs": "Chart builder", "/graphs/advanced": "Correlation charts", "/fii-dii": "FII & DII", "/macro": "India economy",
   "/results": "Results", "/results/quarter": "Results", "/ipo": "IPO", "/news": "News & filings", "/news/journal": "News Journal",
-  "/funds/screener": "Mutual fund screener", "/funds": "Mutual funds", "/etfs": "ETFs", "/holdings": "Equity portfolio", "/mf-portfolio": "MF portfolio", "/etf-portfolio": "ETF portfolio", "/watchlist": "Watchlists",
+  "/funds/screener": "Mutual fund screener", "/funds/compare": "Mutual fund compare", "/funds": "Mutual funds", "/etfs": "ETFs", "/holdings": "Equity portfolio", "/mf-portfolio": "MF portfolio", "/etf-portfolio": "ETF portfolio", "/watchlist": "Watchlists",
 };
 /** Pages that exist but are not in the menus. */
 const EXTRA: Record<string, string> = {
@@ -19,6 +19,10 @@ const EXTRA: Record<string, string> = {
   "/world/sectors": "Sector heat",   // task #642: Global Desk Part 17 (its name for the page header and FinLit AI)
   "/world/alerts": "Global Desk alerts", "/world/digest": "Exposure digest",   // task #648: Global Desk Part 19 (members; behind world_desk and world_alerts)
 };
+
+/** Task #751 (B1): pages whose menu words differ from their own name. The Mutual funds menu says "Compare funds" (the change spec's words);
+ *  the page keeps the name task #544 gave it, so feedback, the page header and FinLit AI still call it "Mutual fund compare". */
+const OWN_NAME: Record<string, string> = { "/funds/compare": "Mutual fund compare" };
 
 // Task #553: every page the header lists (lib/nav HEADER_ITEMS), the Plans page and FAQs among them.
 const ALL: NavItem[] = HEADER_ITEMS;
@@ -51,6 +55,7 @@ export function realValue(v: unknown): boolean {
 export function pageNameFor(pathname: string): string {
   const b = base(pathname) || "/";
   if (b === "/") return "Home";
+  if (b in OWN_NAME) return OWN_NAME[b];
   const exact = ALL.find((x) => x.to === b);
   if (exact) return exact.label;
   if (b in EXTRA) return EXTRA[b];

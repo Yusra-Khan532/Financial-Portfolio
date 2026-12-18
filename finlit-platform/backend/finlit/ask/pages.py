@@ -1122,7 +1122,7 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
         elif name == "get_ipo_calendar":
             add("/ipo", "IPO calendar")
         elif name == "get_bulk_block_deals":
-            add("/news?desk=deals", "Bulk & block deals")
+            add("/markets/block-bulk-deals", "Block and Bulk Deals")   # task #751 E1: the deals' Markets page
         elif name == "get_my_portfolio":
             add("/holdings", "Your Equity portfolio")
         elif name == "get_my_funds":
