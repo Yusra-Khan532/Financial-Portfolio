@@ -50,6 +50,9 @@ async def test_the_nightly_build_and_the_public_reads(app, anon):  # noqa: F811
               "The monsoon delayed demand."])]
     async with store_.pool.acquire() as conn:
         for link, sym, kind, filed, texts in pages:
+            # each passage's document first (doc_passages.link references document_pages since main's foreign key)
+            await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ($1, $2, $3, $4, '[]') ON CONFLICT (link) DO NOTHING",
+                               link, sym, kind, filed)
             for i, t in enumerate(texts, 1):
                 await conn.execute("INSERT INTO doc_passages (link, symbol, kind, filed, page, part, text) VALUES ($1, $2, $3, $4, $5, 0, $6)", link, sym, kind, filed, i, t)
     assert await C.has_work(store_) is True
