@@ -3,7 +3,7 @@
  "industry": "Finance",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T09:03:15+00:00",
+ "fetched_at": "2026-12-18T11:13:20+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -1065,29 +1065,38 @@
  },
  "aggregate": {
   "listed_twice": [],
-  "companies": 292,
-  "companies_100cr_plus": 95,
-  "total_value_cr": 1860864,
-  "total_value_text": "18,60,864",
-  "top5_share_pct": 68.4,
-  "top10_share_pct": 82.4,
-  "median_pe": 16.2,
+  "companies": 291,
+  "companies_100cr_plus": 94,
+  "total_value_cr": 1835372,
+  "total_value_text": "18,35,372",
+  "top5_share_pct": 69.3,
+  "top10_share_pct": 83.5,
+  "no_longer_listed": [
+   {
+    "symbol": "PEL",
+    "into": "PIRAMALFIN",
+    "why": "Piramal Enterprises merged into Piramal Finance (effective 16 Sep 2025; record date 23 Sep 2025, from which it stopped trading).",
+    "source": "Piramal Finance's Regulation 51 intimation of 16 Sep 2025 ('PEL is merged with the Company and dissolved without being wound up'): https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/composite-scheme-of-arrangement-2024/regulation-51-disclosure-effective-date-pfl-s.pdf"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "median_pe": 15.9,
   "median_pb": 1.4,
-  "median_roe": 10.0,
+  "median_roe": 10.2,
   "median_roce": 9.3,
-  "median_operating_margin": 60.7,
-  "median_sales_cagr": 21.5,
-  "median_profit_cagr": 22.7,
-  "median_return_1y": -6.9,
+  "median_operating_margin": 61.1,
+  "median_sales_cagr": 21.8,
+  "median_profit_cagr": 22.4,
+  "median_return_1y": -7.2,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.1,
-  "median_pe_ttm": 19.9,
-  "with_pe_ttm": 18,
-  "rose_1y": 37,
+  "median_pe_ttm": 18.9,
+  "with_pe_ttm": 24,
+  "rose_1y": 36,
   "fell_1y": 45,
-  "with_return_1y": 82,
+  "with_return_1y": 81,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 86,
+  "with_pe": 85,
   "pe_stored_differs": [
    {
     "symbol": "SHRIRAMFIN",
@@ -1120,6 +1129,24 @@
     "differs_pct": 3.7
    },
    {
+    "symbol": "FEDFINA",
+    "pe_stored": 10.99,
+    "pe_ttm": 10.72,
+    "differs_pct": 2.5
+   },
+   {
+    "symbol": "MASFIN",
+    "pe_stored": 11.21,
+    "pe_ttm": 10.85,
+    "differs_pct": 3.3
+   },
+   {
+    "symbol": "SGFIN",
+    "pe_stored": 21.39,
+    "pe_ttm": 22.7,
+    "differs_pct": -5.8
+   },
+   {
     "symbol": "MUFIN",
     "pe_stored": 53.29,
     "pe_ttm": 54.87,
@@ -1134,49 +1161,49 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 17,
+   "companies": 24,
    "revenue": [
-    87996.3,
-    92429.2,
-    96530.2,
-    102695.6,
-    108280.9
+    90753.4,
+    95167.7,
+    99509.2,
+    105786.8,
+    111625.9
    ],
    "net_profit": [
-    16789.9,
-    16954.1,
-    20852.9,
-    22973.7,
-    23801.8
+    17545.3,
+    17664.2,
+    21642.8,
+    23769.7,
+    24589.4
    ],
    "revenue_text": [
-    "87,996",
-    "92,429",
-    "96,530",
-    "1,02,696",
-    "1,08,281"
+    "90,753",
+    "95,168",
+    "99,509",
+    "1,05,787",
+    "1,11,626"
    ],
    "net_profit_text": [
-    "16,790",
-    "16,954",
-    "20,853",
-    "22,974",
-    "23,802"
+    "17,545",
+    "17,664",
+    "21,643",
+    "23,770",
+    "24,589"
    ],
-   "revenue_yoy_pct": 23.1,
-   "revenue_qoq_pct": 5.4,
-   "net_profit_yoy_pct": 41.8,
-   "net_profit_qoq_pct": 3.6,
+   "revenue_yoy_pct": 23.0,
+   "revenue_qoq_pct": 5.5,
+   "net_profit_yoy_pct": 40.1,
+   "net_profit_qoq_pct": 3.4,
    "op_margin_pct": [
-    65.9,
-    64.9,
-    67.3,
-    69.0,
-    69.2
+    65.7,
+    64.7,
+    67.0,
+    68.7,
+    68.9
    ]
   },
-  "quarter_profit_grew": 16,
-  "quarter_profit_fell": 1,
+  "quarter_profit_grew": 21,
+  "quarter_profit_fell": 2,
   "quarter_in_loss": 0
  },
  "companies": [
@@ -1216,7 +1243,7 @@
    "pe_ttm": 31.15,
    "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 36.3
+   "share_of_value_pct": 36.8
   },
   {
    "symbol": "SHRIRAMFIN",
@@ -1254,7 +1281,7 @@
    "pe_ttm": 16.04,
    "pe_stored_vs_ttm_pct": -9.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 10.9
+   "share_of_value_pct": 11.1
   },
   {
    "symbol": "CHOLAFIN",
@@ -1292,7 +1319,7 @@
    "pe_ttm": 24.01,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.0
+   "share_of_value_pct": 8.1
   },
   {
    "symbol": "TATACAP",
@@ -1330,7 +1357,7 @@
    "pe_ttm": 24.39,
    "pe_stored_vs_ttm_pct": -1.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 7.8
+   "share_of_value_pct": 7.9
   },
   {
    "symbol": "MUTHOOTFIN",
@@ -1368,7 +1395,7 @@
    "pe_ttm": 8.1,
    "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 5.3
+   "share_of_value_pct": 5.4
   },
   {
    "symbol": "LTF",
@@ -1406,7 +1433,7 @@
    "pe_ttm": 19.6,
    "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.6
+   "share_of_value_pct": 3.7
   },
   {
    "symbol": "SBICARD",
@@ -1444,7 +1471,7 @@
    "pe_ttm": 20.26,
    "pe_stored_vs_ttm_pct": 1.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.8
+   "share_of_value_pct": 2.9
   },
   {
    "symbol": "POONAWALLA",
@@ -1482,7 +1509,7 @@
    "pe_ttm": 46.61,
    "pe_stored_vs_ttm_pct": -9.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 2.7
+   "share_of_value_pct": 2.8
   },
   {
    "symbol": "SUNDARMFIN",
@@ -1558,7 +1585,7 @@
    "pe_ttm": 24.89,
    "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.3
+   "share_of_value_pct": 2.4
   },
   {
    "symbol": "HDBFS",
@@ -1673,39 +1700,6 @@
    "pe_stored_vs_ttm_pct": 3.7,
    "pe_stored_differs": true,
    "share_of_value_pct": 2.0
-  },
-  {
-   "symbol": "PEL",
-   "isin": null,
-   "name": "Piramal Enterprises Ltd",
-   "market_cap": 25492.17,
-   "pe": 43.81,
-   "pb": 0.94,
-   "roe": 2.14,
-   "roce": 6.45,
-   "dividend_yield": 0.98,
-   "debt_to_equity": null,
-   "sales_cagr": -4.71,
-   "profit_cagr": 82.42,
-   "operating_margin": 52.96,
-   "return_1y": 7.46,
-   "ret_3m": -0.59,
-   "ret_6m": 12.86,
-   "pct_from_high": 16.03,
-   "sector": "Financial Services",
-   "market_cap_text": "25,492",
-   "cls_macro": "Financial Services",
-   "cls_sector": "Financial Services",
-   "nse_sector": "Financial Services",
-   "cls_industry": "Finance",
-   "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 1.4
   },
   {
    "symbol": "CGCL",
@@ -1847,8 +1841,13 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1880,10 +1879,15 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 1117.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.4,
+   "pe_stored_vs_ttm_pct": 2.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.6
   },
@@ -1951,10 +1955,15 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 265.44,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 25.35,
+   "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -1984,10 +1993,15 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 663.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.6,
+   "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -2017,12 +2031,17 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "ttm_net_profit": 433.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.72,
+   "pe_stored_vs_ttm_pct": 2.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3
   },
   {
    "symbol": "MASFIN",
@@ -2050,11 +2069,16 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 417.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.85,
+   "pe_stored_vs_ttm_pct": 3.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -2083,11 +2107,16 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 187.22,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.7,
+   "pe_stored_vs_ttm_pct": -5.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -12511,25 +12540,6 @@
    "pe_ttm": 10.18
   },
   {
-   "symbol": "PEL",
-   "name": "Piramal Enterprises Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
-  },
-  {
    "symbol": "CGCL",
    "name": "Capri Global Capital Ltd",
    "unit": "₹ Cr",
@@ -12912,18 +12922,124 @@
    "name": "Mrugesh Trading Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.0,
+    3.8,
+    6.5,
+    0.4,
+    1.7
+   ],
+   "operating_profit": [
+    -0.0,
+    0.3,
+    -1.6,
+    -0.2,
+    -0.2
+   ],
+   "net_profit": [
+    -0.0,
+    0.3,
+    -0.5,
+    0.1,
+    0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    1.1,
+    0.3,
+    0.5
+   ],
+   "total_income": [
+    1.0,
+    3.8,
+    7.6,
+    0.7,
+    2.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 74.5,
+   "revenue_qoq_pct": 297.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -3.1,
+    9.1,
+    -24.3,
+    -44.2,
+    -14.0
+   ],
+   "revenue_text": [
+    "1",
+    "4",
+    "7",
+    "0",
+    "2"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "−1",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "4",
+    "8",
+    "1",
+    "2"
+   ],
+   "total_income_yoy_pct": 123.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    null,
+    null,
+    20,
+    11
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    2.0,
+    -11.6
+   ],
+   "ttm_net_profit": -0.02,
    "pe_ttm": null
   },
   {
@@ -12931,19 +13047,120 @@
    "name": "Five-Star Business Finance Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    799.4,
+    815.1,
+    817.0,
+    829.0,
+    858.5
+   ],
+   "operating_profit": [
+    563.9,
+    559.8,
+    539.5,
+    532.9,
+    535.7
+   ],
+   "net_profit": [
+    286.1,
+    277.0,
+    269.3,
+    271.4,
+    299.3
+   ],
+   "other_income": [
+    7.1,
+    7.2,
+    9.1,
+    9.8,
+    16.6
+   ],
+   "total_income": [
+    806.5,
+    822.2,
+    826.1,
+    838.7,
+    875.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.4,
+   "revenue_qoq_pct": 3.6,
+   "net_profit_yoy_pct": 4.6,
+   "op_margin_pct": [
+    70.5,
+    68.7,
+    66.0,
+    64.3,
+    62.4
+   ],
+   "revenue_text": [
+    "799",
+    "815",
+    "817",
+    "829",
+    "858"
+   ],
+   "net_profit_text": [
+    "286",
+    "277",
+    "269",
+    "271",
+    "299"
+   ],
+   "other_income_text": [
+    "7",
+    "7",
+    "9",
+    "10",
+    "17"
+   ],
+   "total_income_text": [
+    "806",
+    "822",
+    "826",
+    "839",
+    "875"
+   ],
+   "total_income_yoy_pct": 8.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1529,
+    2183,
+    2848,
+    3218
+   ],
+   "net_profit_yearly": [
+    604,
+    836,
+    1072,
+    1099
+   ],
+   "operating_profit_yearly": [
+    1088,
+    1597,
+    2111,
+    2209
+   ],
+   "op_margin_yearly_pct": [
+    71.2,
+    73.1,
+    74.1,
+    68.6
+   ],
+   "ttm_net_profit": 1117.03,
+   "pe_ttm": 9.4
   },
   {
    "symbol": "SBFC",
@@ -13070,80 +13287,616 @@
    "name": "Paisalo Digital Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    224.0,
+    240.1,
+    260.9,
+    260.3,
+    277.3
+   ],
+   "operating_profit": [
+    168.9,
+    187.4,
+    189.3,
+    202.1,
+    222.6
+   ],
+   "net_profit": [
+    51.5,
+    66.3,
+    72.2,
+    61.3,
+    65.6
+   ],
    "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "total_income": [
+    224.0,
+    240.1,
+    260.9,
+    260.3,
+    277.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.8,
+   "revenue_qoq_pct": 6.5,
+   "net_profit_yoy_pct": 27.4,
+   "op_margin_pct": [
+    75.4,
+    78.1,
+    72.6,
+    77.6,
+    80.3
+   ],
+   "revenue_text": [
+    "224",
+    "240",
+    "261",
+    "260",
+    "277"
+   ],
+   "net_profit_text": [
+    "52",
+    "66",
+    "72",
+    "61",
+    "66"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "224",
+    "240",
+    "261",
+    "260",
+    "277"
+   ],
+   "total_income_yoy_pct": 23.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    392,
+    473,
+    659,
+    771,
+    944
+   ],
+   "net_profit_yearly": [
+    79,
+    94,
+    179,
+    200,
+    237
+   ],
+   "operating_profit_yearly": [
+    294,
+    343,
+    514,
+    601,
+    706
+   ],
+   "op_margin_yearly_pct": [
+    75.1,
+    72.4,
+    78.1,
+    78.0,
+    74.8
+   ],
+   "revenue_cagr_4y_pct": 24.5,
+   "ttm_net_profit": 265.44,
+   "pe_ttm": 25.35
   },
   {
    "symbol": "BENGALASM",
    "name": "Bengal & Assam Company Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    642.4,
+    531.2,
+    630.2,
+    633.0,
+    737.8
+   ],
+   "operating_profit": [
+    191.1,
+    37.5,
+    53.9,
+    98.2,
+    181.6
+   ],
+   "net_profit": [
+    218.9,
+    153.9,
+    203.0,
+    186.6,
+    119.7
+   ],
+   "other_income": [
+    38.7,
+    32.8,
+    19.7,
+    25.0,
+    53.2
+   ],
+   "total_income": [
+    681.1,
+    563.9,
+    649.8,
+    658.0,
+    791.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.9,
+   "revenue_qoq_pct": 16.6,
+   "net_profit_yoy_pct": -45.3,
+   "op_margin_pct": [
+    29.8,
+    7.1,
+    8.6,
+    15.5,
+    24.6
+   ],
+   "revenue_text": [
+    "642",
+    "531",
+    "630",
+    "633",
+    "738"
+   ],
+   "net_profit_text": [
+    "219",
+    "154",
+    "203",
+    "187",
+    "120"
+   ],
+   "other_income_text": [
+    "39",
+    "33",
+    "20",
+    "25",
+    "53"
+   ],
+   "total_income_text": [
+    "681",
+    "564",
+    "650",
+    "658",
+    "791"
+   ],
+   "total_income_yoy_pct": 16.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13576,
+    16492,
+    12917,
+    2128,
+    2377
+   ],
+   "net_profit_yearly": [
+    628,
+    938,
+    3892,
+    732,
+    823
+   ],
+   "operating_profit_yearly": [
+    1297,
+    1589,
+    1874,
+    401,
+    383
+   ],
+   "op_margin_yearly_pct": [
+    9.6,
+    9.6,
+    14.5,
+    18.9,
+    16.1
+   ],
+   "revenue_cagr_4y_pct": -35.3,
+   "ttm_net_profit": 663.31,
+   "pe_ttm": 9.6
   },
   {
    "symbol": "FEDFINA",
    "name": "Fedbank Financial Services Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    535.4,
+    555.2,
+    616.5,
+    669.9,
+    719.4
+   ],
+   "operating_profit": [
+    333.8,
+    339.7,
+    388.3,
+    440.1,
+    481.4
+   ],
+   "net_profit": [
+    80.2,
+    87.9,
+    100.5,
+    114.4,
+    130.8
+   ],
+   "other_income": [
+    0.6,
+    0.7,
+    1.0,
+    0.3,
+    0.4
+   ],
+   "total_income": [
+    536.0,
+    555.9,
+    617.5,
+    670.2,
+    719.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.4,
+   "revenue_qoq_pct": 7.4,
+   "net_profit_yoy_pct": 63.1,
+   "op_margin_pct": [
+    62.3,
+    61.2,
+    63.0,
+    65.7,
+    66.9
+   ],
+   "revenue_text": [
+    "535",
+    "555",
+    "616",
+    "670",
+    "719"
+   ],
+   "net_profit_text": [
+    "80",
+    "88",
+    "101",
+    "114",
+    "131"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "536",
+    "556",
+    "617",
+    "670",
+    "720"
+   ],
+   "total_income_yoy_pct": 34.3,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1179,
+    1577,
+    2036,
+    2224
+   ],
+   "net_profit_yearly": [
+    180,
+    245,
+    225,
+    344
+   ],
+   "operating_profit_yearly": [
+    null,
+    999,
+    1162,
+    1392
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    63.4,
+    57.1,
+    62.6
+   ],
+   "ttm_net_profit": 433.57,
+   "pe_ttm": 10.72
   },
   {
    "symbol": "MASFIN",
    "name": "MAS Financial Services Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    480.2,
+    506.8,
+    542.5,
+    562.5,
+    589.4
+   ],
+   "operating_profit": [
+    346.4,
+    363.7,
+    372.9,
+    386.6,
+    406.5
+   ],
+   "net_profit": [
+    90.3,
+    92.2,
+    103.1,
+    108.5,
+    113.3
+   ],
+   "other_income": [
+    2.1,
+    1.1,
+    2.9,
+    -0.5,
+    2.4
+   ],
+   "total_income": [
+    482.3,
+    507.8,
+    545.4,
+    561.9,
+    591.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.7,
+   "revenue_qoq_pct": 4.8,
+   "net_profit_yoy_pct": 25.4,
+   "op_margin_pct": [
+    72.1,
+    71.8,
+    68.7,
+    68.7,
+    69.0
+   ],
+   "revenue_text": [
+    "480",
+    "507",
+    "542",
+    "562",
+    "589"
+   ],
+   "net_profit_text": [
+    "90",
+    "92",
+    "103",
+    "108",
+    "113"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "3",
+    "−1",
+    "2"
+   ],
+   "total_income_text": [
+    "482",
+    "508",
+    "545",
+    "562",
+    "592"
+   ],
+   "total_income_yoy_pct": 22.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    690,
+    988,
+    1279,
+    1596,
+    1995
+   ],
+   "net_profit_yearly": [
+    159,
+    203,
+    251,
+    310,
+    371
+   ],
+   "operating_profit_yearly": [
+    556,
+    768,
+    984,
+    1185,
+    1417
+   ],
+   "op_margin_yearly_pct": [
+    80.6,
+    77.7,
+    76.9,
+    74.3,
+    71.0
+   ],
+   "revenue_cagr_4y_pct": 30.4,
+   "ttm_net_profit": 417.06,
+   "pe_ttm": 10.85
   },
   {
    "symbol": "SGFIN",
    "name": "SG Finserve Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    74.7,
+    86.3,
+    105.4,
+    136.1,
+    160.9
+   ],
+   "operating_profit": [
+    68.8,
+    79.6,
+    99.1,
+    125.9,
+    147.8
+   ],
+   "net_profit": [
+    28.4,
+    32.5,
+    42.3,
+    53.7,
+    58.8
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.2,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    74.7,
+    86.3,
+    105.7,
+    136.1,
+    161.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 115.4,
+   "revenue_qoq_pct": 18.2,
+   "net_profit_yoy_pct": 107.0,
+   "op_margin_pct": [
+    92.0,
+    92.3,
+    94.0,
+    92.5,
+    91.8
+   ],
+   "revenue_text": [
+    "75",
+    "86",
+    "105",
+    "136",
+    "161"
+   ],
+   "net_profit_text": [
+    "28",
+    "32",
+    "42",
+    "54",
+    "59"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "75",
+    "86",
+    "106",
+    "136",
+    "161"
+   ],
+   "total_income_yoy_pct": 115.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2,
+    41,
+    190,
+    171,
+    333
+   ],
+   "net_profit_yearly": [
+    1,
+    18,
+    79,
+    82,
+    128
+   ],
+   "operating_profit_yearly": [
+    1,
+    33,
+    166,
+    139,
+    306
+   ],
+   "op_margin_yearly_pct": [
+    44.8,
+    79.5,
+    87.7,
+    81.3,
+    91.9
+   ],
+   "revenue_cagr_4y_pct": 263.0,
+   "ttm_net_profit": 187.22,
+   "pe_ttm": 22.7
+  },
+  {
+   "symbol": "NORTHARC",
+   "name": "Northern Arc Capital Ltd",
    "unit": "₹ Cr",
    "lender": false,
    "quarters": [],
