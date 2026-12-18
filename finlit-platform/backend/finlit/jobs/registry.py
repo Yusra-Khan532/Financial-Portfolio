@@ -681,6 +681,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "(/api/jobs/filing-day)"),
         # task #773 (FinLit AI plan C0, FinEdge ends 20 Dec 2026): the day's announcements counted from FinEdge, the data platform and FinLit's
         # store, every evening hour, so the switch of the Announcements dataset is decided on measured numbers; two small requests a run
+        # FinLit AI plan A7 part 1 (task #828): each Global Desk story the gate kept, written as a dated, sourced "What changed" line in every
+        # Learn industry and sub-industry document its driver rules reach; only while the world_desk switch is on (closed: the lines are held).
+        Job("world-lines", ("world-lines",), cls="light", priority=59, max_runtime_min=8, weight_mb=120, stall_min=6,
+            time_rule=FILING_HOURS, sla=Sla("none"), resumable=True, catchup=True, max_attempts=3, probe="world-lines", min_gap_min=60,
+            what="World updates in the Learn documents (plan A7, finlit/world_lines.py): each story the Global Desk's gate kept in the last 7 days "
+                 "(a top-tier story only once its card is published), one line in each industry and sub-industry document the desk's active driver "
+                 "rules reach (headline, outlet, date, the channel and what the rule says it tends to do), at most 3 a document a day, checked like "
+                 "every Learn line; at most hourly, outside market hours and the sector job's hours; nothing while the world_desk switch is off"),
         Job("filing-feed-check", ("filing-feed-check",), cls="light", priority=57, max_runtime_min=10, weight_mb=150, stall_min=8,
             time_rule=FEED_CHECK_HOURS, sla=Sla("none"), resumable=True, catchup=True, max_attempts=3, probe="filing-feed", min_gap_min=55,
             what="The filing feed after FinEdge (task #773, docs/finlit-ai/PLAN.md C0): the day's and yesterday's market-wide announcements asked "
