@@ -11210,7 +11210,7 @@
      "Tata AutoComp",
      "TACO"
     ],
-    "site": null
+    "site": "https://www.tataautocomp.com"
    },
    {
     "key": "brakes_india",
@@ -11225,7 +11225,7 @@
     "aliases": [
      "Brakes India"
     ],
-    "site": null
+    "site": "https://www.brakesindia.com"
    },
    {
     "key": "yazaki",
@@ -11256,7 +11256,7 @@
      "Lucas-TVS",
      "Lucas TVS"
     ],
-    "site": null
+    "site": "https://lucas-tvs.com"
    }
   ],
   "figures": [
@@ -11419,54 +11419,54 @@
    {
     "company": "taco",
     "measure": "revenue",
-    "label": "Revenue, year (Crisil Ratings-adjusted)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 15866,
+    "label": "Revenue from contracts with customers, year (consolidated; Directors' Report table, Rs. in Crs)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 21921.29,
     "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataAutocompSystemsLimited_August%2031_%202026_RR_404205.html",
-    "page": null,
-    "quote": "Revenue Rs crore 15,866 16,387"
+    "source_kind": "annual_report",
+    "link": "https://www.tataautocomp.com/wp-content/uploads/2026/10/FY-2025-26-Annual-Report.pdf",
+    "page": 19,
+    "quote": "Revenue from contracts with customers 4,484.39 3,958.86 21,921.29 12,934.97"
    },
    {
     "company": "taco",
     "measure": "net_profit",
-    "label": "Profit after tax, year (Crisil Ratings-adjusted)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 876,
+    "label": "Profit attributable to owners of the company, year (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 906.4,
     "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataAutocompSystemsLimited_August%2031_%202026_RR_404205.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 876 1,530"
+    "source_kind": "annual_report",
+    "link": "https://www.tataautocomp.com/wp-content/uploads/2026/10/FY-2025-26-Annual-Report.pdf",
+    "page": 19,
+    "quote": "The consolidated income for FY2025-2026 is Rs. 22,266.05 Cr (FY 2024-2025 Rs. 13,095.25 Cr) with a profit attributable to owners of the Company is Rs. 906.40 Cr (FY 2024-2025 profit attributable to owners Rs. 592.25 Cr)."
    },
    {
     "company": "brakes_india",
     "measure": "revenue",
-    "label": "Consolidated revenue, year",
+    "label": "Revenue from operations, year (standalone audited statement of profit and loss, ₹ in lakhs: ₹7,895.23 Cr)",
     "period": "FY26",
     "period_end": "2026-03-31",
-    "value": 8427,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BrakesIndiaPrivateLimited_September%2023_%202026_RR_402900.html",
-    "page": null,
-    "quote": "Brakes India’s consolidated revenue witnessed on-year growth of 12% reaching Rs 8427 crore in fiscal 2026"
+    "value": 789523,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.brakesindia.com/wp-content/uploads/2026/10/Brakes-Notice-to-unsecured-creditors.pdf",
+    "page": 175,
+    "quote": "Revenue from operations 22 789523 708070"
    },
    {
     "company": "brakes_india",
     "measure": "net_profit",
-    "label": "Profit after tax, year (Crisil Ratings-adjusted)",
+    "label": "Profit for the year (standalone audited statement of profit and loss, ₹ in lakhs: ₹737.37 Cr)",
     "period": "FY26",
     "period_end": "2026-03-31",
-    "value": 794,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BrakesIndiaPrivateLimited_September%2023_%202026_RR_402900.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 794 672"
+    "value": 73737,
+    "unit": "rupees lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.brakesindia.com/wp-content/uploads/2026/10/Brakes-Notice-to-unsecured-creditors.pdf",
+    "page": 175,
+    "quote": "Profit for the year 73737 62674"
    },
    {
     "company": "yazaki",
@@ -11497,28 +11497,15 @@
    {
     "company": "lucas_tvs",
     "measure": "revenue",
-    "label": "Revenue, year (Crisil Ratings-adjusted)",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": 4574,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/Lucas_TVSLimited_October%2022_%202024_RR_353423.html",
-    "page": null,
-    "quote": "Revenue Rs crore 4574 4185"
-   },
-   {
-    "company": "lucas_tvs",
-    "measure": "net_profit",
-    "label": "Profit after tax, year",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": 176,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/Lucas_TVSLimited_October%2022_%202024_RR_353423.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 176 168"
+    "label": "Turnover, year (as defined in the Companies Act, 2013; form MGT-7 filed with the MCA for FY25, in rupees: ₹3,460.86 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 34608609240,
+    "unit": "rupees",
+    "source_kind": "mca_master",
+    "link": "https://lucas-tvs.com/wp-content/uploads/2026/08/mgt-7_2025.pdf",
+    "page": 9,
+    "quote": "Turnover 34608609240"
    }
   ],
   "status": "ok",
