@@ -356,7 +356,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.readiness = ready_mod.Readiness()   # /api/ping?ready=1 answers 503 until the start-up warm-up is done (at most READY_MAX_S)
-        app.state.store = store or await Store.connect(settings, acquire_timeout=5)
+        from .store import WEB_IDLE_S, IDLE_CONNECTION_SECONDS, keep_warm, serverless_host
+        warm_db = not serverless_host(settings.database_url) and os.environ.get("WEB_DB_WARM", "1") != "0"   # 18 Dec 2026: see store.py, 'The website's database connections'
+        app.state.store = store or await Store.connect(settings, acquire_timeout=5, patient=True, idle_seconds=WEB_IDLE_S if warm_db else IDLE_CONNECTION_SECONDS)
         from .hotcache import CACHE
         CACHE.clear()   # answers kept by an earlier start (another database in the tests) are never served
         from . import dataplatform
@@ -434,7 +436,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from . import hostwatch
             if hostwatch.enabled():
                 host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
+        db_warm = asyncio.create_task(keep_warm(app.state.store.pool)) if store is None and warm_db else None   # sign-in never waits for a new connection
         yield
+        if db_warm:
+            db_warm.cancel()
         if host_watch:
             host_watch.cancel()
         if loop_watch:
