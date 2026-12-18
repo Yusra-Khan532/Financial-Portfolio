@@ -136,8 +136,8 @@ def site_checks(doc: Dict[str, Any], facts: Any = None) -> List[str]:
     for s in doc["sections"]:
         sec = dict(s, body_html=sanitize.clean(s.get("body_html") or ""), lead=sanitize.clean(s.get("lead") or ""))
         for i in checks.run_section(doc["doc_id"], sec):
-            if i.rule == "official_source" and any(f"official source: {h} " in i.what or i.what.endswith(f"official source: {h}") or
-                                                   f": {h} (" in i.what for h in own if h):
+            m = re.search(r"official source: ([A-Za-z0-9.-]+)", i.what) if i.rule == "official_source" else None
+            if m and _u._on(m.group(1).lower().removeprefix("www."), tuple(h for h in own if h)):     # its own site or a part of it
                 continue
             out.append(f"{i.level}: {i.where}: {i.what} [{i.rule}]")
     return out

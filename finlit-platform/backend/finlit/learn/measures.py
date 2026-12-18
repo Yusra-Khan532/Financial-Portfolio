@@ -106,16 +106,6 @@ OVERLAP: List[Dict[str, str]] = [
             "its market value include Cholamandalam Investment's (and Cholamandalam MS General Insurance's).",
      "source": "Cholamandalam Financial Holdings, audited results for the quarter and year ended 31 Mar 2026, page 7, note 2: 'Cholamandalam "
                "Investment and Finance Company Limited (CIFCL) Subsidiary': https://files.cholamandalam.com/cholafhl/SE_Results_1_3970b422b9.pdf"},
-    {"leave_out": "BHARATCOAL", "inside": "COALINDIA",
-     "why": "Bharat Coking Coal is a subsidiary of Coal India: Coal India's consolidated results and its market value include Bharat Coking Coal's.",
-     "source": "Ministry of Coal, coal statistics (coal.gov.in): Bharat Coking Coal listed under Coal India; found by A3 batch 1 (task #778)"},
-    {"leave_out": "BHARTIHEXA", "inside": "BHARTIARTL",
-     "why": "Bharti Hexacom is Bharti Airtel's mobile business in Rajasthan and the North East, a subsidiary: Airtel's consolidated results and its market value include Bharti Hexacom's.",
-     "source": "FinLit pack v44, telecom ('Airtel's mobile business in Rajasthan and the North East'); Bharti Airtel's consolidated results; found by A3 batch 2 (task #803)"},
-    {"leave_out": "NTPCGREEN", "inside": "NTPC",
-     "why": "NTPC Green Energy is NTPC's renewable arm, a subsidiary (NTPC's promoter group holds 89.01%): NTPC's consolidated results and its market "
-            "value include NTPC Green Energy's.",
-     "source": "FinLit shareholding data (promoter 89.01%, Sep 2026); NTPC's consolidated results; found by A3 batch 3 (task #810)"},
     {"leave_out": "SADBHAV", "inside": "SADBHIN",
      "why": "Sadbhav Engineering holds 69.68% of Sadbhav Infrastructure Project, its road-assets subsidiary: Sadbhav Engineering's consolidated "
             "results and its market value include it, so in a group holding both the holding company is left out.",
@@ -131,6 +121,16 @@ OVERLAP: List[Dict[str, str]] = [
             "market value include Britannia's.",
      "source": "FinLit pack v44, food products ('Holding company that controls Britannia'); Bombay Burmah's consolidated results; found by A3 batch 4 "
                "(task #817)"},
+    {"leave_out": "BHARATCOAL", "inside": "COALINDIA",
+     "why": "Bharat Coking Coal is a subsidiary of Coal India: Coal India's consolidated results and its market value include Bharat Coking Coal's.",
+     "source": "Ministry of Coal, coal statistics (coal.gov.in): Bharat Coking Coal listed under Coal India; found by A3 batch 1 (task #778)"},
+    {"leave_out": "BHARTIHEXA", "inside": "BHARTIARTL",
+     "why": "Bharti Hexacom is Bharti Airtel's mobile business in Rajasthan and the North East, a subsidiary: Airtel's consolidated results and its market value include Bharti Hexacom's.",
+     "source": "FinLit pack v44, telecom ('Airtel's mobile business in Rajasthan and the North East'); Bharti Airtel's consolidated results; found by A3 batch 2 (task #803)"},
+    {"leave_out": "NTPCGREEN", "inside": "NTPC",
+     "why": "NTPC Green Energy is NTPC's renewable arm, a subsidiary (NTPC's promoter group holds 89.01%): NTPC's consolidated results and its market "
+            "value include NTPC Green Energy's.",
+     "source": "FinLit shareholding data (promoter 89.01%, Sep 2026); NTPC's consolidated results; found by A3 batch 3 (task #810)"},
 ]
 # Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 

@@ -86,3 +86,23 @@ def test_an_industry_total_is_sourced_from_an_official_host_only():
 def test_a_figure_in_a_table_row_is_found_between_its_neighbours():
     assert unlisted._quote_has("PAT 466 505 343", 505) and not unlisted._quote_has("PAT 466 505 343", 50)
     assert unlisted._quote_has("TOTAL (CI+CII) 1,549,980,831 1,22,334", 1549980831)
+
+
+def test_a_figure_carries_its_sign_as_the_source_writes_it():
+    """Task #817 (coordinator's rule, 18 Dec 2026): a minus sign, accounts' brackets and "a loss of" all read as negative; a sign that
+    differs is refused; a table whose brackets hold shares says so; a loss-named measure is refused (the signed profit measure instead)."""
+    from finlit.learn.unlisted import _quote_has, validate
+    assert _quote_has("Profit after tax (PAT) Rs crore -1,091 (987)", -1091)          # minus sign
+    assert _quote_has("Profit after tax (4,122) 26,283 (4,624) 23,609", -4624)       # accounts' brackets
+    assert _quote_has("HFCL reported loss of Rs 232 crore on a total income of Rs 7,258 crore", -232)    # "a loss of"
+    assert _quote_has("a loss of Rs.1953 crore", -1953) and _quote_has("crude 152.180 MT", 152.18)
+    assert _quote_has("Profit after tax (PAT) was negative Rs 273 crore in fiscal 2026", -273)       # Crisil's "negative"
+    assert not _quote_has("Profit after tax (4,122) 26,283 (4,624) 23,609", 4624)    # the sign differs
+    assert not _quote_has("Total 3,00,61,781 2,80,26,362 -6.8", 6.8)
+    assert not _quote_has("1,23,456", 23456)
+    assert _quote_has("Bank borrowings 18.8 16.3 (38.6) (37.2) (36.9)", 36.9, "share")
+    assert not _quote_has("Bank borrowings 18.8 16.3 (38.6) (37.2) (36.9)", 36.9)
+    data = {"companies": [{"key": "x", "name": "X Ltd", "what": "Makes things.", "ownership": ["private"]}],
+            "figures": [{"company": "x", "measure": "net_loss", "label": "Loss", "period": "FY26", "unit": "₹ Cr", "value": 53,
+                         "source_kind": "rating_rationale", "link": "https://www.careratings.com/a.pdf", "quote": "a loss of 53"}]}
+    assert any("negative profit" in e for e in validate(data))
