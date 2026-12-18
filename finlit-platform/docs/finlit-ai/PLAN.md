@@ -281,4 +281,10 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
-- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
+- [ ] D12 from reader to analyst: built (task #795): on every Learn doc, read from the doc itself in the browser (`learn/analyst.ts`,
+  `learn/Analyst.tsx`; no model, nothing stored, migration 266 not used): "The terms in this report" at the top (every term its terms section
+  defines); "Explain this table" on every table of every open section (what it shows, how many rows, what each column measures in the doc's own
+  words, the highest and lowest row of each figure as printed, never a total row, never across a column of mixed units; "Ask FinLit AI about
+  this table" where the plan has FinLit AI); "Check what you read": 3 to 5 questions from the doc's own tables and terms, answered in place with
+  the reason and the section to read, the best score kept on this device. Open: the live check (the team)
+- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, B6, D11
