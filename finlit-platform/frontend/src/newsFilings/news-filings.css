@@ -487,6 +487,7 @@
   .fn-root .fn-seg button { min-height: 38px; }
   .fn-root .fn-lnk { position: relative; }
   .fn-root .fn-lnk::after { content: ""; position: absolute; inset: -12px -4px; }
+  .fn-root .fn-dt2 .fn-lnk::after { content: none; }   /* in the deals tables part R makes each link 24 px tall; a -12 px area there would cover the row above */
   .fn-root .fn-ib { position: relative; }
   .fn-root .fn-ib::after { content: ""; position: absolute; inset: -7px; }
 }
