@@ -41,7 +41,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | #677 S9 | `session_01RdUi2nuK33QvCNNRUCEzrZ` | Extension and Chrome Web Store pictures on the new logo; prompt P7 | #1763, CI running after a CodeQL fix |
 | #679 S11 | `session_01RdUi2mwuXU5qb9xrZ5KLmG` | `/editorial-policy`, `/corrections`, `/data-sources` | #1768, CI running |
 | #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page | building |
-| #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples), #1771 (paths), CI running |
+| #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples) green 05466258, merge first; #1771 (paths) CI running |
 | #788, #787 | `session_01RdUi2ovJbfSHXVXHoZjUh9` | Product Hunt pictures and texts; data story 1 | #1759 (Product Hunt), #1767 (data story), CI running |
 | #706 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site (API, MCP and well-known paths kept) | #1760, CI running |
 
@@ -188,7 +188,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 
 | Item | Status | Next |
 |---|---|---|
-| One-click unsubscribe on the five member mails (L2, #668) | Building | Worker 4 (given 18 Dec, 14:10 IST) |
+| One-click unsubscribe on the five member mails (L2, #668) | In PR #1778 (CI running) | Worker 4. These mails are switched off today (mailpolicy.ALERT_EMAILS is False); the headers are ready for when they are switched on |
 | Privacy notice and terms drafts for the lawyer (L3, #669) | Founder (lawyer's read) | Same as #689 above |
 | Incident plan and Mumbai plan (L4, #670) | Founder decision on Mumbai | The one-page incident plan can be written first |
 | Accessibility audit (L5, #671) | Building | See F |
