@@ -352,4 +352,5 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
+- [ ] D8 part 2, Hindi, first part built: `finlit/hindi.py` (a glossary of financial terms in plain Hindi; figures, ₹ crore/lakh and dates kept exactly; `figures_match` checks every figure against the English; Hindi call words refused), the filing-day "What changed" lines written in Hindi from the same facts (`doc_change.text_hi`, migration 299), shown only while the switch `hindi` is on (off until `scripts/hindi_measure.py` is read on 50 real lines). Open: the reader's language choice in the pages (with #1823's reader levels), more code-built texts; FinLit AI's free-text answers wait for F6's own writer (never an outside API)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11

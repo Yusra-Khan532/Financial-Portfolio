@@ -331,6 +331,8 @@ async def write_lines(store: Any, rep: Dict[str, Any]) -> int:
                 sym, fy, q)]
             figs = figures_for(metrics.get(sym), quarter_end(fy, q)) if any(f["kind"] == "Results filing" for f in filings) else None
             html = line_html(sym, names.get(sym) or sym, period_label(fy, q) or "", filings, figs)
+            from . import hindi     # plan D8 part 2: the Hindi line from the same facts, kept only when its figures match the English
+            html_hi = hindi.checked(html, hindi.filing_line_hi(sym, names.get(sym) or sym, period_label(fy, q) or "", filings, figs))
             held = bool(line_issues(html))
             when = max(f["filed"] for f in filings if f["filed"]) if any(f["filed"] for f in filings) else date.today()
             key = LINE_KEY.format(symbol=sym, fy=fy, q=q)
@@ -339,12 +341,14 @@ async def write_lines(store: Any, rep: Dict[str, Any]) -> int:
             n = 0
             for doc_id in docs:
                 res = await conn.execute(
-                    "INSERT INTO doc_change (doc_id, happened_on, text_html, kind, importance, source, held, line_key, published_at) "
-                    "VALUES ($1, $2, $3, 'filing', 2, $4::jsonb, $5, $6, CASE WHEN $5 THEN NULL ELSE now() END) "
+                    "INSERT INTO doc_change (doc_id, happened_on, text_html, kind, importance, source, held, line_key, published_at, text_hi) "
+                    "VALUES ($1, $2, $3, 'filing', 2, $4::jsonb, $5, $6, CASE WHEN $5 THEN NULL ELSE now() END, $7) "
                     "ON CONFLICT (doc_id, line_key) DO UPDATE SET happened_on = EXCLUDED.happened_on, text_html = EXCLUDED.text_html, "
-                    "source = EXCLUDED.source, held = EXCLUDED.held, published_at = coalesce(doc_change.published_at, EXCLUDED.published_at) "
+                    "source = EXCLUDED.source, held = EXCLUDED.held, published_at = coalesce(doc_change.published_at, EXCLUDED.published_at), "
+                    "text_hi = EXCLUDED.text_hi "
                     "WHERE doc_change.text_html IS DISTINCT FROM EXCLUDED.text_html OR doc_change.held IS DISTINCT FROM EXCLUDED.held "
-                    "OR doc_change.happened_on IS DISTINCT FROM EXCLUDED.happened_on", doc_id, when, html, src, held, key)
+                    "OR doc_change.happened_on IS DISTINCT FROM EXCLUDED.happened_on OR doc_change.text_hi IS DISTINCT FROM EXCLUDED.text_hi",
+                    doc_id, when, html, src, held, key, html_hi)
                 n += res.endswith("1")
             if held:
                 rep["held"] = rep.get("held", 0) + 1
