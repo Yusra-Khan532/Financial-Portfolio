@@ -626,6 +626,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
     app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
     app.include_router(__import__("finlit.learn.api", fromlist=["admin"]).admin)   # /api/admin/learn/versions: section versions and deep-report figures (task #764)
+    app.include_router(__import__("finlit.brokerlink", fromlist=["router"]).router)   # /api/me/broker/*: broker import, read-only (task #816, FinLit AI D14; switch broker_link)
     _kpis = __import__("finlit.ask.kpis", fromlist=["router"])
     app.include_router(_kpis.router)   # /api/kpis/company/{symbol}, /api/kpis/industry/{key}: industry KPIs from filings (task #763, FinLit AI A2)
     app.include_router(_kpis.admin)    # /api/admin/kpis/coverage: what the doc-kpis job has read (Console)

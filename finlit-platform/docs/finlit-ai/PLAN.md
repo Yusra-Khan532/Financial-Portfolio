@@ -334,7 +334,10 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
-- [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
+- [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions
+- [ ] D14 broker import, read-only: built (task #816, docs/BROKER-LINK.md): Upstox first (free API; Kite Connect is paid), consent window, the token
+  used once and never stored, the holdings through the Equity portfolio's usual import review; behind the switch `broker_link` (migration 300).
+  Open: the team registers FinLit's app with Upstox and sets its key and secret in .env.aws, then switches it on and checks a real account
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
