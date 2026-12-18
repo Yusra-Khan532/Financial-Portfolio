@@ -181,6 +181,30 @@ FEED_CHECK_HOURS = TimeRule(_feed_check_hours, _feed_check_hours_next, "starts o
                             "sector job's hours")
 
 
+# Task #768 (FinLit AI plan C2, filing-day updates): the evening job that reads a new filing at once starts only outside market hours (Monday to
+# Friday 09:15 to 15:30 IST: nothing new slows the site then) and never in the sector job's hours (03:30 to 07:30, and its weekend nights).
+def _filing_hours(t: datetime) -> bool:
+    if t.weekday() < 5 and (9, 15) <= (t.hour, t.minute) < (15, 30):
+        return False
+    return not _sector_hours(t)
+
+
+def _filing_hours_next(t: datetime) -> datetime:
+    if _filing_hours(t):
+        return t
+    step = t.replace(second=0, microsecond=0)
+    step += timedelta(minutes=5 - step.minute % 5)
+    for _ in range(3 * 24 * 12):            # the next allowed 5-minute mark (the hours all start on one); never more than a weekend away
+        if _filing_hours(step):
+            return step
+        step += timedelta(minutes=5)
+    return step
+
+
+FILING_HOURS = TimeRule(_filing_hours, _filing_hours_next, "starts only outside market hours (Monday to Friday 09:15 to 15:30 IST) and outside the "
+                        "sector job's hours (03:30 to 07:30, and its weekend nights)")
+
+
 # Global Desk Part 14a (task #590): the factor statistics are dispatched on weekday nights only, Monday to Friday from 23:00 IST until 03:30 the next
 # morning, so the sector job keeps its mornings (from 03:30) and its weekend nights (Saturday 23:00 to Monday 03:30) to itself (section 4b).
 def _weekday_nights(t: datetime) -> bool:
@@ -646,6 +670,17 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
                  "by keywords, keywords and meaning, the funnel and the funnel re-ranked; how often that page comes first and within six, by kind of "
                  "document, at /api/mf/status (run:eval-doc-search) with the last 26 runs' summaries; skipped without the Anthropic key"),
+        # task #768 (FinLit AI plan C2): a new results filing, presentation or transcript of the 500 largest companies read the same evening, its
+        # article written, its passages given their meaning and its industry's What changed line written; probe-driven, every 10 minutes while
+        # there is work, outside market hours and the sector job's hours (FILING_HOURS); light: no model in memory; measured 18 Dec 2026 on 30
+        # real filings of 12 companies (scripts/filing_day_measure.py): 275 MB at the peak (doc-history's PDF reader), 112 s for the run
+        Job("filing-day", ("filing-day-updates", "--max-minutes", "12", "--limit", "60"), cls="light", priority=58, max_runtime_min=20, weight_mb=300,
+            stall_min=12, time_rule=FILING_HOURS, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5, probe="filing-day", min_gap_min=10,
+            what="Filing-day updates (task #768, docs/finlit-ai/PLAN.md C2): each new results filing, investor presentation and call transcript of the "
+                 "500 largest companies read once from the exchange archive as soon as FinLit stores it (searchable by keyword at once), its passages' "
+                 "meaning and its checked article made, and one line per company and quarter written in its industry's Learn \"What changed\" with "
+                 "FinLit's own figures for that quarter; outside market hours and the sector job's hours; the time of each step kept per filing "
+                 "(/api/jobs/filing-day)"),
         # task #773 (FinLit AI plan C0, FinEdge ends 20 Dec 2026): the day's announcements counted from FinEdge, the data platform and FinLit's
         # store, every evening hour, so the switch of the Announcements dataset is decided on measured numbers; two small requests a run
         Job("filing-feed-check", ("filing-feed-check",), cls="light", priority=57, max_runtime_min=10, weight_mb=150, stall_min=8,
@@ -686,6 +721,21 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "of their PDFs on the exchange's archive (letterhead, addresses and signatures taken out), for the sentiment score; newest first, 300 a run, "
                  "none started after 20 min, one request at a time with a pause, robots.txt obeyed; routine filings are not fetched; a file that fails is "
                  "tried again after 3, 9 and 27 days, a scan with no text is not asked for again (finlit/filing_text.py)"),
+        # task #820 (FinLit AI A10): insider and SAST trades from the filings already in the feed. Light like filing-text (one small PDF at a time;
+        # 165 MB peak measured for the whole worker process reading 40 real filings in 15.5 s, Dabur's 35-page batch the largest), its own lane, resumable.
+        Job("insider-trades", ("insider-trades", "--max-minutes", "10", "--limit", "150"), priority=45, max_runtime_min=15, weight_mb=200, stall_min=12,
+            windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=360, sla=Sla("hours", 36), resumable=True, catchup=True, max_attempts=5,
+            what="Insider and SAST trades (task #820, FinLit AI A10): the insider-trading (SEBI Form C) and substantial-acquisition (Regulation 29) "
+                 "filings already in the feed, newest first, each PDF fetched once from the exchange's archive (one request at a time with a pause, "
+                 "robots.txt obeyed) and read by rules; a row is kept only when the form's own sum agrees (held before +/- traded = held after); "
+                 "150 a run, none started after 10 min; a file that fails is tried again after 3, 9 and 27 days (finlit/insider/)"),
+        # task #826 (FinLit AI A9): official alternate data. Light and short: a live run (GST, FADA, AMFI's copy, UPI's check) took 30 s at 127 MB peak.
+        Job("alt-data", ("alt-data",), priority=46, max_runtime_min=10, weight_mb=200, stall_min=8,
+            windows=(W("NIGHT", 20),), interval_min=720, sla=Sla("hours", 50), resumable=True, catchup=True, max_attempts=3,
+            what="Official alternate data (task #826, FinLit AI A9): GST collections from the GST Network's monthly release, vehicle registrations "
+                 "from FADA's monthly retail data (compiled from VAHAN), mutual fund flows from FinLit's copy of AMFI's monthly report; each release "
+                 "checked by its own sums and stored by month with its link (alt_point, a revised value supersedes the old); UPI recorded as refused "
+                 "(NPCI's robots.txt; PIB, DFS and RBI refused or did not answer); robots.txt asked first, at most 3 files a family a run, a release read once (finlit/altdata/)"),
         Job("feed-sort", ("feed-sort", "--max-minutes", "20"), priority=45, max_runtime_min=30, weight_mb=120, stall_min=20,
             windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True,
             what="News & filings sorting (task #309): when the feed's sorting rules change (feed.SORT_RULES), re-sorts every stored filing once into result / "

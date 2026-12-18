@@ -1214,6 +1214,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
+    p_it = sub.add_parser("insider-trades", help="nightly: the insider-trading (Form C) and SAST (Regulation 29) filings in the feed, read from their PDFs by rules and checked by their own sums (task #820; finlit/insider/)")
+    p_it.add_argument("--limit", type=int, default=150, help="PDFs read in this run")
+    p_it.add_argument("--max-minutes", type=float, default=10.0, help="start no new PDF after this many minutes; the next run continues")
+    p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows; UPI recorded as refused (task #826; finlit/altdata/)")
+    p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi"), help="only this family (repeatable)")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -1230,6 +1235,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ov = sub.add_parser("own-embed", help="FinLit's own vectors (task #759; finlit/ask/ownvec.py): every Learn piece (task #760) and every filing passage embedded on our own server by the image's bge-small model")
     p_ov.add_argument("--max-minutes", type=float, default=40.0, help="stop after this many minutes; the next run continues")
     p_ov.add_argument("--limit", type=int, default=4000, help="texts embedded in this run")
+    p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
+    p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
+    p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
@@ -2314,6 +2322,26 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 log.warning("read-filings: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
+        if args.cmd == "insider-trades":
+            from .insider import job as insider_job
+            from .mf import record_run
+            res = await insider_job.run(store, limit=args.limit, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # the exchange refused every file it was asked for: degraded with the reason, the files are tried again
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("insider-trades: %s", res.get("why"))
+        if args.cmd == "alt-data":
+            from .altdata import job as alt_job
+            from .mf import record_run
+            res = await alt_job.run(store, families=args.family)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # no family could be read: degraded with the reason, never a failure; the next run tries again
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("alt-data: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
         if args.cmd == "refresh-discovery":
             from .discovery import service as discovery_service
             from .mf import record_run
@@ -2363,6 +2391,18 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             print(json.dumps(res, default=str)[:3000])
             from .jobs.reasons import PARTIAL_EXIT
             return PARTIAL_EXIT if res.get("status") == "partial" else 0
+        if args.cmd == "filing-day-updates":
+            from . import filingday
+            from .mf import record_run
+            try:
+                res = await filingday.run(store, limit=args.limit, max_minutes=args.max_minutes, anthropic_key=settings.anthropic_api_key or "",
+                                          perplexity_key=getattr(settings, "perplexity_api_key", "") or "")
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
             from .mf import record_run
