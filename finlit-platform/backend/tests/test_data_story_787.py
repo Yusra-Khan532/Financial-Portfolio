@@ -242,7 +242,7 @@ async def test_api_csv_crawler_page_markdown_and_sitemap(store):  # noqa: F811
                 assert "<h1>Debt-free listed companies in India by sector, December 2026</h1>" in t
                 assert "<td>Utilities (fewer than 20 companies)</td>" in t and "<td>Information Technology</td><td>26</td><td>16</td><td>61.5%</td>" in t
                 assert "Banks and other lenders (4 companies) are left out" in t and "Download the table as CSV" in t
-                assert "niftyindices.com" in t and "not investment advice" in t and "not registered with SEBI or AMFI" in t
+                assert f'<a href="{D.CLASSIFICATION[1]}" rel="noopener" target="_blank">{D.CLASSIFICATION[0]}</a>' in t and "not investment advice" in t and "not registered with SEBI or AMFI" in t
 
                 md = await c.get(f"/research/data/{SLUG}.md")
                 assert md.status_code == 200 and md.headers["content-type"].startswith("text/markdown")
