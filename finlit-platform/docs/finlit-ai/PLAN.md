@@ -332,6 +332,10 @@ asked for again on the task when a measurement shows it is needed.
   traced, advice, judgement, direction, grounding, subject) and kept or dropped; scored by the drill against outside mode; nothing shown until
   14 days at least equal. Measured: about 7 s an answer on 4 cores; 2 of 30 test packs kept, both correct (NO-API.md F6). Open: the first live
   night (needs `OFFLOAD_SECRET` and `OFFLOAD_GH_TOKEN`, already used by the world tasks), its kept share on the live store, then the ladder rung
+- [x] B6 the decision with numbers, free routes only (task #818): NO-API.md "B6". At most about 38% of the bank's questions need prose (by
+  intent; B3's measure replaces the estimate); our own writer costs nil and is safe only on packs that hold the question's subject; Workers
+  AI's free 10,000 Neurons a day give about 1,200 answers a day from Apache-2.0 Qwen3 30B-A3B (official rates), the next comparison writer to
+  build; Groq's free plan is reported cut to 100 requests a day per model (unconfirmed): spare only; no paid fallback; F7 starts at 2,000 F1 pairs
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
