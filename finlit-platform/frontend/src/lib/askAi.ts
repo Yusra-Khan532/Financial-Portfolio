@@ -26,7 +26,10 @@ export type AskEvent =
       /** task #771 (never a dead end): the rung that answered when the first engine did not ("standin", "retry", "data", "have"), why, the plans
        *  note on a Free member's answer from FinLit's data, and whether the facts were added under a withdrawn answer */
       fallback?: string; reason?: string; upgrade?: boolean; facts?: boolean }
-  | { type: "error"; code: string; text: string };
+  | { type: "error"; code: string; text: string }
+  /** task #775 (D16): an action the member confirms with a button (lib/askActions.ts safeAction), and a clarifying question (safeClarify) */
+  | ({ type: "action" } & Record<string, unknown>)
+  | ({ type: "clarify" } & Record<string, unknown>);
 
 /** A FinLit page an answer read (task #218): shown under the answer as "Read on FinLit" links. */
 export type AskPage = { to: string; label: string };
@@ -183,7 +186,7 @@ export const safeFigures = (x: unknown): string | undefined => {
  *  reason when `signal` stops it (the Stop button). Task #349: the answer always ends with "done" or "error": a stream that ends without either is
  *  reported as an error event with code INTERRUPTED, and an answer still running after `timeoutMs` is stopped and reported with code TIMED_OUT. */
 export async function askAi(question: string, history: AskTurn[], symbol: string | null, on: (e: AskEvent) => void, signal?: AbortSignal,
-  timeoutMs = ASK_TIMEOUT_MS, opts: { fresh?: boolean; depth?: AnswerDepth; writingMs?: number; page?: string } = {}): Promise<void> {
+  timeoutMs = ASK_TIMEOUT_MS, opts: { fresh?: boolean; depth?: AnswerDepth; writingMs?: number; page?: string; clarified?: boolean } = {}): Promise<void> {
   const ctl = new AbortController();
   const stop = () => ctl.abort(signal?.reason);
   if (signal?.aborted) stop(); else signal?.addEventListener("abort", stop, { once: true });
@@ -201,7 +204,8 @@ export async function askAi(question: string, history: AskTurn[], symbol: string
   try {
     // task #349 PR 3: `fresh` asks for the full answer, without "since you last asked"; task #613: `depth`, the answer level the member chose
     await send({ question, history: history.slice(-6).map(trimTurn), ...(symbol ? { symbol } : {}), ...(opts.fresh ? { fresh: true } : {}),
-      ...(opts.depth && opts.depth !== "auto" ? { depth: opts.depth } : {}), ...(pageOf(opts.page) ? { page: pageOf(opts.page) } : {}) }, seen, ctl.signal);
+      ...(opts.depth && opts.depth !== "auto" ? { depth: opts.depth } : {}), ...(pageOf(opts.page) ? { page: pageOf(opts.page) } : {}),
+      ...(opts.clarified ? { clarified: true } : {}) }, seen, ctl.signal);
   } catch (err) {
     if (!late || signal?.aborted) throw err;              // a refusal, a network failure, or the member's Stop
   } finally {

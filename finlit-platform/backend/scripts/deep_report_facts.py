@@ -7,6 +7,14 @@ For one industry doc of FinLit Learn it collects, from FinLit's own public data 
   - the quarterly results of the largest `--top` companies (/api/stocks/<symbol>/financials): the last five quarters and five years;
   - the sums, medians, shares and growth rates a report quotes, worked out here so the writer copies a figure instead of computing it;
   - the text of the doc's current Quick view and Full report (the team's analyst-written pack v44: dated official figures and company statements).
+Task #766 (the team's comparison of 18 Dec 2026) added, so a writer never has to guess a basis or a sum:
+  - `measures`: what each results line means for this industry (a bank's revenue is its interest earned; other and total income are given beside
+    it), from finlit/learn/measures.py;
+  - `pe_ttm` per company (market value ÷ the last four quarters' profit attributable to shareholders, from the stored financials, the formula the
+    nightly figures use) and `aggregate.pe_stored_differs` (where the screener's stored P/E differs by more than 2%: task #770);
+  - `aggregate.split`: the industry by NSE's basic industry, with a "Not classified" row, adding up to the total;
+  - `aggregate.overlap`: the companies left out of every sum because another listed company of the industry already includes them;
+  - `--prices-from <old facts>`: the companies and prices of the day a report was written, with today's results.
 Each figure carries the period it belongs to. A deep report may quote a number only if it appears in this file (scripts/deep_report_audit.py
 checks it). Read-only: GET requests to the public site, one a second.
 """
@@ -19,6 +27,8 @@ import re
 import statistics
 import sys
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -84,14 +94,113 @@ def pack_text(doc_id: str) -> Dict[str, Any]:
     return out
 
 
-def build(doc_id: str, base: str, top: int) -> Dict[str, Any]:
-    from finlit.learn import tree
+NOT_SPLIT = "Not classified"
+
+
+def split_of(companies: List[Dict[str, Any]], industry: str) -> Optional[Dict[str, Any]]:
+    """Task #766 (point 3: "41 listed banks" over a split of 19+12+9): the industry's split by NSE's basic industry (`basic_industry`, from
+    company_classification: the table the nightly figures and the sub-industry docs read), from the same companies the total counts, so the rows
+    always add up to it. A company NSE has not given a basic industry is in a "Not classified" row (the team's 19+12+9 left out the one bank
+    without one). None when fewer than two basic industries split the industry."""
+    from finlit.learn import figures
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for c in companies:
+        lab = (c.get("basic_industry") or "").strip()
+        groups.setdefault(lab or NOT_SPLIT, []).append(c)
+    real = [k for k in groups if k != NOT_SPLIT]
+    if len(real) < 2:
+        return None
+    total = sum(c.get("market_cap") or 0 for c in companies)
+    rows = []
+    for lab in sorted(real, key=lambda k: -sum(c.get("market_cap") or 0 for c in groups[k])) + ([NOT_SPLIT] if NOT_SPLIT in groups else []):
+        cs = groups[lab]
+        v = sum(c.get("market_cap") or 0 for c in cs)
+        big = [c for c in cs if (c.get("market_cap") or 0) >= figures.BIG_CR]
+        rows.append({"label": lab, "companies": len(cs), "value_cr": round(v), "value_text": inr(v), "share_of_value_pct": round(100 * v / total, 1) if total else None,
+                     "median_pe_ttm": med([c.get("pe_ttm") for c in big]), "with_pe_ttm": sum(1 for c in big if c.get("pe_ttm") is not None),
+                     "symbols": [c["symbol"] for c in cs]})
+    assert sum(r["companies"] for r in rows) == len(companies)
+    return {"by": "NSE's basic industry (company_classification, as /api/taxonomy/companies gives it)", "total": len(companies), "rows": rows,
+            "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included."}
+
+
+def basic_industries(base: str, symbols: List[str]) -> Dict[str, Optional[str]]:
+    """NSE's basic industry of each company (200 a call); a company NSE has not placed has none."""
+    out: Dict[str, Optional[str]] = {}
+    for i in range(0, len(symbols), 200):
+        part = symbols[i:i + 200]
+        time.sleep(1.0)
+        got = get(base, "/api/taxonomy/companies?symbols=" + urllib.parse.quote(",".join(part), safe=","))
+        out.update({k: (v or {}).get("basic_industry") for k, v in (got.get("companies") or {}).items()})
+    return out
+
+
+def fetch_financials(base: str, symbols: List[str], prepare: List[str]) -> Dict[str, Any]:
+    """The stored financials (consolidated, as /api/stocks/<symbol>/financials serves them) of many companies: one batch call per 150 (stored
+    copies only, nothing prepared), then the single route, one a second, only for the `prepare` companies (the largest) the batch does not hold:
+    that route may prepare a report from the data provider, which is not asked of the live site for a small company's last four quarters."""
+    out: Dict[str, Any] = {}
+    for i in range(0, len(symbols), 150):
+        part = symbols[i:i + 150]
+        time.sleep(1.0)
+        try:
+            got = get(base, "/api/batch/stocks/financials?symbols=" + urllib.parse.quote(",".join(part), safe=","))
+            out.update({k: v for k, v in (got.get("items") or {}).items() if v})
+        except Exception:   # noqa: BLE001
+            pass
+    for sym in prepare:
+        if sym in out:
+            continue
+        time.sleep(1.0)
+        try:
+            out[sym] = get(base, f"/api/stocks/{urllib.parse.quote(sym, safe='')}/financials")
+        except Exception as exc:   # noqa: BLE001
+            out[sym] = {"error": type(exc).__name__}
+    return out
+
+
+def q_rows(f: Dict[str, Any]) -> Any:
+    q = ((f.get("quarterly") or {}).get("pl") or {})
+    return q.get("periods") or [], q.get("rows") or {}
+
+
+KPI_KEY = {"Banks": "banks", "Cement & Cement Products": "cement", "IT - Software": "it", "Pharmaceuticals & Biotechnology": "pharma",
+           "Automobiles": "autos"}      # task #763's industries (finlit/ask/kpis.py INDUSTRY)
+
+
+def kpis_of(base: str, industry: str) -> Dict[str, Any]:
+    """Task #766 (the comparison's items 1 and 6): each company's operating figures from its own filings, as task #763 keeps them (each value with
+    its document, page and quote). Never worked out here; when FinLit cannot give them yet, the reason is recorded so the writer says so."""
+    key = KPI_KEY.get(industry)
+    if not key:
+        return {"status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"}
+    try:
+        got = get(base, f"/api/kpis/industry/{key}", tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": f"not available: /api/kpis/industry/{key} answered {exc.code} (task #763 not live, or the route needs a sign-in)"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    rows = [c for c in (got.get("companies") or []) if c.get("values")]
+    return {"status": "ok" if rows else "no values read yet", "source": f"{base}/api/kpis/industry/{key}", "measures": got.get("measures") or [],
+            "companies": rows, "rule": "Each figure is the company's own, from the document and page given with it; quote it with its period and source."}
+
+
+def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) -> Dict[str, Any]:
+    from finlit.learn import figures, measures, tree
     d = tree.by_id().get(doc_id)
     if not d:
         raise SystemExit(f"no Learn doc {doc_id}")
     industry = d.get("industry") or d["name"]
     uni = get(base, "/api/screener/universe")
-    rows = [r for r in uni["rows"] if (r.get("cls_industry") or r.get("nse_industry")) == industry]
+    now_rows = {r["symbol"]: r for r in uni["rows"] if (r.get("cls_industry") or r.get("nse_industry")) == industry}
+    as_of = uni.get("as_of")
+    if prices_from:        # task #766: the results and measures of today over the prices of the fact file the report was written from
+        old = json.loads(prices_from.read_text(encoding="utf-8"))
+        rows = [dict(now_rows.get(c["symbol"]) or {}, **{k: v for k, v in c.items() if v is not None or k not in (now_rows.get(c["symbol"]) or {})})
+                for c in old["companies"]]
+        as_of = old["as_of"]
+    else:
+        rows = list(now_rows.values())
     rows.sort(key=lambda r: -(r.get("market_cap") or 0))
     cols = ("symbol", "name", "market_cap", "pe", "pb", "roe", "roce", "dividend_yield", "debt_to_equity", "sales_cagr", "profit_cagr",
             "operating_margin", "return_1y", "ret_3m", "ret_6m", "pct_from_high", "sector")
@@ -99,54 +208,84 @@ def build(doc_id: str, base: str, top: int) -> Dict[str, Any]:
     for r in rows:
         c = {k: r.get(k) for k in cols}
         c["market_cap_text"] = inr(r.get("market_cap"))
+        c.update({k: now_rows.get(r["symbol"], r).get(k) for k in ("cls_macro", "cls_sector", "nse_sector", "cls_industry", "nse_industry")})
         companies.append(c)
-    total = sum(c["market_cap"] or 0 for c in companies)
+
+    # the results of every company worth ₹100 Cr or more (their last four quarters' profit gives the P/E basis of point 4), in full for the largest `top`
+    big_syms = [c["symbol"] for c in companies if (c["market_cap"] or 0) >= figures.BIG_CR]
+    fin = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)), [c["symbol"] for c in companies[:top]])
     for c in companies:
-        c["share_of_value_pct"] = round(100 * (c["market_cap"] or 0) / total, 1) if total else None
-    big = [c for c in companies if (c["market_cap"] or 0) >= 100]
-    agg = {"companies": len(companies), "companies_100cr_plus": len(big), "total_value_cr": round(total), "total_value_text": inr(total),
-           "top5_share_pct": round(100 * sum(c["market_cap"] or 0 for c in companies[:5]) / total, 1) if total else None,
-           "top10_share_pct": round(100 * sum(c["market_cap"] or 0 for c in companies[:10]) / total, 1) if total else None}
+        per, qr = q_rows(fin.get(c["symbol"]) or {})
+        c["ttm_net_profit"] = figures.ttm_of(qr.get("net_profit")) if per else None
+        c["ttm_quarters"] = per[-4:] if c["ttm_net_profit"] is not None else None
+        c["pe_ttm"] = figures.pe_ttm(c)
+        # the stored P/E (the screener's, often the data provider's own on its own date: task #770) beside the report's basis
+        c["pe_stored_vs_ttm_pct"] = pct(c["pe"], c["pe_ttm"]) if c["pe"] and c["pe_ttm"] else None
+        c["pe_stored_differs"] = bool(c["pe_stored_vs_ttm_pct"] is not None and abs(c["pe_stored_vs_ttm_pct"]) > 2)
+
+    # the price-moved figures with the nightly formulas themselves (learn/figures.py), so the fact file and the night agree by construction
+    grp, per_co = figures.group_of(companies), figures.companies_of(companies)
+    for c in companies:
+        c["share_of_value_pct"] = per_co[c["symbol"]]["share_of_value_pct"]
+    big = [c for c in companies if (c["market_cap"] or 0) >= figures.BIG_CR]
+    total, gross = grp["total_value_cr"], grp["total_value_cr_gross"]
+    agg = {"companies": grp["companies"], "companies_100cr_plus": grp["companies_100cr_plus"], "total_value_cr": total, "total_value_text": inr(total),
+           "top5_share_pct": grp["top5_share_pct"], "top10_share_pct": grp["top10_share_pct"]}
+    overlap = measures.left_out(c["symbol"] for c in companies)
+    if overlap:
+        agg.update({"total_value_cr_with_overlap": gross, "total_value_text_with_overlap": inr(gross), "overlap": overlap,
+                    "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another "
+                                    "listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total."})
     for k in ("pe", "pb", "roe", "roce", "operating_margin", "sales_cagr", "profit_cagr", "return_1y", "dividend_yield", "debt_to_equity"):
         agg[f"median_{k}"] = med([c[k] for c in big])
-    r1 = [c["return_1y"] for c in big if isinstance(c["return_1y"], (int, float))]
-    agg["rose_1y"], agg["fell_1y"] = sum(1 for x in r1 if x > 0), sum(1 for x in r1 if x <= 0)
-    # what the medians and the rose/fell counts cover (task #754 review): companies worth ₹100 Cr or more, each median over those with the figure
-    # (a P/E only where the company made a profit), the counts over those with a one-year price record
-    agg["scope"] = "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit)."
-    agg["with_return_1y"] = len(r1)
-    agg["with_pe"] = sum(1 for c in big if isinstance(c["pe"], (int, float)))
+    agg["median_pe_ttm"], agg["with_pe_ttm"] = grp["median_pe_ttm"], grp["with_pe_ttm"]
+    agg["rose_1y"], agg["fell_1y"], agg["with_return_1y"] = grp["rose_1y"], grp["fell_1y"], grp["with_return_1y"]
+    agg["scope"] = ("Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a "
+                    "profit over the last four quarters).")
+    agg["with_pe"] = grp["with_pe"]
+    agg["pe_stored_differs"] = [{"symbol": c["symbol"], "pe_stored": c["pe"], "pe_ttm": c["pe_ttm"], "differs_pct": c["pe_stored_vs_ttm_pct"]}
+                                for c in big if c["pe_stored_differs"]]
+    bi = basic_industries(base, [c["symbol"] for c in companies])
+    for c in companies:
+        c["basic_industry"] = bi.get(c["symbol"])
+    split = split_of(companies, industry)
+    if split:
+        agg["split"] = split
 
+    lender = measures.is_lender(industry)
     results = []
     for c in companies[:top]:
-        time.sleep(1.0)
-        try:
-            f = get(base, f"/api/stocks/{c['symbol']}/financials")
-        except Exception as exc:   # noqa: BLE001
-            results.append({"symbol": c["symbol"], "error": type(exc).__name__})
+        f = fin.get(c["symbol"]) or {}
+        if f.get("error"):
+            results.append({"symbol": c["symbol"], "error": f["error"]})
             continue
-        q = ((f.get("quarterly") or {}).get("pl") or {})
-        per, qr = q.get("periods") or [], q.get("rows") or {}
+        per, qr = q_rows(f)
         y = ((f.get("yearly") or {}).get("pl") or {})
         yper, yr = y.get("periods") or [], y.get("rows") or {}
 
         def last(rows_, key, n):
             v = rows_.get(key) or []
             return v[-n:] if v else []
+
+        def r1(xs):
+            return [round(x, 1) if x is not None else None for x in xs]
         qp = per[-5:]
         rev, op, npf = last(qr, "revenue", 5), last(qr, "operating_profit", 5), last(qr, "net_profit", 5)
-        item = {"symbol": c["symbol"], "name": c["name"], "unit": "₹ Cr", "quarters": qp,
-                "revenue": [round(x, 1) if x is not None else None for x in rev],
-                "operating_profit": [round(x, 1) if x is not None else None for x in op],
-                "net_profit": [round(x, 1) if x is not None else None for x in npf]}
+        oth, tot = last(qr, "other_income", 5), last(qr, "total_income", 5)
+        item = {"symbol": c["symbol"], "name": c["name"], "unit": "₹ Cr", "quarters": qp, "revenue": r1(rev), "operating_profit": r1(op),
+                "net_profit": r1(npf), "other_income": r1(oth), "total_income": r1(tot)}
         if len(rev) == 5:
             item["latest_quarter"] = qp[-1]
             item["revenue_yoy_pct"] = pct(rev[-1], rev[0])
             item["revenue_qoq_pct"] = pct(rev[-1], rev[-2])
             item["net_profit_yoy_pct"] = pct(npf[-1], npf[0]) if len(npf) == 5 else None
-            item["op_margin_pct"] = [round(100 * o / r, 1) if (o is not None and r) else None for o, r in zip(op, rev)] if len(op) == 5 else None
+            base_ = tot if (lender and len(tot) == 5) else rev        # the margin's base is the measures': a bank's is its total income
+            item["op_margin_pct"] = [round(100 * o / r, 1) if (o is not None and r) else None for o, r in zip(op, base_)] if len(op) == 5 else None
             item["revenue_text"] = [inr(x) for x in rev]
             item["net_profit_text"] = [inr(x) for x in npf]
+            if len(tot) == 5 and all(x is not None for x in tot):
+                item["other_income_text"], item["total_income_text"] = [inr(x) for x in oth], [inr(x) for x in tot]
+                item["total_income_yoy_pct"] = pct(tot[-1], tot[0])
         yp = yper[-5:]
         yrev, ynp = last(yr, "revenue", 5), last(yr, "net_profit", 5)
         item["years"] = yp
@@ -154,31 +293,47 @@ def build(doc_id: str, base: str, top: int) -> Dict[str, Any]:
         item["net_profit_yearly"] = [round(x) if x is not None else None for x in ynp]
         if len(yrev) == 5 and yrev[0] and yrev[-1] and yrev[0] > 0:
             item["revenue_cagr_4y_pct"] = round(((yrev[-1] / yrev[0]) ** (1 / 4) - 1) * 100, 1)
+        item["ttm_net_profit"], item["pe_ttm"] = c["ttm_net_profit"], c["pe_ttm"]
         results.append(item)
 
+    left = {e["leave_out"] for e in overlap}
     full = [r for r in results if len(r.get("revenue") or []) == 5 and all(x is not None for x in r["revenue"] + r["net_profit"])]
     if full:
         qp = full[0]["quarters"]
-        same = [r for r in full if r["quarters"] == qp]
-        sums = {k: [round(sum(r[k][i] for r in same), 1) for i in range(5)] for k in ("revenue", "net_profit")}
+        same_all = [r for r in full if r["quarters"] == qp]
+        same = [r for r in same_all if r["symbol"] not in left]          # point 6: a company inside another's results is not added twice
+        keys = ("revenue", "net_profit") + (("other_income", "total_income") if lender else ())
+        sums = {k: [round(sum((r[k][i] or 0) for r in same), 1) for i in range(5)] for k in keys}
         ops = [r for r in same if all(x is not None for x in r["operating_profit"])]
-        agg["quarter_sums"] = {"quarters": qp, "companies": len(same), "revenue": sums["revenue"], "net_profit": sums["net_profit"],
-                               "revenue_text": [inr(x) for x in sums["revenue"]], "net_profit_text": [inr(x) for x in sums["net_profit"]],
-                               "revenue_yoy_pct": pct(sums["revenue"][-1], sums["revenue"][0]),
-                               "revenue_qoq_pct": pct(sums["revenue"][-1], sums["revenue"][-2]),
-                               "net_profit_yoy_pct": pct(sums["net_profit"][-1], sums["net_profit"][0]),
-                               "net_profit_qoq_pct": pct(sums["net_profit"][-1], sums["net_profit"][-2]),
-                               "op_margin_pct": [round(100 * sum(r["operating_profit"][i] for r in ops) / sum(r["revenue"][i] for r in ops), 1)
-                                                 for i in range(5)] if ops else None}
+        mbase = "total_income" if lender else "revenue"
+        qs = {"quarters": qp, "companies": len(same), "revenue": sums["revenue"], "net_profit": sums["net_profit"],
+              "revenue_text": [inr(x) for x in sums["revenue"]], "net_profit_text": [inr(x) for x in sums["net_profit"]],
+              "revenue_yoy_pct": pct(sums["revenue"][-1], sums["revenue"][0]),
+              "revenue_qoq_pct": pct(sums["revenue"][-1], sums["revenue"][-2]),
+              "net_profit_yoy_pct": pct(sums["net_profit"][-1], sums["net_profit"][0]),
+              "net_profit_qoq_pct": pct(sums["net_profit"][-1], sums["net_profit"][-2]),
+              "op_margin_pct": [round(100 * sum(r["operating_profit"][i] for r in ops) / sum((r[mbase][i] or 0) for r in ops), 1)
+                                for i in range(5)] if ops and all(sum((r[mbase][i] or 0) for r in ops) for i in range(5)) else None}
+        if lender:
+            qs.update({"other_income": sums["other_income"], "total_income": sums["total_income"],
+                       "total_income_text": [inr(x) for x in sums["total_income"]], "other_income_text": [inr(x) for x in sums["other_income"]],
+                       "total_income_yoy_pct": pct(sums["total_income"][-1], sums["total_income"][0])})
+        if left & {r["symbol"] for r in same_all}:
+            qs["left_out"] = sorted(left & {r["symbol"] for r in same_all})
+            g = {k: [round(sum(r[k][i] for r in same_all), 1) for i in range(5)] for k in ("revenue", "net_profit")}
+            qs["with_overlap"] = {"companies": len(same_all), "revenue_text": [inr(x) for x in g["revenue"]], "net_profit_text": [inr(x) for x in g["net_profit"]],
+                                  "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."}
+        agg["quarter_sums"] = qs
         yoy = [r.get("net_profit_yoy_pct") for r in same if r.get("net_profit_yoy_pct") is not None]
         agg["quarter_profit_grew"] = sum(1 for x in yoy if x > 0)
         agg["quarter_profit_fell"] = sum(1 for x in yoy if x <= 0)
         agg["quarter_in_loss"] = sum(1 for r in same if (r["net_profit"][-1] or 0) < 0)
-    return {"doc_id": doc_id, "industry": industry, "path": d.get("path"), "as_of": uni.get("as_of"),
+    return {"doc_id": doc_id, "industry": industry, "path": d.get("path"), "as_of": as_of,
             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": base,
             "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's "
-                     "last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises.",
-            "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
+                     "last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. "
+                     "'measures' says what each results line means for this industry: use its words.",
+            "measures": measures.of(industry), "kpis": kpis_of(base, industry), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
 def main() -> None:
@@ -187,10 +342,11 @@ def main() -> None:
     ap.add_argument("--base", default="https://finlitventures.com")
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts"))
+    ap.add_argument("--prices-from", help="keep the companies and prices of this fact file (the date a report was written on); results are fetched now")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    facts = build(a.doc_id, a.base.rstrip("/"), a.top)
+    facts = build(a.doc_id, a.base.rstrip("/"), a.top, Path(a.prices_from) if a.prices_from else None)
     p = out / f"{a.doc_id}.json"
     p.write_text(json.dumps(facts, ensure_ascii=False, indent=1), encoding="utf-8")
     print(p, len(facts["companies"]), "companies,", len(facts["results_top"]), "with results")

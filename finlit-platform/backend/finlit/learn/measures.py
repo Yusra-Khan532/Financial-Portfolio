@@ -1,0 +1,81 @@
+"""Task #766 (the team's comparison of the deep reports, 18 Dec 2026): what each figure of a deep report measures, and which listed companies are
+inside another's consolidated results. One place, read by the fact builder (scripts/deep_report_facts.py), the nightly figures
+(learn/figures.py) and the audit (scripts/deep_report_audit.py), so a report, its fact file and the night's figures can never disagree on a basis.
+
+1. MEASURES: the words for FinLit's results lines, per industry. The site's definitions are in normalize/statements.py; a bank's "revenue" there
+   is its interest earned (fees, commissions and treasury income are in other income), so a bank report never calls it "interest plus other
+   income" (point 1: HDFC Bank's ₹95,132 Cr was labelled so; its total income was ₹1,29,359 Cr). Net profit is the profit attributable to the
+   company's shareholders, after minority interests, the basis EPS is quoted on (point 5). A deep report's P/E is the market value divided by the
+   last four quarters' profit attributable to shareholders (point 4): one basis for every company and the median, worked out the same way in the
+   fact file and every night.
+2. OVERLAP: a listed company whose consolidated results (and market value) already include another listed company of the same group of companies.
+   A group's sums (market value, the top-5 and top-10 shares, each company's share, the quarter's revenue and profit) leave the company named
+   `leave_out` out, so nothing is counted twice (point 6: Grasim Industries, the holding company of UltraTech Cement, made UltraTech count twice).
+   Counts and medians keep every company: they count companies, not money. Add an entry only with its source (a filing, or FinLit's own text).
+"""
+from __future__ import annotations
+
+from typing import Any, Dict, Iterable, List
+
+# ---------------------------------------------------------------------------------------------------------------------------- 1. the measures
+BASIS_NET_PROFIT = "attributable to shareholders"
+BASIS_PE = "the last four quarters' profit attributable to shareholders"
+
+DEFAULT = {
+    "revenue": "revenue from operations (sales); other income is not in it",
+    "other_income": "income outside the main business (interest on cash, dividends, gains)",
+    "total_income": "revenue plus other income",
+    "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+    "op_margin": "operating profit as a share of revenue",
+    "net_profit": f"consolidated net profit {BASIS_NET_PROFIT} (after minority interests; the basis EPS is quoted on)",
+    "pe": f"market value divided by {BASIS_PE}",
+}
+LENDER = dict(DEFAULT, **{
+    "revenue": "interest earned (a bank's results list it first); fees, commissions and treasury income are in other income, not in it",
+    "other_income": "fees, commissions, treasury gains and the income of insurance, asset-management and other arms",
+    "total_income": "interest earned plus other income",
+    "operating_profit": "total income less interest paid and operating costs, before provisions and tax (pre-provision operating profit)",
+    "op_margin": "operating profit as a share of total income",
+})
+# NSE industries whose companies report as lenders (normalize/statements.is_bank)
+LENDER_INDUSTRIES = ("Banks",)
+
+# Words that describe total income: never the label of a lender's "revenue" figure (the audit refuses them there)
+TOTAL_INCOME_WORDS = ("interest plus other income", "interest + other income", "interest and other income", "interest income plus other income",
+                      "interest income and other income", "total income")
+
+
+def is_lender(industry: str) -> bool:
+    return (industry or "") in LENDER_INDUSTRIES
+
+
+def of(industry: str) -> Dict[str, str]:
+    """The measures of one industry: what each results line and ratio of its fact file means."""
+    return dict(LENDER if is_lender(industry) else DEFAULT)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------- 2. the overlap
+OVERLAP: List[Dict[str, str]] = [
+    {"leave_out": "GRASIM", "inside": "ULTRACEMCO",
+     "why": "Grasim Industries is the holding company of UltraTech Cement: its consolidated results and its market value include UltraTech's.",
+     "source": "FinLit pack v44, cement ('Holding company of UltraTech'); Grasim Industries' consolidated results"},
+    {"leave_out": "INDIACEM", "inside": "ULTRACEMCO",
+     "why": "The India Cements is a subsidiary of UltraTech Cement (promoters 75.0%, Sep 2026): UltraTech's consolidated results include it.",
+     "source": "FinLit pack v44, cement ('UltraTech subsidiary'); FinLit shareholding data"},
+    {"leave_out": "ACC", "inside": "AMBUJACEM",
+     "why": "ACC is a subsidiary of Ambuja Cements, being merged into it: Ambuja's consolidated results include ACC's.",
+     "source": "FinLit pack v44, cement ('being merged into Ambuja'); Ambuja Cements' consolidated results"},
+]
+# Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
+
+
+def left_out(symbols: Iterable[str]) -> List[Dict[str, str]]:
+    """The overlap entries that apply to a group of companies: both the company to leave out and the one it is inside are in the group."""
+    have = set(symbols)
+    return [dict(e) for e in OVERLAP if e["leave_out"] in have and e["inside"] in have]
+
+
+def counted(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The rows a group's sums count: every row but the companies an overlap leaves out."""
+    out = {e["leave_out"] for e in left_out(r.get("symbol") for r in rows)}
+    return [r for r in rows if r.get("symbol") not in out]
