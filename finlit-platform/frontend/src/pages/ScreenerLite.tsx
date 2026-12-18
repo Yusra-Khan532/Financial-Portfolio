@@ -160,7 +160,7 @@ export function ScreenerLite() {
                 <thead>
                   <tr className="gh"><th />{COLS.map((g) => { const n = g.keys.filter((k) => cols.includes(k)).length; return n ? <th key={g.id} colSpan={n} className="grp">{g.label}</th> : null; })}</tr>
                   <tr><th className="stick fp-l"><button onClick={() => sortBy("name")}>Company {sort.key === "name" ? (sort.dir > 0 ? "▲" : "▼") : "▾"}</button></th>
-                    {COLS.flatMap((g) => g.keys).filter((k) => cols.includes(k)).map((k) => <th key={k}><button onClick={() => sortBy(k)} aria-label={`Sort by ${METRICS[k].label}`}>{METRICS[k].short} {sort.key === k ? (sort.dir > 0 ? "▲" : "▼") : "▾"}</button></th>)}</tr>
+                    {COLS.flatMap((g) => g.keys).filter((k) => cols.includes(k)).map((k) => <th key={k}><button onClick={() => sortBy(k)} aria-label={METRICS[k].short === METRICS[k].label ? `Sort by ${METRICS[k].label}` : `${METRICS[k].short}: sort by ${METRICS[k].label}`}>{METRICS[k].short} {sort.key === k ? (sort.dir > 0 ? "▲" : "▼") : "▾"}</button></th>)}</tr>
                 </thead>
                 <tbody>{result.slice(0, shown).map((r) => (
                   <tr key={r.symbol} tabIndex={0} onClick={() => openRow(r)} onKeyDown={(e) => e.key === "Enter" && openRow(r)}>

@@ -7,16 +7,9 @@
       "label-content-name-mismatch",
       "nested-interactive"
     ],
-    "company": [
-      "label-content-name-mismatch"
-    ],
-    "screener": [
-      "label-content-name-mismatch",
-      "nested-interactive"
-    ],
+    "company": [],
+    "screener": [],
     "fund": [
-      "color-contrast",
-      "label-content-name-mismatch",
       "nested-interactive"
     ],
     "etf": [],
