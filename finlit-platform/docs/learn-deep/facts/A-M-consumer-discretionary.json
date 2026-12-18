@@ -55744,24 +55744,6 @@
      "Star India"
     ],
     "site": null
-   },
-   {
-    "key": "bccl",
-    "name": "Bennett, Coleman and Company Limited",
-    "cin": null,
-    "basic_industry": "Print Media",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "The flagship company of the Times group; publishes The Times of India and The Economic Times and runs other media businesses.",
-    "aliases": [
-     "Bennett, Coleman and Company",
-     "Bennett Coleman",
-     "BCCL",
-     "Times group"
-    ],
-    "site": null
    }
   ],
   "figures": [
@@ -55911,28 +55893,28 @@
    {
     "company": "infiniti",
     "measure": "revenue",
-    "label": "Revenue, year",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 19084,
+    "label": "Total operating income, year",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 21629,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/InfinitiRetailLimited_June%2027_%202025_RR_368619.html",
-    "page": null,
-    "quote": "Reported revenue Rs crore 19,084 17,867"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 19,165 21,629 6,703"
    },
    {
     "company": "infiniti",
     "measure": "net_profit",
-    "label": "Net profit after tax, year (shown in brackets)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": -1091,
+    "label": "Profit after tax, year",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -614,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/InfinitiRetailLimited_June%2027_%202025_RR_368619.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore (1091) (987)"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) -1,091 -614 -77"
    },
    {
     "company": "jiostar",
@@ -55972,32 +55954,6 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
     "page": 3,
     "quote": "PAT # -12,718 462 1,902"
-   },
-   {
-    "company": "bccl",
-    "measure": "revenue",
-    "label": "Operating income, year",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": 5898,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_June%2006_%202025_RR_370823.html",
-    "page": null,
-    "quote": "Operating income Rs crore 5,898 5,677"
-   },
-   {
-    "company": "bccl",
-    "measure": "net_profit",
-    "label": "Profit after tax, year",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": 1050,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BennettColemanandCompanyLimited_June%2006_%202025_RR_370823.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 1050 148"
    }
   ],
   "status": "ok",
