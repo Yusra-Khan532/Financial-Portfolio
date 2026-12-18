@@ -7,7 +7,8 @@ Shape (agreed with the A3 session, 18 Dec 2026):
      "figures": [{"company", "measure", "label", "period", "period_end", "value", "unit", "source_kind", "link", "page", "quote", "source"}],
      "totals": [{"measure", "label", "period", "period_end", "value", "unit", "source_kind", "link", "page", "quote"}]}
 "site" is the company's own domain or address (a bare domain is read as https://); only there may an annual_report link point. "totals" are the
-industry's official counts and totals (unlisted_industry_total), official hosts only. Units are kept as filed ("rupees thousand", "rupees lakh").
+industry's official counts and totals (unlisted_industry_total), official hosts only; a "totals" row that carries "symbol" is a listed company's
+official figure, which the report traces but which is not stored here (counted as listed_company_rows). Units are kept as filed ("rupees thousand", "rupees lakh").
 
 A file's companies replace the editor's register rows of the same key (the file has sources); each figure goes through the same refusal rules as a
 reader's (store.refusal): a figure without link, quote, period, value or unit is refused and counted, never stored. A file that does not parse is
@@ -58,7 +59,11 @@ async def load(pool, where: Optional[Path] = None) -> Dict[str, Any]:
             doc_id = str(data["doc_id"])
             companies: List[Dict[str, Any]] = list(data.get("companies") or [])
             figures = [_figure(doc_id, f, sha(raw)) for f in data.get("figures") or []]
-            totals = [_figure(doc_id, {**t, "company": "industry-total"}, sha(raw)) for t in data.get("totals") or []]
+            rows = list(data.get("totals") or [])
+            # A row with "symbol" is a listed company's official figure (PPAC's refinery capacity of IOC, A12a batch 2): the report traces it, but
+            # it is not an industry total and not an unlisted company's figure, so it is not stored here (its own filings and pages hold it).
+            listed_rows = [t for t in rows if isinstance(t, dict) and t.get("symbol")]
+            totals = [_figure(doc_id, {**t, "company": "industry-total"}, sha(raw)) for t in rows if not (isinstance(t, dict) and t.get("symbol"))]
             for c in companies:
                 S.place(c["basic_industry"])
                 if not c.get("ownership") or any(o not in S.OWNERSHIP for o in c["ownership"]):
@@ -72,6 +77,7 @@ async def load(pool, where: Optional[Path] = None) -> Dict[str, Any]:
         for k in ("stored", "same", "changed"):
             out[k] += r[k]
         out["refused"] += [f"{path.name}: {w}" for w in r["refused"]]
+        out["listed_company_rows"] = out.get("listed_company_rows", 0) + len(listed_rows)
         t = await S.put_totals(pool, doc_id, totals)
         out["totals"] = out.get("totals", 0) + t["stored"] + t["changed"]
         out["refused"] += [f"{path.name}: total {w}" for w in t["refused"]]

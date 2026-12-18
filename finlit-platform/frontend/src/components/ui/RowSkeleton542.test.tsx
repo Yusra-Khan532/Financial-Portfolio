@@ -49,9 +49,9 @@ describe("every page of the list loads with row skeletons and words", () => {
     expect(scr).not.toMatch(/className="skeleton" style=\{\{ height: 320 \}\}/);                 // the filter panel was an empty box
     expect(scr).toMatch(/cat\.isLoading && <RowSkeleton label="Loading the filters/);
     expect(scr).toContain('Columns{data ? ` · ${columns.length}` : ""}');                            // "Columns · 0" while loading
-    // News & filings: task #727 (the team's News & filings pack) loads a day at a time with the words in the day's place and no 0 on any count;
-    // newsFilings/news727.test.tsx renders it before its counts arrive
-    expect(src("newsFilings/Feed.tsx")).toContain("Loading the filings…");
+    // News & filings: task #752 (the new pack) draws grey rows while the period's list loads, with the words for a screen reader, and grey bars where a
+    // row's words will be; newsFilings/news752.test.tsx renders it
+    expect(src("newsFilings/NewsFilingsPage.tsx")).toContain('<div className="nfskel" role="status" aria-label="Loading the filings">');
     const mt = src("pages/MarketsToday.tsx");
     expect(mt).not.toMatch(/mkt-skel/);
     expect(mt).toMatch(/if \(b\.isLoading\) return <Loading label="Loading the sector mood/);
@@ -63,6 +63,6 @@ describe("every page of the list loads with row skeletons and words", () => {
   });
 });
 
-// News & filings before its count arrives: since task #727 (the News & filings pack) newsFilings/news727.test.tsx ("before the counts arrive: no 0
-// on the desks, the chips or the week's numbers") renders the new page with its answers held back, as this test did for the page before.
+// News & filings before its count arrives: since task #752 (the new pack) newsFilings/news752.test.tsx renders the page; its counts come with the one
+// list, so none shows before it.
 
