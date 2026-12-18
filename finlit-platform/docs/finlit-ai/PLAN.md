@@ -280,6 +280,12 @@ asked for again on the task when a measurement shows it is needed.
   every one not covered with its reason (B7: never a dead end); coverage per document on the scorecard. The 5 pilots re-checked and filled:
   Banks 60.5%, Pharma 67.4%, IT - Software 75.6%, Cement 76.2%, Automobiles 79.1% covered, the rest "no data yet" with the reason (cash flow,
   capex, BRSR, insider trades A10, KPIs A2). Open: the live check; raising coverage as A2, A6, A9 and A10 bring their data
+- [ ] A12a unlisted companies in the deep documents (the owner, 18 Dec): built (task #792): `finlit/learn/unlisted.py` (the checked, source-cited
+  file per doc, `docs/learn-deep/unlisted/<doc_id>.json`, in the A12b pipeline's seed shape plus optional `site` and `totals`), the fact builder's
+  `unlisted`, the audit's `unlisted_rules` (every figure with value, unit, period, link on an allowed host and the exact quote; never a price
+  figure; never a stock-page link or live mark), `checks.REGULATED_DISCLOSURE` (the SEBI-registered rating agencies, for unlisted figures only),
+  A11's aspect `unlisted`. The 5 pilots: Banks 5 unlisted banks and the RBI's counts, Cement 4, IT - Software 8, Pharma 7, Automobiles 10, all from
+  free official sources, own annual reports and rating rationales. Open: the live check; A3 batch 1's 10 reports; A12b's tables and readers
 - [ ] A3 all industry reports (5 of 227: the pilot). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
   sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)

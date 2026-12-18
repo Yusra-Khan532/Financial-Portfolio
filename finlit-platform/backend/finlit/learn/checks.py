@@ -106,6 +106,11 @@ OFFICIAL = ("gov.in", "nic.in", "rbi.org.in", "sebi.gov.in", "nseindia.com", "bs
             # the pack v44's reference/checks.py list (task #723): industry bodies, depositories and the two sources of its new economy docs
             "gicouncil.in", "acma.in", "nasscom.in", "uscis.gov", "pharmexcil.com", "cdslindia.com", "iexindia.com", "aepcindia.com", "pngrb.gov.in",
             "nhb.org.in", "commerce.gov", "ukmto.org", "stats.gov.cn")
+# Task #792 (plan A12a, the owner's 18 Dec rule: unlisted companies in the deep documents): the SEBI-registered credit rating agencies, whose
+# published rationales disclose an unlisted company's reported figures. Allowed as the source of an UNLISTED company's figures only (the audit's
+# unlisted check), never for a listed company's numbers or an industry figure.
+REGULATED_DISCLOSURE = ("crisil.com", "icra.in", "careratings.com", "careedge.in", "indiaratings.co.in", "acuite.in", "infomerics.com",
+                        "brickworkratings.com")
 BROKERS = ("kotakneo.com", "kotaksecurities.com", "angelone.in", "jmfinancialservices.in", "zerodha.com", "groww.in", "dhan.co", "upstox.com", "sahi.com",
            "5paisa.com", "icicidirect.com", "hdfcsec.com", "motilaloswal.com", "sharekhan.com")
 
@@ -117,6 +122,8 @@ def check_links(where: str, html: str, company_domains: Sequence[str] = ()) -> L
         host = host[4:] if host.startswith("www.") else host
         if any(host == b or host.endswith("." + b) for b in BROKERS):
             out.append(Issue("error", where, f"links a broker as a source: {host}", "broker_source"))
+        elif any(host == d or host.endswith("." + d) for d in REGULATED_DISCLOSURE):
+            continue        # task #792: a rating rationale, allowed for an unlisted company's figures (the deep report audit checks that use)
         elif not any(host == d or host.endswith("." + d) for d in OFFICIAL + tuple(company_domains)):
             out.append(Issue("warn", where, f"not an official source: {host} (fine for a reported statement, never for a number)", "official_source"))
     return out

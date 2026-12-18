@@ -24,7 +24,7 @@ The 227 docs A3 makes deep are every Learn doc with a Full report: 12 macro sect
 - **Twins:** a macro sector and a sector, or a sector and an industry, can hold the same companies (Financial Services, Healthcare, Energy and Oil, Gas & Consumable Fuels, Information Technology, Telecommunication, FMCG, Power, Services, Realty, Construction). The wider report leads with the economy-wide picture and splits by the levels below; the narrower one goes into its businesses' operating detail. Neither copies the other's text.
 
 ## Every aspect at every level (task #777, plan A11, the team's suggestion of 18 Dec 2026)
-"Try to inbuilt every aspect for each sector, industry, sub industry etc." One aspect map, `finlit/learn/aspects.py`, that every deep document is built and audited against: 42 aspects in 9 groups, three level-only aspects, and the 57 NSE industries in 30 families.
+"Try to inbuilt every aspect for each sector, industry, sub industry etc." One aspect map, `finlit/learn/aspects.py`, that every deep document is built and audited against: 43 aspects in 9 groups, three level-only aspects, and the 57 NSE industries in 30 families.
 
 **How a report accounts for them:** a top-level `aspects` object, one entry per applicable aspect:
 - `{"status": "covered", "section": "<section key>", "evidence": "<a phrase copied from that section>"}` — the phrase must be in the section's text and the sentence holding it must carry a figure (except `business`, `value_chain`, `technology`, which may be words only);
@@ -75,6 +75,7 @@ Twins (a macro sector and a sector, or a sector and an industry, with the same c
 | Players | `share_moves` | Market-share moves | who gained or lost share of revenue or value, from FinLit's figures | results_top, companies | peer |
 | Players | `deals` | Deals, mergers, demergers and IPOs | the dated corporate actions that changed the group | filings, pack text | drivers |
 | Players | `ownership` | Ownership | promoters, foreign and domestic institutions and funds | FinLit shareholding data, pack text | val |
+| Players | `unlisted` | Unlisted and foreign-owned players | the largest unlisted players (private, foreign-owned, government, cooperative, subsidiaries of listed groups, IPO candidates) with their reported figures, period and source; never a price figure | docs/learn-deep/unlisted (regulators, industry bodies, offer documents, annual reports, rating rationales) | peer |
 | Players | `insider` | Insider and SAST trades | the exchanges' insider-trading and substantial-acquisition disclosures | exchange disclosures (plan A10) | watch |
 | Outside forces | `policy` | Policy and regulation | the dated rules and who they affect | official sources | policy |
 | Outside forces | `schemes` | Government schemes | the central schemes that touch the group (PLI and others), from official pages | PIB, ministries, Budget | policy |
@@ -127,6 +128,16 @@ Twins (a macro sector and a sector, or a sector and an industry, with the same c
 | textiles | Textiles & Apparels | volumes, export share, cotton cost | - |
 | paper | Paper, Forest & Jute Products | volumes, realisation, pulp and wood cost | - |
 | diversified | Diversified | revenue by business | - |
+
+## Unlisted companies too (task #792, plan A12a; the owner, 18 Dec 2026)
+"In the deep documents there should be also unlisted companies, not only listed companies." Every deep document, at every level, covers its group's unlisted players beside the listed ones: private and foreign-owned companies, government-owned ones, cooperatives, subsidiaries of listed groups and IPO candidates.
+- **Where their figures come from:** a checked, source-cited file per doc, `docs/learn-deep/unlisted/<doc_id>.json` (shape in `finlit/learn/unlisted.py`, the A12b pipeline's seed shape: one row per figure with value, unit, period, source kind, link, page and the exact quote). The fact builder copies it into the fact file (`unlisted`); the number check traces each figure to it. Free sources only: the company's results where it files them for listed debt (BSE, NSE), its offer document (SEBI), regulators' company-wise tables (RBI, IRDAI, AMFI, TRAI, PNGRB, PPAC, CEA), industry bodies' maker-wise figures (SIAM, FADA, ACMA, Pharmexcil, NASSCOM), MCA's free master data, its own annual report on its own site, and the SEBI-registered rating agencies' published rationales (`checks.REGULATED_DISCLOSURE`, allowed for an unlisted company's figures only). Never an unlisted-share dealer, a paid database, a news estimate or another research site.
+- **In the report:**
+  - *The industry today:* the shape counts listed and unlisted players where an official total exists (a regulator's or industry body's count), with its date and source.
+  - *Scale and peers:* a table of the major unlisted players (revenue, profit, size measures such as deposits, premium, volumes or capacity; market share only on the official industry total from the regulator or industry body), each figure with its period and source.
+  - *Company snapshots:* the largest unlisted players get their own `<h3>` after the listed ones, each ending with a link to its source (never to `/stocks/`).
+  - The A11 aspect `unlisted` ("Unlisted and foreign-owned players") is covered, or says "no data yet" with the reason when the file does not exist yet, or "none of note" when the industry has no unlisted player of size.
+- **Rules:** an unlisted company never gets a market value, P/E, P/B or return (it has no price), and its figures are never live marks (they change only when its source publishes again). Its figures are reported figures with their period, never estimated. Listed-only sums, shares of value and medians stay listed-only and say so ("the 41 listed banks"). The audit (`unlisted_rules`) refuses a figure without its source, quote or allowed host, an unlisted company linked to a stock page or given a live figure, and the aspect covered without the file.
 
 ## Sections (in this order; `key` · title · access · least words of prose, tables not counted)
 | # | key | Title | Access | Prose | What it holds |

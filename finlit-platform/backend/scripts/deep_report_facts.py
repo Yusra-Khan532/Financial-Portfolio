@@ -195,6 +195,20 @@ def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional
             "companies": rows, "rule": "Each figure is the company's own, from the document and page given with it; quote it with its period and source."}
 
 
+def unlisted_of(doc_id: str) -> Dict[str, Any]:
+    """Task #792 (plan A12a): the industry's unlisted players from their checked, source-cited file (docs/learn-deep/unlisted/<doc_id>.json),
+    each figure with its period, link, page and exact quote; never a price figure. Without a file, the reason, so the report says it."""
+    from finlit.learn import unlisted
+    data = unlisted.load(doc_id)
+    if not data:
+        return {"status": f"no unlisted file yet (docs/learn-deep/unlisted/{doc_id}.json)", "companies": [], "figures": []}
+    errors = unlisted.validate(data)
+    if errors:
+        raise SystemExit("unlisted file refused: " + "; ".join(errors[:5]))
+    return dict(data, status="ok", rule="Unlisted companies: reported figures only, each with its period and source; never a market value, "
+                                        "P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live.")
+
+
 def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) -> Dict[str, Any]:
     from finlit.learn import figures, groups, measures, tree
     d = tree.by_id().get(doc_id)
@@ -374,7 +388,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                       "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly "
                               "figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."},
             "measures": measures.of_group(c.get("cls_industry") for c in companies) if g["level"] in ("macro", "sector") else measures.of(industry),
-            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies]), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
+            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies]),
+            "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
 def main() -> None:
