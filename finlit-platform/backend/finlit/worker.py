@@ -1214,6 +1214,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
+    p_it = sub.add_parser("insider-trades", help="nightly: the insider-trading (Form C) and SAST (Regulation 29) filings in the feed, read from their PDFs by rules and checked by their own sums (task #820; finlit/insider/)")
+    p_it.add_argument("--limit", type=int, default=150, help="PDFs read in this run")
+    p_it.add_argument("--max-minutes", type=float, default=10.0, help="start no new PDF after this many minutes; the next run continues")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -2298,6 +2301,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             if res.get("status") == "partial":     # task #469: the exchange refused files; what was read is stored: degraded with the reason, never a failure
                 from .jobs.reasons import PARTIAL_EXIT
                 log.warning("read-filings: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
+        if args.cmd == "insider-trades":
+            from .insider import job as insider_job
+            from .mf import record_run
+            res = await insider_job.run(store, limit=args.limit, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # the exchange refused every file it was asked for: degraded with the reason, the files are tried again
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("insider-trades: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
         if args.cmd == "refresh-discovery":
