@@ -327,6 +327,18 @@ async def _model(request: Request) -> str:
     return await claude_model_now(request)
 
 
+async def _local_summary(store: Any, row: Dict[str, Any], link: str) -> Optional[str]:
+    """Plan F3: the summary without the model (concall/local.py), from the kept pages; None when there are none or no point is found."""
+    from . import local
+    from ..ask import docstore
+    try:
+        pages = await docstore.get_pages(store, link)
+        return await local.summary(store, link, row["kind"], pages or []) if pages else None
+    except Exception:
+        log.warning("concall local summary failed for %s", link[-60:], exc_info=True)
+        return None
+
+
 async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str], name: str) -> str:
     from ..ask.api import client_for
     st = request.app.state.settings
@@ -593,6 +605,14 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
         return _json({"text": shown, "source": kept["source_kind"], "link": body.link, "written": kept["created_at"].isoformat(), "cached": True,
                       **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
     if not st.anthropic_api_key:
+        # plan F3: without the model, the summary is made from the document's checked article or its own sentences (concall/local.py), never a
+        # dead end; it is not stored, so a model summary is written as before once the key is set
+        local = await _local_summary(store, row, body.link)
+        if local:          # no model was asked: the member's monthly allowance is not used
+            n = await quota.used(store.pool, ctx.user_id, month, "summary")
+            return _json({"text": local, "source": row["kind"], "link": body.link, "written": None, "cached": False, "local": True,
+                          "note": "Written from the document's own sentences, without an AI model.", **quota.status(cap, n, month),
+                          "disclaimer": DISCLAIMER})
         raise fail(503, "not_enabled", "AI summaries are not switched on yet.")
     await limit(request, "concall:sum", f"u:{ctx.user_id}", 4, 60)
     pages = await docstore.get_pages(store, body.link)
