@@ -22,6 +22,7 @@
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel). P5-B brand search done 18 Dec 2026 (tasks #755, #756). P5-C to P5-H done 18 Dec 2026: one description, the same links and numbers on YouTube, Crunchbase, LinkedIn and X; Wellfound live; Tracxn submitted (claim it once added); X birth date set to "Only you". | 10 min |
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
 | P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments (P11-B) done 18 Dec 2026: 18 rows. | 30 min |
+| P13 | Structured data: Rich Results Test and Schema.org validator on 7 pages (read only) | Given 18 Dec 2026, report not in yet | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 (not live on 13 Dec 2026) | 20 min |
 | P12 | Monthly check | First Monday of each month | 30 min |
 
@@ -1641,6 +1642,49 @@ FINAL REPORT (plain text):
       - The "Born" line on the signed-in profile is the owner-only view, so the P5-B finding is closed.
     - **LinkedIn** (from P5-G): the button "Visit website" goes to https://finlitventures.com.
 
+
+### P13. Structured data: Google's Rich Results Test and the Schema.org validator on 7 pages (read only)
+
+Given on 18 Dec 2026 (about 09:40 IST), in parallel with P1-E. No sign-in. Each of the 7 pages answered 200 to a single check as Googlebot at 09:35 IST. They carry these types: Organization, WebSite, Corporation, DefinedTerm, InvestmentFund, WebApplication, Article, FAQPage and BreadcrumbList. The live build is 0abe85c, before PR #1708's alternateName change.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform. This is a READ-ONLY check of the structured data (schema.org JSON-LD) on 7 FinLit pages. It uses two public testing tools, and no sign-in is needed. Search engines and AI answer engines read this data, so we want to know exactly what they accept, what they flag, and what they ignore.
+
+RULES (follow all of them):
+1. Read only. Do not sign in anywhere, do not submit or share anything, and do not change any setting. If a tool offers "Share test" or a sign-in, skip it.
+2. Test each page once in each tool. If a test fails to fetch the page (time-out or server error), wait 2 minutes and retry once, then move on. Record the message word for word.
+3. Copy every error and warning word for word, with the item type it belongs to. Keep a numbered log. End with the FINAL REPORT.
+
+THE PAGES:
+1. https://finlitventures.com/  (home: Organization, WebSite)
+2. https://finlitventures.com/stocks/TCS  (company report: Corporation, WebPage, BreadcrumbList)
+3. https://finlitventures.com/glossary/loan-spread  (glossary term: DefinedTerm, DefinedTermSet, BreadcrumbList)
+4. https://finlitventures.com/funds/119551  (fund page: InvestmentFund, BreadcrumbList)
+5. https://finlitventures.com/sip-calculator  (calculator: WebApplication, Offer, BreadcrumbList)
+6. https://finlitventures.com/blog/what-is-repo-rate  (blog post: Article, FAQPage, BreadcrumbList)
+7. https://finlitventures.com/learn/fno-academy  (course hub: BreadcrumbList)
+
+PART A: GOOGLE RICH RESULTS TEST (https://search.google.com/test/rich-results)
+For each page, choose "URL", paste the address, keep the crawler as "Googlebot smartphone", and click "Test URL". Then record:
+a. The headline result word for word (for example "Page is eligible for rich results" or "Not eligible for rich results").
+b. Each "Detected structured data" item: its name, the number of valid items, and the number of items with warnings or invalid.
+c. For each warning or error, open it and copy the message word for word, with the field name.
+d. Any crawl message ("Crawled successfully on …" or a failure reason).
+
+PART B: SCHEMA MARKUP VALIDATOR (https://validator.schema.org)
+For each page, choose "Fetch URL", paste the address and click "Run test". Then record:
+a. Every detected type (top-level and nested) with its count of errors and warnings.
+b. Each error or warning word for word, with the type and property it belongs to.
+c. On page 1 (home), open the Organization and WebSite items. Copy the values of "name", "alternateName", "url", "logo" and "sameAs" (the list of links) exactly as the validator shows them.
+
+FINAL REPORT (plain text):
+- One block per page:
+  - Google's result and its detected items (valid / warnings / invalid), with each message word for word.
+  - The validator's types with error and warning counts, with each message word for word.
+- The home page's Organization and WebSite values (name, alternateName, url, logo, sameAs).
+- Any page a tool could not fetch, with the message.
+- Anything that looked wrong or unexpected, word for word.
+```
 
 ## P12. Monthly check (first Monday of each month)
 
