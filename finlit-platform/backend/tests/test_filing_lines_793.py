@@ -109,3 +109,74 @@ async def test_the_job_writes_every_filings_line_newest_first_and_again_when_its
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM feed_items WHERE symbol = 'ZZFL793'")
+
+
+# ------------------------------------------------------------------------------------------------ part 2: BSE-only companies
+def test_bses_own_list_gives_the_days_filings_with_their_pdf():
+    from datetime import date
+    from finlit import filingfeed as FF
+    day = date(2026, 12, 18)
+    rows = FF.bse_rows([{"SCRIP_CD": 543210, "SLONGNAME": "Zz Bse Only Ltd", "HEADLINE": "Zz Bse Only Ltd has informed about  Investor Presentation",
+                         "CATEGORYNAME": "Company Update", "ATTACHMENTNAME": "abc-123.pdf", "DT_TM": "2026-12-18T17:05:12.63"},
+                        {"SCRIP_CD": 500325, "DT_TM": "2026-12-17T23:00:00", "HEADLINE": "yesterday"},
+                        {"SCRIP_CD": 500111, "DT_TM": "not a time"},
+                        {"SCRIP_CD": 500112, "DT_TM": "2026-12-18T09:00:00", "ATTACHMENTNAME": "../x.pdf", "HEADLINE": "odd file name"}], day)
+    assert [r["code"] for r in rows] == ["543210", "500112"]
+    assert rows[0]["feed"]["link"] == "https://www.bseindia.com/xml-data/corpfiling/AttachLive/abc-123.pdf"
+    assert rows[0]["feed"]["description"] == "Zz Bse Only Ltd has informed about Investor Presentation" and rows[1]["feed"]["link"] is None
+
+
+class BseList:
+    def __init__(self, pages, refuse=None):
+        self.pages, self.refuse, self.asked = pages, refuse, []
+
+    async def bse_announcements(self, day, page=1):
+        self.asked.append(page)
+        if self.refuse:
+            from finlit.earnings.transcripts import Blocked
+            raise Blocked(self.refuse)
+        return (self.pages[page - 1] if page <= len(self.pages) else []), None      # no count: paged until an empty page
+
+    async def aclose(self):
+        pass
+
+
+@pg
+async def test_bse_only_filings_are_added_once_and_only_while_the_switch_is_on(store):  # noqa: F811
+    from finlit import filingfeed as FF
+    now = datetime.now(IST) - timedelta(minutes=20)
+    day = now.date()
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%S")
+    listed_only_bse = {"SCRIP_CD": "590001", "SLONGNAME": "Zz Bse One", "HEADLINE": "Zz Bse One has informed about outcome of board meeting",
+                       "CATEGORYNAME": "Board Meeting", "ATTACHMENTNAME": "zzbse1.pdf", "DT_TM": stamp}
+    also_on_nse = {"SCRIP_CD": "590002", "SLONGNAME": "Zz Both", "HEADLINE": "Zz Both has informed about results", "ATTACHMENTNAME": "zzb.pdf", "DT_TM": stamp}
+    unknown = {"SCRIP_CD": "590003", "SLONGNAME": "Not in FinLit", "HEADLINE": "x", "DT_TM": stamp}
+    bse = BseList([[listed_only_bse, also_on_nse], [unknown]])
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM feed_items WHERE symbol LIKE 'ZZBSE%'")
+        await conn.execute("INSERT INTO companies (symbol, name, bse_code, nse_code) VALUES ('ZZBSE1', 'Zz Bse One', '590001', NULL), "
+                           "('ZZBSE2', 'Zz Both', '590002', 'ZZBSE2') ON CONFLICT (symbol) DO UPDATE SET bse_code = EXCLUDED.bse_code, nse_code = EXCLUDED.nse_code")
+        assert await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FF.BSE_FLAG) is False      # migration 278: off
+    try:
+        assert (await FF.bse_fill(store, [day], bse))["state"] == "off" and bse.asked == []
+        async with store.pool.acquire() as conn:
+            await conn.execute("UPDATE feature_flags SET enabled = true WHERE name = $1", FF.BSE_FLAG)
+        rep = await FF.bse_fill(store, [day], bse)
+        assert rep["days"][day.isoformat()] == {"status": "ok", "listed": 3, "bseOnlyCompanies": 1, "bseOnlyFilings": 1, "added": 1}
+        assert bse.asked == [1, 2, 3]
+        again = await FF.bse_fill(store, [day], BseList([[listed_only_bse]]))
+        assert again["days"][day.isoformat()]["added"] == 0                       # de-duplicated
+        async with store.pool.acquire() as conn:
+            r = await conn.fetchrow("SELECT symbol, link, source FROM feed_items WHERE symbol = 'ZZBSE1'")
+            assert r["link"].endswith("/zzbse1.pdf") and r["source"] == "Exchange filing"
+            assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol = 'ZZBSE2'") == 0     # on NSE too: left to the NSE feed
+        refused = await FF.bse_fill(store, [day], BseList([], refuse="api.bseindia.com refused the request (403)"))
+        assert refused["days"][day.isoformat()]["status"].startswith("refused: api.bseindia.com")
+        # the new filing gets its line like any other
+        rep2 = await FL.run(store, max_minutes=1)
+        assert rep2["written"] >= 1
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = $1", FF.BSE_FLAG)
+            await conn.execute("DELETE FROM feed_items WHERE symbol LIKE 'ZZBSE%'")
+            await conn.execute("DELETE FROM companies WHERE symbol LIKE 'ZZBSE%'")

@@ -280,7 +280,7 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] C0 the filing feed after FinEdge (urgent)
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
-- [ ] C5 a line for every filing: built (task #793): every exchange filing gets its kind and a one-line summary by rules alone (no model), job `filing-lines` every 15 min, `/api/feed` `line`/`lineKind`, the filing's headline on News & filings and read by FinLit AI. Open: the live check and the backlog's first night; BSE-only companies through BSE's own list (the second part of C5)
+- [ ] C5 a line for every filing: built (task #793): every exchange filing gets its kind and a one-line summary by rules alone (no model), job `filing-lines` every 15 min, `/api/feed` `line`/`lineKind`, the filing's headline on News & filings and read by FinLit AI. Open: the live check and the backlog's first night; BSE-only companies through BSE's own list: built (part 2, switch `filing_feed_bse`, off until the team turns it on); its live reach through the relay to be read on the server
 - [ ] E1 answer cards for visitors and the free plan; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
