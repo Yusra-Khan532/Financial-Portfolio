@@ -437,7 +437,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             if hostwatch.enabled():
                 host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
         db_warm = asyncio.create_task(keep_warm(app.state.store.pool)) if store is None and warm_db else None   # sign-in never waits for a new connection
+        pages_keep = None
+        if store is None and os.environ.get("SECTOR_PAGES_KEEP", "1") == "1":   # task #753 send-back (18 Dec 2026): Sector Pulse / Rotation's model kept ready
+            from .sector_api import pages_keeper
+            pages_keep = asyncio.create_task(pages_keeper(app))
         yield
+        if pages_keep:
+            pages_keep.cancel()
         if db_warm:
             db_warm.cancel()
         if host_watch:
