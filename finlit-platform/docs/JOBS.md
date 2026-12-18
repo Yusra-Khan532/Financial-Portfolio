@@ -261,7 +261,12 @@ Holidays are not guessed: the expected session is `expected_session()` (latest w
 ## 6. Value self-checks (wrong data, not only old data)
 
 * Existing guards stay: Dhan index level more than 10% from the one held is refused; a Dhan quote whose previous close is more than 25% from the price held falls back to FinEdge; the technical view refuses candles with gaps or a close outside the high/low.
-* **Canary** (`jobs/canary.py`, command `canary`, twice a day): re-fetches RELIANCE, TCS, HDFCBANK, INFY, one small cap (market cap 200 to 2,000 Cr, picked by a daily hash) and the most recent listing, and compares our stored **price** (0.5% closed, 3% open), **market cap** (5% / 8%), **last daily close** (0.5%, only when our newest bar is the latest session's) and **latest quarter revenue and net profit** (0.5%) with the fresh provider answer. Any difference is listed in `GET /api/jobs/status` `canary.mismatches` with both values, `healthy` becomes false, and the founder is alerted. Tolerances are returned with the result. If the provider cannot be reached, `ok` is `null` (not "fine").
+* **Canary** (`jobs/canary.py`, command `canary`, twice a day; reference changed by task #837, 18 Dec 2026). It takes RELIANCE, TCS, HDFCBANK and INFY, plus one rotating company of at least 50,000 Cr picked by a daily hash. It compares what FinLit holds with **the exchange's own close** in `daily_candles` (bhavcopy or Dhan candles), not with FinEdge, so it no longer compares FinEdge with FinEdge and keeps working after FinEdge ends (20 Dec 2026). The fields are:
+  * **price**: the listing quote against the close, only when the quote was taken within 30 minutes of that session's close; 0.5%, never under 2 ticks;
+  * **last daily close** (`price_daily`, same session, stored after the close); 0.5%;
+  * **market cap**: against the close times the latest annual accounts' diluted shares, 10%, since share counts move between annual reports.
+
+  A difference must repeat on two runs in a row before it is listed in `GET /api/jobs/status` `canary.mismatches` with both values; then `healthy` becomes false and the founder is alerted. No provider call is made for the comparison. While FinEdge has a key, one FinEdge quote is asked apart (`finedgeProbe`), so a FinEdge that answers again still steps the data-source safety net back; it never decides `ok`. If the exchange's candles hold nothing for the companies, `ok` is `null` (not "fine"). The latest quarter's figures are compared by the nightly L9 data checks (`finlit/datachecks.py`, task #675).
 
 ## 7. Alerts without SSH
 
