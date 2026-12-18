@@ -148,10 +148,6 @@ PUBLIC: Dict[str, Page] = {
     "markets/block-bulk-deals": Page("Block and Bulk Deals: NSE Trades by Client | FinLit", "NSE's bulk, block and short-selling deals, each trade counted once: bought and sold, the largest this week, every trade with its client. Information only.",
                                      "Block and Bulk Deals", "NSE's bulk, block and short-selling deals, each trade counted once: who bought and sold, how much, and how the share has moved since.", "Block and Bulk Deals"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
-    # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
-    # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
-    "timeline": Page("News Sentiments: NSE Filings, News and Their Sentiment | FinLit", "Exchange filings, news and investor presentations of listed Indian companies, filtered by date, sentiment and type, with each one's sentiment.",
-                     "News sentiments", "Corporate announcements, company updates and NSE filings, newest first, with the sentiment of their wording and of a company's newest presentation, call transcript and results filing. Information only, not investment advice.", "News sentiments"),
     # task #686: the count comes from the glossary itself (it said 450 and 443 while the glossary held 1,261 terms)
     "glossary": Page(f"Investing Glossary: {GLOSSARY_ABOUT} Terms in Plain English | FinLit", f"{GLOSSARY_ABOUT} investing and finance terms explained in plain English, each with why it matters, how to use it and the formula where there is one.", "Investing glossary", f"{len(TERMS):,} investing terms in plain English, from A to Z, with formulas.", "Glossary"),
     # task #594: the blog handoff's own title and description (content/blog/build.py build_home)
@@ -242,6 +238,9 @@ REDIRECTS: Dict[str, str] = {
     "learn/economy": "/learn",
     "learn/indices": "/learn",               # task #723: the index docs and the tool guides, the same way
     "learn/tools": "/learn",
+    # task #752 (News & filings pack, 17 Dec 2026): News sentiments is part of News & filings; /timeline/<SYMBOL> opens it for that company once the
+    # company is found (web.py, timeline_moved), a made-up one is a 404
+    "timeline": "/news",
 }
 
 
@@ -1903,12 +1902,9 @@ def render_superinvestor(base: str, key: str, name: str, tracked: bool, by_name:
     return Rendered(200, _head(base, path, title, desc, True, ld, "profile"), _body(f"{name}: portfolio", paras, NAV, path, lead=own, lead_links=used), "index", title)
 
 
-def render_timeline(base: str, symbol: str, name: str) -> Rendered:
-    """A company's timeline (/timeline/<symbol>): exchange filings and news headlines in date order. Noindex: the company's own page is the one indexed."""
-    co = short_name(name)
-    desc = _fit(f"{co} ({symbol}): exchange filings and news headlines in date order, with the sentiment of each.", "Information only, not investment advice.")
-    return _kept_out(base, f"timeline/{symbol}", f"{co}: Filings, News and Sentiment | {BRAND}", desc, f"{co}: filings, news and sentiment", [desc],
-                     [("News sentiments", "/timeline"), (co, f"/timeline/{symbol}")])
+def timeline_moved(symbol: str) -> Rendered:
+    """Task #752: one company's News sentiments (/timeline/<SYMBOL>) is News & filings for that company over 90 days (a 301)."""
+    return moved(f"/news?co={quote(symbol.upper(), safe='')}&range=90")
 
 
 def render_prism(base: str, symbol: str, name: str) -> Rendered:

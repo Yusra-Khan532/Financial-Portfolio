@@ -200,7 +200,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             c = await company(request, value)
             if not c:
                 return seo.not_found(base)
-            return (seo.render_timeline if head == "timeline" else seo.render_prism)(base, value.upper(), c[0])
+            return seo.timeline_moved(value) if head == "timeline" else seo.render_prism(base, value.upper(), c[0])   # task #752: now part of /news
         if head == "blog":                      # a post the team published from the admin's content screen: one of the site backend's published list
             site = getattr(app.state.settings, "site_api_url", "") or ""
             if not site:
@@ -324,7 +324,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         r = await rendered(request, path)
         if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
             q = request.url.query
-            return RedirectResponse(r.location + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
+            return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
         headers = {"Cache-Control": _cache_control("index.html"), **SITE_HEADERS}
         if r is None and getattr(request.state, "seo_busy", False):   # task #708: a crawler, the database busy twice (rendered())
             return Response("FinLit is busy for a moment. Please try this page again in two minutes.\n", status_code=503, media_type="text/plain",

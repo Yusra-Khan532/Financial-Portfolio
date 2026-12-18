@@ -125,10 +125,11 @@ describe("family 4: markets, results and news (task #310 F, pages/04)", () => {
   });
 
   it("news filters are ui-tab and their topic tags ui-chip; IPO cards are small cards; macro tabs take the one selected look", () => {
-    // task #727: News & filings is the team's pack now: its topic chips are the pack's own (.fn-gchip, aria-pressed), its topic tags dots (.fn-tdot)
-    const n = read("newsFilings/Feed.tsx");
-    expect(n).toMatch(/className=\{"fn-gchip" \+ \(s\.grp === g\.id \? " fn-on" : ""\)\} aria-pressed=\{s\.grp === g\.id\}/);
-    expect(n).toMatch(/className="fn-tdot"/);
+    // task #727: News & filings is the team's pack now: its topic chips are the pack's own (aria-pressed), its topic tags dots; task #752: the new pack's
+    // .gchip and .tdot, the chosen chip read from aria-pressed
+    const n = read("newsFilings/NewsFilingsPage.tsx");
+    expect(n).toMatch(/className=\{"gchip " \+ on\(ui\.grp === g\.id\)\}[^>]*aria-pressed=\{ui\.grp === g\.id\}/);
+    expect(n).toMatch(/className="tdot/);
     expect(read("ipoDashboard/IpoCard.tsx")).toMatch(/className=\{`ipd-card ipd-ipc /);   // task #716: the IPO dashboard pack's card
     expect(rulesFor(read("styles/macro.css"), /\.mc-tabs button\.on/).join("")).toMatch(/background: var\(--ui-on-bg\)/);
   });

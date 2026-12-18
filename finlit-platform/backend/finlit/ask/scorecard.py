@@ -177,14 +177,21 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any]) -> Dict[str
     if not pub or not pub.get("run"):
         return row("h2h", "not_measured", "No head-to-head run yet", [f"The other AI on {baseline.get('date')}: {other.get('pass')} passes of {total}."], None, src)
     now = (pub.get("totals") or {}).get("now") or {}
-    asked = int(pub["run"].get("asked") or 0)
+    bank = (pub.get("totals") or {}).get("bank") or {}
+    # B8 (task #799): the run also asks the question bank's prompts; the head-to-head counts only the Iris prompts
+    asked = max(0, int(pub["run"].get("asked") or 0) - int(bank.get("n") or 0))
     in_set = int((pub.get("set") or {}).get("prompts") or 0)
     lines = [f"FinLit now: {now.get('pass', 0)} pass, {now.get('partial', 0)} partial, {now.get('fail', 0)} fail of the {asked} prompts asked "
              f"(run {pub['run']['id']}, {str(pub['run'].get('finishedAt') or '')[:10]}).",
              f"The other AI on {baseline.get('date')}: {other.get('pass')} pass, {other.get('partial')} partial, {other.get('fail')} fail of {total}.",
              f"FinLit on {baseline.get('date')}: {(baseline.get('finlit') or {}).get('pass')} pass of {total}."]
     if in_set < total:
-        lines.append(f"{total - in_set} of the {total} prompts are not in FinLit's set yet, so the whole comparison is not measured.")
+        lines.append(f"{total - in_set} of the {total} prompts are not in FinLit's set yet (the team's file is not in the repository), so the whole "
+                     "comparison is not measured.")
+    if bank.get("n"):
+        bn = bank.get("now") or {}
+        lines.append(f"With them, {bank['n']} question-bank prompts (no Iris answer; same pass rule): {bn.get('pass', 0)} pass, "
+                     f"{bn.get('partial', 0)} partial, {bn.get('fail', 0)} fail.")
     passes = int(now.get("pass") or 0)
     if in_set >= total and asked >= total:
         status = "met" if passes > int(other.get("pass") or 0) else "short"
