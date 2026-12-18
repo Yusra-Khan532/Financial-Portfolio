@@ -112,6 +112,7 @@ Every change to what the server keeps is written here: what changed, what was re
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
+| `gov_schemes`, `gov_scheme_releases`, `gov_scheme_candidates`, `gov_scheme_state` (migration 304, task #825): the central schemes, each PIB release that names one (title, date, link, the amount and period it states), releases announcing an unlisted scheme, and the last release read; no member data | new tables; about 32 schemes, a few hundred releases a year (about 300 bytes each): under 1 MB a year; never pruned | the database | drop the tables and the job |
 | `filing_feed_seen` (migration 272): each announcement once per source (FinEdge, the platform, FinLit's store) with its exchange time and when it was first seen; no text, no member data | new table; about 120 bytes a row; roughly 1,000 to 3,000 announcements a day for each source answering (three until FinEdge ends, then two): about 110 to 170 MB a year (estimate, measured live from the first evening); never pruned by the job (a prune, after a verified copy, is the team's decision) | the database | drop the table and the job |
 | `filing_feed_daily` (migration 272): one row per day and source with the counts, delays and status | new table; three rows a day, kept | the database | drop the table |
 | `flows_meta` key `filing-feed:last` | the last run's summary | the database | delete the row |
