@@ -451,3 +451,17 @@ def test_auto_ok_rule():
     for patch in ({"problems": ["x"]}, {"flags": ["f"]}, {"merged": None}, {"checks": {**ok["checks"], "unchecked": [{}]}}, {"checks": {**ok["checks"], "citations": 0, "passed": 0}},
                   {"checks": {**ok["checks"], "failed": [{}], "ok": False}}, {"checks": {**ok["checks"], "passed": 4}}):
         assert not S.auto_ok({**ok, **patch}, None), patch
+
+
+async def test_local_mode_fills_a_checked_draft_with_no_model_and_never_auto_publishes(store):  # noqa: F811
+    """Plan F3: BRIEF_MODE=local writes the brief from the documents' own sentences; no model call, no key; a person publishes it."""
+    await seed(store, auto=True)
+    out = await S.run(store, make_settings(), fetcher=exchange(), today=TODAY, sleep=nosleep, env={"BRIEF_MODE": "local"})
+    assert out["model"] == "local-brief-1" and out.get("llm_calls", 0) == 0 and out["written"] == 1
+    assert out.get("auto_published", 0) == 0 and out["left_for_review"] == 1
+    r = await row(store)
+    assert r["status"] == "draft" and r["published"] is None and r["written_by"] == "local-brief-1"
+    checks = json.loads(r["checks"])
+    assert not checks.get("failed")
+    brief = json.loads(r["brief"])
+    assert brief["gaps"] and brief["key_figures"] == []
