@@ -1,0 +1,9 @@
+/* Task #840 (D7): a kept filing's page with the figure's sentences marked (pages/FilingPage.tsx). Scoped to .fp840. */
+.fp840 { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; color: var(--text, inherit); }
+.fp840-crumb { font-size: 13px; color: var(--faint, #6b7280); margin: 0 0 8px; }
+.fp840 h1 { font-size: 22px; line-height: 1.3; margin: 0 0 8px; }
+.fp840-note { font-size: 14px; color: var(--faint, #6b7280); margin: 0 0 16px; }
+.fp840-page { background: var(--bg-surface, #fff); border: 1px solid var(--border-subtle, #e5e7eb); border-radius: 10px; padding: 18px 20px;
+  font-size: 15px; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; }
+.fp840-page mark { background: var(--gold-soft, rgba(212, 168, 67, 0.32)); color: inherit; border-radius: 3px; padding: 1px 2px; }
+.fp840-nav { display: flex; gap: 16px; margin-top: 14px; font-size: 14px; }
