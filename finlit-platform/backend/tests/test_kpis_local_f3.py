@@ -49,3 +49,36 @@ def test_the_job_is_registered_and_never_calls_an_outside_host(monkeypatch):
     assert vals
     j = next(x for x in build_jobs({}) if x.name == "doc-kpis-local")
     assert j.cls == "light" and j.probe == "doc-kpis-local" and "read-local-kpis" in j.argv
+
+
+from test_ask import pg  # noqa: E402
+from test_integration import store  # noqa: E402,F401
+
+
+@pg
+async def test_the_job_reads_a_banks_document_and_compares_with_the_models_values(store):  # noqa: F811
+    from finlit.ask import docstore
+    link = "https://test-f3k/bank.pdf"
+    try:
+        async with store.pool.acquire() as conn:
+            await conn.execute("INSERT INTO company_classification (symbol, macro_sector, sector, industry, basic_industry, rule_version) "
+                               "VALUES ('ZZF3K', 'Financial Services', 'Financial Services', 'Banks', 'Private Sector Bank', 1) ON CONFLICT (symbol) DO NOTHING")
+        assert await docstore.put_pages(store, link, "ZZF3K", "Investor presentation", "Q2 FY27 investor presentation", date(2026, 10, 20), BANK)
+        async with store.pool.acquire() as conn:
+            await conn.execute("INSERT INTO doc_kpi_reads (link, symbol, status) VALUES ($1, 'ZZF3K', 'ok') ON CONFLICT (link) DO UPDATE SET status = 'ok'", link)
+            await conn.execute("INSERT INTO company_kpis (symbol, industry, measure, period, period_end, value, unit, value_std, unit_std, source, link) "
+                               "VALUES ('ZZF3K', 'banks', 'casa', 'Q2 FY27', '2026-09-30', 41.2, '%', 41.2, '%', 'filing', $1), "
+                               "('ZZF3K', 'banks', 'gnpa', 'Q2 FY27', '2026-09-30', 1.30, '%', 1.30, '%', 'filing', $1)", link)
+        rep = await KL.run(store, max_minutes=2, limit=50)
+        assert rep["read"] >= 1 and rep["compared"] >= 1
+        async with store.pool.acquire() as conn:
+            r = await conn.fetchrow("SELECT industry, rules, compare, jsonb_array_length(vals) AS n FROM doc_kpis_local WHERE link = $1", link)
+        import json as _j
+        c = _j.loads(r["compare"]) if isinstance(r["compare"], str) else r["compare"]
+        assert r["industry"] == "banks" and r["n"] == 8 and r["rules"] == KL.RULES
+        assert (c["model"], c["found"], c["agree"]) == (2, 2, 1)               # CASA agrees; the model's GNPA 1.30 differs from the printed 1.24
+    finally:
+        async with store.pool.acquire() as conn:
+            for t in ("doc_kpis_local", "doc_kpi_reads", "company_kpis", "document_pages"):
+                await conn.execute(f"DELETE FROM {t} WHERE link = $1", link)    # nosec B608 - fixed names
+            await conn.execute("DELETE FROM company_classification WHERE symbol = 'ZZF3K'")

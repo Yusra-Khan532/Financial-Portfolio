@@ -11,7 +11,7 @@ pharma and autos, plus cash flow, capex and net debt); this finds the same figur
     there, the unit one the measure takes, the period named and before the filing.
 Recall is lower than the model's (a figure printed in a chart or split across a table's cells is missed); that is measured, not guessed: each
 document read both ways is compared value by value (the model's measures and periods the rules also found, and how many of those agree within
-0.5%), in doc_kpis_local (migration 289), so the switch to local mode (plan F2) is decided on the numbers."""
+0.5%), in doc_kpis_local (migration 294), so the switch to local mode (plan F2) is decided on the numbers."""
 
 from __future__ import annotations
 
