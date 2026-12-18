@@ -340,7 +340,7 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
-- [ ] A7 part 1 built (task #828): the Global Desk's kept stories as dated, sourced "What changed" lines in each industry and sub-industry document its driver rules reach (job `world-lines`, only while the desk is open). Open (part 2): "What changed" lines (world and filing alike) in FinLit AI's search (`ai_piece`), and the "World this week" document
+- [ ] A7 part 1 built (task #828): the Global Desk's kept stories as dated, sourced "What changed" lines in each industry and sub-industry document its driver rules reach (job `world-lines`, only while the desk is open). Part 2 built (task #829): every "What changed" line (the pack's, filing-day's, the world's) is one piece in FinLit AI's search (`learn/change_pieces.py`), rebuilt after the loader, filing-day and world-lines write; a held line leaves the search. Open: the "World this week" document
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;

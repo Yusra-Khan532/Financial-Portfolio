@@ -108,13 +108,18 @@ async def run(store, days: int = DAYS) -> Dict[str, Any]:
     rep: Dict[str, Any] = {"status": "ok", "candidates": 0, "lines": 0, "written": 0, "held": 0, "docs": 0}
     async with store.pool.acquire() as conn:
         if not await desk_open(conn):
-            res = await conn.execute("UPDATE doc_change SET held = true WHERE kind = 'world' AND NOT held")
+            docs = [r["doc_id"] for r in await conn.fetch("UPDATE doc_change SET held = true WHERE kind = 'world' AND NOT held RETURNING doc_id")]
+            res = f"UPDATE {len(docs)}"
+            if docs:                # task #829: the held lines leave FinLit AI's search too
+                from .learn import change_pieces
+                await change_pieces.safe_sync(conn, docs, log)
             rep.update(status="desk_closed", held=int(res.split()[-1]),
                        detail="The world_desk switch is off: no world line is written, and the lines written before are held (not shown) until it is on again.")
             return rep
         rows = [dict(r) for r in await conn.fetch(CANDIDATES, days, MIN_SCORE)]
         rep["candidates"] = len(rows)
         keep = pick(rows)
+        touched: set = set()
         rep["lines"], rep["docs"] = len(keep), len({d for d, _ in keep})
         for (doc_id, story), r in keep.items():
             html = line_html(r)
@@ -130,4 +135,9 @@ async def run(store, days: int = DAYS) -> Dict[str, Any]:
                 doc_id, ist_day(r["last_seen"]), html, src, held, LINE_KEY.format(story=story))
             rep["written"] += res.endswith("1")
             rep["held"] += held
+            if res.endswith("1"):
+                touched.add(doc_id)
+        if touched:                 # task #829 (plan A7 part 2): the new lines into FinLit AI's search
+            from .learn import change_pieces
+            await change_pieces.safe_sync(conn, touched, log)
     return rep

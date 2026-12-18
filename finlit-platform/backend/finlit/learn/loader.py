@@ -203,6 +203,11 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
                ON CONFLICT (doc_id, line_key) DO UPDATE SET held = EXCLUDED.held, importance = EXCLUDED.importance, text_html = EXCLUDED.text_html""",
             r["doc_id"], r["happened_on"], r["text_html"], r["kind"], r["importance"], jsonx.dumps(r["source"]).decode(), r["held"], r["line_key"])
         counts["changes"] += res.endswith("1")
+    # task #829 (plan A7 part 2): the pieces above were rewritten without the "What changed" lines (built live on the page); put them back
+    from . import change_pieces
+    got = await change_pieces.safe_sync(conn, None, log)
+    counts["change_pieces"] = (got or {}).get("pieces", 0)
+    counts["pieces"] += counts["change_pieces"]
     return counts
 
 
