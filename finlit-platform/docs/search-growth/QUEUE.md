@@ -42,7 +42,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | #679 S11 | `session_01RdUi2mwuXU5qb9xrZ5KLmG` | `/editorial-policy`, `/corrections`, `/data-sources` | #1768, CI running |
 | #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page | building |
 | #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples) green 05466258, merge first; #1771 (paths) CI running |
-| #788, #787 | `session_01RdUi2ovJbfSHXVXHoZjUh9` | Product Hunt pictures and texts; data story 1 | #1759 (Product Hunt), #1767 (data story), CI running |
+| #788, #787 | `session_01RdUi2ovJbfSHXVXHoZjUh9` | Product Hunt pictures and texts; data story 1 | #1759 (Product Hunt, docs only) green 6ca6ad66; #1767 (data story) CI running; #1780 (L9 data checks) CI running |
 | #706 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site (API, MCP and well-known paths kept) | #1760, CI running |
 
 Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, after its CI is green and its diff is reviewed.
@@ -195,7 +195,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 | Real-visitor speed and error counts (L6, #672) | Building | See G |
 | Edge caching at Cloudflare (L7, #673) | Queued | After #720 (memory) is settled; Cloudflare setting needs a founder browser step |
 | Server alerts that reach a person (L8, #674) | Held | Server work belongs to the deploy session (#720) |
-| Data checks: 20 companies against a second source, splits and bonuses, "last updated" (L9, #675) | Building | Worker 5 (given 18 Dec, 14:10 IST), measured locally first |
+| Data checks: 20 companies against a second source, splits and bonuses, "last updated" (L9, #675) | In PR #1780 (CI running) | Worker 5 (given 18 Dec, 14:10 IST), measured locally first |
 
 ## Dated steps (each has a reminder)
 
