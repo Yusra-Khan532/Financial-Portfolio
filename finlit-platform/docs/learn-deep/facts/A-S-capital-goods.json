@@ -286,13 +286,13 @@
     "leave_out": "WAAREERTL",
     "inside": "WAAREEENER",
     "why": "Waaree Renewable Technologies is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-    "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"
+    "source": "Waaree Renewable Technologies' own results filing, page 1 ('(A subsidiary of Waaree Energies Limited)'), on its own site: https://waareertl.com/upload/media/outcome_1792560934.pdf"
    },
    {
     "leave_out": "WAAREEINDO",
     "inside": "WAAREEENER",
     "why": "Indosolar is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-    "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"
+    "source": "Indosolar's own Annual Report 2025-26, page 2 ('A Subsidiary of Waaree Energies Limited') and page 61, on its own site: https://www.indosolar.co.in/upload/media/17th_annual_report_1786440999.pdf"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",

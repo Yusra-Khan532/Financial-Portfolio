@@ -1046,8 +1046,8 @@
    {
     "symbol": "PEL",
     "into": "PIRAMALFIN",
-    "why": "Piramal Enterprises merged into Piramal Finance (effective 16 Sep 2025; record date 23 Sep 2025, from which it stopped trading).",
-    "source": "Piramal Finance's Regulation 51 intimation of 16 Sep 2025 ('PEL is merged with the Company and dissolved without being wound up'): https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/composite-scheme-of-arrangement-2024/regulation-51-disclosure-effective-date-pfl-s.pdf"
+    "why": "Piramal Enterprises has not traded since 22 Sep 2025, its last close in FinLit's prices; the filings on its merger with Piramal Finance sit on sites that refuse automated reads, so the merger itself is not quoted here.",
+    "source": "FinLit's own price store: /api/stocks/PEL, dataQuality.priceAsOf 2025-09-22 (read 18 Dec 2026): https://finlitventures.com/api/stocks/PEL"
    }
   ],
   "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
