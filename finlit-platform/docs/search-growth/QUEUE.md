@@ -43,7 +43,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page; next the style sheet split | #1773 (home 3.98 s to 2.94 s), #1792 (company page 71 to 60 requests, layout shift 0.232 to 0.009), CI running |
 | #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples) green 05466258, merge first; #1771 (paths) CI running |
 | #788, #787 | `session_01RdUi2ovJbfSHXVXHoZjUh9` | Product Hunt pictures and texts; data story 1 | #1759 (Product Hunt, docs only) green 6ca6ad66; #1767 (data story) CI running; #1780 (L9 data checks) CI running |
-| #706, then #671 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site; then the accessibility audit | #1760 green 9df0c550 (live checks in the PR; signed-in members on the app host sign in again once); #671: #1784 (audit tool), #1795, #1797 (fixes) |
+| #706, then #671 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site; then the accessibility audit | #1760 green 9df0c550 (live checks in the PR; signed-in members on the app host sign in again once); #671: stacked #1784 (audit tool), #1795 (shell), #1797 (SIP), #1799 (plans), merge in that order, 11 of 15 pages clean |
 
 Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, after its CI is green and its diff is reviewed.
 
