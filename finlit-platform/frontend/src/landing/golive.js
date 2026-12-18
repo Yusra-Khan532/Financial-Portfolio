@@ -113,7 +113,7 @@ function cqTable(cols){var wd=innerWidth>=1100,gut=CMB&&cols.indexOf(1)===3,tpl=
  function cc(k,i){return ' k'+k+(i===0?' cs':'')+(i===cols.length-1?' ce':'')}
  function each(fn){return cols.map(function(k,i){return k==='gap'?'<span class="lq-gap" aria-hidden="true"></span>':fn(k,cc(k,i))}).join('')}
  var gi=cols.indexOf('gap'),nMain=cols.filter(function(k){return k===0||k>2}).length,nOne=cols.filter(function(k){return k===1||k===2}).length;
- var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="table" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
+ var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="region" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
  var bi=cols.indexOf(1);if(CMB&&bi>0){var c1=bi+2,c2=cols.length+(gut?3:2);h+='<div class="lq-r lq-band" aria-hidden="true"'+st+'><span class="lq-band-l">Compare plans<small>'+CQ.n+' tools in '+CQ.G.length+' areas</small></span><span class="lq-band-a" style="grid-column:2/'+c1+'">Standard plans<small>Everything grows with the plan</small></span><span class="lq-band-b" style="grid-column:'+(gut?c1+1:c1)+'/'+c2+'">Plans for one need<small>Pick by what you hold</small></span></div>'}
  var KEY='<span>'+TICK+'In the plan</span><span><b>20 a week</b>With a limit</span><span>'+NO+'Not in the plan</span><span><em class="lq-add">Add-on</em>Buy just that tool</span>';
  h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are announced when paid plans launch.')+'</p><p class="lq-key lq-key-in">'+KEY+'</p><span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+(k===5?'<span class="lq-sub" title="Equity portfolio + mutual funds + ETFs, plus five tools from Gold"><em>'+(LIVE?inr(CQ.P[1][4].y+CQ.P[2][4].y-COMBINED.y)+' less than both':'Both plans in one')+'</em></span>':'')+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
@@ -379,12 +379,13 @@ function lit(feat,on){var sec=feat.closest('.hpz');var cb=sec.querySelector('[da
  function wire(sec,map){if(!sec)return;var feats=[].slice.call(sec.querySelectorAll('.hpz-feats .hpz-feat'));
   feats.forEach(function(f,i){var tg=map(i);if(!tg)return;f.tabIndex=0;
    function on(x){f.classList.toggle('lit',x);[].concat(tg()).forEach(function(t){if(t)t.classList.toggle('lit',x)})}
-   /* 29 Nov pack, change 7: a click, tap, Enter or Space pins the highlight; another box moves the pin; the pinned box again unpins it */
-   f._on=on;f.setAttribute('aria-pressed','false');
+   /* 29 Nov pack, change 7: a click, tap, Enter or Space pins the highlight; another box moves the pin; the pinned box again unpins it.
+      Task #671: the pinned box is aria-current (allowed on a list item); aria-pressed is a button's state and not allowed on <li>. */
+   f._on=on;f.setAttribute('aria-current','false');
    f.addEventListener('mouseenter',function(){on(true)});f.addEventListener('mouseleave',function(){if(!f.classList.contains('pin'))on(false)});
    f.addEventListener('focus',function(){on(true)});f.addEventListener('blur',function(){if(!f.classList.contains('pin'))on(false)});
-   function pin(){var p=!f.classList.contains('pin');feats.forEach(function(o){if(o!==f&&o.classList.contains('pin')){o.classList.remove('pin');o.setAttribute('aria-pressed','false');o._on&&o._on(false)}});
-    f.classList.toggle('pin',p);f.setAttribute('aria-pressed',String(p));on(p)}
+   function pin(){var p=!f.classList.contains('pin');feats.forEach(function(o){if(o!==f&&o.classList.contains('pin')){o.classList.remove('pin');o.setAttribute('aria-current','false');o._on&&o._on(false)}});
+    f.classList.toggle('pin',p);f.setAttribute('aria-current',String(p));on(p)}
    f.addEventListener('click',pin);
    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pin()}})})}
  var pz=document.getElementById('prism');
