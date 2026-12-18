@@ -119,7 +119,7 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 | Item | Status | Next |
 |---|---|---|
 | Crawler-readable text on every page | Done for S5 pages; companies in S3 | 20 Dec S3 check |
-| AI panel, 60 questions in 7 tools (P9) | Perplexity finished 18 Dec; final report with what exists asked 18 Dec | Then Copilot Q21–Q60 and X1–X6 signed out, once the browser extension is allowed in Incognito |
+| AI panel, 60 questions in 7 tools (P9) | Final report in 18 Dec (AI-PANEL.md; Copilot 20 of 66) | Copilot Q21–Q60 and X1–X6 signed out (prompt P9-C), once the browser extension is allowed in Incognito |
 | Outreach list from the cited pages (P10) | Done 13 Dec; sent to 6 sites (P10-B, P10-D) | **25 Dec reminder:** replies, comment approval, whether pages name FinLit |
 | ValuePickr topic (P10-E part C) | Founder (waits for his sign-in) | Run P10-E part C when signed in |
 | Quora answers (P11-C) and YouTube replies (P11-D) | Done 18 Dec | 25 Dec reminder checks replies |
