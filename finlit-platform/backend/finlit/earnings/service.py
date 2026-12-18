@@ -230,7 +230,11 @@ async def summarise_call(store, provider: LlmProvider, pacer: Pacer, call: Mappi
         prompt = build_prompt(name, label, asked, _prompt_text(cur_pages), previous=_prompt_text(prv_pages) if wants_prev else None, previous_label=prev_label)
         if attempt == 2:
             prompt["user"] += "\n\nYour earlier answer to these questions had sentences whose quotes could not be found in the transcript. Copy each quote exactly, character for character."
-        answers = parse_json(await ask(provider, pacer, prompt, report, sleep) or "")
+        if getattr(provider, "model", "") == "local-quotes-1":     # plan F3, local mode: the transcript's own sentences, no model asked
+            from .local import answers as local_answers
+            answers = local_answers(asked, cur_pages)
+        else:
+            answers = parse_json(await ask(provider, pacer, prompt, report, sleep) or "")
         retry = []
         for q in asked:
             c = results[q.id] = check_answer(answers.get(q.id), cur, prv, allow_previous=q.needs_previous)
@@ -285,7 +289,10 @@ async def run(store, settings, provider: Optional[LlmProvider] = None, fetcher: 
                max_calls: int = C.MAX_CALLS_PER_RUN, today: Optional[date] = None, sleep=asyncio.sleep) -> dict:
     """The worker command. Idempotent and resumable: every step skips what is already done, and each is bounded."""
     from .provider import GeminiProvider
+    from . import local
     env = os.environ if env is None else env
+    if provider is None and local.mode(dict(env)) == "local":     # plan F3: the team's switch, once the shadow numbers are at least equal
+        provider = local.LocalProvider()
     provider = provider or GeminiProvider(settings.gemini_api_key, settings.gemini_model)
     report: dict = {"status": "ok", "model": provider.model, "prompt_version": PROMPT_VERSION}
     if not provider.configured:
@@ -304,6 +311,10 @@ async def run(store, settings, provider: Optional[LlmProvider] = None, fetcher: 
         if own_fetcher:
             await fetcher.aclose()
         await provider.aclose()
+    try:                                  # plan F3: the local answers measured against the model's on the same calls (nothing stored or shown)
+        report["localShadow"] = await local.shadow(store)
+    except Exception as e:
+        report["localShadow"] = {"error": type(e).__name__}
     dropped = report.pop("dropped", [])
     if dropped:
         counts: Dict[str, int] = {}
