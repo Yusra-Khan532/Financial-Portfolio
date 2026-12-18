@@ -34,8 +34,9 @@ export function AiScorecard() {
   return (
     <section className="card acct-c asc" aria-busy={q.isLoading} aria-labelledby="asc-h">
       <h2 id="asc-h">FinLit AI scorecard</h2>
-      <p className="muted">The eight measures of the FinLit AI plan: every claim that FinLit AI is better is one of these numbers. Each is read from what
-        FinLit records, with its date and where it comes from; a measure not recorded yet says so.</p>
+      <p className="muted">The eight measures of the FinLit AI plan: every claim that FinLit AI is better is one of these numbers; then the filing
+        feed's daily count (after FinEdge ends). Each is read from what FinLit records, with its date and where it comes from; a measure not recorded
+        yet says so.</p>
       {q.isError && <p className="aeng-warn" role="alert">{msg(q.error)}</p>}
       {q.isLoading && <p className="muted" role="status">Loading…</p>}
       {c && <>
