@@ -1,0 +1,665 @@
+{
+ "doc_id": "A-I-power--power",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "msedcl",
+   "name": "Maharashtra State Electricity Distribution Company Limited",
+   "cin": null,
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of Maharashtra (through Maharashtra State Electricity Holding Company)",
+   "what": "The state-owned distribution company that supplies electricity across Maharashtra and parts of Mumbai.",
+   "aliases": [
+    "MSEDCL",
+    "Maharashtra State Electricity Distribution"
+   ],
+   "site": null
+  },
+  {
+   "key": "uppcl",
+   "name": "Uttar Pradesh Power Corporation Limited",
+   "cin": null,
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of Uttar Pradesh",
+   "what": "The state-owned company that buys power for Uttar Pradesh and holds the state's five distribution companies.",
+   "aliases": [
+    "UPPCL",
+    "Uttar Pradesh Power Corporation",
+    "UP Power Corporation"
+   ],
+   "site": null
+  },
+  {
+   "key": "dvc",
+   "name": "Damodar Valley Corporation",
+   "cin": null,
+   "basic_industry": "Integrated Power Utilities",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India and the governments of West Bengal and Jharkhand",
+   "what": "A statutory corporation formed under an act of Parliament with capital from the Government of India and the governments of West Bengal and Jharkhand; it generates thermal and hydro power and supplies it in the Damodar valley.",
+   "aliases": [
+    "Damodar Valley"
+   ],
+   "site": null
+  },
+  {
+   "key": "renew",
+   "name": "Renew Private Limited",
+   "cin": null,
+   "basic_industry": "Power Generation",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": null,
+   "what": "A renewable power developer that builds and runs wind and solar plants and sells their power under long contracts.",
+   "aliases": [
+    "ReNew Private",
+    "ReNew"
+   ],
+   "site": null
+  },
+  {
+   "key": "greenko",
+   "name": "Greenko Energy Holdings",
+   "cin": null,
+   "basic_industry": "Power Generation",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": null,
+   "what": "A renewable power group running wind, hydro and solar plants and building pumped-storage projects in India.",
+   "aliases": [
+    "Greenko"
+   ],
+   "site": null
+  },
+  {
+   "key": "sgipl",
+   "name": "Sembcorp Green Infra Private Limited",
+   "cin": null,
+   "basic_industry": "Power Generation",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Sembcorp Industries (Singapore)",
+   "what": "A wind and solar power producer in India owned by Singapore's Sembcorp Industries.",
+   "aliases": [
+    "Sembcorp Green Infra",
+    "SGIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "tpddl",
+   "name": "Tata Power Delhi Distribution Limited",
+   "cin": null,
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "government"
+   ],
+   "parent": "Tata Power Company (51%) and the Government of Delhi (49%)",
+   "what": "The distribution company for north and north-west Delhi, a joint venture of Tata Power and the Delhi government.",
+   "aliases": [
+    "Tata Power Delhi Distribution",
+    "TPDDL"
+   ],
+   "site": null
+  },
+  {
+   "key": "brpl",
+   "name": "BSES Rajdhani Power Limited",
+   "cin": null,
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Reliance Infrastructure (51%)",
+   "what": "The distribution company for south and west Delhi, 51% owned by Reliance Infrastructure.",
+   "aliases": [
+    "BSES Rajdhani",
+    "BRPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "aeml",
+   "name": "Adani Electricity Mumbai Limited",
+   "cin": null,
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Adani Energy Solutions (74.9%)",
+   "what": "The power transmission and distribution utility that covers most of Mumbai by area, 74.9% owned by Adani Energy Solutions.",
+   "aliases": [
+    "Adani Electricity Mumbai",
+    "AEML"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "msedcl",
+   "measure": "operating_income",
+   "label": "Operating income, FY25 provisional (₹1,26,069 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 126069.33,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/28055-RR-20250618.pdf",
+   "page": 5,
+   "quote": "Operating Income Rs. Cr. 126069.33 116377.47"
+  },
+  {
+   "company": "msedcl",
+   "measure": "net_loss",
+   "label": "Net loss, FY25 provisional (₹1,968 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1967.75,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/28055-RR-20250618.pdf",
+   "page": 5,
+   "quote": "PAT Rs. Cr. (1967.75) (4517.35)"
+  },
+  {
+   "company": "msedcl",
+   "measure": "consumers",
+   "label": "Consumers served (over 3.00 crore)",
+   "period": "Jun 2025",
+   "period_end": "2025-06-18",
+   "value": 3.0,
+   "unit": "crore consumers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/28055-RR-20250618.pdf",
+   "page": 1,
+   "quote": "serving over 3.00 crore consumers"
+  },
+  {
+   "company": "uppcl",
+   "measure": "operating_revenue",
+   "label": "Operating revenue, FY26 standalone (₹83,990 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 83989.55,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.brickworkratings.com/Admin/PressRelease/UP-Power-Corporation-21Sep2026%20.pdf",
+   "page": 6,
+   "quote": "Operating Revenue Rs. Crs. 73892.75 79936.17 83989.55 25064.30"
+  },
+  {
+   "company": "uppcl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 standalone (loss of ₹8,727 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -8727.29,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.brickworkratings.com/Admin/PressRelease/UP-Power-Corporation-21Sep2026%20.pdf",
+   "page": 6,
+   "quote": "PAT Rs. Crs. -6127.54 -10915.24 -8727.29 -6850.85"
+  },
+  {
+   "company": "uppcl",
+   "measure": "atc_loss",
+   "label": "AT&C loss, FY26 (17.93%)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 17.93,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.brickworkratings.com/Admin/PressRelease/UP-Power-Corporation-21Sep2026%20.pdf",
+   "page": 5,
+   "quote": "Its AT&C losses declined from 24.85% in FY25 to 17.93% in FY26"
+  },
+  {
+   "company": "dvc",
+   "measure": "operating_income",
+   "label": "Total operating income, FY24 provisional (₹25,056 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 25056.0,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+   "page": 4,
+   "quote": "Total operating income 25,411.87 25,056.00"
+  },
+  {
+   "company": "dvc",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24 provisional (₹811 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 811.42,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+   "page": 4,
+   "quote": "PAT 686 811.42"
+  },
+  {
+   "company": "dvc",
+   "measure": "capacity_mw",
+   "label": "Generation capacity, 10 Dec 2024 (6,701.1 MW)",
+   "period": "10 Dec 2024",
+   "period_end": "2024-12-10",
+   "value": 6701.1,
+   "unit": "MW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+   "page": 4,
+   "quote": "DVC had a generation capacity of 6,701.1 MW (6,540 MW thermal, 147.2 MW hydel and 13.9 MW Solar)"
+  },
+  {
+   "company": "dvc",
+   "measure": "plf",
+   "label": "Thermal plant load factor, FY24 (77%)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 77,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+   "page": 3,
+   "quote": "The PLF of DVC improved to 77% in FY24"
+  },
+  {
+   "company": "renew",
+   "measure": "operating_income",
+   "label": "Total operating income, FY26 consolidated (₹14,391 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 14391,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+   "page": 8,
+   "quote": "Total operating income 9384 10740 14391"
+  },
+  {
+   "company": "renew",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 consolidated (₹1,335 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1335,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+   "page": 8,
+   "quote": "Profit after tax (PAT) 683 697 1335"
+  },
+  {
+   "company": "renew",
+   "measure": "capacity_gw",
+   "label": "Operational capacity, 30 Jun 2026 (13.5 GW)",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 13.5,
+   "unit": "GW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+   "page": 4,
+   "quote": "The Renew Group’s operational portfolio increased to 13.5 GW as on June 30, 2026, from ~11.2 GW as on March 31, 2025. Concurrently, the group continued to execute its capital recycling strategy through the monetisation of solar assets aggregating 0.6 GW and two transmission assets."
+  },
+  {
+   "company": "greenko",
+   "measure": "operating_income",
+   "label": "Total operating income, FY25 consolidated (₹5,612 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5612,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121258_Greenko_Energies_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 5,654 5,913 5,612"
+  },
+  {
+   "company": "greenko",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 consolidated (₹66 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 66,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121258_Greenko_Energies_Private_Limited.pdf",
+   "page": 5,
+   "quote": "PAT 115 -396 66"
+  },
+  {
+   "company": "greenko",
+   "measure": "capacity_gw",
+   "label": "Operational capacity, end of Sep 2025 (6.7 GW)",
+   "period": "Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 6.7,
+   "unit": "GW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121258_Greenko_Energies_Private_Limited.pdf",
+   "page": 3,
+   "quote": "The Greenko Group has an operational capacity of ~6.7 GW as of September 2025 end (PY: 5.5 GW). The operational portfolio is diversified in terms of technology and geography with the group being present in 14 Indian states."
+  },
+  {
+   "company": "sgipl",
+   "measure": "operating_income",
+   "label": "Operating income, FY25 consolidated provisional (₹2,361 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2361.3,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136102",
+   "page": 5,
+   "quote": "Operating income 1,793.6 2,285.5 2,361.3"
+  },
+  {
+   "company": "sgipl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 consolidated provisional (₹299 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 298.8,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136102",
+   "page": 5,
+   "quote": "PAT 272.5 359.4 298.8"
+  },
+  {
+   "company": "sgipl",
+   "measure": "capacity_gw",
+   "label": "Consolidated operating capacity, May 2025 (3.13 GW)",
+   "period": "May 2025",
+   "period_end": "2025-05-31",
+   "value": 3.13,
+   "unit": "GW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136102",
+   "page": 1,
+   "quote": "SGIPL’s consolidated operating capacity increased to 3.13 GW as of May 2025 from 2.7 GW in May 2024"
+  },
+  {
+   "company": "tpddl",
+   "measure": "operating_income",
+   "label": "Operating income, FY26 consolidated (₹10,456 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 10456.3,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144843",
+   "page": 4,
+   "quote": "Operating income 10,003.2 10,456.3"
+  },
+  {
+   "company": "tpddl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 consolidated (₹1,300 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1300.2,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144843",
+   "page": 4,
+   "quote": "PAT 843.6 1,300.2"
+  },
+  {
+   "company": "tpddl",
+   "measure": "atc_loss",
+   "label": "AT&C loss, FY26 (5.42%)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 5.42,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144843",
+   "page": 2,
+   "quote": "The AT&C loss stood at 5.42% in FY2026"
+  },
+  {
+   "company": "tpddl",
+   "measure": "customers",
+   "label": "Customers (2.0 million)",
+   "period": "Aug 2026",
+   "period_end": "2026-08-06",
+   "value": 2.0,
+   "unit": "million customers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144843",
+   "page": 4,
+   "quote": "customer base of 2.0 million"
+  },
+  {
+   "company": "brpl",
+   "measure": "operating_income",
+   "label": "Total operating income, FY25 (₹14,076 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 14076,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 12,740 14,076"
+  },
+  {
+   "company": "brpl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹6,803 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 6803,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+   "page": 5,
+   "quote": "PAT 845 6,803"
+  },
+  {
+   "company": "brpl",
+   "measure": "atc_loss",
+   "label": "AT&C loss, FY25 (6.12%)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 6.12,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+   "page": 1,
+   "quote": "commercial (AT&C) losses of 6.12% in FY25"
+  },
+  {
+   "company": "aeml",
+   "measure": "operating_income",
+   "label": "Operating income, FY25 standalone (₹11,916 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 11916,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdaniElectricityMumbaiLimited_February%2020_%202026_RR_388553.html",
+   "page": null,
+   "quote": "Operating income Rs crore 11916 9918"
+  },
+  {
+   "company": "aeml",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 standalone (loss of ₹555 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -555,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdaniElectricityMumbaiLimited_February%2020_%202026_RR_388553.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore -555 230"
+  },
+  {
+   "company": "aeml",
+   "measure": "atc_loss",
+   "label": "AT&C loss, FY25 (4.7%)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4.7,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdaniElectricityMumbaiLimited_February%2020_%202026_RR_388553.html",
+   "page": null,
+   "quote": "low aggregate, technical and commercial (AT&C) loss of 4.7% for fiscal 2025"
+  },
+  {
+   "company": "aeml",
+   "measure": "customers",
+   "label": "Customers (around 3 million)",
+   "period": "Feb 2026",
+   "period_end": "2026-02-20",
+   "value": 3,
+   "unit": "million customers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdaniElectricityMumbaiLimited_February%2020_%202026_RR_388553.html",
+   "page": null,
+   "quote": "The company caters to around 3 million customers"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "installed_capacity_all_india",
+   "label": "All-India installed capacity, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 569346.92,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_coal",
+   "label": "All-India coal capacity, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 225067.51,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_res",
+   "label": "All-India renewable (RES) capacity excluding large hydro, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 257382.39,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_hydro",
+   "label": "All-India hydro capacity, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 52314.66,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_nuclear",
+   "label": "All-India nuclear capacity, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 8780.0,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_thermal",
+   "label": "All-India thermal capacity (coal, lignite, gas, diesel), 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 250869.87,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_private",
+   "label": "Private sector installed capacity, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 312150.97,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "17 PVT SECTOR 73092.51 1830.00 5408.50 71.99 80403.00 6001.00 225746.97 0.00 312150.97"
+  },
+  {
+   "measure": "installed_capacity_state",
+   "label": "State sector installed capacity, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 130638.03,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "16 STATE SECTOR 77045.00 900.00 6497.60 216.35 84658.96 27524.94 18454.13 0.00 130638.03"
+  },
+  {
+   "measure": "installed_capacity_central",
+   "label": "Central sector installed capacity, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 126557.92,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "18 CENTRAL SECTOR 74930.00 3640.00 7237.91 0.00 85807.91 18788.72 13181.29 8780.00 126557.92"
+  },
+  {
+   "measure": "installed_capacity_solar",
+   "label": "All-India solar capacity, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 180537.42,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "5189.26 59769.02 10869.17 1017.52 180537.42 257382.39"
+  },
+  {
+   "measure": "installed_capacity_wind",
+   "label": "All-India wind capacity, 30 Nov 2026 (CEA)",
+   "period": "30 Nov 2026",
+   "value": 59769.02,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "5189.26 59769.02 10869.17 1017.52 180537.42 257382.39"
+  }
+ ]
+}

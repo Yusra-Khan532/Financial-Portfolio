@@ -26,25 +26,25 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 20 | even | `A-S-telecommunication` | Telecommunication | sector | 46 | 29,99,321 |  |
 | 21 | odd | `A-I-telecommunication--telecom-services` | Telecom - Services | industry | 29 | 29,25,045 | deep |
 | 22 | even | `A-I-information-technology--it-software` | IT - Software | industry | 162 | 27,82,955 | deep |
-| 23 | odd | `A-B-telecommunication--telecom-services--telecom-cellular-fixed-line-services` | Telecom - Cellular & Fixed line services | sub | 10 | 27,75,228 |  |
+| 23 | odd | `A-B-telecommunication--telecom-services--telecom-cellular-fixed-line-services` | Telecom - Cellular & Fixed line services | sub | 10 | 27,75,228 | deep |
 | 24 | even | `A-M-fast-moving-consumer-goods` | Fast Moving Consumer Goods | macro | 431 | 27,10,844 |  |
-| 25 | odd | `A-S-fast-moving-consumer-goods` | Fast Moving Consumer Goods | sector | 431 | 27,10,844 |  |
+| 25 | odd | `A-S-fast-moving-consumer-goods` | Fast Moving Consumer Goods | sector | 431 | 27,10,844 | deep |
 | 26 | even | `A-B-information-technology--it-software--computers-software-consulting` | Computers - Software & Consulting | sub | 105 | 26,69,796 |  |
-| 27 | odd | `A-I-oil-gas-consumable-fuels--petroleum-products` | Petroleum Products | industry | 24 | 21,82,665 |  |
+| 27 | odd | `A-I-oil-gas-consumable-fuels--petroleum-products` | Petroleum Products | industry | 24 | 21,82,665 | deep |
 | 28 | even | `A-S-metals-mining` | Metals & Mining | sector | 103 | 21,71,776 |  |
-| 29 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing` | Refineries & Marketing | sub | 14 | 21,46,453 |  |
+| 29 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing` | Refineries & Marketing | sub | 14 | 21,46,453 | deep |
 | 30 | even | `A-I-automobile-and-auto-components--automobiles` | Automobiles | industry | 28 | 20,78,242 | deep |
-| 31 | odd | `A-S-consumer-services` | Consumer Services | sector | 272 | 20,55,112 |  |
+| 31 | odd | `A-S-consumer-services` | Consumer Services | sector | 272 | 20,55,112 | deep |
 | 32 | even | `A-I-financial-services--capital-markets` | Capital Markets | industry | 75 | 20,05,308 |  |
-| 33 | odd | `A-B-financial-services--banks--public-sector-bank` | Public Sector Bank | sub | 12 | 19,77,374 |  |
+| 33 | odd | `A-B-financial-services--banks--public-sector-bank` | Public Sector Bank | sub | 12 | 19,77,374 | deep |
 | 34 | even | `A-M-utilities` | Utilities | macro | 73 | 19,05,690 |  |
-| 35 | odd | `A-I-power--power` | Power | industry | 44 | 18,68,140 |  |
+| 35 | odd | `A-I-power--power` | Power | industry | 44 | 18,68,140 | deep |
 | 36 | even | `A-S-power` | Power | sector | 44 | 18,68,140 |  |
-| 37 | odd | `A-B-financial-services--finance--non-banking-financial-company` | Non Banking Financial Company (NBFC) | sub | 292 | 18,62,970 |  |
+| 37 | odd | `A-B-financial-services--finance--non-banking-financial-company` | Non Banking Financial Company (NBFC) | sub | 292 | 18,62,970 | deep |
 | 38 | even | `A-I-consumer-durables--consumer-durables` | Consumer Durables | industry | 307 | 16,45,552 |  |
-| 39 | odd | `A-S-consumer-durables` | Consumer Durables | sector | 307 | 16,45,552 |  |
+| 39 | odd | `A-S-consumer-durables` | Consumer Durables | sector | 307 | 16,45,552 | deep |
 | 40 | even | `A-I-capital-goods--electrical-equipment` | Electrical Equipment | industry | 137 | 15,86,178 |  |
-| 41 | odd | `A-I-automobile-and-auto-components--auto-components` | Auto Components | industry | 184 | 15,35,302 |  |
+| 41 | odd | `A-I-automobile-and-auto-components--auto-components` | Auto Components | industry | 184 | 15,35,302 | deep |
 | 42 | even | `A-I-consumer-services--retailing` | Retailing | industry | 87 | 15,03,662 |  |
 | 43 | odd | `A-S-chemicals` | Chemicals | sector | 340 | 14,43,087 |  |
 | 44 | even | `A-B-automobile-and-auto-components--auto-components--auto-components-equipments` | Auto Components & Equipments | sub | 157 | 13,64,085 |  |
