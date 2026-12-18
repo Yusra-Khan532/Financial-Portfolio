@@ -88,6 +88,9 @@ OVERLAP: List[Dict[str, str]] = [
      "why": "Bajaj Finserv is the holding company of Bajaj Finance (and of the Bajaj insurance companies): its consolidated results and its market "
             "value include Bajaj Finance's.",
      "source": "FinLit pack v44, financial services ('Holding company for Bajaj Finance and Bajaj insurance'); Bajaj Finserv's consolidated results"},
+    {"leave_out": "BHARATCOAL", "inside": "COALINDIA",
+     "why": "Bharat Coking Coal is a subsidiary of Coal India: Coal India's consolidated results and its market value include Bharat Coking Coal's.",
+     "source": "Ministry of Coal, coal statistics (coal.gov.in): Bharat Coking Coal listed under Coal India; found by A3 batch 1 (task #778)"},
 ]
 # Not yet listed (their filings to be read first): Cholamandalam Financial Holdings (A3 batch 1), Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 

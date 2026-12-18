@@ -42215,5 +42215,443 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "doc_id": "A-M-industrials",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "meil",
+    "name": "Megha Engineering and Infrastructures Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "An engineering and construction company in Hyderabad that builds irrigation, water supply, hydrocarbon, transport, power and road projects.",
+    "aliases": [
+     "MEIL",
+     "Megha Engineering"
+    ],
+    "site": null
+   },
+   {
+    "key": "vecv",
+    "name": "VE Commercial Vehicles Ltd",
+    "cin": null,
+    "basic_industry": "Commercial Vehicles",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "foreign_owned"
+    ],
+    "parent": "Eicher Motors Ltd (54.4%) and AB Volvo (45.6%)",
+    "what": "A joint venture of Eicher Motors and AB Volvo that makes Eicher trucks and buses from 3 to 55 tonnes.",
+    "aliases": [
+     "VECV"
+    ],
+    "site": null
+   },
+   {
+    "key": "tpl",
+    "name": "Tata Projects Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Tata Sons (73.25%)",
+    "what": "A Tata group engineering, procurement and construction company working in energy, industrial and urban infrastructure.",
+    "aliases": [
+     "Tata Projects"
+    ],
+    "site": null
+   },
+   {
+    "key": "seipl",
+    "name": "Schneider Electric India Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Other Electrical Equipment",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Schneider Electric SE (65%)",
+    "what": "Schneider Electric's largest Indian subsidiary, making low and medium voltage electrical products and automation systems, including the former L&T electrical business (Lauritz Knudsen).",
+    "aliases": [
+     "SEIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "tafe",
+    "name": "Tractors and Farm Equipment Ltd",
+    "cin": null,
+    "basic_industry": "Tractors",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Amalgamations group",
+    "what": "A Chennai tractor maker of the Amalgamations group, with plants in Madurai and Doddaballapur.",
+    "aliases": [
+     "TAFE"
+    ],
+    "site": null
+   },
+   {
+    "key": "itl",
+    "name": "International Tractors Ltd",
+    "cin": null,
+    "basic_industry": "Tractors",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Sonalika group",
+    "what": "The Sonalika group's tractor maker in Hoshiarpur, Punjab, selling under the Sonalika, Solis and Yanmar brands.",
+    "aliases": [
+     "Sonalika",
+     "ITL"
+    ],
+    "site": null
+   },
+   {
+    "key": "mil",
+    "name": "Munitions India Ltd",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Ministry of Defence)",
+    "what": "A defence public sector company carved out of the Ordnance Factory Board in 2021 that makes ammunition and explosives.",
+    "aliases": [
+     "MIL"
+    ],
+    "site": null
+   },
+   {
+    "key": "spcpl",
+    "name": "Shapoorji Pallonji and Company Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Civil Construction",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Shapoorji Pallonji group",
+    "what": "The construction company of the Shapoorji Pallonji group, which also holds the group's investments.",
+    "aliases": [
+     "Shapoorji Pallonji",
+     "SPCPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "avnl",
+    "name": "Armoured Vehicles Nigam Ltd",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Ministry of Defence)",
+    "what": "A defence public sector company carved out of the Ordnance Factory Board in 2021 that designs, makes and maintains armoured and logistics vehicles.",
+    "aliases": [
+     "AVNL"
+    ],
+    "site": null
+   },
+   {
+    "key": "aweil",
+    "name": "Advanced Weapons and Equipment India Ltd",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Ministry of Defence)",
+    "what": "A defence public sector company formed in 2021 that makes ammunition hardware for the army, navy, air force and paramilitary forces.",
+    "aliases": [
+     "AWEIL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "meil",
+    "measure": "revenue",
+    "label": "Revenue",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 32580,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MeghaEngineeringandInfrastructuresLimited_January%2030_%202026_RR_387088.html",
+    "page": null,
+    "quote": "Revenue Rs crore 32580 31,947"
+   },
+   {
+    "company": "meil",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2683,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MeghaEngineeringandInfrastructuresLimited_January%2030_%202026_RR_387088.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 2683 2,600"
+   },
+   {
+    "company": "vecv",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 27076.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 4,
+    "quote": "Operating income 23,548.2 27,076.6"
+   },
+   {
+    "company": "vecv",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1466.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 4,
+    "quote": "PAT 1,286.4 1,466.6"
+   },
+   {
+    "company": "tpl",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 17495,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataProjectsLimited_January%2029_%202026_RR_386097.html",
+    "page": null,
+    "quote": "Operating income Rs crore 17,495 17,803"
+   },
+   {
+    "company": "tpl",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -696,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataProjectsLimited_January%2029_%202026_RR_386097.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore -696 82"
+   },
+   {
+    "company": "seipl",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 17507,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
+    "page": null,
+    "quote": "Operating income Rs crore 17,507 14,713"
+   },
+   {
+    "company": "seipl",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1252,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 1,252 935"
+   },
+   {
+    "company": "tafe",
+    "measure": "revenue",
+    "label": "Net sales",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12632,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Net sales Rs crore 12632 12285"
+   },
+   {
+    "company": "tafe",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1655,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 1655 1827"
+   },
+   {
+    "company": "itl",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 10021.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "Operating income 9,352.5 9,789.7 9,485.4 10,021.8"
+   },
+   {
+    "company": "itl",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1780.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "PAT 1,757.2 1,818.8 1,740.3 1,780.9"
+   },
+   {
+    "company": "itl",
+    "measure": "capacity",
+    "label": "Tractor capacity a year (three shifts)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 300000,
+    "unit": "tractors a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 3,
+    "quote": "with a manufacturing capacity of 3,00,000 tractors/annum (on a three-shift basis)"
+   },
+   {
+    "company": "mil",
+    "measure": "revenue",
+    "label": "Total operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 8264.21,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 7,256.33 8,264.21"
+   },
+   {
+    "company": "mil",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 839.87,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 558.81 839.87"
+   },
+   {
+    "company": "spcpl",
+    "measure": "revenue",
+    "label": "Operating income (standalone, provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7941.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143410",
+    "page": 4,
+    "quote": "Operating income (Rs. crore) 7,209.9 7,941.2"
+   },
+   {
+    "company": "spcpl",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone, provisional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 116.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143410",
+    "page": 4,
+    "quote": "PAT (Rs. crore) 249.5 116.8"
+   },
+   {
+    "company": "avnl",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5010.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142236",
+    "page": 4,
+    "quote": "Operating income (OI) 4,702.8 5,010.6"
+   },
+   {
+    "company": "avnl",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 336.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142236",
+    "page": 4,
+    "quote": "PAT 605.1 336.1"
+   },
+   {
+    "company": "aweil",
+    "measure": "revenue",
+    "label": "Total operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2749.44,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130523_Advanced_Weapons_and_Equipment_India_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 2319.61 2749.44 3048.25"
+   },
+   {
+    "company": "aweil",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 89.39,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130523_Advanced_Weapons_and_Equipment_India_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 20.29 89.39 136.28"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  }
 }

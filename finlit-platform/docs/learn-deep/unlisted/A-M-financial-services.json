@@ -1,0 +1,695 @@
+{
+ "doc_id": "A-M-financial-services",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "hsbc_india",
+   "name": "The Hongkong and Shanghai Banking Corporation Limited – India Branches",
+   "cin": null,
+   "basic_industry": "Foreign Bank (Banks)",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "The Hongkong and Shanghai Banking Corporation Limited (Hong Kong SAR), part of HSBC Holdings plc",
+   "what": "Runs HSBC's banking business in India through the branches of its Hong Kong-incorporated bank, lending to companies and taking deposits.",
+   "aliases": [
+    "HSBC India",
+    "HSBC – India Branches",
+    "HSBC India Branches"
+   ],
+   "site": "hsbc.co.in"
+  },
+  {
+   "key": "dbs_india",
+   "name": "DBS Bank India Limited",
+   "cin": "U65999DL2018FLC329236",
+   "basic_industry": "Foreign Bank (Banks)",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "DBS Bank Ltd., Singapore",
+   "what": "A wholly owned Indian subsidiary of Singapore's DBS Bank that lends to companies and households and took over the erstwhile Lakshmi Vilas Bank.",
+   "aliases": [
+    "DBS Bank India",
+    "DBIL"
+   ],
+   "site": "dbs.com"
+  },
+  {
+   "key": "saraswat",
+   "name": "Saraswat Co-operative Bank Limited",
+   "cin": null,
+   "basic_industry": "Co-operative Bank (Banks)",
+   "ownership": [
+    "cooperative"
+   ],
+   "parent": null,
+   "what": "A multi-state urban co-operative bank, owned by its members, that takes deposits from and lends to the public.",
+   "aliases": [
+    "Saraswat Bank",
+    "Saraswat Co-operative Bank"
+   ],
+   "site": "saraswat.bank.in"
+  },
+  {
+   "key": "bajaj_life",
+   "name": "Bajaj Life Insurance Limited",
+   "cin": null,
+   "basic_industry": "Life Insurance (Insurance)",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bajaj Finserv Limited (listed)",
+   "what": "A life insurer of the Bajaj group, named Bajaj Allianz Life Insurance Company until 7 Oct 2025.",
+   "aliases": [
+    "Bajaj Life",
+    "Bajaj Allianz Life"
+   ],
+   "site": null
+  },
+  {
+   "key": "axis_max_life",
+   "name": "Axis Max Life Insurance Limited",
+   "cin": null,
+   "basic_industry": "Life Insurance (Insurance)",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Max Financial Services Limited (listed)",
+   "what": "A private life insurer, the operating company of the listed Max Financial Services.",
+   "aliases": [
+    "Axis Max Life",
+    "Max Life Insurance"
+   ],
+   "site": null
+  },
+  {
+   "key": "tata_aia_life",
+   "name": "Tata AIA Life Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "Life Insurance (Insurance)",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": "Tata Sons and AIA Group",
+   "what": "A private life insurer of the Tata group with AIA Group as its foreign partner.",
+   "aliases": [
+    "Tata AIA Life",
+    "Tata AIA"
+   ],
+   "site": null
+  },
+  {
+   "key": "bajaj_general",
+   "name": "Bajaj General Insurance Limited",
+   "cin": null,
+   "basic_industry": "General Insurance (Insurance)",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bajaj Finserv Limited (listed)",
+   "what": "A general insurer of the Bajaj group (motor, health, property and crop cover), named Bajaj Allianz General Insurance until 2025.",
+   "aliases": [
+    "Bajaj General",
+    "Bajaj Allianz General"
+   ],
+   "site": null
+  },
+  {
+   "key": "tata_aig",
+   "name": "Tata AIG General Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "General Insurance (Insurance)",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": "Tata group and American International Group",
+   "what": "A private general insurer of the Tata group with AIG as its foreign partner.",
+   "aliases": [
+    "Tata AIG",
+    "Tata AIG General"
+   ],
+   "site": null
+  },
+  {
+   "key": "united_india",
+   "name": "United India Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "General Insurance (Insurance)",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "A general insurer owned by the Government of India.",
+   "aliases": [
+    "United India Insurance",
+    "United India"
+   ],
+   "site": null
+  },
+  {
+   "key": "hdfc_ergo",
+   "name": "HDFC Ergo General Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "General Insurance (Insurance)",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "HDFC Bank Limited (listed)",
+   "what": "A general insurer of the HDFC group selling motor, health and property cover.",
+   "aliases": [
+    "HDFC ERGO",
+    "HDFC Ergo"
+   ],
+   "site": null
+  },
+  {
+   "key": "kotak_amc",
+   "name": "Kotak Mahindra Asset Management Company Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company (Capital Markets)",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Kotak Mahindra Bank Limited (listed)",
+   "what": "The fund house of the Kotak group, managing Kotak Mahindra Mutual Fund's schemes.",
+   "aliases": [
+    "Kotak Mahindra AMC",
+    "Kotak Mutual Fund",
+    "Kotak Mahindra Mutual Fund"
+   ],
+   "site": null
+  },
+  {
+   "key": "axis_amc",
+   "name": "Axis Asset Management Company Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company (Capital Markets)",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Axis Bank Limited (listed)",
+   "what": "The fund house of the Axis group, managing Axis Mutual Fund's schemes.",
+   "aliases": [
+    "Axis AMC",
+    "Axis Mutual Fund",
+    "Axis Mutual Fund"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "hsbc_india",
+   "measure": "deposits",
+   "label": "Deposits, as at 31 Mar 2026 (₹2,49,193 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 2491933574,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Deposits 3 2,491,933,574 2,233,778,582"
+  },
+  {
+   "company": "hsbc_india",
+   "measure": "advances",
+   "label": "Advances, as at 31 Mar 2026 (₹1,54,998 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 1549980831,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Advances 9 1,549,980,831 1,382,778,219"
+  },
+  {
+   "company": "hsbc_india",
+   "measure": "interest_earned",
+   "label": "Interest earned, FY26 (₹23,683 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 236833432,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Interest earned 13 236,833,432 234,140,804"
+  },
+  {
+   "company": "hsbc_india",
+   "measure": "net_profit",
+   "label": "Net profit for the year, FY26 (₹6,608 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 66081691,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Net profit for the year 66,081,691 61,768,605"
+  },
+  {
+   "company": "dbs_india",
+   "measure": "deposits",
+   "label": "Deposits, as at 31 Mar 2026 (₹92,117 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 921170232,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.dbs.com/iwov-resources/pdf/in/DBIL_Financials_FY2026.pdf",
+   "page": 47,
+   "quote": "Deposits 3 921,170,232 833,135,287"
+  },
+  {
+   "company": "dbs_india",
+   "measure": "advances",
+   "label": "Advances, as at 31 Mar 2026 (₹62,172 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 621716353,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.dbs.com/iwov-resources/pdf/in/DBIL_Financials_FY2026.pdf",
+   "page": 47,
+   "quote": "Advances 9 621,716,353 539,727,676"
+  },
+  {
+   "company": "dbs_india",
+   "measure": "interest_earned",
+   "label": "Interest earned, FY26 (₹8,664 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 86637661,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.dbs.com/iwov-resources/pdf/in/DBIL_Financials_FY2026.pdf",
+   "page": 48,
+   "quote": "Interest earned 13 86,637,661 93,157,136"
+  },
+  {
+   "company": "dbs_india",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 (₹1,020 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 10201547,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.dbs.com/iwov-resources/pdf/in/DBIL_Financials_FY2026.pdf",
+   "page": 6,
+   "quote": "Profit After Tax 10,201,547 6,843,123"
+  },
+  {
+   "company": "saraswat",
+   "measure": "deposits",
+   "label": "Deposits, as at 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 64161.19,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Deposits 64,161.19 55,481.27 15.64"
+  },
+  {
+   "company": "saraswat",
+   "measure": "advances",
+   "label": "Advances, as at 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 42464.35,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Advances 42,464.35 36,332.80 16.88"
+  },
+  {
+   "company": "saraswat",
+   "measure": "total_income",
+   "label": "Total income, FY26",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 5602.98,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Total Income 5,602.98 5,064.53 10.63"
+  },
+  {
+   "company": "saraswat",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 494.18,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Profit after Tax carried to Balance Sheet 494.18 518.25 -4.64"
+  },
+  {
+   "company": "bajaj_life",
+   "measure": "first_year_premium",
+   "label": "First-year premium, Apr–Nov 2026 (₹11,852 crore)",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 11852.43,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Bajaj Life Insurance Limited 1086.57 1649.44 51.80 8549.14 11852.43 38.64 3.68"
+  },
+  {
+   "company": "bajaj_life",
+   "measure": "first_year_premium_growth",
+   "label": "First-year premium growth on Apr–Nov 2025",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 38.64,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Bajaj Life Insurance Limited 1086.57 1649.44 51.80 8549.14 11852.43 38.64 3.68"
+  },
+  {
+   "company": "bajaj_life",
+   "measure": "share_of_first_year_premium",
+   "label": "Share of all life insurers' first-year premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 3.68,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Bajaj Life Insurance Limited 1086.57 1649.44 51.80 8549.14 11852.43 38.64 3.68"
+  },
+  {
+   "company": "axis_max_life",
+   "measure": "first_year_premium",
+   "label": "First-year premium, Apr–Nov 2026 (₹9,287 crore)",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 9286.75,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Axis Max Life Insurance Limited 1122.69 1342.11 19.55 8074.64 9286.75 15.01 2.88"
+  },
+  {
+   "company": "axis_max_life",
+   "measure": "first_year_premium_growth",
+   "label": "First-year premium growth on Apr–Nov 2025",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 15.01,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Axis Max Life Insurance Limited 1122.69 1342.11 19.55 8074.64 9286.75 15.01 2.88"
+  },
+  {
+   "company": "axis_max_life",
+   "measure": "share_of_first_year_premium",
+   "label": "Share of all life insurers' first-year premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 2.88,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Axis Max Life Insurance Limited 1122.69 1342.11 19.55 8074.64 9286.75 15.01 2.88"
+  },
+  {
+   "company": "tata_aia_life",
+   "measure": "first_year_premium",
+   "label": "First-year premium, Apr–Nov 2026 (₹8,447 crore)",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 8447.16,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Tata AIA Life Insurance Company Limited 820.05 918.85 12.05 6540.63 8447.16 29.15 2.62"
+  },
+  {
+   "company": "tata_aia_life",
+   "measure": "first_year_premium_growth",
+   "label": "First-year premium growth on Apr–Nov 2025",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 29.15,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Tata AIA Life Insurance Company Limited 820.05 918.85 12.05 6540.63 8447.16 29.15 2.62"
+  },
+  {
+   "company": "tata_aia_life",
+   "measure": "share_of_first_year_premium",
+   "label": "Share of all life insurers' first-year premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 2.62,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Tata AIA Life Insurance Company Limited 820.05 918.85 12.05 6540.63 8447.16 29.15 2.62"
+  },
+  {
+   "company": "bajaj_general",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium, Apr–Nov 2026 (₹19,836 crore)",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 19836,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "Bajaj General Insurance Limited 4,896 3,999 19,836 17,464 8.16% 13.58%"
+  },
+  {
+   "company": "bajaj_general",
+   "measure": "gross_direct_premium_growth",
+   "label": "Gross direct premium growth on Apr–Nov 2025",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 13.58,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "Bajaj General Insurance Limited 4,896 3,999 19,836 17,464 8.16% 13.58%"
+  },
+  {
+   "company": "bajaj_general",
+   "measure": "share_of_gross_direct_premium",
+   "label": "Share of all non-life insurers' gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 8.16,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "Bajaj General Insurance Limited 4,896 3,999 19,836 17,464 8.16% 13.58%"
+  },
+  {
+   "company": "tata_aig",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium, Apr–Nov 2026 (₹16,229 crore)",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 16229,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "Tata AIG General Insurance Company Limited 1,777 1,624 16,229 13,300 6.68% 22.02%"
+  },
+  {
+   "company": "tata_aig",
+   "measure": "gross_direct_premium_growth",
+   "label": "Gross direct premium growth on Apr–Nov 2025",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 22.02,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "Tata AIG General Insurance Company Limited 1,777 1,624 16,229 13,300 6.68% 22.02%"
+  },
+  {
+   "company": "tata_aig",
+   "measure": "share_of_gross_direct_premium",
+   "label": "Share of all non-life insurers' gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 6.68,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "Tata AIG General Insurance Company Limited 1,777 1,624 16,229 13,300 6.68% 22.02%"
+  },
+  {
+   "company": "united_india",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium, Apr–Nov 2026 (₹15,383 crore)",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 15383,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "United India Insurance Company Limited 1,688 1,357 15,383 13,882 6.33% 10.81%"
+  },
+  {
+   "company": "united_india",
+   "measure": "gross_direct_premium_growth",
+   "label": "Gross direct premium growth on Apr–Nov 2025",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 10.81,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "United India Insurance Company Limited 1,688 1,357 15,383 13,882 6.33% 10.81%"
+  },
+  {
+   "company": "united_india",
+   "measure": "share_of_gross_direct_premium",
+   "label": "Share of all non-life insurers' gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 6.33,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "United India Insurance Company Limited 1,688 1,357 15,383 13,882 6.33% 10.81%"
+  },
+  {
+   "company": "hdfc_ergo",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium, Apr–Nov 2026 (₹12,384 crore)",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 12384,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "HDFC Ergo General Insurance Company Limited 1,374 1,081 12,384 9,697 5.10% 27.72%"
+  },
+  {
+   "company": "hdfc_ergo",
+   "measure": "gross_direct_premium_growth",
+   "label": "Gross direct premium growth on Apr–Nov 2025",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 27.72,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "HDFC Ergo General Insurance Company Limited 1,374 1,081 12,384 9,697 5.10% 27.72%"
+  },
+  {
+   "company": "hdfc_ergo",
+   "measure": "share_of_gross_direct_premium",
+   "label": "Share of all non-life insurers' gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026 (FY27 to 30 Nov 2026)",
+   "period_end": "2026-11-30",
+   "value": 5.1,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "HDFC Ergo General Insurance Company Limited 1,374 1,081 12,384 9,697 5.10% 27.72%"
+  },
+  {
+   "company": "kotak_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹6,14,116 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 61411571.36,
+   "unit": "rupees lakh",
+   "source_kind": "regulator_table",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Kotak Mahindra Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 61411571.36"
+  },
+  {
+   "company": "axis_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹3,82,966 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 38296601.46,
+   "unit": "rupees lakh",
+   "source_kind": "regulator_table",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Axis Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 38296601.46"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "commercial_banks",
+   "label": "Commercial banks in India (scheduled and non-scheduled)",
+   "period": "end-March 2025",
+   "value": 139,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+   "page": null,
+   "quote": "Out of these 139 commercial banks, 135 were classified as scheduled banks, while four were non-scheduled."
+  },
+  {
+   "measure": "life_first_year_premium",
+   "label": "First-year premium of all life insurers, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "value": 321946.35,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365644/30.11.2026+%E0%A4%A4%E0%A4%95+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE+%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7+%E0%A4%95%E0%A4%BE+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+First+year+premium+of+Life+Insurers+as+on+30.11.2026.xlsx/9237844d-3fcc-8266-0526-9fd1ff351ba5?version=1.1&t=1797490590446&download=true",
+   "page": null,
+   "quote": "Grand Total 31119.64 33428.27 7.42 268794.76 321946.35 19.77 100.00"
+  },
+  {
+   "measure": "non_life_gross_direct_premium",
+   "label": "Gross direct premium of all non-life insurers, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "value": 243058,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/365975/%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%95%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%A4+%E0%A4%86%E0%A4%82%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%87+-+%E0%A4%A8%E0%A4%B5%E0%A4%82%E0%A4%AC%E0%A4%B0+2026+%E0%A4%A4%E0%A4%95+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A5%87+%E0%A4%95%E0%A5%87+%E0%A4%B2%E0%A4%BF%E0%A4%8F+_+gross+direct+premium-+flash+figures+of+non-life+insurers-for+and+up+to+the+month+of+November2026.xlsx/a32500d8-a351-fef7-0170-bacdad204a66?version=1.0&t=1797485465836&download=true",
+   "page": null,
+   "quote": "GRAND TOTAL 30,726 26,889 243,058 221,460 100.00% 9.75%"
+  }
+ ]
+}

@@ -3950,5 +3950,330 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "doc_id": "A-I-telecommunication--telecom-services",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "bsnl",
+    "name": "Bharat Sanchar Nigam Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Cellular & Fixed line services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Department of Telecommunications)",
+    "what": "The state-owned telecom operator that sells mobile, fixed-line and broadband services across India outside Delhi and Mumbai.",
+    "aliases": [
+     "BSNL",
+     "Bharat Sanchar Nigam Ltd"
+    ],
+    "site": null
+   },
+   {
+    "key": "act",
+    "name": "Atria Convergence Technologies Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Cellular & Fixed line services",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private fixed-line broadband provider that sells wired internet connections to homes and businesses.",
+    "aliases": [
+     "Atria Convergence Technologies",
+     "ACT Fibernet"
+    ],
+    "site": null
+   },
+   {
+    "key": "kerala_vision",
+    "name": "Kerala Vision Broadband Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Cellular & Fixed line services",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A fixed-line broadband provider in Kerala that sells wired internet connections to homes.",
+    "aliases": [
+     "Kerala Vision Broadband",
+     "Kerala Vision"
+    ],
+    "site": null
+   },
+   {
+    "key": "apsfl",
+    "name": "Andhra Pradesh State FiberNet Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Cellular & Fixed line services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Andhra Pradesh",
+    "what": "A company owned by the Andhra Pradesh government that provides fixed-line telephone and fibre connections in the state.",
+    "aliases": [
+     "APSFL",
+     "AP State FiberNet"
+    ],
+    "site": null
+   },
+   {
+    "key": "sdil",
+    "name": "Summit Digitel Infrastructure Limited",
+    "cin": null,
+    "basic_industry": "Telecom - Infrastructure",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Altius Telecom Infrastructure Trust (an infrastructure investment trust)",
+    "what": "A tower company that owns and runs the mobile towers transferred from Reliance Jio Infocomm, which is their anchor tenant under a 30-year agreement.",
+    "aliases": [
+     "Summit Digitel",
+     "SDIL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "bsnl",
+    "measure": "wireless_subscribers",
+    "label": "Wireless subscribers, end of Sep 2026 (94.30 million)",
+    "period": "Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 94.3,
+    "unit": "million subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 34,
+    "quote": "BSNL 93.01 94.30 1.29 1.38% 7.15% 7.15%"
+   },
+   {
+    "company": "bsnl",
+    "measure": "wireless_subscriber_share",
+    "label": "Share of wireless subscribers, end of Sep 2026 (7.15%)",
+    "period": "Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 7.15,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 34,
+    "quote": "BSNL 93.01 94.30 1.29 1.38% 7.15% 7.15%"
+   },
+   {
+    "company": "bsnl",
+    "measure": "mobile_subscribers",
+    "label": "Wireless (mobile) subscribers, end of Oct 2026 (94,796,509)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 94796509,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 20,
+    "quote": "Total 494,291,213 496,914,062 23 - 200,119,470 200,422,259 94,296,332 94,796,509 148,226 145,539 511,144,537 513,713,203 1,299,999,801 1,305,991,572 5,991,771"
+   },
+   {
+    "company": "bsnl",
+    "measure": "wireline_subscribers",
+    "label": "Wireline subscribers, end of Oct 2026 (6,698,446)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 6698446,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 19,
+    "quote": "Total 6,661,855 6,698,446 1,018,964 987,452 12,409,254 12,592,305 73,759 73,397 11,247,507 11,335,741 320,270 319,397 764,939 794,204 16,113,204 16,252,511 58,280 58,332 75,723 63,955 48,743,755 49,175,740 431,985"
+   },
+   {
+    "company": "bsnl",
+    "measure": "broadband_subscribers",
+    "label": "Broadband (wired and wireless) subscribers, end of Oct 2026 (28.56 million)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 28.56,
+    "unit": "million subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 2,
+    "quote": "4. Bharat Sanchar Nigam Ltd. 28.56"
+   },
+   {
+    "company": "bsnl",
+    "measure": "access_agr",
+    "label": "Access services adjusted gross revenue, Jul–Sep 2026 (₹2,058.16 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 2058.16,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 98,
+    "quote": "BSNL ₹ 2,020.55 ₹ 2,117.44 ₹ 2,058.16 (-)2.80 1.86"
+   },
+   {
+    "company": "act",
+    "measure": "fixed_broadband_subscribers",
+    "label": "Fixed (wired) broadband subscribers, end of Oct 2026 (2.51 million)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 2.51,
+    "unit": "million subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 3,
+    "quote": "4. Atria Convergence Technologies Ltd. 2.51"
+   },
+   {
+    "company": "kerala_vision",
+    "measure": "fixed_broadband_subscribers",
+    "label": "Fixed (wired) broadband subscribers, end of Oct 2026 (1.59 million)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 1.59,
+    "unit": "million subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 3,
+    "quote": "5. Kerala Vision Broadband Ltd. 1.59"
+   },
+   {
+    "company": "apsfl",
+    "measure": "wireline_subscribers",
+    "label": "Wireline subscribers, end of Oct 2026 (63,955)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 63955,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 19,
+    "quote": "Total 6,661,855 6,698,446 1,018,964 987,452 12,409,254 12,592,305 73,759 73,397 11,247,507 11,335,741 320,270 319,397 764,939 794,204 16,113,204 16,252,511 58,280 58,332 75,723 63,955 48,743,755 49,175,740 431,985"
+   },
+   {
+    "company": "sdil",
+    "measure": "operating_income",
+    "label": "Operating income, FY2025, excluding energy revenue (₹8,603 crore)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 8603,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142081",
+    "page": 4,
+    "quote": "Operating income* 7,966 8,603"
+   },
+   {
+    "company": "sdil",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY2025 (loss of ₹2,995 crore)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": -2995,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142081",
+    "page": 4,
+    "quote": "PAT -3,038 -2,995"
+   },
+   {
+    "company": "sdil",
+    "measure": "towers",
+    "label": "Towers, as on 30 Sep 2025 (1,74,451)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 174451,
+    "unit": "towers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142081",
+    "page": 1,
+    "quote": "As on September 30, 2025, SDIL had 1,74,451 towers, wherein RJIL is the anchor tenant."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "mobile_subscribers",
+    "label": "All-India wireless (mobile) subscribers, end of Oct 2026",
+    "period": "Oct 2026",
+    "value": 1305991572,
+    "unit": "subscribers",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 20,
+    "quote": "Total 494,291,213 496,914,062 23 - 200,119,470 200,422,259 94,296,332 94,796,509 148,226 145,539 511,144,537 513,713,203 1,299,999,801 1,305,991,572 5,991,771"
+   },
+   {
+    "measure": "psu_mobile_share",
+    "label": "BSNL and MTNL together, share of wireless (mobile) subscribers, end of Oct 2026",
+    "period": "Oct 2026",
+    "value": 7.27,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 8,
+    "quote": "access service providers viz. BSNL and MTNL together held a market share of 7.27%."
+   },
+   {
+    "measure": "private_mobile_share",
+    "label": "Private operators' share of wireless (mobile) subscribers, end of Oct 2026",
+    "period": "Oct 2026",
+    "value": 92.73,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+    "page": 8,
+    "quote": "At the end of October 2026, the private access service providers held 92.73%"
+   },
+   {
+    "measure": "gross_revenue",
+    "label": "Telecom services gross revenue, Jul–Sep 2026",
+    "period": "Jul–Sep 2026",
+    "value": 112504,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 5,
+    "quote": "Gross Revenue (GR) during the quarter ₹1,12,504 crore"
+   },
+   {
+    "measure": "agr",
+    "label": "Telecom services adjusted gross revenue, Jul–Sep 2026",
+    "period": "Jul–Sep 2026",
+    "value": 89694,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 5,
+    "quote": "Adjusted Gross Revenue (AGR) during the quarter ₹89,694 crore"
+   },
+   {
+    "measure": "psu_access_agr_share",
+    "label": "Public sector undertakings' share of access AGR, Jul–Sep 2026",
+    "period": "Jul–Sep 2026",
+    "value": 2.7,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 5,
+    "quote": "Share of Public sector undertakings in Access AGR 2.70%"
+   },
+   {
+    "measure": "access_agr_total",
+    "label": "Access services AGR, all LSA categories, Jul–Sep 2026",
+    "period": "Jul–Sep 2026",
+    "value": 76126.12,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 98,
+    "quote": "Total ₹ 69,229.89 ₹ 74,456.60 ₹ 76,126.12"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  }
 }

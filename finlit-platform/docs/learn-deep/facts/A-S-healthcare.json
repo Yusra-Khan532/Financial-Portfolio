@@ -15837,5 +15837,512 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "doc_id": "A-S-healthcare",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "intas",
+    "name": "Intas Pharmaceuticals",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "An Ahmedabad drugmaker, the flagship of the Chudgar Group, selling branded medicines in India and generics abroad through Accord Healthcare; ICRA names it India's sixth-largest domestic formulations company.",
+    "aliases": [
+     "Intas Pharmaceuticals Limited",
+     "Intas"
+    ],
+    "site": null
+   },
+   {
+    "key": "hetero",
+    "name": "Hetero Labs",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The Hyderabad flagship of the Hetero Group, making active ingredients and finished medicines; its shares are held by its promoters and their associates.",
+    "aliases": [
+     "Hetero Labs Limited",
+     "Hetero"
+    ],
+    "site": null
+   },
+   {
+    "key": "macleods",
+    "name": "Macleods Pharmaceuticals",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Mumbai drugmaker promoted by the Bawri family, strong in acute medicines such as anti-infectives in India, with nine plants and growing overseas sales.",
+    "aliases": [
+     "Macleods Pharmaceuticals Limited",
+     "Macleods"
+    ],
+    "site": null
+   },
+   {
+    "key": "serum",
+    "name": "Serum Institute of India",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Pune vaccine maker promoted by the Poonawalla Group, one of the world's largest producers of measles and DTP vaccines.",
+    "aliases": [
+     "Serum Institute of India Private Limited",
+     "Serum Institute"
+    ],
+    "site": null
+   },
+   {
+    "key": "biological_e",
+    "name": "Biological E",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Hyderabad maker of vaccines and medicines, founded in 1953 and held entirely by its promoters and their associate firms.",
+    "aliases": [
+     "Biological E. Limited",
+     "Biological E Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "meril",
+    "name": "Meril Life Sciences",
+    "cin": null,
+    "basic_industry": "Medical Equipment & Supplies",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A medical-device group of the Bilakhia family, making cardiac and orthopaedic implants, diagnostics and endo-surgery products, about three-fifths of its sales abroad.",
+    "aliases": [
+     "Meril Life Sciences Private Limited",
+     "Meril group",
+     "Meril"
+    ],
+    "site": null
+   },
+   {
+    "key": "healthium",
+    "name": "Healthium Medtech",
+    "cin": null,
+    "basic_industry": "Medical Equipment & Supplies",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": null,
+    "what": "A maker of surgical sutures, mesh, staplers and other medical consumables, sold in India and exported to over 90 countries; 99.94% of its shares are held indirectly by the KKR Group.",
+    "aliases": [
+     "Healthium Medtech Limited",
+     "Healthium"
+    ],
+    "site": null
+   },
+   {
+    "key": "agilus",
+    "name": "Agilus Diagnostics",
+    "cin": null,
+    "basic_industry": "Healthcare Service Provider",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Fortis Healthcare",
+    "what": "The diagnostics arm of the Fortis group, formerly SRL, running a network of labs for patients and businesses; its results sit inside Fortis Healthcare's consolidated figures.",
+    "aliases": [
+     "Agilus Diagnostics Limited",
+     "Agilus"
+    ],
+    "site": null
+   },
+   {
+    "key": "yashoda",
+    "name": "Yashoda Healthcare Services",
+    "cin": null,
+    "basic_industry": "Hospital",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A family-run hospital group that operates three multispecialty hospitals in Hyderabad under the Yashoda brand, focused on tertiary and quaternary care.",
+    "aliases": [
+     "Yashoda Healthcare Services Private Limited",
+     "Yashoda Hospitals"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "intas",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 20855.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+    "page": 2,
+    "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+   },
+   {
+    "company": "intas",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1528.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+    "page": 4,
+    "quote": "IPL – Consolidated … FY2025 … PAT … 1,528.0"
+   },
+   {
+    "company": "intas",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA)",
+    "period": "Apr–Jun 2025 (Q1 FY2026)",
+    "period_end": "2025-06-30",
+    "value": 5778.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+    "page": 2,
+    "quote": "generated an operating income of Rs. 5,778.2 crore in Q1 FY2026 with a YoY growth of around 16%"
+   },
+   {
+    "company": "intas",
+    "measure": "revenue_growth",
+    "label": "Operating income growth, year on year (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 6,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+    "page": 2,
+    "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+   },
+   {
+    "company": "hetero",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, unaudited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 16403.96,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130902_Hetero_Labs_Limited.pdf",
+    "page": 5,
+    "quote": "Brief Consolidated Financials (₹ crore) … March 31, 2025 (UA) … Total operating income … 16403.96"
+   },
+   {
+    "company": "hetero",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (CareEdge, unaudited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1856.19,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130902_Hetero_Labs_Limited.pdf",
+    "page": 5,
+    "quote": "Brief Consolidated Financials (₹ crore) … March 31, 2025 (UA) … PAT … 1856.19"
+   },
+   {
+    "company": "hetero",
+    "measure": "revenue_growth",
+    "label": "Total operating income growth, year on year (CareEdge)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 13,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130902_Hetero_Labs_Limited.pdf",
+    "page": 1,
+    "quote": "with total operating income (TOI) growing by ~13% year-on-year (y-o-y) in FY25"
+   },
+   {
+    "company": "macleods",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, provisional)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 9383,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202508120856_Macleods_Pharmaceuticals_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials - Consolidated (₹ crore) … March 31, 2025 (Prov.) … Total operating income … 9,383"
+   },
+   {
+    "company": "macleods",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (CareEdge, provisional)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2281,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202508120856_Macleods_Pharmaceuticals_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials - Consolidated (₹ crore) … March 31, 2025 (Prov.) … PAT … 2,281"
+   },
+   {
+    "company": "macleods",
+    "measure": "revenue_growth",
+    "label": "Total operating income growth, year on year (CareEdge)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202508120856_Macleods_Pharmaceuticals_Limited.pdf",
+    "page": 2,
+    "quote": "On a consolidated basis, MPL’s total operating income (TOI) grew by ~8% in FY25"
+   },
+   {
+    "company": "serum",
+    "measure": "revenue",
+    "label": "Total operating income (CareEdge, audited)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 9549.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "in FY24, company’s revenue moderated slightly to ₹9549 crore from ₹10190 crore reported in FY23"
+   },
+   {
+    "company": "serum",
+    "measure": "net_profit",
+    "label": "Profit after tax (CareEdge, audited)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 4279.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Brief Financials (₹ crore) … March 31, 2024 (A) … PAT … 4,279.00"
+   },
+   {
+    "company": "serum",
+    "measure": "revenue",
+    "label": "Total operating income (CareEdge, unaudited)",
+    "period": "Apr–Sep 2024 (H1 FY2025)",
+    "period_end": "2024-09-30",
+    "value": 5069.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Brief Financials (₹ crore) … H1FY25 (UA) … Total operating income … 5069.00"
+   },
+   {
+    "company": "biological_e",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 4977.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 1,
+    "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
+   },
+   {
+    "company": "biological_e",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 753.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 4,
+    "quote": "BEL (consolidated) … FY2025 … PAT … 753.3"
+   },
+   {
+    "company": "biological_e",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA, provisional)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 4976.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 4,
+    "quote": "BEL (consolidated) … FY2026 (Prov.) … Operating income … 4,976.0"
+   },
+   {
+    "company": "biological_e",
+    "measure": "revenue_growth",
+    "label": "Revenue growth, year on year (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 91,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 1,
+    "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
+   },
+   {
+    "company": "meril",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, audited)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 5985,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610151005_Meril_Life_Sciences_India_Private_Limited.pdf",
+    "page": 6,
+    "quote": "Brief Financials (₹ crore) – MLSPL (Consolidated) … FY26 (A) … Total operating income … 5,985"
+   },
+   {
+    "company": "meril",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (CareEdge, audited)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 533,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610151005_Meril_Life_Sciences_India_Private_Limited.pdf",
+    "page": 6,
+    "quote": "Brief Financials (₹ crore) – MLSPL (Consolidated) … FY26 (A) … Profit after tax (PAT) … 533"
+   },
+   {
+    "company": "meril",
+    "measure": "revenue_growth",
+    "label": "Total operating income growth, year on year (CareEdge)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 22,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610151005_Meril_Life_Sciences_India_Private_Limited.pdf",
+    "page": 1,
+    "quote": "with total operating income (TOI) growing by 22% year-on-year in FY26"
+   },
+   {
+    "company": "meril",
+    "measure": "export_share",
+    "label": "Share of sales from exports (CareEdge)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 61,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610151005_Meril_Life_Sciences_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "~61% (61% in FY25) of the group’s sales were derived from exports"
+   },
+   {
+    "company": "healthium",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA, audited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 860.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139561",
+    "page": 4,
+    "quote": "Key financial indicators (audited) … Consolidated … FY2025 … Operating income … 860.9"
+   },
+   {
+    "company": "healthium",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA, audited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": -38.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139561",
+    "page": 4,
+    "quote": "Key financial indicators (audited) … Consolidated … FY2025 … PAT … -38.3"
+   },
+   {
+    "company": "agilus",
+    "measure": "revenue",
+    "label": "Revenue (Crisil Ratings)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1402,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+    "page": null,
+    "quote": "Key Financial Indicators As on/for the period ended March 31 Unit 2025 2024 Revenue Rs crore 1402 1371"
+   },
+   {
+    "company": "agilus",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (Crisil Ratings)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 170,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 170 67"
+   },
+   {
+    "company": "yashoda",
+    "measure": "revenue",
+    "label": "Revenue, consolidated (Crisil Ratings)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 2146,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+    "page": null,
+    "quote": "Key Financial Indicators (consolidated) As on / for the period ended March 31 Unit 2024 2023 Revenue Rs crore 2146"
+   },
+   {
+    "company": "yashoda",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (Crisil Ratings)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 422,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 422 304"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  }
 }
