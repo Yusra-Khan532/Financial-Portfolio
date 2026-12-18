@@ -23,3 +23,15 @@ The About section of each company page, written from the company's own filings, 
 - **Missed nights:** on weekend nights the sector job has the long-job lane to itself (owner, 21 Nov 2026; docs/JOBS.md 4b), so the brief waits; no run on the night of 21 Nov is that rule, not a fault.
 - **The page states the real reason:** "The annual report could not be downloaded from the address on file; it will be tried again", "The annual report could not be read; it will be tried again", "A brief was written but did not pass the citation checks; it will be tried again", in place of "Not written yet".
 - **A mix side with no figures needs no citation** (an insurer or a bank reports no EBITDA). Rule 7 of the prompt says so (`brief-2`). Drafts held only by the old rule are checked again at the start of each run, from what is stored, with no model call, and published if they pass every automatic rule.
+
+
+## Local mode, no outside model (FinLit AI plan F3, 18 Dec 2026)
+
+`BRIEF_MODE=local` in the server's env (the team's switch; unset = the model, unchanged) makes the job fill the template from the documents' own sentences
+(`finlit/company_brief/local.py`): "about" from the sentences that describe the business ("is engaged in", "we manufacture"), "segments" from the
+sentences that name a segment (with up to two sentences with figures each), "recent" from each newer filing's first sentence. Every line is a sentence
+the company filed and cites its page with a quoted string from it, so `validate()` and `check()` treat it exactly like the model's lines; sentences with
+advice words are never used. Key figures, the group's companies and the revenue and EBITDA mix need tables read with care, so they are left empty and
+listed in "gaps", never guessed. No model call is counted, no key is needed, there is no repair pass, and a local draft is never published
+automatically (also not by the recheck of held drafts): a person reads and publishes it. `written_by` is `local-brief-1`. Tests:
+`tests/test_company_brief_local_f3.py`, and the end-to-end case in `tests/test_company_brief_job.py`.

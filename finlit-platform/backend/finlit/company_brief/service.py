@@ -620,7 +620,13 @@ async def write_one(store, provider, pacer, fetcher, c: dict, report: dict, toda
         extra = f"10. Segments: keep exactly these names {json.dumps(names)}; for each give only \"name\" and \"points\" (what changed in the latest filings).\n"
     prompt = B.build_prompt(name, symbol, read, pages, td, parts=parts, extra=extra)
     meta: dict = {}
-    text, stop = await ask_model(provider, pacer, prompt, report, sleep, meta)
+    local_mode = getattr(provider, "model", "") == "local-brief-1"
+    if local_mode:                    # plan F3, local mode: the template filled from the documents' own sentences, no model asked
+        from .local import brief as local_brief
+        text, stop = json.dumps(local_brief(name, symbol, read, pages, td, parts)), None
+        meta["outcome"] = "local"
+    else:
+        text, stop = await ask_model(provider, pacer, prompt, report, sleep, meta)
     if stop:
         return stop
     if meta.get("outcome") == "cut_off":
@@ -639,11 +645,12 @@ async def write_one(store, provider, pacer, fetcher, c: dict, report: dict, toda
             # a service that did not answer is no fault of the company's filings: it does not count toward MAX_ATTEMPTS (tried again after RETRY_AFTER_HOURS)
             await note_source(conn, symbol, state, reason[:600], sig, state == "failed_cutoff")
         return None
-    report["llm_calls"] = report.get("llm_calls", 0) + 1
+    if not local_mode:
+        report["llm_calls"] = report.get("llm_calls", 0) + 1
     result = parse_json(text or "")
     outcome = evaluate(row, result, parts, read, pages, name, symbol, td, points_only)
     outcome["parts"] = list(parts)
-    if result is not None and outcome["checks"]["failed"]:
+    if result is not None and outcome["checks"]["failed"] and not local_mode:
         # one repair pass: tell the writer exactly which citations were wrong
         bad = "; ".join(f"{f['path']}: {f['doc']} page {f['page']} lacks {f['missing']}" + (f" (found on page {f['found_on']})" if f["found_on"] else "") for f in outcome["checks"]["failed"][:12])
         text2, stop = await ask_model(provider, pacer, prompt + f"\nYour previous answer had citations that were not on their pages: {bad}. Return the corrected JSON.\n", report, sleep)
@@ -683,7 +690,7 @@ async def write_one(store, provider, pacer, fetcher, c: dict, report: dict, toda
         await note_source(conn, symbol, "written", "", sig, False)
     report["written"] = report.get("written", 0) + 1
     report.setdefault("written_symbols", []).append(symbol)
-    if await maybe_auto_publish(store, symbol, outcome, row):
+    if not local_mode and await maybe_auto_publish(store, symbol, outcome, row):     # plan F3: a local draft always waits for a person
         report["auto_published"] = report.get("auto_published", 0) + 1
     else:
         report["left_for_review"] = report.get("left_for_review", 0) + 1
@@ -747,6 +754,9 @@ async def run(store, settings, provider=None, fetcher=None, env: Optional[Mappin
     started = time.monotonic()
     model = (env.get("BRIEF_LLM_MODEL") or "").strip() or settings.gemini_model
     key = (env.get("BRIEF_GEMINI_API_KEY") or "").strip() or settings.gemini_api_key    # task #328: a key of its own keeps the brief off the shared daily quota
+    from . import local
+    if provider is None and local.mode(dict(env)) == "local":     # plan F3: the team's switch
+        provider = local.LocalProvider()
     provider = provider or GeminiProvider(key, model, max_output_tokens=C.MAX_TOKENS_OUT, user_agent="FinLit-brief/1.0 (+https://finlitventures.com)",
                                           thinking=C.thinking(env))
     report: dict = {"status": "ok", "model": provider.model, "prompt_version": C.PROMPT_VERSION,
@@ -832,7 +842,7 @@ async def recheck_drafts(store) -> int:
         if probs:
             continue
         outcome = {"merged": brief, "problems": [], "flags": B.flags(brief), "checks": checks, "parts": list(r.get("parts_written") or [])}
-        if await maybe_auto_publish(store, r["symbol"], outcome, r):
+        if (r.get("written_by") or "") != "local-brief-1" and await maybe_auto_publish(store, r["symbol"], outcome, r):
             n += 1
     return n
 
