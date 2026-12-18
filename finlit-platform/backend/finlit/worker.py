@@ -2752,6 +2752,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if not looping:
             await wake.mark_end(store.redis, args.cmd)
         await _ledger.flush()                 # the calls this job made, written before the process ends
+        from .ai import pairs as _pairs
+        await _pairs.flush()                  # task #782 (plan F1): and the training pairs it kept
         await store.close()
     return 0
 

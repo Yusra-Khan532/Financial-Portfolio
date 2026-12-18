@@ -146,6 +146,17 @@ Give three grades from 1 (poor) to 5 (excellent):
 Reply with only JSON: {{"direct": n, "specific": n, "clear": n, "why": "one short sentence"}}"""
 
 
+
+def qbank_pair(qset: str, qid: str, question: str, answer: str, score: Any, info: Dict[str, Any]) -> None:
+    """Task #782 (plan F1): a check-run answer kept as a training pair. The questions are FinLit's own fixed sets (never a member's); the verdict
+    is the run's own score (passed from 80, failed below 50, unchecked between), with the figure trace when the answer carried one."""
+    if not answer:
+        return
+    from ..ai import pairs
+    s = float(score or 0)
+    pairs.keep("ask-qbank", str(info.get("model") or ""), question, answer, "passed" if s >= 80 else "failed" if s < 50 else "unchecked",
+               {"score": s, "figures": info.get("figures"), "engine": info.get("engine")}, {"set": qset, "qid": qid, "level": info.get("level")})
+
 async def grade(client: anthropic.AsyncAnthropic, model: str, question: str, answer: str) -> Optional[Dict[str, Any]]:
     try:
         msg = await asyncio.wait_for(ledger.anthropic(client, "answer-check", route="ask:check", model=model, max_tokens=400, output_config={"effort": "low"},
@@ -260,6 +271,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
                                     "model": info.get("model"), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"])
+                    qbank_pair(qset, qid, question, got["text"], score, info)
                     await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
                     if await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped":
                         break
@@ -320,6 +332,7 @@ async def run_facts(app, run_id: int, style: str, cookie: Tuple[str, str], csrf:
                         run_id, row["id"], row["question"], row["kind"], got["text"], res["score"],
                         json.dumps({"fact": res, "tier": row.get("tier"), "engine": info.get("engine"), "model": info.get("model"), "level": info.get("level")}),
                         seconds, usage.get("input"), usage.get("output"), got["error"])
+                    qbank_pair("indfin", row["id"], row["question"], got["text"], res["score"], info)
                     await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
                     if await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped":
                         break
