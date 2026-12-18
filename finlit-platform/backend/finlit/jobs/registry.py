@@ -629,6 +629,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "(results filings, presentations, call transcripts, annual reports) in fixed sections by kind, every point's quote checked on its page "
                  "and every figure found there; newest documents first, within a daily cap (DOC_ARTICLES_PER_DAY, DOC_ARTICLES_USD_PER_DAY); skipped until "
                  "the Anthropic key is set; resumable"),
+        Job("doc-kpis", ("write-doc-kpis", "--max-minutes", "20", "--limit", "60"), cls="light", priority=62, max_runtime_min=30, weight_mb=150,
+            stall_min=15, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="doc-kpis", min_gap_min=30,
+            what="Industry KPIs from filings (task #763, FinLit AI plan A2): once a day, cash flow from operations, capex and net debt of every company "
+                 "from its stored yearly statements; then the kept results filings, presentations and call transcripts of the banks, cement, IT, "
+                 "pharma and automobile companies, newest first, read by the model for their industry's measures (CASA, GNPA, NIM; volume, EBITDA "
+                 "per tonne; constant-currency growth, attrition; US revenue, R&D; volumes by segment, EV share), every value's quote checked on its "
+                 "page and its figure found there; within a daily cap (DOC_KPIS_PER_DAY, DOC_KPIS_USD_PER_DAY); without the Anthropic key only "
+                 "the statement rows; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "

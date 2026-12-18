@@ -9,7 +9,8 @@ import { useQuery } from "@tanstack/react-query";
 import { apiSend } from "../../../lib/api";
 import type { Holding } from "../../../lib/portfolio";
 import { Icon } from "../../../lib/icons";
-import { codeLabel, dm, type WeekAnswer } from "../../../lib/fdWeek";
+import { dm, type WeekAnswer } from "../../../lib/fdWeek";
+import { CoName } from "./CoName";   // task #748 (18 Dec): the company name first, the code on the small line
 import { aShare, byMonth, comingUp, COMING_SHOWN, fromLine, paidSoFar, rupees0, yearChip, type Coming, type DivAnswer } from "../../../lib/fdIncome";
 import { FdInfo, SeeAll, useFdDrawer } from "./Kit";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
@@ -47,7 +48,7 @@ const RECV_HELP = "Shares you held before each ex-date × the amount per share d
 function ComingRow({ c, qty }: { c: Coming; qty: number }) {
   return (
     <li><Link to={`/stocks/${encodeURIComponent(c.symbol)}#dividends`}>
-      <span className="fd-wn"><b>{codeLabel(c.symbol, null)}</b><small>{c.perShare != null ? <span data-p1-keep="">{aShare(c.perShare)}</span> : "the amount is in the filing"} · {c.what}</small></span>
+      <span className="fd-wn"><CoName sym={c.symbol} line={<>{c.perShare != null ? <span data-p1-keep="">{aShare(c.perShare)}</span> : "the amount is in the filing"} · {c.what}</>} /></span>
       <span className="fd-nr"><em className="fd-dbox" title={c.filed ? "Record date, from the company's filing" : "Ex-date: hold the shares before this day to receive it"}>{dm(c.date)}</em>
         {c.perShare != null && qty > 0 && <small data-p1-hide="">≈ {rupees0(c.perShare * qty)} you receive</small>}</span></Link></li>
   );
