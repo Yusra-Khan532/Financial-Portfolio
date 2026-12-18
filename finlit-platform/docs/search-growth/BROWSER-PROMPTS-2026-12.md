@@ -1366,6 +1366,16 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P10-E report (18 Dec 2026, in progress):*
+    - **Part A, done:** the Quora answer now reads "FinLit's covers 1,700+ mutual funds."
+    - **Part B, Winvesta, closed:**
+      - Their first reply passed the proposal to their marketing team.
+      - Their second offered only a **paid placement**: USD 200 for each link put into an existing article, paid up front, followed (do-follow), marked sponsored. Their topics are US investing, cross-border payments and RBI/LRS; Indian company filings are not among them.
+      - Not answered and not paid. FinLit does not pay for links: paid followed links break Google's spam policies and the "describe, never advise" standard of this work.
+      - No more outreach to Winvesta.
+    - **Part C, ValuePickr:** waiting for the founder to sign in. The report follows when it is posted.
+
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
