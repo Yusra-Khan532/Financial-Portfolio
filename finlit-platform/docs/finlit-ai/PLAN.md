@@ -324,7 +324,11 @@ asked for again on the task when a measurement shows it is needed.
   (`scripts/ask_cards_eval.py`): question bank 6 of 596 (1.0%), everyday set 37 of 51 with 51 of 51 outcomes as expected, company lookups 47 of
   48, every figure traced to its source. Open: the live share from the logs (the job's first night and the scorecard's counters); widening to
   more shapes (fund and ETF figures, results of a quarter) where the logs show demand
-- [ ] D1 portfolio exposure answers
+- [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
+  Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
+  customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the
+  valued portfolio, each figure with its quarter or report and page, or said to have none; no model, no job, no table, nothing cached. Open: the
+  live check signed in; funds and ETFs looked through (mine.py's disclosure files) as a next step
 - [ ] D16 actions from chat: built (task #775, migration 274): "add TCS and Infosys to my IT watchlist", "remove Wipro from my watchlist", "alert me
   when TCS falls below 3,500" (price, day move, P/E, P/B, RSI, dividend yield, market cap, ROE, ROCE, debt to equity, FinLit Prism, results due,
   new filing) are read by rules (`ask/actions.py`, no model, not counted) and proposed as a card with a button; an answer that ran a screen offers

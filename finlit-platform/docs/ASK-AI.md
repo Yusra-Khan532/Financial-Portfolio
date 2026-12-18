@@ -345,6 +345,37 @@ choice on cost); the extra tokens are a few lines in the note with the question,
   gets the event, and the component shows nothing without a signed-in member. Styles: `styles/ask-relation.css`, tokens only.
 - Tests: `backend/tests/test_ask_holdings.py` (real Postgres and Redis), `frontend/src/components/AskRelation349.test.tsx`.
 
+## Your portfolio inside the knowledge (task #769, FinLit AI plan D1, 18 Dec 2026)
+
+"Which of my holdings depend on US sales", "how much of my money is in companies whose profit fell": the tool `get_my_exposure`
+(`backend/finlit/ask/myexposure.py`) joins the member's Equity portfolio with what FinLit stores about each company, and says how much of their
+money sits where. Describe only: where the money is and what the companies reported, never what to do about it.
+
+- **Lenses.** `profit_change` / `sales_change`: each holding's latest quarter against the same quarter a year earlier, from the stored quarterly
+  P&L (the company page's Financials, consolidated first; the year-earlier column must end a year before, within 20 days, or no comparison is
+  made), else the results page's light row (`quarter_light`); one source per company, never mixed. `abroad` with `region` (`us`, `north_america`,
+  `europe`, `outside_india`, `exports`): revenue by region and exports as the company disclosed them (`company_exposure`, verified rows only: the
+  quote found on that page of its report and accepted by a reviewer), then the industry KPIs read from filings (`company_kpis`, task #763, read
+  only when that table exists), then the Stress Lab's industry default, always labelled as the FinLit team's judgement, never the company's
+  figure. A US question takes North America or the Americas too, and each figure says which region the company printed. `imported_inputs`,
+  `foreign_debt`, `customer_concentration`, `us_fda`, `pricing`, `currency_hedging`: the same for the other disclosed exposure types (Global Desk
+  Part 13a). `mentions` with `query`: which holdings' own kept filings mention the words (alternatives with OR; a standalone "US", a stop word to the
+  search, becomes United States, USA, North America, US market, US FDA), with the newest such page and an excerpt; plus FinLit Learn pieces naming
+  the holdings. A mention is said not to be a figure.
+- **What every answer is made of.** The holdings: shares with an open quantity (owned rows, sales first in, first out: the page's own rule, as
+  `ask/mine.py`), each at FinLit's latest stored close with its day; names with no quantity are listed apart and never counted as money; shares with
+  no stored close are counted as holdings but not in the amount, and the line says so. Each group: its rupees and its share of the valued
+  portfolio, and one sentence (`lines`), for example "₹47,000 (62.7% of your valued Equity portfolio) is in 2 of your 4 holdings: latest quarter
+  net profit, lower than a year earlier." Each holding: its figure, its quarter (or report, year, page and quote, or the default's level), its
+  source, or plainly why FinLit has no figure. Mutual funds and ETFs are not looked through here (`get_my_funds` reads them); the note says so.
+- **Privacy and plans.** The list is read through the website's routes as the member (`/api/me/state`, and `/api/portfolio/overview`, which also
+  applies the plan: a plan without the Equity portfolio gets its message). Company facts are read for those symbols only. Nothing is written to
+  Redis or any shared cache, and the tool's `get_my_` name keeps the answer out of the 30-minute answer cache (`ask/api.py`).
+- **Cost.** No model call, no job and no new table: a handful of indexed queries per answer (the stored financials of the holdings are parsed for
+  the two quarter lenses).
+- Tests: `backend/tests/test_ask_769.py` (the pure parts, and with real Postgres and Redis: the profit and US questions, mentions, two members
+  apart, the plan's gate and the empty lists).
+
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
 "Anything new in my holdings?", "what changed in my portfolio this week", "kya naya hai mere stocks mein", "what's new for me?" (and the panel's
