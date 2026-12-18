@@ -417,10 +417,14 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     errors += live_errors
     errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc)
     warns += depth_warnings(doc, facts)
+    from finlit.learn import aspects        # task #777 (plan A11): every applicable aspect accounted for, with its evidence or its reason
+    a_errors, cov = aspects.of_doc(doc)
+    errors += a_errors
     if not marks:
         warns.append("warn: no live figure marks: its prices and returns stay as written (scripts/deep_report_live.py marks them)")
     stats = {"sections": len(doc["sections"]), "live_marks": marks, "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),
-             "tables": sum((s.get("body_html") or "").count("<table") for s in doc["sections"])}
+             "tables": sum((s.get("body_html") or "").count("<table") for s in doc["sections"]),
+             "aspects": f"{cov['covered']} of {cov['applicable']} covered ({cov['coverage_pct']}%), no data: {len(cov['no_data'])}"}
     return errors, warns, stats
 
 

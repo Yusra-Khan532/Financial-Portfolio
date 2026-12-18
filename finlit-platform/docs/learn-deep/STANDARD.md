@@ -23,6 +23,111 @@ The 227 docs A3 makes deep are every Learn doc with a Full report: 12 macro sect
 - **KPIs from filings** are per industry (task #763): industry and sub-industry reports carry the ones of their companies; macro sector and sector reports point to their industries' reports.
 - **Twins:** a macro sector and a sector, or a sector and an industry, can hold the same companies (Financial Services, Healthcare, Energy and Oil, Gas & Consumable Fuels, Information Technology, Telecommunication, FMCG, Power, Services, Realty, Construction). The wider report leads with the economy-wide picture and splits by the levels below; the narrower one goes into its businesses' operating detail. Neither copies the other's text.
 
+## Every aspect at every level (task #777, plan A11, the team's suggestion of 18 Dec 2026)
+"Try to inbuilt every aspect for each sector, industry, sub industry etc." One aspect map, `finlit/learn/aspects.py`, that every deep document is built and audited against: 42 aspects in 9 groups, three level-only aspects, and the 57 NSE industries in 30 families.
+
+**How a report accounts for them:** a top-level `aspects` object, one entry per applicable aspect:
+- `{"status": "covered", "section": "<section key>", "evidence": "<a phrase copied from that section>"}` — the phrase must be in the section's text and the sentence holding it must carry a figure (except `business`, `value_chain`, `technology`, which may be words only);
+- `{"status": "no_data", "reason": "<why: which source FinLit does not hold yet, and the plan step that brings it>"}`;
+- `{"status": "not_applicable", "reason": "<why this aspect does not apply here>"}` (the family's not-applicable aspects are already left out and need no entry).
+**The reasons are in the report itself** (plan B7, never a dead end): the method section ends with a list headed "Not covered here, and why" (`<h4>` and `<ul>`), one `<li>` per aspect that is no_data or not_applicable, and per not-applicable aspect of the family: `<b>` the aspect's title `</b>`, then its reason word for word, so a reader and FinLit AI can give the reason. The audit checks it.
+The audit (`scripts/deep_report_audit.py`) fails a report with an applicable aspect missing, a covered aspect whose evidence is not in its section, or a no-data / not-applicable entry without a reason (20 characters or more). Never silently missing; never filled from outside FinLit's data, official data and filings; never a forecast (cycles are history; "what to watch" is indicators and dates). The audit's stats line gives the coverage; the FinLit AI scorecard (Console > FinLit AI, measure 6) shows each deep document's coverage and its gaps.
+
+### By level: four templates over the same 17 sections
+| Level | What the report is | Aspects only this level has | Where the weight goes |
+|---|---|---|---|
+| Macro sector | the whole economy's view: how the macro sector sits in the market and the economy, and how each of its sectors stands | `sector_standing` | overview, demand (official economy-wide data), the split by sector, policy, flows; company detail brief (the sector and industry reports carry it) |
+| Sector | its industries compared on every aspect: where value, growth, margins and risks sit inside the sector, and rotation between them | `industry_compare` | the split by industry in overview, quarter, profit, val and risk; each industry's leaders |
+| Industry | today's standard plus every aspect, with the family's KPIs | `kpis` | as the pilot reports, with the missing aspects added in their usual sections |
+| Sub-industry | deepest on its own KPIs and players; links up to its industry report and never repeats it | `kpis`, `links_up` | money, bs (KPIs), peer and cos (every company of the sub-industry), a link to the industry report in overview |
+
+Twins (a macro sector and a sector, or a sector and an industry, with the same companies) follow the "Levels" section above: the wider report keeps the wider view.
+
+### The aspects
+| Group | id | Aspect | What it means | Figures from | Usually in |
+|---|---|---|---|---|---|
+| Shape | `business` | What the businesses do | the products and services, who the customers are | pack text, filings | overview |
+| Shape | `value_chain` | Value chain | from input to customer: who supplies, who makes, who sells | pack text, filings | overview |
+| Shape | `sub_split` | Parts and their weights | the group split by the next level down, counts and values adding up | aggregate.split | overview |
+| Shape | `organised` | Organised against unorganised | the listed and organised share of the market, where official data says it | official data, pack text | overview |
+| Shape | `concentration` | Concentration and market shares | top-5 and top-10 shares of value, the leaders' shares | aggregate | overview |
+| Demand | `end_markets` | End markets and segments | where demand comes from, by segment | official data, pack text | demand |
+| Demand | `market_size` | Market size and growth | the market's size and growth from official data, dated | official data | demand |
+| Demand | `trade` | Exports and imports | what is sold abroad and bought from abroad, from official trade data | official trade data | demand |
+| Demand | `seasonality` | Seasonality | the quarters that are usually strong or weak, from FinLit's quarterly results | results_top | quarter |
+| Demand | `cycles` | Cyclicality and past cycles | how revenue and margins moved in past up- and down-turns: history only | results_top yearly, pack text | drivers |
+| Supply and costs | `capacity` | Capacity and its use | installed capacity and utilisation, from filings or official data | filings, official data | demand |
+| Supply and costs | `inputs` | Raw materials and input costs | the main inputs and their official price series | official price series (WPI, ministries) | profit |
+| Supply and costs | `energy_labour` | Energy, labour and logistics | the other costs that move margins | filings, official data | profit |
+| Supply and costs | `pricing_power` | Pricing power | who sets prices and how margins held when costs moved: history only | results_top, pack text | profit |
+| Money | `model` | Business model | how the companies earn, with a worked example from one company's quarter | results_top | money |
+| Money | `unit_economics` | Unit economics | revenue and profit per unit (tonne, vehicle, customer, employee) where filings give it | kpis, filings | money |
+| Money | `margins_5y` | Margins over five years | operating and net margins across the last five years | results_top yearly | profit |
+| Money | `working_capital` | Working capital and cash conversion | how much cash the profit turns into | filings (cash flow) | bs |
+| Money | `capex` | Capital spending | what the companies spend on new capacity | filings (cash flow), kpis | bs |
+| Money | `debt` | Debt and balance sheet | debt to equity, net debt, and for lenders deposits, loans and bad loans | companies, kpis | bs |
+| The latest results | `quarter` | The latest quarter | the quarter's sums and growth, with their group named | aggregate.quarter_sums | quarter |
+| The latest results | `five_quarters` | Five quarters | the leaders' last five quarters | results_top | profit |
+| The latest results | `spread` | Who grew and who fell | how many grew and fell, and the companies at each end | aggregate | quarter |
+| The latest results | `mgmt_words` | Management's own words | what the companies said, quoted with document and date | filings, pack text | quarter |
+| Players | `leaders` | The leaders | the largest companies side by side | companies | peer |
+| Players | `mid_new` | Mid-size and new listings | the next largest and the recently listed | companies | cos |
+| Players | `share_moves` | Market-share moves | who gained or lost share of revenue or value, from FinLit's figures | results_top, companies | peer |
+| Players | `deals` | Deals, mergers, demergers and IPOs | the dated corporate actions that changed the group | filings, pack text | drivers |
+| Players | `ownership` | Ownership | promoters, foreign and domestic institutions and funds | FinLit shareholding data, pack text | val |
+| Players | `insider` | Insider and SAST trades | the exchanges' insider-trading and substantial-acquisition disclosures | exchange disclosures (plan A10) | watch |
+| Outside forces | `policy` | Policy and regulation | the dated rules and who they affect | official sources | policy |
+| Outside forces | `schemes` | Government schemes | the central schemes that touch the group (PLI and others), from official pages | PIB, ministries, Budget | policy |
+| Outside forces | `taxes` | Taxes and duties | GST, customs and other duties that apply | GST council, CBIC, Budget | policy |
+| Outside forces | `world` | The world | global prices, demand and peers that move the group | official data, pack text | drivers |
+| Outside forces | `currency_rates` | Currency and interest rates | the rupee and rates, and who is exposed | RBI, FBIL | risk |
+| Valuation and market | `val_history` | Valuation against history and peers | P/E, P/B and returns, medians named, never a call | companies, aggregate | val |
+| Valuation and market | `index_breadth` | Index and breadth | how many rose and fell over the year, the group's returns | aggregate | val |
+| Valuation and market | `flows` | Fund flows | foreign and domestic flows into the group | NSDL, AMFI, pack text | val |
+| What is changing | `technology` | Technology and disruption | the changes in how the businesses work, from filings and official data | filings, pack text | drivers |
+| What is changing | `esg` | Sustainability and ESG disclosures | what the companies disclose (BRSR) and the rules that apply | SEBI BRSR, filings | risk |
+| What is changing | `risks` | Risks and who is most exposed | each risk with the companies most exposed per the data | all | risk |
+| What is changing | `watch` | What to watch next | the indicators and dates ahead: never a forecast | official calendars | watch |
+| One level only (macro) | `sector_standing` | How each sector stands | every sector of the macro sector compared: value, growth, margins, P/E | aggregate.split | overview |
+| One level only (sector) | `industry_compare` | The industries compared | where value, growth, margins and risks sit inside the sector | aggregate.split | overview |
+| One level only (industry) | `kpis` | The industry's own measures | the family's KPIs from the companies' filings, each with its document | kpis (task #763) | bs |
+| One level only (sub) | `kpis` | The sub-industry's own measures | the family's KPIs from the companies' filings, each with its document | kpis (task #763) | bs |
+| One level only (sub) | `links_up` | The link to its industry | where the sub-industry sits in its industry, linking the industry report, never repeating it | groups, the parent's split | overview |
+
+### The families
+| Family | NSE industries | KPIs from filings | Not applicable (reason in `finlit/learn/aspects.py`) |
+|---|---|---|---|
+| banks | Banks | deposits, advances, CASA ratio, gross NPA, net NPA, net interest margin, provision coverage, credit cost, capital adequacy | capacity, inputs, energy_labour, value_chain, trade |
+| nbfc | Finance | assets under management, disbursements, gross stage 3, net interest margin, cost of funds, capital adequacy | capacity, inputs, energy_labour, value_chain, trade |
+| capital_markets | Capital Markets | average daily turnover, active clients, assets under management, market share | inputs, capacity, trade |
+| insurance | Insurance | gross written premium, value of new business, VNB margin, persistency, combined ratio, solvency ratio | capacity, inputs, energy_labour, value_chain, trade |
+| fintech | Financial Technology (Fintech) | payment volumes, users, take rate | inputs, capacity |
+| it_services | IT - Software, IT - Services | constant-currency growth, deal wins (TCV), headcount, attrition, utilisation, revenue by geography | inputs, capacity |
+| it_hardware | IT - Hardware | volumes, order book | - |
+| pharma | Pharmaceuticals & Biotechnology | US revenue, India revenue, R&D spend, ANDA filings and approvals | - |
+| healthcare_services | Healthcare Services | beds, occupancy, ARPOB, tests or patients served | trade |
+| medtech | Healthcare Equipment & Supplies | volumes, export share | - |
+| autos | Automobiles, Agricultural, Commercial & Construction Vehicles | volumes by segment, average selling price, EV share, exports | - |
+| auto_parts | Auto Components | revenue by customer segment, export share, content per vehicle | - |
+| capital_goods | Aerospace & Defense, Electrical Equipment, Industrial Manufacturing, Industrial Products | order inflow, order book, book-to-bill, execution | - |
+| chemicals | Chemicals & Petrochemicals, Fertilizers & Agrochemicals | volumes, realisation, capacity utilisation, subsidy receivables | - |
+| construction | Construction | order book, order inflow, execution | - |
+| building_materials | Cement & Cement Products, Other Construction Materials | volume, capacity, EBITDA per tonne, realisation per tonne | trade |
+| consumer_durables | Consumer Durables | volumes, channel mix, PLI production | - |
+| consumer_services | Retailing, Leisure Services, Other Consumer Services | stores or rooms, same-store growth, revenue per square foot or room, occupancy | trade |
+| fmcg | Diversified FMCG, Food Products, Personal Products, Household Products, Beverages, Cigarettes & Tobacco Products, Agricultural Food & other Products | volume growth, rural and urban growth, gross margin, advertising spend | - |
+| metals | Ferrous Metals, Non - Ferrous Metals, Diversified Metals, Minerals & Mining, Metals & Minerals Trading | production, sales volume, EBITDA per tonne, realisation | - |
+| oil_gas | Oil, Gas, Petroleum Products, Consumable Fuels | throughput, gross refining margin, marketing margin, production, volumes | - |
+| power | Power, Other Utilities | capacity (MW), generation, plant load factor, receivables days | - |
+| realty | Realty | pre-sales, collections, area sold, net debt | trade |
+| transport | Transport Infrastructure, Transport Services | cargo or passenger volumes, fleet, yield | - |
+| business_services | Commercial Services & Supplies, Engineering Services, Public Services | order book, headcount | inputs, capacity |
+| telecom | Telecom - Services, Telecom - Equipment & Accessories | subscribers, ARPU, data use per user, tower tenancy | - |
+| media | Media, Entertainment, Printing & Publication | advertising revenue, subscription revenue, screens | - |
+| textiles | Textiles & Apparels | volumes, export share, cotton cost | - |
+| paper | Paper, Forest & Jute Products | volumes, realisation, pulp and wood cost | - |
+| diversified | Diversified | revenue by business | - |
+
 ## Sections (in this order; `key` · title · access · least words of prose, tables not counted)
 | # | key | Title | Access | Prose | What it holds |
 |---|---|---|---|---|---|
