@@ -316,7 +316,7 @@ asked for again on the task when a measurement shows it is needed.
   counts and switches the trim on
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
 - [ ] C1 nightly facts
-- [ ] C2 filing-day updates
+- [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
 - [ ] B3 answer cards
 - [ ] D1 portfolio exposure answers
 - [ ] D16 actions from chat: built (task #775, migration 274): "add TCS and Infosys to my IT watchlist", "remove Wipro from my watchlist", "alert me
@@ -328,9 +328,15 @@ asked for again on the task when a measurement shows it is needed.
   results": the group's largest companies as choices) and a period that reads two ways ("this year", "last year", "recently"), answered in one
   tap, only on a first question and never again once answered. Open: the live check signed in (the team); a scorecard row for actions and
   clarifications (counted daily in `ask:served` as "action" and "clarify")
+- [ ] D18 memory and history: built (task #781, migration 276): the facts FinLit AI keeps about the member (`ask/facts.py`, `ai_member_facts`),
+  kept only when the member says "remember ..." in the chat or adds one in Account > FinLit AI ("What FinLit AI remembers about you": edit,
+  delete, add, delete all); "forget ..." and "what do you remember about me?" in the chat; never a secret; at most 30; used in the member's own
+  written answers in the note after the cached prefix (describe, never advise), and such an answer is never cached; remembering switched off
+  stops both. Search over past chats in Chat History: the kept questions, their subjects and the answers' key lines on the server
+  (`GET /api/ask/history?q=`), with the line that matched; this browser's list by its questions and the conversations kept here. Open: the live
+  check signed in (the team)
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] B7 never a dead end (task #771)
-- [ ] C0 the filing feed after FinEdge (urgent)
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec): A12b part 1 built (task #791, part of #790):
   migration 292 (`unlisted_company`, `unlisted_figure`, `unlisted_flag`, `unlisted_industry_total`, `unlisted_source`; a figure without link on its family's hosts, exact
@@ -349,7 +355,8 @@ asked for again on the task when a measurement shows it is needed.
   A12b part 4 built (task #806): public routes `/api/unlisted/*`; FinLit AI's tool `get_unlisted_company` (unlisted, source and period, never a
   price-based figure); the Learn search lists them; the Global Desk's entity names (`unl:<key>`); the scorecard's Coverage row counts them
 - [ ] B8 the head-to-head again
-- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
+- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; D15 push and reminders; D17 charts in answers
+- [ ] A10 insider and SAST trades: first route built (task #820): the nightly job `insider-trades` reads the Insider Trading / SAST filings already in the feed from their PDFs by rules (SEBI Form C and the Regulation 29(1)/(2) table), keeps a row only when the form's own sum agrees, and serves them at `/api/insider/{symbol}` (migration 301, docs/finlit-ai/INSIDER.md). Checked on 9 real filings: 30 rows from 7, the 2 that do not add up refused with the reason. Open: the exchanges' own insider and SAST lists as the second source (the server's fetch is asked on task #820), the ownership page's section and the FinLit AI tool (after #1810 merges, which changes the same tool-list hashes)
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
