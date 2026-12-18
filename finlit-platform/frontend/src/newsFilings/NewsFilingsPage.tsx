@@ -13,6 +13,7 @@ import { createPortal } from "react-dom";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "../lib/api";
+import { dealsRedirectTo } from "../lib/deals";
 import { shortName, type FeedItem } from "../lib/feed";
 import { notScoredShort, notScoredWhy } from "../lib/notScored";
 import { usePortfolio } from "../lib/portfolio";
@@ -133,7 +134,7 @@ function useWords(want: number[]) {
 export function NewsFilingsPage() {
   const [sp] = useSearchParams();
   // F-2: the deals and the Market news have their own pages; their old desk addresses lead there
-  if (sp.get("desk") === "deals") { const p = new URLSearchParams(sp); p.delete("desk"); const r = p.toString(); return <Navigate to={"/deals" + (r ? "?" + r : "")} replace />; }
+  if (sp.get("desk") === "deals") return <Navigate to={dealsRedirectTo("?" + sp.toString())} replace />;   // task #751 E1: /markets/block-bulk-deals, filters kept
   if (sp.get("desk") === "news") return <Navigate to="/news/journal" replace />;
   return <NewsFilings />;
 }
@@ -173,11 +174,11 @@ function NewsFilings() {
             <div className="botc"><Quiz v={v} /></div>
             <div className="botc"><MyNames v={v} /></div>
           </section>
-          <p className="card" {...sx({ margin: 0, padding: "16px 24px", fontSize: 12, lineHeight: 1.6, color: "var(--tx3)" })}>{FOOT}</p>
+          <p className="card" {...sx({ margin: 0, padding: "16px 24px", fontSize: "var(--ui-fs-nf-12)", lineHeight: 1.6, color: "var(--tx3)" })}>{FOOT}</p>
         </div>
       </div>
       {v.ui.coF && <CompanyBelow sym={v.ui.coF} name={v.coName} />}
-      <Layer><Story v={v} />{v.toast && <div role="status" className="nftoast" {...sx({ position: "fixed", top: 104, left: "50%", transform: "translateX(-50%)", zIndex: 60, background: "var(--acc)", color: "var(--accTx)", fontSize: 12, fontWeight: 600, padding: "10px 16px", borderRadius: 8, boxShadow: "var(--sh)", animation: "nf752-fd .2s ease", maxWidth: "calc(100vw - 32px)" })}>{v.toast}</div>}</Layer>
+      <Layer><Story v={v} />{v.toast && <div role="status" className="nftoast" {...sx({ position: "fixed", top: 104, left: "50%", transform: "translateX(-50%)", zIndex: 60, background: "var(--acc)", color: "var(--accTx)", fontSize: "var(--ui-fs-nf-12)", fontWeight: 600, padding: "10px 16px", "--r-ctl": "8px", borderRadius: "var(--r-ctl)", boxShadow: "var(--sh)", animation: "nf752-fd .2s ease", maxWidth: "calc(100vw - 32px)" })}>{v.toast}</div>}</Layer>
     </>
   );
 }
@@ -426,8 +427,8 @@ function Mast({ v }: { v: View }) {
 
 function Top({ v }: { v: View }) {
   return (
-    <section className="top">
-      <div className="topl"><h1 className="h1">News &amp; filings</h1><p className="sub">{SUB}</p></div>
+    <section className="nftop">
+      <div className="topl"><h1 className="h1 ui-title">News &amp; filings</h1><p className="sub">{SUB}</p></div>
       <div className="topr">
         <button type="button" className={"sw " + on(v.ui.savedOnly)} {...sx({ height: 35 })} aria-pressed={v.ui.savedOnly} onClick={() => v.set({ savedOnly: !v.ui.savedOnly, more: {} })}><span className="k" />Saved<span className="c num">{nIN(v.prefs.saved.length)}</span></button>
         <button type="button" className="btn" {...sx({ height: 35 })} onClick={() => v.nav("/alerts")}><Ic w={14} d={<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4" />} />Alerts for My names</button>
@@ -509,6 +510,19 @@ function TheFeed({ v }: { v: View }) {
   // more days as the reader scrolls (30D and 90D, F-4): the next seven come in when the end of the list is near
   const end = useRef<HTMLDivElement>(null);
   const moreDays = feedDays.laterDays > 0;
+  // the tone tape takes as many of the latest filings as fit (a tick and its gap are 4 px; 120 at most): a phone shows fewer, never wider than the screen
+  const tool = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState(120);
+  useLayoutEffect(() => {
+    const el = tool.current;
+    if (!el) return;
+    const m = () => setFit(Math.max(20, Math.min(120, Math.floor((el.clientWidth - 30) / 4))));
+    m();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(m) : null;
+    ro?.observe(el);
+    return () => ro?.disconnect();
+  }, []);
+  const tape = v.tape.length > fit ? v.tape.slice(v.tape.length - fit) : v.tape;
   useEffect(() => {
     const el = end.current;
     if (!el || !moreDays || typeof IntersectionObserver === "undefined") return;
@@ -518,20 +532,20 @@ function TheFeed({ v }: { v: View }) {
   }, [moreDays, ui.days, set]);
   return (
     <section className="mid card" aria-labelledby="st-h" aria-busy={v.loading}>
-      <div className="mtool">
+      <div className="mtool" ref={tool}>
         <div {...sx({ display: "flex", gap: 12, alignItems: "baseline", flexWrap: "wrap" })}><h2 id="st-h" className="h2">The feed</h2><span className="num cnt">{v.data ? (matched === 1 ? "1 filing matches" : `${nIN(matched)} filings match`) : ""}</span></div>
-        <div className="tapemini"><div className="tape" role="group" aria-label="Tone tape" title={`One tick per filing, the latest ${nIN(v.tape.length)} of the period, oldest on the left. Taller means further from neutral.`}>
-          {v.tape.map((x, i) => { const k = x.tone || "none", H = { neg: 30, pos: 30, neu: 12, none: 6 }[k]; const lbl = `${v.coLabel(x)} · ${TL[k]} · ${IMPN[x.imp][0]}${v.words.map.get(x.id) ? " · " + v.words.map.get(x.id)!.t : ""}`;
+        <div className="tapemini"><div className="tape" role="group" aria-label="Tone tape" title={`One tick per filing, the latest ${nIN(tape.length)} of the period, oldest on the left. Taller means further from neutral.`}>
+          {tape.map((x, i) => { const k = x.tone || "none", H = { neg: 30, pos: 30, neu: 12, none: 6 }[k]; const lbl = `${v.coLabel(x)} · ${TL[k]} · ${IMPN[x.imp][0]}${v.words.map.get(x.id) ? " · " + v.words.map.get(x.id)!.t : ""}`;
             return <button type="button" key={x.id} className="tnk" title={lbl} aria-label={lbl} {...sx({ "--d": Math.min(i * 5, 650) + "ms", height: H, background: TC[k], opacity: okF(ui, x, v.ctx) ? 1 : 0.16 })} onClick={() => v.openF(x.id)} />; })}
         </div></div>
       </div>
-      {acts.length > 0 && <div className="actbar inbar" aria-live="polite"><span className="lbl">Showing</span><b className="num" {...sx({ fontSize: 12, fontWeight: 600 })}>{nIN(matched)} of {nIN(v.all.length)} filings</b>
+      {acts.length > 0 && <div className="actbar inbar" aria-live="polite"><span className="lbl">Showing</span><b className="num" {...sx({ fontSize: "var(--ui-fs-nf-12)", fontWeight: 600 })}>{nIN(matched)} of {nIN(v.all.length)} filings</b>
         {acts.map((a) => <span key={a.l} className="achip" {...sx({ "--ac": a.c })}>{a.l}<button type="button" aria-label={"Remove filter " + a.l} onClick={a.x}>×</button></span>)}
         <button type="button" className="clr" onClick={clearAll}>Clear all</button></div>}
       {v.newN > 0 && <button type="button" className="newpill" onClick={v.showNew}><Ic w={13} sw={2.4} d={<path d="M12 19V5M5 12l7-7 7 7" />} />{v.newN === 1 ? "1 new filing since you opened" : `${nIN(v.newN)} new filings since you opened`}</button>}
-      {v.failed && <div className="card empty" role="alert"><h3 {...sx({ margin: 0, fontSize: 14, fontWeight: 600 })}>The filings could not be loaded just now</h3><p {...sx({ margin: 0, fontSize: 12.5, color: "var(--tx2)" })}>Please try again in a minute.</p><button type="button" className="btn" onClick={() => void v.desk.refetch()}>Try again</button></div>}
+      {v.failed && <div className="card empty" role="alert"><h3 {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-14)", fontWeight: 600 })}>The filings could not be loaded just now</h3><p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-12-5)", color: "var(--tx2)" })}>Please try again in a minute.</p><button type="button" className="btn" onClick={() => void v.desk.refetch()}>Try again</button></div>}
       {v.loading && <div className="nfskel" role="status" aria-label="Loading the filings">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>}
-      {v.data && matched === 0 && <div className="card empty"><h3 {...sx({ margin: 0, fontSize: 14, fontWeight: 600 })}>No filings match</h3><p {...sx({ margin: 0, fontSize: 12.5, color: "var(--tx2)" })}>{v.all.length ? "Try another topic or day, or show routine filings." : v.qd ? `No filing in these ${v.range} days matches “${v.qd}”.` : `No filings in these ${v.range} days yet.`}</p>
+      {v.data && matched === 0 && <div className="card empty"><h3 {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-14)", fontWeight: 600 })}>No filings match</h3><p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-12-5)", color: "var(--tx2)" })}>{v.all.length ? "Try another topic or day, or show routine filings." : v.qd ? `No filing in these ${v.range} days matches “${v.qd}”.` : `No filings in these ${v.range} days yet.`}</p>
         <button type="button" className="btn" onClick={() => { set({ ...TDEF, hideRtn: true, more: {} }); v.setQ(""); if (ui.coF) v.setCo(null); }}>Clear all filters</button></div>}
       {matched > 0 && <div className="colh" aria-hidden="true"><span>Tone</span><span>Company</span><span>Filing</span><span>Impact</span><span>Save</span><span>PDF</span></div>}
       <div className={ui.dense ? "dense" : ""} {...sx({ display: "flex", flexDirection: "column", gap: 8 })}>
@@ -549,19 +563,19 @@ function Day({ v, r }: { v: View; r: DayRow }) {
   return (
     <>
       <div id={"day" + r.d} className="dayh">
-        <h3 {...sx({ margin: 0, fontSize: 14.5, fontWeight: 600 })}>{dayName(r.info)}</h3>
-        <span className="num" {...sx({ fontSize: 11.5, color: "var(--tx2)" })}>{tot === 1 ? "1 filing" : `${nIN(tot)} filings`} · {nIN(r.keyN)} worth a look</span>
+        <h3 {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-14-5)", fontWeight: 600 })}>{dayName(r.info)}</h3>
+        <span className="num" {...sx({ fontSize: "var(--ui-fs-nf-11-5)", color: "var(--tx2)" })}>{tot === 1 ? "1 filing" : `${nIN(tot)} filings`} · {nIN(r.keyN)} worth a look</span>
         <span className="mixb" aria-hidden="true">{GROUPS.map((g, gi) => <i key={g[0]} {...sx({ width: tot ? (v.dayTot.mix[r.d][gi] / tot) * 100 + "%" : "0%", background: gc(gi) })} />)}</span>
         <span {...sx({ marginLeft: "auto", display: "flex", gap: 16, alignItems: "center" })}>
           {r.rtnHid > 0 && <button type="button" className="lnk" {...sx({ color: "var(--tx3)" })} onClick={() => set({ hideRtn: false })}>{nIN(r.rtnHid)} routine hidden · show</button>}
-          {r.allRead && <span {...sx({ fontSize: 11, color: "var(--pos)" })}>✓ All read</span>}
+          {r.allRead && <span {...sx({ fontSize: "var(--ui-fs-nf-11)", color: "var(--pos)" })}>✓ All read</span>}
           {r.it.length > 0 && <button type="button" className="lnk" onClick={() => v.markDay(r)}>Mark day read</button>}
         </span>
       </div>
       {r.groups.slice(0, r.cap).map((g) => { const multi = g.items.length > 1, isOpen = !multi || !!ui.open[g.k] || g.items.length === 2;
         return (
           <article key={g.k} className="card cg">
-            {multi && <div className="cgh"><span className="tile" {...sx({ width: 30, height: 30, fontSize: 11 })}>{ini(g.co || g.sym || "")}</span><div {...sx({ minWidth: 0, flex: 1 })}><div {...sx({ fontSize: 13, fontWeight: 600 })}>{v.coLabel(g.items[0])}</div><div {...sx({ fontSize: 10.5, color: "var(--tx3)" })}>{symLabel(g.sym)}</div></div><span className="qb num">{nIN(g.items.length)} filings</span>
+            {multi && <div className="cgh"><span className="tile" {...sx({ width: 30, height: 30, fontSize: "var(--ui-fs-nf-11)" })}>{ini(g.co || g.sym || "")}</span><div {...sx({ minWidth: 0, flex: 1 })}><div {...sx({ fontSize: "var(--ui-fs-nf-13)", fontWeight: 600 })}>{v.coLabel(g.items[0])}</div><div {...sx({ fontSize: "var(--ui-fs-nf-10-5)", color: "var(--tx3)" })}>{symLabel(g.sym)}</div></div><span className="qb num">{nIN(g.items.length)} filings</span>
               {g.items.length > 2 && !!ui.open[g.k] && <button type="button" className="lnk" onClick={() => set({ open: { ...ui.open, [g.k]: false } })}>Fold</button>}</div>}
             {(isOpen ? g.items : g.items.slice(0, 1)).map((x) => <Row key={x.id} v={v} x={x} />)}
             {!isOpen && <button type="button" className="lnk" {...sx({ display: "block", width: "100%", textAlign: "left", padding: "10px 16px", borderTop: "1px dashed var(--line)" })} onClick={() => set({ open: { ...ui.open, [g.k]: true } })}>Show {g.items.length - 1} more from {v.coLabel(g.items[0])} ↓</button>}
@@ -601,7 +615,7 @@ function Row({ v, x }: { v: View; x: Fx }) {
 function Reader({ v }: { v: View }) {
   const x = v.sf;
   if (!x) return (
-    <aside className="rpane card scr" aria-label="Reader"><div {...sx({ padding: "60px 24px", textAlign: "center" })}><div {...sx({ fontSize: 14, fontWeight: 700 })}>Pick a filing</div><div {...sx({ fontSize: 12.5, color: "var(--tx2)", marginTop: 4 })}>Select a row to read its tone, impact and plain-words meaning here.</div></div></aside>
+    <aside className="rpane card scr" aria-label="Reader"><div {...sx({ padding: "60px 24px", textAlign: "center" })}><div {...sx({ fontSize: "var(--ui-fs-nf-14)", fontWeight: 700 })}>Pick a filing</div><div {...sx({ fontSize: "var(--ui-fs-nf-12-5)", color: "var(--tx2)", marginTop: 4 })}>Select a row to read its tone, impact and plain-words meaning here.</div></div></aside>
   );
   const w = v.words.map.get(x.id), co = v.coLabel(x), day = v.days[x.d];
   const scored = !!x.tone && x.lv !== "rtn", tk = x.tone || "neu";
@@ -619,25 +633,25 @@ function Reader({ v }: { v: View }) {
         <button type="button" className="ic" aria-label="Next filing" disabled={v.idx < 0 || v.idx >= v.flat.length - 1} onClick={() => v.idx >= 0 && v.idx < v.flat.length - 1 && v.openF(v.flat[v.idx + 1])}><Ic w={15} d={<path d="m9 18 6-6-6-6" />} /></button>
       </div>
       <div className="rpb">
-        <div {...sx({ display: "flex", gap: 12, alignItems: "center" })}><span className="tile" {...sx({ width: 38, height: 38, fontSize: 13 })}>{ini(co)}</span><div {...sx({ minWidth: 0, flex: 1 })}><div {...sx({ fontSize: 13.5, fontWeight: 700 })}>{co}</div><div className="num" {...sx({ fontSize: 11, color: "var(--tx3)" })}>{symLabel(x.sym)}{x.sym ? " · " : ""}{day ? dayName(day) : ""}</div></div></div>
+        <div {...sx({ display: "flex", gap: 12, alignItems: "center" })}><span className="tile" {...sx({ width: 38, height: 38, fontSize: "var(--ui-fs-nf-13)" })}>{ini(co)}</span><div {...sx({ minWidth: 0, flex: 1 })}><div {...sx({ fontSize: "var(--ui-fs-nf-13-5)", fontWeight: 700 })}>{co}</div><div className="num" {...sx({ fontSize: "var(--ui-fs-nf-11)", color: "var(--tx3)" })}>{symLabel(x.sym)}{x.sym ? " · " : ""}{day ? dayName(day) : ""}</div></div></div>
         <h2 id="dr-t" className="rt">{w ? w.t : <span className="nfskl" aria-label="Loading the filing" />}</h2>
         <div {...sx({ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" })}><span className="qb tdot"><i {...sx({ background: gc(x.g) })} />{TOPICS[x.tp]}</span><span className={"imp " + IMPN[x.imp][2]}><span className="bars" aria-hidden="true"><i /><i /><i /></span>{IMPN[x.imp][0]}</span></div>
         <div className="gcard">
-          <div {...sx({ display: "flex", justifyContent: "space-between", alignItems: "baseline" })}><span className="lbl">Tone of the wording</span><b {...sx({ fontSize: 13, fontWeight: 700, color: scored ? GCOL[tk] : "var(--tx3)" })} data-testid="nf-tone-l">{scored ? TL[tk] : "Not scored"}</b></div>
+          <div {...sx({ display: "flex", justifyContent: "space-between", alignItems: "baseline" })}><span className="lbl">Tone of the wording</span><b {...sx({ fontSize: "var(--ui-fs-nf-13)", fontWeight: 700, color: scored ? GCOL[tk] : "var(--tx3)" })} data-testid="nf-tone-l">{scored ? TL[tk] : "Not scored"}</b></div>
           <div className="tgauge" aria-hidden="true"><i /><i /><i />{scored && <span className="mk" {...sx({ left: GPOS[tk] })} />}</div>
-          <div {...sx({ display: "flex", justifyContent: "space-between", fontSize: 10.5, color: "var(--tx3)" })}><span>Neutral–negative</span><span>Neutral</span><span>Neutral–positive</span></div>
-          {!scored && gShort !== "Not scored" && <span {...sx({ fontSize: 11.5, fontWeight: 600, color: "var(--tx2)" })} data-testid="nf-why-short">{gShort}</span>}
-          <p {...sx({ margin: 0, fontSize: 12, lineHeight: 1.6, color: "var(--tx2)" })} data-testid="nf-why">{gWhy}</p>
+          <div {...sx({ display: "flex", justifyContent: "space-between", fontSize: "var(--ui-fs-nf-10-5)", color: "var(--tx3)" })}><span>Neutral–negative</span><span>Neutral</span><span>Neutral–positive</span></div>
+          {!scored && gShort !== "Not scored" && <span {...sx({ fontSize: "var(--ui-fs-nf-11-5)", fontWeight: 600, color: "var(--tx2)" })} data-testid="nf-why-short">{gShort}</span>}
+          <p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-12)", lineHeight: 1.6, color: "var(--tx2)" })} data-testid="nf-why">{gWhy}</p>
         </div>
         {/* task #737 (kept from News sentiments): "In brief", written from a fixed template (newsSentiments/summary.ts), never by AI, from the filing's own fields */}
         {w && <section className="gcard nfbrief" aria-labelledby="nf-brief-h" data-testid="nf-brief">
-          <div {...sx({ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 })}><span className="lbl" id="nf-brief-h">In brief</span><span {...sx({ fontSize: 10.5, color: "var(--tx3)" })}>Fixed template, not AI</span></div>
-          <p {...sx({ margin: 0, fontSize: 12.5, lineHeight: 1.6, color: "var(--tx2)" })}>{filingSummary(fromFeed(w.item), today).join(" ")}</p>
+          <div {...sx({ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 })}><span className="lbl" id="nf-brief-h">In brief</span><span {...sx({ fontSize: "var(--ui-fs-nf-10-5)", color: "var(--tx3)" })}>Fixed template, not AI</span></div>
+          <p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-12-5)", lineHeight: 1.6, color: "var(--tx2)" })}>{filingSummary(fromFeed(w.item), today).join(" ")}</p>
         </section>}
-        <div className="gcard"><span className="lbl">In plain words</span><p {...sx({ margin: 0, fontSize: 13, lineHeight: 1.6, color: "var(--tx2)" })}>{MEANS[x.cat] || TOPIC_MEANS[x.tp]}</p><p {...sx({ margin: "4px 0 0", fontSize: 11.5, color: "var(--tx3)" })}>{IMPN[x.imp][1]}</p>
-          {w && w.orig !== w.t && <p className="nforig" {...sx({ margin: "4px 0 0", fontSize: 11.5, color: "var(--tx3)" })}>As filed: “{w.orig}”</p>}</div>
+        <div className="gcard"><span className="lbl">In plain words</span><p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-13)", lineHeight: 1.6, color: "var(--tx2)" })}>{MEANS[x.cat] || TOPIC_MEANS[x.tp]}</p><p {...sx({ margin: "4px 0 0", fontSize: "var(--ui-fs-nf-11-5)", color: "var(--tx3)" })}>{IMPN[x.imp][1]}</p>
+          {w && w.orig !== w.t && <p className="nforig" {...sx({ margin: "4px 0 0", fontSize: "var(--ui-fs-nf-11-5)", color: "var(--tx3)" })}>As filed: “{w.orig}”</p>}</div>
         <div><div className="lbl" {...sx({ marginBottom: 2 })}>More from {co}</div>
-          {!v.others.length && <p {...sx({ margin: "8px 0 0", fontSize: 12, color: "var(--tx3)" })}>{othersNone}</p>}
+          {!v.others.length && <p {...sx({ margin: "8px 0 0", fontSize: "var(--ui-fs-nf-12)", color: "var(--tx3)" })}>{othersNone}</p>}
           {v.others.map((o) => { const ow = v.words.map.get(o.id), od = v.days[o.d]; return (
             <button type="button" key={o.id} className="frow" aria-label={`${co}: ${ow?.t || "filing"}. Open details`} onClick={() => v.openF(o.id)} {...sx({ padding: "10px 0" })}><span className="ft">{ow?.t || <span className="nfskl" aria-hidden="true" />}</span><span className="fm"><span className="tdot"><i {...sx({ background: gc(o.g) })} />{TOPICS[o.tp]}</span>· {od ? `${od.wd} ${od.dm}` : ""}</span></button>); })}
           {v.othersN > v.others.length && x.sym && <button type="button" className="lnk" {...sx({ marginTop: 6 })} onClick={() => v.setCo(x.sym)}>All {nIN(v.othersN + 1)} from {co} →</button>}
@@ -656,12 +670,12 @@ function Pulse({ v }: { v: View }) {
   const p = v.pl, { ui, set } = v;
   return (
     <div className="card" {...sx({ padding: "20px 22px", display: "flex", flexDirection: "column", gap: 12 })}>
-      <div {...sx({ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" })}><h2 className="h2">Filing pulse</h2><span {...sx({ fontSize: 11, color: "var(--tx3)" })}>Darker = more filings · <span {...sx({ color: "var(--warn)" })}>ring</span> = busiest · tap a square</span></div>
+      <div {...sx({ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" })}><h2 className="h2">Filing pulse</h2><span {...sx({ fontSize: "var(--ui-fs-nf-11)", color: "var(--tx3)" })}>Darker = more filings · <span {...sx({ color: "var(--warn)" })}>ring</span> = busiest · tap a square</span></div>
       {!p ? <div className="nfskel" role="status" aria-label="Loading the filing pulse"><i /><i /><i /></div> : (
         <div className="hm" role="grid" aria-label="Filings by topic and day">
           <span />
-          {p.days.map((x, ci) => { const d = x.d; return <button type="button" key={x.iso} className={"hbtn " + on(ui.day === d && ui.grp === "all")} aria-label={`Show all filings on ${x.wd} ${x.dm}`} onClick={() => set({ day: d, grp: "all", more: {} })} {...sx({ textAlign: "center", fontSize: 10.5, color: "var(--tx3)", lineHeight: 1.4 })}>{x.wd}<br /><b className="num" {...sx({ color: "var(--tx2)", fontWeight: 600 })}>{nIN(p.dayN[ci])}</b></button>; })}
-          <span className="wkc" {...sx({ textAlign: "right", fontSize: 10.5, color: "var(--tx3)" })}>Week</span>
+          {p.days.map((x, ci) => { const d = x.d; return <button type="button" key={x.iso} className={"hbtn " + on(ui.day === d && ui.grp === "all")} aria-label={`Show all filings on ${x.wd} ${x.dm}`} onClick={() => set({ day: d, grp: "all", more: {} })} {...sx({ textAlign: "center", fontSize: "var(--ui-fs-nf-10-5)", color: "var(--tx3)", lineHeight: 1.4 })}>{x.wd}<br /><b className="num" {...sx({ color: "var(--tx2)", fontWeight: 600 })}>{nIN(p.dayN[ci])}</b></button>; })}
+          <span className="wkc" {...sx({ textAlign: "right", fontSize: "var(--ui-fs-nf-10-5)", color: "var(--tx3)" })}>Week</span>
           {GROUPS.map((g, gi) => (
             <PulseRow key={g[0]} v={v} gi={gi} />
           ))}
@@ -679,7 +693,7 @@ function PulseRow({ v, gi }: { v: View; gi: number }) {
         <button type="button" key={x.iso} className={`hcell ${p.mx && n / p.mx > 0.55 ? "hi" : ""} ${on(ui.day === x.d && ui.grp === g[0])} ${n === p.mx && n > 0 ? "peak" : ""}`} {...sx({ animationDelay: (gi * 7 + ci) * 22 + "ms" })} aria-label={tip} onClick={() => set({ day: x.d, grp: g[0], more: {} })}>
           <span className="f" {...sx({ background: gc(gi), opacity: n === 0 || !p.mx ? 0.04 : 0.12 + (0.88 * n) / p.mx })} /><span className="n num">{nIN(n)}</span><span className="tb up" role="tooltip">{tip}</span>
         </button>); })}
-      <b className="num wkc" {...sx({ textAlign: "right", fontSize: 12, fontWeight: 600 })}>{nIN(p.week[gi])}</b>
+      <b className="num wkc" {...sx({ textAlign: "right", fontSize: "var(--ui-fs-nf-12)", fontWeight: 600 })}>{nIN(p.week[gi])}</b>
     </>
   );
 }
@@ -688,11 +702,11 @@ function Drill({ v }: { v: View }) {
   const d = v.drill!;
   return (
     <div className="card drill" aria-live="polite">
-      <div {...sx({ display: "flex", flexDirection: "column", gap: 4 })}><span className="lbl tdot"><i {...sx({ background: d.c })} />{d.l}</span><b className="num" {...sx({ fontSize: 27, fontWeight: 600, lineHeight: 1.2 })}>{nIN(d.n)} <span {...sx({ fontSize: 12, fontWeight: 500, color: "var(--tx2)" })}>{d.n === 1 ? "filing" : "filings"}</span></b><span {...sx({ fontSize: 11, color: "var(--tx2)" })}>{d.share}</span><span {...sx({ fontSize: 11, color: d.up })}>{d.vs}</span><button type="button" className="lnk" {...sx({ alignSelf: "flex-start", marginTop: 4, color: "var(--tx3)" })} onClick={() => v.set({ day: -1, grp: "all" })}>Clear ×</button></div>
+      <div {...sx({ display: "flex", flexDirection: "column", gap: 4 })}><span className="lbl tdot"><i {...sx({ background: d.c })} />{d.l}</span><b className="num" {...sx({ fontSize: "var(--ui-fs-nf-27)", fontWeight: 600, lineHeight: 1.2 })}>{nIN(d.n)} <span {...sx({ fontSize: "var(--ui-fs-nf-12)", fontWeight: 500, color: "var(--tx2)" })}>{d.n === 1 ? "filing" : "filings"}</span></b><span {...sx({ fontSize: "var(--ui-fs-nf-11)", color: "var(--tx2)" })}>{d.share}</span><span {...sx({ fontSize: "var(--ui-fs-nf-11)", color: d.up })}>{d.vs}</span><button type="button" className="lnk" {...sx({ alignSelf: "flex-start", marginTop: 4, color: "var(--tx3)" })} onClick={() => v.set({ day: -1, grp: "all" })}>Clear ×</button></div>
       <div {...sx({ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 })}><span className="lbl">Top ones · also in the feed below</span>
         {d.top.map((x) => { const w = v.words.map.get(x.id); return (
-          <button type="button" key={x.id} className="mnr" {...sx({ padding: "6px 8px" })} onClick={() => v.openF(x.id)}><span {...sx({ minWidth: 0, flex: 1 })}><b {...sx({ display: "block", fontSize: 12.5, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" })}>{w?.t || <span className="nfskl" aria-hidden="true" />}</b><span {...sx({ display: "block", fontSize: 10.5, color: "var(--tx3)" })}>{v.coLabel(x)}</span></span>{x.lv === "key" && <span className="key" title="Worth a look">★</span>}</button>); })}
-        {!d.top.length && <span {...sx({ fontSize: 12, color: "var(--tx3)" })}>None with these filters.</span>}
+          <button type="button" key={x.id} className="mnr" {...sx({ padding: "6px 8px" })} onClick={() => v.openF(x.id)}><span {...sx({ minWidth: 0, flex: 1 })}><b {...sx({ display: "block", fontSize: "var(--ui-fs-nf-12-5)", fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" })}>{w?.t || <span className="nfskl" aria-hidden="true" />}</b><span {...sx({ display: "block", fontSize: "var(--ui-fs-nf-10-5)", color: "var(--tx3)" })}>{v.coLabel(x)}</span></span>{x.lv === "key" && <span className="key" title="Worth a look">★</span>}</button>); })}
+        {!d.top.length && <span {...sx({ fontSize: "var(--ui-fs-nf-12)", color: "var(--tx3)" })}>None with these filters.</span>}
       </div>
     </div>
   );
@@ -704,20 +718,20 @@ function Quiz({ v }: { v: View }) {
   const qMsg = ui.qr === N ? "Perfect. You read filings like a pro." : ui.qr >= Math.ceil(N * 0.66) ? "Nicely done. Most of the jargon is decoded." : "Good start. The feed’s plain headlines will help.";
   return (
     <div className="card" {...sx({ padding: 16, display: "flex", flexDirection: "column", gap: 12 })}>
-      <div {...sx({ display: "flex", alignItems: "center", gap: 8 })}><h2 {...sx({ margin: 0, fontSize: 14, fontWeight: 600, marginRight: "auto" })}>Decode the filing</h2><span className={"streak " + (ui.qs >= 2 ? "hot" : "")} title={`Best streak ${v.prefs.qb}`}><Ic w={11} fill d={<path d="M13 2 4 14h7l-1 8 9-12h-7z" />} /><span className="num">{ui.qs}</span> streak</span></div>
+      <div {...sx({ display: "flex", alignItems: "center", gap: 8 })}><h2 {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-14)", fontWeight: 600, marginRight: "auto" })}>Decode the filing</h2><span className={"streak " + (ui.qs >= 2 ? "hot" : "")} title={`Best streak ${v.prefs.qb}`}><Ic w={11} fill d={<path d="M13 2 4 14h7l-1 8 9-12h-7z" />} /><span className="num">{ui.qs}</span> streak</span></div>
       {!quiz && <div className="nfskel" role="status" aria-label="Loading the quiz"><i /><i /><i /></div>}
-      {quiz && !Q && <p {...sx({ margin: 0, fontSize: 12, color: "var(--tx3)" })}>No filing of the quiz’s kinds in these days yet.</p>}
+      {quiz && !Q && <p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-12)", color: "var(--tx3)" })}>No filing of the quiz’s kinds in these days yet.</p>}
       {Q && !ui.qdone && <>
-        <div {...sx({ display: "flex", flexDirection: "column", gap: 6 })}><span className="lbl">Exchange headline · <span className="num">{ui.qi + 1} of {N}</span></span><p {...sx({ margin: 0, padding: "10px 12px", borderRadius: 8, background: "var(--raise)", fontSize: 12, lineHeight: 1.5, color: "var(--tx)" })}>“{Q.h}”</p><span {...sx({ fontSize: 11, color: "var(--tx3)" })}>Filed {v.range === 7 ? "this week" : `in the last ${v.range} days`} by {Q.co}. What does it mean?</span></div>
+        <div {...sx({ display: "flex", flexDirection: "column", gap: 6 })}><span className="lbl">Exchange headline · <span className="num">{ui.qi + 1} of {N}</span></span><p {...sx({ margin: 0, padding: "10px 12px", "--r-ctl": "8px", borderRadius: "var(--r-ctl)", background: "var(--raise)", fontSize: "var(--ui-fs-nf-12)", lineHeight: 1.5, color: "var(--tx)" })}>“{Q.h}”</p><span {...sx({ fontSize: "var(--ui-fs-nf-11)", color: "var(--tx3)" })}>Filed {v.range === 7 ? "this week" : `in the last ${v.range} days`} by {Q.co}. What does it mean?</span></div>
         <div role="group" aria-label="Pick a meaning" {...sx({ display: "flex", flexDirection: "column", gap: 6 })}>{Q.opts.map((o, i) => (
           <button type="button" key={o} className={"qo " + (!ans ? "" : i === Q.right ? "ok" : i === ui.qp ? "bad" : "dim")} disabled={ans} onClick={() => v.answer(i)}>{o}</button>))}</div>
         {ans && <div aria-live="polite" {...sx({ display: "flex", flexDirection: "column", gap: 8, animation: "nf752-rise .25s ease" })}>
-          {ui.qp === Q.right ? <b {...sx({ fontSize: 12.5, fontWeight: 600, color: "var(--pos)" })}>Correct!</b> : <b {...sx({ fontSize: 12.5, fontWeight: 600, color: "var(--warn)" })}>Not quite — the green one is right.</b>}
-          <span {...sx({ fontSize: 12, lineHeight: 1.55, color: "var(--tx2)" })}>{Q.why}</span>
+          {ui.qp === Q.right ? <b {...sx({ fontSize: "var(--ui-fs-nf-12-5)", fontWeight: 600, color: "var(--pos)" })}>Correct!</b> : <b {...sx({ fontSize: "var(--ui-fs-nf-12-5)", fontWeight: 600, color: "var(--warn)" })}>Not quite — the green one is right.</b>}
+          <span {...sx({ fontSize: "var(--ui-fs-nf-12)", lineHeight: 1.55, color: "var(--tx2)" })}>{Q.why}</span>
           <button type="button" className="btn sm" {...sx({ alignSelf: "flex-start" })} onClick={() => (ui.qi >= N - 1 ? set({ qdone: true }) : set({ qi: ui.qi + 1, qp: -1 }))}>{ui.qi >= N - 1 ? "See my score" : "Next filing →"}</button>
         </div>}
       </>}
-      {Q && ui.qdone && <div {...sx({ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center", padding: "8px 0", animation: "nf752-rise .3s ease" })}><span className="lbl">You decoded</span><b className="num" {...sx({ fontSize: 27, fontWeight: 600, color: "var(--acc)" })}>{ui.qr} of {N}</b><span {...sx({ fontSize: 12, color: "var(--tx2)" })}>{qMsg} Best streak <b className="num">{v.prefs.qb}</b>.</span><button type="button" className="btn sm" onClick={() => set({ qi: 0, qp: -1, qr: 0, qs: 0, qdone: false })}>Play again</button></div>}
+      {Q && ui.qdone && <div {...sx({ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center", padding: "8px 0", animation: "nf752-rise .3s ease" })}><span className="lbl">You decoded</span><b className="num" {...sx({ fontSize: "var(--ui-fs-nf-27)", fontWeight: 600, color: "var(--acc)" })}>{ui.qr} of {N}</b><span {...sx({ fontSize: "var(--ui-fs-nf-12)", color: "var(--tx2)" })}>{qMsg} Best streak <b className="num">{v.prefs.qb}</b>.</span><button type="button" className="btn sm" onClick={() => set({ qi: 0, qp: -1, qr: 0, qs: 0, qdone: false })}>Play again</button></div>}
     </div>
   );
 }
@@ -727,11 +741,11 @@ function MyNames({ v }: { v: View }) {
   const none = v.range === 7 ? "No filings this week" : `No filings in these ${v.range} days`;
   return (
     <div className="card" {...sx({ padding: 16, display: "flex", flexDirection: "column", gap: 4 })}>
-      <div {...sx({ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 4 })}><h2 {...sx({ margin: 0, fontSize: 14, fontWeight: 600 })}>My names</h2><span className="num" {...sx({ fontSize: 11, color: "var(--tx3)" })}>{all.length === 1 ? "1 company" : `${nIN(all.length)} companies`}</span></div>
-      {!all.length && <p {...sx({ margin: "4px 0", fontSize: 12, color: "var(--tx3)" })}>The companies in your watchlists and portfolio show here. Add one below to follow its filings.</p>}
+      <div {...sx({ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 4 })}><h2 {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-14)", fontWeight: 600 })}>My names</h2><span className="num" {...sx({ fontSize: "var(--ui-fs-nf-11)", color: "var(--tx3)" })}>{all.length === 1 ? "1 company" : `${nIN(all.length)} companies`}</span></div>
+      {!all.length && <p {...sx({ margin: "4px 0", fontSize: "var(--ui-fs-nf-12)", color: "var(--tx3)" })}>The companies in your watchlists and portfolio show here. Add one below to follow its filings.</p>}
       {shown.map((m) => { const co = m.co || symLabel(m.sym), last = m.first != null ? v.words.map.get(m.first)?.t : null; return (
         <div key={m.sym} className={"mnx " + on(v.ui.coF === m.sym)}>
-          <button type="button" className="mnr" aria-label={`Show only ${co} in the feed`} onClick={() => v.setCo(m.sym)}><span className="tile" {...sx({ width: 30, height: 30, fontSize: 11 })}>{ini(co)}</span><span {...sx({ minWidth: 0, flex: 1 })}><b {...sx({ display: "block", fontSize: 12, fontWeight: 600 })}>{co}</b><span {...sx({ display: "block", fontSize: 10.5, color: "var(--tx3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" })}>{m.first == null ? none : last || "…"}</span></span><span className="qb num">{m.n === 1 ? "1 filing" : `${nIN(m.n)} filings`}</span></button>
+          <button type="button" className="mnr" aria-label={`Show only ${co} in the feed`} onClick={() => v.setCo(m.sym)}><span className="tile" {...sx({ width: 30, height: 30, fontSize: "var(--ui-fs-nf-11)" })}>{ini(co)}</span><span {...sx({ minWidth: 0, flex: 1 })}><b {...sx({ display: "block", fontSize: "var(--ui-fs-nf-12)", fontWeight: 600 })}>{co}</b><span {...sx({ display: "block", fontSize: "var(--ui-fs-nf-10-5)", color: "var(--tx3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" })}>{m.first == null ? none : last || "…"}</span></span><span className="qb num">{m.n === 1 ? "1 filing" : `${nIN(m.n)} filings`}</span></button>
           <button type="button" className="ib x" aria-label={`Remove ${co} from My names`} onClick={() => v.rmName(m.sym, m.co)}><Ic w={13} d={<path d="M6 6l12 12M18 6 6 18" />} /></button>
         </div>); })}
       {all.length > shown.length && <button type="button" className="lnk" {...sx({ alignSelf: "flex-start", marginTop: 4 })} onClick={() => v.set({ mineAll: true })}>Show all {nIN(all.length)} ↓</button>}
@@ -768,19 +782,19 @@ function Story({ v }: { v: View }) {
             <button type="button" className="ic" {...sx({ marginLeft: "auto", width: 30, height: 30 })} aria-label="Close" onClick={close}><Ic w={14} d={<path d="M6 6l12 12M18 6 6 18" />} /></button></div>
         </div>
         {!end && x && <div {...sx({ padding: "16px 24px 24px", display: "flex", flexDirection: "column", gap: 16, animation: "nf752-rise .3s ease" })} key={x.id}>
-          <div {...sx({ display: "flex", gap: 12, alignItems: "center" })}><span className="tile" {...sx({ width: 44, height: 44, fontSize: 14, background: "var(--acc)", color: "var(--accTx)" })}>{ini(v.coLabel(x))}</span><div><div {...sx({ fontSize: 14, fontWeight: 600 })}>{v.coLabel(x)}</div><div {...sx({ fontSize: 11, color: "var(--tx3)" })}>{day ? dayName(day) : ""}</div></div></div>
-          <h2 id="st-t" {...sx({ margin: 0, fontSize: 22, fontWeight: 600, lineHeight: 1.3 })}>{w ? w.t : <span className="nfskl" aria-label="Loading the filing" />}</h2>
+          <div {...sx({ display: "flex", gap: 12, alignItems: "center" })}><span className="tile" {...sx({ width: 44, height: 44, fontSize: "var(--ui-fs-nf-14)", background: "var(--acc)", color: "var(--accTx)" })}>{ini(v.coLabel(x))}</span><div><div {...sx({ fontSize: "var(--ui-fs-nf-14)", fontWeight: 600 })}>{v.coLabel(x)}</div><div {...sx({ fontSize: "var(--ui-fs-nf-11)", color: "var(--tx3)" })}>{day ? dayName(day) : ""}</div></div></div>
+          <h2 id="st-t" {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-22)", fontWeight: 600, lineHeight: 1.3 })}>{w ? w.t : <span className="nfskl" aria-label="Loading the filing" />}</h2>
           <div {...sx({ display: "flex", gap: 8, flexWrap: "wrap" })}><span className="qb tdot"><i {...sx({ background: gc(x.g) })} />{TOPICS[x.tp]}</span>{x.tone && x.lv !== "rtn" && <span className={"tone " + TONE_CLS[x.tone]}><i />{TL[x.tone]}</span>}</div>
-          <p {...sx({ margin: 0, fontSize: 13, lineHeight: 1.6, color: "var(--tx2)" })}>{MEANS[x.cat] || TOPIC_MEANS[x.tp]}</p>
-          <div {...sx({ display: "flex", gap: 8, alignItems: "center" })}><button type="button" className="lnk" {...sx({ fontSize: 12 })} onClick={() => { set({ story: -1 }); v.openF(x.id); }}>Open the filing →</button>
+          <p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-13)", lineHeight: 1.6, color: "var(--tx2)" })}>{MEANS[x.cat] || TOPIC_MEANS[x.tp]}</p>
+          <div {...sx({ display: "flex", gap: 8, alignItems: "center" })}><button type="button" className="lnk" {...sx({ fontSize: "var(--ui-fs-nf-12)" })} onClick={() => { set({ story: -1 }); v.openF(x.id); }}>Open the filing →</button>
             <span {...sx({ marginLeft: "auto", display: "flex", gap: 8 })}><button type="button" className="btn" disabled={st === 0} onClick={() => set({ story: Math.max(0, st - 1) })}>Back</button>
               <button type="button" className="btn bp" onClick={() => { v.openF(x.id); set({ story: st + 1 }); }}>{st >= N - 1 ? "Finish" : "Next"}</button></span></div>
         </div>}
         {end && <div {...sx({ padding: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 12, textAlign: "center", animation: "nf752-rise .3s ease" })}>
           <div className="burst" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <span key={i} {...sx({ transform: `rotate(${(i * 360) / 14}deg)` })}><i {...sx({ background: ["var(--acc)", "var(--warn)", "var(--g2)", "var(--g3)", "var(--g5)"][i % 5], animationDelay: (i % 3) * 60 + "ms" })} /></span>)}
-            <span className="tile" {...sx({ width: 64, height: 64, borderRadius: 99, background: "var(--acc)", color: "var(--accTx)", position: "relative", animation: "nf752-popin .45s cubic-bezier(.3,1.6,.5,1) both" })}><Ic w={30} sw={2.6} d={<path d="m5 12 5 5 9-10" />} /></span></div>
-          <h2 id="st-t" {...sx({ margin: 0, fontSize: 22, fontWeight: 600 })}>You’re caught up</h2>
-          <p {...sx({ margin: 0, maxWidth: 400, fontSize: 13, lineHeight: 1.6, color: "var(--tx2)" })}>That’s the {N} to know {v.range === 7 ? "this week" : "lately"}. <b className="num" {...sx({ color: "var(--tx)", fontWeight: 600 })}>{nIN(kr)} of {nIN(kt)} worth a look read</b> so far — the rest are one switch away.</p>
+            <span className="tile" {...sx({ width: 64, height: 64, "--r-ctl": "99px", borderRadius: "var(--r-ctl)", background: "var(--acc)", color: "var(--accTx)", position: "relative", animation: "nf752-popin .45s cubic-bezier(.3,1.6,.5,1) both" })}><Ic w={30} sw={2.6} d={<path d="m5 12 5 5 9-10" />} /></span></div>
+          <h2 id="st-t" {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-22)", fontWeight: 600 })}>You’re caught up</h2>
+          <p {...sx({ margin: 0, maxWidth: 400, fontSize: "var(--ui-fs-nf-13)", lineHeight: 1.6, color: "var(--tx2)" })}>That’s the {N} to know {v.range === 7 ? "this week" : "lately"}. <b className="num" {...sx({ color: "var(--tx)", fontWeight: 600 })}>{nIN(kr)} of {nIN(kt)} worth a look read</b> so far — the rest are one switch away.</p>
           <div {...sx({ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" })}><button type="button" className="btn bp" onClick={() => set({ story: -1, keyOnly: true, hideRtn: true })}>Show all worth a look</button><button type="button" className="btn" onClick={close}>Back to the feed</button></div>
         </div>}
       </div>

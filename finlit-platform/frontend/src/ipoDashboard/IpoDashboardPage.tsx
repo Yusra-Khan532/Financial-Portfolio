@@ -9,8 +9,8 @@
 // Data: the site's own API only (GET /api/ipos through lib/ipo useIpos; every IPO since 2020 through lib/ipoHistory), mapped to the pack's data
 // contract in model.ts. No sample data; a field the API does not send shows the pack's blank with its reason.
 // Kept from the page before (tasks #297, #307, #329, #631): ?view=now (the dashboard, the default), ?view=all (every IPO since 2020, now the Listed
-// tab's second scope, the old view unchanged), ?view=deals (bulk & block deals and the anchor lock-ins: their own page /deals since task #752,
-// where this address now leads, its filters kept), ?open=<id> (opens that IPO's details), /ipo/all and /deals (redirects), the GMP record
+// tab's second scope, the old view unchanged), ?view=deals (bulk & block deals and the anchor lock-ins: since task #727 on News & filings,
+// /markets/block-bulk-deals since task #751, where this address now leads, its filters kept), ?open=<id> (opens that IPO's details), /ipo/all and /deals (redirects), the GMP record
 // ("What GMP said vs what actually listed", under Listed), the seven-week timeline (under Upcoming), Add to Google Calendar, the IPO report links.
 // The address also keeps the tab and the filters (tab, q, type, ex, sort, dir), so a view can be shared.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -199,7 +199,7 @@ export function IpoDashboardPage() {
   };
   const allListed = () => setSp(new URLSearchParams({ view: "all", status: "listed" }));
 
-  // ------------------------------------------------------------------ ?view=deals: the bulk & block deals have their own page, /deals (task #752)
+  // ------------------------------------------------------------------ ?view=deals: the bulk & block deals moved to News & filings (task #727)
   if (view === "deals") return <Navigate to={dealsRedirectTo(loc.search)} replace />;
 
   // ------------------------------------------------------------------ the tab's body

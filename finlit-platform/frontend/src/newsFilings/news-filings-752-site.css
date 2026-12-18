@@ -5,6 +5,9 @@
 /* the windows and the toast live in a layer at the end of <body>: it takes the page's colours and fonts, draws nothing itself */
 #nf752-layer { display: contents; }
 
+/* one size the page's own markup uses beside the pack's (a day's name, 14.5 px), read through a variable like the pack's */
+:is(#content.nf752,#nf752-layer) { --ui-fs-nf-14-5: 14.5px; }
+
 /* the pack's boxed header sticks 12 px from the top of the preview; here, 12 px under the site's own sticky header. The day bars and the reader
    stick under both, as in the preview (108 px and 112 px from its top) */
 :is(#content.nf752) .mast { top: calc(var(--nf-hb, 59px) + 12px); z-index: 20; }
@@ -15,9 +18,9 @@
 .shell-main > #content.nf752 { padding-bottom: 20px; }
 
 /* loading: grey bars where the words will be (the rows' words come after the list, 60 at a time) */
-:is(#content.nf752,#nf752-layer) .nfskl { display: inline-block; vertical-align: middle; width: min(320px, 70%); height: .8em; border-radius: 4px; background: var(--line); animation: nf752-shim 1.2s ease-in-out infinite; }
+:is(#content.nf752,#nf752-layer) .nfskl { display: inline-block; vertical-align: middle; width: min(320px, 70%); height: .8em; --r-ctl: 4px; border-radius: var(--r-ctl); background: var(--line); animation: nf752-shim 1.2s ease-in-out infinite; }
 :is(#content.nf752,#nf752-layer) .nfskel { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
-:is(#content.nf752,#nf752-layer) .nfskel i { display: block; height: 14px; border-radius: 6px; background: var(--line); animation: nf752-shim 1.2s ease-in-out infinite; }
+:is(#content.nf752,#nf752-layer) .nfskel i { display: block; height: 14px; --r-ctl: 6px; border-radius: var(--r-ctl); background: var(--line); animation: nf752-shim 1.2s ease-in-out infinite; }
 :is(#content.nf752,#nf752-layer) .nfskel i:nth-child(2n) { width: 72%; }
 :is(#content.nf752,#nf752-layer) .pdfb:disabled, :is(#content.nf752,#nf752-layer) .btn:disabled { opacity: .45; cursor: default; }
 
@@ -27,4 +30,15 @@
 @media (max-width:720px) {
   :is(#content.nf752) .mid .dayh { top: auto; }
   :is(#content.nf752) .mast { top: var(--nf-hb, 104px); }
+  /* F-13: the pack's six-column feed (124 + 124 + headline + 88 + 44 + 66 px) fits from 768 px up; on a phone each filing is a small card instead:
+     the company with Save and PDF on the first line, the headline under it, then the tone and the impact (the pack's "Impact under the headline") */
+  :is(#content.nf752) .mid .colh { display: none; }
+  :is(#content.nf752) .mid .fx.fx { grid-template-columns: auto auto minmax(0,1fr) 34px 60px !important; grid-template-areas: "co co co sv pdf" "main main main main main" "tone imp . . ."; gap: 6px 10px !important; padding: 12px 14px !important; }
+  :is(#content.nf752) .mid .fx.fx > .fc, :is(#content.nf752) .mid .fx.fx > .fmain { border-left: 0; padding-left: 0 !important; }
+  :is(#content.nf752) .mid .fx.fx > .fc:nth-child(1) { grid-area: tone; }
+  :is(#content.nf752) .mid .fx.fx > .fc.co1 { grid-area: co; flex-direction: row; align-items: baseline; justify-content: flex-start !important; gap: 6px; }
+  :is(#content.nf752) .mid .fx.fx > .fmain { grid-area: main; }
+  :is(#content.nf752) .mid .fx.fx > .fc:nth-child(4) { grid-area: imp; }
+  :is(#content.nf752) .mid .fx.fx > .fc:nth-child(5) { grid-area: sv; }
+  :is(#content.nf752) .mid .fx.fx > .fc:nth-child(6) { grid-area: pdf; justify-content: flex-end !important; }
 }

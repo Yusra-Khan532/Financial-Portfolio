@@ -9,7 +9,7 @@ import { MF_SCREENER_FAQ } from "../content/fundScreenerFaqs";
 import { DEALS_FAQ, NEWS_FILINGS_FAQ } from "../content/newsFilingsFaqs";
 
 /** Sets written by hand after the PDF (the PDF-built list in content/pageFaqs.ts is generated and not edited). */
-const EXTRA_FAQS: PageFaq[] = [MF_PORTFOLIO_FAQ, MY_PORTFOLIO_FAQ, GLOSSARY_FAQ, ETF_PORTFOLIO_FAQ, DISCOVER_FAQ, MF_SCREENER_FAQ, DEALS_FAQ];   // task #752: Bulk & block deals (/deals)   // task #739: the Mutual fund screener's questions   // task #260: Discover's seven questions   // listed first below: a hand-written set wins over the PDF-built one for the same route
+const EXTRA_FAQS: PageFaq[] = [MF_PORTFOLIO_FAQ, MY_PORTFOLIO_FAQ, GLOSSARY_FAQ, ETF_PORTFOLIO_FAQ, DISCOVER_FAQ, MF_SCREENER_FAQ, DEALS_FAQ];   // task #752: the deals questions, on Block and Bulk Deals (/markets/block-bulk-deals)   // task #739: the Mutual fund screener's questions   // task #260: Discover's seven questions   // listed first below: a hand-written set wins over the PDF-built one for the same route
 
 /** The PDF-built sets as the site shows them: task #656 moved the fund page's "Common questions" into the Mutual funds set, so /faq lists them under
  *  Mutual funds and /funds and every fund's page show them in their "Questions about this page" line. */

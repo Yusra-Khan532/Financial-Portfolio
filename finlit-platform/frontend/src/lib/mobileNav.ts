@@ -15,7 +15,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/ipo", label: "IPO" },
     { to: "/results", label: "Results" },
     { to: "/fii-dii", label: "FII & DII" },
-    { to: "/news", label: "News", also: ["/documents", "/deals", "/timeline"] },   // task #752: News sentiments merged into /news; Bulk & block deals (/deals) in the same group
+    { to: "/news", label: "News", also: ["/documents", "/timeline"] },   // task #752: News sentiments merged into /news
     { to: "/concalls", label: "Concalls" },
     { to: "/macro", label: "Economy" },
     { to: "/premium/markets", label: "Events" },

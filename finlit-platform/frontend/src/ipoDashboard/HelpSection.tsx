@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { DISCLAIMER, FAQ, GMP_SOURCE_URL } from "./content";
+import { DEALS_PAGE } from "../lib/deals";
 
 export function HelpSection({ updatedLabel, fromProvider, deals = false }: { updatedLabel: string | null; fromProvider: boolean; deals?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -25,7 +26,7 @@ export function HelpSection({ updatedLabel, fromProvider, deals = false }: { upd
         <button type="button" className="ipd-lnk" aria-expanded={disc} onClick={() => setDisc(!disc)}>{disc ? "Less" : "Source & disclaimer"}</button>
         {disc && <span className="ipd-disc">{DISCLAIMER}</span>}
         {deals ? <span className="ipd-moved">The deals are NSE's bulk, block and short-selling files; each trade NSE lists in two files is counted once. <Link className="ipd-lnk ipd-lnk--body" to="/ipo">← IPO dashboard</Link></span>
-          : <span className="ipd-moved">Bulk &amp; block deals and anchor lock-ins have their own page: <Link className="ipd-lnk ipd-lnk--body" to="/deals">Bulk &amp; block deals →</Link></span>}
+          : <span className="ipd-moved">Bulk &amp; block deals and anchor lock-ins are in Markets: <Link className="ipd-lnk ipd-lnk--body" to={DEALS_PAGE}>Block and Bulk Deals →</Link></span>}{/* task #751 E1: their own Markets page */}
       </div>
     </section>
   );

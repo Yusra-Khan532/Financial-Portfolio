@@ -63,17 +63,24 @@ export function port(css) {
   const KF = new RegExp("\\b(" + [...names].join("|") + ")\\b", "g");
   root.walkRules((r) => {
     if (r.parent?.type === "atrule" && /keyframes$/.test(r.parent.name)) return;
-    r.selectors = r.selectors.map(scope);
+    // the site's one selected look is read from the state a button says it has (styles/buttons310.test.ts), never from a class: the pack's .btn.on
+    // (the More button while open, the reader's Saved) becomes the button's aria-pressed or aria-expanded, which the page sets on those buttons
+    // the pack's .top (the title row) is the site header's own class (styles/headerclass.test.ts: sticky over the navigation): here it is .nftop
+    r.selectors = r.selectors.map((x) => scope(x.replace(/\.btn\.on\b/g, '.btn:is([aria-pressed="true"],[aria-expanded="true"])').replace(/\.top(?![\w-])/g, ".nftop")));
   });
   root.walkAtRules("media", (a) => { if (!a.nodes?.length) a.remove(); });
 
   // 3, 4: keyframe names and the values the UI check reads
   root.walkDecls((d) => {
-    if (d.parent?.parent?.type === "atrule" && /keyframes$/.test(d.parent.parent.name)) return;
     if (d.prop.startsWith("--")) return;
+    if (d.parent?.parent?.type === "atrule" && /keyframes$/.test(d.parent.parent.name)) {   // a frame's colour (a ring that fades out) as well
+      if (COLOUR.test(d.value)) { if (!colours.has(d.value)) colours.set(d.value, `--nf-c${colours.size + 1}`); d.value = defVar(colours.get(d.value), d.value); }
+      return;
+    }
     if (/^animation(-name)?$/.test(d.prop)) d.value = d.value.replace(KF, (m) => PREFIX + m);
     const v = d.value.trim();
     if (d.prop === "font-size" && !FS_OK.test(v)) d.value = defVar(`--ui-fs-nf-${slug(v)}`, v);
+    else if (d.prop === "font" && /(^|\s)\d+(\.\d+)?px(?=\/|\s)/.test(v)) d.value = v.replace(/(^|\s)(\d+(?:\.\d+)?px)(?=\/|\s)/, (_m, a, px) => a + defVar(`--ui-fs-nf-${slug(px)}`, px));
     else if (d.prop === "font-weight" && !FW_OK.has(v)) d.value = defVar(`--ui-fw-nf-${slug(v)}`, v);
     else if (d.prop === "border-radius" && !R_OK.test(v)) {
       d.cloneBefore({ prop: "--r-ctl", value: v, important: d.important });
@@ -100,7 +107,7 @@ export function port(css) {
   //    the reset is too, so again the pack's value or the browser's default applies, as in the preview.
   //    The pack's "font: inherit" (buttons, inputs) also sets the size, the digits and the line height, so it gets firm ones ("inherit") beside it.
   //    The root itself inherits from the site's <body> (tabular digits, letter spacing): those inherited properties start again from the defaults.
-  root.walkDecls("font-family", (d) => { d.value = d.value.replace("'Source Serif 4'", "'Source Serif 4 Variable','Source Serif 4'").replace(/^Inter,/, "'Inter Variable',Inter,"); });
+  root.walkDecls(/^font(-family)?$/, (d) => { d.value = d.value.replace("'Source Serif 4'", "'Source Serif 4 Variable','Source Serif 4'").replace(/(^|\s|\))Inter,/, "$1'Inter Variable',Inter,"); });
   root.walkDecls("font", (d) => { if (d.value === "inherit") d.after({ prop: "line-height", value: "inherit" }).after({ prop: "font-variant-numeric", value: "inherit" }).after({ prop: "font-size", value: "inherit" }); });
   //    A pack frame (.tw) whose padding starts at 0 says so to the site's frames too (--tw-pad: 0px, the site's inset of a frozen column; portfolio/pack/tables38).
   root.walkRules((r) => { if (r.selectors.some((x) => /\.tw(?![\w-])[^\s>+~]*$/.test(x)) && r.some((d) => d.type === "decl" && /^padding(-left|-right)?$/.test(d.prop) && /^0(px)?(\s|$)/.test(d.value)) && !r.some((d) => d.prop === "--tw-pad")) r.append({ prop: "--tw-pad", value: "0px" }); });

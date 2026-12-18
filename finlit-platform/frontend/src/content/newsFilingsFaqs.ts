@@ -1,7 +1,8 @@
 import type { PageFaq } from "./pageFaqs";
 
-/** Task #752: the questions of the merged News & filings page (/news, which took in News sentiments, /timeline) and of Bulk & block deals, which have
- *  their own page again (/deals). They replace the PDF-built set for /news, whose answers described the page before (categories, "Only my watchlist"). */
+/** Task #752: the questions of the merged News & filings page (/news, which took in News sentiments, /timeline). They replace the PDF-built set for
+ *  /news, whose answers described the page before (categories, "Only my watchlist", the deals desk); its deals questions go with the deals to their
+ *  Markets page, Block and Bulk Deals (/markets/block-bulk-deals, task #751 E1). */
 export const NEWS_FILINGS_FAQ: PageFaq = {
   id: "news-filings", title: "News & filings", section: "News & events", routes: ["/news"],
   items: [
@@ -18,7 +19,7 @@ export const NEWS_FILINGS_FAQ: PageFaq = {
 };
 
 export const DEALS_FAQ: PageFaq = {
-  id: "bulk-block-deals", title: "Bulk & block deals", section: "News & events", routes: ["/deals"],
+  id: "bulk-block-deals", title: "Block and Bulk Deals", section: "Markets", routes: ["/markets/block-bulk-deals"],
   items: [
     { q: "What is a bulk deal?", a: "Any client's trades in one share on one day that add up to more than 0.5% of the company's listed shares, done in the normal market and published by the exchange after the close." },
     { q: "What is a block deal?", a: "A single large trade in the exchange's separate block-deal windows, at least ₹25 crore an order (₹10 crore before 7 Dec 2025)." },

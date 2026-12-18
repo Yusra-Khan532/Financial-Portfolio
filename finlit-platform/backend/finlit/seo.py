@@ -144,11 +144,10 @@ PUBLIC: Dict[str, Page] = {
     # task #621 part D (pack 03): Seasonality and cycles under Markets, public index figures with their source (behind p1_season, on from migration 210)
     "markets/seasonality": Page("Seasonality and Cycles: Indian Indices by Month | FinLit", "How each Indian index, sector and theme has done month by month, which sectors tend to lead in which months, and how leadership turned. Not a forecast.",
                                 "Seasonality and cycles", "Month-by-month returns of Indian indices, sectors and themes, which sectors led in which months, and how leadership turned year to year. It describes the past; it is not a forecast.", "Seasonality and cycles"),
+    # task #751 E1 (Chinmay Jain's change spec, 16 Dec 2026): NSE's bulk and block deals moved out of News & filings into their own Markets page
+    "markets/block-bulk-deals": Page("Block and Bulk Deals: NSE Trades by Client | FinLit", "NSE's bulk, block and short-selling deals, each trade counted once: bought and sold, the largest this week, every trade with its client. Information only.",
+                                     "Block and Bulk Deals", "NSE's bulk, block and short-selling deals, each trade counted once: who bought and sold, how much, and how the share has moved since.", "Block and Bulk Deals"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
-    # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
-    # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
-    "timeline": Page("News Sentiments: NSE Filings, News and Their Sentiment | FinLit", "Exchange filings, news and investor presentations of listed Indian companies, filtered by date, sentiment and type, with each one's sentiment.",
-                     "News sentiments", "Corporate announcements, company updates and NSE filings, newest first, with the sentiment of their wording and of a company's newest presentation, call transcript and results filing. Information only, not investment advice.", "News sentiments"),
     # task #686: the count comes from the glossary itself (it said 450 and 443 while the glossary held 1,261 terms)
     "glossary": Page(f"Investing Glossary: {GLOSSARY_ABOUT} Terms in Plain English | FinLit", f"{GLOSSARY_ABOUT} investing and finance terms explained in plain English, each with why it matters, how to use it and the formula where there is one.", "Investing glossary", f"{len(TERMS):,} investing terms in plain English, from A to Z, with formulas.", "Glossary"),
     # task #594: the blog handoff's own title and description (content/blog/build.py build_home)
@@ -239,6 +238,8 @@ REDIRECTS: Dict[str, str] = {
     "learn/economy": "/learn",
     "learn/indices": "/learn",               # task #723: the index docs and the tool guides, the same way
     "learn/tools": "/learn",
+    # task #752 (News & filings pack, 17 Dec 2026): News sentiments is part of News & filings; /timeline/<SYMBOL> opens it for that company (redirect_for)
+    "timeline": "/news",
 }
 
 
@@ -246,7 +247,7 @@ REDIRECTS: Dict[str, str] = {
 # Task #329 (developer file 29, 23 Nov 2026): All IPOs (/ipo/all) is the second view of the one IPOs page; its filters carry over.
 KEEP_QUERY: Dict[str, str] = {
     "ipo/all": "/ipo?view=all",
-    "deals": "/news?desk=deals",             # Bulk & Block Deals (27 Nov 2026), on News & filings since task #727 (14 Dec 2026); its filters carry over
+    "deals": "/markets/block-bulk-deals",    # Bulk & Block Deals (27 Nov 2026), on News & filings (task #727, 14 Dec 2026), then its own Markets page (task #751 E1); its filters carry over
     # task #707 (live audit, 13 Dec 2026): Discover's Themes view is /discover (frontend discovery/model.ts pathOf); /discover/themes showed the same view as
     # a thin copy with its own canonical, so it opens /discover, its table's filters and sort kept
     "discover/themes": "/discover",
@@ -258,6 +259,10 @@ KEEP_QUERY: Dict[str, str] = {
 def redirect_for(path: str, query: str = "") -> Optional[str]:
     """The new address of a path that moved for good (REDIRECTS, the query string dropped; KEEP_QUERY, the query string kept), or None."""
     p = clean(path)
+    # task #752: one company's News sentiments (/timeline/<SYMBOL>) is News & filings for that company over 90 days; a value that is not a symbol
+    # is left to the lookup below it (web.py), which answers 404
+    if p.startswith("timeline/") and p.count("/") == 1 and SYMBOL_VALUE.match(p[9:]):
+        return f"/news?co={quote(p[9:].upper(), safe='')}&range=90"
     if p in KEEP_QUERY:
         rest, to = "&".join(x for x in query.split("&") if x and not x.startswith("view=")), KEEP_QUERY[p]
         return to + (("&" if "?" in to else "?") + rest if rest else "")
