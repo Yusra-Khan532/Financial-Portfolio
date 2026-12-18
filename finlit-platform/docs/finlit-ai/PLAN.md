@@ -347,7 +347,8 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B7 never a dead end (task #771)
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
-- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
+- [ ] C5 a line for every filing: built (task #793): every exchange filing gets its kind and a one-line summary by rules alone (no model), job `filing-lines` every 15 min, `/api/feed` `line`/`lineKind`, the filing's headline on News & filings and read by FinLit AI. Open: the live check and the backlog's first night; BSE-only companies through BSE's own list (the second part of C5)
+- [ ] E1 answer cards for visitors and the free plan; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
