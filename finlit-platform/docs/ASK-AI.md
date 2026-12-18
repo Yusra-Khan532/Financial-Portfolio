@@ -1138,6 +1138,25 @@ chat, never a test question, never again once answered (`clarified`):
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
 
+## Our own question vector in the document search (task #808, FinLit AI B1b = F4 part 2, 18 Dec 2026)
+
+- The company-document search (`ask/passages.py` `search`, the tool `search_documents`) now makes the question's vector with our own model
+  (bge-small, int8, in the image; `learn/search.query_vector`) in place of Perplexity's when there is **no Perplexity key** or the question-vector
+  AI mode is **local** (task #794's switch; before it is deployed, Perplexity stays whenever its key is set), and reads FinLit's own passage
+  vectors (job `own-embed`). Perplexity is then never asked.
+- It follows the server's memory switch `OWN_QUERY_VECTORS` (off by default, as for the Learn search): each website worker that loads the model
+  grows by **82 MB** (measured 18 Dec 2026; a question takes 3.8 ms). With the switch off, the search stays on keywords, as today without a key.
+  One shared process for all workers (about 80 MB once) needs a compose change and waits for the bigger server; the owner switches
+  `OWN_QUERY_VECTORS=on` (in `/opt/finlit/.env.aws`, a quiet-hours restart) once the memory allows.
+- Measured weekly by the retrieval test's `own`, `own-funnel` and `own-reranked` modes beside Perplexity's; the question-vector mode goes local
+  only at an equal page hit. Tests: `backend/tests/test_own_question_vector_808.py`.
+- **Task #809 (F4 part 3, NO-API.md row 5): our own passage vectors in place of Perplexity's.** With the passage-vector AI mode local (task #794),
+  the hourly job `doc-index` still cuts every new document into passages (the keyword search's step) but sends nothing to Perplexity; FinLit's own
+  vectors of the passages come from the night job `own-embed` (B1), and the search then also uses our own question vector (Perplexity's question
+  vector cannot search passages that only have ours). Perplexity's stored vectors are kept as they are (nothing deleted). Switched only when the
+  weekly retrieval test shows ours at least equal (the `own` modes against Perplexity's).
+
+
 ## Memory and history (task #781, FinLit AI plan D18, 18 Dec 2026)
 
 **What FinLit AI remembers about you** (`ask/facts.py`, table `ai_member_facts`, migration 276): facts the member gives FinLit AI, in their own
