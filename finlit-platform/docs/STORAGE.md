@@ -72,6 +72,22 @@ Every change to what the server keeps is written here: what changed, what was re
 | `ask_cost_log.first_seconds` (migration `251_ask_first_words.sql`): seconds to the first words of each fresh answer, beside `seconds` | new column, empty for older rows; one real (4 bytes) per fresh answer | the database, in the cost table | `ALTER TABLE ask_cost_log DROP COLUMN first_seconds` (nothing reads it but the scorecard) |
 | `ask:served:YYYY-MM-DD` (`finlit/ask/api.py` `served()`): one hash a day (India time) counting answers by how they were served (fresh, cached, computed, guard, refusal) and the figure lines of fresh answers (figures, cited); no question, member or answer text | new keys; each expires 120 days after its last write, like `ask:usage:*`; a few hundred bytes a day | Redis | the keys expire on their own; `DEL` removes one at once |
 
+**18 Dec 2026, task #840 part 2** (FinLit AI plan D7, replay; two new tables, off by default, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+Measured first (18 Dec 2026, the tools' own output from the live site's public routes, 20 large companies; compressed with zlib level 6): company card
+7.6 KB raw / 2.9 KB kept, ratios 4.2 / 1.3 KB, financials 3.9 / 1.9 KB, shareholding 2.4 / 1.0 KB, quote 0.6 / 0.4 KB, India economy 11.7 / 3.9 KB; a
+filing read is a reference, about 100 bytes a page. A typical answer (two company cards, ratios, financials, the economy page) keeps about 13 KB
+before sharing (the same read by two answers is kept once). Answers a day are not readable from outside the server (the cost table), so the growth
+is given per rate: 100 answers a day about 39 MB a month, 300 a day about 117 MB, 1,000 a day about 390 MB, at most 30 days kept (the table stops
+growing after 30 days). Above 50 MB a month at about 130 answers a day, so it stays **off** until the team switches it on (Console > Features).
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ask_trace` (migration `316_ask_trace.sql`): one row per kept answer (question, answer, engine, the reads as references or shas; no member id) | new table, empty while the switch is off; rows older than 30 days pruned as answers are written | the database | `DROP TABLE ask_trace, ask_trace_blob` |
+| `ask_trace_blob`: each distinct read once, zlib | new table; a blob no trace uses is pruned after a day | the database | as above |
+| `feature_flags` row `ask_trace`, off | one row | the database | `DELETE FROM feature_flags WHERE name = 'ask_trace'` |
+| `ask:trace:pruned` | one key, an hour | Redis | expires on its own |
+
 **18 Dec 2026, task #840** (FinLit AI plan D7; one index, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
