@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import acc_checks, compare_fields
 from ..advanced.derive import latest as ax_latest
+from ..normalize.common import consecutive_quarters
 from .price_fields import price_fields
 
 Num = Optional[float]
@@ -281,9 +282,11 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     # ---------------- quarterly results
     qrev, qnp, qop, qeps = (_row(qpl, k) for k in ("revenue", "net_profit", "operating_profit", "eps"))
     out.update(quarter_block(qpl))
-    out["ttm_revenue"] = sum(qrev[-4:]) if len(qrev) >= 4 and None not in qrev[-4:] else None  # type: ignore[arg-type]
-    out["ttm_net_profit"] = sum(qnp[-4:]) if len(qnp) >= 4 and None not in qnp[-4:] else None  # type: ignore[arg-type]
-    out["ttm_eps"] = sum(qeps[-4:]) if len(qeps) >= 4 and None not in qeps[-4:] else None  # type: ignore[arg-type]
+    # task #789: the last four quarters make a year only when they follow one another (a skipped quarter is no year: Allcargo, Dec 2025)
+    year = consecutive_quarters(qpl.get("periodEnds"))
+    out["ttm_revenue"] = sum(qrev[-4:]) if year and len(qrev) >= 4 and None not in qrev[-4:] else None  # type: ignore[arg-type]
+    out["ttm_net_profit"] = sum(qnp[-4:]) if year and len(qnp) >= 4 and None not in qnp[-4:] else None  # type: ignore[arg-type]
+    out["ttm_eps"] = sum(qeps[-4:]) if year and len(qeps) >= 4 and None not in qeps[-4:] else None  # type: ignore[arg-type]
     if len(qrev) >= 8:
         out["q_sales_up"] = float(sum(1 for i in range(1, 5) if qrev[-i] is not None and qrev[-i - 4] is not None and qrev[-i] > qrev[-i - 4]))
     if len(qnp) >= 8:
