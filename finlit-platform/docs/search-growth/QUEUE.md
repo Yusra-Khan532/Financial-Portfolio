@@ -38,7 +38,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 
 | Task | Worker session | What | PR (13:45 IST check) |
 |---|---|---|---|
-| #677 S9, then #672 | `session_01RdUi2nuK33QvCNNRUCEzrZ` | Extension and store pictures on the new logo; then real-visitor speed and error counts | #1763 (green but the final backend gate); #672: #1786 (Web Vitals), part 2 (errors today and the daily mail) opening |
+| #677 S9, then #672 | `session_01RdUi2nuK33QvCNNRUCEzrZ` | Extension and store pictures on the new logo; then real-visitor speed and error counts | #1763 green (b833350a; the final gate job only waits for a runner); #672: #1786 (Web Vitals), #1801 (errors today and the daily mail), CI running |
 | #679 S11 | `session_01RdUi2mwuXU5qb9xrZ5KLmG` | `/editorial-policy`, `/corrections`, `/data-sources` | #1768: one real test failure (FinLit AI page list), fix asked 14:40 IST |
 | #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page; next the style sheet split | #1773 (home 3.98 s to 2.94 s), #1792 (company page 71 to 60 requests, layout shift 0.232 to 0.009), CI running |
 | #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples) green 05466258, merge first; #1771 (paths) CI running |
@@ -112,7 +112,8 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 | Knowledge panel | Later (none yet, 18 Dec) | P12 checks; the founder claims it when one appears |
 | Google auto-corrects "finlitventures" to another company's name; Bing ranks FinLit #6 for "FinLit" | Later | Grows with the entity signals above, outreach and mentions; P12 measures |
 | Wikidata | Later | Only after independent press coverage |
-| Extension icons and store pictures on the new logo (S9, #677) | Building | Worker 1, then prompt P7 |
+| Extension icons and store pictures on the new logo (S9, #677) | In PR #1763 (green) | After merge: check the site download says version 1.6.0, then the founder runs prompt P7 (`P7-CHROME-STORE.md`) |
+| Website pictures still on the 28 Nov logo and the retired FinLit IQ name (landing tools extension picture; the golive clip and poster) | Queued | Next free worker, after #1763 merges |
 
 ## E. Named and cited by AI (GEO, AIO)
 
