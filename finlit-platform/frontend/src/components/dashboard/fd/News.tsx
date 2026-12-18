@@ -9,13 +9,15 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQueries } from "@tanstack/react-query";
 import { type Financials } from "../../../lib/api";
-import { useFeed, who } from "../../../lib/feed";
+import { useFeed } from "../../../lib/feed";
 import { useIpos, type Ipo } from "../../../lib/ipo";
 import { dedupeFilings, filingLine, istToday, resultLines, titleCase, yoyLabel, type ResultLine } from "../../../lib/dashboard";
 import { Icon } from "../../../lib/icons";
 import { SentimentChip } from "../../SentimentChip";
 import { DrawerList, SeeAll, useFdDrawer, type DrawerRow } from "./Kit";
-import { codeLabel, dm, pill, type CalRow } from "../../../lib/fdWeek";
+import { dm, pill, type CalRow } from "../../../lib/fdWeek";
+import { calCo, noLtd, useCo } from "../../../lib/fdNames";
+import { CoName } from "./CoName";   // task #748 (18 Dec): the company name first, the code on the small line, the full name on hover
 import { agoWord, closesPill, reportedWord, filingsSub, ipoLine, ipoLists, ipoSub, NEWS_PANELS, NEWS_SHOWN, reported, subscribed, type NewsPanel } from "../../../lib/fdNews";
 import type { WeekData } from "./Week";
 import { financialsOf } from "../../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
@@ -86,14 +88,15 @@ function FiledRow({ l, today, p }: { l: ResultLine; today: string; p: ReturnType
   const s = l.symbol;
   return (
     <li><Link to={s ? `/stocks/${encodeURIComponent(s)}#quarter` : "/results"}>
-      <span className="fd-wn"><b>{s ? codeLabel(s, l.company) : l.company ?? "Company"}</b><small>{reportedWord(l.date, today)} · {l.text.replace(/ filed$/, "")}</small></span>
+      <span className="fd-wn"><CoName sym={s} name={l.company} line={`${reportedWord(l.date, today)} · ${l.text.replace(/ filed$/, "")}`} /></span>
       {s ? <ProfitPill p={p.get(s)} /> : null}</Link></li>
   );
 }
 
 function DueRow({ r, today }: { r: CalRow; today: string }) {
   const pl = pill(r.date, today);
-  return <li><Link to="/results"><span className="fd-wn"><b>{r.name}</b><small>{pl.past ? "Board met on results · figures not filed yet" : "Board meets on results"}</small></span>
+  const c = calCo(r.name);
+  return <li><Link to="/results"><span className="fd-wn"><CoName sym={c.sym} name={c.name} line={pl.past ? "Board met on results · figures not filed yet" : "Board meets on results"} /></span>
     <em className={"fd-dbox" + (pl.hot ? " fd-hot" : "") + (pl.past ? " fd-past" : "")}>{pl.label}</em></Link></li>;
 }
 
@@ -104,14 +107,15 @@ type RepArgs = { scope: Scope; symbols: readonly string[]; week: WeekData; today
 function useReported({ scope, symbols, week, today }: RepArgs) {
   const mineQ = useFeed("result", { scoped: true, symbols: scope === "mine" ? [...symbols] : [], limit: 100, from: back(today, 14), to: today, filed: true });
   const mktQ = useFeed("result", { limit: 100, from: back(today, 3), to: today, filed: true });
+  const co = useCo();
   const mine = reported(resultLines(mineQ.data || []), today, 14), mkt = reported(resultLines(mktQ.data || []), today, 3);
   const isMine = scope === "mine", filed = isMine ? mine : mkt, q = isMine ? mineQ : mktQ;
   const cal = isMine ? week.mine : week.market, calState = isMine ? week.mineState : week.marketState, calN = isMine ? week.mineN : week.marketN;
   const p = useProfit([...new Set(filed.slice(0, 10).map((l) => l.symbol).filter((s): s is string => !!s))]);
   const due = cal.filter((r) => !r.more).map((r) => ({ r, past: pill(r.date, today).past })).sort((a, b) => Number(a.past) - Number(b.past) || a.r.date.localeCompare(b.r.date)).map((x) => x.r);
   const items: { key: string; group: string; search: string; node: ReactNode }[] = [
-    ...due.map((r) => ({ key: "d" + r.key, group: dm(r.date), search: r.name, node: <DueRow key={"d" + r.key} r={r} today={today} /> })),
-    ...filed.slice(0, 10).map((l) => ({ key: "f" + l.key, group: reportedWord(l.date, today), search: `${l.symbol ?? ""} ${l.company ?? ""}`, node: <FiledRow key={"f" + l.key} l={l} today={today} p={p} /> })),
+    ...due.map((r) => ({ key: "d" + r.key, group: dm(r.date), search: `${r.name} ${co(calCo(r.name).sym, calCo(r.name).name).full}`, node: <DueRow key={"d" + r.key} r={r} today={today} /> })),
+    ...filed.slice(0, 10).map((l) => ({ key: "f" + l.key, group: reportedWord(l.date, today), search: `${l.symbol ?? ""} ${co(l.symbol, l.company).full}`, node: <FiledRow key={"f" + l.key} l={l} today={today} p={p} /> })),
   ];
   return { items, isMine, q, calState, n: calN + Math.min(filed.length, 10), loading: calState === "loading" || q.isLoading };
 }
@@ -142,7 +146,7 @@ function IpoRow({ i, today }: { i: Ipo; today: string }) {
   const open = i.status === "open", c = open ? closesPill(i.closeDate, today) : { label: `Opens ${dm(i.openDate)}`, hot: false };
   return (
     <li><Link to="/ipo">
-      <span className="fd-wn"><b>{titleCase(i.name)}</b><small>{ipoLine(i)}</small></span>
+      <span className="fd-wn"><b title={titleCase(i.name)}>{noLtd(titleCase(i.name))}</b><small>{ipoLine(i)}</small></span>
       <span className="fd-nr"><em className={"fd-pill" + (c.hot ? " fd-hot" : "")}>{c.label}</em>{open && <small>{subscribed(i)}</small>}</span></Link></li>
   );
 }
@@ -169,6 +173,7 @@ function Ipos({ today }: { today: string }) {
 function Filings({ scope, symbols, today }: { scope: Scope; symbols: readonly string[]; today: string }) {
   const mineQ = useFeed("news", { scoped: true, symbols: scope === "mine" ? [...symbols] : [], limit: 20 });
   const mktQ = useFeed("news", { limit: 20 });
+  const co = useCo();
   const mine = dedupeFilings(mineQ.data || []), mkt = dedupeFilings(mktQ.data || []);
   const s = filingsSub(scope, mine[0]?.date ?? null, today);
   const q = scope === "mine" && !s.fallBack ? mineQ : mktQ, list = (scope === "mine" && !s.fallBack ? mine : mkt).slice(0, 12);
@@ -176,7 +181,8 @@ function Filings({ scope, symbols, today }: { scope: Scope; symbols: readonly st
   const yours = new Set(symbols.map((x) => x.toUpperCase()));
   const row = (x: (typeof list)[number]) => (
     <li key={x.id}><Link to="/news" title={filingLine(x)}>
-      <span className="fd-wn"><b>{who(x) || "Market"}{x.symbol && yours.has(x.symbol.toUpperCase()) && <span className="fd-tag">Yours</span>}</b><small className="fd-n2">{filingLine(x)}</small></span>
+      <span className="fd-wn">{x.symbol || x.company ? <CoName sym={x.symbol} name={x.company} tag={x.symbol && yours.has(x.symbol.toUpperCase()) ? <span className="fd-tag">Yours</span> : null} line={filingLine(x)} lineClass="fd-n2" />
+        : <><b>Market</b><small className="fd-n2">{filingLine(x)}</small></>}</span>
       <span className="fd-nr"><em className="fd-when">{agoWord(x.date, today)}</em>{x.sentiment ? <SentimentChip s={x.sentiment} word={false} /> : null}</span></Link></li>);
   return (
     <section className="fd-wp" data-p="fil" aria-label="Latest filings">
@@ -185,7 +191,7 @@ function Filings({ scope, symbols, today }: { scope: Scope; symbols: readonly st
         : q.isError ? <p className="fd-wnone">Filings could not be loaded. <RetryButton /></p>
           : !list.length ? <div className="fd-wempty"><span className="fd-wi" aria-hidden="true"><Icon name="book" size={18} /></span><b>No new filings</b><span>No new exchange filings yet.</span></div> : <>
             {asList(list.slice(0, NEWS_SHOWN).map(row))}
-            <More n={list.length} title="Latest filings" rows={list.map((x) => ({ key: String(x.id), group: agoWord(x.date, today), search: `${who(x)} ${filingLine(x)}`, node: asList(row(x)) }))} />
+            <More n={list.length} title="Latest filings" rows={list.map((x) => ({ key: String(x.id), group: agoWord(x.date, today), search: `${x.symbol ?? ""} ${co(x.symbol, x.company).full} ${filingLine(x)}`, node: asList(row(x)) }))} />
           </>}
     </section>
   );

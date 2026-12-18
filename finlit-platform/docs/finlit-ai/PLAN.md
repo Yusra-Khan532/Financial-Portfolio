@@ -139,7 +139,13 @@ asked for again on the task when a measurement shows it is needed.
   (Console > Data health > Features, "ask_figure_check_hold") until a week of counts shows how often a worked-out figure (a growth rate, a sum)
   would be cut. Open: the live check; switching the cut on from the counts; the scorecard (task #761) reading `ask:figcheck` for its
   "untraced figures" row beside the check runs
-- [ ] A2 industry KPIs from filings
+- [ ] A2 industry KPIs from filings: built (task #763): one table `company_kpis` by company, period and measure. The kept results filings,
+  presentations and call transcripts of the Banks, Cement, IT - Software, Pharma and Automobiles companies are read by the model for their
+  industry's measures (the plan's list, 39 measures in all), each value kept only with its quote on its page and its figure printed there, a unit
+  the measure takes and a named period before the filing; cash flow, capex and net debt for every company from the yearly statements (no model).
+  Read by FinLit AI with the document search and the Learn industry docs; `/api/kpis/company/<symbol>`, `/api/kpis/industry/<key>`; Console >
+  FinLit AI shows the coverage. Job `doc-kpis` within $1.50 a day. Open: the live check and the first week's reads (values kept and dropped per
+  industry); the deep report writers (A3) reading the table; the other 222 industries' measures
 - [ ] A5 live numbers and version trimming
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30

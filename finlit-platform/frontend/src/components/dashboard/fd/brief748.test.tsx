@@ -111,12 +111,13 @@ describe("05 Market brief · the section (task #748 P4)", () => {
     expect(me.textContent).toBe("Your money today−0.92%−₹1,87,491Nifty 50 −0.96% · in line");
     fireEvent.click(me); expect(onMoney).toHaveBeenCalled();
     const row = (k: string) => (within(fy).getByText(k).closest(".fd-fy-r") as HTMLElement).textContent;
-    expect(row("▼ Dragging")).toBe("▼ DraggingSILVERBEES−₹59,081GOLDBEES−₹29,646BANKINDIA−₹15,841");
+    expect(row("▼ Dragging")).toBe("▼ DraggingSilver ETF−₹59,081Gold ETF−₹29,646BANKINDIA−₹15,841");   // task #748 (18 Dec, point 3): named, no Ltd; a share with no name keeps its code
     expect(row("▲ Lifting")).toBe("▲ LiftingDYCL+₹10,420Ador Fontech+₹120");
     expect(row("Watch")).toBe("WatchBANKINDIA−6.48%The biggest move among your shares today");
     expect(await within(fy).findByText(/1 IPO closes/)).toBeTruthy();
     expect(row("Today")).toBe("Today1 IPO closes · Atomberg 11.19× subscribedNo results from your companies this week");
-    expect(within(fy).getByRole("link", { name: /SILVERBEES/ }).getAttribute("href")).toBe("/stocks/SILVERBEES");
+    expect(within(fy).getByRole("link", { name: /Silver ETF/ }).getAttribute("href")).toBe("/stocks/SILVERBEES");
+    expect(within(fy).getByRole("link", { name: /Silver ETF/ }).getAttribute("title")).toMatch(/· SILVERBEES$/);   // the code and the full name on hover
     expect(within(fy).getByRole("link", { name: /Ador Fontech/ }).getAttribute("href")).toBe("/stocks/526443");
   });
   it("the four tiles: Nifty 50, Asia (its close date), US last night, FII · DII on the day with words; each has an (i)", async () => {
@@ -156,7 +157,7 @@ describe("05 Market brief · the section (task #748 P4)", () => {
     expect(FD_OWN.brief?.has("worldbrief")).toBe(true);
     expect(FD_TOUR.map((s) => s.at)).toEqual(["#fd-five", "#fd-money", "#fd-brief", "#fd-sbar"]);
     const dash = read("pages/Dashboard.tsx");
-    expect(dash).toContain('{r.id === "brief" && <BriefBody money={money} week={week} rows={rows} onMoney={() => jump("money")} />}');
+    expect(dash).toContain('{r.id === "brief" && <BriefBody money={moneyAll} week={week} rows={rows} onMoney={() => jump("money")} />}');   // all portfolios (18 Dec, point 1)
     expect(dash).toContain('{deskOpen && <a role="menuitem" href="/world/brief">Open the India pre-open brief</a>}');
     const css = read("components/dashboard/fd/fd.css"), block = css.slice(css.indexOf("Task #748 P4 (pack 01 §05)"));
     expect(block).toContain(".fd .fd-btiles > .fd-btile { flex: 0 0 74%; scroll-snap-align: start; }");   // phone: a swipe row
