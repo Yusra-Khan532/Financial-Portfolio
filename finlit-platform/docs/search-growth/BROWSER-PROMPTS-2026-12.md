@@ -19,7 +19,7 @@
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | Done 13 Dec 2026: the setting is off and the card works; page titles fixed in task #692 | 20 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: **submitted by the founder at 17:15 IST, in review** (icon default, self-test not confirmed; statement 5 ticked while the old tool descriptions were live: tasks #717 and #719). Auto-approved 13 Dec 17:17 IST as a community connector. Part A3 **done 14 Dec 2026 (~06:00 IST)**: synced from the server (21 tools), icon `?v=717` accepted, saved; status Approved, **not published; the founder decided on 17 Dec: publish after part A4 shows FinLit answering the quarterly question**; email to the directory team sent. Self-test: "TCS latest quarter" still went to web search (no FinLit tool), so the server's text now names what it holds (PR #1677); **part A4** syncs again once that is live. Part B 13 Dec: **upload refused**, no verified developer identity; again after the founder's OpenAI identity check | 30 min |
-| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel). P5-B brand search done 18 Dec 2026 (tasks #755, #756). | 10 min |
+| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel). P5-B brand search done 18 Dec 2026 (tasks #755, #756). P5-C to P5-H done 18 Dec 2026: one description, the same links and numbers on YouTube, Crunchbase, LinkedIn and X; Wellfound live; Tracxn submitted (claim it once added); X birth date set to "Only you". | 10 min |
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
 | P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments (P11-B) done 18 Dec 2026: 18 rows. | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 (not live on 13 Dec 2026) | 20 min |
@@ -1631,6 +1631,16 @@ FINAL REPORT (plain text):
 - X: the two visibility settings before and after; whether the date fields were left untouched; anything that stopped you.
 - Anything that looked wrong or unexpected, word for word.
 ```
+
+  - *P5-H report (18 Dec 2026): done.*
+    - **YouTube: published** ("Changes published"), 979 of 1,000 characters.
+      - It now says "1,261 glossary terms with formulas and examples".
+      - It ends "Free to start, with paid plans for more. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI."
+      - The rest is unchanged: 5,800+ companies, 1,700+ funds and ETFs, FinLit Prism, the data sources.
+    - **X: no change needed.** Both birth date settings ("Month and day" and "Year") were already "Only you". The date fields were left untouched and nothing was saved.
+      - The "Born" line on the signed-in profile is the owner-only view, so the P5-B finding is closed.
+    - **LinkedIn** (from P5-G): the button "Visit website" goes to https://finlitventures.com.
+
 
 ## P12. Monthly check (first Monday of each month)
 
