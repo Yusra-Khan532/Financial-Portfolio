@@ -1100,6 +1100,7 @@ a written answer) and `counted: false`.
 | compare | "compare TCS and Infosys", "HDFC Bank vs ICICI Bank P/E" | the same, side by side in a table, same measures and periods; from FinLit's standard set (market cap, P/E, P/B, ROE, ROCE, net margin, 5-year sales and profit CAGR, debt/equity) a measure one company has no figure for (a bank's ROCE) is left out and named under the table |
 | faq | "How concentrated is the cement industry?" | the answer under that very question in the doc's "Questions people ask" (`<details><summary>` of the section's HTML, about 1,900 pairs) |
 | section | "What are the key risks for the cement industry?", "How does the cement industry make money?" | that doc's section of the topic (risks, growth drivers, how it makes money, policy, what changed, demand, dates ahead, indicators, terms, companies): its one-line answer and its table or sub-headings, the Full report where the plan opens it, else the Quick view |
+| calc (task #843) | "What is the EMI on a ₹50 lakh loan at 8.5% for 20 years?", "What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?" | the figures in the question alone, through the formula (`finlit/ask/calc.py`): SIP, lump sum, EMI, CAGR, present value, doubling time (rule of 72 and exact), gain needed after a loss, real return, a deal's IRR and multiple, a bond's yield to maturity, the duration estimate; the formula, the inputs and the assumptions are on the card, and it says it is not a forecast. No card when a figure the sum needs is missing (no rate: never an assumed return) or the question asks for advice |
 
 **When there is no card** (the written answer runs exactly as before): any word of the question the shape does not account for ("why", "should",
 "outlook", a period or filing, another country, a second topic), a follow-up (history), "Go deeper" (depth deep), the Answer check's test
@@ -1109,7 +1110,20 @@ advice (`service.reads_like_advice`). The lookup has 6 s; a card not ready in ti
 `/opt/finlit/.env.aws` switches cards off. With no model key at all (`docs/finlit-ai/NO-API.md`: "an answer: card (B3) -> ... never an error"), a first
 question is still answered by its card (and by the replies that never needed a model); anything else answers 503 "not_enabled", as before.
 
-**Shared cache.** Only Glossary and document cards are kept, in Redis `ask:card:c1:<tier>:<hash>`, by the Learn access tier (`free` or `paid`) and
+**Coverage, task #843 (18 Dec 2026).** Besides the calc shape: three or four Glossary terms side by side ("the difference between revenue, EBITDA,
+operating profit and net profit"; every one must be an entry), "What is A, and how is it different from B?", a shared last word ("growth and IDCW
+options" = growth option and IDCW), "with an example" only when the entry keeps one; company comparisons by theme ("compare TCS, Infosys and HCL
+Tech on growth, margins and valuation": growth = 5-year sales and profit CAGR, margins = operating and net margin, valuation = P/E, P/B, EV/EBITDA,
+also return ratios, profitability, debt), a theme measure one company lacks left out and named, a theme FinLit does not carry ("asset quality")
+no card; "revenue and profit growth over the last five years" = the 5-year CAGRs; India economy wording ("IIP growth last month", "unemployment
+rate in the latest labour force survey"). Measured with the same script: question bank 6 -> 27 of 596 (1.0% -> 4.5%; CALC 0 -> 10, CMP 2 -> 7,
+DEF 2 -> 5, FACT 2 -> 5), the 36 paraphrases 0 -> 0, everyday 51 of 51 as expected, lookups 47 of 48, no untraced figure. A calc card's result
+is worked out a second way in the script (month by month, or by bisection instead of the formula) and must match to 0.05%; all 27 bank cards were
+read against their question. Not done, on purpose: the "explain" questions and the paraphrases need a passage chosen and ranked (blocked on the
+re-ranker, #1793; F5 measured relevance 6 in 10, the bar is 9 in 10); questions about data FinLit does not hold (other countries' markets,
+analyst estimates, NPAs, fund flows) stay written answers.
+
+**Shared cache.** Only Glossary, document and calculation cards (the same for everyone) are kept, in Redis `ask:card:c1:<tier>:<hash>`, by the Learn access tier (`free` or `paid`) and
 the question's words, so the same card is never served across tiers; live figures (economy, company) are read on every ask, and the "Now:" and
 company lines are added after the kept card is read, never kept. The nightly job `ask-cards` (docs/JOBS.md) builds the cards of the 500 questions
 asked most in 90 days (the question memory and the Learn question log, by their words; topped up from the question bank when fewer were asked) for

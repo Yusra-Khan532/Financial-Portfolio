@@ -42,6 +42,7 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 from ..report_format import day_text, fmt_unit, time_ist
 from . import companies as C
 from .qbank import _LIVE, _STOP as QSTOP, _norm as qnorm, _stem
+from .calc import calc_card as _calc_card
 
 log = logging.getLogger("finlit.ask.cards")
 
@@ -148,7 +149,8 @@ def term_of(text: str) -> Optional[Dict[str, Any]]:
 _DEFINE = [re.compile(p, re.I) for p in (
     r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
     r"(?:\s*,?\s*(?:and\s+)?(?:how\s+(?:is\s+it|are\s+they|is\s+this)\s+(?:calculated|measured|computed|worked\s+out|read)|how\s+does\s+it\s+work|"
-    r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)))?\s*\??$",
+    r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
+    r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
     r"^what\s+does\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s+(?:mean|stand\s+for)\s*\??$",
     r"^(?:define|definition\s+of|meaning\s+of|explain\s+(?:the\s+)?(?:term|concept|meaning\s+of)|explain)\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s*\??$",
     r"^(?P<t>[^?]{2,60}?)\s+(?:meaning|definition|kya\s+(?:hota|hoti)\s+(?:hai|h)|kya\s+(?:hai|h))\s*\??$",
@@ -156,6 +158,8 @@ _DEFINE = [re.compile(p, re.I) for p in (
 _TERMS = [re.compile(p, re.I) for p in (
     r"^(?:what(?:'s|\s+is)\s+|explain\s+)?(?:the\s+)?difference\s+between\s+(?:an?\s+|the\s+)?(?P<a>[^?]{2,50}?)\s+and\s+(?:an?\s+|the\s+)?(?P<b>[^?]{2,50}?)\s*\??$",
     r"^(?P<a>[^?]{2,40}?)\s+(?:vs\.?|versus|v/s)\s+(?P<b>[^?]{2,40}?)\s*\??$",
+    r"^what\s+(?:is|are)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,50}?)\s*,?\s*and\s+how\s+(?:is\s+it|are\s+they|does\s+it\s+differ|do\s+they\s+differ)"
+    r"(?:\s+(?:different|differ))?\s+from\s+(?:an?\s+|the\s+)?(?P<b>[^?]{2,50}?)\s*\??$",
 )]
 
 
@@ -165,7 +169,7 @@ def define_term(question: str) -> Optional[Dict[str, Any]]:
         m = rx.match(q)
         if m:
             t = term_of(m.group("t"))
-            if t:
+            if t and (t.get("example") or not re.search(r"\bexample\b", q, re.I)):   # an example asked for and none kept: no card
                 return t
     return None
 
@@ -176,6 +180,11 @@ def two_terms(question: str) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:
         m = rx.match(q)
         if m:
             a, b = term_of(m.group("a")), term_of(m.group("b"))
+            if not a and " " in m.group("b").strip():   # a shared last word: "growth and IDCW options" = growth option, IDCW option
+                words = m.group("b").strip().split()
+                tail = words[-1]
+                a = term_of(f"{m.group('a')} {tail}") or term_of(f"{m.group('a')} {tail.rstrip('s')}")
+                b = b or term_of(" ".join(words[:-1]) + " " + tail.rstrip("s")) or term_of(" ".join(words[:-1]))
             if a and b:
                 return a, b             # the same entry for both ("CPI and WPI"): that entry explains both, as one definition
     return None
@@ -202,17 +211,40 @@ def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
             "subject": {"kind": "concept", "id": str(t.get("id") or "")[:80]}}
 
 
-def terms_card(a: Dict[str, Any], b: Dict[str, Any]) -> Dict[str, Any]:
+def terms_card(*ts: Dict[str, Any]) -> Dict[str, Any]:
+    """Two to four Glossary entries side by side."""
     def cell(s: Any) -> str:
         return " ".join(str(s or "—").replace("|", "/").split())
     rows = [("What it is", "meaning"), ("Why it matters", "why"), ("How to read it", "how")]
-    if a.get("formula") or b.get("formula"):
+    if any(t.get("formula") for t in ts):
         rows.append(("Formula", "formula"))
-    lines = [f"{a.get('term')} and {b.get('term')}, side by side from the FinLit Glossary. [{GLOSSARY_SOURCE}]",
-             f"| | {cell(a.get('term'))} | {cell(b.get('term'))} |", "|---|---|---|"]
-    lines += [f"| {name} | {cell(a.get(k))} | {cell(b.get(k))} |" for name, k in rows]
-    return {"kind": "terms", "text": "\n".join(lines), "pages": [_gloss_link(a), _gloss_link(b)], "sources": ["lookup_glossary"], "shared": True,
-            "subject": {"kind": "concept", "id": str(a.get("id") or "")[:80]}}
+    names = [str(t.get("term")) for t in ts]
+    lines = [f"{', '.join(names[:-1])} and {names[-1]}, side by side from the FinLit Glossary. [{GLOSSARY_SOURCE}]",
+             "| | " + " | ".join(cell(n) for n in names) + " |", "|---|" + "---|" * len(ts)]
+    lines += [f"| {name} | " + " | ".join(cell(t.get(k)) for t in ts) + " |" for name, k in rows]
+    return {"kind": "terms", "text": "\n".join(lines), "pages": [_gloss_link(t) for t in ts], "sources": ["lookup_glossary"], "shared": True,
+            "subject": {"kind": "concept", "id": str(ts[0].get("id") or "")[:80]}}
+
+
+_MANY = re.compile(r"^(?:(?:what(?:'s|\s+is|\s+are)\s+|explain\s+)?(?:the\s+)?differences?\s+between|compare)\s+(?P<l>[^?]{5,160}?)\s*[?.]?$", re.I)
+
+
+def many_terms(question: str) -> Optional[List[Dict[str, Any]]]:
+    """Three or four Glossary entries a question asks to tell apart ("the difference between revenue, EBITDA, operating profit and net
+    profit"): every one must be a Glossary entry, each a different one, and nothing else asked. Pure over the data file: tested."""
+    m = _MANY.match(" ".join((question or "").split()))
+    if not m:
+        return None
+    parts = [p.strip() for p in re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+", m.group("l")) if p.strip()]
+    if not 3 <= len(parts) <= 4:
+        return None
+    out: List[Dict[str, Any]] = []
+    for p in parts:
+        t = term_of(re.sub(r"^(?:an?|the)\s+", "", p, flags=re.I))
+        if not t or any(t.get("id") == o.get("id") for o in out):
+            return None
+        out.append(t)
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ the Learn library (docs, FAQ pairs)
@@ -486,7 +518,14 @@ _PHRASES = sorted(((C.norm(p), k) for k, _, ps in METRICS for p in ps), key=lamb
 WHERE = {k: w for k, w, _ in METRICS}
 LOOKUP_FILL = {w for w in """what whats is are was the a an of for s current currently latest today todays now right at moment how much its company
 stock share shares and & ltd limited tell me give show please value figure ratio on in compare comparison versus vs v between with both kya hai h kitna
-batao find check nse bse india rs inr side by its their""".split()}
+batao find check nse bse india rs inr side by its their were""".split()}
+# Theme words for a comparison ("compare TCS, Infosys and HCL Tech on growth, margins and valuation"): each brings the measures FinLit's report
+# shows for that theme; a theme measure blank for one company is left out and named, as long as one measure of every theme asked remains.
+THEMES: Dict[str, Tuple[str, ...]] = {
+    "growth": ("revenue_cagr_5y", "profit_cagr_5y"), "margins": ("operating_margin", "net_margin"), "margin": ("operating_margin", "net_margin"),
+    "profitability": ("operating_margin", "net_margin", "roe"), "valuation": ("pe", "pb", "ev_ebitda"), "valuations": ("pe", "pb", "ev_ebitda"),
+    "return ratios": ("roe", "roce"), "returns on capital": ("roe", "roce"), "leverage": ("debt_to_equity",), "debt": ("debt_to_equity",),
+}
 _COMPARE_WORD = re.compile(r"\b(compare|comparison|versus|vs\.?|v/s|between|against|side by side)\b", re.I)
 
 
@@ -496,6 +535,8 @@ class Ask:
     metrics: List[str]
     compare: bool
     chosen: bool = True        # the measures were named in the question (False: FinLit's standard comparison set)
+    optional: Tuple[str, ...] = ()      # measures a theme word brought in ("margins", "valuation"): one blank for a company is left out and named
+    dropped: Tuple[str, ...] = ()       # set by settle(): the optional measures left out
 
 
 def figures_ask(question: str, names: List[Tuple[str, str, bool]], symbols: set) -> Optional[Ask]:
@@ -519,6 +560,12 @@ def figures_ask(question: str, names: List[Tuple[str, str, bool]], symbols: set)
             q = q.replace(f" {alias} ", " ")
     for sym in found:
         q = re.sub(rf"\s{re.escape(sym.lower())}s?\s", " ", q)
+    # "revenue and profit growth over the last five years" = the 5-year sales and profit CAGR the report shows
+    q = re.sub(r"\s(sales|revenue) (?:and|&) profit growth\s", r" \1 growth profit growth ", q)
+    five = re.search(r"\s(?:over |in )?(?:the )?(?:last|past) (?:five|5) years\s", q)
+    if five:
+        q = q.replace(five.group(0), " ")
+        q = re.sub(r"(?<=\s)(sales|revenue|profit) growth(?=\s)", r"5 year \1 growth", q)
     metrics: List[str] = []
     q0, at = q, {}
     for phrase, key in _PHRASES:
@@ -527,10 +574,28 @@ def figures_ask(question: str, names: List[Tuple[str, str, bool]], symbols: set)
             if key not in metrics:
                 metrics.append(key)
                 at[key] = q0.find(f" {phrase} ")
+    themes: List[Tuple[str, ...]] = []
+    if len(found) >= 2:                       # theme words only in a comparison
+        seen: List[Tuple[int, Tuple[str, ...]]] = []
+        for word in sorted(THEMES, key=len, reverse=True):
+            while f" {word} " in q:
+                seen.append((q.find(f" {word} "), THEMES[word]))
+                q = q.replace(f" {word} ", " " * (len(word) + 1), 1)      # same length, so later positions hold
+        for _, group in sorted(seen):                       # in the order the question names them
+            if group not in themes:
+                themes.append(group)
     metrics.sort(key=lambda k: at.get(k, 0))                 # in the order the question asks them
+    optional: List[str] = []
+    for group in themes:
+        for k in group:
+            if k not in metrics:
+                metrics.append(k)
+                optional.append(k)
     left = [w for w in q.split() if w not in LOOKUP_FILL and not (w.endswith("s") and w[:-1] in LOOKUP_FILL)]
     if left:
         return None
+    if themes:
+        return Ask(found, metrics[:10], True, chosen=True, optional=tuple(optional), dropped=())
     compare = len(found) >= 2
     if compare and not metrics and not _COMPARE_WORD.search(question):
         return None
@@ -628,6 +693,12 @@ def settle(ask: Ask, rows: Sequence[Optional[Dict[str, Any]]]) -> Optional[Ask]:
     gone = [k for k in ask.metrics if any(k in (r or {}).get("missing", []) for r in rows)]
     if not gone:
         return ask
+    if ask.optional and not set(gone) - set(ask.optional):
+        kept = [k for k in ask.metrics if k not in gone]
+        themes = {g for g in THEMES.values() if set(g) & set(ask.optional)}
+        if kept and all(set(g) & set(kept) for g in themes):
+            return Ask(ask.symbols, kept, ask.compare, chosen=True, optional=ask.optional, dropped=tuple(gone))
+        return None
     if ask.chosen:
         return None
     kept = [k for k in ask.metrics if k not in gone]
@@ -662,6 +733,7 @@ def figures_card(rows: List[Dict[str, Any]], ask: Ask) -> Dict[str, Any]:
             if c[3] not in srcs:
                 srcs.append(c[3])
     left_out = [(k, [r["symbol"] for r in rows if k in r.get("missing", [])]) for k in COMPARE_SET if not ask.chosen and k not in ask.metrics]
+    left_out += [(k, [r["symbol"] for r in rows if k in r.get("missing", [])]) for k in ask.dropped]
     left_out = [(k, who) for k, who in left_out if who]
     if left_out:
         lines.append("Not shown: " + "; ".join(f"{LABELS.get(k) or _label_of(k)} (FinLit's report has no figure for {', '.join(who)})" for k, who in left_out) + ".")
@@ -682,7 +754,8 @@ INDICATORS: List[Tuple[str, Tuple[str, ...]]] = [
     ("wpi", ("wpi inflation rate", "wpi inflation", "wholesale inflation rate", "wholesale inflation", "wholesale price inflation", "wholesale price index", "wpi")),
     ("gdp", ("gdp growth rate", "gdp growth", "real gdp growth", "economic growth rate", "economic growth", "growth rate of the economy")),
     ("iip", ("iip growth", "iip", "industrial production growth", "industrial production", "industrial output", "index of industrial production")),
-    ("unemployment", ("unemployment rate", "unemployment", "jobless rate")),
+    ("unemployment", ("unemployment rate in the latest periodic labour force survey", "unemployment rate in the latest labour force survey",
+                      "unemployment rate", "unemployment", "jobless rate")),
     ("fx_reserves", ("foreign exchange reserves", "forex reserves", "fx reserves", "foreign reserves")),
     ("usdinr", ("rupee dollar exchange rate", "dollar rupee exchange rate", "rupee dollar rate", "dollar rupee rate", "usd inr rate", "usd inr", "usdinr",
                 "inr usd", "rupee against the dollar", "rupee versus dollar", "rupee vs dollar", "rupee per dollar", "rupee per us dollar", "dollar rate",
@@ -693,7 +766,7 @@ INDICATORS: List[Tuple[str, Tuple[str, ...]]] = [
 ]
 _IND_PHRASES = sorted(((C.norm(p), k) for k, ps in INDICATORS for p in ps), key=lambda x: -len(x[0]))
 ECON_FILL = LOOKUP_FILL | {w for w in """india indias indian rbi rate rates current today now latest level levels in s country nation economy economy's
-official reading figure month this week year how high low""".split()}
+official reading figure month this week year how high low last quarter was were large big growth""".split()}
 
 
 def economy_ask(question: str) -> List[str]:
@@ -790,12 +863,15 @@ def glossary_card(question: str) -> Optional[Dict[str, Any]]:
     pair = two_terms(question)
     if pair:
         return passes_guard(define_card(pair[0]) if pair[0].get("id") == pair[1].get("id") else terms_card(*pair))
+    many = many_terms(question)
+    if many:
+        return passes_guard(terms_card(*many))
     return None
 
 
 async def document_card(conn: Any, question: str, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
     """A card from the Glossary or the Learn docs only (the same for every member of a tier): define, terms, faq or section."""
-    return glossary_card(question) or await library_card(conn, question, levels)
+    return passes_guard(_calc_card(question)) or glossary_card(question) or await library_card(conn, question, levels)
 
 
 async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
@@ -853,6 +929,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     except Exception:
         card = None
     fresh = card is None
+    if card is None:
+        card = passes_guard(_calc_card(question))
     if card is None:
         card = glossary_card(question)
     if card is None:

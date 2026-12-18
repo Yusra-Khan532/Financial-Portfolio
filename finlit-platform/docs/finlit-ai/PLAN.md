@@ -328,6 +328,14 @@ asked for again on the task when a measurement shows it is needed.
   (`scripts/ask_cards_eval.py`): question bank 6 of 596 (1.0%), everyday set 37 of 51 with 51 of 51 outcomes as expected, company lookups 47 of
   48, every figure traced to its source. Open: the live share from the logs (the job's first night and the scorecard's counters); widening to
   more shapes (fund and ETF figures, results of a quarter) where the logs show demand
+  Coverage raised (task #843, Track F): calculation cards (`ask/calc.py`: SIP, lump sum, EMI, CAGR, present value, doubling time, recovery
+  after a loss, real return, deal IRR and multiple, bond YTM, duration estimate; only with every figure in the question, the formula and
+  assumptions shown, each result re-worked a second way in the eval), three or four Glossary terms side by side, "A, and how is it different
+  from B", a shared last word ("growth and IDCW options"), company comparisons by theme ("on growth, margins and valuation"), 5-year growth
+  wording, more India economy wording. Measured: question bank 6 -> 27 of 596 (1.0% -> 4.5%), every card traced or re-worked; the 36 paraphrases
+  0 -> 0; everyday 51 of 51 as expected; lookups 47 of 48. Open, blocked on the re-ranker (#1793): the 168 "explain" questions and the 36
+  paraphrases (a passage has to be chosen; F5 reached relevance 6 in 10, the bar is 9); not FinLit data (global markets, estimates, NPAs,
+  flows): stay written answers; Glossary entries missing for bank terms (fiscal policy, PPF, EPF, NPS, NRE/NRO, REIT, InvIT, contango, ...)
 - [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
   Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
   customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the
