@@ -90,12 +90,12 @@ OVERLAP: List[Dict[str, str]] = [
      "source": "FinLit pack v44, financial services ('Holding company for Bajaj Finance and Bajaj insurance'); Bajaj Finserv's consolidated results"},
     {"leave_out": "WAAREERTL", "inside": "WAAREEENER",
      "why": "Waaree Renewable Technologies is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-     "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: "
-               "https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"},
+     "source": "Waaree Renewable Technologies' own results filing, page 1 ('(A subsidiary of Waaree Energies Limited)'), on its own site: "
+               "https://waareertl.com/upload/media/outcome_1792560934.pdf"},
     {"leave_out": "WAAREEINDO", "inside": "WAAREEENER",
      "why": "Indosolar is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-     "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: "
-               "https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"},
+     "source": "Indosolar's own Annual Report 2025-26, page 2 ('A Subsidiary of Waaree Energies Limited') and page 61, on its own site: "
+               "https://www.indosolar.co.in/upload/media/17th_annual_report_1786440999.pdf"},
     {"leave_out": "BAJAJHFL", "inside": "BAJFINANCE",
      "why": "Bajaj Housing Finance is a subsidiary of Bajaj Finance (86.70% at 31 Mar 2026): Bajaj Finance's consolidated results include it.",
      "source": "Bajaj Finance, consolidated financial statements FY26 (annual report 2025-26), page 22, note on the basis of consolidation: "
@@ -158,8 +158,8 @@ OVERLAP: List[Dict[str, str]] = [
 GONE: List[Dict[str, str]] = [
     {"symbol": "IWEL", "into": "INOXWIND",
      "why": "Inox Wind Energy was merged into Inox Wind (effective 13 Jun 2025); its results stop at Jan-Mar 2025.",
-     "source": "Inox Wind Energy's disclosure of the scheme's effective date, NSE, 13 Jun 2025: "
-               "https://nsearchives.nseindia.com/corporate/IWEL_13062025223553_IWEL_Disclosure_Effective_Date.pdf"},
+     "source": "Inox Wind's Annual Report 2025-26, page 108 ('the Scheme became effective from 13th June 2025'), on its own site: "
+               "https://inoxwind.com/uploads/2026/9/639238782788619842_Inox-Wind-Limited_Annual-Report0109.pdf"},
     {"symbol": "ISEC", "into": "ICICIBANK",
      "why": "ICICI Securities was delisted on 24 Mar 2025 under its scheme of arrangement with ICICI Bank and became a wholly-owned subsidiary of "
             "the bank; its results stop at Jan-Mar 2025.",
@@ -172,9 +172,10 @@ GONE: List[Dict[str, str]] = [
                "Company with effect from November 01, 2025': "
                "https://www.allcargologistics.com/cms/quarterly-earning-reports/November2026/gbu01AvhwxonYncMEaG5.pdf; found by A3 batch 5 (task #824)"},
     {"symbol": "PEL", "into": "PIRAMALFIN",
-     "why": "Piramal Enterprises merged into Piramal Finance (effective 16 Sep 2025; record date 23 Sep 2025, from which it stopped trading).",
-     "source": "Piramal Finance's Regulation 51 intimation of 16 Sep 2025 ('PEL is merged with the Company and dissolved without being wound up'): "
-               "https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/composite-scheme-of-arrangement-2024/regulation-51-disclosure-effective-date-pfl-s.pdf"},
+     "why": "Piramal Enterprises has not traded since 22 Sep 2025, its last close in FinLit's prices; the filings on its merger with Piramal Finance "
+            "sit on sites that refuse automated reads, so the merger itself is not quoted here.",
+     "source": "FinLit's own price store: /api/stocks/PEL, dataQuality.priceAsOf 2025-09-22 (read 18 Dec 2026): "
+               "https://finlitventures.com/api/stocks/PEL"},
     {"symbol": "GSPL", "into": "GUJGASLTD",
      "why": "Gujarat State Petronet was amalgamated into Gujarat Gas (now Gujarat Energy) under the composite scheme, effective 1 May 2026; its "
             "shares were suspended from trading from 12 May 2026.",
