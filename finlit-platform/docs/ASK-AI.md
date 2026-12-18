@@ -693,7 +693,8 @@ page, and answers from those articles.
   each article kept (`cost_micro`); `DOC_ARTICLE_MODEL` changes the writer; without `ANTHROPIC_API_KEY` nothing is written.
 - **FinLit AI reads them first**: `search_documents` returns `articles`, the checked article of the (up to two) documents its best pages come
   from, as section, point and page; the model cites a point like a page.
-- Tests: `backend/tests/test_ask_620.py`.
+- **The same evening (task #768, plan C2)**: the `filing-day` job (`finlit/filingday.py`, docs/JOBS.md) reads a new results filing, presentation or transcript of the 500 largest companies as soon as FinLit stores it (outside market hours), and asks this writer for its article at once (`articles.run(links=...)`, the same caps), so FinLit AI can cite it the same evening; its industry's Learn "What changed" gets a line too.
+- Tests: `backend/tests/test_ask_620.py`, `backend/tests/test_filing_day_768.py`.
 
 ## The best pages re-ranked by a reader (task #622, the owner, 7 Dec 2026)
 
@@ -1130,3 +1131,23 @@ chat, never a test question, never again once answered (`clarified`):
 - *Which period*: a figure question with "this year" / "last year" (financial year April to March, calendar year, or the last 12 months) or
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
+
+## Memory and history (task #781, FinLit AI plan D18, 18 Dec 2026)
+
+**What FinLit AI remembers about you** (`ask/facts.py`, table `ai_member_facts`, migration 276): facts the member gives FinLit AI, in their own
+words, kept only when the member says so: "remember that I invest for 15 years", "note that my goal is my daughter's education in 2035",
+"please remember I avoid tobacco companies" in the chat (answered at once, without the model, not counted), or added in Account > FinLit AI.
+Nothing is ever inferred from questions.
+- Shown and editable in Account > FinLit AI (`components/AccountAiFacts.tsx`): each fact with its kind (goal, time horizon, risk, interest,
+  avoid, other) and where it came from; Edit, Delete, Add, "Delete all facts" with a confirm. "forget that I avoid tobacco" deletes the facts
+  that match; "forget everything you know about me" deletes all; "what do you remember about me?" lists them.
+- Used only in the member's own written answers, in the note with the question after the cached prefix, with the rule to use a fact only where
+  it helps describe and never to advise. An answer that read the facts is never kept in or served from the shared answer cache.
+- "Remember my FinLit AI questions" off: no new fact from the chat and none used; the kept ones stay listed until deleted.
+- At most 30 facts of 200 characters; a password, OTP, PIN or card number is never kept (`guard.find`, 422). Routes: `GET/POST/DELETE
+  /api/ask/facts`, `PATCH/DELETE /api/ask/facts/{id}` (signed in, Origin and CSRF; another member's fact answers 404).
+
+**Search over past chats**: Chat History has a search box. For a member whose questions are kept on the server, `GET /api/ask/history?q=` searches
+the member's own kept questions, their subjects and the key lines of the answers (case-insensitive; % and _ are plain characters), says how many
+match and shows the key line that matched under each question. This browser's own list is searched by its questions and by the conversations
+kept here (`lib/askChats`), answers included.
