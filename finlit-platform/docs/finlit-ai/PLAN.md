@@ -147,6 +147,7 @@ asked for again on the task when a measurement shows it is needed.
   FinLit AI shows the coverage. Job `doc-kpis` within $1.50 a day. Open: the live check and the first week's reads (values kept and dropped per
   industry); the deep report writers (A3) reading the table; the other 222 industries' measures
 - [ ] A5 live numbers and version trimming
+- [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
