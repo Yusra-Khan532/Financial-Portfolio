@@ -124,7 +124,8 @@ def test_free_memory_reads_cgroup_v2_v1_and_meminfo(tmp_path):
     (unlimited / "memory.current").write_text("5")
     mi = tmp_path / "meminfo"
     mi.write_text("MemTotal: 2048000 kB\nMemAvailable: 1024000 kB\n")
-    assert free_memory_mb(str(unlimited), str(mi)) == (1000, "meminfo")
+    assert free_memory_mb(str(unlimited), str(mi), reserve_mb=0) == (1000, "meminfo")
+    assert free_memory_mb(str(unlimited), str(mi)) == (750, "meminfo")                    # less the reserve for the website, database and Redis (250)
     v1 = tmp_path / "v1"
     (v1 / "memory").mkdir(parents=True)
     (v1 / "memory/memory.limit_in_bytes").write_text(str(512 * 1048576))
@@ -139,3 +140,27 @@ def test_real_resources_and_disk_are_readable():
     assert snap.free_mb > 0 and snap.load_per_cpu >= 0
     pct = disk_percent("/")
     assert pct is None or 0 <= pct <= 100
+
+
+def test_the_gate_never_counts_more_than_the_server_has_free(tmp_path):
+    """18 Dec 2026: the jobs container showed 500 MB of room while the server had 159 MB available; prism started into it and the website's sign-in
+    failed. The gate now takes the smaller of the container's room and the server's MemAvailable less the reserve."""
+    v2 = tmp_path / "v2"
+    v2.mkdir()
+    (v2 / "memory.max").write_text(str(800 * 1048576))
+    (v2 / "memory.current").write_text(str(300 * 1048576))
+    (v2 / "memory.stat").write_text("inactive_file 0\n")
+    starved = tmp_path / "starved"
+    starved.write_text("MemTotal: 1950720 kB\nMemAvailable: 162816 kB\n")             # 159 MB: the server on 18 Dec 06:50 IST
+    assert free_memory_mb(str(v2), str(starved)) == (0, "host"), "nothing to spare: a bulk job waits"
+    roomy = tmp_path / "roomy"
+    roomy.write_text("MemTotal: 1950720 kB\nMemAvailable: 1048576 kB\n")              # 1024 MB available: the container's own room decides
+    assert free_memory_mb(str(v2), str(roomy)) == (500, "cgroup2")
+    middle = tmp_path / "middle"
+    middle.write_text("MemTotal: 1950720 kB\nMemAvailable: 614400 kB\n")              # 600 MB available: 600 - 250 = 350 MB, less than the container's 500
+    assert free_memory_mb(str(v2), str(middle)) == (350, "host")
+    assert free_memory_mb(str(v2), str(middle), reserve_mb=100) == (500, "cgroup2")
+    bad = tmp_path / "bad"
+    bad.write_text("MemAvailable: lots kB\n")
+    assert free_memory_mb(str(v2), str(bad)) == (500, "cgroup2"), "an unreadable server figure never blocks the jobs"
+
