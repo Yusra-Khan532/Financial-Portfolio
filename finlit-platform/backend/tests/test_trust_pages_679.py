@@ -74,7 +74,7 @@ def test_describe_never_advise_on_every_word_of_the_trust_pages():
 
 
 def test_the_data_provider_is_named_only_where_the_site_already_names_it():
-    # the provider changes (docs/ops/DATA-SOURCE-CUTOVER.md); the Terms of use name it, and /data-sources points there instead of naming it again
+    # the provider changes on 20 Dec 2026 (docs/ops/DATA-SOURCE-CUTOVER.md), so the pages name none; the Terms of use say market data providers (task #847)
     text = json.dumps(seo_pages.TRUST)
     assert "FinEdge" not in text and "Upstox" not in text and "/legal/terms" in [x["to"] for x in seo_pages.TRUST["pages"]["data-sources"]["see"]]
     for name in ("NSE", "BSE", "SEBI", "RBI", "MoSPI", "AMFI", "NSDL"):
