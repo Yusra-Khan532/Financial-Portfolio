@@ -971,3 +971,27 @@ screens a whole index, through one public route that reads what FinLit already s
 - **Feedback**: Copy shows "Copied ✓"; a thumbs down on a FinLit AI answer asks Wrong data, Outdated, Didn't answer or Formatting, kept in
   `ai_feedback.reason` (migration 202) and shown in the administrators' list.
 - Tests: `frontend/src/components/AskUi628.test.tsx`, `aiFeedback628.test.tsx`, `backend/tests/test_ask_628.py`, `test_ai_feedback_366.py`.
+
+## The FinLit AI scorecard (task #761, 18 Dec 2026)
+
+Console > FinLit AI opens with the scorecard: the eight measures of `docs/finlit-ai/PLAN.md` ("every claim of better is one of these numbers"),
+from GET `/api/admin/ai-scorecard` (administrators only, never cached; `finlit/ask/scorecard.py`, `components/admin/AiScorecard.tsx`). Each row
+has its target, where it stands (target met, short of the target, part measured, not measured yet, not read just now), its number, the lines
+behind it, its date and where it comes from. Nothing is guessed: a measure FinLit does not record yet says so, and one store that does not answer
+is said on its own row only.
+
+| Measure | Read from |
+|---|---|
+| Figures without a source | the figure lines of every fresh answer and those with a source mark (`ask:served:<day>`, new), and the newest Answer check run; a proxy until step B4 traces each figure |
+| Correct figures | the newest correctness runs (task #617, sets `facts` and `indfin`); the test has no schedule yet |
+| Right page in the first 6 | the weekly retrieval test (`run:eval-doc-search`), the best way and every way |
+| Head-to-head | the newest run of the head-to-head set (`/api/jobs/ai-h2h-check`) against the other AI's 6 Dec counts; part measured while the set holds 13 of the 26 prompts |
+| Freshness | minutes from a filing reaching FinLit (`feed_items.created_at`) to its pages being searchable (`document_pages.passages_at`), filings read in 30 days |
+| Coverage | the deep reports (5 industries), companies with a deep document (0: step A4), companies named in the Learn pieces |
+| Cost | rupees per fresh answer (`ask_cost_log`, at FBIL's reference rate from the world data) and the share of answers served without a model (`ask:served:<day>`, new) |
+| Speed | seconds to the first words (`ask_cost_log.first_seconds`, new) and to the whole answer |
+
+New records written for it (docs/STORAGE.md, 18 Dec 2026): every answer counted by how it was served (fresh, cached, worked out from FinLit's
+data, the guard's reply, advice declined; test questions not counted) and the figure lines of fresh answers, one Redis hash a day kept 120 days;
+and the seconds to the first words of each fresh answer, a new column of the cost table. The listed questions answer in the browser and are not
+counted.

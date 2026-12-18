@@ -35,6 +35,7 @@ current in the same pull request as each step. How FinLit AI works today is in `
 | FinLit's own vectors, made by the night job `own-embed` on our server (no API); measured weekly beside Perplexity's | `ask/ownvec.py`, `own_vectors` | #759 |
 | Learn sections cut at their sub-headings (`ai_piece`), searched by keywords, company names and our vectors; in `/api/learn/ai`, `/api/learn/pieces` and `search_documents` | `learn/chunker.py` `pieces`, `learn/search.py` | #760 |
 | Deep sector report standard, fact builder, audit; 5 pilot reports | `docs/learn-deep/`, `scripts/deep_report_*.py` | #754 |
+| The scorecard: the eight measures below on one page (Console > FinLit AI), each from FinLit's own records or said to be not measured | `ask/scorecard.py`, `AiScorecard.tsx` | #761 |
 
 Measured gaps: the Learn docs have no meaning search; one AI piece per section (the 1,500-word company section is one piece); the answer, the
 embeddings and the re-ranker all need an outside API; documents are rewritten by hand; nothing checks the figures of a finished answer before it
@@ -127,7 +128,10 @@ asked for again on the task when a measurement shows it is needed.
   (`scripts/learn_piece_eval.py`): FinLit AI's read today reached the answer for 0, whole sections for 47 (2,101 words read), pieces by
   keywords and companies for 157 (743 words read), with our vectors too for 159 (694 words). Open: the live check; the website's question vector (`OWN_QUERY_VECTORS=on`) after the
   bigger server
-- [ ] Scorecard page
+- [ ] Scorecard page: built (task #761): Console > FinLit AI opens with the eight measures (GET /api/admin/ai-scorecard, `ask/scorecard.py`), each
+  read from what FinLit records with its date and source, or said to be not measured yet. New records for it: every answer counted by how it was
+  served and the figure lines of fresh answers (`ask:served:<day>`), and the seconds to the first words (`ask_cost_log.first_seconds`). Open: the
+  live check; the correctness test has no schedule (a weekly run is a next step, with its model cost measured first)
 - [ ] B4 answer figure check
 - [ ] A2 industry KPIs from filings
 - [ ] A5 live numbers and version trimming

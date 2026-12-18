@@ -45,3 +45,22 @@
 .acost-d { margin: 0 0 12px; }
 .acost-d summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 @media (max-width: 720px) { .aeng-modes, .aeng-modes:has(.aeng-m:nth-of-type(5)) { grid-template-columns: minmax(0, 1fr); } .acost-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Console > FinLit AI > Scorecard (task #761, components/admin/AiScorecard.tsx): the plan's eight measures, two to a row on a wide screen. */
+.asc-sum { margin: 0 0 12px; }
+.asc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+.asc-row { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--border); border-left-width: 4px; border-radius: var(--r-ctl); min-width: 0; }
+.asc-row.asc-met { border-left-color: var(--gain); } .asc-row.asc-short { border-left-color: var(--loss); } .asc-row.asc-partial { border-left-color: var(--gold); }
+.asc-row.asc-not_measured, .asc-row.asc-error { border-left-color: var(--muted); }
+.asc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.asc-head h3 { margin: 0; font-size: var(--ui-fs-h3); }
+.asc-chip { padding: 2px 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); font-size: var(--fs-12); white-space: nowrap; }
+.asc-chip-met { border-color: var(--gain); color: var(--gain); background: var(--gain-soft); }
+.asc-chip-short { border-color: var(--loss); color: var(--loss); background: var(--loss-soft); }
+.asc-chip-partial { border-color: var(--gold); color: var(--text); background: var(--gold-soft); }
+.asc-chip-not_measured, .asc-chip-error { color: var(--muted); }
+.asc-value, .asc-target, .asc-src { margin: 0; overflow-wrap: anywhere; }
+.asc-value b { font-variant-numeric: tabular-nums; }
+.asc-target, .asc-src { font-size: var(--fs-13); }
+.asc-lines { margin: 4px 0 0; padding-left: 18px; font-size: var(--fs-13); }
+.asc-lines li { margin: 2px 0; overflow-wrap: anywhere; }
+@media (max-width: 720px) { .asc-list { grid-template-columns: minmax(0, 1fr); } }
