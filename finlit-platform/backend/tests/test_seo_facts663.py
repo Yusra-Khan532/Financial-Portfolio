@@ -74,9 +74,10 @@ async def test_a_slim_build_keeps_its_record_with_the_peers_names():
     st = FakeStore()
     assert await seofacts.keep(st, "exind", "consolidated", snap) is True
     assert st.asked == [["PEERA", "PEERB"]] and "items" not in snap["peers"]
-    (q, (sym, statement, body)), = st.conn.calls
+    (q, (sym, statement, body, digest)), = st.conn.calls
     assert "INSERT INTO seo_facts" in q and "ON CONFLICT (symbol, statement) DO UPDATE" in q and (sym, statement) == ("EXIND", "consolidated")
     assert json.loads(body)["peers"] == [{"symbol": "PEERA", "name": "Peera Ltd"}, {"symbol": "PEERB", "name": "Peerb Ltd"}]
+    assert digest == seofacts.digest(json.loads(body))                       # task #664: what tells a changed company from a new price
 
 
 async def test_keeping_the_record_never_fails_the_load():
