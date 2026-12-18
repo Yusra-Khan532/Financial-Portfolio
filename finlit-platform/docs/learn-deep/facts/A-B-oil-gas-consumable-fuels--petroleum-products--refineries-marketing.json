@@ -857,7 +857,7 @@
     "measure": "diesel_retail_private_growth",
     "label": "Private marketers' diesel retail sales, Oct 2026 against Oct 2025 (down 42.1%)",
     "period": "Oct 2026",
-    "value": 42.1,
+    "value": -42.1,
     "unit": "per cent",
     "source_kind": "regulator_table",
     "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
