@@ -156,17 +156,17 @@
    }
   ],
   "split": {
-   "by": "FinLit's sub-industry label (the screener's 'sector' column)",
+   "by": "NSE's basic industry (company_classification, as /api/taxonomy/companies gives it)",
    "total": 162,
    "rows": [
     {
      "label": "Computers - Software & Consulting",
-     "companies": 41,
-     "value_cr": 2623072,
-     "value_text": "26,23,072",
-     "share_of_value_pct": 94.5,
-     "median_pe_ttm": 20.3,
-     "with_pe_ttm": 24,
+     "companies": 105,
+     "value_cr": 2662942,
+     "value_text": "26,62,942",
+     "share_of_value_pct": 95.9,
+     "median_pe_ttm": 20.9,
+     "with_pe_ttm": 26,
      "symbols": [
       "TCS",
       "INFY",
@@ -180,7 +180,9 @@
       "HEXT",
       "TATAELXSI",
       "KPITTECH",
+      "FRACTAL",
       "ZENSARTECH",
+      "526433",
       "BSOFT",
       "INTELLECT",
       "RATEGAIN",
@@ -191,122 +193,58 @@
       "63MOONS",
       "LATENTVIEW",
       "AURIONPRO",
+      "KODYTECH",
       "NINSYS",
+      "511144",
       "SAKSOFT",
       "SILVERTUC",
       "INFOBEAN",
       "ACCELYA",
-      "XCHANGING",
-      "SOFTTECH",
-      "INNOVANA",
-      "KSOLVES",
-      "MINDTECK",
-      "CYBERTECH",
-      "3IINFOLTD",
-      "EQUIPPP",
-      "TRIGYN",
-      "SECMARK",
-      "CALSOFT",
-      "RSSOFTWARE",
-      "CTE"
-     ]
-    },
-    {
-     "label": "Software Products",
-     "companies": 11,
-     "value_cr": 100664,
-     "value_text": "1,00,664",
-     "share_of_value_pct": 3.6,
-     "median_pe_ttm": 28.5,
-     "with_pe_ttm": 7,
-     "symbols": [
-      "OFSS",
-      "TANLA",
-      "MAPMYINDIA",
-      "RAMCOSYS",
-      "QUICKHEAL",
-      "NUCLEUS",
-      "SUBEXLTD",
-      "IRIS",
-      "GOLDTECH",
-      "VIRINCHI",
-      "XELPMOC"
-     ]
-    },
-    {
-     "label": "Computers Hardware & Equipments",
-     "companies": 1,
-     "value_cr": 559,
-     "value_text": "559",
-     "share_of_value_pct": 0.0,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
-     "symbols": [
-      "DCI"
-     ]
-    },
-    {
-     "label": "Not classified",
-     "companies": 109,
-     "value_cr": 51680,
-     "value_text": "51,680",
-     "share_of_value_pct": 1.9,
-     "median_pe_ttm": 59.8,
-     "with_pe_ttm": 3,
-     "symbols": [
-      "FRACTAL",
-      "526433",
-      "CAPILLARY",
-      "KODYTECH",
-      "TECHNVISN",
-      "511144",
-      "539682",
       "MCLOUD",
-      "BLUECLOUDS",
       "517286",
       "539724",
+      "XCHANGING",
+      "SOFTTECH",
       "TAC",
+      "INNOVANA",
+      "KSOLVES",
       "544610",
+      "MINDTECK",
       "CSM",
-      "544832",
       "XTGLOBAL",
-      "531525",
-      "ABMKNO",
+      "CYBERTECH",
+      "3IINFOLTD",
       "544361",
-      "VGINFOTECH",
       "544431",
       "SYSTANGO",
+      "EQUIPPP",
       "FIDEL",
       "543312",
+      "TRIGYN",
       "ALLETEC",
       "542770",
-      "508867",
       "544811",
       "544876",
+      "SECMARK",
       "544343",
+      "CALSOFT",
       "TECHLABS",
       "543351",
       "530457",
-      "AVANCE",
       "543976",
       "CANARYS",
       "544637",
       "EMPOWER",
-      "500389",
-      "538713",
-      "MOBILISE",
       "DELAPLEX",
-      "512093",
       "517429",
       "517170",
-      "526709",
+      "RSSOFTWARE",
+      "CTE",
       "CGVAK",
-      "526443",
       "PARAMATRIX",
       "CURAA",
       "ORCHASP",
       "517494",
-      "530175",
       "531677",
       "538923",
       "544388",
@@ -314,26 +252,73 @@
       "543938",
       "SATECH",
       "544505",
-      "TRUST",
       "531616",
-      "509040",
-      "531268",
       "QUICKTOUCH",
-      "531840",
       "540063",
       "538743",
       "531533",
       "MICROPRO",
-      "543578",
       "531980",
       "YUDIZ",
-      "530595",
-      "537985",
       "QUINTEGRA",
-      "538922",
-      "506935",
       "543282",
       "544625",
+      "540174",
+      "531825",
+      "531370",
+      "535657",
+      "541890",
+      "534659",
+      "543269",
+      "542923",
+      "543436",
+      "539383"
+     ]
+    },
+    {
+     "label": "Software Products",
+     "companies": 53,
+     "value_cr": 112333,
+     "value_text": "1,12,333",
+     "share_of_value_pct": 4.0,
+     "median_pe_ttm": 29.0,
+     "with_pe_ttm": 8,
+     "symbols": [
+      "OFSS",
+      "TANLA",
+      "MAPMYINDIA",
+      "CAPILLARY",
+      "TECHNVISN",
+      "RAMCOSYS",
+      "539682",
+      "QUICKHEAL",
+      "NUCLEUS",
+      "SUBEXLTD",
+      "BLUECLOUDS",
+      "IRIS",
+      "544832",
+      "531525",
+      "ABMKNO",
+      "VGINFOTECH",
+      "GOLDTECH",
+      "508867",
+      "VIRINCHI",
+      "AVANCE",
+      "XELPMOC",
+      "538713",
+      "MOBILISE",
+      "512093",
+      "526709",
+      "526443",
+      "530175",
+      "TRUST",
+      "509040",
+      "531268",
+      "531840",
+      "530595",
+      "537985",
+      "538922",
+      "506935",
       "532100",
       "538273",
       "523722",
@@ -341,20 +326,9 @@
       "532315",
       "532359",
       "532379",
-      "540174",
-      "531825",
-      "531370",
-      "530713",
       "532041",
       "531083",
-      "535657",
-      "541890",
       "532340",
-      "534659",
-      "543269",
-      "542923",
-      "543436",
-      "539383",
       "531794",
       "532444",
       "531396",
@@ -363,6 +337,21 @@
       "532403",
       "532336",
       "531738"
+     ]
+    },
+    {
+     "label": "Not classified",
+     "companies": 4,
+     "value_cr": 699,
+     "value_text": "699",
+     "share_of_value_pct": 0.0,
+     "median_pe_ttm": null,
+     "with_pe_ttm": 0,
+     "symbols": [
+      "DCI",
+      "500389",
+      "543578",
+      "530713"
      ]
     }
    ],
@@ -456,7 +445,8 @@
    "pe_ttm": 17.49,
    "pe_stored_vs_ttm_pct": 2.9,
    "pe_stored_differs": true,
-   "share_of_value_pct": 32.5
+   "share_of_value_pct": 32.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "INFY",
@@ -492,7 +482,8 @@
    "pe_ttm": 14.46,
    "pe_stored_vs_ttm_pct": 2.8,
    "pe_stored_differs": true,
-   "share_of_value_pct": 16.0
+   "share_of_value_pct": 16.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "HCLTECH",
@@ -528,7 +519,8 @@
    "pe_ttm": 21.26,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 14.0
+   "share_of_value_pct": 14.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "WIPRO",
@@ -564,7 +556,8 @@
    "pe_ttm": 14.11,
    "pe_stored_vs_ttm_pct": 2.8,
    "pe_stored_differs": true,
-   "share_of_value_pct": 6.7
+   "share_of_value_pct": 6.7,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TECHM",
@@ -600,7 +593,8 @@
    "pe_ttm": 33.12,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 6.6
+   "share_of_value_pct": 6.6,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "LTM",
@@ -636,7 +630,8 @@
    "pe_ttm": 23.81,
    "pe_stored_vs_ttm_pct": 2.9,
    "pe_stored_differs": true,
-   "share_of_value_pct": 4.5
+   "share_of_value_pct": 4.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "COFORGE",
@@ -672,7 +667,8 @@
    "pe_ttm": 50.76,
    "pe_stored_vs_ttm_pct": -12.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 3.6
+   "share_of_value_pct": 3.6,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "PERSISTENT",
@@ -708,7 +704,8 @@
    "pe_ttm": 54.24,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.5
+   "share_of_value_pct": 3.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "OFSS",
@@ -744,7 +741,8 @@
    "pe_ttm": 22.62,
    "pe_stored_vs_ttm_pct": 2.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 2.9
+   "share_of_value_pct": 2.9,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "MPHASIS",
@@ -780,7 +778,8 @@
    "pe_ttm": 23.03,
    "pe_stored_vs_ttm_pct": 4.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.7
+   "share_of_value_pct": 1.7,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "HEXT",
@@ -816,7 +815,8 @@
    "pe_ttm": 21.36,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.1
+   "share_of_value_pct": 1.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TATAELXSI",
@@ -852,7 +852,8 @@
    "pe_ttm": 35.35,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "KPITTECH",
@@ -888,7 +889,8 @@
    "pe_ttm": 28.43,
    "pe_stored_vs_ttm_pct": -2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "FRACTAL",
@@ -924,7 +926,8 @@
    "pe_ttm": 38.85,
    "pe_stored_vs_ttm_pct": 0.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "ZENSARTECH",
@@ -960,7 +963,8 @@
    "pe_ttm": 16.27,
    "pe_stored_vs_ttm_pct": 2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "526433",
@@ -996,7 +1000,8 @@
    "pe_ttm": 110.84,
    "pe_stored_vs_ttm_pct": 28.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TANLA",
@@ -1032,7 +1037,8 @@
    "pe_ttm": 14.07,
    "pe_stored_vs_ttm_pct": 9.4,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "BSOFT",
@@ -1068,7 +1074,8 @@
    "pe_ttm": 12.27,
    "pe_stored_vs_ttm_pct": 6.9,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "INTELLECT",
@@ -1104,7 +1111,8 @@
    "pe_ttm": 20.06,
    "pe_stored_vs_ttm_pct": 4.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "RATEGAIN",
@@ -1140,7 +1148,8 @@
    "pe_ttm": 26.57,
    "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SONATSOFTW",
@@ -1176,7 +1185,8 @@
    "pe_ttm": 13.12,
    "pe_stored_vs_ttm_pct": 5.0,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "NEWGEN",
@@ -1212,7 +1222,8 @@
    "pe_ttm": 17.6,
    "pe_stored_vs_ttm_pct": 5.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "MASTEK",
@@ -1248,7 +1259,8 @@
    "pe_ttm": 11.45,
    "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "MAPMYINDIA",
@@ -1284,7 +1296,8 @@
    "pe_ttm": 28.54,
    "pe_stored_vs_ttm_pct": -10.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "HAPPSTMNDS",
@@ -1320,7 +1333,8 @@
    "pe_ttm": 19.05,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "63MOONS",
@@ -1356,7 +1370,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "LATENTVIEW",
@@ -1392,7 +1407,8 @@
    "pe_ttm": 20.59,
    "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CAPILLARY",
@@ -1428,7 +1444,8 @@
    "pe_ttm": 59.75,
    "pe_stored_vs_ttm_pct": 2.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "AURIONPRO",
@@ -1464,7 +1481,8 @@
    "pe_ttm": 16.38,
    "pe_stored_vs_ttm_pct": 3.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "KODYTECH",
@@ -1495,7 +1513,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "NINSYS",
@@ -1531,7 +1550,8 @@
    "pe_ttm": 72.77,
    "pe_stored_vs_ttm_pct": 0.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TECHNVISN",
@@ -1562,7 +1582,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "RAMCOSYS",
@@ -1598,7 +1619,8 @@
    "pe_ttm": 77.27,
    "pe_stored_vs_ttm_pct": 1.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "511144",
@@ -1629,7 +1651,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SAKSOFT",
@@ -1660,7 +1683,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "539682",
@@ -1691,7 +1715,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "QUICKHEAL",
@@ -1727,7 +1752,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "SILVERTUC",
@@ -1758,7 +1784,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "NUCLEUS",
@@ -1794,7 +1821,8 @@
    "pe_ttm": 16.05,
    "pe_stored_vs_ttm_pct": 2.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "INFOBEAN",
@@ -1830,7 +1858,8 @@
    "pe_ttm": 16.26,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "ACCELYA",
@@ -1861,7 +1890,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "MCLOUD",
@@ -1892,7 +1922,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SUBEXLTD",
@@ -1928,7 +1959,8 @@
    "pe_ttm": 29.44,
    "pe_stored_vs_ttm_pct": -10.0,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "BLUECLOUDS",
@@ -1959,7 +1991,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "517286",
@@ -1990,7 +2023,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "539724",
@@ -2021,7 +2055,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "XCHANGING",
@@ -2052,7 +2087,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SOFTTECH",
@@ -2083,7 +2119,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TAC",
@@ -2114,7 +2151,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "DCI",
@@ -2145,7 +2183,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "INNOVANA",
@@ -2176,7 +2215,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "KSOLVES",
@@ -2207,7 +2247,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544610",
@@ -2238,7 +2279,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "IRIS",
@@ -2274,7 +2316,8 @@
    "pe_ttm": 43.5,
    "pe_stored_vs_ttm_pct": -20.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "MINDTECK",
@@ -2305,7 +2348,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CSM",
@@ -2336,7 +2380,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544832",
@@ -2367,7 +2412,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "XTGLOBAL",
@@ -2398,7 +2444,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CYBERTECH",
@@ -2429,7 +2476,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "3IINFOLTD",
@@ -2460,7 +2508,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531525",
@@ -2491,7 +2540,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "ABMKNO",
@@ -2522,7 +2572,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "544361",
@@ -2553,7 +2604,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "VGINFOTECH",
@@ -2584,7 +2636,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "544431",
@@ -2615,7 +2668,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SYSTANGO",
@@ -2646,7 +2700,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "EQUIPPP",
@@ -2677,7 +2732,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "GOLDTECH",
@@ -2713,7 +2769,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "FIDEL",
@@ -2744,7 +2801,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543312",
@@ -2775,7 +2833,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TRIGYN",
@@ -2806,7 +2865,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "ALLETEC",
@@ -2837,7 +2897,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "542770",
@@ -2868,7 +2929,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "508867",
@@ -2899,7 +2961,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "544811",
@@ -2930,7 +2993,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544876",
@@ -2961,7 +3025,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SECMARK",
@@ -2992,7 +3057,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544343",
@@ -3023,7 +3089,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CALSOFT",
@@ -3054,7 +3121,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TECHLABS",
@@ -3085,7 +3153,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "VIRINCHI",
@@ -3121,7 +3190,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "543351",
@@ -3152,7 +3222,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "530457",
@@ -3183,7 +3254,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "AVANCE",
@@ -3214,7 +3286,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "543976",
@@ -3245,7 +3318,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CANARYS",
@@ -3276,7 +3350,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544637",
@@ -3307,7 +3382,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "EMPOWER",
@@ -3338,7 +3414,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "XELPMOC",
@@ -3374,7 +3451,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "500389",
@@ -3405,7 +3483,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "538713",
@@ -3436,7 +3515,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "MOBILISE",
@@ -3467,7 +3547,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "DELAPLEX",
@@ -3498,7 +3579,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "512093",
@@ -3529,7 +3611,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "517429",
@@ -3560,7 +3643,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "517170",
@@ -3591,7 +3675,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "RSSOFTWARE",
@@ -3622,7 +3707,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CTE",
@@ -3653,7 +3739,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "526709",
@@ -3684,7 +3771,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "CGVAK",
@@ -3715,7 +3803,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "526443",
@@ -3746,7 +3835,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "PARAMATRIX",
@@ -3777,7 +3867,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CURAA",
@@ -3808,7 +3899,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "ORCHASP",
@@ -3839,7 +3931,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "517494",
@@ -3870,7 +3963,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "530175",
@@ -3901,7 +3995,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531677",
@@ -3932,7 +4027,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "538923",
@@ -3963,7 +4059,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544388",
@@ -3994,7 +4091,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "540143",
@@ -4025,7 +4123,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543938",
@@ -4056,7 +4155,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SATECH",
@@ -4087,7 +4187,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544505",
@@ -4118,7 +4219,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TRUST",
@@ -4149,7 +4251,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531616",
@@ -4180,7 +4283,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "509040",
@@ -4211,7 +4315,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531268",
@@ -4242,7 +4347,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "QUICKTOUCH",
@@ -4273,7 +4379,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531840",
@@ -4304,7 +4411,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "540063",
@@ -4335,7 +4443,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "538743",
@@ -4366,7 +4475,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531533",
@@ -4397,7 +4507,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "MICROPRO",
@@ -4428,7 +4539,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543578",
@@ -4459,7 +4571,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "531980",
@@ -4490,7 +4603,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "YUDIZ",
@@ -4521,7 +4635,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "530595",
@@ -4552,7 +4667,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "537985",
@@ -4583,7 +4699,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "QUINTEGRA",
@@ -4614,7 +4731,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "538922",
@@ -4645,7 +4763,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "506935",
@@ -4676,7 +4795,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "543282",
@@ -4707,7 +4827,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544625",
@@ -4738,7 +4859,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "532100",
@@ -4769,7 +4891,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "538273",
@@ -4800,7 +4923,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "523722",
@@ -4831,7 +4955,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "530839",
@@ -4862,7 +4987,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532315",
@@ -4893,7 +5019,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532359",
@@ -4924,7 +5051,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532379",
@@ -4955,7 +5083,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "540174",
@@ -4986,7 +5115,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531825",
@@ -5017,7 +5147,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531370",
@@ -5048,7 +5179,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "530713",
@@ -5079,7 +5211,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "532041",
@@ -5110,7 +5243,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531083",
@@ -5141,7 +5275,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "535657",
@@ -5172,7 +5307,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "541890",
@@ -5203,7 +5339,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "532340",
@@ -5234,7 +5371,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "534659",
@@ -5265,7 +5403,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543269",
@@ -5296,7 +5435,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "542923",
@@ -5327,7 +5467,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543436",
@@ -5358,7 +5499,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "539383",
@@ -5389,7 +5531,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531794",
@@ -5420,7 +5563,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532444",
@@ -5451,7 +5595,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531396",
@@ -5482,7 +5627,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532303",
@@ -5513,7 +5659,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532354",
@@ -5544,7 +5691,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532403",
@@ -5575,7 +5723,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532336",
@@ -5606,7 +5755,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531738",
@@ -5637,7 +5787,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   }
  ],
  "results_top": [

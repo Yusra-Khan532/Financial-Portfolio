@@ -122,7 +122,7 @@ asked for again on the task when a measurement shows it is needed.
 ## PROGRESS (keep current)
 - [ ] A1 pilot: 5 reports written and audited (PR #1707, 17-18 Dec 2026). Comparison against Multibagg done by the team (18 Dec 2026, task #766):
   8 faults, each now fixed where it starts with a check that fails if it returns (task #766): a bank's revenue named as interest earned with
-  other and total income beside it; the page date is the figures' date; the split by type of bank from the fact file, adding up (18+12+7+4=41);
+  other and total income beside it; the page date is the figures' date; the split by type of bank from NSE's basic industry in the fact file, adding up (19+12+9 and RBL Bank not yet classified = 41);
   one P/E basis (market value over the last four quarters' profit attributable to shareholders, `pe_ttm`, in the facts and every night; the
   stored P/E freezing is task #770); net profit named "attributable to shareholders"; cement sums leave out Grasim, The India Cements and ACC
   (one list, `learn/measures.py`, for the facts and the night); held sections listed for administrators (`/api/admin/learn/held`) and a live
@@ -147,7 +147,13 @@ asked for again on the task when a measurement shows it is needed.
   (Console > Data health > Features, "ask_figure_check_hold") until a week of counts shows how often a worked-out figure (a growth rate, a sum)
   would be cut. Open: the live check; switching the cut on from the counts; the scorecard (task #761) reading `ask:figcheck` for its
   "untraced figures" row beside the check runs
-- [ ] A2 industry KPIs from filings
+- [ ] A2 industry KPIs from filings: built (task #763): one table `company_kpis` by company, period and measure. The kept results filings,
+  presentations and call transcripts of the Banks, Cement, IT - Software, Pharma and Automobiles companies are read by the model for their
+  industry's measures (the plan's list, 39 measures in all), each value kept only with its quote on its page and its figure printed there, a unit
+  the measure takes and a named period before the filing; cash flow, capex and net debt for every company from the yearly statements (no model).
+  Read by FinLit AI with the document search and the Learn industry docs; `/api/kpis/company/<symbol>`, `/api/kpis/industry/<key>`; Console >
+  FinLit AI shows the coverage. Job `doc-kpis` within $1.50 a day. Open: the live check and the first week's reads (values kept and dropped per
+  industry); the deep report writers (A3) reading the table; the other 222 industries' measures
 - [ ] A5 live numbers and version trimming: built (task #764): 1,171 figures marked in the 5 deep reports (215 to 264 each; ranking sentences
   kept as written and dated), filled every night from the stored scores (`doc_figures`) for the page, the crawler page and FinLit AI; the
   sections no longer change with prices. Old section versions measured every night (`/api/admin/learn/versions`), taken out with a checked

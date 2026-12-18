@@ -50,7 +50,7 @@ const NAME = (n: string) => T544(({ "Company timeline": "News sentiments", "Conc
 const OFF_MENU = new Set(["/xirr-calculator", "/learn/fno-academy"]);
 const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe").replace("Glossary, F&O lessons, bookmarks", "Glossary, bookmarks");
 /** Pages added to the menus after the pack, each by its own task: task #535 (5 Dec 2026) adds the News Journal under News & filings. */
-const ADDED = new Set(["/news/journal", "/sip-pulse", "/world/sources", "/world/gauges", "/world/markets", "/learn", "/learn#industries", "/learn#economy"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources; task #581: FinLit gauges; task #588: World markets; task #640: the three Learn docs rows
+const ADDED = new Set(["/funds/compare", "/markets/block-bulk-deals", "/news/journal", "/sip-pulse", "/world/sources", "/world/gauges", "/world/markets", "/learn", "/learn#industries", "/learn#economy"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources; task #581: FinLit gauges; task #588: World markets; task #640: the three Learn docs rows
 /** Task #553 (header-menus.json, 6 Dec 2026, after the pack): Sector Pulse and Sector Rotation moved from Markets & economy to their own Sectors group
  *  (shown in Research, and after Analyse a company in the side menu); Markets today (/markets) joined Markets & economy as its first page, with the
  *  group's new line. Compared here without those changes, which are checked on their own below. */
@@ -121,12 +121,12 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     expect([tl.label, tl.sub, MENU_NEW.has(tl.to)]).toEqual([NAME(packTl.name), packTl.info, packTl.badge === "new"]);
   });
   it("51 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added; task #581: FinLit gauges added; task #588: World markets added), 53 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
-    expect(PAGES).toHaveLength(53);   // task #640: the three Learn docs rows; task #751 D1: F&O Academy off the menus
+    expect(PAGES).toHaveLength(55);   // task #640: the three Learn docs rows; task #751: D1 F&O Academy off the menus, B1 Compare funds and E1 Block and Bulk Deals on
     expect(PAGES.some((p) => p.to === "/learn/fno-academy")).toBe(false);
     expect(SEARCHABLE.some((p) => p.to === "/learn/fno-academy")).toBe(true);   // task #751 D1: off the menus, still found by search
-    expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Sector and industry docs", "Markets today", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges", "News Journal", "SIP Pulse", "Sector and economy docs"]);
+    expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Sector and industry docs", "Markets today", "Block and Bulk Deals", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges", "News Journal", "Compare funds", "SIP Pulse", "Sector and economy docs"]);   // task #751: Block and Bulk Deals, Compare funds
     expect(PAGES.some((p) => p.to === "/xirr-calculator")).toBe(false);
-    expect(SEARCHABLE).toHaveLength(56);
+    expect(SEARCHABLE).toHaveLength(58);   // task #751: Compare funds and Block and Bulk Deals added (F&O Academy stays searchable)
     expect(SUGGESTED_PAGES.map((p) => p.to)).toEqual(["/mf-portfolio", "/research", "/screener", "/results"]);
     // every page of the old menu is still in it (task #499 keeps every page reachable): the recent /xirr-calculator, Sharpe, Sortino and /timeline too
     const before = MENU.flatMap((g) => g.items.map((i) => i.to));

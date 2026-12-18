@@ -62,7 +62,7 @@ def test_a_sub_industry_is_never_its_whole_parent_industry():
 def test_a_group_splits_by_the_first_level_down_that_splits_it():
     assert groups.splits(groups.of(tree.by_id()[FS_MACRO])) == ["sector", "industry", "basic_industry"]
     assert groups.splits(groups.of(tree.by_id()[PRIVATE])) == []
-    cos = [{"symbol": s, "market_cap": v, "cls_sector": "Financial Services", "cls_industry": i, "cls_basic": b, "pe_ttm": 10.0}
+    cos = [{"symbol": s, "market_cap": v, "cls_sector": "Financial Services", "cls_industry": i, "basic_industry": b, "pe_ttm": 10.0}
            for s, v, i, b in (("A", 500, "Banks", "Private Sector Bank"), ("B", 300, "Finance", "Non Banking Financial Company (NBFC)"),
                               ("C", 200, "Banks", ""))]
     assert deep_report_facts.split_of(cos, "Financial Services", "sector") is None          # one sector: no split

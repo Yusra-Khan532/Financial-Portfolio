@@ -1,4 +1,4 @@
-"""Bulk, block and short-selling deals, as NSE published them (the `deals` job; served by finlit/dealsapi.py; page /news?desk=deals since task #727).
+"""Bulk, block and short-selling deals, as NSE published them (the `deals` job; served by finlit/dealsapi.py; page /markets/block-bulk-deals since task #751, before that /news?desk=deals).
 
     Bulk deal    a client's trades in one share on one day adding up to more than 0.5% of the company's listed shares, in the normal market;
                  the broker reports them the same day and the exchange publishes them after the close.
@@ -414,7 +414,7 @@ async def notify_follows(conn, ids: List[int]) -> int:
             lines.append(f"{r['symbol']}: {r['client'] or 'a client'} {'bought' if r['side'] == 'buy' else 'sold'} ({r['kind']}, {v}) on {r['day']:%d %b %Y}")
         syms = sorted({r["symbol"] for r in rows})
         title = f"New bulk or block deal{'s' if len(lines) > 1 else ''}: {', '.join(syms[:3])}{' and more' if len(syms) > 3 else ''}"
-        link = f"/news?desk=deals&q={syms[0]}" if len(syms) == 1 else "/news?desk=deals&period=1d"   # task #727: the deals desk of News & filings
+        link = f"/markets/block-bulk-deals?q={syms[0]}" if len(syms) == 1 else "/markets/block-bulk-deals?period=1d"   # task #751 E1: the deals' Markets page (older links redirect)
         await conn.execute("INSERT INTO notifications (user_id, symbol, kind, title, body, link, push) VALUES ($1, $2, 'alert', $3, $4, $5, false)",
                            uid, syms[0] if len(syms) == 1 else None, title[:200], ("\n".join(lines[:12]) + ("\n…" if len(lines) > 12 else ""))[:1000], link)
         n += 1

@@ -298,14 +298,14 @@ describe("empty states and loading: every blank says why", () => {
   });
 });
 
-describe("?view=deals: the bulk & block deals and the anchor lock-ins moved to News & filings (task #727)", () => {
-  it("the old address opens the deals desk of News & filings, its filters kept", () => {
-    render(<MemoryRouter initialEntries={["/ipo?view=deals&q=MPHASIS&period=30d"]}><Routes><Route path="/ipo" element={<IpoPage />} /><Route path="/news" element={<Where />} /></Routes></MemoryRouter>);
-    expect(screen.getByTestId("at").textContent).toBe("/news?desk=deals&q=MPHASIS&period=30d");
+describe("?view=deals: the bulk & block deals and the anchor lock-ins moved to News & filings (task #727), then to their Markets page (task #751 E1)", () => {
+  it("the old address opens the Block and Bulk Deals page, its filters kept", () => {
+    render(<MemoryRouter initialEntries={["/ipo?view=deals&q=MPHASIS&period=30d"]}><Routes><Route path="/ipo" element={<IpoPage />} /><Route path="/markets/block-bulk-deals" element={<Where />} /></Routes></MemoryRouter>);
+    expect(screen.getByTestId("at").textContent).toBe("/markets/block-bulk-deals?q=MPHASIS&period=30d");
   });
   it("the dashboard links to it from the source card", () => {
     page();
-    expect(screen.getByRole("link", { name: "Bulk & block deals →" }).getAttribute("href")).toBe("/news?desk=deals");
+    expect(screen.getByRole("link", { name: "Block and Bulk Deals →" }).getAttribute("href")).toBe("/markets/block-bulk-deals");
   });
 });
 

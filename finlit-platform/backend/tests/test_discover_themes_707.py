@@ -19,7 +19,7 @@ def test_a_theme_and_the_other_views_stay():
 
 def test_the_ipo_moves_still_join_their_query_after_the_view():
     assert seo.redirect_for("/ipo/all", "board=sme") == "/ipo?view=all&board=sme"
-    assert seo.redirect_for("/deals", "view=now&q=x") == "/news?desk=deals&q=x"   # task #727: the deals desk of News & filings
+    assert seo.redirect_for("/deals", "view=now&q=x") == "/markets/block-bulk-deals?q=x"   # task #751 E1: the deals' Markets page
 
 
 async def test_the_server_answers_301(site):

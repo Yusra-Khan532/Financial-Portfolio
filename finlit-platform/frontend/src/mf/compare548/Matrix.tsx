@@ -5,7 +5,7 @@
 import { Link } from "react-router";
 import { Icon } from "../../lib/icons";
 import { dateIN, nf } from "../../lib/format";
-import { GROUPS, PARTS, counted, diffFrom, leads, numOf, rankIn, sgn, type Fund, type GroupKey, type Row } from "../../lib/fundCompare548";
+import { GROUPS, PARTS, counted, diffFrom, leads, numOf, pctPlain, rankIn, sgn, type Fund, type GroupKey, type Row } from "../../lib/fundCompare548";
 import { Dot, Info, tip } from "./ui";
 import { Spark } from "./charts";
 import { capFirst } from "../../lib/dots";
@@ -17,6 +17,9 @@ export type MatrixProps = {
   picked: Fund[]; hl: number[]; gOpen: Partial<Record<GroupKey, boolean>>; panel: boolean; row: string;
   onGroup: (k: GroupKey) => void; onRow: (k: string, fromClick: boolean) => void; onAll: (open: boolean) => void; onUntick: (code: number) => void;
 };
+
+/** Rows whose value is words, not a figure: the pop-up shows the words themselves (task #751 B1 adds the category, manager and top holdings). */
+const TEXT_ROWS = new Set(["exit", "cat", "mgr", "top"]);
 
 function Lock() {
   return <span className="mfc-lock" title="The Mutual Fund Score is part of the Gold plan"><Icon name="lock" /><span>Gold</span></span>;
@@ -49,7 +52,9 @@ function Cell({ r, f, picked, hl, max }: { r: Row; f: Fund; picked: Fund[]; hl: 
   let inner: React.ReactNode = <span className={r.signed && typeof v === "number" ? (v < 0 ? "mfc-down" : v > 0 ? "mfc-up" : "") : ""}>{text}</span>;
   if (r.k === "score") inner = <span><b>{nf(v as number, 1)}</b> <small className={lblCls(f.score.label)}>{f.score.label}</small></span>;
   if (r.part != null) { const w = f.score.parts[r.part].word; inner = <span>{nf(v as number, 1)} {w && <small className={lblCls(w)}>{w}</small>}</span>; }
-  if (r.k === "exit") inner = <span className="mfc-clamp">{text}</span>;
+  if (r.k === "exit" || r.k === "mgr") inner = <span className="mfc-clamp">{text}</span>;
+  // task #751 B1: the largest holdings as a short list, each with its weight
+  if (r.k === "top") inner = <ol className="mfc-top751">{f.top.list.map((h) => <li key={h.name}><span>{h.name}</span><b>{pctPlain(h.pct)}</b></li>)}</ol>;
   if (r.k === "ov") inner = <span>{nf(v as number, 1)}% <small className={f.ov.band === "Low" ? "mfc-up" : f.ov.band === "High" ? "mfc-weak" : "mfc-amber"}>{f.ov.band?.toLowerCase()}</small><small className="mfc-sub">with {f.ov.partner}</small></span>;
   if (r.k === "ov") lines.push(...f.ov.pairs.map((p) => `With ${p.name}\t${nf(p.pct, 1)}%`));
   if (r.k === "uq" && f.uq.n != null) lines.push(`Stocks only it holds\t${f.uq.n}`);
@@ -57,7 +62,7 @@ function Cell({ r, f, picked, hl, max }: { r: Row; f: Fund; picked: Fund[]; hl: 
   if (val.source) lines.push(val.source);
   if (val.note) lines.push(val.note);
   const bar = r.bar && n != null && max ? <span className="mfc-mb"><i style={{ width: `${Math.max(3, (Math.abs(n) / max) * 100)}%`, background: f.color }} /></span> : null;
-  return <td className={cl + col} {...tip(`${f.short}: ${r.l}`, r.k === "exit" ? text : `Value\t${text}`, ...lines)}><div className="mfc-cv">{inner}{side}</div>{bar}</td>;
+  return <td className={cl + col} {...tip(`${f.short}: ${r.l}`, TEXT_ROWS.has(r.k) ? text : `Value\t${text}`, ...lines)}><div className="mfc-cv">{inner}{side}</div>{bar}</td>;
 }
 
 export function Matrix({ picked, hl, gOpen, panel, row, onGroup, onRow, onAll, onUntick }: MatrixProps) {

@@ -123,6 +123,31 @@ const EDITS = [
   ["app2", "const d=BR.days,W=640", "if(BR.days.length<2)return'<p class=\"faint sm\">The year of daily readings is not available just now.</p>';\n const d=BR.days,W=640", 1],
   ["app2", "${Math.round(s[2]/s[1]*100)}%</td><td class=\"num\">${Math.round(s[4]/s[5]*100)}%</td><td class=\"num\">${s[7]} / ${s[8]}", "${pcOf(s[2],s[1])}</td><td class=\"num\">${pcOf(s[4],s[5])}</td><td class=\"num\">${s[7]??'\u2013'} / ${s[8]??'\u2013'}", 1],
   ["app2", "const l2=d.map((r,k)=>`${k?", "const l2=d.map((r,k)=>[r,k]).filter(([r])=>r[4]!=null&&r[5]).map(([r,k],j)=>`${j?", 1],
+  // ---------- send-back of 18 Dec 2026 (Pranjal Jain; CHECKLIST section H) ----------
+  // H-1: the server sends X for a Micro cap (finlit/sizes.py, the site's four sizes); the preview knew only S, M and L, so 117 of 227 rows of
+  // "Inside a sector" read "undefined cap" and the Size filter had no Micro chip. Both now know all four, in the site's order.
+  ["app2", "const sizeW={S:'Small',M:'Mid',L:'Large'};", "const sizeW={S:'Small',M:'Mid',L:'Large',X:'Micro'};", 1],
+  ["app2", "const zc={L:a.filter(x=>x.size==='L').length,M:a.filter(x=>x.size==='M').length,S:a.filter(x=>x.size==='S').length};", "const zc={L:a.filter(x=>x.size==='L').length,M:a.filter(x=>x.size==='M').length,S:a.filter(x=>x.size==='S').length,X:a.filter(x=>x.size==='X').length};", 1],
+  ["app2", "[['L','Large'],['M','Mid'],['S','Small']].filter(z=>zc[z[0]])", "[['L','Large'],['M','Mid'],['S','Small'],['X','Micro']].filter(z=>zc[z[0]])", 1],
+  ["app2", "${x.size?` \u00b7 ${sizeW[x.size]} cap`:''}", "${sizeW[x.size]?` \u00b7 ${sizeW[x.size]} cap`:''}", 1],
+  // H-2: a company with no score reads "Not rated" only when the scores were read; when the server could not read them (META.notRead) it says so
+  ["app1", "const prismCell=v=>{if(v==null)return'<span class=\"pscore none\">Not rated</span>';", "const prismCell=v=>{if(v==null)return(META.notRead||[]).includes('prism')?'<span class=\"pscore none\" data-tip=\"The Prism scores could not be read just now; they are read again within a minute or two.\">Prism not loaded</span>':'<span class=\"pscore none\">Not rated</span>';", 1],
+  // H-4: a list never hides one row behind a button ("Show all 6" for the last of 6): with one more row than it shows, it shows them all (the
+  // preview's own rule for the +N more lists, a.length===n+1). cap() is that rule; more() shows its button only when two or more rows are hidden.
+  ["app1", "const more=(key,shown,total,label)=>total>shown||S.open[key]?", "const more=(key,shown,total,label)=>total>shown+1?", 1],
+  ["app2", "S.open[id+'all']?a.length:10", "cap(id+'all',10,a.length)", 1],
+  ["app2", "S.open.p2all?rows.length:10", "cap('p2all',10,rows.length)", 1],
+  ["app2", "S.open[key]?a.length:5", "cap(key,5,a.length)", 1],
+  ["app2", "S.open[pre+'rall']?a.length:8", "cap(pre+'rall',8,a.length)", 1],
+  ["app2", "S.open.p5all?a.length:6", "cap('p5all',6,a.length)", 1],
+  ["app2", "S.open.p6all?a.length:8", "cap('p6all',8,a.length)", 1],
+  ["app3", "S.open.r2all?rows.length:10", "cap('r2all',10,rows.length)", 1],
+  ["app3", "S.open.r3a?a.length:10", "cap('r3a',10,a.length)", 1],
+  //      the results cards' industries: three shown, "1 more industry" for a fourth; now four are shown and the button starts at five
+  ["app2", "S.open[k]?r.rs:r.rs.slice(0,3)", "S.open[k]||r.rs.length<=4?r.rs:r.rs.slice(0,3)", 2],
+  ["app2", "r.rs.length>3?", "r.rs.length>4?", 3],
+  //      the "Your sectors" strip beside Today fits as many rows as the column beside it is tall: one row left over is shown, not "Show the other 1"
+  ["app4", "const hid=rows.filter(r=>r.classList.contains('yx')).length;if(btn)", "let hid=rows.filter(r=>r.classList.contains('yx')).length;if(hid===1){rows.forEach(r=>r.classList.remove('yx'));hid=0;}if(btn)", 1],
 ];
 
 function apply(name, src, find, repl, times = 1) {
@@ -163,6 +188,7 @@ const on=(t,ev,fn,o)=>{t.addEventListener(ev,fn,o);OFF.push(()=>t.removeEventLis
 const every=(fn,ms)=>{const id=setInterval(fn,ms);TIMERS.add(id);return id;};
 const mine=el=>!!(el&&el.closest&&el.closest('.sector-pages'));
 const pcOf=(a,b)=>a==null||!b?'–':Math.round(a/b*100)+'%';
+const cap=(key,n,total)=>S.open[key]||total<=n+1?total:n;   /* H-4: one more row than a list shows is shown, not hidden behind a button */
 const lw=()=>S.who==='wl'?'watchlist':S.who==='both'?'portfolio and watchlist':'portfolio';
 /* Nothing to show for the member (task #753 decision; the pack has no such state): no shares in the chosen list, or none of them in an NSE sector. */
 function noneYet(inSec){const H=holdings(),other=S.who==='pf'&&WL.length?['wl','Show my watchlist ('+WL.length+')']:S.who==='wl'&&PF.length?['pf','Show my portfolio ('+PF.length+')']:null;

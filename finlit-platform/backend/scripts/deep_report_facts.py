@@ -12,7 +12,7 @@ Task #766 (the team's comparison of 18 Dec 2026) added, so a writer never has to
     it), from finlit/learn/measures.py;
   - `pe_ttm` per company (market value ÷ the last four quarters' profit attributable to shareholders, from the stored financials, the formula the
     nightly figures use) and `aggregate.pe_stored_differs` (where the screener's stored P/E differs by more than 2%: task #770);
-  - `aggregate.split`: the industry by FinLit's sub-industry label, with a "Not classified" row, adding up to the total;
+  - `aggregate.split`: the industry by NSE's basic industry, with a "Not classified" row, adding up to the total;
   - `aggregate.overlap`: the companies left out of every sum because another listed company of the industry already includes them;
   - `--prices-from <old facts>`: the companies and prices of the day a report was written, with today's results.
 Each figure carries the period it belongs to. A deep report may quote a number only if it appears in this file (scripts/deep_report_audit.py
@@ -103,7 +103,7 @@ def split_of(companies: List[Dict[str, Any]], industry: str, by: str = "basic_in
     table), from the same companies the total counts, so the rows always add up to it. A company without that level (blank, or the group's own
     name) is in a "Not classified" row. None when fewer than two labels split the group."""
     from finlit.learn import figures
-    field = {"sector": "cls_sector", "industry": "cls_industry", "basic_industry": "cls_basic"}[by]
+    field = {"sector": "cls_sector", "industry": "cls_industry", "basic_industry": "basic_industry"}[by]
     groups: Dict[str, List[Dict[str, Any]]] = {}
     for c in companies:
         lab = (c.get(field) or "").strip()
@@ -205,7 +205,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     for r in near:
         k = cls.get(r["symbol"]) or {}
         if groups.member(g, k):
-            now_rows[r["symbol"]] = dict(r, cls_basic=k.get("basic_industry"))
+            now_rows[r["symbol"]] = dict(r, basic_industry=k.get("basic_industry"))
     as_of = uni.get("as_of")
     if prices_from:        # task #766: the results and measures of today over the prices of the fact file the report was written from
         old = json.loads(prices_from.read_text(encoding="utf-8"))
@@ -221,7 +221,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     for r in rows:
         c = {k: r.get(k) for k in cols}
         c["market_cap_text"] = inr(r.get("market_cap"))
-        c.update({k: now_rows.get(r["symbol"], r).get(k) for k in ("cls_macro", "cls_sector", "nse_sector", "cls_industry", "nse_industry", "cls_basic")})
+        c.update({k: now_rows.get(r["symbol"], r).get(k) for k in ("cls_macro", "cls_sector", "nse_sector", "cls_industry", "nse_industry", "basic_industry")})
         companies.append(c)
 
     # the results of every company worth ₹100 Cr or more (their last four quarters' profit gives the P/E basis of point 4), in full for the largest `top`

@@ -1,0 +1,9 @@
+/* Task #751 E1 (Chinmay Jain, 16 Dec 2026, the change spec): the Block and Bulk Deals page (/markets/block-bulk-deals). The page uses News & filings'
+   own sheet (newsFilings/news-filings.css, .fn-root); this only lays the snapshot card that was in the News rail across the page's width: bulk and
+   block in the first column, "Largest this week" in the second, on a wide screen; one column on a phone. Scoped to .bbd751. */
+@media (min-width: 900px) {
+  .fn-root.bbd751 .bbd751-snap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 12px; align-items: start; }
+  .fn-root.bbd751 .bbd751-snap > :not(.bbd751-kind, .bbd751-largest) { grid-column: 1 / -1; }
+  .fn-root.bbd751 .bbd751-snap > .bbd751-kind { grid-column: 1; }
+  .fn-root.bbd751 .bbd751-snap > .bbd751-largest { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; padding-top: 0; border-top: 0; }
+}

@@ -729,12 +729,23 @@ async def ai_read(request: Request, id: str = "", q: str = ""):
             CITES[f"{out['to']}#{s['key']}"] = out.get("as_of") or ""
         while len(CITES) > 500:
             CITES.popitem(last=False)
+        kpi_table = None
+        try:    # task #763 (FinLit AI A2): the industry's KPIs from its companies' filings, beside the doc's own text
+            from ..ask import kpis as kpi_mod
+            key = kpi_mod.INDUSTRY.get(d.get("industry") or "")
+            if key:
+                kpi_table = kpi_mod.compact_industry(await kpi_mod.for_industry(conn, key, limit=25), limit=25)
+                if not kpi_table["companies"]:
+                    kpi_table = None
+        except Exception:
+            import logging
+            logging.getLogger(__name__).warning("learn ai: the industry KPIs could not be read", exc_info=True)
         await conn.execute("INSERT INTO doc_question_log (member_plan, question, routed_doc_id, sections_used, asked_from) VALUES ($1, $2, $3, $4, $5)",
                            access.doc_plan(ctx), (q or "")[:500], d["doc_id"], pick, "section:" + d["doc_id"] + "#" + pick[0] if pick else "page:" + d["doc_id"])
     return _json({"found": True, "doc": out["title"], "doc_id": d["doc_id"], "as_of": out.get("as_of"), "link": out["to"], "sections_picked": pick,
-                  "sections": rows, **({"pieces": best} if best else {}),
+                  "sections": rows, **({"pieces": best} if best else {}), **({"kpis": kpi_table} if kpi_table else {}),
                   "rule": "Name the doc, the section and the as-of date; give the figures as the page shows them; describe, never advise."
-                          + (" " + PIECE_RULE if best else "")})
+                          + (" " + PIECE_RULE if best else "") + (" " + kpi_mod.RULE if kpi_table else "")})
 
 
 PIECE_RULE = ("pieces: the parts of the docs (each sub-heading, company profile or question of a section) that answer the question best, Full "

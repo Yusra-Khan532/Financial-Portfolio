@@ -247,7 +247,8 @@
    "pe_ttm": 40.36,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 52.2
+   "share_of_value_pct": 52.2,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "GRASIM",
@@ -283,7 +284,8 @@
    "pe_ttm": 43.11,
    "pe_stored_vs_ttm_pct": 1.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": null
+   "share_of_value_pct": null,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "AMBUJACEM",
@@ -319,7 +321,8 @@
    "pe_ttm": 30.54,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 12.6
+   "share_of_value_pct": 12.6,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "SHREECEM",
@@ -355,7 +358,8 @@
    "pe_ttm": 53.17,
    "pe_stored_vs_ttm_pct": 2.4,
    "pe_stored_differs": true,
-   "share_of_value_pct": 12.4
+   "share_of_value_pct": 12.4,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "JKCEMENT",
@@ -391,7 +395,8 @@
    "pe_ttm": 40.7,
    "pe_stored_vs_ttm_pct": 2.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 5.7
+   "share_of_value_pct": 5.7,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "DALBHARAT",
@@ -427,7 +432,8 @@
    "pe_ttm": 50.91,
    "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.7
+   "share_of_value_pct": 3.7,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "ACC",
@@ -463,7 +469,8 @@
    "pe_ttm": 23.62,
    "pe_stored_vs_ttm_pct": 6.1,
    "pe_stored_differs": true,
-   "share_of_value_pct": null
+   "share_of_value_pct": null,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "RAMCOCEM",
@@ -499,7 +506,8 @@
    "pe_ttm": 29.57,
    "pe_stored_vs_ttm_pct": 4.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 2.6
+   "share_of_value_pct": 2.6,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "JSWCEMENT",
@@ -535,7 +543,8 @@
    "pe_ttm": 22.09,
    "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.5
+   "share_of_value_pct": 2.5,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "NUVOCO",
@@ -571,7 +580,8 @@
    "pe_ttm": 28.28,
    "pe_stored_vs_ttm_pct": 1.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.7
+   "share_of_value_pct": 1.7,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "INDIACEM",
@@ -607,7 +617,8 @@
    "pe_ttm": 66.6,
    "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": null
+   "share_of_value_pct": null,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "JKLAKSHMI",
@@ -643,7 +654,8 @@
    "pe_ttm": 22.05,
    "pe_stored_vs_ttm_pct": -1.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.0
+   "share_of_value_pct": 1.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "STARCEMENT",
@@ -679,7 +691,8 @@
    "pe_ttm": 18.77,
    "pe_stored_vs_ttm_pct": 1.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "BIRLACORPN",
@@ -715,7 +728,8 @@
    "pe_ttm": 12.54,
    "pe_stored_vs_ttm_pct": 2.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "PRSMJOHNSN",
@@ -751,7 +765,8 @@
    "pe_ttm": 13.34,
    "pe_stored_vs_ttm_pct": 57.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.7
+   "share_of_value_pct": 0.7,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "HEIDELBERG",
@@ -787,7 +802,8 @@
    "pe_ttm": 24.1,
    "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "MANGLMCEM",
@@ -823,7 +839,8 @@
    "pe_ttm": 24.54,
    "pe_stored_vs_ttm_pct": 3.8,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "ORIENTCEM",
@@ -859,7 +876,8 @@
    "pe_ttm": 11.9,
    "pe_stored_vs_ttm_pct": 6.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "UDAICEMENT",
@@ -895,7 +913,8 @@
    "pe_ttm": 136.61,
    "pe_stored_vs_ttm_pct": 47.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "KCP",
@@ -931,7 +950,8 @@
    "pe_ttm": 10.7,
    "pe_stored_vs_ttm_pct": 4.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "SAGCEM",
@@ -962,7 +982,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "SANGHIIND",
@@ -998,7 +1019,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "SHREDIGCEM",
@@ -1034,7 +1056,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "NCLIND",
@@ -1070,7 +1093,8 @@
    "pe_ttm": 8.17,
    "pe_stored_vs_ttm_pct": -20.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "DECCANCE",
@@ -1106,7 +1130,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "VISAKAIND",
@@ -1142,7 +1167,8 @@
    "pe_ttm": 4.13,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "SAURASHCEM",
@@ -1178,7 +1204,8 @@
    "pe_ttm": 59.79,
    "pe_stored_vs_ttm_pct": -4.0,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "BIGBLOC",
@@ -1209,7 +1236,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "SHIVACEM",
@@ -1240,7 +1268,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "ACL",
@@ -1271,7 +1300,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "APCL",
@@ -1302,7 +1332,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "UCL",
@@ -1333,7 +1364,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "SKCIL",
@@ -1364,7 +1396,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "539620",
@@ -1395,7 +1428,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "530977",
@@ -1426,7 +1460,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "500322",
@@ -1457,7 +1492,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "BVCL",
@@ -1488,7 +1524,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "KAKATCEM",
@@ -1519,7 +1556,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "530265",
@@ -1550,7 +1588,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "502133",
@@ -1581,7 +1620,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "531797",
@@ -1612,7 +1652,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "518011",
@@ -1643,7 +1684,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "518053",
@@ -1674,7 +1716,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "BURNPUR",
@@ -1705,7 +1748,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "531444",
@@ -1736,7 +1780,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   },
   {
    "symbol": "526941",
@@ -1767,7 +1812,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
   }
  ],
  "results_top": [
