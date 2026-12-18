@@ -204,8 +204,13 @@ def changes(sv: Saved, bench: Dict[str, float]) -> List[dict]:
         left = []
         for s in l:
             start, n_on = savedlists.run_start(sv.sl, s, p) if p else (None, 0)
+            # task #660 (09-s27): the move while on it runs to the close of the day it left (screen_spells), as the list's index does; without that close,
+            # to its last close on the list, and nothing (not 0.0%) when that is the close it joined at
+            end = close_at(sv, s, d)
+            if end is None and p and start != p:
+                end = sv.sl.on(p).get(s)
             left.append({"symbol": s, "added_on": start.isoformat() if start else None, "lists_on": n_on,
-                         "change_pct": savedlists.pct(sv.sl.on(start).get(s) if start else None, sv.sl.on(p).get(s) if p else None),
+                         "change_pct": savedlists.pct(sv.sl.on(start).get(s) if start else None, end),
                          "reason": sv.reasons.get((s, d.isoformat()))})
         out.append({"date": d.isoformat(), "count": sv.sl.counts.get(d, len(sv.sl.on(d))), "joined": j, "left": left, "rulesUpdated": bool(sv.sl.rules_changed.get(d)),
                     "first": k == 0, "saved": True})

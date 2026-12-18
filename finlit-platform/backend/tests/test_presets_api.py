@@ -265,10 +265,13 @@ async def test_the_list_gives_each_card_its_first_three_its_figure_and_who_joine
         await conn.execute("INSERT INTO screen_runs (preset_id, chips, session, registry, n, list_hash) VALUES ($1, $2, $3::date - 1, $4, $5, 'x')", p.id, ckey, session, reg, len(syms) - 2)
         await conn.executemany("INSERT INTO screen_snapshots (preset_id, chips, session, symbol, rank, close, row) VALUES ($1, $2, $3::date - 1, $4, $5, NULL, '{}'::jsonb)",
                                [(p.id, ckey, session, s, i) for i, s in enumerate(syms[2:])])
+    from finlit.presets.api import forget_menu
+    forget_menu()                                       # task #659 (fault 15): the menu is kept ready-made; this test writes the saved lists by hand, so it drops the kept copy
     again = card((await gold.get("/api/screener/presets")).json())
     assert again["joined"] == 2 and "rulesUpdated" not in again       # the same count the open screen gives: on the latest list, not on the one before
     async with store.pool.acquire() as conn:            # the rules changed between the two lists: the card says so and gives no joined figure
         await conn.execute("UPDATE screen_runs SET registry = registry + 1 WHERE preset_id = $1 AND chips = $2 AND session = $3::date - 1", p.id, ckey, session)
+    forget_menu()
     ruled = card((await gold.get("/api/screener/presets")).json())
     assert ruled.get("rulesUpdated") is True and "joined" not in ruled
     top = [c for g in (await gold.get("/api/screener/presets")).json()["groups"] for c in g["presets"] if c["id"] == "highest-rated-large"][0]

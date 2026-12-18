@@ -100,7 +100,7 @@ HOW = {
  "shakeout": [
   "The price fell by at least one usual daily range from the previous close, and closed back above that close the same day or within three sessions, in the last five sessions.",
   "The stock is above a rising 50-day average that is above the 200-day, and was within 15% of its 6-month high before the drop.",
-  "A company leaves the list if it closes under the low of the drop. \"Went under\" says whether the low broke the 20-day or 50-day average."
+  "The low of the drop went below the 20-day or 50-day average. A company leaves the list if it closes under the low of the drop. \"Went under\" says which average the low broke."
  ],
  "fresh_breakout": [
   "The same kind of level as Daily base and Near pivot.",

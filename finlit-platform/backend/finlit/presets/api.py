@@ -401,12 +401,54 @@ def _first3(p: Preset, cached: dict | None, table) -> List[dict]:
     return out
 
 
+# Task #659 (fault 15): the menu of screens is kept ready-made. Building it reads every list's stored result, the universe table and the joins of the
+# last close (11 to 20 seconds on a busy night), so one copy per tab and plan level is kept for MENU_TTL seconds; an older copy is still served at
+# once while a fresh one is built in the background, so no member waits for the build after the first. The nightly refresh clears it (forget_menu).
+MENU_TTL = 120.0
+_MENU: Dict[tuple, tuple] = {}
+_MENU_BUSY: set = set()
+
+
+def forget_menu() -> None:
+    """Drop the kept menus (called after the nightly lists are written, and by tests)."""
+    _MENU.clear()
+
+
+async def _menu(store, tab: str, gold: bool) -> dict:
+    import asyncio
+    import time
+    key = (id(store), tab, gold)
+    hit = _MENU.get(key)
+    now = time.monotonic()
+    if hit and now - hit[0] < MENU_TTL:
+        return hit[1]
+    if hit:                      # stale: serve the kept copy now, build a fresh one once in the background
+        if key not in _MENU_BUSY:
+            _MENU_BUSY.add(key)
+
+            async def again():
+                try:
+                    _MENU[key] = (time.monotonic(), await _build_menu(store, tab, gold))
+                except Exception:
+                    log.warning("the menu of screens was not rebuilt", exc_info=True)
+                finally:
+                    _MENU_BUSY.discard(key)
+            asyncio.get_running_loop().create_task(again())
+        return hit[1]
+    body = await _build_menu(store, tab, gold)
+    _MENU[key] = (time.monotonic(), body)
+    return body
+
+
 @router.get("")
 async def listing(request: Request):
     ctx = await current(request)
     tab = _tab_of(request)
     gold = _allowed(ctx, tab)
-    store = request.app.state.store
+    return _json(await _menu(request.app.state.store, tab, gold))
+
+
+async def _build_menu(store, tab: str, gold: bool) -> dict:
     by_group = {g: [] for g, _ in GROUPS}
     as_of = None
     found = []
@@ -460,10 +502,10 @@ async def listing(request: Request):
                 else:
                     card["joined"] = j
     market = await _kept(store, "market_line") if gold else None      # task #555: the broad market line over the Sectors and Momentum cards (Gold, like the counts)
-    return _json({"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
-                  "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
-                              "isNew": _new_since(GROUP_ADDED.get(g))}
-                             for g, n in GROUPS if by_group[g]]})
+    return {"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
+            "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
+                        "isNew": _new_since(GROUP_ADDED.get(g))}
+                       for g, n in GROUPS if by_group[g]]}
 
 
 # Task #555 (pack v6): what the nightly job keeps in preset_meta for the page (the lists each company is on, the broad market line), read at most once a minute
@@ -507,7 +549,7 @@ GROUP_EXTRA: Dict[str, dict] = {"sectors": {
                        "The peer label compares a company with the others in its industry: Leader, In line or Laggard.",
               "use": ["Pick a screen by the question it answers: leaders in strong industries, the first stocks to rise in weak ones, or setups with the industry behind them.",
                       "Columns adds any of the five readings, one at a time, to any Advanced screen.",
-                      "The sector reading comes from a weekly run: the page says which date it is from."]}},
+                      "The sector reading comes from the daily Sector Pulse and Sector Rotation run (daily since 5 Dec): the page says which date it is from."]}},
     # Task #659 (SPEC-all-rounders 1 and 4, presets.json): the All-rounders group's words, word for word; no Columns button and no Top 10 chip on its screens
     AR_GROUP: {"intro": WORDS["group"]["intro"], "commonHowItWorks": list(WORDS["commonHowItWorks"]), "footer": WORDS["footer"], "summaryStrip": WORDS["summaryStrip"],
                "listText": WORDS["listText"], "listTextInfo": WORDS["listTextInfo"], "waitingForIndex": WORDS["waitingForIndex"], "onHowManyColumn": dict(WORDS["onHowManyColumn"]),
@@ -968,8 +1010,57 @@ async def detail(request: Request, pid: str):
     body = _page(request, body, table)
     if p.kind not in ("themes", "gainers"):
         with_also_on(body.get("rows") or [], p.id, await _kept(request.app.state.store, "also_on"))
+        body = with_figures(body, table, request.query_params.get("fig"), ctx.plan if ctx.authed else "basic")
     await service.log_usage(request.app.state.store, p.id, "open")
     return _json({k: v for k, v in body.items() if k not in API_ONLY})
+
+
+# task #660 (09-s11): any figure of the Query builder's list as a column of an open screen (Columns > Any figure). Up to FIG_MAX keys, each one the reader's
+# plan is shown in the Query builder (screener/catalog: offered and allowed); the value is the latest in the screener table, whatever day the list shows.
+FIG_MAX = 8
+FIG_BAND = "Your figures"
+FIG_FORMAT = {"%": "pct", "x": "num2", "Cr": "cr", "Rs": "num2", "d": "num0", "n": "num0", "pts": "num1", "flag": "text"}
+
+
+def fig_keys(raw: Optional[str], plan: str) -> List[str]:
+    """The figure keys asked for (`fig=roe,pe`), in order, without repeats or unknown, retired or locked ones, at most FIG_MAX."""
+    from ..screener.catalog import BY_KEY as FIG_BY_KEY, CATALOG, allowed as fig_allowed, offered as fig_offered
+    known = {m.key for m in CATALOG}
+    out: List[str] = []
+    for k in (raw or "").split(","):
+        k = k.strip()
+        m = FIG_BY_KEY.get(k)
+        if not k or k in out or k not in known or m is None or not fig_offered(plan, m.group) or not fig_allowed(plan, m.tier):
+            continue
+        out.append(k)
+        if len(out) >= FIG_MAX:
+            break
+    return out
+
+
+def fig_format(m) -> str:
+    f = FIG_FORMAT.get(m.unit, "num1")
+    return "num0" if f in ("num1", "num2") and m.digits == 0 else "num1" if f == "num2" and m.digits == 1 else f
+
+
+def with_figures(body: dict, table, raw: Optional[str], plan: str) -> dict:
+    """The answer with the figures asked for: a column each (band "Your figures", after the screen's own) and each row's value from the screener table."""
+    keys = fig_keys(raw, plan)
+    if not keys:
+        return body
+    from ..screener.catalog import BY_KEY as FIG_BY_KEY
+    have = {c.get("key") for c in body.get("columns") or []}
+    cols = [{"key": k, "label": FIG_BY_KEY[k].label, "format": fig_format(FIG_BY_KEY[k]), "align": "right", "band": FIG_BAND} for k in keys if k not in have]
+    rows = []
+    for r in body.get("rows") or []:
+        r = dict(r)
+        at = table.pos.get(r.get("symbol")) if table is not None else None
+        for c in cols:
+            k = c["key"]
+            v = _num(table.cols[k][at]) if at is not None and k in table.cols else None
+            r[k] = ("Yes" if v else "No") if c["format"] == "text" and v is not None else v
+        rows.append(r)
+    return {**body, "columns": list(body.get("columns") or []) + cols, "rows": rows, "figures": keys}
 
 
 PRICE_SESSIONS = {"3M": 63, "6M": 126, "1Y": 252}

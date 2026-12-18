@@ -102,3 +102,17 @@ def _fresh_preset_frame():
     service.reset_frame()
     yield
     service.reset_frame()
+
+
+@pytest.fixture(autouse=True)
+def _fresh_preset_menu():
+    """Task #659 (fault 15): the menu of screens is kept ready-made for two minutes (presets/api.py _menu): each test starts without one, so a menu built on
+    another test's database is never served."""
+    try:
+        from finlit.presets import api
+    except Exception:
+        yield
+        return
+    api.forget_menu()
+    yield
+    api.forget_menu()

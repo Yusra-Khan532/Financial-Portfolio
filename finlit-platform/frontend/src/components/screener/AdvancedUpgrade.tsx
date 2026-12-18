@@ -1,11 +1,10 @@
 // What a plan below Gold sees at /advanced-score-screener: an explanation, a static example (sample markup, no real figures) and the benefits.
 // Nothing here reads the universe, so no Prism value reaches the browser of a plan that does not include it.
 import { Gate } from "../Gate";
-import { Icon } from "../../lib/icons";
-import { useUI } from "../../lib/ui";
 import { LockedPresets } from "./presets/LockedPresets";
 import { MINUS } from "../../lib/format";
 import "../../styles/scorescreen.css";
+import "../../styles/screener659p7.css";
 import { ADVANCED_DESC, ScreenerHead } from "./ScreenerHead";
 import { useScreenerDateLine } from "../../lib/proscreen";
 import { FUND_PART_NAME } from "../../lib/prismNames";
@@ -29,7 +28,6 @@ const SAMPLE: { n: string; sector: string; z: number; w: string; p: [number, num
 const tone = scoreBand;   // the parts keep the shared 70 / 50 rule (lib/scoreBands), not a copy of it
 
 export function AdvancedUpgrade() {
-  const { upgrade } = useUI();
   const date = useScreenerDateLine();
   return (
     <>
@@ -58,12 +56,8 @@ export function AdvancedUpgrade() {
             </section>
           </Gate>
           <LockedPresets />
-          <section className="card sx-ben">
-            <h2>What Gold adds</h2>
-            <ul>{POINTS.map((p) => <li key={p}><Icon name="check" /><span>{p}</span></li>)}</ul>
-            <p className="muted">It describes financial health and price trend from filings and prices. Information only, not advice.</p>
-            <button type="button" className="btn primary" onClick={() => upgrade(PLAN_FOR_PRISM, "The Advanced stock screener is part of Gold.")}>Unlock with Gold <Icon name="arrow" /></button>
-          </section>
+          {/* task #659 (N16): what Gold adds is said once, in the example's card, with the one "Unlock with Gold" */}
+          <p className="muted sx-ben fl-ben1">It describes financial health and price trend from filings and prices. Information only, not advice.</p>
         </div>
       </div>
     </>

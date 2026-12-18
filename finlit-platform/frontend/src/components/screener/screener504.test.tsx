@@ -24,7 +24,8 @@ const mk = (symbol: string, st_: number, lt: number): Row => ({
   prism_st: "x", prism_lt: "x", prism_st_score: st_, prism_lt_score: lt,
 } as Row);
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
-const open = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener"]}><Routes><Route path="/advanced-score-screener" element={<AdvancedScoreScreener />} /></Routes></MemoryRouter></QueryClientProvider>);
+// task #659 (fault 15): the bare address opens the first ready-made list at once; the whole-market table is ?all=1
+const open = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener?all=1"]}><Routes><Route path="/advanced-score-screener" element={<AdvancedScoreScreener />} /></Routes></MemoryRouter></QueryClientProvider>);
 const table = () => document.querySelector<HTMLTableElement>(".scr-main table.sx-t:not(.sxp-head-t)")!;
 beforeEach(() => { st.rows = [mk("AAA", 44, 1), mk("BBB", -0.3, -60), mk("CCC", 19.6, -21)]; localStorage.clear(); });
 afterEach(cleanup);

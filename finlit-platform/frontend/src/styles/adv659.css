@@ -138,6 +138,15 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
 /* D20: the key column's short second line */
 .psx-lc-f .fl-k2, .p1m-sc .fl-k2 { display: block; margin-top: 2px; font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); white-space: normal; text-align: right; }
 .fl-kn { font-variant-numeric: tabular-nums; }
+/* task #660 (09-k rows): each screen's own key figure: "+12 → 71", a short text (sub-theme, list name), two trend labels, "3 of 59" */
+.psx-lc-f .fl-kchg, .p1m-sc .fl-kchg { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.psx-lc-f .fl-ktx, .p1m-sc .fl-ktx { display: block; max-width: 100%; font-weight: 600; text-align: right; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+.psx-lc-f .fl-ktr, .p1m-sc .fl-ktr { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.psx-lc-f .fl-kof, .p1m-sc .fl-kof { font-weight: 500; color: var(--muted); }
+/* 09-s3: the key head's i (P1 List + chart): the name keeps its two lines, the i sits beside it and its note is plain text */
+.p1-root[data-p1="chart"] .p1lc-h .p1m-lab.fl-klab { display: flex; align-items: center; justify-content: flex-end; gap: 4px; overflow: visible; -webkit-line-clamp: unset; }
+.p1-root[data-p1="chart"] .p1lc-h .fl-klab > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; }
+.p1-root[data-p1="chart"] .p1lc-h .fl-klab .p1-ip { text-transform: none; letter-spacing: normal; font-weight: 400; }
 /* D21: # | logo | Company | Close · day (80 px, right) | key column (144 px) with a divider on its left, no tint; the header lined up */
 @media (min-width: 761px) {
   .p1-root.p1lc.p1lc[data-p1="chart"] { grid-template-columns: 480px minmax(0, 1fr); }
@@ -165,6 +174,8 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
   /* 09-s3: "Close · day" takes two lines in its 66 px column rather than running under COMPANY or being cut */
   .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-cd { white-space: normal; text-align: right; line-height: 1.2; min-width: 0; }
   .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-co { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* 09-s3: no logo on a phone, so COMPANY needs no logo gap (at 375 the 36 px gap cut it to COMP…) */
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-co.p1m-co { padding-left: 0; }
   .p1-root.p1lc[data-p1="chart"] .p1lc-row .p1m-sc { justify-content: flex-end; }
   .p1-root.p1lc[data-p1="chart"] .p1m-sc .fl-k2, .psx-lc-f .fl-k2 { display: none; }
   .p1-root.p1lc[data-p1="chart"] .p1m-nm b { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
@@ -179,9 +190,13 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
     width: auto !important; max-width: none !important; max-height: 72vh; overflow: auto; border-radius: var(--r-card) var(--r-card) 0 0; z-index: 60; box-shadow: 0 -8px 30px var(--ui-a659-rgba7); }
   .sx-root .psx3-ddp :is(label, button, li), .sx-root .fl-cp :is(label, button, li) { min-height: 44px; }
   .sx-root .psx-ip, .sx-root .p1-root .p1-ip { position: fixed !important; transform: none !important; width: auto !important; left: 8px !important; right: 8px !important; bottom: 8px !important; top: auto !important; max-width: none !important; z-index: 60; }
+  /* 09-s36: a long note (Industries on this list, Strong stocks in healthy sectors) stays inside 60% of the screen and scrolls inside itself */
+  .sx-root .psx-ip, .sx-root .p1-root .p1-ip { max-height: 60vh !important; max-height: 60dvh !important; overflow-y: auto !important; overscroll-behavior: contain; box-sizing: border-box; }
 }
 
 /* ---------- E. Charts view: 1 or 2 cards a row on a phone come from chartpanel.css (2 a row to 560 px, then 1) ---------- */
+/* task #660 (09-s26): below 600 px the cards are 1 or 2 a row whatever is picked, so the "2 / 3 / 4 a row" choice steps aside */
+@media (max-width: 600px) { .psx-wallbar .psx3-seg2.fl-perrow { display: none; } }
 
 /* ---------- F. Other ---------- */
 .psx-empty .fl-again { margin: 4px 0 8px; color: var(--muted); }
@@ -218,3 +233,56 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
 @media (max-width: 700px) {
   .psx-screen .psx3-strip > .psx-opts { min-width: 0; max-width: 100%; }
 }
+
+/* ---------- task #660 (part O) ---------- */
+/* 09-ph5: on a phone the "In and out most often" chips sit in one row that scrolls sideways (6 chips stacked into 6 rows, 400 px, at 375) */
+@media (max-width: 600px) {
+  .p1-root[data-p1="track"] .p1ch-io .p1-chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: 6px; }
+  .p1-root[data-p1="track"] .p1ch-io .p1-chips > .p1-chip { flex: 0 0 auto; }
+}
+/* 09-s21: Expand pins the whole heading block (thead, C19 above), so its rows no longer stick one by one at 0 / 52 px: that left a 20 px slit between the
+   group row (32 px) and the names, with body rows showing through */
+.psx3-x .psx3-xbody table.psx3-t thead tr th { top: auto; }
+/* 09-4: on a phone or a touch tablet every target in the table is 40 px or more to the finger, drawn at its old size: a heading's sort button takes
+   the whole heading cell through an invisible ::after placed on the (sticky) cell and under its other buttons, so an i or the pillars fold stays
+   on top; an i keeps its 18 px circle with a 42 px tap area (the site's 32 px one, finlit.css .info::after, grown here only) */
+.psx-screen table.psx3-t thead th button.info, .psx3-x table.psx3-t thead th button.info { overflow: visible; }   /* premium.css .scr-t th button clipped a group i's tap area to its 18 px circle */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .psx-screen table.psx3-t.psx3-hfix thead tr.psx3-g th:not(.psx3-stk), .psx3-x table.psx3-t.psx3-hfix thead tr.psx3-g th:not(.psx3-stk) { z-index: 5; }   /* a group i's area reaches into the names row */
+  .psx-screen table.psx3-t thead tr.psx3-c th button[aria-label^="Sort by"]::after, .psx3-x table.psx3-t thead tr.psx3-c th button[aria-label^="Sort by"]::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; }
+  .psx-screen table.psx3-t .info::after, .psx3-x table.psx3-t .info::after, .psx-screen .p1lc-h .info::after { inset: -13px; }   /* as phone310.css: 16 px inside the ring + 26 */
+  .psx-screen table.psx3-t thead tr.psx3-g .info::after, .psx3-x table.psx3-t thead tr.psx3-g .info::after { inset: -7px -13px -19px; }   /* a group i sits at the box's top edge: its area grows down */
+}
+/* 09-ph4: on a phone or a tablet the "from the 4 pillars" fold sits on one line under Prism Fundamental (its i beside the name), so the pinned names
+   row is no taller than the 2-line names (it wrapped to 2 more lines: an 86 px row, 21.6% of a 375 x 812 screen with the site header; 101 px at 768) */
+@media (max-width: 1100px) {
+  .psx-screen table.psx3-t thead tr.psx3-c th button.fl-from.psx3-hw { max-width: none; white-space: nowrap; margin-top: 1px; line-height: 1.15; }
+}
+/* 09-g1: a phone on its side (740 x 360): only the names row stays pinned (one line each), the box takes the screen under the site header, and each row
+   is one line (company name without its size line), so five rows or more are in view (was 2, under a 118 px pinned head) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .psx-screen .tw.psx3-tw.tw-tall { max-height: calc(100dvh - var(--bar-h, 57px)); }
+  .psx-screen table.psx3-t.psx3-hfix thead tr.psx3-g th { top: auto; }
+  .psx-screen table.psx3-t.psx3-hfix thead tr.psx3-g th:not(.psx3-stk) { z-index: 4; }   /* it scrolls away under the pinned names row */
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th.psx-n { vertical-align: top; }
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th.psx-n .psx-pick { top: auto; bottom: 3px; margin-top: 0; }   /* "#" and the select-all box one above the other in a 40 px row */
+  .psx-screen table.psx3-t.psx3-hfix thead tr.psx3-c th { top: 0; height: 42px; }   /* 09-4: a heading is a 40 px tap row here too */
+  .psx-screen table.psx3-t thead tr.psx3-c th button.psx3-hw { max-width: none; white-space: nowrap; }
+  .psx-screen table.psx3-t thead tr.psx3-c th button.fl-from.psx3-hw { display: inline; position: relative; max-width: none; margin: 0 0 0 6px; white-space: nowrap; }
+  .psx-screen table.psx3-t thead tr.psx3-c th button.fl-from.psx3-hw::after { content: ""; position: absolute; inset: -11px 0; }   /* 09-4: inline here, so a 40 px area fits the heading */
+  .psx-screen table.psx3-t tbody td { height: 44px; padding-top: 4px; padding-bottom: 4px; line-height: 1.3; white-space: nowrap; }   /* 52 px rows (screens243) left 4 in view; 44 is still a full tap row */
+  .psx-screen table.psx3-t.psx3-one tbody td :is(b, small, span) { white-space: nowrap; }
+  .psx-screen table.psx3-t.psx3-one tbody td small { margin-top: 0; line-height: 1.2; }
+  .psx-screen table.psx3-t tbody td .psx-cn > small { display: none; }
+  .psx-screen table.psx3-t tbody td .psx-cn .psx3-tag.prov { display: none; }   /* its Prism cell says "provisional" too; in one line the tag was cut to PROVISIONA */
+}
+/* 09-s38: the chart on a phone: Indicators, Compare, Log and Measure behind "More", so the tools take 3 rows, not 4 (at 375 and 390); D, W and ↺ 40 px wide */
+@media (max-width: 640px) {
+  .psx-screen .cp-bar .cp-more { display: inline-flex; align-items: center; }
+  .psx-screen .cp-bar .cp-xtra:not(.is-open) { display: none; }
+  .psx-screen .cp-bar .cp-seg[aria-label="Daily or weekly"] button, .psx-screen .cp-bar button[aria-label="Reset the chart"] { min-width: 40px; justify-content: center; }
+}
+/* 09-s11: Columns › Any figure (FigurePicker): a line of words and a search box over the figures it finds */
+.fl-cp .fl-figs-say { margin: 0 4px 6px; font: 500 var(--fs-12)/1.4 var(--sans); color: var(--muted); }
+.fl-cp .fl-figs-q { box-sizing: border-box; width: calc(100% - 8px); min-height: 40px; margin: 2px 4px 6px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 500 var(--fs-14) var(--sans); }

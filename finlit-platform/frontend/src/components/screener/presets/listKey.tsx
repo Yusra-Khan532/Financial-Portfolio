@@ -6,8 +6,9 @@
 // Every figure comes from the list's own rows; a missing one is a dash with its reason, never a made-up number.
 import type { ReactNode } from "react";
 import { MINUS, nf } from "../../../lib/format";
-import { prismBandWord } from "../../../lib/scoreBands";
+import { p1, prismWord1, soundPrism } from "../../../lib/screener659p7";
 import type { PresetColumn, PresetDetail, PresetRow, Preset } from "../../../lib/presets";
+import { TrendChip, trendTitle } from "../TrendChip";
 
 const signed = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d);
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -40,6 +41,7 @@ export const wraps = (label: string): boolean => label.length > 12;
 /** Long text cells wrap inside a set width (C13): Setup or pattern 170–200 px; Sub-theme, Came from, Industry 120–170 px; Pulse 90–120 px; Fundamentals up to 140 px. */
 export const WIDTH_CLASS: Record<string, string> = {
   ar_setups: "fl-w-setup", sr_setups: "fl-w-setup", sub_theme: "fl-w-mid", screen: "fl-w-mid", cls_industry: "fl-w-mid", sr_industry: "fl-w-mid", sr_pulse: "fl-w-pulse", sr_rotation: "fl-w-wrap", sr_peer: "fl-w-wrap", ar_fund: "fl-w-fund", ar_on: "fl-w-on",
+  risk_why: "fl-w-mid",      // task #660 (09-s10): Higher-risk list, why it is on it
 };
 
 // ---------- the result verdict (RULE-CHANGES: the Results page's verdict and colours) ----------
@@ -81,10 +83,10 @@ export function arFund(r: PresetRow, id: string): [string, string | null] | null
 }
 /** From high: "N.N% below", "At the high" at 0. */
 export const fromHighText = (v: unknown): string | null => { const x = num(v); return x == null ? null : Math.abs(x) < 0.05 ? "At the high" : `${nf(Math.abs(x), 1)}% below`; };
-/** Setup or pattern: the first list name and "· +N more"; null with none. */
+/** Setup or pattern: every list the company is on, joined with " · " (task #659, fault 51: no "+N more"); null with none. */
 export function setupsText(v: unknown): string | null {
   const xs = Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && !!x.trim()) : [];
-  return xs.length ? xs[0] + (xs.length > 1 ? ` · +${xs.length - 1} more` : "") : null;
+  return xs.length ? xs.join(" · ") : null;
 }
 /** On how many: "2 of 4", then "Screens 1 · 3". */
 export function onText(v: unknown, lines?: unknown): [string, string] | null {
@@ -96,16 +98,92 @@ export function onText(v: unknown, lines?: unknown): [string, string] | null {
 export function arSummary(rows: PresetRow[]): { sound: number; leaders: number; industries: number } {
   // 17 Dec 2026 (task #659, the team's check): the word the row's Prism badge shows, from its score when the row carries no label (a list row sends
   // prism_final alone, so "0 rated Healthy or Strong" sat over a table of companies rated Healthy, such as MENONBE at 68)
-  const sound = rows.filter((r) => {
-    const w = prismBandWord(typeof r.prism_final === "number" ? r.prism_final : null, typeof r.prism_label === "string" ? r.prism_label.trim() : null);
-    return w === "Healthy" || w === "Strong";
-  }).length;
+  // task #659 (P3): the word the badge shows, from the score to one decimal (64.69 reads 64.7 Average, so the strip and the badges agree)
+  const sound = rows.filter((r) => soundPrism(typeof r.prism_final === "number" ? r.prism_final : null)).length;
   // the peer label as the server sends it on every row (sectorread: sr_peer "Leader", sr_lead 1); `lead` kept for older answers
   const leaders = rows.filter((r) => r.sr_peer === "Leader" || r.sr_lead === 1 || r.lead === "leader").length;
   const industries = new Set(rows.map((r) => (typeof r.cls_industry === "string" ? r.cls_industry.trim() : "")).filter(Boolean)).size;
   return { sound, leaders, industries };
 }
 
+// ---------- task #660 (09-k rows, 09-s2): each screen's own figure in the key column ----------
+const NA = "Not available for this company on the latest close";
+const dash = (why: string) => <span className="psx-dash" title={why} aria-label={why}>{MINUS}</span>;
+/** A score change as the page writes it: "+12", "−11", "+1.5" (one decimal only when it is not whole). */
+export const chgText = (v: number) => { const whole = Math.abs(v - Math.round(v)) < 0.05; const t = signed(whole ? Math.round(v) : v, whole ? 0 : 1); return t === "+0" || t === `${MINUS}0` ? "0" : t; };
+/** "+12 → 71": the change, then the score now; the change alone when the score is missing; a dash that says why with no change. */
+function chgNode(ch: unknown, now: unknown): ReactNode {
+  const c = num(ch), n = num(now);
+  if (c == null) return dash("No Prism score from a month ago to compare with");
+  return <span className="fl-kchg"><span className={"psx3-ret " + (c > 0 ? "up" : c < 0 ? "dn" : "flat")}>{chgText(c)}</span>{n != null && <> <span aria-hidden="true">→</span><span className="p1-sr"> to </span> <b className="fl-kn">{p1(n)}</b></>}</span>;
+}
+/** "From 59.4 Average on 17 Nov": the score a month ago to one decimal, the band of that shown figure (task #659, fault 11: 79.96 reads 80.0 Strong, never "80 Healthy") and its day, or null. */
+function beforeLine(r: PresetRow): string | null {
+  const b = num(r.prism_before);
+  if (b == null) return null;
+  const w = ` ${prismWord1(b)}`;
+  const d = typeof r.prism_before_day === "string" ? /^(\d{4})-(\d{2})-(\d{2})/.exec(r.prism_before_day) : null;
+  const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `From ${p1(b)}${w}${d ? ` on ${Number(d[3])} ${M[Number(d[2]) - 1]}` : ""}`;
+}
+const pctDownNode = (v: unknown) => { const x = num(v); return x == null ? dash(NA) : <b className="fl-kn">{x === 0 ? "" : MINUS}{nf(Math.abs(x), 1)}%</b>; };
+const textNode = (v: unknown, why: string) => (typeof v === "string" && v.trim() ? <span className="fl-ktx">{v.trim()}</span> : Array.isArray(v) && v.length ? <span className="fl-ktx">{v.join(", ")}</span> : dash(why));
+const peerNode = (v: unknown) => (typeof v === "string" && v.trim() ? <span className={"psx3-peer is-" + v.trim().toLowerCase().replace(/\s+/g, "-")}>{v.trim()}</span> : dash("No peer label: too few peers in its industry, or not counted"));
+/** Short term and Long term as two small labels (the first is the short-term view), each with its reading in the title. */
+function trendPair(r: PresetRow): ReactNode {
+  const st = num(r.prism_st_score), lt = num(r.prism_lt_score);
+  return <span className="fl-ktr"><span title={trendTitle("Short term", st)}><TrendChip v={st} /></span><span title={trendTitle("Long term", lt)}><TrendChip v={lt} /></span></span>;
+}
+/** "72 · 58": two Prism parts side by side. */
+const twoScores = (a: unknown, b: unknown) => { const x = num(a), y = num(b); return x == null && y == null ? dash(NA) : <b className="fl-kn">{x == null ? MINUS : nf(Math.round(x), 0)} · {y == null ? MINUS : nf(Math.round(y), 0)}</b>; };
+const scoreLine = (r: PresetRow, parts: [string, string][]) => { const xs = parts.map(([k, w]) => (num(r[k]) == null ? null : `${w} ${k === "prism_final" ? p1(num(r[k])) : nf(Math.round(num(r[k])!), 0)}`)).filter(Boolean); return xs.length ? xs.join(" · ") : null; };
+/** Higher-risk list: why the company is on it, in the words of the screen's three rules (a low Risk part, a low Prism score, a deep fall with a long-term downtrend). */
+export function riskWhy(r: PresetRow): string | null {
+  const risk = num(r.prism_risk), p = num(r.prism_final), hi = num(r.pct_from_high), lt = num(r.prism_lt_score);
+  const xs = [risk != null && risk < 40 ? "Low Risk score" : null, p != null && p < 35 ? "Low Prism score" : null,
+    hi != null && hi >= 40 && lt != null && lt <= -50 ? `${nf(hi, 0)}% below its high, long-term downtrend` : null].filter(Boolean);
+  return xs.length ? xs.join(" · ") : null;
+}
+const RISK_SAY = "The Risk part of Prism, 0 to 100. Higher is better: a higher Risk score means lower risk.";
+/** Each screen's key column: header (14 characters or fewer), its i text, the row field it sorts on, the figure and the second line. */
+const KEY_OWN_WORDS: Record<string, [string, string]> = {
+  "rating-upgrades": ["Prism change", "How far the Prism score rose over the last 30 days, then the score now (for example +12 → 71). The second line is the score a month ago."],
+  "rating-downgrades": ["Prism change", "How far the Prism score fell over the last 30 days, then the score now (for example −11 → 69). The second line is the score a month ago."],
+  "at-52-week-high": ["Below high", "How far the latest close is below the 52-week high."],
+  "quality-off-highs": ["From high", "How far the latest close is down from the 52-week high."],
+  "both-views-positive": ["Short · Long", "Short term and Long term: Prism's price-trend readings over the last 5 to 20 sessions and over 6 to 18 months, each from −100 to +100. They describe past price moves."],
+  bothtech: ["Short · Long", "Short term and Long term: Prism's price-trend readings over the last 5 to 20 sessions and over 6 to 18 months, each from −100 to +100. They describe past price moves."],
+  "emerging-tech": ["Sub-theme", "The emerging-tech sub-theme the company belongs to."],
+  "sector-leaders-leading": ["Industry rank", "The rank of the company's industry on Sector Rotation (1 is the strongest of the industries ranked). The second line names the industry."],
+  "sector-early-leaders": ["Vs peers", "How the share price did over the last 12 months against the other companies of its industry: Leader, In line or Laggard. It describes past moves."],
+  "sector-setups-behind": ["List it is on", "The Setups and Chart patterns lists the company is on tonight."],
+  strongsafe: ["Risk score", RISK_SAY + " The second line is the Prism score."],
+  fairvalue: ["Growth · Val.", "Growth & Profitability, then Valuation: two parts of Prism, 0 to 100. Higher is better; a higher Valuation score means a more modest price."],
+  weakvalue: ["Valuation", "The Valuation part of Prism, 0 to 100. Higher is better: a higher score means a more modest price. The second line is Growth & Profitability."],
+  "value-with-quality": ["Valuation", "The Valuation part of Prism, 0 to 100. Higher is better: a higher score means a more modest price. The second line is Quality and Risk."],
+  "higher-risk-list": ["Risk score", RISK_SAY + " The second line says why the company is on this list."],
+  "pattern-rs_before_price": ["Strength line", "How high the strength line (the price divided by the Nifty MidSmallcap 400 or the Nifty 500) went this week: a new 3-month or 52-week high, while the price was under its own high. The second line is its strength rank, 1 to 99."],
+};
+type KeyOwn = { key: string; value: (r: PresetRow) => ReactNode; line2: (r: PresetRow) => string | null };
+const KEY_OWN: Record<string, KeyOwn> = {
+  "rating-upgrades": { key: "prism_rise_30d", value: (r) => chgNode(r.prism_rise_30d ?? r.prism_change, r.prism_final), line2: beforeLine },
+  "rating-downgrades": { key: "prism_change", value: (r) => chgNode(r.prism_change, r.prism_final), line2: beforeLine },
+  "at-52-week-high": { key: "pct_from_high", value: (r) => pctDownNode(r.pct_from_high), line2: (r) => scoreLine(r, [["prism_final", "Prism"]]) },
+  "quality-off-highs": { key: "pct_from_high", value: (r) => pctDownNode(r.pct_from_high), line2: (r) => scoreLine(r, [["prism_quality", "Quality"], ["prism_final", "Prism"]]) },
+  "both-views-positive": { key: "prism_st_score", value: trendPair, line2: (r) => scoreLine(r, [["prism_final", "Prism"]]) },
+  bothtech: { key: "prism_st_score", value: trendPair, line2: (r) => scoreLine(r, [["prism_final", "Prism"]]) },
+  "emerging-tech": { key: "sub_theme", value: (r) => textNode(r.sub_theme, "No sub-theme on file for this company"), line2: (r) => scoreLine(r, [["prism_fundamental", "Growth"], ["prism_risk", "Risk"]]) },
+  "sector-leaders-leading": { key: "sr_rank", value: (r) => { const x = num(r.sr_rank), n = num(r.sr_ranked); return x == null ? dash("Its industry has no rank on Sector Rotation this week") : <b className="fl-kn">{nf(x, 0)}{n != null && <small className="fl-kof"> of {nf(n, 0)}</small>}</b>; },
+    line2: (r) => (typeof r.sr_industry === "string" && r.sr_industry.trim() ? r.sr_industry.trim() : null) },
+  "sector-early-leaders": { key: "sr_peer", value: (r) => peerNode(r.sr_peer), line2: (r) => (typeof r.sr_flag === "string" && r.sr_flag.trim() ? r.sr_flag.trim() : null) },
+  "sector-setups-behind": { key: "sr_setups", value: (r) => textNode(r.sr_setups, "Not on a Setups or Chart patterns list tonight"), line2: (r) => (typeof r.sr_industry === "string" && r.sr_industry.trim() ? r.sr_industry.trim() : null) },
+  strongsafe: { key: "prism_risk", value: (r) => scoreNode(r.prism_risk), line2: (r) => scoreLine(r, [["prism_final", "Prism"]]) },
+  fairvalue: { key: "prism_fundamental", value: (r) => twoScores(r.prism_fundamental, r.prism_valuation), line2: (r) => scoreLine(r, [["prism_final", "Prism"]]) },
+  weakvalue: { key: "prism_valuation", value: (r) => scoreNode(r.prism_valuation), line2: (r) => scoreLine(r, [["prism_fundamental", "Growth"]]) },
+  "value-with-quality": { key: "prism_valuation", value: (r) => scoreNode(r.prism_valuation), line2: (r) => scoreLine(r, [["prism_quality", "Quality"], ["prism_risk", "Risk"]]) },
+  "higher-risk-list": { key: "prism_risk", value: (r) => scoreNode(r.prism_risk), line2: (r) => (typeof r.risk_why === "string" && r.risk_why ? r.risk_why : riskWhy(r)) },
+  "pattern-rs_before_price": { key: "pf1", value: (r) => textNode(r.pf1, "No strength-line high saved for this company"), line2: (r) => { const x = num(r.pf4); return x == null ? null : `Strength rank ${nf(x, 0)}`; } },
+};
 // ---------- D20: the List + chart key column ----------
 /** The key column's header on each changed screen (presets.json changedPresets listKey), word for word. */
 export const KEY_HEADER: Record<string, { header: string; about?: string }> = {
@@ -118,13 +196,16 @@ export const KEY_HEADER: Record<string, { header: string; about?: string }> = {
   turnarounds: { header: "Profit growth", about: "Profit against the same quarter a year ago" }, "low-volatility": { header: "Volatility", about: "How much the price swings in a year" },
   "institutions-buying": { header: "Inst. stake", about: "Institutions’ stake change: foreign and domestic together, last quarter (points)" },
   "pattern-ema50_pullback": { header: "Vs 50-day avg", about: "Price against its 50-day average" }, "pattern-shakeout": { header: "Fall to low", about: "How far it fell under its recent range before coming back" },
-  "quality-fair-price": { header: "P/E vs 5-yr", about: "P/E against its own 5-year median" }, "low-risk-compounders": { header: "Risk score" },
+  "quality-fair-price": { header: "P/E vs 5-yr", about: "P/E against its own 5-year median" }, "low-risk-compounders": { header: "Risk score", about: RISK_SAY },
+  // task #660 (09-k1 to 09-k25, 09-s2): the screens whose key column showed the first figure of the table (Prism score, Rating status, Prism before)
+  ...Object.fromEntries(Object.entries(KEY_OWN_WORDS).map(([id, w]) => [id, { header: w[0], about: w[1] }])),
 };
 /** The key column of a changed screen when the server does not name one (keyCol): the column the pack's listKey describes. */
 export const KEY_DEFAULT: Record<string, string> = {
   "strong-results": "verdict", "fresh-results": "verdict", "weak-results": "verdict", "sector-results-leading": "verdict", "consistent-growers": "years_sales_up",
   "institutions-buying": "inst", "low-risk-compounders": "prism_risk",
 };
+
 const PLAIN_SKIP = new Set(["prism_status", "prism_label", "badges"]);
 /** A figure as plain words for a second line ("+12.3%", "0.42", "Strong"); null when missing. */
 export function plain(v: unknown, c: PresetColumn): string | null {
@@ -157,6 +238,9 @@ export function keySpec(d: Pick<PresetDetail, "id" | "columns" | "keyCol">, pres
     case 3: return { header: "Risk score", key: "prism_risk", value: (r) => scoreNode(r.prism_risk), line2: (r) => `6M ${sixM(r)} · Quality ${score(r, "prism_quality")}` };
     case 4: return { header: "Result", about: VERDICT_SAY, key: "verdict", value: (r) => verdictCell(r.verdict), line2: (r) => { const s = Array.isArray(r.ar_setups) && typeof r.ar_setups[0] === "string" ? `${r.ar_setups[0]} · ` : ""; return `${s}6M ${sixM(r)}`; } };
   }
+  // task #660 (09-k rows, 09-s2): a screen with its own key figure (KEY_OWN) shows it, whatever the first column of its table is
+  const mine = KEY_OWN[id];
+  if (mine && !d.keyCol && !preset?.keyCol) return { header: KEY_HEADER[id].header, about: KEY_HEADER[id].about, key: mine.key, value: mine.value, line2: mine.line2 };
   const want = d.keyCol ?? preset?.keyCol ?? KEY_DEFAULT[id] ?? null;
   const own = cols.filter(isFigure);
   const found = want ? cols.find((c) => c.key === want) ?? cols.find((c) => c.label === want) ?? null : null;
@@ -166,7 +250,8 @@ export function keySpec(d: Pick<PresetDetail, "id" | "columns" | "keyCol">, pres
   const named = found || !KEY_DEFAULT[id] ? KEY_HEADER[id] : undefined;
   const rest = own.filter((c) => c.key !== col.key).slice(0, 2);
   const line2 = id === "turnarounds"
-    ? (r: PresetRow) => { const a = num(r.prism_month_ago), b = num(r.prism_final); return a != null && b != null ? `Prism ${nf(Math.round(a), 0)} → ${nf(Math.round(b), 0)} in a month` : null; }
+    ? (r: PresetRow) => { const a = num(r.prism_month_ago), b = num(r.prism_final); return a != null && b != null ? `Prism ${p1(a)} → ${p1(b)} in a month` : null; }
     : (r: PresetRow) => { const xs = rest.map((c) => { const t = plain(r[c.key], c); return t == null ? null : `${shortLabel(c.label)} ${t}`; }).filter(Boolean); return xs.length ? xs.join(" · ") : null; };
-  return { header: named?.header ?? shortLabel(col.label), about: named?.about, key: col.key, value: (r) => show(r, col), line2 };
+  // 09-s3: every key head says what it is: the pack's note, else the column's full name
+  return { header: named?.header ?? shortLabel(col.label), about: named?.about ?? col.label, key: col.key, value: (r) => show(r, col), line2 };
 }

@@ -86,7 +86,7 @@ describe("S14: 'List as on' under the title", () => {
     expect(bar.className).toBe("psx3-date psx3-meta");
     expect(bar.firstElementChild!.textContent).toBe("Advanced · Top rated");
     expect(bar.querySelector(".psx3-pill")!.classList.contains("is-past")).toBe(false);
-    expect(bar.querySelector(".psx3-figs")!.textContent).toBe("34 companies · +1 joined · 0 left since 1 Dec");
+    expect(bar.querySelector(".psx3-figs")!.textContent).toBe("34 companies · +1 joined · 0 left since 1 Dec i");   // task #659 (faults 28, 68): the i keeps to the last word, inside the line
     expect(bar.querySelector(".psx3-sum")).toBeNull();                    // the facts moved to the strip
   });
   it("an older list keeps its gold pill", () => {

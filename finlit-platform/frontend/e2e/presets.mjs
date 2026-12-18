@@ -191,6 +191,7 @@ for (const [w, h] of [[390, 844], [1440, 900]]) for (const theme of ["light", "d
       await p.screenshot({ path: `${out}/phone-s3-${id}-${theme}.png` });
     }
     await go("?preset=momentum-leaders");
+    await p.getByRole("button", { name: /^Filters/ }).first().tap(); await p.waitForTimeout(200);     // task #659 (fault 64): one Filters button on a phone
     await p.getByRole("button", { name: /More filters/ }).first().tap(); await p.waitForTimeout(400);
     const sh = await p.evaluate(() => { const e = [...document.querySelectorAll(".psx3-ddp")].find((x) => getComputedStyle(x).display !== "none"); if (!e) return null; const r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, pos: getComputedStyle(e).position }; });
     if (!sh || sh.pos !== "fixed" || !inView(sh) || Math.abs(sh.bottom - h) > 1) fail("09-s35 More filters is not a bottom sheet that fits", JSON.stringify(sh));

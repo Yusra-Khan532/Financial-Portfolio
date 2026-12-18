@@ -107,3 +107,58 @@ describe("E24 (c): Measure", () => {
     expect(document.body.textContent).toContain("Click the start point");
   });
 });
+
+// Task #660, part O. 09-s24: a chart taller than the window (1366 x 768: Indicators ran to 970 px) keeps its menus inside the window too.
+// 09-s38: on a phone in the Advanced screener the line tools sit behind "More"; D, W and ↺ are 40 px wide. Both fail before part O.
+describe("09-s24: menus stay inside the window", () => {
+  it("menuInside with the window's size: a menu under a button near the window's foot opens upward and is capped to the window", () => {
+    const area = { left: 0, top: 300, right: 900, bottom: 1100 }, menu = { left: 400, top: 520, right: 500, bottom: 552 };
+    const old = menuInside(menu, area, { w: 250, h: 444 });
+    expect(menu.top + old.top + 444).toBeGreaterThan(768);          // before: the bottom at 1000, under a 768 px window
+    const at = menuInside(menu, area, { w: 250, h: 444 }, 8, { w: 1366, h: 768 });
+    expect(menu.top + at.top + Math.min(444, at.maxHeight)).toBeLessThanOrEqual(768 - 8);
+    expect(menu.top + at.top).toBeGreaterThanOrEqual(8);
+  });
+  it("a chart whose plot starts below the window (its toolbar at the foot of a 1440 x 900 window) still opens the menu inside the window", () => {
+    const area = { left: 640, top: 954, right: 1380, bottom: 1530 }, menu = { left: 1136, top: 868, right: 1219, bottom: 900 };
+    const at = menuInside(menu, area, { w: 250, h: 502 }, 8, { w: 1440, h: 900 });
+    const top = menu.top + at.top;
+    expect(top).toBeGreaterThanOrEqual(8);
+    expect(top + Math.min(502, at.maxHeight)).toBeLessThanOrEqual(900 - 8);   // before: 962 to 1082, under the window
+  });
+  it("Compare fills in after it opens: the menu is placed again on its whole height when its size changes", () => {
+    let grew: (() => void) | null = null; const seen: Element[] = [];
+    vi.stubGlobal("ResizeObserver", class { constructor(f: () => void) { grew = f; } observe(e: Element) { seen.push(e); } disconnect() {} });
+    Element.prototype.getBoundingClientRect = function (this: Element) { return this.classList.contains("cp-menu") ? rect(400, 700, 80, 32) : rect(0, 100, 900, 1000); };
+    show();
+    fireEvent.click(screen.getByRole("button", { name: "Compare ▾" }));
+    const pop = document.querySelector<HTMLElement>(".cp-menu .cp-pop")!;
+    expect(seen).toContain(pop);
+    Object.defineProperty(pop, "scrollHeight", { configurable: true, value: 338 });     // its list came in
+    grew!();
+    expect(700 + parseFloat(pop.style.top) + 338).toBeLessThanOrEqual(window.innerHeight - 8);   // before: placed once, on its empty height, it ran 106 px under the window
+    vi.unstubAllGlobals();
+  });
+});
+describe("09-s38: More on a phone", () => {
+  it("a More button holds Indicators, Compare, Log and Measure; a tap shows them", () => {
+    show();
+    const more = screen.getByRole("button", { name: "More ▾" });
+    expect(more.getAttribute("aria-expanded")).toBe("false");
+    const box = screen.getByRole("button", { name: "Indicators ▾" }).closest(".cp-xtra")!;
+    expect(box.classList.contains("is-open")).toBe(false);
+    expect(box.contains(screen.getByRole("button", { name: "Measure" }))).toBe(true);
+    expect(box.contains(screen.getByRole("button", { name: "Reset the chart" }))).toBe(false);
+    fireEvent.click(more);
+    expect(box.classList.contains("is-open")).toBe(true);
+    expect(screen.getByRole("button", { name: "Fewer ▴" }).getAttribute("aria-expanded")).toBe("true");
+  });
+  it("the phone rule hides them until More is on; elsewhere the button is hidden and the tools sit in the bar as before", async () => {
+    const { readFileSync } = await import("node:fs"), { join } = await import("node:path");
+    const adv = readFileSync(join(process.cwd(), "src/styles/adv659.css"), "utf8"), cp = readFileSync(join(process.cwd(), "src/styles/chartpanel.css"), "utf8");
+    expect(adv).toMatch(/\.psx-screen \.cp-bar \.cp-xtra:not\(\.is-open\) \{ display: none; \}/);
+    expect(adv).toMatch(/button\[aria-label="Reset the chart"\] \{ min-width: 40px;/);
+    expect(cp).toMatch(/\.cp-xtra \{ display: contents; \}/);
+    expect(cp).toMatch(/\.cp-bar \.cp-more \{ display: none; \}/);
+  });
+});

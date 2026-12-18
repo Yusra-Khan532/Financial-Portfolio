@@ -14,7 +14,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 from ..screener.ql import analyze, canonical
 from ..screener.qeval import Evaluator
 from . import derive, expr, listday, themes
-from .registry import AR_GROUP, AR_IDS, Col, DISCLAIMER, IDENTITY_KEYS, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, WORDS, Preset, SIZE_IDS, render_card
+from .registry import AR_GROUP, AR_IDS, Col, DISCLAIMER, IDENTITY_KEYS, PICK_STD, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, WORDS, Preset, SIZE_IDS, render_card
 from .seed import THEME
 
 EXPORT_MAX = 2000        # rows kept per screen for paging (25 at a time) and for the CSV export; a screen that passes more says so
@@ -454,7 +454,7 @@ def rank_order_note(preset: Preset) -> Optional[str]:
     """What a list is ordered by, in plain words (no model detail): the Highest-rated lists by the Prism rating. A screen ordered by something
     else says nothing here (its own notes and columns carry it)."""
     if preset.id.startswith("highest-rated-"):
-        return "Ordered by the Prism score."
+        return "Ordered by rank score, FinLit's screen score: the Prism score with the long-term and short-term views."
     return None
 
 
@@ -551,8 +551,18 @@ def own_columns(preset: Preset) -> list:
         return list(preset.columns)
     if preset.group == AR_GROUP:        # task #659: the All-rounders table names its own 6 months and From high, under "This screen"
         return [c for c in preset.columns if c.key not in IDENTITY_KEYS]
-    std = {c[0] for c in standard_columns(preset)}
+    std = {c[0] for c in standard_columns(preset)} - set(PICK_STD.get(preset.id, ()))      # task #660 (09-s10): the figure it picks on stays its own
     return [c for c in preset.columns if c.key not in std and c.key not in IDENTITY_KEYS]
+
+
+def risk_why(fr: "Frame", i: int) -> Optional[str]:
+    """Task #660 (09-s10): why a company is on the Higher-risk list, in the words of its three rules (the page's key column reads the same: listKey.riskWhy)."""
+    risk, p, hi, lt = (fr.get(i, k) for k in ("prism_risk", "prism_final", "pct_from_high", "prism_lt_score"))
+    num = lambda v: isinstance(v, (int, float)) and v == v      # noqa: E731
+    out = (["Low Risk score"] if num(risk) and risk < 40 else []) + (["Low Prism score"] if num(p) and p < 35 else [])
+    if num(hi) and num(lt) and hi >= 40 and lt <= -50:
+        out.append(f"{hi:.0f}% below its high, long-term downtrend")
+    return " · ".join(out) or None
 
 
 def prism_big(z: dict) -> Optional[float]:
@@ -587,6 +597,8 @@ def _row(fr: Frame, preset: Preset, i: int, pos: int, extra: Sequence[str] = ())
             row["rank"] = pos
         elif c.key == "name":
             continue
+        elif c.key == "risk_why":
+            row["risk_why"] = risk_why(fr, i)
         elif c.key == "prism_status":
             s = fr.pz[i].get("prism_status")
             row["prism_status"] = s.title() if s in SCORED else None

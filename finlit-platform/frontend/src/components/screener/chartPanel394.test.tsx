@@ -452,6 +452,7 @@ describe("a blank day change says why (task #394 PR B sends ret_1d_note)", () =>
     const lc = readFileSync(join(process.cwd(), "src/components/screener/presets/ListChart.tsx"), "utf8");
     const sv = readFileSync(join(process.cwd(), "src/components/screener/presets/ScreenView.tsx"), "utf8");
     expect(lc).toContain('{chg == null && typeof r.ret_1d_note === "string" && <small title={r.ret_1d_note} aria-label={`Day change not shown: ${r.ret_1d_note}`}>{MINUS}</small>}');
-    expect(sv).toContain('{typeof r.ret_1d !== "number" && typeof r.ret_1d_note === "string" && <small className="psx-chg" title={r.ret_1d_note}');
+    // task #659 (fault 25): every missing day change carries a reason now, the server's note or the page's own (NO_DAY)
+    expect(sv).toContain('{typeof r.ret_1d !== "number" && <small className="psx-chg" title={typeof r.ret_1d_note === "string" ? r.ret_1d_note : NO_DAY}');
   });
 });
