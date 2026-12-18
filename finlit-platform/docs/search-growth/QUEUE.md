@@ -41,7 +41,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | #677 S9, then #672 | `session_01RdUi2nuK33QvCNNRUCEzrZ` | Extension and store pictures on the new logo; then real-visitor speed and error counts | #1763 green (b833350a, all 15 checks); #672: #1786 (Web Vitals) green ff32bca4; #1801 (errors today and the daily mail) CI re-running after a CodeQL fix |
 | #679 S11 | `session_01RdUi2mwuXU5qb9xrZ5KLmG` | `/editorial-policy`, `/corrections`, `/data-sources` | #1768: one real test failure (FinLit AI page list), fix asked 14:40 IST |
 | #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page; next the style sheet split | #1773 (home 3.98 s to 2.94 s), #1792 (company page 71 to 60 requests, layout shift 0.232 to 0.009), CI running |
-| #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples) green 05466258, merge first; #1771 (paths) CI running |
+| #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples) green 05466258, merge first; #1771 (paths) green ee44c7fe, merge after #1762 |
 | #788, #787 | `session_01RdUi2ovJbfSHXVXHoZjUh9` | Product Hunt pictures and texts; data story 1 | #1759 (Product Hunt, docs only) green 6ca6ad66; #1767 (data story) CI running; #1780 (L9 data checks) CI running |
 | #706, then #671 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site; then the accessibility audit | #1760 green 9df0c550 (live checks in the PR; signed-in members on the app host sign in again once); #671: stacked #1784 (audit tool), #1795 (shell), #1797 (SIP), #1799 (plans), #1806 (company, screener, fund), #1811 (heading order, landmarks), merge in that order; 13 of 15 pages clean (open: home Video badge, FAQ summary link, both recorded); accessibility check blocks PRs only, not deploys |
 
@@ -190,7 +190,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 
 | Item | Status | Next |
 |---|---|---|
-| One-click unsubscribe on the five member mails (L2, #668) | In PR #1778 (CI running) | Worker 4. These mails are switched off today (mailpolicy.ALERT_EMAILS is False); the headers are ready for when they are switched on |
+| One-click unsubscribe on the five member mails (L2, #668) | In PR #1778 (green 57f33fe5) | Worker 4. These mails are switched off today (mailpolicy.ALERT_EMAILS is False); the headers are ready for when they are switched on |
 | Privacy notice and terms drafts for the lawyer (L3, #669) | Founder (lawyer's read) | Same as #689 above |
 | Incident plan and Mumbai plan (L4, #670) | Incident plan in PR #1812 (CI running; 9 gaps listed); Mumbai: founder decision | The gaps become their own tasks after the plan merges |
 | Accessibility audit (L5, #671) | Building | See F |
