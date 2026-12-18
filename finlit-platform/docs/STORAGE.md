@@ -59,6 +59,14 @@ Every change to what the server keeps is written here: what changed, what was re
 | `ask_cost_log.first_seconds` (migration `251_ask_first_words.sql`): seconds to the first words of each fresh answer, beside `seconds` | new column, empty for older rows; one real (4 bytes) per fresh answer | the database, in the cost table | `ALTER TABLE ask_cost_log DROP COLUMN first_seconds` (nothing reads it but the scorecard) |
 | `ask:served:YYYY-MM-DD` (`finlit/ask/api.py` `served()`): one hash a day (India time) counting answers by how they were served (fresh, cached, computed, guard, refusal) and the figure lines of fresh answers (figures, cited); no question, member or answer text | new keys; each expires 120 days after its last write, like `ask:usage:*`; a few hundred bytes a day | Redis | the keys expire on their own; `DEL` removes one at once |
 
+**18 Dec 2026, task #767** (FinLit AI plan B3, answer cards; new Redis keys and new fields in an existing hash, nothing removed or moved, no database change; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ask:card:c1:<tier>:<hash>` (`finlit/ask/cards.py`): an answer card built from the Glossary or the Learn docs, by the Learn access tier (`free` or `paid`) and a hash of the question's words; the card's text, links and kind only, never the question, the member or their plan beyond the tier | new keys, written by the nightly `ask-cards` job (kept 36 hours) and when a member's question is answered by such a card (kept 6 hours); measured 984 to 1,624 bytes a key in Redis (18 Dec 2026, local copy of the full library); at most about 1,000 keys from the job (500 questions, 2 tiers), so about 1.6 MB at most, plus the asked ones | Redis (a cache: an empty Redis builds them again) | they expire on their own; `redis-cli --scan --pattern 'ask:card:*' \| xargs redis-cli del` removes them at once |
+| `ask:cards:last`: the nightly job's last summary (counts by tier and kind, the share answered, where the questions came from; no question text) | one key, kept 8 days, a few hundred bytes | Redis | expires on its own |
+| `ask:served:YYYY-MM-DD` gains two fields, `card` (answers given as a card, also counted in `computed`) and `card_ms` (their milliseconds from the question to the card, added up) | two more numbers in the existing daily hash | Redis | expires with the hash (120 days) |
+
 **18 Dec 2026, tasks #759 and #760** (FinLit AI plan B1 and B2: two new database tables, nothing removed or moved; created at the first deploy of these changes, `worker migrate`; the live database was 6.4 GB and the disk 68.4% used on 17 Dec 2026, `/api/jobs/status`):
 
 | What | Done | Where it is now | Undo |

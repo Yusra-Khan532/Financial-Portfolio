@@ -137,7 +137,13 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A5 live numbers and version trimming
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
-- [ ] B3 answer cards
+- [ ] B3 answer cards: built (task #767): a first question the Glossary, the Learn docs or FinLit's data answer outright gets a card at once,
+  no model, no question used (`ask/cards.py`): define, two terms side by side, India's economy figures, a company's figures, companies compared,
+  a doc's own answered question, a doc's section; every line with its source chip and date, the advice guard, Free never served paid text; the
+  nightly job `ask-cards` precomputes the 500 most-asked; counted as "computed" and as `card` on the scorecard. Measured
+  (`scripts/ask_cards_eval.py`): question bank 6 of 596 (1.0%), everyday set 37 of 51 with 51 of 51 outcomes as expected, company lookups 47 of
+  48, every figure traced to its source. Open: the live share from the logs (the job's first night and the scorecard's counters); widening to
+  more shapes (fund and ETF figures, results of a quarter) where the logs show demand
 - [ ] D1 portfolio exposure answers
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
