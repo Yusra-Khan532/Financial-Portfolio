@@ -75,6 +75,10 @@ class TimeRule:
     # killed) may still start until this IST time the same day (due.continues_after_hours). New runs, retries after a failure, freshness forces and
     # breached SLAs still wait for the hours. None: continuations wait too.
     continue_until: Optional[tuple[int, int]] = None
+    # 18 Dec 2026: a MISSED day. When no run of this job started today (IST, a weekday) and its session promise is already late, one new build may start
+    # from this IST time until continue_until (due.catches_up_after_hours). The sector job: its 03:30 to 07:30 start fell in a night the server spent
+    # out of memory, so the board would have stayed on the older session until the next morning. None: a missed morning waits for the next hours.
+    catch_up_from: Optional[tuple[int, int]] = None
 
 
 # The sector job (owner, 18 Nov 2026): market data changes only on weekdays and the job is heavy (about 2.5 h of one core), so it runs once a week on the
@@ -126,11 +130,16 @@ def _sector_hours_next(t: datetime) -> datetime:
 # 11 Dec 2026: the morning's run was killed at 15:08 IST (the supervisor restarted 14 times that afternoon) and its continuation could not start after
 # 15:30, so the board missed a whole session. A run that began in its hours and was cut by its cap or a restart now
 # continues until 21:30 IST the same day, so the slice ends by 23:00, before the weekday night's chain; a new build still starts only 03:30 to 07:30.
+# 18 Dec 2026: the morning's build never started (the server was out of memory from 01:00 to 04:10 UTC, 06:30 to 09:40 IST, past the 07:30 last start), so
+# the board would have missed the 17 Dec session all day. A weekday whose morning build did not start at all, with the board already late on its session,
+# now gets one build after the market closes: from 15:45 IST, until the same 21:30 (catch_up_from). Never during market hours, never a second build.
 SECTOR_CONTINUE_UNTIL = (21, 30)
+SECTOR_CATCH_UP_FROM = (15, 45)
 SECTOR_HOURS = TimeRule(_sector_hours, _sector_hours_next,
                         "runs every morning from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so it ends before the market opens "
-                        "(a run cut by its time limit or a restart continues until 21:30 the same day); also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)",
-                        continue_until=SECTOR_CONTINUE_UNTIL)
+                        "(a run cut by its time limit or a restart continues until 21:30 the same day; a weekday whose morning build did not start and whose board is late "
+                        "builds once from 15:45 to 21:30); also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)",
+                        continue_until=SECTOR_CONTINUE_UNTIL, catch_up_from=SECTOR_CATCH_UP_FROM)
 
 
 # Task #560 (6 Dec 2026): the filing history's downloads start only off-peak: every night from 21:30 IST (after the evening's results) to 08:30 (before
@@ -715,6 +724,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("fund-checks", ("check-funds",), cls="bulk", priority=59, max_runtime_min=20, weight_mb=300, group="funds", windows=night_morning,
             sla=Sla("hours", 30), prerequisites=("mf", "facts", "portfolios"), nightly_inputs=True, gate=FUNDS_GATE, boot=True,
             what="Mutual fund and ETF figures checked against their public sources (task #656 F): NAV against AMFI's file, AUM month and value, expense ratio, returns worked out again, ETF price date, premium and index; the admin report (docs/FUND-CHECKS.md)"),
+        Job("mf-swot", ("write-mf-swot", "--max-minutes", "20", "--limit", "400"), cls="light", priority=62, max_runtime_min=30, weight_mb=200, group="funds",
+            windows=night_morning, stall_min=15, sla=Sla("hours", 30), prerequisites=("mf", "facts", "portfolios"), nightly_inputs=True, resumable=True,
+            gate=FUNDS_GATE, max_attempts=5,
+            what="Mutual fund pages' AI summary (SWOT) (task #751 A1; finlit/mf_ai_swot.py): each fund written once with the cheapest fast model from the "
+                 "figures its page shows (no score: it is Gold), every line checked (no advice or prediction word, no figure that is not in the input), "
+                 "and written again only when its data refreshes; largest funds first, within a daily cap (MF_SWOT_PER_DAY, MF_SWOT_USD_PER_DAY); "
+                 "skipped until the Anthropic key is set; resumable"),
         Job("backfill-mf", ("backfill-mf",), cls="bulk", priority=60, max_runtime_min=120, weight_mb=200, group="funds", windows=night_morning,
             sla=Sla("hours", 192), resumable=True, gate=FUNDS_GATE, boot=True, what="the full NAV history since April 2006, one fund house at a time (resumable; task #162)"),
         Job("backfill-dii", ("backfill-dii",), cls="bulk", priority=66, max_runtime_min=20, weight_mb=100, windows=(W("NIGHT", 144),), day_rule=_saturday,
