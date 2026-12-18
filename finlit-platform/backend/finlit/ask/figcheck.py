@@ -49,7 +49,10 @@ YEAR = re.compile(r"(19|20)\d\d")
 DATE_AFTER = re.compile(r"^\s?(?:" + MONTHS + r")\b", re.I)
 DATE_BEFORE = re.compile(r"\b(?:" + MONTHS + r")\.?\s?$", re.I)   # a month, never "Margin" or "Market"
 TABLE_RULE = re.compile(r"^\s*\|?\s*:?-{2,}")
-LINK = re.compile(r"\]\([^)]*\)|https?://\S+")
+# a link's address (never a figure). The address stops at a space or a bracket, so text full of "](" is read once, not once per "](" (CodeQL
+# polynomial-regex alert on #1800: the figure check now also reads text built from a member's request)
+LINK = re.compile(r"\]\([^()\s]*\)|https?://\S+")
+_MARK = re.compile(r"(?:\d{1,2}\.|[-*]|#+)[ \t]+")
 
 
 def _value(num: str) -> float:
@@ -75,7 +78,9 @@ def figures_in(text: str) -> List[Dict[str, Any]]:
         marked = s.startswith(("- ", "* ", "#", "|")) or bool(re.match(r"^\d{1,2}\.\s", s))
         if lead_at is None and not marked:
             lead_at = i
-        body = re.sub(r"^\s*(?:\d{1,2}\.|[-*]|#+)\s+", "", line)        # the list number, bullet or heading mark of the line
+        lead_ws = line[:len(line) - len(line.lstrip())]
+        mark = _MARK.match(line, len(lead_ws))                           # the list number, bullet or heading mark of the line (one pass, no backtracking)
+        body = line[mark.end():] if mark else line
         for m in FIGURE.finditer(body):
             num = m.group("num")
             pre, post = (m.group("pre") or ""), (m.group("post") or "").strip().lower()

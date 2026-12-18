@@ -1138,6 +1138,36 @@ chat, never a test question, never again once answered (`clarified`):
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
 
+## Research on demand (task #804, FinLit AI plan D5, 18 Dec 2026)
+
+- `backend/finlit/research.py`, page `/research-reports` (`frontend/src/pages/ResearchReports.tsx`; private, never indexed): a sourced report for
+  **a company**, **a comparison of 2 to 4 companies** or **an industry** (the five with industry measures: banks, cement, IT, pharma, autos),
+  built in about a second from FinLit's own data, **with no outside model** (zero budget, NO-API.md).
+- It reads as the member (their plan, exactly what the website shows them): the company card, the quarterly and yearly results, the industry
+  measures read from filings with their document and page (task #763), the checked articles of the newest filings (each point with its page,
+  task #620), FinLit's own strengths and watch-outs; for an industry, its measures by company and FinLit Learn's pieces.
+- Written by code: figures copied with their periods, never worked out. Then audited: every line through the advice check, every figure traced to
+  a read by the B4 figure check (`ask/figcheck.py`); a line whose figure is not found is left out, and the report says "N of N figures traced".
+  A read that is not available is listed under "Not available in this report", never filled in.
+- Kept per member (table `research_reports`, migration 270); the same report asked again the same day on the same plan is served from it. At
+  most 30 a day per member (Redis, fails open). `POST /api/research`, `GET /api/research`, `GET /api/research/{id}`.
+- Measured 18 Dec 2026 on the test data: a RELIANCE company report, 49 of 49 figures traced, 0.05 s.
+- Tests: `backend/tests/test_research_804.py`, `frontend/src/pages/ResearchReports.test.tsx`.
+
+## One document per listed company (task #807, FinLit AI plan A4, 18 Dec 2026)
+
+- `backend/finlit/company_docs.py`, job `company-docs` (docs/JOBS.md): every company with a company page gets its own document, the D5 company
+  report built by code from FinLit's public data **as a visitor** (the site's own routes in the job's process: the same for everyone, so it may be
+  shared and cached), every figure traced (B4), every line through the advice check, **no outside model**. Never-built companies first, then the
+  oldest past 20 hours; resumable.
+- Stored in `company_docs` (migration 271, one row per company, replaced by each rebuild); `GET /api/company-docs/<symbol>` (public, cached an
+  hour; a company without one says so) and `GET /api/company-docs` (how many, the newest, figures traced). The scorecard's coverage row now counts
+  them ("company documents").
+- Measured 18 Dec 2026 (the worker command as its own process, test data): one company, 49 of 49 figures traced, 1.1 s, peak 174 MB.
+- Tests: `backend/tests/test_company_docs_807.py`.
+
+
+
 ## Memory and history (task #781, FinLit AI plan D18, 18 Dec 2026)
 
 **What FinLit AI remembers about you** (`ask/facts.py`, table `ai_member_facts`, migration 276): facts the member gives FinLit AI, in their own
