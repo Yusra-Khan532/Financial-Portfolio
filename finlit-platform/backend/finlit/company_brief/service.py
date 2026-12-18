@@ -748,7 +748,7 @@ async def run(store, settings, provider=None, fetcher=None, env: Optional[Mappin
     model = (env.get("BRIEF_LLM_MODEL") or "").strip() or settings.gemini_model
     key = (env.get("BRIEF_GEMINI_API_KEY") or "").strip() or settings.gemini_api_key    # task #328: a key of its own keeps the brief off the shared daily quota
     provider = provider or GeminiProvider(key, model, max_output_tokens=C.MAX_TOKENS_OUT, user_agent="FinLit-brief/1.0 (+https://finlitventures.com)",
-                                          thinking=C.thinking(env))
+                                          thinking=C.thinking(env), feature="company-brief")
     report: dict = {"status": "ok", "model": provider.model, "prompt_version": C.PROMPT_VERSION,
                     "key": "own (BRIEF_GEMINI_API_KEY)" if (env.get("BRIEF_GEMINI_API_KEY") or "").strip() else "shared (GEMINI_API_KEY)"}
     if not provider.configured:

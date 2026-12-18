@@ -15,6 +15,7 @@ import json
 import logging
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
+from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.factcheck")
 
@@ -156,7 +157,7 @@ POINTS = {"correct": 100.0, "partial": 50.0, "wrong": 0.0, "missing": 0.0}
 
 async def judge(client: Any, model: str, row: Dict[str, Any], answer: str) -> Dict[str, Any]:
     try:
-        msg = await client.messages.create(model=model, max_tokens=200, messages=[{"role": "user", "content": JUDGE.format(
+        msg = await ledger.anthropic(client, "fact-check", route="ask:factcheck", model=model, max_tokens=200, messages=[{"role": "user", "content": JUDGE.format(
             question=row["question"], gold=row["goldText"], answer=(answer or "")[:6000])}])
         text = "".join(getattr(b, "text", "") for b in msg.content)
         v = json.loads(text[text.find("{"): text.rfind("}") + 1])

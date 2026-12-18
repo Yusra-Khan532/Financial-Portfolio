@@ -1233,6 +1233,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
+    sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
@@ -1524,6 +1525,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     # The two never-ending loops (waiting for the Redis flag; prices into Redis) start without a migration and without any query: the first thing they
     # need from Postgres, if anything, wakes it then. Every other command is a job: it connects, works, closes, and tells the wake budget (Redis) when.
     store = await Store.connect(settings, migrate=not looping)
+    from .ai import ledger as _ledger   # task #780 (plan F0): the outside calls this job makes are written to the job's own database
+    _ledger.use_pool(store.pool)
     from . import dataplatform
     dataplatform.set_pool(store.pool)        # Part 13: the stored copy (frozen) and the shadow results use this process's pool
     if not looping:
@@ -2361,6 +2364,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
+        if args.cmd == "ai-cost-rollup":
+            from .ai import ledger
+            from .mf import record_run
+            await ledger.flush()
+            res = await ledger.rollup(store.pool)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res))
+            return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
             from .mf import record_run
@@ -2740,6 +2751,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             beat.cancel()
         if not looping:
             await wake.mark_end(store.redis, args.cmd)
+        await _ledger.flush()                 # the calls this job made, written before the process ends
         await store.close()
     return 0
 
