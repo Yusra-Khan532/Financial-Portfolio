@@ -24,9 +24,13 @@ const EXT = resolve("extension"), STORE = join(EXT, "store"), DATA = resolve(pro
 const saved = { "/api/stocks/search-index": "search-index.json", "/api/ext/company/RELIANCE": "RELIANCE.json" };
 for (const f of Object.values(saved)) readFileSync(join(DATA, f));   // fail early when a saved answer is missing
 
+// The saved answers are given only to the extension itself: the one origin its service worker has (set once it starts), never echoed from a request.
+let extOrigin = "";
 const server = createServer((req, res) => {
   const path = req.url.split("?")[0];
-  const cors = { "Access-Control-Allow-Origin": req.headers.origin || "*", "Access-Control-Allow-Credentials": "true", "Cache-Control": "no-store" };
+  const cors = extOrigin && req.headers.origin === extOrigin
+    ? { "Access-Control-Allow-Origin": extOrigin, "Access-Control-Allow-Credentials": "true", "Vary": "Origin", "Cache-Control": "no-store" }
+    : { "Cache-Control": "no-store" };
   if (saved[path]) { res.writeHead(200, { ...cors, "Content-Type": "application/json" }); res.end(readFileSync(join(DATA, saved[path]))); return; }
   if (path === "/" || path === "/article") { res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }); res.end(readFileSync(join(STORE, "sample-article.html"))); return; }
   res.writeHead(404, cors); res.end();
@@ -41,6 +45,7 @@ async function browser(colorScheme) {
   });
   let [sw] = ctx.serviceWorkers();
   if (!sw) sw = await ctx.waitForEvent("serviceworker");
+  extOrigin = new URL(sw.url()).origin;   // chrome-extension://<the unpacked extension's id>
   await sw.evaluate((b) => chrome.storage.local.set({ apiBase: b }), base);   // the extension's own test switch: localhost only
   return ctx;
 }
