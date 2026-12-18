@@ -41,7 +41,7 @@ Message them with the send_message tool. They do not merge; they message the coo
    - #1759, #1760, #1762, then #1771, #1763, #1767, #1768, #1778, #1780, #1786, #1792, #1801;
    - #1773, then #1819; #1812: both were green except the gate job;
    - the #671 stack, in order #1784, #1795, #1797, #1799, #1806, #1811; retarget each to main after the one before merges;
-   - #1828 after its re-run;
+   - #1866 (test-only fix for the #1828 flake at test_auth.py:831: the 6-digit code was found inside the 64-hex HMAC by chance; worker 4), then #1828 after its re-run;
    - #1843, and #1847 after #1780: still in CI.
    - The "backend" gate job often sits queued. Merge when the 4 shards and every other check are green.
 - Merge: `gh api -X PUT repos/Yusra-Khan532/Financial-Portfolio/pulls/N/merge -f merge_method=squash -f sha=<head>`. Then check each live with single requests, then write the workspace done note: `<what changed> | <where> | <PR link> | <how to check>`.
