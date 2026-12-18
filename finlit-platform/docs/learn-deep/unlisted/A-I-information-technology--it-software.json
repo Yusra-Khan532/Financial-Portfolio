@@ -52,22 +52,6 @@
    "site": null
   },
   {
-   "key": "ascendion",
-   "name": "Ascendion Digital Solutions Private Limited",
-   "cin": null,
-   "basic_industry": "Computers - Software & Consulting",
-   "ownership": [
-    "private"
-   ],
-   "parent": "Collabera group",
-   "what": "Moving from IT staffing to IT managed and digital engineering services for enterprise clients.",
-   "aliases": [
-    "Ascendion Digital Solutions",
-    "Ascendion"
-   ],
-   "site": null
-  },
-  {
    "key": "indium",
    "name": "Indium Software (India) Private Limited",
    "cin": null,
@@ -233,58 +217,6 @@
    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
    "page": 1,
    "quote": "with revenues derived from both logistics services (~51%) and IT consultancy/services (~49%)"
-  },
-  {
-   "company": "ascendion",
-   "measure": "operating_income",
-   "label": "Operating income (consolidated)",
-   "period": "FY2025 (Apr 2024-Mar 2025)",
-   "period_end": "2025-03-31",
-   "value": 1320,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
-   "page": null,
-   "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 1320"
-  },
-  {
-   "company": "ascendion",
-   "measure": "pat",
-   "label": "Reported profit after tax",
-   "period": "FY2025 (Apr 2024-Mar 2025)",
-   "period_end": "2025-03-31",
-   "value": 32.7,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
-   "page": null,
-   "quote": "Reported Profit after tax (PAT) Rs crore 32.7"
-  },
-  {
-   "company": "ascendion",
-   "measure": "revenue_half_year",
-   "label": "Revenue, half year",
-   "period": "H1 FY2026 (Apr-Sep 2025)",
-   "period_end": "2025-09-30",
-   "value": 775,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
-   "page": null,
-   "quote": "In the first half of fiscal 2026, the company achieved revenue of Rs 775 crore"
-  },
-  {
-   "company": "ascendion",
-   "measure": "operating_margin_half_year",
-   "label": "Operating margin, half year",
-   "period": "H1 FY2026 (Apr-Sep 2025)",
-   "period_end": "2025-09-30",
-   "value": 8.9,
-   "unit": "per cent",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
-   "page": null,
-   "quote": "Operating margin improved to 8.9% in the first half of fiscal 2026 from less than 1% in the corresponding period of fiscal 2025"
   },
   {
    "company": "indium",
