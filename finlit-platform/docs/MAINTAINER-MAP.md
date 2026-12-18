@@ -77,6 +77,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
   | Alerts | `alert*.py`, `notify.py` |
   | Accounts | `auth/` |
   | Community | `forum.py`, `page_feedback.py` |
+  | Broker import, read-only (FinLit AI D14, task #816, `docs/BROKER-LINK.md`) | `brokerlink.py` (`/api/me/broker/*`, Upstox first; the token used once, never stored; switch `broker_link`); `frontend/src/portfolio/BrokerLink.tsx` |
   | MCP server | `mcp/` (21 tools; `get_bulk_block_deals` also feeds Ask FinLit AI); its official MCP Registry entry `com.finlitventures/finlit` is `deploy/mcp-registry/server.json` (how to publish a new version: that folder's README), with the domain proof `frontend/public/.well-known/mcp-registry-auth` (task #678) |
   | ChatGPT plugin package (OpenAI's plugin directory, task #678) | `deploy/openai-plugin/` (manifest, connector entry, two skills, `build.sh`; checked by `test_openai_plugin_678.py`) |
   | Bulk & block deals | `deals.py` (NSE files, the `deals` job, the duplicate rule, follow notifications), `dealsapi.py` (`/api/deals*`, `/api/me/deal-follows`); page `/news?desk=deals` since task #727 (`newsFilings/DealsDesk.tsx`, `lib/deals.ts`; `/ipo?view=deals` and `/deals` redirect there); docs/DEALS.md |

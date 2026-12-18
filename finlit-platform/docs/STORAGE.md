@@ -98,6 +98,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | Old Learn section versions (`doc_section`, not current) | measured every night (flows_meta `learn:versions`, `GET /api/admin/learn/versions`); **removed only while `learn_version_trim` is on** (off at deploy), at most 10,000 a night, each batch only after its copy in `doc_section_archive` is read back and its SHA-256 and count match, in the same transaction. Kept always: the current version, the newest 5 of each section, the newest of each calendar quarter, and every version of the last 30 days | the copies in `doc_section_archive`; also the nightly backups (14 days on the FinData server) | switch `learn_version_trim` off (Console > Data health > Features); restore any batch as above |
 | The 5 deep reports (`finlit/learn/data/deep/*.json`) | their price-moved figures wrapped in marks (`<span class="lv" data-lv="…">`); the text is unchanged except 2 wordings ("rose 53.9%", "15 of the 40"), and 39 of the 46 ranking sentences kept as written now say "(prices of 17 Dec 2026)" (the other 7 already named their date); the next `learn-docs` run writes one new version of each changed section | the repository and the database | revert the PR; the next run writes the old text back |
 
+**18 Dec 2026, task #816** (FinLit AI plan D14, broker import read-only; migration 300):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The switch `broker_link` (feature_flags) | one new row, off | the database | delete the row and remove migration 300 with the PR |
+| A linked broker's holdings | held 10 minutes in Redis (`broker:import:<member>:<nonce>`), this member only, read once then deleted; the broker's token is never stored anywhere | Redis, for minutes | nothing to undo (they expire by themselves) |
+
 **18 Dec 2026, the server's RAM** (the server swapped every minute: 157 to 274 MB of RAM free, 1.6 GB of swap used, compressed swap `zram0` 950 of 953 MB full, the disk busy 85 to 99%, a page's first byte 13.2 s; measured with `/api/jobs/status` and the owner's read-only commands at 08:40 to 09:20 IST):
 
 | What | Done | Where it is now | Undo |
