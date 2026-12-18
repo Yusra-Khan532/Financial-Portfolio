@@ -18,13 +18,14 @@ stamped with that night's date (doc_section.as_of).
 from __future__ import annotations
 
 import asyncio
+import copy
 import logging
 from collections import Counter
 from datetime import date, datetime, time, timezone
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from .. import jsonx
-from . import checks, chunker, content, pack, templates, tree
+from . import checks, chunker, content, figures, pack, templates, tree
 
 log = logging.getLogger(__name__)
 
@@ -35,6 +36,21 @@ def pack_number(v: Any) -> Optional[int]:
     """'v44' -> 44; None when there is no pack or the name has no number."""
     digits = "".join(ch for ch in str(v or "") if ch.isdigit())
     return int(digits) if digits else None
+
+
+async def _figures_for(conn, doc_id: str) -> Optional[Dict[str, Any]]:
+    """A deep report's figures for tonight: worked out from the stored scores and kept (doc_figures); when they cannot be worked out, the ones
+    kept last (None: the written figures stay). Never raises."""
+    d = tree.by_id().get(doc_id) or {}
+    try:
+        async with conn.transaction():          # a savepoint: a failed read never spoils the docs' own transaction
+            figs = await figures.compute(conn, d.get("industry") or d.get("name") or "")
+            if figs:
+                await figures.store(conn, doc_id, d.get("industry") or d.get("name") or "", figs)
+                return figs
+    except Exception:
+        log.exception("learn figures: %s not worked out; the ones kept last stay", doc_id)
+    return await figures.read(conn, doc_id)
 
 
 def checked(doc: Dict[str, Any]) -> Tuple[Dict[str, Any], List[checks.Issue]]:
@@ -145,6 +161,13 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
         for i in issues:
             await conn.execute("INSERT INTO check_result (doc_id, view, section_key, level, rule, detail) VALUES ($1,$2,$3,$4,$5,$6)",
                                doc_id, view, i.key, i.level, i.rule or "", i.what)
+        # task #764 (plan A5): a deep report's price-moved figures (marked in its text, learn/figures.py) are worked out from the stored scores and
+        # kept in doc_figures; the stored sections above keep the marks, so a price move never makes a new version. FinLit AI's chunks and pieces
+        # below are written from the text filled with the same figures the page shows.
+        if figures.has_marks(doc):
+            figs = await _figures_for(conn, doc_id)
+            counts["figures"] = counts.get("figures", 0) + bool(figs)
+            doc = figures.fill_doc(copy.deepcopy(doc), figs, (content.head(doc_id, view) or {}).get("as_of"))
         # FinLit AI's chunks: the same sections, the same version (spec 10.1)
         page_version = int(await conn.fetchval("SELECT coalesce(max(version), 1) FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current", doc_id, view))
         prefix = doc_id if view == "quick" else f"{doc_id}:full"
@@ -248,4 +271,7 @@ async def nightly(store) -> Dict[str, Any]:
     await bump_version(store, "learn")
     if counts.get("error"):
         return {"status": "failed", "error": "the docs could not be written; the stored docs stay as they were", "data_date": data_date}
-    return {"status": "ok", "data_date": data_date, **counts}
+    from . import versions                       # task #764 (plan A5): old section versions measured, and taken out (copied first) while switched on
+    kept = await versions.nightly(store.pool)
+    return {"status": "ok", "data_date": data_date, **counts,
+            "versions": {k: kept.get(k) for k in ("switch", "rows", "older", "old_rows", "table_bytes", "trimmed", "error") if k in kept}}
