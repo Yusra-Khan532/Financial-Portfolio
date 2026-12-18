@@ -290,6 +290,8 @@ asked for again on the task when a measurement shows it is needed.
   A12b part 2 built (task #797): the General Insurance Council's monthly flash report (29 unlisted non-life insurers, 87 figures a month; IRDAI's
   robots.txt keeps automated readers off) and FADA's monthly vehicle retail release (34 unlisted makers, 70 figures a month; SIAM is sold),
   each checked on 3 and 2 months of real releases; RBI answered 418 (not read); a second free route recorded for every family not read
+  A12b part 3 built (task #801): offer documents, the SEBI-prescribed restated summary of each draft abridged prospectus (Razorpay, MSEDCL,
+  NLC India Renewables read; Navi and South Eastern Coalfields refused with the reason), CINs from their first pages (MCA's free route)
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
