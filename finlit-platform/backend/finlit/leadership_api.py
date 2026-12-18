@@ -311,13 +311,15 @@ async def features(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
 async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depends(admin_ctx)) -> Response:
     from .p1_flags import P1_FLAGS, reset as p1_reset   # task #621: the phase 1 packs' switches
     from .world import flags as world_flags             # Global Desk Part 16: the desk's release switches
-    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "ask_figure_check_hold", "world_desk", "learn_version_trim", "ai_outside") + P1_FLAGS + world_flags.NAMES:
+    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "ask_figure_check_hold", "world_desk", "learn_version_trim", "ai_outside", "ask_no_meter") + P1_FLAGS + world_flags.NAMES:
         return _bad("unknown_feature", 404)
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute("UPDATE feature_flags SET enabled = $2, updated_at = now(), updated_by = $3 WHERE name = $1", name, body.enabled, ctx.email)
     _flag["at"] = 0.0
     from .macro_sectors import _flag as macro_flag
     macro_flag["at"] = 0.0
+    from .ask import meter as ask_meter                 # task #850 (D11): the switch takes effect at once on this worker
+    ask_meter.reset()
     from .ask import variant as ask_variant   # FinLit AI's answer style
     ask_variant.reset()
     from .ask import figcheck as ask_figcheck   # task #762: FinLit AI leaves out points whose figure was not found

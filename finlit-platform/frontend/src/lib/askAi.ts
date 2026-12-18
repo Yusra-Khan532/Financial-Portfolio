@@ -8,7 +8,8 @@ import { useAuth } from "./auth";
 
 export type AskAllowance = { limit: number; used: number; left: number; resets: string };
 /** `summary` (task #228): the AI summaries of the FinLit Prism card, 10 a month on Silver and Gold, counted apart from the questions. */
-export type AskQuota = { enabled: boolean; signedIn: boolean; plan?: string; limit?: number; used?: number; left?: number; resets?: string; summary?: AskAllowance };
+export type AskQuota = { enabled: boolean; signedIn: boolean; plan?: string; limit?: number; used?: number; left?: number; resets?: string; summary?: AskAllowance;
+  /** task #850 (FinLit AI D11): the switch ask_no_meter is on: answers without an outside AI model never use a question */ noMeter?: boolean };
 /** `figures` (task #349 PR 5): on an answer, the "figures read" summary its `done` event gave; sent back so a follow-up keeps those figures. */
 export type AskTurn = { role: "user" | "assistant"; content: string; figures?: string };
 export type AskEvent =
@@ -25,7 +26,9 @@ export type AskEvent =
       /** Global Desk Part 20 (task #649): "AI-assisted · not reviewed" on an answer that read the Global Desk */ label?: string;
       /** task #771 (never a dead end): the rung that answered when the first engine did not ("standin", "retry", "data", "have"), why, the plans
        *  note on a Free member's answer from FinLit's data, and whether the facts were added under a withdrawn answer */
-      fallback?: string; reason?: string; upgrade?: boolean; facts?: boolean }
+      fallback?: string; reason?: string; upgrade?: boolean; facts?: boolean;
+      /** task #850 (D11): "free" when the answer came without an outside model and used no question (switch ask_no_meter); the route ("ready", "card") */
+      meter?: string; free?: string }
   | { type: "error"; code: string; text: string }
   /** task #775 (D16): an action the member confirms with a button (lib/askActions.ts safeAction), and a clarifying question (safeClarify) */
   | ({ type: "action" } & Record<string, unknown>)
@@ -255,3 +258,8 @@ async function send(body: Record<string, unknown>, on: (e: AskEvent) => void, si
   const { events } = parseSse(buf + "\n\n");
   events.forEach(on);
 }
+
+/** Task #850 (FinLit AI D11): whether a finished answer is free of the meter. With the switch on (`noMeter`), any answer the server marks
+ *  `meter: "free"`, or not counted (`counted: false`) other than the fixed advice reply, which has its own line. */
+export const isFreeAnswer = (e: { meter?: unknown; counted?: unknown; refusal?: unknown }, noMeter: boolean | undefined): boolean =>
+  e.meter === "free" || (noMeter === true && e.counted === false && e.refusal !== true);
