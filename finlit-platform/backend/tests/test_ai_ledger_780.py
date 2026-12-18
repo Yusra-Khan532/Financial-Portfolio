@@ -39,6 +39,7 @@ class Client:
 @pytest.mark.integration
 async def test_calls_are_written_in_one_batch_rolled_up_and_read_by_feature(store):  # noqa: F811
     L.use_pool(store.pool)
+    L._buf[:] = []                     # rows other tests' calls left in this process are not this test's
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM ai_cost_log WHERE route LIKE 'test780:%'")
         await conn.execute("DELETE FROM ai_cost_daily WHERE feature LIKE 't780-%'")
