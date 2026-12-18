@@ -14,6 +14,7 @@ the nightly figures, the page, the standard) and each has a check here that fail
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -300,5 +301,9 @@ def test_the_fact_builder_never_guesses_kpis_and_the_audit_warns_where_the_stand
     audit = _load("deep_report_audit")
     doc, f = _report(BANKS), _facts(BANKS)
     warns = audit.depth_warnings(doc, dict(f, kpis={"companies": [{"symbol": "HDFCBANK", "values": {"casa": 1}}]}))
-    assert any("KPI table" in w for w in warns) and any("₹10,000 Cr" in w for w in warns)
+    assert any("KPI table" in w for w in warns)
+    # task #777: the Banks report now names every bank worth ₹10,000 Cr or more; the warning still fires for a report that leaves some out
+    bare = dict(doc, sections=[dict(s, body_html=re.sub(r'href="/stocks/[^"]+"', 'href="/x"', s.get("body_html") or "")) for s in doc["sections"]])
+    assert not any("₹10,000 Cr" in w for w in audit.depth_warnings(doc, f))
+    assert any("₹10,000 Cr" in w for w in audit.depth_warnings(bare, f))
     assert not any("KPI table" in w for w in audit.depth_warnings(doc, dict(f, kpis={"status": "not available"})))

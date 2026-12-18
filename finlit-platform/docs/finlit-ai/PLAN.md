@@ -275,7 +275,23 @@ asked for again on the task when a measurement shows it is needed.
   results": the group's largest companies as choices) and a period that reads two ways ("this year", "last year", "recently"), answered in one
   tap, only on a first question and never again once answered. Open: the live check signed in (the team); a scorecard row for actions and
   clarifications (counted daily in `ask:served` as "action" and "clarify")
-- [ ] A3 all industry reports (0 of 227 beyond the pilot)
+- [ ] A11 every aspect at every level (the team's suggestion of 18 Dec): built (task #777): `finlit/learn/aspects.py`, 42 aspects in 9 groups,
+  3 level-only aspects (macro, sector, sub-industry) and the industry's own measures, the 57 industries in 30 families (each with its KPIs and
+  the aspects that do not apply, with the reason); each deep report carries `aspects`, the audit refuses one left out and the method lists
+  every one not covered with its reason (B7: never a dead end); coverage per document on the scorecard. The 5 pilots re-checked and filled:
+  Banks 60.5%, Pharma 67.4%, IT - Software 75.6%, Cement 76.2%, Automobiles 79.1% covered, the rest "no data yet" with the reason (cash flow,
+  capex, BRSR, insider trades A10, KPIs A2). Open: the live check; raising coverage as A2, A6, A9 and A10 bring their data
+- [ ] A12a unlisted companies in the deep documents (the owner, 18 Dec): built (task #792): `finlit/learn/unlisted.py` (the checked, source-cited
+  file per doc, `docs/learn-deep/unlisted/<doc_id>.json`, in the A12b pipeline's seed shape plus optional `site` and `totals`), the fact builder's
+  `unlisted`, the audit's `unlisted_rules` (every figure with value, unit, period, link on an allowed host and the exact quote; never a price
+  figure; never a stock-page link or live mark), `checks.REGULATED_DISCLOSURE` (the SEBI-registered rating agencies, for unlisted figures only),
+  A11's aspect `unlisted`. The 5 pilots: Banks 5 unlisted banks and the RBI's counts, Cement 4, IT - Software 8, Pharma 7, Automobiles 10, all from
+  free official sources, own annual reports and rating rationales. Open: the live check; A3 batch 1's 10 reports; A12b's tables and readers
+- [ ] A3 all industry reports (15 of 227: the pilot and batch 1, task #778: Financial Services, Consumer Discretionary, Industrials,
+  Commodities, Energy, Information Technology and Telecommunication macro sectors, Healthcare and Automobile and Auto Components sectors,
+  Telecom - Services; each with every aspect (A11) and its unlisted players (A12a), audited). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
+  sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
+  the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
 - [ ] B7 never a dead end (task #771)
 - [ ] C0 the filing feed after FinEdge (urgent)
 - [ ] A11 every aspect at every level (the team's suggestion)
