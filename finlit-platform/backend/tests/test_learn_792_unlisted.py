@@ -96,11 +96,13 @@ def test_a_figure_carries_its_sign_as_the_source_writes_it():
     assert _quote_has("Profit after tax (4,122) 26,283 (4,624) 23,609", -4624)       # accounts' brackets
     assert _quote_has("HFCL reported loss of Rs 232 crore on a total income of Rs 7,258 crore", -232)    # "a loss of"
     assert _quote_has("a loss of Rs.1953 crore", -1953) and _quote_has("crude 152.180 MT", 152.18)
+    assert _quote_has("Profit after tax (PAT) was negative Rs 273 crore in fiscal 2026", -273)       # Crisil's "negative"
     assert not _quote_has("Profit after tax (4,122) 26,283 (4,624) 23,609", 4624)    # the sign differs
     assert not _quote_has("Total 3,00,61,781 2,80,26,362 -6.8", 6.8)
     assert not _quote_has("1,23,456", 23456)
     assert _quote_has("Bank borrowings 18.8 16.3 (38.6) (37.2) (36.9)", 36.9, "share")
     assert not _quote_has("Bank borrowings 18.8 16.3 (38.6) (37.2) (36.9)", 36.9)
+    assert _quote_has("2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79", 13.54, "figure")
     data = {"companies": [{"key": "x", "name": "X Ltd", "what": "Makes things.", "ownership": ["private"]}],
             "figures": [{"company": "x", "measure": "net_loss", "label": "Loss", "period": "FY26", "unit": "₹ Cr", "value": 53,
                          "source_kind": "rating_rationale", "link": "https://www.careratings.com/a.pdf", "quote": "a loss of 53"}]}
