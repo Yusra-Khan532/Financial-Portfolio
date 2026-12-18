@@ -345,6 +345,37 @@ choice on cost); the extra tokens are a few lines in the note with the question,
   gets the event, and the component shows nothing without a signed-in member. Styles: `styles/ask-relation.css`, tokens only.
 - Tests: `backend/tests/test_ask_holdings.py` (real Postgres and Redis), `frontend/src/components/AskRelation349.test.tsx`.
 
+## Your portfolio inside the knowledge (task #769, FinLit AI plan D1, 18 Dec 2026)
+
+"Which of my holdings depend on US sales", "how much of my money is in companies whose profit fell": the tool `get_my_exposure`
+(`backend/finlit/ask/myexposure.py`) joins the member's Equity portfolio with what FinLit stores about each company, and says how much of their
+money sits where. Describe only: where the money is and what the companies reported, never what to do about it.
+
+- **Lenses.** `profit_change` / `sales_change`: each holding's latest quarter against the same quarter a year earlier, from the stored quarterly
+  P&L (the company page's Financials, consolidated first; the year-earlier column must end a year before, within 20 days, or no comparison is
+  made), else the results page's light row (`quarter_light`); one source per company, never mixed. `abroad` with `region` (`us`, `north_america`,
+  `europe`, `outside_india`, `exports`): revenue by region and exports as the company disclosed them (`company_exposure`, verified rows only: the
+  quote found on that page of its report and accepted by a reviewer), then the industry KPIs read from filings (`company_kpis`, task #763, read
+  only when that table exists), then the Stress Lab's industry default, always labelled as the FinLit team's judgement, never the company's
+  figure. A US question takes North America or the Americas too, and each figure says which region the company printed. `imported_inputs`,
+  `foreign_debt`, `customer_concentration`, `us_fda`, `pricing`, `currency_hedging`: the same for the other disclosed exposure types (Global Desk
+  Part 13a). `mentions` with `query`: which holdings' own kept filings mention the words (alternatives with OR; a standalone "US", a stop word to the
+  search, becomes United States, USA, North America, US market, US FDA), with the newest such page and an excerpt; plus FinLit Learn pieces naming
+  the holdings. A mention is said not to be a figure.
+- **What every answer is made of.** The holdings: shares with an open quantity (owned rows, sales first in, first out: the page's own rule, as
+  `ask/mine.py`), each at FinLit's latest stored close with its day; names with no quantity are listed apart and never counted as money; shares with
+  no stored close are counted as holdings but not in the amount, and the line says so. Each group: its rupees and its share of the valued
+  portfolio, and one sentence (`lines`), for example "₹47,000 (62.7% of your valued Equity portfolio) is in 2 of your 4 holdings: latest quarter
+  net profit, lower than a year earlier." Each holding: its figure, its quarter (or report, year, page and quote, or the default's level), its
+  source, or plainly why FinLit has no figure. Mutual funds and ETFs are not looked through here (`get_my_funds` reads them); the note says so.
+- **Privacy and plans.** The list is read through the website's routes as the member (`/api/me/state`, and `/api/portfolio/overview`, which also
+  applies the plan: a plan without the Equity portfolio gets its message). Company facts are read for those symbols only. Nothing is written to
+  Redis or any shared cache, and the tool's `get_my_` name keeps the answer out of the 30-minute answer cache (`ask/api.py`).
+- **Cost.** No model call, no job and no new table: a handful of indexed queries per answer (the stored financials of the holdings are parsed for
+  the two quarter lenses).
+- Tests: `backend/tests/test_ask_769.py` (the pure parts, and with real Postgres and Redis: the profit and US questions, mentions, two members
+  apart, the plan's gate and the empty lists).
+
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
 "Anything new in my holdings?", "what changed in my portfolio this week", "kya naya hai mere stocks mein", "what's new for me?" (and the panel's
@@ -651,7 +682,8 @@ page, and answers from those articles.
   each article kept (`cost_micro`); `DOC_ARTICLE_MODEL` changes the writer; without `ANTHROPIC_API_KEY` nothing is written.
 - **FinLit AI reads them first**: `search_documents` returns `articles`, the checked article of the (up to two) documents its best pages come
   from, as section, point and page; the model cites a point like a page.
-- Tests: `backend/tests/test_ask_620.py`.
+- **The same evening (task #768, plan C2)**: the `filing-day` job (`finlit/filingday.py`, docs/JOBS.md) reads a new results filing, presentation or transcript of the 500 largest companies as soon as FinLit stores it (outside market hours), and asks this writer for its article at once (`articles.run(links=...)`, the same caps), so FinLit AI can cite it the same evening; its industry's Learn "What changed" gets a line too.
+- Tests: `backend/tests/test_ask_620.py`, `backend/tests/test_filing_day_768.py`.
 
 ## The best pages re-ranked by a reader (task #622, the owner, 7 Dec 2026)
 
@@ -971,6 +1003,23 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   whether the set is due and why; never an answer's text or who started a run. While the set is due and no other check is asking, the job's probe starts it at any hour (at most every 30 minutes); a Console run cut short by a deploy (marked running, no answer for 10 minutes) no longer blocks it. `run-h2h-check --force` runs it at once. Tests:
   `tests/test_ask_566_job.py`.
 
+**B8, the head-to-head again (task #799, 18 Dec 2026).** The newest job run (11 Dec, run 2, Claude Haiku) passed 10 of the 13 prompts in the file
+(2 partial, 1 fail) against FinLit's 1 pass of the same 13 on 6 Dec; the other 13 of the 26 are not in the repository (the team's file
+`claude/multibagg/07-finlit-vs-iris-head-to-head.md` is not here), so the whole 26 cannot be re-run until they are added to `iris_h2h.json`.
+The three not passed, fixed at their cause:
+- **Q7** (Jaguar Land Rover's guidance against its results, four quarters; no answer): "Jaguar Land Rover", "Land Rover" and "JLR" read no
+  company. They now read Tata Motors Passenger Vehicles (NSE: TMPV), JLR's listed parent since the demerger (`companies.ALIASES`; "jaguar" alone
+  is not taken, it is also the animal), so its results, presentations and calls are read before the model.
+- **T2** (MF up and FPI down by more than 1 point, Nifty 50; "4 of 4 figures without a date or period"): the period was in the table's header
+  ("Jun to Sep 2026"). The code check now gives a table row its header's period and a list point its heading's or lead line's
+  (`bankcheck.dated_lines`); a figure with no period anywhere is still flagged.
+- **N3** (sectors into confirmed strength and the date of each; "no figure"): a question that asks on what date is answered by dates, so dated
+  lines count there (`bankcheck.ASKS_DATE`).
+The set grows to **100 prompts**: the 13 Iris prompts and 87 of the question bank (`iris_h2h.json` "bank": every 7th question of each of the 26
+buckets from its 3rd), graded by the same pass rule. The bank's totals are kept apart (`totals.bank`); the head-to-head counts only the Iris
+prompts (scorecard row "Head-to-head"). The changed set makes the job due; it now starts only in the quiet hours (21:30 to 08:30 IST, `irisjob.quiet_hours`: about an
+hour of answers), within a 150-minute limit. Model cost: one answer and one grade per prompt, about 100 a run, weekly or when the set changes.
+
 ## Shareholding screen (task #561, 6 Dec 2026)
 
 The team's head-to-head of 6 Dec 2026 asked for lists across an index ("Nifty 50 stocks where MF ownership rose more than 1 pt and FPI fell more
@@ -1101,3 +1150,23 @@ chat, never a test question, never again once answered (`clarified`):
   text, for any date. Tests: `backend/tests/test_learn_timemachine_813.py`. Open: the page's "as it read on" and "what changed" view, and FinLit
   AI reading it for "what changed since" questions.
 
+
+## Memory and history (task #781, FinLit AI plan D18, 18 Dec 2026)
+
+**What FinLit AI remembers about you** (`ask/facts.py`, table `ai_member_facts`, migration 276): facts the member gives FinLit AI, in their own
+words, kept only when the member says so: "remember that I invest for 15 years", "note that my goal is my daughter's education in 2035",
+"please remember I avoid tobacco companies" in the chat (answered at once, without the model, not counted), or added in Account > FinLit AI.
+Nothing is ever inferred from questions.
+- Shown and editable in Account > FinLit AI (`components/AccountAiFacts.tsx`): each fact with its kind (goal, time horizon, risk, interest,
+  avoid, other) and where it came from; Edit, Delete, Add, "Delete all facts" with a confirm. "forget that I avoid tobacco" deletes the facts
+  that match; "forget everything you know about me" deletes all; "what do you remember about me?" lists them.
+- Used only in the member's own written answers, in the note with the question after the cached prefix, with the rule to use a fact only where
+  it helps describe and never to advise. An answer that read the facts is never kept in or served from the shared answer cache.
+- "Remember my FinLit AI questions" off: no new fact from the chat and none used; the kept ones stay listed until deleted.
+- At most 30 facts of 200 characters; a password, OTP, PIN or card number is never kept (`guard.find`, 422). Routes: `GET/POST/DELETE
+  /api/ask/facts`, `PATCH/DELETE /api/ask/facts/{id}` (signed in, Origin and CSRF; another member's fact answers 404).
+
+**Search over past chats**: Chat History has a search box. For a member whose questions are kept on the server, `GET /api/ask/history?q=` searches
+the member's own kept questions, their subjects and the key lines of the answers (case-insensitive; % and _ are plain characters), says how many
+match and shows the key line that matched under each question. This browser's own list is searched by its questions and by the conversations
+kept here (`lib/askChats`), answers included.
