@@ -145,7 +145,7 @@ function cqBundle(){var a=CQ.P[2],b=CQ.P[1],g=CQ.P[3],names=CQ_BUN.extras.map(fu
  var save=a[4].y+b[4].y-CQ_BUN.y,ok='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
  return '<section class="lq-bun" aria-label="Combined plan">'
   +'<div class="lq-bun-a"><p class="lq-bun-k"><span class="lq-bun-tag">Combined plan</span><span class="lq-bun-save">'+(LIVE?inr(save)+' less than buying both':'Both plans in one')+'</span></p>'
-  +'<h3>Equity portfolio <span>+</span> mutual funds + ETFs</h3><p>For investors who hold both shares and funds: both one-area plans in one, plus five extras from Gold.</p></div>'
+  +'<h3 aria-level="2">Equity portfolio <span>+</span> mutual funds + ETFs</h3><p>For investors who hold both shares and funds: both one-area plans in one, plus five extras from Gold.</p></div>'
   +'<div class="lq-bun-in"><p class="lq-bun-l">Everything in both plans</p><p class="lq-bun-pl"><span style="--pc:'+a[2]+'"><i></i>'+esc(a[0])+'</span><span style="--pc:'+b[2]+'"><i></i>'+esc(b[0])+'</span></p>'
   +'<p class="lq-bun-l">Plus, from Gold</p><ul>'+CQ_BUN.extras.map(function(x){return '<li>'+ok+'<span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></li>'}).join('')+'</ul></div>'
   +'<div class="lq-bun-p">'+(LIVE?'<div class="lq-pr lq-bun-pr"><span class="lq-pm"><strong>'+inr(CQ_BUN.y/12)+'</strong><i>/month</i></span><em class="lq-py"><span class="lq-y1">'+inr(CQ_BUN.y)+' + GST</span> <span class="lq-y2">billed yearly</span></em></div>':'<div class="lq-pr lq-pr-soon lq-bun-pr"><em>Launching soon</em></div>')
