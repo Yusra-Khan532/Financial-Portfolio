@@ -32,6 +32,7 @@ current in the same pull request as each step. How FinLit AI works today is in `
 | Weekly retrieval test (page hit), correctness test (FinLit figures, IndFin-Bench), question bank (596), Iris head-to-head nightly | `ask/factcheck.py`, `irisjob.py`, `qbank.py` | #617, #623, #538, #566 |
 | Learn docs cut into pieces for the AI on every load (`ai_chunk`), read by keyword tool `/api/learn/ai` | `learn/chunker.py`, `learn/loader.py` | #640 |
 | Deep sector report standard, fact builder, audit; 5 pilot reports | `docs/learn-deep/`, `scripts/deep_report_*.py` | #754 |
+| The scorecard: the eight measures below on one page (Console > FinLit AI), each from FinLit's own records or said to be not measured | `ask/scorecard.py`, `AiScorecard.tsx` | #761 |
 
 Measured gaps: the Learn docs have no meaning search; one AI piece per section (the 1,500-word company section is one piece); the answer, the
 embeddings and the re-ranker all need an outside API; documents are rewritten by hand; nothing checks the figures of a finished answer before it
@@ -119,7 +120,10 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A1 pilot: 5 reports written and audited (PR #1707, 17-18 Dec 2026); live check; comparison against Multibagg pending (prompt given to the owner)
 - [ ] B1 own vector search
 - [ ] B2 better pieces
-- [ ] Scorecard page
+- [ ] Scorecard page: built (task #761): Console > FinLit AI opens with the eight measures (GET /api/admin/ai-scorecard, `ask/scorecard.py`), each
+  read from what FinLit records with its date and source, or said to be not measured yet. New records for it: every answer counted by how it was
+  served and the figure lines of fresh answers (`ask:served:<day>`), and the seconds to the first words (`ask_cost_log.first_seconds`). Open: the
+  live check; the correctness test has no schedule (a weekly run is a next step, with its model cost measured first)
 - [ ] B4 answer figure check
 - [ ] A2 industry KPIs from filings
 - [ ] A5 live numbers and version trimming
