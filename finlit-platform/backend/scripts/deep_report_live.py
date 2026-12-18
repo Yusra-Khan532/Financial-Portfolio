@@ -13,6 +13,9 @@ as a word mark. The date the figures are of ("17 Dec 2026") is marked in the sen
 What it cannot decide it lists for a person (--report): a number that one price-moved figure and another figure both write, a return with no
 direction word, and a sentence that compares price-moved figures (highest, lowest, largest, below book ...), whose claim can turn false when the
 figures move. Read-only unless --write; --write keeps the report as JSON exactly as before, with the marks added.
+
+--fresh (task #766): takes every mark out first (each keeps the text it shows) and marks the report again, for a report whose words or fact file
+changed after it was marked (a mark is never left reading a field the standard no longer uses, such as the stored P/E).
 """
 from __future__ import annotations
 
@@ -43,22 +46,22 @@ ORDER = re.compile(r"\bin order\b|largest [^.]{0,40}by market value", re.I)     
 DATE_WORDS = re.compile(r"\b(market value|worth|trades?|traded|P/E|P/B|valuation|ratios?|FinLit data|dividend yield|52-week|over the year|median)\b", re.I)
 
 # a measure's unit as written: the text right after (or ₹ right before) the number
-UNIT_OF = {"market_cap": "cr", "total_value_cr": "cr", "share_of_value_pct": "%", "top5_share_pct": "%", "top10_share_pct": "%", "pe": "x", "pb": "x",
-           "median_pe": "x", "median_pb": "x", "dividend_yield": "%", "median_dividend_yield": "%", "return_1y": "%", "ret_3m": "%", "ret_6m": "%",
+UNIT_OF = {"market_cap": "cr", "total_value_cr": "cr", "share_of_value_pct": "%", "top5_share_pct": "%", "top10_share_pct": "%", "pe_ttm": "x", "pb": "x",
+           "median_pe_ttm": "x", "median_pb": "x", "dividend_yield": "%", "median_dividend_yield": "%", "return_1y": "%", "ret_3m": "%", "ret_6m": "%",
            "median_return_1y": "%", "pct_from_high": "%", "companies": "n", "companies_100cr_plus": "n", "rose_1y": "n", "fell_1y": "n",
-           "with_return_1y": "n", "with_pe": "n", "with_pb": "n", "below_book": "n"}
+           "with_return_1y": "n", "with_pe_ttm": "n", "with_pb": "n", "below_book": "n"}
 # the words that name a price-moved measure next to its figure (they settle a figure another measure also writes)
 FIELD_WORDS = {"share_of_value_pct": r"of (?:the group|that value|its value|the group's value|the industry|the industry's value)|alone|share",
                "return_1y": r"stock|shares?\b|over (?:the|a) year|1-year|one[- ]year|in a year",
                "ret_3m": r"three months|3 months|3-month", "ret_6m": r"six months|6 months|6-month", "pct_from_high": r"52-week|its high|below (?:its|the) high",
-               "dividend_yield": r"dividend yield|yield", "pe": r"P/E|earnings", "pb": r"P/B|book", "market_cap": r"worth|value|valued|\bat\b|from|to",
+               "dividend_yield": r"dividend yield|yield", "pe_ttm": r"P/E|earnings", "pb": r"P/B|book", "market_cap": r"worth|value|valued|\bat\b|from|to",
                "total_value_cr": r"worth|value|together", "top5_share_pct": r"five largest|largest five|top five|largest 5",
-               "top10_share_pct": r"ten largest|largest ten|top ten|largest 10", "median_pe": r"median(?:[^.]|\.(?=\d)){0,40}(?:P/E|earnings)|(?:P/E|earnings)(?:[^.]|\.(?=\d)){0,30}median",
+               "top10_share_pct": r"ten largest|largest ten|top ten|largest 10", "median_pe_ttm": r"median(?:[^.]|\.(?=\d)){0,40}(?:P/E|earnings)|(?:P/E|earnings)(?:[^.]|\.(?=\d)){0,30}median",
                "median_pb": r"median(?:[^.]|\.(?=\d)){0,40}(?:P/B|book)|(?:P/B|book)(?:[^.]|\.(?=\d)){0,30}median", "median_dividend_yield": r"median(?:[^.]|\.(?=\d)){0,40}yield",
                "median_return_1y": r"median(?:[^.]|\.(?=\d)){0,100}(?:return|year|moved)"}
 MARKET_NEAR = re.compile(r"worth|market value|P/E|P/B|earnings|book|dividend|stock|52-week|median|value", re.I)
 # a table column's measure, from its header words
-COLUMN = [(re.compile(r"^p/?e\b", re.I), "pe"), (re.compile(r"^p/?b\b", re.I), "pb"), (re.compile(r"market (?:value|cap)|^value\b", re.I), "market_cap"),
+COLUMN = [(re.compile(r"^p/?e\b", re.I), "pe_ttm"), (re.compile(r"^p/?b\b", re.I), "pb"), (re.compile(r"market (?:value|cap)|^value\b", re.I), "market_cap"),
           (re.compile(r"share of|^share$", re.I), "share_of_value_pct"), (re.compile(r"dividend", re.I), "dividend_yield"),
           (re.compile(r"1[- ]?(?:yr|year) return|return,? 1 ?y|price,? 1 ?y|1-year|^1 year$", re.I), "return_1y"),
           (re.compile(r"3[- ]?(?:month|m)", re.I), "ret_3m"), (re.compile(r"6[- ]?(?:month|m)", re.I), "ret_6m"),
@@ -417,7 +420,7 @@ def mark_table(h: str, where: str, facts: Facts, marker: Marker) -> str:
                 if f is None or i == 0:
                     continue
                 if ent[0] is None:
-                    f = {"pe": "median_pe", "pb": "median_pb", "dividend_yield": "median_dividend_yield", "return_1y": "median_return_1y",
+                    f = {"pe_ttm": "median_pe_ttm", "pb": "median_pb", "dividend_yield": "median_dividend_yield", "return_1y": "median_return_1y",
                          "market_cap": "total_value_cr"}.get(f)
                     if f is None:
                         continue
@@ -434,7 +437,7 @@ def mark_table(h: str, where: str, facts: Facts, marker: Marker) -> str:
 
 
 # an "Indicator | Latest | Date" table's rows that hold a price-moved group figure, by the row's label
-ROW = [(re.compile(r"^combined market value", re.I), ("total_value_cr",)), (re.compile(r"^median p/e", re.I), ("median_pe",)),
+ROW = [(re.compile(r"^combined market value", re.I), ("total_value_cr",)), (re.compile(r"^median p/e", re.I), ("median_pe_ttm",)),
        (re.compile(r"^median p/b", re.I), ("median_pb",)), (re.compile(r"^median (?:1-year|one-year)", re.I), ("median_return_1y",)),
        (re.compile(r"^(?:share of the (?:five|largest five)|five largest, ten largest)", re.I), ("top5_share_pct", "top10_share_pct")),
        (re.compile(r"^share of the (?:ten|largest ten)", re.I), ("top10_share_pct",))]
@@ -511,6 +514,22 @@ def mark_html(h: str, where: str, facts: Facts, marker: Marker, companies_sectio
     return "".join(out)
 
 
+def unmark(h: str) -> str:
+    """The HTML with every live figure mark taken out, the text it shows kept."""
+    return re.sub(r'<span class="lv" data-lv="[^"]*">([^<]*)</span>', r"\1", h or "")
+
+
+def unmark_report(rep: Dict[str, Any]) -> Dict[str, Any]:
+    for s in rep["sections"]:
+        for k in ("lead", "body_html"):
+            if s.get(k):
+                s[k] = unmark(s[k])
+        for b in s.get("blocks") or []:
+            if b.get("html"):
+                b["html"] = unmark(b["html"])
+    return rep
+
+
 def mark_report(rep: Dict[str, Any], facts: Facts) -> Tuple[Dict[str, Any], Marker]:
     marker = Marker(facts)
     marker.pending_word = []
@@ -532,11 +551,17 @@ def main() -> None:
     ap.add_argument("--facts")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--report", dest="out")
+    ap.add_argument("--fresh", action="store_true", help="take the marks out first and mark again")
     a = ap.parse_args()
     rp = Path(a.report)
     rep = json.loads(rp.read_text(encoding="utf-8"))
     fp = Path(a.facts) if a.facts else Path(__file__).resolve().parents[2] / rep["facts"]
     facts = Facts(json.loads(fp.read_text(encoding="utf-8")))
+    if a.fresh:
+        rep = unmark_report(rep)
+    elif any('class="lv"' in (s.get("lead") or "") + (s.get("body_html") or "") for s in rep["sections"]):
+        # task #766: marking a marked report again nests marks; --fresh takes them out first (hand-placed marks are then placed again by hand)
+        sys.exit(f"{rp.name} is already marked: run with --fresh to mark it again, or edit its marks by hand")
     rep, marker = mark_report(rep, facts)
     lines = ([f"{rp.name}: {marker.count} figures marked; {len(marker.frozen)} ranking sentences kept as written and dated; "
               f"{len(marker.flags)} for a person to read"] + marker.flags + ["kept as written:"] + marker.frozen)
