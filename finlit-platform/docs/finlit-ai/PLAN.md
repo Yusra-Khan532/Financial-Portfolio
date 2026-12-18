@@ -222,7 +222,15 @@ its own queue; the order above is the priority when a session takes its next ste
 asked for again on the task when a measurement shows it is needed.
 
 ## PROGRESS (keep current)
-- [ ] A1 pilot: 5 reports written and audited (PR #1707, 17-18 Dec 2026); live check; comparison against Multibagg pending (prompt given to the owner)
+- [ ] A1 pilot: 5 reports written and audited (PR #1707, 17-18 Dec 2026). Comparison against Multibagg done by the team (18 Dec 2026, task #766):
+  8 faults, each now fixed where it starts with a check that fails if it returns (task #766): a bank's revenue named as interest earned with
+  other and total income beside it; the page date is the figures' date; the split by type of bank from NSE's basic industry in the fact file, adding up (19+12+9 and RBL Bank not yet classified = 41);
+  one P/E basis (market value over the last four quarters' profit attributable to shareholders, `pe_ttm`, in the facts and every night; the
+  stored P/E freezing is task #770); net profit named "attributable to shareholders"; cement sums leave out Grasim, The India Cements and ACC
+  (one list, `learn/measures.py`, for the facts and the night); held sections listed for administrators (`/api/admin/learn/held`) and a live
+  check after deploys (`scripts/deep_report_live_check.py`); charts left to their own task, length kept. Open: the Banks "drivers" and "faq"
+  held live (the reason is read from the admin route); the medians on the new basis count only companies whose results FinLit stores (IT 34 of
+  84, pharma 43 of 148)
 - [ ] B1 own vector search: built (task #759, PR #1715, merged 18 Dec 2026): the night job makes our vectors, the weekly retrieval test measures
   them beside Perplexity's. Open: the first night's run and test (B1 is done when they are read live); B1b, the live answer on our vectors, after
   the test shows ours are not worse and the bigger server is in

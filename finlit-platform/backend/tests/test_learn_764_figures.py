@@ -151,6 +151,13 @@ async def _scores(conn, rows):
                                       '2026-12-18 10:00+00')
                               ON CONFLICT (symbol, statement, model) DO UPDATE SET market_cap = EXCLUDED.market_cap, pe = EXCLUDED.pe,
                               return_1y = EXCLUDED.return_1y, updated_at = EXCLUDED.updated_at""", sym, name, cap, pe, ret)
+        # task #766: the night's P/E is the market value over the last four quarters' profit attributable to shareholders, read from the stored
+        # financials; the four quarters here add up to the profit that gives the stored P/E, so both read the same
+        ttm = round(cap / pe, 2) if pe else None
+        q = [20000.0, 20000.0, 20000.0, round(ttm - 60000.0, 2)] if ttm else []
+        body = json.dumps({"quarterly": {"pl": {"periods": ["Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "rows": {"net_profit": q}}}})
+        await conn.execute("""INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ($1, 'consolidated', 'financials', $2, 'e766', now())
+                              ON CONFLICT (symbol, statement, section) DO UPDATE SET body = EXCLUDED.body""", sym, body)
 
 
 @pg
@@ -166,10 +173,11 @@ async def test_the_sync_keeps_the_marks_and_fills_finlit_ais_text_and_a_price_mo
         figs = json.loads(row["figures"])
         assert row["industry"] == "Banks" and str(row["as_of"]) == "2026-12-18" and set(figs["companies"]) == {"HDFCBANK", "ICICIBANK"}
         assert figs["group"]["companies"] == 2 and figs["companies"]["HDFCBANK"]["pe"] == 17.06 and figs["companies"]["HDFCBANK"]["ret_3m"] == 4.2
+        assert figs["companies"]["HDFCBANK"]["pe_ttm"] == 17.06 and figs["group"]["with_pe_ttm"] == 2      # task #766: the report's P/E basis
         assert figs["companies"]["HDFCBANK"]["share_of_value_pct"] == 60.9
         # the stored text keeps the marks with the written figures
         body = await conn.fetchval("SELECT body_html FROM doc_section WHERE doc_id = $1 AND view = 'full' AND section_key = 'val' AND is_current", BANKS)
-        assert 'data-lv="c:HDFCBANK:pe:1">' in body
+        assert 'data-lv="c:HDFCBANK:pe_ttm:1">' in body
         before = await conn.fetchval("SELECT count(*) FROM doc_section WHERE doc_id = $1 AND view = 'full'", BANKS)
         # FinLit AI reads the filled text: the night's P/E, no marks, nothing of the written one where the night has a figure
         chunk = await conn.fetchval("SELECT string_agg(text, ' ') FROM ai_chunk WHERE doc_id = $1 AND view = 'full'", BANKS)
@@ -177,17 +185,18 @@ async def test_the_sync_keeps_the_marks_and_fills_finlit_ais_text_and_a_price_mo
         for t in (chunk, piece):
             assert "data-lv" not in t and "17.1" in t
         # prices move: the figures change, the sections do not
-        await conn.execute("UPDATE scores SET pe = 19.94, updated_at = '2026-12-19 10:00+00' WHERE symbol = 'HDFCBANK'")
+        await conn.execute("UPDATE scores SET pe = 19.94, market_cap = 1636342.2, updated_at = '2026-12-19 10:00+00' WHERE symbol = 'HDFCBANK'")
     await loader.sync(store.pool, force=True)
     async with store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT count(*) FROM doc_section WHERE doc_id = $1 AND view = 'full'", BANKS) == before
         figs = json.loads(await conn.fetchval("SELECT figures FROM doc_figures WHERE doc_id = $1", BANKS))
-        assert figs["companies"]["HDFCBANK"]["pe"] == 19.94 and figs["as_of"] == "2026-12-19"
+        assert figs["companies"]["HDFCBANK"]["pe"] == 19.94 and figs["companies"]["HDFCBANK"]["pe_ttm"] == 19.94 and figs["as_of"] == "2026-12-19"
         chunk = await conn.fetchval("SELECT string_agg(text, ' ') FROM ai_chunk WHERE doc_id = $1 AND view = 'full'", BANKS)
         assert "19.9" in chunk
         # an industry FinLit holds no scored company of: no row, the written figures stay
         assert await conn.fetchval("SELECT count(*) FROM doc_figures WHERE doc_id = 'A-I-information-technology--it-software'") == 0
         await conn.execute("DELETE FROM company_classification WHERE industry = 'Banks' AND symbol = 'ICICIBANK'")
+        await conn.execute("DELETE FROM snapshots WHERE etag = 'e766'")
 
 
 @pg
@@ -212,6 +221,7 @@ async def test_the_page_fills_the_marks_from_the_nights_figures(app):  # noqa: F
         await conn.execute("DELETE FROM doc_figures")                    # no row: every mark as written, nothing fails
         doc = await learn_api.stored_doc(conn, BANKS, "full")
         assert "data-lv" not in json.dumps(doc) and "As written on" in json.dumps(doc)
+        await conn.execute("DELETE FROM snapshots WHERE etag = 'e766'")
 
 
 # ---------------------------------------------------------------------------------------------------- 3. the versions
@@ -300,3 +310,5 @@ async def test_the_admin_route_shows_the_counts_and_the_figures_and_no_one_else_
     body = r.json()
     assert body["switch"] is False and body["now"]["rows"] > 9000 and body["now"]["keep"] == {"last": 5, "per_quarter": 1, "days": 30}
     assert any(f["docId"] == BANKS and f["companies"] >= 1 and f["asOf"] for f in body["figures"])
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM snapshots WHERE etag = 'e766'")

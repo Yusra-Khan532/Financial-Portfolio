@@ -334,3 +334,12 @@ a.lk-etile:hover { border-color: var(--text); }
   .kh-tchips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: 6px; }
   .kh-tchips .lk-chip { flex: none; white-space: nowrap; }
 }
+
+/* Task #766 (the team's comparison of the deep reports, 18 Dec 2026): "at desktop width 2 of the 13 Banks tables sit in side-scroll boxes and
+   body text is 12 px". The two tables (8 and 7 columns) were 18 and 38 px wider than the 660 px column only because their numeric headers
+   ("Profit growth, yearly avg") stayed on one line: a numeric column's header may wrap now (its figures still do not). The 12 px text was the
+   source notes under the tables, set at 12 px on the paragraph's 26 px line spacing: now 13 px on their own line spacing. A wide table's
+   caption reads from the left, so its start stays in view on a phone (it was centred across the scrolled width and cut off). */
+.lk .kd-t th.kd-r { white-space: normal; }
+.lk .kd-t caption { text-align: left; padding: 8px 10px 4px; }
+.lk p > small:only-child { display: inline-block; font-size: var(--fs-13); line-height: 1.5; }

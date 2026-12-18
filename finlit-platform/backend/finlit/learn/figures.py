@@ -33,14 +33,16 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
+from . import measures
 
 log = logging.getLogger(__name__)
 
 # a company's figures that move with its share price (the fact file's names)
-COMPANY = ("market_cap", "share_of_value_pct", "pe", "pb", "dividend_yield", "return_1y", "ret_3m", "ret_6m", "pct_from_high")
+COMPANY = ("market_cap", "share_of_value_pct", "pe", "pe_ttm", "pb", "dividend_yield", "return_1y", "ret_3m", "ret_6m", "pct_from_high")
 # the group's figures that move with prices (the fact file's aggregate names, plus two counts about book value)
 GROUP = ("companies", "companies_100cr_plus", "total_value_cr", "top5_share_pct", "top10_share_pct", "median_pe", "median_pb", "median_dividend_yield",
-         "median_return_1y", "rose_1y", "fell_1y", "with_return_1y", "with_pe", "with_pb", "below_book")
+         "median_return_1y", "rose_1y", "fell_1y", "with_return_1y", "with_pe", "with_pb", "below_book", "median_pe_ttm", "with_pe_ttm",
+         "total_value_cr_gross")
 BIG_CR = 100            # the medians and rose/fell counts cover companies worth ₹100 Cr or more (deep_report_facts.py)
 SOURCE = "FinLit data (the screener's figures, from NSE closing prices and filings)"
 
@@ -61,32 +63,53 @@ def _med(xs: Iterable[Optional[float]]) -> Optional[float]:
     return round(statistics.median(v), 1) if v else None
 
 
+def pe_ttm(r: Dict[str, Any]) -> Optional[float]:
+    """Task #766 (point 4): the P/E a deep report quotes, one basis for every company: market value ÷ the last four quarters' profit attributable to
+    shareholders (`ttm_net_profit`, ₹ Cr). None for a loss or without four quarters (the stored P/E, `pe`, may be the data provider's own, on its
+    own date: task #770)."""
+    mc, np_ = _num(r.get("market_cap")), _num(r.get("ttm_net_profit"))
+    return round(mc / np_, 2) if mc and np_ and np_ > 0 else None
+
+
 def group_of(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """The group's figures from its companies' rows (market_cap in ₹ crore), the formulas of scripts/deep_report_facts.py."""
+    """The group's figures from its companies' rows (market_cap in ₹ crore), the formulas of scripts/deep_report_facts.py.
+
+    Task #766 (point 6): the sums (total value, top-5 and top-10 shares) leave out a company whose value is already inside another's
+    (learn/measures.OVERLAP: Grasim Industries holds UltraTech Cement); `total_value_cr_gross` is the plain sum, named so. Counts and medians keep
+    every company."""
     rows = sorted(rows, key=lambda r: -(_num(r.get("market_cap")) or 0))
-    total = sum(_num(r.get("market_cap")) or 0 for r in rows)
+    summed = measures.counted(rows)
+    total = sum(_num(r.get("market_cap")) or 0 for r in summed)
     big = [r for r in rows if (_num(r.get("market_cap")) or 0) >= BIG_CR]
     out: Dict[str, Any] = {
         "companies": len(rows), "companies_100cr_plus": len(big), "total_value_cr": round(total),
-        "top5_share_pct": round(100 * sum(_num(r.get("market_cap")) or 0 for r in rows[:5]) / total, 1) if total else None,
-        "top10_share_pct": round(100 * sum(_num(r.get("market_cap")) or 0 for r in rows[:10]) / total, 1) if total else None}
+        "total_value_cr_gross": round(sum(_num(r.get("market_cap")) or 0 for r in rows)),
+        "left_out": [e["leave_out"] for e in measures.left_out(r.get("symbol") for r in rows)],
+        "top5_share_pct": round(100 * sum(_num(r.get("market_cap")) or 0 for r in summed[:5]) / total, 1) if total else None,
+        "top10_share_pct": round(100 * sum(_num(r.get("market_cap")) or 0 for r in summed[:10]) / total, 1) if total else None}
     for k in ("pe", "pb", "return_1y", "dividend_yield"):
         out[f"median_{k}"] = _med(_num(r.get(k)) for r in big)
     r1 = [_num(r.get("return_1y")) for r in big if _num(r.get("return_1y")) is not None]
     out["rose_1y"], out["fell_1y"], out["with_return_1y"] = sum(1 for x in r1 if x > 0), sum(1 for x in r1 if x <= 0), len(r1)
     out["with_pe"] = sum(1 for r in big if _num(r.get("pe")) is not None)
+    ttm = [pe_ttm(r) for r in big]
+    out["median_pe_ttm"], out["with_pe_ttm"] = _med(ttm), sum(1 for x in ttm if x is not None)
     pbs = [_num(r.get("pb")) for r in rows if _num(r.get("pb")) is not None]
     out["with_pb"], out["below_book"] = len(pbs), sum(1 for x in pbs if x < 1)
     return out
 
 
 def companies_of(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    """Each company's price-moved figures by symbol, with its share of the group's value."""
-    total = sum(_num(r.get("market_cap")) or 0 for r in rows)
+    """Each company's price-moved figures by symbol, with its share of the group's value (None for a company an overlap leaves out of the sums)."""
+    summed = measures.counted(rows)
+    inside = {r.get("symbol") for r in summed}
+    total = sum(_num(r.get("market_cap")) or 0 for r in summed)
     out = {}
     for r in rows:
-        c = {k: _num(r.get(k)) for k in COMPANY if k != "share_of_value_pct"}
-        c["share_of_value_pct"] = round(100 * (c["market_cap"] or 0) / total, 1) if total and c["market_cap"] is not None else None
+        c = {k: _num(r.get(k)) for k in COMPANY if k not in ("share_of_value_pct", "pe_ttm")}
+        c["pe_ttm"] = pe_ttm(r)
+        c["share_of_value_pct"] = (round(100 * (c["market_cap"] or 0) / total, 1)
+                                   if total and c["market_cap"] is not None and r.get("symbol") in inside else None)
         out[r["symbol"]] = c
     return out
 
@@ -106,11 +129,37 @@ WHERE k.industry = $1
 """
 
 
+# Task #766 (point 4): the last four quarters' profit attributable to shareholders, from the stored financials (the section
+# /api/stocks/<symbol>/financials serves, consolidated first: the one deep_report_facts.py reads)
+TTM_SQL = """
+SELECT DISTINCT ON (symbol) symbol, (body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit
+FROM snapshots WHERE section = 'financials' AND symbol = ANY($1::text[])
+ORDER BY symbol, (statement = 'consolidated') DESC
+"""
+
+
+def ttm_of(net_profit: Any) -> Optional[float]:
+    """The sum of the last four quarters' net profit, or None without four figures."""
+    q = jsonx.loads(net_profit) if isinstance(net_profit, (str, bytes)) else net_profit
+    if not isinstance(q, list) or len(q) < 4:
+        return None
+    last = [_num(x) for x in q[-4:]]
+    return round(sum(last), 2) if all(x is not None for x in last) else None
+
+
 async def compute(conn, industry: str) -> Optional[Dict[str, Any]]:
     """One industry's figures from the stored scores, or None when FinLit holds no company of it."""
     rows = [dict(r) for r in await conn.fetch(ROWS_SQL, industry)]
     if not rows:
         return None
+    try:
+        async with conn.transaction():      # a savepoint: a failed read leaves the rest of the night's work untouched
+            ttm = {r["symbol"]: ttm_of(r["net_profit"]) for r in await conn.fetch(TTM_SQL, [r["symbol"] for r in rows])}
+    except Exception:       # the P/E on its own basis is left out; every other figure stays
+        log.exception("learn figures: %s last four quarters' profit not read", industry)
+        ttm = {}
+    for r in rows:
+        r["ttm_net_profit"] = ttm.get(r["symbol"])
     stamps = [r["updated_at"] for r in rows if r.get("updated_at")]
     as_of = max(stamps).date().isoformat() if stamps else None
     return {"as_of": as_of, "source": SOURCE, "group": group_of(rows), "companies": companies_of(rows)}
