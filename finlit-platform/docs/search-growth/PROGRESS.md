@@ -201,6 +201,16 @@
 ## Phase 5 topical authority
 - [ ] Glossary examples   - [ ] Pillar guides   - [ ] Substantial company sub-pages
 ## Phase 6 data stories (monthly)
+- [x] **Story 1, December 2026 (task #787): debt-free listed companies in India by sector.** `/research/data/debt-free-listed-companies-india-december-2026`, with the list at `/research/data`.
+  - Built from FinLit's stored figures by one read-only query (`finlit/datastory.py`): one `scores` row per company, as the screener reads it, and FinLit's classification.
+  - Lenders and companies without a balance sheet are left out, and the page says how many.
+  - The figures are read once, on the first visit, and kept in `data_stories` (migration 280). No job runs, and nothing changes until the next month's story.
+  - The page has its own head, Article data with FinLit Ventures as the author, a CSV (`/api/data-stories/<slug>.csv`), the Markdown copy (`.md`) and a sitemap entry dated by the day the figures were read.
+  - Tests: `backend/tests/test_data_story_787.py`, on made-up companies.
+  - **Next month:** add one `Story` to `datastory.STORIES` with its own query and texts. For example, dividend payers' five-year record, which needs `div_years` in `scores.metrics`.
+  - **Not done here:**
+    - A line in `llms.txt`. Open PR #1736 edits that file, so it follows once that PR is merged.
+    - The pitch is sent by the founder (M7). Its text is in the pull request of task #787.
 ## Phase 7 off-site + AI presence + category answers
 - [x] M1 Organization JSON-LD (alternateName, sameAs, founder) + About first sentence. In the identity pull request (27 Nov 2026):
   - `seo.organization`: name FinLit, alternateName FinLit Ventures, the descriptor as slogan, a description that opens with the About sentence, areaServed India, founder Nishant Jain, contactPoint contact@finlitventures.com, and `foundingDate` 2026-12 from 1 Dec 2026 only (tested).
