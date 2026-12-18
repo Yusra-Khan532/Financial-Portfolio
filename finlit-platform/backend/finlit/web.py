@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import mimetypes
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -97,6 +98,30 @@ def _cache_control(rel: str) -> str:
     if rel in ("index.html", "sw.js", "theme-init.js", "version.json"):
         return "no-cache"
     return "public, max-age=3600"
+
+
+def _accepts_br(accept_encoding: str) -> bool:
+    """True when the browser lists br in Accept-Encoding without refusing it (q=0)."""
+    for part in accept_encoding.lower().split(","):
+        name, _, params = part.strip().partition(";")
+        if name.strip() == "br":
+            return params.replace(" ", "") not in ("q=0", "q=0.0", "q=0.00", "q=0.000")
+    return False
+
+
+def _media_type(path: Path) -> str:
+    return mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+
+
+def precompressed(target: Path, rel: str, accept_encoding: str) -> Optional[Path]:
+    """S6 (task #666): a build file's copy compressed once at build time with Brotli at its strongest (frontend/scripts/precompress.mjs, run by the
+    Dockerfile), sent when the browser takes br. Caddy's on-the-fly gzip made the home page's code and styles 450 KB; these copies are 369 KB, so a
+    phone on a slow line has the first view about 0.4 s sooner. Caddy leaves an answer that is already encoded as it is, and Cloudflare passes br
+    through. Only /assets files have copies; a missing copy, or a browser without br, gets the file as before."""
+    if not rel.startswith("assets/") or not _accepts_br(accept_encoding):
+        return None
+    copy = target.with_name(target.name + ".br")
+    return copy if copy.is_file() else None
 
 
 def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> bool:
@@ -379,7 +404,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store"})
         else:
             return await page(request, path)
-        response: Response = FileResponse(target)
+        squeezed = precompressed(target, rel, request.headers.get("accept-encoding", ""))
+        response: Response = FileResponse(squeezed or target, media_type=_media_type(target) if squeezed else None)
+        if squeezed is not None:
+            response.headers["Content-Encoding"] = "br"
+        if rel.startswith("assets/"):
+            response.headers["Vary"] = "Accept-Encoding"
         if rel.startswith(".well-known/") and "." not in rel.rsplit("/", 1)[-1]:
             # an extensionless file under .well-known (the MCP Registry's domain proof, task #678) is one plain-text line, not a download
             response.headers["content-type"] = "text/plain; charset=utf-8"

@@ -138,6 +138,12 @@ Where that server is (measured 13 Dec 2026, task #700): the FinData server, like
 
 `finlit/asset_archive.py`. A page Google fetched before a deploy and draws after it, or a tab left open, asks for the build files it was made with. Until 13 Dec 2026 those answered 404 once a deploy replaced them: 2% of Googlebot's requests in Search Console's crawl stats, many of them old chunks. The size is in the website's log line `asset archive: {...}` at each start (`deploy.sh logs app`). The cap is 400 MB, 1% of the disk.
 
+**18 Dec 2026, S6 (task #666)** (new files inside the app image only; no volume, nothing on the server's disk outside the image; nothing removed or moved):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| A Brotli copy of each build script and style sheet (`/assets/<name>.br`, next to the file), written once by `frontend/scripts/precompress.mjs` in the image build. Measured 18 Dec 2026: 257 copies, 5.2 MB, beside 22.6 MB of plain files (their gzip would be 6.1 MB). | The website sends the copy, marked `Content-Encoding: br`, to a browser that takes br (`finlit/web.py` `precompressed`); every other browser gets the plain file, which Caddy compresses as before. The copies are build output, the same for everyone, nothing personal. They are not put in the old-build archive above (`asset_archive.servable` leaves `.br` out), so the archive's size does not change. | inside the image, `/app/web/assets` | remove the `precompress.mjs` line from the Dockerfile and deploy: the website then sends the plain files as before |
+
 ## Build cache
 
 The app image is built on GitHub and pulled, so the server seldom builds. The daily clean keeps `BUILD_CACHE_KEEP` (512mb, was 2gb) of build cache.

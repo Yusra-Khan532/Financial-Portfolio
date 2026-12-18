@@ -10,6 +10,9 @@ ARG GIT_COMMIT=unknown
 RUN NODE_OPTIONS=--max-old-space-size=2048 VITE_BASE=/ APP_VERSION=$GIT_COMMIT npx vite build
 # Source maps stay on the build machine: they carry the unminified code and its comments (task #79: the Stress Lab engine was readable through them).
 RUN find dist -name '*.map' -delete && ! find dist -name '*.map' | grep -q .
+# S6 (task #666): a Brotli copy of each script and style sheet, sent to browsers that take br (backend/finlit/web.py precompressed): the home page's
+# first download is 369 KB instead of 450 KB with gzip. About 30 s of one core at build time; a failure only leaves the files without copies.
+RUN node scripts/precompress.mjs dist/assets || echo "precompress failed; the build files go out as before"
 
 # Task #365: the news-sentiment model, exported once here to an int8 ONNX file (about 83 MB) so the server needs no PyTorch. The model revision is
 # pinned in the script; this stage's tools never reach the final image.
