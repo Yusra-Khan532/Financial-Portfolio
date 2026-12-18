@@ -9,6 +9,7 @@ import { useDocTitle } from "../lib/title";
 import { Icon } from "../lib/icons";
 import { LiveBlock } from "./LiveBlock";
 import { PeerFilters } from "./PeerFilters";
+import { OfficialData } from "./OfficialData";
 import { HUB, PLAN_NAME, askAi, cleanHtml, follow, isGone, runs, sortTable, useLearnDoc, type DocPayload, type DocSection } from "./learnApi";
 import "../styles/learn640.css";
 
@@ -152,6 +153,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
         {parts.map((p, i) => (p.locked ? <LockGroup key={"g" + i} items={p.items} n={n} signedIn={doc.signed_in} skim={skim} /> : <Section key={p.s.key} s={p.s} n={n} doc={doc} skim={skim} open={open}
           fold={folded(p.s) ? reader.toLowerCase() : undefined} unfold={() => setUnf((u) => ({ ...u, [p.s.key]: true }))} />))}
       </div>
+      <OfficialData docId={doc.doc_id} />
       <aside className="lk-askbox" aria-label="Ask FinLit AI">
         <h2>Ask FinLit AI about {doc.title}</h2>
         {doc.ai_on ? <ul>{doc.questions.map((q) => <li key={q}><button type="button" className="lk-chip" onClick={() => askAi(q)}>{q}</button></li>)}</ul>
