@@ -252,6 +252,22 @@ async def _doc(app):
     cards._LIB.at = 0.0                                                                            # the next ask reads the library afresh
 
 
+async def _drop(app):
+    """The test doc leaves nothing behind (the Learn loader's tests count every doc and piece)."""
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ai_piece WHERE doc_id = 'T767'")
+        await conn.execute("DELETE FROM doc_section WHERE doc_id = 'T767'")
+        await conn.execute("DELETE FROM doc WHERE doc_id = 'T767'")
+    cards._LIB.at = 0.0
+
+
+@pytest.fixture
+async def zircon(app):  # noqa: F811
+    await _doc(app)
+    yield
+    await _drop(app)
+
+
 def model_said(app, text="A written answer."):
     client = FakeClient([{"text": [text]}] * 4)
     app.state.settings = dataclasses.replace(app.state.settings, anthropic_api_key="sk-test")
@@ -261,9 +277,8 @@ def model_said(app, text="A written answer."):
 
 
 @pg
-async def test_a_card_answers_without_the_model_and_without_using_a_question(app, monkeypatch):  # noqa: F811
+async def test_a_card_answers_without_the_model_and_without_using_a_question(app, zircon, monkeypatch):  # noqa: F811
     monkeypatch.setenv("ASK_CARDS", "on")
-    await _doc(app)
     client = model_said(app)
     m = await signed_in(app, "card767@example.com", plan="gold")
     before = (await m.get("/api/ask/quota")).json()["used"]
@@ -290,9 +305,8 @@ async def test_a_card_answers_without_the_model_and_without_using_a_question(app
 
 
 @pg
-async def test_paid_text_never_reaches_a_free_member_and_follow_ups_go_to_the_model(app, monkeypatch):  # noqa: F811
+async def test_paid_text_never_reaches_a_free_member_and_follow_ups_go_to_the_model(app, zircon, monkeypatch):  # noqa: F811
     monkeypatch.setenv("ASK_CARDS", "on")
-    await _doc(app)
     client = model_said(app)
     m = await signed_in(app, "free767@example.com", plan="combined")      # a paid plan with FinLit AI whose Learn tier is the free one
     r, ev = await ask(m, "What are the key risks for the zircon mining industry?")
