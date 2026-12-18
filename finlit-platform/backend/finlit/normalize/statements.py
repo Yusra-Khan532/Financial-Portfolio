@@ -141,6 +141,12 @@ PL_FIELDS = {
     "net_profit": lambda r: crore(_net_profit(r)),   # attributable to the company's shareholders, as EPS is
     "eps": lambda r: eps_checked(r)[0],
     "diluted_shares_cr": lambda r: crore(r.get("dilutedOutstandingShares")),
+    # task #835 (FinLit AI plan D2): the company's own cost lines, kept so a cost share is measured from its filing, never assumed. Not shown in the
+    # statement table (its rows are a fixed list); read by FinLit AI's cost_sensitivity and rate_sensitivity tools.
+    "materials_cost": lambda r: crore(sum_present(r.get("costOfMaterialsConsumed"), r.get("purchasesOfStockInTrade"), r.get("changesInInventories"))),
+    "employee_cost": lambda r: crore(r.get("employeeBenefitExpense")),
+    "other_expenses": lambda r: crore(r.get("otherExpenses")),
+    "interest_earned": lambda r: crore(r.get("interestEarned")),
 }
 
 
@@ -315,6 +321,9 @@ BS_FIELDS = {
     "cash": lambda r: crore(r.get("cashAndCashEquivalents")),
     "current_assets": lambda r: crore(r.get("currentAssets")),
     "current_liabilities": lambda r: crore(r.get("currentLiabilities")),
+    # task #835 (plan D2): a lender's loans and deposits, for rate_sensitivity (not shown in the statement table)
+    "advances": lambda r: crore(r.get("advances")),
+    "deposits": lambda r: crore(r.get("deposits")),
 }
 
 
