@@ -18,6 +18,8 @@ Without ANTHROPIC_API_KEY the endpoint answers 503 "not_enabled" and the panel k
 
 from __future__ import annotations
 
+from ..lazymod import lazy
+
 import asyncio
 import hashlib
 import json
@@ -27,8 +29,8 @@ import time
 from datetime import datetime
 from typing import Any, AsyncIterator, Awaitable, Dict, List, Literal, Optional, Tuple
 
-import anthropic
-import openai
+anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
+openai = lazy("openai")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator

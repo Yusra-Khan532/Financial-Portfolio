@@ -19,6 +19,8 @@ given a pass / partial / fail per prompt next to that day's baseline (ask/irisch
 """
 from __future__ import annotations
 
+from ..lazymod import lazy
+
 import asyncio
 import json
 import logging
@@ -26,7 +28,7 @@ import re
 import time
 from typing import Any, Dict, List, Optional, Tuple
 
-import anthropic
+anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 import httpx
 from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
