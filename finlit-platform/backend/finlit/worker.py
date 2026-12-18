@@ -1234,6 +1234,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
     sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
+    rom = sub.add_parser("register-own-model", help="FinLit AI plan F7 (task #848; finlit/ai/own_model.py): keep a trained model's manifest and held-out eval; it may serve only the features its eval says go for")
+    rom.add_argument("manifest")
+    rom.add_argument("eval")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
@@ -2371,6 +2374,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             res = await ledger.rollup(store.pool)
             await record_run(store, args.cmd, res)
             print(json.dumps(res))
+            return 0
+        if args.cmd == "register-own-model":
+            from .ai import own_model
+            with open(args.manifest, encoding="utf-8") as f:
+                manifest = json.load(f)
+            with open(args.eval, encoding="utf-8") as f:
+                ev = json.load(f)
+            async with store.pool.acquire() as conn:
+                print(json.dumps(await own_model.register(conn, manifest, ev)))
             return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
