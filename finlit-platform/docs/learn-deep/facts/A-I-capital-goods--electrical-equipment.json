@@ -33,22 +33,6 @@
   "checked_on": "2026-12-18",
   "companies": [
    {
-    "key": "schneider_india",
-    "name": "Schneider Electric India Private Limited",
-    "cin": null,
-    "basic_industry": "Other Electrical Equipment",
-    "ownership": [
-     "foreign_owned"
-    ],
-    "parent": "Schneider Electric SE (France)",
-    "what": "Schneider's largest subsidiary in India, making low- and medium-voltage electrical products and industrial automation equipment; it took over L&T's electrical and automation business.",
-    "aliases": [
-     "Schneider Electric India",
-     "SEIPL"
-    ],
-    "site": null
-   },
-   {
     "key": "renew_pv",
     "name": "ReNew Photovoltaics Private Limited",
     "cin": null,
@@ -61,22 +45,6 @@
     "aliases": [
      "ReNew Photovoltaics",
      "RPVPL"
-    ],
-    "site": null
-   },
-   {
-    "key": "tp_solar",
-    "name": "TP Solar Limited",
-    "cin": null,
-    "basic_industry": "Other Electrical Equipment",
-    "ownership": [
-     "subsidiary_of_listed_group"
-    ],
-    "parent": "Tata Power Renewable Energy Limited, a subsidiary of The Tata Power Company Limited",
-    "what": "The Tata Power group's solar cell and module maker, with its plant in Tamil Nadu.",
-    "aliases": [
-     "TP Solar",
-     "TPSL"
     ],
     "site": null
    },
@@ -130,45 +98,6 @@
   ],
   "figures": [
    {
-    "company": "schneider_india",
-    "measure": "revenue",
-    "label": "Operating income (Key Financial Indicators, Crisil Ratings-adjusted)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 17507,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
-    "page": null,
-    "quote": "Operating income Rs crore 17,507 14,713"
-   },
-   {
-    "company": "schneider_india",
-    "measure": "revenue_prev",
-    "label": "Operating income, FY24 (Key Financial Indicators, Crisil Ratings-adjusted)",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": 14713,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
-    "page": null,
-    "quote": "Operating income Rs crore 17,507 14,713"
-   },
-   {
-    "company": "schneider_india",
-    "measure": "net_profit",
-    "label": "Profit after tax (Key Financial Indicators)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 1252,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 1,252 935"
-   },
-   {
     "company": "renew_pv",
     "measure": "revenue",
     "label": "Total operating income (Brief Financials, unaudited)",
@@ -208,35 +137,9 @@
     "quote": "Profit after tax (PAT) 505 1,214"
    },
    {
-    "company": "tp_solar",
-    "measure": "revenue",
-    "label": "Operating income (Key Financial Indicators)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 5337,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TPSolarLimited_July%2018_%202025_RR_374246.html",
-    "page": null,
-    "quote": "Operating income Rs crore 5,337 233"
-   },
-   {
-    "company": "tp_solar",
-    "measure": "net_profit",
-    "label": "Profit after tax (Key Financial Indicators)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 422,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TPSolarLimited_July%2018_%202025_RR_374246.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 422 -36"
-   },
-   {
     "company": "goldi",
     "measure": "revenue",
-    "label": "Operating income, Goldi group consolidated (Key financial indicators)",
+    "label": "Operating income, Goldi group consolidated (Key financial indicators) (read 18 Dec 2026 18:10 IST)",
     "period": "FY25",
     "period_end": "2025-03-31",
     "value": 3430.1,
@@ -249,7 +152,7 @@
    {
     "company": "goldi",
     "measure": "revenue_9m",
-    "label": "Operating income, Goldi group consolidated, nine months (Key financial indicators)",
+    "label": "Operating income, Goldi group consolidated, nine months (Key financial indicators) (read 18 Dec 2026 18:10 IST)",
     "period": "9M FY26 (Apr-Dec 2025)",
     "period_end": "2025-12-31",
     "value": 5043.8,
@@ -262,7 +165,7 @@
    {
     "company": "goldi",
     "measure": "net_profit",
-    "label": "Profit after tax, Goldi group consolidated",
+    "label": "Profit after tax, Goldi group consolidated (read 18 Dec 2026 18:10 IST)",
     "period": "FY25",
     "period_end": "2025-03-31",
     "value": 145.9,
@@ -325,32 +228,6 @@
     "quote": "Profit after tax (PAT) 6.57 48.35 29.21"
    },
    {
-    "company": "schneider_india",
-    "measure": "stake_to_be_acquired",
-    "label": "Stake held by Temasek that Schneider Electric agreed in July 2025 to acquire",
-    "period": "July 2025",
-    "period_end": "2025-07-31",
-    "value": 35,
-    "unit": "percent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
-    "page": null,
-    "quote": "In July 2025 Schneider Electric has signed an agreement to acquire the remaining 35% stake of (“SEIPL”) from Temasek to reach full ownership."
-   },
-   {
-    "company": "schneider_india",
-    "measure": "acquisition_consideration",
-    "label": "Consideration paid for L&T's electrical and automation (LK) business",
-    "period": "at the acquisition",
-    "period_end": "2020-09-01",
-    "value": 14000,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
-    "page": null,
-    "quote": "The LK business was acquired for a consideration of Rs 14,000 crores."
-   },
-   {
     "company": "renew_pv",
     "measure": "capacity",
     "label": "Solar cell manufacturing capacity",
@@ -407,7 +284,7 @@
     "symbol": "IWEL",
     "into": "INOXWIND",
     "why": "Inox Wind Energy was merged into Inox Wind (effective 13 Jun 2025); its results stop at Jan-Mar 2025.",
-    "source": "Inox Wind Energy's disclosure of the scheme's effective date, NSE, 13 Jun 2025: https://nsearchives.nseindia.com/corporate/IWEL_13062025223553_IWEL_Disclosure_Effective_Date.pdf"
+    "source": "Inox Wind's Annual Report 2025-26, page 108 ('the Scheme became effective from 13th June 2025'), on its own site: https://inoxwind.com/uploads/2026/9/639238782788619842_Inox-Wind-Limited_Annual-Report0109.pdf"
    }
   ],
   "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
@@ -418,13 +295,13 @@
     "leave_out": "WAAREERTL",
     "inside": "WAAREEENER",
     "why": "Waaree Renewable Technologies is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-    "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"
+    "source": "Waaree Renewable Technologies' own results filing, page 1 ('(A subsidiary of Waaree Energies Limited)'), on its own site: https://waareertl.com/upload/media/outcome_1792560934.pdf"
    },
    {
     "leave_out": "WAAREEINDO",
     "inside": "WAAREEENER",
     "why": "Indosolar is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-    "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"
+    "source": "Indosolar's own Annual Report 2025-26, page 2 ('A Subsidiary of Waaree Energies Limited') and page 61, on its own site: https://www.indosolar.co.in/upload/media/17th_annual_report_1786440999.pdf"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
