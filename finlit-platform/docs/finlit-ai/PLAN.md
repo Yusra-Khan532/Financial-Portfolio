@@ -262,7 +262,7 @@ asked for again on the task when a measurement shows it is needed.
   copy (`doc_section_archive`) once the switch `learn_version_trim` is on. Open: the live check after the first night; the team reads the
   counts and switches the trim on
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
-- [ ] C1 nightly facts
+- [ ] C1 nightly facts: built (task #802, on #1753): every Full report's facts from the database each night (`doc_facts`, migration 260), the quarter's sums as reported and from continuing operations with each one-off named, and a doc whose written figures moved flagged with what moved (`GET /api/admin/learn/facts`), within a 4-minute budget of the learn-docs run. Open: the first night read live (time and rows); the fact builder script reading `doc_facts` instead of the public API; C3 rewrites from the flagged list
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
 - [ ] D1 portfolio exposure answers
@@ -275,7 +275,9 @@ asked for again on the task when a measurement shows it is needed.
   results": the group's largest companies as choices) and a period that reads two ways ("this year", "last year", "recently"), answered in one
   tap, only on a first question and never again once answered. Open: the live check signed in (the team); a scorecard row for actions and
   clarifications (counted daily in `ask:served` as "action" and "clarify")
-- [ ] A3 all industry reports (0 of 227 beyond the pilot)
+- [ ] A3 all industry reports (5 of 227: the pilot). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
+  sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
+  the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
 - [ ] B7 never a dead end (task #771)
 - [ ] C0 the filing feed after FinEdge (urgent)
 - [ ] A11 every aspect at every level (the team's suggestion)

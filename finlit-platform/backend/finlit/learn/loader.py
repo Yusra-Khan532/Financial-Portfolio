@@ -25,7 +25,7 @@ from datetime import date, datetime, time, timezone
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from .. import jsonx
-from . import checks, chunker, content, figures, pack, templates, tree
+from . import checks, chunker, content, figures, groups, pack, templates, tree
 
 log = logging.getLogger(__name__)
 
@@ -42,11 +42,12 @@ async def _figures_for(conn, doc_id: str) -> Optional[Dict[str, Any]]:
     """A deep report's figures for tonight: worked out from the stored scores and kept (doc_figures); when they cannot be worked out, the ones
     kept last (None: the written figures stay). Never raises."""
     d = tree.by_id().get(doc_id) or {}
+    g = groups.of(d)        # task #776: the doc's own group (a macro sector, sector, industry or basic industry), never its parent industry
     try:
         async with conn.transaction():          # a savepoint: a failed read never spoils the docs' own transaction
-            figs = await figures.compute(conn, d.get("industry") or d.get("name") or "")
+            figs = await figures.compute(conn, d.get("industry") or d.get("name") or "", g)
             if figs:
-                await figures.store(conn, doc_id, d.get("industry") or d.get("name") or "", figs)
+                await figures.store(conn, doc_id, groups.key(g), figs)
                 return figs
     except Exception:
         log.exception("learn figures: %s not worked out; the ones kept last stay", doc_id)
@@ -273,5 +274,11 @@ async def nightly(store) -> Dict[str, Any]:
         return {"status": "failed", "error": "the docs could not be written; the stored docs stay as they were", "data_date": data_date}
     from . import versions                       # task #764 (plan A5): old section versions measured, and taken out (copied first) while switched on
     kept = await versions.nightly(store.pool)
-    return {"status": "ok", "data_date": data_date, **counts,
+    from . import nightfacts                     # task #802 (plan C1): every Full report's facts from the database; a doc whose written figures moved is flagged
+    try:
+        facts = await nightfacts.run(store.pool)
+    except Exception:                            # never stops the docs' own run
+        log.exception("nightly facts not worked out")
+        facts = {"error": "not worked out"}
+    return {"status": "ok", "data_date": data_date, **counts, "facts": facts,
             "versions": {k: kept.get(k) for k in ("switch", "rows", "older", "old_rows", "table_bytes", "trimmed", "error") if k in kept}}
