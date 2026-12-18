@@ -562,6 +562,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             probe="learn-docs", min_gap_min=30, windows=(W("MORNING", 20),), sla=Sla("hours", 30), catchup=True, max_attempts=5,
             what="FinLit Learn's docs written again after each Sector Pulse build (task #640): the pre-publish checks, FinLit AI's chunks and the "
                  "data date of every section that reads FinLit's data, so the hub and every doc show the same nightly data date (finlit/learn/loader.py)"),
+        # task #845 (FinLit AI C4): "tell me when", after each learn-docs run: database only, a cursor over doc_change, one bell item a member; measured below.
+        Job("learn-tell-me", ("learn-tell-me",), cls="light", priority=56, max_runtime_min=10, weight_mb=150, stall_min=8, prerequisites=("learn-docs",),
+            windows=(W("MORNING", 20),), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
+            what="Tell me when (task #845, FinLit AI C4): after each learn-docs run, each member is told once, in one bell item, of the new published "
+                 "What changed lines and rewritten sections of the Learn docs they follow, and the lines that name a company or a topic they watch; a "
+                 "cursor over doc_change and each doc's section versions, so nothing is told twice; database only (finlit/learn/tellme.py)"),
         # Phase 2 pack 02 (task #632): Company size and My stocks on the rotation map. The rotation engine run on four size groups and on every stock as a group
         # of one, against the Industries view's average group, right after each sector build (probe: the board holds a session the tables do not; prerequisite:
         # never beside a running sector build). A new job: no existing job's schedule, limit or retries changed.

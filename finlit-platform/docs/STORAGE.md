@@ -135,6 +135,15 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `ai_member_facts` (migration `276_ai_member_facts.sql`): the facts a member asked FinLit AI to remember, in their own words (at most 30 of 200 characters per member), shown and editable in Account > FinLit AI | new table; at most about 7 KB per member; deleted with the account (`ON DELETE CASCADE`) and by the member (one, or all). Size on the live database not measured yet (empty at deploy) | the database | `DROP TABLE ai_member_facts` (the members' facts go; take a copy first with `pg_dump -t ai_member_facts` and check its checksum) |
 
+**18 Dec 2026, task #845** (FinLit AI plan C4, "Since you last read" and "tell me when": three new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `doc_read` (migration `306_learn_since_and_tell.sql`): per member, doc and view, the version of each section last read and when | new table; about 1 KB a row; for 1,000 members reading 50 docs each, about 50 MB (estimate) | the database | `DROP TABLE doc_read` and revert the PR; the page simply shows no "Since you last read" line |
+| `learn_watch` (same migration): the companies and topics a member asked to be told about (at most 30 each) | new table; a few short rows a member | the database | `DROP TABLE learn_watch` |
+| `learn_tell_state` (same migration): the learn-tell-me job's cursor and each doc's section-version signature | new table; one row per doc | the database | `DROP TABLE learn_tell_state` (the next run takes its bearings again and tells nothing old) |
+| `notifications` rows of kind `learn` | one a member a night when something they follow changed | the existing bell table | the member clears them |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.
