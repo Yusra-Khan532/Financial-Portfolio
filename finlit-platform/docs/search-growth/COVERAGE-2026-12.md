@@ -78,7 +78,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Each page's own words first, the shared link block shorter | S5 |
 | Tool pages: definition, formula, worked example, FAQ, `WebApplication`; `/dcf-calculator`, `/calculators` hub | S5 |
 | `/methodology` hub (404 today) and a crawler page for `/mcp` | S5 |
-| Glossary with live examples; pillar guides | Phase 5 (after S6) |
+| Glossary with live examples; pillar guides | Phase 5, task #786: part 1 (company examples on 22 ratio terms) in review 18 Dec 2026; part 2 (learning paths) next |
 | Monthly original data stories (earn links and citations) | Phase 6, needs a named author (Founder) |
 | Hindi and other Indian languages (real translation, `hreflang`) | Later: after S3 to S6, one pilot section first |
 
