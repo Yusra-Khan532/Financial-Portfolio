@@ -326,10 +326,18 @@ asked for again on the task when a measurement shows it is needed.
   (a network guard on both HTTP stacks, proved with the real SDKs); the drill runs with outside AI off and scores correctness against outside
   mode by the bank's code checks; ai-h2h-check skipped (not failed) with no key; the retrieval test asks its frozen set with no key. Open: the
   live check; the first night's drill with correctness; F3 builds each feature's real local way
+- [ ] B8 the head-to-head again: built (task #799): the 11 Dec run passed 10 of the 13 Iris prompts in the file (Iris: 12 of all 26); Q7 (JLR read no
+  company: now TMPV), T2 and N3 (the code check misread a table header's period and dates as no figure) fixed at their cause; the set grown to 100
+  with 87 question-bank prompts (totals apart), run in the quiet hours. Open: the other 13 Iris prompts (the team's file is not in the
+  repository); the first run on the 100 (tonight, once merged) and each prompt still not passed turned into its fix
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
 - [ ] B3 answer cards
-- [ ] D1 portfolio exposure answers
+- [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
+  Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
+  customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the
+  valued portfolio, each figure with its quarter or report and page, or said to have none; no model, no job, no table, nothing cached. Open: the
+  live check signed in; funds and ETFs looked through (mine.py's disclosure files) as a next step
 - [ ] D16 actions from chat: built (task #775, migration 274): "add TCS and Infosys to my IT watchlist", "remove Wipro from my watchlist", "alert me
   when TCS falls below 3,500" (price, day move, P/E, P/B, RSI, dividend yield, market cap, ROE, ROCE, debt to equity, FinLit Prism, results due,
   new filing) are read by rules (`ask/actions.py`, no model, not counted) and proposed as a card with a button; an answer that ran a screen offers
