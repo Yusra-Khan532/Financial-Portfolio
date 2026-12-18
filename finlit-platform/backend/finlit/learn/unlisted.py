@@ -113,7 +113,7 @@ def _numbers(quote: str, brackets_negative: bool = True, profit_measure: bool = 
     if brackets_negative:       # (59051.92) is -59051.92, as in accounts; a table whose brackets hold shares says so ("brackets": "share")
         q = re.sub(r"\(\s*(\d+(?:\.\d+)?)\s*\)", r"-\1", q)
     if profit_measure:          # "a loss of 53" is a negative profit; "AT&C losses of 6.12%" is a loss ratio, not a profit
-        q = re.sub(r"\b(loss(?:es)?(?: after tax| before tax)?(?: of)?\s+(?:Rs\.?\s*|₹\s*|INR\s*)?)(\d)", r"\1-\2", q, flags=re.I)
+        q = re.sub(r"\b((?:loss(?:es)?(?: after tax| before tax)?(?: of)?|negative)\s+(?:Rs\.?\s*|₹\s*|INR\s*)?)(\d)", r"\1-\2", q, flags=re.I)
     # a change written as a fall: "fell by 4.3", "a decrease of 4.3", "Decrease in Overseas cargo 4.32" (never "declined to 1.8", a level)
     q = re.sub(r"\b((?:decreased?|declined?|fell|fall(?:en)?)(?: by| of)?\s+(?:Rs\.?\s*|₹\s*)?)(\d)", r"\1-\2", q, flags=re.I)
     q = re.sub(r"\b(decrease in [A-Za-z ]{1,30}?\s)(\d)", r"\1-\2", q, flags=re.I)
