@@ -61,7 +61,7 @@
      "KRIBHCO",
      "Kribhco"
     ],
-    "site": null
+    "site": "https://kribhco.net"
    },
    {
     "key": "haldia",
@@ -201,45 +201,6 @@
     "quote": "IFFCO continues to be the largest producer of urea, with a production capacity of 4.24 million"
    },
    {
-    "company": "kribhco",
-    "measure": "revenue",
-    "label": "Revenue (Crisil Ratings-adjusted; Key Financial Indicators table, column 2025)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 20722,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/KrishakBharatiCooperativeLimited_May%2015_%202026_RR_396187.html",
-    "page": null,
-    "quote": "Revenue Rs. Crore 20,722 20,466"
-   },
-   {
-    "company": "kribhco",
-    "measure": "net_profit",
-    "label": "Profit after tax (Crisil Ratings-adjusted; Key Financial Indicators table, column 2025)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 674.0,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/KrishakBharatiCooperativeLimited_May%2015_%202026_RR_396187.html",
-    "page": null,
-    "quote": "Profit After Tax (PAT) Rs. Crore 674.0 354"
-   },
-   {
-    "company": "kribhco",
-    "measure": "capacity",
-    "label": "Urea plant capacity at Hazira",
-    "period": "as of 15 May 2026",
-    "period_end": "2026-05-15",
-    "value": 2.1945,
-    "unit": "million tonnes",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/KrishakBharatiCooperativeLimited_May%2015_%202026_RR_396187.html",
-    "page": null,
-    "quote": "It has a urea manufacturing plant at Hazira with a capacity of 2.1945 million tonne."
-   },
-   {
     "company": "haldia",
     "measure": "revenue",
     "label": "Operating income, consolidated (Key financial indicators table, column 'FY2026')",
@@ -316,32 +277,6 @@
     "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146473",
     "page": 7,
     "quote": "OPaL owns and operates a 1.1-million-metric-tonne-per-annum (MMTPA) greenfield petrochemical complex at the Dahej in Gujarat."
-   },
-   {
-    "company": "nirma",
-    "measure": "revenue",
-    "label": "Operating income, consolidated (includes Alivus Life Sciences and the US soda ash unit)",
-    "period": "FY26",
-    "period_end": "2026-03-31",
-    "value": 12005,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NirmaLimited_June%2024_%202026_RR_398823.html",
-    "page": null,
-    "quote": "In fiscal 2026, operating income stood at Rs 12,005 crore, as against Rs 12,231 crore in fiscal 2025."
-   },
-   {
-    "company": "nirma",
-    "measure": "net_profit",
-    "label": "Profit after tax, consolidated (profit after tax was negative)",
-    "period": "FY26",
-    "period_end": "2026-03-31",
-    "value": -273,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NirmaLimited_June%2024_%202026_RR_398823.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) was negative Rs 273 crore in fiscal 2026, as against negative Rs 2,310 crore in fiscal 2025."
    },
    {
     "company": "indorama",
@@ -435,30 +370,95 @@
     "quote": "The manufacturing facility is at Babrala, Uttar Pradesh, with a total capacity of around 1.27 MMTPA"
    },
    {
-    "company": "inox_ap",
+    "company": "kribhco",
     "measure": "revenue",
-    "label": "Revenue (Crisil Ratings-adjusted; Key Financial Indicators table, column 2024)",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": 2606,
+    "label": "Sales turnover including subsidies, FY25, standalone (₹14,916.42 Cr; ₹15,765.42 Cr in FY24)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 14916.42,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://kribhco.net/assets/content/AR2024-2025.pdf",
+    "page": 13,
+    "quote": "Sales Turnover including Subsidies 14,916.42 15,765.42"
+   },
+   {
+    "company": "kribhco",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25, standalone (₹574.38 Cr; ₹260.63 Cr in FY24)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 574.38,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://kribhco.net/assets/content/AR2024-2025.pdf",
+    "page": 13,
+    "quote": "Profit/ (Loss) After Tax (PAT) 574.38 260.63"
+   },
+   {
+    "company": "nirma",
+    "measure": "revenue",
+    "label": "Operating income, FY2025, consolidated (₹12,207 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12207,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/InoxAirProductsPrivateLtd_March%2026_%202025_RR_366110.html",
-    "page": null,
-    "quote": "Revenue Rs. Crore 2,606 2,217"
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143341",
+    "page": 4,
+    "quote": "Operating income 10,403 12,207 5,172"
+   },
+   {
+    "company": "nirma",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY2025, consolidated (a loss of ₹2,310 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -2310,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143341",
+    "page": 4,
+    "quote": "PAT 297 -2310 491"
+   },
+   {
+    "company": "nirma",
+    "measure": "revenue_9m",
+    "label": "Operating income, Apr-Dec 2025, standalone, provisional (₹5,172 Cr)",
+    "period": "9M FY26",
+    "period_end": "2025-12-31",
+    "value": 5172,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143341",
+    "page": 4,
+    "quote": "Operating income 10,403 12,207 5,172"
+   },
+   {
+    "company": "inox_ap",
+    "measure": "revenue",
+    "label": "Total operating income, FY23 (₹1,930.96 Cr)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 1930.96,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202401130152_Inox_Air_Products_Private_Limited.pdf",
+    "page": 1,
+    "quote": "Total operating income 1518.21 1859.11 1930.96"
    },
    {
     "company": "inox_ap",
     "measure": "net_profit",
-    "label": "Profit after tax (Crisil Ratings-adjusted; Key Financial Indicators table, column 2024)",
-    "period": "FY24",
-    "period_end": "2024-03-31",
-    "value": 766,
+    "label": "Profit after tax, FY23 (₹665.40 Cr)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 665.4,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/InoxAirProductsPrivateLtd_March%2026_%202025_RR_366110.html",
-    "page": null,
-    "quote": "Profit After Tax (PAT) Rs. Crore 766 665"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202401130152_Inox_Air_Products_Private_Limited.pdf",
+    "page": 1,
+    "quote": "PAT 472.84 707.75 665.40"
    }
   ],
   "totals": [

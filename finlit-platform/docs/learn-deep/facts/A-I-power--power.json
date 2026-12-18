@@ -159,22 +159,6 @@
      "BRPL"
     ],
     "site": null
-   },
-   {
-    "key": "aeml",
-    "name": "Adani Electricity Mumbai Limited",
-    "cin": null,
-    "basic_industry": "Power Distribution",
-    "ownership": [
-     "subsidiary_of_listed_group"
-    ],
-    "parent": "Adani Energy Solutions (74.9%)",
-    "what": "The power transmission and distribution utility that covers most of Mumbai by area, 74.9% owned by Adani Energy Solutions.",
-    "aliases": [
-     "Adani Electricity Mumbai",
-     "AEML"
-    ],
-    "site": null
    }
   ],
   "figures": [
@@ -515,58 +499,6 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
     "page": 1,
     "quote": "commercial (AT&C) losses of 6.12% in FY25"
-   },
-   {
-    "company": "aeml",
-    "measure": "operating_income",
-    "label": "Operating income, FY25 standalone (₹11,916 Cr)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 11916,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdaniElectricityMumbaiLimited_February%2020_%202026_RR_388553.html",
-    "page": null,
-    "quote": "Operating income Rs crore 11916 9918"
-   },
-   {
-    "company": "aeml",
-    "measure": "net_profit",
-    "label": "Profit after tax, FY25 standalone (loss of ₹555 Cr)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": -555,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdaniElectricityMumbaiLimited_February%2020_%202026_RR_388553.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore -555 230"
-   },
-   {
-    "company": "aeml",
-    "measure": "atc_loss",
-    "label": "AT&C loss, FY25 (4.7%)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 4.7,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdaniElectricityMumbaiLimited_February%2020_%202026_RR_388553.html",
-    "page": null,
-    "quote": "low aggregate, technical and commercial (AT&C) loss of 4.7% for fiscal 2025"
-   },
-   {
-    "company": "aeml",
-    "measure": "customers",
-    "label": "Customers (around 3 million)",
-    "period": "Feb 2026",
-    "period_end": "2026-02-20",
-    "value": 3,
-    "unit": "million customers",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdaniElectricityMumbaiLimited_February%2020_%202026_RR_388553.html",
-    "page": null,
-    "quote": "The company caters to around 3 million customers"
    }
   ],
   "totals": [

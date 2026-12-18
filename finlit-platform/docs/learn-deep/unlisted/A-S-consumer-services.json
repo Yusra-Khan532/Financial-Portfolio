@@ -36,39 +36,6 @@
    "site": null
   },
   {
-   "key": "lifestyle",
-   "name": "Lifestyle International Private Limited",
-   "cin": null,
-   "basic_industry": "Speciality Retail",
-   "ownership": [
-    "private",
-    "foreign_owned"
-   ],
-   "parent": "The UAE-based Landmark group",
-   "what": "Runs the Lifestyle department stores, Max value-fashion stores, Home Centre furniture stores, Easy Buy and Babyshop in India.",
-   "aliases": [
-    "Lifestyle International",
-    "Landmark group's Lifestyle International"
-   ],
-   "site": null
-  },
-  {
-   "key": "apollo_pharmacies",
-   "name": "Apollo Pharmacies Limited",
-   "cin": null,
-   "basic_industry": "Pharmacy Retail",
-   "ownership": [
-    "private"
-   ],
-   "parent": "Apollo Medical Private Limited (Apollo HealthCo holds 25.5%, external investors the rest)",
-   "what": "Runs the Apollo Pharmacy chain of retail chemists and sells medicines online through the Apollo 24/7 platform.",
-   "aliases": [
-    "Apollo Pharmacies",
-    "Apollo Pharmacy"
-   ],
-   "site": null
-  },
-  {
    "key": "oravel",
    "name": "Oravel Stays Limited",
    "cin": "U63090GJ2012PLC107088",
@@ -132,106 +99,28 @@
   {
    "company": "infiniti",
    "measure": "revenue",
-   "label": "Revenue, year",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 19084,
+   "label": "Total operating income, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 21629,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/InfinitiRetailLimited_June%2027_%202025_RR_368619.html",
-   "page": null,
-   "quote": "Reported revenue Rs crore 19,084 17,867"
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 19,165 21,629 6,703"
   },
   {
    "company": "infiniti",
    "measure": "net_profit",
-   "label": "Net profit after tax, year (shown in brackets)",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": -1091,
+   "label": "Profit after tax, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -614,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/InfinitiRetailLimited_June%2027_%202025_RR_368619.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore (1091) (987)"
-  },
-  {
-   "company": "lifestyle",
-   "measure": "revenue",
-   "label": "Revenue, year (Crisil Ratings-adjusted)",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 11788,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
-   "page": null,
-   "quote": "Revenue Rs crore 11788 11,239"
-  },
-  {
-   "company": "lifestyle",
-   "measure": "net_profit",
-   "label": "Profit after tax, year (Crisil Ratings-adjusted)",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 415,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore 415 292"
-  },
-  {
-   "company": "lifestyle",
-   "measure": "stores",
-   "label": "Retail outlets in India",
-   "period": "Jan 2026",
-   "period_end": "2026-01-31",
-   "value": 874,
-   "unit": "stores",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
-   "page": null,
-   "quote": "LIPL has a pan India presence with 874 retail outlets across the country as of January 2026"
-  },
-  {
-   "company": "apollo_pharmacies",
-   "measure": "revenue",
-   "label": "Operating income, year",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 11545,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloPharmaciesLimited_March%2025_%202026_RR_389469.html",
-   "page": null,
-   "quote": "Operating income Rs crore 11545 9929"
-  },
-  {
-   "company": "apollo_pharmacies",
-   "measure": "net_profit",
-   "label": "Reported Profit after tax, year (shown in brackets)",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": -194,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloPharmaciesLimited_March%2025_%202026_RR_389469.html",
-   "page": null,
-   "quote": "Reported profit after tax Rs crore (194) (177)"
-  },
-  {
-   "company": "apollo_pharmacies",
-   "measure": "stores",
-   "label": "Retail pharmacy stores",
-   "period": "Mar 2026",
-   "period_end": "2026-03-25",
-   "value": 7113,
-   "unit": "stores",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloPharmaciesLimited_March%2025_%202026_RR_389469.html",
-   "page": null,
-   "quote": "It ha s 7113 stores and present in 26 states and over 1200 cities in India."
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) -1,091 -614 -77"
   },
   {
    "company": "oravel",
