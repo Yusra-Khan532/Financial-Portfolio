@@ -36,14 +36,16 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 
 **Worker sessions started 18 Dec 2026, about 12:37 IST:**
 
-| Task | Worker session | What |
-|---|---|---|
-| #677 S9 | `session_01RdUi2nuK33QvCNNRUCEzrZ` | Extension and Chrome Web Store pictures on the new logo; prompt P7 |
-| #679 S11 | `session_01RdUi2mwuXU5qb9xrZ5KLmG` | `/editorial-policy`, `/corrections`, `/data-sources` |
-| #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page |
-| #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths |
-| #788, #787 | `session_01RdUi2ovJbfSHXVXHoZjUh9` | Product Hunt pictures and texts; data story 1 |
-| #706 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site (API, MCP and well-known paths kept) |
+| Task | Worker session | What | PR (13:45 IST check) |
+|---|---|---|---|
+| #677 S9 | `session_01RdUi2nuK33QvCNNRUCEzrZ` | Extension and Chrome Web Store pictures on the new logo; prompt P7 | #1763, CI running after a CodeQL fix |
+| #679 S11 | `session_01RdUi2mwuXU5qb9xrZ5KLmG` | `/editorial-policy`, `/corrections`, `/data-sources` | #1768, CI running |
+| #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page | building |
+| #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples), #1771 (paths), CI running |
+| #788, #787 | `session_01RdUi2ovJbfSHXVXHoZjUh9` | Product Hunt pictures and texts; data story 1 | #1759 (Product Hunt), #1767 (data story), CI running |
+| #706 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site (API, MCP and well-known paths kept) | #1760, CI running |
+
+Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, after its CI is green and its diff is reviewed.
 
 ## A. Crawling and indexing (SEO)
 
