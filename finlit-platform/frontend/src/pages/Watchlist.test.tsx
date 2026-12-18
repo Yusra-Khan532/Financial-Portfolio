@@ -525,6 +525,7 @@ describe("task #660 (SW-2, Watchlists part): a held or failed price call", () =>
     const err = await screen.findByText(PX_FAILED, { selector: "p.wl-err" }, { timeout: 5000 });
     expect(err.getAttribute("role")).toBe("alert");
     expect(within(err).getByRole("link", { name: "See the site status" }).getAttribute("href")).toBe("/status");
+    expect(within(err).getAllByRole("link").filter((a) => a.getAttribute("href") === "/status")).toHaveLength(1);   // one status link, not the shared Retry's as well
     expect($("#wl-td-now").textContent).toBe("2 stocks · " + PX_FAILED);
     expect(document.body.textContent).not.toMatch(/0 up, 0 down/);
     const { apiGet } = await import("../lib/api");
