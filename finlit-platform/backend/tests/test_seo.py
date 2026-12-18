@@ -35,7 +35,7 @@ def test_every_route_in_the_app_is_classified_so_none_is_a_soft_404_by_accident(
     # task #662 (search S2): a value must look like one, so these routes are tried with a value of the right shape (a fund and an IPO are numbers;
     # a lesson and a legal document are fixed lists)
     sample = {"funds/:id": "funds/119551", "funds/:id/similar": "funds/119551/similar", "ipo/:id": "ipo/1913", "learn/fno-academy/:slug": "learn/fno-academy/delta",
-              "legal/:doc": "legal/terms"}
+              "legal/:doc": "legal/terms", "learn/paths/:slug": "learn/paths/financial-ratios"}   # task #786: the learning paths are a fixed list
     for raw in paths:
         if raw == "*":
             continue

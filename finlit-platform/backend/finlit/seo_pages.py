@@ -11,7 +11,9 @@ are repeated on other pages). When a page changes what it shows, change its entr
 from __future__ import annotations
 
 import html
+import json
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 
@@ -37,6 +39,12 @@ def lead_html(t: PageText) -> Tuple[str, Tuple[str, ...]]:
     if t.examples:
         out.append("<h2>For example</h2><ul>" + "".join(f'<li><a href="{_e(href)}">{_e(text)}</a></li>' for text, href in t.examples) + "</ul>")
     return "".join(out), tuple(href for _, href in t.examples) + tuple(href for _, items in t.lists for _, href, _ in items)
+
+
+# Task #786: the learning paths (data/learning_paths.json), linked from /glossary: (title, address, its one line)
+PATH_LINKS: Tuple[Tuple[str, str, str], ...] = tuple(
+    (x["title"], f"/learn/paths/{x['slug']}", x["short"])
+    for x in json.loads((Path(__file__).with_name("data") / "learning_paths.json").read_text(encoding="utf-8"))["paths"])
 
 
 TEXT: Dict[str, PageText] = {
@@ -441,13 +449,14 @@ TEXT: Dict[str, PageText] = {
     "glossary": PageText(
         "The FinLit Glossary is a searchable A to Z list of investing and finance terms written in plain words. Each term opens into a card: its meaning, How to use it, Why it matters and, where they apply, a formula and How FinLit measures it. Readers can browse by letter or topic, or see FinLit's own words together.",
         (
-            ("Glossary", ("Under the Learn label: every term in plain words, with its meaning, why it matters, how to use it and its formula.", "Below it: a search box (Ctrl K), four tiles (Terms, Topics, New this update, Rewritten this update) and links to Insights & blog, FAQs and a Company report.",)),
+            ("Glossary", ("Under the Learn label: every term in plain words, with its meaning, why it matters, how to use it and its formula.", "Below it: a search box (Ctrl K), four tiles (Terms, Topics, New this update, Rewritten this update) and links to Insights & blog, FAQs, Learning paths and a Company report.",)),
             ("Views", ("Three buttons switch the list: Browse A to Z (by letter or topic), FinLit words (the terms behind the scores and labels) and New and updated.",)),
             ("Topic", ("A list on the left filters by topic, from All topics to groups such as Company statements, Valuation and FinLit words, each with its number of terms.",)),
             ("Letters", ("Letter buttons show one letter's terms; each row gives the term, its topic and its meaning.", "Opening a row adds Why it matters, How to use it, the Formula where there is one, How FinLit measures it, and a link to the term's own page.", "Show more loads further terms; Other letters jumps to another letter.",)),
             ("Questions about this page", ("The glossary's own questions, such as how to find a term and what FinLit words are.", "A closing note says definitions are for education only and FinLit Ventures is not registered with SEBI as an investment adviser or research analyst.",)),
         ),
-        (("Price-to-earnings ratio (P/E)", "/glossary/price-to-earnings-ratio-p-e"), ("FinLit Prism", "/glossary/finlit-prism"), ("Company report: RELIANCE", "/stocks/RELIANCE"),)),
+        (("Price-to-earnings ratio (P/E)", "/glossary/price-to-earnings-ratio-p-e"), ("FinLit Prism", "/glossary/finlit-prism"), ("Company report: RELIANCE", "/stocks/RELIANCE"),),
+        (("Learning paths", PATH_LINKS),)),   # task #786: the five ordered paths through the glossary, as the page's Learning paths strip lists them
     "faq": PageText(
         "FinLit's FAQ page gathers the questions and answers that sit at the bottom of each tool page into one list. Visitors can search every question at once or jump to a section such as Find stocks, Investment calculators or Mutual funds & ETFs, then open any answer. Each set names its page and links back to it.",
         (

@@ -199,6 +199,7 @@
 ## Phase 4 speed
 - [ ] Home LCP < 2.5 s mobile   - [ ] Company page requests ≤ 30   - [ ] Mumbai plan written
 ## Phase 5 topical authority
+- **Learning paths (workspace task #786 part 2, 18 Dec 2026; the "pillar guides" of PLAN.md D2):** five ordered paths through the glossary, each a crawlable page with its own title, description, canonical, H1, breadcrumb and Course data (the hub: ItemList), in the sitemap and linked from `/glossary` (crawler text: a "Learning paths" list; React: a header link and a strip), and from each term on a path ("Learning path: Financial ratios, step 3 of 14", both pages): `/learn/paths` (hub), `/learn/paths/investing-basics` (15 steps), `/reading-financial-statements` (16), `/financial-ratios` (14), `/valuation-basics` (16), `/mutual-funds-basics` (17). Each step is an existing glossary term (its own meaning, and why it comes there) or a Learn or tool page. One data file, `backend/finlit/data/learning_paths.json`, read by the crawler pages (`seo.render_paths_hub`, `seo.render_learning_path`) and, as a byte-for-byte copy, by the React pages (`frontend/src/learnpaths/`). `llms.txt` lists the hub. Guards: `tests/test_learning_paths_786.py`, `frontend/src/learnpaths/learningPaths786.test.tsx`. Measure with the Bing baseline below (citations on `/learn/paths/*`).
 - [ ] Glossary examples   - [ ] Pillar guides   - [ ] Substantial company sub-pages
 ## Phase 6 data stories (monthly)
 ## Phase 7 off-site + AI presence + category answers

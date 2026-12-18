@@ -176,6 +176,8 @@ PUBLIC: Dict[str, Page] = {
     # task #640: FinLit Learn, the hub of the sector, industry and economy docs; each doc is /learn/sectors/... or /learn/economy/... (render_learn_doc)
     "learn": Page("FinLit Learn: Sector, Industry and Economy Docs | FinLit", "Living docs on India's sectors, industries and economy: what each business is, the numbers that move it, what changed and its sources, each dated.",
                   "FinLit Learn", "Docs on Indian sectors, industries and the economy, each section opening with a one-line answer and every number with its date and source. Information only, not investment advice.", "Learn"),
+    "learn/paths": Page("Learning Paths: Investing Terms in Order | FinLit", "Five ordered reading lists through the FinLit glossary: market basics, financial statements, ratios, valuation and mutual funds, one term at a time.",
+                        "Learning paths", "Five ordered reading lists through the FinLit glossary.", "Learning paths"),   # task #786 (seo.render_paths_hub)
     "learn/sector-rotation": Page("How to Read Sector Rotation: Four Corners | FinLit", "A step-by-step guide to the four corners of the sector rotation chart and the rotation rank, and what each position describes.", "How to use Sector Rotation", "Reading the four corners and the rotation rank.", "Sector Rotation guide"),
     "legal/terms": Page("Terms of Use of the FinLit Website | FinLit Ventures", "The terms for using the FinLit Ventures website: who we are, what the information is and is not, accuracy, plans and liability.", "Terms of use", "The terms for using this website.", "Terms"),
     "legal/privacy": Page("Privacy Notice: Your Data and Rights | FinLit Ventures", "What FinLit collects, why it is collected, who sees it, where it is stored and your rights to access, correct or delete it.", "Privacy notice", "What we collect and why.", "Privacy"),
@@ -303,6 +305,8 @@ def is_known(path: str) -> Optional[bool]:
     head, _, value = p.rpartition("/")
     if head == "learn/fno-academy":     # task #662: the Academy's lessons and tools are fixed (data/fno_academy.json)
         return fno_item(value) is not None
+    if head == "learn/paths":           # task #786: the learning paths are fixed (data/learning_paths.json)
+        return learning_path(value) is not None
     if head in ("funds", "legal"):       # a fund is a number (above); the three legal documents are pages of their own (PUBLIC)
         return False
     if head == "blog" and blog_article(value):
@@ -488,6 +492,8 @@ def render_static(base: str, path: str) -> Rendered:
         return render_blog_home(base)
     if p == "mcp":
         return render_mcp(base)
+    if p == "learn/paths":
+        return render_paths_hub(base)   # task #786
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])] + ([web_application(base, p)] if p in CALCULATORS else [])
     own = seo_pages.TEXT.get(p)   # task #665: the page's opening answer and what is on it, before the site's shared links
@@ -599,6 +605,8 @@ def render_generic(base: str, path: str) -> Rendered:
         return render_blog_article(base, blog_article(p.split("/", 1)[1]))  # type: ignore[arg-type]
     if p.startswith("learn/fno-academy/") and fno_item(p.rsplit("/", 1)[1]):
         return render_fno(base, p.rsplit("/", 1)[1])  # type: ignore[return-value]
+    if p.startswith("learn/paths/") and learning_path(p.rsplit("/", 1)[1]):
+        return render_learning_path(base, p.rsplit("/", 1)[1])  # type: ignore[return-value]
     known = is_known(p)
     if known is False:            # task #662: not an address of the site (web.py answers these with not_found before asking here)
         return not_found(base)
@@ -1246,6 +1254,11 @@ def _term_parts(t: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
     if t.get("example"):
         out += ("<h2>Worked example</h2><ol>" + "".join(f"<li>{_e(x.replace('**', ''))}</li>" for x in t["example"]) + "</ol>"
                 f"<p>{_e(TERM_EXAMPLE_NOTE)}</p>")
+    hit = path_of(t["id"])   # task #786: the learning path this term is a step of, as the term page says it (Glossary.tsx, pathOf)
+    if hit:
+        x, k, n = hit
+        out += f'<p>Learning path: <a href="/learn/paths/{_e(x["slug"])}">{_e(x["title"])}</a>, step {k} of {n}.</p>'
+        used.append(f"/learn/paths/{x['slug']}")
     return out, tuple(used)
 
 
@@ -1978,6 +1991,86 @@ def render_fno(base: str, slug: str) -> Optional[Rendered]:
                     _body(x["title"], [p for p in paras if p], NAV, path, lead=lead, lead_links=tuple(f"/learn/fno-academy/{l['id']}" for _, l in near)), "index", title)
 
 
+# ---------------------------------------------------------------------------------------------------------------- learning paths (task #786)
+PATHS_NOTE = "Explains investing words and methods in order; not a recommendation. Information only, not investment advice."
+
+
+def learning_paths() -> List[Dict[str, Any]]:
+    """The learning paths in order (data/learning_paths.json; the React pages read a byte-for-byte copy, frontend/src/learnpaths/learningPaths.json)."""
+    return list(_data_file("learning_paths.json").get("paths") or [])
+
+
+def learning_path(slug: str) -> Optional[Dict[str, Any]]:
+    return next((x for x in learning_paths() if x["slug"] == slug), None)
+
+
+def path_of(term_id: str) -> Optional[Tuple[Dict[str, Any], int, int]]:
+    """Task #786: the first learning path a term is a step of, its step number and the path's number of steps; None when it is on none."""
+    for x in learning_paths():
+        urls = [u for _, u, _, _ in path_steps(x)]
+        if f"/glossary/{term_id}" in urls:
+            return x, urls.index(f"/glossary/{term_id}") + 1, len(urls)
+    return None
+
+
+def path_steps(x: Dict[str, Any]) -> List[Tuple[str, str, str, str]]:
+    """A path's steps as (name, address, its meaning, why it comes here); a glossary term adds its own meaning, a page only why it comes here."""
+    out = []
+    for st in x["steps"]:
+        if st.get("term"):
+            t = TERMS.get(st["term"])
+            if t:
+                out.append((t["term"], f"/glossary/{st['term']}", t["meaning"].strip(), st["why"]))
+        else:
+            out.append((st["title"], st["page"], "", st["why"]))   # a page says only why it comes here (the React page shows the same)
+    return out
+
+
+def render_paths_hub(base: str) -> Rendered:
+    """/learn/paths: the five paths, each with its line, its number of steps and its first steps."""
+    hub, paths = _data_file("learning_paths.json").get("hub") or {}, learning_paths()
+    pg = PUBLIC["learn/paths"]
+    lead = "<h2>The paths, in order</h2><ol>"
+    for x in paths:
+        steps = path_steps(x)
+        lead += (f'<li><a href="/learn/paths/{_e(x["slug"])}">{_e(x["title"])}</a>: {_e(x["short"])} {len(steps)} steps, starting with '
+                 + ", ".join(_e(n) for n, _, _, _ in steps[:3]) + ".</li>")
+    lead += f'</ol><p>{_e(hub.get("line", ""))}</p><p><a href="/glossary">All glossary terms, A to Z</a></p><p>{_e(PATHS_NOTE)}</p>'
+    ld = [_crumbs(base, [("Learn", "/learn"), ("Learning paths", "/learn/paths")]),
+          {"@context": "https://schema.org", "@type": "ItemList", "name": "FinLit learning paths", "url": f"{base}/learn/paths",
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["title"], "url": f"{base}/learn/paths/{x['slug']}"} for i, x in enumerate(paths)]}]
+    return Rendered(200, _head(base, "learn/paths", pg.title, pg.description, True, ld),
+                    _body(pg.h1, [hub.get("intro", pg.intro)], NAV, "learn/paths", lead=lead,
+                          lead_links=tuple(f"/learn/paths/{x['slug']}" for x in paths) + ("/glossary",)), "index", pg.title)
+
+
+def render_learning_path(base: str, slug: str) -> Optional[Rendered]:
+    """/learn/paths/<slug>: the path's own title, description and H1, its intro, its steps in order (each a link with its meaning and why it comes there),
+    the path before and after it, and Course and ItemList data. None for an address that is not a path."""
+    x = learning_path(slug)
+    if x is None:
+        return None
+    paths = learning_paths()
+    i = next(j for j, y in enumerate(paths) if y["slug"] == slug)
+    path = f"learn/paths/{slug}"
+    steps = path_steps(x)
+    title = _title(f"{x['title']}: Learning Path in {len(steps)} Steps | {BRAND}", f"{x['title']}: Learning Path | {BRAND}")
+    desc = _fit(f"{x['title']}, a FinLit learning path. {x['short']}", f"{len(steps)} glossary terms and pages in order, each in plain words.", "Free.")
+    lead = "<h2>The steps, in order</h2><ol>" + "".join(
+        f'<li><a href="{_e(u)}">{_e(n)}</a>: {_e(" ".join(x for x in (w, m) if x))}</li>' for n, u, m, w in steps) + "</ol>"
+    near = [(w, paths[j]) for w, j in (("Before this path", i - 1), ("Next path", i + 1)) if 0 <= j < len(paths)]
+    lead += "".join(f'<p>{w}: <a href="/learn/paths/{_e(y["slug"])}">{_e(y["title"])}</a></p>' for w, y in near)
+    lead += f'<p><a href="/learn/paths">All learning paths</a> · <a href="/glossary">All glossary terms</a></p><p>{_e(PATHS_NOTE)}</p>'
+    trail = [("Learn", "/learn"), ("Learning paths", "/learn/paths"), (x["title"], "/" + path)]
+    ld = [_crumbs(base, trail),
+          {"@context": "https://schema.org", "@type": "Course", "name": f"{x['title']} (FinLit learning path)", "description": x["intro"], "url": f"{base}/{path}",
+           "inLanguage": "en-IN", "isAccessibleForFree": True, "provider": {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT},
+           "hasPart": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                       "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "url": base + u} for k, (n, u, _, _) in enumerate(steps)]}}]
+    used = tuple(u for _, u, _, _ in steps) + tuple(f"/learn/paths/{y['slug']}" for _, y in near) + ("/learn/paths", "/glossary")
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), _body(x["title"], [x["intro"]], NAV, path, lead=lead, lead_links=used), "index", title)
+
+
 def render_cms_post(base: str, slug: str, c: Dict[str, Any]) -> Rendered:
     """A post the team published from the admin's content screen (/blog/<slug>, from the site backend's /api/content/<slug>)."""
     name = " ".join(str(c.get("title") or slug.replace("-", " ").capitalize()).split())
@@ -2049,6 +2142,8 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
         add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")
     for slug in fno_slugs():                          # task #662: the F&O Academy's lessons and practice tools
         add(f"learn/fno-academy/{slug}", None, "monthly", "0.6")
+    for x in learning_paths():                        # task #786: each learning path (the hub is in PUBLIC)
+        add(f"learn/paths/{x['slug']}", None, "monthly", "0.7")
     for key in tracked_keys():                        # task #662: the investors FinLit's editors track
         add(f"superinvestors/{key}", today, "monthly", "0.5")
     for sym, day in etfs:                             # task #662: each active ETF, dated by its last price
