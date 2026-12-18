@@ -1,0 +1,10 @@
+/* Task #660 (row 37-1, 13 Dec v2 pack): on a phone a new-notice card popped up in the middle of the page (y 539–672 of 812 at 375),
+   over the Home search chips and the main button, because mobile-app.css lifts it 84 px above the bottom bar to clear the + button.
+   On a phone it now drops in just under the sticky header (57 px), clear of the + button and the bottom bar. It closes by itself after
+   6 s (Notifications.tsx TOAST_MS) and keeps its solid card. Four :root win over mobile-app.css's three. */
+@media (max-width: 860px) {
+  :root:root:root:root .alx-toasts { top: calc(57px + 8px + env(safe-area-inset-top, 0px)); bottom: auto; left: 12px; right: 12px; width: auto; }
+  :root:root:root:root .alx-toasts .alx-toast { animation-name: alxDrop; }
+}
+@keyframes alxDrop { from { opacity: 0; transform: translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) { :root:root:root:root .alx-toasts .alx-toast { animation: none; } }
