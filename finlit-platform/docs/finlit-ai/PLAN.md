@@ -349,5 +349,6 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
+- [ ] F3 (rows 13-14, the admin graders): built (task #833): with no grader model the Answer check grades by code (`ask/graders_local.py`: first line, sources and dates on figures, length; grader "code") and the correctness test judges a written right answer by its figures within the test's tolerances (unjudged when it has none). Open: compare the code grades with the model's on the same run before a key is removed
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
