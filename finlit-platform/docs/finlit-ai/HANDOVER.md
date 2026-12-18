@@ -47,6 +47,15 @@ doesn't conflict, then run
 Then post the result on #796. Also wait for these to show in `https://finlitventures.com/api/health` and check them live:
 #1770 (5b9b03c), #1744 (91f1d59) and C2 (7c08023).
 
+Late reports (13:13 to 13:19 UTC):
+- **Data session** (even ranks): its final report is on #796. Its PRs are #1766, #1779, #1790, #1808, #1816, #1817, #1835, #1839,
+  #1840, #1841, #1845 and #1846. Merge them in stack order as each turns green.
+- **D11 (#850)** is in PR #1867, built on #1820. It uses migration 305, and its switch `ask_no_meter` ships OFF. It needs the owner's
+  approval by number. Two things to check:
+  1. The test `test_leadership::test_weekly_run_then_api` fails after `test_own_writer_814.py` on #1820's head. The cause is the
+     20-second cache of the leadership switch, so the fix belongs in the #1818 stack.
+  2. When the #1833 stack and this one meet, `card_lookup` must come before the cap<=0 data answer.
+
 ## The owner's standing instructions (word for word where quoted)
 - "Nothing to ask to me at any point. Whatever you recommend will be okay … I'm not available, so please don't ask me anything." Decide,
   don't ask. The only exception: an action that a session's own permission layer refused (see "Merging").
