@@ -158,6 +158,29 @@ def _doc_hours_next(t: datetime) -> datetime:
 DOC_HOURS = TimeRule(_doc_hours, _doc_hours_next, "starts only off-peak: every night 21:30 to 08:30 IST, and all of Saturday and Sunday")
 
 
+# Task #773 (FinLit AI plan C0): the filing-feed check asks FinEdge and the data platform for the day's announcements every evening hour, from 16:00
+# (after the close) to 02:00 IST, and once from 08:00 to 09:00 (the night's late filings); never in market hours, never in the sector job's hours.
+def _feed_check_hours(t: datetime) -> bool:
+    hm = (t.hour, t.minute)
+    return (hm >= (16, 0) or hm < (2, 0) or (8, 0) <= hm < (9, 0)) and not _sector_hours(t)
+
+
+def _feed_check_hours_next(t: datetime) -> datetime:
+    if _feed_check_hours(t):
+        return t
+    step = t.replace(second=0, microsecond=0)
+    step += timedelta(minutes=5 - step.minute % 5)
+    for _ in range(3 * 24 * 12):
+        if _feed_check_hours(step):
+            return step
+        step += timedelta(minutes=5)
+    return step
+
+
+FEED_CHECK_HOURS = TimeRule(_feed_check_hours, _feed_check_hours_next, "starts only from 16:00 to 02:00 IST and from 08:00 to 09:00, never in the "
+                            "sector job's hours")
+
+
 # Global Desk Part 14a (task #590): the factor statistics are dispatched on weekday nights only, Monday to Friday from 23:00 IST until 03:30 the next
 # morning, so the sector job keeps its mornings (from 03:30) and its weekend nights (Saturday 23:00 to Monday 03:30) to itself (section 4b).
 def _weekday_nights(t: datetime) -> bool:
@@ -621,6 +644,15 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
                  "by keywords, keywords and meaning, the funnel and the funnel re-ranked; how often that page comes first and within six, by kind of "
                  "document, at /api/mf/status (run:eval-doc-search) with the last 26 runs' summaries; skipped without the Anthropic key"),
+        # task #773 (FinLit AI plan C0, FinEdge ends 20 Dec 2026): the day's announcements counted from FinEdge, the data platform and FinLit's
+        # store, every evening hour, so the switch of the Announcements dataset is decided on measured numbers; two small requests a run
+        Job("filing-feed-check", ("filing-feed-check",), cls="light", priority=57, max_runtime_min=10, weight_mb=150, stall_min=8,
+            time_rule=FEED_CHECK_HOURS, sla=Sla("none"), resumable=True, catchup=True, max_attempts=3, probe="filing-feed", min_gap_min=55,
+            what="The filing feed after FinEdge (task #773, docs/finlit-ai/PLAN.md C0): the day's and yesterday's market-wide announcements asked "
+                 "of FinEdge (while it answers) and of the FinLit Data platform, and FinLit's stored filings read, each announcement kept once per "
+                 "source with when it was first seen; counts, companies and delay from the exchange's time per day and source, what one source "
+                 "has that the other has not, and the verdict on switching Announcements (the team switches it in Console > Data source); "
+                 "every hour 16:00 to 02:00 IST and at 08:00 (/api/jobs/filing-feed)"),
         Job("doc-articles", ("write-doc-articles", "--max-minutes", "20", "--limit", "60"), cls="light", priority=61, max_runtime_min=30, weight_mb=150,
             stall_min=15, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="doc-articles", min_gap_min=30,
             what="FinLit AI's document articles (task #620, Multibagg's articles from long documents): a page-cited article for each kept document "
