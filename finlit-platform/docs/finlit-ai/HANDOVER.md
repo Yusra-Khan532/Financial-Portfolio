@@ -50,6 +50,13 @@ Then post the result on #796. Also wait for these to show in `https://finlitvent
 Late reports (13:13 to 13:19 UTC):
 - **Data session** (even ranks): its final report is on #796. Its PRs are #1766, #1779, #1790, #1808, #1816, #1817, #1835, #1839,
   #1840, #1841, #1845 and #1846. Merge them in stack order as each turns green.
+- **Data session A12b** (`session_01RdUi2o1rwVETRzim49CRgq`): its final report is on #796. It has 14 PRs, none conflicting or
+  failing, all queued in CI. Merge order:
+  - 1774 → 1783 → 1794 → 1810 → 1855; retarget each to main once its base PR merges.
+  - 1815, 1822, 1827, 1832, 1837, 1851 and 1863 can merge in any order.
+  - 1850 after 1790, and 1867 after 1820.
+
+  The session merges its own PRs as they turn green.
 - **D11 (#850)** is in PR #1867, built on #1820. It uses migration 305, and its switch `ask_no_meter` ships OFF. It needs the owner's
   approval by number. Two things to check:
   1. The test `test_leadership::test_weekly_run_then_api` fails after `test_own_writer_814.py` on #1820's head. The cause is the
