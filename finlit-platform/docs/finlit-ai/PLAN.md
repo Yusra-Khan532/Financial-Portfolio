@@ -315,6 +315,10 @@ asked for again on the task when a measurement shows it is needed.
   copy (`doc_section_archive`) once the switch `learn_version_trim` is on. Open: the live check after the first night; the team reads the
   counts and switches the trim on
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
+- [ ] B8 the head-to-head again: built (task #799): the 11 Dec run passed 10 of the 13 Iris prompts in the file (Iris: 12 of all 26); Q7 (JLR read no
+  company: now TMPV), T2 and N3 (the code check misread a table header's period and dates as no figure) fixed at their cause; the set grown to 100
+  with 87 question-bank prompts (totals apart), run in the quiet hours. Open: the other 13 Iris prompts (the team's file is not in the
+  repository); the first run on the 100 (tonight, once merged) and each prompt still not passed turned into its fix
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
 - [ ] B3 answer cards: built (task #767): a first question the Glossary, the Learn docs or FinLit's data answer outright gets a card at once,
@@ -324,7 +328,11 @@ asked for again on the task when a measurement shows it is needed.
   (`scripts/ask_cards_eval.py`): question bank 6 of 596 (1.0%), everyday set 37 of 51 with 51 of 51 outcomes as expected, company lookups 47 of
   48, every figure traced to its source. Open: the live share from the logs (the job's first night and the scorecard's counters); widening to
   more shapes (fund and ETF figures, results of a quarter) where the logs show demand
-- [ ] D1 portfolio exposure answers
+- [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
+  Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
+  customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the
+  valued portfolio, each figure with its quarter or report and page, or said to have none; no model, no job, no table, nothing cached. Open: the
+  live check signed in; funds and ETFs looked through (mine.py's disclosure files) as a next step
 - [ ] D16 actions from chat: built (task #775, migration 274): "add TCS and Infosys to my IT watchlist", "remove Wipro from my watchlist", "alert me
   when TCS falls below 3,500" (price, day move, P/E, P/B, RSI, dividend yield, market cap, ROE, ROCE, debt to equity, FinLit Prism, results due,
   new filing) are read by rules (`ask/actions.py`, no model, not counted) and proposed as a card with a button; an answer that ran a screen offers
