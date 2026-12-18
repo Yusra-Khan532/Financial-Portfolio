@@ -76,7 +76,7 @@ function SlimFooter() {
         <PhoneFootLinks />
         <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
-        <div className="ffine"><span>{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span><span>© {new Date().getFullYear()} {COMPANY.name}</span></div>
+        <div className="ffine"><span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span><span>© {new Date().getFullYear()} {COMPANY.name}</span></div>
       </div>
     </footer>
   );
@@ -108,7 +108,7 @@ function Footer() {
         <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine">
-          <span>{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
+          <span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
           <span>© {new Date().getFullYear()} {COMPANY.name}<br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link>{analyticsActive() && <> · <CookieSettingsLink /></>} · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
         </div>
       </div>

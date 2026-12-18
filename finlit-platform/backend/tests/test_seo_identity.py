@@ -13,7 +13,7 @@ ROBOTS = (Path(__file__).resolve().parents[2] / "frontend" / "public" / "robots.
 
 def test_the_organization_says_what_finlit_is_the_same_way_everywhere():
     org, site = seo.organization(BASE, date(2026, 11, 27))
-    assert org["name"] == "FinLit" and org["alternateName"] == "FinLit Ventures" and site["name"] == "FinLit" and site["alternateName"] == "FinLit Ventures"
+    assert org["name"] == "FinLit" and org["alternateName"] == site["alternateName"] == ["FinLit Ventures", "finlitventures"] and site["name"] == "FinLit"
     assert org["slogan"] == "Indian stock and mutual fund research platform" and org["description"].startswith("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform.")
     assert org["areaServed"] == {"@type": "Country", "name": "India"} and org["founder"]["name"] == "Nishant Jain"
     assert org["contactPoint"]["email"] == "contact@finlitventures.com" and "gmail" not in json.dumps(org)
@@ -29,7 +29,7 @@ def test_the_founding_date_never_shows_before_the_owner_s_december_2026():
     assert seo.organization(BASE, date(2026, 12, 1))[0]["foundingDate"] == "2026-12"
     page = seo.inject(INDEX, seo.render_static(BASE, ""))
     blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
-    assert [b["@type"] for b in blocks] == ["Organization", "WebSite"] and blocks[0]["alternateName"] == "FinLit Ventures"
+    assert [b["@type"] for b in blocks] == ["Organization", "WebSite"] and blocks[0]["alternateName"] == ["FinLit Ventures", "finlitventures"]
 
 
 def test_the_about_page_opens_with_what_finlit_is_for_readers_that_run_no_scripts():

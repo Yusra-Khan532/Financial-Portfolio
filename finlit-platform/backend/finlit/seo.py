@@ -28,6 +28,9 @@ from . import seo_pages
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
 SITE_NAME = "FinLit Ventures"
+# Task #755 (P5-B brand report, 17 Dec 2026): Google turns the one-word query "finlitventures" into another company's name, so the
+# one-word spelling of the address is named as well
+ALT_NAMES = [SITE_NAME, "finlitventures"]
 # The share picture and the publisher logo are the 6 Dec 2026 logo pack's (task #553), since search pipeline stage S1 (task #661, 13 Dec 2026): the share
 # picture is made from the pack's lockup by frontend/scripts/make-share-images.py under a new name (the 28 Nov one was og-finlit-1200x630.png), and the
 # publisher logo is the pack's own lockup PNG, 1212 x 367, the same file the e-mails use.
@@ -72,7 +75,7 @@ class Page:
 
 
 PUBLIC: Dict[str, Page] = {
-    "": Page("Indian Stock Analysis and Scores for Every Company | FinLit", "Financial statements, ratios, peers, ownership and filings for every listed Indian company, with a 0 to 100 FinLit Prism score that shows its working.",
+    "": Page("Indian Stock Analysis and Scores for Every Company | FinLit", "FinLit Ventures: financial statements, ratios, peers, ownership and filings for every listed Indian company, with a 0 to 100 score that shows its working.",
              "Every listed Indian stock, scored and explained", "FinLit reads company filings and prices and describes each listed Indian company's financial health with a 0 to 100 score that shows its working. Free to start; information only, not investment advice."),
     "companies": Page("All Listed Indian Companies, A to Z | FinLit", "Browse every listed Indian company from A to Z with its sector, and open its financial statements, ratios, peers and ownership. Free to start.",
                       "Listed Indian companies, A to Z", "Every listed Indian company in one alphabetical directory. Pick a letter, then open a company to see its statements, ratios, growth, peers and ownership.", "Companies"),
@@ -321,7 +324,7 @@ def _crumbs(base: str, trail: List[Tuple[str, str]]) -> Dict[str, Any]:
 
 def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]]:
     """Organization and WebSite JSON-LD for the home page (search growth M1: one clear identity, the same everywhere)."""
-    org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": SITE_NAME, "url": base + "/", "logo": base + "/icon-512.png",
+    org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/", "logo": base + "/icon-512.png",
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
                            "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
                            "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},
@@ -330,7 +333,7 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
     if (today or date.today()) >= FOUNDED:
         org["foundingDate"] = FOUNDED.strftime("%Y-%m")
-    return [org, {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": SITE_NAME, "url": base + "/"}]
+    return [org, {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/"}]
 
 
 @dataclass
