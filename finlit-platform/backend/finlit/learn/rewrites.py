@@ -186,7 +186,7 @@ async def overlay(conn) -> Dict[Tuple[str, str], Dict[str, Dict[str, str]]]:
     out: Dict[Tuple[str, str], Dict[str, Dict[str, str]]] = {}
     try:
         rows = await conn.fetch("SELECT doc_id, view, section_key, lead, body_html FROM doc_rewrite WHERE status = 'published'")
-    except Exception:            # before migration 311 runs (a website starting ahead of the migrate step): nothing to lay over
+    except Exception:            # before migration 312 runs (a website starting ahead of the migrate step): nothing to lay over
         return out
     for r in rows:
         out.setdefault((r["doc_id"], r["view"]), {})[r["section_key"]] = {"lead": r["lead"], "body_html": r["body_html"]}

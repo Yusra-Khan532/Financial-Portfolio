@@ -27,7 +27,7 @@ PLAN.md C3: "flagged sections rewritten (by a model in batch or in a session), a
    - **Depth:** at least 60% of the old prose, and no fewer tables.
 
    A text written against facts that have changed since is held: the writer asks for a new brief.
-6. **Published or held.** Each outcome is kept in `doc_rewrite` (migration 311):
+6. **Published or held.** Each outcome is kept in `doc_rewrite` (migration 312):
    - **Published:** one current text per section; an earlier one is marked superseded.
    - **Held:** kept with its reasons, and never shown.
 7. **Shown.** The nightly learn-docs run lays the published texts over the pack's sections (`loader.views`). It then runs the site's checks again, so a text that would fail there is held there too. The section gets a new version in `doc_section` (its history kept, task #764), and FinLit AI's chunks and pieces are rebuilt from it.
