@@ -3,23 +3,6 @@
  "checked_on": "2026-12-18",
  "companies": [
   {
-   "key": "tipl",
-   "name": "Trafigura India Private Limited",
-   "cin": null,
-   "basic_industry": "Trading - Metals",
-   "ownership": [
-    "foreign_owned",
-    "private"
-   ],
-   "parent": "Trafigura Group Pte Ltd (100%)",
-   "what": "The Trafigura group's only operating trading company in India, buying and selling refined nickel, nickel concentrates, coking coal and coke.",
-   "aliases": [
-    "Trafigura India",
-    "TIPL"
-   ],
-   "site": null
-  },
-  {
    "key": "jssl",
    "name": "Jindal Stainless Steelway Limited",
    "cin": null,
@@ -32,22 +15,6 @@
    "aliases": [
     "Jindal Stainless Steelway",
     "JSSL"
-   ],
-   "site": null
-  },
-  {
-   "key": "samrat",
-   "name": "Samrat Irons Private Limited",
-   "cin": null,
-   "basic_industry": "Trading - Metals",
-   "ownership": [
-    "private"
-   ],
-   "parent": null,
-   "what": "A family-owned steel trader in Andhra Pradesh and Telangana, the sole distributor there of Tata Steel's TMT bars and several of its other products.",
-   "aliases": [
-    "Samrat Irons",
-    "SIPL"
    ],
    "site": null
   },
@@ -86,32 +53,6 @@
  ],
  "figures": [
   {
-   "company": "tipl",
-   "measure": "revenue",
-   "label": "Revenue (operating income), standalone",
-   "period": "FY24",
-   "period_end": "2024-03-31",
-   "value": 3460,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TrafiguraIndiaPrivateLimited_January%2031_%202025_RR_362497.html",
-   "page": null,
-   "quote": "Revenue stood at Rs 3,460 crore in fiscal 2024"
-  },
-  {
-   "company": "tipl",
-   "measure": "net_profit",
-   "label": "Profit after tax (Key Financial Indicators table, column 2024)",
-   "period": "FY24",
-   "period_end": "2024-03-31",
-   "value": -88,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TrafiguraIndiaPrivateLimited_January%2031_%202025_RR_362497.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs.Crore -88 10"
-  },
-  {
    "company": "jssl",
    "measure": "revenue",
    "label": "Total operating income (Brief Financials, March 31, 2024 (A))",
@@ -149,19 +90,6 @@
    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
    "page": 3,
    "quote": "The company has installed capacity of 7,42,200 MTPA of steel processing"
-  },
-  {
-   "company": "samrat",
-   "measure": "revenue",
-   "label": "Operating income",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 1573.57,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SamratIronsPrivateLimited_March%2013_%202026_RR_386044.html",
-   "page": null,
-   "quote": "Operating income Rs crore 1,573.57 1,515.38"
   },
   {
    "company": "raunaq",

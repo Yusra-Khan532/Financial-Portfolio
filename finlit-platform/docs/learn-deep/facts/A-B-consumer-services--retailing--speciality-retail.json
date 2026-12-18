@@ -64,23 +64,6 @@
     "site": null
    },
    {
-    "key": "lifestyle",
-    "name": "Lifestyle International Private Limited",
-    "cin": null,
-    "basic_industry": "Speciality Retail",
-    "ownership": [
-     "private",
-     "foreign_owned"
-    ],
-    "parent": "The UAE-based Landmark group",
-    "what": "Runs the Lifestyle department stores, Max value-fashion stores, Home Centre furniture stores, Easy Buy and Babyshop in India.",
-    "aliases": [
-     "Lifestyle International",
-     "Landmark group's Lifestyle International"
-    ],
-    "site": null
-   },
-   {
     "key": "poorvika",
     "name": "Poorvika Mobiles Private Limited",
     "cin": null,
@@ -230,45 +213,6 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120318_Vijay_Sales_(India)_Private_Limited.pdf",
     "page": 3,
     "quote": "As of January 2026, the company has 167 operational stores."
-   },
-   {
-    "company": "lifestyle",
-    "measure": "revenue",
-    "label": "Revenue, year (Crisil Ratings-adjusted)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 11788,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
-    "page": null,
-    "quote": "Revenue Rs crore 11788 11,239"
-   },
-   {
-    "company": "lifestyle",
-    "measure": "net_profit",
-    "label": "Profit after tax, year (Crisil Ratings-adjusted)",
-    "period": "FY25",
-    "period_end": "2025-03-31",
-    "value": 415,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 415 292"
-   },
-   {
-    "company": "lifestyle",
-    "measure": "stores",
-    "label": "Retail outlets in India",
-    "period": "Jan 2026",
-    "period_end": "2026-01-31",
-    "value": 874,
-    "unit": "stores",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
-    "page": null,
-    "quote": "LIPL has a pan India presence with 874 retail outlets across the country as of January 2026"
    },
    {
     "company": "poorvika",
