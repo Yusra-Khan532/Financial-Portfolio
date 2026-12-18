@@ -326,6 +326,12 @@ asked for again on the task when a measurement shows it is needed.
   (a network guard on both HTTP stacks, proved with the real SDKs); the drill runs with outside AI off and scores correctness against outside
   mode by the bank's code checks; ai-h2h-check skipped (not failed) with no key; the retrieval test asks its frozen set with no key. Open: the
   live check; the first night's drill with correctness; F3 builds each feature's real local way
+- [ ] F6 our own writer: groundwork built (task #814, migration 297): the offloaded task `own-writer` writes short answers to the most-asked
+  questions and the head-to-head set with Qwen3 1.7B (Apache-2.0, pinned, SHA-256 checked) on GitHub Actions' free CPU (Kaggle as the second
+  route) from packs of FinLit's own data read as the Free plan sees it; each answer checked on the runner and again on the server (figures
+  traced, advice, judgement, direction, grounding, subject) and kept or dropped; scored by the drill against outside mode; nothing shown until
+  14 days at least equal. Measured: about 7 s an answer on 4 cores; 2 of 30 test packs kept, both correct (NO-API.md F6). Open: the first live
+  night (needs `OFFLOAD_SECRET` and `OFFLOAD_GH_TOKEN`, already used by the world tasks), its kept share on the live store, then the ladder rung
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
