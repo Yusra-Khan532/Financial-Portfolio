@@ -285,7 +285,6 @@ asked for again on the task when a measurement shows it is needed.
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
 - [ ] B7 never a dead end (task #771)
 - [ ] C0 the filing feed after FinEdge (urgent)
-- [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
