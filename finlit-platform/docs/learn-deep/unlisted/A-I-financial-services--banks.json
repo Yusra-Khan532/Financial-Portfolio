@@ -20,22 +20,6 @@
    "site": "hsbc.co.in"
   },
   {
-   "key": "dbs_india",
-   "name": "DBS Bank India Limited",
-   "cin": "U65999DL2018FLC329236",
-   "basic_industry": "Foreign Bank",
-   "ownership": [
-    "foreign_owned"
-   ],
-   "parent": "DBS Bank Ltd., Singapore",
-   "what": "A wholly owned Indian subsidiary of Singapore's DBS Bank that lends to companies and households and took over the erstwhile Lakshmi Vilas Bank.",
-   "aliases": [
-    "DBS Bank India",
-    "DBIL"
-   ],
-   "site": "dbs.com"
-  },
-  {
    "key": "saraswat",
    "name": "Saraswat Co-operative Bank Limited",
    "cin": null,
@@ -137,58 +121,6 @@
    "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
    "page": 5,
    "quote": "Net profit for the year 66,081,691 61,768,605"
-  },
-  {
-   "company": "dbs_india",
-   "measure": "deposits",
-   "label": "Deposits, as at 31 Mar 2026 (₹92,117 crore)",
-   "period": "31 Mar 2026",
-   "period_end": "2026-03-31",
-   "value": 921170232,
-   "unit": "rupees thousand",
-   "source_kind": "annual_report",
-   "link": "https://www.dbs.com/iwov-resources/pdf/in/DBIL_Financials_FY2026.pdf",
-   "page": 47,
-   "quote": "Deposits 3 921,170,232 833,135,287"
-  },
-  {
-   "company": "dbs_india",
-   "measure": "advances",
-   "label": "Advances, as at 31 Mar 2026 (₹62,172 crore)",
-   "period": "31 Mar 2026",
-   "period_end": "2026-03-31",
-   "value": 621716353,
-   "unit": "rupees thousand",
-   "source_kind": "annual_report",
-   "link": "https://www.dbs.com/iwov-resources/pdf/in/DBIL_Financials_FY2026.pdf",
-   "page": 47,
-   "quote": "Advances 9 621,716,353 539,727,676"
-  },
-  {
-   "company": "dbs_india",
-   "measure": "interest_earned",
-   "label": "Interest earned, FY26 (₹8,664 crore)",
-   "period": "FY26 (Apr 2025-Mar 2026)",
-   "period_end": "2026-03-31",
-   "value": 86637661,
-   "unit": "rupees thousand",
-   "source_kind": "annual_report",
-   "link": "https://www.dbs.com/iwov-resources/pdf/in/DBIL_Financials_FY2026.pdf",
-   "page": 48,
-   "quote": "Interest earned 13 86,637,661 93,157,136"
-  },
-  {
-   "company": "dbs_india",
-   "measure": "net_profit",
-   "label": "Profit after tax, FY26 (₹1,020 crore)",
-   "period": "FY26 (Apr 2025-Mar 2026)",
-   "period_end": "2026-03-31",
-   "value": 10201547,
-   "unit": "rupees thousand",
-   "source_kind": "annual_report",
-   "link": "https://www.dbs.com/iwov-resources/pdf/in/DBIL_Financials_FY2026.pdf",
-   "page": 6,
-   "quote": "Profit After Tax 10,201,547 6,843,123"
   },
   {
    "company": "saraswat",
