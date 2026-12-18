@@ -311,6 +311,9 @@ async def test_the_per_industry_files_load_through_the_same_rules(store, tmp_pat
             "totals": [{"measure": "wireline_subscribers", "label": "Wireline subscribers, all providers", "period": "October 2026",
                         "period_end": "2026-10-31", "value": 49.18, "unit": "million subscribers", "source_kind": "regulator_table",
                         "link": TRAI_PDF, "page": 4, "quote": "to 49.18 million at the end of October 2026"},
+                       {"measure": "refining_capacity", "label": "Refining capacity", "period": "FY2026", "period_end": "2026-03-31",
+                        "value": 80.8, "unit": "million tonnes a year", "source_kind": "regulator_table", "link": "https://ppac.gov.in/x",
+                        "quote": "IOCL 80.8", "symbol": "IOC"},                                      # a listed company's row: not a total
                        {"measure": "banks", "label": "Banks", "period": "FY2026", "period_end": "2026-03-31", "value": 1, "unit": "banks",
                         "source_kind": "rating_rationale", "link": "https://www.icra.in/x", "quote": "one bank"}],
             "figures": [{"company": "bharat-sanchar-nigam", "measure": "revenue_from_operations", "label": "Revenue from operations",
@@ -327,7 +330,7 @@ async def test_the_per_industry_files_load_through_the_same_rules(store, tmp_pat
     out = await F.load(store.pool, tmp_path)
     assert out["files"] == 1 and out["stored"] == 1 and out["skipped"][0].startswith("A-I-broken.json")
     assert len(out["refused"]) == 3 and "total" in out["refused"][2] and "not rating_rationale" in out["refused"][2]
-    assert out["totals"] == 1
+    assert out["totals"] == 1 and out["listed_company_rows"] == 1
     async with store.pool.acquire() as conn:
         row = await conn.fetchrow("SELECT cin, basis, website FROM unlisted_company WHERE key = 'bharat-sanchar-nigam'")
     assert row["cin"] == "U74899DL2000GOI107739" and row["basis"].startswith("file:A-I-telecommunication--telecom-services")

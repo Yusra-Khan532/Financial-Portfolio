@@ -25,4 +25,5 @@ domain or an address; `website` is read too),
 rating_rationale; the link must be on that kind's hosts (`backend/finlit/unlisted/store.py` HOSTS). A figure without value, unit, period,
 period_end, quote or link is refused, and so is any price-based measure (market value, P/E, P/B, yield, share return): an unlisted company
 has no share price. `totals` are the industry's official counts and totals (table `unlisted_industry_total`), from a regulator,
-an industry body, an exchange or MCA only. Units are kept as filed. More in `docs/finlit-ai/UNLISTED.md`.
+an industry body, an exchange or MCA only; a `totals` row with `"symbol": "<listed symbol>"` is a listed company's official figure the
+report traces, and is not stored as an industry total. Units are kept as filed. More in `docs/finlit-ai/UNLISTED.md`.

@@ -57,39 +57,41 @@ describe("the plain headline (DATA-CONTRACT rules)", () => {
 
 describe("the level (DATA-CONTRACT 'Level rules', checked against the pack's own sorted sample)", () => {
   it("worth a look: orders, acquisitions, ratings, buybacks, litigation, regulator actions; CFO exits, RBI penalties, bonus, MD, fire, results", () => {
-    expect(levelOf("Bagging/Receiving of orders/contracts", "Bagging/Receiving of orders/contracts", null)).toBe("key");
-    expect(levelOf("Acquisition", "Acquisition", "neutral")).toBe("key");
-    expect(levelOf("Credit Rating- Revision", "Credit Rating- Revision", null)).toBe("key");
-    expect(levelOf("Closure of Buy Back", "Closure of Buy Back with effect from December 14, 2026", null)).toBe("key");
-    expect(levelOf("Action(s) taken or orders passed", "x", null)).toBe("key");
-    expect(levelOf("Resignation", "Resignation of Mr. Arjun Wadhwa as Chief Financial Officer of the company", "neutral")).toBe("key");
-    expect(levelOf("General Updates", "Intimation Under Regulation 30 - RBI Penalty", null)).toBe("key");
-    expect(levelOf("Record Date", "Record date for the purpose of Bonus is 16-Dec-2026.", "neutral")).toBe("key");   // a key word beats a routine category (the pack's sample)
-    expect(levelOf("Company Update", "Cessation of term of Managing Director", null)).toBe("key");
-    expect(levelOf("General Updates", "Update on the Fire Incident occurred on November 12, 2026.", "neutral")).toBe("key");
-    expect(levelOf("Updates", "Submission of financial results for the quarter ended September", "neutral")).toBe("key");
-    expect(levelOf("Press Release", "A press release dated December 07, 2026", "clearly_positive")).toBe("key");
+    expect(levelOf("Bagging/Receiving of orders/contracts", "Bagging/Receiving of orders/contracts", "", false)).toBe("key");
+    expect(levelOf("Acquisition", "Acquisition", "neu", false)).toBe("key");
+    expect(levelOf("Credit Rating- Revision", "Credit Rating- Revision", "", false)).toBe("key");
+    expect(levelOf("Closure of Buy Back", "Closure of Buy Back with effect from December 14, 2026", "", false)).toBe("key");
+    expect(levelOf("Action(s) taken or orders passed", "x", "", false)).toBe("key");
+    expect(levelOf("Resignation", "Resignation of Mr. Arjun Wadhwa as Chief Financial Officer of the company", "neu", false)).toBe("key");
+    expect(levelOf("General Updates", "Intimation Under Regulation 30 - RBI Penalty", "", false)).toBe("key");
+    expect(levelOf("Record Date", "Record date for the purpose of Bonus is 16-Dec-2026.", "neu", false)).toBe("key");   // a key word beats a routine category (the pack's sample)
+    expect(levelOf("Company Update", "Cessation of term of Managing Director", "", false)).toBe("key");
+    expect(levelOf("General Updates", "Update on the Fire Incident occurred on November 12, 2026.", "neu", false)).toBe("key");
+    expect(levelOf("Updates", "Submission of financial results for the quarter ended September", "neu", false)).toBe("key");
+    expect(levelOf("Press Release", "A press release dated December 07, 2026", "pos", false)).toBe("key");
   });
   it("routine: a routine band always wins; ESOP, trading plans, SAST, record dates, corporate actions; stock options; no detail", () => {
-    expect(levelOf("Acquisition", "Acquisition", "routine")).toBe("rtn");
-    expect(levelOf("ESOP/ESOS/ESPS", "Allotment of 106400 Shares", null)).toBe("rtn");
-    expect(levelOf("Insider Trading / SAST", "Disclosure", null)).toBe("rtn");
-    expect(levelOf("Corp. Action", "Book closure for Extra-Ordinary General Meeting from 24/12", null)).toBe("rtn");
-    expect(levelOf("Updates", "Grant of Restricted Stock Units", null)).toBe("rtn");
-    expect(levelOf("Allotment of Securities", "Allotment of 24000 securities pursuant to ESOP", null)).toBe("rtn");
-    expect(levelOf("General Updates", "General Updates", "neutral")).toBe("rtn");
+    expect(levelOf("Acquisition", "Acquisition", "", true)).toBe("rtn");
+    expect(levelOf("ESOP/ESOS/ESPS", "Allotment of 106400 Shares", "", false)).toBe("rtn");
+    expect(levelOf("Insider Trading / SAST", "Disclosure", "", false)).toBe("rtn");
+    expect(levelOf("Corp. Action", "Book closure for Extra-Ordinary General Meeting from 24/12", "", false)).toBe("rtn");
+    expect(levelOf("Updates", "Grant of Restricted Stock Units", "", false)).toBe("rtn");
+    expect(levelOf("Allotment of Securities", "Allotment of 24000 securities pursuant to ESOP", "", false)).toBe("rtn");
+    expect(levelOf("General Updates", "General Updates", "neu", false)).toBe("rtn");
   });
   it("standard: everything else, including the exchange's results queries and a CFO named without an exit", () => {
-    expect(levelOf("Clarification - Financial Results", "The Exchange has sought clarification from X with respect to Regulation 33", "neutral")).toBe("std");
-    expect(levelOf("Updates", "Authorization to Chief Financial Officer of the Company", "neutral")).toBe("std");
-    expect(levelOf("Company Update", "Update on acquisition under Reg. 30 of SEBI (LODR) 2015", null)).toBe("std");
-    expect(levelOf("Outcome of Board Meeting", "Outcome of Board Meeting held on December 12, 2026.", null)).toBe("std");
+    expect(levelOf("Clarification - Financial Results", "The Exchange has sought clarification from X with respect to Regulation 33", "neu", false)).toBe("std");
+    expect(levelOf("Updates", "Authorization to Chief Financial Officer of the Company", "neu", false)).toBe("std");
+    expect(levelOf("Company Update", "Update on acquisition under Reg. 30 of SEBI (LODR) 2015", "", false)).toBe("std");
+    expect(levelOf("Outcome of Board Meeting", "Outcome of Board Meeting held on December 12, 2026.", "", false)).toBe("std");
   });
 });
 
-describe("the tone: three labels only, from the sentiment band", () => {
-  it("negative → Neutral–negative, positive or clearly positive → Neutral–positive, neutral → Neutral, routine or none → no chip", () => {
-    expect([toneOf("negative"), toneOf("positive"), toneOf("clearly_positive"), toneOf("neutral"), toneOf("routine"), toneOf(null)]).toEqual(["neg", "pos", "pos", "neu", "", ""]);
+describe("the tone: three labels only, on the site's one tone scale (task #752 F-11)", () => {
+  it("above +0.25 → Neutral–positive, below −0.25 → Neutral–negative (clearly negative included), between → Neutral; routine or no score → no chip", () => {
+    const t = (score: number | null, band = "neutral") => toneOf({ score, band } as never);
+    expect([t(-0.3, "negative"), t(0.3, "positive"), t(0.7, "clearly_positive"), t(0.2, "positive"), t(-0.8, "clearly_negative"), t(null, "routine"), toneOf(null)])
+      .toEqual(["neg", "pos", "pos", "neu", "neg", "", ""]);
   });
 });
 
