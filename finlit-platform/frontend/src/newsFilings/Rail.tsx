@@ -1,15 +1,14 @@
 // Task #727: the rail beside the feed (pack src/components/Rail.jsx): "Decode the filing" (the pack's questions, each on a real filing of the
-// same kind loaded this week, with a streak), the Bulk & block deals snapshot (GET /api/deals/summary, the last 7 days), My names (tap to filter,
-// × to take a name off this page's list, "Busy this week · add one") and "How the feed is sorted".
+// same kind loaded this week, with a streak), My names (tap to filter, × to take a name off this page's list, "Busy this week · add one") and
+// "How the feed is sorted". Task #751 E1 (Chinmay Jain's change spec): the Bulk & block deals snapshot left the rail for the Markets page
+// /markets/block-bulk-deals (newsFilings/DealsSnap.tsx); the rail closes up without it.
 import type { View } from "./NewsFilingsPage";
-import { cr0, ini } from "./model";
-import { stampIn } from "./DealsDesk";
+import { ini } from "./model";
 
 export function Rail({ v }: { v: View }) {
   return (
-    <aside className="fn-rail" aria-label="Decode the filing, deals and My names">
+    <aside className="fn-rail" aria-label="Decode the filing and My names">
       <Quiz v={v} />
-      <DealsSnap v={v} />
       <MyNames v={v} />
       <div className="fn-card fn-rc fn-rc--8">
         <h2 className="fn-h3">How the feed is sorted</h2>
@@ -65,41 +64,6 @@ function Quiz({ v }: { v: View }) {
         <span className="fn-f12 fn-t2">{msg} Best streak <b className="fn-num">{v.prefs.qb}</b>.</span>
         <button type="button" className="fn-btn fn-sm" onClick={() => v.set({ qi: 0, qp: -1, qr: 0, qs: 0, qdone: false })}>Play again</button>
       </div>}
-    </div>
-  );
-}
-
-function DealsSnap({ v }: { v: View }) {
-  const d = v.dealSum.data, t = d?.totals;
-  const sum = t ? ([["Bulk deals", t.byKind.bulk], ["Block deals", t.byKind.block]] as const) : [];
-  return (
-    <div className="fn-card fn-rc">
-      <div className="fn-rch" style={{ alignItems: "baseline" }}>
-        <h2 className="fn-h3">Bulk &amp; block deals</h2>
-        <button type="button" className="fn-lnk" onClick={() => v.setDesk("deals")}>{t ? `All ${t.trades.toLocaleString("en-IN")} →` : "All deals →"}</button>
-      </div>
-      {v.dealSum.isLoading && <p className="fn-p fn-f12 fn-t3" role="status">Loading the deals…</p>}
-      {v.dealSum.isError && <p className="fn-p fn-f12 fn-t2">The deals could not be loaded just now.</p>}
-      {sum.map(([l, k]) => {
-        const tot = k.buyCr + k.sellCr;
-        return (
-          <div key={l} className="fn-col" style={{ gap: 6 }}>
-            <div className="fn-rch fn-f12"><b className="fn-b6">{l}</b><span className="fn-num fn-t3">{k.trades.toLocaleString("en-IN")} trades</span></div>
-            <span className="fn-bar2">{tot > 0 ? <><i style={{ width: (k.buyCr / tot) * 100 + "%", background: "var(--fn-pos)" }} /><i style={{ width: (k.sellCr / tot) * 100 + "%", background: "var(--fn-neg)" }} /></> : null}</span>
-            <div className="fn-num fn-rch fn-f11"><span className="fn-pos">Bought {cr0(k.buyCr)}</span><span className="fn-neg">Sold {cr0(k.sellCr)}</span></div>
-          </div>);
-      })}
-      {d && <div className="fn-sep">
-        <span className="fn-lbl">Largest this week</span>
-        {d.largest.slice(0, 3).map((x) => (
-          <button key={x.id} type="button" className="fn-mnr fn-mnr--60" onClick={() => v.setDesk("deals")}>
-            <span className={"fn-side " + (x.side === "buy" ? "fn-s-buy" : "fn-s-sell")}>{x.side === "buy" ? "Buy" : x.side === "sell" ? "Sell" : "—"}</span>
-            <span className="fn-grow"><b className="fn-ell fn-f12 fn-b6">{x.symbol}</b><span className="fn-ell fn-f10 fn-t3">{x.client ?? "Client not published"}</span></span>
-            <b className="fn-num fn-f125 fn-b6">{x.valueCr != null ? cr0(x.valueCr) : "—"}</b>
-          </button>))}
-        {!d.largest.length && <span className="fn-f12 fn-t3">No deals in the last 7 days.</span>}
-      </div>}
-      {d && <span className="fn-f10 fn-t3">NSE · updated {stampIn(d.coverage.lastUpdated)}</span>}
     </div>
   );
 }
