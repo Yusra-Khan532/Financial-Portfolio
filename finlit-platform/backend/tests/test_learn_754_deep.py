@@ -34,7 +34,14 @@ def _lenses():
 
 
 def test_the_five_pilot_industries_have_a_deep_report_and_nothing_else_does():
-    assert set(pack.deep_ids()) == set(PILOT)
+    # task #778 (A3): the deep reports are the pilots plus the A3 batches, each a doc of the A3 ranking (docs/learn-deep/A3-RANKING.md), none else
+    ranked = {line.split("`")[1] for line in (Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "A3-RANKING.md").read_text("utf-8").splitlines()
+              if line.startswith("| ") and "`" in line}
+    deep = set(pack.deep_ids())
+    assert set(PILOT) <= deep and deep <= ranked
+    marked = {line.split("`")[1] for line in (Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "A3-RANKING.md").read_text("utf-8").splitlines()
+              if line.startswith("| ") and line.rstrip().endswith("| deep |")}
+    assert marked == deep            # the ranking marks exactly the docs that have a deep report
 
 
 @pytest.mark.parametrize("doc_id", PILOT)

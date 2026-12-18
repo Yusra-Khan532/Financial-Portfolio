@@ -1,0 +1,118 @@
+{
+ "doc_id": "A-I-financial-services--finance",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "exim",
+   "name": "Export-Import Bank of India",
+   "cin": null,
+   "basic_industry": "Financial Institution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "The state-owned bank that finances India's exporters and importers and lends to foreign buyers of Indian goods.",
+   "aliases": [
+    "EXIM Bank",
+    "India Exim Bank"
+   ],
+   "site": "eximbankindia.in"
+  },
+  {
+   "key": "credila",
+   "name": "Credila Financial Services Limited",
+   "cin": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "An NBFC that lends for education.",
+   "aliases": [
+    "Credila"
+   ],
+   "site": "credila.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "exim",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, FY26 (₹4,272.6 crore; the balance of profit transferred, read 18 Dec 2026 18:31 IST)",
+   "period": "FY26 (year to 31 Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 42726369281,
+   "unit": "rupees",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 113,
+   "quote": "Balance of profit/(Loss) transferred to 42,726,369,281 32,431,536,281"
+  },
+  {
+   "company": "exim",
+   "measure": "capital_adequacy",
+   "label": "Capital adequacy (CRAR), group, 31 Mar 2026 (26.39%, read 18 Dec 2026 18:31 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 26.39,
+   "unit": "% of risk-weighted assets",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 176,
+   "quote": "- CRAR 26.39%"
+  },
+  {
+   "company": "exim",
+   "measure": "gross_npa",
+   "label": "Gross NPAs to gross advances, 31 Mar 2026 (0.57%, read 18 Dec 2026 18:31 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 0.57,
+   "unit": "% of advances",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 180,
+   "quote": "(i) Gross NPAs to Gross Advances (%) 0.57"
+  },
+  {
+   "company": "credila",
+   "measure": "total_income",
+   "label": "Total income, FY26 (₹6,067 crore, read 18 Dec 2026 18:32 IST)",
+   "period": "FY26 (year to 31 Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 606703.3,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.credila.com/pdfs/Financial-Results-March-31-2026.pdf",
+   "page": 6,
+   "quote": "Total income (i + ii) 1,58,530.01 1,56,370.84 1,33,739.68 6,06,703.30 4,72,599.96"
+  },
+  {
+   "company": "credila",
+   "measure": "net_profit",
+   "label": "Net profit after tax, FY26 (₹1,316 crore, read 18 Dec 2026 18:32 IST)",
+   "period": "FY26 (year to 31 Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 131630.18,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.credila.com/pdfs/Financial-Results-March-31-2026.pdf",
+   "page": 10,
+   "quote": "5. Net Profit after tax (~ in lakhs) 35,464.32 33,225.27 31,695.30 1,31,630.18 98,995.84"
+  },
+  {
+   "company": "credila",
+   "measure": "gross_stage3",
+   "label": "Gross stage 3, 31 Mar 2026 (0.26%, read 18 Dec 2026 18:32 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 0.26,
+   "unit": "% of loans",
+   "source_kind": "annual_report",
+   "link": "https://www.credila.com/pdfs/Financial-Results-March-31-2026.pdf",
+   "page": 10,
+   "quote": "(a) Gross Stage 3 (%) 0.26% 0.26% 0.19% 0.26% 0.19%"
+  }
+ ],
+ "totals": []
+}

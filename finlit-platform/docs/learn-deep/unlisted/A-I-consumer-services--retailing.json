@@ -1,0 +1,331 @@
+{
+ "doc_id": "A-I-consumer-services--retailing",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "rrvl",
+   "name": "Reliance Retail Ventures Limited",
+   "cin": "U51909MH2006PLC166166",
+   "basic_industry": "Diversified Retail",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Reliance Industries Limited (listed); its figures are from the parent's Integrated Annual Report 2025-26",
+   "what": "Runs Reliance's retail business: grocery, consumer electronics, fashion and lifestyle stores and their online shops.",
+   "aliases": [
+    "Reliance Retail",
+    "RRVL"
+   ],
+   "site": "rilstaticasset.akamaized.net"
+  },
+  {
+   "key": "zepto",
+   "name": "Zepto Limited",
+   "cin": null,
+   "basic_industry": "E-Retail/ E- Commerce",
+   "ownership": [
+    "private",
+    "ipo_candidate"
+   ],
+   "parent": null,
+   "what": "A quick commerce app that delivers groceries and everyday goods from dark stores it runs, and has filed an updated draft offer document with SEBI.",
+   "aliases": [
+    "Zepto",
+    "Kiranakart Technologies"
+   ],
+   "site": null
+  },
+  {
+   "key": "infiniti",
+   "name": "Infiniti Retail Limited",
+   "cin": "U31900MH2005PLC158120",
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Digital Private Limited, wholly owned by Tata Sons Private Limited",
+   "what": "Runs Croma, the Tata group's chain of consumer electronics stores and its online shop.",
+   "aliases": [
+    "Croma",
+    "Infiniti Retail"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "rrvl",
+   "measure": "revenue",
+   "label": "Revenue from operations, FY26, consolidated (₹3,27,143 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 327143,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+   "page": 145,
+   "quote": "Revenue from Operations 3,27,143 2,90,979"
+  },
+  {
+   "company": "rrvl",
+   "measure": "revenue_prev",
+   "label": "Revenue from operations, FY25, consolidated (₹2,90,979 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 290979,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+   "page": 145,
+   "quote": "Revenue from Operations 3,27,143 2,90,979"
+  },
+  {
+   "company": "rrvl",
+   "measure": "net_profit",
+   "label": "Net profit attributable to owners, FY26, consolidated (₹13,732 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 13732,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+   "page": 145,
+   "quote": "a) Owners of the Company 13,732 12,289"
+  },
+  {
+   "company": "rrvl",
+   "measure": "net_profit_prev",
+   "label": "Net profit attributable to owners, FY25, consolidated (₹12,289 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 12289,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+   "page": 145,
+   "quote": "a) Owners of the Company 13,732 12,289"
+  },
+  {
+   "company": "zepto",
+   "measure": "revenue",
+   "label": "Revenue from operations, FY26, restated consolidated (₹226,235.84 million)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 226235.84,
+   "unit": "₹ million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Zepto%20Limited%20-%20abridged_p.pdf",
+   "page": 14,
+   "quote": "Revenue from operations (11) ₹ in million 226,235.84 111,099.47 44,545.16"
+  },
+  {
+   "company": "zepto",
+   "measure": "net_profit",
+   "label": "Restated profit (loss) for the year, FY26 (a loss of ₹59,051.92 million)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -59051.92,
+   "unit": "₹ million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Zepto%20Limited%20-%20abridged_p.pdf",
+   "page": 9,
+   "quote": "Restated loss for the year (59,051.92) (46,997.14) (12,147.94)"
+  },
+  {
+   "company": "zepto",
+   "measure": "dark_stores",
+   "label": "Dark stores on leased premises, 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 1139,
+   "unit": "stores",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Zepto%20Limited%20-%20abridged_p.pdf",
+   "page": 4,
+   "quote": "we had 1,139 dark stores and 75 warehouses on leased premises, as of March 31, 2026"
+  },
+  {
+   "company": "zepto",
+   "measure": "orders_per_day",
+   "label": "Orders per day, FY26",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1753915,
+   "unit": "orders",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Zepto%20Limited%20-%20abridged_p.pdf",
+   "page": 14,
+   "quote": "Orders per day (OPD) (2) # 1,753,915 909,881 363,033"
+  },
+  {
+   "company": "infiniti",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹19,165.22 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 19165.22,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507120734_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 17,931.86 19,165.22"
+  },
+  {
+   "company": "infiniti",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (loss of ₹1,090.79 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -1090.79,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507120734_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "PAT -986.70 -1,090.79"
+  },
+  {
+   "company": "infiniti",
+   "measure": "stores",
+   "label": "Stores, FY25",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 564,
+   "unit": "stores",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507120734_Infiniti_Retail_Limited.pdf",
+   "page": 1,
+   "quote": "The total number of stores increased to 564 in FY25 from 490 in FY24"
+  },
+  {
+   "company": "rrvl",
+   "measure": "purchases_stock_in_trade",
+   "label": "Purchase of stock-in-trade, FY26, consolidated (₹2,81,500 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 281500,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+   "page": 145,
+   "quote": "Purchase of Stock-in-Trade 2,81,500 2,43,675"
+  },
+  {
+   "company": "rrvl",
+   "measure": "employee_cost",
+   "label": "Employee benefits expense, FY26, consolidated (₹4,488 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 4488,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+   "page": 145,
+   "quote": "Employee Benefits Expense 4,488 4,122"
+  },
+  {
+   "company": "rrvl",
+   "measure": "other_expenses",
+   "label": "Other expenses, FY26, consolidated (₹14,597 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 14597,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+   "page": 145,
+   "quote": "Other Expenses 14,597 14,940"
+  },
+  {
+   "company": "zepto",
+   "measure": "adj_ebitda_per_order",
+   "label": "Adjusted EBITDA per order, FY26 (a loss of ₹78.75)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -78.75,
+   "unit": "₹ per order",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Zepto%20Limited%20-%20abridged_p.pdf",
+   "page": 15,
+   "quote": "Adjusted EBITDA per order (17) ₹ (78.75) (136.15) (84.64)"
+  },
+  {
+   "company": "zepto",
+   "measure": "orders_per_store_day",
+   "label": "Orders per dark store per day, FY26",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1677,
+   "unit": "orders",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Zepto%20Limited%20-%20abridged_p.pdf",
+   "page": 14,
+   "quote": "OPD Per Store (4) # 1,677 1,565 1,325"
+  },
+  {
+   "company": "zepto",
+   "measure": "operating_cash_flow",
+   "label": "Net cash from operating activities, FY26 (₹34,624.42 million used)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -34624.42,
+   "unit": "₹ million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Zepto%20Limited%20-%20abridged_p.pdf",
+   "page": 15,
+   "quote": "Net cash (used in) operating activities (20) ₹ in million (34,624.42) (46,248.34) (10,978.80)"
+  },
+  {
+   "company": "zepto",
+   "measure": "transacting_users",
+   "label": "Annual transacting users, FY26 (47.97 million)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 47.97,
+   "unit": "million users",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Zepto%20Limited%20-%20abridged_p.pdf",
+   "page": 14,
+   "quote": "Annual Transacting Users # in million 47.97 38.38 10.57"
+  },
+  {
+   "company": "zepto",
+   "measure": "ad_revenue",
+   "label": "Advertisement revenue, FY26 (₹16,357.26 million)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 16357.26,
+   "unit": "₹ million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/jun-2026/Zepto%20Limited%20-%20abridged_p.pdf",
+   "page": 14,
+   "quote": "Advertisement revenue (13) ₹ in million 16,357.26 6,512.41 491.72"
+  },
+  {
+   "company": "rrvl",
+   "measure": "value_of_sales",
+   "label": "Value of sales and services, FY26, consolidated, before GST recovered (₹3,70,026 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 370026,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+   "page": 145,
+   "quote": "Value of Sales & Services (Revenue) 3,70,026 3,30,870"
+  },
+  {
+   "company": "rrvl",
+   "measure": "gst_recovered",
+   "label": "GST recovered, FY26, consolidated (₹42,883 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 42883,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+   "page": 145,
+   "quote": "Less: GST Recovered 42,883 39,891"
+  }
+ ],
+ "totals": []
+}

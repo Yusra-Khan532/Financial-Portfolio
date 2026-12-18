@@ -1,0 +1,1086 @@
+{
+ "doc_id": "A-S-financial-services",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "hsbc_india",
+   "name": "The Hongkong and Shanghai Banking Corporation Limited – India Branches",
+   "cin": null,
+   "basic_industry": "Foreign Bank",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "The Hongkong and Shanghai Banking Corporation Limited (Hong Kong SAR), part of HSBC Holdings plc",
+   "what": "Runs HSBC's banking business in India through the branches of its Hong Kong-incorporated bank, lending to companies and taking deposits.",
+   "aliases": [
+    "HSBC India",
+    "HSBC – India Branches",
+    "HSBC India Branches"
+   ],
+   "site": "hsbc.co.in"
+  },
+  {
+   "key": "saraswat",
+   "name": "Saraswat Co-operative Bank Limited",
+   "cin": null,
+   "basic_industry": "Co-operative Bank",
+   "ownership": [
+    "cooperative"
+   ],
+   "parent": null,
+   "what": "A multi-state urban co-operative bank, owned by its members, that takes deposits from and lends to the public.",
+   "aliases": [
+    "Saraswat Bank",
+    "Saraswat Co-operative Bank"
+   ],
+   "site": "saraswat.bank.in"
+  },
+  {
+   "key": "kotak_amc",
+   "name": "Kotak Mahindra Asset Management Company Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Kotak Mahindra Bank Limited",
+   "what": "Manages the schemes of Kotak Mahindra Mutual Fund; a subsidiary of the listed Kotak Mahindra Bank.",
+   "aliases": [
+    "Kotak Mahindra AMC",
+    "Kotak Mahindra Mutual Fund",
+    "Kotak AMC"
+   ],
+   "site": null
+  },
+  {
+   "key": "dsp_amc",
+   "name": "DSP Asset Managers Private Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Manages the schemes of DSP Mutual Fund; privately held, not listed.",
+   "aliases": [
+    "DSP Asset Managers",
+    "DSP Mutual Fund",
+    "DSP AMC"
+   ],
+   "site": null
+  },
+  {
+   "key": "mirae_amc",
+   "name": "Mirae Asset Investment Managers (India) Private Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Mirae Asset Global Investments (Korea)",
+   "what": "Manages the schemes of Mirae Asset Mutual Fund; owned by the Korean Mirae Asset group.",
+   "aliases": [
+    "Mirae Asset Investment Managers",
+    "Mirae Asset Mutual Fund",
+    "Mirae Asset AMC"
+   ],
+   "site": null
+  },
+  {
+   "key": "exim",
+   "name": "Export-Import Bank of India",
+   "cin": null,
+   "basic_industry": "Financial Institution",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "India's state-owned export credit agency, lending to exporters, importers and overseas buyers of Indian goods and projects.",
+   "aliases": [
+    "EXIM Bank",
+    "India Exim Bank"
+   ],
+   "site": "eximbankindia.in"
+  },
+  {
+   "key": "credila",
+   "name": "Credila Financial Services Limited",
+   "cin": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A non-banking finance company that lends to students for higher education in India and abroad.",
+   "aliases": [
+    "Credila"
+   ],
+   "site": "credila.com"
+  },
+  {
+   "key": "tata_aig",
+   "name": "Tata AIG General Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "private"
+   ],
+   "parent": "A joint venture of the Tata group and American International Group (AIG)",
+   "what": "A general insurer that sells motor, health, property and commercial insurance.",
+   "aliases": [
+    "Tata AIG"
+   ],
+   "site": "tataaig.com"
+  },
+  {
+   "key": "bajaj_general",
+   "name": "Bajaj General Insurance Limited",
+   "cin": null,
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bajaj Finserv Limited (listed)",
+   "what": "A general insurer that sells motor, health, crop and commercial insurance, part of the Bajaj Finserv group.",
+   "aliases": [
+    "Bajaj General"
+   ],
+   "site": null
+  },
+  {
+   "key": "united_india",
+   "name": "United India Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "A state-owned general insurer selling motor, health, fire and other insurance.",
+   "aliases": [
+    "United India Insurance",
+    "United India"
+   ],
+   "site": null
+  },
+  {
+   "key": "oriental",
+   "name": "The Oriental Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "A state-owned general insurer selling motor, health, fire and other insurance.",
+   "aliases": [
+    "Oriental Insurance"
+   ],
+   "site": null
+  },
+  {
+   "key": "national_ins",
+   "name": "National Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "A state-owned general insurer selling motor, health, fire and other insurance.",
+   "aliases": [
+    "National Insurance"
+   ],
+   "site": null
+  },
+  {
+   "key": "hdfc_ergo",
+   "name": "HDFC Ergo General Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "HDFC Bank Limited (listed)",
+   "what": "A general insurer selling health, motor and property insurance, part of the HDFC Bank group.",
+   "aliases": [
+    "HDFC Ergo"
+   ],
+   "site": null
+  },
+  {
+   "key": "sbi_general",
+   "name": "SBI General Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "State Bank of India (listed)",
+   "what": "A general insurer selling health, motor and property insurance, part of the State Bank of India group.",
+   "aliases": [
+    "SBI General"
+   ],
+   "site": null
+  },
+  {
+   "key": "tata_aia",
+   "name": "Tata AIA Life Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "Life Insurance",
+   "ownership": [
+    "private"
+   ],
+   "parent": "A joint venture of the Tata group and AIA Group",
+   "what": "A life insurer selling protection, savings and unit-linked policies.",
+   "aliases": [
+    "Tata AIA"
+   ],
+   "site": null
+  },
+  {
+   "key": "bajaj_life",
+   "name": "Bajaj Life Insurance Limited",
+   "cin": null,
+   "basic_industry": "Life Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bajaj Finserv Limited (listed)",
+   "what": "A life insurer, formerly Bajaj Allianz Life Insurance, selling protection, savings and unit-linked policies.",
+   "aliases": [
+    "Bajaj Life",
+    "Bajaj Allianz Life"
+   ],
+   "site": null
+  },
+  {
+   "key": "axis_max_life",
+   "name": "Axis Max Life Insurance Limited",
+   "cin": null,
+   "basic_industry": "Life Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Max Financial Services Limited (listed), with Axis Bank as a shareholder",
+   "what": "A life insurer selling protection, savings and unit-linked policies, with Axis Bank as a shareholder.",
+   "aliases": [
+    "Axis Max Life",
+    "Max Life"
+   ],
+   "site": null
+  },
+  {
+   "key": "kotak_life",
+   "name": "Kotak Mahindra Life Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "Life Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Kotak Mahindra Bank Limited (listed)",
+   "what": "A life insurer selling protection, savings and group policies, part of the Kotak Mahindra Bank group.",
+   "aliases": [
+    "Kotak Life",
+    "Kotak Mahindra Life"
+   ],
+   "site": null
+  },
+  {
+   "key": "pnb_metlife",
+   "name": "PNB MetLife India Insurance Company Limited",
+   "cin": null,
+   "basic_industry": "Life Insurance",
+   "ownership": [
+    "private"
+   ],
+   "parent": "MetLife and Punjab National Bank are among its shareholders",
+   "what": "A life insurer selling protection, savings and unit-linked policies.",
+   "aliases": [
+    "PNB MetLife"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "hsbc_india",
+   "measure": "deposits",
+   "label": "Deposits, as at 31 Mar 2026 (₹2,49,193 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 2491933574,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Deposits 3 2,491,933,574 2,233,778,582"
+  },
+  {
+   "company": "hsbc_india",
+   "measure": "advances",
+   "label": "Advances, as at 31 Mar 2026 (₹1,54,998 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 1549980831,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Advances 9 1,549,980,831 1,382,778,219"
+  },
+  {
+   "company": "hsbc_india",
+   "measure": "interest_earned",
+   "label": "Interest earned, FY26 (₹23,683 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 236833432,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Interest earned 13 236,833,432 234,140,804"
+  },
+  {
+   "company": "hsbc_india",
+   "measure": "net_profit",
+   "label": "Net profit for the year, FY26 (₹6,608 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 66081691,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Net profit for the year 66,081,691 61,768,605"
+  },
+  {
+   "company": "saraswat",
+   "measure": "deposits",
+   "label": "Deposits, as at 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 64161.19,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Deposits 64,161.19 55,481.27 15.64"
+  },
+  {
+   "company": "saraswat",
+   "measure": "advances",
+   "label": "Advances, as at 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 42464.35,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Advances 42,464.35 36,332.80 16.88"
+  },
+  {
+   "company": "saraswat",
+   "measure": "total_income",
+   "label": "Total income, FY26",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 5602.98,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Total Income 5,602.98 5,064.53 10.63"
+  },
+  {
+   "company": "saraswat",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 494.18,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Profit after Tax carried to Balance Sheet 494.18 518.25 -4.64"
+  },
+  {
+   "company": "kotak_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management, Jul–Sep 2026 (₹6,14,116 crore; schemes other than domestic funds of funds)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 61411571.36,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1",
+   "page": null,
+   "quote": "\"Mfname\":\"Kotak Mahindra Mutual Fund Total\",\"SchemeCat_Desc\":\"Total\",\"schemes\":[],\"totalAUM\":{\"ExcludingFundOfFundsDomesticButIncludingFundOfFundsOverseas\":61411571.36"
+  },
+  {
+   "company": "dsp_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management, Jul–Sep 2026 (₹2,44,022 crore; schemes other than domestic funds of funds)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 24402214.6,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1",
+   "page": null,
+   "quote": "\"Mfname\":\"DSP Mutual Fund Total\",\"SchemeCat_Desc\":\"Total\",\"schemes\":[],\"totalAUM\":{\"ExcludingFundOfFundsDomesticButIncludingFundOfFundsOverseas\":24402214.6"
+  },
+  {
+   "company": "mirae_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management, Jul–Sep 2026 (₹2,37,421 crore; schemes other than domestic funds of funds)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 23742084.61,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1",
+   "page": null,
+   "quote": "\"Mfname\":\"Mirae Asset Mutual Fund Total\",\"SchemeCat_Desc\":\"Total\",\"schemes\":[],\"totalAUM\":{\"ExcludingFundOfFundsDomesticButIncludingFundOfFundsOverseas\":23742084.61"
+  },
+  {
+   "company": "exim",
+   "measure": "net_profit",
+   "label": "Balance of profit transferred, FY26 (₹4,273 crore; read 18 Dec 2026 18:31 IST)",
+   "period": "FY26 (year to 31 Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 42726369281,
+   "unit": "rupees",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 113,
+   "quote": "Balance of profit/(Loss) transferred to 42,726,369,281 32,431,536,281"
+  },
+  {
+   "company": "exim",
+   "measure": "capital_adequacy",
+   "label": "Group capital adequacy (CRAR), 31 Mar 2026 (read 18 Dec 2026 18:31 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 26.39,
+   "unit": "% of risk-weighted assets",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 176,
+   "quote": "- CRAR 26.39%"
+  },
+  {
+   "company": "exim",
+   "measure": "gross_npa",
+   "label": "Gross NPAs to gross advances, 31 Mar 2026 (read 18 Dec 2026 18:31 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 0.57,
+   "unit": "% of advances",
+   "source_kind": "annual_report",
+   "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+   "page": 180,
+   "quote": "(i) Gross NPAs to Gross Advances (%) 0.57"
+  },
+  {
+   "company": "credila",
+   "measure": "total_income",
+   "label": "Total income, FY26 (₹6,067 crore; read 18 Dec 2026 18:32 IST)",
+   "period": "FY26 (year to 31 Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 606703.3,
+   "unit": "₹ lakh",
+   "source_kind": "listed_debt_results",
+   "link": "https://www.credila.com/pdfs/Financial-Results-March-31-2026.pdf",
+   "page": 6,
+   "quote": "Total income (i + ii) 1,58,530.01 1,56,370.84 1,33,739.68 6,06,703.30 4,72,599.96"
+  },
+  {
+   "company": "credila",
+   "measure": "net_profit",
+   "label": "Net profit after tax, FY26 (₹1,316 crore; read 18 Dec 2026 18:32 IST)",
+   "period": "FY26 (year to 31 Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 131630.18,
+   "unit": "₹ lakh",
+   "source_kind": "listed_debt_results",
+   "link": "https://www.credila.com/pdfs/Financial-Results-March-31-2026.pdf",
+   "page": 10,
+   "quote": "5. Net Profit after tax (~ in lakhs) 35,464.32 33,225.27 31,695.30 1,31,630.18 98,995.84"
+  },
+  {
+   "company": "credila",
+   "measure": "gross_stage3",
+   "label": "Gross stage 3, 31 Mar 2026 (read 18 Dec 2026 18:32 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 0.26,
+   "unit": "% of loans",
+   "source_kind": "listed_debt_results",
+   "link": "https://www.credila.com/pdfs/Financial-Results-March-31-2026.pdf",
+   "page": 10,
+   "quote": "(a) Gross Stage 3 (%) 0.26% 0.26% 0.19% 0.26% 0.19%"
+  },
+  {
+   "company": "tata_aig",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "Tata AIG General Insurance Co Ltd 1,777.10 1,624.45 9.40% 16,229.16 13,300.00 22.02% 6.68% 6.00%",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium underwritten, Apr–Nov 2026 (provisional, ₹16,229.16 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 16229.16,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "tata_aig",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "Tata AIG General Insurance Co Ltd 1,777.10 1,624.45 9.40% 16,229.16 13,300.00 22.02% 6.68% 6.00%",
+   "measure": "premium_growth",
+   "label": "Growth in gross direct premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 22.02,
+   "unit": "%"
+  },
+  {
+   "company": "tata_aig",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "Tata AIG General Insurance Co Ltd 1,777.10 1,624.45 9.40% 16,229.16 13,300.00 22.02% 6.68% 6.00%",
+   "measure": "market_share",
+   "label": "Share of the non-life industry's gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 6.68,
+   "unit": "% of the industry total (General Insurance Council)"
+  },
+  {
+   "company": "bajaj_general",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "Bajaj General Insurance Limited 4,896.40 3,999.40 22.43% 19,836.44 17,463.80 13.59% 8.16% 7.88%",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium underwritten, Apr–Nov 2026 (provisional, ₹19,836.44 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 19836.44,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "bajaj_general",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "Bajaj General Insurance Limited 4,896.40 3,999.40 22.43% 19,836.44 17,463.80 13.59% 8.16% 7.88%",
+   "measure": "premium_growth",
+   "label": "Growth in gross direct premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 13.59,
+   "unit": "%"
+  },
+  {
+   "company": "bajaj_general",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "Bajaj General Insurance Limited 4,896.40 3,999.40 22.43% 19,836.44 17,463.80 13.59% 8.16% 7.88%",
+   "measure": "market_share",
+   "label": "Share of the non-life industry's gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 8.16,
+   "unit": "% of the industry total (General Insurance Council)"
+  },
+  {
+   "company": "united_india",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "United India Insurance Co Ltd 1,688.00 1,357.07 24.39% 15,382.62 13,882.43 10.81% 6.33% 6.27%",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium underwritten, Apr–Nov 2026 (provisional, ₹15,382.62 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 15382.62,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "united_india",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "United India Insurance Co Ltd 1,688.00 1,357.07 24.39% 15,382.62 13,882.43 10.81% 6.33% 6.27%",
+   "measure": "premium_growth",
+   "label": "Growth in gross direct premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 10.81,
+   "unit": "%"
+  },
+  {
+   "company": "united_india",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "United India Insurance Co Ltd 1,688.00 1,357.07 24.39% 15,382.62 13,882.43 10.81% 6.33% 6.27%",
+   "measure": "market_share",
+   "label": "Share of the non-life industry's gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 6.33,
+   "unit": "% of the industry total (General Insurance Council)"
+  },
+  {
+   "company": "oriental",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "The Oriental Insurance Co Ltd 1,349.35 1,453.75 -7.18% 14,472.01 14,236.41 1.65% 5.95% 6.43%",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium underwritten, Apr–Nov 2026 (provisional, ₹14,472.01 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 14472.01,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "oriental",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "The Oriental Insurance Co Ltd 1,349.35 1,453.75 -7.18% 14,472.01 14,236.41 1.65% 5.95% 6.43%",
+   "measure": "premium_growth",
+   "label": "Growth in gross direct premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1.65,
+   "unit": "%"
+  },
+  {
+   "company": "oriental",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "The Oriental Insurance Co Ltd 1,349.35 1,453.75 -7.18% 14,472.01 14,236.41 1.65% 5.95% 6.43%",
+   "measure": "market_share",
+   "label": "Share of the non-life industry's gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 5.95,
+   "unit": "% of the industry total (General Insurance Council)"
+  },
+  {
+   "company": "national_ins",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "National Insurance Co Ltd 1,839.47 1,058.81 73.73% 13,780.95 12,124.02 13.67% 5.67% 5.47%",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium underwritten, Apr–Nov 2026 (provisional, ₹13,780.95 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 13780.95,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "national_ins",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "National Insurance Co Ltd 1,839.47 1,058.81 73.73% 13,780.95 12,124.02 13.67% 5.67% 5.47%",
+   "measure": "premium_growth",
+   "label": "Growth in gross direct premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 13.67,
+   "unit": "%"
+  },
+  {
+   "company": "national_ins",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "National Insurance Co Ltd 1,839.47 1,058.81 73.73% 13,780.95 12,124.02 13.67% 5.67% 5.47%",
+   "measure": "market_share",
+   "label": "Share of the non-life industry's gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 5.67,
+   "unit": "% of the industry total (General Insurance Council)"
+  },
+  {
+   "company": "hdfc_ergo",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "HDFC Ergo General Insurance Co Ltd 1,374.46 1,081.05 27.14% 12,384.45 9,696.80 27.72% 5.09% 4.38%",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium underwritten, Apr–Nov 2026 (provisional, ₹12,384.45 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 12384.45,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "hdfc_ergo",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "HDFC Ergo General Insurance Co Ltd 1,374.46 1,081.05 27.14% 12,384.45 9,696.80 27.72% 5.09% 4.38%",
+   "measure": "premium_growth",
+   "label": "Growth in gross direct premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 27.72,
+   "unit": "%"
+  },
+  {
+   "company": "hdfc_ergo",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "HDFC Ergo General Insurance Co Ltd 1,374.46 1,081.05 27.14% 12,384.45 9,696.80 27.72% 5.09% 4.38%",
+   "measure": "market_share",
+   "label": "Share of the non-life industry's gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 5.09,
+   "unit": "% of the industry total (General Insurance Council)"
+  },
+  {
+   "company": "sbi_general",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "SBI General Insurance Co Ltd 1,339.11 1,132.61 18.23% 11,578.20 9,509.38 21.76% 4.76% 4.29%",
+   "measure": "gross_direct_premium",
+   "label": "Gross direct premium underwritten, Apr–Nov 2026 (provisional, ₹11,578.20 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 11578.2,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "sbi_general",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "SBI General Insurance Co Ltd 1,339.11 1,132.61 18.23% 11,578.20 9,509.38 21.76% 4.76% 4.29%",
+   "measure": "premium_growth",
+   "label": "Growth in gross direct premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 21.76,
+   "unit": "%"
+  },
+  {
+   "company": "sbi_general",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "SBI General Insurance Co Ltd 1,339.11 1,132.61 18.23% 11,578.20 9,509.38 21.76% 4.76% 4.29%",
+   "measure": "market_share",
+   "label": "Share of the non-life industry's gross direct premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 4.76,
+   "unit": "% of the industry total (General Insurance Council)"
+  },
+  {
+   "company": "tata_aia",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Tata AIA Life Insurance Company Limited 820.05 918.85 12.05 6,540.63 8,447.16 29.15 2.62",
+   "measure": "first_year_premium",
+   "label": "First-year premium, Apr–Nov 2026 (₹8,447.16 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 8447.16,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "tata_aia",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Tata AIA Life Insurance Company Limited 820.05 918.85 12.05 6,540.63 8,447.16 29.15 2.62",
+   "measure": "premium_growth",
+   "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 29.15,
+   "unit": "%"
+  },
+  {
+   "company": "tata_aia",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Tata AIA Life Insurance Company Limited 820.05 918.85 12.05 6,540.63 8,447.16 29.15 2.62",
+   "measure": "market_share",
+   "label": "Share of all life insurers' first-year premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 2.62,
+   "unit": "% of the industry total (IRDAI)"
+  },
+  {
+   "company": "bajaj_life",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Bajaj Life Insurance Limited 1,086.57 1,649.44 51.80 8,549.14 11,852.43 38.64 3.68",
+   "measure": "first_year_premium",
+   "label": "First-year premium, Apr–Nov 2026 (₹11,852.43 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 11852.43,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "bajaj_life",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Bajaj Life Insurance Limited 1,086.57 1,649.44 51.80 8,549.14 11,852.43 38.64 3.68",
+   "measure": "premium_growth",
+   "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 38.64,
+   "unit": "%"
+  },
+  {
+   "company": "bajaj_life",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Bajaj Life Insurance Limited 1,086.57 1,649.44 51.80 8,549.14 11,852.43 38.64 3.68",
+   "measure": "market_share",
+   "label": "Share of all life insurers' first-year premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 3.68,
+   "unit": "% of the industry total (IRDAI)"
+  },
+  {
+   "company": "axis_max_life",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Axis Max Life Insurance Limited 1,122.69 1,342.11 19.55 8,074.64 9,286.75 15.01 2.88",
+   "measure": "first_year_premium",
+   "label": "First-year premium, Apr–Nov 2026 (₹9,286.75 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 9286.75,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "axis_max_life",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Axis Max Life Insurance Limited 1,122.69 1,342.11 19.55 8,074.64 9,286.75 15.01 2.88",
+   "measure": "premium_growth",
+   "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 15.01,
+   "unit": "%"
+  },
+  {
+   "company": "axis_max_life",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Axis Max Life Insurance Limited 1,122.69 1,342.11 19.55 8,074.64 9,286.75 15.01 2.88",
+   "measure": "market_share",
+   "label": "Share of all life insurers' first-year premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 2.88,
+   "unit": "% of the industry total (IRDAI)"
+  },
+  {
+   "company": "kotak_life",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Kotak Mahindra Life Insurance Company Limited 669.41 1,123.19 67.79 4,810.84 6,722.40 39.73 2.09",
+   "measure": "first_year_premium",
+   "label": "First-year premium, Apr–Nov 2026 (₹6,722.40 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 6722.4,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "kotak_life",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Kotak Mahindra Life Insurance Company Limited 669.41 1,123.19 67.79 4,810.84 6,722.40 39.73 2.09",
+   "measure": "premium_growth",
+   "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 39.73,
+   "unit": "%"
+  },
+  {
+   "company": "kotak_life",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Kotak Mahindra Life Insurance Company Limited 669.41 1,123.19 67.79 4,810.84 6,722.40 39.73 2.09",
+   "measure": "market_share",
+   "label": "Share of all life insurers' first-year premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 2.09,
+   "unit": "% of the industry total (IRDAI)"
+  },
+  {
+   "company": "pnb_metlife",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "PNB MetLife India Insurance Company Limited 333.25 417.37 25.24 3,098.59 3,748.54 20.98 1.16",
+   "measure": "first_year_premium",
+   "label": "First-year premium, Apr–Nov 2026 (₹3,748.54 crore)",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 3748.54,
+   "unit": "₹ crore"
+  },
+  {
+   "company": "pnb_metlife",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "PNB MetLife India Insurance Company Limited 333.25 417.37 25.24 3,098.59 3,748.54 20.98 1.16",
+   "measure": "premium_growth",
+   "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 20.98,
+   "unit": "%"
+  },
+  {
+   "company": "pnb_metlife",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "PNB MetLife India Insurance Company Limited 333.25 417.37 25.24 3,098.59 3,748.54 20.98 1.16",
+   "measure": "market_share",
+   "label": "Share of all life insurers' first-year premium, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1.16,
+   "unit": "% of the industry total (IRDAI)"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "commercial_banks",
+   "label": "Commercial banks in India (scheduled and non-scheduled)",
+   "period": "end-March 2025",
+   "value": 139,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+   "page": null,
+   "quote": "Out of these 139 commercial banks, 135 were classified as scheduled banks, while four were non-scheduled."
+  },
+  {
+   "measure": "foreign_banks",
+   "label": "Foreign banks",
+   "period": "end-March 2025",
+   "value": 44,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+   "page": null,
+   "quote": "At end-March 2025, India's commercial banking sector consisted of 12 public sector banks (PSBs), 21 private sector banks (PVBs), 44 foreign banks (FBs), 11 small finance banks (SFBs), six payments banks (PBs), 43 regional rural banks (RRBs), and two local area banks (LABs)."
+  },
+  {
+   "measure": "net_aum",
+   "label": "Net assets under management of all mutual funds (excluding funds of funds), 31 Oct 2026 (₹83,38,858 crore)",
+   "period": "31 Oct 2026",
+   "value": 8338858.06,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://www.amfiindia.com/total-industry-aum",
+   "page": null,
+   "quote": "Mutual Fund (excluding FOF)\t2,015\t28,78,11,511\t15,68,132.38\t13,94,303.39\t1,73,828.98\t83,38,858.06\t85,17,504.7\t10\t0"
+  },
+  {
+   "measure": "non_life_gross_direct_premium",
+   "label": "Gross direct premium of all non-life insurers, Apr–Nov 2026 (provisional)",
+   "period": "Apr–Nov 2026",
+   "value": 243122.92,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "Grand Total 30,735.60 26,899.24 14.26% 243,122.92 221,528.15 9.75% - -"
+  },
+  {
+   "measure": "general_insurers_premium",
+   "label": "Gross direct premium of the general insurers (not the standalone health or specialised insurers), Apr–Nov 2026 (provisional)",
+   "period": "Apr–Nov 2026",
+   "value": 204286.4,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "General Insurers Sub Total 25,688.99 22,407.93 14.64% 204,286.40 185,915.22 9.88% 84.03% 83.92%"
+  },
+  {
+   "measure": "health_insurers_premium",
+   "label": "Gross direct premium of the standalone health insurers, Apr–Nov 2026 (provisional)",
+   "period": "Apr–Nov 2026",
+   "value": 34265.15,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://www.gicouncil.in/Industry%20Statistics/Flash%20Figures/Year_2026/flash-report-november-2026.pdf",
+   "page": 1,
+   "quote": "Stand Alone Health Insurers sub Total 4,130.30 3,721.75 10.98% 34,265.15 27,050.04 26.67% 14.09% 12.21%"
+  },
+  {
+   "measure": "life_first_year_premium",
+   "label": "First-year premium of all life insurers, Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "value": 321946.35,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Grand Total 31,119.64 33,428.27 7.42 268,794.76 321,946.35 19.77 100.00"
+  },
+  {
+   "measure": "life_first_year_premium_private",
+   "label": "First-year premium of the private life insurers (all but LIC), Apr–Nov 2026",
+   "period": "Apr–Nov 2026",
+   "value": 136146.17,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+   "page": null,
+   "quote": "Private Total 15,249.93 17,290.25 13.38 112,642.85 136,146.17 20.87 42.29"
+  }
+ ]
+}
