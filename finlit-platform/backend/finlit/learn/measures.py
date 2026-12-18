@@ -136,6 +136,11 @@ OVERLAP: List[Dict[str, str]] = [
      "source": "Gateway Distriparks' unaudited consolidated results for Jul-Sep 2026, pages 6 and 12 (Snowman Logistics Limited, Subsidiary "
                "Company): https://www.gatewaydistriparks.com/Uploads/prospectus/2291pdctfile_Q2_FY_2026-27_FinancialResults.pdf; found by A3 "
                "batch 5 (task #824)"},
+    {"leave_out": "RECLTD", "inside": "PFC",
+     "why": "REC is a subsidiary of Power Finance Corporation (its promoter, PFC, holds 52.63%): PFC's consolidated results and its market value "
+            "include REC's.",
+     "source": "FinLit shareholding data (REC's promoter holding 52.63%, Sep 2026) and the team's pack (PFC's group loan book and consolidated "
+               "profit); PFC's consolidated results; found by A3 batch 5 (task #824)"},
 ]
 # Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
