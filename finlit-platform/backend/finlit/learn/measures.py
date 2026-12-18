@@ -169,6 +169,12 @@ GONE: List[Dict[str, str]] = [
      "why": "Piramal Enterprises merged into Piramal Finance (effective 16 Sep 2025; record date 23 Sep 2025, from which it stopped trading).",
      "source": "Piramal Finance's Regulation 51 intimation of 16 Sep 2025 ('PEL is merged with the Company and dissolved without being wound up'): "
                "https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/composite-scheme-of-arrangement-2024/regulation-51-disclosure-effective-date-pfl-s.pdf"},
+    {"symbol": "GSPL", "into": "GUJGASLTD",
+     "why": "Gujarat State Petronet was amalgamated into Gujarat Gas (now Gujarat Energy) under the composite scheme, effective 1 May 2026; its "
+            "shares were suspended from trading from 12 May 2026.",
+     "source": "GSPL's letter to its shareholders of 30 Apr 2026, filed with BSE, page 3 ('trading in the equity shares of the GSPL shall be "
+               "suspended with effect from May 12, 2026'): https://www.bseindia.com/xml-data/corpfiling/AttachHis/6e123e66-6b6a-4a97-bd27-ddcfa9b1cd7f.pdf; "
+               "effective date: Gujarat Gas' letter of 1 May 2026: https://www.bseindia.com/xml-data/corpfiling/AttachHis/897e38a9-2666-498b-8ba7-cb70badbfea8.pdf"},
 ]
 
 
