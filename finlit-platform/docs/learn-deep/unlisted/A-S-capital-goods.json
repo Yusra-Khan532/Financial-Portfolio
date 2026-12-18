@@ -3,6 +3,22 @@
  "checked_on": "2026-12-18",
  "companies": [
   {
+   "key": "vecv",
+   "name": "VE Commercial Vehicles Limited",
+   "cin": null,
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Eicher Motors Limited (54.40%, a joint venture with AB Volvo)",
+   "what": "Makes Eicher trucks and buses and Volvo trucks in India; a joint venture of Eicher Motors, which holds 54.40%, and AB Volvo.",
+   "aliases": [
+    "VECV",
+    "VE Commercial Vehicles"
+   ],
+   "site": "eicher.in"
+  },
+  {
    "key": "renew_pv",
    "name": "ReNew Photovoltaics Private Limited",
    "cin": null,
@@ -67,6 +83,71 @@
   }
  ],
  "figures": [
+  {
+   "company": "vecv",
+   "measure": "revenue",
+   "label": "Revenue from operations, FY26 (Eicher Motors' Integrated Annual Report 2025-26, notes to the consolidated statements), read 18 Dec 2026 18:32 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 27076.61,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.eicher.in/content/dam/eicher-motors/pdf/eicher-motors-limited-integrated-annual-report-2025-26.pdf.coredownload.inline.pdf",
+   "page": 330,
+   "quote": "Revenue from operations 27,076.61 23,548.24"
+  },
+  {
+   "company": "vecv",
+   "measure": "revenue_prev",
+   "label": "Revenue from operations, FY25 (Eicher Motors' Integrated Annual Report 2025-26), read 18 Dec 2026 18:32 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 23548.24,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.eicher.in/content/dam/eicher-motors/pdf/eicher-motors-limited-integrated-annual-report-2025-26.pdf.coredownload.inline.pdf",
+   "page": 330,
+   "quote": "Revenue from operations 27,076.61 23,548.24"
+  },
+  {
+   "company": "vecv",
+   "measure": "net_profit",
+   "label": "Profit for the year, FY26 (Eicher Motors' Integrated Annual Report 2025-26), read 18 Dec 2026 18:32 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1466.56,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.eicher.in/content/dam/eicher-motors/pdf/eicher-motors-limited-integrated-annual-report-2025-26.pdf.coredownload.inline.pdf",
+   "page": 330,
+   "quote": "Profit for the year 1,466.56 1,286.41"
+  },
+  {
+   "company": "vecv",
+   "measure": "net_profit_prev",
+   "label": "Profit for the year, FY25 (Eicher Motors' Integrated Annual Report 2025-26), read 18 Dec 2026 18:32 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1286.41,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.eicher.in/content/dam/eicher-motors/pdf/eicher-motors-limited-integrated-annual-report-2025-26.pdf.coredownload.inline.pdf",
+   "page": 330,
+   "quote": "Profit for the year 1,466.56 1,286.41"
+  },
+  {
+   "company": "vecv",
+   "measure": "parent_holding",
+   "label": "Eicher Motors' holding in VE Commercial Vehicles, 31 Mar 2026, read 18 Dec 2026 18:32 IST",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 54.4,
+   "unit": "percent",
+   "source_kind": "annual_report",
+   "link": "https://www.eicher.in/content/dam/eicher-motors/pdf/eicher-motors-limited-integrated-annual-report-2025-26.pdf.coredownload.inline.pdf",
+   "page": 329,
+   "quote": "VE Commercial Vehicles Limited Manufacturing and sales of India 54.40% 54.40%"
+  },
   {
    "company": "renew_pv",
    "measure": "revenue",
