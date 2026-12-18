@@ -63,7 +63,8 @@ def test_the_file_holds_the_head_to_head_as_the_tasks_give_it():
 
 def test_every_prompt_becomes_a_scored_row():
     rows = irischeck.rows()
-    assert len(rows) == len(irischeck.data()["prompts"]) and all(r["intent"] and r["freshness"] and r["bucket"] for r in rows)
+    # B8 (task #799): the Iris prompts, then the question bank's 87 (group "bank")
+    assert len(rows) == len(irischeck.data()["prompts"]) + len(irischeck.data()["bank"]["ids"]) and all(r["intent"] and r["freshness"] and r["bucket"] for r in rows)
     assert [r["id"] for r in irischeck.rows(["T1", "Q5"])] == ["Q5", "T1"]
     assert irischeck.rows(["nope"]) == []
     q5 = irischeck.rows(["Q5"])[0]
@@ -139,7 +140,7 @@ async def test_an_iris_run_is_scored_with_a_verdict_per_prompt(app, monkeypatch)
     s10 = "Bajaj Finance's Q2 FY27 Stage 3 assets and their coverage were not disclosed."
     enable(app, ByQuestion({"Reliance": q5, "Bajaj": s10}))
     a = await admin_with_mfa(app, "iris-admin@example.com")
-    assert (await a.get("/api/admin/ask-check")).json()["sets"]["iris"] == len(irischeck.data()["prompts"])
+    assert (await a.get("/api/admin/ask-check")).json()["sets"]["iris"] == len(irischeck.rows())    # B8 (task #799): the Iris prompts and the bank's
     r = await a.post("/api/admin/ask-check", json={"style": "v1", "qset": "iris", "only": ["Q5", "S10"]})
     assert r.status_code == 202 and r.json()["questions"] == 2
     run_id = r.json()["id"]

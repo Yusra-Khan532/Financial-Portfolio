@@ -50,19 +50,19 @@ function layout(file: string, cond: string, wrap: string, grid: string, n: numbe
 const even = (rows: number[]) => Math.max(...rows) - Math.min(...rows) <= 1;
 
 describe("task #660 AB, GS-6: one green for the main-action buttons", () => {
-  it("/news: the main-action button (.fn-bp) takes the site's action-green tokens, and the page loads the sheet", () => {
+  it("Block and Bulk Deals (the News & filings pack's deals, task #751 E1): the main-action button (.fn-bp) takes the site's action-green tokens, and the page loads the sheet", () => {
     const css = noComments(src("styles/news660ab.css"));
     expect(css).toMatch(/\.fn-root \.fn-bp \{ background: var\(--btn-bg\); border-color: var\(--btn-bg\); color: var\(--btn-fg\); \}/);
     expect(css).toMatch(/\.fn-root \.fn-bp:hover \{ background: var\(--btn-hover\);/);
     expect(css).toMatch(/\.fn-root \.fn-bp, \.fn-root \.fn-bp:hover \{ filter: none; \}/);
-    expect(src("newsFilings/NewsFilingsPage.tsx")).toMatch(/import "\.\/news-filings\.css";\nimport "\.\.\/styles\/news660ab\.css";/);
+    expect(src("pages/BlockBulkDeals.tsx")).toMatch(/import "\.\.\/newsFilings\/news-filings\.css";\nimport "\.\.\/styles\/news660ab\.css";/);   // task #752
   });
-  it("/timeline: the main-action button (.ns-btn--primary) takes the same tokens; chosen pills are left alone", () => {
+  it("a company's own filings section (News sentiments' /timeline/SYMBOL, now under /news?co=, task #752): the main-action button (.ns-btn--primary) takes the same tokens; chosen pills are left alone", () => {
     const css = noComments(src("styles/sentiments660ab.css"));
     expect(css).toMatch(/\.ns-root \.ns-btn--primary \{ background: var\(--btn-bg\); border-color: var\(--btn-bg\); color: var\(--btn-fg\); \}/);
     expect(css).toMatch(/\.ns-root \.ns-btn--primary:hover \{ background: var\(--btn-hover\);/);
     expect(css).not.toMatch(/ns-pill/);
-    expect(src("newsSentiments/NewsSentimentsPage.tsx")).toMatch(/import "\.\.\/styles\/news-sentiments\.css";\nimport "\.\.\/styles\/sentiments660ab\.css";/);
+    expect(src("newsFilings/NewsFilingsPage.tsx")).toContain('import("../styles/news-sentiments.css"), import("../styles/sentiments660ab.css")');
   });
 });
 
