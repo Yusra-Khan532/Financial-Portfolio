@@ -1233,6 +1233,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
+    p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
+    p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
+    p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
     p_de = sub.add_parser("eval-doc-search", help="the document search's retrieval test (task #615): questions written for sampled pages, then how often the search finds that page")
     p_de.add_argument("--sample", type=int, default=60, help="questions in the frozen set (task #623: kept between runs; a pruned page is replaced)")
     p_de.add_argument("--max-minutes", type=float, default=25.0, help="test no new question after this many minutes")
@@ -2344,6 +2347,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await articles.run(store, settings.anthropic_api_key, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "write-doc-kpis":
+            from .ask import kpis
+            from .mf import record_run
+            try:
+                res = await kpis.run(store, settings.anthropic_api_key, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise

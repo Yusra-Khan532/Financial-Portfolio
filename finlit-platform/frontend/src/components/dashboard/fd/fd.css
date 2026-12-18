@@ -625,7 +625,6 @@
   .fd .fd-atb tbody td { padding: 0; border: 0; }
   .fd .fd-atb tbody td:nth-child(1) { grid-area: type; } .fd .fd-atb tbody td:nth-child(2) { grid-area: stock; } .fd .fd-atb tbody td:nth-child(3) { grid-area: what; }
   .fd .fd-atb tbody td:nth-child(5) { grid-area: date; } .fd .fd-atb tbody td:nth-child(6) { display: none; }
-  .fd .fd-atb td.l .fd-nm { flex-direction: row; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
   .fd .fd-abar { gap: 8px; }
   .fd .fd-aord { width: 100%; justify-content: space-between; }
 }
@@ -1141,3 +1140,7 @@
 .fd .fd-mk-c { display: flex; flex-direction: column; }
 .fd .fd-mk-c > .fd-mk-st { margin-top: auto; }
 .fd .fd-mk-c > .fd-mk-attr { margin-bottom: 12px; }
+
+/* Task #748 (team, 18 Dec 2026, point 3): the heatmap's List view names the company first, the code on the small line; a long name ends in "…" (full name on hover). */
+.fd .fd-ht-nm a { display: inline-block; max-width: min(260px, 52vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.fd .fd-ht-nm small { font-weight: 400; }
