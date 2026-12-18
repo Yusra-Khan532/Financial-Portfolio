@@ -86,7 +86,7 @@ def pack_text(doc_id: str) -> Dict[str, Any]:
     from finlit.learn import pack
     out = {}
     for view in ("quick", "full"):
-        d = pack.doc(doc_id, view)
+        d = pack.team_doc(doc_id, view)       # task #777: the team's own text, never the deep report that replaced it
         if not d:
             continue
         out[view] = {"as_of": d.get("as_of"), "sections": [{"key": s["key"], "title": s["title"], "lead": plain(s.get("lead") or ""),

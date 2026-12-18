@@ -132,3 +132,16 @@ def test_a_long_not_covered_list_is_cut_between_its_items_for_finlit_ai():
     ps = chunker.pieces(doc, "d")
     assert len(ps) > 1 and all(len(p["text"].split()) <= 480 for p in ps)
     assert sum(" ".join(p["text"] for p in ps).count("Aspect ") for _ in [0]) == 20          # every item kept, none cut inside
+
+
+def test_a_fact_file_holds_the_teams_text_never_the_deep_report_itself():
+    """A deep report replaces its doc's Full report on the site (pack.doc); the fact builder must read the team's own text (pack.team_doc), or a
+    rebuilt fact file holds the report's own words and its figures trace to themselves (found by the A3 batch 1 writers, 18 Dec 2026)."""
+    for doc_id in DEEP:
+        assert pack.doc(doc_id, "full")["eb"].endswith("Deep report")
+        team = pack.team_doc(doc_id, "full")
+        assert team is None or not team.get("eb", "").endswith("Deep report")
+        facts = json.loads((ROOT / "docs" / "learn-deep" / "facts" / f"{doc_id}.json").read_text("utf-8"))
+        assert deep_report_audit.circular({}, facts) == [], doc_id
+    bad = {"pack": {"full": {"sections": [{"key": k} for k in deep_report_audit.DEEP_KEYS]}}}
+    assert deep_report_audit.circular({}, bad)
