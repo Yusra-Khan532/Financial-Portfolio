@@ -719,6 +719,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "of their PDFs on the exchange's archive (letterhead, addresses and signatures taken out), for the sentiment score; newest first, 300 a run, "
                  "none started after 20 min, one request at a time with a pause, robots.txt obeyed; routine filings are not fetched; a file that fails is "
                  "tried again after 3, 9 and 27 days, a scan with no text is not asked for again (finlit/filing_text.py)"),
+        # task #831 (FinLit AI D10): the morning brief, built in the MORNING window (05:00 to 08:00 IST) on weekdays from tables already held. Measured on a
+        # local copy: 1,000 members (10 companies each, 400 filings, 200 companies' quarters) in 2 s, 106 MB peak for the whole worker process.
+        Job("member-brief", ("member-brief", "--max-minutes", "15"), priority=40, max_runtime_min=20, weight_mb=200, stall_min=15,
+            windows=(W("MORNING", 20),), day_rule=_weekdays, interval_min=1200, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
+            what="Morning brief (task #831, FinLit AI D10): for each member with the equity portfolio and watchlists, what was filed and published "
+                 "since their last brief about the companies they hold and follow (filings, results with their figures, insider and SAST trades), "
+                 "the day's Indian policy releases, and a holding's measure that left its own range of the previous 8 quarters; one brief and one bell "
+                 "item per member, each trend break its own bell item once; database only, by code; members who switched it off get none (finlit/brief/)"),
         Job("feed-sort", ("feed-sort", "--max-minutes", "20"), priority=45, max_runtime_min=30, weight_mb=120, stall_min=20,
             windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True,
             what="News & filings sorting (task #309): when the feed's sorting rules change (feed.SORT_RULES), re-sorts every stored filing once into result / "

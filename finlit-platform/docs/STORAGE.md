@@ -135,6 +135,14 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `ai_member_facts` (migration `276_ai_member_facts.sql`): the facts a member asked FinLit AI to remember, in their own words (at most 30 of 200 characters per member), shown and editable in Account > FinLit AI | new table; at most about 7 KB per member; deleted with the account (`ON DELETE CASCADE`) and by the member (one, or all). Size on the live database not measured yet (empty at deploy) | the database | `DROP TABLE ai_member_facts` (the members' facts go; take a copy first with `pg_dump -t ai_member_facts` and check its checksum) |
 
+**18 Dec 2026, task #831** (FinLit AI plan D10, the morning brief: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `member_brief` (migration `310_member_brief.sql`): one row per member and weekday with something new: the brief's lines (companies, figures, source links; nothing the member typed) | new table; measured about 830 bytes a row stored (1,000 members, 21 lines each on a local copy); for 1,000 such members about 0.2 GB a year (not measured live) | the database | `DROP TABLE member_brief` and revert the PR |
+| `member_trend_alert` (same migration): one short row per member, company, quarter and measure already alerted | new table | the database | `DROP TABLE member_trend_alert` |
+| `notifications` rows of kind `brief` and `trend` | one a member a morning, plus one per trend break | the existing bell table | the member clears them |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.
