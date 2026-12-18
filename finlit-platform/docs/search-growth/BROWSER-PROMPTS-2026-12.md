@@ -1508,6 +1508,48 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P5-F report (18 Dec 2026).* Personal details are kept out of this file.
+    - **YouTube:** the description, the four links and the contact email were already in place. "Country of residence" was empty and is now India.
+      - The description still says "1,200+ glossary terms" and lacks the SEBI/AMFI line. P5-G fixes both and keeps the rest.
+    - **Crunchbase:** no change needed. It shows the right name, description (5,800+ companies, 1,700+ funds), founding in 2026, Jabalpur, the website and industries.
+      - The X link is already in its edit form, although the public page shows only LinkedIn.
+      - Its founder entry matches the owner's facts of 27 Nov.
+    - **LinkedIn:** the specialty "Investor education" was added. The website is the www form, which redirects, so that's fine.
+      - The custom button reads "Request services"; P5-G changes it to "Visit website".
+    - **X:** no change needed (website, location and bio are right).
+      - The signed-in view shows a birth date line. P5-G checks the signed-out view and keeps both visibility settings at "Only you".
+
+
+### P5-G. Three small profile fixes: X birth date (signed-out check), LinkedIn button, YouTube description
+
+Given on 18 Dec 2026 after P5-F.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Three small profile fixes left from P5-F. I have already said yes to these three changes; show me each one as saved.
+
+RULES (follow all of them):
+1. Change only what this prompt lists. Never delete anything. Do not open finlitventures.com itself.
+2. Never type or paste passwords, codes or keys. If a login, code or ID check appears, stop and let me do it.
+3. Never write a birth date or any other personal detail into your log or report; write only "shown" or "hidden".
+4. Keep a numbered log. End with the FINAL REPORT.
+
+1. X BIRTH DATE (@FinLitVentures): the signed-in view shows the birth date, which may be only because the owner is signed in.
+   a. Open a private (incognito) window, go to https://x.com/FinLitVentures signed out, and record whether a birth date line is shown under the bio ("shown" or "hidden"). If X asks to sign in before showing the profile, record that.
+   b. Back in the signed-in window: Edit profile > Birth date > check the two visibility settings. If either is not "Only you", set both "Month and day" and "Year" to "Only you" and save. Do not change the date itself, and if X warns that the date can only be changed a few times, close that dialog without saving any date.
+   c. Record the two visibility settings as they now read.
+2. LINKEDIN BUTTON (company page, admin > Edit page > Buttons): change the custom button from "Request services" to "Visit website" with the address https://finlitventures.com . Save. Leave the Message button on.
+3. YOUTUBE DESCRIPTION (YouTube Studio > Customization > Profile > Description, channel @FinlitVentures): keep the current text, change only two things:
+   a. Replace "1,200+ glossary terms" with "1,261 glossary terms".
+   b. At the very end, after "Information only, not investment advice.", add: " FinLit Ventures is not registered with SEBI or AMFI."
+   Publish. Copy the last two sentences as saved into your log.
+
+FINAL REPORT (plain text):
+- X: birth date shown or hidden when signed out; the two visibility settings now.
+- LinkedIn: the button now (label and address).
+- YouTube: the two changed sentences as saved.
+- Anything that looked wrong or unexpected, word for word.
+```
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
