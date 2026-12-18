@@ -1,0 +1,551 @@
+{
+ "doc_id": "A-I-metals-mining--ferrous-metals",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "amns",
+   "name": "ArcelorMittal Nippon Steel India Private Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "ArcelorMittal and Nippon Steel (joint venture)",
+   "what": "A flat steelmaker with its integrated plant at Hazira in Gujarat, owned jointly by ArcelorMittal and Nippon Steel, with captive iron ore mines and pellet plants in eastern India.",
+   "aliases": [
+    "AM/NS India",
+    "AMNS India",
+    "ArcelorMittal Nippon Steel India"
+   ],
+   "site": null
+  },
+  {
+   "key": "rinl",
+   "name": "Rashtriya Ispat Nigam Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (Ministry of Steel)",
+   "what": "The government-owned steelmaker that runs the integrated Visakhapatnam Steel Plant in Andhra Pradesh, making long steel products such as wire rods, bars and structurals.",
+   "aliases": [
+    "RINL",
+    "Visakhapatnam Steel Plant",
+    "Vizag Steel"
+   ],
+   "site": null
+  },
+  {
+   "key": "ninl",
+   "name": "Neelachal Ispat Nigam Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Tata Steel Limited (100%)",
+   "what": "A steel plant in Odisha, next to Tata Steel's Kalinganagar works, wholly owned by the listed Tata Steel since July 2022; its results are inside Tata Steel's consolidated results.",
+   "aliases": [
+    "NINL",
+    "Neelachal Ispat"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "amns",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (Crisil Ratings adjusted, excluding gas hedging gains)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 54605,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ArcelormittalNipponSteelIndiaPrivateLimited_June%2018_%202025_RR_370613.html",
+   "page": null,
+   "quote": "(Rs 54,605 in fiscal 2024 [excluding gas hedging gains])"
+  },
+  {
+   "company": "amns",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Key Financial Indicators table, column 2024)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 7325,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ArcelormittalNipponSteelIndiaPrivateLimited_June%2018_%202025_RR_370613.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 7,325 2,701"
+  },
+  {
+   "company": "amns",
+   "measure": "capacity",
+   "label": "Installed crude steelmaking capacity",
+   "period": "as of 18 Jun 2025",
+   "period_end": "2025-06-18",
+   "value": 8.8,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ArcelormittalNipponSteelIndiaPrivateLimited_June%2018_%202025_RR_370613.html",
+   "page": null,
+   "quote": "installed crude steelmaking capacity of 8.8 MTPA"
+  },
+  {
+   "company": "rinl",
+   "measure": "revenue",
+   "label": "Total operating income, standalone",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 18316,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141024_Rashtriya_Ispat_Nigam_Limited.pdf",
+   "page": 2,
+   "quote": "decreased by 21%, from ₹23,201 crore in FY24 (S) to ₹18,316 crore in FY25 (S)"
+  },
+  {
+   "company": "rinl",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (Brief Financials table, row 'PAT', column 'March 31, 2025 (A)(S)')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -1388.62,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141024_Rashtriya_Ispat_Nigam_Limited.pdf",
+   "page": 3,
+   "quote": "-1,388.62"
+  },
+  {
+   "company": "rinl",
+   "measure": "capacity",
+   "label": "Installed liquid steel production capacity",
+   "period": "as of Oct 2025",
+   "period_end": "2025-10-03",
+   "value": 7.3,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141024_Rashtriya_Ispat_Nigam_Limited.pdf",
+   "page": 2,
+   "quote": "installed liquid steel production capacity of 7.3"
+  },
+  {
+   "company": "ninl",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials table, column 'FY2025 (A)')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5701,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+   "page": 4,
+   "quote": "5,701"
+  },
+  {
+   "company": "ninl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials table, row 'PAT', column 'FY2025 (A)')",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 329,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+   "page": 4,
+   "quote": "329"
+  },
+  {
+   "company": "ninl",
+   "measure": "capacity",
+   "label": "Steelmaking capacity",
+   "period": "as of Sep 2025",
+   "period_end": "2025-09-14",
+   "value": 1.1,
+   "unit": "million tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+   "page": 1,
+   "quote": "from existing 1.1 MTPA to 10 MTPA"
+  },
+  {
+   "company": "amns",
+   "measure": "capacity",
+   "label": "Crude steel capacity of the Hazira plant (Ministry of Steel, Annual Report 2025-26)",
+   "period": "2025-26",
+   "period_end": "2025-12-31",
+   "value": 9,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 64,
+   "quote": "the company operates its flagship steel plant in Hazira, Gujarat, with a crude steel capacity of 9 million tonnes per annum (MTPA)."
+  },
+  {
+   "company": "amns",
+   "measure": "pellet_capacity",
+   "label": "Iron ore pellet capacity (Ministry of Steel, Annual Report 2025-26)",
+   "period": "2025-26",
+   "period_end": "2025-12-31",
+   "value": 20,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 64,
+   "quote": "It produces a fully diversified range of flat steel products, including value-added steel, and has a pellet capacity of 20 MTPA."
+  },
+  {
+   "company": "amns",
+   "measure": "capacity_jpc",
+   "label": "Existing crude steel capacity for 2025-26, JPC (Ministry of Steel, Annual Report 2025-26, table 6.2)",
+   "period": "2025-26",
+   "period_end": "2026-03-31",
+   "value": 9.6,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 59,
+   "quote": "5 AMNS 9.6 Source: JPC"
+  },
+  {
+   "company": "rinl",
+   "measure": "revenue_9m",
+   "label": "Sales turnover, April-December 2025 (estimated; Ministry of Steel, Annual Report 2025-26)",
+   "period": "Apr–Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 15516,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 43,
+   "quote": "The Company registered Sales Turnover of Rs. 15,516 crore (Est.) and incurred a Net Loss of Rs.1953 crore (PBT Estimated) during FY 2025-26 upto December’25"
+  },
+  {
+   "company": "rinl",
+   "measure": "crude_steel_production",
+   "label": "Crude steel production, 2024-25 ('000 tonnes; Ministry of Steel, Annual Report 2025-26, table 5.3.3)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3584,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 43,
+   "quote": "Crude Steel 4411 3584 3934"
+  },
+  {
+   "company": "rinl",
+   "measure": "crude_steel_production_9m",
+   "label": "Crude steel production, April-December 2025 ('000 tonnes; Ministry of Steel, Annual Report 2025-26, table 5.3.3)",
+   "period": "Apr–Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 3934,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 43,
+   "quote": "Crude Steel 4411 3584 3934"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "crude_steel_capacity",
+   "label": "India's crude steel capacity, 2024-25 (JPC)",
+   "period": "FY25",
+   "value": 200.333,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 22,
+   "quote": "2024-25 200.333 152.180 76"
+  },
+  {
+   "measure": "capacity_utilisation",
+   "label": "Crude steel capacity utilisation, 2024-25 (JPC)",
+   "period": "FY25",
+   "value": 76,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 22,
+   "quote": "2024-25 200.333 152.180 76"
+  },
+  {
+   "measure": "crude_steel_capacity_9m",
+   "label": "India's crude steel capacity, April-December 2025 (JPC, provisional)",
+   "period": "Apr–Dec 2025",
+   "value": 218.296,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 22,
+   "quote": "April-December 2025-26* 218.296 124.551 57"
+  },
+  {
+   "measure": "crude_steel_production_9m",
+   "label": "India's crude steel production, April-December 2025 (JPC, provisional)",
+   "period": "Apr–Dec 2025",
+   "value": 124.551,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 22,
+   "quote": "April-December 2025-26* 218.296 124.551 57"
+  },
+  {
+   "measure": "capacity_utilisation_9m",
+   "label": "Crude steel capacity utilisation, April-December 2025 (JPC, provisional)",
+   "period": "Apr–Dec 2025",
+   "value": 57,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 22,
+   "quote": "April-December 2025-26* 218.296 124.551 57"
+  },
+  {
+   "measure": "major_producers_crude_9m",
+   "label": "Crude steel made by SAIL, RINL, NSL, TSL Group, AM/NS, JSW Group and JSL together, April-December 2025 (57% of the total)",
+   "period": "Apr–Dec 2025",
+   "value": 71.211,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 7,
+   "quote": "SAIL, RINL, NSL, TSL Group, AM/NS, JSW Group & JSL together produced 71.211 MT with a share of 57% in total production which was up by 11.4% over the CPLY."
+  },
+  {
+   "measure": "public_sector_crude",
+   "label": "Public sector crude steel production, 2024-25",
+   "period": "FY25",
+   "value": 24.227,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 27,
+   "quote": "Public Sector MT 22.636 22.429 24.192 24.227 20.009"
+  },
+  {
+   "measure": "private_sector_crude",
+   "label": "Private sector crude steel production, 2024-25",
+   "period": "FY25",
+   "value": 127.953,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 27,
+   "quote": "Private Sector MT 97.658 104.768 120.107 127.953 104.524"
+  },
+  {
+   "measure": "sponge_iron_production",
+   "label": "Sponge iron production, 2024-25 (coal and gas based)",
+   "period": "FY25",
+   "value": 55.764,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 24,
+   "quote": "Total 39.200 43.621 51.560 55.764 44.547"
+  },
+  {
+   "measure": "sponge_iron_coal",
+   "label": "Coal-based sponge iron production, 2024-25",
+   "period": "FY25",
+   "value": 46.883,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 24,
+   "quote": "Coal based 30.334 35.614 41.776 46.883 37.867"
+  },
+  {
+   "measure": "pig_iron_production",
+   "label": "Pig iron production, 2024-25",
+   "period": "FY25",
+   "value": 8.332,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 24,
+   "quote": "Production 6.262 5.861 7.364 8.332 6.364"
+  },
+  {
+   "measure": "finished_steel_consumption",
+   "label": "Finished steel consumption, 2024-25",
+   "period": "FY25",
+   "value": 152.129,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 23,
+   "quote": "Domestic consumption of Finished Steel (alloy + non-alloy) was at 152.129 MT in 2024-25 as against 105.752 MT in 2021-22."
+  },
+  {
+   "measure": "finished_steel_imports",
+   "label": "Finished steel imports, 2024-25",
+   "period": "FY25",
+   "value": 9.551,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 21,
+   "quote": "2024-25 146.688 9.551 4.858 152.129"
+  },
+  {
+   "measure": "finished_steel_exports",
+   "label": "Finished steel exports, 2024-25",
+   "period": "FY25",
+   "value": 4.858,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 21,
+   "quote": "2024-25 146.688 9.551 4.858 152.129"
+  },
+  {
+   "measure": "route_bof",
+   "label": "Share of crude steel made in basic oxygen furnaces, 2024-25",
+   "period": "FY25",
+   "value": 41.1,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 23,
+   "quote": "Basic Oxygen Furnace (BOF) 43.5 41.1"
+  },
+  {
+   "measure": "route_eaf",
+   "label": "Share of crude steel made in electric arc furnaces, 2024-25",
+   "period": "FY25",
+   "value": 20.8,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 23,
+   "quote": "Electric Arc Furnace (EAF) 28.4 20.8"
+  },
+  {
+   "measure": "route_if",
+   "label": "Share of crude steel made in induction furnaces, 2024-25",
+   "period": "FY25",
+   "value": 38.2,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 23,
+   "quote": "Induction Furnace (IF) 28.1 38.2"
+  },
+  {
+   "measure": "capacity_tatasteel",
+   "label": "Tata Steel Ltd: existing crude steel capacity for 2025-26 (JPC; listed)",
+   "period": "2025-26",
+   "value": 26.8,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 59,
+   "quote": "1 Tata Steel Ltd 26.8",
+   "symbol": "TATASTEEL"
+  },
+  {
+   "measure": "capacity_jindalstel",
+   "label": "Jindal Steel and Power Ltd: existing crude steel capacity for 2025-26 (JPC; listed)",
+   "period": "2025-26",
+   "value": 14.6,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 59,
+   "quote": "2 Jindal Steel and Power Ltd. 14.6",
+   "symbol": "JINDALSTEL"
+  },
+  {
+   "measure": "capacity_jsl",
+   "label": "Jindal Stainless Ltd: existing crude steel capacity for 2025-26 (JPC; listed)",
+   "period": "2025-26",
+   "value": 2.98,
+   "unit": "million tonnes per annum",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 59,
+   "quote": "3 Jindal Stainless Ltd 2.98",
+   "symbol": "JSL"
+  },
+  {
+   "measure": "crude_sail_fy25",
+   "label": "SAIL: crude steel production, 2024-25 (listed)",
+   "period": "FY25",
+   "value": 19.174,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 39,
+   "quote": "Crude Steel 19.240 19.174 14.350",
+   "symbol": "SAIL"
+  },
+  {
+   "measure": "crude_nsl_9m",
+   "label": "NMDC Steel: crude steel production, April-December 2025 (lakh tonnes; listed)",
+   "period": "Apr–Dec 2025",
+   "value": 17.27,
+   "unit": "lakh tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 49,
+   "quote": "Crude Steel 5.02 14.71 17.27",
+   "symbol": "NSLNISP"
+  },
+  {
+   "measure": "crude_nsl_fy25",
+   "label": "NMDC Steel: crude steel production, 2024-25 (lakh tonnes; listed)",
+   "period": "FY25",
+   "value": 14.71,
+   "unit": "lakh tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 49,
+   "quote": "Crude Steel 5.02 14.71 17.27",
+   "symbol": "NSLNISP"
+  },
+  {
+   "measure": "pellets_kiocl_9m",
+   "label": "KIOCL: iron ore pellets produced, April-December 2025 (listed)",
+   "period": "Apr–Dec 2025",
+   "value": 1850200,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 14,
+   "quote": "Produced 18,50,200 Metric Tonnes of Iron Ore Pellets upto December, 2025 for the financial year 2025-26.",
+   "symbol": "KIOCL"
+  },
+  {
+   "measure": "revenue_kiocl_9m",
+   "label": "KIOCL: revenue from operations, April-December 2025 (listed)",
+   "period": "Apr–Dec 2025",
+   "value": 393.12,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 58,
+   "quote": "Revenue from Operations 1543.42 1854.34 590.52 393.12",
+   "symbol": "KIOCL"
+  },
+  {
+   "measure": "revenue_kiocl_fy25",
+   "label": "KIOCL: revenue from operations, 2024-25 (listed)",
+   "period": "FY25",
+   "value": 590.52,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "page": 58,
+   "quote": "Revenue from Operations 1543.42 1854.34 590.52 393.12",
+   "symbol": "KIOCL"
+  }
+ ]
+}

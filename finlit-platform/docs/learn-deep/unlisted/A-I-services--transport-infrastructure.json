@@ -1,0 +1,699 @@
+{
+ "doc_id": "A-I-services--transport-infrastructure",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "aai",
+   "name": "Airports Authority of India",
+   "cin": null,
+   "basic_industry": "Airport & Airport services",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (a statutory body under an Act of Parliament)",
+   "what": "The government body that owns and runs most of India's airports and provides air traffic management over Indian airspace.",
+   "aliases": [
+    "AAI"
+   ],
+   "site": null
+  },
+  {
+   "key": "dial",
+   "name": "Delhi International Airport Limited",
+   "cin": null,
+   "basic_industry": "Airport & Airport services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "GMR Airports Ltd (74%) and Airports Authority of India (26%)",
+   "what": "Runs Indira Gandhi International Airport in Delhi under a 30-year concession; its results are inside GMR Airports' consolidated results.",
+   "aliases": [
+    "DIAL"
+   ],
+   "site": null
+  },
+  {
+   "key": "mial",
+   "name": "Mumbai International Airport Limited",
+   "cin": null,
+   "basic_industry": "Airport & Airport services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Adani group (74%, directly and indirectly) and Airports Authority of India (26%)",
+   "what": "Runs Chhatrapati Shivaji Maharaj International Airport in Mumbai and holds 74% of the company building Navi Mumbai's airport.",
+   "aliases": [
+    "MIAL"
+   ],
+   "site": null
+  },
+  {
+   "key": "bial",
+   "name": "Bangalore International Airport Limited",
+   "cin": null,
+   "basic_industry": "Airport & Airport services",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": "Fairfax companies (74%), Airports Authority of India (13%) and KSIIDC (13%)",
+   "what": "Runs Kempegowda International Airport in Bengaluru, the largest airport in South India.",
+   "aliases": [
+    "BIAL"
+   ],
+   "site": null
+  },
+  {
+   "key": "jnpa",
+   "name": "Jawaharlal Nehru Port Authority",
+   "cin": null,
+   "basic_industry": "Port & Port services",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (a Major Port Authority under the Major Port Authorities Act, 2021)",
+   "what": "The government port authority at Nhava Sheva near Mumbai, a landlord port whose container terminals are run by private operators under concessions.",
+   "aliases": [
+    "JNPA",
+    "JNPT",
+    "Jawaharlal Nehru Port"
+   ],
+   "site": null
+  },
+  {
+   "key": "dpa",
+   "name": "Deendayal Port Authority",
+   "cin": null,
+   "basic_industry": "Port & Port services",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (a Major Port Authority under the Major Port Authorities Act, 2021)",
+   "what": "The government port authority at Kandla in Gujarat, a multi-cargo port with dry cargo berths and oil jetties, and an offshore oil terminal at Vadinar.",
+   "aliases": [
+    "DPA",
+    "Deendayal Port",
+    "Kandla"
+   ],
+   "site": null
+  },
+  {
+   "key": "ppa",
+   "name": "Paradip Port Authority",
+   "cin": null,
+   "basic_industry": "Port & Port services",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (a Major Port Authority under the Major Port Authorities Act, 2021)",
+   "what": "The government port authority at Paradip in Odisha, with eighteen berths and jetties, three single-point moorings and a Ro-Ro jetty.",
+   "aliases": [
+    "PPA",
+    "Paradip Port"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "aai",
+   "measure": "operating_income",
+   "label": "Operating income (standalone)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 19473,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139794",
+   "page": 4,
+   "quote": "Operating income 14,963 19,473"
+  },
+  {
+   "company": "aai",
+   "measure": "pat",
+   "label": "Profit after tax (standalone)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 7233,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139794",
+   "page": 4,
+   "quote": "PAT 4,651 7,233"
+  },
+  {
+   "company": "aai",
+   "measure": "airports",
+   "label": "Airports owned and maintained",
+   "period": "Dec 2025",
+   "period_end": "2025-12-22",
+   "value": 133,
+   "unit": "airports",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139794",
+   "page": 3,
+   "quote": "AAI owns and maintains 133 airports in the country"
+  },
+  {
+   "company": "dial",
+   "measure": "operating_income",
+   "label": "Operating income (Ind AS)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 7568.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 5,
+   "quote": "Operating income (OI) 4,805.1 5,432.8 7,568.0"
+  },
+  {
+   "company": "dial",
+   "measure": "pat",
+   "label": "Profit after tax (Ind AS)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 476.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 5,
+   "quote": "PAT -180.6 -976.2 476.9"
+  },
+  {
+   "company": "dial",
+   "measure": "passengers",
+   "label": "Passengers handled",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 78.7,
+   "unit": "million passengers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 3,
+   "quote": "Passenger traffic at DIAL declined marginally by 0.8% to 78.7 million in FY2026"
+  },
+  {
+   "company": "dial",
+   "measure": "capacity",
+   "label": "Passenger capacity a year",
+   "period": "Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 100,
+   "unit": "million passengers a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 5,
+   "quote": "to increase the airport capacity to 100 million passengers per annum"
+  },
+  {
+   "company": "mial",
+   "measure": "operating_income",
+   "label": "Total operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 4517,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 4,021 4,517"
+  },
+  {
+   "company": "mial",
+   "measure": "pat",
+   "label": "Profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": -37,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) -608 -37"
+  },
+  {
+   "company": "mial",
+   "measure": "passengers",
+   "label": "Passengers handled",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 55.1,
+   "unit": "million passengers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 1,
+   "quote": "MIAL handled 55.1 million passengers in FY25"
+  },
+  {
+   "company": "bial",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 3994.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+   "page": 5,
+   "quote": "Operating income 2,749.3 3,994.5"
+  },
+  {
+   "company": "bial",
+   "measure": "pat",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 584.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+   "page": 5,
+   "quote": "PAT -56.8 584.0"
+  },
+  {
+   "company": "bial",
+   "measure": "passengers",
+   "label": "Passengers handled",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 44.5,
+   "unit": "million passengers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+   "page": 1,
+   "quote": "The passenger traffic at BIAL increased by 6.2% to 44.5 million in FY2026"
+  },
+  {
+   "company": "bial",
+   "measure": "capacity",
+   "label": "Passenger capacity a year",
+   "period": "May 2026",
+   "period_end": "2026-05-28",
+   "value": 51.5,
+   "unit": "million passengers a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+   "page": 1,
+   "quote": "with a passenger handling capacity of 51.5 million passengers per annum"
+  },
+  {
+   "company": "dial",
+   "measure": "aero_revenue",
+   "label": "Aeronautical revenue",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 3011,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 1,
+   "quote": "The new tariffs, effective April 16, 2025, translated into a considerable step-up in aeronautical revenues to Rs. 3,011 crore in FY2026 compared to Rs. 1,153 crore in FY2025"
+  },
+  {
+   "company": "mial",
+   "measure": "non_aero_revenue",
+   "label": "Non-aeronautical revenue",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 2820,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 2,
+   "quote": "MIAL registered y-o-y growth of 15.7% in non-aero revenue with non-aero revenue of ₹2,820 crore for FY25 compared to ₹2,437 crore in FY24"
+  },
+  {
+   "company": "mial",
+   "measure": "nmial_capacity",
+   "label": "Navi Mumbai airport (74% held by MIAL), phase-I capacity",
+   "period": "Dec 2025",
+   "period_end": "2025-12-25",
+   "value": 20,
+   "unit": "million passengers a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 3,
+   "quote": "NMIAL’s phase-I capacity is 20 million, and the airport commenced operations from December 25, 2025"
+  },
+  {
+   "company": "jnpa",
+   "measure": "cargo",
+   "label": "Cargo handled",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 92.12,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 37,
+   "quote": "with a capacity of 145.87 MTPA. The port handled traffic of 92.12 MMT during 2024-2025"
+  },
+  {
+   "company": "jnpa",
+   "measure": "capacity",
+   "label": "Cargo capacity a year",
+   "period": "2025-26",
+   "period_end": "2025-12-31",
+   "value": 145.87,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 37,
+   "quote": "with a capacity of 145.87 MTPA"
+  },
+  {
+   "company": "jnpa",
+   "measure": "container_capacity",
+   "label": "Container terminal capacity a year",
+   "period": "2025-26",
+   "period_end": "2025-12-31",
+   "value": 10.4,
+   "unit": "million TEUs a year",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 37,
+   "quote": "5 fully automated Container Terminals with a total container handling capacity of 10.4 Million TEUs"
+  },
+  {
+   "company": "dpa",
+   "measure": "cargo",
+   "label": "Cargo handled",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 150.16,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 35,
+   "quote": "Port handled traffic of 150.16 MMT during 2024-2025"
+  },
+  {
+   "company": "dpa",
+   "measure": "cargo_9m",
+   "label": "Cargo handled",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 116.24,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "DPA and PPA handled 116.24 MMT and 115.25 MMT respectively during April-December 2025, setting a new record for efficiency in cargo handling, and registering a 6.92% and 5.24% YoY growth rates respectively"
+  },
+  {
+   "company": "ppa",
+   "measure": "cargo",
+   "label": "Cargo handled",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 150.408,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 50,
+   "quote": "The port handled 150.408 MMT of traffic in the year 2024-25"
+  },
+  {
+   "company": "ppa",
+   "measure": "cargo_9m",
+   "label": "Cargo handled",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 115.25,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "DPA and PPA handled 116.24 MMT and 115.25 MMT respectively during April-December 2025, setting a new record for efficiency in cargo handling, and registering a 6.92% and 5.24% YoY growth rates respectively"
+  },
+  {
+   "company": "ppa",
+   "measure": "capacity",
+   "label": "Rated cargo capacity a year",
+   "period": "2025-26",
+   "period_end": "2025-12-31",
+   "value": 289.55,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 50,
+   "quote": "rated capacity of 289.55 MMTPA"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "cargo_all_ports",
+   "label": "Cargo handled at all Indian ports, major and non-major",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 1602.56,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "During 2024-25, major and non-major ports in India handled a total cargo throughput of around 1602.56 Million Metric Tonnes (MMT) and 1542.88 MMT during 2023-24"
+  },
+  {
+   "measure": "cargo_all_ports_prev",
+   "label": "Cargo handled at all Indian ports, major and non-major",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "value": 1542.88,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "1542.88 MMT during 2023-24. The traffic increased by 3.87% over the corresponding period of the previous year"
+  },
+  {
+   "measure": "cargo_all_ports_growth",
+   "label": "Growth in cargo at all Indian ports",
+   "period": "FY2025 against FY2024",
+   "value": 3.87,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "The traffic increased by 3.87% over the corresponding period of the previous year"
+  },
+  {
+   "measure": "major_ports_count",
+   "label": "Major Ports",
+   "period": "2025-26",
+   "value": 12,
+   "unit": "ports",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "The 12 Major Ports handled traffic of 672.98 MMT during April-December 2025"
+  },
+  {
+   "measure": "major_ports_cargo_9m",
+   "label": "Cargo handled at the 12 Major Ports",
+   "period": "Apr-Dec 2025",
+   "value": 672.98,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "The 12 Major Ports handled traffic of 672.98 MMT during April-December 2025 representing an increase of about 8.22% against 621.87 MMT during the corresponding period of previous year"
+  },
+  {
+   "measure": "major_ports_cargo_9m_growth",
+   "label": "Growth in cargo at the 12 Major Ports",
+   "period": "Apr-Dec 2025 against Apr-Dec 2024",
+   "value": 8.22,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "representing an increase of about 8.22% against 621.87 MMT"
+  },
+  {
+   "measure": "major_ports_cargo",
+   "label": "Cargo handled at the Major Ports",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 854.86,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 55,
+   "quote": "2024-25 1680.94 854.86"
+  },
+  {
+   "measure": "major_ports_capacity",
+   "label": "Cargo capacity of the Major Ports",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 1680.94,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 55,
+   "quote": "2024-25 1680.94 854.86"
+  },
+  {
+   "measure": "major_ports_pol",
+   "label": "POL (crude, products, LPG and LNG) handled at the Major Ports",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 254.51,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+  },
+  {
+   "measure": "major_ports_coal",
+   "label": "Coal handled at the Major Ports",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 150.13,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+  },
+  {
+   "measure": "major_ports_container",
+   "label": "Containers handled at the Major Ports",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 193.52,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+  },
+  {
+   "measure": "major_ports_teu",
+   "label": "Containers handled at the Major Ports",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 13.54,
+   "unit": "million TEUs",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+  },
+  {
+   "measure": "major_ports_iron_ore",
+   "label": "Iron ore handled at the Major Ports",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 50.18,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+  },
+  {
+   "measure": "sagarmala_projects",
+   "label": "Sagarmala Programme projects",
+   "period": "2025-26",
+   "value": 839,
+   "unit": "projects",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 8,
+   "quote": "Sagarmala Programme envisages 839 projects with a total estimated investment of about Rs. 5.79 lakh crore by 2035"
+  },
+  {
+   "measure": "sagarmala_investment",
+   "label": "Sagarmala Programme estimated investment",
+   "period": "to 2035",
+   "value": 5.79,
+   "unit": "rupees lakh crore",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 8,
+   "quote": "Sagarmala Programme envisages 839 projects with a total estimated investment of about Rs. 5.79 lakh crore by 2035"
+  },
+  {
+   "measure": "sagarmala_completed",
+   "label": "Sagarmala projects completed",
+   "period": "2025-26",
+   "value": 277,
+   "unit": "projects",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 8,
+   "quote": "Of these, 277 projects worth approximately Rs. 1.41 lakh crore have been completed"
+  },
+  {
+   "measure": "ppp_operational",
+   "label": "PPP projects operational at Major Ports",
+   "period": "2025-26",
+   "value": 57,
+   "unit": "projects",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 10,
+   "quote": "57 PPP projects with a total value of RS. 42,235 crore are operational"
+  },
+  {
+   "measure": "ppp_operational_value",
+   "label": "Value of PPP projects operational at Major Ports",
+   "period": "2025-26",
+   "value": 42235,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 10,
+   "quote": "57 PPP projects with a total value of RS. 42,235 crore are operational"
+  },
+  {
+   "measure": "airports_count",
+   "label": "Airports in India",
+   "period": "2025",
+   "value": 164,
+   "unit": "airports",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 6,
+   "quote": "The number of airports increased from 74 in 2014 to 164 in 2025"
+  },
+  {
+   "measure": "international_passengers",
+   "label": "India's international passenger traffic",
+   "period": "Calendar 2025 (provisional to Dec 2025)",
+   "value": 78.6,
+   "unit": "million passengers",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 21,
+   "quote": "India’s international passenger traffic for the year 2025 (Provisional up to December 2025) is around 78.6 million passengers, which is approximately 8.4% increase as compared to the corresponding period of 2024 (72.5 million passengers)"
+  },
+  {
+   "measure": "udan_routes",
+   "label": "RCS-UDAN routes operationalised",
+   "period": "2025",
+   "value": 657,
+   "unit": "routes",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 14,
+   "quote": "out of which 657 RCS routes connecting 93 unserved and underserved airports (including 15 heliports & 02 water aerodromes) have been operationalized till date"
+  },
+  {
+   "measure": "udan_vgf",
+   "label": "RCS-UDAN viability gap funding disbursed",
+   "period": "2025",
+   "value": 4472.29,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 14,
+   "quote": "Regional Air Connectivity Fund Trust (RACFT) has disbursed Rs. 4472.29 Crore to Selected Airline Operators (SAOs) under Viability Gap Funding (VGF)"
+  },
+  {
+   "measure": "green_airports",
+   "label": "Airports on 100% green energy",
+   "period": "31 Dec 2025",
+   "value": 98,
+   "unit": "airports",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 16,
+   "quote": "98 airports in the country have switched over to 100% green energy"
+  }
+ ]
+}

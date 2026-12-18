@@ -107,10 +107,9 @@ def _quote_has(quote: str, value: float) -> bool:
     """Does the exact quote show the figure (in any of its usual written forms: 1,234.5 / 1234.5 / 12,34,567)?"""
     digits = re.sub(r"(?<=\d),(?=\d)", "", quote)        # Indian or Western grouping removed; spaces kept, so table cells stay apart
     v = float(value)
-    forms = {f"{v:.0f}", f"{v:.1f}", f"{v:.2f}", f"{v:g}"}
-    if v == int(v):
-        forms.add(str(int(v)))
-    return any(re.search(r"(?<![\d.])" + re.escape(f) + r"(?![\d]|\.\d)", digits) for f in forms if f)
+    # every number as written ("Rs.1953", "152.180", "2,43,124"), compared by value: never part of a longer number
+    return any(abs(float(n) - v) < 1e-9 for n in re.findall(r"(?<![\d.])-?\d+(?:\.\d+)?(?![\d])|(?<=[A-Za-z]\.)\d+(?:\.\d+)?(?![\d])",
+                                                         digits.replace("\u2212", "-")))
 
 
 def names(data: Optional[Dict[str, Any]]) -> List[str]:

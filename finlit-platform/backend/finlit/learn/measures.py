@@ -88,6 +88,24 @@ OVERLAP: List[Dict[str, str]] = [
      "why": "Bajaj Finserv is the holding company of Bajaj Finance (and of the Bajaj insurance companies): its consolidated results and its market "
             "value include Bajaj Finance's.",
      "source": "FinLit pack v44, financial services ('Holding company for Bajaj Finance and Bajaj insurance'); Bajaj Finserv's consolidated results"},
+    {"leave_out": "WAAREERTL", "inside": "WAAREEENER",
+     "why": "Waaree Renewable Technologies is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
+     "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: "
+               "https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"},
+    {"leave_out": "WAAREEINDO", "inside": "WAAREEENER",
+     "why": "Indosolar is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
+     "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: "
+               "https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"},
+    {"leave_out": "BAJAJHFL", "inside": "BAJFINANCE",
+     "why": "Bajaj Housing Finance is a subsidiary of Bajaj Finance (86.70% at 31 Mar 2026): Bajaj Finance's consolidated results include it.",
+     "source": "Bajaj Finance, consolidated financial statements FY26 (annual report 2025-26), page 22, note on the basis of consolidation: "
+               "'Bajaj Housing Finance Limited (BHFL) India 86.70% Subsidiary': "
+               "https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf"},
+    {"leave_out": "CHOLAHLDNG", "inside": "CHOLAFIN",
+     "why": "Cholamandalam Financial Holdings is the holding company of Cholamandalam Investment and Finance Company: its consolidated results and "
+            "its market value include Cholamandalam Investment's (and Cholamandalam MS General Insurance's).",
+     "source": "Cholamandalam Financial Holdings, audited results for the quarter and year ended 31 Mar 2026, page 7, note 2: 'Cholamandalam "
+               "Investment and Finance Company Limited (CIFCL) Subsidiary': https://files.cholamandalam.com/cholafhl/SE_Results_1_3970b422b9.pdf"},
     {"leave_out": "BHARATCOAL", "inside": "COALINDIA",
      "why": "Bharat Coking Coal is a subsidiary of Coal India: Coal India's consolidated results and its market value include Bharat Coking Coal's.",
      "source": "Ministry of Coal, coal statistics (coal.gov.in): Bharat Coking Coal listed under Coal India; found by A3 batch 1 (task #778)"},
@@ -98,8 +116,47 @@ OVERLAP: List[Dict[str, str]] = [
      "why": "NTPC Green Energy is NTPC's renewable arm, a subsidiary (NTPC's promoter group holds 89.01%): NTPC's consolidated results and its market "
             "value include NTPC Green Energy's.",
      "source": "FinLit shareholding data (promoter 89.01%, Sep 2026); NTPC's consolidated results; found by A3 batch 3 (task #810)"},
+    {"leave_out": "SADBHAV", "inside": "SADBHIN",
+     "why": "Sadbhav Engineering holds 69.68% of Sadbhav Infrastructure Project, its road-assets subsidiary: Sadbhav Engineering's consolidated "
+            "results and its market value include it, so in a group holding both the holding company is left out.",
+     "source": "Sadbhav Infrastructure Project's shareholding pattern, 30 Sep 2026 (sadbhavinfra.co.in, Table II: Sadbhav Engineering Ltd 69.68%); "
+               "found by A3 batch 4 (task #817)"},
+    {"leave_out": "DRAGARWQ", "inside": "AGARWALEYE",
+     "why": "Dr Agarwal's Eye Hospital is a subsidiary of Dr Agarwal's Health Care (72.67%): the parent's consolidated results and its market value "
+            "include it.",
+     "source": "Dr Agarwal's Eye Hospital's shareholding pattern, 30 Jun 2026 (dragarwals.co.in: Dr. Agarwal's Health Care Limited 35,11,925 of "
+               "48,32,827 shares); found by A3 batch 4 (task #817)"},
+    {"leave_out": "BBTC", "inside": "BRITANNIA",
+     "why": "The Bombay Burmah Trading Corporation is the holding company that controls Britannia Industries: its consolidated results and its "
+            "market value include Britannia's.",
+     "source": "FinLit pack v44, food products ('Holding company that controls Britannia'); Bombay Burmah's consolidated results; found by A3 batch 4 "
+               "(task #817)"},
 ]
-# Not yet listed (their filings to be read first): Cholamandalam Financial Holdings (A3 batch 1), Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
+# Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
+
+
+# ------------------------------------------------------------------------------------------------------ 3. listings that no longer trade
+# A3 batch 1 (18 Dec 2026): a symbol FinLit still lists although the company was merged into another and delisted: its market value and P/E are
+# a stale copy of the last day it traded, its results stop there. It is not a listed company of the group: left out of the group altogether
+# (counts, medians, sums), and the fact file names it (`no_longer_listed`) so the method says why. Add an entry only with its source.
+GONE: List[Dict[str, str]] = [
+    {"symbol": "IWEL", "into": "INOXWIND",
+     "why": "Inox Wind Energy was merged into Inox Wind (effective 13 Jun 2025); its results stop at Jan-Mar 2025.",
+     "source": "Inox Wind Energy's disclosure of the scheme's effective date, NSE, 13 Jun 2025: "
+               "https://nsearchives.nseindia.com/corporate/IWEL_13062025223553_IWEL_Disclosure_Effective_Date.pdf"},
+    {"symbol": "ISEC", "into": "ICICIBANK",
+     "why": "ICICI Securities was delisted on 24 Mar 2025 under its scheme of arrangement with ICICI Bank and became a wholly-owned subsidiary of "
+            "the bank; its results stop at Jan-Mar 2025.",
+     "source": "ICICI Bank, Annual Report 2025-26, consolidated notes, page 340 of the PDF ('ICICI Securities Limited has been delisted from stock "
+               "exchanges on March 24, 2025 and became a wholly-owned subsidiary of the Bank'): "
+               "https://www.icici.bank.in/content/dam/icicibank/managed-assets/docs/investor/annual-reports/2026/ICICI-BankAR2025-2026.pdf"},
+]
+
+
+def gone(symbols: Iterable[str]) -> List[Dict[str, str]]:
+    """The GONE entries among these symbols."""
+    have = set(symbols)
+    return [dict(e) for e in GONE if e["symbol"] in have]
 
 
 def left_out(symbols: Iterable[str]) -> List[Dict[str, str]]:
@@ -129,8 +186,8 @@ def listed_twice(rows: Iterable[Dict[str, Any]]) -> Dict[str, str]:
 
 
 def once(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """The rows with each company once (listed_twice's left-out symbols dropped)."""
-    drop = listed_twice(rows)
+    """The rows with each company once (listed_twice's left-out symbols dropped), and no listing that no longer trades (GONE)."""
+    drop = set(listed_twice(rows)) | {e["symbol"] for e in GONE}
     return [r for r in rows if r.get("symbol") not in drop]
 
 

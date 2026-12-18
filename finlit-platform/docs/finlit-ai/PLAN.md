@@ -286,12 +286,13 @@ asked for again on the task when a measurement shows it is needed.
   figure; never a stock-page link or live mark), `checks.REGULATED_DISCLOSURE` (the SEBI-registered rating agencies, for unlisted figures only),
   A11's aspect `unlisted`. The 5 pilots: Banks 5 unlisted banks and the RBI's counts, Cement 4, IT - Software 8, Pharma 7, Automobiles 10, all from
   free official sources, own annual reports and rating rationales. Open: the live check; A3 batch 1's 10 reports; A12b's tables and readers
-- [ ] A3 all industry reports (35 of 227: the pilot, batch 1 (task #778: Financial Services, Consumer Discretionary, Industrials,
+- [ ] A3 all industry reports (45 of 227: the pilot, batch 1 (task #778: Financial Services, Consumer Discretionary, Industrials,
   Commodities, Energy, Information Technology and Telecommunication macro sectors, Healthcare and Automobile and Auto Components sectors,
   Telecom - Services) and batch 2 (task #803: Telecom Cellular & Fixed line, FMCG, Petroleum Products, Refineries & Marketing, Consumer
   Services, Public Sector Bank, Power, NBFC, Consumer Durables, Auto Components) and batch 3 (task #810: Chemicals, Construction Materials
   and Services sectors, Industrial Products, Insurance, Chemicals & Petrochemicals and Construction industries, Exchange and Data
-  Platform, Civil Construction and Power Generation); each with every aspect (A11) and its unlisted players
+  Platform, Civil Construction and Power Generation) and batch 4 (task #817: Diversified FMCG, Ferrous Metals, Realty, Iron & Steel,
+  Hospital, Industrial Manufacturing, Transport Infrastructure, Food Products, Port & Port services, Asset Management Company); each with every aspect (A11) and its unlisted players
   (A12a), audited). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
   sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
