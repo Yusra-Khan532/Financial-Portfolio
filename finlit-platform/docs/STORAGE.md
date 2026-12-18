@@ -52,6 +52,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | The 6 sample docs of pack v1 (`backend/finlit/learn/data/samples/*.stored.json`, 319,013 bytes) | removed from the tree: v44 replaces them in full | git history, commit a0b894a15 (`git show a0b894a15:finlit-platform/backend/finlit/learn/data/samples/ad.stored.json`) | `git checkout a0b894a15 -- finlit-platform/backend/finlit/learn/data/samples` |
 | Rows of `doc`, `doc_section`, `doc_change` and the FinLit AI doc chunks | rewritten by the next `learn-docs` run (383 docs, 590 views) because the content hash changed; how many rows is not measured on the live database | the database | revert the PR; the next run writes the old docs back |
 
+**18 Dec 2026, tasks #759 and #760** (FinLit AI plan B1 and B2: two new database tables, nothing removed or moved; created at the first deploy of these changes, `worker migrate`; the live database was 6.4 GB and the disk 68.4% used on 17 Dec 2026, `/api/jobs/status`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ai_piece` (migration 250, task #760): the Learn sections cut at their sub-headings for FinLit AI's search, rebuilt by the loader with the section chunks (`ai_chunk`) at every `learn-docs` run | new table; measured on a local copy of the whole library: 12,921 rows, 23 MB compacted with its indexes (`ai_chunk`: 8 MB); between two runs about twice that until autovacuum reclaims the old rows, as for `ai_chunk` | the database | drop the table and remove migration 250 (the loader then fails its insert, so revert the PR, not the table alone) |
+| `own_vectors` (migration 249, task #759): our own vectors, one row a window (384 bytes) | new table; measured locally: the 12,921 Learn pieces make 13,277 rows, 8.7 MB; a filing passage takes 1 to 2 rows, about 0.7 KB each with the index (the live count of passages is not measured here) | the database | `DELETE FROM own_vectors` (they are made again by the night job) |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.

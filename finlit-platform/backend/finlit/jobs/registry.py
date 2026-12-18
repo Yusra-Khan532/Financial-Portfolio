@@ -603,8 +603,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # itself when the host's free memory falls below OWN_EMBED_MIN_FREE_MB (the website comes first); resumable, the next night continues
         Job("own-embed", ("own-embed", "--max-minutes", "40", "--limit", "4000"), cls="bulk", priority=62, max_runtime_min=50, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 0),), sla=Sla("none"), resumable=True, catchup=False, max_attempts=5, probe="own-embed", min_gap_min=30,
-            what="FinLit's own vectors (task #759, docs/finlit-ai/PLAN.md B1): every FinLit Learn section and every kept filing passage embedded on our "
-                 "own server by the small open model already in the image (bge-small-en-v1.5, int8), the retrieval test's pages first; night shift "
+            what="FinLit's own vectors (task #759, docs/finlit-ai/PLAN.md B1): every FinLit Learn piece (task #760: the sections cut at their sub-"
+                 "headings, at most half of a run while passages wait) and every kept filing passage embedded on our own server by the small open "
+                 "model already in the image (bge-small-en-v1.5, int8), the retrieval test's pages first; night shift "
                  "only, stops when the server's free memory is low; the weekly retrieval test compares them with Perplexity's"),
         Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=250,
             stall_min=20, daily_at=(13, 10), day_rule=_sunday, sla=Sla("hours", 192), catchup=True, max_attempts=3,

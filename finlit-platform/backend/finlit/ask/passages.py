@@ -489,6 +489,14 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
                 arts = await articles_for(conn, list(dict.fromkeys(p["link"] for p in got["pages"])), limit=2)
         except Exception:
             log.warning("passages: the articles could not be read", exc_info=True)
+    learn: List[Dict[str, Any]] = []
+    if len(query.strip()) >= 2 and hasattr(gw, "json"):
+        try:     # task #760 (plan B2): the Learn docs join the same search: the best pieces of FinLit's sector and industry docs this member's plan opens
+            syms = ",".join(x for x in [str(a.get("symbol") or "")] + str(a.get("symbols") or "").split(",") if x.strip())
+            lr = await gw.json("/api/learn/pieces", {"q": query, "symbols": syms, "limit": 3})
+            learn = list((lr or {}).get("pieces") or [])[:3]
+        except Exception:
+            log.info("passages: the Learn pieces could not be read", exc_info=True)
     period = (funnel or {}).get("askedPeriod")
     notes = ["Each page is the company's own text, as filed. Cite it as [<document>, <filed date>, p.<page>]. A figure is taken from the page, never "
              "worked out from memory."]
@@ -502,7 +510,12 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
                      "like a page.")
     if not got["pages"]:
         notes.append("No kept page matches; read_company_document reads a document whole, search_company_filings lists the filings by quarter.")
-    return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **({"articles": arts} if arts else {}), **got},
+    if learn:
+        notes.append("learn: the parts of FinLit Learn's sector and industry docs that match (FinLit's own description of the industry and its "
+                     "companies, with its as-of date), for context around the filings. Cite each by its cite line, never as a company filing; a "
+                     "figure from the filing pages above wins over one from a Learn piece.")
+    return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **({"articles": arts} if arts else {}),
+                **got, **({"learn": learn} if learn else {})},
                source=SOURCE, routes=["/documents"], notes=notes)
 
 
