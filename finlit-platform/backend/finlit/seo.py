@@ -1262,14 +1262,6 @@ def _term_parts(t: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
     return out, tuple(used)
 
 
-def path_of(term_id: str) -> Optional[Tuple[Dict[str, Any], int, int]]:
-    """Task #786: the first learning path a term is a step of, its step number and the path's number of steps; None when it is on none."""
-    for x in learning_paths():
-        urls = [u for _, u, _, _ in path_steps(x)]
-        if f"/glossary/{term_id}" in urls:
-            return x, urls.index(f"/glossary/{term_id}") + 1, len(urls)
-    return None
-
 
 JOURNAL_DISCLAIMER = ("Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. "
                       "Information only, not investment advice.")
@@ -2011,6 +2003,15 @@ def learning_paths() -> List[Dict[str, Any]]:
 
 def learning_path(slug: str) -> Optional[Dict[str, Any]]:
     return next((x for x in learning_paths() if x["slug"] == slug), None)
+
+
+def path_of(term_id: str) -> Optional[Tuple[Dict[str, Any], int, int]]:
+    """Task #786: the first learning path a term is a step of, its step number and the path's number of steps; None when it is on none."""
+    for x in learning_paths():
+        urls = [u for _, u, _, _ in path_steps(x)]
+        if f"/glossary/{term_id}" in urls:
+            return x, urls.index(f"/glossary/{term_id}") + 1, len(urls)
+    return None
 
 
 def path_steps(x: Dict[str, Any]) -> List[Tuple[str, str, str, str]]:
