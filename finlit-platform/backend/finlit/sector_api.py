@@ -152,6 +152,7 @@ PAGES_NOT_LOADED = ("Sector Pulse and Sector Rotation are not loaded yet: the cu
                     "The sector job adds it on its next run.")
 PAGES_REBUILD_S = 3600        # the model is built once per release, and again at most hourly for the database parts (results, scores, peer labels)
 PAGES_RETRY_S = 60            # send-back of 18 Dec 2026: a model with a part that was not read is read again a minute later, never kept for the hour
+PAGES_RETRY_STEPS = (1, 2, 5)  # ...and if it is missed again, after 2 then 5 minutes (60, 120, 300 s): a slow database is not asked every minute
 PAGES_KEEP_S = 300            # the keeper looks every 5 minutes: a new release (the sector job ran) or a part to read again is built before a visitor asks
 PAGES_KEEP_FIRST_S = 90       # first look after the process starts: after its start-up warm-up and the deploy's handover, not during them
 DB_PART_TIMEOUT_S = 30.0      # one database part that is slow is left out (null) rather than holding the page
@@ -264,11 +265,19 @@ async def _pages_build(store: Any, rel: Any, key: str) -> None:
             _pages_memo.clear()
         return
     not_read = list(extra.get("notRead") or [])
+    _pages_bg["misses"] = (_pages_bg.get("misses") or 0) + 1 if not_read else 0
+    wait = _pages_retry_wait()
     _pages_memo.clear()
     _pages_memo.update(key=key, last=last, body=body, etag=etag, look=look, peer=extra.get("peer"), names=extra.get("names") or {},
-                       notRead=not_read, retryAt=(time.time() + PAGES_RETRY_S) if not_read else None)
+                       notRead=not_read, retryAt=(time.time() + wait) if not_read else None)
     if not_read:
-        log.warning("sector pages: built without %s; read again in %d s", ", ".join(not_read), PAGES_RETRY_S)
+        log.warning("sector pages: built without %s; read again in %d s", ", ".join(not_read), wait)
+
+
+def _pages_retry_wait() -> float:
+    """60 s after the first miss in a row, 120 s after the second, 300 s from the third on (the RAM session's advice of 18 Dec 2026)."""
+    n = max(1, _pages_bg.get("misses") or 1)
+    return PAGES_RETRY_S * PAGES_RETRY_STEPS[min(n, len(PAGES_RETRY_STEPS)) - 1]
 
 
 def _pages_due(key: str) -> bool:
@@ -293,7 +302,8 @@ def _pages_refresh(store: Any, rel: Any, key: str) -> None:
         except Exception:  # noqa: BLE001
             log.warning("sector pages: background rebuild failed; the kept model is still served", exc_info=True)
             if _pages_memo.get("notRead") is not None:
-                _pages_memo["retryAt"] = time.time() + PAGES_RETRY_S
+                _pages_bg["misses"] = (_pages_bg.get("misses") or 0) + 1
+                _pages_memo["retryAt"] = time.time() + _pages_retry_wait()
     _pages_bg["task"] = asyncio.create_task(run())
 
 

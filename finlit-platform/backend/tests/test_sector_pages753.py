@@ -419,6 +419,7 @@ def live(tmp_path, monkeypatch):
     sd.publish(b, root, "20261215-0700")
     yield root
     sector_api._pages_memo.clear()
+    sector_api._pages_bg.pop("misses", None)
     sd.clear_cache()
 
 
@@ -527,6 +528,32 @@ async def test_h2_a_model_with_a_part_not_read_is_read_again_and_the_kept_one_is
     await sector_api._pages_model(req)             # complete and current: nothing is read again
     await asyncio.sleep(0)
     assert len(calls) == 2
+
+
+async def test_h2_a_part_missed_again_and_again_is_read_after_60_then_120_then_300_seconds(live, monkeypatch):
+    """The RAM session's advice (18 Dec 2026): under a slow database a part that keeps timing out is not asked for every minute."""
+    import time
+    from finlit import sector_api
+
+    async def slow_prism(store, rel):
+        return {**extra(), "prism": None, "notRead": ["prism"]}
+    monkeypatch.setattr(sector_api, "_pages_extra", slow_prism)
+    sector_api._pages_memo.clear()
+    sector_api._pages_bg.pop("misses", None)
+    waits = []
+    for _ in range(4):
+        await sector_api._pages_build(object(), sector_api._pages_rel(), "k")
+        waits.append(round(sector_api._pages_memo["retryAt"] - time.time()))
+    assert waits == [60, 120, 300, 300]
+
+    async def complete(store, rel):
+        return {**extra(), "notRead": []}
+    monkeypatch.setattr(sector_api, "_pages_extra", complete)
+    await sector_api._pages_build(object(), sector_api._pages_rel(), "k")      # a complete read starts the count again
+    assert sector_api._pages_memo["retryAt"] is None and sector_api._pages_bg["misses"] == 0
+    monkeypatch.setattr(sector_api, "_pages_extra", slow_prism)
+    await sector_api._pages_build(object(), sector_api._pages_rel(), "k")
+    assert round(sector_api._pages_memo["retryAt"] - time.time()) == 60
 
 
 async def test_h2_without_a_kept_model_a_complete_read_is_kept_for_the_hour(live, monkeypatch):
