@@ -13,6 +13,15 @@ Three checks, each printed with where it failed:
   4. Live figures (task #764, plan A5): every price-moved figure marked in the report (<span class="lv" data-lv="...">) is a mark the site can
      fill (finlit/learn/figures.py), and filled with the fact file's own figures it reads exactly as written, so the report says on the day it is
      added what it was written to say. A report with no marks gets a warning (its prices would never move: STANDARD.md, "Live figures").
+  5. Bases and sums (task #766, the team's comparison of 18 Dec 2026; each rule fails the mistake it is named after):
+     - measures: a bank's "revenue" is its interest earned, never labelled "interest plus other income" or total income (point 1);
+     - net profit names its basis, "attributable to shareholders", in the method and at the report's first profit figure (point 5);
+     - P/E: one basis, the market value over the last four quarters' profit attributable to shareholders (the fact file's `pe_ttm`); the
+       method names it, no live mark reads the stored P/E, and every company P/E in a table or a sentence is that company's `pe_ttm` (point 4);
+     - the split: a table or a paragraph splitting the industry adds up to the fact file's total, with its "Not classified" row (point 3);
+     - overlap: where a company is inside another's results (learn/measures.OVERLAP), no plain (double-counted) total is quoted and the method
+       names the company left out (point 6);
+     - one date: every "prices of <date>" and the date mark are the fact file's own date (point 2).
 """
 from __future__ import annotations
 
@@ -25,7 +34,7 @@ from typing import Any, Dict, Iterable, List, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finlit.learn import checks, figures, sanitize   # noqa: E402
+from finlit.learn import checks, figures, measures, sanitize   # noqa: E402
 
 REQUIRED = ("key", "overview", "demand", "money", "quarter", "peer", "profit", "bs", "drivers", "policy", "val", "risk", "watch", "cos", "faq",
             "gloss", "meth")
@@ -164,6 +173,169 @@ def live_marks(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], int]:
     return out, n
 
 
+# ------------------------------------------------------------------------------------------------------------------------ 5. bases and sums
+MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
+TOTAL_LABEL = re.compile(r"revenue\W{0,3}\(?\s*(?:" + "|".join(re.escape(w) for w in measures.TOTAL_INCOME_WORDS if w != "total income") + r")"
+                         r"|revenue[^.;]{0,40}?\b(?:is|means|equals|=)\s+(?:the\s+)?(?:bank's\s+)?(?:"
+                         + "|".join(re.escape(w) for w in measures.TOTAL_INCOME_WORDS) + r")", re.I)
+PE_TEXT = (re.compile(r"P/E(?:\s+(?:of|is|was|at|stood at|near))?\s*(?:<[^>]+>\s*)*(\d+(?:\.\d+)?)\s*(?:</span>\s*)?×"),
+           re.compile(r"(\d+(?:\.\d+)?)\s*(?:</span>\s*)?(?:×|\s+times)\s*(?:its\s+|trailing\s+|the\s+last\s+four\s+quarters'\s+)?(?:earnings|profit)"))
+SENTENCE = re.compile(r"[^.!?]+(?:[.!?](?!\d)|$)")
+
+
+def _short(name: str) -> str:
+    n = re.sub(r"\s+(?:Ltd|Limited|Ltd\.)$", "", (name or "").strip(), flags=re.I)
+    return re.sub(r"^The\s+", "", n, flags=re.I)
+
+
+def _stem(label: str) -> str:
+    return re.sub(r"[^a-z ]", "", (label or "").lower()).replace("banks", "bank").replace("companies", "company").strip()
+
+
+def _tables(h: str) -> List[List[List[str]]]:
+    """Each table as rows of cell texts (header row first)."""
+    out = []
+    for t in re.findall(r"<table[\s\S]*?</table>", h or ""):
+        rows = []
+        for tr in re.findall(r"<tr[\s\S]*?</tr>", t):
+            rows.append([text_of(c).strip() for c in re.findall(r"<t[hd][^>]*>([\s\S]*?)</t[hd]>", tr)])
+        out.append(rows)
+    return out
+
+
+def bases(doc: Dict[str, Any], facts: Any) -> List[str]:
+    out: List[str] = []
+    agg = facts.get("aggregate") or {}
+    secs = doc["sections"]
+    meth = text_of(next((s.get("body_html") or "" for s in secs if s["key"] == "meth"), ""))
+
+    # point 1: what a lender's "revenue" is
+    if measures.is_lender(facts.get("industry") or ""):
+        for s in secs:
+            t = text_of((s.get("lead") or "") + " " + (s.get("body_html") or ""))
+            for m in TOTAL_LABEL.finditer(t):
+                out.append(f"{s['key']}: a bank's revenue is its interest earned, not {m.group(0)!r} (facts 'measures'; total income is its own line)")
+        if "interest earned" not in meth.lower():
+            out.append("meth: does not say that a bank's revenue is its interest earned (facts 'measures')")
+
+    # point 5: the net profit's basis, in the method and at the first profit figure
+    basis = measures.BASIS_NET_PROFIT
+    if basis not in meth:
+        out.append(f"meth: does not name the net profit's basis ({basis!r})")
+    first = next((s for s in secs if s["key"] not in ("meth", "gloss") and re.search(r"(?:net )?profit[^.]{0,60}₹\s?[\d,]+", text_of(s.get("body_html") or ""))), None)
+    if first and basis not in text_of((first.get("lead") or "") + " " + (first.get("body_html") or "")):
+        out.append(f"{first['key']}: the report's first profit figure does not name its basis ({basis!r})")
+
+    # point 4: one P/E basis
+    if "last four quarters" not in meth:
+        out.append("meth: does not name the P/E's basis (market value over the last four quarters' profit attributable to shareholders)")
+    cos = facts.get("companies") or []
+    pe_of = {c["symbol"]: c.get("pe_ttm") for c in cos}
+    by_name = sorted(((_short(c.get("name")).lower(), c["symbol"]) for c in cos if c.get("name")), key=lambda x: -len(x[0]))
+    medians = {f"{v:.1f}" for v in [agg.get("median_pe_ttm")] + [r.get("median_pe_ttm") for r in (agg.get("split") or {}).get("rows") or []]
+               if isinstance(v, (int, float))}
+    allowed = {f"{v:.1f}" for v in pe_of.values() if isinstance(v, (int, float))} | medians
+
+    def named(txt: str, h: str) -> Set[str]:
+        syms = set(re.findall(r'href="/stocks/([^"]+)"', h))
+        low = txt.lower()
+        for nm, sym in by_name:
+            if nm and re.search(r"(?<![a-z])" + re.escape(nm) + r"(?![a-z])", low):
+                syms.add(sym)
+        return syms
+    for s in secs:
+        h = (s.get("lead") or "") + " " + (s.get("body_html") or "")
+        for key, _ in figures.marks(h):
+            if key.split(":")[0] == "c" and key.split(":")[2:3] == ["pe"] or key.startswith("a:median_pe:") or key == "a:with_pe":
+                out.append(f"{s['key']}: live mark {key} reads the stored P/E; a deep report's P/E is pe_ttm / median_pe_ttm")
+        for t in _tables(s.get("body_html") or ""):
+            if not t or not any(re.match(r"^P/E\b", c) for c in t[0]):
+                continue
+            col = next(i for i, c in enumerate(t[0]) if re.match(r"^P/E\b", c))
+            raw = re.findall(r"<table[\s\S]*?</table>", s.get("body_html") or "")
+            for row_txt, row_html in zip(t[1:], _rows_html(raw[_tables(s.get("body_html") or "").index(t)])[1:]):
+                if col >= len(row_txt):
+                    continue
+                syms = named(row_txt[0], row_html.split("</t")[0])
+                if len(syms) != 1:
+                    continue
+                want = pe_of.get(next(iter(syms)))
+                got = re.sub(r"[^\d.–-]", "", row_txt[col])
+                exp = f"{want:.1f}" if isinstance(want, (int, float)) else "–"
+                if got.replace("-", "–") != exp:
+                    out.append(f"{s['key']}: P/E of {row_txt[0]} written {row_txt[col]!r}; on the report's basis (pe_ttm) it is {exp}")
+        plain_h = re.sub(r"<table[\s\S]*?</table>", " ", h)
+        for sent in SENTENCE.findall(plain_h):
+            t = text_of(sent)
+            if "P/E" not in t and "earnings" not in t and "profit" not in t:
+                continue
+            for rx in PE_TEXT:
+                for m in rx.finditer(t):
+                    v = f"{float(m.group(1)):.1f}"
+                    syms = named(t, sent)
+                    ok = ({f"{pe_of[x]:.1f}" for x in syms if isinstance(pe_of.get(x), (int, float))} | medians) if syms else allowed
+                    if v not in ok:
+                        out.append(f"{s['key']}: P/E {m.group(0)!r} is not on the report's basis (pe_ttm) for {sorted(syms) or 'any company'} (…{t[:140]}…)")
+
+    # point 3: the split adds up
+    split = agg.get("split")
+    if split:
+        stems = {_stem(r["label"]): r for r in split["rows"]}
+        for s in secs:
+            for t in _tables(s.get("body_html") or ""):
+                hits = [row for row in t[1:] if row and _stem(row[0]) in stems]
+                if len(hits) < 2:
+                    continue
+                col = next((i for i, c in enumerate(t[0]) if re.match(r"^(?:Listed|Companies|Banks|Count|Number)\b", c, re.I)), None)
+                if col is None:
+                    out.append(f"{s['key']}: a split table without a count column (Listed)")
+                    continue
+                seen = {_stem(row[0]): row for row in hits}
+                for st, r in stems.items():
+                    if st not in seen:
+                        out.append(f"{s['key']}: the split table leaves out the row {r['label']!r} ({r['companies']} companies); its rows must add up to {split['total']}")
+                    elif re.sub(r"\D", "", seen[st][col]) != str(r["companies"]):
+                        out.append(f"{s['key']}: split row {r['label']!r} written {seen[st][col]!r}, the fact file has {r['companies']}")
+            for para in re.findall(r"<p>([\s\S]*?)</p>", s.get("body_html") or ""):
+                ns = [int(x) for x in re.findall(r"\b(\d+)\s+listed\b", text_of(para))]
+                if len(ns) >= 2 and sum(ns) != split["total"] and split["total"] not in ns:
+                    out.append(f"{s['key']}: a split in words adds up to {sum(ns)} ({'+'.join(map(str, ns))}), not the fact file's {split['total']}")
+
+    # point 6: no double-counted total where an overlap exists
+    if agg.get("overlap"):
+        bad = [agg.get("total_value_text_with_overlap")]
+        g = agg.get("total_value_cr_with_overlap")
+        if isinstance(g, (int, float)):
+            bad.append(f"{g / 1e5:.2f} lakh")
+        w = ((agg.get("quarter_sums") or {}).get("with_overlap") or {})
+        bad += [(w.get("revenue_text") or [None])[-1], (w.get("net_profit_text") or [None])[-1]]
+        for s in secs:
+            t = text_of((s.get("lead") or "") + " " + (s.get("body_html") or ""))
+            for b in filter(None, bad):
+                if b in t:
+                    out.append(f"{s['key']}: quotes {b!r}, a total that counts a company twice (facts 'overlap'); quote the adjusted figure")
+        names = {c["symbol"]: _short(c.get("name")) for c in cos}
+        for e in agg["overlap"]:
+            if names.get(e["leave_out"], e["leave_out"]).lower() not in meth.lower():
+                out.append(f"meth: does not say that {names.get(e['leave_out'])} is left out of the sums ({e['why']})")
+
+    # point 2: one date for the prices
+    want = figures.day(facts.get("as_of"))
+    for s in secs:
+        h = (s.get("lead") or "") + " " + (s.get("body_html") or "")
+        for m in re.finditer(r"prices of (\d{1,2} (?:" + MONTHS + r") \d{4})", text_of(h)):
+            if m.group(1) != want:
+                out.append(f"{s['key']}: 'prices of {m.group(1)}', but the fact file's prices are of {want}")
+        for key, was in figures.marks(h):
+            if key == "d" and was != want:
+                out.append(f"{s['key']}: the date mark reads {was!r}, the fact file's date is {want}")
+    return out
+
+
+def _rows_html(table_html: str) -> List[str]:
+    return re.findall(r"<tr[\s\S]*?</tr>", table_html)
+
+
 def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Dict[str, int]]:
     doc = json.loads(report.read_text(encoding="utf-8"))
     facts_path = facts_path or (Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts" / f"{doc['doc_id']}.json")
@@ -175,6 +347,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     errors += audit_numbers(doc, facts)
     live_errors, marks = live_marks(doc, facts)
     errors += live_errors
+    errors += bases(doc, facts)
     if not marks:
         warns.append("warn: no live figure marks: its prices and returns stay as written (scripts/deep_report_live.py marks them)")
     stats = {"sections": len(doc["sections"]), "live_marks": marks, "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),
