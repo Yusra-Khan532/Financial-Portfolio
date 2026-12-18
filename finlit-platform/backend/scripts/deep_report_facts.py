@@ -236,6 +236,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         rows = list(now_rows.values())
     twice = measures.listed_twice(rows)        # task #776: one company under its BSE code and its NSE symbol (same ISIN) counts once
     rows = [r for r in rows if r["symbol"] not in twice]
+    no_longer = measures.gone(r["symbol"] for r in rows)       # A3 batch 1: a listing left after a merger is not a company of the group
+    rows = [r for r in rows if r["symbol"] not in {e["symbol"] for e in no_longer}]
     rows.sort(key=lambda r: -(r.get("market_cap") or 0))
     cols = ("symbol", "isin", "name", "market_cap", "pe", "pb", "roe", "roce", "dividend_yield", "debt_to_equity", "sales_cagr", "profit_cagr",
             "operating_margin", "return_1y", "ret_3m", "ret_6m", "pct_from_high", "sector")
@@ -268,6 +270,10 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                             for k, v in sorted(twice.items())],
            "companies": grp["companies"], "companies_100cr_plus": grp["companies_100cr_plus"], "total_value_cr": total, "total_value_text": inr(total),
            "top5_share_pct": grp["top5_share_pct"], "top10_share_pct": grp["top10_share_pct"]}
+    if no_longer:
+        agg["no_longer_listed"] = no_longer
+        agg["no_longer_listed_rule"] = ("These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, "
+                                        "median and sum; the method names them with the source.")
     overlap = measures.left_out(c["symbol"] for c in companies)
     if overlap:
         agg.update({"total_value_cr_with_overlap": gross, "total_value_text_with_overlap": inr(gross), "overlap": overlap,

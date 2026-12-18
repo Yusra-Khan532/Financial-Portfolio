@@ -188,7 +188,12 @@ SENTENCE = re.compile(r"(?:[^.!?]|[.!?](?=\d))+(?:[.!?](?!\d)|$)")       # a dec
 
 GENERIC = {"india", "indian", "state", "bank", "union", "central", "national", "global", "first", "united", "the", "small", "punjab", "western",
            "eastern", "southern", "northern", "hindustan", "bharat", "national", "power", "infra", "cement", "motors", "auto", "tech", "software",
-           "worth"}      # task #776: "Worth ₹… it trades at …" is not Worth Peripherals
+           "worth",      # task #776: "Worth ₹… it trades at …" is not Worth Peripherals
+           # A3 batch 1 (18 Dec 2026): ordinary words of a Finance, Capital Markets, Retailing or Electrical heading ("Investment" read as The
+           # Investment Trust of India)
+           "investment", "investments", "finance", "financial", "capital", "housing", "credit", "securities", "asset", "money", "fund", "home",
+           "general", "insurance", "energy", "electric", "electricals", "retail", "consumer", "paints", "industries", "holdings", "ventures",
+           "enterprises", "trust", "solar", "cables", "wires", "systems", "services"}
 
 
 def _short(name: str) -> str:

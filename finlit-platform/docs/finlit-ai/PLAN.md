@@ -289,6 +289,10 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A3 all industry reports (5 of 227: the pilot). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
   sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
+  Even-rank batch 1 (task #815, 18 Dec 2026): Finance, Capital Markets, Consumer Durables (industry), Electrical Equipment, Retailing; each with its
+  unlisted file and every aspect, audited. Found on the way: four companies counted twice (Bajaj Housing Finance, Cholamandalam Financial Holdings,
+  Waaree Renewable Technologies, Indosolar; `measures.OVERLAP`) and two listings that no longer trade (ICICI Securities, Inox Wind Energy;
+  `measures.GONE`, left out of counts, medians and sums)
 - [ ] B7 never a dead end (task #771)
 - [ ] C0 the filing feed after FinEdge (urgent)
 - [ ] A11 every aspect at every level (the team's suggestion)
