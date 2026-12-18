@@ -3,7 +3,7 @@
  "industry": "Energy",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T08:32:59+00:00",
+ "fetched_at": "2026-12-18T11:11:53+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -445,14 +445,23 @@
  },
  "aggregate": {
   "listed_twice": [],
-  "companies": 68,
-  "companies_100cr_plus": 52,
-  "total_value_cr": 3186859,
-  "total_value_text": "31,86,859",
-  "top5_share_pct": 79.4,
-  "top10_share_pct": 91.3,
-  "total_value_cr_with_overlap": 3200374,
-  "total_value_text_with_overlap": "32,00,374",
+  "companies": 67,
+  "companies_100cr_plus": 51,
+  "total_value_cr": 3171185,
+  "total_value_text": "31,71,185",
+  "top5_share_pct": 79.8,
+  "top10_share_pct": 91.8,
+  "no_longer_listed": [
+   {
+    "symbol": "GSPL",
+    "into": "GUJGASLTD",
+    "why": "Gujarat State Petronet was amalgamated into Gujarat Gas (now Gujarat Energy) under the composite scheme, effective 1 May 2026; its shares were suspended from trading from 12 May 2026.",
+    "source": "GSPL's letter to its shareholders of 30 Apr 2026, filed with BSE, page 3 ('trading in the equity shares of the GSPL shall be suspended with effect from May 12, 2026'): https://www.bseindia.com/xml-data/corpfiling/AttachHis/6e123e66-6b6a-4a97-bd27-ddcfa9b1cd7f.pdf; effective date: Gujarat Gas' letter of 1 May 2026: https://www.bseindia.com/xml-data/corpfiling/AttachHis/897e38a9-2666-498b-8ba7-cb70badbfea8.pdf"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "total_value_cr_with_overlap": 3184700,
+  "total_value_text_with_overlap": "31,84,700",
   "overlap": [
    {
     "leave_out": "BHARATCOAL",
@@ -462,23 +471,23 @@
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
-  "median_pe": 11.5,
+  "median_pe": 11.3,
   "median_pb": 1.7,
-  "median_roe": 12.5,
-  "median_roce": 12.9,
+  "median_roe": 12.6,
+  "median_roce": 13.8,
   "median_operating_margin": 12.7,
-  "median_sales_cagr": 16.6,
-  "median_profit_cagr": 10.8,
-  "median_return_1y": 0.2,
-  "median_dividend_yield": 0.5,
+  "median_sales_cagr": 16.7,
+  "median_profit_cagr": 11.1,
+  "median_return_1y": 0.5,
+  "median_dividend_yield": 0.4,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 10.4,
-  "with_pe_ttm": 30,
+  "median_pe_ttm": 10.1,
+  "with_pe_ttm": 29,
   "rose_1y": 23,
-  "fell_1y": 22,
-  "with_return_1y": 45,
+  "fell_1y": 21,
+  "with_return_1y": 44,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 49,
+  "with_pe": 48,
   "pe_stored_differs": [
    {
     "symbol": "IOC",
@@ -511,12 +520,6 @@
     "differs_pct": 4.0
    },
    {
-    "symbol": "GSPL",
-    "pe_stored": 14.42,
-    "pe_ttm": 14.89,
-    "differs_pct": -3.2
-   },
-   {
     "symbol": "SINDHUTRAD",
     "pe_stored": 44.93,
     "pe_ttm": 53.83,
@@ -531,14 +534,14 @@
   ],
   "split": {
    "by": "NSE's industry (FinLit's classification table)",
-   "total": 68,
+   "total": 67,
    "rows": [
     {
      "label": "Petroleum Products",
      "companies": 24,
      "value_cr": 2182508,
      "value_text": "21,82,508",
-     "share_of_value_pct": 68.5,
+     "share_of_value_pct": 68.8,
      "median_pe_ttm": 8.1,
      "with_pe_ttm": 13,
      "symbols": [
@@ -574,7 +577,7 @@
      "companies": 23,
      "value_cr": 405114,
      "value_text": "4,05,114",
-     "share_of_value_pct": 12.7,
+     "share_of_value_pct": 12.8,
      "median_pe_ttm": 13.8,
      "with_pe_ttm": 6,
      "symbols": [
@@ -606,12 +609,12 @@
     },
     {
      "label": "Gas",
-     "companies": 13,
-     "value_cr": 353311,
-     "value_text": "3,53,311",
-     "share_of_value_pct": 11.1,
-     "median_pe_ttm": 15.8,
-     "with_pe_ttm": 8,
+     "companies": 12,
+     "value_cr": 337637,
+     "value_text": "3,37,637",
+     "share_of_value_pct": 10.6,
+     "median_pe_ttm": 16.7,
+     "with_pe_ttm": 7,
      "symbols": [
       "GAIL",
       "ATGL",
@@ -619,7 +622,6 @@
       "AEGISLOG",
       "GUJENERGY",
       "IGL",
-      "GSPL",
       "MGL",
       "GSPLTRANS",
       "CONFIPET",
@@ -634,7 +636,7 @@
      "companies": 8,
      "value_cr": 245926,
      "value_text": "2,45,926",
-     "share_of_value_pct": 7.7,
+     "share_of_value_pct": 7.8,
      "median_pe_ttm": 53.8,
      "with_pe_ttm": 3,
      "symbols": [
@@ -663,39 +665,39 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 21,
+   "companies": 22,
    "revenue": [
-    1005638.6,
-    1092009.1,
-    1140017.0,
-    1307408.1,
-    1292330.5
+    1005762.9,
+    1092128.3,
+    1140132.3,
+    1307537.3,
+    1292472.0
    ],
    "net_profit": [
-    58426.6,
-    67982.5,
-    73105.3,
-    40306.5,
-    92897.2
+    58437.4,
+    67996.4,
+    73119.3,
+    40345.2,
+    92896.2
    ],
    "revenue_text": [
-    "10,05,639",
-    "10,92,009",
-    "11,40,017",
-    "13,07,408",
-    "12,92,330"
+    "10,05,763",
+    "10,92,128",
+    "11,40,132",
+    "13,07,537",
+    "12,92,472"
    ],
    "net_profit_text": [
-    "58,427",
-    "67,982",
-    "73,105",
-    "40,306",
-    "92,897"
+    "58,437",
+    "67,996",
+    "73,119",
+    "40,345",
+    "92,896"
    ],
    "revenue_yoy_pct": 28.5,
    "revenue_qoq_pct": -1.2,
    "net_profit_yoy_pct": 59.0,
-   "net_profit_qoq_pct": 130.5,
+   "net_profit_qoq_pct": 130.3,
    "op_margin_pct": [
     12.3,
     12.4,
@@ -705,8 +707,8 @@
    ]
   },
   "quarter_profit_grew": 16,
-  "quarter_profit_fell": 5,
-  "quarter_in_loss": 0
+  "quarter_profit_fell": 6,
+  "quarter_in_loss": 1
  },
  "companies": [
   {
@@ -745,7 +747,7 @@
    "pe_ttm": 20.58,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 53.0
+   "share_of_value_pct": 53.3
   },
   {
    "symbol": "ONGC",
@@ -783,7 +785,7 @@
    "pe_ttm": 5.49,
    "pe_stored_vs_ttm_pct": 2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.5
+   "share_of_value_pct": 8.6
   },
   {
    "symbol": "COALINDIA",
@@ -859,7 +861,7 @@
    "pe_ttm": 4.27,
    "pe_stored_vs_ttm_pct": 2.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 6.3
+   "share_of_value_pct": 6.4
   },
   {
    "symbol": "BPCL",
@@ -935,7 +937,7 @@
    "pe_ttm": 9.69,
    "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.8
+   "share_of_value_pct": 3.9
   },
   {
    "symbol": "HINDPETRO",
@@ -1353,44 +1355,6 @@
    "pe_ttm": 3.0,
    "pe_stored_vs_ttm_pct": -2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
-  },
-  {
-   "symbol": "GSPL",
-   "isin": null,
-   "name": "Gujarat State Petronet Ltd",
-   "market_cap": 15673.79,
-   "pe": 14.42,
-   "pb": 1.27,
-   "roe": 8.81,
-   "roce": 12.49,
-   "dividend_yield": 1.86,
-   "debt_to_equity": 0.0,
-   "sales_cagr": 7.7,
-   "profit_cagr": -8.47,
-   "operating_margin": 12.63,
-   "return_1y": -17.25,
-   "ret_3m": -14.7,
-   "ret_6m": -10.5,
-   "pct_from_high": 23.38,
-   "sector": "Gas Transmission/Marketing",
-   "market_cap_text": "15,674",
-   "cls_macro": "Energy",
-   "cls_sector": "Oil, Gas & Consumable Fuels",
-   "nse_sector": "Energy",
-   "cls_industry": "Gas",
-   "nse_industry": "Gas",
-   "basic_industry": "Gas Transmission/Marketing",
-   "ttm_net_profit": 1052.5,
-   "ttm_quarters": [
-    "Mar 2025",
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025"
-   ],
-   "pe_ttm": 14.89,
-   "pe_stored_vs_ttm_pct": -3.2,
-   "pe_stored_differs": true,
    "share_of_value_pct": 0.5
   },
   {
@@ -5237,132 +5201,6 @@
    "pe_ttm": 3.0
   },
   {
-   "symbol": "GSPL",
-   "name": "Gujarat State Petronet Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [
-    "Dec 2024",
-    "Mar 2025",
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025"
-   ],
-   "revenue": [
-    4540.1,
-    4477.5,
-    4301.4,
-    4206.4,
-    4091.7
-   ],
-   "operating_profit": [
-    573.2,
-    574.3,
-    722.3,
-    620.6,
-    613.0
-   ],
-   "net_profit": [
-    234.1,
-    220.3,
-    314.7,
-    260.8,
-    256.8
-   ],
-   "other_income": [
-    96.1,
-    108.8,
-    100.6,
-    114.2,
-    95.8
-   ],
-   "total_income": [
-    4636.2,
-    4586.3,
-    4402.0,
-    4320.6,
-    4187.5
-   ],
-   "latest_quarter": "Dec 2025",
-   "revenue_yoy_pct": -9.9,
-   "revenue_qoq_pct": -2.7,
-   "net_profit_yoy_pct": 9.7,
-   "op_margin_pct": [
-    12.6,
-    12.8,
-    16.8,
-    14.8,
-    15.0
-   ],
-   "revenue_text": [
-    "4,540",
-    "4,477",
-    "4,301",
-    "4,206",
-    "4,092"
-   ],
-   "net_profit_text": [
-    "234",
-    "220",
-    "315",
-    "261",
-    "257"
-   ],
-   "other_income_text": [
-    "96",
-    "109",
-    "101",
-    "114",
-    "96"
-   ],
-   "total_income_text": [
-    "4,636",
-    "4,586",
-    "4,402",
-    "4,321",
-    "4,187"
-   ],
-   "total_income_yoy_pct": -9.7,
-   "years": [
-    "FY21",
-    "FY22",
-    "FY23",
-    "FY24",
-    "FY25"
-   ],
-   "revenue_yearly": [
-    11726,
-    18322,
-    18663,
-    17898,
-    18068
-   ],
-   "net_profit_yearly": [
-    1607,
-    1638,
-    1642,
-    1660,
-    1111
-   ],
-   "operating_profit_yearly": [
-    3574,
-    3500,
-    3680,
-    3383,
-    2691
-   ],
-   "op_margin_yearly_pct": [
-    30.5,
-    19.1,
-    19.7,
-    18.9,
-    14.9
-   ],
-   "revenue_cagr_4y_pct": 11.4,
-   "ttm_net_profit": 1052.5,
-   "pe_ttm": 14.89
-  },
-  {
    "symbol": "BHARATCOAL",
    "name": "Bharat Coking Coal Ltd",
    "unit": "₹ Cr",
@@ -6015,6 +5853,132 @@
    "op_margin_yearly_pct": null,
    "ttm_net_profit": null,
    "pe_ttm": null
+  },
+  {
+   "symbol": "SINDHUTRAD",
+   "name": "Sindhu Trade Links Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    124.3,
+    119.2,
+    115.3,
+    129.2,
+    141.5
+   ],
+   "operating_profit": [
+    -2.0,
+    2.9,
+    5.2,
+    21.3,
+    7.6
+   ],
+   "net_profit": [
+    10.8,
+    13.9,
+    14.0,
+    38.7,
+    -1.0
+   ],
+   "other_income": [
+    25.1,
+    8.4,
+    13.0,
+    4.8,
+    5.5
+   ],
+   "total_income": [
+    149.4,
+    127.6,
+    128.2,
+    134.0,
+    147.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.8,
+   "revenue_qoq_pct": 9.5,
+   "net_profit_yoy_pct": -109.5,
+   "op_margin_pct": [
+    -1.6,
+    2.5,
+    4.5,
+    16.5,
+    5.4
+   ],
+   "revenue_text": [
+    "124",
+    "119",
+    "115",
+    "129",
+    "142"
+   ],
+   "net_profit_text": [
+    "11",
+    "14",
+    "14",
+    "39",
+    "−1"
+   ],
+   "other_income_text": [
+    "25",
+    "8",
+    "13",
+    "5",
+    "5"
+   ],
+   "total_income_text": [
+    "149",
+    "128",
+    "128",
+    "134",
+    "147"
+   ],
+   "total_income_yoy_pct": -1.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1007,
+    1177,
+    1686,
+    1731,
+    524
+   ],
+   "net_profit_yearly": [
+    -53,
+    -3,
+    71,
+    122,
+    57
+   ],
+   "operating_profit_yearly": [
+    115,
+    51,
+    137,
+    -225,
+    19
+   ],
+   "op_margin_yearly_pct": [
+    11.4,
+    4.3,
+    8.1,
+    -13.0,
+    3.7
+   ],
+   "revenue_cagr_4y_pct": -15.1,
+   "ttm_net_profit": 65.54,
+   "pe_ttm": 53.83
   }
  ],
  "pack": {
