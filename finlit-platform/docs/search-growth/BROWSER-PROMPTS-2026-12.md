@@ -1165,6 +1165,70 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P10-C report (18 Dec 2026, about 05:20–05:45 IST), find only.* Contact addresses stay in the founder's notes, not here.
+    - **Active, with a route for suggestions:**
+      - futurecaps.com: two Indian screener lists, updated in August and October 2026; FinLit not named; email on its Contact page. It is a SEBI-registered research firm that ranks its own tool first.
+      - drvijaymalik.com: email is its preferred route; comments open; no tool list.
+      - finowings.com: a training institute with a contact form.
+      - moneyassist.in: a mutual fund agent; email on its Contact page; no tool list.
+      - sundaysprout.com: comments open and a business contact form.
+      - bosslevelfinance.com: contact form; mostly US stocks.
+    - **Education:**
+      - learningsharks.in: two tool-list pages from 2022 and 2024, international tools only, and a feedback email. No posts since April 2026.
+      - blog.ipleaders.in: a legal blog; poor fit.
+    - **Forums:**
+      - ValuePickr: its "Investor Toolkits" section invites tools people built ("Feel free to share here anything that you have developed"). Its rule is only "Don't post spam". It also has a "[Research/Survey] Mutual Fund Screener" thread from 30 Nov 2026.
+      - tradingqna.com: Zerodha's forum, with a "Startups & Fintech" category.
+    - **Not usable:**
+      - swingbulls.com: domain expired.
+      - wealthci.com: unreadable.
+      - mudrakeebaat.com: did not load.
+      - witpaisa.com: no posts since 2020.
+      - finstrats.com, soorej.com and paisasmart.com: not blogs.
+      - fully-faltoo.com: the personal blog of a competitor's founder; skipped.
+    - No site showed a guest-post, paid-link or sponsored-link rule.
+    - **Next:** P10-D, with 4 messages: a ValuePickr Investor Toolkits topic, futurecaps, learningsharks and finowings. Each is sent by hand after the founder's yes.
+
+
+### P10-D. Outreach messages: ValuePickr, futurecaps, Learning Sharks, Finowings (sent after the founder's yes)
+
+Given on 18 Dec 2026 after P10-C. Each message is disclosed and honest; there is no paid link and no link swap. The name and role come from the founder at the screen, and there is one sign-off for all four.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you prepare 4 short, honest messages to independent sites found in our outreach research, show each to me, and send or post each one only after my "yes".
+
+RULES (follow all of them):
+1. Show me each message exactly as it will be sent, with where it goes. Send or post only after my "yes" for that message. If I say "no" or change words, do exactly that.
+2. Never type or paste passwords, login codes or keys. When a login, sign-up, code or ID check appears, stop and let me do it, then continue.
+3. Before step 1, ask me: the name and role to sign with, and the mailbox to send from. Use the same name and role in every message. Write "I work on FinLit" (never "I am the founder" unless the role I give you is founder).
+4. Never invent facts. Use only THE FACTS. Describe, never advise: no "best", "top", "buy", "sell", "multibagger" or similar. Never offer money, a paid link or a link swap.
+5. Before sending anything, open https://finlitventures.com/companies and https://finlitventures.com/glossary and check the two numbers below; if a number differs, use the number the page shows and tell me.
+6. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- FinLit (https://finlitventures.com) explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working.
+- 45 tools, including a stock screener (190+ filters), company reports, a mutual fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms (https://finlitventures.com/glossary).
+- Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+
+1. VALUEPICKR, "Investor Toolkits" (https://forum.valuepickr.com, category Investor Toolkits; its note says "Feel free to share here anything that you have developed"). I sign in myself. First search the forum for "FinLit"; if a FinLit topic exists, stop and show me. Draft a new topic:
+   Title: FinLit: plain-English company reports and a 0-100 health score from filings (Indian stocks and funds)
+   Body: "Hi all, I work on FinLit (https://finlitventures.com), and since this section invites tools people have built, I wanted to share it and ask for honest feedback. For each of 5,800+ listed Indian companies it puts the financial statements, ratios, peers, ownership and filings on one page, explained in plain English, with a 0 to 100 score (FinLit Prism) that shows how it was worked out. There is also a stock screener with 190+ filters, a mutual fund screener for 1,700+ funds and a 1,261-term glossary. It is free to start. It gives readings, not tips: information only, not investment advice, and we are not registered with SEBI or AMFI. Two questions for this forum: which part of a company report do you find slowest to check today, and is there a figure you would want shown that most sites leave out? [name], [role], FinLit"
+2. FUTURECAPS (email address shown on its Contact page): for their articles "10 Best Stock Screener India Platforms to Spot Multibaggers" and "Best Stock Screener for Long Term Investment: 7 Picks".
+   Subject: A stock screener for your India screener list: FinLit
+   Body: "Hello Futurecaps team, I read your stock screener lists for India (updated in August and October 2026). I work on FinLit (https://finlitventures.com), a research site for Indian stocks and mutual funds, and wanted to share it in case it is useful for a future update. Its screener has 190+ filters across 5,800+ listed companies, and every company page explains the statements, ratios, peers and ownership in plain English, with a 0 to 100 score that shows its working. It is free to start. If you try it and have feedback, I would be glad to hear it. Thank you, [name], [role], FinLit"
+3. LEARNING SHARKS (the feedback email shown on its home page): for its pages "Best Trading Websites" (Dec 2024) and "Stock market tools" (2022), which list only international tools.
+   Subject: An Indian research tool for your "Stock market tools" page
+   Body: "Hello Learning Sharks team, your pages "Best Trading Websites" and "Stock market tools" list well-known international sites. For students who look at Indian companies, FinLit (https://finlitventures.com) may be a useful addition: it explains the financial health of 5,800+ listed Indian companies from their filings in plain English, with a free stock screener, a mutual fund screener and a glossary of 1,261 investing terms (https://finlitventures.com/glossary). It is free to start and gives information, not advice. Thank you for considering it, [name], [role], FinLit"
+4. FINOWINGS (the contact form at https://www.finowings.com/contact-us.php):
+   Message: "Hello Finowings team, I work on FinLit (https://finlitventures.com), a free-to-start research site for Indian stocks and mutual funds. Your students may find two parts useful while learning: the company pages, which explain statements, ratios and ownership in plain English for 5,800+ listed companies, and the glossary of 1,261 investing terms (https://finlitventures.com/glossary). If you ever list learning resources for students, we would be glad to be considered, and happy to hear any feedback. Thank you, [name], [role], FinLit"
+   Fill the form's name and email fields with the name and mailbox I give you; leave the phone empty unless the form requires it, then ask me.
+
+FINAL REPORT (plain text):
+- For each of 1 to 4: sent/posted yes or no; where (address, or "email to the address on the site's Contact page"); the final text as sent; the confirmation shown, word for word.
+- The numbers checked in rule 5.
+- Anything that looked wrong or unexpected, word for word.
+```
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
