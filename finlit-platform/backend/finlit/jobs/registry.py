@@ -623,6 +623,15 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's head-to-head set (task #566): its prompts asked through the site's own question path with the Answer check on (no "
                  "allowance used, nothing cached or remembered) and scored, only when the set changed or the last run is 7 days old (then at any hour, 30 min after the last try, while no other check is asking); each prompt's "
                  "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check"),
+        # task #807 (FinLit AI A4): one document per listed company (finlit/company_docs.py), built by code from FinLit's public data, no model;
+        # light, the night shift; resumable (the companies never built first, then the oldest)
+        Job("company-docs", ("company-docs", "--max-minutes", "25", "--limit", "400"), cls="light", priority=74, max_runtime_min=35, weight_mb=300,
+            stall_min=12, windows=(W("NIGHT", 40),), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3, probe="company-docs",
+            min_gap_min=30,
+            what="One document per listed company (task #807, FinLit AI A4): the company report of D5 (overview, results, industry measures from "
+                 "filings with their page, checked filing articles, strengths and watch-outs) built by code from FinLit's public data as a visitor "
+                 "(the same for everyone), every figure traced, no outside model; the companies never built first, then the oldest past 20 hours; "
+                 "resumable; served at /api/company-docs/<symbol>"),
         # task #615: FinLit AI's document search (finlit/ask/passages.py). Light: database work and short calls to Perplexity's embeddings; runs
         # round the clock in short runs, so a document kept by FinLit AI, the Concall Monitor, Discovery or doc-history is searchable by meaning soon
         Job("doc-index", ("index-documents", "--max-minutes", "20", "--limit", "400"), cls="light", priority=60, max_runtime_min=30, weight_mb=200,

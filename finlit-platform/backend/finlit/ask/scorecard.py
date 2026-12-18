@@ -381,7 +381,10 @@ async def _coverage(conn) -> Tuple[int, int, int, Optional[int], Optional[int]]:
     pieces = None
     if await conn.fetchval("SELECT to_regclass('ai_piece') IS NOT NULL"):
         pieces = await conn.fetchval("SELECT count(DISTINCT s) FROM ai_piece, unnest(symbols) AS s")
-    return deep, int(full), 0, (int(companies) if companies is not None else None), (int(pieces) if pieces is not None else None)
+    docs = 0
+    if await conn.fetchval("SELECT to_regclass('company_docs') IS NOT NULL"):     # task #807 (A4): one document per listed company
+        docs = int(await conn.fetchval("SELECT count(*) FROM company_docs") or 0)
+    return deep, int(full), docs, (int(companies) if companies is not None else None), (int(pieces) if pieces is not None else None)
 
 
 async def _costs(conn, today: date) -> Tuple[int, float, List[float], List[float]]:

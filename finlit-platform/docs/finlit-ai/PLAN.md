@@ -266,6 +266,10 @@ asked for again on the task when a measurement shows it is needed.
   built by code from FinLit's data with no outside model (page `/research-reports`, `finlit/research.py`, migration 270), every figure traced
   (B4) and every line through the advice check; 49 of 49 figures traced on the test report. Open: the live check; an entry point in the menu or
   from FinLit AI ("full report"); themes and every industry (after A3's facts); prose by our own writer (F6)
+- [ ] A4 one document per listed company (first family): built (task #807): every company with a page gets the D5 report as its document,
+  built nightly by code as a visitor (job `company-docs`, migration 271), every figure traced, no outside model; `/api/company-docs/<symbol>`;
+  counted on the scorecard's coverage row. Open: the first night's run on all companies; the document in the FinLit AI search and on the company
+  page; the other families (scenarios, events, concepts, funds, ETFs, IPOs)
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
