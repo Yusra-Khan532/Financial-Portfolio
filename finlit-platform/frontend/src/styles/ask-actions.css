@@ -1,0 +1,27 @@
+/* Task #775 (FinLit AI plan D16): the action card under a FinLit AI answer (add to a watchlist, set an alert, save a screen) and the one-tap
+   choices of a clarifying question (components/AskActionCard.tsx). Scoped aact- / aclr- classes; buttons are the shared ui-btn. Tokens only, so
+   light and dark follow the theme; everything wraps at phone width. */
+.aact { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--border-strong); border-left: 3px solid var(--aif-g, var(--gold)); border-radius: var(--r-ctl);
+  background: var(--s1); display: grid; gap: 8px; max-width: 100%; box-sizing: border-box; }
+.aact-h { margin: 0; font: 600 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.aact-text { margin: 0; font: 500 var(--fs-13) var(--sans); color: var(--text); overflow-wrap: anywhere; }
+.aact-list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 var(--fs-13) var(--sans); color: var(--text); }
+.aact-list select { min-height: 34px; max-width: 100%; padding: 0 8px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl);
+  background: var(--s1); color: var(--text); font: inherit; }
+.aact-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.aact-note { margin: 0; font-size: var(--fs-12); color: var(--muted); }
+.aact-res { margin: 0; font: 500 var(--fs-13) var(--sans); color: var(--text); }
+.aact-res-err { color: var(--loss); }
+.aact-undo { margin-left: 6px; padding: 0; border: 0; background: none; color: var(--text); font: 600 var(--fs-13) var(--sans); text-decoration: underline; cursor: pointer; }
+.aact-undo:focus-visible, .aclr-opt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.aact-links { margin: 0; font-size: var(--fs-13); }
+.aact-links a { color: var(--text); font-weight: 600; }
+.aclr { margin: 10px 0 0; }
+.aclr ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.aclr li { margin: 0; max-width: 100%; }
+.aclr-opt { min-height: 34px; max-width: 100%; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s1);
+  color: var(--text); font: 600 var(--fs-13) var(--sans); text-align: left; white-space: normal; cursor: pointer; }
+.aclr-opt:hover:not(:disabled) { border-color: var(--aif-g, var(--gold)); }
+.aclr-opt[aria-pressed="true"] { border-color: var(--aif-g, var(--gold)); background: var(--s2); }
+.aclr-opt:disabled:not([aria-pressed="true"]) { opacity: .55; cursor: default; }
+.aclr-skip { font-weight: 500; color: var(--muted); }
