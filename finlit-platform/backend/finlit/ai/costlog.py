@@ -25,6 +25,7 @@ FEATURES: Dict[str, str] = {
     "doc-embed": "Document search: documents embedded",
     "doc-query": "Document search: questions embedded",
     "doc-search-test": "Document search: weekly test questions",
+    "mf-swot": "Mutual fund page: AI summary (SWOT)",
 }
 # $ per million input tokens for embedding models (the chat price lists are in ask/engine.py): Perplexity's published price
 EMBED_PRICES: Dict[str, float] = {"pplx-embed-v2-context-0.6b": 0.02}
