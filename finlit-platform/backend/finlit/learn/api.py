@@ -536,7 +536,8 @@ async def hub(request: Request):
         "pulse_date": (b or {}).get("date"),
         "indices": pub["indices"],
         "tools": pub["tools"],
-        "also": [{"name": "Glossary", "to": "/glossary"}, {"name": "F&O Academy", "to": "/learn/fno-academy"},
+        # task #751 D1: F&O Academy is no longer listed under Learn (its pages stay at /learn/fno-academy)
+        "also": [{"name": "Glossary", "to": "/glossary"},
                  {"name": "Market state", "to": tree.by_id()["B29"]["slug"]}, {"name": "Indian economy hub", "to": tree.by_id()["B01"]["slug"]},
                  {"name": "Economic calendar", "to": tree.by_id()["B02"]["slug"]}],
         "starters": ["What changed in the Indian economy this month?", "How does the repo rate reach bank shares?", "What does CPI inflation measure?"],

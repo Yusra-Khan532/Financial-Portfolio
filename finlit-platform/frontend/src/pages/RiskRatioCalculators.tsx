@@ -44,7 +44,10 @@ const PRICES_HELP = "Prices or NAVs, oldest first: one per line, or paste two co
 /** Task #732 (QA Q35): the Sharpe page's risk-free rate starts at 6% a year, the rate FinLit's fund pages use, so a fund's Sharpe ratio here and on its page
  *  agree; the Sortino page's MAR keeps the method note's 5%. "Use the worked example" still loads the note's example at 5% (Sharpe 0.4755). */
 export const SHARPE_RF = 6;
-export const defaults = (kind: Kind = "sortino"): State => ({ input: "r", text: exampleText(), m: NOTE_EXAMPLE.m, rate: String(kind === "sharpe" ? SHARPE_RF : NOTE_EXAMPLE.ratePct), ddof: 1, denom: "all" });
+// Task #751 C1 (Chinmay Jain, 16 Dec 2026): the Returns box opens empty, with the comma hint as its placeholder; no sample returns are typed in for you
+// ("Use the example" still fills them). Frequency, the rate and the methods keep their defaults.
+export const RETURNS_HINT = "Enter returns (%) separated by commas, e.g. 1.5, -2, 3 (+ and - allowed)";
+export const defaults = (kind: Kind = "sortino"): State => ({ input: "r", text: "", m: NOTE_EXAMPLE.m, rate: String(kind === "sharpe" ? SHARPE_RF : NOTE_EXAMPLE.ratePct), ddof: 1, denom: "all" });
 export function fromQuery(q: URLSearchParams, kind: Kind = "sortino"): State {
   const d = defaults(kind);
   const m = Number(q.get("f"));
@@ -661,7 +664,7 @@ function RatioPage({ kind }: { kind: Kind }) {
                 <span className="rrc-tbox">
                   <textarea id={textId} ref={textRef} className={"rrc-text" + (inputProblem ? " bad" : "")} rows={1} spellCheck={false} value={s.text} onChange={(e) => set("text", e.target.value)}
                     aria-invalid={inputProblem ? true : undefined} aria-describedby={textId + "h" + (inputProblem ? " " + textId + "e" : "")}
-                    placeholder={s.input === "r" ? "e.g. 1, -2, 3, 1.5, -0.5, 2 ..." : "e.g. 100, 101, 99, 102, 104 ..."} />
+                    placeholder={s.input === "r" ? RETURNS_HINT : "e.g. 100, 101, 99, 102, 104 ..."} />
                   <button type="button" className="rrc-paste" onClick={paste} aria-label={`Paste ${s.input === "r" ? "returns" : "prices"} from the clipboard`} title="Paste from the clipboard"><Icon name="clipboard" /></button>
                 </span>
                 <span className="sr-only" id={textId + "h"}>{s.input === "r" ? RETURNS_HELP : PRICES_HELP}</span>

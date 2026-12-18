@@ -15,11 +15,15 @@ import { resolve } from "node:path";
 const toast = vi.fn();
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ toast }) }));
 import { SECTIONS, SharpeRatioCalculator, SortinoRatioCalculator, TIPS, defaults, fromQuery, meaning, seriesProblem, toQuery, work } from "./RiskRatioCalculators";
+import { NOTE_EXAMPLE } from "../lib/riskRatios";
 import { PageFaqs } from "../components/PageFaqs";
 import { SectionNav } from "../components/SectionNav";
 
 const SHARPE = "/sharpe-ratio-calculator", SORTINO = "/sortino-ratio-calculator";
-const page = (kind: "sharpe" | "sortino", q = "") => render(
+// task #751 C1: the page opens with an empty Returns box; these checks open it on the note's example through its share link (?d=), the same state as before
+const EX = "?d=" + NOTE_EXAMPLE.returnsPct.join(",");
+const EXT = NOTE_EXAMPLE.returnsPct.join(", ");
+const page = (kind: "sharpe" | "sortino", q = EX) => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, enabled: false } } })}>
     <MemoryRouter initialEntries={[(kind === "sharpe" ? SHARPE : SORTINO) + q]}>{kind === "sharpe" ? <SharpeRatioCalculator /> : <SortinoRatioCalculator />}</MemoryRouter>
   </QueryClientProvider>);
@@ -162,7 +166,7 @@ describe("task #487 section 4: the inputs (task #486's input card, kept as the t
   it("Returns (%) / Prices or NAVs as one switch, the accepted formats behind the Returns (i), a sample placeholder, and the periods read", () => {
     page("sortino");
     expect(within(document.querySelector(".rrc-modes") as HTMLElement).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Enter returns (%)", "Enter prices / NAVs"]);
-    expect(box().placeholder).toBe("e.g. 1, -2, 3, 1.5, -0.5, 2 ...");
+    expect(box().placeholder).toBe("Enter returns (%) separated by commas, e.g. 1.5, -2, 3 (+ and - allowed)");   // task #751 C1: the hint replaced the sample placeholder
     expect(screen.getByRole("button", { name: "What is Returns?" })).toBeTruthy();
     expect(screen.getByText("12 returns read.")).toBeTruthy();
     expect(within(screen.getByRole("radiogroup", { name: "Frequency" })).getAllByRole("radio").map((o) => o.textContent)).toEqual(["Monthly", "Weekly", "Daily"]);
@@ -337,7 +341,7 @@ describe("task #487 sections 9 and 10: methodology, disclaimer and questions", (
 
 describe("task #487: the Sharpe page, the same way", () => {
   it("has Understanding the Sharpe ratio with its own six steps, its own (i), its own method tips, and still gives 0.4755", () => {
-    page("sharpe", "?y=5");   // task #732 (Q35): the page opens at 6% now; the note's 5% gives its 0.4755
+    page("sharpe", EX + "&y=5");   // task #732 (Q35): the page opens at 6% now; the note's 5% gives its 0.4755
     expect(within(guide()).getByRole("heading", { level: 2 }).textContent).toBe("Understanding the Sharpe ratio");
     const steps = [...guide().querySelectorAll("ol.rrc-steps > li p")].map((p) => p.textContent);
     expect(steps[2]).toBe("Enter the risk-free rate, as a yearly figure.");
@@ -375,7 +379,7 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
   });
   for (const kind of ["sortino", "sharpe"] as const) {
     it(`on the ${kind} page, clicking each option changes the converted rate and the result, exactly as the maths says`, () => {
-      page(kind, kind === "sharpe" ? "?y=5" : "");   // task #732 (Q35): the Sharpe page opens at 6%; these are the note's figures at 5%
+      page(kind, kind === "sharpe" ? EX + "&y=5" : EX);   // task #732 (Q35): the Sharpe page opens at 6%; these are the note's figures at 5%
       for (const c of [FREQ_CASES[1], FREQ_CASES[2], FREQ_CASES[0]]) {   // Weekly, Daily, then back to Monthly
         fireEvent.click(within(group()).getByRole("radio", { name: c.label }));
         expect(checked()).toEqual([c.label]);
@@ -385,7 +389,7 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
         expect(res().querySelector(".rrc-val")!.textContent).toBe(kind === "sortino" ? c.sortino : c.sharpe);
         expect(res().querySelector(".rrc-conv")!.textContent).toContain(`12 ${c.label.toLowerCase()} returns (m = ${c.m})`);
         // the figure shown is the library's own for that frequency
-        const w = work({ ...defaults(), m: c.m }, kind);
+        const w = work({ ...defaults(), text: EXT, m: c.m }, kind);
         expect(w.result?.ok && w.result.ratio.toFixed(4)).toBe(kind === "sortino" ? c.sortino : c.sharpe);
       }
     });
@@ -419,7 +423,7 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
     page("sortino", "?f=52");
     expect(checked()).toEqual(["Weekly"]);
     cleanup();
-    page("sharpe", "?f=252&y=5");
+    page("sharpe", EX + "&f=252&y=5");
     expect(checked()).toEqual(["Daily"]);
     expect(res().querySelector(".rrc-val")!.textContent).toBe("6.0649");
     cleanup();

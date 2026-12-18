@@ -68,6 +68,8 @@ export const PAGES: MenuPage[] = SECTIONS.flatMap((s) => s.pages);
  *  (side menu, flyouts, All pages, top bar) but still open by their address, so typing their name in search still finds them (founder: menus only). */
 export const UNLISTED: MenuPage[] = [
   { to: "/xirr-calculator", label: "XIRR calculator", sub: "The yearly return on SIPs, lump sums and withdrawals made on different dates", icon: "percent", gid: "calc" },
+  // task #751 D1: F&O Academy is off the Learn menu and the Learn hub; the page still opens at its address, so typing its name still finds it
+  { to: "/learn/fno-academy", label: "F&O Academy", sub: "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator", icon: "book", gid: "learn" },
 ];
 /** What a typed search looks through: the Dashboard too (the pack's ALL list), and the unlisted pages; Help has no address and is not a page. */
 export const SEARCHABLE: MenuPage[] = [{ ...DASHBOARD, gid: "dash" }, ...PAGES, ...UNLISTED];

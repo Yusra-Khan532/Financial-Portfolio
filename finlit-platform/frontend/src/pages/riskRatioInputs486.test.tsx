@@ -10,10 +10,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ toast: () => undefined }) }));
 import { SharpeRatioCalculator, SortinoRatioCalculator } from "./RiskRatioCalculators";
+import { NOTE_EXAMPLE } from "../lib/riskRatios";
 
-const page = (kind: "sharpe" | "sortino") => render(
+// task #751 C1: the page opens with an empty Returns box; these checks open it on the note's example through its share link (?d=), the same state as before
+const EX = "?d=" + NOTE_EXAMPLE.returnsPct.join(",");
+const page = (kind: "sharpe" | "sortino", q = EX) => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, enabled: false } } })}>
-    <MemoryRouter initialEntries={[kind === "sharpe" ? "/sharpe-ratio-calculator" : "/sortino-ratio-calculator"]}>{kind === "sharpe" ? <SharpeRatioCalculator /> : <SortinoRatioCalculator />}</MemoryRouter>
+    <MemoryRouter initialEntries={[(kind === "sharpe" ? "/sharpe-ratio-calculator" : "/sortino-ratio-calculator") + q]}>{kind === "sharpe" ? <SharpeRatioCalculator /> : <SortinoRatioCalculator />}</MemoryRouter>
   </QueryClientProvider>);
 const inputs = () => document.querySelector(".rrc-in") as HTMLElement;
 afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); });
@@ -33,7 +36,7 @@ describe("task #486: the calculator inputs as in the team's picture", () => {
   it("Returns: the label with an (i) holding the instructions, the placeholder of the picture, and a paste button", () => {
     page("sharpe");
     const box = screen.getByLabelText(/^Returns, one per period/) as HTMLTextAreaElement;
-    expect(box.placeholder).toBe("e.g. 1, -2, 3, 1.5, -0.5, 2 ...");
+    expect(box.placeholder).toBe("Enter returns (%) separated by commas, e.g. 1.5, -2, 3 (+ and - allowed)");   // task #751 C1: the hint replaced the sample placeholder
     expect(screen.getByRole("button", { name: "What is Returns?" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Paste returns from the clipboard" })).toBeTruthy();
   });

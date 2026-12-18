@@ -52,6 +52,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | The 6 sample docs of pack v1 (`backend/finlit/learn/data/samples/*.stored.json`, 319,013 bytes) | removed from the tree: v44 replaces them in full | git history, commit a0b894a15 (`git show a0b894a15:finlit-platform/backend/finlit/learn/data/samples/ad.stored.json`) | `git checkout a0b894a15 -- finlit-platform/backend/finlit/learn/data/samples` |
 | Rows of `doc`, `doc_section`, `doc_change` and the FinLit AI doc chunks | rewritten by the next `learn-docs` run (383 docs, 590 views) because the content hash changed; how many rows is not measured on the live database | the database | revert the PR; the next run writes the old docs back |
 
+**18 Dec 2026, task #761** (the FinLit AI scorecard; a new column and new Redis keys, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ask_cost_log.first_seconds` (migration `251_ask_first_words.sql`): seconds to the first words of each fresh answer, beside `seconds` | new column, empty for older rows; one real (4 bytes) per fresh answer | the database, in the cost table | `ALTER TABLE ask_cost_log DROP COLUMN first_seconds` (nothing reads it but the scorecard) |
+| `ask:served:YYYY-MM-DD` (`finlit/ask/api.py` `served()`): one hash a day (India time) counting answers by how they were served (fresh, cached, computed, guard, refusal) and the figure lines of fresh answers (figures, cited); no question, member or answer text | new keys; each expires 120 days after its last write, like `ask:usage:*`; a few hundred bytes a day | Redis | the keys expire on their own; `DEL` removes one at once |
+
 **18 Dec 2026, tasks #759 and #760** (FinLit AI plan B1 and B2: two new database tables, nothing removed or moved; created at the first deploy of these changes, `worker migrate`; the live database was 6.4 GB and the disk 68.4% used on 17 Dec 2026, `/api/jobs/status`):
 
 | What | Done | Where it is now | Undo |
@@ -68,6 +75,12 @@ Every change to what the server keeps is written here: what changed, what was re
 | Automatic deploys | paused at 09:34 IST by someone else; every deploy since 06:44 IST was stopped by systemd after 45 minutes (`TimeoutStartSec`) while its database backup was still running in the swap; resumed by the owner at 09:59 IST | `/opt/finlit/state` (`auto_paused` removed) | `auto-deploy.sh pause` |
 | What the website loads at start | pandas, scipy (#1730), the AI libraries and numpy (#1733) on first use only: 278 MB to 134 MB at start, measured locally | the code | revert the PRs |
 | The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
+
+**18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `finlit-auto-deploy.service` TimeoutStartSec, 45 minutes to 3 hours | measured first: the backup before the deploy of migrations 249 and 250 ran past 37 minutes, so the limit stopped the runs at 03:14 and 03:59 UTC before their deploy (journal), with one `pg_dump` running and no copy left behind (`docker top`); set by hand at about 04:10 UTC as the drop-in `/etc/systemd/system/finlit-auto-deploy.service.d/timeout.conf` (`systemctl show` printed `TimeoutStartUSec=3h`), and in `install-auto-deploy.sh` for any reinstall | the server's systemd settings | `sudo rm /etc/systemd/system/finlit-auto-deploy.service.d/timeout.conf && sudo systemctl daemon-reload` |
 
 ## Console > Storage (live, administrators only)
 

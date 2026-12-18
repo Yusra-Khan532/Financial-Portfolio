@@ -56,6 +56,7 @@ afterEach(() => { cleanup(); vi.useRealTimers(); });
 describe("task #131: the Mutual Fund Screener as the team's design", () => {
   it("C-1 the 11 presets (task #356: in five labelled rows); the one that is on is dark and its filters show as chips; clicking again turns it off", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
+    fireEvent.click(screen.getByRole("button", { name: /^Preset screens/ }));   // task #751 A4: the presets open on request
     expect(document.querySelectorAll(".mfs-presets .mfs-preset")).toHaveLength(11);
     expect([...document.querySelectorAll(".mfs-pgrp .mfs-pg")].map((x) => x.textContent)).toEqual(["Equity", "Debt", "Index and themes", "Hybrid", "Mutual Fund Score"]);
     fireEvent.click(screen.getByRole("button", { name: /Defence and aerospace funds/ }));

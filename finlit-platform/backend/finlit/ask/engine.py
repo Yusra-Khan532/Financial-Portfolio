@@ -481,19 +481,21 @@ async def set_engine(request: Request, body: EngineIn, ctx: Ctx = Depends(admin_
 
 # ---------------------------------------------------------------------------------------------------- the cost table (administrators)
 async def log_cost(pool, result: Dict[str, Any], user_id: Optional[str], plan: Optional[str], kind: str, qtypes: Optional[List[str]],
-                   seconds: Optional[float]) -> None:
-    """One row of ask_cost_log for an answer written fresh for a member (ask/api.py's record()). Never breaks an answer."""
+                   seconds: Optional[float], first_seconds: Optional[float] = None) -> None:
+    """One row of ask_cost_log for an answer written fresh for a member (ask/api.py's record()). Never breaks an answer. first_seconds (task #761):
+    when the answer's first words reached the member, for the FinLit AI scorecard's speed row."""
     try:
         u = result.get("usage") or {}
         model = str(result.get("model") or "")
         eng = result.get("engine") if result.get("engine") in ENGINES else engine_of_model(model)
         async with pool.acquire() as conn:
             await conn.execute("INSERT INTO ask_cost_log (day, engine, model, fell_back, kind, qtype, user_id, plan, input, output, cache_read, cache_write, "
-                               "web_searches, cost_usd, exact, seconds, stop) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)",
+                               "web_searches, cost_usd, exact, seconds, stop, first_seconds) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)",
                                date.fromisoformat(today_ist()), eng, model[:80], result.get("fellBack") if result.get("fellBack") in ENGINES else None,
                                kind[:20], ",".join((qtypes or [])[:3])[:60], user_id, plan, int(u.get("input", 0)), int(u.get("output", 0)),
                                int(u.get("cache_read", 0)), int(u.get("cache_write", 0)), int(u.get("web_searches", 0)), cost(model, u), exact(u),
-                               round(seconds, 2) if seconds is not None else None, str(result.get("stop") or "")[:20])
+                               round(seconds, 2) if seconds is not None else None, str(result.get("stop") or "")[:20],
+                               round(first_seconds, 2) if first_seconds is not None else None)
     except Exception:   # nosec B110 - the cost table must never break an answer
         log.warning("ask engine: the cost row could not be written", exc_info=True)
 

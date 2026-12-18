@@ -12,9 +12,11 @@ import { resolve } from "node:path";
 const toast = vi.fn();
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ toast }) }));
 import { SharpeRatioCalculator, SortinoRatioCalculator, defaults, SHARPE_RF } from "./RiskRatioCalculators";
-import { returnsFromPrices } from "../lib/riskRatios";
+import { NOTE_EXAMPLE, returnsFromPrices } from "../lib/riskRatios";
 
-const page = (kind: "sharpe" | "sortino", q = "") => render(
+// task #751 C1: the page opens with an empty Returns box; these checks open it on the note's example through its share link (?d=), the same state as before
+const EX = "?d=" + NOTE_EXAMPLE.returnsPct.join(",");
+const page = (kind: "sharpe" | "sortino", q = EX) => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, enabled: false } } })}>
     <MemoryRouter initialEntries={[(kind === "sharpe" ? "/sharpe-ratio-calculator" : "/sortino-ratio-calculator") + q]}>{kind === "sharpe" ? <SharpeRatioCalculator /> : <SortinoRatioCalculator />}</MemoryRouter>
   </QueryClientProvider>);
@@ -71,7 +73,7 @@ describe("task #732, Sharpe and Sortino", () => {
   it("Q36: the five metric cards share the row, and Calculate announces the result in a live region instead of a toast", () => {
     const css = readFileSync(resolve(__dirname, "../styles/risk-ratios.css"), "utf8");
     expect(css).toMatch(/\.rrc-page \.rrc-sum \{ display: flex; flex-wrap: wrap; \}\n\.rrc-page \.rrc-sum > \.rrc-m-card \{ flex: 1 1 140px; \}/);
-    page("sharpe", "?y=5");
+    page("sharpe", EX + "&y=5");
     fireEvent.click(screen.getByRole("button", { name: /Calculate Sharpe ratio/ }));
     expect(toast).not.toHaveBeenCalled();
     const live = document.querySelector(".rrc-go")!.previousElementSibling as HTMLElement;

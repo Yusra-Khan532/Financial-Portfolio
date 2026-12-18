@@ -1,0 +1,232 @@
+# Task #751 checklist (Step 0, word for word)
+
+"make the required changes dont ruin anything else nothing shall be touched / act as a very responsible devloper" (Chinmay Jain, 16 Dec 2026), with
+the attached `FinLit_Change_Spec_and_Developer_Prompts.pdf` (10 pages): Part 1 the master prompt, Part 2 each change in detail, Part 3 the
+assumptions. The lines below copy the PDF's words; a sentence that asks for two things is split into two lines.
+
+Status key: `[x]` done and proven (evidence and phase named on the line); `[~]` partly done; `[ ]` not yet. Phases ship as separate pull requests;
+this file is updated in each.
+
+## H. Hard rules (Part 1 A, every change)
+
+H1. [ ] Apply ONLY the changes listed in this prompt, nothing else.
+H2. [ ] Do not modify, rename, restyle, reorder, refactor or "clean up" any file, component, style, route, API, data field, database table, copy text, or behaviour that is not named in the change.
+H3. [ ] Do not fix unrelated bugs, upgrade dependencies, change shared/global CSS tokens, or touch dark mode / other themes unless the change explicitly says so.
+H4. [ ] If a change needs a shared component to be edited, add a new variant or a new component instead of altering existing behaviour for other pages.
+H5. [ ] Where something is ambiguous, choose the smallest interpretation and list it in your final report; do not expand scope.
+H6. [ ] Do not remove data, pages or routes unless the change says "remove". Removing a link/menu entry does NOT mean deleting the page or its data.
+H7. [ ] Before finishing, run the app, check each change against its "Done when" list, and confirm with a diff that only the files needed for these changes were modified.
+H8. [ ] Report the list of changed files and anything you were unsure about.
+
+## A1. Add a low-cost AI SWOT summary to every mutual fund page (fund detail)
+
+A1.1 [ ] Every mutual fund detail page. New card placed directly under the hero block (fund name, NAV, score strip, the three insight chips and the red alert strip) and above the 01-09 section tab bar.
+A1.2 [ ] Reuse the look of the AI "About" brief already used on the company report page (reuse that component/styling; do not edit it).
+A1.3 [ ] Add one compact card titled "AI summary - SWOT" with four short blocks: Strengths, Weaknesses, Opportunities, Threats (max 2 bullets each, one line per bullet).
+A1.4 [ ] Use a cheap, fast model ("the cheapest fast model available in our stack").
+A1.5 [ ] Generate once per fund and store the result (cache); never generate on page view.
+A1.6 [ ] Regenerate only when the fund's underlying data refreshes (batch job), and keep generation cost per fund minimal.
+A1.7 [ ] Input only fields already present on the fund page (score, returns, risk, cost, holdings, AUM, manager, category).
+A1.8 [ ] The model must not invent figures or use outside data.
+A1.9 [ ] Wording must be descriptive of past data only: no buy/sell/hold advice, no predictions.
+A1.10 [ ] Add a one-line footer: "AI-generated from fund data. Information only, not investment advice."
+A1.11 [ ] If a summary is missing or generation failed, hide the card completely (no empty box, no error text).
+A1.12 [ ] Do NOT touch: Hero block, score strip, chips, alert strip, tab bar, all nine sections, existing data and scoring.
+A1.13 [ ] Done when: Card shows on every fund page that has a cached summary; hidden otherwise.
+A1.14 [ ] Done when: No model call happens on page load.
+A1.15 [ ] Done when: Card is compact (does not push the first section below the fold on a laptop screen more than necessary).
+A1.16 [ ] Done when: No other element on the page has moved or changed.
+
+## A2. Make the top section slider (01 Score ... 09 Facts) dark in light mode
+
+A2.1 [x] In LIGHT mode only, give this tab bar a dark background (use an existing dark colour from the current theme, e.g. the dark green/charcoal already used in the app) with light text.
+      Evidence: P1: light mode only (`:root:not([data-theme="dark"])` in styles/mfreport751.css); the bar is dark-mode's bar colour #0C1B16, labels #A1B5A9 (8.2:1), numbers #a6e4c6 (12.3:1); measured local build on the live API, 1440 and 390 px, light and dark: bar rgb(12, 27, 22), labels rgb(161, 181, 169).
+A2.2 [x] Active tab keeps a clear highlight that is readable on the dark bar (light text + the existing green accent outline/pill).
+      Evidence: P1: the open tab keeps its pill (#1e3b30) with light text #E8F0EA (10.5:1) and a 1 px mint outline #8FD9B5; measured: rgb(30, 59, 48), rgb(232, 240, 234), inset 1 px rgb(143, 217, 181).
+A2.3 [x] Hover and focus states must be visible on the dark bar.
+      Evidence: P1: hover lifts the label to #E8F0EA on #193329 (11.7:1; screenshot of 03 Returns hovered); keyboard focus draws a 2 px mint ring.
+A2.4 [x] Scope the CSS to this component only (no global token changes).
+      Evidence: P1: six rules, each starting `:root:not([data-theme="dark"]) .msr .msr-secbar`, using only new `--ui-t751-*` tokens in their own block of ui-tokens.css; no existing token changed (fundReport751.test.tsx).
+A2.5 [x] Do NOT touch: Dark mode appearance, the tab labels and numbering, scroll/anchor behaviour, sticky behaviour, size and position of the bar.
+      Evidence: P1: no size, place, sticking, label or scroll rule touched (the test forbids height, padding, position, top, font-size, margin, display, width in these rules); the shared rule in mfreport546.css is unchanged; dark mode has no new rule.
+A2.6 [x] Done when: Bar is dark in light mode with all labels readable (contrast AA).
+      Evidence: P1: every text colour on the bar passes 4.5:1 (tested from the tokens); seen in the desktop light screenshot.
+A2.7 [x] Done when: Dark mode looks exactly as before.
+      Evidence: P1: dark mode measured the same as before: bar rgb(12, 27, 22), labels rgb(161, 181, 169), open pill without outline, as on the live page.
+A2.8 [x] Done when: Clicking a tab scrolls/behaves exactly as before.
+      Evidence: P1: clicking 05 Cost scrolled the page (1232 to 3168 px) and marked 05 Cost open, in light and dark, as before; the bar's code is unchanged. On a phone the bar stays hidden, as before.
+
+## A3. Separate the FAQ from the main content (fund detail)
+
+A3.1 [x] Take the FAQ strip ("Questions about this page - 12 | All FAQs | Show") out of the main content flow and render it as its own standalone block at the very end of the page, after section 09 Facts.
+      Evidence: P1: `FundFaqLine` renders its own block (`section.msr-faqblk`) right after `<Disclaimer r={r} />`, after section 09; it was inside section 09's body before (fundReport751.test.tsx, fundFaq656.test.tsx).
+A3.2 [x] With a clear visual separation (divider/own container, own heading).
+      Evidence: P1: its own container with a rule above it and 32 px of space; its own heading line "Questions about this page · 12" (smallest reading: the strip's own title is the heading, nothing added).
+A3.3 [x] Same 12 questions, same "All FAQs" link, same Show/expand behaviour and same text.
+      Evidence: P1: the same component, PageFaqs with MUTUAL_FUNDS_FAQ, "All FAQs" and Show: measured text "Questions about this page · 12 All FAQs", in all 4 views.
+A3.4 [x] Collapsed by default as today.
+      Evidence: P1: folded on arrival (the same `fold` state, closed by default).
+A3.5 [x] It must not appear as one of the numbered 01-09 sections or in the tab bar.
+      Evidence: P1: not inside any `.msr-sec` and not in the bar (the bar still lists 01 to 09 only; fundReport546.test.tsx unchanged and passing).
+A3.6 [x] Do NOT touch: All nine sections and their content, tab bar, FAQ questions/answers text, "All FAQs" link target.
+      Evidence: P1: the nine sections, the bar, the questions and the link are untouched; only the line that drew the FAQ inside FactsSec moved.
+A3.7 [x] Done when: FAQ block is after all sections and visibly separate.
+      Evidence: P1: measured in all 4 views: after the last section and after the disclaimer, not inside a section.
+A3.8 [x] Done when: Main content reads continuously without the FAQ in between.
+      Evidence: P1: section 09 now ends with its facts; the page reads 01 to 09, disclaimer, then the questions.
+A3.9 [x] Done when: FAQ expands/collapses and links work as before.
+      Evidence: P1: opens on click and shows the questions (fundReport751.test.tsx); "All FAQs" still points at /faq#<the mutual funds set> (the same faq.id as before).
+
+## A4. Make the Preset screens panel smaller so results are visible (mutual fund screener)
+
+A4.1 [x] Collapse the panel by default into a single slim bar: "Preset screens - Show" (same slim style as the FAQ strip).
+      Evidence: P1: closed on arrival as one slim line in the questions line's look (`pfq-card`): "Preset screens" with the five group names and "Show ▾"; measured in all 4 views.
+A4.2 [x] Clicking Show expands the full panel exactly as it looks today; Hide collapses it again.
+      Evidence: P1: Show opens the panel as before (11 presets measured in all 4 views); "Hide ▴" closes it again (measured).
+A4.3 [x] All presets, group labels, tooltips, the explanatory note and the way each preset applies filters stay exactly the same.
+      Evidence: P1: the panel's markup is the old one, unchanged; presets751.test.tsx checks the heading, note, five rows, the 11 presets with their titles, and that a preset still sets its filters.
+A4.4 [x] If the panel stays open for any reason, reduce its padding/chip size so it takes roughly half the current height. Preferred option is the collapsed bar.
+      Evidence: P1: not needed: the preferred collapsed bar is used and the panel only stays open when opened.
+A4.5 [x] Do NOT touch: Preset names and filter logic, filters, screener table, sorting, pagination, tooltips.
+      Evidence: P1: no filter, table, sort, page or tooltip code changed; MfScreener, MfScreenerDesign, screenBar740 and task530NoXirr tests pass with one added click on the bar.
+A4.6 [x] Done when: On page load the main results are visible without scrolling past a large panel.
+      Evidence: P1: the results card starts at 535 px on a 1440 x 900 screen (568 px dark, 491 px on a phone), in the first screen.
+A4.7 [x] Done when: Expanding shows the original panel unchanged and presets still work.
+      Evidence: P1: expanding shows the original panel; a preset applies its filters (tests and the 4-view check).
+
+## B1. Create a Mutual Fund Comparison page (like company Compare)
+
+B1.1 [ ] Build a page that mirrors the existing company Compare page: same layout, components, spacing and interaction pattern, but for mutual funds.
+B1.2 [ ] Fund picker with search (add/remove funds, 2 to 4 funds, same limit as the company Compare page if it differs).
+B1.3 [ ] Selected funds in the URL so a comparison is shareable.
+B1.4 [ ] Side-by-side rows using ONLY data already available on fund pages: category, AUM, NAV, Mutual Fund Score and its parts, returns (1Y/3Y/5Y), risk measures, expense ratio / cost, exit load, manager, top holdings, rolling/NAV trend chart rebased to 100.
+B1.5 [ ] Highlight the better value per row in the same way the company Compare page does.
+B1.6 [ ] Add "Compare funds" to the Mutual funds menu.
+B1.7 [ ] Do not change the existing "Compare mutual funds" button or the 08 Compare section on fund pages; if either currently links nowhere, report it and leave it.
+B1.8 [ ] Read-only use of existing fund data/APIs; no new data pipelines, no schema changes.
+B1.9 [ ] Do NOT touch: Company Compare page, fund detail pages, fund data/APIs (read only), scoring.
+B1.10 [ ] Done when: Page loads, search adds/removes funds, table and chart render for 2-4 funds.
+B1.11 [ ] Done when: Shareable URL restores the same comparison.
+B1.12 [ ] Done when: No existing page behaves differently.
+
+## C1. Remove default returns; show an empty input with a comma-separated hint (Sharpe and Sortino)
+
+C1.1 [x] Returns box starts EMPTY.
+      Evidence: P1: both calculators open with an empty returns box (measured value "" in all 4 views on Sharpe and Sortino).
+C1.2 [x] Placeholder text only: "Enter returns (%) separated by commas, e.g. 1.5, -2, 3 (+ and - allowed)".
+      Evidence: P1: placeholder exactly "Enter returns (%) separated by commas, e.g. 1.5, -2, 3 (+ and - allowed)" (measured; RETURNS_HINT).
+C1.3 [x] Hide the green "N returns read." line until the user has typed something.
+      Evidence: P1: no "N returns read." line while the box is empty (riskRatio751.test.tsx).
+C1.4 [x] With an empty box the calculate button must not run a calculation (keep existing validation message style if one exists; do not add new features).
+      Evidence: P1: Calculate on the empty box works nothing out and shows the page's own message (riskRatio751.test.tsx); no new feature.
+C1.5 [x] Apply the same to the Sortino calculator if it has its own returns box.
+      Evidence: P1: the same on the Sortino calculator (shared page; tested and measured for both).
+C1.6 [x] Do NOT touch: Frequency selector (Monthly/Weekly/Daily) and its default, Risk-free rate default (6), Advanced options, the "Enter prices / NAVs" tab and its defaults, calculation formulas and results.
+      Evidence: P1: Monthly, the 6% (Sharpe) and 5% (Sortino) rates, Advanced options, the prices tab with its placeholder and empty start, and every formula are unchanged (riskRatio751.test.tsx and the 80 existing calculator tests).
+C1.7 [x] Done when: Fresh load shows empty returns box with placeholder.
+      Evidence: P1: fresh load shows the empty box with the hint (screenshots, 4 views).
+C1.8 [x] Done when: Typing comma-separated +/- values works exactly as before.
+      Evidence: P1: typing comma-separated + and − values gives the same ratio as the old example (riskRatio751.test.tsx); a shared link still opens with its returns.
+C1.9 [x] Done when: Nothing else in either calculator changed.
+      Evidence: P1: only the starting text and the returns placeholder changed (the diff of RiskRatioCalculators.tsx is those lines).
+
+## D1. Remove F&O Academy from Learn
+
+D1.1 [x] Remove the "F&O Academy" entry (and its info icon) from the Learn flyout.
+      Evidence: P1: the F&O Academy row (and its i icon, part of the row) is gone from the Learn group in lib/nav.ts that every menu is built from (learnMenu751.test.ts, nav43, menusJson553).
+D1.2 [x] And from any Learn listing/card that points to it.
+      Evidence: P1: the Learn hub's "Also in Learn" list from the server (learn/api.py) and the hub's fallback line no longer link it; the live hub list changes when the server deploys (checked live after the deploy).
+D1.3 [x] Remove "F&O lessons," from the Learn flyout subtitle. Subtitle becomes "Glossary, bookmarks, research notes, the forum".
+      Evidence: P1: the Learn line reads "Glossary, bookmarks, research notes, the forum" (learnMenu751.test.ts).
+D1.4 [x] Do NOT delete the F&O Academy pages, routes, content or data. The change is that it is no longer listed under Learn.
+      Evidence: P1: the routes, pages, lessons and content are unchanged; search still finds it (UNLISTED, like the XIRR calculator); fnoAcademy tests pass.
+D1.5 [x] Do NOT touch: All other Learn items and order, the F&O Academy code/content, links to F&O from anywhere outside the Learn section.
+      Evidence: P1: the other Learn rows and their order unchanged; links to F&O pages outside Learn (search, SEO pages) untouched.
+D1.6 [x] Done when: F&O Academy no longer appears in Learn menu or Learn hub.
+      Evidence: P1: gone from the menus (tested); the hub on the live server after the deploy.
+D1.7 [x] Done when: Other five Learn items unchanged and in same order.
+      Evidence: P1: Sector and economy docs, Glossary, Your bookmark, Insights & blog, Discussion forums, in that order (tested).
+D1.8 [x] Done when: No 404s or broken links introduced.
+      Evidence: P1: no route removed, so no 404; /learn/fno-academy still answers (fnoAcademy.test.tsx).
+
+## E1. Move Bulk & block deals out of News and filings into a new Markets page
+
+E1.1 [ ] Create a new page in the Markets section named "Block and Bulk Deals" (suggested route /markets/block-bulk-deals).
+E1.2 [ ] Add it as a Markets tab/menu entry with that name.
+E1.3 [ ] The page shows the same data the card shows today: bulk vs block summary bars with bought/sold totals, "Largest this week" list, and the full list of all trades (what "All 731" opens today).
+E1.4 [ ] Reuse the existing data source and components; no new data logic.
+E1.5 [ ] Remove the card from the News and filings page, with the layout closing up cleanly (no empty gap).
+E1.6 [ ] If a link or route for "All 731" exists, point it to the new page.
+E1.7 [ ] Do NOT touch: Everything else on News and filings (filings list, filters, tone scale logic), existing bulk/block data feeds.
+E1.8 [ ] Done when: New page reachable from Markets with the exact name.
+E1.9 [ ] Done when: Card no longer on News and filings and no blank space is left.
+E1.10 [ ] Done when: Numbers on the new page equal what the card showed.
+
+## E2. Announcement type must follow the BSE website categories and sub-categories
+
+E2.1 [ ] Take the full list of announcement Categories and Sub-categories from the BSE corporate announcements page (bseindia.com > Corporates > Corporate Announcements, the Category and Subcategory dropdowns, or the same fields in the BSE announcements API) and use that as the announcement type taxonomy.
+E2.2 [ ] Store the taxonomy as data/config (not hard-coded) so it can be re-synced from BSE.
+E2.3 [ ] Developer must pull the live list, not copy from this document.
+E2.4 [ ] Filter UI: one checkbox per BSE Category, expandable to its Sub-categories, each with the count (same 90-day count logic as today).
+E2.5 [ ] Selecting a category selects all its sub-categories.
+E2.6 [ ] Every filing must map to exactly one BSE category/sub-category using BSE's own category fields.
+E2.7 [ ] Anything BSE leaves unclassified goes under BSE "Others" so no filing is dropped.
+E2.8 [ ] Coverage check: sum of counts across all categories must equal total filings in the window.
+E2.9 [ ] Do NOT touch: Duration filter, "Reset all filters", the count note, filings list and cards, tone scoring and tone filters, other pages using filings.
+E2.10 [ ] Done when: Every category and sub-category present on the live BSE dropdown exists in the filter.
+E2.11 [ ] Done when: Total of category counts equals total filings for the selected duration.
+E2.12 [ ] Done when: Duration, Reset and tone behaviour unchanged.
+
+## E3. Move "The tone scale" card to the top with a Hide button
+
+E3.1 [x] Move the card to the top of the News and filings content, above the filings list (directly under the page header/filters row if one exists).
+      Evidence: P1: `ToneScaleCard` is rendered right after the page header (Masthead), above the quick views, filters and the filings list; measured order in all 4 views: masthead, the tone scale, the rest.
+E3.2 [x] Add a "Hide" button on the card.
+      Evidence: P1: "Hide ▴" on the card's heading line.
+E3.3 [x] Hiding collapses it to a slim bar "The tone scale - Show" so it can be reopened.
+      Evidence: P1: Hide folds it to one line "The tone scale · Show ▾" (measured "The tone scale Show ▾" in all 4 views); Show opens it again.
+E3.4 [x] Card content, wording and the "Details" link stay exactly the same.
+      Evidence: P1: the four rows, the line under them and Details are drawn from the same TONES, DISCLAIMER_SHORT and DISCLAIMER as before (toneScale751.test.tsx).
+E3.5 [x] Default state: visible.
+      Evidence: P1: open on arrival.
+E3.6 [x] Do NOT touch: Tone scoring logic, tone labels and thresholds, filings list, filters.
+      Evidence: P1: no tone, label, threshold, list or filter code touched; tone709, page709 and the other News sentiments tests pass.
+E3.7 [x] Done when: Card is the first block of the News and filings content.
+      Evidence: P1: first block of the content under the header (tested from the page source and measured live in the local build).
+E3.8 [x] Done when: Hide collapses it, Show restores it.
+      Evidence: P1: tested (toneScale751.test.tsx) and measured in all 4 views.
+E3.9 [x] Done when: No text or logic in the card changed.
+      Evidence: P1: no text or logic in the card changed; the questions card stays at the foot without it.
+
+## R. Delivery (Part 1 C, the final report)
+
+R1. [ ] List of every file changed, mapped to change IDs (A1-E3). Any file not mapped to an ID is a defect.
+R2. [ ] Confirmation that nothing outside the listed changes was modified (attach the diff summary).
+R3. [ ] Screenshots (light and dark mode) of: fund page top, tab bar, FAQ block; screener with collapsed presets; new compare page; calculator empty state; Learn menu; News and filings top (tone scale), filters, new Block and Bulk Deals page.
+R4. [ ] Any ambiguity you resolved and how.
+
+## S. Standing rules (docs/TASK-PROMPT.md, Step 0)
+
+S1. [ ] Numbers correct and current, and every blank says why.
+S2. [ ] Describe, never advise (no buy, sell, hold, target, "best").
+S3. [ ] The disclaimer stays.
+S4. [ ] Each plan sees what it allows (the Mutual Fund Score is Gold).
+S5. [ ] Desktop and phone, light and dark.
+S6. [ ] No job is stopped or weakened.
+
+## D. Decisions (ambiguities resolved with the smallest reading; Part 3 of the PDF and H5)
+
+D-01. "News and filings" names two pages on the live site. The Bulk & block deals card with "Largest this week" and "All 731" is on
+`/news` (News & filings): E1 applies there. The left panel with DURATION and ANNOUNCEMENT TYPE (the 12 types listed in E2, the 90-day counts,
+"Reset all filters") and "The tone scale" card (Neutral-negative, Neutral, Neutral-positive, Not scored, Details) are on `/timeline` (News
+sentiments, the next item in the same menu group): E2 and E3 apply there.
+D-02. B1: a Mutual Fund Compare page already exists at `/funds/compare?ids=` (task #548, the team's "FinLit-MF-Compare" design pack, 2 to 4
+schemes, the ids in the address; the "Compare mutual funds" button on every fund page opens it). The PDF says there is none because the code was
+not available to its writer. Building a second compare page would leave two pages for one job, so B1 is applied to the existing page: the
+"Compare funds" entry is added to the Mutual funds menu (B1.6), and every row B1.4 lists that the page lacks is added from data the fund pages
+already read. The suggested route /mutual-funds/compare is not added (the site's fund pages all live under /funds).
+D-03. A3: "the very end of the page" follows the site's own order at the foot of every page (the disclaimer, then "Questions about this page"):
+the FAQ block sits after section 09 and after the fund page's disclaimer drop-down.
+D-04. D1: F&O Academy leaves the Learn menu (side menu, header menu, phone menu, All pages, footer, all built from the one Learn group) and the
+Learn hub. Its pages stay, and typing its name in the site search still finds it (the same as the XIRR calculator, task #484), since search is
+outside the Learn section.
