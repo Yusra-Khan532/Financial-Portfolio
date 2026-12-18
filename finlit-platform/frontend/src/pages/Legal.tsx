@@ -13,7 +13,7 @@ const DOCS: Record<string, { title: string; updated?: string; body: Section[] }>
     ["Who we are", `${COMPANY.name} ("FinLit") provides investment research information, portfolio reviews and planning conversations through this website.`],
     ["Information, not advice", COMPANY.disclaimer + " Nothing on this site is an offer or recommendation to buy, sell or hold any security."],
     ["Using the site", "You may use the site for your own personal, lawful purposes. Do not scrape it, attempt to break its security, or resell its data."],
-    ["Accuracy", "Figures come from company filings and a market data provider (FinEdge). Our software runs automated consistency checks before a report is published, but data can still be delayed, incomplete or wrong, and prices may lag the exchange. Verify against the company's own filings before you act."],
+    ["Accuracy", "Figures come from company filings and market data providers. Our software runs automated consistency checks before a report is published, but data can still be delayed, incomplete or wrong, and prices may lag the exchange. Verify against the company's own filings before you act."],
     ["Plans and payments", "Paid website plans are not on sale yet. Sessions and reviews listed on the Services page are arranged with our team directly. Prices and features may change; changes are announced before they apply."],
     ["Liability", "To the extent the law allows, FinLit is not liable for losses arising from decisions made using the site."],
     ["Contact", `Questions: ${COMPANY.email}.`],
