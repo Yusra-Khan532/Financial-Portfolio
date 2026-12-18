@@ -55,3 +55,11 @@ def test_no_description_names_another_tool_or_hides_text():
         others = [n for n in BY_NAME if n in text and not where.startswith(n)]
         assert not others, (where, others)
         assert not hidden.search(text), where
+
+
+def test_the_server_text_names_the_latest_quarter_in_a_question_s_words():
+    """The founder's P6 A3 self-test (14 Dec 2026): "TCS latest quarter" went to web search, the connector's tools unloaded; the server's own text
+    now says what it holds in a question's words."""
+    text = INSTRUCTIONS.lower()
+    for words in ("listed in india", "latest quarterly results", "revenue", "net profit", "eps", "shareholding", "mutual funds", "crore rupees"):
+        assert words in text, words
