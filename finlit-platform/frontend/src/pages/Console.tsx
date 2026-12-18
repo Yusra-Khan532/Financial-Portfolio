@@ -24,6 +24,7 @@ import { StorageAdmin } from "../components/admin/StorageAdmin";
 import { VisitorsAdmin } from "../components/admin/VisitorsAdmin";
 import { MailAdmin } from "../components/admin/MailAdmin";
 import { DataSourceAdmin } from "../components/admin/DataSourceAdmin";
+import { DataChecks } from "../components/admin/DataChecks";   // task #675 (L9)
 import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
@@ -257,6 +258,7 @@ function Health() {
           </>
         )}
       </div>
+      <DataChecks r={h.dataChecks} />
       {h.recentProblems.length > 0 && <div className="tw"><table className="qtt"><thead><tr><th>Company</th><th>Result</th><th>When</th><th>Detail</th></tr></thead><tbody>{h.recentProblems.map((p, i) => <tr key={i}><td><b>{codeText(p.symbol)}</b></td><td>{p.status}</td><td>{stamp(p.at)}</td><td className="mono">{p.detail}</td></tr>)}</tbody></table></div>}
     </section>
     </>
