@@ -185,7 +185,7 @@ MINE = [
 TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, *R.TOOLS, SP.tool()]   # P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
 TOOLS.insert(TOOLS.index(S.TOOLS[-1]) + 1, F.TOOL)   # task #560: a company's filing history by period
 TOOLS.insert(TOOLS.index(F.TOOL), DP.tool())          # task #615: search every kept document, before the filing history and the whole-document read
-TOOLS.append(U.TOOL)                                  # task #806: unlisted companies, after FinLit's other tools
+TOOLS.insert(TOOLS.index(F.TOOL) + 1, U.TOOL)         # task #806: unlisted companies, with the company tools (after the filing history)
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
 BY_NAME.update(W.BY_NAME)        # Part 20: callable by name (a closed desk answers with its closed line); listed only while the desk is open
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")

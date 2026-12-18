@@ -96,7 +96,7 @@ is in `frontend/src/lib/feed.ts docType` and `pages.doc_type`.
 ## Unlisted companies (task #806, FinLit AI plan A12b, 18 Dec 2026)
 
 The owner: "In the deep documents there should be also unlisted companies, not only listed companies. Apply this update to everywhere where it is
-to be updated." The tool `get_unlisted_company` (`finlit/ask/unlisted.py`, listed last among FinLit's tools) reads the public routes
+to be updated." The tool `get_unlisted_company` (`finlit/ask/unlisted.py`, listed with the company tools, after `search_company_filings`) reads the public routes
 `/api/unlisted/search` and `/api/unlisted/company/<key>` (`finlit/unlisted/api.py`): what the company does, its ownership (privately held,
 foreign-owned, government-owned, a cooperative, part of a listed group, has filed to list) and the figures its regulator, industry body or own offer
 document reported, each with its period, unit, source and link (docs/finlit-ai/UNLISTED.md). The result carries the rule the answer keeps: say the

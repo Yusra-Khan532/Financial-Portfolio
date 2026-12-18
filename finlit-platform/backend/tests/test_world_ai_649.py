@@ -133,7 +133,7 @@ def test_the_tool_list_has_the_desk_tools_only_while_the_desk_is_open():
     assert hashlib.sha256(json.dumps(opened, ensure_ascii=False, sort_keys=True).encode()).hexdigest() == OPEN_SHA256
 
 
-OPEN_SHA256 = "6194d8ced1e9bf84af7cb8e23086a68ecb154f1db1b50cc75ed178335dc17e31"   # task #760 (18 Dec 2026): read_finlit_page says the Learn docs answer a query with their parts too (was f1047d58…); before that, the owner (15 Dec 2026): the forecast tool says "(Platinum)", not "(Gold)" (was a7af4c40…); before that, task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
+OPEN_SHA256 = "bfc3864ceb60213a8b21d5b3547934baea8c3aa140341aaa9a88340ecf826198"   # task #806 (18 Dec 2026): get_unlisted_company, the unlisted companies' tool, after search_company_filings (was 6194d8ce…); before that, task #760 (18 Dec 2026): read_finlit_page says the Learn docs answer a query with their parts too (was f1047d58…); before that, the owner (15 Dec 2026): the forecast tool says "(Platinum)", not "(Gold)" (was a7af4c40…); before that, task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
 
 
 # ------------------------------------------------------------------------------------------------ the tools, on planted routes
