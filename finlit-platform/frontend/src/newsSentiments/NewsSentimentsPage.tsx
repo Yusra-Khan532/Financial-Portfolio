@@ -16,6 +16,7 @@ import { usePortfolio } from "../lib/portfolio";
 import { useDocTitle } from "../lib/title";
 import { useWatchlist, watch } from "../lib/watchlist";
 import "../styles/news-sentiments.css";
+import "../styles/sentiments660ab.css";
 import { CompanySection } from "./CompanySection";
 import { Feed, type Token } from "./Feed";
 import { FilterPanel, FilterRail } from "./FilterPanel";

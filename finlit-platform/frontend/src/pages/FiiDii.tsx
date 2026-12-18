@@ -17,6 +17,7 @@ import {
 } from "../lib/flowsMath";
 import { BarChart, CAL_LEGEND, CalendarHeat, LineChart } from "../components/FlowsCharts";
 import "../styles/flows.css";
+import "../styles/flows660ab.css";
 import { ExtMark } from "../lib/icons";
 import { capFirst } from "../lib/dots";
 import { Info } from "../components/Info";
