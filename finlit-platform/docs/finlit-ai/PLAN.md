@@ -346,10 +346,18 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] B7 never a dead end (task #771)
 - [ ] A11 every aspect at every level (the team's suggestion)
+- [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec): A12b part 1 built (task #791, part of #790):
+  migration 292 (`unlisted_company`, `unlisted_figure`, `unlisted_flag`, `unlisted_industry_total`, `unlisted_source`; a figure without link on its family's hosts, exact
+  quote, period, value and unit is refused, and so is any price-based measure; a stored figure is never changed in place; a new newest period or
+  a changed value flags the sub-industry and industry documents), the editor's register of 43 companies (`finlit/unlisted/register.json`;
+  ownership "not_checked" where not sure), two rule-based readers measured on the live sources (AMFI's fund-house average AUM: 40 unlisted fund
+  houses, 80 figures a quarter; TRAI's top-five broadband tables: Jio, BSNL and ACT, 8 figures a month), the per-industry files of A12a loaded
+  through the same rules, the light weekday-night job `unlisted` (157 MB, 35 to 42 s measured) and the reasons for the 11 families not built yet
+  (`docs/finlit-ai/UNLISTED.md`). Open: A12a's files; more readers (IRDAI, FADA, RBI, listed-debt results, rating rationales); FinLit AI's search
+  and entity names, the Learn search, A8's coverage and the scorecard (A12b parts 2 and 3); the fact builder reading `figures_for_doc`
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
-- [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11

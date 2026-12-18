@@ -1,0 +1,803 @@
+{
+ "note": "The editor's register of unlisted companies the rule-based readers may write figures for (task #791, 18 Dec 2026). A name a source gives that is not here is logged as unmatched (unlisted_source.unmatched), never added by guess. Ownership is the editor's reading of each company's own disclosures, to be checked against MCA's master data; a per-industry file (docs/learn-deep/unlisted/) with a source replaces it. Companies FinLit's listed universe holds are marked listed at every run and never shown as unlisted. 'foreign_owned' means a foreign group holds the majority; a joint venture with a foreign partner names both parents instead.",
+ "basis": "FinLit editor's register, 18 Dec 2026 (ownership from the companies' own disclosures; not yet checked against MCA master data)",
+ "companies": [
+  {
+   "key": "360-one-asset-management",
+   "name": "360 ONE Asset Management Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "360 ONE WAM Limited",
+   "what": "Asset management company of 360 ONE Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "360 ONE Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "360 ONE Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "angel-one-asset-management",
+   "name": "Angel One Asset Management Company Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Angel One Limited",
+   "what": "Asset management company of Angel One Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Angel One Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Angel One Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "axis-asset-management",
+   "name": "Axis Asset Management Company Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Axis Bank Limited",
+   "what": "Asset management company of Axis Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Axis Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Axis Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "bajaj-finserv-asset-management",
+   "name": "Bajaj Finserv Asset Management Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bajaj Finserv Limited",
+   "what": "Asset management company of Bajaj Finserv Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Bajaj Finserv Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Bajaj Finserv Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "bank-of-india-investment-managers",
+   "name": "Bank of India Investment Managers Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bank of India",
+   "what": "Asset management company of Bank of India Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Bank of India Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Bank of India Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "baroda-bnp-paribas-asset-management",
+   "name": "Baroda BNP Paribas Asset Management India Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bank of Baroda and BNP Paribas",
+   "what": "Asset management company of Baroda BNP Paribas Mutual Fund: runs its mutual fund schemes. A joint venture: Bank of Baroda and BNP Paribas.",
+   "aliases": [
+    "Baroda BNP Paribas Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Baroda BNP Paribas Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "dsp-asset-managers",
+   "name": "DSP Asset Managers Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of DSP Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "DSP Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "DSP Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "edelweiss-asset-management",
+   "name": "Edelweiss Asset Management Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Edelweiss Financial Services Limited",
+   "what": "Asset management company of Edelweiss Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Edelweiss Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Edelweiss Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "franklin-templeton-asset-management-india",
+   "name": "Franklin Templeton Asset Management (India) Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Franklin Templeton",
+   "what": "Asset management company of Franklin Templeton Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Franklin Templeton Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Franklin Templeton Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "hsbc-asset-management-india",
+   "name": "HSBC Asset Management (India) Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "HSBC",
+   "what": "Asset management company of HSBC Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "HSBC Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "HSBC Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "icici-prudential-asset-management",
+   "name": "ICICI Prudential Asset Management Company Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "ICICI Bank Limited and Prudential plc",
+   "what": "Asset management company of ICICI Prudential Mutual Fund: runs its mutual fund schemes. A joint venture: ICICI Bank Limited and Prudential plc.",
+   "aliases": [
+    "ICICI Prudential Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "ICICI Prudential Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "jio-blackrock-asset-management",
+   "name": "Jio BlackRock Asset Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Jio Financial Services Limited and BlackRock",
+   "what": "Asset management company of Jio BlackRock Mutual Fund: runs its mutual fund schemes. A joint venture: Jio Financial Services Limited and BlackRock.",
+   "aliases": [
+    "Jio BlackRock Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Jio BlackRock Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "jm-financial-asset-management",
+   "name": "JM Financial Asset Management Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "JM Financial Limited",
+   "what": "Asset management company of JM Financial Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "JM Financial Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "JM Financial Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "kotak-mahindra-asset-management",
+   "name": "Kotak Mahindra Asset Management Company Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Kotak Mahindra Bank Limited",
+   "what": "Asset management company of Kotak Mahindra Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Kotak Mahindra Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Kotak Mahindra Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "lic-mutual-fund-asset-management",
+   "name": "LIC Mutual Fund Asset Management Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Life Insurance Corporation of India",
+   "what": "Asset management company of LIC Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "LIC Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "LIC Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "mahindra-manulife-investment-management",
+   "name": "Mahindra Manulife Investment Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Mahindra & Mahindra Financial Services Limited and Manulife",
+   "what": "Asset management company of Mahindra Manulife Mutual Fund: runs its mutual fund schemes. A joint venture: Mahindra & Mahindra Financial Services Limited and Manulife.",
+   "aliases": [
+    "Mahindra Manulife Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Mahindra Manulife Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "mirae-asset-investment-managers-india",
+   "name": "Mirae Asset Investment Managers (India) Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Mirae Asset Global Investments",
+   "what": "Asset management company of Mirae Asset Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Mirae Asset Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Mirae Asset Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "motilal-oswal-asset-management",
+   "name": "Motilal Oswal Asset Management Company Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Motilal Oswal Financial Services Limited",
+   "what": "Asset management company of Motilal Oswal Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Motilal Oswal Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Motilal Oswal Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "navi-amc",
+   "name": "Navi AMC Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Navi Technologies Limited",
+   "what": "Asset management company of Navi Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Navi Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Navi Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "nj-asset-management",
+   "name": "NJ Asset Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of NJ Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "NJ Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "NJ Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "pgim-india-asset-management",
+   "name": "PGIM India Asset Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "PGIM",
+   "what": "Asset management company of PGIM India Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "PGIM India Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "PGIM India Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "ppfas-asset-management",
+   "name": "PPFAS Asset Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of PPFAS Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "PPFAS Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "PPFAS Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "quant-money-managers",
+   "name": "Quant Money Managers Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of quant Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "quant Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "quant Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "quantum-asset-management",
+   "name": "Quantum Asset Management Company Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of Quantum Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Quantum Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Quantum Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "sbi-funds-management",
+   "name": "SBI Funds Management Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "State Bank of India and Amundi",
+   "what": "Asset management company of SBI Mutual Fund: runs its mutual fund schemes. A joint venture: State Bank of India and Amundi.",
+   "aliases": [
+    "SBI Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "SBI Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "sundaram-asset-management",
+   "name": "Sundaram Asset Management Company Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Sundaram Finance Limited",
+   "what": "Asset management company of Sundaram Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Sundaram Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Sundaram Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "tata-asset-management",
+   "name": "Tata Asset Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons Private Limited",
+   "what": "Asset management company of Tata Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Tata Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Tata Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "union-asset-management",
+   "name": "Union Asset Management Company Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Union Bank of India",
+   "what": "Asset management company of Union Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Union Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Union Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "whiteoak-capital-asset-management",
+   "name": "WhiteOak Capital Asset Management Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of WhiteOak Capital Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "WhiteOak Capital Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "WhiteOak Capital Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "zerodha-asset-management",
+   "name": "Zerodha Asset Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Zerodha Broking Limited",
+   "what": "Asset management company of Zerodha CASE Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Zerodha CASE Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Zerodha CASE Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "reliance-jio-infocomm",
+   "name": "Reliance Jio Infocomm Limited",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Jio Platforms Limited (Reliance Industries Limited group)",
+   "what": "Mobile, fixed broadband and fixed wireless telecom operator (Jio).",
+   "aliases": [
+    "Reliance Jio",
+    "Jio"
+   ],
+   "source_names": {
+    "trai": [
+     "Reliance Jio Infocomm Ltd",
+     "Reliance Jio Infocomm Limited",
+     "Reliance Jio"
+    ]
+   }
+  },
+  {
+   "key": "bharat-sanchar-nigam",
+   "name": "Bharat Sanchar Nigam Limited",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "Government-owned mobile, fixed line and broadband telecom operator (BSNL).",
+   "aliases": [
+    "BSNL"
+   ],
+   "source_names": {
+    "trai": [
+     "Bharat Sanchar Nigam Ltd",
+     "Bharat Sanchar Nigam Limited",
+     "BSNL"
+    ]
+   }
+  },
+  {
+   "key": "atria-convergence-technologies",
+   "name": "Atria Convergence Technologies Limited",
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Fixed wired broadband provider (ACT Fibernet).",
+   "aliases": [
+    "ACT Fibernet",
+    "ACT"
+   ],
+   "source_names": {
+    "trai": [
+     "Atria Convergence Technologies Ltd",
+     "Atria Convergence Technologies Limited"
+    ]
+   }
+  },
+  {
+   "key": "abakkus-asset-manager",
+   "name": "Abakkus Asset Manager Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of Abakkus Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Abakkus Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Abakkus Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "bandhan-asset-management",
+   "name": "Bandhan Asset Management Company Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Asset management company of Bandhan Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Bandhan Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Bandhan Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "groww-asset-management",
+   "name": "Groww Asset Management Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Asset management company of Groww Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Groww Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Groww Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "helios-capital-asset-management-india",
+   "name": "Helios Capital Asset Management (India) Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of Helios Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Helios Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Helios Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "invesco-asset-management-india",
+   "name": "Invesco Asset Management (India) Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Asset management company of Invesco Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Invesco Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Invesco Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "iti-asset-management",
+   "name": "ITI Asset Management Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Asset management company of ITI Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "ITI Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "ITI Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "old-bridge-asset-management",
+   "name": "Old Bridge Asset Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of Old Bridge Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Old Bridge Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Old Bridge Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "samco-asset-management",
+   "name": "Samco Asset Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Asset management company of Samco Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Samco Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Samco Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "taurus-asset-management",
+   "name": "Taurus Asset Management Company Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of Taurus Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Taurus Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Taurus Mutual Fund"
+    ]
+   }
+  },
+  {
+   "key": "trust-asset-management",
+   "name": "Trust Asset Management Private Limited",
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Asset management company of Trust Mutual Fund: runs its mutual fund schemes.",
+   "aliases": [
+    "Trust Mutual Fund"
+   ],
+   "source_names": {
+    "amfi": [
+     "Trust Mutual Fund"
+    ]
+   }
+  }
+ ],
+ "listed_names": {
+  "note": "Names a source uses for a company whose shares are listed (a fund house's mutual fund name): each is checked against FinLit's listed universe at every run, so the source's row counts as listed, not as unmatched. Never stored in the unlisted tables.",
+  "amfi": {
+   "HDFC Mutual Fund": "HDFC Asset Management Company Limited",
+   "Nippon India Mutual Fund": "Nippon Life India Asset Management Limited",
+   "UTI Mutual Fund": "UTI Asset Management Company Limited",
+   "Aditya Birla Sun Life Mutual Fund": "Aditya Birla Sun Life AMC Limited",
+   "Canara Robeco Mutual Fund": "Canara Robeco Asset Management Company Limited",
+   "Shriram Mutual Fund": "Shriram Asset Management Company Limited"
+  }
+ }
+}
