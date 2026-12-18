@@ -12,6 +12,9 @@ for the disk. The growth is the website's own in-memory data, and nothing showed
   objects of FinLit classes), each sized by sampling a few entries to three levels and scaling by its length: an estimate to RANK them, not an
   exact figure. The biggest HOLDERS_TOP are kept with their code names (module.name), the last HOLDERS_KEEP snapshots in Redis, so two
   snapshots hours apart show which one grows. Code names only: never a key, a value, a member or an address.
+- census() (since the first live readings of 18 Dec 2026): the module holders added up to about 70 MB while the process held 300 to 580 MB
+  ten minutes after a start, so each hourly snapshot also counts every object the garbage collector tracks by type (module.class), and the
+  holders scan also looks into the website's app.state (watch_root). Type names and counts only.
 """
 from __future__ import annotations
 
@@ -34,6 +37,8 @@ HOLDERS_KEEP = 48            # two days of hourly snapshots
 HOLDERS_TOP = 12
 SAMPLE_N = 8                 # entries looked at per container and level (8 x 3 levels: about 30 ms for the whole website, measured)
 DEPTH = 3
+CENSUS_TOP = 15
+CENSUS_SAMPLE = 200
 MB = 1048576.0
 
 
@@ -122,47 +127,113 @@ def _length(v: Any) -> Optional[int]:
         return None
 
 
-def holders(modules: Optional[Dict[str, Any]] = None, top: int = HOLDERS_TOP, prefix: str = "finlit") -> List[Dict[str, Any]]:
-    """The biggest module-level holders of FinLit's modules: [{"name": "module.attr", "mb": estimate, "n": entries}], biggest first."""
+ROOTS: Dict[str, Any] = {}    # objects outside the modules to look into too, by name (api.py: "app.state"); see watch_root
+
+
+def watch_root(name: str, obj: Any) -> None:
+    """Look into obj's attributes as holders too (the website's app.state is not a module global, so the scan of modules misses it)."""
+    ROOTS[name] = obj
+
+
+def _attrs(obj: Any) -> List[Any]:
+    state = getattr(obj, "_state", None)          # starlette's State keeps its attributes in _state
+    if isinstance(state, dict):
+        return list(state.items())
+    try:
+        return list(vars(obj).items())
+    except TypeError:
+        return []
+
+
+def holders(modules: Optional[Dict[str, Any]] = None, top: int = HOLDERS_TOP, prefix: str = "finlit",
+            roots: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    """The biggest holders of FinLit's modules and of the watched roots: [{"name": "module.attr", "mb": estimate, "n": entries}], biggest
+    first; an object of a FinLit class found in a root (the Store, say) is looked into one level more, attribute by attribute."""
     found: List[Dict[str, Any]] = []
     seen: set = set()
+
+    def consider(name: str, attr: str, v: Any, expand: bool = False) -> None:
+        if id(v) in seen or attr.startswith("__") or isinstance(v, (ModuleType, type)):
+            return                  # a module is never read: one named lazily (finlit/lazymod.py) would load on the first attribute read
+        info = getattr(v, "cache_info", None)
+        if callable(info) and hasattr(v, "cache_clear"):       # an lru_cache: its entries are not reachable, only their count
+            try:
+                found.append({"name": name, "mb": None, "n": info().currsize})
+            except Exception:   # noqa: BLE001
+                pass
+            seen.add(id(v))
+            return
+        plain = type(v).__module__.startswith(prefix) and hasattr(v, "__dict__")
+        if expand and plain:
+            seen.add(id(v))
+            for a, sub in _attrs(v):
+                consider(f"{name}.{a}", a, sub)
+            return
+        if not (isinstance(v, (dict, list, set, frozenset, deque)) or plain):
+            return
+        seen.add(id(v))
+        mb = approx_size(v) / MB
+        if mb >= 0.05:
+            found.append({"name": name, "mb": round(mb, 1), "n": _length(v)})
+
     mods = sys.modules if modules is None else modules
     for mname, mod in list(mods.items()):
-        if not (mname == prefix or mname.startswith(prefix + ".")) or mod is None:
+        if not (mname == prefix or mname.startswith(prefix + ".")) or mod is None or mname == __name__:
             continue
         try:
             attrs = list(vars(mod).items())
         except TypeError:
             continue
         for attr, v in attrs:
-            if id(v) in seen or attr.startswith("__") or isinstance(v, (ModuleType, type)):
-                continue            # a module is never read: one named lazily (finlit/lazymod.py) would load on the first attribute read
-            info = getattr(v, "cache_info", None)
-            if callable(info) and hasattr(v, "cache_clear"):       # an lru_cache: its entries are not reachable, only their count
-                try:
-                    found.append({"name": f"{mname}.{attr}", "mb": None, "n": info().currsize})
-                except Exception:   # noqa: BLE001
-                    pass
-                seen.add(id(v))
-                continue
-            plain = type(v).__module__.startswith(prefix) and hasattr(v, "__dict__")
-            if not (isinstance(v, (dict, list, set, frozenset, deque)) or plain):
-                continue
-            seen.add(id(v))
-            mb = approx_size(v) / MB
-            if mb >= 0.05:
-                found.append({"name": f"{mname}.{attr}", "mb": round(mb, 1), "n": _length(v)})
+            consider(f"{mname}.{attr}", attr, v)
+    for rname, root in list((ROOTS if roots is None else roots).items()):
+        for attr, v in _attrs(root):
+            consider(f"{rname}.{attr}", attr, v, expand=True)
     sized = sorted((f for f in found if f["mb"] is not None), key=lambda f: -f["mb"])[:top]
     caches = sorted((f for f in found if f["mb"] is None), key=lambda f: -(f["n"] or 0))[:top]
     return sized + [c for c in caches if (c["n"] or 0) >= 100]
 
 
-def snapshot(now: Optional[float] = None) -> Dict[str, Any]:
+def census(top: int = CENSUS_TOP) -> Dict[str, Any]:
+    """Every object the garbage collector tracks (containers and class instances: dicts, lists, records, models), counted by type, with an
+    estimated MB from the shallow size of up to CENSUS_SAMPLE of each type (what a type holds is counted under its own types). About 150 ms
+    for 3.5 million live blocks, measured; once an hour. Strings, bytes and numbers are not tracked by the collector and are not counted."""
+    import gc
+    from collections import Counter
+    objs = gc.get_objects()
+    try:
+        counts: Counter = Counter(type(o) for o in objs)
+        size: Dict[type, List[int]] = {}
+        for o in objs:
+            t = type(o)
+            got = size.setdefault(t, [])
+            if len(got) < CENSUS_SAMPLE:
+                try:
+                    got.append(sys.getsizeof(o))
+                except TypeError:
+                    pass
+        tracked = len(objs)
+    finally:
+        del objs
+    rows = []
+    for t, n in counts.most_common(top):
+        got = size.get(t) or [0]
+        rows.append({"type": f"{t.__module__}.{t.__qualname__}", "n": n, "mb": round(n * (sum(got) / len(got)) / MB, 1)})
+    return {"tracked": tracked, "types": rows, "uncollected": len(gc.garbage), "gcCounts": list(gc.get_count())}
+
+
+def snapshot(now: Optional[float] = None, with_census: bool = True) -> Dict[str, Any]:
     t0 = time.perf_counter()
     top = holders()
+    t1 = time.perf_counter()
+    objects = census() if with_census else None
     p = process(now=now)
-    return {"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "upMin": p.get("webUpMin"), "rssMb": p.get("webRssMb"),
-            "swapMb": p.get("webSwapMb"), "pyBlocksK": p.get("pyBlocksK"), "scanMs": round((time.perf_counter() - t0) * 1000), "top": top}
+    out = {"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "upMin": p.get("webUpMin"), "rssMb": p.get("webRssMb"),
+           "swapMb": p.get("webSwapMb"), "pyBlocksK": p.get("pyBlocksK"), "scanMs": round((t1 - t0) * 1000), "top": top}
+    if objects is not None:
+        out["objects"] = objects
+        out["censusMs"] = round((time.perf_counter() - t1) * 1000)
+    return out
 
 
 async def keep(redis: Any, snap: Dict[str, Any]) -> None:

@@ -55,7 +55,8 @@ def test_holders_rank_the_biggest_containers_and_objects_by_code_name_only():
 def test_the_scan_never_loads_a_lazily_named_module():
     """finlit/lazymod.py names anthropic, openai and numpy lazily; one attribute read would load them (about 100 MB): the scan reads none."""
     probe = ("import sys\nfrom finlit.lazymod import lazy\nimport types\nm = types.ModuleType('finlit.probe')\nm.np = lazy('colorsys')\n"
-             "m.box = {'mod': m.np}\nsys.modules['finlit.probe'] = m\nfrom finlit import webmem\nwebmem.holders()\n"
+             "m.box = {'mod': m.np}\nsys.modules['finlit.probe'] = m\nfrom finlit import webmem\nwebmem.watch_root('r', m)\nwebmem.holders()\n"
+             "webmem.census()\n"
              "print(type(sys.modules['colorsys']).__name__)")
     out = subprocess.run([sys.executable, "-c", probe], cwd=BACKEND, env=dict(os.environ, PYTHONPATH=str(BACKEND)), capture_output=True, text=True,
                          timeout=60)
@@ -65,7 +66,7 @@ def test_the_scan_never_loads_a_lazily_named_module():
 
 def test_a_snapshot_is_quick_and_carries_the_process_figures():
     snap = W.snapshot()
-    assert {"t", "upMin", "rssMb", "pyBlocksK", "scanMs", "top"} <= set(snap)
+    assert {"t", "upMin", "rssMb", "pyBlocksK", "scanMs", "top", "objects", "censusMs"} <= set(snap)
     assert snap["scanMs"] < 2000 and isinstance(snap["top"], list)
     json.dumps(snap)
 
@@ -103,3 +104,34 @@ def test_the_watch_keeps_a_holders_snapshot_beside_the_samples(tmp_path, monkeyp
 def test_live_samples_carry_the_website_figures():
     s = H.HostSampler().sample()
     assert "pyBlocksK" in s and "webUpMin" in s
+
+
+def test_the_census_counts_tracked_objects_by_type_with_names_only():
+    class Row:
+        pass
+
+    Row.__module__ = "finlit.fake"
+    keep = [Row() for _ in range(60000)]                          # the most numerous FinLit type in the process
+    out = W.census(top=40)
+    rows = {r["type"]: r for r in out["types"]}
+    assert rows["finlit.fake.test_the_census_counts_tracked_objects_by_type_with_names_only.<locals>.Row"]["n"] >= 60000
+    assert out["tracked"] >= 60000 and set(out["types"][0]) == {"type", "n", "mb"}
+    assert isinstance(out["uncollected"], int) and len(out["gcCounts"]) == 3
+    del keep
+
+
+def test_a_watched_root_is_looked_into_and_a_finlit_object_in_it_attribute_by_attribute():
+    class Store:
+        pass
+
+    class State:
+        pass
+
+    Store.__module__ = "finlit.fake"
+    st = Store()
+    st._rows = {i: "r" * 500 for i in range(4000)}
+    state = State()
+    state._state = {"store": st, "cache": {i: b"c" * 800 for i in range(3000)}, "small": 1}
+    names = [h["name"] for h in W.holders(modules={}, roots={"app.state": state})]
+    assert set(names[:2]) == {"app.state.cache", "app.state.store._rows"}
+    assert "app.state.small" not in names
