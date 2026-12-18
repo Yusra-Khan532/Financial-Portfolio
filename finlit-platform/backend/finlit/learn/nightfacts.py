@@ -20,6 +20,7 @@ import hashlib
 import json
 import logging
 import time
+from datetime import date
 from typing import Any, Dict, List, Optional
 
 from .. import jsonx
@@ -197,7 +198,7 @@ async def run(pool, docs: Optional[List[Dict[str, Any]]] = None, budget_s: float
                            fingerprint = EXCLUDED.fingerprint, digest = EXCLUDED.digest,
                            moved = CASE WHEN $9 THEN EXCLUDED.moved ELSE doc_facts.moved END,
                            moved_at = CASE WHEN $9 THEN now() ELSE doc_facts.moved_at END, made_at = now()""",
-                    d["doc_id"], f["level"], f["group"], f["as_of"], jsonx.dumps(f).decode(), jsonx.dumps(fp).decode(), digest(fp),
+                    d["doc_id"], f["level"], f["group"], date.fromisoformat(f["as_of"]) if f.get("as_of") else None, jsonx.dumps(f).decode(), jsonx.dumps(fp).decode(), digest(fp),
                     jsonx.dumps(what).decode(), bool(what))
                 counts["built"] += 1
                 counts["moved"] += bool(what)
