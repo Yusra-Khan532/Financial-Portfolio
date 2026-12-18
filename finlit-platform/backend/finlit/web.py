@@ -8,8 +8,10 @@ Unknown paths fall back to the app shell so client-side routes (/stocks/TCS) wor
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import mimetypes
+import re
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -129,6 +131,36 @@ def precompressed(copies: Dict[str, Path], rel: str, accept_encoding: str) -> Op
     return copies.get(rel) if _accepts_br(accept_encoding) else None
 
 
+def critical_plan(root: Path) -> Optional[dict]:
+    """S6 (task #666): which pages have their own first style sheet (frontend/scripts/critical-css.mjs writes critical-css.json in the build); None
+    when the build has none, or the file is not what this code reads (then every page links the whole sheet, as before)."""
+    try:
+        plan = json.loads((root / "critical-css.json").read_text(encoding="utf-8"))
+        routes = [(re.compile(r["path"]), r["sheet"]) for r in plan["routes"]]
+        full, later = plan["full"], plan["later"]
+        if not all(isinstance(x, str) and x.startswith("/assets/") for x in [full, later] + [sheet for _, sheet in routes]):
+            return None
+        return {"full": full, "later": later, "routes": routes}
+    except (OSError, ValueError, KeyError, TypeError, re.error):
+        return None
+
+
+def critical_shell(html: str, plan: Optional[dict], path: str) -> str:
+    """S6 (task #666): on a page with its own first sheet, the page links that sheet, then the whole sheet without holding the first paint
+    (media="print", turned on by css-later.js the moment it runs). The whole sheet comes after the page's own, so once it is in every rule wins
+    exactly where it did before (scripts/critical-css.mjs says why). Any other page, or a shell that does not link the whole sheet as the build
+    wrote it, is sent unchanged."""
+    if not plan:
+        return html
+    sheet = next((s for rx, s in plan["routes"] if rx.match(path)), None)
+    whole = f'<link rel="stylesheet" crossorigin href="{plan["full"]}">'
+    if sheet is None or html.count(whole) != 1:
+        return html
+    return html.replace(whole, f'<link rel="stylesheet" crossorigin href="{sheet}">'
+                               f'<link rel="stylesheet" crossorigin href="{plan["full"]}" media="print" data-css-later>'
+                               f'<script src="{plan["later"]}" async></script>', 1)
+
+
 def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> bool:
     """Add the sitemap and the catch-all website route. Call last, after every /api route exists. Returns False when there is no build.
     `archive`: where old build files are kept after a deploy (task #682, finlit/asset_archive.py); this build's files are added to it now."""
@@ -139,6 +171,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
     if archive is not None:
         asset_archive.archive_build(root / "assets", archive)
     copies = brotli_copies(root)   # S6 (task #666)
+    plan = critical_plan(root)     # S6 (task #666): each page's own first style sheet
     shell: dict = {"mtime": 0.0, "text": ""}
 
     def shell_text() -> str:
@@ -361,10 +394,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return Response("FinLit is busy for a moment. Please try this page again in two minutes.\n", status_code=503, media_type="text/plain",
                             headers={"Retry-After": str(BUSY_RETRY_AFTER_S), "Cache-Control": "no-store", **SITE_HEADERS})
         if r is None:
+            if plan and any(rx.match(request.url.path) for rx, _ in plan["routes"]):   # S6: the plain shell with the page's own first sheet
+                return Response(critical_shell(shell_text(), plan, request.url.path), media_type="text/html", headers=headers)
             return FileResponse(index, headers=headers)
         if r.robots == "noindex":
             headers["X-Robots-Tag"] = "noindex, nofollow"
-        return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
+        return Response(critical_shell(seo.inject(shell_text(), r), plan, request.url.path), status_code=r.status, media_type="text/html", headers=headers)
 
     async def markdown_copy(request: Request, p: str) -> Response:
         """Task #678: a public page's own crawler text as Markdown (finlit/seo_md.py), at its address with ".md" added. Only a page answering

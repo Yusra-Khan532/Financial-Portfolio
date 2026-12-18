@@ -91,3 +91,47 @@ def test_the_server_build_writes_the_brotli_copies():
     docker = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text()
     assert "node scripts/precompress.mjs dist/assets" in docker
     assert docker.index("vite build") < docker.index("precompress.mjs") < docker.index("COPY --from=web /web/dist ./web")
+
+
+def _plan_site(tmp_path, plan: str):
+    (tmp_path / "assets").mkdir(exist_ok=True)
+    (tmp_path / "index.html").write_text('<html><head><title>x</title><link rel="stylesheet" crossorigin href="/assets/frontend-a1.css"></head>'
+                                         '<body><div id="root"></div></body></html>')
+    (tmp_path / "critical-css.json").write_text(plan)
+    app = FastAPI()
+    assert mount_frontend(app, tmp_path)
+    return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
+
+
+PLAN = ('{"full": "/assets/frontend-a1.css", "later": "/assets/css-later-b2.js", "routes": ['
+        '{"name": "home", "path": "^/$", "sheet": "/assets/critical-home-c3.css"},'
+        '{"name": "company", "path": "^/stocks/[^/]+/?$", "sheet": "/assets/critical-company-d4.css"}]}')
+
+
+async def test_a_page_with_its_own_first_sheet_links_it_then_the_whole_sheet_after_it(tmp_path):
+    """S6 (task #666): the page's own sheet first, then the whole sheet (not holding the first paint, turned on by css-later.js); the whole sheet
+    after the page's own keeps every rule winning where it did (frontend/scripts/critical-css.mjs)."""
+    site = _plan_site(tmp_path, PLAN)
+    for path, sheet in (("/", "critical-home-c3"), ("/stocks/TCS", "critical-company-d4")):
+        html = (await site.get(path)).text
+        own, whole = html.index(f'<link rel="stylesheet" crossorigin href="/assets/{sheet}.css">'), html.index(
+            '<link rel="stylesheet" crossorigin href="/assets/frontend-a1.css" media="print" data-css-later>')
+        assert own < whole < html.index('<script src="/assets/css-later-b2.js" async></script>')
+        assert html.count("frontend-a1.css") == 1
+    for path in ("/screener", "/stocks/TCS/extra", "/glossary/pe-ratio"):        # every other page: the whole sheet, as before
+        html = (await site.get(path)).text
+        assert '<link rel="stylesheet" crossorigin href="/assets/frontend-a1.css">' in html and "critical-" not in html and "data-css-later" not in html
+
+
+async def test_a_missing_or_odd_plan_leaves_every_page_on_the_whole_sheet(tmp_path):
+    for plan in ("", "{", '{"full": "https://elsewhere.example/x.css", "later": "/assets/l.js", "routes": []}',
+                 '{"full": "/assets/frontend-a1.css", "later": "/assets/l.js", "routes": [{"path": "(", "sheet": "/assets/c.css"}]}'):
+        site = _plan_site(tmp_path, plan)
+        html = (await site.get("/")).text
+        assert '<link rel="stylesheet" crossorigin href="/assets/frontend-a1.css">' in html and "data-css-later" not in html, plan
+
+
+def test_the_server_build_writes_the_first_sheets_before_the_brotli_copies():
+    from pathlib import Path
+    docker = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text()
+    assert docker.index("vite build") < docker.index("node scripts/critical-css.mjs dist") < docker.index("node scripts/precompress.mjs dist/assets")
