@@ -265,6 +265,8 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B1b our question vector live (F4 part 2): built (task #808): the document search uses our own bge-small question vector when there is no
   Perplexity key or the question-vector mode is local, under the memory switch OWN_QUERY_VECTORS (82 MB a worker, 3.8 ms a question, measured).
   Open: the switch on once the memory allows (one shared process after the bigger server); the mode to local at an equal weekly page hit
+- [ ] F4 part 3 our passage vectors: built (task #809): with the passage-vector mode local, doc-index sends nothing to Perplexity and the search
+  reads our vectors with our question vector. Open: switching the mode at an equal weekly page hit; then Perplexity's key removable (F8)
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards

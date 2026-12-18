@@ -341,14 +341,25 @@ async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optio
     return [r["link"] for r in rows]
 
 
-def own_query_first() -> bool:
-    """Task #808 (B1b): the question-vector AI mode (task #794, finlit/ai_modes.py) is local or off, or outside AI is off. Before that switch is
-    deployed, never: Perplexity's vector stays whenever its key is set."""
+def _local(feature: str) -> bool:
     try:
         from .. import ai_modes
-    except ImportError:
+    except ImportError:                      # before task #794's switch is deployed: today's behaviour
         return False
-    return not ai_modes.outside("query_vector")
+    return not ai_modes.outside(feature)
+
+
+def own_query_first() -> bool:
+    """Task #808 (B1b): the question-vector AI mode (task #794, finlit/ai_modes.py) is local or off, or outside AI is off; task #809 (F4 part 3):
+    also when the passage-vector mode is, since Perplexity's question vector cannot search passages that only have our vectors. Before that
+    switch is deployed, never: Perplexity's vector stays whenever its key is set."""
+    return _local("query_vector") or _local("passage_vectors")
+
+
+def own_passages_only() -> bool:
+    """Task #809 (F4 part 3, NO-API.md row 5): the passage-vector AI mode is local or off: doc-index no longer sends passages to Perplexity; our own
+    vectors (job own-embed, B1) are the passages' meaning. Perplexity's stored vectors are kept as they are."""
+    return _local("passage_vectors")
 
 
 async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None, kinds: Optional[Sequence[str]] = None, since: Optional[Any] = None,
@@ -442,6 +453,8 @@ async def has_work(store: Any, key: str) -> bool:
     async with store.pool.acquire() as conn:
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM document_pages WHERE passages_at IS NULL)"):
             return True
+        if own_passages_only():              # task #809: no Perplexity embedding in local mode (our vectors come from own-embed)
+            return False
         return bool(key) and bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 FROM doc_passages WHERE {PENDING})"))   # nosec B608 - a constant
 
 
@@ -450,7 +463,12 @@ async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 400)
     started = time.monotonic()
     made = await index_missing(store, limit=limit, deadline=started + max_minutes * 60 * 0.4)
     left = max(1.0, max_minutes - (time.monotonic() - started) / 60)
-    emb = await embed_pending(store, key, max_minutes=left, max_docs=limit)
+    if own_passages_only():
+        # task #809 (F4 part 3): the passage-vector mode is local: the passages are cut (the keyword search's step) and their meaning comes
+        # from FinLit's own vectors (job own-embed); nothing is sent to Perplexity
+        emb: Dict[str, Any] = {"skipped": "the passage-vector AI mode is local: FinLit's own vectors (job own-embed) are the passages' meaning"}
+    else:
+        emb = await embed_pending(store, key, max_minutes=left, max_docs=limit)
     status = "partial" if emb.get("error") else "ok"     # the passages (keyword search) are the essential step; their meaning is the optional one
     return {"status": status, **({"reason": emb["error"]} if emb.get("error") else {}), "indexed": made, "embedded": emb, "totals": await stats(store),
             "seconds": round(time.monotonic() - started, 1)}
