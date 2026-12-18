@@ -16,7 +16,9 @@ export const recents = {
 
 export function useMyCompanies() {
   const { user } = useAuth();
-  const q = useQuery<{ companies: MyCompany[] }, ApiError>({ queryKey: ["my-companies"], queryFn: () => apiGet("/api/me/companies"), enabled: !!user, staleTime: 300_000, retry: false });
+  // task #660 (01-n2): the layout reads this list and the Dashboard reads it again once its page code arrives; after an error answer the second
+  // reader asked the server a second time (GET /api/me/companies twice on one open). An answer, good or not, now serves every reader of the page.
+  const q = useQuery<{ companies: MyCompany[] }, ApiError>({ queryKey: ["my-companies"], queryFn: () => apiGet("/api/me/companies"), enabled: !!user, staleTime: 300_000, retry: false, retryOnMount: false });
   const symbols = useMemo(() => {
     const out: string[] = [];
     for (const s of [...(q.data?.companies || []).map((c) => c.symbol), ...recents.get()]) if (!out.includes(s)) out.push(s);

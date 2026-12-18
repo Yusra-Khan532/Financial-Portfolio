@@ -188,7 +188,7 @@ export function AlertsBody({ d, h }: { d: AlertsData; h: Held }) {
             <tbody>{list.slice(0, SHOW).map((g) => (
               <tr key={g.key} className="fd-clk" tabIndex={0} onClick={() => open(g.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(g.key); } }}>
                 <td className="l"><span className={tagCls(g.kind)}>{KIND_TAG[g.kind]}</span></td>
-                <td className="l"><span className="fd-nm"><b>{labelOf(g, h)}</b>{nameOf(g, h) && <small>{nameOf(g, h)}</small>}</span></td>
+                <td className="l"><span className="fd-nm"><b>{labelOf(g, h)}</b>{nameOf(g, h) && <small title={nameOf(g, h) || undefined}>{nameOf(g, h)}</small>}</span></td>
                 <td className="l"><What g={g} /></td>
                 <td className="fd-hs"><Hold g={g} h={h} /></td>
                 <td className="fd-fa">{whenWord(g.at)}</td>

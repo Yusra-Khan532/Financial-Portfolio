@@ -31,6 +31,7 @@ import { GlobalBody, GlobalTools, useGlobalNote } from "../components/dashboard/
 import { HeatBody, HeatTools, heatNote, useHeat } from "../components/dashboard/fd/Heat";   // task #616 (pack 11): Index heatmap
 import type { MoneyTab } from "../lib/fdMoney";
 import "../components/dashboard/fd/fd.css";
+import "../styles/dash660z.css";   // task #660 part Z: the Dashboard rows still open after task #748 (scoped to .fd and .fd-tok)
 import { useUniverse, type Row } from "../lib/screener";
 import { useWatchlist, watch } from "../lib/watchlist";
 import { useMyCompanies } from "../lib/mycompanies";
@@ -273,7 +274,8 @@ export function Dashboard() {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const el = document.getElementById("fd-" + id), bar = document.getElementById("fd-sbar");
       if (!el) return;
-      const off = (bar ? bar.getBoundingClientRect().height : 0) + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ui-header-h")) || 58) + 16;
+      // task #660 (01-g1): on a phone held sideways the section bar does not stick (dash660z.css), so it takes no room under the header
+      const off = (bar && getComputedStyle(bar).position === "sticky" ? bar.getBoundingClientRect().height : 0) + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ui-header-h")) || 58) + 16;
       window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: "smooth" });
       el.classList.remove("fd-flash"); void el.offsetWidth; el.classList.add("fd-flash");
     }));

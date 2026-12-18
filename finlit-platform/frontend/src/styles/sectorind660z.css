@@ -1,0 +1,12 @@
+/* Task #660 part Z (the UI/UX pack of 13 Dec 2026, row 16-ph4): the industry and sector page (/sectors/:slug, SectorIndustryPage; task #753 rebuilt
+   only /sectors and /sectors/rotation). On a phone its links were 17 to 18 px tall: the breadcrumb, the sub-industry links and "Open Sector
+   Rotation →". Each gets a 24 px or taller tap area from padding that a matching negative margin takes back, so nothing on the page moves.
+   Scoped to the page's own root (.spx-secp, pages/SectorIndustry.tsx); loaded after sectors-premium.css. */
+html .wrap.sx.sp.sx-new.spx-secp .spx-crumb a { display: inline-block; padding-block: 4px; margin-block: -4px; }
+html .wrap.sx.sp.sx-new.spx-secp .spx-indl li a { padding-block: 4px; margin-block: -4px; }
+html .wrap.sx.sp.sx-new.spx-secp .spx-ss-link { display: inline-block; padding-block: 4px; margin-block: -4px; }
+/* The page's i buttons (18 x 18 with a 1 px border) take phone310.css's 44 px tap area from a ::after at inset -13px, which sits inside the border:
+   16 + 13 + 13 = 42 px measured. One more pixel each side makes it 44 on a phone, on this page only. */
+@media (max-width: 860px) {
+  html .wrap.sx.sp.sx-new.spx-secp .sp-i::after { inset: -14px; }
+}

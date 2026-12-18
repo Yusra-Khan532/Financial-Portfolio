@@ -42,10 +42,11 @@ export function FdCustomise({ layout, onChange, onDone }: { layout: FdLayout; on
         const on = !layout.hidden.includes(b.id), folded = layout.collapsed.includes(b.id);
         return (
           <div key={b.id} className={"fd-tgl" + (on ? "" : " off")} data-id={b.id}>
-            <span><b>{fdNo(b.id)}</b> {b.title}</span>
+            {/* task #660 (01-ab4): the section's name is the switch's label (its name keeps the section's words, "Show Alerts"), so a tap on the name turns the section on or off */}
+            <label htmlFor={"fd-sw-" + b.id}><b>{fdNo(b.id)}</b> {b.title}</label>
             <span className="fd-tgl-c">
               <button type="button" className="fd-btn fd-sm fd-ghost" onClick={() => fold(b.id)} aria-pressed={folded} disabled={!on}>{folded ? "Starts folded" : "Starts open"}</button>
-              <button type="button" role="switch" className="fd-sw" aria-checked={on} aria-label={`Show ${b.title}`} onClick={() => toggle(b.id)} />
+              <button type="button" role="switch" className="fd-sw" id={"fd-sw-" + b.id} aria-checked={on} aria-label={`Show ${b.title}`} onClick={() => toggle(b.id)} />
             </span>
           </div>);
       })}

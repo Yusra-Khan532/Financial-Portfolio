@@ -9,14 +9,8 @@ import { MAX_MOVE, largest } from "./markets";
 import { dateFormat } from "./format";
 
 // ---------------------------------------------------------------------------------------------------------------- greeting
-const cap = (s: string) => (s ? s[0].toLocaleUpperCase("en-IN") + s.slice(1) : s);
-/** The member's first name with a capital letter ("pranjal kumar" is "Pranjal"); the part of the email before the @ when no name was given; "" when neither exists. */
-export function firstName(name?: string | null, email?: string | null): string {
-  const n = (name || "").trim().split(/\s+/)[0] || "";
-  if (n) return cap(n);
-  const e = (email || "").split("@")[0].split(/[._+-]/)[0].replace(/\d+/g, "");
-  return cap(e);
-}
+/** The member's first name with a capital letter: kept in lib/personName.ts (task #660, 01-6), so the home page can use it without these helpers. */
+export { firstName } from "./personName";
 export const greetingWord = (hour: number) => (hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening");
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
