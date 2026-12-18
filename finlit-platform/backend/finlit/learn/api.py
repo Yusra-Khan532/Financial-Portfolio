@@ -29,12 +29,13 @@ from .. import jsonx
 from .. import macro as macro_mod
 from .. import flows as flows_mod
 from .. import p2a_flags
-from ..auth.routes import Ctx, fail, secure_ctx
+from ..auth.routes import Ctx, admin_ctx, fail, secure_ctx
 from ..auth.service import current
-from . import access, chunker, content, live, loader, tree
+from . import access, chunker, content, figures, live, loader, tree
 from . import search as piece_search
 
 router = APIRouter(prefix="/api/learn")
+admin = APIRouter(prefix="/api/admin/learn")       # task #764: the deep reports' live figures and the section versions (administrators)
 FLAG = "learn_docs"
 DISCLAIMER = "Information only, not investment advice."
 WPM = 230                      # spec 6.3: prose at 230 words a minute, plus 2 seconds per table row
@@ -118,9 +119,12 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
         if r["held"]:
             s["held"] = True
         secs.append(s)
-    return {"doc_id": doc_id, "title": head["title"] or head["name"], "eb": built.get("eb") or head["eyebrow"], "sub": built.get("sub"),
-            "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
-            "as_of": built.get("as_of"), "questions": built.get("questions") or []}
+    out = {"doc_id": doc_id, "title": head["title"] or head["name"], "eb": built.get("eb") or head["eyebrow"], "sub": built.get("sub"),
+           "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
+           "as_of": built.get("as_of"), "questions": built.get("questions") or []}
+    if figures.has_marks(out):      # task #764 (plan A5): a deep report's price-moved figures from the night's figures (the ones FinLit AI read)
+        figures.fill_doc(out, await figures.read(conn, doc_id), built.get("as_of"))
+    return out
 
 
 async def _last_visit(conn, user_id: Optional[str], doc_id: str) -> Optional[datetime]:
@@ -853,3 +857,21 @@ def chips(args: Dict[str, Any]) -> List[Dict[str, str]]:
     if not out and not named:      # task #760: no section named: the pieces of this doc the question found, else the doc
         out = [c for c in piece_chips(q) if c["to"].split("?")[0].split("#")[0] == d["slug"]]
     return out or [{"to": d["slug"], "label": f"From {built['title']}"}]
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #764 (plan A5)
+@admin.get("/versions")
+async def admin_versions(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Section versions measured now (rows, old rows, sizes, the archive), the last nightly run's result (and what it took out while the switch
+    learn_version_trim is on), and each deep report's live figures: the date they are of and when they were worked out."""
+    from . import versions
+    async with request.app.state.store.pool.acquire() as conn:
+        now = await versions.measure(conn)
+        last = await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", versions.META_KEY)
+        figs = await conn.fetch("SELECT doc_id, industry, as_of, made_at, (SELECT count(*) FROM jsonb_object_keys(figures -> 'companies')) AS companies "
+                                "FROM doc_figures ORDER BY doc_id")
+        switch = await versions.switch_on(conn)
+    return _json({"switch": switch, "now": now, "lastNight": jsonx.loads(last) if isinstance(last, (str, bytes)) else last,
+                  "figures": [{"docId": r["doc_id"], "industry": r["industry"], "asOf": r["as_of"].isoformat() if r["as_of"] else None,
+                               "madeAt": r["made_at"].isoformat(), "companies": r["companies"]} for r in figs]},
+                 headers={"Cache-Control": "no-store"})

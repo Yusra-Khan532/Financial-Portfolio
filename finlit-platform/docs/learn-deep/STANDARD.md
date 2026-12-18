@@ -7,11 +7,13 @@ A deep report replaces an industry's Full report (`?view=full`) in place: same a
 ## How a report is made
 1. **Facts:** `python scripts/deep_report_facts.py <doc_id>` writes `docs/learn-deep/facts/<doc_id>.json`. It holds FinLit's own data for the industry (every company's size, valuation, ratios and returns; the last five quarters and five years of the largest 25; sums, medians, shares and growth rates already worked out), plus the text of the doc's current Quick view and Full report. That text is the team's analyst-written pack v44, with dated official figures and company statements.
 2. **Writing:** the report is written from that file only. **A number may appear only if it is in the fact file**, as a value, a display text or inside the pack text. Nothing comes from memory, another website or a guess. A useful number that is missing is added to the fact builder first.
-3. **Audit:** `python scripts/deep_report_audit.py backend/finlit/learn/data/deep/<doc_id>.json` must print PASS. It runs:
+3. **Live figures (task #764, plan A5):** `python scripts/deep_report_live.py backend/finlit/learn/data/deep/<doc_id>.json --write --report out.txt` marks every figure that moves with share prices (see "Live figures" below). Read `out.txt`: it lists the figures it did not mark and the ranking sentences it kept as written; mark by hand any it missed (the converter is careful, not complete).
+4. **Audit:** `python scripts/deep_report_audit.py backend/finlit/learn/data/deep/<doc_id>.json` must print PASS. It runs:
    - the site's own pre-publish checks on every section;
    - the depth rules below;
-   - the number check: every figure is traced to the fact file.
-4. **Review:** the team reads the pilot reports before the roll-out.
+   - the number check: every figure is traced to the fact file;
+   - the live figure check: every mark can be filled, and filled with the fact file's figures it reads exactly as written.
+5. **Review:** the team reads the pilot reports before the roll-out.
 
 ## Sections (in this order; `key` · title · access · least words of prose, tables not counted)
 | # | key | Title | Access | Prose | What it holds |
@@ -55,3 +57,11 @@ Whole report: at least 5,000 words of prose (about 5,500-7,000 is the aim) and a
   - `lenses` tags each section for the Full report's "Read as" row (the readers: new, long, active, analyst, fund; "all" on the highlights). The pilot uses one fixed map, written by `scripts/deep_report_lenses.py`:
     key all, long, active, analyst, fund, new · overview new, long, analyst, fund · demand long, analyst, fund · money new, long, analyst · quarter active, analyst, fund, long · peer analyst, fund, long · profit long, analyst, new · bs fund, long, analyst · drivers long, analyst, fund · policy long, analyst, active · val long, fund, analyst · risk long, fund, analyst, active · watch active, fund, long · cos long, fund, analyst, active · faq new, all, long · gloss new, analyst · meth analyst.
 - The page adds the disclaimer itself: "Information only, not investment advice."
+
+## Live figures (task #764, plan A5, 18 Dec 2026)
+The figures that move with share prices are not fixed text: each is marked, and every night FinLit fills it from its own stored scores (`finlit/learn/figures.py`, kept in the table `doc_figures`). The page, the crawler page and FinLit AI all read the same filled figures, and the stored text (`doc_section`) changes only when the words change, so a price move never makes a new section version.
+- **What is marked:** a company's market value (₹ Cr), share of the industry's value, P/E, P/B, dividend yield, 1-year, 3-month and 6-month returns and distance from its 52-week high; the industry's companies counted, total value, top-5 and top-10 shares, the medians of P/E, P/B, dividend yield and 1-year return, and how many rose or fell over the year; the date those figures are of; and a word that follows a figure's sign ("rose"/"fell").
+- **What is not marked:** results (revenue, profit, margins, growth), balance sheets, official data and policy figures. They change when results or official data change, which is a rewrite of the words.
+- **Marks:** `<span class="lv" data-lv="c:HDFCBANK:pe:1">16.8</span>` (a company: symbol, field, format), `<span class="lv" data-lv="a:median_pe:1">9.2</span>` (the industry), `<span class="lv" data-lv="w:c:HDFCBANK:return_1y:rose/fell">fell</span>` (a word), `<span class="lv" data-lv="d">17 Dec 2026</span>` (the date). Format: the decimals, then `g` for Indian grouping (13,48,510), `s` for a written sign (+9.4 / −10.8), `l` for lakh crore. The text inside is the figure as written; a figure the night does not hold keeps it, and its tooltip says "As written on <date>".
+- **Ranking sentences stay as written, with their date:** a sentence whose meaning depends on the order of the figures ("the highest", "runs from … to …", "the largest by value is …", "below book") would be wrong the day the order changed, so its figures are not marked and it says the day they are of: "(prices of 17 Dec 2026)". The converter does this; check its list.
+- **Counts must agree with the sentence:** a mark on "24 of 40 rose" is only placed when the count is the fact file's own `rose_1y` / `with_return_1y`.
