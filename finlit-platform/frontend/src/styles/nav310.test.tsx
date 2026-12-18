@@ -5,11 +5,12 @@
 //   sheet under 860px, with Help and feedback at its foot; the current page is aria-current="page" on the --s2 fill;
 // - sibling pages are the shared page tabs; section bars use the ui-tab selected colour and show only with four or more sections;
 // - the ticker strip only on the dashboard and the Markets pages; the floating dock is gone.
+import { prefs } from "../lib/prefs";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../lib/auth", () => { const auth = () => ({ user: { email: "a@b.c" }, isAdmin: false, plan: "gold" }); return { useAuth: auth, useAuthMaybe: auth }; });
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ plan: "gold" }) }));
@@ -60,6 +61,7 @@ describe("top bar", () => {
 });
 
 describe("left menu", () => {
+  beforeEach(() => { prefs.set({ navPosition: "side" }, true); });   // task #660 (SW-8): the top bar is the default now; the side menu is chosen here
   const shell = read("components/AppShell.tsx");
   it("the company report sits inside AppShell like every other tool page", () => {
     const app = read("App.tsx"), open = app.indexOf("<Route element={<AppShell />}>"), stock = app.indexOf('<Route path="stocks/:symbol" element={<StockPage />} />');

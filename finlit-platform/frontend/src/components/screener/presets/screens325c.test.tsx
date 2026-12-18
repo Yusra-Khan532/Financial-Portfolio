@@ -30,9 +30,9 @@ describe("ready-made screen cards (task #325 C)", () => {
   it("an empty list is greyed and says None tonight (to a screen reader and in its title); a new screen shows its NEW badge (task #555, B1.1)", async () => {
     mount(); fireEvent.click(await screen.findByRole("tab", { name: /Top rated/ })); await screen.findByText("IPO base");
     const ipo = screen.getByText("IPO base").closest("button")!;
-    expect(ipo.className).toContain("is-empty"); expect(why("IPO base")).toBe("None tonight");
+    expect(ipo.className).toContain("is-empty"); expect(why("IPO base")).toBeNull();   // task #659 (N10): said once, by the pill (no second hidden copy)
     expect(ipo.querySelector(".fl-cta-o")!.textContent).toBe("None tonight");
-    expect(line("New one")).toBeNull(); expect(screen.getByText("New one").closest("button")!.querySelector(".rms-new")!.textContent).toBe("NEW");
+    expect(line("New one")).toBeNull(); expect(screen.getByText("New one").closest("button")!.querySelector(".rms-new")!.textContent).toBe("New");   // task #659 (fault 35)
   });
   it("the date list says why a close has no list, and the rule-update note is in words", () => {
     expect(statusLine({ date: "2026-11-12", count: null, rulesUpdated: false, status: "not_saved", saved: false } as never)).toBe("Not saved: the night's run did not store a list for this close");

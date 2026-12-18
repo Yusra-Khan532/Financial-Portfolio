@@ -35,7 +35,7 @@
 
 /* the 12 items: 56px, a 42 x 32 tile with a 19px stroke icon, the word under it at 11/13 */
 .nv-ri { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; padding: 2px 0 3px; cursor: pointer;
-  color: var(--muted); font: 500 12px/14px var(--font-sans); text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  color: var(--muted); font: 500 var(--fs-12)/14px var(--font-sans); text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .nv-rt { position: relative; width: 42px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-ctl); transition: background-color 140ms ease, color 140ms ease; }
 .nv-rl { max-width: 100%; white-space: nowrap; }
 .nv-ri:hover .nv-rt { background: var(--s2); color: var(--text); }
@@ -72,15 +72,15 @@
 .nv-head-tile { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--ui-nv-gold-soft); color: var(--ui-nv-gold-text);
   box-shadow: inset 0 0 0 1px var(--ui-nv-gold-edge); }
 .nv-head-t { min-width: 0; display: grid; gap: 2px; }
-.nv-head-t b { font: 600 18px/22px var(--font-serif); color: var(--text); }
-.nv-head-t small { font: 400 13px/17px var(--font-sans); color: var(--faint); }
+.nv-head-t b { font: 600 var(--fs-18)/22px var(--font-serif); color: var(--text); }
+.nv-head-t small { font: 400 var(--fs-13)/17px var(--font-sans); color: var(--faint); }
 .nv-head.is-small { align-items: center; gap: 10px; padding: 2px 2px 10px; margin: 0; border: 0; }
 .nv-head.is-small .nv-head-tile { width: 26px; height: 26px; border-radius: var(--r-ctl); }
 .nv-head.is-small .nv-head-t b { font-size: var(--fs-16); line-height: 20px; }
 .nv-rows { display: grid; gap: 2px; }
 .nv-item { display: flex; align-items: center; min-width: 0; }
 .nv-row { all: unset; box-sizing: border-box; flex: 1 1 auto; min-width: 0; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: var(--r-ctl);
-  color: var(--text); font: 500 14px/20px var(--font-sans); letter-spacing: -.1px; cursor: pointer; text-decoration: none; transition: background-color 140ms ease; }
+  color: var(--text); font: 500 var(--fs-14)/20px var(--font-sans); letter-spacing: -.1px; cursor: pointer; text-decoration: none; transition: background-color 140ms ease; }
 .nv-row:hover { background: var(--s2); }
 .nv-row[aria-current="page"] { background: var(--ui-nv-gold-soft); box-shadow: inset 2px 0 0 var(--ui-nv-gold-line); font-weight: 600; }
 .nv-row-t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -97,7 +97,7 @@
 @media (hover: none) { .nv-i { border-color: var(--ui-info-ring); } }
 /* task #630 (point 16): the site's one dark tooltip (the page's .pop: --pop-bg with light text) in both themes; it was cream in the dark theme */
 .nv-tip { position: fixed; z-index: calc(var(--z-popover, 400) + 10); box-sizing: border-box; max-width: 240px; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--pop-bg); color: var(--ui-nv-white);
-  font: 400 13px/18px var(--font-sans); box-shadow: var(--ui-nv-shadow-menu); animation: nv-fade-in 140ms ease; }
+  font: 400 var(--fs-13)/18px var(--font-sans); box-shadow: var(--ui-nv-shadow-menu); animation: nv-fade-in 140ms ease; }
 .nv-tip::before { content: ""; position: absolute; width: 10px; height: 10px; background: inherit; transform: rotate(45deg); border-radius: var(--ui-r-mark); }
 .nv-tip.is-right::before { left: -4px; top: calc(50% - 5px); }
 .nv-tip.is-below::before { top: -4px; right: 13px; }
@@ -107,19 +107,19 @@
 .nv-all.is-float { position: fixed; left: 20px; top: calc(var(--shell-top-h, 65px) + 22px); margin: 0; z-index: calc(var(--z-popover, 400) - 3); box-shadow: var(--ui-nv-shadow-menu); }
 .nv-scrim { position: fixed; inset: 0; z-index: calc(var(--z-popover, 400) - 4); background: var(--ui-nv-scrim); }
 .nv-all-h { display: flex; align-items: center; gap: 2px; padding: 0 2px 10px 8px; }
-.nv-all-t { flex: 1; margin: 0; font: 600 18px/24px var(--font-serif); color: var(--text); }
+.nv-all-t { flex: 1; margin: 0; font: 600 var(--fs-18)/24px var(--font-serif); color: var(--text); }
 .nv-sq { width: 32px; height: 32px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease; }
 .nv-sq:hover { background: var(--s2); color: var(--text); }
 .nv-find { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; box-sizing: border-box; margin: 0 0 10px; padding: 0 8px 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl);
-  background: var(--s1); color: var(--faint); font: 400 14px/1 var(--font-sans); cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease; }
+  background: var(--s1); color: var(--faint); font: 400 var(--fs-14)/1 var(--font-sans); cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease; }
 .nv-find:hover { border-color: var(--border-strong); background: var(--s2); }
 .nv-find span { flex: 1; text-align: left; }
-.nv-find kbd { flex: none; padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--ui-r-mark); background: var(--s1); color: var(--muted); font: 500 12px/1.3 var(--font-sans); }
+.nv-find kbd { flex: none; padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--ui-r-mark); background: var(--s1); color: var(--muted); font: 500 var(--fs-12)/1.3 var(--font-sans); }
 .nv-all .nv-scroll { padding: 0 0 16px; }
 .nv-all-list { display: grid; gap: 2px; }
 .nv-sec-b { all: unset; box-sizing: border-box; width: 100%; min-height: 36px; display: flex; align-items: center; gap: 10px; padding: 4px 6px; border-radius: var(--r-ctl); cursor: pointer;
-  color: var(--text); font: 500 14px/20px var(--font-sans); letter-spacing: -.1px; text-decoration: none; transition: background-color 140ms ease; }
+  color: var(--text); font: 500 var(--fs-14)/20px var(--font-sans); letter-spacing: -.1px; text-decoration: none; transition: background-color 140ms ease; }
 .nv-sec-b:hover, .nv-sec-b.is-preview { background: var(--s2); }
 .nv-st { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--s2); color: var(--muted); }
 .nv-sec-b.is-here { font-weight: 600; }
@@ -135,11 +135,11 @@
    signed-in header (.top.nv-hd) are gone with the old header: the one header of every page is components/header (styles/flh.css). ---- */
 /* ---- the toast: bottom centre, 340px, --tip-bg, a gold tick, Undo ---- */
 .nv-toast { position: fixed; left: 50%; bottom: 26px; z-index: var(--z-toast, 500); transform: translateX(-50%); width: 340px; max-width: calc(100vw - 32px); box-sizing: border-box;
-  display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--r-ctl); background: var(--ui-nv-tip-bg); color: var(--ui-nv-tip-fg); font: 500 14px/20px var(--font-sans);
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--r-ctl); background: var(--ui-nv-tip-bg); color: var(--ui-nv-tip-fg); font: 500 var(--fs-14)/20px var(--font-sans);
   box-shadow: var(--ui-nv-shadow-menu); animation: nv-toast-in 200ms var(--ui-nv-ease); }
 .nv-toast span { flex: 1; }
 .nv-toast-tick { color: var(--ui-nv-gold-line); flex: none; }
-.nv-toast button { border: 0; background: none; padding: 2px 4px; color: var(--ui-nv-gold-line); font: 600 14px/1 var(--font-sans); cursor: pointer; border-radius: var(--ui-r-mark); }
+.nv-toast button { border: 0; background: none; padding: 2px 4px; color: var(--ui-nv-gold-line); font: 600 var(--fs-14)/1 var(--font-sans); cursor: pointer; border-radius: var(--ui-r-mark); }
 @media (max-width: 860px) { .nv-toast { bottom: calc(var(--ui-bar-h, 56px) + 16px); } }
 
 /* ---- search: a page row (task #499, Part I): a 40px tile with the section's icon, the name (15/600), one line ---- */

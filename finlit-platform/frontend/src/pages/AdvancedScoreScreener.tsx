@@ -10,6 +10,10 @@ import { ScreensStrip, closeDay } from "../components/screener/presets/ScreensSt
 import { GroupTip, PRISM_TIP } from "../components/screener/GroupTip";
 import { PresetPage } from "../components/screener/presets/PresetPage";
 import { useOpenFirstList, usePresetRoute } from "../components/screener/presets/usePresetRoute";
+import { useSearchParams } from "react-router";
+import { useEffect, useRef } from "react";
+import { useAuthMaybe } from "../lib/auth";
+import { LoadingRows } from "../components/screener/presets/LoadingRows";
 import { useDocTitle } from "../lib/title";
 import { useFeature } from "../lib/features";
 import { useUI } from "../lib/ui";
@@ -45,22 +49,43 @@ export function headerDateLine(family: string | null, pricesAt: string | null | 
 
 export function AdvancedScoreScreener() {
   const { has } = useUI();
+  const auth = useAuthMaybe();
   useDocTitle("Advanced stock screener", "Every listed company with its Prism score: the four financial-health parts and the short-term and long-term technical views. Gold plan.");
+  // task #659 (fault 16): until the account answers, the page does not know the plan: a loading state, never "Unlock with Gold" to a Gold or Platinum member
+  if (auth && auth.ready === false) return <PlanWait />;
   return has("gold") ? <Advanced /> : <AdvancedUpgrade />;
 }
 
+/** Task #659 (fault 16): the page while the member's plan is not known yet. */
+export function PlanWait() {
+  return <div className="wrap scr-wrap sx-root" style={{ paddingTop: 22 }}><div className="fl-planwait" role="status" aria-live="polite"><LoadingRows label="Checking your plan" /></div></div>;
+}
+
+/** Task #659 (fault 15): the ready-made list opens at once. The list named in the address (or the one the bare address opens) is asked for together
+ *  with the menu of screens, and the whole-market table is only read when the page shows it (?all=1, Back to all filters, Clear screen). */
 function Advanced() {
+  const route = usePresetRoute();   // the prebuilt screen in the address (?preset=...)
+  const [params, setParams] = useSearchParams();
+  const wasAll = useRef(false);
+  const bare = [...params.keys()].length === 0;   // only the bare address waits for its first list; ?all=1 and the filters' own addresses show every company
+  // the whole-market table's own Clear all empties the address: it stays on every company (?all=1), it does not jump to the first list
+  const keepAll = bare && wasAll.current;
+  useOpenFirstList(route, !keepAll);
+  useEffect(() => { if (keepAll) setParams((prev) => { const n = new URLSearchParams(prev); n.set("all", "1"); return n; }, { replace: true }); }, [keepAll, setParams]);
+  const all = !route.id && (keepAll || !bare || route.list.isError || (!route.list.isLoading && route.groups.length === 0));
+  wasAll.current = all;
+  return all ? <AdvancedAll route={route} /> : <PresetPage route={route} />;
+}
+
+function AdvancedAll({ route }: { route: ReturnType<typeof usePresetRoute> }) {
   const s = useScreener("advanced");
   const [priceCols, setPriceCols] = usePriceColumns();
   const { cover, prismAsOf, techAsOf } = s;
-  const route = usePresetRoute();   // the prebuilt screen in the address (?preset=...)
   const oneLine = useFeature("p1_track");   // task #621 (pack 01): one line per group in the ready-made screens
   const dates = useScreenerDates();   // task #542 (item 18): the screener family's one date line
 
   const dateLine = headerDateLine(screenerDateLine(dates.data?.prismAsOf, dates.data?.pricesAt), dates.data?.pricesAt, techAsOf, route.list.data?.asOf);
 
-  useOpenFirstList(route);
-  if (route.id) return <PresetPage route={route} />;      // the four Prism views are server screens in the strip now (14 Nov N-35)
 
   return (
     <ScreenerFrame s={s} splitKey="score-adv" eyebrow="Advanced stock screener" title="Advanced stock screener" sideLabel="Advanced stock screener filters" errorTitle="The advanced stock screener is unavailable right now"

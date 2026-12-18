@@ -126,7 +126,7 @@ const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin
 const AdminLogin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.AdminLogin })));
 const FeedbackInbox = lazy(() => import("./pages/FeedbackInbox").then((m) => ({ default: m.FeedbackInbox })));
 
-const Fallback = () => <PageLoading label="Loading the page" />;
+const Fallback = () => <PageLoading label="Loading the page" route />;
 
 export default function App() {
   const [search, setSearch] = useState(false);

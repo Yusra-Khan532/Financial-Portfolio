@@ -1227,7 +1227,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_di = sub.add_parser("index-documents", help="FinLit AI's document search (task #615; finlit/ask/passages.py): passages of every kept document, then their meaning (Perplexity embeddings)")
     p_di.add_argument("--limit", type=int, default=400, help="documents indexed and embedded in this run")
     p_di.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
-    p_ov = sub.add_parser("own-embed", help="FinLit's own vectors (task #759; finlit/ask/ownvec.py): every Learn section and every filing passage embedded on our own server by the image's bge-small model")
+    p_ov = sub.add_parser("own-embed", help="FinLit's own vectors (task #759; finlit/ask/ownvec.py): every Learn piece (task #760) and every filing passage embedded on our own server by the image's bge-small model")
     p_ov.add_argument("--max-minutes", type=float, default=40.0, help="stop after this many minutes; the next run continues")
     p_ov.add_argument("--limit", type=int, default=4000, help="texts embedded in this run")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")

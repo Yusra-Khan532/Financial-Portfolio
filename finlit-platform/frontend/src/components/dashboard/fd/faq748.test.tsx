@@ -24,6 +24,8 @@ describe("task #748 P7 · FAQ", () => {
     expect(it9[8].a).toBe("No. FinLit is not a SEBI-registered research analyst. Everything on this page is information, not investment advice.");
     // nothing greyed out today (Brent reads from the futures, D-03): the question is a general one, never a false one
     expect(faqItems(null, null)[7].q).toBe("Why would a figure be greyed out?");
+    // the owner's decision of 18 Dec 2026: the five Prism words of the site (Poor below 35), edges to one decimal
+    expect(faqItems(null, null)[1].a).toBe("The FinLit Prism score, out of 100, reads a company’s reported fundamentals: Strong (80+), Healthy (65–79.9), Average (50–64.9), Weak (35–49.9) or Poor (below 35). It describes; it does not recommend.");
     expect(faqItems(null, null)[0].a).toContain("the latest NAV for mutual funds");
   });
   it("+ opens an answer (several can be open) and − closes it; Brent's question only while its feed is stale", async () => {

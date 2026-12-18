@@ -41,7 +41,7 @@ describe("screen views (task #325 D1)", () => {
       series={{ AAA: { t: ["2026-11-19", "2026-11-20"], o: [1, 2], h: [2, 3], l: [1, 1], c: [2, 3] }, BBB: null }} />);
     expect(container.querySelector(".cc-grid")!.className).toContain("cc-cols-4");
     expect(container.querySelectorAll(".cc-card")).toHaveLength(3);
-    expect(container.querySelector(".cc-fx")!.textContent).toBe("Prism703 months+4.2%Long termUptrendFrom 52-week high−5.0%");
+    expect(container.querySelector(".cc-fx")!.textContent).toBe("Prism70.0Healthy3 months+4.2%Long termUptrendFrom 52-week high−5.0%");   // task #659 (N7): Prism to one decimal with its word
     expect([...container.querySelectorAll(".cc-chart small")].map((s) => s.textContent)).toEqual(["Chart is being prepared", "Chart is being prepared"]);
   });
   it("one prices call per page, the switch in the screen header, and the chart button beside the company", () => {

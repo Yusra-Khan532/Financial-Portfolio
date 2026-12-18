@@ -70,8 +70,9 @@ describe("The industry board", () => {
     render(<M />);
     const g = screen.getByRole("group", { name: /Industries on this list: 9/ });
     expect(within(g).getAllByRole("button").filter((b) => b.classList.contains("psx3-ind1"))).toHaveLength(6);
-    fireEvent.click(within(g).getByRole("button", { name: /\+3 more/ }));
-    fireEvent.click(screen.getByRole("radio", { name: /Industry 7/ }));
+    // task #659 (fault 51): "Show all 9" in place of "+3 more", then every industry as a chip
+    fireEvent.click(within(g).getByRole("button", { name: "Show all 9" }));
+    fireEvent.click(within(g).getByRole("button", { name: /Industry 7/ }));
     expect(within(g).getByRole("button", { name: /Industry 7/ }).className).toContain("is-on");
   });
   it("picking a chip narrows the list and shows a filter chip; picking it again or Clear all removes it", () => {
@@ -98,7 +99,7 @@ describe("Sector reading columns", () => {
     expect(listColumns(cols, COLS_START, { past: false, own: SECTOR_KEYS }).map((c) => c.key)).toEqual(["price", "prism_final", "sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds", "momentum"]);
     for (const k of ["sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds", "sr_flag", "sr_q6m_name", "sr_rank_4w", "sr_setups"]) expect(INFO[k], k).toBeTruthy();
     expect(INFO.sr_tailwinds).toMatch(/counts facts; it is not a score and not a view/);
-    expect(INFO_BAND_SECTOR).toMatch(/weekly sector run/);
+    expect(INFO_BAND_SECTOR).toMatch(/daily sector run \(daily since 5 Dec\)/);
   });
   it("the band heading is blue (both themes), with no date (task #555, A3); no advice in any of the new words", () => {
     const css = readFileSync(resolve(process.cwd(), "src/styles/screens243.css"), "utf8");
@@ -106,7 +107,7 @@ describe("Sector reading columns", () => {
     expect(css).toMatch(/:root\[data-theme="dark"\] \.psx3-g-sector/);
     const view = readFileSync(resolve(process.cwd(), "src/components/screener/presets/ScreenView.tsx"), "utf8");
     expect(view).toContain('sector: "Sector reading"');
-    expect(GROUP_TIP.sector).toBe("Each company's industry as Sector Pulse and Sector Rotation read it, and how the company compares with its peers. These come from the weekly sector run.");
+    expect(GROUP_TIP.sector).toBe("Each company's industry as Sector Pulse and Sector Rotation read it, and how the company compares with its peers. These come from the daily sector run (daily since 5 Dec).");   // task #659 (fault 53)
     const words = [INFO_BAND_SECTOR, INFO_BOARD, ...Object.values(GROUP_TIP), ...["sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds", "sr_flag", "sr_setups"].map((k) => INFO[k])].join(" ");
     expect(words).not.toMatch(/\b(buy|sell(?!-off)|hold|avoid|best|target|accumulate|reduce|top pick)\b/i);   // "a sell-off" (the pack Pulse words, task 258) describes a fall, not advice
   });
@@ -121,7 +122,7 @@ describe("The Sectors tab", () => {
   it("is the fifth featured tab, framed in gold (no crown, task #542) and marked New; its intro sits behind the i of its hint line (task #659)", () => {
     render(<ScreensStrip route={route([TOP, SECTORS])} />);
     const tab = screen.getByRole("tab", { name: /Sectors/ });
-    expect(tab.className).toContain("is-feat");
+    expect(tab.className).not.toContain("is-feat");      // task #659 (faults 31, N14): one style for every group button
     expect(tab.querySelector(".rms-newtab")!.textContent).toBe("New");
     expect(tab.querySelector(".rms-shine, svg")).toBeNull();
     fireEvent.click(tab);

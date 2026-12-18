@@ -434,8 +434,11 @@ class PrefsIn(BaseModel):
     academyDone: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9-]{0,47}$")]] = Field(default_factory=list, max_length=120)
     academyQuiz: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9-]{0,47}:[0-9]:[1-9]$")]] = Field(default_factory=list, max_length=120)
     academyLast: Optional[Annotated[str, StringConstraints(pattern=r"^(?:[a-z0-9][a-z0-9-]{0,47})?$")]] = None
-    # task #499 (developer file 43, Part G): where the menu sits for this member, the side menu (the default) or the top bar, so it follows them to every device
-    navPosition: Literal["side", "top"] = "side"
+    # task #499 (developer file 43, Part G): where the menu sits for this member, the side menu or the top bar, so it follows them to every device.
+    # Task #660 (SW-8, the 13 Dec v2 pack: "top-menu-only was agreed"): the top bar is the default; navV 2 marks a choice made since then (the site moves
+    # a "side" saved earlier, when it was the default, to the top bar once; frontend lib/prefs.ts NAV_V)
+    navPosition: Literal["side", "top"] = "top"
+    navV: int = Field(default=0, ge=0, le=99)
     dashLayout: Optional[DashLayout] = None   # task #616: the dashboard's sections, persona, width, density, "In plain words" and the tour
 
 

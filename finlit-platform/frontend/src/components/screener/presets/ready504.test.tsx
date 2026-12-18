@@ -30,9 +30,9 @@ describe("task #542 (items 9, 42 and 46): the card is its name and →", () => {
     expect(b.querySelector(".rms-m, .rms-tag, .rms-crown")).toBeNull();
     // task #555 (B1.1): a new screen's card has its NEW badge again; (A2) the pill under the name says what a click does
     // task #659 (A5): then one line with "NN pass" and the pill
-    expect(b.textContent).toBe("Highest-rated large capsNEW34 passOpen listShowing→");
+    expect(b.textContent).toBe("Highest-rated large capsNew34 passOpen listShowing→");   // task #659 (fault 35): New in sentence case
     expect(b.querySelector(".fl-cline")!.textContent).toBe("34 passOpen listShowing→");
-    expect(b.querySelector(".rms-t")!.textContent).toBe("Highest-rated large capsNEW");
+    expect(b.querySelector(".rms-t")!.textContent).toBe("Highest-rated large capsNew");
     expect(b.getAttribute("title")).toBe("Highest-rated large caps");
   });
   it("the card's CSS: one row (the arrow no longer spans a second, empty row), the name 15 px bold on a 52 px card, the featured cards in the tabs' gold frame with a gold arrow, 44 px on a phone", () => {

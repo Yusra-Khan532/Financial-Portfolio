@@ -127,20 +127,31 @@ function useBalanced(tabs: RefObject<HTMLDivElement | null>, cards: RefObject<HT
  *  greyed (not built, empty) or shows a lock in place of the pill (outside the member's plan). The card keeps aria-pressed; the pill is aria-hidden. */
 export function Card({ p, group, on, planName, onPick, i = 0 }: { p: Preset; group: PresetGroup; on: boolean; planName: string; onPick: () => void; /** its place, for the light-up's delay */ i?: number }) {
   // task #659 (A5): the card is the title, then one line: "NN pass" and what a click does; an All-rounders card is numbered ("1. Quality momentum")
-  const num = group.id === "combined" ? p.number ?? i + 1 : null;
+  const num: number | null = null;       // task #659 (fault 33): no card is numbered (All-rounders had 1 to 4 on four of its cards only)
   const pass = typeof p.count === "number" && p.count > 0 && !p.locked && p.status !== "blocked" ? `${nf(p.count, 0)} pass` : null;
   const blocked = p.status === "blocked", feat = isFeatured(group), empty = p.count === 0 && !blocked && !p.locked;
   const state = blocked ? "Coming soon" : p.locked ? `Part of ${planName}` : p.count == null ? "Built after the close" : p.count === 0 ? "None tonight" : null;
   return (
     <button type="button" className={"rms-card" + (empty ? " is-empty" : "") + (feat ? " is-feat" : "") + (on ? " is-on" : "") + (blocked ? " is-blocked" : "")}
-      aria-pressed={blocked ? undefined : on} aria-disabled={blocked || undefined} title={blocked ? p.blockedReason || "Coming soon" : state ? `${state}. ${p.cardText}` : p.cardText} onClick={onPick}
+      aria-pressed={blocked ? undefined : on} aria-disabled={blocked || undefined} title={blocked ? p.blockedReason || "Coming soon" : state && !empty ? `${state}. ${p.cardText}` : p.cardText} onClick={onPick}
       style={{ "--i": i } as CSSProperties}>
-      <span className="rms-t">{num != null && `${num}. `}{p.name}{p.isNew && group.id !== "combined" && <span className="rms-new">NEW</span>}</span>
-      {state && <span className="sr">{state}</span>}
+      <span className="rms-t">{num != null && `${num}. `}{p.name}{p.isNew && <span className="rms-new">New</span>}</span>
+      {state && !empty && <span className="sr">{state}</span>}
       <span className="fl-cline">{pass && <span className="fl-pass">{pass}</span>}
       {p.locked && !blocked ? <Icon name="lock" className="rms-go rms-lock" />
-        : <span className={"rms-go fl-cta" + (blocked ? " is-off" : "")} aria-hidden="true"><span className="fl-cta-o">{blocked ? "Coming soon" : empty ? "None tonight" : "Open list"}</span><span className="fl-cta-s">Showing</span><span className="fl-cta-a">→</span></span>}</span>
+        : <span className={"rms-go fl-cta" + (blocked ? " is-off" : "")} aria-hidden={empty ? undefined : true}><span className="fl-cta-o">{blocked ? "Coming soon" : empty ? "None tonight" : "Open list"}</span><span className="fl-cta-s">Showing</span><span className="fl-cta-a">→</span></span>}</span>
     </button>);
+}
+
+/** Task #659 (fault 65): on a phone the sideways rows slide so the open group and the open card are in view (their rows only: the page does not move). */
+function slide(row: HTMLElement | null, sel: string) {
+  const el = row?.querySelector<HTMLElement>(sel);
+  if (!row || !el || row.scrollWidth <= row.clientWidth) return;
+  const to = el.offsetLeft - row.offsetLeft - (row.clientWidth - el.offsetWidth) / 2;
+  row.scrollLeft = Math.max(0, Math.min(to, row.scrollWidth - row.clientWidth));
+}
+export function useSlideTo(tabs: RefObject<HTMLDivElement | null>, cards: RefObject<HTMLDivElement | null>, phone: boolean, key: string) {
+  useLayoutEffect(() => { if (!phone) return; slide(tabs.current, ".rms-tab.is-on"); slide(cards.current, ".rms-card.is-on"); }, [tabs, cards, phone, key]);
 }
 
 /** Task #555 (A1): the list a click on a group opens: its first card that has companies tonight and that the member can open. */
@@ -200,13 +211,14 @@ export function ScreensStrip({ route }: { route: PresetRoute; oneLine?: boolean 
     </div>);
   const shownId = shown?.id ?? "";
   const lay = useBalanced(tabsRef, cardsRef, `${groups.length}:${shownId}`);
+  useSlideTo(tabsRef, cardsRef, lay.phone, `${shownId}:${route.id ?? ""}`);
   if (route.list.isError) return <section className="card rms" aria-label="Ready-made screens">{head}<p className="psx-note" role="status">Ready-made screens are unavailable right now. Please try again in a minute.</p></section>;
   if (!groups.length) return route.list.isLoading ? <section className="card rms" aria-label="Ready-made screens">{head}<p className="psx-note" role="status">Loading ready-made screens…</p></section> : null;
   const tab = (g: PresetGroup) => {
-    const feat = isFeatured(g), sel = shown?.id === g.id;
+    const sel = shown?.id === g.id;
     return <button key={g.id} type="button" role="tab" id={`rms-gt-${g.id}`} aria-selected={sel} aria-controls={sel ? "rms-panel" : undefined}
-      className={"rms-tab" + (feat ? " is-feat" : "") + (sel ? " is-on" : "") + (g.id === activeGroup ? " has-open" : "")} onClick={() => pickGroup(g)}>
-      {!feat && <GroupIcon group={g} size={13} />}{g.name} <b>{g.presets.length}</b>{/* task #542 item 17: the server says (14 days from the day added), no fallback for ever */}{g.isNew && <span className="rms-newtab">New</span>}</button>;
+      className={"rms-tab fl-tab1" + (sel ? " is-on" : "") + (g.id === activeGroup ? " has-open" : "")} onClick={() => pickGroup(g)}>
+      {g.name} <b>{g.presets.length}</b>{/* task #542 item 17: the server says (14 days from the day added), no fallback for ever */}{g.isNew && <span className="rms-newtab">New</span>}</button>;
   };
   const ordered = groups;   // task #659 (A1): the server's order (lib/presets GROUP_ORDER): Top rated, Momentum, All-rounders, Sectors, Growth, Themes, then the rest
   const market = route.list.data?.market ?? null, n = shown?.presets.length ?? 0;
@@ -218,7 +230,7 @@ export function ScreensStrip({ route }: { route: PresetRoute; oneLine?: boolean 
         style={lay.tabCols ? ({ "--cols": lay.tabCols } as CSSProperties) : undefined}>{ordered.map(tab)}</div>
       {/* task #659 (A3): the hint line above the cards whenever a group shows its cards, then the market line on the same row (All-rounders, Momentum,
           Sectors, Themes); the group's intro is in its (i) */}
-      {shown && <GroupLine group={shown} n={n} hint={(lit && inv.opened) || activeGroup === shown.id} market={market && MARKET_GROUPS.includes(shown.id) ? market : null} />}
+      {shown && <GroupLine group={shown} n={n} open={shown.presets.find((p) => p.id === route.id)?.name ?? null} hint={(lit && inv.opened) || activeGroup === shown.id} market={market && MARKET_GROUPS.includes(shown.id) ? market : null} />}
       {shown && <div key={lit ? `lit-${inv.n}` : "rest"} ref={cardsRef} id="rms-panel" role="tabpanel" aria-labelledby={`rms-gt-${shown.id}`} className={"rms-cards" + (lay.phone ? "" : " is-bal") + (lit ? " fl-lit" : "")}
         style={lay.cardCols ? ({ "--cols": lay.cardCols } as CSSProperties) : undefined}>
         {shown.presets.map((p, i) => <Card key={p.id} p={p} group={shown} on={route.id === p.id} planName={planLabel} onPick={() => pick(p)} i={i} />)}

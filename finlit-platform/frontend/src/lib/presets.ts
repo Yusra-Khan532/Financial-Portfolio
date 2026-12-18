@@ -5,6 +5,7 @@ import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
 import { PLAN_FOR_PRISM } from "./planGates";
 import type { Plan } from "./auth";
+import { shownName } from "./screener659p7";
 
 export type PresetChip = { id: string; label: string; default: boolean; description: string; /** Task #325: an Emerging tech sub-theme (shown as one group with one i). */ sub?: boolean };
 export type Preset = {
@@ -218,19 +219,20 @@ export function sortFromParams(p: URLSearchParams): SortState {
 }
 export const pageFromParams = (p: URLSearchParams): number => { const n = Number(p.get("page")); return Number.isInteger(n) && n > 1 ? n : 1; };
 
-export const detailPath = (id: string, chips: string[], offset = 0, limit?: number, asOn?: string | null, bar: BarFilter = NO_BAR) => {
+export const detailPath = (id: string, chips: string[], offset = 0, limit?: number, asOn?: string | null, bar: BarFilter = NO_BAR, figs: string[] = []) => {
   const q = chips.map((c) => "chip=" + encodeURIComponent(c));
   q.push(...barParams(bar));
+  if (figs.length) q.push("fig=" + figs.map(encodeURIComponent).join(","));      // task #660 (09-s11): the figures the reader added in Columns
   if (asOn) q.push("as_on=" + encodeURIComponent(asOn));
   if (offset > 0) q.push("offset=" + offset);
   if (limit != null) q.push("limit=" + limit);
   return `/api/screener/presets/${encodeURIComponent(id)}` + (q.length ? "?" + q.join("&") : "");
 };
-export function usePresetDetail(id: string | null, chips: string[], enabled: boolean, offset = 0, asOn: string | null = null, bar: BarFilter = NO_BAR) {
+export function usePresetDetail(id: string | null, chips: string[], enabled: boolean, offset = 0, asOn: string | null = null, bar: BarFilter = NO_BAR, figs: string[] = []) {
   return useQuery<PresetDetail, ApiError>({
-    queryKey: ["preset", id, [...chips].sort().join(","), offset, asOn, barParams(bar).join("&")], enabled: enabled && !!id, staleTime: 300_000, placeholderData: keepPreviousData,
+    queryKey: ["preset", id, [...chips].sort().join(","), offset, asOn, barParams(bar).join("&"), figs.join(",")], enabled: enabled && !!id, staleTime: 300_000, placeholderData: keepPreviousData,
     retry: (n, e) => !(e instanceof ApiError && e.status >= 400 && e.status < 500) && n < 1,
-    queryFn: async () => liftMeta(await apiGet<PresetDetail>(detailPath(id!, chips, offset, undefined, asOn, bar))),
+    queryFn: async () => liftMeta(await apiGet<PresetDetail>(detailPath(id!, chips, offset, undefined, asOn, bar, figs))),
   });
 }
 
@@ -261,7 +263,7 @@ export type SortState = { key: string; dir: 1 | -1 } | null;
 /** Task #659: a column the server sends a sort number for sorts on that number (the Result column on verdict_rank: Strong 5 ... Poor 1, Loss 0; On how many on ar_on_n). */
 export const SORT_NUMBER: Record<string, string> = { verdict: "verdict_rank", ar_on: "ar_on_n" };
 const val = (r: PresetRow, key: string): unknown => {
-  if (key === "symbol") return r.symbol;
+  if (key === "symbol") return shownName(r).toLowerCase();       // task #659 (fault 12): Company sorts by the name the row shows, not its code
   const n = SORT_NUMBER[key];
   return n && typeof r[n] === "number" && r[key] != null && r[key] !== "" ? r[n] : r[key];
 };

@@ -10,9 +10,10 @@ import { Icon } from "../../lib/icons";
 import { MINUS, nf } from "../../lib/format";
 import { trendWord } from "../../lib/scoreScreen";
 import { codeText, shortLabel } from "../../lib/companyLabel";
+import { p1 as score1, prismWord1 } from "../../lib/screener659p7";
 import { RecordChart } from "./RecordChart";
 import {
-  FAIR, NO_REASON, capFirst, cleanQuery, dd, movesOf, pct, pts, reasonsOf, tone, useListAlert, usePrevVisit, useRecord, useSignedIn, visitPage, weekOf,
+  FAIR, NO_REASON, capFirst, cleanQuery, dd, ddn, movesOf, sameReason, shownGap, pct, pts, reasonsOf, tone, useListAlert, usePrevVisit, useRecord, useSignedIn, visitPage, weekOf,
   type Move, type RecDay, type RecMember, type TrackRec,
 } from "./data";
 import "../p1.css";
@@ -38,6 +39,8 @@ function Faq() {
 }
 
 /** The two views, mounted by the screen view in place of its table while the switch is on. */
+/** task #660 (09-s27): changes per close as a whole number ("180", not "179.8"); a rate below one reads "under 1", never "0". */
+export const perClose = (v: number | null | undefined) => (v == null ? "—" : v > 0 && v < 0.5 ? "under 1" : nf(Math.round(v), 0));
 export function P1Track({ view, ...p }: Props & { view: TrackView }) {
   return <div className="p1-root" data-p1="track">{view === "track" ? <TrackRecord {...p} /> : <Changes {...p} />}<Faq /></div>;
 }
@@ -105,7 +108,7 @@ function TrackRecord({ id, chips, name, hasTop }: Props) {
 }
 
 function WholeRecord({ rec, whole, name, top, mode, setMode }: { rec: TrackRec; whole: TrackRec; name: string; top: boolean; mode: "both" | "gap"; setMode: (m: "both" | "gap") => void }) {
-  const s = rec.summary!;
+  const s0 = rec.summary!, s = { ...s0, gap: shownGap(s0.list_pct, s0.bench_pct) ?? s0.gap };
   const first = dd(rec.first), to = dd(s.to), latest = dd(rec.latest);
   const benchIn = s.bench_pct != null;
   const behind = benchIn && rec.bench_last != null && rec.latest != null && rec.bench_last < rec.latest;
@@ -138,15 +141,19 @@ function WholeRecord({ rec, whole, name, top, mode, setMode }: { rec: TrackRec; 
           <span>{benchIn ? `${pct(s.list_pct)} vs ${pct(s.bench_pct)}, ${first} to ${to}` : "NIFTY 500 not in yet"}</span></div>
         <div className="p1-kpi"><small>Sessions it did better</small><b>{benchIn ? `${nf(s.beat, 0)} of ${nf(s.compared, 0)}` : "—"}</b><span>{benchIn ? `closes ${top ? "the top 10" : "the list"} beat the NIFTY 500` : "NIFTY 500 not in yet"}</span></div>
         <div className="p1-kpi"><small>Biggest dip from a high</small><b className={(s.dip_list ?? 0) < -0.05 ? "p1m-dn" : ""}>{pct(s.dip_list)}</b><span>NIFTY 500: {s.dip_bench == null ? "not in yet" : pct(s.dip_bench)}</span></div>
-        <div className="p1-kpi"><small>How much it changes</small><b>{s.per_close == null ? "—" : nf(s.per_close, 1)}</b><span>companies join or leave the whole list per close</span></div>
+        <div className="p1-kpi"><small>How much it changes</small><b>{perClose(s.per_close)}</b><span>companies join or leave the whole list per close</span></div>
       </div>
+      <div className="p1-trrow">{/* task #659 (fault 47): the words beside the chart, no empty areas */}
       <div className="p1-card p1tr-chart">
         <div className="p1-row">
           <span className="p1-leg"><span><i className="p1m-lg" />{top ? "Top 10 of the list" : name}</span>{top && <span><i className="p1m-lw" />The whole list</span>}<span><i className="p1m-lb" />NIFTY 500</span><span><i className="p1m-lr" />One set of rules</span></span>
           <span className="p1-sp" />
           <span className="p1-seg" role="group" aria-label="Show"><button type="button" aria-pressed={mode === "both"} onClick={() => setMode("both")}>Both lines</button><button type="button" aria-pressed={mode === "gap"} onClick={() => setMode("gap")}>The gap</button></span>
         </div>
-        <RecordChart points={rec.points} days={whole.changes} label={top ? "The top 10" : name} top={top} mode={mode} />
+        <RecordChart points={behind && s.to ? rec.points.filter((p) => p.date <= s.to!) : rec.points} days={whole.changes} label={top ? "The top 10" : name} top={top} mode={mode} />
+      </div>
+      <p className="p1-how p1-trside"><b>How it is worked out.</b> A hypothetical record: nobody held these lists. FinLit saves this list after every close. The record holds each saved list in equal amounts until the next saved list, at closing prices (prices only), before costs and taxes; the figures are not annualised. {carried(whole.changes)}{" "}
+        {behind ? `NIFTY 500 stops at ${to} because FinLit does not have its ${latest} close yet. ` : !benchIn ? "FinLit does not have the NIFTY 500's closes for these days yet. " : ""}Nothing before {first} is filled in. It describes the past and is not a forecast.</p>
       </div>
       <div className="p1tr-two">
         <section aria-label="Period by period">
@@ -156,7 +163,7 @@ function WholeRecord({ rec, whole, name, top, mode, setMode }: { rec: TrackRec; 
             <table className="p1-t">
               <thead><tr><th scope="col">Rules in force</th><th scope="col" className="p1m-r">Sessions</th><th scope="col" className="p1m-r">{top ? "Top 10" : "The list"}</th><th scope="col" className="p1m-r">NIFTY 500</th><th scope="col">Gap</th></tr></thead>
               <tbody>{segs.map((g, k) => {
-                const cur = k === segs.length - 1, gap = g.list_pct != null && g.bench_pct != null ? g.list_pct - g.bench_pct : null;
+                const cur = k === segs.length - 1, gap = shownGap(g.list_pct, g.bench_pct);
                 return <tr key={g.from} className={cur ? "p1m-cur" : undefined}>
                   <th scope="row"><b>{dd(g.from)} to {dd(g.to)}</b><small>{k ? `rules updated ${dd(g.from)}` : "first saved list"}{cur ? " · today's rules" : ""}</small></th>
                   <td className="p1m-r">{nf(g.lists, 0)}</td>
@@ -177,8 +184,6 @@ function WholeRecord({ rec, whole, name, top, mode, setMode }: { rec: TrackRec; 
           </div> : <p className="p1-sm p1-mut">No company on today's list has a saved price on the day it joined yet.</p>}
         </section>
       </div>
-      <p className="p1-how"><b>How it is worked out.</b> A hypothetical record: nobody held these lists. FinLit saves this list after every close. The record holds each saved list in equal amounts until the next saved list, at closing prices (prices only), before costs and taxes; the figures are not annualised. {carried(whole.changes)}{" "}
-        {behind ? `NIFTY 500 stops at ${to} because FinLit does not have its ${latest} close yet. ` : !benchIn ? "FinLit does not have the NIFTY 500's closes for these days yet. " : ""}Nothing before {first} is filled in. It describes the past and is not a forecast.</p>
     </>);
 }
 
@@ -187,12 +192,12 @@ const FUND_SHORT: [keyof RecMember, string][] = [["prism_fundamental", "Growth"]
 function OneCompany({ m, rec }: { m: RecMember; rec: TrackRec }) {
   const mv = movesOf(rec.changes).get(m.symbol);
   const nm = m.name ?? rec.names[m.symbol] ?? null;
-  const gap = m.since_added_pct != null && m.bench_since_added_pct != null ? m.since_added_pct - m.bench_since_added_pct : null;
+  const gap = shownGap(m.since_added_pct, m.bench_since_added_pct);
   const stayed = m.first && !mv;
   const st = typeof m.prism_st_score === "number" ? trendWord(m.prism_st_score) : null, lt = typeof m.prism_lt_score === "number" ? trendWord(m.prism_lt_score) : null;
   const parts = FUND_SHORT.filter(([k]) => typeof m[k] === "number").map(([k, l]) => `${l} ${nf(m[k] as number, 0)}`);
   return (
-    <div className="p1tr-stock">
+    <div className="p1tr-stock p1-onec">
       <div className="p1-card">
         <span className="p1-cap">{m.symbol} on this list</span>
         <p className="p1tr-say"><b>{codeText(m.symbol)}</b>{nm ? ` (${nm})` : ""} {stayed ? <>has been on the list since the first saved list, {dd(rec.first)},</> : <>last joined on {dd(m.added_on)},</>} and has moved <b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b> since
@@ -200,7 +205,7 @@ function OneCompany({ m, rec }: { m: RecMember; rec: TrackRec }) {
       </div>
       <div className="p1-kpis">
         <div className="p1-kpi"><small>Since it joined</small><b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b><span>since {dd(m.added_on)} · NIFTY 500 {m.bench_since_added_pct == null ? "not in yet" : pct(m.bench_since_added_pct)}</span></div>
-        <div className="p1-kpi"><small>FinLit Prism today</small><b>{typeof m.prism_final === "number" ? `${nf(m.prism_final, 0)} ${m.prism_label ?? ""}`.trim() : "Not rated"}</b><span>{parts.length ? parts.join(" · ") : "No Prism parts saved with today's list"}</span></div>
+        <div className="p1-kpi"><small>FinLit Prism today</small><b>{typeof m.prism_final === "number" ? `${score1(m.prism_final)} ${prismWord1(m.prism_final)}` : "Not rated"}</b><span>{parts.length ? parts.join(" · ") : "No Prism parts saved with today's list"}</span></div>
         <div className="p1-kpi"><small>Trend today</small><b>{st ?? "—"}</b><span>{st ? `short term${lt ? ` · long term ${lt.toLowerCase()}` : ""}` : "not saved with today's list"}</span></div>
         <div className="p1-kpi"><small>Times on and off</small><b>{mv ? `${mv.in} in · ${mv.out} out` : "Never left"}</b><span>since {dd(rec.first)}</span></div>
       </div>
@@ -243,7 +248,9 @@ function Changes({ id, chips }: Props) {
   // since you last looked: the saved closes on or after the day of the member's previous visit (the latest close on a first visit)
   const seenDay = prev ? istDay(prev) : null;
   const fresh = saved.filter((d) => !d.first && (seenDay ? d.date >= seenDay : d.date === rec.latest));
-  const fj = fresh.flatMap((d) => d.joined), fl = fresh.flatMap((d) => d.left);
+  const fj0 = fresh.flatMap((d) => d.joined), fl0 = fresh.flatMap((d) => d.left);
+  const both = new Set(fj0.filter((x) => fl0.some((l) => l.symbol === x)));       // task #659 (fault 48): joined and left the same day: neither list
+  const fj = fj0.filter((x) => !both.has(x)), fl = fl0.filter((l) => !both.has(l.symbol));
   const reasons = reasonsOf(days), tot = reasons.reduce((a, [, n]) => a + n, 0);
   const io = [...moves.entries()].filter(([, m]) => m.in + m.out >= 3).sort((a, b) => b[1].in + b[1].out - (a[1].in + a[1].out) || a[0].localeCompare(b[0]));
   const query = cleanQuery(text);
@@ -252,20 +259,22 @@ function Changes({ id, chips }: Props) {
     return hits.length === 1 ? hits[0] : null;
   })()) : null;
   const say = (x: string) => { const nm = nameOf(x); return nm ? <><b>{x}</b> ({nm})</> : <b>{x}</b>; };
-  const leftWords = (l: RecDay["left"][number]) => <>{say(l.symbol)}, because {l.reason || NO_REASON}. It was on the list from {dd(l.added_on)}{l.change_pct != null ? <> and moved <span className={tone(l.change_pct)}>{pct(l.change_pct)}</span> while on it</> : ""}.</>;
+  const leftWords = (l: RecDay["left"][number]) => <>{say(l.symbol)}, because {sameReason(l.reason || NO_REASON)}. It was on the list from {ddn(l.added_on)}{l.change_pct != null ? <> and moved <span className={tone(l.change_pct)}>{pct(l.change_pct)}</span> while on it</> : ""}.</>;
   const st = alert.q.data, busy = alert.m.isPending, alertErr = alert.m.error;
   const head = (
     <div className="p1ch-top">
       <div className="p1ch-last">
         <span className="p1-cap">{seenDay ? `Since you last looked (${dd(seenDay)})` : `The latest close (${dd(rec.latest)})`}</span>
         {fresh.length === 0 ? <p>No company joined or left after {seenDay ? "that day" : "the latest close"}.</p>
-          : <p><b>{fj.length} joined, {fl.length} left{fj.length + fl.length ? ":" : "."}</b>{" "}
-            {fj.length > 0 && <>Joined: {fj.slice(0, 6).map((x, i) => <span key={x}>{i ? ", " : ""}{say(x)}</span>)}{fj.length > 6 ? ` and ${fj.length - 6} more` : ""}. </>}
-            {fl.slice(0, 3).map((l) => <span key={l.symbol + l.added_on}>{leftWords(l)} </span>)}{fl.length > 3 ? `And ${fl.length - 3} more left.` : ""}</p>}
+          : <><p><b>{fj.length} joined, {fl.length} left</b>{both.size > 0 ? ` · ${both.size} joined and left again, not listed` : ""}</p>
+            <div className="p1-jl">
+              {fj.length > 0 && <section aria-label="Joined"><h4>Joined</h4><ul>{fj.map((x) => <li key={x}>{say(x)}</li>)}</ul></section>}
+              {fl.length > 0 && <section aria-label="Left"><h4>Left</h4><ul>{fl.map((l) => <li key={l.symbol + l.added_on}>{leftWords(l)}</li>)}</ul></section>}
+            </div></>}
       </div>
       <div className="p1ch-stats">
         <div><b>{nf(s.joins, 0)}</b><span>joins since {dd(rec.first)}</span></div><div><b>{nf(s.leaves, 0)}</b><span>leaves</span></div>
-        <div><b>{s.per_close == null ? "—" : nf(s.per_close, 1)}</b><span>changes per close</span></div><div><b>{nf(s.rule_changes, 0)}</b><span>rule changes</span></div>
+        <div><b>{perClose(s.per_close)}</b><span>changes per close</span></div><div><b>{nf(s.rule_changes, 0)}</b><span>rule changes</span></div>
       </div>
     </div>);
   const why = (
@@ -317,7 +326,7 @@ function Changes({ id, chips }: Props) {
       if (!J.length && !L.length) { if (f === "all") quiet.push(dd(d.date)); continue; }
       const lines = [...J.map((x) => <li key={"+" + x} className="p1m-in"><span className="p1m-sg" aria-label="joined">+</span><span className="p1m-sym">{x}</span><span className="p1m-nm">{nameOf(x)}</span></li>),
         ...L.map((l) => <li key={"-" + l.symbol} className="p1m-out"><span className="p1m-sg" aria-label="left">{MINUS}</span><span className="p1m-sym">{l.symbol}</span><span className="p1m-nm">{nameOf(l.symbol)}</span>
-          <span className="p1m-ex">{l.reason || NO_REASON} · on since {dd(l.added_on)}{l.change_pct != null ? <> · <b className={tone(l.change_pct)}>{pct(l.change_pct)}</b> while on it</> : ""}</span></li>)];
+          <span className="p1m-ex">{sameReason(l.reason || NO_REASON)} · on since {ddn(l.added_on)}{l.change_pct != null ? <> · <b className={tone(l.change_pct)}>{pct(l.change_pct)}</b> while on it</> : ""}</span></li>)];
       const folds = lines.length > FOLD_OVER, opened = open.has(d.date);
       add(d.date, <div key={d.date} className="p1ch-day"><div className="p1ch-d"><b>{dd(d.date)}</b><small>{nf(d.count ?? 0, 0)} companies</small>{d.rulesUpdated && <span className="p1-tag">Rules updated</span>}</div>
         <div><ul>{folds && !opened ? lines.slice(0, SHOWN_LINES) : lines}</ul>

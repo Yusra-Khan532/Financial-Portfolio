@@ -13,7 +13,7 @@ import { AllCompanies715 } from "../v715b/AllCompanies715";
 import { EarningsCalls715 } from "../v715b/EarningsCalls715";
 import { companiesLink, dLong, inGroup, jump, pct as pctFig, plural } from "./figures";
 import { FigProvider, useFigs, useFigsMaybe, useOpenTheme } from "./data";
-import { Waiting } from "../../LoadState";
+import { RetryButton, Waiting } from "../../LoadState";
 import { GoldNote, NamesBar } from "./Names";
 import { ThemesView } from "./Themes";
 import { ChangesView } from "./Changes";
@@ -203,7 +203,8 @@ export function DiscoverShell() {
   useTopHeight(page, tabs);
   return <FigProvider><div className="wrap dsc-page d715" ref={page} data-path={pathname}>
     <TitleBox />
-    {c.d.isError ? <p className="d7-empty" role="alert">Discover could not be loaded just now. Please try again in a moment.</p>
+    {/* task #660 (SW-2): a failed load offers Retry (it said "try again in a moment" with nothing to press) and the site status */}
+    {c.d.isError ? <p className="d7-empty" role="alert">Discover could not be loaded just now. <RetryButton /></p>
       : !b ? <Waiting className="d7-empty" aria-busy="true">Loading Discover…</Waiting>
       : <Body tabs={tabs} />}
   </div></FigProvider>;

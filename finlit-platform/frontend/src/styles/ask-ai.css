@@ -614,3 +614,6 @@
   .aif .aif-a-tbl td, .aif .aif-a-tbl td.num { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 10px; padding: 3px 0; border: 0; text-align: left !important; white-space: normal; }
   .aif .aif-a-tbl td::before { content: attr(data-label); color: var(--muted); }
 }
+
+/* task #660 (GS-8): the panel takes the focus when it opens (tabindex -1 on the dialog, on a touch screen); no ring on the panel itself */
+.ai.aif:focus { outline: none; }

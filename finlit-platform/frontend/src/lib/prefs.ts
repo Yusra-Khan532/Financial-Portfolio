@@ -22,7 +22,9 @@ export type Prefs = { palette: PaletteId; density: Density; alerts: boolean; scr
   /** F&O Academy (Learn, 27 Nov 2026): lessons marked done (lesson ids), quiz scores "<lesson>:<best score>:<questions>", and the lesson opened last
    *  ("Continue where you left off"). Kept in this browser and with the account like the Word of the Day bookmarks (lib/academy.ts) */ academyDone: string[]; academyQuiz: string[]; academyLast: string;
   /** task #499 (developer file 43, Part G): where the menu sits, the side menu (the default) or the top bar; saved with the account so it follows the member,
-   *  and kept in this browser too so the menu never flashes in the wrong place while the account loads */ navPosition: NavPosition;
+   *  and kept in this browser too so the menu never flashes in the wrong place while the account loads. Task #660 (SW-8, the 13 Dec v2 pack: "top-menu-only
+   *  was agreed"; "make top bar the default"): the top bar is the default; `navV` 2 marks a choice made since, so a "side" saved before (when the side menu
+   *  was the default and every save carried it) moves to the top bar once, and a member who picks "At the side" again keeps it */ navPosition: NavPosition; navV: number;
   /** task #616 (dashboard packs of 8 Dec, pack 00): the dashboard's sections, persona, width, Compact / Detailed, "In plain words" and the tour, saved with the account */ dashLayout: FdLayout };
 export type NavPosition = "side" | "top";
 /** Task #316 (dashboard file 22): the section shown, the portfolio of "Your portfolios at a glance", the Global markets region, the sort of "Your investments today",
@@ -94,8 +96,10 @@ export const DASH_V = 3;
 export function to609(dash: WidgetPref[]): WidgetPref[] {
   return dash.map((w) => (w.id === "filings" && w.size === "half" ? { ...w, size: "full" } : w));
 }
+/** Task #660 (SW-8): the menu-position version. Prefs saved before it chose "side" by default, not by the member, and move to the top bar once. */
+export const NAV_V = 2;
 const defaultLayout = (): WidgetPref[] => WIDGETS.map((w) => ({ id: w.id, on: !w.off, size: w.size }));
-const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "side", dashLayout: FD_DEFAULT };
+const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "top", navV: NAV_V, dashLayout: FD_DEFAULT };
 
 const KEY = "finlit-prefs-v1";
 const SIZES: readonly WidgetSize[] = ["quarter", "third", "half", "full"];
@@ -152,7 +156,8 @@ function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
     academyDone: [...new Set((Array.isArray(raw?.academyDone) ? raw!.academyDone : []).filter((x): x is string => typeof x === "string" && LESSON_ID.test(x)))].slice(0, 120),
     academyQuiz: [...new Map((Array.isArray(raw?.academyQuiz) ? raw!.academyQuiz : []).filter((x): x is string => typeof x === "string" && QUIZ_SCORE.test(x) && +x.split(":")[1] <= +x.split(":")[2]).map((x) => [x.split(":")[0], x] as const)).values()].slice(0, 120),
     academyLast: typeof raw?.academyLast === "string" && LESSON_ID.test(raw.academyLast) ? raw.academyLast : "",
-    navPosition: raw?.navPosition === "top" ? "top" : "side",   // task #499: older saved prefs have none: the side menu
+    // task #499: where the menu sits; task #660 (SW-8): the top bar unless the member chose the side menu since the top bar became the default (navV 2)
+    navPosition: (raw?.navV ?? 0) >= NAV_V && raw?.navPosition === "side" ? "side" : "top", navV: NAV_V,
     dashLayout: normaliseFdLayout(raw?.dashLayout) };   // task #616: older saved prefs have none: the Long-term investor layout
 }
 /** Saved prefs (this browser's or the account's), cleaned; a field an older save does not have takes its default. */

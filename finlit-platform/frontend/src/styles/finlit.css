@@ -292,6 +292,10 @@ html[data-plan="gold"] .btn .lk, html[data-plan="silver"] .btn .lk { display: no
 :root[data-theme="dark"] .lock-card, :root:not([data-theme="light"]) .lock-card { --btn-bg: var(--mint); --btn-fg: var(--on-mint); --btn-hover: var(--mint-hover); }
 .lock-card .sub { display: block; margin-top: 10px; font-size: var(--fs-12); color: var(--faint); }
 .lock-card .sub a { color: var(--gold); font-weight: 600; text-decoration: none; }
+/* task #660 (SW-n3): "Compare plans" in a lock card was 15 px tall; a transparent tap area (24 px on a computer, 42 px on a phone), the look unchanged */
+.lock-card .sub a { position: relative; }
+.lock-card .sub a::after { content: ""; position: absolute; inset: -5px -2px; }
+@media (max-width: 860px) { .lock-card .sub a::after { inset: -13px -4px; } }
 .more-gold { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 12px; border-radius: var(--r-ctl); font-size: var(--fs-13); color: var(--muted); background: color-mix(in srgb, var(--t-gold) 9%, transparent); border: 1px dashed color-mix(in srgb, var(--t-gold) 45%, transparent); cursor: pointer; }
 .more-gold b { color: var(--text); }
 html[data-plan="gold"] .more-gold { display: none; }

@@ -180,7 +180,8 @@ Use these words as they are (plain English, no buy/sell wording). Data tooltips 
 1. **Why is “Your money today” different from my broker app?**  
    FinLit uses live exchange prices for shares and ETFs and the latest NAV (14 Dec) for mutual funds. Brokers may show yesterday’s close until they refresh.
 2. **What is the fundamental score?**  
-   The FinLit Prism score, out of 100, reads a company’s reported fundamentals: Strong (80+), Healthy (65–79), Average (50–64) or Weak (below 50). It describes; it does not recommend.
+   The FinLit Prism score, out of 100, reads a company’s reported fundamentals: Strong (80+), Healthy (65–79.9), Average (50–64.9), Weak (35–49.9) or Poor (below 35). It describes; it does not recommend.
+   _(Changed 18 Dec 2026 by the owner's decision on task #748: the site's five Prism words; the pack had four, "Weak (below 50)". Edges to one decimal, as the Dashboard shows Prism.)_
 3. **How do I see only one portfolio?**  
    Use the “All portfolios” picker just above the table in Your money. The summary, table and movers switch to that portfolio.
 4. **What do Short-term and Long-term trend mean?**  

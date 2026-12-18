@@ -270,6 +270,12 @@ async def record(store, fr, results: Sequence[Tuple[Any, List[str], dict]]) -> d
         await conn.execute("DELETE FROM screen_snapshots WHERE session < $1", cut)
         await conn.execute("DELETE FROM screen_runs WHERE session < $1", cut)
         await conn.execute("DELETE FROM gainers WHERE session < $1", cut)
+    if sessions_done:   # task #659 (fault 15): a list saved outside the nightly run (an on-demand run) is in the next menu, not after the kept copy's time runs out
+        try:
+            from .api import forget_menu
+            forget_menu()
+        except Exception:
+            pass
     return {"historyScreens": sessions_done, "spellsOpened": spells_opened, "spellsClosed": spells_closed}
 
 

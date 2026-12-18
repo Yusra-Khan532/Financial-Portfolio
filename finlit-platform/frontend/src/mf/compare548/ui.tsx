@@ -47,7 +47,7 @@ export const INFO: Record<string, [string, string]> = {
   hist: ["Score over time", "The Mutual Fund Score as stored at each weekly run, 0 to 100. A move of 2 or 3 points in a week is normal noise."],
   cost: ["Expense ratio", "The yearly fee taken from the fund, already reflected in its NAV, from AMFI’s TER file or the fund house. Regular and Direct are the two plans of the same scheme; Direct is lower."],
   rs: ["Yearly cost on ₹1 lakh", "The expense ratio of the plan compared (Direct, Regular or the ETF’s own) × ₹1,000: what ₹1 lakh held for a year pays in fees, before any change in its value."],
-  aum: ["Fund size", "AMFI’s average assets under management for the latest quarter, all plans of the scheme together, in ₹ crore."],
+  aum: ["Fund size", "AMFI’s average assets under management for the latest quarter, all plans of the scheme together, in ₹ Cr."],
   overlap: ["Portfolio overlap", "How much of two schemes’ money sits in the same companies, from their latest disclosed shares, matched by ISIN: each shared stock counts at its smaller weight. Low below 30%, moderate 30–60%, high above 60%. A scheme whose holdings are not loaded is left out, never counted as zero."],
   unique: ["Only in this fund", "Shares no other compared scheme holds, and their combined weight in that scheme. The rest is in shares another compared scheme also holds, or in cash, debt and other assets."],
 };

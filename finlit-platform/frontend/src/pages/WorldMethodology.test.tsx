@@ -81,7 +81,10 @@ describe("Methodology and corrections page (task #637)", () => {
   it("shows the gold set's scores with their time, N, versions and floors, and says honestly who labelled it", async () => {
     show();
     const g = (await screen.findByRole("heading", { level: 2, name: /the gold set/ })).closest("section")!;
-    expect(within(g).getByText(/Measured in FinLit's build checks on 10 Dec 2026 · N = 300 stories · gold set 2026-12-10.1/)).toBeTruthy();
+    // task #660 (SW-15): the versions read as dates, not ISO ("gold set 2026-12-10.1")
+    expect(within(g).getByText(/Measured in FinLit's build checks on 10 Dec 2026 · N = 300 stories · gold set of 10 Dec 2026 \(v1\)/)).toBeTruthy();
+    expect(within(g).getByText(/rules of 7 Dec 2026 \(v1, 48735aa798\)/)).toBeTruthy();
+    expect(g.textContent).not.toMatch(/\b20\d\d-\d\d-\d\d\b/);
     expect(within(g).getByText(/taxonomy 27:c25da8d5/)).toBeTruthy();
     const d = within(g).getByRole("heading", { level: 3, name: "Driver labels" }).closest("article")!;
     expect(within(d).getByText("95.1%")).toBeTruthy();

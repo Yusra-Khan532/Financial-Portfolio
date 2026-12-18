@@ -6,10 +6,11 @@
 import type { ReactNode } from "react";
 import { prismBandWord, prismWordBand, type ScoreBand } from "../lib/scoreBands";
 import { bandOf } from "../lib/mfScore";
+import { p1, prismWord1, round1 } from "../lib/screener659p7";
 import "../styles/scorebadge.css";
 
 export type BadgeSize = "sm" | "md" | "lg";
-export type BadgeParts = { n: number; word: string | null; band: ScoreBand; /** drawn to one decimal ("58.4") */ one?: boolean };
+export type BadgeParts = { n: number; word: string | null; band: ScoreBand; /** the number as shown, when it is not the whole number (the screener's one decimal) */ text?: string; /** drawn to one decimal ("58.4") */ one?: boolean };
 
 /** The model's word in sentence case ("WEAK" → "Weak", "NOT RATED" → "Not rated"); null for no word. */
 export const sentenceWord = (w: string | null | undefined): string | null => {
@@ -29,6 +30,12 @@ export function prismBadgeParts(score: number, label?: string | null, one = fals
   if (one) { const n = Math.round(score * 10) / 10; return { n, word: prismBandWord(n, label), band: prismWordBand(n, label), one: true }; }
   const word = prismBandWord(score, label);
   return { n: wholeScore(score, word, (x) => prismBandWord(x)), word, band: prismWordBand(score, label) };
+}
+/** Task #659 (faults 11, N1, P3): the Advanced stock screener shows FinLit Prism to one decimal, and the word comes from that shown number, never a stored
+ *  label (64.69 reads "64.7 Average", 79.96 "80.0 Strong"). Every other page keeps the whole number above. */
+export function prismBadgeParts1(score: number): BadgeParts {
+  const word = prismWord1(score);
+  return { n: round1(score), text: p1(score), word, band: word === "Strong" || word === "Healthy" ? "hi" : word === "Average" ? "mid" : word ? "lo" : "na" };
 }
 /** The Mutual Fund Score's words: the model's own edges (mfscore.engine.LABELS), as lib/mfScore SCORE_BANDS lists them. */
 const MF_EDGES: [number, string][] = [[80, "Strong"], [65, "Healthy"], [50, "Average"], [35, "Weak"], [0, "Poor"]];
@@ -51,7 +58,7 @@ type Common = {
 /** `title`: the hover text; by default the badge's own words. null leaves it out, for a badge inside a cell whose own hover text says more (the
  *  Mutual Fund Screener's score cell names an IDCW row's Growth option there): a title on the badge would hide the cell's on the number. */
 function Badge({ model, parts, of100, provisional, size = "md", className, after, title }: Omit<Common, "score" | "label"> & { model: string; parts: BadgeParts; title?: string | null }) {
-  const num = parts.one ? parts.n.toFixed(1) : String(parts.n);
+  const num = parts.text ?? (parts.one ? parts.n.toFixed(1) : String(parts.n));
   const text = `${model} ${num} out of 100${parts.word ? `: ${parts.word}` : ""}${provisional ? ", provisional" : ""}`;
   return (
     <span className={"sbx sbx-" + size + (className ? " " + className : "")} data-band={parts.band} role="img" aria-label={text} title={title === null ? undefined : title ?? text}>
@@ -63,8 +70,8 @@ function Badge({ model, parts, of100, provisional, size = "md", className, after
 }
 
 /** FinLit Prism's score badge: "58 Average", "81 Strong", "57 /100 Average" with room; `one`: "58.4 /100 Average" (the company report's header). */
-export function PrismBadge({ score, label, title, one = false, ...rest }: Common & { title?: string | null; one?: boolean }) {
-  return <Badge model="FinLit Prism" parts={prismBadgeParts(score, label, one)} title={title} {...rest} />;
+export function PrismBadge({ score, label, title, one = false, dp1 = false, ...rest }: Common & { title?: string | null; one?: boolean; /** task #659: one decimal, the word from the shown number */ dp1?: boolean }) {
+  return <Badge model="FinLit Prism" parts={dp1 ? prismBadgeParts1(score) : prismBadgeParts(score, label, one)} title={title} {...rest} />;
 }
 
 /** The Mutual Fund Score's badge: "72 Strong", "60 Average". */

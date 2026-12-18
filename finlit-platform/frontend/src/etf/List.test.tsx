@@ -134,3 +134,23 @@ describe("task #542: the ETF table's headings", () => {
   });
 });
 
+
+// Task #660 (SW-23, the 13 Dec v2 pack: "every menu closes on a click/tap anywhere outside it and on Esc"): the Columns menu stayed open until its
+// own button was pressed again.
+describe("the Columns menu closes outside and on Escape (task #660)", () => {
+  it("a press outside closes it, a press inside keeps it, and Escape closes it with the focus back on its button", () => {
+    open();
+    const btn = screen.getByRole("button", { name: /Columns/ });
+    fireEvent.click(btn);
+    expect(document.getElementById("etf-cols")).not.toBeNull();
+    fireEvent.pointerDown(document.getElementById("etf-cols")!);
+    expect(document.getElementById("etf-cols")).not.toBeNull();
+    fireEvent.pointerDown(document.body);
+    expect(document.getElementById("etf-cols")).toBeNull();
+    fireEvent.click(btn);
+    expect(document.getElementById("etf-cols")).not.toBeNull();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(document.getElementById("etf-cols")).toBeNull();
+    expect(document.activeElement).toBe(btn);
+  });
+});

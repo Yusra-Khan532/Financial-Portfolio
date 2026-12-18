@@ -700,8 +700,8 @@ section made on our own server, so the search no longer needs Perplexity.
   the host's free memory stays below `OWN_EMBED_MIN_FREE_MB` (300). The website never loads the model in this step.
 - **What is kept** (`own_vectors`, migration 249): one row per window of 512 tokens (64 shared with the next, at most 6 a text), each window
   starting with the text's context line (company, kind of document, date and page; or the Learn doc, view and section), 384 signed bytes a
-  window (Perplexity's: 1,024). A text scores by its best window. A Learn section rewritten by the loader is made again (its text's hash); rows
-  whose text is gone are removed.
+  window (Perplexity's: 1,024). A text scores by its best window. Since task #760 the Learn texts are the pieces (`ai_piece`, below), each made
+  again when the loader rewrites it (its `embed_sha`); rows whose text is gone are removed.
 - **The search**: `passages.search(..., own_qv=, own_model=)` and `funnel_search` take our question vector (the model's own retrieval instruction
   before the question) in place of Perplexity's; keywords and the re-ranker are unchanged.
 - **Measured before it is used**: the weekly retrieval test (#623) now also runs `own`, `own-funnel` and `own-reranked` on the same frozen
@@ -712,6 +712,52 @@ section made on our own server, so the search no longer needs Perplexity.
   the asset-quality page (0.74 against 0.62); on a loose paraphrase ("how much of the bank's lending has gone bad?") it put the branch page
   first (0.60 against 0.57). The test, not one example, decides.
 - Tests: `backend/tests/test_ownvec_759.py`.
+
+## Better pieces: the Learn docs cut at their sub-headings and searched with the filings (task #760, FinLit AI plan B2)
+
+B2 of `docs/finlit-ai/PLAN.md`: "long sections split at sub-headings (each company snapshot, each risk, each driver its own piece), with doc,
+section, as-of date and access in each piece; the Learn docs join the same search as the filings".
+
+- **Why**: FinLit AI read the Learn docs only through `/api/learn/ai`, which gave the doc's Quick view, at most 220 words a section. The Full
+  reports, the five deep reports among them (task #754, 7,000 words each), never reached it: a company snapshot 14th in a 1,555-word section, or
+  the fourth risk, could not be read. There was no search across docs, and no meaning search at all.
+- **The cut** (`learn/chunker.pieces`, measured over all 590 views): each `<h3>`/`<h4>` part and each drop-down (a company profile, a question
+  and its answer) is a piece; a part shorter than 20 words joins the next (its heading kept in bold in the text); a part longer than 320 words
+  is cut between paragraphs into runs of about 220; a table of more than 12 rows is cut every 12 rows with its header row again (the section
+  chunks kept only 40 rows of a table; the pieces keep every row). 9,164 sections give 12,921 pieces, median 58 words, 99% under 320. A test
+  checks over the whole library that every word and every table row of every section is in its pieces.
+- **What is kept** (`ai_piece`, migration 250, written by the loader with the chunks, in the same transaction and with the same page version):
+  doc, view, section, heading, access, as-of date, text, table rows, the NSE symbols the piece links to, the words to search (heading weight A,
+  text B, table rows C) and `embed_sha`. 22 MB for the whole library (measured locally, compacted).
+- **The search** (`learn/search.py`): three ranked lists fused by reciprocal rank, as the filing search does: keywords (any of the question's
+  words, english stemming), companies (the pieces linked to a company the question names by symbol, or by name: "Maruti", "Divi's
+  Laboratories"; a one-word name counts only written with a capital), and our own vectors when a question vector is given. At most two
+  pieces of one section. Only what the member's plan opens (signed out and Free: the free sections; Gold and Platinum: all).
+- **Where FinLit AI reads it**: `/api/learn/ai` adds the best pieces of the doc, Full report included, to its sections (and searches every doc
+  when none is named); `/api/learn/pieces` searches every doc (or one, or by company); `search_documents` returns the three best pieces as
+  `learn`, after the filing pages, with a note to cite them as FinLit Learn and never as a filing. The answer's "Read on FinLit" chips open the
+  piece's section; that chip memory is shared within a process, so it keeps a paid piece only as its doc and section (the locked stub every
+  plan sees), never its heading.
+- **Our vectors of the pieces**: the `own-embed` job (B1) embeds the pieces with the context line "FinLit Learn: doc › section › heading", at
+  most half of each run while filing passages wait. The website makes a question vector only with `OWN_QUERY_VECTORS=on` (off: the model would
+  add about 80 MB to each website process on the 2 GB server; the owner is moving to a bigger server). Until then the website searches the
+  pieces by keywords and companies, and the measurement below shows both.
+- **Measured** (`backend/scripts/learn_piece_eval.py`, 169 questions: 36 in an investor's own words about the five deep reports, written so
+  they do not repeat the headings, and one about each company profile of the deep reports and 60 of the other Full reports; a question counts
+  when ten words from inside its answer's piece are in what FinLit AI reads):
+  measured 18 Dec 2026 on a copy of the library loaded locally, with the image's model:
+
+  | How FinLit AI reads the Learn docs | Answer reached | Investor questions (36) | Company questions (133) | Words read a question |
+  |---|---|---|---|---|
+  | Today: `/api/learn/ai` on the right doc (handed it by the test) | 0 of 169 | 0 | 0 | 351 |
+  | Whole sections (`ai_chunk`), the best 3 by the same keywords | 47 (28%) | 6 | 41 | 2,101 |
+  | Pieces, keywords and companies (the website now) | 157 (93%) | 24 | 133 | 743 |
+  | Pieces, keywords, companies and our vectors | 159 (94%) | 27 | 132 | 694 |
+
+  The nine investor questions still missed are loose paraphrases ("Why was HDFC Bank's earnings growth sluggish?" for the FAQ "Why did HDFC
+  Bank's profit grow slowly?"); the company's snapshot comes back for most of them instead. Making our vectors of all 12,921 pieces took
+  559 s (43 ms a piece, 13,277 windows); a search takes 15 to 60 ms by keywords.
+- Tests: `backend/tests/test_learn_760_pieces.py` (and `test_ownvec_759.py` for the vectors of the pieces).
 
 ## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
 

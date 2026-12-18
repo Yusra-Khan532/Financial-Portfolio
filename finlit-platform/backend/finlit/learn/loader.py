@@ -6,7 +6,8 @@ sync(pool) runs after the migrations (Store.migrate) and whenever the package's 
   2. each published view's sections (590 views: the 373 Quick views, every page but the ten single-child sub-industries, and their 217 Full reports) into `doc_section`, run through the checks first: an error holds its section (or its Platinum block), a warning is
      kept for review; every issue goes to `check_result`. A section whose text changed gets a new version; the old one stays, not current;
   3. the dated "What changed" lines into `doc_change` (once each, by line_key), held when a line fails the checks;
-  4. FinLit AI's chunks (`ai_chunk`), rebuilt in the same transaction with the page's version, so the page and the AI never disagree.
+  4. FinLit AI's chunks (`ai_chunk`, one per section) and pieces (`ai_piece`, the sections cut at their sub-headings: task #760), rebuilt in the
+     same transaction with the page's version, so the page and the AI never disagree.
 It never raises: a failure is logged and the site keeps the docs it had. The views are built, checked and written one at a time (task #723: the pack
 holds 19 MB of text), so the sync never holds more than one doc's text at once.
 
@@ -111,7 +112,7 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
             [d["parent_id"]] if d.get("parent_id") else [], bool(d.get("full_report")), bool(d.get("order_driven")), list(d.get("synonyms") or []),
             d.get("phase"), status, page.get("title") or d["name"], content.eyebrow(d, "quick"), page.get("sub"), page.get("meta"),
             content.GROUP_OF.get(d["doc_id"]) or d.get("group"), d.get("refresh"), d.get("publisher"), d.get("classification_version"), stamp)
-    counts = {"docs": len(docs), "sections": 0, "new_versions": 0, "held": 0, "changes": 0, "chunks": 0}
+    counts = {"docs": len(docs), "sections": 0, "new_versions": 0, "held": 0, "changes": 0, "chunks": 0, "pieces": 0}
     # task #723 follow-up: sanitizing and checking the pack's 590 views is about 11 s of pure CPU; done in a worker thread, so the process that loads
     # them (a new website container at start, or the nightly learn-docs job) keeps answering in the meantime instead of stalling for 11 s
     for doc_id, view, doc, issues in await asyncio.to_thread(views):
@@ -155,6 +156,21 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
                 """INSERT INTO ai_chunk (chunk_id, doc_id, view, section_key, access, as_of, answer_line, text, table_rows, sources, tokens_est, page_version)
                    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'[]'::jsonb,$10,$11)""", rows)
         counts["chunks"] += len(rows)
+        # task #760 (plan B2): the same sections cut at their own sub-headings, for FinLit AI's search; same transaction, same page version
+        await conn.execute("DELETE FROM ai_piece WHERE doc_id = $1 AND view = $2", doc_id, view)
+        prows = [(f"{prefix}#{p['section_key']}~{p['piece_no']}", f"{prefix}#{p['section_key']}", doc_id, view, p["section_key"], p["piece_no"],
+                  p["heading"], p["access"], now, p["text"], p["table_rows"], p["symbols"], p["tokens_est"], page_version,
+                  f"{doc['title']} {p['section_title']} {p['heading']}", " ".join(p["table_rows"]),
+                  chunker.embed_sha(chunker.embed_context(doc["title"], p["section_title"], p["heading"]), chunker.embed_text(p["text"], p["table_rows"])))
+                 for p in chunker.pieces(doc, now.isoformat()) if p["access"] in ("free", "paid")]
+        if prows:
+            await conn.executemany(
+                """INSERT INTO ai_piece (piece_id, chunk_id, doc_id, view, section_key, piece_no, heading, access, as_of, text, table_rows, symbols,
+                                         tokens_est, page_version, embed_sha, tsv)
+                   VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$17,
+                           setweight(to_tsvector('english', $15), 'A') || setweight(to_tsvector('english', $10), 'B')
+                           || setweight(to_tsvector('english', $16), 'C'))""", prows)
+        counts["pieces"] = counts.get("pieces", 0) + len(prows)
     # the sections that read FinLit's data carry the night's data date, written or not this time (rework point 5)
     await conn.execute("UPDATE doc_section SET as_of = $1 WHERE is_current AND cardinality(live_block_ids) > 0 AND as_of IS DISTINCT FROM $1", now)
     for r in change_rows():

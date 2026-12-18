@@ -383,12 +383,15 @@ describe("menu position (Part G); task #553: no top-bar row", () => {
     expect(prefs.get().navPosition).toBe("side");
     expect(container.querySelector(".nv-panel")).toBeTruthy();
   });
-  it("the saved position is read before the first paint and a visitor always has the side menu", () => {
+  // task #660 (SW-8, the 13 Dec v2 pack: "top-menu-only was agreed"): a visitor's page follows the saved position too (it always had the side menu)
+  it("the saved position is read before the first paint, for a visitor and a member alike", () => {
     prefs.set({ navPosition: "top" }, true);
     const { container } = show("/dashboard");
-    expect(container.querySelector(".nv-panel")).toBeTruthy();   // a visitor: the side menu
+    expect(container.querySelector(".nv-panel")).toBeNull();   // a visitor: the top bar only
     cleanup(); member();
     expect(show("/dashboard").container.querySelector(".nv-panel")).toBeNull();
+    cleanup(); prefs.set({ navPosition: "side" }, true);
+    expect(show("/dashboard").container.querySelector(".nv-panel")).toBeTruthy();
   });
   it("task #553: the old top bar and its measured search are gone; the one header's search shortens with its own width (container queries)", () => {
     const flh = readFileSync(join(__dirname, "..", "..", "styles", "flh.css"), "utf8");

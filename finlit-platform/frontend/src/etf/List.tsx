@@ -12,6 +12,7 @@ import {
 import { Blank, DataNote, ErrorState, GlossInfo, Skeleton, Tone } from "./common";
 import { isIdList, loadUi, saveUi } from "../lib/persist";
 import { EtfBar } from "./EtfBar";
+import { useOutside } from "../lib/outside";
 import "../styles/fgx.css";
 import "../styles/task359.css";   // task #359: Hide filters in the box, the scrollbar inside it, the toolbar card
 import "../styles/etf351.css";
@@ -64,6 +65,15 @@ export function EtfListPage() {
   const { data, isLoading, isError, isFetching, refetch } = useEtfList(state);
   const { tray, has, toggle, full, remove, clear } = useTray();
   const [openCols, setOpenCols] = useState(false);
+  // task #660 (SW-23, the 13 Dec v2 pack: "every menu closes on a click/tap anywhere outside it and on Esc"): the Columns menu stayed open until its
+  // own button was pressed again; the shared outside-press rule (lib/outside.ts) and Escape (focus back on the button) now close it
+  const colWrap = useRef<HTMLDivElement>(null), colBtn = useRef<HTMLButtonElement>(null);
+  useOutside(openCols, [colWrap], () => setOpenCols(false));
+  useEffect(() => {
+    if (!openCols) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpenCols(false); colBtn.current?.focus(); } };
+    document.addEventListener("keydown", k); return () => document.removeEventListener("keydown", k);
+  }, [openCols]);
   const update = (patch: Partial<ListState>) => setSp(toParams({ ...state, offset: 0, ...patch }), { replace: true });
   const shown = useMemo(() => COLUMNS.filter((c) => cols.includes(c.key)), [cols]);
   const setCol = (k: ColKey, on: boolean) => { const n = COLUMNS.map((c) => c.key).filter((x) => (x === k ? on : cols.includes(x))); setCols(n); saveCols(n); };
@@ -98,8 +108,8 @@ export function EtfListPage() {
                 {isLoading ? "Loading ETFs…" : data ? <>Showing <b>{from}–{to}</b> of <b>{data.total}</b> ETFs{data.total < data.universe ? <> (filtered from {data.universe})</> : null}{data.asOf ? <> · Prices are NSE closes of {day(data.asOf)}</> : null}{isFetching ? " · Updating…" : ""}</> : ""}
               </p>
               {filtered && <button type="button" className="fgx-link" onClick={resetFilters}>Clear search and filters</button>}
-              <div className="etf-colwrap">
-                <button type="button" className={"btn sm" + (openCols ? " is-on" : "")} aria-expanded={openCols} aria-controls="etf-cols" onClick={() => setOpenCols((o) => !o)}><Icon name="table" />Columns</button>
+              <div className="etf-colwrap" ref={colWrap}>
+                <button type="button" ref={colBtn} className={"btn sm" + (openCols ? " is-on" : "")} aria-expanded={openCols} aria-controls="etf-cols" onClick={() => setOpenCols((o) => !o)}><Icon name="table" />Columns</button>
                 {openCols && (
                   <div className="etf-pop" id="etf-cols" role="group" aria-label="Choose the columns">
                     <div className="etf-pop-h"><b>Columns</b><button className="alx-link" onClick={() => { setCols(DEFAULT_COLS); saveCols(DEFAULT_COLS); }}>Reset</button></div>

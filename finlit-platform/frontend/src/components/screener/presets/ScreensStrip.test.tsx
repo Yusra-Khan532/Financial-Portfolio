@@ -54,9 +54,8 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
     expect(row.querySelector(".rms-tgrp, .rms-tlab")).toBeNull();
     expect(tabNames(row)).toEqual(["Top rated", "Momentum", "Growth", "Themes", "Setups", "Chart patterns", "Top gainers", "Safety"]);
     const tabs = within(row).getAllByRole("tab");
-    // task #542 (item 9): no crown on any tab; the featured ones keep their gold frame (is-feat)
-    for (const t of tabs.slice(0, 4)) { expect(t.className).toContain("is-feat"); expect(t.querySelector(".rms-shine, .rms-crown, svg")).toBeNull(); }
-    for (const t of tabs.slice(4)) { expect(t.className).not.toContain("is-feat"); expect(t.querySelector(".rms-shine")).toBeNull(); }
+    // task #542 (item 9): no crown on any tab. Task #659 (faults 31, N14): every group button in one style: no gold frame (is-feat), no icon
+    for (const t of tabs) { expect(t.className).not.toContain("is-feat"); expect(t.querySelector(".rms-shine, .rms-crown, svg")).toBeNull(); }
     expect(tabs.map((t) => t.getAttribute("aria-selected"))).toEqual(tabs.map(() => "false"));
     expect(document.querySelector(".rms-cards")).toBeNull();
     expect(document.body.textContent).not.toMatch(/Trend|New highs|Featured/);

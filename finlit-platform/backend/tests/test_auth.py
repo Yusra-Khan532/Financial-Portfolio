@@ -348,8 +348,11 @@ async def test_saved_state_and_plan_limits(app):
     assert (await basic.put("/api/me/prefs", json={"navPosition": "top"})).status_code == 200
     assert (await basic.get("/api/me/state")).json()["prefs"]["navPosition"] == "top"
     assert (await basic.put("/api/me/prefs", json={})).status_code == 200
-    assert (await basic.get("/api/me/state")).json()["prefs"]["navPosition"] == "side"
-    for bad in ({"navPosition": "left"}, {"navPosition": "TOP"}, {"navPosition": 1}):
+    # task #660 (SW-8): the top bar is the default now; the side menu is kept with navV 2 (a choice made since the top bar became the default)
+    assert (await basic.get("/api/me/state")).json()["prefs"]["navPosition"] == "top"
+    assert (await basic.put("/api/me/prefs", json={"navPosition": "side", "navV": 2})).status_code == 200
+    assert {k: (await basic.get("/api/me/state")).json()["prefs"][k] for k in ("navPosition", "navV")} == {"navPosition": "side", "navV": 2}
+    for bad in ({"navPosition": "left"}, {"navPosition": "TOP"}, {"navPosition": 1}, {"navV": -1}, {"navV": 100}):
         assert (await basic.put("/api/me/prefs", json=bad)).status_code == 422, bad
     # one user never sees another's state
     assert (await silver.get("/api/me/state")).json()["prefs"] == {}

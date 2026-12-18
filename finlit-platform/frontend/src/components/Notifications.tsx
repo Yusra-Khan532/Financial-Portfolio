@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { noticeLabels, timeAgo, useAlerts, useBrowserNotify, useNotices, type Notice } from "../lib/alerts";
 import { useUniverse } from "../lib/screener";
 import { DEMO } from "../lib/demo";
+import "../styles/toast660.css";   // task #660 (37-1): on a phone the new-notice card sits under the header, not mid-page
 
 /** Demo only: puts a few sample alerts and a notification in place so the bell and the alerts page have something to show. */
 function DemoSeeder() { const { data } = useUniverse(); useAlerts(data?.rows); return null; }

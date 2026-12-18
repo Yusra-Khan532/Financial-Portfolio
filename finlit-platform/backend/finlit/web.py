@@ -42,6 +42,9 @@ SITE_HEADERS = {
     # Task #685: Google Analytics 4, loaded only after a visitor accepts the cookie banner (frontend lib/analytics.ts): its one script from
     # www.googletagmanager.com, and its hits to region1.google-analytics.com / region1.analytics.google.com (Google's own CSP guide for GA4,
     # without Google signals). Nothing else from Google is allowed.
+    # Cloudflare Web Analytics (static.cloudflareinsights.com, added to pages by Cloudflare's "automatic setup") is refused on purpose: it is not one of
+    # the owner's two analytics (the own counter, GA4 after consent) and would run after "Decline"; it is switched off in Cloudflare instead
+    # (docs/launch-readiness/PROGRESS.md, 18 Dec 2026).
     "Content-Security-Policy": ("default-src 'self'; script-src 'self' https://widgets.tradingview-widget.com https://www.googletagmanager.com; "
                                 "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; "
                                 "connect-src 'self' https://snowplow-pixel.tradingview.com https://*.google-analytics.com https://*.analytics.google.com "

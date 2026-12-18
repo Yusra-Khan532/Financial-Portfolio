@@ -69,7 +69,7 @@ def test_changes_list_every_close_with_joins_leaves_reasons_and_the_night_not_sa
     ch = record.build_record(saved(), BENCH)["changes"]
     assert [c["date"] for c in ch] == [D1.isoformat(), D12.isoformat(), D2.isoformat(), D3.isoformat(), D4.isoformat()]
     assert ch[0]["first"] and not ch[1]["saved"] and ch[1]["count"] is None
-    assert ch[2]["joined"] == ["DDD"] and ch[2]["left"] == [{"symbol": "CCC", "added_on": D1.isoformat(), "lists_on": 1, "change_pct": 0.0, "reason": "its trend weakened"}]
+    assert ch[2]["joined"] == ["DDD"] and ch[2]["left"] == [{"symbol": "CCC", "added_on": D1.isoformat(), "lists_on": 1, "change_pct": 10.0, "reason": "its trend weakened"}]   # task #660 (09-s27): to its close the day it left (55), was 0.0
     assert ch[3]["rulesUpdated"] and ch[3]["left"][0]["symbol"] == "BBB" and ch[3]["left"][0]["reason"] == "screen rules updated"
     assert ch[4]["joined"] == ["EEE"] and ch[4]["left"] == []
     assert sum(len(c["left"]) for c in ch) == record.build_record(saved(), BENCH)["summary"]["leaves"]

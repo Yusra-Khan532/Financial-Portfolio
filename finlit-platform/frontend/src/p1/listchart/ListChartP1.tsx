@@ -9,12 +9,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChartPanel, type PanelRow } from "../../components/screener/ChartPanel";
 import { CoLogo } from "../../components/CoLogo";
+import { P1Info } from "../track/Info";
 import { RankMark, restLine } from "../../components/screener/presets/RankMark";
 import { chartToMark } from "../../components/screener/chartPanelParts";
 import { nf, MINUS } from "../../lib/format";
-import { titleOf } from "../../lib/companyLabel";
+import { industryOf, shownName } from "../../lib/screener659p7";
 import type { PresetRow } from "../../lib/presets";
 import "../p1.css";
+import "../track/track.css";      // task #660 (09-s3): the key head's i note
 import "./listchart.css";
 
 /** The wait before a pointed-at row draws its chart (the pack: 90 ms, so sweeping across rows does not redraw each one). */
@@ -65,16 +67,17 @@ export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = nul
     <div className="p1-root p1lc" data-p1="chart">
       <div className="p1lc-lw">
         <div className={"p1lc-box" + (gold ? " p1m-gold" : "")}>
-          <div className="p1lc-h" aria-hidden="true">
-            <span>#</span><span className="p1m-co">Company</span>
-            <span className="p1m-hr"><span className="p1m-cd">Close · day</span>{figure && <span className="p1m-lab" data-testid="p1lc-label" title={figure.about}>{figure.label}</span>}</span>
+          {/* task #660 (09-s3): the key head keeps its full name in an i (the head's words stay hidden from screen readers; the i is a real button) */}
+          <div className="p1lc-h">
+            <span aria-hidden="true">#</span><span className="p1m-co" aria-hidden="true">Company</span>
+            <span className="p1m-hr"><span className="p1m-cd" aria-hidden="true">Close · day</span>{figure && <span className="p1m-lab fl-klab"><span data-testid="p1lc-label" aria-hidden="true" title={figure.about}>{figure.label}</span>{figure.about && <P1Info label={figure.label}>{figure.about}</P1Info>}</span>}</span>
           </div>
           <ul ref={list} className="p1lc-list" role="listbox" aria-label="Companies on this screen" onPointerLeave={leave}>
             {rows.map((r, i) => {
               const on = r.symbol === cur.symbol, price = num(r.price), chg = num(r.ret_1d), mark = chartToMark(ends[r.symbol], listDay);
               const top = r.top === true, rank = typeof r.rank === "number" ? r.rank : first + i + 1;
               const rest = !top && i > 0 && rows.slice(0, i).every((x) => x.top === true);
-              const sector = (r.sector as string) || "";
+              const sector = industryOf(r);       // task #659 (fault 42): the industry the Industry filter names
               const cls = ["p1lc-row", on && "p1m-on", peek === r.symbol && "p1m-peek", rest && "p1m-rest"].filter(Boolean).join(" ");
               return (
                 <li key={r.symbol} role="option" aria-selected={on} className={cls} data-sym={r.symbol} data-sep={rest ? restLine(topCount ?? i, count ?? rows.length) : undefined}
@@ -82,7 +85,7 @@ export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = nul
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); keep(r.symbol, false); } }} tabIndex={on ? 0 : -1}>
                   <RankMark rank={rank} top={top} />
                   <CoLogo symbol={r.symbol} name={r.name} size={30} />
-                  <span className="p1m-nm"><b>{titleOf(r as never)}</b>{sector && <small title={sector}>{sector}</small>}</span>
+                  <span className="p1m-nm"><b title={r.symbol}>{shownName(r)}</b>{sector && <small title={sector}>{sector}</small>}</span>
                   <span className="p1m-px">{price != null ? nf(price, 2) : MINUS}
                     {chg != null && <small className={chg >= 0 ? "p1m-up" : "p1m-dn"}>{signed(chg)}</small>}
                     {chg == null && typeof r.ret_1d_note === "string" && <small title={r.ret_1d_note} aria-label={`Day change not shown: ${r.ret_1d_note}`}>{MINUS}</small>}</span>

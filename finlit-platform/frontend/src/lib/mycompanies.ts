@@ -29,11 +29,12 @@ export function useMyCompanies() {
 
 /** Quietly warms the first few of my companies once the app is idle, so opening one is instant. Only companies already stored are asked for
  *  (an unprepared one would start a build nobody is waiting for). */
-export function useWarmMyCompanies() {
+/** `on` false (task #659, fault 15: the Advanced stock screener) warms nothing on that page; the reports warm once the member leaves it. */
+export function useWarmMyCompanies(on = true) {
   const qc = useQueryClient();
   const { companies } = useMyCompanies();
   // "ready" comes with the member's own company list, so the 118 KB search list is not fetched just to warm reports.
-  const key = companies.filter((c) => c.ready).map((c) => c.symbol).slice(0, 8).join(",");
+  const key = on ? companies.filter((c) => c.ready).map((c) => c.symbol).slice(0, 8).join(",") : "";
   useEffect(() => {
     const todo = key.split(",").filter((s) => s && !qc.getQueryData(["stock", s, ""]));
     if (!todo.length) return;

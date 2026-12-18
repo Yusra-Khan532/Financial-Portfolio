@@ -1,4 +1,6 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { Input } from "../components/ui";
+import { displayName } from "../lib/displayName";
 import { CoLogo } from "../components/CoLogo";
 import { Link, Navigate, useParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
@@ -25,6 +27,11 @@ export function CompaniesPage() {
   const total = KEYS.reduce((n, k) => n + groups[k].length, 0);
   const one = letter?.toLowerCase();
   const rows = one ? groups[one] ?? [] : [];
+  // task #660 (38-d1, the 13 Dec v2 pack: "Companies M lists 390 names – add a search box at the top"): a box that narrows the letter's list on the page,
+  // by name, code or sector (no new address, nothing asked of the server)
+  const [q, setQ] = useState("");
+  const needle = q.trim().toLowerCase();
+  const shown = needle ? rows.filter((r) => (r.name + " " + r.symbol + " " + r.sector).toLowerCase().includes(needle)) : rows;
   useDocTitle(one ? `Indian companies starting with ${one.toUpperCase()}` : "All listed Indian companies, A to Z",
     one ? `${rows.length} listed Indian companies whose names start with ${one.toUpperCase()}, with their sectors. Open any to see its statements, ratios, peers and ownership.`
       : `Browse all ${total ? total.toLocaleString("en-IN") + " " : ""}listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership.`);
@@ -47,7 +54,13 @@ export function CompaniesPage() {
         {!one && !idx.isLoading && !idx.isError && (
           <ul className="cx-letters">{KEYS.filter((k) => groups[k].length).map((k) => <li key={k}><Link to={`/companies/${k}`}><b>{k.toUpperCase()}</b><span>{groups[k].length.toLocaleString("en-IN")} companies</span></Link></li>)}</ul>
         )}
-        {one && <ul className="cx-list">{rows.map((r) => <li key={r.symbol}><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}><CoLogo symbol={r.symbol} name={r.name} size={20} inline />{r.name} <span className="faint">({r.symbol})</span></Link>{r.sector && <span className="faint"> · {capFirst(r.sector)}</span>}</li>)}</ul>}
+        {one && rows.length > 0 && <div className="cx-find">
+          <Input type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Find among ${rows.length.toLocaleString("en-IN")} companies`}
+            aria-label={`Find a company starting with ${one.toUpperCase()}`} aria-controls="cx-list" />
+          {needle && <span className="faint" role="status">{shown.length.toLocaleString("en-IN")} of {rows.length.toLocaleString("en-IN")}</span>}
+        </div>}
+        {one && <ul className="cx-list" id="cx-list">{shown.map((r) => <li key={r.symbol}><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}><CoLogo symbol={r.symbol} name={r.name} size={20} inline />{displayName(r.name)} <span className="faint">({r.symbol})</span></Link>{r.sector && <span className="faint"> · {capFirst(r.sector)}</span>}</li>)}</ul>}
+        {one && rows.length > 0 && needle && !shown.length && <p className="faint">No company starting with {one.toUpperCase()} matches “{q.trim()}”.</p>}
         {one && !rows.length && !idx.isLoading && !idx.isError && <div className="state"><h2>No companies start with {one.toUpperCase()}</h2><p><Link to="/companies">Back to all letters</Link></p></div>}
       </div>
     </>

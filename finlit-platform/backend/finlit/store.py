@@ -260,12 +260,89 @@ def describe_error(exc: BaseException) -> str:
     return text[:300]
 
 
+# The website's database connections (18 Dec 2026). A member's two-step sign-in answered "The member database is temporarily unavailable": the
+# website's pool kept no connection while it was quiet (min_size 0, closed after 30 s, a rule made for the Neon database, which had to be able to
+# sleep), so the first request after a quiet half-minute had to open a new connection, and on the 2 GB server under memory pressure (272 MB free, swap
+# in use) opening one took longer than the 5 s the website waits (`acquire_timeout`). Measured live the same morning: the first sign-in after 45 s of
+# quiet took 43 s, 60 s+ and 16 s; the next one at once 3, 25 and 1.4 s. Now, on our own database server (not a serverless host):
+#   - the website keeps WEB_WARM_CONNECTIONS (2) connections open and in use every WEB_WARM_EVERY_S, and closes idle ones only after WEB_IDLE_S;
+#   - a website request that cannot get a connection within acquire_timeout tries once more, for up to WEB_ACQUIRE_RETRY_S, before it answers 503.
+WEB_IDLE_S = 300.0
+WEB_WARM_CONNECTIONS = 2
+WEB_WARM_EVERY_S = 20.0
+WEB_ACQUIRE_RETRY_S = 15.0
+ACQUIRE_RETRY_ERRORS: Tuple[type, ...] = (asyncio.TimeoutError, TimeoutError, OSError, asyncpg.exceptions.CannotConnectNowError,
+                                          asyncpg.exceptions.TooManyConnectionsError, asyncpg.exceptions.ConnectionDoesNotExistError)
+
+
+def serverless_host(url: str) -> bool:
+    """A database that sleeps when unused and is billed per awake hour (Neon): it must not be kept awake by warm connections."""
+    from urllib.parse import urlsplit
+    host = (urlsplit(url).hostname or "").lower()
+    return host.endswith(".neon.tech") or "neon" in host.split(".")[0]
+
+
+class _PatientAcquire:
+    """`async with pool.acquire() as conn` and `await pool.acquire()` with one more, longer try when the first wait runs out or connecting fails."""
+    __slots__ = ("pool", "first", "conn")
+
+    def __init__(self, pool: "_Pool", first: float):
+        self.pool, self.first, self.conn = pool, first, None
+
+    async def _get(self):
+        try:
+            return await asyncpg.pool.Pool.acquire(self.pool, timeout=self.first)
+        except ACQUIRE_RETRY_ERRORS as exc:
+            logging.getLogger("finlit.store").warning("no database connection within %.0f s (%s): trying once more for up to %.0f s",
+                                                      self.first, type(exc).__name__, WEB_ACQUIRE_RETRY_S)
+            return await asyncpg.pool.Pool.acquire(self.pool, timeout=WEB_ACQUIRE_RETRY_S)
+
+    def __await__(self):
+        return self._get().__await__()
+
+    async def __aenter__(self):
+        self.conn = await self._get()
+        return self.conn
+
+    async def __aexit__(self, *exc):
+        conn, self.conn = self.conn, None
+        await self.pool.release(conn)
+
+
 class _Pool(asyncpg.pool.Pool):
-    """asyncpg's pool, but a request waiting for a free connection gives up after `acquire_timeout` seconds instead of waiting forever."""
-    __slots__ = ("acquire_timeout",)
+    """asyncpg's pool, but a request waiting for a free connection gives up after `acquire_timeout` seconds instead of waiting forever (once more,
+    for up to WEB_ACQUIRE_RETRY_S, when `patient` is set: the website)."""
+    __slots__ = ("acquire_timeout", "patient")
 
     def acquire(self, *, timeout=None):
+        if timeout is None and self.acquire_timeout is not None and getattr(self, "patient", False):
+            return _PatientAcquire(self, self.acquire_timeout)
         return super().acquire(timeout=self.acquire_timeout if timeout is None else timeout)
+
+
+async def keep_warm(pool: asyncpg.pool.Pool, n: int = WEB_WARM_CONNECTIONS, every: float = WEB_WARM_EVERY_S) -> None:
+    """Keeps n connections of the website's pool open: every `every` seconds n connections are taken at once and used for SELECT 1, so the pool
+    never falls back to none while the site is quiet. Never raises; ends when cancelled (the app's shutdown)."""
+    log = logging.getLogger("finlit.store")
+    failed = False
+
+    async def one():
+        async with pool.acquire(timeout=WEB_ACQUIRE_RETRY_S) as conn:
+            await conn.fetchval("SELECT 1")
+
+    while True:
+        try:
+            await asyncio.gather(*(one() for _ in range(n)))
+            if failed:
+                log.warning("the website's warm database connections are back")
+            failed = False
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            if not failed:
+                log.warning("could not keep the website's database connections warm (%s); trying again every %.0f s", type(exc).__name__, every)
+            failed = True
+        await asyncio.sleep(every)
 
 
 def _redis(url: str) -> aioredis.Redis:
@@ -317,8 +394,10 @@ class Store:
     # ------------------------------------------------------------ lifecycle
 
     @classmethod
-    async def connect(cls, settings: Optional[Settings] = None, migrate: bool = False, acquire_timeout: Optional[float] = None, idle_seconds: float = IDLE_CONNECTION_SECONDS) -> "Store":
-        """`acquire_timeout`: the API passes a few seconds so a stalled database answers 503 instead of hanging; jobs wait as long as needed."""
+    async def connect(cls, settings: Optional[Settings] = None, migrate: bool = False, acquire_timeout: Optional[float] = None, idle_seconds: float = IDLE_CONNECTION_SECONDS,
+                      patient: bool = False) -> "Store":
+        """`acquire_timeout`: the API passes a few seconds so a stalled database answers 503 instead of hanging; jobs wait as long as needed.
+        `patient`: the website's pool, which tries once more before a 503 (see WEB_ACQUIRE_RETRY_S)."""
         settings = settings or get_settings()
         dsn, extra = prepare_dsn(settings.database_url)
         # min_size=0 and a 30 s idle lifetime: asyncpg never closes the last "floor" connection of a pool (min_size>=1), so a web server or a job pool with
@@ -328,6 +407,7 @@ class Store:
                      loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=command_timeout(), timeout=connect_timeout(),
                      server_settings={**SERVER_SETTINGS, **extra.pop("server_settings", {}), "application_name": connection_label()}, **extra)
         pool.acquire_timeout = acquire_timeout
+        pool.patient = patient
         await pool
         redis = _redis(settings.redis_url)
         store = cls(pool, redis)

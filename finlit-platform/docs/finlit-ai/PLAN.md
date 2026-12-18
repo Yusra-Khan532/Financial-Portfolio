@@ -15,7 +15,8 @@ current in the same pull request as each step. How FinLit AI works today is in `
 ## Rules that hold for every step
 - One step = one workspace task = one branch and pull request, proven live, as `docs/TASK-PROMPT.md` says. Never fold two steps together.
 - Every number shown is traced to FinLit's data or a filing; describe, never advise; official links only; never name or copy Multibagg's text.
-- The server is 2 GB and short of memory (task #542, measured 17 Dec 2026); the 4 GB server is "not now" (the owner). Every new job runs in the
+- The server is 2 GB and short of memory (task #542, measured 17 Dec 2026); the owner will move to a bigger server in a few days, as the budget
+  allows (18 Dec 2026). Until then every new job runs in the
   quiet hours and is measured (hostwatch) before it ships; nothing slows the site in market hours. Background jobs never stop.
 - Secrets only in `/opt/finlit/.env.aws`. Shared caches never mix members or plans.
 
@@ -31,6 +32,8 @@ current in the same pull request as each step. How FinLit AI works today is in `
 | Re-ranking by a reader (Claude Haiku, an API) | `ask/rerank.py` | #622 |
 | Weekly retrieval test (page hit), correctness test (FinLit figures, IndFin-Bench), question bank (596), Iris head-to-head nightly | `ask/factcheck.py`, `irisjob.py`, `qbank.py` | #617, #623, #538, #566 |
 | Learn docs cut into pieces for the AI on every load (`ai_chunk`), read by keyword tool `/api/learn/ai` | `learn/chunker.py`, `learn/loader.py` | #640 |
+| FinLit's own vectors, made by the night job `own-embed` on our server (no API); measured weekly beside Perplexity's | `ask/ownvec.py`, `own_vectors` | #759 |
+| Learn sections cut at their sub-headings (`ai_piece`), searched by keywords, company names and our vectors; in `/api/learn/ai`, `/api/learn/pieces` and `search_documents` | `learn/chunker.py` `pieces`, `learn/search.py` | #760 |
 | Deep sector report standard, fact builder, audit; 5 pilot reports | `docs/learn-deep/`, `scripts/deep_report_*.py` | #754 |
 | The scorecard: the eight measures below on one page (Console > FinLit AI), each from FinLit's own records or said to be not measured | `ask/scorecard.py`, `AiScorecard.tsx` | #761 |
 
@@ -118,8 +121,13 @@ asked for again on the task when a measurement shows it is needed.
 
 ## PROGRESS (keep current)
 - [ ] A1 pilot: 5 reports written and audited (PR #1707, 17-18 Dec 2026); live check; comparison against Multibagg pending (prompt given to the owner)
-- [ ] B1 own vector search
-- [ ] B2 better pieces
+- [ ] B1 own vector search: built (task #759, PR #1715, merged 18 Dec 2026): the night job makes our vectors, the weekly retrieval test measures
+  them beside Perplexity's. Open: the first night's run and test (B1 is done when they are read live); B1b, the live answer on our vectors, after
+  the test shows ours are not worse and the bigger server is in
+- [ ] B2 better pieces: built (task #760): 12,921 pieces from 9,164 sections; the Learn docs searched with the filings. Measured on 169 questions
+  (`scripts/learn_piece_eval.py`): FinLit AI's read today reached the answer for 0, whole sections for 47 (2,101 words read), pieces by
+  keywords and companies for 157 (743 words read), with our vectors too for 159 (694 words). Open: the live check; the website's question vector (`OWN_QUERY_VECTORS=on`) after the
+  bigger server
 - [ ] Scorecard page: built (task #761): Console > FinLit AI opens with the eight measures (GET /api/admin/ai-scorecard, `ask/scorecard.py`), each
   read from what FinLit records with its date and source, or said to be not measured yet. New records for it: every answer counted by how it was
   served and the figure lines of fresh answers (`ask:served:<day>`), and the seconds to the first words (`ask_cost_log.first_seconds`). Open: the

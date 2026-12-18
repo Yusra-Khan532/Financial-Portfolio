@@ -44,8 +44,10 @@
 
 .spl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--spl-bd) !important; border-radius: var(--r-ctl); font-size: var(--fs-12); font-weight: 500; white-space: nowrap; text-decoration: none; color: var(--spl-t1); transition: border-color 160ms ease, background 160ms ease; }
 .spl-btn:hover { border-color: var(--spl-bdh) !important; background: var(--spl-rowh); }
-.spl-btn.spl-primary { background: var(--spl-mint); border-color: var(--spl-mint) !important; color: var(--spl-ink); font-weight: 600; }
-.spl-btn.spl-primary:hover { filter: brightness(1.08); background: var(--spl-mint); }
+/* task #660 (GS-6, SW-14, the 13 Dec v2 pack: "one green token for all main buttons"): the main button took the page's own green (#1F7A52 light,
+   #8FD9B5 dark); it now takes the site's main-action token, as every other main button */
+.spl-btn.spl-primary { background: var(--btn-bg); border-color: var(--btn-bg) !important; color: var(--btn-fg); font-weight: 600; }
+.spl-btn.spl-primary:hover { background: var(--btn-hover); border-color: var(--btn-hover) !important; }
 .spl-btn.spl-sm { min-height: 32px; font-size: var(--fs-12); padding: 0 12px; }
 .spl-seg { display: inline-flex; background: var(--spl-side); border: 1px solid var(--spl-bd); border-radius: var(--r-ctl); padding: 2px; gap: 2px; }
 .spl-seg button { height: 26px; min-width: 36px; padding: 0 12px; border-radius: var(--r-ctl); font-size: var(--fs-12); font-weight: 500; color: var(--spl-t2); }

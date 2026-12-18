@@ -4,7 +4,7 @@
 // updates behind the panel. A list's own column is ticked and greyed ("This list's own column"). It closes on ×, Esc or a click outside, and the focus
 // goes back to the Columns button. On a phone it opens as a sheet from the bottom, up to 82% of the screen high. The panel is drawn on the page (a
 // portal, position: fixed), so the toolbar and the table box never clip it.
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { PHONE_SHEET } from "../GroupTip";
 import { useOutside } from "../../../lib/outside";
@@ -17,8 +17,9 @@ export const PANEL_FOOT = "Your choice stays with this screen, and for your next
 export const RESET_WORDS = "Reset to this screen’s columns";
 export const OWN_SAY = "This list’s own column";
 
-export function ColumnsButton({ sections, added, onReset, changed = false }: { sections: ColSection[]; /** how many columns the reader has added ("2 added") */ added: number;
-  /** task #659 (C18): back to the screen's own columns, and whether the reader changed them */ onReset?: () => void; changed?: boolean }) {
+export function ColumnsButton({ sections, added, onReset, changed = false, extra }: { sections: ColSection[]; /** how many columns the reader has added ("2 added") */ added: number;
+  /** task #659 (C18): back to the screen's own columns, and whether the reader changed them */ onReset?: () => void; changed?: boolean;
+  /** task #660 (09-s11): a part after the sections (the Advanced screener's "Any figure") */ extra?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null), id = useId();
   const close = (focus = true) => { setOpen(false); if (focus) btn.current?.focus(); };
@@ -62,6 +63,7 @@ export function ColumnsButton({ sections, added, onReset, changed = false }: { s
                     <input type="checkbox" checked={it.own ? true : it.checked} disabled={!!it.own} onChange={(e) => it.set(e.target.checked)} />
                     <span><b>{it.label}</b><small>{it.own ? OWN_SAY : it.say}</small></span></label>))}
               </div>))}
+            {extra}
           </div>
           <p className="fl-cp-foot">{PANEL_FOOT}{onReset && <button type="button" className="fl-cp-reset" disabled={!changed} onClick={onReset}>{RESET_WORDS}</button>}
             {onReset && !changed && <small className="fl-cp-why">These are this screen’s own columns.</small>}</p>

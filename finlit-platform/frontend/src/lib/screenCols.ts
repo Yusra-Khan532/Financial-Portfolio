@@ -9,7 +9,10 @@ import { useSyncExternalStore } from "react";
 export type OptCol = "spark" | "mcap" | "r3" | "r6" | "r12" | "hi" | "pchg" | "sec" | "ind" | "rot" | "pls" | "peer" | "tw" | "also";
 /** What the table shows of its own columns: Rank score (where the list has one), the number after each trend, the 4 pillars, the 2 trends. */
 export type ShowCol = "rank" | "trnum" | "fund" | "tech";
-export type ScreenCols = { on: OptCol[]; show: Record<ShowCol, boolean> };
+export type ScreenCols = { on: OptCol[]; show: Record<ShowCol, boolean>; /** task #660 (09-s11): figures added from the Query builder's list (catalog keys, at most FIG_MAX) */ figs?: string[] };
+/** 09-s11: how many figures a screen can add from the Query builder's list (the server takes the same number: presets/api.py FIG_MAX). */
+export const FIG_MAX = 8;
+const FIG_KEY = /^[a-z][a-z0-9_]{0,47}$/;
 
 /** A8: nothing added; Rank score and the trend readings off; the 4 pillars and the 2 trends on. */
 export const COLS_START: ScreenCols = { on: [], show: { rank: false, trnum: false, fund: true, tech: true } };
@@ -49,7 +52,8 @@ function clean(raw: Partial<ScreenCols> | null | undefined): ScreenCols {
   const on = Array.isArray(raw.on) ? [...new Set(raw.on.filter((k): k is OptCol => typeof k === "string" && OPT_KEYS.has(k)))] : [];
   const s = (raw.show ?? {}) as Partial<Record<ShowCol, unknown>>;
   const show = Object.fromEntries((Object.keys(COLS_START.show) as ShowCol[]).map((k) => [k, typeof s[k] === "boolean" ? s[k] : COLS_START.show[k]])) as Record<ShowCol, boolean>;
-  return { on, show };
+  const figs = Array.isArray(raw.figs) ? [...new Set(raw.figs.filter((k): k is string => typeof k === "string" && FIG_KEY.test(k)))].slice(0, FIG_MAX) : [];
+  return figs.length ? { on, show, figs } : { on, show };
 }
 function read(): Store {
   try {
@@ -93,4 +97,10 @@ export function usePillars(): [boolean | null, (open: boolean) => void] {
 export const PILLARS_OPEN_BY_DEFAULT = new Set(["highest-rated-large", "highest-rated-mid", "highest-rated-small", "highest-rated-micro"]);
 export const pillarsOpen = (choice: boolean | null, screen: string | null): boolean => choice ?? (!!screen && PILLARS_OPEN_BY_DEFAULT.has(screen));
 export const toggleOpt = (c: ScreenCols, k: OptCol, on: boolean): ScreenCols => ({ ...c, on: on ? [...new Set([...c.on, k])] : c.on.filter((x) => x !== k) });
+/** 09-s11: add or remove one figure (the newest last; no more than FIG_MAX). */
+export const toggleFig = (c: ScreenCols, key: string, on: boolean): ScreenCols => {
+  const now = c.figs ?? [], figs = on ? (now.includes(key) || now.length >= FIG_MAX ? now : [...now, key]) : now.filter((x) => x !== key);
+  const { figs: _drop, ...rest } = c; void _drop;
+  return figs.length ? { ...rest, figs } : rest;
+};
 export const toggleShow = (c: ScreenCols, k: ShowCol, on: boolean): ScreenCols => ({ ...c, show: { ...c.show, [k]: on } });

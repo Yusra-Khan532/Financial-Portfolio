@@ -1,0 +1,64 @@
+"""Task #659, phase 7: the menu of screens is kept ready-made (fault 15), the Shakeout needs a low under the 20-day or 50-day average (fault 56), and the
+wording faults 53, 54, 55, 57, 58 and 61 on the screens' own words."""
+import asyncio
+import json
+from pathlib import Path
+
+from finlit.presets import api, engine
+from finlit.presets.registry import BY_ID
+
+
+def test_menu_is_kept_and_served_stale_while_rebuilt(monkeypatch):
+    calls = []
+
+    async def build(store, tab, gold):
+        calls.append((tab, gold))
+        return {"n": len(calls)}
+    monkeypatch.setattr(api, "_build_menu", build)
+    api.forget_menu()
+    store = object()
+
+    async def run():
+        a = await api._menu(store, "advanced", True)
+        b = await api._menu(store, "advanced", True)          # within MENU_TTL: the kept copy, no second build
+        assert a == b == {"n": 1} and len(calls) == 1
+        key = (id(store), "advanced", True)
+        api._MENU[key] = (api._MENU[key][0] - api.MENU_TTL - 1, api._MENU[key][1])
+        c = await api._menu(store, "advanced", True)          # stale: served at once, rebuilt in the background
+        assert c == {"n": 1}
+        await asyncio.sleep(0)
+        await asyncio.sleep(0)
+        assert (await api._menu(store, "advanced", True)) == {"n": 2}
+        d = await api._menu(store, "advanced", False)         # a plan below Gold has its own copy
+        assert d == {"n": 3}
+    asyncio.run(run())
+    api.forget_menu()
+
+
+def test_wording_faults():
+    assert engine.rank_order_note(BY_ID["highest-rated-large"]).startswith("Ordered by rank score, FinLit's screen score")      # 54
+    plain = json.loads((Path(engine.__file__).parent / "plain.json").read_text())
+    words = (Path(engine.__file__).parent / "screener_words.json").read_text()
+    assert "Nifty 500" not in json.dumps(plain) and "Nifty 500" not in words                                                    # 61
+    assert "recently" in plain["sector-early-leaders"]["text"]                                                                   # 55
+    assert "20-day or 50-day" in plain["shakeout"]["text"]                                                                       # 56
+    assert "Prism score of 50" in plain["low-volatility"]["text"]                                                                # 57
+    assert "300% in a year are left out" in plain["momentum-leaders"]["text"]                                                     # 58
+    rules = json.dumps(BY_ID["sector-setups-behind"].derived, default=str)
+    assert "11 Chart" not in rules and "12 Chart patterns" in rules                                                                                             # 52
+    assert "daily" in api.GROUP_EXTRA["sectors"]["about"]["use"][2]                                                              # 53
+
+
+def test_shakeout_needs_a_low_under_an_average():
+    """Fault 56: a drop whose low stayed above both the 20-day and the 50-day average is not a shakeout; one under the 50-day still is."""
+    import numpy as np
+    from finlit import pattern_engine as pe
+    from test_pattern_engine_325 import _series
+
+    def run(dip):
+        c = list(np.linspace(100, 200, 258))
+        c += [c[-1] * (1 - dip), c[-1] * 1.005]
+        return pe.shakeout(_series(c, vol=50_00_000, spread=0.01), 80)
+    assert run(0.012) is None
+    hit = run(0.06)
+    assert hit and hit["facts"]["Went under"] == "50-day average"

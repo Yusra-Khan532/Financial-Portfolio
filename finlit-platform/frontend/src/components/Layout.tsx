@@ -27,6 +27,7 @@ import "../styles/ai-top.css";
 import "../styles/footer725.css";   // task #725 (changes 40 and 54): the full footer's six columns and premium look   // the footer's help button and the dashboard's questions (task #553: its header rules are gone)
 import { HubChips, PhoneFootLinks, ToolsButton } from "./mobile/MobileApp";
 import { desktopSiteOn, setDesktopSite } from "../lib/mobileNav";
+import { useDisabledWhy } from "./DisabledWhy";
 import { NavToast, OPEN_SEARCH, TipLayer, openSearch, type SearchTab } from "./nav/parts";
 import { useRouteTop } from "../lib/keepPlace";
 import { SiteHeader } from "./header/SiteHeader";
@@ -115,12 +116,17 @@ function Footer() {
   );
 }
 
+/** Task #659 (fault 15): the pages that warm no company reports while they load (their own list comes first). */
+export const SCREENER_PAGES = /^\/(advanced-score-screener|screener)(\/|$)/;
+
 export function Layout() {
-  useWarmMyCompanies();
+  const here = useLocation().pathname;
+  useWarmMyCompanies(!SCREENER_PAGES.test(here));   // task #659 (fault 15): the screener loads no unrelated company reports
   const [search, setSearch] = useState(false);
   const [searchTab, setSearchTab] = useState<{ tab: SearchTab; n: number }>({ tab: "all", n: 0 });   // task #499: which tab it opens on (Ctrl / and "Find a page": Pages)
   const loc = useLocation();
   const onAuth = /^\/(login|forgot-password|reset-password|verify-email)(\/|$)/.test(loc.pathname);
+  useDisabledWhy();   // task #660 (GS-7): on a touch screen a tap on a switched-off button shows its reason
   useRouteTop();   // a new address opens at the top, unless the page asked to keep its place for it (task #505: Discover's view tabs, lib/keepPlace.ts)
   useEffect(() => initDepth(), []);
   useEffect(() => {
@@ -157,7 +163,7 @@ export function Layout() {
         <SiteHeader onSearch={() => openSearch("all")} />
         {!bare && <ExtensionBanner />}
         <AdminViewStrip />
-        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Suspense fallback={<PageLoading label="Loading the page" />}><Outlet /></Suspense></ErrorBoundary><PageDisclaimer /><PageFaqs /></main>
+        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Suspense fallback={<PageLoading label="Loading the page" route />}><Outlet /></Suspense></ErrorBoundary><PageDisclaimer /><PageFaqs /></main>
         {!bare && <Footer />}
         <SearchPalette open={search} onClose={() => setSearch(false)} tab={searchTab.tab} req={searchTab.n} />
         <AlertToasts />

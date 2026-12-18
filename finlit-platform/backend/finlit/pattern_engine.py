@@ -369,6 +369,7 @@ def shakeout(s, rs):
             # task #659, fault 9 (MPHASIS on 17 Dec 2026: 2,415 under its 50-day average of 2,461): the trend is tested again on the latest close
             if r < s.n - 1 and not (s.last > s.s50[-1] and (math.isnan(slow) or s.last > (s.s200[-1] if not math.isnan(s.s200[-1]) else s.s150[-1]))): continue
             li = f + int(np.argmin(s.l[f:r + 1])); under = '50-day average' if low < s.s50[f] else '20-day average' if low < s.s20[f] else 'Neither average'
+            if under == 'Neither average': continue                          # task #659 (fault 56): a shakeout goes below the 20-day or 50-day average
             facts = {'Low was': f'{s.n - 1 - li} sessions ago', 'Fall to the low': f'{fall:.1f}%', 'In daily ranges': round(fall / s.adr, 1), 'Went under': under, 'Taken back': 'The same day' if r == f else f'In {r - f} session{"s" if r - f > 1 else ""}', 'Since then': f'{(s.last / s.c[r] - 1) * 100:+.1f}%', 'Above the 50-day average': f'{(s.last / s.s50[-1] - 1) * 100:.1f}%'}
             q = quality([(fall / (3 * s.adr), 2), (1 - (r - f) / 3, 2), (1 if under.startswith('50') else 0.6 if under.startswith('20') else 0.2, 3), (rs / 99, 2)])
             return hit(s, facts, dict(marks=[[s.d[li], round(float(low), 2), 'Shakeout low']], level=[s.d[f - 1], round(float(pre), 2), 'Close before the fall'], ma='s50'), q, 'Taken back ' + ('today' if k == 1 else f'{k - 1} session{"s" if k > 2 else ""} ago'))

@@ -225,7 +225,7 @@ export function WatchlistPage() {
           <div className="wp-tw" hidden={empty}>
             {!empty && <ColKey view={view} quarter={quarterName(data.latestPeriod)} />}
             {pxWait && <Waiting className="wl-wait" role="status" retry={data.retryQuotes}>Loading prices…</Waiting>}
-            {pxFailed && <p className="formerr wl-err" role="alert">{PX_FAILED} <RetryButton retry={data.retryQuotes} /> <Link className="wl-stl" to="/status">See the site status</Link></p>}
+            {pxFailed && <p className="formerr wl-err" role="alert">{PX_FAILED} <RetryButton retry={data.retryQuotes} status={false} /> <Link className="wl-stl" to="/status">See the site status</Link></p>}
             {pxWait && uniQ.isLoading
               ? <div className="wl-skel" aria-busy="true" aria-label="Loading your stocks">{syms.map((s) => <div key={s} className="skeleton" />)}</div>
               : <Scroll label={`${list.name}: your stocks, scrolls sideways`}>
