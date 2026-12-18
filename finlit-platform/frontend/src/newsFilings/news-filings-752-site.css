@@ -27,6 +27,19 @@
 /* a company picked (/news?co=SYMBOL, the old /timeline/SYMBOL): its own filings section below the page, as News sentiments drew it */
 .nf752-co { margin-top: 8px; }
 
+/* F-14: the pack hides the breadcrumb and the "Updated" time at 1100 px and below, which left the boxed header empty but for one button; here the time
+   stays, at the left, with the light/dark switch and Play digest at the right */
+@media (max-width:1100px) {
+  :is(#content.nf752) .mast .upd { display: inline-flex; }
+  :is(#content.nf752) .mast .mrow > div { margin-left: 0 !important; flex: 1 1 auto; }
+  :is(#content.nf752) .mast .upd { margin-right: auto; }
+}
+/* on a phone the boxed header holds the time, the switch and Play digest on one line: Play digest shows its icon only (its name stays as the label) */
+@media (max-width:480px) {
+  :is(#content.nf752) .mast .bp .pdl { display: none; }
+  :is(#content.nf752) .mast .bp { width: 36px; padding: 0 !important; justify-content: center; }
+}
+
 @media (max-width:720px) {
   :is(#content.nf752) .mid .dayh { top: auto; }
   :is(#content.nf752) .mast { top: var(--nf-hb, 104px); }

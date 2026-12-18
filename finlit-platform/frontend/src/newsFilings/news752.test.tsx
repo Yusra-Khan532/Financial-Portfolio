@@ -116,6 +116,85 @@ describe("task #752: News & filings on the one list of facets", () => {
   });
 });
 
+// The pack's own test cases (03 §13), on the live-like list above in place of the sample: two High filings today (Jupiter Wagons' order, Pricol's
+// results), one routine ESOP allotment (hidden at the start), one Medium credit rating yesterday; Jupiter Wagons is in the watchlist.
+describe("task #752: the pack's eight test cases (03 §13)", () => {
+  const feed = () => within(document.querySelector<HTMLElement>(".ws2")!);
+  const rows = () => [...document.querySelectorAll<HTMLElement>(".ws2 .fmain")].map((b) => b.getAttribute("aria-label")!.split(":")[0]);
+  const chip = (name: RegExp) => screen.getAllByRole("button", { name }).find((b) => b.hasAttribute("aria-pressed"))!;
+
+  it("load: More closed, 7D on, routine hidden, the first filing worth a look of the newest day in the reader", async () => {
+    await page();
+    await screen.findAllByText(/secures repeat order worth INR 128 crore/i);
+    expect(screen.getByRole("button", { name: /^More/ }).getAttribute("aria-expanded")).toBe("false");
+    expect(chip(/^7D$/).getAttribute("aria-pressed")).toBe("true");
+    expect(rows()).toEqual(["Jupiter Wagons", "Pricol", "Acme"]);
+    const reader = screen.getAllByRole("complementary", { name: "Reader" })[0];
+    await waitFor(() => expect(within(reader).getAllByText(/secures repeat order worth INR 128 crore/i).length).toBeGreaterThan(0));
+  });
+
+  it("Impact → High: only High rows, the Tone counts follow, and a pill says so", async () => {
+    await page();
+    await screen.findAllByText(/secures repeat order worth INR 128 crore/i);
+    expect(chip(/^Not scored\s*1$/)).toBeTruthy();
+    fireEvent.click(chip(/^High\s*2$/));
+    expect(rows()).toEqual(["Jupiter Wagons", "Pricol"]);
+    expect(chip(/^Not scored\s*0$/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Remove filter High impact" })).toBeTruthy();
+  });
+
+  it("a tone shows only the filings worded that way (here Neutral–positive: one filing)", async () => {
+    await page();
+    await screen.findAllByText(/secures repeat order worth INR 128 crore/i);
+    fireEvent.click(chip(/^Neutral–positive\s*1$/));
+    expect(rows()).toEqual(["Jupiter Wagons"]);
+  });
+
+  it("30D: real filings for 30 days, so no sample-only note", async () => {
+    await page();
+    await screen.findAllByText(/secures repeat order worth INR 128 crore/i);
+    fireEvent.click(chip(/^30D$/));
+    await waitFor(() => expect(st.asked.some((u) => u.includes("/api/filings/desk?range=30"))).toBe(true));
+    expect(screen.queryByText(/sample|no data for 30/i)).toBeNull();
+  });
+
+  it("a Filing pulse cell filters the feed to that group and day, and the pills show both", async () => {
+    await page();
+    await screen.findAllByText(/secures repeat order worth INR 128 crore/i);
+    fireEvent.click(screen.getByRole("button", { name: /· Results & meetings: 1 filing$/ }));
+    expect(rows()).toEqual(["Pricol"]);
+    expect(screen.getByRole("button", { name: "Remove filter Results & meetings" })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: /^Remove filter \w{3} \d+ \w{3}$/ })).toHaveLength(1);
+  });
+
+  it("the bookmark in a row: filled, Saved 1, toast \"Saved for later · {company}\"", async () => {
+    await page();
+    await screen.findAllByText(/secures repeat order worth INR 128 crore/i);
+    const mark = feed().getAllByRole("button", { name: "Save for later" })[0];
+    fireEvent.click(mark);
+    expect(mark.getAttribute("aria-pressed")).toBe("true");
+    expect(chip(/^Saved\s*1$/)).toBeTruthy();
+    expect((await screen.findAllByRole("status")).some((n) => n.textContent === "Saved for later · Jupiter Wagons")).toBe(true);
+  });
+
+  it("More → My names only: only the watchlist's and portfolio's companies", async () => {
+    await page();
+    await screen.findAllByText(/secures repeat order worth INR 128 crore/i);
+    fireEvent.click(screen.getByRole("button", { name: /^More/ }));
+    fireEvent.click(chip(/^My names only$/));
+    expect(rows()).toEqual(["Jupiter Wagons"]);
+  });
+
+  it("reduced motion in the OS: the pack's block stops the row and title animations", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { resolve } = await import("node:path");
+    const css = readFileSync(resolve(__dirname, "news-filings-752.css"), "utf8");
+    const at = css.indexOf("@media (prefers-reduced-motion:reduce)");
+    expect(at).toBeGreaterThan(-1);
+    expect(css.slice(at, at + 200)).toMatch(/:is\(#content\.nf752,#nf752-layer\) \* \{\s*transition: none!important;\s*animation: none!important;/);
+  });
+});
+
 describe("task #752: the old addresses", () => {
   it("/news?desk=deals opens the Block and Bulk Deals page with its filters (task #751 E1)", async () => {
     await page("/news?desk=deals&side=sell");

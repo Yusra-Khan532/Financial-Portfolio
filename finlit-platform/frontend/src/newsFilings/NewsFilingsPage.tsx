@@ -418,7 +418,7 @@ function Mast({ v }: { v: View }) {
           <span className="upd" title={at ? "When this list was read from the exchange filings FinLit holds" : undefined}><i />Updated · {upd}</span>
           {v.newN > 0 && <button type="button" className="live" onClick={v.showNew}><i /><span className="lv-l">Live ·</span><b className="num">{nIN(v.newN)} new</b></button>}
           <span className="tip"><button type="button" className="ic" aria-label={themeLbl} onClick={v.toggleTheme}><Ic d={<path d={v.theme === "light" ? MOON : SUN} />} /></button><span className="tb rt tl1">{themeLbl}</span></span>
-          <button type="button" className="btn bp" {...sx({ height: 36 })} onClick={() => (v.story.length ? v.set({ story: 0 }) : v.say("No filing worth a look in these days"))}><Ic w={12} fill d={<path d="M7 4l13 8-13 8z" />} />Play digest</button>
+          <button type="button" className="btn bp" aria-label="Play digest" {...sx({ height: 36 })} onClick={() => (v.story.length ? v.set({ story: 0 }) : v.say("No filing worth a look in these days"))}><Ic w={12} fill d={<path d="M7 4l13 8-13 8z" />} /><span className="pdl">Play digest</span></button>
         </div>
       </div>
     </header>
@@ -430,7 +430,7 @@ function Top({ v }: { v: View }) {
     <section className="nftop">
       <div className="topl"><h1 className="h1 ui-title">News &amp; filings</h1><p className="sub">{SUB}</p></div>
       <div className="topr">
-        <button type="button" className={"sw " + on(v.ui.savedOnly)} {...sx({ height: 35 })} aria-pressed={v.ui.savedOnly} onClick={() => v.set({ savedOnly: !v.ui.savedOnly, more: {} })}><span className="k" />Saved<span className="c num">{nIN(v.prefs.saved.length)}</span></button>
+        <button type="button" className={"sw " + on(v.ui.savedOnly)} {...sx({ height: 35 })} aria-pressed={v.ui.savedOnly} onClick={() => v.set({ savedOnly: !v.ui.savedOnly, more: {} })}><span className="k" />Saved{" "}<span className="c num">{nIN(v.prefs.saved.length)}</span></button>
         <button type="button" className="btn" {...sx({ height: 35 })} onClick={() => v.nav("/alerts")}><Ic w={14} d={<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4" />} />Alerts for My names</button>
       </div>
     </section>
@@ -451,30 +451,30 @@ function Filters({ v }: { v: View }) {
         </label>
         <div className="fgp"><span className="lbl">Period</span><div className="seg" role="group" aria-label="Period">{RANGES.map((r) => <button type="button" key={r} className={on(v.range === r)} aria-pressed={v.range === r} onClick={() => v.setRange(r)}>{r}D</button>)}</div></div>
         <div className="fgp"><span className="lbl">Order</span><div className="seg" role="group" aria-label="Order">{([["new", "Newest first"], ["key", "Important first"]] as const).map(([k, l]) => <button type="button" key={k} className={on(ui.sortKey === k)} aria-pressed={ui.sortKey === k} onClick={() => set({ sortKey: k })}>{l}</button>)}</div></div>
-        <span className="fa-r"><button type="button" className={"btn mf " + on(ui.fOpen)} aria-expanded={ui.fOpen} onClick={() => set({ fOpen: !ui.fOpen })}><Ic w={15} d={<path d="M4 6h16M7 12h10M10 18h4" />} />More{acts.length > 0 && <b className="fcnt num">{acts.length}</b>}<svg className="fchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></span>
+        <span className="fa-r"><button type="button" className={"btn mf " + on(ui.fOpen)} aria-expanded={ui.fOpen} onClick={() => set({ fOpen: !ui.fOpen })}><Ic w={15} d={<path d="M4 6h16M7 12h10M10 18h4" />} />More{acts.length > 0 && <>{" "}<b className="fcnt num">{acts.length}</b></>}<svg className="fchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></span>
       </div>
       <div className="f2">
         <div className="fgp"><span className="lbl">Impact</span><div className="chs" role="group" aria-label="Impact">{IMP_BOXES.map(([k, l, col, bars], i) => (
-          <button type="button" key={k} className={`ch ${on(ui.imp === k)} ${bars}`} {...sx({ "--bc": col })} aria-pressed={ui.imp === k} onClick={() => set({ imp: k })}><i className="cd" /><span className="bl">{l}</span><b className="num">{nIN(c.imp[i])}</b></button>))}</div></div>
+          <button type="button" key={k} className={`ch ${on(ui.imp === k)} ${bars}`} {...sx({ "--bc": col })} aria-pressed={ui.imp === k} onClick={() => set({ imp: k })}><i className="cd" /><span className="bl">{l}</span>{" "}<b className="num">{nIN(c.imp[i])}</b></button>))}</div></div>
         <span className="vdiv" />
         <div className="fgp"><span className="lbl">Tone of the wording</span><div className="chs" role="group" aria-label="Tone">{TONE_BOXES.map(([k, l, col], i) => (
-          <button type="button" key={k} className={"ch " + on(ui.tone === k)} {...sx({ "--bc": col })} aria-pressed={ui.tone === k} onClick={() => set({ tone: k })}><i className="cd" /><span className="bl">{l}</span><b className="num">{nIN(c.tone[i])}</b></button>))}</div></div>
+          <button type="button" key={k} className={"ch " + on(ui.tone === k)} {...sx({ "--bc": col })} aria-pressed={ui.tone === k} onClick={() => set({ tone: k })}><i className="cd" /><span className="bl">{l}</span>{" "}<b className="num">{nIN(c.tone[i])}</b></button>))}</div></div>
       </div>
       <div className="f3"><span className="lbl">Topic</span><div className="tchips scr" {...sx({ display: "flex", gap: 8, flexWrap: "wrap" })} role="group" aria-label="Topic">
         {[{ id: "all" as const, l: "All topics", c: "var(--acc)" }, ...GROUPS.map((g, gi) => ({ id: g[0], l: g[1], c: gc(gi) }))].map((g, i) => (
-          <button type="button" key={g.id} className={"gchip " + on(ui.grp === g.id)} {...sx({ "--gc": g.c })} aria-pressed={ui.grp === g.id} onClick={() => set({ grp: g.id, more: {} })}><i {...sx({ background: g.c })} />{g.l}<span className="c num">{nIN(c.grp[i])}</span></button>))}
+          <button type="button" key={g.id} className={"gchip " + on(ui.grp === g.id)} {...sx({ "--gc": g.c })} aria-pressed={ui.grp === g.id} onClick={() => set({ grp: g.id, more: {} })}><i {...sx({ background: g.c })} />{g.l}{" "}<span className="c num">{nIN(c.grp[i])}</span></button>))}
       </div></div>
       {ui.fOpen && <div className="fmore">
         <div className="fgp col"><span className="lbl">Quick views</span><div className="qv" role="group" aria-label="Quick views">{PRE.map(([k, l, o, col], i) => { const p = preOn(ui, o); return (
-          <button type="button" key={k} className={"qvb " + on(p)} {...sx({ "--qc": col })} aria-pressed={p} onClick={() => set({ ...TDEF, ...o, more: {} })}>{l}<span className="c num">{nIN(c.pre[i])}</span></button>); })}</div></div>
+          <button type="button" key={k} className={"qvb " + on(p)} {...sx({ "--qc": col })} aria-pressed={p} onClick={() => set({ ...TDEF, ...o, more: {} })}>{l}{" "}<span className="c num">{nIN(c.pre[i])}</span></button>); })}</div></div>
         <div className="fgp col"><span className="lbl">Day</span><nav aria-label="Jump to a day" className="scr" {...sx({ display: "flex", gap: 8, flexWrap: "wrap" })}>
           {[{ d: -1, l: v.range === 7 ? "Whole week" : `All ${v.range} days` }, ...days7.map((x) => ({ d: x.d, l: `${x.wd} ${x.dm.split(" ")[0]}` }))].map((p, i) => (
-            <button type="button" key={p.d} className={"dpill " + on(ui.day === p.d)} aria-pressed={ui.day === p.d} onClick={() => set({ day: p.d, more: {} })}>{p.l}<span className="c num">{nIN(c.day[i] ?? 0)}</span></button>))}
+            <button type="button" key={p.d} className={"dpill " + on(ui.day === p.d)} aria-pressed={ui.day === p.d} onClick={() => set({ day: p.d, more: {} })}>{p.l}{" "}<span className="c num">{nIN(c.day[i] ?? 0)}</span></button>))}
         </nav></div>
         <div className="fmr">
           <div className="fgp"><span className="lbl">Switches</span><div className="sws">
-            <button type="button" className={"sw " + on(ui.hideRtn)} aria-pressed={ui.hideRtn} onClick={() => set({ hideRtn: !ui.hideRtn })}><span className="k" />Hide routine<span className="c num">{nIN(c.rtn)}</span></button>
-            <button type="button" className={"sw " + on(ui.keyOnly)} aria-pressed={ui.keyOnly} onClick={() => set({ keyOnly: !ui.keyOnly })}><span className="k" />Only worth a look<span className="c num">{nIN(c.key)}</span></button>
+            <button type="button" className={"sw " + on(ui.hideRtn)} aria-pressed={ui.hideRtn} onClick={() => set({ hideRtn: !ui.hideRtn })}><span className="k" />Hide routine{" "}<span className="c num">{nIN(c.rtn)}</span></button>
+            <button type="button" className={"sw " + on(ui.keyOnly)} aria-pressed={ui.keyOnly} onClick={() => set({ keyOnly: !ui.keyOnly })}><span className="k" />Only worth a look{" "}<span className="c num">{nIN(c.key)}</span></button>
             <button type="button" className={"sw " + on(ui.byCo)} aria-pressed={ui.byCo} onClick={() => set({ byCo: !ui.byCo })}><span className="k" />Group by company</button>
             <button type="button" className={"sw " + on(ui.mine)} aria-pressed={ui.mine} onClick={() => set({ mine: !ui.mine })}><span className="k" />My names only</button>
             {ui.coF && <button type="button" className="gchip on" onClick={() => v.setCo(null)} aria-label="Remove company filter">Only {v.coName || symLabel(ui.coF)} <span aria-hidden="true">×</span></button>}

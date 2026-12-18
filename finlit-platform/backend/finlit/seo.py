@@ -238,7 +238,8 @@ REDIRECTS: Dict[str, str] = {
     "learn/economy": "/learn",
     "learn/indices": "/learn",               # task #723: the index docs and the tool guides, the same way
     "learn/tools": "/learn",
-    # task #752 (News & filings pack, 17 Dec 2026): News sentiments is part of News & filings; /timeline/<SYMBOL> opens it for that company (redirect_for)
+    # task #752 (News & filings pack, 17 Dec 2026): News sentiments is part of News & filings; /timeline/<SYMBOL> opens it for that company once the
+    # company is found (web.py, timeline_moved), a made-up one is a 404
     "timeline": "/news",
 }
 
@@ -259,10 +260,6 @@ KEEP_QUERY: Dict[str, str] = {
 def redirect_for(path: str, query: str = "") -> Optional[str]:
     """The new address of a path that moved for good (REDIRECTS, the query string dropped; KEEP_QUERY, the query string kept), or None."""
     p = clean(path)
-    # task #752: one company's News sentiments (/timeline/<SYMBOL>) is News & filings for that company over 90 days; a value that is not a symbol
-    # is left to the lookup below it (web.py), which answers 404
-    if p.startswith("timeline/") and p.count("/") == 1 and SYMBOL_VALUE.match(p[9:]):
-        return f"/news?co={quote(p[9:].upper(), safe='')}&range=90"
     if p in KEEP_QUERY:
         rest, to = "&".join(x for x in query.split("&") if x and not x.startswith("view=")), KEEP_QUERY[p]
         return to + (("&" if "?" in to else "?") + rest if rest else "")
@@ -1905,12 +1902,9 @@ def render_superinvestor(base: str, key: str, name: str, tracked: bool, by_name:
     return Rendered(200, _head(base, path, title, desc, True, ld, "profile"), _body(f"{name}: portfolio", paras, NAV, path, lead=own, lead_links=used), "index", title)
 
 
-def render_timeline(base: str, symbol: str, name: str) -> Rendered:
-    """A company's timeline (/timeline/<symbol>): exchange filings and news headlines in date order. Noindex: the company's own page is the one indexed."""
-    co = short_name(name)
-    desc = _fit(f"{co} ({symbol}): exchange filings and news headlines in date order, with the sentiment of each.", "Information only, not investment advice.")
-    return _kept_out(base, f"timeline/{symbol}", f"{co}: Filings, News and Sentiment | {BRAND}", desc, f"{co}: filings, news and sentiment", [desc],
-                     [("News sentiments", "/timeline"), (co, f"/timeline/{symbol}")])
+def timeline_moved(symbol: str) -> Rendered:
+    """Task #752: one company's News sentiments (/timeline/<SYMBOL>) is News & filings for that company over 90 days (a 301)."""
+    return moved(f"/news?co={quote(symbol.upper(), safe='')}&range=90")
 
 
 def render_prism(base: str, symbol: str, name: str) -> Rendered:

@@ -351,7 +351,7 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Sector Pulse", "/sectors"), ("SIP calculator", "/sip-calculator"), ("Mutual funds", "/funds"),)),
     "news": PageText(
-        "News & filings on FinLit lists every exchange filing of the listed Indian companies it covers, results filings included, for the last 7, 30 or 90 days, newest first. Each filing has a plain headline, a topic, how much a filing of that type usually matters (High, Medium or Low impact) and how its wording leans; routine paperwork is tucked away. It took in News sentiments (task #752).",
+        "News & filings on FinLit lists every exchange filing of the listed Indian companies it covers for the last 7, 30 or 90 days, newest first. Each filing has a plain headline, a topic, how much a filing of that type usually matters (High, Medium or Low impact) and how its wording leans; routine paperwork is tucked away.",
         (
             ("News & filings", ("The lead reads \"Every exchange filing, read for you: how its wording leans, and how much it usually matters.\"", "Play digest walks through the newest filings worth a look, one company at a time; Saved and Alerts for My names sit beside the title.",)),
             ("Filters", ("Search a company or filing, the period (7D, 30D, 90D), Newest or Important first, Impact (High, Medium, Low) and Tone of the wording (Neutral–negative, Neutral, Neutral–positive, Not scored), each with its count.", "Topic chips with counts, quick views, a day picker, Hide routine and My names only; a company can be picked to see only its filings, with its own filings, presentations and annual reports below.",)),

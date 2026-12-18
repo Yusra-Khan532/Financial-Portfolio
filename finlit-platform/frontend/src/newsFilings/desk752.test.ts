@@ -43,6 +43,7 @@ describe("the facets as the pack's filings", () => {
       [6, 0, "results", "key", "neu", "hi", "AAA", "Results"], [5, 0, "orders", "key", "pos", "hi", "BBB", "Bagging/Receiving of orders/contracts"],
       [4, 1, "capital", "rtn", "", "lo", "AAA", "ESOP/ESOS/ESPS"], [3, 2, "other", "std", "neg", "lo", "CCC", "General Updates"],
       [2, 2, "business", "std", "", "lo", null, "General Updates"], [1, 6, "people", "std", "neu", "lo", "BBB", "General Updates"]]);
+    expect(ALL.map((f) => f.co)).toEqual(["Aaa", "Bbb", "Aaa", "Ccc", "", "Bbb"]);   // company names as the site writes them (lib/feed shortName)
   });
 
   it("okF: routine hidden at the start; every filter of the pack", () => {
@@ -98,6 +99,6 @@ describe("the days, the Filing pulse, the catch-up and the suggestions", () => {
 
   it("catch me up: the newest filings worth a look, one per company; busy companies not in My names", () => {
     expect(storyIds(ALL)).toEqual([6, 5]);
-    expect(busy(ALL, new Set(["AAA"]))).toEqual([{ sym: "BBB", co: "Bbb Ltd" }]);
+    expect(busy(ALL, new Set(["AAA"]))).toEqual([{ sym: "BBB", co: "Bbb" }]);   // the site's short name: no "Ltd" or "Limited"
   });
 });

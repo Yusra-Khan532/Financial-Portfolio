@@ -90,7 +90,7 @@ describe("task #736: the reason a filing is Not scored", () => {
     expect(PAGE).toMatch(/notScoredWhy\(w\.item\.notScored, routineBand\)/);           // the full reason, from the server
     expect(PAGE).toMatch(/notScoredShort\(w\.item\.notScored, routineBand\)/);         // and its short form above it
     expect(PAGE).toMatch(/data-testid="nf-why-short"/);
-    expect(PAGE).toMatch(/const why = w \? notScoredShort\(w\.item\.notScored\) : "Not scored"/);   // the row's "–" says it on hover
+    expect(PAGE).toMatch(/why = w \? notScoredShort\(w\.item\.notScored\) : "Not scored"/);   // the row's "–" says it on hover
   });
 
   it("a feed row's tooltip is no longer cut off by the next row: a row's rise-in animation does not keep it a stacking context", () => {
