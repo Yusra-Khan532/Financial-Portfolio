@@ -92,6 +92,7 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 | Privacy notice matching what runs now (L3, #689) | Founder (lawyer's read) | Launch pipeline |
 | Describe, never advise, on every page | Done (tests guard it) | Kept in every task |
 | Trustpilot business page | Later | After the lawyer's read (PROGRESS.md) |
+| Third-party trust score: INITE Atlas 62/100, "found no clear information on how the platform handles user data" (quoted by Perplexity for "FinLit Ventures review" and "Is finlitventures.com legit?", 18 Dec) | Waits on the privacy notice (#689) | After the lawyer's read and the notice going live, ask INITE Atlas to re-read the site (browser prompt to follow) |
 
 ## D. Entity: Google and AI know what FinLit is
 
@@ -118,7 +119,7 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 | Item | Status | Next |
 |---|---|---|
 | Crawler-readable text on every page | Done for S5 pages; companies in S3 | 20 Dec S3 check |
-| AI panel, 60 questions in 7 tools (P9) | Parts 1–3 done 13 Dec; resume run 18 Dec | **Waiting for the P9 final report** from the founder |
+| AI panel, 60 questions in 7 tools (P9) | Perplexity finished 18 Dec; Copilot Q21–Q60 and X1–X6 left | Founder runs them signed out in a private window, then the final report |
 | Outreach list from the cited pages (P10) | Done 13 Dec; sent to 6 sites (P10-B, P10-D) | **25 Dec reminder:** replies, comment approval, whether pages name FinLit |
 | ValuePickr topic (P10-E part C) | Founder (waits for his sign-in) | Run P10-E part C when signed in |
 | Quora answers (P11-C) and YouTube replies (P11-D) | Done 18 Dec | 25 Dec reminder checks replies |
