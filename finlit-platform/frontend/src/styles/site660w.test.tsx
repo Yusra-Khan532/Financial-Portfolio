@@ -7,7 +7,7 @@ import { useState } from "react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: null, isAdmin: false, ready: true, signOut: vi.fn() }) }));
+vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: null, isAdmin: false, ready: true, signOut: vi.fn() }), useAuthMaybe: () => null }));
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ theme: "light", toggleTheme: vi.fn(), plan: "basic" }) }));
 vi.mock("../lib/planGate", () => ({ useIsGold: () => false }));
 vi.mock("../components/PageFeedback", () => ({ HelpActions: () => <button type="button">Report a problem</button> }));
@@ -284,5 +284,37 @@ describe("SW-2: a failed load on Discover and Superinvestors offers Retry (it sa
     expect(calls).toBe(1);
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     await waitFor(() => expect(calls).toBe(2));
+  });
+});
+
+describe("SW-2 on Results: each failure line offers Retry and the site status, and a count not read yet is \"–\", never 0", () => {
+  const RES = ["pages/Results.tsx", "components/results/v710/Top.tsx", "components/results/v710/Companies.tsx", "components/results/v710b/CalendarView710.tsx",
+    "components/results/v710b/IndustriesView710.tsx"];
+  it("no Results failure line says \"Please try again shortly\" without a Retry button", () => {
+    for (const f of RES) {
+      const src = readFileSync(join(SRC, f), "utf8");
+      expect(src, f).not.toMatch(/Please try again shortly/);
+      for (const line of src.split("\n").filter((l) => /could not be loaded|not available just now\. /.test(l))) expect(line, f).toMatch(/<RetryButton retry=/);
+    }
+  });
+  it("the Calendar tab's count is \"–\" until the week ahead is read (it showed \"0 due this week\" while loading and after a failure)", () => {
+    const src = readFileSync(join(SRC, "pages/Results.tsx"), "utf8");
+    expect(src).toMatch(/const dueWeek = ahead\.data \? dueThisWeek\(/);
+    expect(src).toMatch(/calendar: phone \? `\$\{nOrDash\(c\.dueWeek\)\} due` : `\$\{nOrDash\(c\.dueWeek\)\} due this week`/);
+    expect(readFileSync(join(SRC, "components/results/v710/Companies.tsx"), "utf8").match(/c\.res\.isError \? "–" : "Loading…"/g)).toHaveLength(2);
+  });
+  it("the Declared tip does not say \"None is due\" before the week ahead is read", async () => {
+    const { dueSentence } = await import("../components/results/v710/tips");
+    expect(dueSentence(null, null, null)).not.toMatch(/None/);
+    expect(dueSentence(0, null, null)).toMatch(/^None is due/);
+  });
+  it("the quarter picker says \"–\", not \"Loading…\", once the quarter failed", async () => {
+    const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+    const { ResultsHead } = await import("../components/results/v710/Top");
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const { rerender } = render(<QueryClientProvider client={client}><MemoryRouter><ResultsHead kpi={undefined} onQuarter={() => {}} phone={false} /></MemoryRouter></QueryClientProvider>);
+    expect(screen.getByRole("combobox", { name: "Quarter" }).textContent).toBe("Loading…");
+    rerender(<QueryClientProvider client={client}><MemoryRouter><ResultsHead kpi={undefined} onQuarter={() => {}} phone={false} failed /></MemoryRouter></QueryClientProvider>);
+    expect(screen.getByRole("combobox", { name: "Quarter" }).textContent).toBe("–");
   });
 });
