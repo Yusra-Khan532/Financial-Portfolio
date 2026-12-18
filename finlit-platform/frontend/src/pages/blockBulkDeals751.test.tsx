@@ -80,8 +80,8 @@ describe("task #751 E1: News & filings without the deals", () => {
     expect(screen.getByTestId("where").textContent).toBe("/markets/block-bulk-deals?q=MPHASIS&period=30d");
   });
   it("the rail no longer has the card, the page no longer draws the desk, and the lead no longer says the deals live there", () => {
-    const rail = code("newsFilings/Rail.tsx"), pg = code("newsFilings/NewsFilingsPage.tsx");
-    expect(rail).not.toMatch(/DealsSnap|Largest this week/);
+    const pg = code("newsFilings/NewsFilingsPage.tsx");   // task #752: the new page has no rail
+    expect(pg).not.toMatch(/DealsSnap|Largest this week/);
     expect(pg).not.toMatch(/<DealsDesk/);
     expect(pg).not.toContain("Bulk and block deals now live here too.");
   });
