@@ -150,6 +150,7 @@ async def counts(pool: Any) -> Dict[str, Any]:
                                 "FROM training_pairs GROUP BY 1, 2 ORDER BY 1, 2")
         days = await conn.fetch("SELECT made_at::date AS day, count(*) AS n, sum(stored_bytes) AS b FROM training_pairs "
                                 "WHERE made_at >= current_date - 13 GROUP BY 1 ORDER BY 1")
+        table = await conn.fetchval("SELECT pg_total_relation_size('training_pairs')")
     per: Dict[str, Dict[str, Any]] = {}
     for r in rows:
         f = per.setdefault(r["feature"], {"feature": r["feature"], "pairs": 0, "today": 0, "storedMb": 0.0, "byVerdict": {}})
@@ -159,7 +160,19 @@ async def counts(pool: Any) -> Dict[str, Any]:
         f["byVerdict"][r["verdict"]] = int(r["n"])
     return {"features": sorted(per.values(), key=lambda x: -x["pairs"]), "total": sum(x["pairs"] for x in per.values()),
             "storedMb": round(sum(x["storedMb"] for x in per.values()), 3),
-            "growth": [{"day": d["day"].isoformat(), "pairs": int(d["n"]), "storedMb": round(int(d["b"] or 0) / 1e6, 3)} for d in days]}
+            "growth": [{"day": d["day"].isoformat(), "pairs": int(d["n"]), "storedMb": round(int(d["b"] or 0) / 1e6, 3)} for d in days],
+            "store": store_state(int(table or 0), cap_mb())}
+
+
+def store_state(table_bytes: int, cap: float) -> Dict[str, Any]:
+    """The table's size on disk against PAIRS_STORE_CAP_MB, and whether to warn (from 80%) or say the cap is reached. Pure: tested."""
+    mb = round(table_bytes / 1e6, 1)
+    pct = round(mb / cap * 100, 1) if cap else None
+    state = "over" if pct is not None and pct >= 100 else "warn" if pct is not None and pct >= 80 else "ok"
+    words = {"ok": "", "warn": "The pairs table is past 80% of its cap: past the cap new pairs keep their reply but not their input. The team can raise "
+             "PAIRS_STORE_CAP_MB in .env.aws once the disk allows.", "over": "The cap is reached: new pairs keep their reply and refs, not their input "
+             "text (nothing is deleted). The team can raise PAIRS_STORE_CAP_MB in .env.aws once the disk allows."}[state]
+    return {"tableMb": mb, "capMb": cap, "pct": pct, "state": state, "note": words}
 
 
 async def export(pool: Any, feature: str = "", verdict: str = "", since: Optional[str] = None, batch: int = 200) -> AsyncIterator[str]:

@@ -9,7 +9,8 @@ type Span = { calls: number; costUsd: number };
 export type OutsideFeature = { feature: string; label: string; providers: string[]; models: string[]; today: Span; week: Span & { failed: number };
   month: Span & { inputTokens: number; outputTokens: number; secondsPerCall: number | null }; updatedAt: string | null };
 export type Pairs = { features: { feature: string; pairs: number; today: number; storedMb: number; byVerdict: Record<string, number> }[];
-  total: number; storedMb: number; growth: { day: string; pairs: number; storedMb: number }[]; error?: string };
+  total: number; storedMb: number; growth: { day: string; pairs: number; storedMb: number }[]; error?: string;
+  store?: { tableMb: number; capMb: number; pct: number | null; state: "ok" | "warn" | "over"; note: string } };
 export type OutsideAi = { today: string; features: OutsideFeature[]; totalUsd?: { today: number; week: number; month: number }; note?: string; error?: string };
 
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
@@ -63,7 +64,9 @@ export function OutsideAiCard() {
             </table>
           </div>}
         {p.data && !p.data.error && <p className="asc-src muted">Training pairs kept (plan F1, for FinLit's own models): {n(p.data.total)} in all,
-          {" "}{p.data.storedMb} MB stored; export as JSON lines at /api/admin/ai-costs/pairs/export. Public inputs only: no member data.</p>}
+          {" "}{p.data.storedMb} MB stored{p.data.store ? `; the table is ${p.data.store.tableMb} MB of its ${n(p.data.store.capMb)} MB cap (${p.data.store.pct}%)` : ""};
+          export as JSON lines at /api/admin/ai-costs/pairs/export. Public inputs only: no member data.</p>}
+        {p.data?.store && p.data.store.state !== "ok" && <p className="aeng-warn" role="alert">{p.data.store.note}</p>}
         {d.note && <p className="asc-src muted">{d.note}</p>}
       </>}
     </section>

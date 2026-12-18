@@ -8,6 +8,13 @@ from finlit.ai import pairs as P
 from test_integration import store  # noqa: F401  (fixture)
 
 
+def test_the_store_is_shown_against_its_cap():
+    assert P.store_state(1_000_000_000, 3000)["state"] == "ok"
+    w = P.store_state(2_500_000_000, 3000)
+    assert w["state"] == "warn" and w["pct"] == 83.3 and "PAIRS_STORE_CAP_MB" in w["note"]
+    assert P.store_state(3_100_000_000, 3000)["state"] == "over"
+
+
 def test_only_public_features_are_kept_compressed_and_traced():
     r = P.row("doc-articles", "claude-haiku-4-5", "pages of a filing " * 200, '{"points": []}', "passed", {"kept": 5}, {"link": "https://x/y.pdf"})
     assert r[0] == "doc-articles" and len(r[2]) == len(r[3]) == 64 and r[6] == "passed"
@@ -40,6 +47,7 @@ async def test_pairs_are_written_once_counted_and_exported(store):  # noqa: F811
             assert await conn.fetchval("SELECT count(*) FROM training_pairs WHERE feature = 'ask'") == 0
         c = await P.counts(store.pool)
         kpi = next(f for f in c["features"] if f["feature"] == "doc-kpis")
+        assert c["store"]["capMb"] == 3000 and c["store"]["tableMb"] >= 0
         assert kpi["byVerdict"].get("passed", 0) >= 1 and kpi["byVerdict"].get("failed", 0) >= 1 and c["storedMb"] >= 0 and c["growth"]
         lines = [json.loads(x) async for x in P.export(store.pool, "doc-kpis", "failed")]
         mine = [x for x in lines if x["refs"].get("t782") == "1"]
