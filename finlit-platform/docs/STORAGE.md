@@ -73,6 +73,16 @@ Every change to what the server keeps is written here: what changed, what was re
 | `ai_piece` (migration 250, task #760): the Learn sections cut at their sub-headings for FinLit AI's search, rebuilt by the loader with the section chunks (`ai_chunk`) at every `learn-docs` run | new table; measured on a local copy of the whole library: 12,921 rows, 23 MB compacted with its indexes (`ai_chunk`: 8 MB); between two runs about twice that until autovacuum reclaims the old rows, as for `ai_chunk` | the database | drop the table and remove migration 250 (the loader then fails its insert, so revert the PR, not the table alone) |
 | `own_vectors` (migration 249, task #759): our own vectors, one row a window (384 bytes) | new table; measured locally: the 12,921 Learn pieces make 13,277 rows, 8.7 MB; a filing passage takes 1 to 2 rows, about 0.7 KB each with the index (the live count of passages is not measured here) | the database | `DELETE FROM own_vectors` (they are made again by the night job) |
 
+**18 Dec 2026, the server's RAM** (the server swapped every minute: 157 to 274 MB of RAM free, 1.6 GB of swap used, compressed swap `zram0` 950 of 953 MB full, the disk busy 85 to 99%, a page's first byte 13.2 s; measured with `/api/jobs/status` and the owner's read-only commands at 08:40 to 09:20 IST):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The second website container `app-b` (build 774ec79, left by the handover of 06:44 to 06:59 IST that was cut off; 46 MB RAM and 334 MB swap) | retired by hand at 09:25 IST, the deploy script's own way (`deploy.lock` held, marked as leaving for Caddy, stopped with 30 s to finish, removed); Caddy no longer sent visitors to it | nothing kept: a container holds no data | the next deploy makes app-b again when it hands over |
+| The website container `app` (about 870 MB: 434 MB of its own memory in RAM and its whole 500 MB of swap) | restarted at 09:41 IST with `deploy.sh restart app` (a zero-downtime handover, ready after 59 s); it came back on the image already marked current, build 774ec79, whose changes against 0abe85c are Learn files only (no migration) | the same container, about 200 MB after the start | nothing to undo (`deploy.sh rollback` goes back a build) |
+| Automatic deploys | paused at 09:34 IST by someone else; every deploy since 06:44 IST was stopped by systemd after 45 minutes (`TimeoutStartSec`) while its database backup was still running in the swap; resumed by the owner at 09:59 IST | `/opt/finlit/state` (`auto_paused` removed) | `auto-deploy.sh pause` |
+| What the website loads at start | pandas, scipy (#1730), the AI libraries and numpy (#1733) on first use only: 278 MB to 134 MB at start, measured locally | the code | revert the PRs |
+| The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
+
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
 
 | What | Done | Where it is now | Undo |

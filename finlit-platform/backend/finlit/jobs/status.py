@@ -261,6 +261,11 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     # only, like the disk figures above, so a slow minute can be told apart from the website's own holds by anyone checking the site's health
     from .. import hostwatch
     out["host"] = hostwatch.public(await hostwatch.recent(redis, 60))
+    # 18 Dec 2026: what in the website holds the most, hourly (finlit/webmem.py): code names and estimated MB only, to see which one grows
+    from .. import webmem
+    out["webMemory"] = {"snapshots": await webmem.recent(redis, 12),
+                        "note": "hourly, newest first: the website's biggest in-memory holders (module.name, estimated MB by sampling, entries); "
+                                "lru caches show entries only (finlit/webmem.py)"}
     cred = [c for c in (fresh or {}).get("credentials", [])]
     out["credentials"] = cred
     resultsLate = [r["name"] for r in rows if r["name"] in ("results", "results-light", "calendars") and (r["late"] or r["overdue"]) and not r["disabledByConfig"]]
