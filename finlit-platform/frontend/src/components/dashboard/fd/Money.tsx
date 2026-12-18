@@ -21,7 +21,7 @@ import type { DashPick } from "../../../lib/dashPick";
 import type { Row } from "../../../lib/screener";
 import { MINUS, nf } from "../../../lib/format";
 import { Icon } from "../../../lib/icons";
-import { shortName } from "../../../lib/companyLabel";
+import { coOf } from "../../../lib/fdNames";
 import { prismWord5 } from "../../../lib/equityTop";
 import { FundScoreBadge } from "../../ScoreBadge";
 import { prismWordBand } from "../../../lib/scoreBands";
@@ -182,7 +182,11 @@ export function missingLine(failed: Record<ClassKey, boolean>): string | null {
  * Every rupee amount of the member's money sits inside data-p1-hide (masked by Hide amounts); prices, percentages, counts and scores stay.
  * ============================================================================================================================================== */
 type Tab5 = { k: MoneyTab; label: ReactNode; n: number };
-const lab = (sym: string, name: string | null | undefined) => (/^\d+$/.test(sym) && name ? name : sym);   // U-08: a BSE code is never shown as a name
+// Task #748 (team, 18 Dec 2026, point 3): a share is named, never coded: the name without "Ltd" first, the code on the small line, the full name on hover
+// (U-08 kept: a BSE code is never shown as a name)
+const lab = (sym: string, name: string | null | undefined) => coOf(sym, name).name;
+const codeOf = (sym: string, name: string | null | undefined) => coOf(sym, name).code;
+const fullOf = (sym: string, name: string | null | undefined) => coOf(sym, name).full;
 const shortFund = (n: string) => n.replace(/\s*-\s*(Direct|Regular).*$/i, "").replace(/ Fund\b.*$/i, "");
 
 /** The section head's own tool: expand (desktop), per the pack. */
@@ -344,7 +348,7 @@ export function EqTab({ d, full = false, onAll }: { d: MoneyData; full?: boolean
           <SortTh k="today" label="Today" st={st} set={setSt} /><SortTh k="prism" label="Fundamental score" st={st} set={setSt} cls="fd-hs fd-grp" /><th scope="col" className="fd-hs">Short-term</th><th scope="col" className="fd-hs">Long-term</th></tr></thead>
         <tbody>{rows.length ? rows.map((r) => (
           <tr key={r.sym}>
-            <td className="l"><span className="fd-nm"><Link to={`/stocks/${encodeURIComponent(r.sym)}`}>{lab(r.sym, r.name)}</Link><NameLine t={[r.name, r.ind].filter(Boolean).join(" · ")} /></span><span className="fd-ss fd-pill2"><Pill r={r} on={prismOn} /></span></td>
+            <td className="l"><span className="fd-nm"><Link to={`/stocks/${encodeURIComponent(r.sym)}`} title={fullOf(r.sym, r.name)}>{lab(r.sym, r.name)}</Link><NameLine t={[codeOf(r.sym, r.name), r.ind].filter(Boolean).join(" · ")} /></span><span className="fd-ss fd-pill2"><Pill r={r} on={prismOn} /></span></td>
             <td className="fd-hs">{r.qty == null ? <span className="fd-fa" title="No quantity added">{MINUS}</span> : r.qty.toLocaleString("en-IN")}</td>
             <td>{rs(r.value)}</td>
             <td className={tone(r.today)}>{pc(r.today)}<span className="s2">{r.todayRs == null ? MINUS : rs(r.todayRs, true)}</span></td>
@@ -388,7 +392,7 @@ function EtfTab({ d }: { d: MoneyData }) {
   return (<div className="fd-tbl" data-p1-hide=""><table aria-label="Your ETFs">
     <thead><tr><th scope="col" className="l">ETF</th><th scope="col" className="fd-hs">Tracks</th><th scope="col">Value</th><th scope="col">Today</th><th scope="col" className="fd-hs">1 year</th><th scope="col" className="fd-hs">Share</th></tr></thead>
     <tbody>{d.etfRows.map((e) => <tr key={e.sym}>
-      <td className="l"><span className="fd-nm"><Link to={`/etfs/${encodeURIComponent(e.sym)}`}>{lab(e.sym, e.name)}</Link><NameLine t={e.name ?? ""} /></span></td>
+      <td className="l"><span className="fd-nm"><Link to={`/etfs/${encodeURIComponent(e.sym)}`} title={fullOf(e.sym, e.name)}>{lab(e.sym, e.name)}</Link><NameLine t={codeOf(e.sym, e.name) ?? ""} /></span></td>
       <td className="fd-hs">{e.tracks ?? MINUS}</td>
       <td>{e.held ? (e.value == null ? <span className="fd-fa" title="Add the quantity to see its value">{MINUS}</span> : rs(e.value)) : <span className="fd-fa">Followed</span>}</td>
       <td className={tone(e.chg)}>{pc(e.chg)}</td><td className={"fd-hs " + tone(e.y1)} title={e.y1Why ?? undefined}>{pc(e.y1, 1)}</td>
@@ -403,7 +407,7 @@ function WlTable({ rows, prismOn }: { rows: readonly EqRow[]; prismOn: boolean }
     <thead><tr><th scope="col" className="l">Stock</th><th scope="col" className="fd-hs">Price</th><th scope="col">Today</th><th scope="col" className="fd-hs fd-grp">Fundamental score</th><th scope="col" className="fd-hs">Short-term</th><th scope="col" className="fd-hs">Long-term</th>
       <th scope="col" className="fd-hs">Peer label <FdInfo about="Peer label" text="Leader, In line or Laggard: 12-month price strength against the same peer group. Describes the past only." /></th></tr></thead>
     <tbody>{rows.map((r) => <tr key={r.sym}>
-      <td className="l"><span className="fd-nm"><Link to={`/stocks/${encodeURIComponent(r.sym)}`}>{lab(r.sym, r.name)}</Link>{r.held && <span className="fd-tag">Held</span>}<NameLine t={[r.name, r.ind].filter(Boolean).join(" · ")} /></span><span className="fd-ss fd-pill2"><Pill r={r} on={prismOn} /></span></td>
+      <td className="l"><span className="fd-nm"><Link to={`/stocks/${encodeURIComponent(r.sym)}`} title={fullOf(r.sym, r.name)}>{lab(r.sym, r.name)}</Link>{r.held && <span className="fd-tag">Held</span>}<NameLine t={[codeOf(r.sym, r.name), r.ind].filter(Boolean).join(" · ")} /></span><span className="fd-ss fd-pill2"><Pill r={r} on={prismOn} /></span></td>
       <td className="fd-hs" data-p1-keep="">{r.price == null ? <span className="fd-fa" title="No traded price held yet">{MINUS}</span> : "₹" + nf(r.price, 2)}</td>
       <td className={tone(r.today)}>{pc(r.today)}</td>
       <td className="fd-hs fd-grp"><Pill r={r} on={prismOn} /></td>
@@ -423,7 +427,7 @@ function WatchTab({ d }: { d: MoneyData }) {
   const sp = scoreSpread(list), n = list.length, u = upDown(list.map((r) => r.today)), sv = strongValue(withHold);
   const all = () => drw.open({ title: `${mine ? "My watchlist" : "With holdings"} · ${rows.length}`, body: <DrawerList noun="stocks" placeholder="Search name, symbol or industry"
     rows={rows.map((r) => ({ key: r.sym, search: [r.sym, r.name, r.ind].join(" "), group: r.held ? "You hold" : "You follow", node: <Link className="fd-dl-a" to={`/stocks/${encodeURIComponent(r.sym)}`}>
-      <span><b>{lab(r.sym, r.name)}</b><small>{[r.name, r.ind].filter(Boolean).join(" · ")}</small></span><span className={tone(r.today)}>{pc(r.today)}</span></Link> }))} /> });
+      <span><b title={fullOf(r.sym, r.name)}>{lab(r.sym, r.name)}</b><small>{[codeOf(r.sym, r.name), r.ind].filter(Boolean).join(" · ")}</small></span><span className={tone(r.today)}>{pc(r.today)}</span></Link> }))} /> });
   return (<div className="fd-wlt">
     <div className="fd-tbar">
       <label className="fd-srch"><Icon name="search" size={15} /><span className="fd-vh">Search the stocks you follow</span>
@@ -445,7 +449,7 @@ function WatchTab({ d }: { d: MoneyData }) {
     {prismOn && sv.length > 0 && <>
       <div className="fd-lblrow"><span className="fd-lbl">Strong on fundamentals and value <FdInfo about="Strong on fundamentals and value" text="Stocks you follow whose fundamental score and price check both read well today. A starting point to read the company report, not a recommendation." /></span>
         <Link className="fd-go" to="/screener">Open in screener →</Link></div>
-      <div className="fd-strip">{sv.map((r) => <Link key={r.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(r.sym)}`}><span className="fd-kt"><span>{lab(r.sym, r.name)}</span><PrismOne score={r.prism as number} /></span><span className="fd-ki">{r.name ?? ""}</span></Link>)}</div>
+      <div className="fd-strip">{sv.map((r) => <Link key={r.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(r.sym)}`}><span className="fd-kt"><span title={fullOf(r.sym, r.name)}>{lab(r.sym, r.name)}</span><PrismOne score={r.prism as number} /></span><span className="fd-ki">{codeOf(r.sym, r.name) ?? ""}</span></Link>)}</div>
     </>}
     <div className="fd-links"><Link to="/watchlist">Open Watchlists →</Link></div>
   </div>);
@@ -469,7 +473,7 @@ function Signals({ d }: { d: MoneyData }) {
   const drw = useFdDrawer(), P = profitSignal(d.eq), R = peerSignal(d.eq);
   if (!d.eq.length) return null;
   const list = (title: string, rows: EqRow[], right: (r: EqRow) => ReactNode) => drw.open({ title, body: <DrawerList noun="shares" placeholder="Search name, symbol or industry"
-    rows={rows.map((r) => ({ key: r.sym, search: [r.sym, r.name, r.ind].join(" "), group: r.ind ?? "Industry not filed", node: <Link className="fd-dl-a" to={`/stocks/${encodeURIComponent(r.sym)}`}><span><b>{lab(r.sym, r.name)}</b><small>{r.name ?? ""}</small></span>{right(r)}</Link> }))} /> });
+    rows={rows.map((r) => ({ key: r.sym, search: [r.sym, r.name, r.ind].join(" "), group: r.ind ?? "Industry not filed", node: <Link className="fd-dl-a" to={`/stocks/${encodeURIComponent(r.sym)}`}><span><b title={fullOf(r.sym, r.name)}>{lab(r.sym, r.name)}</b><small>{[codeOf(r.sym, r.name), r.ind].filter(Boolean).join(" · ")}</small></span>{right(r)}</Link> }))} /> });
   const fell = d.eq.filter((r) => profitReported(r) && !profitGrew(r));
   const ranked = d.eq.filter((r) => r.peer);
   const w = (n: number, of: number) => `${of ? (n / of) * 100 : 0}%`;
@@ -511,10 +515,10 @@ function Movers({ d, pickName }: { d: MoneyData; pickName: string | null }) {
   return (<>
     <div className="fd-lblrow"><span className="fd-lbl">Moved most today{pickName ? ` · ${pickName}` : ""}</span><span className="fd-fa fd-small">S = short-term trend · L = long-term trend</span></div>
     <div className="fd-movers">{mv.map((h) => (
-      <Link key={h.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(h.sym)}`} title={[h.name ?? h.sym, h.ind].filter(Boolean).join(" · ")}>
+      <Link key={h.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(h.sym)}`} title={[fullOf(h.sym, h.name), h.ind].filter(Boolean).join(" · ")}>
         {/* #748 rework (17 Dec, points 10 and 16): short names without "Ltd" on one line (the full name on hover); each trend label kept with its reading */}
-        <span className="fd-kt"><span className="fd-kn">{lab(h.sym, shortName(h.name))}</span><span className={tone(h.today)}>{pc(h.today)}</span></span>
-        <span className="fd-ki">{[shortName(h.name), h.ind].filter(Boolean).join(" · ")}</span>
+        <span className="fd-kt"><span className="fd-kn">{lab(h.sym, h.name)}</span><span className={tone(h.today)}>{pc(h.today)}</span></span>
+        <span className="fd-ki">{[codeOf(h.sym, h.name), h.ind].filter(Boolean).join(" · ")}</span>
         <span className="tr"><span className="fd-trp"><span>S</span><Trend w={h.st} why="No trend reading yet" /></span><span className="fd-trp"><span>L</span><Trend w={h.lt} why="No trend reading yet" /></span></span>
       </Link>))}</div>
   </>);
