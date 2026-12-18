@@ -157,5 +157,7 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
 - [ ] D1 portfolio exposure answers
-- [ ] A3 all industry reports (0 of 227 beyond the pilot)
+- [ ] A3 all industry reports (5 of 227: the pilot). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
+  sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
+  the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11

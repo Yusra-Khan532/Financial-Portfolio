@@ -33,7 +33,7 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
-from . import measures
+from . import groups, measures
 
 log = logging.getLogger(__name__)
 
@@ -115,7 +115,8 @@ def companies_of(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
 
 
 # the screener's own row per company (store.screener_rows: consolidated first, the newest score; a missing market value takes the nightly
-# listing's), for every scored company NSE classifies in the industry: the rows /api/screener/universe gives deep_report_facts.py
+# listing's), for every scored company NSE classifies in the doc's group (task #776: macro sector, sector, industry or basic industry,
+# learn/groups.py): the rows /api/screener/universe gives deep_report_facts.py
 ROWS_SQL = """
 SELECT k.symbol, COALESCE(NULLIF(s.market_cap, 0), NULLIF(l.market_cap, 0))::float8 AS market_cap, s.pe::float8 AS pe, s.pb::float8 AS pb,
        s.dividend_yield::float8 AS dividend_yield, s.return_1y::float8 AS return_1y,
@@ -125,7 +126,7 @@ FROM company_classification k
 JOIN LATERAL (SELECT market_cap, pe, pb, dividend_yield, return_1y, metrics, updated_at FROM scores
               WHERE symbol = k.symbol AND model = 'v1' ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true
 LEFT JOIN listing_quotes l ON l.symbol = k.symbol AND l.market_cap > 0
-WHERE k.industry = $1
+WHERE {where}
 """
 
 
@@ -147,16 +148,19 @@ def ttm_of(net_profit: Any) -> Optional[float]:
     return round(sum(last), 2) if all(x is not None for x in last) else None
 
 
-async def compute(conn, industry: str) -> Optional[Dict[str, Any]]:
-    """One industry's figures from the stored scores, or None when FinLit holds no company of it."""
-    rows = [dict(r) for r in await conn.fetch(ROWS_SQL, industry)]
+async def compute(conn, industry: str, group: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """One group's figures from the stored scores, or None when FinLit holds no company of it. `group` is learn/groups.of(doc) (task #776);
+    without it, the industry named."""
+    g = group or groups.of({"level": "industry", "industry": industry})
+    cond, args = groups.where(g)
+    rows = [dict(r) for r in await conn.fetch(ROWS_SQL.format(where=cond), *args)]
     if not rows:
         return None
     try:
         async with conn.transaction():      # a savepoint: a failed read leaves the rest of the night's work untouched
             ttm = {r["symbol"]: ttm_of(r["net_profit"]) for r in await conn.fetch(TTM_SQL, [r["symbol"] for r in rows])}
     except Exception:       # the P/E on its own basis is left out; every other figure stays
-        log.exception("learn figures: %s last four quarters' profit not read", industry)
+        log.exception("learn figures: %s last four quarters' profit not read", groups.key(g))
         ttm = {}
     for r in rows:
         r["ttm_net_profit"] = ttm.get(r["symbol"])

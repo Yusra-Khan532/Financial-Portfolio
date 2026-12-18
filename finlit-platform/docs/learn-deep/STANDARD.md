@@ -15,6 +15,14 @@ A deep report replaces an industry's Full report (`?view=full`) in place: same a
    - the live figure check: every mark can be filled, and filled with the fact file's figures it reads exactly as written.
 5. **Review:** the team reads the pilot reports before the roll-out.
 
+## Levels: macro sector, sector, industry, sub-industry (task #776, plan A3)
+The 227 docs A3 makes deep are every Learn doc with a Full report: 12 macro sectors, 22 sectors, 57 industries and 136 sub-industries (NSE's basic industries). The order they are written in, and which A3 session writes each, is `A3-RANKING.md` (made by `scripts/deep_report_rank.py`).
+- **Which companies:** one rule, `finlit/learn/groups.py`, read by the fact builder, the nightly live figures and the ranking: the companies FinLit's classification table (`company_classification`, NSE Indices July 2023) places in the doc's group (macro sector, sector, industry, or industry and basic industry). A sub-industry report never reads its parent industry's figures. The fact file's `group` names the level; call the group by its word ("the sub-industry", "the macro sector").
+- **The split** (`aggregate.split`) is by the first level down that holds two or more labels: a macro sector by sector (Financial Services, a single sector, by industry), a sector by industry, an industry by sub-industry; a sub-industry has none. Its rows add up to the total, "Not classified" included.
+- **Banks beside other companies** (Financial Services): each result item marked `lender` is a bank, whose revenue is its interest earned and whose operating margin is over total income; the quarter's sums add each company's own first line (`measures` says so) and the method says what a bank's revenue is (the audit checks it).
+- **KPIs from filings** are per industry (task #763): industry and sub-industry reports carry the ones of their companies; macro sector and sector reports point to their industries' reports.
+- **Twins:** a macro sector and a sector, or a sector and an industry, can hold the same companies (Financial Services, Healthcare, Energy and Oil, Gas & Consumable Fuels, Information Technology, Telecommunication, FMCG, Power, Services, Realty, Construction). The wider report leads with the economy-wide picture and splits by the levels below; the narrower one goes into its businesses' operating detail. Neither copies the other's text.
+
 ## Sections (in this order; `key` · title · access · least words of prose, tables not counted)
 | # | key | Title | Access | Prose | What it holds |
 |---|---|---|---|---|---|

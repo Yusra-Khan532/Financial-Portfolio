@@ -217,7 +217,8 @@ def bases(doc: Dict[str, Any], facts: Any) -> List[str]:
     meth = text_of(next((s.get("body_html") or "" for s in secs if s["key"] == "meth"), ""))
 
     # point 1: what a lender's "revenue" is
-    if measures.is_lender(facts.get("industry") or ""):
+    ms = facts.get("measures") or {}
+    if measures.is_lender(facts.get("industry") or "") or ms.get("lender"):     # task #776: a sector or macro sector with banks in it too
         for s in secs:
             t = text_of((s.get("lead") or "") + " " + (s.get("body_html") or ""))
             for m in TOTAL_LABEL.finditer(t):

@@ -54,6 +54,25 @@ def of(industry: str) -> Dict[str, str]:
     return dict(LENDER if is_lender(industry) else DEFAULT)
 
 
+def of_group(industries: Iterable[str]) -> Dict[str, Any]:
+    """Task #776: the measures of a group of companies from many industries (a macro sector, a sector). All lenders: a lender's words; none: the
+    default; both (Financial Services: banks beside lenders that report sales-style revenue, brokers and insurers): the default words, each
+    line's lender wording beside it under `lender`, and the rule that a sum adds each company's own first line."""
+    inds = {i or "" for i in industries}
+    lenders = {i for i in inds if is_lender(i)}
+    if not lenders:
+        return dict(DEFAULT)
+    if lenders == inds:
+        return dict(LENDER)
+    out: Dict[str, Any] = dict(DEFAULT)
+    out["revenue"] = ("each company's first results line: revenue from operations, and for a bank its interest earned (a bank's fees, "
+                      "commissions and treasury income are in its other income); a sum adds each company's own first line")
+    out["op_margin"] = "operating profit as a share of revenue (a bank's: of its total income)"
+    out["lender"] = {k: LENDER[k] for k in ("revenue", "other_income", "total_income", "operating_profit", "op_margin")}
+    out["lender_industries"] = sorted(lenders)
+    return out
+
+
 # ---------------------------------------------------------------------------------------------------------------------------- 2. the overlap
 OVERLAP: List[Dict[str, str]] = [
     {"leave_out": "GRASIM", "inside": "ULTRACEMCO",
