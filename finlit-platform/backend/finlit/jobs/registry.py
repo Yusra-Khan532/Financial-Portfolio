@@ -398,6 +398,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "mf-flags": "database: one transaction over tables already held, in memory; the 5-year back-test reads the same month-end NAVs again",
     "fund-checks": "fixed: AMFI's NAV file once, then one transaction over tables already held (task #656 F); every live scheme and ETF once",
     "backtest-leadership": "database: quarterly, stored weekly prices only",
+    "ai-cost-rollup": "database: one grouped INSERT over 3 days of ai_cost_log (an index on day); measured under a second on the test database",
     "rebuild-metrics": "database: only the companies still missing their screener values (--only-missing)",
     "universe": "fixed: one provider list, Sundays only",
     "indices": "fixed: one membership list per index; measured about 6 s",
@@ -681,6 +682,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "(/api/jobs/filing-day)"),
         # task #773 (FinLit AI plan C0, FinEdge ends 20 Dec 2026): the day's announcements counted from FinEdge, the data platform and FinLit's
         # store, every evening hour, so the switch of the Announcements dataset is decided on measured numbers; two small requests a run
+        # FinLit AI plan F0 (task #780): every outside AI call is a row of ai_cost_log (ai/ledger.py); this sums the last 3 days per feature into
+        # ai_cost_daily for Console > FinLit AI, "Outside AI by feature". One grouped INSERT, database only.
+        Job("ai-cost-rollup", ("ai-cost-rollup",), cls="light", priority=73, max_runtime_min=5, weight_mb=100, stall_min=4, interval_min=60,
+            sla=Sla("hours", 30), catchup=True, max_attempts=3,
+            what="Outside AI by feature (plan F0, ai/ledger.py): the last 3 days of ai_cost_log summed per day, feature, provider and model into "
+                 "ai_cost_daily (calls, failed calls, tokens, cost, seconds), read by Console > FinLit AI; hourly, one grouped query"),
         Job("filing-feed-check", ("filing-feed-check",), cls="light", priority=57, max_runtime_min=10, weight_mb=150, stall_min=8,
             time_rule=FEED_CHECK_HOURS, sla=Sla("none"), resumable=True, catchup=True, max_attempts=3, probe="filing-feed", min_gap_min=55,
             what="The filing feed after FinEdge (task #773, docs/finlit-ai/PLAN.md C0): the day's and yesterday's market-wide announcements asked "

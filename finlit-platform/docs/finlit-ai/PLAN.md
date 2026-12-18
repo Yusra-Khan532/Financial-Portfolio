@@ -350,6 +350,7 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
-- [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
+- [x] F0 measure every outside call (task #780): `ai/ledger.py`, one choke point; every outside call (filing articles, KPIs, the answer, bank and fact checks, the re-ranker, Gemini for earnings calls and company briefs, the AI router, plus the six features already logged) is one row of `ai_cost_log` with feature, provider, model, route, tokens, seconds, cost and outcome (failed calls too), written in batches; `ai_cost_daily` (migration 284) summed hourly by `ai-cost-rollup`; Console > FinLit AI "Outside AI by feature". No behaviour changes. Raw rows are kept (no 90-day delete: the owner's rule of 11 Dec; the estimate is in STORAGE.md)
+- [ ] F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11

@@ -18,6 +18,7 @@ import re
 import time
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
+from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.rerank")
 
@@ -137,7 +138,7 @@ async def rerank(question: str, items: Sequence[Dict[str, Any]], k: int, key: st
     try:
         cl = client or client_for(key)
         import asyncio
-        msg = await asyncio.wait_for(cl.messages.create(model=s["model"], max_tokens=MAX_TOKENS,
+        msg = await asyncio.wait_for(ledger.anthropic(cl, "rerank", route="ask:rerank", model=s["model"], max_tokens=MAX_TOKENS,
                                                          messages=[{"role": "user", "content": build_prompt(question, items, k)}]), TIMEOUT)
     except Exception as exc:
         log.warning("rerank: the fused order is kept (%s)", type(exc).__name__)

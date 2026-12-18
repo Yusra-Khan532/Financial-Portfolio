@@ -64,3 +64,12 @@
 .asc-lines { margin: 4px 0 0; padding-left: 18px; font-size: var(--fs-13); }
 .asc-lines li { margin: 2px 0; overflow-wrap: anywhere; }
 @media (max-width: 720px) { .asc-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* task #780 (plan F0): Outside AI by feature; the table scrolls inside its card on a phone, never the page */
+.oai-wrap { overflow-x: auto; margin-top: 8px; }
+.oai-table { border-collapse: collapse; font-size: var(--fs-13); min-width: 640px; width: 100%; }
+.oai-table caption { text-align: left; padding-bottom: 4px; }
+.oai-table th, .oai-table td { border-top: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.oai-table thead th { font-weight: 600; }
+.oai-table tbody th { font-weight: 500; }
+.oai-fail { color: var(--loss); font-weight: 600; }
