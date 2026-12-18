@@ -3,7 +3,7 @@
 
 /* fault 15: grey rows that say "Loading the list" */
 .fl-loadrows{padding:14px 4px}
-.fl-loadrows-t{margin:0 0 10px;font:600 14px var(--sans);color:var(--muted)}
+.fl-loadrows-t{margin:0 0 10px;font:600 var(--fs-14) var(--sans);color:var(--muted)}
 .fl-loadrows-b{display:grid;gap:8px}
 .fl-lr{display:grid;grid-template-columns:28px minmax(120px,2fr) repeat(4,minmax(40px,1fr));gap:12px;align-items:center;height:44px;padding:0 10px;border-radius:var(--r-ctl);background:var(--s2)}
 .fl-lr i{display:block;height:10px;border-radius:var(--ui-r-pill);background:var(--s3)}
@@ -74,7 +74,7 @@
 .p1-root .p1-onec .p1tr-two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 /* fault 48: Changes as two short lists, Joined and Left */
 .p1-root .p1-jl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px;margin-top:6px}
-.p1-root .p1-jl h4{margin:0 0 4px;font:700 13px var(--sans)}
+.p1-root .p1-jl h4{margin:0 0 4px;font:700 var(--fs-13) var(--sans)}
 .p1-root .p1-jl ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:var(--fs-14)}
 
 /* fault 43: List + chart, the list grows with the page and names are full */
