@@ -1,0 +1,323 @@
+{
+ "doc_id": "A-B-consumer-services--retailing--speciality-retail",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "infiniti",
+   "name": "Infiniti Retail Limited",
+   "cin": null,
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Digital Private Limited, wholly owned by Tata Sons Private Limited",
+   "what": "Runs the Croma chain of multi-brand consumer electronics stores and sells online.",
+   "aliases": [
+    "Infiniti Retail",
+    "Croma"
+   ],
+   "site": null
+  },
+  {
+   "key": "vijay_sales",
+   "name": "Vijay Sales (India) Private Limited",
+   "cin": null,
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs the Vijay Sales chain of multi-brand consumer electronics stores, mostly in Maharashtra, Delhi and Gujarat.",
+   "aliases": [
+    "Vijay Sales"
+   ],
+   "site": null
+  },
+  {
+   "key": "lifestyle",
+   "name": "Lifestyle International Private Limited",
+   "cin": null,
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": "The UAE-based Landmark group",
+   "what": "Runs the Lifestyle department stores, Max value-fashion stores, Home Centre furniture stores, Easy Buy and Babyshop in India.",
+   "aliases": [
+    "Lifestyle International",
+    "Landmark group's Lifestyle International"
+   ],
+   "site": null
+  },
+  {
+   "key": "poorvika",
+   "name": "Poorvika Mobiles Private Limited",
+   "cin": null,
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs a chain of multi-brand mobile phone and home appliance stores, mostly in Tamil Nadu.",
+   "aliases": [
+    "Poorvika Mobiles",
+    "Poorvika"
+   ],
+   "site": null
+  },
+  {
+   "key": "sangeetha",
+   "name": "Sangeetha Mobiles Private Limited",
+   "cin": null,
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs a chain of multi-brand mobile phone, electronics and appliance stores (Sangeetha Gadgets), mostly in Karnataka and South India.",
+   "aliases": [
+    "Sangeetha Mobiles",
+    "Sangeetha Gadgets"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "infiniti",
+   "measure": "revenue",
+   "label": "Total operating income, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 21629,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 19,165 21,629 6,703"
+  },
+  {
+   "company": "infiniti",
+   "measure": "net_profit",
+   "label": "Profit after tax, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -614,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) -1,091 -614 -77"
+  },
+  {
+   "company": "infiniti",
+   "measure": "revenue",
+   "label": "Total operating income, quarter (unaudited)",
+   "period": "Apr-Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 6703,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 19,165 21,629 6,703"
+  },
+  {
+   "company": "infiniti",
+   "measure": "stores",
+   "label": "Croma stores",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 561,
+   "unit": "stores",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 1,
+   "quote": "a strong pan-India presence across 220 cities with 561 stores as of June 30, 2026"
+  },
+  {
+   "company": "infiniti",
+   "measure": "same_store_growth",
+   "label": "Same-store sales growth, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 6.1,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 1,
+   "quote": "SSSG improved to 6.1% in FY26 from largely flat growth in FY25"
+  },
+  {
+   "company": "infiniti",
+   "measure": "sales_per_sq_ft",
+   "label": "Sales per square foot, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 41593,
+   "unit": "rupees",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 1,
+   "quote": "sales productivity increased to ₹41,593 per sq ft from ₹36,856 per sq ft"
+  },
+  {
+   "company": "vijay_sales",
+   "measure": "revenue",
+   "label": "Total operating income, year",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 10597.34,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120318_Vijay_Sales_(India)_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 7,236.02 8,659.35 10,597.34"
+  },
+  {
+   "company": "vijay_sales",
+   "measure": "net_profit",
+   "label": "Profit after tax, year",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 414.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120318_Vijay_Sales_(India)_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 211.21 311.04 414.90"
+  },
+  {
+   "company": "vijay_sales",
+   "measure": "stores",
+   "label": "Operational stores",
+   "period": "Jan 2026",
+   "period_end": "2026-01-31",
+   "value": 167,
+   "unit": "stores",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120318_Vijay_Sales_(India)_Private_Limited.pdf",
+   "page": 3,
+   "quote": "As of January 2026, the company has 167 operational stores."
+  },
+  {
+   "company": "lifestyle",
+   "measure": "revenue",
+   "label": "Revenue, year (Crisil Ratings-adjusted)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 11788,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
+   "page": null,
+   "quote": "Revenue Rs crore 11788 11,239"
+  },
+  {
+   "company": "lifestyle",
+   "measure": "net_profit",
+   "label": "Profit after tax, year (Crisil Ratings-adjusted)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 415,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 415 292"
+  },
+  {
+   "company": "lifestyle",
+   "measure": "stores",
+   "label": "Retail outlets in India",
+   "period": "Jan 2026",
+   "period_end": "2026-01-31",
+   "value": 874,
+   "unit": "stores",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
+   "page": null,
+   "quote": "LIPL has a pan India presence with 874 retail outlets across the country as of January 2026"
+  },
+  {
+   "company": "poorvika",
+   "measure": "revenue",
+   "label": "Operating income, year",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3661.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140451",
+   "page": 3,
+   "quote": "Operating income 3,596.8 3,661.4"
+  },
+  {
+   "company": "poorvika",
+   "measure": "net_profit",
+   "label": "Profit after tax, year",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 28.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140451",
+   "page": 3,
+   "quote": "PAT 27.4 28.3"
+  },
+  {
+   "company": "poorvika",
+   "measure": "stores",
+   "label": "Mobile outlets, including home appliance outlets",
+   "period": "Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 438,
+   "unit": "stores",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140451",
+   "page": 3,
+   "quote": "As of December 2025, Poorvika has set up over 438 mobile outlets (including 40 home appliances retail outlets) across Tamil Nadu, Karnataka and Puducherry."
+  },
+  {
+   "company": "sangeetha",
+   "measure": "revenue",
+   "label": "Total operating income, year (unaudited)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2740.96,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202608120821_Sangeetha_Mobiles_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,536.38 2,740.96 857.2"
+  },
+  {
+   "company": "sangeetha",
+   "measure": "net_profit",
+   "label": "Profit after tax, year (unaudited)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 53.58,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202608120821_Sangeetha_Mobiles_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 24.64 53.58 28.05"
+  },
+  {
+   "company": "sangeetha",
+   "measure": "stores",
+   "label": "Stores, including dark stores",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 787,
+   "unit": "stores",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202608120821_Sangeetha_Mobiles_Private_Limited.pdf",
+   "page": 3,
+   "quote": "As on March 31, 2026, Sangeetha operated a network of 787 stores across Karnataka, Telangana, Tamil Nadu, Andhra Pradesh, Goa and Gujarat."
+  }
+ ],
+ "totals": []
+}

@@ -1,0 +1,838 @@
+{
+ "doc_id": "A-I-services--transport-services",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "akasa",
+   "name": "SNV Aviation Private Limited (Akasa Air)",
+   "cin": null,
+   "basic_industry": "Airline",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs Akasa Air, a low-cost airline flying domestic and international routes since August 2022.",
+   "aliases": [
+    "Akasa Air",
+    "SNV Aviation"
+   ],
+   "site": null
+  },
+  {
+   "key": "dpw_multimodal",
+   "name": "DP World Multimodal Logistics Private Limited",
+   "cin": null,
+   "basic_industry": "Logistics Solution Provider",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Hindustan Infralog Pvt Ltd, a joint venture of DP World (65%) and NIIF (35%)",
+   "what": "Runs container freight stations, inland container depots, rail and express logistics businesses in India for the DP World group.",
+   "aliases": [
+    "DP Multimodal",
+    "DP World Multimodal"
+   ],
+   "site": null
+  },
+  {
+   "key": "indian_railways",
+   "name": "Indian Railways (Ministry of Railways)",
+   "cin": null,
+   "basic_industry": "Railways",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (a departmental undertaking of the Ministry of Railways)",
+   "what": "Runs India's national rail network, carrying freight and passengers; it is a government department, not a company, and is not listed.",
+   "aliases": [
+    "Indian Railways"
+   ],
+   "site": null
+  },
+  {
+   "key": "krcl",
+   "name": "Konkan Railway Corporation Limited",
+   "cin": null,
+   "basic_industry": "Railways",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Ministry of Railways (62.44%) and the governments of Maharashtra, Karnataka, Kerala and Goa",
+   "what": "Runs the 760 km Konkan railway line between Roha and Mangalore and takes on rail and tunnel construction projects.",
+   "aliases": [
+    "Konkan Railway",
+    "KRCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "alliance_air",
+   "name": "Alliance Air Aviation Limited",
+   "cin": null,
+   "basic_industry": "Airline",
+   "ownership": [
+    "government"
+   ],
+   "parent": "AI Assets Holding Limited, a government special purpose vehicle",
+   "what": "A government-owned regional airline flying ATR aircraft to smaller cities under the Alliance Air brand.",
+   "aliases": [
+    "Alliance Air"
+   ],
+   "site": null
+  },
+  {
+   "key": "pawan_hans",
+   "name": "Pawan Hans Limited",
+   "cin": null,
+   "basic_industry": "Airline",
+   "ownership": [
+    "government"
+   ],
+   "parent": "President of India (51%) and ONGC Ltd (49%)",
+   "what": "A government helicopter operator flying offshore crews for ONGC, regional and pilgrim services.",
+   "aliases": [
+    "Pawan Hans"
+   ],
+   "site": null
+  },
+  {
+   "key": "tci_concor",
+   "name": "TCI-CONCOR Multimodal Solutions Private Limited",
+   "cin": null,
+   "basic_industry": "Logistics Solution Provider",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Transport Corporation of India (51%) and Container Corporation of India (49%)",
+   "what": "A joint venture of two listed companies that moves goods by rail and road together: container trains, first- and last-mile trucking and terminals.",
+   "aliases": [
+    "TCI-CONCOR",
+    "TCI-CONCOR Multimodal"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "akasa",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 6167.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145517",
+   "page": 4,
+   "quote": "Operating income 4,582.7 6,167.9"
+  },
+  {
+   "company": "akasa",
+   "measure": "pat",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": -2716.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145517",
+   "page": 4,
+   "quote": "PAT -1,983.5 -2,716.0"
+  },
+  {
+   "company": "akasa",
+   "measure": "fleet",
+   "label": "Leased aircraft in the fleet",
+   "period": "31 Aug 2026",
+   "period_end": "2026-08-31",
+   "value": 43,
+   "unit": "aircraft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145517",
+   "page": 4,
+   "quote": "As of August 31, 2026, Akasa Air had a fleet of 43 leased aircraft"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 3017.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145385",
+   "page": 4,
+   "quote": "Operating income 2255.3 3017.4"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "pat",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": -288.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145385",
+   "page": 4,
+   "quote": "PAT -163.2 -288.6"
+  },
+  {
+   "company": "akasa",
+   "measure": "fuel_share",
+   "label": "Fuel costs as a share of expenses (upper end of the 35-40% range)",
+   "period": "Sep 2026",
+   "period_end": "2026-09-10",
+   "value": 40,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145517",
+   "page": 3,
+   "quote": "Fuel costs account for 35-40% of its expenses"
+  },
+  {
+   "company": "indian_railways",
+   "measure": "freight_loading",
+   "label": "Freight loaded",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 1670,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247768",
+   "page": null,
+   "quote": "During 2025–26, Indian Railways carried a record 1670 Million Tonnes (MT) of freight, registering a growth of 3.25% over the previous year."
+  },
+  {
+   "company": "indian_railways",
+   "measure": "freight_loading_growth",
+   "label": "Freight loaded, growth on the year before",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 3.25,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247768",
+   "page": null,
+   "quote": "During 2025–26, Indian Railways carried a record 1670 Million Tonnes (MT) of freight, registering a growth of 3.25% over the previous year."
+  },
+  {
+   "company": "indian_railways",
+   "measure": "freight_earnings",
+   "label": "Freight earnings",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 177754,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247768",
+   "page": null,
+   "quote": "Indian Railways has also registered robust freight earnings, which have reached approximately ₹1,77,754 crore in 2025–26, reflecting a 1.44% increase over ₹1,75,302 crore in 2024–25."
+  },
+  {
+   "company": "indian_railways",
+   "measure": "freight_earnings_growth",
+   "label": "Freight earnings, growth on the year before",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 1.44,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247768",
+   "page": null,
+   "quote": "Indian Railways has also registered robust freight earnings, which have reached approximately ₹1,77,754 crore in 2025–26, reflecting a 1.44% increase over ₹1,75,302 crore in 2024–25."
+  },
+  {
+   "company": "indian_railways",
+   "measure": "passengers",
+   "label": "Passengers carried",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 741,
+   "unit": "crore passengers",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247768",
+   "page": null,
+   "quote": "The total number of passengers carried rose to 741 crore in 2025–26, a 3.54% increase over 716 crore in 2024–25"
+  },
+  {
+   "company": "indian_railways",
+   "measure": "passenger_revenue",
+   "label": "Passenger revenue (approximate)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 80000,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247768",
+   "page": null,
+   "quote": "total revenue reached approximately ₹80,000 crore in 2025–26, marking a 5.96% increase from ₹75,500 crore in 2024–25"
+  },
+  {
+   "company": "indian_railways",
+   "measure": "dfc_trains",
+   "label": "Trains a day on the two dedicated freight corridors (average)",
+   "period": "Aug 2026",
+   "period_end": "2026-08-07",
+   "value": 443,
+   "unit": "trains a day",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295944",
+   "page": null,
+   "quote": "On an average about 443 trains are operated per day on DFCs."
+  },
+  {
+   "company": "krcl",
+   "measure": "operating_income",
+   "label": "Total operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 3977.85,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120149_Konkan_Railway_Corporation_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 4,461.69 3,977.85 1231.40"
+  },
+  {
+   "company": "krcl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 137.69,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120149_Konkan_Railway_Corporation_Limited.pdf",
+   "page": 5,
+   "quote": "PAT 329.26 137.69 (15.20)"
+  },
+  {
+   "company": "krcl",
+   "measure": "traffic_revenue",
+   "label": "Train operations (traffic and freight) revenue",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 1800,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120149_Konkan_Railway_Corporation_Limited.pdf",
+   "page": 3,
+   "quote": "Train operations comprising traffic and freight revenue registered year-on-year (y-o-y) growth of 2.04% to ₹1,800 crore in FY25"
+  },
+  {
+   "company": "krcl",
+   "measure": "route_km",
+   "label": "Route length",
+   "period": "Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 760,
+   "unit": "km",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120149_Konkan_Railway_Corporation_Limited.pdf",
+   "page": 4,
+   "quote": "a single-line railway track between Roha (near Mumbai) and Mangalore (Karnataka) on the west coast of India over 760 km"
+  },
+  {
+   "company": "alliance_air",
+   "measure": "operating_income",
+   "label": "Total revenue",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 821.49,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 168,
+   "quote": "Total revenue 964.02 821.49"
+  },
+  {
+   "company": "alliance_air",
+   "measure": "net_profit",
+   "label": "Profit/loss",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": -682.8,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 168,
+   "quote": "Profit/Loss (621.90) (682.80)"
+  },
+  {
+   "company": "alliance_air",
+   "measure": "fleet",
+   "label": "Aircraft in the fleet",
+   "period": "2025",
+   "period_end": "2025-12-31",
+   "value": 21,
+   "unit": "aircraft",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 168,
+   "quote": "has a fleet of 21 aircraft consisting of 18 ATR 72-600, 2 ATR 42-600 and one Dornier Do-228"
+  },
+  {
+   "company": "pawan_hans",
+   "measure": "operating_income",
+   "label": "Revenue from operations",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 36962.53,
+   "unit": "rupees lakh",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 200,
+   "quote": "A) Revenue from Operations 36962.53 38812.40"
+  },
+  {
+   "company": "pawan_hans",
+   "measure": "net_profit",
+   "label": "Net profit/(loss) before tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": -2466.68,
+   "unit": "rupees lakh",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 200,
+   "quote": "F) Net Profit/(Loss) before Tax (2466.68) (1871.26)"
+  },
+  {
+   "company": "pawan_hans",
+   "measure": "fleet",
+   "label": "Own operational helicopter fleet",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 46,
+   "unit": "helicopters",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 199,
+   "quote": "a well-balanced own operational fleet of 46 helicopters"
+  },
+  {
+   "company": "tci_concor",
+   "measure": "operating_income",
+   "label": "Total operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 455.53,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140420_TCI-CONCOR_Multimodal_Solutions_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 345.11 455.53 396.77"
+  },
+  {
+   "company": "tci_concor",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 7.41,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140420_TCI-CONCOR_Multimodal_Solutions_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 6.22 7.41 5.45"
+  },
+  {
+   "company": "tci_concor",
+   "measure": "operating_income_9m",
+   "label": "Total operating income, nine months",
+   "period": "9MFY26 (Apr-Dec 2025, unaudited)",
+   "period_end": "2025-12-31",
+   "value": 396.77,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140420_TCI-CONCOR_Multimodal_Solutions_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 345.11 455.53 396.77"
+  },
+  {
+   "company": "alliance_air",
+   "measure": "yield",
+   "label": "Yield per passenger, excluding subsidy",
+   "period": "Jan-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 3558,
+   "unit": "rupees per passenger",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 168,
+   "quote": "Yield/Pax (Rs.) 3,558"
+  },
+  {
+   "company": "alliance_air",
+   "measure": "seat_factor",
+   "label": "Seat factor",
+   "period": "Jan-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 71,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 168,
+   "quote": "Seat factor 71%"
+  },
+  {
+   "company": "pawan_hans",
+   "measure": "employee_costs",
+   "label": "Employee benefits expenses",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 15108.14,
+   "unit": "rupees lakh",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 200,
+   "quote": "ii) Employee Benefits expenses 15108.14 15733.84"
+  },
+  {
+   "company": "indian_railways",
+   "measure": "iron_ore",
+   "label": "Iron ore carried",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 190.12,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247768",
+   "page": null,
+   "quote": "Iron Ore transportation increased by 6.74%, reaching 190.12 MT, while Cement loading grew by 4.74% to 157.17 MT."
+  },
+  {
+   "company": "indian_railways",
+   "measure": "cement",
+   "label": "Cement carried",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 157.17,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247768",
+   "page": null,
+   "quote": "Iron Ore transportation increased by 6.74%, reaching 190.12 MT, while Cement loading grew by 4.74% to 157.17 MT."
+  },
+  {
+   "company": "indian_railways",
+   "measure": "fertiliser_growth",
+   "label": "Fertiliser traffic, growth on the year before",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 13.49,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247768",
+   "page": null,
+   "quote": "The growth has been largely driven by key sectors such as Fertilisers (13.49%), ‘Pig Iron and Steel’ (13.11%)."
+  }
+ ],
+ "totals": [
+  {
+   "measure": "scheduled_operators",
+   "label": "Scheduled and scheduled commuter airlines holding an Air Operator Certificate",
+   "period": "31 Dec 2025",
+   "value": 12,
+   "unit": "operators",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 44,
+   "quote": "As on 31.12.2025, there are twelve (12) scheduled / scheduled commuter operators holding Air Operator Certificate (AOC) and endorsed with 853 aircraft",
+   "brackets": "figure"
+  },
+  {
+   "measure": "scheduled_fleet",
+   "label": "Aircraft of the scheduled and scheduled commuter operators",
+   "period": "31 Dec 2025",
+   "value": 853,
+   "unit": "aircraft",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 44,
+   "quote": "As on 31.12.2025, there are twelve (12) scheduled / scheduled commuter operators holding Air Operator Certificate (AOC) and endorsed with 853 aircraft"
+  },
+  {
+   "measure": "scheduled_fleet_prev",
+   "label": "Aircraft of the scheduled operators a year earlier",
+   "period": "1 Jan 2025",
+   "value": 831,
+   "unit": "aircraft",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 44,
+   "quote": "the aircraft fleet of Scheduled/Scheduled Commuter operators has been increased from 831 to 853."
+  },
+  {
+   "measure": "domestic_passengers",
+   "label": "Domestic passengers carried by scheduled domestic airlines",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 165.5,
+   "unit": "million passengers",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 45,
+   "quote": "scheduled domestic airlines operated a total number of 11.41 lakh scheduled flights carrying a total of 165.5 million scheduled passengers"
+  },
+  {
+   "measure": "domestic_passengers_growth",
+   "label": "Domestic passengers, growth on the year before",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 7.7,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 45,
+   "quote": "witnessed a growth of 7.7% in the year 2024-25 as compared to the previous FY 2023-24."
+  },
+  {
+   "measure": "domestic_passengers_9m",
+   "label": "Domestic passengers carried, Apr-Dec 2025 (provisional)",
+   "period": "Apr-Dec 2025",
+   "value": 123.74,
+   "unit": "million passengers",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 45,
+   "quote": "the domestic airlines operated a total number of 8.52 lakh scheduled flights carrying a total of 123.74 million scheduled passengers."
+  },
+  {
+   "measure": "international_passengers_fy25",
+   "label": "Passengers on international routes (Indian and foreign airlines)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 74.14,
+   "unit": "million passengers",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 45,
+   "quote": "During the FY 2024-25, a total of 74.14 million passengers were carried on international routes by scheduled Indian/foreign carriers"
+  },
+  {
+   "measure": "international_passengers_indian",
+   "label": "Of them, carried by Indian airlines",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 33.86,
+   "unit": "million passengers",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 45,
+   "quote": "Out of the 74.14 million passengers, 33.86. million passengers were carried by scheduled Indian carriers"
+  },
+  {
+   "measure": "air_cargo",
+   "label": "Air cargo handled",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 3.72,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 16,
+   "quote": "the air cargo sector’s volume grew from 2.53 million metric tonnes (MMT) in FY 2014–15 to 3.72 MMT in FY 2024–25."
+  },
+  {
+   "measure": "air_cargo_9m",
+   "label": "Air cargo handled, Apr-Dec 2025",
+   "period": "Apr-Dec 2025",
+   "value": 2.98,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 16,
+   "quote": "Till December ’2025, 2.98 MMT has been handled in FY 2025-26."
+  },
+  {
+   "measure": "waterways_cargo",
+   "label": "Cargo moved on National Waterways",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "value": 146,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 11,
+   "quote": "Cargo movement on India’s National Waterways has grown sharply from 18.07 MMT in 2013-14 to 146 MMT in 2024-25, with 160.8 MMT already moved by December, 2025 during 2025-26."
+  },
+  {
+   "measure": "waterways_cargo_9m",
+   "label": "Cargo moved on National Waterways, Apr-Dec 2025",
+   "period": "Apr-Dec 2025",
+   "value": 160.8,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 11,
+   "quote": "Cargo movement on India’s National Waterways has grown sharply from 18.07 MMT in 2013-14 to 146 MMT in 2024-25, with 160.8 MMT already moved by December, 2025 during 2025-26."
+  },
+  {
+   "measure": "jalvahak_incentive",
+   "label": "Jalvahak scheme: incentive, share of operating costs (up to)",
+   "period": "Dec 2024 onward",
+   "value": 35,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 11,
+   "quote": "The Jalvahak (Cargo Promotion) Scheme, launched in December 2024, is further boosting modal shift to waterways by oﬀering incentives of up to 35% of operating costs on select routes."
+  },
+  {
+   "measure": "sci_vessels",
+   "label": "Shipping Corporation of India: vessels owned",
+   "period": "31 Dec 2025",
+   "value": 58,
+   "unit": "vessels",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 95,
+   "quote": "As on 31st December 2025, SCI owns 58 vessels with a total capacity of 5.26 million DWT and 2.93 million Gross Tonnage (GT), constituting about 25% of India’s total tonnage in terms of DWT.",
+   "symbol": "SCI"
+  },
+  {
+   "measure": "sci_dwt",
+   "label": "Shipping Corporation of India: capacity",
+   "period": "31 Dec 2025",
+   "value": 5.26,
+   "unit": "million DWT",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 95,
+   "quote": "As on 31st December 2025, SCI owns 58 vessels with a total capacity of 5.26 million DWT and 2.93 million Gross Tonnage (GT), constituting about 25% of India’s total tonnage in terms of DWT.",
+   "symbol": "SCI"
+  },
+  {
+   "measure": "sci_share_tonnage",
+   "label": "Shipping Corporation of India: share of India's tonnage (DWT, about)",
+   "period": "31 Dec 2025",
+   "value": 25,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 95,
+   "quote": "As on 31st December 2025, SCI owns 58 vessels with a total capacity of 5.26 million DWT and 2.93 million Gross Tonnage (GT), constituting about 25% of India’s total tonnage in terms of DWT.",
+   "symbol": "SCI"
+  },
+  {
+   "measure": "gct_count",
+   "label": "Gati Shakti Cargo Terminals commissioned",
+   "period": "Aug 2026",
+   "value": 142,
+   "unit": "terminals",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295944",
+   "page": null,
+   "quote": "So far, 142 Gati Shakti Cargo Terminals (GCTs) have been commissioned with an estimated freight handling capacity of 224 million tonnes per annum (MTPA)."
+  },
+  {
+   "measure": "gct_capacity",
+   "label": "Gati Shakti Cargo Terminals: estimated handling capacity",
+   "period": "Aug 2026",
+   "value": 224,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295944",
+   "page": null,
+   "quote": "So far, 142 Gati Shakti Cargo Terminals (GCTs) have been commissioned with an estimated freight handling capacity of 224 million tonnes per annum (MTPA)."
+  },
+  {
+   "measure": "dfc_km",
+   "label": "Dedicated freight corridors commissioned: Western DFC length",
+   "period": "Aug 2026",
+   "value": 1506,
+   "unit": "km",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295944",
+   "page": null,
+   "quote": "Both the DFCs i.e. Eastern DFC (1337 Km) and Western DFC (1506 Km) have been commissioned."
+  },
+  {
+   "measure": "dfc_km_east",
+   "label": "Dedicated freight corridors commissioned: Eastern DFC length",
+   "period": "Aug 2026",
+   "value": 1337,
+   "unit": "km",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295944",
+   "page": null,
+   "quote": "Both the DFCs i.e. Eastern DFC (1337 Km) and Western DFC (1506 Km) have been commissioned."
+  },
+  {
+   "measure": "mdf_corpus",
+   "label": "Maritime Development Fund: corpus envisaged",
+   "period": "2025-26",
+   "value": 25000,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 9,
+   "quote": "MoPSW envisions establishing a MDF with a corpus of Rs.25,000 crore"
+  },
+  {
+   "measure": "sbfas_outlay",
+   "label": "Shipbuilding Financial Assistance Scheme: budget outlay to 31 Mar 2036",
+   "period": "2025-26",
+   "value": 24736,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 10,
+   "quote": "SBFAS has a budgetary outlay of Rs. 24,736 Crore up to 31st March, 2036."
+  },
+  {
+   "measure": "gct_private_investment",
+   "label": "Private investment mobilised through Gati Shakti Cargo Terminals (approximately)",
+   "period": "Aug 2026",
+   "value": 10000,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295944",
+   "page": null,
+   "quote": "The policy has mobilized private investment of approximately ₹10,000 crore through these GCTs."
+  },
+  {
+   "measure": "rail_projects",
+   "label": "Railway infrastructure projects sanctioned (new lines, gauge conversion, doubling)",
+   "period": "1 Apr 2026",
+   "value": 514,
+   "unit": "projects",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295944",
+   "page": null,
+   "quote": "As on 01.04.2026, across Indian Railways, 514 Railway infrastructure projects (169 New Line, 29 Gauge Conversion and 316 Doubling) of total length 40,000 Km, costing approx. Rs.8.31 lakh crore are sanctioned.",
+   "brackets": "figure"
+  },
+  {
+   "measure": "rail_projects_cost",
+   "label": "Railway infrastructure projects sanctioned: cost (approximately)",
+   "period": "1 Apr 2026",
+   "value": 8.31,
+   "unit": "rupees lakh crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295944",
+   "page": null,
+   "quote": "As on 01.04.2026, across Indian Railways, 514 Railway infrastructure projects (169 New Line, 29 Gauge Conversion and 316 Doubling) of total length 40,000 Km, costing approx. Rs.8.31 lakh crore are sanctioned.",
+   "brackets": "figure"
+  },
+  {
+   "measure": "udan_routes",
+   "label": "RCS-UDAN routes operationalised",
+   "period": "2025",
+   "value": 657,
+   "unit": "routes",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 14,
+   "quote": "out of which 657 RCS routes connecting 93 unserved and underserved airports (including 15 heliports & 02 water aerodromes) have been operationalized till date"
+  },
+  {
+   "measure": "udan_vgf",
+   "label": "RCS-UDAN viability gap funding disbursed",
+   "period": "2025",
+   "value": 4472.29,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.civilaviation.gov.in/sites/default/files/2026-04/annual-report-english-2025-moca.pdf",
+   "page": 14,
+   "quote": "Regional Air Connectivity Fund Trust (RACFT) has disbursed Rs. 4472.29 Crore to Selected Airline Operators (SAOs) under Viability Gap Funding (VGF)"
+  }
+ ]
+}

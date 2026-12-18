@@ -200,7 +200,8 @@ GENERIC = {"india", "indian", "state", "bank", "union", "central", "national", "
            # Investment Trust of India)
            "investment", "investments", "finance", "financial", "capital", "housing", "credit", "securities", "asset", "money", "fund", "home",
            "general", "insurance", "energy", "electric", "electricals", "retail", "consumer", "paints", "industries", "holdings", "ventures",
-           "enterprises", "trust", "solar", "cables", "wires", "systems", "services"}
+           "enterprises", "trust", "solar", "cables", "wires", "systems", "services",
+           "share"}      # task #824: "share" of value is not Share India Securities
 
 
 def _short(name: str) -> str:

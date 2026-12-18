@@ -1,0 +1,929 @@
+{
+ "doc_id": "A-I-capital-goods--agricultural-commercial-construction-vehicles",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "vecv",
+   "name": "VE Commercial Vehicles Ltd",
+   "cin": null,
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "Eicher Motors Ltd (54.4%) and AB Volvo (45.6%)",
+   "what": "A joint venture of Eicher Motors and AB Volvo that makes Eicher trucks and buses from 3 to 55 tonnes.",
+   "aliases": [
+    "VECV"
+   ],
+   "site": null
+  },
+  {
+   "key": "dicv",
+   "name": "Daimler India Commercial Vehicles Private Limited",
+   "cin": null,
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Daimler Truck AG (Germany)",
+   "what": "Makes and sells BharatBenz trucks and buses in India from its plant near Chennai.",
+   "aliases": [
+    "Daimler India Commercial Vehicles",
+    "Daimler India"
+   ],
+   "site": null
+  },
+  {
+   "key": "itl",
+   "name": "International Tractors Ltd",
+   "cin": null,
+   "basic_industry": "Tractors",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Sonalika group",
+   "what": "The Sonalika group's tractor maker in Hoshiarpur, Punjab, selling under the Sonalika, Solis and Yanmar brands.",
+   "aliases": [
+    "Sonalika",
+    "ITL"
+   ],
+   "site": null
+  },
+  {
+   "key": "tafe",
+   "name": "Tractors and Farm Equipment Ltd",
+   "cin": null,
+   "basic_industry": "Tractors",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Amalgamations group",
+   "what": "A Chennai tractor maker of the Amalgamations group, with plants in Madurai and Doddaballapur.",
+   "aliases": [
+    "TAFE"
+   ],
+   "site": null
+  },
+  {
+   "key": "jdi",
+   "name": "John Deere India Private Limited",
+   "cin": null,
+   "basic_industry": "Tractors",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Deere & Company (United States)",
+   "what": "Makes and sells John Deere tractors in India.",
+   "aliases": [
+    "John Deere India"
+   ],
+   "site": null
+  },
+  {
+   "key": "cnh",
+   "name": "CNH Industrial (India) Private Limited",
+   "cin": null,
+   "basic_industry": "Tractors",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "CNH Industrial (United Kingdom / United States)",
+   "what": "Makes and sells New Holland tractors in India; its construction equipment is sold by a separate company.",
+   "aliases": [
+    "CNH Industrial (India)",
+    "CNH Industrial India"
+   ],
+   "site": null
+  },
+  {
+   "key": "jcb",
+   "name": "JCB India Limited",
+   "cin": null,
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "J.C. Bamford Excavators (United Kingdom)",
+   "what": "Makes and sells backhoe loaders, excavators and other construction equipment in India.",
+   "aliases": [
+    "JCB India"
+   ],
+   "site": null
+  },
+  {
+   "key": "bull",
+   "name": "Bull Machines Private Limited",
+   "cin": null,
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Coimbatore maker of backhoe loaders and other wheeled construction equipment.",
+   "aliases": [
+    "Bull Machines"
+   ],
+   "site": null
+  },
+  {
+   "key": "thcm",
+   "name": "Tata Hitachi Construction Machinery Company Private Limited",
+   "cin": null,
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "foreign_owned",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Hitachi Construction Machinery (Japan), with the Tata group",
+   "what": "Makes and sells Tata Hitachi excavators and backhoe loaders in India.",
+   "aliases": [
+    "Tata Hitachi Construction Machinery",
+    "Tata Hitachi"
+   ],
+   "site": null
+  },
+  {
+   "key": "cat",
+   "name": "Caterpillar India Private Limited",
+   "cin": null,
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Caterpillar Inc. (United States)",
+   "what": "Sells Caterpillar construction and mining equipment in India.",
+   "aliases": [
+    "Caterpillar India"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "vecv",
+   "measure": "revenue",
+   "label": "Operating income (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 27076.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 4,
+   "quote": "Operating income 23,548.2 27,076.6"
+  },
+  {
+   "company": "vecv",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1466.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+   "page": 4,
+   "quote": "PAT 1,286.4 1,466.6"
+  },
+  {
+   "company": "tafe",
+   "measure": "revenue",
+   "label": "Net sales",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 12632,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+   "page": null,
+   "quote": "Net sales Rs crore 12632 12285"
+  },
+  {
+   "company": "tafe",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1655,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 1655 1827"
+  },
+  {
+   "company": "itl",
+   "measure": "revenue",
+   "label": "Operating income (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 10021.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+   "page": 4,
+   "quote": "Operating income 9,352.5 9,789.7 9,485.4 10,021.8"
+  },
+  {
+   "company": "itl",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1780.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+   "page": 4,
+   "quote": "PAT 1,757.2 1,818.8 1,740.3 1,780.9"
+  },
+  {
+   "company": "itl",
+   "measure": "capacity",
+   "label": "Tractor capacity a year (three shifts)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 300000,
+   "unit": "tractors a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+   "page": 3,
+   "quote": "with a manufacturing capacity of 3,00,000 tractors/annum (on a three-shift basis)"
+  },
+  {
+   "company": "vecv",
+   "measure": "retail_registrations",
+   "label": "Commercial vehicles registered (retail), month, with share of all CVs",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 7880,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "VE COMMERCIAL VEHICLES LTD 7,880 7.90% 7,400 7.67%"
+  },
+  {
+   "company": "dicv",
+   "measure": "retail_registrations",
+   "label": "Commercial vehicles registered (retail), month, with share of all CVs",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 1957,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "DAIMLER INDIA COMMERCIAL VEHICLES PVT. LTD 1,957 1.96% 1,670 1.73%"
+  },
+  {
+   "company": "itl",
+   "measure": "retail_registrations",
+   "label": "Tractors registered (retail), month, with share of all tractors",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 10511,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 13,
+   "quote": "INTERNATIONAL TRACTORS LIMITED 10,511 13.44% 16,092 12.41%"
+  },
+  {
+   "company": "tafe",
+   "measure": "retail_registrations",
+   "label": "Tractors registered (retail), month, with share of all tractors",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 9410,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 13,
+   "quote": "TAFE LIMITED 9,410 12.03% 13,659 10.53%"
+  },
+  {
+   "company": "jdi",
+   "measure": "retail_registrations",
+   "label": "Tractors registered (retail), month, with share of all tractors",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 6265,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 13,
+   "quote": "JOHN DEERE INDIA PVT LTD (TRACTOR DEVISION) 6,265 8.01% 9,531 7.35%"
+  },
+  {
+   "company": "cnh",
+   "measure": "retail_registrations",
+   "label": "Tractors registered (retail), month, with share of all tractors",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 3526,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 13,
+   "quote": "CNH INDUSTRIAL (INDIA) PVT LTD 3,526 4.51% 5,881 4.54%"
+  },
+  {
+   "company": "jcb",
+   "measure": "retail_registrations",
+   "label": "Wheeled construction equipment registered (retail), month, with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 3656,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 11,
+   "quote": "JCB INDIA LIMITED 3,656 53.89% 3,407 58.16%"
+  },
+  {
+   "company": "bull",
+   "measure": "retail_registrations",
+   "label": "Wheeled construction equipment registered (retail), month, with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 299,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 11,
+   "quote": "BULL MACHINES PVT LTD 299 4.41% 120 2.05%"
+  },
+  {
+   "company": "thcm",
+   "measure": "retail_registrations",
+   "label": "Wheeled construction equipment registered (retail), month, with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 190,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 11,
+   "quote": "TATA HITACHI CONSTRUCTION MACHINERY COMP. PVT LTD 190 2.80% 110 1.88%"
+  },
+  {
+   "company": "cat",
+   "measure": "retail_registrations",
+   "label": "Wheeled construction equipment registered (retail), month, with share",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 128,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 11,
+   "quote": "CATERPILLAR INDIA PRIVATE LIMITED 128 1.89% 125 2.13%"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "retail_cv",
+   "label": "Commercial vehicles registered (retail), all India, month",
+   "period": "Nov 2026",
+   "value": 99769,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 1,
+   "quote": "Commercial Vehicles 99,769 +3.47% -13.35% Best-ever November; HCV-led"
+  },
+  {
+   "measure": "retail_tractors",
+   "label": "Tractors registered (retail), all India, month",
+   "period": "Nov 2026",
+   "value": 78226,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 1,
+   "quote": "Tractors 78,226 -39.68% -1.34% Record Nov’25 base"
+  },
+  {
+   "measure": "retail_wheeled_ce",
+   "label": "Wheeled construction equipment registered (retail), all India, month",
+   "period": "Nov 2026",
+   "value": 6784,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 1,
+   "quote": "Wheeled CE 6,784 +15.81% -8.74% Infrastructure-led"
+  },
+  {
+   "measure": "retail_lcv",
+   "label": "Light commercial vehicles registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 61071,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "LCV 61,071 69,148 59,264 -11.68% 3.05%"
+  },
+  {
+   "measure": "retail_mcv",
+   "label": "Medium commercial vehicles registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 7627,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "MCV 7,627 9,042 7,440 -15.65% 2.51%"
+  },
+  {
+   "measure": "retail_hcv",
+   "label": "Heavy commercial vehicles registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+   "period": "Nov 2026",
+   "value": 31020,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "HCV 31,020 36,879 29,640 -15.89% 4.66%"
+  },
+  {
+   "measure": "retail_cv_ytd",
+   "label": "Commercial vehicles registered (retail), Apr-Nov, FY27 against FY26",
+   "period": "Apr-Nov 2026",
+   "value": 804222,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "CV 8,04,222 6,90,748 16.43%"
+  },
+  {
+   "measure": "retail_wheeled_ce_ytd",
+   "label": "Wheeled construction equipment registered (retail), Apr-Nov, FY27 against FY26",
+   "period": "Apr-Nov 2026",
+   "value": 49111,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "Wheeled - CE 49,111 46,068 6.61%"
+  },
+  {
+   "measure": "retail_tractors_ytd",
+   "label": "Tractors registered (retail), Apr-Nov, FY27 against FY26",
+   "period": "Apr-Nov 2026",
+   "value": 716622,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "TRAC 7,16,622 6,71,318 6.75%"
+  },
+  {
+   "measure": "cv_ev_share",
+   "label": "Electric share of commercial vehicle registrations (Nov 2026, Oct 2026, Nov 2025), %",
+   "period": "Nov 2026",
+   "value": 4.08,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "EV 4.08% 4.29% 1.83%"
+  },
+  {
+   "measure": "cv_cng_share",
+   "label": "CNG/LPG share of commercial vehicle registrations (Nov 2026, Oct 2026, Nov 2025), %",
+   "period": "Nov 2026",
+   "value": 10.87,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "CNG/LPG 10.87% 11.31% 11.53%"
+  },
+  {
+   "measure": "cv_rural_yoy",
+   "label": "Rural commercial vehicle registrations, change (MoM, YoY), %",
+   "period": "Nov 2026",
+   "value": 5.41,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 6,
+   "quote": "Rural -10.38% 5.41%"
+  },
+  {
+   "measure": "cv_urban_yoy",
+   "label": "Urban commercial vehicle registrations, change (MoM, YoY), %",
+   "period": "Nov 2026",
+   "value": 1.78,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 6,
+   "quote": "Urban -15.86% 1.78%"
+  },
+  {
+   "measure": "tractor_urban_yoy",
+   "label": "Urban tractor registrations, change (MoM, YoY), %",
+   "period": "Nov 2026",
+   "value": -49.52,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 6,
+   "quote": "Urban -4.71% -49.52%"
+  },
+  {
+   "measure": "tractor_rural_yoy",
+   "label": "Rural tractor registrations, change (MoM, YoY), %",
+   "period": "Nov 2026",
+   "value": -36.76,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 7,
+   "quote": "Rural -0.50% -36.76%"
+  },
+  {
+   "measure": "dealer_survey_growth",
+   "label": "Share of FADA dealers expecting growth in December 2026, %",
+   "period": "Nov 2026",
+   "value": 40.09,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 1,
+   "quote": "40.09% of dealers expect growth"
+  },
+  {
+   "measure": "repo_rate_cited",
+   "label": "Repo rate, as cited by FADA in its November 2026 release, %",
+   "period": "early Dec 2026",
+   "value": 6.0,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 3,
+   "quote": "The Reserve Bank has raised the repo rate by a further 50 basis points to 6.00% in early December"
+  },
+  {
+   "measure": "retail_cv_months",
+   "label": "Commercial vehicles registered (retail): Nov 2026, Oct 2026, Nov 2025, MoM, YoY",
+   "period": "Nov 2025",
+   "value": 96424,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "CV 99,769 1,15,140 96,424 -13.35% 3.47%"
+  },
+  {
+   "measure": "retail_tractors_months",
+   "label": "Tractors registered (retail): Nov 2026, Oct 2026, Nov 2025, MoM, YoY",
+   "period": "Nov 2025",
+   "value": 129675,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "TRAC 78,226 79,285 1,29,675 -1.34% -39.68%"
+  },
+  {
+   "measure": "retail_wheeled_ce_months",
+   "label": "Wheeled construction equipment registered (retail): Nov 2026, Oct 2026, Nov 2025, MoM, YoY",
+   "period": "Nov 2025",
+   "value": 5858,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "Wheeled - CE 6,784 7,434 5,858 -8.74% 15.81%"
+  },
+  {
+   "measure": "retail_3w_months",
+   "label": "Three-wheelers registered (retail): Nov 2026, Oct 2026, Nov 2025, MoM, YoY",
+   "period": "Nov 2025",
+   "value": 137669,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 4,
+   "quote": "3W 1,28,376 1,41,420 1,37,669 -9.22% -6.75%"
+  },
+  {
+   "measure": "cv_diesel_share",
+   "label": "Diesel share of commercial vehicle registrations (Nov 2026, Oct 2026, Nov 2025), %",
+   "period": "Nov 2026",
+   "value": 82.1,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "Diesel 82.10% 81.40% 82.59%"
+  },
+  {
+   "measure": "ce_diesel_share",
+   "label": "Diesel share of wheeled construction equipment registrations (Nov 2026, Oct 2026, Nov 2025), %",
+   "period": "Nov 2026",
+   "value": 99.82,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "Diesel 99.82% 99.89% 99.95%"
+  },
+  {
+   "measure": "tractor_diesel_share",
+   "label": "Diesel share of tractor registrations (Nov 2026, Oct 2026, Nov 2025), %",
+   "period": "Nov 2026",
+   "value": 99.98,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 5,
+   "quote": "Diesel 99.98% 99.96% 99.98%"
+  },
+  {
+   "measure": "rto_coverage",
+   "label": "RTOs covered by the retail data",
+   "period": "Nov 2026",
+   "value": 1469,
+   "unit": "RTOs",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 7,
+   "quote": "has been gathered from 1,469 out of 1,470 RTOs"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Tata Motors commercial vehicles registered (retail), month, with share",
+   "period": "Nov 2026",
+   "value": 33367,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "TATA MOTORS LTD 33,367 33.44% 33,392 34.63%",
+   "symbol": "TMCV"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Ashok Leyland group commercial vehicles registered (retail), month, with share",
+   "period": "Nov 2026",
+   "value": 17768,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "ASHOK LEYLAND LTD 17,768 17.81% 16,440 17.05%",
+   "symbol": "ASHOKLEY"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Switch Mobility (Ashok Leyland group) commercial vehicles registered (retail), month",
+   "period": "Nov 2026",
+   "value": 218,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "SWITCH MOBILITY AUTOMOTIVE LTD 218 0.22% 125 0.13%",
+   "symbol": "ASHOKLEY"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "SML Mahindra commercial vehicles registered (retail), month, with share",
+   "period": "Nov 2026",
+   "value": 934,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "SML MAHINDRA LTD 934 0.94% 949 0.98%",
+   "symbol": "SMLMAH"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Mahindra & Mahindra group commercial vehicles registered (retail), month, with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 29901,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "MAHINDRA & MAHINDRA LIMITED 29,901 29.97% 29,086 30.16%",
+   "symbol": "M&M"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Maruti Suzuki commercial vehicles registered (retail), month, with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 4013,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "MARUTI SUZUKI INDIA LTD 4,013 4.02% 4,640 4.81%",
+   "symbol": "MARUTI"
+  },
+  {
+   "measure": "retail_cv_company",
+   "label": "Force Motors commercial vehicles registered (retail), month, with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 1800,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 10,
+   "quote": "FORCE MOTORS LIMITED 1,800 1.80% 1,564 1.62%",
+   "symbol": "FORCEMOT"
+  },
+  {
+   "measure": "retail_tractor_company",
+   "label": "Escorts Kubota tractors registered (retail), month, with share",
+   "period": "Nov 2026",
+   "value": 8539,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 13,
+   "quote": "ESCORTS KUBOTA LIMITED (AGRI MACHINERY GROUP) 8,539 10.92% 14,519 11.20%",
+   "symbol": "ESCORTS"
+  },
+  {
+   "measure": "retail_tractor_company",
+   "label": "Mahindra & Mahindra tractors registered (retail), month, with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 18340,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 13,
+   "quote": "MAHINDRA & MAHINDRA LIMITED (TRACTOR) 18,340 23.44% 31,960 24.65%",
+   "symbol": "M&M"
+  },
+  {
+   "measure": "retail_tractor_company",
+   "label": "Mahindra & Mahindra Swaraj tractors registered (retail), month, with share (listed under Automobiles)",
+   "period": "Nov 2026",
+   "value": 14289,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 13,
+   "quote": "MAHINDRA & MAHINDRA LIMITED (SWARAJ DIVISION) 14,289 18.27% 23,224 17.91%",
+   "symbol": "M&M"
+  },
+  {
+   "measure": "retail_tractor_brand",
+   "label": "Eicher Tractors brand registered (retail), month, with share",
+   "period": "Nov 2026",
+   "value": 4751,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 13,
+   "quote": "EICHER TRACTORS 4,751 6.07% 7,235 5.58%"
+  },
+  {
+   "measure": "retail_ce_company",
+   "label": "Action Construction Equipment wheeled construction equipment registered (retail), month, with share",
+   "period": "Nov 2026",
+   "value": 634,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 11,
+   "quote": "ACTION CONSTRUCTION EQUIPMENT LTD. 634 9.35% 568 9.70%",
+   "symbol": "ACE"
+  },
+  {
+   "measure": "retail_ce_company",
+   "label": "Ajax Engineering wheeled construction equipment registered (retail), month, with share",
+   "period": "Nov 2026",
+   "value": 423,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 11,
+   "quote": "AJAX ENGINEERING LTD 423 6.24% 300 5.12%",
+   "symbol": "AJAXENGG"
+  },
+  {
+   "measure": "retail_ce_company",
+   "label": "Escorts Kubota construction equipment registered (retail), month, with share",
+   "period": "Nov 2026",
+   "value": 395,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 11,
+   "quote": "ESCORTS KUBOTA LIMITED (CONSTRUCTION EQUIPMENT) 395 5.82% 306 5.22%",
+   "symbol": "ESCORTS"
+  },
+  {
+   "measure": "retail_3w_company",
+   "label": "Atul Auto three-wheelers registered (retail), month, with share",
+   "period": "Nov 2026",
+   "value": 3320,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "ATUL AUTO LTD 3,320 2.59% 3,522 2.56%",
+   "symbol": "ATULAUTO"
+  },
+  {
+   "measure": "retail_3w",
+   "label": "Three-wheelers registered (retail), all India, month",
+   "period": "Nov 2026",
+   "value": 128376,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 1,
+   "quote": "Three-Wheelers 1,28,376 -6.75% -9.22% High base; e-rickshaw drag"
+  },
+  {
+   "measure": "gst_rate_tractors",
+   "label": "GST on tractors below 1800 cc after the cut, %",
+   "period": "announced 4 Sep 2025",
+   "value": 5,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2163763",
+   "page": null,
+   "quote": "Tractors (<1800 cc down from 12% to 5%)"
+  },
+  {
+   "measure": "gst_rate_trucks",
+   "label": "GST on commercial goods vehicles after the cut, %",
+   "period": "announced 4 Sep 2025",
+   "value": 18,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2163763",
+   "page": null,
+   "quote": "Commercial Goods Vehicles (Trucks, delivery-vans, etc) [GST down from 28% to 18%] Trucks are the backbone of India’s supply chain (carry 65%-70% of goods traffic)."
+  },
+  {
+   "measure": "gst_rate_buses",
+   "label": "GST on buses of 10 or more seats after the cut, %",
+   "period": "announced 4 Sep 2025",
+   "value": 18,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2163763",
+   "page": null,
+   "quote": "Buses (seating capacity of 10+ persons) [GST down from 28% to 18%]"
+  },
+  {
+   "measure": "scheme_ebuses",
+   "label": "PM E-DRIVE: e-buses to be procured by state transport undertakings",
+   "period": "approved 11 Sep 2024",
+   "value": 14028,
+   "unit": "buses",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053959",
+   "page": null,
+   "quote": "A sum of Rs.4,391 crore has been provided for procurement of 14,028 e-buses by STUs/public transport agencies."
+  },
+  {
+   "measure": "scheme_ebus_amount",
+   "label": "PM E-DRIVE: amount for e-buses for state transport undertakings",
+   "period": "approved 11 Sep 2024",
+   "value": 4391,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053959",
+   "page": null,
+   "quote": "A sum of Rs.4,391 crore has been provided for procurement of 14,028 e-buses by STUs/public transport agencies."
+  },
+  {
+   "measure": "scheme_etrucks",
+   "label": "PM E-DRIVE: allocation for e-truck incentives",
+   "period": "approved 11 Sep 2024",
+   "value": 500,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053959",
+   "page": null,
+   "quote": "Rs.500 crore has been allocated for incentivising e-trucks. Incentives will be given to those who have a scrapping certificate from MoRTH approved vehicles scrapping centres (RVSF)."
+  },
+  {
+   "measure": "scheme_outlay",
+   "label": "PM E-DRIVE: total outlay over two years",
+   "period": "approved 11 Sep 2024",
+   "value": 10900,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2053959",
+   "page": null,
+   "quote": "Cabinet approves PM Electric Drive Revolution in Innovative Vehicle Enhancement (PM E-DRIVE) Scheme with an outlay of Rs.10,900 crore over a period of two years"
+  }
+ ]
+}

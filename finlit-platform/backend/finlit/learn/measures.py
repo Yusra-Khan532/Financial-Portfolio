@@ -131,6 +131,16 @@ OVERLAP: List[Dict[str, str]] = [
      "why": "NTPC Green Energy is NTPC's renewable arm, a subsidiary (NTPC's promoter group holds 89.01%): NTPC's consolidated results and its market "
             "value include NTPC Green Energy's.",
      "source": "FinLit shareholding data (promoter 89.01%, Sep 2026); NTPC's consolidated results; found by A3 batch 3 (task #810)"},
+    {"leave_out": "SNOWMAN", "inside": "GATEWAY",
+     "why": "Snowman Logistics is a subsidiary of Gateway Distriparks: Gateway's consolidated results and its market value include it.",
+     "source": "Gateway Distriparks' unaudited consolidated results for Jul-Sep 2026, pages 6 and 12 (Snowman Logistics Limited, Subsidiary "
+               "Company): https://www.gatewaydistriparks.com/Uploads/prospectus/2291pdctfile_Q2_FY_2026-27_FinancialResults.pdf; found by A3 "
+               "batch 5 (task #824)"},
+    {"leave_out": "RECLTD", "inside": "PFC",
+     "why": "REC is a subsidiary of Power Finance Corporation (its promoter, PFC, holds 52.63%): PFC's consolidated results and its market value "
+            "include REC's.",
+     "source": "FinLit shareholding data (REC's promoter holding 52.63%, Sep 2026) and the team's pack (PFC's group loan book and consolidated "
+               "profit); PFC's consolidated results; found by A3 batch 5 (task #824)"},
 ]
 # Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
@@ -150,6 +160,21 @@ GONE: List[Dict[str, str]] = [
      "source": "ICICI Bank, Annual Report 2025-26, consolidated notes, page 340 of the PDF ('ICICI Securities Limited has been delisted from stock "
                "exchanges on March 24, 2025 and became a wholly-owned subsidiary of the Bank'): "
                "https://www.icici.bank.in/content/dam/icicibank/managed-assets/docs/investor/annual-reports/2026/ICICI-BankAR2025-2026.pdf"},
+    {"symbol": "ACLGATI", "into": "ALLCARGO",
+     "why": "Allcargo Gati merged into Allcargo Logistics (effective 1 Nov 2025); Allcargo Logistics' results include its business since.",
+     "source": "Allcargo Logistics' outcome of the board meeting of 3 Nov 2026 (results for Jul-Sep 2026), page 8, note 8: 'AGL merged into the "
+               "Company with effect from November 01, 2025': "
+               "https://www.allcargologistics.com/cms/quarterly-earning-reports/November2026/gbu01AvhwxonYncMEaG5.pdf; found by A3 batch 5 (task #824)"},
+    {"symbol": "PEL", "into": "PIRAMALFIN",
+     "why": "Piramal Enterprises merged into Piramal Finance (effective 16 Sep 2025; record date 23 Sep 2025, from which it stopped trading).",
+     "source": "Piramal Finance's Regulation 51 intimation of 16 Sep 2025 ('PEL is merged with the Company and dissolved without being wound up'): "
+               "https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/composite-scheme-of-arrangement-2024/regulation-51-disclosure-effective-date-pfl-s.pdf"},
+    {"symbol": "GSPL", "into": "GUJGASLTD",
+     "why": "Gujarat State Petronet was amalgamated into Gujarat Gas (now Gujarat Energy) under the composite scheme, effective 1 May 2026; its "
+            "shares were suspended from trading from 12 May 2026.",
+     "source": "GSPL's letter to its shareholders of 30 Apr 2026, filed with BSE, page 3 ('trading in the equity shares of the GSPL shall be "
+               "suspended with effect from May 12, 2026'): https://www.bseindia.com/xml-data/corpfiling/AttachHis/6e123e66-6b6a-4a97-bd27-ddcfa9b1cd7f.pdf; "
+               "effective date: Gujarat Gas' letter of 1 May 2026: https://www.bseindia.com/xml-data/corpfiling/AttachHis/897e38a9-2666-498b-8ba7-cb70badbfea8.pdf"},
 ]
 
 

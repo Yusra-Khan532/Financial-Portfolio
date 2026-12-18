@@ -1,0 +1,1688 @@
+{
+ "doc_id": "A-I-metals-mining--metals-minerals-trading",
+ "industry": "Metals & Minerals Trading",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T11:15:23+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Metals & Minerals Trading",
+  "column": "industry",
+  "value": "Metals & Minerals Trading",
+  "industry": null,
+  "split_by": "basic_industry",
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-metals-mining--metals-minerals-trading",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "tipl",
+    "name": "Trafigura India Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "Trafigura Group Pte Ltd (100%)",
+    "what": "The Trafigura group's only operating trading company in India, buying and selling refined nickel, nickel concentrates, coking coal and coke.",
+    "aliases": [
+     "Trafigura India",
+     "TIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "jssl",
+    "name": "Jindal Stainless Steelway Limited",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Jindal Stainless Limited (100%)",
+    "what": "A wholly owned subsidiary of the listed Jindal Stainless that buys, cuts, slits and sells stainless steel to manufacturers and traders and processes steel on job work for its parent; its results are inside Jindal Stainless's consolidated results.",
+    "aliases": [
+     "Jindal Stainless Steelway",
+     "JSSL"
+    ],
+    "site": null
+   },
+   {
+    "key": "samrat",
+    "name": "Samrat Irons Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A family-owned steel trader in Andhra Pradesh and Telangana, the sole distributor there of Tata Steel's TMT bars and several of its other products.",
+    "aliases": [
+     "Samrat Irons",
+     "SIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "raunaq",
+    "name": "Raunaq Steels Trading Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Chennai-based trader of flat and long steel products, an authorised distributor of domestic steelmakers' products, with warehouses in Chennai and Visakhapatnam.",
+    "aliases": [
+     "Raunaq Steels Trading",
+     "RSTPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "jaisai",
+    "name": "Jai Sai Coal Traders Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Minerals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Gujarat-based coal trader that buys imported coal from large importers in India and sells it to small and medium customers such as brick kilns, rolling mills and pellet makers.",
+    "aliases": [
+     "Jai Sai Coal Traders",
+     "JSCTPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "tipl",
+    "measure": "revenue",
+    "label": "Revenue (operating income), standalone",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3460,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TrafiguraIndiaPrivateLimited_January%2031_%202025_RR_362497.html",
+    "page": null,
+    "quote": "Revenue stood at Rs 3,460 crore in fiscal 2024"
+   },
+   {
+    "company": "tipl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Key Financial Indicators table, column 2024)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -88,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TrafiguraIndiaPrivateLimited_January%2031_%202025_RR_362497.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs.Crore -88 10"
+   },
+   {
+    "company": "jssl",
+    "measure": "revenue",
+    "label": "Total operating income (Brief Financials, March 31, 2024 (A))",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3026.09,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2,621.20 3,026.09 1,528.28"
+   },
+   {
+    "company": "jssl",
+    "measure": "net_profit",
+    "label": "PAT (Brief Financials, March 31, 2024 (A))",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 81.79,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 75.31 81.79 56.45"
+   },
+   {
+    "company": "jssl",
+    "measure": "capacity",
+    "label": "Installed steel processing capacity",
+    "period": "as of 30 Sep 2024",
+    "period_end": "2024-09-30",
+    "value": 742200,
+    "unit": "tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+    "page": 3,
+    "quote": "The company has installed capacity of 7,42,200 MTPA of steel processing"
+   },
+   {
+    "company": "samrat",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1573.57,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SamratIronsPrivateLimited_March%2013_%202026_RR_386044.html",
+    "page": null,
+    "quote": "Operating income Rs crore 1,573.57 1,515.38"
+   },
+   {
+    "company": "raunaq",
+    "measure": "revenue",
+    "label": "Operating income (FY2025 provisional)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1235.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+    "page": 1,
+    "quote": "RSTPL’s revenues increased to Rs. 1,235.6 crore in FY2025 from Rs. 575.6 crore in FY2021"
+   },
+   {
+    "company": "raunaq",
+    "measure": "net_profit",
+    "label": "PAT (FY2025 provisional)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 15.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+    "page": 3,
+    "quote": "PAT 19.8 15.0"
+   },
+   {
+    "company": "raunaq",
+    "measure": "sales_volume",
+    "label": "Sales volume",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 202699,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+    "page": 1,
+    "quote": "The sales volumes grew to 202,699 MT in FY2025 from 117,156 MT in FY2021"
+   },
+   {
+    "company": "jaisai",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1266.41,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130302_Jai_Sai_Coal_Traders_Private_Limited.pdf",
+    "page": 2,
+    "quote": "total operating income of Rs. 1266.41 crore as against Rs 1351.68 crore during FY24"
+   },
+   {
+    "company": "jaisai",
+    "measure": "net_profit",
+    "label": "PAT (Brief Financials, March 31, 2025 (A))",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2.76,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130302_Jai_Sai_Coal_Traders_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 2.59 2.76"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 14,
+  "companies_100cr_plus": 11,
+  "total_value_cr": 350634,
+  "total_value_text": "3,50,634",
+  "top5_share_pct": 99.6,
+  "top10_share_pct": 99.9,
+  "median_pe": 63.6,
+  "median_pb": 1.8,
+  "median_roe": 7.8,
+  "median_roce": 13.5,
+  "median_operating_margin": 3.7,
+  "median_sales_cagr": 27.8,
+  "median_profit_cagr": 4.9,
+  "median_return_1y": -2.8,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 69.0,
+  "with_pe_ttm": 3,
+  "rose_1y": 4,
+  "fell_1y": 5,
+  "with_return_1y": 9,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 11,
+  "pe_stored_differs": [
+   {
+    "symbol": "ADANIENT",
+    "pe_stored": 55.12,
+    "pe_ttm": 56.81,
+    "differs_pct": -3.0
+   }
+  ],
+  "split": {
+   "by": "NSE's basic industry (FinLit's classification table)",
+   "total": 14,
+   "rows": [
+    {
+     "label": "Trading - Minerals",
+     "companies": 4,
+     "value_cr": 329019,
+     "value_text": "3,29,019",
+     "share_of_value_pct": 93.8,
+     "median_pe_ttm": 56.8,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "ADANIENT",
+      "514446",
+      "540492",
+      "ARENTERP"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Trading - Metals",
+     "companies": 10,
+     "value_cr": 21614,
+     "value_text": "21,614",
+     "share_of_value_pct": 6.2,
+     "median_pe_ttm": 75.9,
+     "with_pe_ttm": 2,
+     "symbols": [
+      "SGMART",
+      "LLOYDSENT",
+      "NRL",
+      "BMWVENTLTD",
+      "506180",
+      "ABANSENT",
+      "505693",
+      "BONLON",
+      "531667",
+      "ASHOKAMET"
+     ],
+     "left_out_of_value": []
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
+   "level": "basic_industry"
+  },
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    23359.3,
+    26763.2,
+    34981.7,
+    34795.6,
+    39471.3
+   ],
+   "net_profit": [
+    3248.4,
+    5629.8,
+    -141.1,
+    -1056.0,
+    1559.7
+   ],
+   "revenue_text": [
+    "23,359",
+    "26,763",
+    "34,982",
+    "34,796",
+    "39,471"
+   ],
+   "net_profit_text": [
+    "3,248",
+    "5,630",
+    "−141",
+    "−1,056",
+    "1,560"
+   ],
+   "revenue_yoy_pct": 69.0,
+   "revenue_qoq_pct": 13.4,
+   "net_profit_yoy_pct": -52.0,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    14.4,
+    13.8,
+    11.0,
+    14.8,
+    14.3
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ADANIENT",
+   "isin": "INE423A01024",
+   "name": "Adani Enterprises Ltd",
+   "market_cap": 325962.87,
+   "pe": 55.12,
+   "pb": 3.2,
+   "roe": 5.86,
+   "roce": 7.33,
+   "dividend_yield": 0.05,
+   "debt_to_equity": 0.99,
+   "sales_cagr": 20.5,
+   "profit_cagr": 58.87,
+   "operating_margin": 10.22,
+   "return_1y": 7.95,
+   "ret_3m": -17.56,
+   "ret_6m": -18.36,
+   "pct_from_high": 25.8,
+   "sector": "Trading - Minerals",
+   "market_cap_text": "3,25,963",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Minerals",
+   "ttm_net_profit": 5738.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 56.81,
+   "pe_stored_vs_ttm_pct": -3.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 93.0
+  },
+  {
+   "symbol": "SGMART",
+   "isin": "INE385F01024",
+   "name": "SG Mart Ltd",
+   "market_cap": 10481.2,
+   "pe": 67.84,
+   "pb": 6.04,
+   "roe": 8.91,
+   "roce": 13.51,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 1130.45,
+   "profit_cagr": 399.72,
+   "operating_margin": 3.69,
+   "return_1y": 143.06,
+   "ret_3m": 14.64,
+   "ret_6m": 39.72,
+   "pct_from_high": 33.65,
+   "sector": "Metals & Mining",
+   "market_cap_text": "10,481",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": 151.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 69.04,
+   "pe_stored_vs_ttm_pct": -1.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.0
+  },
+  {
+   "symbol": "LLOYDSENT",
+   "isin": "INE080I01025",
+   "name": "Lloyds Enterprises Ltd",
+   "market_cap": 8481.51,
+   "pe": 82.12,
+   "pb": 1.47,
+   "roe": 1.79,
+   "roce": 3.94,
+   "dividend_yield": 0.09,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 365.91,
+   "profit_cagr": 197.69,
+   "operating_margin": 14.87,
+   "return_1y": -13.56,
+   "ret_3m": -18.28,
+   "ret_6m": -27.59,
+   "pct_from_high": 34.42,
+   "sector": "Metals & Mining",
+   "market_cap_text": "8,482",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": 102.53,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 82.72,
+   "pe_stored_vs_ttm_pct": -0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.4
+  },
+  {
+   "symbol": "514446",
+   "isin": null,
+   "name": "Ls Industries Ltd",
+   "market_cap": 2742.53,
+   "pe": 3175.0,
+   "pb": 67.55,
+   "roe": 1.64,
+   "roce": 2.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 77.1,
+   "profit_cagr": null,
+   "operating_margin": -4.79,
+   "return_1y": -60.34,
+   "ret_3m": 2.95,
+   "ret_6m": -20.66,
+   "pct_from_high": 76.8,
+   "sector": "Metals & Mining",
+   "market_cap_text": "2,743",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Minerals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "NRL",
+   "isin": "INE0JM501013",
+   "name": "Nupur Recyclers Ltd",
+   "market_cap": 1404.78,
+   "pe": 63.64,
+   "pb": 9.43,
+   "roe": 14.84,
+   "roce": 18.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": 4.94,
+   "profit_cagr": 5.18,
+   "operating_margin": 11.62,
+   "return_1y": 248.09,
+   "ret_3m": 52.69,
+   "ret_6m": 172.89,
+   "pct_from_high": 7.13,
+   "sector": "Metals & Mining",
+   "market_cap_text": "1,405",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "BMWVENTLTD",
+   "isin": "INE965W01036",
+   "name": "BMW Ventures Ltd",
+   "market_cap": 505.3,
+   "pe": 11.64,
+   "pb": 1.09,
+   "roe": 9.39,
+   "roce": 15.14,
+   "dividend_yield": 5.14,
+   "debt_to_equity": 0.66,
+   "sales_cagr": 4.12,
+   "profit_cagr": 4.7,
+   "operating_margin": 3.14,
+   "return_1y": -2.78,
+   "ret_3m": 12.95,
+   "ret_6m": -1.53,
+   "pct_from_high": 21.91,
+   "sector": "Metals & Mining",
+   "market_cap_text": "505",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "540492",
+   "isin": "INE594W01042",
+   "name": "Starlineps Enterprises Ltd",
+   "market_cap": 304.72,
+   "pe": 711.0,
+   "pb": 1.81,
+   "roe": 0.17,
+   "roce": 0.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 79.49,
+   "profit_cagr": -20.9,
+   "operating_margin": 7.05,
+   "return_1y": 115.9,
+   "ret_3m": -13.8,
+   "ret_6m": -32.25,
+   "pct_from_high": 51.21,
+   "sector": "Metals & Mining",
+   "market_cap_text": "305",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Minerals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "506180",
+   "isin": "INE668L01013",
+   "name": "Emergent Industrial Solutions Ltd",
+   "market_cap": 256.08,
+   "pe": 96.9,
+   "pb": 7.52,
+   "roe": 7.76,
+   "roce": 22.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -3.42,
+   "profit_cagr": -20.71,
+   "operating_margin": 1.11,
+   "return_1y": -21.09,
+   "ret_3m": 24.09,
+   "ret_6m": 11.4,
+   "pct_from_high": 12.06,
+   "sector": "Metals & Mining",
+   "market_cap_text": "256",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ABANSENT",
+   "isin": "INE365O01028",
+   "name": "Abans Enterprises Ltd",
+   "market_cap": 188.12,
+   "pe": 6.81,
+   "pb": 0.76,
+   "roe": 11.17,
+   "roce": 22.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.49,
+   "sales_cagr": 27.76,
+   "profit_cagr": -34.31,
+   "operating_margin": 0.47,
+   "return_1y": null,
+   "ret_3m": 7.03,
+   "ret_6m": 6.23,
+   "pct_from_high": 45.72,
+   "sector": "Metals & Mining",
+   "market_cap_text": "188",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "505693",
+   "isin": "INE501N01020",
+   "name": "La Tim Metal & Industries Ltd",
+   "market_cap": 120.55,
+   "pe": 10.22,
+   "pb": 1.41,
+   "roe": 13.79,
+   "roce": 21.99,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.88,
+   "sales_cagr": 17.1,
+   "profit_cagr": -14.13,
+   "operating_margin": 4.56,
+   "return_1y": -20.38,
+   "ret_3m": -10.78,
+   "ret_6m": 2.25,
+   "pct_from_high": 23.53,
+   "sector": "Metals & Mining",
+   "market_cap_text": "121",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "BONLON",
+   "isin": "INE0B9A01018",
+   "name": "Bonlon Industries Ltd",
+   "market_cap": 104.42,
+   "pe": 30.11,
+   "pb": 1.0,
+   "roe": 3.21,
+   "roce": 6.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 36.92,
+   "profit_cagr": 9.18,
+   "operating_margin": 1.55,
+   "return_1y": null,
+   "ret_3m": -22.11,
+   "ret_6m": -23.83,
+   "pct_from_high": 51.65,
+   "sector": "Metals & Mining",
+   "market_cap_text": "104",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531667",
+   "isin": "INE117K01013",
+   "name": "Rr Metalmakers India Ltd",
+   "market_cap": 40.09,
+   "pe": null,
+   "pb": 6.16,
+   "roe": -54.26,
+   "roce": -4.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.24,
+   "sales_cagr": -4.72,
+   "profit_cagr": null,
+   "operating_margin": -2.35,
+   "return_1y": 79.39,
+   "ret_3m": -18.7,
+   "ret_6m": 47.75,
+   "pct_from_high": 42.81,
+   "sector": "Metals & Mining",
+   "market_cap_text": "40",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ASHOKAMET",
+   "isin": "INE760Y01011",
+   "name": "Ashoka Metcast Ltd",
+   "market_cap": 32.45,
+   "pe": 2.56,
+   "pb": 0.27,
+   "roe": 10.36,
+   "roce": 11.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": -12.6,
+   "profit_cagr": 134.16,
+   "operating_margin": 41.34,
+   "return_1y": -15.97,
+   "ret_3m": -3.52,
+   "ret_6m": -15.92,
+   "pct_from_high": 33.33,
+   "sector": "Trading - Metals",
+   "market_cap_text": "32",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ARENTERP",
+   "isin": "INE610C01014",
+   "name": "Rajdarshan Industries Ltd",
+   "market_cap": 9.08,
+   "pe": null,
+   "pb": 0.45,
+   "roe": -0.77,
+   "roce": 0.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -14.53,
+   "profit_cagr": null,
+   "operating_margin": 5.6,
+   "return_1y": -39.29,
+   "ret_3m": -10.43,
+   "ret_6m": -21.53,
+   "pct_from_high": 44.91,
+   "sector": "Trading - Minerals",
+   "market_cap_text": "9",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Minerals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ADANIENT",
+   "name": "Adani Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    21248.5,
+    24819.6,
+    32439.3,
+    32924.0,
+    37215.6
+   ],
+   "operating_profit": [
+    3306.6,
+    3641.5,
+    3730.8,
+    5019.3,
+    5508.6
+   ],
+   "net_profit": [
+    3198.8,
+    5627.0,
+    -220.7,
+    -1160.2,
+    1492.0
+   ],
+   "other_income": [
+    595.6,
+    655.9,
+    747.8,
+    622.3,
+    807.5
+   ],
+   "total_income": [
+    21844.1,
+    25475.4,
+    33187.1,
+    33546.3,
+    38023.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 75.1,
+   "revenue_qoq_pct": 13.0,
+   "net_profit_yoy_pct": -53.4,
+   "op_margin_pct": [
+    15.6,
+    14.7,
+    11.5,
+    15.2,
+    14.8
+   ],
+   "revenue_text": [
+    "21,249",
+    "24,820",
+    "32,439",
+    "32,924",
+    "37,216"
+   ],
+   "net_profit_text": [
+    "3,199",
+    "5,627",
+    "−221",
+    "−1,160",
+    "1,492"
+   ],
+   "other_income_text": [
+    "596",
+    "656",
+    "748",
+    "622",
+    "807"
+   ],
+   "total_income_text": [
+    "21,844",
+    "25,475",
+    "33,187",
+    "33,546",
+    "38,023"
+   ],
+   "total_income_yoy_pct": 74.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    69420,
+    136978,
+    96421,
+    97895,
+    100469
+   ],
+   "net_profit_yearly": [
+    777,
+    2473,
+    3241,
+    7099,
+    9339
+   ],
+   "operating_profit_yearly": [
+    3713,
+    8828,
+    11377,
+    14252,
+    13989
+   ],
+   "op_margin_yearly_pct": [
+    5.3,
+    6.4,
+    11.8,
+    14.6,
+    13.9
+   ],
+   "revenue_cagr_4y_pct": 9.7,
+   "ttm_net_profit": 5738.12,
+   "pe_ttm": 56.81
+  },
+  {
+   "symbol": "SGMART",
+   "name": "SG Mart Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1704.2,
+    1644.4,
+    1822.8,
+    1308.6,
+    1561.8
+   ],
+   "operating_profit": [
+    28.0,
+    16.7,
+    56.0,
+    58.8,
+    72.0
+   ],
+   "net_profit": [
+    26.5,
+    10.7,
+    41.5,
+    45.6,
+    54.0
+   ],
+   "other_income": [
+    19.0,
+    17.9,
+    11.7,
+    9.8,
+    8.7
+   ],
+   "total_income": [
+    1723.3,
+    1662.4,
+    1834.5,
+    1318.3,
+    1570.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -8.4,
+   "revenue_qoq_pct": 19.4,
+   "net_profit_yoy_pct": 103.5,
+   "op_margin_pct": [
+    1.6,
+    1.0,
+    3.1,
+    4.5,
+    4.6
+   ],
+   "revenue_text": [
+    "1,704",
+    "1,644",
+    "1,823",
+    "1,309",
+    "1,562"
+   ],
+   "net_profit_text": [
+    "27",
+    "11",
+    "41",
+    "46",
+    "54"
+   ],
+   "other_income_text": [
+    "19",
+    "18",
+    "12",
+    "10",
+    "9"
+   ],
+   "total_income_text": [
+    "1,723",
+    "1,662",
+    "1,835",
+    "1,318",
+    "1,571"
+   ],
+   "total_income_yoy_pct": -8.9,
+   "years": [
+    "FY19",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3,
+    2683,
+    5856,
+    6315
+   ],
+   "net_profit_yearly": [
+    1,
+    61,
+    103,
+    111
+   ],
+   "operating_profit_yearly": [
+    0,
+    62,
+    103,
+    137
+   ],
+   "op_margin_yearly_pct": [
+    4.7,
+    2.3,
+    1.8,
+    2.2
+   ],
+   "ttm_net_profit": 151.81,
+   "pe_ttm": 69.04
+  },
+  {
+   "symbol": "LLOYDSENT",
+   "name": "Lloyds Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    406.6,
+    299.2,
+    719.6,
+    563.0,
+    693.9
+   ],
+   "operating_profit": [
+    23.7,
+    24.5,
+    45.3,
+    88.3,
+    50.2
+   ],
+   "net_profit": [
+    23.1,
+    -7.9,
+    38.1,
+    58.6,
+    13.7
+   ],
+   "other_income": [
+    40.1,
+    34.4,
+    70.8,
+    42.4,
+    43.9
+   ],
+   "total_income": [
+    446.7,
+    333.6,
+    790.4,
+    605.4,
+    737.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 70.7,
+   "revenue_qoq_pct": 23.2,
+   "net_profit_yoy_pct": -40.7,
+   "op_margin_pct": [
+    5.8,
+    8.2,
+    6.3,
+    15.7,
+    7.2
+   ],
+   "revenue_text": [
+    "407",
+    "299",
+    "720",
+    "563",
+    "694"
+   ],
+   "net_profit_text": [
+    "23",
+    "−8",
+    "38",
+    "59",
+    "14"
+   ],
+   "other_income_text": [
+    "40",
+    "34",
+    "71",
+    "42",
+    "44"
+   ],
+   "total_income_text": [
+    "447",
+    "334",
+    "790",
+    "605",
+    "738"
+   ],
+   "total_income_yoy_pct": 65.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    48,
+    380,
+    958,
+    1488,
+    1756
+   ],
+   "net_profit_yearly": [
+    151,
+    49,
+    118,
+    57,
+    283
+   ],
+   "operating_profit_yearly": [
+    4,
+    50,
+    89,
+    118,
+    116
+   ],
+   "op_margin_yearly_pct": [
+    8.4,
+    13.2,
+    9.3,
+    7.9,
+    6.6
+   ],
+   "revenue_cagr_4y_pct": 146.2,
+   "ttm_net_profit": 102.53,
+   "pe_ttm": 82.72
+  },
+  {
+   "symbol": "514446",
+   "name": "Ls Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NRL",
+   "name": "Nupur Recyclers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BMWVENTLTD",
+   "name": "BMW Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "540492",
+   "name": "Starlineps Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "506180",
+   "name": "Emergent Industrial Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ABANSENT",
+   "name": "Abans Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "505693",
+   "name": "La Tim Metal & Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BONLON",
+   "name": "Bonlon Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531667",
+   "name": "Rr Metalmakers India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ASHOKAMET",
+   "name": "Ashoka Metcast Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ARENTERP",
+   "name": "Rajdarshan Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "14 listed companies, worth ₹3.56 lakh Cr; Adani Enterprises is 94% of that. Profit fell 52% in Jul–Sep 2026 only because a year earlier Adani booked a ₹3,583 Cr stake-sale gain; before one-offs its profit more than doubled.",
+     "text": "Companies 14 6 with full data, 100% of value Total market value ₹3.56 lakh Cr Largest 5 hold 100% · 11 Dec 2026 Net profit, Jul–Sep 2026 −51.8% 4 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 43.7× Companies with a profit Median 1-year move +9.3% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Adani Enterprises' profit halved on a year-ago one-off while its copper business scaled up.",
+     "text": "28 Oct Adani Enterprises : profit −55% against a year-ago exceptional gain i of ₹3,583 Cr. Jul–Sep Copper sales 80.6 kt, 5.8 times a year earlier; airport passengers fell 6% to 21.2 million (company)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies classified as metal and mineral traders. Adani Enterprises trades coal and is the Adani group's incubator for airports, copper, data centres, roads and green energy.",
+     "text": "As an incubator i , Adani Enterprises funds new businesses for years before they earn, so its profit mixes mature trading with young projects. The other members are small steel traders. Who does what Company What it does Adani Enterprises Adani group flagship: airports, copper, mining and coal trading, data centres, new energy SG Mart Steel and building materials trading Lloyds Enterprises Steel trading; holds Lloyds Metals stake BMW Ventures Steel trading"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "Adani Enterprises is 94% of the value.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Adani Enterprises Adani Enterprises ₹3.36 lakh Cr +75.1% ₹1,492 Cr −53.4% Steel and metal traders SG Mart , Lloyds Enterprises , BMW Ventures ₹0.20 lakh Cr +14.3% ₹78 Cr +37.9% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Trading - Minerals 4 1 ₹3.36 lakh Cr +75.1% −53.4% 57.3× Trading - Metals 10 – – – – – Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Adani's copper sales rose 5.8 times to 80.6 kt; its airports handled 6% fewer passengers.",
+     "text": "Measure Latest Period What it tells you Copper sales 80.6 kt (5.8×) Jul–Sep 2026 New smelter ramping up Airport passengers 21.2 million −6% Jul–Sep 2026 Travel Airport cargo +11% Jul–Sep 2026 Trade Source: Adani Enterprises, 28 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Trading earns thin margins; airports, copper and mining earn more. Operating margin was 14.8%.",
+     "text": "Coal trading. Volumes and spreads. Airports. Charges, retail and property. Copper. Smelting margins. New energy and data centres. Early-stage. Exceptional gain i . Stake sales."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Coal output rose 23.1% in October; airport traffic and copper prices matter too.",
+     "text": "Indicator Latest Period What it means here Doc Core industries +23.1% coal Oct 2026 Coal trading Core industries Gold and metals See doc Daily Copper Metals Source: Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read Adani Enterprises",
+     "lead": "Read each business separately, and strip out one-offs before comparing years.",
+     "text": "Check What it tells you Segment EBITDA Which businesses earn Exceptional gain i One-offs Net debt Funding of new projects Capital spending Size of the build-out Median P/E here is 43.7×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 6 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 33.5% below its high and moved −9.9% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 0 of 6 11 Dec 2026 Within 10% of 52-week high 0 of 6 11 Dec 2026 Median from 52-week high −33.5% Latest price Median 3-month move −9.9% Weekly closes Value-weighted 3 months −17.5% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "When do the new businesses carry the profit? Profit before one-offs more than doubled, helped by copper and airports.",
+     "text": "Supporting Pressuring Copper sales 5.8× Airport passengers −6% Profit before one-offs doubled Heavy capital spending Data centres handed over Debt What would answer it: segment earnings in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 5 companies that reported, revenue rose 67.2% and net profit fell 51.8%. Profit grew at 2 of 5; the median company's sales grew 45.7%.",
+     "text": "Companies reported 5 of 6 Jul–Sep 2026 Revenue +67.2% ₹40,313 Cr combined Operating profit +66.6% Margin 14.8% (was 15.6%) Net profit −51.8% ₹1,570 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Adani Enterprises ₹37,216 Cr +75.1% +66.6% 14.8% ₹1,492 Cr −53.4% SG Mart ₹1,562 Cr −8.4% – 4.6% ₹54 Cr +103.5% Lloyds Enterprises ₹694 Cr +70.7% – 7.2% ₹14 Cr −40.7% BMW Ventures ₹731 Cr +45.7% – 3.0% ₹11 Cr +48.2% Abans Enterprises ₹1,902 Cr −25.8% – 0.8% ₹1 Cr −82.3% Bonlon Industries ₹110 Cr −54.6% – 0.6% ₹−0 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. Left out of the totals because their sales are mostly traded metal worth far more than the company: Abans Enterprises Ltd. Adani Enterprises' Jul–Sep 2025 profit included a ₹3,583 Cr exceptional gain from selling its AWL Agri stake, so its −55% profit change is not a business decline."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Adani Enterprises is the largest at ₹3.36 lakh Cr, 94% of the group's value; the top five hold 100%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Adani Enterprises Adani group flagship: airports, copper, mining and coal trad 3,36,292 57.3× 5.9% +75.1% +13.6% SG Mart Steel and building materials trading 10,124 66.9× 8.9% −8.4% +142.1% Lloyds Enterprises Steel trading 8,915 87.9× 1.8% +70.7% +4.9% BMW Ventures Steel trading 523 12.4× 9.4% +45.7% −0.3% Abans Enterprises None 188 6.7× 11.2% −25.8% – Bonlon Industries None 104 30.1× 3.2% −54.6% – Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 10.2% (−1.00 pts in a year) and domestic institutions 10.1% (+3.84 pts); promoters hold 71.3%.",
+     "text": "Foreign institutions 10.2% −1.00 pts in a year Domestic institutions 10.1% +3.84 pts in a year Promoters 71.3% −1.27 pts in a year Over the year, foreign investors added most at Abans Enterprises (+6.81 pts); cut most at Adani Enterprises (−1.14 pts); domestic institutions added most at Adani Enterprises (+4.09 pts). Company Promoter Change Foreign Change Domestic Change Adani Enterprises 71.97% −2.00 pts 10.66% −1.14 pts 10.62% +4.09 pts SG Mart 57.88% +21.61 pts 3.94% +2.78 pts 3.94% −0.80 pts Lloyds Enterprises 62.72% 0.00 pts 0.52% −0.07 pts 0.09% −0.02 pts BMW Ventures 73.62% +0.60 pts 0.01% −0.50 pts 0.19% +0.19 pts Abans Enterprises 74.56% 0.00 pts 20.64% +6.81 pts – – Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 5 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Airport, mining and energy rules apply to its businesses.",
+     "text": "Rule What it does Source Airport charges Set by AERA. AERA Coal and mining rules Commercial mining. Ministry of Coal Green hydrogen mission Incentives for new energy. MNRE"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A ₹3,583 Cr one-off moved this year's comparison; debt and project delays are the ongoing risks.",
+     "text": "Risk The number that would show it early Debt Net debt Projects Delays Traffic Airports One-offs Reported profit"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 14 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from a section above.",
+     "text": "Why did Adani Enterprises' profit fall 55%? A year earlier it booked a ₹3,583 Cr gain from selling its AWL Agri stake. What businesses does it hold? Airports, copper, mining and coal trading, data centres, roads and new energy."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Adani Enterprises results for Jul–Sep 2026 (28 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "3 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "One-off. ₹3,583 Cr year-ago gain. Source: Adani Enterprises. Copper. 5.8× sales. Source: Adani Enterprises. Airports. Passengers −6%. Source: Adani Enterprises."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +67.2%, operating profit +66.6%, net profit −51.8% on a year earlier, across 5 companies; operating margin 14.8% against 15.6%.",
+     "text": "Revenue ₹40,313 Cr +67.2% YoY Operating profit ₹5,509 Cr +66.6% YoY Operating margin 14.8% was 15.6% Net profit ₹1,570 Cr −51.8% YoY Profit grew at 2 of 5 Year on year In a loss 1 of 5 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +13.0% and operating profit +9.7%. FinLit quarterly results data. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 6 companies side by side. ROE runs from 1.8% to 11.2%, median 7.4%; median P/E 43.7×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Adani Enterprises 3,36,292 57.3× 3.32× 18.7× 5.9% 7.3% 0.99 13.9% 20.5% +13.6% SG Mart 10,124 66.9× 5.95× 39.1× 8.9% 13.5% 0.01 2.2% – +142.1% Lloyds Enterprises 8,915 87.9× 1.57× 23.5× 1.8% 3.9% 0.19 6.6% 365.9% +4.9% BMW Ventures 523 12.4× 1.17× 8.7× 9.4% 15.1% 0.66 3.6% – −0.3% Abans Enterprises 188 6.7× 0.75× 4.8× 11.2% 23.0% 0.49 -0.0% 27.8% – Bonlon Industries 104 30.1× 1.00× 15.2× 3.2% 6.0% 0.40 1.0% 36.9% – FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹1.11 lakh Cr of annual revenue, against 100% of its market value. Adani Enterprises sells the most (90%).",
+     "text": "Adani Enterprises has no close listed peer; its businesses compete with GMR (airports), Hindalco and Hindustan Copper (copper), and data-centre and energy companies. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Adani Enterprises 1,00,469 90.1% 9,339 9.3% 7.3% 20.5% SG Mart 6,315 5.7% 111 1.8% 13.5% – BMW Ventures 2,278 2.0% 37 1.6% 15.1% – Lloyds Enterprises 1,756 1.6% 283 16.1% 3.9% 365.9% Bonlon Industries 651 0.6% 3 0.5% 6.0% 36.9% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Left out because their sales are mostly traded metal or goods passed through: Abans Enterprises Ltd. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 5 companies with a figure hold more cash than debt; median debt is 0.45× equity. Most stretched: Adani Enterprises, with net debt 7.7× a year's operating profit.",
+     "text": "Adani Enterprises borrows heavily to build new businesses. Company Debt / equity Net debt / EBITDA ROCE ROE Adani Enterprises 0.99× 7.7× 7.3% 5.9% SG Mart 0.01× Net cash 13.5% 8.9% Lloyds Enterprises 0.19× 3.3× 3.9% 1.8% BMW Ventures 0.66× 3.1× 15.1% 9.4% Abans Enterprises 0.49× – 23.0% 11.2% Bonlon Industries 0.40× 3.1× 6.0% 3.2% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Copper sales rose 5.8×: copper, airports and new energy drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Copper New smelter 80.6 kt Airports Traffic 21.2 million Data centres Capacity New handovers"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Adani Enterprises' profit fell 55% on a one-off.",
+     "text": "Company What management said When Adani Enterprises Profit −55% to ₹1,492 Cr because Jul–Sep 2025 included a ₹3,583 Cr exceptional gain from selling its AWL Agri stake; profit before exceptional items more than doubled. Copper sales 80.6 kt (5.8×); airport passengers −6% to 21.2 million. Results, 28 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 43.7×, median P/B 1.37×, median EV/EBITDA 16.9×. Lowest P/B: Abans Enterprises (0.75×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Adani Enterprises 57.3× 3.32× 18.7× 0.05% SG Mart 66.9× 5.95× 39.1× 0.00% Lloyds Enterprises 87.9× 1.57× 23.5× 0.09% BMW Ventures 12.4× 1.17× 8.7× 4.97% Abans Enterprises 6.7× 0.75× 4.8× 0.00% Bonlon Industries 30.1× 1.00× 15.2× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 10.2% (−1.00 pts in a year) and domestic institutions 10.1% (+3.84 pts); promoters hold 71.3%.",
+     "text": "Over the year, foreign investors added most at Abans Enterprises (+6.81 pts); cut most at Adani Enterprises (−1.14 pts); domestic institutions added most at Adani Enterprises (+4.09 pts). Company Promoter Change Foreign Change Domestic Change Adani Enterprises 71.97% −2.00 pts 10.66% −1.14 pts 10.62% +4.09 pts SG Mart 57.88% +21.61 pts 3.94% +2.78 pts 3.94% −0.80 pts Lloyds Enterprises 62.72% 0.00 pts 0.52% −0.07 pts 0.09% −0.02 pts BMW Ventures 73.62% +0.60 pts 0.01% −0.50 pts 0.19% +0.19 pts Abans Enterprises 74.56% 0.00 pts 20.64% +6.81 pts – – Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 100% of the group's ₹3.56 lakh Cr; Adani Enterprises alone holds 94%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Adani Enterprises 3,36,292 94.4% ₹1,00,469 Cr SG Mart 10,124 2.8% ₹6,315 Cr Lloyds Enterprises 8,915 2.5% ₹1,756 Cr BMW Ventures 523 0.1% ₹2,278 Cr Abans Enterprises 188 0.1% ₹13,813 Cr Bonlon Industries 104 0.0% ₹651 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −9.9%; over a year +9.3%, against +17.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Adani Enterprises −7.2% −18.3% +13.6% −23.4% SG Mart −11.1% +6.9% +142.1% −35.9% Lloyds Enterprises −12.4% −15.9% +4.9% −31.1% BMW Ventures −4.5% +10.6% −0.3% −19.1% Abans Enterprises −21.6% −3.9% – −45.7% Bonlon Industries −6.6% −22.1% – −51.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 6 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Adani Enterprises ₹3,36,292 Cr Adani group flagship: airports, copper, mining and coal trading, data centres, new energy Jul–Sep 2026: revenue ₹37,216 Cr ( +75.1% ), operating profit ₹5,509 Cr ( +66.6% ), net profit ₹1,492 Cr ( −53.4% ). P/E 57.3×, ROE 5.9%, debt/equity 0.99, 1 year +13.6% . Open the company report SG Mart ₹10,124 Cr Steel and building materials trading Jul–Sep 2026: revenue ₹1,562 Cr ( −8.4% ), operating profit ₹72 Cr (–), net profit ₹54 Cr ( +103.5% ). P/E 66.9×, ROE 8.9%, debt/equity 0.01, 1 year +142.1% . Open the company report Lloyds Enterprises ₹8,915 Cr Steel trading; holds Lloyds Metals stake Jul–Sep 2026: revenue ₹694 Cr ( +70.7% ), operating profit ₹50 Cr (–), net profit ₹14 Cr ( −40.7% ). P/E 87.9×, ROE 1.8%, debt/equity 0.19, 1 year +4.9% . Open the company report BMW Ventures ₹523 Cr Steel trading Jul–Sep 2026: revenue ₹731 Cr ( +45.7% ), operating profit ₹22 Cr (–), net profit ₹11 Cr ( +48.2% ). P/E 12.4×, ROE 9.4%, debt/equity 0.66, 1 year −0.3% . Open the company report Abans Enterprises ₹188 Cr . Jul–Sep 2026: revenue ₹1,902 Cr ( −25.8% ), operating profit ₹15 Cr (–), net profit ₹1 Cr ( −82.3% ). P/E 6.7×, ROE 11.2%, debt/equity 0.49, 1 year –. Open the company report Bonlon Industries ₹104 Cr . Jul–Sep 2026: revenue ₹110 Cr ( −54.6% ), operating profit ₹1 Cr (–), net profit ₹−0 Cr. P/E 30.1×, ROE 3.2%, debt/equity 0.40, 1 year –. Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Adani Enterprises funds airports, copper and energy with debt; execution is the main risk.",
+     "text": "Risk Most exposed Why Debt Adani Enterprises Net debt Execution New businesses Delays"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "New businesses are scaling; reported profit swings with one-offs.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Copper Ramp-up Prices Volumes Airports Traffic Tariffs Passengers Trading Coal Demand Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results.",
+     "text": "Jan–Feb 2027 Adani Enterprises Oct–Dec results · Company Segments."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from this page.",
+     "text": "Why did Adani Enterprises' profit fall 55%? A year earlier it booked a ₹3,583 Cr gain from selling its AWL Agri stake. What businesses does it hold? Airports, copper, mining and coal trading, data centres, roads and new energy."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Exceptional gain A one-time profit, such as from selling a stake, that will not recur. Incubator A company that starts new businesses (airports, data centres, copper, green hydrogen) and spins them off once they are large."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources Adani Enterprises results for Jul–Sep 2026 (28 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

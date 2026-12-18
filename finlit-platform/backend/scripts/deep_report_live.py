@@ -116,8 +116,8 @@ class Facts:
             sym = html.unescape(sym)
             if sym in self.by_symbol and sym not in out:
                 out.append(sym)
-        for n, sym in self.names:
-            if re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", text) and sym not in out:
+        for n, sym in self.names:     # task #824: a name of two words or more matches in any case ("Ls Industries" written "LS Industries")
+            if re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", text, re.I if len(n.split()) > 1 else 0) and sym not in out:
                 out.append(sym)
         return out
 
@@ -299,7 +299,8 @@ def text_map(h: str) -> Tuple[str, List[int]]:
     return "".join(text), pos
 
 
-SENT = re.compile(r"(?<=[.;:])\s+(?=[A-Z0-9“\"(])")
+# a sentence ends at ". ", ": " or "; ", never at the ";" that closes an entity ("Larsen &amp; Toubro": task #824)
+SENT = re.compile(r"(?:(?<=[.:])|(?<=;)(?<!&amp;)(?<!&lt;)(?<!&gt;)(?<!&quot;)(?<!&#39;)(?<!&nbsp;))\s+(?=[A-Z0-9“\"(])")
 
 
 def mark_prose(h: str, where: str, facts: Facts, marker: Marker, section_company: Optional[str]) -> str:

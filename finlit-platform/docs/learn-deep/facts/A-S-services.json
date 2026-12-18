@@ -3,7 +3,7 @@
  "industry": "Services",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T10:46:07+00:00",
+ "fetched_at": "2026-12-18T11:07:01+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -488,40 +488,55 @@
  },
  "aggregate": {
   "listed_twice": [],
-  "companies": 601,
-  "companies_100cr_plus": 217,
-  "total_value_cr": 1312192,
-  "total_value_text": "13,12,192",
-  "top5_share_pct": 64.5,
-  "top10_share_pct": 73.5,
-  "total_value_cr_with_overlap": 1312306,
-  "total_value_text_with_overlap": "13,12,306",
+  "companies": 600,
+  "companies_100cr_plus": 216,
+  "total_value_cr": 1310656,
+  "total_value_text": "13,10,656",
+  "top5_share_pct": 64.6,
+  "top10_share_pct": 73.6,
+  "no_longer_listed": [
+   {
+    "symbol": "ACLGATI",
+    "into": "ALLCARGO",
+    "why": "Allcargo Gati merged into Allcargo Logistics (effective 1 Nov 2025); Allcargo Logistics' results include its business since.",
+    "source": "Allcargo Logistics' outcome of the board meeting of 3 Nov 2026 (results for Jul-Sep 2026), page 8, note 8: 'AGL merged into the Company with effect from November 01, 2025': https://www.allcargologistics.com/cms/quarterly-earning-reports/November2026/gbu01AvhwxonYncMEaG5.pdf; found by A3 batch 5 (task #824)"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "total_value_cr_with_overlap": 1311328,
+  "total_value_text_with_overlap": "13,11,328",
   "overlap": [
    {
     "leave_out": "SADBHAV",
     "inside": "SADBHIN",
     "why": "Sadbhav Engineering holds 69.68% of Sadbhav Infrastructure Project, its road-assets subsidiary: Sadbhav Engineering's consolidated results and its market value include it, so in a group holding both the holding company is left out.",
     "source": "Sadbhav Infrastructure Project's shareholding pattern, 30 Sep 2026 (sadbhavinfra.co.in, Table II: Sadbhav Engineering Ltd 69.68%); found by A3 batch 4 (task #817)"
+   },
+   {
+    "leave_out": "SNOWMAN",
+    "inside": "GATEWAY",
+    "why": "Snowman Logistics is a subsidiary of Gateway Distriparks: Gateway's consolidated results and its market value include it.",
+    "source": "Gateway Distriparks' unaudited consolidated results for Jul-Sep 2026, pages 6 and 12 (Snowman Logistics Limited, Subsidiary Company): https://www.gatewaydistriparks.com/Uploads/prospectus/2291pdctfile_Q2_FY_2026-27_FinancialResults.pdf; found by A3 batch 5 (task #824)"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
-  "median_pe": 18.3,
+  "median_pe": 18.0,
   "median_pb": 2.4,
-  "median_roe": 11.2,
+  "median_roe": 11.3,
   "median_roce": 12.6,
   "median_operating_margin": 9.0,
-  "median_sales_cagr": 17.0,
+  "median_sales_cagr": 17.3,
   "median_profit_cagr": 22.0,
-  "median_return_1y": -6.0,
+  "median_return_1y": -5.4,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 30.2,
-  "with_pe_ttm": 31,
+  "median_pe_ttm": 26.1,
+  "with_pe_ttm": 35,
   "rose_1y": 80,
-  "fell_1y": 103,
-  "with_return_1y": 183,
+  "fell_1y": 102,
+  "with_return_1y": 182,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 183,
+  "with_pe": 182,
   "pe_stored_differs": [
    {
     "symbol": "JSWINFRA",
@@ -554,6 +569,12 @@
     "differs_pct": 4.6
    },
    {
+    "symbol": "SCI",
+    "pe_stored": 5.77,
+    "pe_ttm": 5.12,
+    "differs_pct": 12.7
+   },
+   {
     "symbol": "KMEW",
     "pe_stored": 61.34,
     "pe_ttm": 65.84,
@@ -564,6 +585,12 @@
     "pe_stored": 14.9,
     "pe_ttm": 14.31,
     "differs_pct": 4.1
+   },
+   {
+    "symbol": "MMTC",
+    "pe_stored": 25.97,
+    "pe_ttm": 24.88,
+    "differs_pct": 4.4
    },
    {
     "symbol": "ALLCARGO",
@@ -592,7 +619,7 @@
   ],
   "split": {
    "by": "NSE's industry (FinLit's classification table)",
-   "total": 601,
+   "total": 600,
    "rows": [
     {
      "label": "Transport Infrastructure",
@@ -628,12 +655,12 @@
     },
     {
      "label": "Transport Services",
-     "companies": 122,
-     "value_cr": 434608,
-     "value_text": "4,34,608",
-     "share_of_value_pct": 33.1,
-     "median_pe_ttm": 40.2,
-     "with_pe_ttm": 12,
+     "companies": 121,
+     "value_cr": 433072,
+     "value_text": "4,33,072",
+     "share_of_value_pct": 33.0,
+     "median_pe_ttm": 30.2,
+     "with_pe_ttm": 14,
      "symbols": [
       "INDIGO",
       "DELHIVERY",
@@ -660,7 +687,6 @@
       "500285",
       "AGL",
       "RIIL",
-      "ACLGATI",
       "FLYSBS",
       "TEJASCARGO",
       "SVLL",
@@ -758,7 +784,9 @@
       "JALAN",
       "GICL"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "SNOWMAN"
+     ]
     },
     {
      "label": "Commercial Services & Supplies",
@@ -766,8 +794,8 @@
      "value_cr": 255412,
      "value_text": "2,55,412",
      "share_of_value_pct": 19.5,
-     "median_pe_ttm": 28.2,
-     "with_pe_ttm": 9,
+     "median_pe_ttm": 24.9,
+     "with_pe_ttm": 11,
      "symbols": [
       "REDINGTON",
       "FSL",
@@ -1236,7 +1264,7 @@
      "companies": 2,
      "value_cr": 11146,
      "value_text": "11,146",
-     "share_of_value_pct": 0.8,
+     "share_of_value_pct": 0.9,
      "median_pe_ttm": 65.8,
      "with_pe_ttm": 1,
      "symbols": [
@@ -1257,49 +1285,49 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 17,
+   "companies": 20,
    "revenue": [
-    74297.3,
-    82844.1,
-    85521.4,
-    90281.9,
-    98322.2
+    75876.5,
+    84704.0,
+    87286.8,
+    92341.0,
+    100842.6
    ],
    "net_profit": [
-    2973.0,
-    6440.5,
-    4246.8,
-    6790.0,
-    5223.8
+    3451.9,
+    6996.4,
+    4870.4,
+    7613.5,
+    5932.0
    ],
    "revenue_text": [
-    "74,297",
-    "82,844",
-    "85,521",
-    "90,282",
-    "98,322"
+    "75,876",
+    "84,704",
+    "87,287",
+    "92,341",
+    "1,00,843"
    ],
    "net_profit_text": [
-    "2,973",
-    "6,440",
-    "4,247",
-    "6,790",
-    "5,224"
+    "3,452",
+    "6,996",
+    "4,870",
+    "7,614",
+    "5,932"
    ],
-   "revenue_yoy_pct": 32.3,
-   "revenue_qoq_pct": 8.9,
-   "net_profit_yoy_pct": 75.7,
-   "net_profit_qoq_pct": -23.1,
+   "revenue_yoy_pct": 32.9,
+   "revenue_qoq_pct": 9.2,
+   "net_profit_yoy_pct": 71.8,
+   "net_profit_qoq_pct": -22.1,
    "op_margin_pct": [
-    16.0,
-    21.2,
-    15.4,
-    18.4,
-    16.0
+    16.4,
+    21.6,
+    15.8,
+    19.0,
+    16.6
    ]
   },
-  "quarter_profit_grew": 9,
-  "quarter_profit_fell": 5,
+  "quarter_profit_grew": 10,
+  "quarter_profit_fell": 7,
   "quarter_in_loss": 2
  },
  "companies": [
@@ -1339,7 +1367,7 @@
    "pe_ttm": 31.05,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 32.2
+   "share_of_value_pct": 32.3
   },
   {
    "symbol": "INDIGO",
@@ -1894,11 +1922,16 @@
    "cls_industry": "Transport Services",
    "nse_industry": "Transport Services",
    "basic_industry": "Shipping",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 2006.67,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.12,
+   "pe_stored_vs_ttm_pct": 12.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.8
   },
   {
@@ -2112,10 +2145,15 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Diversified Commercial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 402.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.85,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.6
   },
@@ -2145,11 +2183,16 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Trading & Distributors",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 301.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.88,
+   "pe_stored_vs_ttm_pct": 4.4,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.6
   },
   {
@@ -3599,10 +3642,15 @@
    "cls_industry": "Transport Services",
    "nse_industry": "Transport Services",
    "basic_industry": "Logistics Solution Provider",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 47.39,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.06,
+   "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3632,8 +3680,13 @@
    "cls_industry": "Transport Services",
    "nse_industry": "Transport Services",
    "basic_industry": "Airline",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -1809.49,
+   "ttm_quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3725,39 +3778,6 @@
    "pct_from_high": 25.99,
    "sector": "Logistics Solution Provider",
    "market_cap_text": "1,015",
-   "cls_macro": "Services",
-   "cls_sector": "Services",
-   "nse_sector": "Services",
-   "cls_industry": "Transport Services",
-   "nse_industry": "Transport Services",
-   "basic_industry": "Logistics Solution Provider",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
-  },
-  {
-   "symbol": "ACLGATI",
-   "isin": null,
-   "name": "Allcargo Gati Ltd",
-   "market_cap": 978.05,
-   "pe": 71.05,
-   "pb": 1.2,
-   "roe": 1.69,
-   "roce": 2.91,
-   "dividend_yield": 0.0,
-   "debt_to_equity": 0.02,
-   "sales_cagr": -2.48,
-   "profit_cagr": null,
-   "operating_margin": 1.33,
-   "return_1y": -31.19,
-   "ret_3m": 7.34,
-   "ret_6m": 15.97,
-   "pct_from_high": 32.65,
-   "sector": "Services",
-   "market_cap_text": "978",
    "cls_macro": "Services",
    "cls_sector": "Services",
    "nse_sector": "Services",
@@ -4571,7 +4591,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": null
   },
   {
    "symbol": "ANLON",
@@ -9159,7 +9179,7 @@
    "nse_sector": "Services",
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
-   "basic_industry": null,
+   "basic_industry": "Trading & Distributors",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -23070,19 +23090,126 @@
    "name": "Shipping Corporation Of India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1338.9,
+    1611.7,
+    1513.2,
+    1846.6,
+    2290.7
+   ],
+   "operating_profit": [
+    406.5,
+    678.1,
+    611.9,
+    882.4,
+    902.1
+   ],
+   "net_profit": [
+    189.2,
+    405.0,
+    404.6,
+    619.3,
+    577.8
+   ],
+   "other_income": [
+    97.3,
+    56.8,
+    146.5,
+    110.3,
+    80.3
+   ],
+   "total_income": [
+    1436.1,
+    1668.5,
+    1659.8,
+    1956.8,
+    2371.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 71.1,
+   "revenue_qoq_pct": 24.1,
+   "net_profit_yoy_pct": 205.4,
+   "op_margin_pct": [
+    30.4,
+    42.1,
+    40.4,
+    47.8,
+    39.4
+   ],
+   "revenue_text": [
+    "1,339",
+    "1,612",
+    "1,513",
+    "1,847",
+    "2,291"
+   ],
+   "net_profit_text": [
+    "189",
+    "405",
+    "405",
+    "619",
+    "578"
+   ],
+   "other_income_text": [
+    "97",
+    "57",
+    "147",
+    "110",
+    "80"
+   ],
+   "total_income_text": [
+    "1,436",
+    "1,668",
+    "1,660",
+    "1,957",
+    "2,371"
+   ],
+   "total_income_yoy_pct": 65.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4995,
+    5794,
+    5047,
+    5606,
+    5780
+   ],
+   "net_profit_yearly": [
+    865,
+    870,
+    679,
+    844,
+    1353
+   ],
+   "operating_profit_yearly": [
+    1526,
+    1556,
+    1423,
+    1764,
+    2185
+   ],
+   "op_margin_yearly_pct": [
+    30.6,
+    26.9,
+    28.2,
+    31.5,
+    37.8
+   ],
+   "revenue_cagr_4y_pct": 3.7,
+   "ttm_net_profit": 2006.67,
+   "pe_ttm": 5.12
   },
   {
    "symbol": "BLACKBUCK",
@@ -23620,38 +23747,252 @@
    "name": "Nesco Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    239.2,
+    247.9,
+    251.6,
+    211.8,
+    228.4
+   ],
+   "operating_profit": [
+    136.1,
+    126.0,
+    117.9,
+    102.4,
+    127.8
+   ],
+   "net_profit": [
+    118.9,
+    104.6,
+    93.0,
+    100.0,
+    105.2
+   ],
+   "other_income": [
+    24.4,
+    26.5,
+    20.5,
+    43.6,
+    24.1
+   ],
+   "total_income": [
+    263.6,
+    274.4,
+    272.1,
+    255.4,
+    252.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -4.5,
+   "revenue_qoq_pct": 7.9,
+   "net_profit_yoy_pct": -11.5,
+   "op_margin_pct": [
+    56.9,
+    50.8,
+    46.9,
+    48.3,
+    56.0
+   ],
+   "revenue_text": [
+    "239",
+    "248",
+    "252",
+    "212",
+    "228"
+   ],
+   "net_profit_text": [
+    "119",
+    "105",
+    "93",
+    "100",
+    "105"
+   ],
+   "other_income_text": [
+    "24",
+    "27",
+    "21",
+    "44",
+    "24"
+   ],
+   "total_income_text": [
+    "264",
+    "274",
+    "272",
+    "255",
+    "253"
+   ],
+   "total_income_yoy_pct": -4.2,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    291,
+    337,
+    546,
+    732,
+    932
+   ],
+   "net_profit_yearly": [
+    172,
+    189,
+    291,
+    375,
+    413
+   ],
+   "operating_profit_yearly": [
+    186,
+    219,
+    349,
+    438,
+    490
+   ],
+   "op_margin_yearly_pct": [
+    63.8,
+    64.9,
+    63.9,
+    59.8,
+    52.6
+   ],
+   "revenue_cagr_4y_pct": 33.8,
+   "ttm_net_profit": 402.86,
+   "pe_ttm": 18.85
   },
   {
    "symbol": "MMTC",
    "name": "MMTC Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.1,
+    0.3,
+    0.6,
+    0.7,
+    1.3
+   ],
+   "operating_profit": [
+    -22.1,
+    -23.0,
+    -113.5,
+    -20.2,
+    -19.6
+   ],
+   "net_profit": [
+    170.8,
+    46.3,
+    126.0,
+    104.2,
+    25.2
+   ],
+   "other_income": [
+    37.4,
+    34.2,
+    35.4,
+    145.4,
+    36.6
+   ],
+   "total_income": [
+    38.5,
+    34.5,
+    36.0,
+    146.1,
+    37.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.5,
+   "revenue_qoq_pct": 86.8,
+   "net_profit_yoy_pct": -85.3,
+   "op_margin_pct": [
+    -2004.5,
+    -6767.6,
+    -18606.6,
+    -2969.1,
+    -1540.9
+   ],
+   "revenue_text": [
+    "1",
+    "0",
+    "1",
+    "1",
+    "1"
+   ],
+   "net_profit_text": [
+    "171",
+    "46",
+    "126",
+    "104",
+    "25"
+   ],
+   "other_income_text": [
+    "37",
+    "34",
+    "35",
+    "145",
+    "37"
+   ],
+   "total_income_text": [
+    "38",
+    "35",
+    "36",
+    "146",
+    "38"
+   ],
+   "total_income_yoy_pct": -1.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11796,
+    3528,
+    5,
+    3,
+    3
+   ],
+   "net_profit_yearly": [
+    -262,
+    1562,
+    192,
+    87,
+    387
+   ],
+   "operating_profit_yearly": [
+    441,
+    -108,
+    -163,
+    -139,
+    -182
+   ],
+   "op_margin_yearly_pct": [
+    3.7,
+    -3.1,
+    -3043.8,
+    -5154.6,
+    -5327.0
+   ],
+   "revenue_cagr_4y_pct": -87.0,
+   "ttm_net_profit": 301.71,
+   "pe_ttm": 24.88
   },
   {
    "symbol": "LEAPIND",
