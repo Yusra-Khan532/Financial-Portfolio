@@ -559,6 +559,9 @@ def main() -> None:
     facts = Facts(json.loads(fp.read_text(encoding="utf-8")))
     if a.fresh:
         rep = unmark_report(rep)
+    elif any('class="lv"' in (s.get("lead") or "") + (s.get("body_html") or "") for s in rep["sections"]):
+        # task #766: marking a marked report again nests marks; --fresh takes them out first (hand-placed marks are then placed again by hand)
+        sys.exit(f"{rp.name} is already marked: run with --fresh to mark it again, or edit its marks by hand")
     rep, marker = mark_report(rep, facts)
     lines = ([f"{rp.name}: {marker.count} figures marked; {len(marker.frozen)} ranking sentences kept as written and dated; "
               f"{len(marker.flags)} for a person to read"] + marker.flags + ["kept as written:"] + marker.frozen)

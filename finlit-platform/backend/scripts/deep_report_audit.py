@@ -26,11 +26,13 @@ Three checks, each printed with where it failed:
 from __future__ import annotations
 
 import argparse
+import html
+from collections import Counter
 import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Set, Tuple
+from typing import Any, Dict, List, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -53,7 +55,7 @@ def prose_words(h: str) -> int:
 
 
 def text_of(h: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h or "")).replace("&nbsp;", " ")
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h or "")).replace("&nbsp;", " "))
 
 
 def norm(tok: str) -> Tuple[str, str]:
@@ -180,7 +182,12 @@ TOTAL_LABEL = re.compile(r"revenue\W{0,3}\(?\s*(?:" + "|".join(re.escape(w) for 
                          + "|".join(re.escape(w) for w in measures.TOTAL_INCOME_WORDS) + r")", re.I)
 PE_TEXT = (re.compile(r"P/E(?:\s+(?:of|is|was|at|stood at|near))?\s*(?:<[^>]+>\s*)*(\d+(?:\.\d+)?)\s*(?:</span>\s*)?×"),
            re.compile(r"(\d+(?:\.\d+)?)\s*(?:</span>\s*)?(?:×|\s+times)\s*(?:its\s+|trailing\s+|the\s+last\s+four\s+quarters'\s+)?(?:earnings|profit)"))
-SENTENCE = re.compile(r"[^.!?]+(?:[.!?](?!\d)|$)")
+PROFIT_FIGURE = re.compile(r"profit[^.]{0,60}₹\s?\d[\d,]*|₹\s?\d[\d,.]*\s*(?:lakh\s+)?(?:Cr\b|crore)?[^.]{0,30}\bof\s+(?:net\s+)?profit", re.I)
+SENTENCE = re.compile(r"(?:[^.!?]|[.!?](?=\d))+(?:[.!?](?!\d)|$)")       # a decimal point never ends a sentence
+
+
+GENERIC = {"india", "indian", "state", "bank", "union", "central", "national", "global", "first", "united", "the", "small", "punjab", "western",
+           "eastern", "southern", "northern", "hindustan", "bharat", "national", "power", "infra", "cement", "motors", "auto", "tech", "software"}
 
 
 def _short(name: str) -> str:
@@ -222,7 +229,7 @@ def bases(doc: Dict[str, Any], facts: Any) -> List[str]:
     basis = measures.BASIS_NET_PROFIT
     if basis not in meth:
         out.append(f"meth: does not name the net profit's basis ({basis!r})")
-    first = next((s for s in secs if s["key"] not in ("meth", "gloss") and re.search(r"(?:net )?profit[^.]{0,60}₹\s?[\d,]+", text_of(s.get("body_html") or ""))), None)
+    first = next((s for s in secs if s["key"] not in ("meth", "gloss") and PROFIT_FIGURE.search(text_of(s.get("body_html") or ""))), None)
     if first and basis not in text_of((first.get("lead") or "") + " " + (first.get("body_html") or "")):
         out.append(f"{first['key']}: the report's first profit figure does not name its basis ({basis!r})")
 
@@ -231,13 +238,18 @@ def bases(doc: Dict[str, Any], facts: Any) -> List[str]:
         out.append("meth: does not name the P/E's basis (market value over the last four quarters' profit attributable to shareholders)")
     cos = facts.get("companies") or []
     pe_of = {c["symbol"]: c.get("pe_ttm") for c in cos}
-    by_name = sorted(((_short(c.get("name")).lower(), c["symbol"]) for c in cos if c.get("name")), key=lambda x: -len(x[0]))
+    names = [(_short(c.get("name")).lower(), c["symbol"]) for c in cos if c.get("name")]
+    # a short form a report uses ("UltraTech", "Persistent"): a name's first word, when no other company of the industry starts with it
+    firsts = Counter(n.split()[0] for n, _ in names if n)
+    names += [(n.split()[0], sym) for n, sym in names if n and firsts[n.split()[0]] == 1 and len(n.split()[0]) >= 5
+              and n.split()[0] not in GENERIC and len(n.split()) > 1]
+    by_name = sorted(names, key=lambda x: -len(x[0]))
     medians = {f"{v:.1f}" for v in [agg.get("median_pe_ttm")] + [r.get("median_pe_ttm") for r in (agg.get("split") or {}).get("rows") or []]
                if isinstance(v, (int, float))}
     allowed = {f"{v:.1f}" for v in pe_of.values() if isinstance(v, (int, float))} | medians
 
     def named(txt: str, h: str) -> Set[str]:
-        syms = set(re.findall(r'href="/stocks/([^"]+)"', h))
+        syms = {html.unescape(x) for x in re.findall(r'href="/stocks/([^"]+)"', h)}
         low = txt.lower()
         for nm, sym in by_name:
             if nm and re.search(r"(?<![a-z])" + re.escape(nm) + r"(?![a-z])", low):
@@ -265,17 +277,41 @@ def bases(doc: Dict[str, Any], facts: Any) -> List[str]:
                 if got.replace("-", "–") != exp:
                     out.append(f"{s['key']}: P/E of {row_txt[0]} written {row_txt[col]!r}; on the report's basis (pe_ttm) it is {exp}")
         plain_h = re.sub(r"<table[\s\S]*?</table>", " ", h)
-        for sent in SENTENCE.findall(plain_h):
-            t = text_of(sent)
-            if "P/E" not in t and "earnings" not in t and "profit" not in t:
+        # in "Company snapshots" a sentence without a company name is about the company its heading names (task #766: "P/E 84.1×" under
+        # Torrent Pharmaceuticals' heading passed as any company's figure)
+        blocks = re.split(r"(<h3[^>]*>[\s\S]*?</h3>)", plain_h) if s["key"] == "cos" else [plain_h]
+        current: Set[str] = set()
+        for blk in blocks:
+            if blk.startswith("<h3"):
+                current = named(text_of(blk), blk)
                 continue
-            for rx in PE_TEXT:
-                for m in rx.finditer(t):
-                    v = f"{float(m.group(1)):.1f}"
-                    syms = named(t, sent)
-                    ok = ({f"{pe_of[x]:.1f}" for x in syms if isinstance(pe_of.get(x), (int, float))} | medians) if syms else allowed
-                    if v not in ok:
-                        out.append(f"{s['key']}: P/E {m.group(0)!r} is not on the report's basis (pe_ttm) for {sorted(syms) or 'any company'} (…{t[:140]}…)")
+            for sent in SENTENCE.findall(blk):
+                t = text_of(sent)
+                if "P/E" not in t and "earnings" not in t and "profit" not in t:
+                    continue
+                out.extend(_pe_in_sentence(s["key"], t, sent, named, current, pe_of, medians, allowed))
+    return out
+
+
+def _pe_in_sentence(key, t, sent, named, current, pe_of, medians, allowed) -> List[str]:
+    """Every P/E written in one sentence must be the pe_ttm of a company it names (else of the company its heading names), or a median."""
+    out = []
+    for rx in PE_TEXT:
+        for m in rx.finditer(t):
+            v = f"{float(m.group(1)):.1f}"
+            syms = named(t, sent) or set(current)
+            ok = ({f"{pe_of[x]:.1f}" for x in syms if isinstance(pe_of.get(x), (int, float))} | medians) if syms else allowed
+            if v not in ok:
+                out.append(f"{key}: P/E {m.group(0)!r} is not on the report's basis (pe_ttm) for {sorted(syms) or 'any company'} (…{t[:140]}…)")
+    return out
+
+
+def bases_rest(doc: Dict[str, Any], facts: Any) -> List[str]:
+    out: List[str] = []
+    agg = facts.get("aggregate") or {}
+    secs = doc["sections"]
+    meth = text_of(next((s.get("body_html") or "" for s in secs if s["key"] == "meth"), ""))
+    cos = facts.get("companies") or []
 
     # point 3: the split adds up
     split = agg.get("split")
@@ -332,6 +368,12 @@ def bases(doc: Dict[str, Any], facts: Any) -> List[str]:
     return out
 
 
+def nested(doc: Dict[str, Any]) -> List[str]:
+    """A live figure mark inside another (the converter run twice over a marked report) fills wrongly: an error."""
+    return [f"{s['key']}: a live figure mark inside another mark (run scripts/deep_report_live.py with --fresh)"
+            for s in doc["sections"] if re.search(r'<span class="lv"[^>]*>[^<]*<span class="lv"', (s.get("lead") or "") + (s.get("body_html") or ""))]
+
+
 def _rows_html(table_html: str) -> List[str]:
     return re.findall(r"<tr[\s\S]*?</tr>", table_html)
 
@@ -347,7 +389,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     errors += audit_numbers(doc, facts)
     live_errors, marks = live_marks(doc, facts)
     errors += live_errors
-    errors += bases(doc, facts)
+    errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc)
     if not marks:
         warns.append("warn: no live figure marks: its prices and returns stay as written (scripts/deep_report_live.py marks them)")
     stats = {"sections": len(doc["sections"]), "live_marks": marks, "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),
