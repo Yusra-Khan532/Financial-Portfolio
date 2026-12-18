@@ -108,16 +108,16 @@
   },
   {
    "company": "bsnl",
-   "measure": "revenue",
-   "label": "Total revenue",
-   "period": "FY24",
-   "period_end": "2024-03-31",
-   "value": 19481,
+   "measure": "operating_income",
+   "label": "Total operating income (consolidated)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 20912,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatSancharNigamLimited_February%2025_%202025_RR_363438.html",
-   "page": null,
-   "quote": "BSNL’s total revenue increased to Rs 19,481 crore in FY24 (FY23: Rs 19,115 crore; FY22: Rs 16,749 crore)"
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120905_Bharat_Sanchar_Nigam_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 19,348 20,912 5,026"
   },
   {
    "company": "sdil",
@@ -167,9 +167,9 @@
    "value": 76130,
    "unit": "towers",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AltiusTelecomInfrastructureTrust_December%2030_%202025_RR_385630.html",
-   "page": null,
-   "quote": "As of September 30, 2025, EDIPL had around 76,130 telecom towers across India, with tenancies contracted with all major MNOs."
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 2,
+   "quote": "With the acquisition of EDIPL’s business, having 76,130 towers as on September 30, 2025, ATIT has become a strong market player in Indian telecom tower market"
   },
   {
    "company": "edipl",
@@ -186,29 +186,16 @@
   },
   {
    "company": "ttsl",
-   "measure": "revenue",
-   "label": "Consolidated revenue (Tata Tele)",
+   "measure": "operating_income",
+   "label": "Total operating income (standalone)",
    "period": "FY2025",
    "period_end": "2025-03-31",
-   "value": 3629,
+   "value": 2321,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataTeleservicesLimited_October%2029_%202025_RR_380309.html",
-   "page": null,
-   "quote": "Consolidated revenue stood at Rs 3,629 crore and operating margin was healthy at 34.6% for fiscal 2025"
-  },
-  {
-   "company": "ttsl",
-   "measure": "net_profit",
-   "label": "Profit after tax (Tata Tele)",
-   "period": "FY2025",
-   "period_end": "2025-03-31",
-   "value": -1653,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataTeleservicesLimited_October%2029_%202025_RR_380309.html",
-   "page": null,
-   "quote": "Revenue Rs crore 3629 3294 Profit after tax (PAT) Rs crore -1653 -1606"
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121033_Tata_Teleservices_Limited.pdf",
+   "page": 2,
+   "quote": "Total operating income (TOI) increased by 9% to ₹2,321 crore in FY25 from ₹2,128 crore in FY24."
   },
   {
    "company": "svarn",

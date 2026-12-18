@@ -452,54 +452,41 @@
   {
    "company": "agilus",
    "measure": "revenue",
-   "label": "Revenue (Crisil Ratings)",
-   "period": "FY2025",
-   "period_end": "2025-03-31",
-   "value": 1402,
+   "label": "Revenue, gross (Fortis Healthcare annual report 2025-26, as filed on BSE)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 1527,
    "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
-   "page": null,
-   "quote": "Key Financial Indicators As on/for the period ended March 31 Unit 2025 2024 Revenue Rs crore 1402 1371"
+   "source_kind": "annual_report",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/80e836f9-7a41-4d29-bf51-ce3cdf10da5a.pdf",
+   "page": 201,
+   "quote": "For FY 2025-26, Agilus reported revenues of INR 1,527 Crores, compared to INR 1,407 Crores in in FY 2024-25"
   },
   {
    "company": "agilus",
    "measure": "net_profit",
-   "label": "Reported profit after tax (Crisil Ratings)",
-   "period": "FY2025",
-   "period_end": "2025-03-31",
-   "value": 170,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
-   "page": null,
-   "quote": "Reported profit after tax (PAT) Rs crore 170 67"
+   "label": "Profit after taxation, standalone (Fortis Healthcare annual report 2025-26, Form AOC-1, ₹ in lakhs)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 8442.61,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/80e836f9-7a41-4d29-bf51-ce3cdf10da5a.pdf",
+   "page": 77,
+   "quote": "Agilus Diagnostics Limited 31-Mar-26 12-May-11 INR 1.00 7,844.07 1,38,872.75 1,76,319.83 29,603.01 78,670.61 97,173.45 10,533.75 2,091.14 8,442.61 3,569.07 89.18%"
   },
   {
    "company": "yashoda",
    "measure": "revenue",
-   "label": "Revenue, consolidated (Crisil Ratings)",
-   "period": "FY2024",
-   "period_end": "2024-03-31",
-   "value": 2146,
+   "label": "Total operating income, consolidated (CareEdge rationale on its then subsidiary Graviti Pharmaceuticals, 22 Dec 2023)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 1674,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
-   "page": null,
-   "quote": "Key Financial Indicators (consolidated) As on / for the period ended March 31 Unit 2024 2023 Revenue Rs crore 2146"
-  },
-  {
-   "company": "yashoda",
-   "measure": "net_profit",
-   "label": "Profit after tax, consolidated (Crisil Ratings)",
-   "period": "FY2024",
-   "period_end": "2024-03-31",
-   "value": 422,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore 422 304"
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202312141233_Graviti_Pharmaceuticals_Private_Limited.pdf",
+   "page": 2,
+   "quote": "For FY23, at consolidated level, the company reported total operating income (TOI) of ₹1,674 crore with PBILDT margin of about 29%."
   }
  ]
 }
