@@ -40,13 +40,13 @@
     "ownership": [
      "subsidiary_of_listed_group"
     ],
-    "parent": "Reliance Industries Limited (listed)",
+    "parent": "Reliance Industries Limited (listed); its figures are from the parent's Integrated Annual Report 2025-26",
     "what": "Runs Reliance's retail business: grocery, consumer electronics, fashion and lifestyle stores and their online shops.",
     "aliases": [
      "Reliance Retail",
      "RRVL"
     ],
-    "site": "relianceretail.com"
+    "site": "rilstaticasset.akamaized.net"
    },
    {
     "key": "zepto",
@@ -80,24 +80,6 @@
      "Infiniti Retail"
     ],
     "site": null
-   },
-   {
-    "key": "lulu",
-    "name": "Lulu International Shopping Malls Private Limited",
-    "cin": null,
-    "basic_industry": "Diversified Retail",
-    "ownership": [
-     "foreign_owned",
-     "private"
-    ],
-    "parent": "Lulu Group, headquartered in Abu Dhabi",
-    "what": "Owns and runs Lulu malls and Lulu hypermarkets in India, earning from its own stores and from leasing mall space.",
-    "aliases": [
-     "Lulu International",
-     "Lulu Malls",
-     "Lulu Hypermarket"
-    ],
-    "site": null
    }
   ],
   "figures": [
@@ -109,10 +91,10 @@
     "period_end": "2026-03-31",
     "value": 327143,
     "unit": "₹ crore",
-    "source_kind": "listed_debt_results",
-    "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
-    "page": 17,
-    "quote": "Revenue from operations 3,27,143 2,90,979"
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Revenue from Operations 3,27,143 2,90,979"
    },
    {
     "company": "rrvl",
@@ -122,10 +104,10 @@
     "period_end": "2025-03-31",
     "value": 290979,
     "unit": "₹ crore",
-    "source_kind": "listed_debt_results",
-    "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
-    "page": 17,
-    "quote": "Revenue from operations 3,27,143 2,90,979"
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Revenue from Operations 3,27,143 2,90,979"
    },
    {
     "company": "rrvl",
@@ -135,10 +117,10 @@
     "period_end": "2026-03-31",
     "value": 13732,
     "unit": "₹ crore",
-    "source_kind": "listed_debt_results",
-    "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
-    "page": 17,
-    "quote": "Net Profit Attributable to: (a) Owners of the Company 13,732 12,289"
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "a) Owners of the Company 13,732 12,289"
    },
    {
     "company": "rrvl",
@@ -148,10 +130,10 @@
     "period_end": "2025-03-31",
     "value": 12289,
     "unit": "₹ crore",
-    "source_kind": "listed_debt_results",
-    "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
-    "page": 17,
-    "quote": "Net Profit Attributable to: (a) Owners of the Company 13,732 12,289"
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "a) Owners of the Company 13,732 12,289"
    },
    {
     "company": "zepto",
@@ -245,56 +227,17 @@
     "quote": "The total number of stores increased to 564 in FY25 from 490 in FY24"
    },
    {
-    "company": "lulu",
-    "measure": "revenue",
-    "label": "Operating income, FY26 provisional, consolidated (₹6,308.2 crore)",
-    "period": "FY26",
-    "period_end": "2026-03-31",
-    "value": 6308.2,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144317",
-    "page": 4,
-    "quote": "Operating income 5,448.5 6,308.2"
-   },
-   {
-    "company": "lulu",
-    "measure": "op_margin",
-    "label": "OPBDIT over operating income, FY26 provisional, consolidated",
-    "period": "FY26",
-    "period_end": "2026-03-31",
-    "value": 14.7,
-    "unit": "%",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144317",
-    "page": 4,
-    "quote": "OPBDIT/OI 13.3% 14.7%"
-   },
-   {
-    "company": "lulu",
-    "measure": "hypermarkets",
-    "label": "Standalone hypermarkets in India",
-    "period": "Jul 2026",
-    "period_end": "2026-07-21",
-    "value": 17,
-    "unit": "hypermarkets",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144317",
-    "page": 1,
-    "quote": "Apart from this, it operates 17 standalone hypermarkets across India."
-   },
-   {
     "company": "rrvl",
     "measure": "purchases_stock_in_trade",
-    "label": "Purchases of stock-in-trade, FY26, consolidated (₹2,81,500 crore)",
+    "label": "Purchase of stock-in-trade, FY26, consolidated (₹2,81,500 crore)",
     "period": "FY26",
     "period_end": "2026-03-31",
     "value": 281500,
     "unit": "₹ crore",
-    "source_kind": "listed_debt_results",
-    "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
-    "page": 17,
-    "quote": "(b) Purchases of Stock-in-Trade 2,81,500 2,43 ,675"
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Purchase of Stock-in-Trade 2,81,500 2,43,675"
    },
    {
     "company": "rrvl",
@@ -304,10 +247,10 @@
     "period_end": "2026-03-31",
     "value": 4488,
     "unit": "₹ crore",
-    "source_kind": "listed_debt_results",
-    "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
-    "page": 17,
-    "quote": "(d) Employee benefits expense 4,488 4,122"
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Employee Benefits Expense 4,488 4,122"
    },
    {
     "company": "rrvl",
@@ -317,10 +260,10 @@
     "period_end": "2026-03-31",
     "value": 14597,
     "unit": "₹ crore",
-    "source_kind": "listed_debt_results",
-    "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
-    "page": 17,
-    "quote": "(g) Other expenses 14,597 14 ,940"
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Other Expenses 14,597 14,940"
    },
    {
     "company": "zepto",
@@ -395,9 +338,9 @@
     "period_end": "2026-03-31",
     "value": 370026,
     "unit": "₹ crore",
-    "source_kind": "listed_debt_results",
-    "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
-    "page": 17,
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
     "quote": "Value of Sales & Services (Revenue) 3,70,026 3,30,870"
    },
    {
@@ -408,10 +351,10 @@
     "period_end": "2026-03-31",
     "value": 42883,
     "unit": "₹ crore",
-    "source_kind": "listed_debt_results",
-    "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
-    "page": 17,
-    "quote": "Less : GST Recovered 42,883 39 ,891"
+    "source_kind": "annual_report",
+    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+    "page": 145,
+    "quote": "Less: GST Recovered 42,883 39,891"
    }
   ],
   "totals": [],

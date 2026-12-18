@@ -3,7 +3,7 @@
  "industry": "Consumer Durables",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T09:59:13+00:00",
+ "fetched_at": "2026-12-18T12:53:56+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -31,214 +31,8 @@
  "unlisted": {
   "doc_id": "A-I-consumer-durables--consumer-durables",
   "checked_on": "2026-12-18",
-  "companies": [
-   {
-    "key": "joyalukkas",
-    "name": "Joyalukkas India Limited",
-    "cin": null,
-    "basic_industry": "Gems, Jewellery And Watches",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "A jewellery retailer promoted by Mr. Alukkas Varghese Joy and family, selling gold, silver, diamond, platinum and studded jewellery through 111 showrooms as of February 2026.",
-    "aliases": [
-     "Joyalukkas",
-     "Joyalukkas India"
-    ],
-    "site": null
-   },
-   {
-    "key": "daikin_india",
-    "name": "Daikin Airconditioning India Private Limited",
-    "cin": null,
-    "basic_industry": "Household Appliances",
-    "ownership": [
-     "foreign_owned"
-    ],
-    "parent": "Daikin Industries Ltd, Japan",
-    "what": "A wholly owned subsidiary of Japan's Daikin Industries that makes and sells room air conditioners, VRV systems, packaged ACs, chillers and commercial refrigeration under the Daikin brand.",
-    "aliases": [
-     "Daikin India",
-     "Daikin Airconditioning India"
-    ],
-    "site": null
-   },
-   {
-    "key": "hafele_india",
-    "name": "Hafele India Private Limited",
-    "cin": null,
-    "basic_industry": "Furniture, Home Furnishing",
-    "ownership": [
-     "foreign_owned"
-    ],
-    "parent": "Hafele Holding GmbH, Germany",
-    "what": "A wholly owned subsidiary of Germany's Hafele group that sells kitchen and furniture fittings, architectural hardware, sanitary fittings, built-in appliances and lighting.",
-    "aliases": [
-     "Hafele India",
-     "Häfele India"
-    ],
-    "site": null
-   }
-  ],
-  "figures": [
-   {
-    "company": "joyalukkas",
-    "measure": "operating_income",
-    "label": "Operating income, FY2026 (standalone, audited)",
-    "period": "FY2026",
-    "period_end": "2026-03-31",
-    "value": 24409.0,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145570",
-    "page": 2,
-    "quote": "Operating income (Rs. crore) 20,213.4 24,409.0"
-   },
-   {
-    "company": "joyalukkas",
-    "measure": "operating_income_prev",
-    "label": "Operating income, FY2025 (standalone, audited)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 20213.4,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145570",
-    "page": 2,
-    "quote": "Operating income (Rs. crore) 20,213.4 24,409.0"
-   },
-   {
-    "company": "joyalukkas",
-    "measure": "pat",
-    "label": "Profit after tax, FY2026 (standalone, audited)",
-    "period": "FY2026",
-    "period_end": "2026-03-31",
-    "value": 3367.0,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145570",
-    "page": 2,
-    "quote": "PAT (Rs. crore) 1,690.8 3,367.0"
-   },
-   {
-    "company": "joyalukkas",
-    "measure": "opbdit_margin",
-    "label": "OPBDIT/OI, FY2026",
-    "period": "FY2026",
-    "period_end": "2026-03-31",
-    "value": 21.0,
-    "unit": "%",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145570",
-    "page": 2,
-    "quote": "OPBDIT/OI (%) 13.4% 21.0%"
-   },
-   {
-    "company": "joyalukkas",
-    "measure": "showrooms",
-    "label": "Showrooms, as of February 2026",
-    "period": "Feb 2026",
-    "period_end": "2026-02-28",
-    "value": 111,
-    "unit": "showrooms",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145570",
-    "page": 1,
-    "quote": "operates through its wide network of 111 showrooms as of February 2026"
-   },
-   {
-    "company": "daikin_india",
-    "measure": "operating_income",
-    "label": "Operating income, FY2025 (consolidated, provisional)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 10361.2,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137186",
-    "page": 4,
-    "quote": "Operating income 8,190.0 10,361.2"
-   },
-   {
-    "company": "daikin_india",
-    "measure": "operating_income_prev",
-    "label": "Operating income, FY2024 (consolidated, audited)",
-    "period": "FY2024",
-    "period_end": "2024-03-31",
-    "value": 8190.0,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137186",
-    "page": 4,
-    "quote": "Operating income 8,190.0 10,361.2"
-   },
-   {
-    "company": "daikin_india",
-    "measure": "pat",
-    "label": "Profit after tax, FY2025 (consolidated, provisional)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 520.8,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137186",
-    "page": 4,
-    "quote": "PAT 309.2 520.8"
-   },
-   {
-    "company": "daikin_india",
-    "measure": "opbdit_margin",
-    "label": "OPBDIT/OI, FY2025",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 10.6,
-    "unit": "%",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137186",
-    "page": 4,
-    "quote": "OPBDIT/OI 9.1% 10.6%"
-   },
-   {
-    "company": "hafele_india",
-    "measure": "operating_income",
-    "label": "Operating income, CY2025 (standalone, audited)",
-    "period": "CY2025",
-    "period_end": "2025-12-31",
-    "value": 1267.0,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143317",
-    "page": 4,
-    "quote": "Operating income (OI) 1,254.5 1,267.0"
-   },
-   {
-    "company": "hafele_india",
-    "measure": "pat",
-    "label": "Profit after tax, CY2025 (standalone, audited)",
-    "period": "CY2025",
-    "period_end": "2025-12-31",
-    "value": 15.7,
-    "unit": "₹ crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143317",
-    "page": 4,
-    "quote": "PAT 51.7 15.7"
-   },
-   {
-    "company": "hafele_india",
-    "measure": "opbdit_margin",
-    "label": "OPBDIT/OI, CY2025",
-    "period": "CY2025",
-    "period_end": "2025-12-31",
-    "value": 5.4,
-    "unit": "%",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143317",
-    "page": 4,
-    "quote": "OPBDIT/OI 9.0% 5.4%"
-   }
-  ],
+  "companies": [],
+  "figures": [],
   "totals": [],
   "status": "ok",
   "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
@@ -247,10 +41,21 @@
   "listed_twice": [],
   "companies": 308,
   "companies_100cr_plus": 187,
-  "total_value_cr": 1645522,
-  "total_value_text": "16,45,522",
+  "total_value_cr": 1644525,
+  "total_value_text": "16,44,525",
   "top5_share_pct": 56.8,
   "top10_share_pct": 70.0,
+  "total_value_cr_with_overlap": 1645522,
+  "total_value_text_with_overlap": "16,45,522",
+  "overlap": [
+   {
+    "leave_out": "BUTTERFLY",
+    "inside": "CROMPTON",
+    "why": "Butterfly Gandhimathi Appliances is a subsidiary of Crompton Greaves Consumer Electricals (75.00%): Crompton's consolidated results and its market value include it.",
+    "source": "Butterfly Gandhimathi Appliances' Annual Report 2025-26, notes 3.12.3-3.12.4 ('Crompton Greaves Consumer Electricals Limited (Holding Company) 1,34,09,663 ... 75.00%'): https://butterflyindia.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf; found by A3 batch 6 (task #846)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
   "median_pe": 24.3,
   "median_pb": 2.9,
   "median_roe": 11.5,
@@ -261,8 +66,8 @@
   "median_return_1y": -7.7,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 39.9,
-  "with_pe_ttm": 42,
+  "median_pe_ttm": 34.2,
+  "with_pe_ttm": 52,
   "rose_1y": 61,
   "fell_1y": 94,
   "with_return_1y": 155,
@@ -348,10 +153,46 @@
     "differs_pct": -2.7
    },
    {
+    "symbol": "RELAXO",
+    "pe_stored": 34.63,
+    "pe_ttm": 33.84,
+    "differs_pct": 2.3
+   },
+   {
+    "symbol": "IFBIND",
+    "pe_stored": 32.39,
+    "pe_ttm": 33.27,
+    "differs_pct": -2.6
+   },
+   {
     "symbol": "ORIENTELEC",
     "pe_stored": 30.56,
     "pe_ttm": 31.87,
     "differs_pct": -4.1
+   },
+   {
+    "symbol": "SINGERIND",
+    "pe_stored": 24.27,
+    "pe_ttm": 23.51,
+    "differs_pct": 3.2
+   },
+   {
+    "symbol": "502865",
+    "pe_stored": 38.46,
+    "pe_ttm": 43.4,
+    "differs_pct": -11.4
+   },
+   {
+    "symbol": "SUPERHOUSE",
+    "pe_stored": 17.51,
+    "pe_ttm": 18.44,
+    "differs_pct": -5.0
+   },
+   {
+    "symbol": "AUSOMENT",
+    "pe_stored": 7.19,
+    "pe_ttm": 6.73,
+    "differs_pct": 6.8
    }
   ],
   "split": {
@@ -360,12 +201,12 @@
    "rows": [
     {
      "label": "Gems, Jewellery And Watches",
-     "companies": 112,
-     "value_cr": 638602,
-     "value_text": "6,38,602",
+     "companies": 113,
+     "value_cr": 638621,
+     "value_text": "6,38,621",
      "share_of_value_pct": 38.8,
      "median_pe_ttm": 19.6,
-     "with_pe_ttm": 17,
+     "with_pe_ttm": 18,
      "symbols": [
       "TITAN",
       "KALYANKJIL",
@@ -452,6 +293,7 @@
       "531887",
       "530675",
       "540269",
+      "542034",
       "539884",
       "541338",
       "521210",
@@ -507,11 +349,11 @@
     {
      "label": "Household Appliances",
      "companies": 26,
-     "value_cr": 301293,
-     "value_text": "3,01,293",
+     "value_cr": 300295,
+     "value_text": "3,00,295",
      "share_of_value_pct": 18.3,
-     "median_pe_ttm": 53.3,
-     "with_pe_ttm": 8,
+     "median_pe_ttm": 42.0,
+     "with_pe_ttm": 14,
      "symbols": [
       "LGEINDIA",
       "VOLTAS",
@@ -540,7 +382,9 @@
       "505840",
       "544170"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "BUTTERFLY"
+     ]
     },
     {
      "label": "Consumer Electronics",
@@ -584,8 +428,8 @@
      "value_cr": 50732,
      "value_text": "50,732",
      "share_of_value_pct": 3.1,
-     "median_pe_ttm": 53.6,
-     "with_pe_ttm": 1,
+     "median_pe_ttm": 43.7,
+     "with_pe_ttm": 2,
      "symbols": [
       "METROBRAND",
       "BATAINDIA",
@@ -722,8 +566,8 @@
      "value_cr": 16253,
      "value_text": "16,253",
      "share_of_value_pct": 1.0,
-     "median_pe_ttm": 54.4,
-     "with_pe_ttm": 1,
+     "median_pe_ttm": 64.1,
+     "with_pe_ttm": 2,
      "symbols": [
       "SAFARI",
       "VIPIND",
@@ -763,8 +607,8 @@
      "value_cr": 6691,
      "value_text": "6,691",
      "share_of_value_pct": 0.4,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
+     "median_pe_ttm": 18.4,
+     "with_pe_ttm": 1,
      "symbols": [
       "MAYURUNIQ",
       "BIL",
@@ -863,9 +707,9 @@
     },
     {
      "label": "Not classified",
-     "companies": 9,
-     "value_cr": 17866,
-     "value_text": "17,866",
+     "companies": 8,
+     "value_cr": 17847,
+     "value_text": "17,847",
      "share_of_value_pct": 1.1,
      "median_pe_ttm": 92.5,
      "with_pe_ttm": 1,
@@ -876,7 +720,6 @@
       "540252",
       "544683",
       "GOENKA",
-      "542034",
       "531613",
       "541771"
      ],
@@ -2167,10 +2010,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 232.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.08,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -2266,11 +2114,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Footwear",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 186.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 33.84,
+   "pe_stored_vs_ttm_pct": 2.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.4
   },
   {
@@ -2545,11 +2398,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 148.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 33.27,
+   "pe_stored_vs_ttm_pct": -2.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.3
   },
   {
@@ -2692,10 +2550,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 2.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 1494.12,
+   "pe_stored_vs_ttm_pct": 1.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -3075,8 +2938,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -27.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3245,10 +3113,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 109.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.69,
+   "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -4265,7 +4138,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": null
   },
   {
    "symbol": "UTSSAV",
@@ -4557,8 +4430,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -6884.32,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4986,11 +4864,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 21.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.51,
+   "pe_stored_vs_ttm_pct": 3.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5118,11 +5001,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Household Appliances",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 10.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 43.4,
+   "pe_stored_vs_ttm_pct": -11.4,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6108,11 +5996,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Leather And Leather Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 10.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.44,
+   "pe_stored_vs_ttm_pct": -5.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6240,11 +6133,16 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Gems, Jewellery And Watches",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 26.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.73,
+   "pe_stored_vs_ttm_pct": 6.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6306,10 +6204,15 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Plastic Products - Consumer",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 2.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 73.89,
+   "pe_stored_vs_ttm_pct": -1.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -9874,7 +9777,7 @@
    "nse_sector": "Consumer Discretionary",
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
-   "basic_industry": null,
+   "basic_industry": "Gems, Jewellery And Watches",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,

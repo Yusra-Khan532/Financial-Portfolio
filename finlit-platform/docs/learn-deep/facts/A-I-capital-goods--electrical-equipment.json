@@ -139,7 +139,7 @@
    {
     "company": "goldi",
     "measure": "revenue",
-    "label": "Operating income, Goldi group consolidated (Key financial indicators)",
+    "label": "Operating income, Goldi group consolidated (Key financial indicators) (read 18 Dec 2026 18:10 IST)",
     "period": "FY25",
     "period_end": "2025-03-31",
     "value": 3430.1,
@@ -152,7 +152,7 @@
    {
     "company": "goldi",
     "measure": "revenue_9m",
-    "label": "Operating income, Goldi group consolidated, nine months (Key financial indicators)",
+    "label": "Operating income, Goldi group consolidated, nine months (Key financial indicators) (read 18 Dec 2026 18:10 IST)",
     "period": "9M FY26 (Apr-Dec 2025)",
     "period_end": "2025-12-31",
     "value": 5043.8,
@@ -165,7 +165,7 @@
    {
     "company": "goldi",
     "measure": "net_profit",
-    "label": "Profit after tax, Goldi group consolidated",
+    "label": "Profit after tax, Goldi group consolidated (read 18 Dec 2026 18:10 IST)",
     "period": "FY25",
     "period_end": "2025-03-31",
     "value": 145.9,
@@ -284,7 +284,7 @@
     "symbol": "IWEL",
     "into": "INOXWIND",
     "why": "Inox Wind Energy was merged into Inox Wind (effective 13 Jun 2025); its results stop at Jan-Mar 2025.",
-    "source": "Inox Wind Energy's disclosure of the scheme's effective date, NSE, 13 Jun 2025: https://nsearchives.nseindia.com/corporate/IWEL_13062025223553_IWEL_Disclosure_Effective_Date.pdf"
+    "source": "Inox Wind's Annual Report 2025-26, page 108 ('the Scheme became effective from 13th June 2025'), on its own site: https://inoxwind.com/uploads/2026/9/639238782788619842_Inox-Wind-Limited_Annual-Report0109.pdf"
    }
   ],
   "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
@@ -295,13 +295,13 @@
     "leave_out": "WAAREERTL",
     "inside": "WAAREEENER",
     "why": "Waaree Renewable Technologies is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-    "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"
+    "source": "Waaree Renewable Technologies' own results filing, page 1 ('(A subsidiary of Waaree Energies Limited)'), on its own site: https://waareertl.com/upload/media/outcome_1792560934.pdf"
    },
    {
     "leave_out": "WAAREEINDO",
     "inside": "WAAREEENER",
     "why": "Indosolar is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-    "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"
+    "source": "Indosolar's own Annual Report 2025-26, page 2 ('A Subsidiary of Waaree Energies Limited') and page 61, on its own site: https://www.indosolar.co.in/upload/media/17th_annual_report_1786440999.pdf"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
