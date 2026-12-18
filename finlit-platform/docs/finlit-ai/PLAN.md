@@ -138,6 +138,10 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
-- [ ] D1 portfolio exposure answers
+- [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
+  Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
+  customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the
+  valued portfolio, each figure with its quarter or report and page, or said to have none; no model, no job, no table, nothing cached. Open: the
+  live check signed in; funds and ETFs looked through (mine.py's disclosure files) as a next step
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
