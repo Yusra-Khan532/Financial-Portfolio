@@ -164,7 +164,7 @@ describe("task #714: the Deck wall page", () => {
     fireEvent.click(within(dlg).getByRole("button", { name: "Open investor presentation" }));   // shown in place from FinLit's copy
     expect(dlg.querySelector("iframe")!.getAttribute("src")).toContain("/api/concalls/file?link=" + encodeURIComponent("https://nsearchives.nseindia.in/corporate/p1.pdf"));
     expect(within(dlg).getByRole("link", { name: "Company report →" }).getAttribute("href")).toBe("/stocks/S001");
-    expect(within(dlg).getByRole("link", { name: "News sentiments" }).getAttribute("href")).toBe("/timeline/S001");
+    expect(within(dlg).getByRole("link", { name: "News & filings" }).getAttribute("href")).toBe("/news?co=S001&range=90");   // task #752: News sentiments is part of /news
     fireEvent.keyDown(dlg, { key: "Escape" });
     fireEvent.click(cardOf("Company 000"));
     const d2 = await screen.findByRole("dialog");

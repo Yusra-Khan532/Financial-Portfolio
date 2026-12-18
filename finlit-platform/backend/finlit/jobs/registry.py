@@ -181,6 +181,30 @@ FEED_CHECK_HOURS = TimeRule(_feed_check_hours, _feed_check_hours_next, "starts o
                             "sector job's hours")
 
 
+# Task #768 (FinLit AI plan C2, filing-day updates): the evening job that reads a new filing at once starts only outside market hours (Monday to
+# Friday 09:15 to 15:30 IST: nothing new slows the site then) and never in the sector job's hours (03:30 to 07:30, and its weekend nights).
+def _filing_hours(t: datetime) -> bool:
+    if t.weekday() < 5 and (9, 15) <= (t.hour, t.minute) < (15, 30):
+        return False
+    return not _sector_hours(t)
+
+
+def _filing_hours_next(t: datetime) -> datetime:
+    if _filing_hours(t):
+        return t
+    step = t.replace(second=0, microsecond=0)
+    step += timedelta(minutes=5 - step.minute % 5)
+    for _ in range(3 * 24 * 12):            # the next allowed 5-minute mark (the hours all start on one); never more than a weekend away
+        if _filing_hours(step):
+            return step
+        step += timedelta(minutes=5)
+    return step
+
+
+FILING_HOURS = TimeRule(_filing_hours, _filing_hours_next, "starts only outside market hours (Monday to Friday 09:15 to 15:30 IST) and outside the "
+                        "sector job's hours (03:30 to 07:30, and its weekend nights)")
+
+
 # Global Desk Part 14a (task #590): the factor statistics are dispatched on weekday nights only, Monday to Friday from 23:00 IST until 03:30 the next
 # morning, so the sector job keeps its mornings (from 03:30) and its weekend nights (Saturday 23:00 to Monday 03:30) to itself (section 4b).
 def _weekday_nights(t: datetime) -> bool:
@@ -317,7 +341,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 LIMIT_POLICY: Dict[str, str] = {
     "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
-    "ai-h2h-check": "fixed: ends in a second when the set is not due; when due, one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 19 minutes for 13 prompts and 38 for all 26 (limit 45); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
+    "ai-h2h-check": "fixed: ends in a second when the set is not due; when due (only in the quiet hours, 21:30 to 08:30 IST, since B8 grew the set to 100 prompts), one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 145 minutes for all 100 and about 60 at the usual 35 s an answer (limit 150); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
     "eod-candles": "fixed: two downloads and two inserts, done in a minute; a run stopped at its limit stored nothing half-way (each exchange's file is one statement) and the probe asks again 10 minutes later",
     "ath": "deadline: stops itself after --max-minutes 8 (limit 12)",
@@ -618,7 +642,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "any job waiting for it; at once for a deploy, or for a waiting job that is late, near its promise or in its deadline hours; stops downloading at 85% disk (the disk ladder, after the 82% alert); resumable (progress: /api/jobs/doc-history)"),
         # task #566: FinLit AI's head-to-head set re-run by the server (finlit/ask/irisjob.py). Daily; it asks the model only when the set changed or
         # its last run is 7 days old, so most days it ends in a second
-        Job("ai-h2h-check", ("run-h2h-check",), cls="light", priority=72, max_runtime_min=45, weight_mb=300, stall_min=15, windows=(W("NIGHT", 20),),
+        Job("ai-h2h-check", ("run-h2h-check",), cls="light", priority=72, max_runtime_min=150, weight_mb=300, stall_min=15, windows=(W("NIGHT", 20),),
             sla=Sla("hours", 192), catchup=True, max_attempts=3, probe="ai-h2h-check", min_gap_min=30,
             what="FinLit AI's head-to-head set (task #566): its prompts asked through the site's own question path with the Answer check on (no "
                  "allowance used, nothing cached or remembered) and scored, only when the set changed or the last run is 7 days old (then at any hour, 30 min after the last try, while no other check is asking); each prompt's "
@@ -644,6 +668,17 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
                  "by keywords, keywords and meaning, the funnel and the funnel re-ranked; how often that page comes first and within six, by kind of "
                  "document, at /api/mf/status (run:eval-doc-search) with the last 26 runs' summaries; skipped without the Anthropic key"),
+        # task #768 (FinLit AI plan C2): a new results filing, presentation or transcript of the 500 largest companies read the same evening, its
+        # article written, its passages given their meaning and its industry's What changed line written; probe-driven, every 10 minutes while
+        # there is work, outside market hours and the sector job's hours (FILING_HOURS); light: no model in memory; measured 18 Dec 2026 on 30
+        # real filings of 12 companies (scripts/filing_day_measure.py): 275 MB at the peak (doc-history's PDF reader), 112 s for the run
+        Job("filing-day", ("filing-day-updates", "--max-minutes", "12", "--limit", "60"), cls="light", priority=58, max_runtime_min=20, weight_mb=300,
+            stall_min=12, time_rule=FILING_HOURS, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5, probe="filing-day", min_gap_min=10,
+            what="Filing-day updates (task #768, docs/finlit-ai/PLAN.md C2): each new results filing, investor presentation and call transcript of the "
+                 "500 largest companies read once from the exchange archive as soon as FinLit stores it (searchable by keyword at once), its passages' "
+                 "meaning and its checked article made, and one line per company and quarter written in its industry's Learn \"What changed\" with "
+                 "FinLit's own figures for that quarter; outside market hours and the sector job's hours; the time of each step kept per filing "
+                 "(/api/jobs/filing-day)"),
         # task #773 (FinLit AI plan C0, FinEdge ends 20 Dec 2026): the day's announcements counted from FinEdge, the data platform and FinLit's
         # store, every evening hour, so the switch of the Announcements dataset is decided on measured numbers; two small requests a run
         Job("filing-feed-check", ("filing-feed-check",), cls="light", priority=57, max_runtime_min=10, weight_mb=150, stall_min=8,
