@@ -31,7 +31,7 @@ from .. import flows as flows_mod
 from .. import p2a_flags
 from ..auth.routes import Ctx, admin_ctx, fail, secure_ctx
 from ..auth.service import current
-from . import access, chunker, content, figures, live, loader, tree
+from . import access, chunker, content, figures, live, loader, pack, tree
 from . import search as piece_search
 
 router = APIRouter(prefix="/api/learn")
@@ -123,7 +123,11 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
            "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
            "as_of": built.get("as_of"), "questions": built.get("questions") or []}
     if figures.has_marks(out):      # task #764 (plan A5): a deep report's price-moved figures from the night's figures (the ones FinLit AI read)
-        figures.fill_doc(out, await figures.read(conn, doc_id), built.get("as_of"))
+        figs = await figures.read(conn, doc_id)
+        figures.fill_doc(out, figs, built.get("as_of"))
+        # task #766 (the team's comparison, point 2: "Data as of 16 Dec" over figures dated 17 Dec): the page's date is the date of the figures it
+        # shows, the night's when they were filled, else the date they were written on
+        out["figures_as_of"] = (figs or {}).get("as_of") or built.get("as_of")
     return out
 
 
@@ -380,7 +384,7 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
         "view": view, "to": _published(d), "slug": d["slug"], "level": d["level"], "family": d["family"], "has_full": bool(d.get("full_report")),
         # rework point 5: one data date, the hub's and every sector-family doc's; an economy, index or tool-guide doc's figures are the pack's, dated by
         # its text (task #723), so its as-of date is the text's own and its meta line names the release and the source
-        "as_of": (live.data_date() or (max(dates) if dates else None)) if d["family"] == "A" else (doc.get("as_of") or live.data_date()),
+        "as_of": doc.get("figures_as_of") or ((live.data_date() or (max(dates) if dates else None)) if d["family"] == "A" else (doc.get("as_of") or live.data_date())),
         "refresh": d.get("refresh") or ("Nightly (Sector Pulse); text reviewed twice a year" if d["family"] == "A" else None),
         "group": content.GROUP_OF.get(d["doc_id"]) or d.get("group"),
         "reading": reading(out["sections"]), "questions": questions(doc, d) if out["ai_on"] else [], "related": related(d),
@@ -875,3 +879,37 @@ async def admin_versions(request: Request, ctx: Ctx = Depends(admin_ctx)):
                   "figures": [{"docId": r["doc_id"], "industry": r["industry"], "asOf": r["as_of"].isoformat() if r["as_of"] else None,
                                "madeAt": r["made_at"].isoformat(), "companies": r["companies"]} for r in figs]},
                  headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #766 (point 7)
+async def held_sections(conn) -> Dict[str, Any]:
+    """Every Learn section held from members now, with the open check results that hold it, and each deep report's sections as stored against
+    its file (a section of the file the page does not send, held or missing, is named). The team's comparison of 18 Dec 2026 found the Banks
+    Full report sending 15 of its 17 sections live while the same file and code send 17 locally; this says why at once."""
+    rows = await conn.fetch("SELECT doc_id, view, section_key, title, version, as_of FROM doc_section WHERE is_current AND held "
+                            "ORDER BY doc_id, view, section_no")
+    why = await conn.fetch("SELECT doc_id, view, section_key, level, rule, detail, run_at FROM check_result WHERE resolved_at IS NULL "
+                           "ORDER BY doc_id, view, section_key, level, run_at DESC")
+    reasons: Dict[Tuple[str, str, Optional[str]], List[Dict[str, Any]]] = {}
+    for r in why:
+        reasons.setdefault((r["doc_id"], r["view"], r["section_key"]), []).append(
+            {"level": r["level"], "rule": r["rule"], "detail": r["detail"], "runAt": r["run_at"].isoformat() if r["run_at"] else None})
+    held = [{"docId": r["doc_id"], "view": r["view"], "key": r["section_key"], "title": r["title"], "version": r["version"],
+             "asOf": r["as_of"].isoformat() if r["as_of"] else None,
+             "reasons": reasons.get((r["doc_id"], r["view"], r["section_key"]), [])} for r in rows]
+    deep = []
+    for doc_id in sorted(pack.deep_ids()):
+        want = [s["key"] for s in (pack.doc(doc_id, "full") or {}).get("sections") or []]
+        got = await conn.fetch("SELECT section_key, held FROM doc_section WHERE doc_id = $1 AND view = 'full' AND is_current", doc_id)
+        have = {r["section_key"]: r["held"] for r in got}
+        deep.append({"docId": doc_id, "fileSections": len(want), "sent": sum(1 for k in want if k in have and not have[k]),
+                     "held": [k for k in want if have.get(k)], "missing": [k for k in want if k not in have]})
+    return {"held": held, "deep": deep}
+
+
+@admin.get("/held")
+async def admin_held(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Task #766 (point 7): the held Learn sections with their reasons, and each deep report's sections as stored against its file."""
+    async with request.app.state.store.pool.acquire() as conn:
+        out = await held_sections(conn)
+    return _json(out, headers={"Cache-Control": "no-store"})

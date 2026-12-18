@@ -13,6 +13,10 @@ import { AskRelation } from "./AskRelation";   // task #349 PR 4: holdings-aware
 import { AskFigureCheck, safeFigureCheck, type FigureCheck } from "./AskFigureCheck";   // task #762: every figure checked
 import { AskChart } from "./AskChart";   // task #779 (D17): charts from the figures the answer read
 import { safeCharts, type AskChart as AnswerChart } from "../lib/askCharts";
+import { AskActionCard, AskClarifyChips } from "./AskActionCard";   // task #775 (D16): actions from chat and asking back
+import { isChatCommand, safeAction, safeClarify, type AskAction, type AskClarify } from "../lib/askActions";
+import { limitsFor } from "../lib/auth";
+import { RANK } from "../lib/ui";
 import { useAuth } from "../lib/auth";
 import { AskHistoryButton, AskHistoryView, AskMemoryNotice } from "./AskHistory";   // task #349 PR 2: question memory
 import { memoryApplies } from "../lib/askMemory";
@@ -81,7 +85,9 @@ type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "no
   /** Global Desk Part 20: a pre-answered story question's label (the impact card's, where it quotes one) */
   tag?: string;
   /** task #779 (D17): charts drawn from the figures this answer's own tools returned, with their source and date */
-  charts?: AnswerChart[] };
+  charts?: AnswerChart[];
+  /** task #775 (D16): an action FinLit AI proposes, done only when the member presses its button; a clarifying question's one-tap choices */
+  action?: AskAction; clarify?: AskClarify };
 type View = "home" | "segments" | "topic" | "company" | "chat" | "history" | "saved" | "funds" | "discovery";
 
 let indexPromise: Promise<SearchIndex> | null = null;
@@ -324,7 +330,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   /** Task #138 (founder, 14 Nov 2026): no language model. A listed question answers at once: a general one from its written answer, a company one from
    *  that company's own FinLit figures. Anything else typed is matched against the listed questions and the closest ones are offered. */
   /** A question the listed answers do not cover: FinLit AI reads FinLit's own data as this member and the answer streams into the last bubble. */
-  const written = async (q: string, before: Msg[], fresh = false, level?: AnswerDepth) => {
+  const written = async (q: string, before: Msg[], fresh = false, level?: AnswerDepth, clarified = false) => {
     // task #349 PR 5: an answer's "figures read" goes back with it, so a follow-up keeps the figures (and their dates) without reading them again
     const history: AskTurn[] = before.filter((m) => m.content && !m.ai?.error && !m.ai?.plans && !m.suggest)
       .map((m) => ({ role: m.role, content: m.content, ...(m.role === "assistant" && m.figures ? { figures: m.figures } : {}) }));
@@ -356,9 +362,11 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
         else if (e.type === "charts") { const c = safeCharts(e); if (c.length) patch((m) => ({ ...m, charts: c })); }   // task #779
+        else if (e.type === "action") { const a = safeAction(e); if (a) patch((m) => ({ ...m, action: a })); }      // task #775: a button, never done here
+        else if (e.type === "clarify") { const c = safeClarify(e); if (c) patch((m) => ({ ...m, clarify: c })); }
         else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
           ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
-      }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: pageForAsk(worldCtx, loc.pathname) });   // task #614: the page asked from (Part 20: the world subject's page)
+      }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: pageForAsk(worldCtx, loc.pathname), clarified });   // task #614: the page asked from (Part 20: the world subject's page)
       const subj = about as AskSubject | null, sym = subj?.kind === "company" && subj.id ? subj.id : !subj ? company : null;
       if (done && words.startsWith(WITHDRAWN_START) && sym) void keyFigures(sym, mine);
     } catch (err) {
@@ -397,6 +405,15 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     void written(q, before, true, "deep");
   };
   /** Task #349 PR 3: "Full answer" under "Since you last asked": the same question again, as a new exchange, without the comparison. */
+  /** Task #775 (D16): a clarifying question's choice, asked as a new exchange without the asking-back pair (the choice names what was unclear);
+   *  "Answer without choosing" asks the question as it was, and the server does not ask back again. */
+  const pickClarify = (q: string, skip: boolean) => {
+    if (busy) return;
+    const last = msgs[msgs.length - 1];
+    const before = last?.clarify ? msgs.slice(0, -2) : msgs;
+    setMsgs((m) => [...m, { role: "user", content: q }]);
+    void written(q, before, false, undefined, skip);
+  };
   const fullAnswer = (q: string) => {
     if (busy) return;
     setMsgs((m) => [...m, { role: "user", content: q }]);
@@ -409,6 +426,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setMsgs((m) => [...m, { role: "user", content: q }]);
     const listedAnswer = generalAnswer(q);
     if (listedAnswer) { setMsgs((m) => [...m, { role: "assistant", content: listedAnswer }]); return; }
+    // task #775 (D16): "add TCS to my watchlist", "alert me when ...": the server proposes it with a button, on every plan (the site's own route
+    // decides when the member presses it); written answers stay on the paid plans
+    if (user && !meta?.id && isChatCommand(q)) { await written(q, before); return; }
     const found = meta?.id && meta.sym ? (meta as Match) : matchQuestion(q, company);
     if (!found && aiSend) { await written(q, before); return; }
     if (!found && aiPlan) {
@@ -484,7 +504,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const row = (q: Q) => <li key={q.id}><button type="button" className="aif-q" onClick={() => tapQ(q)} title={q.needsSecondCompany ? `Replace ${SECOND} with the second company, then send` : undefined}><Icon name="chat" /><span>{q.text}</span><Icon name="arrow" /></button></li>;
   // the box: a few search words ask their best listed question; a sentence that matches none exactly is offered the closest listed ones
   // with written answers on, a sentence that is not a listed question goes to FinLit AI as typed; without them, its closest listed question is asked
-  const sendNow = () => { const t = text.trim(); if (!t) return; setSgOpen(false); const top = searchListed(t, company, 1)[0]; void ask(generalAnswer(t) || matchQuestion(t, company) || aiSend || aiPlan || !top ? t : top.text, view === "chat" ? back : view); };
+  const sendNow = () => { const t = text.trim(); if (!t) return; setSgOpen(false); const top = searchListed(t, company, 1)[0]; void ask(generalAnswer(t) || matchQuestion(t, company) || aiSend || aiPlan || (!!user && isChatCommand(t)) || !top ? t : top.text, view === "chat" ? back : view); };
   const send = (e: React.FormEvent) => { e.preventDefault(); sendNow(); };
   // task #268: the suggestions show beside the box being typed in (above the bottom box, under the start screen's): the listed questions, then the words as typed
   pickRef.current = (i: number) => { setSgOpen(false); if (i < typed.length) tapQ(typed[i]); else sendNow(); };
@@ -730,6 +750,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}
                 {m.charts?.map((c) => <AskChart key={c.id} chart={c} onLeave={() => { if (!big) setOpen(false); }} />)}
+                {m.action && <AskActionCard action={m.action} synced={!!user && RANK[plan] >= RANK.silver} screensMax={limitsFor(plan)?.screens ?? 3} onLeave={() => { if (!big) setOpen(false); }} />}
+                {m.clarify && <AskClarifyChips clarify={m.clarify} busy={busy} onPick={pickClarify} />}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}
                 {m.suggest && m.suggest.length > 0 && <ul className="aif-qs aif-sugq" aria-label="Closest listed questions">{m.suggest.map((q) => row(q))}</ul>}</div>)}
               {streaming && <p className="aif-stopw"><Button size="sm" onClick={() => run.current?.abort()} aria-label="Stop this answer">Stop</Button></p>}
