@@ -1233,6 +1233,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ac = sub.add_parser("build-ask-cards", help="FinLit AI's answer cards (task #767; finlit/ask/cards.py): the most-asked questions' cards from the Glossary and the Learn docs, kept for both Learn tiers")
     p_ac.add_argument("--limit", type=int, default=500, help="questions given their cards in this run")
     p_ac.add_argument("--max-minutes", type=float, default=20.0, help="build no new card after this many minutes")
+    sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
@@ -2360,6 +2361,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             print(json.dumps(res, default=str)[:3000])
             from .jobs.reasons import PARTIAL_EXIT
             return PARTIAL_EXIT if res.get("status") == "partial" else 0
+        if args.cmd == "filing-feed-check":
+            from . import filingfeed
+            from .mf import record_run
+            try:
+                res = await filingfeed.run(store, settings)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, {k: v for k, v in res.items() if k != "summary"} | {"verdict": res["summary"]["verdict"].get("state")})
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "write-doc-articles":
             from .ask import articles
             from .mf import record_run

@@ -10,6 +10,9 @@ Silver and Gold members only (Basic keeps the instant listed questions); each pl
     text    {"text"}                                         pieces of the answer as they are written
     replace {"text"}                                         the answer so far is replaced (withdrawn as advice-like; "" clears a tool round's lead-in)
     ping    {}                                               a keep-alive after 10 s of quiet, while FinLit data is read or the model thinks
+    action  {"id", "kind", "title", "text", "confirm", "note", ...}   task #775 (D16): an action the member confirms with a button (watchlist,
+                                                             alert, saved screen); the panel runs it through the site's own routes
+    clarify {"question", "kind"?, "options": [{"label", "ask"}], "skip"}   task #775: a clarifying question, answered in one tap
     done    {"disclaimer", "sources", "pages", "figures"?}   last, on success; pages: the FinLit pages the answer read, [{"to", "label"}] (task #218);
                                                              figures: what the answer read, with dates, for a follow-up to send back (task #349 PR 5)
     error   {"code", "text"}                                 last, on failure (the question is given back when nothing was written)
@@ -54,6 +57,7 @@ from . import guard, qbank         # task #538: the team's question bank (the no
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
 from . import advice               # task #621, pack 07: advice questions get a fixed reply, before the model
+from . import actions, clarify     # task #775 (D16): actions from chat (confirmed by the member) and a clarifying question when ambiguous
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
@@ -120,6 +124,7 @@ class AskIn(BaseModel):
     depth: Optional[Literal["auto", "brief", "standard", "deep"]] = None
     # Task #614: the address of the FinLit page the member asked from (location.pathname), so "these results" or "this page" is read from it.
     page: Optional[str] = Field(default=None, max_length=200, pattern=r"^/[A-Za-z0-9/_&.%-]*$")
+    clarified: bool = False      # task #775 (D16): the member answered a clarifying question (or chose to answer without): never asked back again
 
     @model_validator(mode="after")
     def by_kind(self) -> "AskIn":
@@ -310,6 +315,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
+    # Task #775 (D16): an action ("add TCS to my watchlist", "alert me when ...") is proposed with a button, and an ambiguous first question is asked
+    # back with one-tap choices; both before anything is counted, without the model. An action works on every plan (the site's own route decides
+    # when the member presses the button); asking back only on a plan with written answers.
+    if kind == "question" and not checking and not guard.find(question):
+        early_reply = await chat_action_or_clarify(request, st, store, ctx, body, question, cap, month)
+        if early_reply is not None:
+            return early_reply
     if cap <= 0 and kind == "summary":
         raise fail(403, "plan_required", "AI summaries from FinLit AI are part of every paid plan (10 a month).", plan="silver")
     if cap <= 0:      # Basic (founder, 17 Nov 2026): the listed questions only, which answer in the browser and never reach this endpoint
@@ -431,6 +443,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             subj = cached.get("subject") if isinstance(cached.get("subject"), dict) else subject
             yield sse("meta", {**quota.status(cap, n, month), "cached": True, **({"subject": subj} if subj else {})})
             yield sse("text", {"text": cached["text"]})
+            if isinstance(cached.get("screen"), dict) and cached["screen"].get("state"):     # task #775: the screen offer, made afresh for this member
+                try:
+                    yield sse("action", await actions.screen_action(store.pool, ctx.user_id, cached["screen"]))
+                except Exception:
+                    log.exception("ask: the save-screen offer could not be made")
             yield sse("done", {"disclaimer": service.disclaimer_for((subj or {}).get("kind")), "sources": cached.get("tools", []), "pages": cached.get("pages", []),
                                "engine": cached.get("engine") or eng, **({"level": cached["level"]} if cached.get("level") else {}),
                                **({"label": cached["label"]} if cached.get("label") else {}),
@@ -885,9 +902,17 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                    kinds=done_["kinds"], messages=done_["messages"], cards=done_["cards"], figures=done_.get("wnFigures"))
         # Task #349 PR 5: the figures this answer read, with their dates, for the panel to send back with a follow-up.
         figs = followup.summary(memory.tool_results_of(done_["messages"], done_["cards"])) if kind == "question" else ""
+        # Task #775 (D16): an answer that ran a screen offers to save it, from the filters its own screen_stocks call used (never the model's words)
+        scr = actions.screen_from_calls(result.get("calls")) if kind == "question" and result["text"] and result["stop"] not in ("withdrawn", "withheld") else None
+        if scr:
+            try:
+                yield sse("action", await actions.screen_action(store.pool, ctx.user_id, scr))
+            except Exception:
+                log.exception("ask: the save-screen offer could not be made")
         if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on:
             try:
                 await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, "level": level, **({"figures": figs} if figs else {}),
+                                                       **({"screen": scr} if scr else {}),
                                                        **({"label": world_label} if world_label else {}),
                                                        **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {}),
                                                        **({"memory": snap} if snap else {})}, default=str),
@@ -1137,3 +1162,85 @@ async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "qu
     if ctx is not None and getattr(store, "pool", None) is not None:
         await engines.log_cost(store.pool, result, str(ctx.user_id) if getattr(ctx, "user_id", None) else None, getattr(ctx, "plan", None), kind,
                                qtypes, seconds, first_seconds)
+
+
+# ------------------------------------------------------------------------------------------------ task #775 (D16): actions and asking back
+CLARIFY_SECONDS = 1.5    # asking back is a help, never a wait: past this the question is answered as before
+def _gateway(request: Request, st, ctx: Ctx) -> MemberGateway:
+    return MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                         cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                         origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                         view_as=request.headers.get(VIEW_AS_HEADER))
+
+
+async def chat_action_or_clarify(request: Request, st, store, ctx: Ctx, body: "AskIn", question: str, cap: int, month) -> Optional[StreamingResponse]:
+    """An action proposal or a clarifying question, streamed like an answer (meta, text, action | clarify, done), or None: the question is answered
+    exactly as before. Nothing here is counted, cached or kept in the question memory, and no model runs."""
+    intent = actions.detect(question)
+    asking_back = intent is None and cap > 0 and not body.history and not body.clarified
+    if intent is None and not asking_back:
+        return None
+    gw = _gateway(request, st, ctx)
+    try:
+        if intent is not None:
+            await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)
+            got = await asyncio.wait_for(actions.propose(intent, gw=gw, pool=store.pool, ctx=ctx, question=question, page_symbol=body.symbol), 12.0)
+            path = "action"
+        else:
+            today = datetime.now(service.IST).date()
+            if not clarify.worth_a_look(question, today):
+                return None
+            c = await asyncio.wait_for(clarify.ask_back(gw, store.pool, question, body.symbol, today), CLARIFY_SECONDS)
+            if c is None:
+                return None
+            await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)
+            got = actions.reply(c.get("text") or c["question"], clarify=c)
+            path = "clarify"
+    except asyncio.TimeoutError:
+        if intent is None:
+            return None                       # asking back is a help, never a wait: the question is answered as before
+        got = actions.reply("FinLit AI could not get this ready just now. You can do it on the page itself, or ask again in a moment.",
+                            pages=[{"to": "/watchlist" if intent.kind.startswith("watch") else "/alerts" if intent.kind == "alert_set" else "/screener",
+                                    "label": "Open the page"}])
+        path = "action"
+    finally:
+        await gw.aclose()
+    n = await quota.used(store.pool, ctx.user_id, month, "question") if cap > 0 else 0
+    await served(store, path)
+    subject = {"kind": "company", "id": got["symbol"]} if got.get("symbol") else None
+
+    async def stream() -> AsyncIterator[bytes]:
+        yield sse("meta", {**quota.status(cap, n, month), "cached": False, **({"subject": subject} if subject else {})})
+        yield sse("text", {"text": got["text"]})
+        if got.get("action"):
+            yield sse("action", got["action"])
+        if got.get("clarify"):
+            yield sse("clarify", got["clarify"])
+        yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": [], "pages": got.get("pages") or [],
+                           "engine": path, "counted": False})
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
+class ActionOutcome(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    outcome: Literal["done", "cancelled", "failed", "undone"]
+    code: Optional[str] = Field(default=None, max_length=40, pattern=r"^[a-z_]{1,40}$")
+
+
+@router.post("/actions/{aid}")
+async def action_outcome(request: Request, aid: str, body: ActionOutcome, ctx: Ctx = Depends(secure_ctx)):
+    """Task #775: what the member did with a proposed action (pressed it and the site's route took it, cancelled it, the route refused it, undid
+    it). Only the member's own proposals; the action itself was done by the site's own route."""
+    if not re.fullmatch(r"[0-9a-f]{32}", aid):
+        raise fail(404, "not_found")
+    await limit(request, "ask:act", f"u:{ctx.user_id}", 60, 60)
+    if not await actions.outcome(request.app.state.store.pool, ctx.user_id, aid, body.outcome, body.code):
+        raise fail(404, "not_found")
+    return JSONResponse({"status": "kept"}, headers=NO_STORE)
+
+
+@router.get("/actions/summary")
+async def actions_summary(request: Request, days: int = 30, ctx: Ctx = Depends(admin_ctx)) -> JSONResponse:
+    """Task #775: actions from chat over the last `days`, by kind and outcome (no member, no question)."""
+    days = max(1, min(int(days), 180))
+    return JSONResponse(await actions.summary(request.app.state.store.pool, days), headers=NO_STORE)
