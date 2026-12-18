@@ -1351,6 +1351,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_wa.add_argument("--max-minutes", type=float, default=3.0, help="no new member after this long; the rest next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
+    sub.add_parser("learning-loop", help="nightly: the learning loop (FinLit AI D9, task #821): each new thumbs-down on a FinLit AI answer labelled by the question bank (bank id, bucket, intent) and matched to the Learn document FinLit's search finds, counted in ai_learning_gap (never the member's words); the Answer check's set 'members' and the next documents read it (finlit/ask/learning.py)")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
     p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
     p_ac = sub.add_parser("run-ai-canary", help="daily: the AI router's canary, a small fixed set through each enabled provider, one batched call each; a provider whose score drops is demoted (ai/canary.py; docs/WORLD.md Part 23)")
@@ -1899,6 +1900,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "learning-loop":
+            from .ask import learning as learning_loop
+            from .mf import record_run
+            try:
+                result = await learning_loop.run(store.pool)
+                while result.get("more") and result.get("read", 0) and result.get("runs", 1) < 20:      # a backlog: at most 20 batches of 500 a night
+                    nxt = await learning_loop.run(store.pool)
+                    result = {**nxt, "read": result["read"] + nxt["read"], "counted": result["counted"] + nxt["counted"],
+                              "skipped": result["skipped"] + nxt["skipped"], "runs": result.get("runs", 1) + 1}
+            except Exception as e:      # the database itself
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "offload-dispatch":
             from .world.offload import dispatch as offload_dispatch
             from .mf import record_run
