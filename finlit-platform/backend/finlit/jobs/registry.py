@@ -75,6 +75,10 @@ class TimeRule:
     # killed) may still start until this IST time the same day (due.continues_after_hours). New runs, retries after a failure, freshness forces and
     # breached SLAs still wait for the hours. None: continuations wait too.
     continue_until: Optional[tuple[int, int]] = None
+    # 18 Dec 2026: a MISSED day. When no run of this job started today (IST, a weekday) and its session promise is already late, one new build may start
+    # from this IST time until continue_until (due.catches_up_after_hours). The sector job: its 03:30 to 07:30 start fell in a night the server spent
+    # out of memory, so the board would have stayed on the older session until the next morning. None: a missed morning waits for the next hours.
+    catch_up_from: Optional[tuple[int, int]] = None
 
 
 # The sector job (owner, 18 Nov 2026): market data changes only on weekdays and the job is heavy (about 2.5 h of one core), so it runs once a week on the
@@ -126,11 +130,16 @@ def _sector_hours_next(t: datetime) -> datetime:
 # 11 Dec 2026: the morning's run was killed at 15:08 IST (the supervisor restarted 14 times that afternoon) and its continuation could not start after
 # 15:30, so the board missed a whole session. A run that began in its hours and was cut by its cap or a restart now
 # continues until 21:30 IST the same day, so the slice ends by 23:00, before the weekday night's chain; a new build still starts only 03:30 to 07:30.
+# 18 Dec 2026: the morning's build never started (the server was out of memory from 01:00 to 04:10 UTC, 06:30 to 09:40 IST, past the 07:30 last start), so
+# the board would have missed the 17 Dec session all day. A weekday whose morning build did not start at all, with the board already late on its session,
+# now gets one build after the market closes: from 15:45 IST, until the same 21:30 (catch_up_from). Never during market hours, never a second build.
 SECTOR_CONTINUE_UNTIL = (21, 30)
+SECTOR_CATCH_UP_FROM = (15, 45)
 SECTOR_HOURS = TimeRule(_sector_hours, _sector_hours_next,
                         "runs every morning from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so it ends before the market opens "
-                        "(a run cut by its time limit or a restart continues until 21:30 the same day); also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)",
-                        continue_until=SECTOR_CONTINUE_UNTIL)
+                        "(a run cut by its time limit or a restart continues until 21:30 the same day; a weekday whose morning build did not start and whose board is late "
+                        "builds once from 15:45 to 21:30); also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)",
+                        continue_until=SECTOR_CONTINUE_UNTIL, catch_up_from=SECTOR_CATCH_UP_FROM)
 
 
 # Task #560 (6 Dec 2026): the filing history's downloads start only off-peak: every night from 21:30 IST (after the evening's results) to 08:30 (before

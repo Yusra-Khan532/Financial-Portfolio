@@ -238,6 +238,21 @@ def continues_after_hours(job: Job, st: JobState, now: datetime) -> bool:
     return ist(st.last_attempt_at).date() == t.date() and (t.hour, t.minute) < tr.continue_until
 
 
+def catches_up_after_hours(job: Job, st: JobState, now: datetime) -> bool:
+    """True when a job whose hours were missed today may start one build outside them (18 Dec 2026, TimeRule.catch_up_from): a weekday (IST), between
+    catch_up_from and continue_until, no run of it started today, and its session promise is already late. A run that started today (in its hours or
+    by this catch-up) never qualifies again, so it is one build at most; its continuation follows continues_after_hours as before."""
+    tr = job.time_rule
+    if tr is None or tr.catch_up_from is None or tr.continue_until is None:
+        return False
+    t = ist(now)
+    if not is_weekday(t.date()) or not (tr.catch_up_from <= (t.hour, t.minute) < tr.continue_until):
+        return False
+    if st.last_attempt_at is not None and ist(st.last_attempt_at).date() == t.date():
+        return False
+    return sla_status(job, st, now).breached
+
+
 def evaluate(job: Job, st: JobState, ctx: Ctx) -> Verdict:
     now = ctx.now
     off = disabled_reason(job, ctx.env)
@@ -249,7 +264,7 @@ def evaluate(job: Job, st: JobState, ctx: Ctx) -> Verdict:
         return Verdict("running", "running")
     # Hours of the week the job may start in (the sector job: its mornings and weekend nights). Checked first: a retry, a freshness force and a breached
     # SLA all wait for the next allowed moment; the continuation of today's resumable run waits only when the rule has no continue_until.
-    if job.time_rule and not job.time_rule.ok(ist(now)) and not continues_after_hours(job, st, now):
+    if job.time_rule and not job.time_rule.ok(ist(now)) and not continues_after_hours(job, st, now) and not catches_up_after_hours(job, st, now):
         nxt = job.time_rule.next_start(ist(now))
         return Verdict("idle", f"{job.time_rule.text}; next from {fmt_ist(nxt)}", False, nxt)
     retry_at = effective_retry_at(st, now)
