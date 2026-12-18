@@ -193,6 +193,24 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   ago, and what changed".
 - **D7. Proof you can open**: every figure opens the filing page with the line highlighted; every answer can be replayed on the same data.
 - **D8. Hindi and reader levels**, charts drawn from data in answers, voice later.
+  *Reader levels, built (task #819, 18 Dec 2026)*: Simple, Standard and Detailed on every Learn document and under every FinLit AI answer, made by
+  code from the same text with FinLit's own Glossary (1,261 terms), no model and no new data. Simple shows each section's one-line answer and the
+  plain meaning of every term it uses, with the full section one tap away. Standard is the page as written. Detailed adds each term's formula
+  and why it matters. Under an answer, "Words in this answer" lists the Glossary terms it uses: folded at Standard, open at Simple and Detailed.
+  The terms are found as the analysts marked them (kd-term), then by the Glossary's names, the name without its bracket and its acronym (ROCE,
+  P/E); single everyday words ("low", "price", "debt") are never explained. The reader's choice is kept in their own browser. No migration.
+  *Hindi, planned, not built (no outside model; it starts once F6's free runner route has passed its first live weeks)*:
+  1. *Model*: an open translation model run on the free runners through the offload contract, never on our server and never an outside API.
+     First choice: IndicTrans2 English to Hindi (AI4Bharat; licence to be confirmed on the model card as MIT before use), on CPU like F6.
+  2. *What*: only checked English text: each Learn document's sections, the own writer's kept answers, the Glossary's meanings and the site's own
+     labels (the labels and B3's answer-card templates written once by hand in both languages, not by a model). Never a member's data.
+  3. *Figures by code*: every number, amount, percentage, date, company name and ticker is replaced by a placeholder before translation and
+     put back after; a check like B4 holds any Hindi text whose figures differ from the English. Terms stay in English with their Hindi meaning
+     beside them, as Indian finance writing does.
+  4. *Quality*: back-translation overlap on every text, and the team's reviewers on a sample of each document family; a family is shown in
+     Hindi only after its sample passes. Until then the Hindi switch shows the English page with a note.
+  5. *Storage*: a table of Hindi texts by document, section and English text hash (migration 299, kept for it), so a section is translated again
+     only when its English changes.
 - **D10. The AI comes to you**: a morning brief per member (new filings, results and policy moves touching their holdings and follows, each with
   its figure and source) and alerts when a holding's measure breaks its own trend or a company reports outside what it said it would; describe only.
 - **D11. Questions without a meter**: once most answers cost nothing (B3, B6), every plan can ask far more than Multibagg's plan limits allow.
@@ -315,6 +333,10 @@ asked for again on the task when a measurement shows it is needed.
   copy (`doc_section_archive`) once the switch `learn_version_trim` is on. Open: the live check after the first night; the team reads the
   counts and switches the trim on
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
+- [ ] D8 reader levels: built (task #819): Simple / Standard / Detailed on every Learn document and under every FinLit AI answer, by code from
+  the same text with FinLit's Glossary (no model, no migration; the reader's choice kept in their browser). Hindi planned under D8 (an open
+  translation model on the free runners after F6, figures protected by code, reviewers' sample per family, migration 299 kept for it). Open: the
+  live check in all four views; Hindi after F6's first live weeks
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
 - [ ] B3 answer cards
