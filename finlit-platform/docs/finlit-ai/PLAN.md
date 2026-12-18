@@ -19,6 +19,8 @@ current in the same pull request as each step. How FinLit AI works today is in `
   comparison from public pages only (18 Dec) gave steps A9, B8 and D14.
 - The team (18 Dec): "Try to inbuilt every aspect for each sector, industry, sub industry etc" (step A11).
 - "Make also the very best plan according to it that our Finlit AI should not be behind in any case": the "Never behind" table below.
+- "We have to remove all our dependencies from the AI ... maybe in future we will be removing the API of all AIs, just depending on ourselves,
+  and our pipeline will update our documents regularly ... AI will be very costly upcoming ... so do set up like that." (Track F, `NO-API.md`)
 
 ## Rules that hold for every step
 - One step = one workspace task = one branch and pull request, proven live, as `docs/TASK-PROMPT.md` says. Never fold two steps together.
@@ -176,6 +178,26 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   orders, never trading permission), first one broker; the holdings feed D1's exposure answers and D10's brief; consent and removal in one click;
   nothing stored beyond the holdings. Needs the broker's developer account (for the team).
 
+## Track F: independence from outside AI (the owner, 18 Dec 2026; task #780)
+The full plan, the audit of the 22 outside-AI call sites and the measures are in `docs/finlit-ai/NO-API.md`. In short: measure every call, keep
+every checked outside output as our own training data while the keys work, give every feature a mode with no outside model, run FinLit daily
+with every outside key off and count what fails, then switch off feature by feature on numbers.
+- **F0. Measure every outside call**: one ledger for every call by feature (Gemini, filing articles and KPIs added); Console "Outside AI by
+  feature" and a scorecard row.
+- **F1. Keep what the outside models teach us, now**: checked outside outputs kept with their inputs as training pairs (never a member's own
+  data), copied off the server with the backups. Urgent: the pairs can only be made while the keys work.
+- **F2. One switch and the daily no-model drill**: a mode per feature (outside, local, off) and one global `ai_outside` switch; local mode never
+  calls an outside host (a test); the daily drill with B7 asks the question bank with `ai_outside` off and records the share answered.
+- **F3. A local mode for every feature that has none**: rules, templates and checked quotes for the Prism summary, filing articles, KPIs, concall
+  summaries, SWOT wording, earnings answers, company briefs, the checks and graders and the Global Desk lines; each measured against the outside
+  output before it can switch.
+- **F4. Our own finding**: B1b and B5; Perplexity dropped for vectors after the weekly test.
+- **F5. Answers from quoted sentences**: explain / why / what changed answered from the best pieces' own sentences with sources, figures checked.
+- **F6. Our own writer**: a small open model on our server (after the bigger server), batch writing in the quiet hours first, then a rung of the
+  answer ladder before any outside model.
+- **F7. Our own model trained on our checked text**: F6's model fine-tuned on F1's pairs; a feature moves only when it scores at least equal.
+- **F8. Switch off**: each feature local after 2 weeks passing; the owner removes the keys.
+
 ## Never behind: every area of the public comparison closed (18 Dec 2026)
 The owner: "As in the comparison we found at many places, Finlit AI is behind. So make also the very best plan according to it that our Finlit AI
 should not be behind in any case." The comparison (public pages only) and a read of FinLit's own code gave the gaps below. Each row has a target
@@ -216,8 +238,8 @@ New steps from this table (each its own task and pull request, like every step):
 - **D18. Memory and history**: the facts FinLit AI keeps about the member, shown and editable; search over past chats.
 
 ## Order of work (each its own task and pull request)
-A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → C0 (urgent) → B7 → B8 → A11 (before the A3 batches) → E1 → A8 → A6 → A7 → A9 → A10 → D13 → C5 → D16 → D17 → D18 → D15 → A3 (batches, alongside) → D2 → D3 →
-D5 → A4 → D14 → C3 → C4 → B5 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Since 18 Dec several sessions build in parallel, each with
+A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → C0 (urgent) → B7 → F0 → F1 (urgent: while the keys work) → F2 → B8 → A11 (before the A3 batches) → E1 → F5 → F3 (by feature family, alongside) → A8 → A6 → A7 → A9 → A10 → D13 → C5 → D16 → D17 → D18 → D15 → A3 (batches, alongside) → D2 → D3 →
+D5 → A4 → D14 → C3 → C4 → B5 and F4 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision; F6 and F7 once the bigger server is in), then D11 → F8 (the owner removes the keys). Since 18 Dec several sessions build in parallel, each with
 its own queue; the order above is the priority when a session takes its next step. Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
 asked for again on the task when a measurement shows it is needed.
 
@@ -264,4 +286,6 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
+- [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
+  F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
