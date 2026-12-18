@@ -1089,6 +1089,10 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
             add("/documents" if args.get("kind") == "documents" else "/news", "Annual reports & presentations" if args.get("kind") == "documents" else "News & filings")
         elif name in ("read_company_document", "search_company_filings", "search_documents"):     # task #560 / #615: the same Documents page
             add("/documents", "Annual reports & presentations")
+            if name == "search_documents":     # task #760: the Learn pieces the same search found open their exact section
+                from ..learn.api import piece_chips
+                for c in piece_chips(args.get("query"))[:1]:
+                    add(c["to"], c["label"])
         elif name == "read_finlit_page":     # task #614: any FinLit page, linked by its own address
             from .site_pages import BY_KEY, link_of
             pg = BY_KEY.get(str(args.get("page") or ""))

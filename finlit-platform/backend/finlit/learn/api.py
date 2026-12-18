@@ -7,7 +7,10 @@
                                         {"redirect": <its industry's address>}
     GET  /api/learn/search?q=           docs and companies, ranked as spec 7 says, with plain-word synonyms
     GET  /api/learn/entity?symbol=|name= the doc of a company or an industry name (company page E1, screener E2): link, first line, count, state
-    GET  /api/learn/ai?id=&q=           FinLit AI's read of a doc (ask/site_pages 'learn_docs'): the sections this plan opens, each with its citation
+    GET  /api/learn/ai?id=&q=           FinLit AI's read of a doc (ask/site_pages 'learn_docs'): the sections this plan opens, each with its citation,
+                                        and with a question the pieces of the doc (Quick view and Full report) that answer it best (task #760)
+    GET  /api/learn/pieces?q=&id=&symbols=&limit=  FinLit AI's search of every Learn doc's pieces (task #760, plan B2): the best pieces this plan
+                                        opens, each with its doc, section, heading, as-of date, citation and link (learn/search.py)
     PUT/DELETE /api/learn/follow/{doc_id}  follow a doc (signed in; CSRF)
 """
 from __future__ import annotations
@@ -29,6 +32,7 @@ from .. import p2a_flags
 from ..auth.routes import Ctx, fail, secure_ctx
 from ..auth.service import current
 from . import access, chunker, content, live, loader, tree
+from . import search as piece_search
 
 router = APIRouter(prefix="/api/learn")
 FLAG = "learn_docs"
@@ -677,10 +681,20 @@ async def ai_read(request: Request, id: str = "", q: str = ""):
         docs, _ = chunker.route(q, None, _syn())
         d = tree.by_slug().get(docs[0]) if docs else None
     if not d or d.get("phase") != 1:
-        return _json({"found": False, "docs": [{"name": x["name"], "to": _published(x)} for x in tree.phase1() if not x.get("canonical")][:60]})
+        found: Dict[str, Any] = {"found": False, "docs": [{"name": x["name"], "to": _published(x)} for x in tree.phase1() if not x.get("canonical")][:60]}
+        if q:
+            # task #760: no doc named, but the question may be answered somewhere in the library: the best pieces of every doc this plan opens
+            async with request.app.state.store.pool.acquire() as conn:
+                found["pieces"] = await _pieces(conn, q, access.doc_plan(ctx), None, 6)
+            if found["pieces"]:
+                found["rule"] = PIECE_RULE
+        return _json(found)
     if d.get("canonical"):
         d = tree.by_slug()[d["canonical"]]
     async with request.app.state.store.pool.acquire() as conn:
+        # task #760: the pieces of this doc, Quick view and Full report, that answer the question best: the Full report's text reaches FinLit AI
+        # (the sections below are the Quick view's, each cut at 220 words, so a deep report's company snapshots and risks never did)
+        best = await _pieces(conn, q, access.doc_plan(ctx), [d["doc_id"]], 5) if q else []
         out = await doc_payload(conn, d, "quick", ctx, record=False)
         if out is None:
             return _json({"found": False})
@@ -709,7 +723,81 @@ async def ai_read(request: Request, id: str = "", q: str = ""):
         await conn.execute("INSERT INTO doc_question_log (member_plan, question, routed_doc_id, sections_used, asked_from) VALUES ($1, $2, $3, $4, $5)",
                            access.doc_plan(ctx), (q or "")[:500], d["doc_id"], pick, "section:" + d["doc_id"] + "#" + pick[0] if pick else "page:" + d["doc_id"])
     return _json({"found": True, "doc": out["title"], "doc_id": d["doc_id"], "as_of": out.get("as_of"), "link": out["to"], "sections_picked": pick,
-                  "sections": rows, "rule": "Name the doc, the section and the as-of date; give the figures as the page shows them; describe, never advise."})
+                  "sections": rows, **({"pieces": best} if best else {}),
+                  "rule": "Name the doc, the section and the as-of date; give the figures as the page shows them; describe, never advise."
+                          + (" " + PIECE_RULE if best else "")})
+
+
+PIECE_RULE = ("pieces: the parts of the docs (each sub-heading, company profile or question of a section) that answer the question best, Full "
+              "reports included, in order; read them first and cite each by its cite line.")
+
+
+PIECE_LINKS: "OrderedDict[str, List[Dict[str, str]]]" = OrderedDict()     # question -> the links of its best pieces, for the answer's chips
+
+
+def _qkey(q: Any) -> str:
+    return " ".join(str(q or "").lower().split())[:300]
+
+
+def remember_pieces(q: str, got: List[Dict[str, Any]]) -> None:
+    """The first two pieces a question found, kept (500 questions at most) so the answer's "Read on FinLit" chips open those exact sections. This
+    memory is shared by everyone in the process, so it holds only what every plan may see: a free piece's citation, and for a paid piece the doc and
+    section (the locked stub every plan sees) without the piece's own heading."""
+    if got:
+        PIECE_LINKS[_qkey(q)] = [{"to": g["link"], "label": g["cite"] if g.get("access") == "free"
+                                  else piece_search.cite_of(g["doc"], g["section"], "", g.get("as_of"))} for g in got[:2]]
+        PIECE_LINKS.move_to_end(_qkey(q))
+        while len(PIECE_LINKS) > 500:
+            PIECE_LINKS.popitem(last=False)
+
+
+def piece_chips(q: Any) -> List[Dict[str, str]]:
+    """The chips of the pieces a question found (task #760), [] when it found none in this process."""
+    return list(PIECE_LINKS.get(_qkey(q)) or [])
+
+
+async def _pieces(conn, q: str, plan: str, doc_ids: Optional[List[str]], limit: int) -> List[Dict[str, Any]]:
+    """The best pieces for a question (learn/search.py), never raising: a failed search leaves the answer to the sections."""
+    try:
+        qv, model = piece_search.query_vector(q)
+        got = await piece_search.search(conn, q, plan, doc_ids=doc_ids, limit=limit, qv=qv, model=model)
+        remember_pieces(q, got)
+        return got
+    except Exception:
+        import logging
+        logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
+        return []
+
+
+@router.get("/pieces")
+async def pieces(request: Request, q: str = "", id: str = "", symbols: str = "", limit: int = 6):
+    """FinLit AI's search of the Learn docs' pieces (task #760): only what this member's plan opens (paid text never reaches a plan that cannot open
+    it), each piece with its citation and link. `id` narrows to one doc (its address), `symbols` to the pieces about those companies."""
+    ctx = await _open(request)
+    q = (q or "")[:300]
+    if len(q.strip()) < 2 and not symbols.strip():
+        return _json({"pieces": [], "searched": "nothing asked"})
+    docs = None
+    if id:
+        p = "/" + id.strip().strip("/").split("?")[0].split("#")[0]
+        d = tree.by_slug().get(p)
+        if d is None or d.get("phase") != 1:
+            return _json({"pieces": [], "searched": "no doc at this address"})
+        docs = [(tree.by_slug()[d["canonical"]] if d.get("canonical") else d)["doc_id"]]
+    syms = [x.strip().upper() for x in symbols.split(",") if x.strip()][:5] or None
+    qv = None
+    async with request.app.state.store.pool.acquire() as conn:
+        try:
+            qv, model = piece_search.query_vector(q)
+            got = await piece_search.search(conn, q, access.doc_plan(ctx), doc_ids=docs, limit=max(1, min(10, limit)), qv=qv, model=model, symbols=syms)
+            remember_pieces(q, got)
+        except Exception:
+            import logging
+            logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
+            got = []
+    return _json({"pieces": got, "searched": "one doc" if docs else "every Learn doc", "meaning": qv is not None,
+                  "rule": "Cite each piece by its cite line (doc › section › heading · as-of date); give the figures as the piece shows them; "
+                          "describe, never advise."})
 
 
 @router.put("/follow/{doc_id}")
@@ -737,7 +825,7 @@ def chips(args: Dict[str, Any]) -> List[Dict[str, str]]:
     p = "/" + str(args.get("id") or "").strip().strip("/").split("?")[0].split("#")[0]
     d = tree.by_slug().get(p)
     if not d or d.get("phase") != 1:
-        return [{"to": "/learn", "label": "FinLit Learn"}]
+        return piece_chips(args.get("query")) or [{"to": "/learn", "label": "FinLit Learn"}]
     d = tree.by_slug()[d["canonical"]] if d.get("canonical") else d
     q = str(args.get("query") or "")
     named = re.findall(r"[‘'\"“]([^’'\"”]{3,80})[’'\"”]", q)
@@ -750,4 +838,6 @@ def chips(args: Dict[str, Any]) -> List[Dict[str, str]]:
         if any(n.lower() == s["title"].lower() for n in named):
             to = f"{d['slug']}#{s['key']}"
             out.append({"to": to, "label": cite_label(built["title"], s["title"], CITES.get(to))})
+    if not out and not named:      # task #760: no section named: the pieces of this doc the question found, else the doc
+        out = [c for c in piece_chips(q) if c["to"].split("?")[0].split("#")[0] == d["slug"]]
     return out or [{"to": d["slug"], "label": f"From {built['title']}"}]

@@ -1,7 +1,8 @@
 """FinLit's own vectors (task #759, FinLit AI plan B1; the owner, 18 Dec 2026: "we have to make a proper RAG pipeline and put all this data in
 vectors, as ... we will be removing the API AI dependencies and will make our own AI system").
 
-Every page of every kept company filing (doc_passages) and every section of every FinLit Learn doc (ai_chunk) gets a vector made on our own
+Every page of every kept company filing (doc_passages) and every piece of every FinLit Learn doc (ai_piece: the sections cut at their own
+sub-headings, task #760) gets a vector made on our own
 server, by the small open model already in the image for the Global Desk's stories (BAAI/bge-small-en-v1.5, int8 ONNX, 34 MB,
 scripts/export_embed_model.py): no outside service, no key, no cost per word. Perplexity's vectors (ask/passages.py) stay until the weekly
 retrieval test shows ours find the right page as often (docs/finlit-ai/PLAN.md, B1); then the live search switches (B1b).
@@ -12,7 +13,8 @@ server had 122 MB free at that hour (task #542), so the vectors are made by a jo
 memory gate, and a run pauses and then stops (to continue the next night) whenever the host's free memory falls below OWN_EMBED_MIN_FREE_MB.
 
 - A text longer than the model's window is read in windows of WINDOW tokens with OVERLAP tokens shared, each window starting with the text's
-  context line (company, kind of document, date, page; or the Learn doc and section), so a window that never names its company still carries it.
+  context line (company, kind of document, date, page; or the Learn doc, section and heading), so a window that never names its company still
+  carries it.
 - A window's vector is the model's [CLS] state, unit length, kept as 384 signed bytes (x 127): 384 bytes a window against Perplexity's 1,024.
 - A question is read with the model's own retrieval instruction (QUERY_PREFIX), as its authors advise for short questions against passages.
 - A text's score is its best window's (max over windows), so a long page is never diluted by its other half.
@@ -37,7 +39,7 @@ DIMS = 384
 WINDOW = 512                 # the model's own limit, [CLS] and [SEP] included
 OVERLAP = 64                 # tokens shared by two windows of one text
 BATCH = 4                    # windows a model call: 312 MB at the peak (measured), 8 would be 587 MB
-MAX_WINDOWS = 6              # a passage is at most 3,000 characters (passages.PART_CHARS), about 2 windows; a Learn section can be longer
+MAX_WINDOWS = 6              # a passage is at most 3,000 characters (passages.PART_CHARS), about 2 windows; a Learn piece is about 1 (task #760)
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 QUERY_TOKENS = 64
 CANDIDATES = 30              # as passages.CANDIDATES
@@ -157,8 +159,10 @@ def sha(text: str) -> str:
     return hashlib.sha1((text or "").encode("utf-8"), usedforsecurity=False).hexdigest()[:16]
 
 
-def learn_context(doc_id: str, view: str, section_key: str, answer_line: str) -> str:
-    return f"FinLit Learn | {doc_id} | {view} | {section_key} | {answer_line or ''}".strip()
+def learn_context(doc_title: str, section_title: str, heading: str) -> str:
+    """A Learn piece's context line (learn/chunker.embed_context, which the loader's embed_sha reads too)."""
+    from ..learn.chunker import embed_context
+    return embed_context(doc_title, section_title, heading)
 
 
 def free_mb() -> Optional[int]:
@@ -195,7 +199,7 @@ async def stats(store: Any, model: Optional[str] = None) -> Dict[str, Any]:
         r = await conn.fetchrow(
             "SELECT (SELECT count(*) FROM doc_passages) AS passages, "
             "(SELECT count(DISTINCT ref) FROM own_vectors WHERE src = 'passage' AND model = $1) AS passages_done, "
-            "(SELECT count(*) FROM ai_chunk) AS learn, "
+            "(SELECT count(*) FROM ai_piece) AS learn, "
             "(SELECT count(DISTINCT ref) FROM own_vectors WHERE src = 'learn' AND model = $1) AS learn_done, "
             "(SELECT count(*) FROM own_vectors WHERE model = $1) AS windows", model or "")
     out = {k: int(v or 0) for k, v in dict(r).items()}
@@ -212,24 +216,28 @@ async def _test_pages(conn: Any) -> List[Tuple[str, int]]:
 
 
 async def pending_learn(conn: Any, model: str, limit: int) -> List[Dict[str, Any]]:
-    """Learn sections without our vector, or whose text changed since (the loader rewrites them)."""
+    """Learn pieces (ai_piece, task #760) without our vector, or whose words changed since (the loader keeps each piece's embed_sha): the Full
+    reports first, the deep reports among them, as FinLit AI reads those for the longest answers. Only the `limit` rows asked are read."""
+    from ..learn.chunker import embed_sha, embed_text
     rows = await conn.fetch(
-        "SELECT c.chunk_id, c.doc_id, c.view, c.section_key, c.answer_line, c.text, c.table_rows, v.sha FROM ai_chunk c "
-        "LEFT JOIN (SELECT ref, min(sha) AS sha FROM own_vectors WHERE src = 'learn' AND model = $1 GROUP BY ref) v ON v.ref = c.chunk_id "
-        "ORDER BY c.doc_id, c.chunk_id", model)
+        "SELECT p.piece_id, p.doc_id, p.view, p.section_key, p.heading, p.text, p.table_rows, p.embed_sha, d.title AS doc_title, "
+        "       s.title AS section_title "
+        "FROM ai_piece p JOIN doc d ON d.doc_id = p.doc_id "
+        "LEFT JOIN doc_section s ON s.doc_id = p.doc_id AND s.view = p.view AND s.section_key = p.section_key AND s.is_current "
+        "WHERE NOT EXISTS (SELECT 1 FROM own_vectors v WHERE v.src = 'learn' AND v.model = $1 AND v.ref = p.piece_id AND v.win = 0 "
+        "                  AND v.sha = p.embed_sha) "
+        "ORDER BY p.view = 'full' DESC, p.doc_id, p.piece_id LIMIT $2", model, limit)
     out = []
     for r in rows:
-        text = learn_text(r["text"], r["table_rows"])
-        if r["sha"] != sha(text):
-            out.append({**dict(r), "full": text})
-            if len(out) >= limit:
-                break
+        context = learn_context(r["doc_title"], r["section_title"] or r["section_key"], r["heading"])
+        text = embed_text(r["text"], list(r["table_rows"] or []))
+        out.append({**dict(r), "context": context, "full": text, "sha": r["embed_sha"] or embed_sha(context, text)})
     return out
 
 
 def learn_text(text: str, table_rows: Optional[Sequence[str]]) -> str:
-    rows = [t for t in (table_rows or []) if t]
-    return (text or "") + ("\n" + "\n".join(rows) if rows else "")
+    from ..learn.chunker import embed_text
+    return embed_text(text, list(table_rows or []))
 
 
 async def pending_passages(conn: Any, model: str, limit: int) -> List[Dict[str, Any]]:
@@ -261,14 +269,14 @@ async def _store(conn: Any, src: str, ref: str, model: str, vecs: np.ndarray, sh
 
 
 async def prune(conn: Any) -> int:
-    """Rows whose passage or Learn section is gone (a pruned document, a removed section)."""
+    """Rows whose passage or Learn piece is gone (a pruned document, a removed section, a section cut differently)."""
     a = await conn.execute("DELETE FROM own_vectors v WHERE v.src = 'passage' AND NOT EXISTS (SELECT 1 FROM doc_passages p WHERE p.id::text = v.ref)")
-    b = await conn.execute("DELETE FROM own_vectors v WHERE v.src = 'learn' AND NOT EXISTS (SELECT 1 FROM ai_chunk c WHERE c.chunk_id = v.ref)")
+    b = await conn.execute("DELETE FROM own_vectors v WHERE v.src = 'learn' AND NOT EXISTS (SELECT 1 FROM ai_piece c WHERE c.piece_id = v.ref)")
     return sum(int(str(x).split()[-1] or 0) for x in (a, b))
 
 
 async def has_work(store: Any) -> bool:
-    """True when the model is in the image and a Learn section or a passage waits for our vector. Database only."""
+    """True when the model is in the image and a Learn piece or a passage waits for our vector. Database only."""
     enc = encoder()
     if enc is None:
         return False
@@ -282,8 +290,8 @@ async def has_work(store: Any) -> bool:
 
 async def run(store: Any, max_minutes: float = 40.0, limit: int = 4000, min_free_mb: int = MIN_FREE_MB, enc: Optional[Encoder] = None,
               free: Any = free_mb, sleep: Any = None) -> Dict[str, Any]:
-    """The own-embed job: our vectors for the Learn sections (all of them, a few hundred), then the passages (the test's pages first), until the
-    time box or `limit` texts. Before each batch the host's free memory is read; below `min_free_mb` the run waits (3 x 20 s) and then stops as
+    """The own-embed job: our vectors for the Learn pieces (at most half the run while passages wait), then the passages (the test's pages first),
+    then the rest of the pieces, until the time box or `limit` texts. Before each batch the host's free memory is read; below `min_free_mb` the run waits (3 x 20 s) and then stops as
     partial, to continue the next night: the website comes first. Resumable: each text is stored as soon as it is made."""
     import asyncio
     sleep = sleep or asyncio.sleep
@@ -305,9 +313,11 @@ async def run(store: Any, max_minutes: float = 40.0, limit: int = 4000, min_free
 
     async with store.pool.acquire() as conn:
         removed = await prune(conn)
-        for src in ("learn", "passage"):
-            while time.monotonic() < deadline and sum((done["learn"], done["passage"])) < limit:
-                todo = (await pending_learn(conn, enc.version, 50) if src == "learn"
+        # task #760: the Learn pieces are about 13,000, so they take at most half of a run while filing passages wait; the passages, then the
+        # rest of the Learn pieces, use the other half (the run's limit and time box are unchanged)
+        for src, cap in (("learn", limit // 2), ("passage", limit), ("learn", limit)):
+            while time.monotonic() < deadline and sum((done["learn"], done["passage"])) < limit and (src == "passage" or done["learn"] < cap):
+                todo = (await pending_learn(conn, enc.version, min(50, cap - done["learn"])) if src == "learn"
                         else await pending_passages(conn, enc.version, min(200, limit - done["learn"] - done["passage"])))
                 if not todo:
                     break
@@ -318,8 +328,8 @@ async def run(store: Any, max_minutes: float = 40.0, limit: int = 4000, min_free
                         reason = f"the server's free memory stayed below {min_free_mb} MB: stopped to keep the website fast; the next run continues"
                         break
                     if src == "learn":
-                        seqs = enc.windows_of(learn_context(t["doc_id"], t["view"], t["section_key"], t["answer_line"]), t["full"])
-                        ref, sha_ = t["chunk_id"], sha(t["full"])
+                        seqs = enc.windows_of(t["context"], t["full"])
+                        ref, sha_ = t["piece_id"], t["sha"]
                     else:
                         from .passages import header
                         seqs = enc.windows_of(header(t["symbol"], t["kind"], t["filed"], t["page"]), t["text"])

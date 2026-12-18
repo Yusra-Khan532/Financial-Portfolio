@@ -100,17 +100,22 @@ async def _clean(store):
         await conn.execute("DELETE FROM own_vectors")
         await conn.execute("DELETE FROM doc_passages")
         await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://test759/%'")
-        await conn.execute("DELETE FROM ai_chunk WHERE doc_id = 'T759'")
+        await conn.execute("DELETE FROM ai_piece WHERE doc_id = 'T759'")
         await conn.execute("DELETE FROM doc WHERE doc_id = 'T759'")
 
 
-async def _learn(store, chunk_id, text):
+async def _learn(store, piece_id, text):
+    """A Learn piece as the loader writes it (task #760: our vectors are made of the pieces), with its embed_sha."""
+    from finlit.learn import chunker
+    key = piece_id.split("#")[-1].split("~")[0]
+    esha = chunker.embed_sha(chunker.embed_context("Test", key, "Balance sheet"), chunker.embed_text(text, []))
     async with store.pool.acquire() as conn:
-        await conn.execute("INSERT INTO doc (doc_id, family, template, level, code, name, slug) VALUES ('T759', 'A', 'T1-D', 'industry', 'X', 'Test', "
-                           "'/learn/test759') ON CONFLICT DO NOTHING")
-        await conn.execute("INSERT INTO ai_chunk (chunk_id, doc_id, view, section_key, access, as_of, answer_line, text, tokens_est, page_version) "
-                           "VALUES ($1, 'T759', 'full', $2, 'free', $3, 'line', $4, 10, 1) ON CONFLICT (chunk_id) DO UPDATE SET text = EXCLUDED.text",
-                           chunk_id, chunk_id.split("#")[-1], datetime.now(timezone.utc), text)
+        await conn.execute("INSERT INTO doc (doc_id, family, template, level, code, name, slug, title) VALUES ('T759', 'A', 'T1-D', 'industry', 'X', "
+                           "'Test', '/learn/test759', 'Test') ON CONFLICT DO NOTHING")
+        await conn.execute("INSERT INTO ai_piece (piece_id, chunk_id, doc_id, view, section_key, piece_no, heading, access, as_of, text, tokens_est, "
+                           "page_version, embed_sha, tsv) VALUES ($1, $2, 'T759', 'full', $3, 1, 'Balance sheet', 'free', $4, $5, 10, 1, $6, "
+                           "to_tsvector('english', $5)) ON CONFLICT (piece_id) DO UPDATE SET text = EXCLUDED.text, embed_sha = EXCLUDED.embed_sha",
+                           piece_id, piece_id.split("~")[0], key, datetime.now(timezone.utc), text, esha)
 
 
 async def _keep(store, link, sym, kind, filed, pages):
@@ -122,19 +127,19 @@ async def test_the_job_makes_learn_then_passages_remakes_a_rewritten_section_and
     await _clean(store)
     enc = FakeEncoder()
     monkeypatch.setattr(OV, "encoder", lambda: enc)
-    await _learn(store, "T759:full#bs", "Deposits and loans of the banks; GNPA fell")
+    await _learn(store, "T759:full#bs~1", "Deposits and loans of the banks; GNPA fell")
     await _keep(store, "https://test759/hdfc", "HDFCBANK", "Investor presentation", date(2026, 10, 18),
                 ["Asset quality: GNPA was 1.24% at the end of the quarter, against 1.33% a year ago", "Deposits grew 15.1% year on year; the loan book grew 10% in the quarter"])
     await _keep(store, "https://test759/acc", "ACC", "Results filing", date(2026, 10, 20), ["Cement volumes rose in the quarter; the operating margin fell to 7.0%"])
     assert await OV.has_work(store)
     async with store.pool.acquire() as conn:
-        sections = await conn.fetchval("SELECT count(*) FROM ai_chunk")                    # other tests' Learn docs are loaded too
+        sections = await conn.fetchval("SELECT count(*) FROM ai_piece")                    # other tests' Learn docs are loaded too
     res = await OV.run(store, enc=enc, free=lambda: 4000, limit=100_000)
     assert res["status"] == "ok" and res["made"]["learn"] == sections and res["made"]["passage"] == 3 and not res["moreToDo"]
     assert res["totals"]["passages_done"] == 3 and res["totals"]["learn_done"] == sections and not await OV.has_work(store)
     again = await OV.run(store, enc=enc, free=lambda: 4000)
     assert again["made"] == {"learn": 0, "passage": 0, "windows": 0}                       # nothing is made twice
-    await _learn(store, "T759:full#bs", "Rewritten: capex guidance of the banks")           # the loader rewrote the section
+    await _learn(store, "T759:full#bs~1", "Rewritten: capex guidance of the banks")         # the loader rewrote the piece
     assert (await OV.run(store, enc=enc, free=lambda: 4000))["made"]["learn"] == 1
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM document_pages WHERE link = 'https://test759/acc'")  # a pruned document takes its passages
