@@ -345,7 +345,8 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B7 never a dead end (task #771)
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
-- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
+- [ ] E1 answer cards for visitors and the free plan: built (task #827): the B3 cards on POST /api/ask/card for visitors (3 a day, keyed hash, no address kept) and Free (30 a month), behind Console > Features `ai_cards_open` (migration 273, off until the team switches it on); never a model, written answers stay paid; no card gives the closest Learn sections and listed questions. Open: the team's switch, then the live share (`open_card` on the served counters)
+- [ ] C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
