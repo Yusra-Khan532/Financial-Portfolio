@@ -157,6 +157,12 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `insider_trade` (migration `301_insider_trades.sql`): one row per trade read from an insider-trading (Form C) or SAST (Regulation 29) filing already in `feed_items`, kept only when the form's own sum agrees; the person's name and category as filed, never a PAN, address or telephone number | new table; about 200 bytes a row with its indexes; some 100,000 rows a year (estimate: 150 to 300 such filings a day, 1 to 3 rows each; not measured on the live feed), about 40 MB a year | the database | `DROP TABLE insider_trade` and revert the PR; nothing else reads it but `/api/insider*` |
 | `insider_read` (same migration): one row per filing tried (ok, none, not a form, no text, failed with its retry date), so a file is never fetched twice | new table; one short row per filing | the database | `DROP TABLE insider_read` |
+**18 Dec 2026, task #826** (FinLit AI plan A9, official alternate data: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `alt_point` (migration `308_alt_data.sql`): one value per series and month (GST collections, vehicle registrations, mutual fund flows) with its official link and date; a revised value adds a row and marks the old one superseded | new table; about 15 series x 12 months a year, a few hundred rows a year (kilobytes); a first live run stored 78 | the database | `DROP TABLE alt_point` and revert the PR |
+| `alt_source` (same migration): each family's state (ok, refused with the reason, ...) and the release links already read | new table; four rows | the database | `DROP TABLE alt_source` |
 
 ## Console > Storage (live, administrators only)
 
