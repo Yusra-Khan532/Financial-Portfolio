@@ -279,7 +279,7 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] C0 the filing feed after FinEdge (urgent)
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec): A12b part 1 built (task #791, part of #790):
-  migration 292 (`unlisted_company`, `unlisted_figure`, `unlisted_flag`, `unlisted_source`; a figure without link on its family's hosts, exact
+  migration 292 (`unlisted_company`, `unlisted_figure`, `unlisted_flag`, `unlisted_industry_total`, `unlisted_source`; a figure without link on its family's hosts, exact
   quote, period, value and unit is refused, and so is any price-based measure; a stored figure is never changed in place; a new newest period or
   a changed value flags the sub-industry and industry documents), the editor's register of 43 companies (`finlit/unlisted/register.json`;
   ownership "not_checked" where not sure), two rule-based readers measured on the live sources (AMFI's fund-house average AUM: 40 unlisted fund

@@ -84,6 +84,32 @@ CREATE TABLE IF NOT EXISTS unlisted_flag (
 );
 CREATE INDEX IF NOT EXISTS unlisted_flag_open_idx ON unlisted_flag (doc_id) WHERE cleared_at IS NULL;
 
+-- unlisted_industry_total: an official count or total for a document's industry (the base of a "listed and unlisted" count or a market share:
+-- RBI's number of commercial banks, AMFI's industry AUM), from the per-industry files' "totals" list (A12a). Official hosts only (no annual
+-- report, no rating agency); never changed in place, like unlisted_figure.
+CREATE TABLE IF NOT EXISTS unlisted_industry_total (
+    id             bigserial PRIMARY KEY,
+    doc_id         text NOT NULL,
+    measure        text NOT NULL,
+    label          text NOT NULL,
+    period         text NOT NULL CHECK (length(period) > 0),
+    period_end     date NOT NULL,
+    value          numeric NOT NULL,
+    unit           text NOT NULL CHECK (length(unit) > 0),
+    source_kind    text NOT NULL CHECK (source_kind IN ('listed_debt_results', 'offer_document', 'regulator_table', 'industry_body', 'mca_master')),
+    source_name    text NOT NULL,
+    link           text NOT NULL CHECK (link LIKE 'https://%' OR link LIKE 'http://%'),
+    page           integer,
+    quote          text NOT NULL CHECK (length(quote) >= 3),
+    source_sha     text,
+    reader         text NOT NULL,
+    fetched_at     timestamptz NOT NULL,
+    superseded_at  timestamptz,
+    created_at     timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS unlisted_industry_total_current ON unlisted_industry_total (doc_id, measure, period_end, source_kind)
+    WHERE superseded_at IS NULL;
+
 -- unlisted_source: one row per source family, its last read and what it gave, so the job asks each family only on its publication rhythm and the
 -- Console and the scorecard can show freshness. state: ok | partial | failed | not_due | not_built (a family with no reliable reader yet, with why).
 CREATE TABLE IF NOT EXISTS unlisted_source (
@@ -104,7 +130,7 @@ CREATE TABLE IF NOT EXISTS unlisted_source (
 
 DO $$ BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'finlit_api') THEN
-        GRANT SELECT, INSERT, UPDATE ON unlisted_company, unlisted_figure, unlisted_flag, unlisted_source TO finlit_api;
-        GRANT USAGE, SELECT ON SEQUENCE unlisted_figure_id_seq, unlisted_flag_id_seq TO finlit_api;
+        GRANT SELECT, INSERT, UPDATE ON unlisted_company, unlisted_figure, unlisted_flag, unlisted_source, unlisted_industry_total TO finlit_api;
+        GRANT USAGE, SELECT ON SEQUENCE unlisted_figure_id_seq, unlisted_flag_id_seq, unlisted_industry_total_id_seq TO finlit_api;
     END IF;
 END $$;

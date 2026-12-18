@@ -3,8 +3,11 @@ the tables like a reader. In the image the folder is copied to finlit/unlisted/f
 
 Shape (agreed with the A3 session, 18 Dec 2026):
     {"doc_id": "A-I-...", "checked_on": "2026-12-18",
-     "companies": [{"key", "name", "cin", "basic_industry", "ownership": [...], "parent", "what", "aliases", "website"}],
-     "figures": [{"company", "measure", "label", "period", "period_end", "value", "unit", "source_kind", "link", "page", "quote", "source"}]}
+     "companies": [{"key", "name", "cin", "basic_industry", "ownership": [...], "parent", "what", "aliases", "site" (or "website")}],
+     "figures": [{"company", "measure", "label", "period", "period_end", "value", "unit", "source_kind", "link", "page", "quote", "source"}],
+     "totals": [{"measure", "label", "period", "period_end", "value", "unit", "source_kind", "link", "page", "quote"}]}
+"site" is the company's own domain or address (a bare domain is read as https://); only there may an annual_report link point. "totals" are the
+industry's official counts and totals (unlisted_industry_total), official hosts only. Units are kept as filed ("rupees thousand", "rupees lakh").
 
 A file's companies replace the editor's register rows of the same key (the file has sources); each figure goes through the same refusal rules as a
 reader's (store.refusal): a figure without link, quote, period, value or unit is refused and counted, never stored. A file that does not parse is
@@ -55,6 +58,7 @@ async def load(pool, where: Optional[Path] = None) -> Dict[str, Any]:
             doc_id = str(data["doc_id"])
             companies: List[Dict[str, Any]] = list(data.get("companies") or [])
             figures = [_figure(doc_id, f, sha(raw)) for f in data.get("figures") or []]
+            totals = [_figure(doc_id, {**t, "company": "industry-total"}, sha(raw)) for t in data.get("totals") or []]
             for c in companies:
                 S.place(c["basic_industry"])
                 if not c.get("ownership") or any(o not in S.OWNERSHIP for o in c["ownership"]):
@@ -68,4 +72,7 @@ async def load(pool, where: Optional[Path] = None) -> Dict[str, Any]:
         for k in ("stored", "same", "changed"):
             out[k] += r[k]
         out["refused"] += [f"{path.name}: {w}" for w in r["refused"]]
+        t = await S.put_totals(pool, doc_id, totals)
+        out["totals"] = out.get("totals", 0) + t["stored"] + t["changed"]
+        out["refused"] += [f"{path.name}: total {w}" for w in t["refused"]]
     return out

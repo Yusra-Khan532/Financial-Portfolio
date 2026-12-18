@@ -76,6 +76,14 @@ def norm(name: Any) -> str:
     return " ".join(w for w in s.split() if w not in ("limited", "ltd", "private", "pvt", "the", "co", "company", "india"))
 
 
+def site_url(site: Optional[str]) -> Optional[str]:
+    """A company's own site as A12a's files give it ("site": a bare domain or a URL) or as "website": always a URL, or None."""
+    s = (site or "").strip()
+    if not s:
+        return None
+    return s if re.match(r"https?://", s, re.I) else "https://" + s.lstrip("/")
+
+
 def host_ok(link: str, kind: str, website: Optional[str] = None) -> bool:
     host = (urlsplit(link).hostname or "").lower()
     host = host[4:] if host.startswith("www.") else host
@@ -193,7 +201,7 @@ async def sync_companies(pool, companies: Iterable[Dict[str, Any]], basis: str, 
                 "basis = EXCLUDED.basis, updated_at = now() "
                 "WHERE $13 OR unlisted_company.basis NOT LIKE 'file:%' OR EXCLUDED.basis LIKE 'file:%'",
                 c["key"], c["name"], c.get("cin"), c["basic_industry"], industry, doc_id, list(c["ownership"]), c.get("parent"),
-                c.get("what") or "", list(c.get("aliases") or []), c.get("website"), basis, overwrite_files)
+                c.get("what") or "", list(c.get("aliases") or []), site_url(c.get("website") or c.get("site")), basis, overwrite_files)
             n += st.endswith(" 1")
     return n
 
@@ -260,6 +268,47 @@ async def put_figures(pool, figures: Sequence[Figure]) -> Dict[str, Any]:
     return out
 
 
+TOTAL_KINDS = ("listed_debt_results", "offer_document", "regulator_table", "industry_body", "mca_master")
+
+
+async def put_totals(pool, doc_id: str, totals: Sequence[Figure]) -> Dict[str, Any]:
+    """An industry's official counts and totals (a per-industry file's "totals"): the same refusals as a company figure (Figure.company is unused),
+    official hosts only (no annual report, no rating agency). Never changed in place: a new value supersedes the row, both kept."""
+    out: Dict[str, Any] = {"stored": 0, "same": 0, "changed": 0, "refused": []}
+    async with pool.acquire() as conn:
+        for t in totals:
+            why = refusal(t, {"status": "unlisted"})
+            if not why and t.source_kind not in TOTAL_KINDS:
+                why = f"{t.measure}: an industry total comes from a regulator, an industry body, an exchange or MCA, not {t.source_kind}"
+            if why:
+                out["refused"].append(why.replace(f"{t.company}: ", "").replace(f"{t.company} ", ""))
+                continue
+            value = Decimal(str(t.value))
+            async with conn.transaction():
+                cur = await conn.fetchrow("SELECT id, value FROM unlisted_industry_total WHERE doc_id = $1 AND measure = $2 AND period_end = $3 "
+                                          "AND source_kind = $4 AND superseded_at IS NULL FOR UPDATE", doc_id, t.measure, t.period_end, t.source_kind)
+                if cur is not None and Decimal(cur["value"]) == value:
+                    out["same"] += 1
+                    continue
+                if cur is not None:
+                    await conn.execute("UPDATE unlisted_industry_total SET superseded_at = now() WHERE id = $1", cur["id"])
+                await conn.execute(
+                    "INSERT INTO unlisted_industry_total (doc_id, measure, label, period, period_end, value, unit, source_kind, source_name, link, page, "
+                    "quote, source_sha, reader, fetched_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)",
+                    doc_id, t.measure, t.label, t.period, t.period_end, value, t.unit, t.source_kind, t.source_name, t.link, t.page, t.quote.strip(),
+                    t.source_sha, t.reader, t.fetched_at)
+                out["changed" if cur is not None else "stored"] += 1
+    return out
+
+
+async def totals_for_doc(pool, doc_id: str) -> List[Dict[str, Any]]:
+    """The document's official industry counts and totals, newest current per measure and source kind."""
+    async with pool.acquire() as conn:
+        rows = await conn.fetch("SELECT DISTINCT ON (measure, source_kind) * FROM unlisted_industry_total WHERE doc_id = $1 AND superseded_at IS NULL "
+                                "ORDER BY measure, source_kind, period_end DESC", doc_id)
+    return [_fig(r) for r in rows]
+
+
 async def record_family(pool, family: str, rhythm: str, state: str, why: Optional[str] = None, *, ok: bool = False, period: Optional[str] = None,
                         link: Optional[str] = None, sha: Optional[str] = None, figures: Optional[int] = None, companies: Optional[int] = None,
                         unmatched: Optional[List[str]] = None) -> None:
@@ -315,9 +364,10 @@ async def coverage(pool) -> Dict[str, Any]:
         fams = await conn.fetch("SELECT family, rhythm, state, why, last_try, last_ok, last_period, figures, companies, cardinality(unmatched) AS unmatched "
                                 "FROM unlisted_source ORDER BY family")
         flags = await conn.fetchval("SELECT count(*) FROM unlisted_flag WHERE cleared_at IS NULL")
+        totals = await conn.fetchval("SELECT count(*) FROM unlisted_industry_total WHERE superseded_at IS NULL")
     return {"companies": cos["unlisted"], "listed_now": cos["listed_now"], "documents": cos["docs"], "figures": figs["current"],
             "figure_rows": figs["all_rows"], "companies_with_figures": figs["with_figures"],
-            "newest_period_end": figs["newest"].isoformat() if figs["newest"] else None, "open_flags": flags,
+            "newest_period_end": figs["newest"].isoformat() if figs["newest"] else None, "open_flags": flags, "industry_totals": totals,
             "families": [{**{k: v for k, v in dict(f).items() if k not in ("last_try", "last_ok")},
                           "last_try": f["last_try"].isoformat() if f["last_try"] else None,
                           "last_ok": f["last_ok"].isoformat() if f["last_ok"] else None} for f in fams]}

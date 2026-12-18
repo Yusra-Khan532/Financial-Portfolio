@@ -307,7 +307,12 @@ async def test_the_per_industry_files_load_through_the_same_rules(store, tmp_pat
     good = {"doc_id": "A-I-telecommunication--telecom-services", "checked_on": "2026-12-18",
             "companies": [{"key": "bharat-sanchar-nigam", "name": "Bharat Sanchar Nigam Limited", "cin": "U74899DL2000GOI107739",
                            "basic_industry": "Telecom - Cellular & Fixed line services", "ownership": ["government"], "parent": "Government of India",
-                           "what": "Government-owned telecom operator.", "aliases": ["BSNL"], "website": "https://www.bsnl.co.in"}],
+                           "what": "Government-owned telecom operator.", "aliases": ["BSNL"], "site": "bsnl.co.in"}],
+            "totals": [{"measure": "wireline_subscribers", "label": "Wireline subscribers, all providers", "period": "October 2026",
+                        "period_end": "2026-10-31", "value": 49.18, "unit": "million subscribers", "source_kind": "regulator_table",
+                        "link": TRAI_PDF, "page": 4, "quote": "to 49.18 million at the end of October 2026"},
+                       {"measure": "banks", "label": "Banks", "period": "FY2026", "period_end": "2026-03-31", "value": 1, "unit": "banks",
+                        "source_kind": "rating_rationale", "link": "https://www.icra.in/x", "quote": "one bank"}],
             "figures": [{"company": "bharat-sanchar-nigam", "measure": "revenue_from_operations", "label": "Revenue from operations",
                          "period": "FY2026", "period_end": "2026-03-31", "value": 1000, "unit": "rupees crore", "source_kind": "annual_report",
                          "source": "BSNL Annual Report", "link": "https://www.bsnl.co.in/ar.pdf", "page": 40, "quote": "Revenue from operations 1,000"},
@@ -320,10 +325,16 @@ async def test_the_per_industry_files_load_through_the_same_rules(store, tmp_pat
     (tmp_path / "A-I-telecommunication--telecom-services.json").write_text(json.dumps(good))
     (tmp_path / "A-I-broken.json").write_text("{not json")
     out = await F.load(store.pool, tmp_path)
-    assert out["files"] == 1 and out["stored"] == 1 and len(out["refused"]) == 2 and out["skipped"][0].startswith("A-I-broken.json")
+    assert out["files"] == 1 and out["stored"] == 1 and out["skipped"][0].startswith("A-I-broken.json")
+    assert len(out["refused"]) == 3 and "total" in out["refused"][2] and "not rating_rationale" in out["refused"][2]
+    assert out["totals"] == 1
     async with store.pool.acquire() as conn:
         row = await conn.fetchrow("SELECT cin, basis, website FROM unlisted_company WHERE key = 'bharat-sanchar-nigam'")
     assert row["cin"] == "U74899DL2000GOI107739" and row["basis"].startswith("file:A-I-telecommunication--telecom-services")
+    assert row["website"] == "https://bsnl.co.in"                   # "site" as a bare domain: the annual report host check reads it
+    tot = await S.totals_for_doc(store.pool, "A-I-telecommunication--telecom-services")
+    assert [(t["measure"], t["value"], t["page"]) for t in tot] == [("wireline_subscribers", 49.18, 4)]
+    assert (await S.coverage(store.pool))["industry_totals"] == 1
     # the editor's register never overwrites a row a sourced file wrote
     await S.sync_companies(store.pool, reg["companies"], reg["basis"])
     async with store.pool.acquire() as conn:
