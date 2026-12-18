@@ -15,6 +15,8 @@ current in the same pull request as each step. How FinLit AI works today is in `
   of ways that our model fails or our model didn't work, our model didn't answer. I don't want that in any case." (step B7)
 - "isme government schemes or kuch update hi globally woh bhi include krna … team suggestion, that should be also in pipeline … and everything
   should be covered in pipeline so data could cover everything in very best way." (steps A6, A7, A8, D13)
+- "Reverse engineering the multi-bag AI's system … and then compare to ours, in which manner we are best and where we are falling": a
+  comparison from public pages only (18 Dec) gave steps A9, B8 and D14.
 
 ## Rules that hold for every step
 - One step = one workspace task = one branch and pull request, proven live, as `docs/TASK-PROMPT.md` says. Never fold two steps together.
@@ -85,6 +87,9 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   tables: companies, filings, KPIs, shareholding, deals, corporate actions, results calendar, sectors, economy, schemes, world, funds, ETFs, IPOs,
   the member's own data), each checked three ways: can FinLit AI read it (a tool or the search)? is it in a document? is it fresh (its job's last
   run)? Shown as a coverage table on the scorecard; every gap becomes its own task until none is left. Run again monthly.
+- **A9. Official alternate data** (from the public comparison of 18 Dec): UPI volumes (NPCI), vehicle registrations (VAHAN), GST collections
+  (GSTN / Finance Ministry), mutual fund flows (AMFI), each from its official page with its link and date, stored by month, in the economy
+  documents and readable by FinLit AI; linked to the industries each one describes (vehicles to autos, UPI to payments and banks).
 
 ## Track B: our own retrieval and answers (RAG, fewer APIs)
 - **B1. Own vector search**: an open embedding model run on our own server (sized to the memory measured then; about 25-120 MB) for Learn
@@ -106,6 +111,8 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   FinLit's own data without a model (B3), then a sourced "what FinLit has on this", never an invented figure. Redis or the database being down
   never blocks a question. Every failure and every unanswered question counted (no member text shared) with a scorecard row, target 0; a daily
   drill asks the question bank with each outside API switched off.
+- **B8. The head-to-head again** (from the public comparison of 18 Dec): the 26 prompts of 6 Dec (FinLit 7 pass, 9 partial, 10 fail; Iris 12, 9,
+  5) asked again after B1, B2, B4, A2 and A5, the result on the scorecard, and every prompt still not passed turned into its fix (D9).
 
 ## Track C: freshness (the update pipeline)
 - **C1. Nightly facts**: the fact builder runs from the database (not the public API) for every industry; a document whose figures moved is
@@ -139,10 +146,13 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   the team's comparison and check reports) are read by the coordinating session at every check-in, each answered on the workspace with what
   will be done and when, and turned into a plan step, a document fix or a test question; the suggestion's status is kept on the workspace, so
   nothing the team suggests is lost.
+- **D14. Broker import, read-only** (from the public comparison of 18 Dec): a member links one broker account to bring in holdings only (never
+  orders, never trading permission), first one broker; the holdings feed D1's exposure answers and D10's brief; consent and removal in one click;
+  nothing stored beyond the holdings. Needs the broker's developer account (for the team).
 
 ## Order of work (each its own task and pull request)
-A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → B7 → A8 → A6 → A7 → D13 → A3 (batches, alongside) → D2 → D3 →
-D5 → A4 → C3 → C4 → B5 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Since 18 Dec several sessions build in parallel, each with
+A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → B7 → B8 → A8 → A6 → A7 → A9 → D13 → A3 (batches, alongside) → D2 → D3 →
+D5 → A4 → D14 → C3 → C4 → B5 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Since 18 Dec several sessions build in parallel, each with
 its own queue; the order above is the priority when a session takes its next step. Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
 asked for again on the task when a measurement shows it is needed.
 
@@ -180,5 +190,6 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] D1 portfolio exposure answers
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] B7 never a dead end (task #771)
-- [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; D13 team suggestions
+- [ ] B8 the head-to-head again
+- [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
