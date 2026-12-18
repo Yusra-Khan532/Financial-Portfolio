@@ -3,7 +3,7 @@
  "industry": "Finance",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T10:17:09+00:00",
+ "fetched_at": "2026-12-18T11:17:08+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -568,14 +568,23 @@
  },
  "aggregate": {
   "listed_twice": [],
-  "companies": 567,
-  "companies_100cr_plus": 214,
-  "total_value_cr": 3008950,
-  "total_value_text": "30,08,950",
-  "top5_share_pct": 43.6,
-  "top10_share_pct": 61.7,
-  "total_value_cr_with_overlap": 3398727,
-  "total_value_text_with_overlap": "33,98,727",
+  "companies": 566,
+  "companies_100cr_plus": 213,
+  "total_value_cr": 2909399,
+  "total_value_text": "29,09,399",
+  "top5_share_pct": 45.1,
+  "top10_share_pct": 63.8,
+  "no_longer_listed": [
+   {
+    "symbol": "PEL",
+    "into": "PIRAMALFIN",
+    "why": "Piramal Enterprises merged into Piramal Finance (effective 16 Sep 2025; record date 23 Sep 2025, from which it stopped trading).",
+    "source": "Piramal Finance's Regulation 51 intimation of 16 Sep 2025 ('PEL is merged with the Company and dissolved without being wound up'): https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/composite-scheme-of-arrangement-2024/regulation-51-disclosure-effective-date-pfl-s.pdf"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "total_value_cr_with_overlap": 3373235,
+  "total_value_text_with_overlap": "33,73,235",
   "overlap": [
    {
     "leave_out": "BAJAJFINSV",
@@ -594,26 +603,32 @@
     "inside": "CHOLAFIN",
     "why": "Cholamandalam Financial Holdings is the holding company of Cholamandalam Investment and Finance Company: its consolidated results and its market value include Cholamandalam Investment's (and Cholamandalam MS General Insurance's).",
     "source": "Cholamandalam Financial Holdings, audited results for the quarter and year ended 31 Mar 2026, page 7, note 2: 'Cholamandalam Investment and Finance Company Limited (CIFCL) Subsidiary': https://files.cholamandalam.com/cholafhl/SE_Results_1_3970b422b9.pdf"
+   },
+   {
+    "leave_out": "RECLTD",
+    "inside": "PFC",
+    "why": "REC is a subsidiary of Power Finance Corporation (its promoter, PFC, holds 52.63%): PFC's consolidated results and its market value include REC's.",
+    "source": "FinLit shareholding data (REC's promoter holding 52.63%, Sep 2026) and the team's pack (PFC's group loan book and consolidated profit); PFC's consolidated results; found by A3 batch 5 (task #824)"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
-  "median_pe": 16.2,
+  "median_pe": 16.1,
   "median_pb": 1.4,
   "median_roe": 8.4,
   "median_roce": 8.3,
-  "median_operating_margin": 56.1,
+  "median_operating_margin": 56.4,
   "median_sales_cagr": 21.3,
-  "median_profit_cagr": 21.5,
+  "median_profit_cagr": 21.4,
   "median_return_1y": -10.4,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.1,
   "median_pe_ttm": 16.0,
   "with_pe_ttm": 51,
-  "rose_1y": 67,
+  "rose_1y": 66,
   "fell_1y": 125,
-  "with_return_1y": 192,
+  "with_return_1y": 191,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 186,
+  "with_pe": 185,
   "pe_stored_differs": [
    {
     "symbol": "SHRIRAMFIN",
@@ -708,16 +723,16 @@
   ],
   "split": {
    "by": "NSE's basic industry (FinLit's classification table)",
-   "total": 567,
+   "total": 566,
    "rows": [
     {
      "label": "Non Banking Financial Company (NBFC)",
-     "companies": 292,
-     "value_cr": 1860864,
-     "value_text": "18,60,864",
-     "share_of_value_pct": 61.8,
-     "median_pe_ttm": 19.6,
-     "with_pe_ttm": 25,
+     "companies": 291,
+     "value_cr": 1835372,
+     "value_text": "18,35,372",
+     "share_of_value_pct": 63.1,
+     "median_pe_ttm": 18.9,
+     "with_pe_ttm": 24,
      "symbols": [
       "BAJFINANCE",
       "SHRIRAMFIN",
@@ -732,7 +747,6 @@
       "HDBFS",
       "PIRAMALFIN",
       "M&MFIN",
-      "PEL",
       "CGCL",
       "MANAPPURAM",
       "IIFL",
@@ -1019,7 +1033,7 @@
      "companies": 68,
      "value_cr": 377743,
      "value_text": "3,77,743",
-     "share_of_value_pct": 12.6,
+     "share_of_value_pct": 13.0,
      "median_pe_ttm": 49.8,
      "with_pe_ttm": 4,
      "symbols": [
@@ -1099,9 +1113,9 @@
     {
      "label": "Financial Institution",
      "companies": 9,
-     "value_cr": 363116,
-     "value_text": "3,63,116",
-     "share_of_value_pct": 12.1,
+     "value_cr": 289057,
+     "value_text": "2,89,057",
+     "share_of_value_pct": 9.9,
      "median_pe_ttm": 13.6,
      "with_pe_ttm": 7,
      "symbols": [
@@ -1115,14 +1129,16 @@
       "530927",
       "532160"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "RECLTD"
+     ]
     },
     {
      "label": "Holding Company",
      "companies": 17,
      "value_cr": 173623,
      "value_text": "1,73,623",
-     "share_of_value_pct": 5.8,
+     "share_of_value_pct": 6.0,
      "median_pe_ttm": 13.1,
      "with_pe_ttm": 9,
      "symbols": [
@@ -1153,7 +1169,7 @@
      "companies": 20,
      "value_cr": 138887,
      "value_text": "1,38,887",
-     "share_of_value_pct": 4.6,
+     "share_of_value_pct": 4.8,
      "median_pe_ttm": 13.6,
      "with_pe_ttm": 4,
      "symbols": [
@@ -1187,9 +1203,9 @@
      "companies": 132,
      "value_cr": 68744,
      "value_text": "68,744",
-     "share_of_value_pct": 2.3,
-     "median_pe_ttm": 32.6,
-     "with_pe_ttm": 1,
+     "share_of_value_pct": 2.4,
+     "median_pe_ttm": 52.9,
+     "with_pe_ttm": 2,
      "symbols": [
       "CRISIL",
       "504346",
@@ -1391,49 +1407,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 23,
+   "companies": 22,
    "revenue": [
-    155873.1,
-    161745.4,
-    166732.6,
-    172676.4,
-    179839.2
+    140720.4,
+    146727.7,
+    152168.8,
+    158241.5,
+    164838.8
    ],
    "net_profit": [
-    33649.4,
-    34024.2,
-    39520.5,
-    41907.5,
-    39954.8
+    29234.5,
+    29971.8,
+    36145.4,
+    37714.7,
+    36477.1
    ],
    "revenue_text": [
-    "1,55,873",
-    "1,61,745",
-    "1,66,733",
-    "1,72,676",
-    "1,79,839"
+    "1,40,720",
+    "1,46,728",
+    "1,52,169",
+    "1,58,242",
+    "1,64,839"
    ],
    "net_profit_text": [
-    "33,649",
-    "34,024",
-    "39,520",
-    "41,908",
-    "39,955"
+    "29,234",
+    "29,972",
+    "36,145",
+    "37,715",
+    "36,477"
    ],
-   "revenue_yoy_pct": 15.4,
-   "revenue_qoq_pct": 4.1,
-   "net_profit_yoy_pct": 18.7,
-   "net_profit_qoq_pct": -4.7,
+   "revenue_yoy_pct": 17.1,
+   "revenue_qoq_pct": 4.2,
+   "net_profit_yoy_pct": 24.8,
+   "net_profit_qoq_pct": -3.3,
    "op_margin_pct": [
-    76.3,
-    75.1,
-    75.2,
-    77.9,
-    76.2
+    74.1,
+    72.9,
+    73.6,
+    76.1,
+    74.7
    ],
    "left_out": [
     "BAJAJFINSV",
-    "BAJAJHFL"
+    "BAJAJHFL",
+    "RECLTD"
    ],
    "with_overlap": {
     "companies": 25,
@@ -1455,7 +1472,7 @@
    }
   },
   "quarter_profit_grew": 19,
-  "quarter_profit_fell": 4,
+  "quarter_profit_fell": 3,
   "quarter_in_loss": 0
  },
  "companies": [
@@ -1495,7 +1512,7 @@
    "pe_ttm": 31.15,
    "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 22.5
+   "share_of_value_pct": 23.2
   },
   {
    "symbol": "BAJAJFINSV",
@@ -1571,7 +1588,7 @@
    "pe_ttm": 16.04,
    "pe_stored_vs_ttm_pct": -9.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 6.8
+   "share_of_value_pct": 7.0
   },
   {
    "symbol": "CHOLAFIN",
@@ -1609,7 +1626,7 @@
    "pe_ttm": 24.01,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 5.0
+   "share_of_value_pct": 5.1
   },
   {
    "symbol": "TATACAP",
@@ -1647,7 +1664,7 @@
    "pe_ttm": 24.39,
    "pe_stored_vs_ttm_pct": -1.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.8
+   "share_of_value_pct": 5.0
   },
   {
    "symbol": "JIOFIN",
@@ -1685,7 +1702,7 @@
    "pe_ttm": 81.33,
    "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.6
+   "share_of_value_pct": 4.8
   },
   {
    "symbol": "BAJAJHLDNG",
@@ -1723,7 +1740,7 @@
    "pe_ttm": 14.07,
    "pe_stored_vs_ttm_pct": -0.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.3
+   "share_of_value_pct": 4.5
   },
   {
    "symbol": "ABCAPITAL",
@@ -1761,7 +1778,7 @@
    "pe_ttm": 24.41,
    "pe_stored_vs_ttm_pct": -1.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.7
+   "share_of_value_pct": 3.8
   },
   {
    "symbol": "PFC",
@@ -1799,7 +1816,7 @@
    "pe_ttm": 3.9,
    "pe_stored_vs_ttm_pct": 0.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.4
+   "share_of_value_pct": 3.5
   },
   {
    "symbol": "IRFC",
@@ -1837,7 +1854,7 @@
    "pe_ttm": 13.63,
    "pe_stored_vs_ttm_pct": 0.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.3
+   "share_of_value_pct": 3.5
   },
   {
    "symbol": "MUTHOOTFIN",
@@ -1875,7 +1892,7 @@
    "pe_ttm": 8.1,
    "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.3
+   "share_of_value_pct": 3.4
   },
   {
    "symbol": "RECLTD",
@@ -1913,7 +1930,7 @@
    "pe_ttm": 4.91,
    "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.5
+   "share_of_value_pct": null
   },
   {
    "symbol": "LTF",
@@ -1951,7 +1968,7 @@
    "pe_ttm": 19.6,
    "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.2
+   "share_of_value_pct": 2.3
   },
   {
    "symbol": "BAJAJHFL",
@@ -2103,7 +2120,7 @@
    "pe_ttm": 20.3,
    "pe_stored_vs_ttm_pct": 0.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.5
+   "share_of_value_pct": 1.6
   },
   {
    "symbol": "AIIL",
@@ -2141,7 +2158,7 @@
    "pe_ttm": 24.89,
    "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.4
+   "share_of_value_pct": 1.5
   },
   {
    "symbol": "HDBFS",
@@ -2179,7 +2196,7 @@
    "pe_ttm": 14.37,
    "pe_stored_vs_ttm_pct": 2.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.4
+   "share_of_value_pct": 1.5
   },
   {
    "symbol": "PIRAMALFIN",
@@ -2255,7 +2272,7 @@
    "pe_ttm": 10.18,
    "pe_stored_vs_ttm_pct": 3.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.2
+   "share_of_value_pct": 1.3
   },
   {
    "symbol": "IREDA",
@@ -2331,7 +2348,7 @@
    "pe_ttm": 5.28,
    "pe_stored_vs_ttm_pct": 1.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.0
+   "share_of_value_pct": 1.1
   },
   {
    "symbol": "TATAINVEST",
@@ -2524,44 +2541,6 @@
    "share_of_value_pct": null
   },
   {
-   "symbol": "PEL",
-   "isin": null,
-   "name": "Piramal Enterprises Ltd",
-   "market_cap": 25492.17,
-   "pe": 43.81,
-   "pb": 0.94,
-   "roe": 2.14,
-   "roce": 6.45,
-   "dividend_yield": 0.98,
-   "debt_to_equity": null,
-   "sales_cagr": -4.71,
-   "profit_cagr": 82.42,
-   "operating_margin": 52.96,
-   "return_1y": 7.46,
-   "ret_3m": -0.59,
-   "ret_6m": 12.86,
-   "pct_from_high": 16.03,
-   "sector": "Financial Services",
-   "market_cap_text": "25,492",
-   "cls_macro": "Financial Services",
-   "cls_sector": "Financial Services",
-   "nse_sector": "Financial Services",
-   "cls_industry": "Finance",
-   "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": 580.34,
-   "ttm_quarters": [
-    "Sep 2024",
-    "Dec 2024",
-    "Mar 2025",
-    "Jun 2025"
-   ],
-   "pe_ttm": 43.93,
-   "pe_stored_vs_ttm_pct": -0.3,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.8
-  },
-  {
    "symbol": "TVSHLTD",
    "isin": "INE105A01035",
    "name": "TVS Holdings Ltd",
@@ -2706,7 +2685,7 @@
    "pe_ttm": 8.98,
    "pe_stored_vs_ttm_pct": 1.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.7
+   "share_of_value_pct": 0.8
   },
   {
    "symbol": "AADHARHFC",
@@ -2929,7 +2908,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.5
   },
   {
    "symbol": "JSWHL",
@@ -3071,7 +3050,7 @@
    "pe_ttm": 9.4,
    "pe_stored_vs_ttm_pct": 2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.4
   },
   {
    "symbol": "JMFINANCIL",
@@ -3109,7 +3088,7 @@
    "pe_ttm": 10.28,
    "pe_stored_vs_ttm_pct": 0.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.4
   },
   {
    "symbol": "TSFINV",
@@ -3677,7 +3656,7 @@
    "pe_ttm": 13.05,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "SGFIN",
@@ -4555,7 +4534,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.1
   },
   {
    "symbol": "SPANDANA",
@@ -6733,10 +6712,15 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Other Financial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 4.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 73.21,
+   "pe_stored_vs_ttm_pct": -1.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -7129,8 +7113,13 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Other Financial Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
