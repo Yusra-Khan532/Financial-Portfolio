@@ -304,6 +304,7 @@ async def write_lines(store: Any, rep: Dict[str, Any]) -> int:
     from .dochistory import period_label
     from .earnings.transcripts import quarter_end
     written = 0
+    touched: set = set()
     async with store.pool.acquire() as conn:
         groups = await conn.fetch(
             "SELECT symbol, fy, quarter FROM filing_day WHERE state IN ('kept', 'scan') AND fy IS NOT NULL GROUP BY 1, 2, 3 "
@@ -353,6 +354,11 @@ async def write_lines(store: Any, rep: Dict[str, Any]) -> int:
                 "WHERE symbol = $1 AND fy = $2 AND quarter = $3 AND state IN ('kept', 'scan') AND (changed_at IS NULL OR figures IS DISTINCT FROM $5 "
                 "OR changed_docs IS DISTINCT FROM $4)", sym, fy, q, docs, figs is not None)
             written += bool(n)
+            if n:
+                touched.update(docs)
+        if touched:                 # task #829 (plan A7 part 2): the new lines into FinLit AI's search
+            from .learn import change_pieces
+            await change_pieces.safe_sync(conn, touched, log)
     return written
 
 
