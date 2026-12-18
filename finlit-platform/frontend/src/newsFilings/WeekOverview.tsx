@@ -5,6 +5,7 @@ import { Fragment } from "react";
 import type { View } from "./NewsFilingsPage";
 import { GROUPS } from "./content";
 import { dateFormat } from "../lib/format";
+import { dealsHref } from "../lib/deals";   // task #751 E1: the deals are on their own Markets page
 
 const nf = (n: number) => n.toLocaleString("en-IN");
 
@@ -36,7 +37,7 @@ export function WeekOverview({ v }: { v: View }) {
           <div className="fn-kp">
             <span className="fn-lbl">Bulk &amp; block deals</span>
             <span className="fn-kv fn-num">{dash(sum ? v.cuN(sum.trades) : null, v.dealSum.isError ? "The deals could not be loaded" : "Counting")}</span>
-            <span className="fn-ks">trades, NSE ·{" "}<button type="button" className="fn-lnk" onClick={() => v.setDesk("deals")}>see deals</button></span>
+            <span className="fn-ks">trades, NSE ·{" "}<button type="button" className="fn-lnk" onClick={() => v.go(dealsHref())}>see deals</button></span>
           </div>
         </div>
       </div>

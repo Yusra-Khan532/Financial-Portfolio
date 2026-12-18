@@ -1,0 +1,265 @@
+"""Task #764 (FinLit AI plan, step A5): the market figures of a deep report (prices, P/E, returns and values) come from FinLit's nightly data,
+so its text changes only when results or official data change.
+
+A deep report (data/deep/<doc_id>.json, task #754) is written from a fact file. The figures that move with the share price (a company's market
+value and its share of the group, P/E, P/B, dividend yield, its 1-year, 3-month and 6-month returns and how far it is below its 52-week high,
+and the group's sums, medians and counts of those) are marked in its HTML as live figures:
+
+    <span class="lv" data-lv="c:HDFCBANK:pe:1">16.8</span>       a company's figure: symbol, field, format
+    <span class="lv" data-lv="a:median_pe:1">9.2</span>          the group's figure (the fact file's aggregate)
+    <span class="lv" data-lv="w:c:HDFCBANK:return_1y:rose/fell">fell</span>   a word that follows a figure's sign
+    <span class="lv" data-lv="d">17 Dec 2026</span>              the date the figures are of
+
+The text inside each mark is the figure as written (the fact file's value, on the day the report was written). Format: the decimals, then `g` for
+Indian grouping (13,48,510) and `s` for a written sign (+9.4 / −10.8); a figure without `s` is written without its sign (the words around it say
+which way).
+
+How it flows (one data date for the page, the crawler HTML and FinLit AI, as the Quick view's live blocks):
+  - the nightly `learn-docs` run (loader.sync) works out each deep report's figures from the stored scores (`compute`, the same formulas as
+    scripts/deep_report_facts.py: the screener's own row per company) and keeps them in `doc_figures`, one row per doc;
+  - the stored sections (doc_section) keep the marks with the written figures, so a price move never makes a new section version;
+  - every reader fills the marks from that one row (`fill`): the page and the crawler HTML (api.stored_doc) and FinLit AI's chunks and pieces
+    (written by the same nightly run with the same row). A figure the row does not hold (a company no longer listed, no figure that night) keeps
+    its written value and says so in its title ("As written on 17 Dec 2026"); with no row at all every mark keeps its written value and the date
+    mark its written date, so the text is always one consistent day.
+"""
+from __future__ import annotations
+
+import html
+import logging
+import re
+import statistics
+from datetime import date, datetime
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+from .. import jsonx
+
+log = logging.getLogger(__name__)
+
+# a company's figures that move with its share price (the fact file's names)
+COMPANY = ("market_cap", "share_of_value_pct", "pe", "pb", "dividend_yield", "return_1y", "ret_3m", "ret_6m", "pct_from_high")
+# the group's figures that move with prices (the fact file's aggregate names, plus two counts about book value)
+GROUP = ("companies", "companies_100cr_plus", "total_value_cr", "top5_share_pct", "top10_share_pct", "median_pe", "median_pb", "median_dividend_yield",
+         "median_return_1y", "rose_1y", "fell_1y", "with_return_1y", "with_pe", "with_pb", "below_book")
+BIG_CR = 100            # the medians and rose/fell counts cover companies worth ₹100 Cr or more (deep_report_facts.py)
+SOURCE = "FinLit data (the screener's figures, from NSE closing prices and filings)"
+
+MARK = re.compile(r'<span class="lv" data-lv="([^"]+)">([^<]*)</span>')
+KEY_OK = re.compile(r"^[A-Za-z0-9_.:&/\-]+$")
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ the figures
+def _num(v: Any) -> Optional[float]:
+    try:
+        return None if v is None else float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _med(xs: Iterable[Optional[float]]) -> Optional[float]:
+    v = [x for x in xs if isinstance(x, (int, float))]
+    return round(statistics.median(v), 1) if v else None
+
+
+def group_of(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """The group's figures from its companies' rows (market_cap in ₹ crore), the formulas of scripts/deep_report_facts.py."""
+    rows = sorted(rows, key=lambda r: -(_num(r.get("market_cap")) or 0))
+    total = sum(_num(r.get("market_cap")) or 0 for r in rows)
+    big = [r for r in rows if (_num(r.get("market_cap")) or 0) >= BIG_CR]
+    out: Dict[str, Any] = {
+        "companies": len(rows), "companies_100cr_plus": len(big), "total_value_cr": round(total),
+        "top5_share_pct": round(100 * sum(_num(r.get("market_cap")) or 0 for r in rows[:5]) / total, 1) if total else None,
+        "top10_share_pct": round(100 * sum(_num(r.get("market_cap")) or 0 for r in rows[:10]) / total, 1) if total else None}
+    for k in ("pe", "pb", "return_1y", "dividend_yield"):
+        out[f"median_{k}"] = _med(_num(r.get(k)) for r in big)
+    r1 = [_num(r.get("return_1y")) for r in big if _num(r.get("return_1y")) is not None]
+    out["rose_1y"], out["fell_1y"], out["with_return_1y"] = sum(1 for x in r1 if x > 0), sum(1 for x in r1 if x <= 0), len(r1)
+    out["with_pe"] = sum(1 for r in big if _num(r.get("pe")) is not None)
+    pbs = [_num(r.get("pb")) for r in rows if _num(r.get("pb")) is not None]
+    out["with_pb"], out["below_book"] = len(pbs), sum(1 for x in pbs if x < 1)
+    return out
+
+
+def companies_of(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """Each company's price-moved figures by symbol, with its share of the group's value."""
+    total = sum(_num(r.get("market_cap")) or 0 for r in rows)
+    out = {}
+    for r in rows:
+        c = {k: _num(r.get(k)) for k in COMPANY if k != "share_of_value_pct"}
+        c["share_of_value_pct"] = round(100 * (c["market_cap"] or 0) / total, 1) if total and c["market_cap"] is not None else None
+        out[r["symbol"]] = c
+    return out
+
+
+# the screener's own row per company (store.screener_rows: consolidated first, the newest score; a missing market value takes the nightly
+# listing's), for every scored company NSE classifies in the industry: the rows /api/screener/universe gives deep_report_facts.py
+ROWS_SQL = """
+SELECT k.symbol, COALESCE(NULLIF(s.market_cap, 0), NULLIF(l.market_cap, 0))::float8 AS market_cap, s.pe::float8 AS pe, s.pb::float8 AS pb,
+       s.dividend_yield::float8 AS dividend_yield, s.return_1y::float8 AS return_1y,
+       NULLIF(s.metrics ->> 'ret_3m', '')::float8 AS ret_3m, NULLIF(s.metrics ->> 'ret_6m', '')::float8 AS ret_6m,
+       NULLIF(s.metrics ->> 'pct_from_high', '')::float8 AS pct_from_high, s.updated_at
+FROM company_classification k
+JOIN LATERAL (SELECT market_cap, pe, pb, dividend_yield, return_1y, metrics, updated_at FROM scores
+              WHERE symbol = k.symbol AND model = 'v1' ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true
+LEFT JOIN listing_quotes l ON l.symbol = k.symbol AND l.market_cap > 0
+WHERE k.industry = $1
+"""
+
+
+async def compute(conn, industry: str) -> Optional[Dict[str, Any]]:
+    """One industry's figures from the stored scores, or None when FinLit holds no company of it."""
+    rows = [dict(r) for r in await conn.fetch(ROWS_SQL, industry)]
+    if not rows:
+        return None
+    stamps = [r["updated_at"] for r in rows if r.get("updated_at")]
+    as_of = max(stamps).date().isoformat() if stamps else None
+    return {"as_of": as_of, "source": SOURCE, "group": group_of(rows), "companies": companies_of(rows)}
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ writing a figure
+def inr(v: float, dec: int = 0) -> str:
+    """Indian grouping: 13,48,510 (deep_report_facts.inr, without the sign)."""
+    s = f"{abs(v):.{dec}f}"
+    whole, _, frac = s.partition(".")
+    if len(whole) > 3:
+        head, tail = whole[:-3], whole[-3:]
+        head = ",".join([head[max(0, i - 2):i] for i in range(len(head), 0, -2)][::-1])
+        whole = head + "," + tail
+    return whole + ("." + frac if frac else "")
+
+
+def spec_of(fmt: str) -> Tuple[int, bool, bool, bool]:
+    """'1' -> (1 decimal, no grouping, no sign, crore); '0g' -> grouping; '1s' -> a written sign; '2l' -> in lakh crore (₹62.60 lakh Cr)."""
+    m = re.match(r"^(\d)([gsl]*)$", fmt or "")
+    if not m:
+        raise ValueError(f"bad figure format {fmt!r}")
+    return int(m.group(1)), "g" in m.group(2), "s" in m.group(2), "l" in m.group(2)
+
+
+def written(v: float, fmt: str) -> str:
+    dec, grouped, signed, lakh = spec_of(fmt)
+    v = v / 1e5 if lakh else v
+    body = inr(v, dec) if grouped else f"{abs(v):.{dec}f}"
+    if signed:
+        return ("−" if v < 0 else "+") + body if round(abs(v), dec) else body
+    return body
+
+
+def day(d: Any) -> str:
+    """'2026-12-17' -> '17 Dec 2026'."""
+    try:
+        x = d if isinstance(d, (date, datetime)) else date.fromisoformat(str(d)[:10])
+        return f"{x.day} {x.strftime('%b')} {x.year}"
+    except (TypeError, ValueError):
+        return str(d or "")
+
+
+def key_parts(key: str) -> List[str]:
+    return key.split(":")
+
+
+def value_of(key: str, figs: Dict[str, Any]) -> Tuple[Optional[str], str]:
+    """(the field, its value) a mark reads: ('c', 'HDFCBANK', 'pe', '1') -> the company's P/E."""
+    p = key_parts(key)
+    if p[0] == "c" and len(p) == 4:
+        return (figs.get("companies") or {}).get(p[1], {}).get(p[2]), p[3]
+    if p[0] == "a" and len(p) == 3:
+        return (figs.get("group") or {}).get(p[1]), p[2]
+    raise ValueError(f"bad figure mark {key!r}")
+
+
+def text_for(key: str, figs: Optional[Dict[str, Any]]) -> Optional[str]:
+    """A mark's text from the night's figures, or None when they do not hold it (the written text stays)."""
+    if not figs:
+        return None
+    p = key_parts(key)
+    if p == ["d"]:
+        return day(figs["as_of"]) if figs.get("as_of") else None
+    if p[0] == "w":
+        v, _ = value_of(":".join(p[1:-1]) + ":0", figs)
+        words = p[-1].split("/")
+        if v is None or len(words) != 2:
+            return None
+        return words[0] if v > 0 else words[1]
+    v, fmt = value_of(key, figs)
+    return None if v is None else written(v, fmt)
+
+
+def check_key(key: str) -> bool:
+    """A mark the fill can read (the audit and the tests check every mark of every deep report)."""
+    if not KEY_OK.match(key or ""):
+        return False
+    p = key_parts(key)
+    try:
+        if p == ["d"]:
+            return True
+        if p[0] == "w":         # w:c:SYMBOL:field:rose/fell or w:a:field:rose/fell
+            return len(p[-1].split("/")) == 2 and ((len(p) == 5 and p[1] == "c" and p[3] in COMPANY) or (len(p) == 4 and p[1] == "a" and p[2] in GROUP))
+        if p[0] == "c":
+            return len(p) == 4 and p[2] in COMPANY and bool(spec_of(p[3]))
+        if p[0] == "a":
+            return len(p) == 3 and p[1] in GROUP and bool(spec_of(p[2]))
+    except ValueError:
+        return False
+    return False
+
+
+def fill(h: str, figs: Optional[Dict[str, Any]], written_on: Optional[str] = None) -> str:
+    """The HTML with every live figure from the night's figures; a figure they do not hold keeps its written text and says when it was written."""
+    if not h or 'class="lv"' not in h:
+        return h
+
+    def one(m: re.Match) -> str:
+        key, was = m.group(1), m.group(2)
+        try:
+            now = text_for(html.unescape(key), figs)
+        except (ValueError, TypeError, KeyError):
+            now = None
+        if now is None:
+            note = f"As written on {day(written_on)}" if written_on else "As written"
+            return f'<span class="lv lv-old" title="{html.escape(note, quote=True)}">{was}</span>'
+        note = f"{SOURCE}, {day(figs['as_of'])}" if figs and figs.get("as_of") else SOURCE
+        return f'<span class="lv" title="{html.escape(note, quote=True)}">{html.escape(now, quote=False)}</span>'
+    return MARK.sub(one, h)
+
+
+def marks(h: str) -> List[Tuple[str, str]]:
+    """Every (key, written text) mark of an HTML fragment."""
+    return [(html.unescape(k), t) for k, t in MARK.findall(h or "")]
+
+
+def fill_doc(doc: Dict[str, Any], figs: Optional[Dict[str, Any]], written_on: Optional[str] = None) -> Dict[str, Any]:
+    """A stored doc (api.stored_doc's or content.stored's shape) with its leads, sections and blocks filled; the dict is changed in place."""
+    for s in doc.get("sections") or []:
+        for k in ("lead", "body_html"):
+            if s.get(k):
+                s[k] = fill(s[k], figs, written_on)
+        for b in s.get("blocks") or []:
+            if b.get("html"):
+                b["html"] = fill(b["html"], figs, written_on)
+    return doc
+
+
+def has_marks(doc: Dict[str, Any]) -> bool:
+    return any('class="lv"' in (s.get("body_html") or "") + (s.get("lead") or "") + "".join((b.get("html") or "") for b in s.get("blocks") or [])
+               for s in doc.get("sections") or [])
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ storage
+async def store(conn, doc_id: str, industry: str, figs: Dict[str, Any]) -> None:
+    await conn.execute(
+        """INSERT INTO doc_figures (doc_id, industry, as_of, figures, made_at) VALUES ($1, $2, $3, $4::jsonb, now())
+           ON CONFLICT (doc_id) DO UPDATE SET industry = EXCLUDED.industry, as_of = EXCLUDED.as_of, figures = EXCLUDED.figures, made_at = now()""",
+        doc_id, industry, date.fromisoformat(figs["as_of"]) if figs.get("as_of") else None, jsonx.dumps(figs).decode())
+
+
+async def read(conn, doc_id: str) -> Optional[Dict[str, Any]]:
+    """The night's figures of one doc, or None (no row yet: the written figures stay). Never raises."""
+    try:
+        v = await conn.fetchval("SELECT figures FROM doc_figures WHERE doc_id = $1", doc_id)
+    except Exception:
+        log.exception("learn figures: %s not read", doc_id)
+        return None
+    if v is None:
+        return None
+    return jsonx.loads(v) if isinstance(v, (str, bytes)) else v

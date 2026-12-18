@@ -29,6 +29,7 @@ STYLE_PROPS = {"width", "max-width", "min-width", "height", "margin", "margin-to
 SAFE_VALUE = re.compile(r"^[a-z0-9 .,%()#\-+/]*$", re.I)
 CLASS_OK = re.compile(r"^[a-z0-9_\- ]*$", re.I)
 NUM_OK = re.compile(r"^[a-z0-9 .,%#\-()]*$", re.I)
+LV_OK = re.compile(r"^[A-Za-z0-9_.:&/\-]+$")      # task #764: a deep report's live figure (<span class="lv" data-lv="c:HDFCBANK:pe:1">, learn/figures.py)
 
 
 def clean_style(v: str) -> str:
@@ -82,6 +83,9 @@ class _Cleaner(HTMLParser):
                     continue
                 if k == "viewbox":
                     k = "viewBox"
+            elif k == "data-lv" and tag == "span":
+                if not LV_OK.match(v):
+                    continue
             elif k not in COMMON_ATTRS:
                 continue
             keep.append(f'{k}="{html.escape(v, quote=True)}"')
