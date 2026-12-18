@@ -128,7 +128,13 @@ asked for again on the task when a measurement shows it is needed.
   keywords and companies for 157 (743 words read), with our vectors too for 159 (694 words). Open: the live check; the website's question vector (`OWN_QUERY_VECTORS=on`) after the
   bigger server
 - [ ] Scorecard page
-- [ ] B4 answer figure check
+- [ ] B4 answer figure check: built (task #762): every fresh answer's figures are looked for in what that answer read (the cards read first,
+  every tool round, the document pieces), in the scales of each figure's unit; the line under the answer ("12 of 14 figures found in the data
+  FinLit read for this answer") opens to each figure with a mark and the FinLit page it was found in, or "not found in what FinLit read".
+  Counted every day (Redis `ask:figcheck:<day>`). Leaving out a point whose figure was not found is built and tested but switched off
+  (Console > Data health > Features, "ask_figure_check_hold") until a week of counts shows how often a worked-out figure (a growth rate, a sum)
+  would be cut. Open: the live check; switching the cut on from the counts; the scorecard (task #761) reading `ask:figcheck` for its
+  "untraced figures" row beside the check runs
 - [ ] A2 industry KPIs from filings
 - [ ] A5 live numbers and version trimming
 - [ ] C1 nightly facts
