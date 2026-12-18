@@ -1133,6 +1133,27 @@ not get a card (advice, why, outlook, another country, a filing period, a questi
 bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
 questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
 
+## Answer cards for visitors and the Free plan (task #827, FinLit AI plan E1, 18 Dec 2026)
+
+The B3 cards above, opened to visitors (not signed in) and to the plans without written answers (Free, Mutual Fund + ETF, Equity Portfolio),
+behind a Console switch: **Console > Features, "FinLit AI: answer cards (no model) for visitors ... and the Free plan"** (`ai_cards_open`,
+migration 314, **off** until the team switches it on; administrators can always try it). While it is off, nothing changes: visitors and Free keep
+the listed questions, and written answers stay on the paid plans of 27 Nov either way: this path never calls a model.
+
+- `GET /api/ask/card/open` -> `{"open"}` (the switch; true for administrators; a minute in the browser). The panel asks only when it is open.
+- `POST /api/ask/card` `{question, symbol?}` (`finlit/ask/opencards.py`): the same `cards.card_for` as `/api/ask`, with the visitor's Learn tier
+  (free pieces) or the member's, and company figures read as that visitor or member. Only from FinLit's own pages (Origin); a signed-in member's
+  CSRF token is checked; at most 10 a minute.
+- Limits (the plan's recommended ones): **3 cards a day for a visitor**, counted by a keyed hash of the address, browser and day (`ask:open:v:<day>:<hash>`,
+  kept 2 days; the address itself is never stored); **30 a month for a Free member**, by account (`ask:open:m:<month>:<user id>`, kept 40 days); a
+  member with written answers is not limited here (their cards come through `/api/ask`). Only a card given is counted.
+- No card (the documents and data do not answer it outright), or the limit used: never a dead end. The reply says that written answers are part of
+  the paid plans, gives up to 3 FinLit Learn sections closest to the question (links) and the panel adds the closest listed questions; if the route
+  cannot be reached at all, the panel answers from its listed questions as before.
+- Counted as "computed" and "card" in `ask:served:<day>`, plus `open_card` for the cards given here.
+- The panel (`components/Assistant.tsx`): a visitor's or Free member's own question that no listed answer covers goes to the card first (switch
+  open); the card is drawn like a written answer, with its source chips, its links, the "Answer card" tag and the line of cards left.
+
 ## The FinLit AI scorecard (task #761, 18 Dec 2026)
 
 Console > FinLit AI opens with the scorecard: the eight measures of `docs/finlit-ai/PLAN.md` ("every claim of better is one of these numbers"),
