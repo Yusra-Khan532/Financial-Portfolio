@@ -962,6 +962,12 @@ tools) or the Nifty IT vs USD/INR correlation (no rupee series). Two read-only t
   the beta working ("0.4 x 1.272 + 0.3 x 0.954 + 0.3 x 0.747 = 1.019"), and with `compare_with` the second set of weights and the difference. An
   index can be a holding with negative weights on its members, so "the Nifty 50 with 5% moved from TCS, Infosys and HCLTech into SBI, Bank of
   Baroda and PNB" is `NIF50 100, TCS/INFY/HCLTECH -1.67, SBIN/BANKBARODA/PNB +1.67`.
+- `history_test(trigger, move, pct, over_sessions, outcome, after_sessions)` (task #835, FinLit AI plan D2 part 1; `ask/history_test.py`): what
+  happened after past cases of a move. A case is a day the trigger series (an index, USD/INR or a share) closed at least `pct`% below (fall) or
+  above (rise) its close `over_sessions` sessions before; the outcome series (default the same) is followed from that close for each horizon
+  (default 5, 20 and 60 sessions). A case within the longest horizon of the one before is the same episode and is not counted again. Every case
+  is listed with its date (the latest 40), and per horizon the count, how many ended higher, the median, lowest and highest; a window not yet
+  passed is "not yet", fewer than 5 cases are said to be too few. Up to 5 years for indices, 3 for shares and USD/INR. History, never a forecast.
 - Every result states its `basis`: lookback (6m, 1y default, 2y, 3y), frequency (daily default, or weekly by each ISO week's last close), the
   first and last dates, the number of returns and the as-of date (the last date every series shares). Share prices: `/api/stocks/{s}/price`
   (NSE closes adjusted for splits and bonuses; three years on daily candles with `grain=daily`). The sums: simple returns on the shared dates,
