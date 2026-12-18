@@ -27,6 +27,7 @@ import { DataSourceAdmin } from "../components/admin/DataSourceAdmin";
 import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
+import { KpiCoverage } from "../components/admin/KpiCoverage";   // task #763: industry KPIs from filings
 import { LabAccess } from "../components/admin/LabAccess";
 import { WorldSourcesAdmin } from "../components/admin/WorldSourcesAdmin";   // Global Desk Part 22
 import { WorldGateAdmin } from "../components/admin/WorldGateAdmin";   // task #646: Not market-moving (last 48 h)
@@ -132,7 +133,7 @@ export function Console() {
       {tab === "exposure" && <ExposureAdmin />}
       {tab === "whealth" && <WorldHealthAdmin />}
       {tab === "impact" && <ImpactReviewAdmin />}
-      {tab === "ai" && <><AskEngine /><AskCost /><AnswerCheck /></>}
+      {tab === "ai" && <><AskEngine /><AskCost /><AnswerCheck /><KpiCoverage /></>}
       {tab === "aiq" && <AiQuotasAdmin />}
       {tab === "audit" && <Audit />}
     </div>

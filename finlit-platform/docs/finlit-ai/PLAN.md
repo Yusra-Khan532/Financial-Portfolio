@@ -129,7 +129,13 @@ asked for again on the task when a measurement shows it is needed.
   bigger server
 - [ ] Scorecard page
 - [ ] B4 answer figure check
-- [ ] A2 industry KPIs from filings
+- [ ] A2 industry KPIs from filings: built (task #763): one table `company_kpis` by company, period and measure. The kept results filings,
+  presentations and call transcripts of the Banks, Cement, IT - Software, Pharma and Automobiles companies are read by the model for their
+  industry's measures (the plan's list, 39 measures in all), each value kept only with its quote on its page and its figure printed there, a unit
+  the measure takes and a named period before the filing; cash flow, capex and net debt for every company from the yearly statements (no model).
+  Read by FinLit AI with the document search and the Learn industry docs; `/api/kpis/company/<symbol>`, `/api/kpis/industry/<key>`; Console >
+  FinLit AI shows the coverage. Job `doc-kpis` within $1.50 a day. Open: the live check and the first week's reads (values kept and dropped per
+  industry); the deep report writers (A3) reading the table; the other 222 industries' measures
 - [ ] A5 live numbers and version trimming
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
