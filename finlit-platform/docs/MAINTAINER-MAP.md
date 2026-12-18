@@ -198,7 +198,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
 
 ## 5. Hosting and release
 
-**Live:** `finlitventures.com` (main), with `www` redirecting to it and `app.` serving the same site with a canonical link to the main domain.
+**Live:** `finlitventures.com` (main), with `www` redirecting to it and, since task #706 (18 Dec 2026), every page on `app.` too (301 to the same path and query); `app.` still answers `/api`, `/mcp`, `/.well-known/*`, `/assets/*`, `/version.json` and `/sw.js` itself, because the browser extension and tabs left open there call them (the rule and its list: `deploy/aws/Caddyfile` `@app_page`; tested by `deploy/aws/test-app-host.sh` through a real Caddy).
 
 **Cloudflare** proxies the site (orange cloud). Live responses on 24 Nov 2026 carried `server: cloudflare` and `cf-ray` in front of `via: 1.1 Caddy`; on 17 Nov the records were still DNS only. It provides:
 - the proxy: edge DDoS protection and the server's address kept out of DNS;
