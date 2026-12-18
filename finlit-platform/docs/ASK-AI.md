@@ -93,6 +93,16 @@ from the tools the answer used), cached answers too; the panel shows them as "Re
 Meet/Con. Call Updates", which the Documents page used to count (8 of Reliance's 9; 195 of the newest 200 filings site-wide, 55 real). The same rule
 is in `frontend/src/lib/feed.ts docType` and `pages.doc_type`.
 
+## Unlisted companies (task #806, FinLit AI plan A12b, 18 Dec 2026)
+
+The owner: "In the deep documents there should be also unlisted companies, not only listed companies. Apply this update to everywhere where it is
+to be updated." The tool `get_unlisted_company` (`finlit/ask/unlisted.py`, listed with the company tools, after `search_company_filings`) reads the public routes
+`/api/unlisted/search` and `/api/unlisted/company/<key>` (`finlit/unlisted/api.py`): what the company does, its ownership (privately held,
+foreign-owned, government-owned, a cooperative, part of a listed group, has filed to list) and the figures its regulator, industry body or own offer
+document reported, each with its period, unit, source and link (docs/finlit-ai/UNLISTED.md). The result carries the rule the answer keeps: say the
+company is unlisted; give each figure with its period and source exactly as given; never a market value, P/E, P/B, share price or return (it has
+no share price); never an estimate. A name FinLit does not hold answers "found: false" with what that means, never a guess.
+
 ## Speed
 
 - Instant listed answers first; the model is used only for the rest.

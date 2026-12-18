@@ -346,6 +346,8 @@ asked for again on the task when a measurement shows it is needed.
   each checked on 3 and 2 months of real releases; RBI answered 418 (not read); a second free route recorded for every family not read
   A12b part 3 built (task #801): offer documents, the SEBI-prescribed restated summary of each draft abridged prospectus (Razorpay, MSEDCL,
   NLC India Renewables read; Navi and South Eastern Coalfields refused with the reason), CINs from their first pages (MCA's free route)
+  A12b part 4 built (task #806): public routes `/api/unlisted/*`; FinLit AI's tool `get_unlisted_company` (unlisted, source and period, never a
+  price-based figure); the Learn search lists them; the Global Desk's entity names (`unl:<key>`); the scorecard's Coverage row counts them
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
