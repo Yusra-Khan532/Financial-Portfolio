@@ -1229,6 +1229,62 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+### P11-C. Quora: three disclosed answers (posted after the founder's yes)
+
+Given on 18 Dec 2026. It uses threads 1 to 3 of P11's Quora list. Each answer is useful on its own, names other tools as well, and states the affiliation as Quora's rule asks. There are at most 3 answers, all by hand.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you help me post 3 honest, disclosed answers on Quora, one at a time, each only after my "yes". I am signed in to my own Quora account.
+
+RULES (follow all of them):
+1. Show me each answer exactly as it will be posted, on its thread. Post only after my "yes". If I say "no" or change words, do exactly that.
+2. Never type or paste passwords, login codes or keys. If a login or code appears, stop and let me do it.
+3. Before answer 1, ask me the name and role to disclose (for example "I work on FinLit as ..."). Every answer starts with that disclosure line; Quora's rule is that people writing about their own product "should clearly state their affiliation in the answer".
+4. Answer the question first, usefully, for any reader; FinLit is one option among several, never the only one. Describe, never advise: no "best", "top pick", "buy", "sell", "multibagger", "guaranteed" or similar, and no claims about returns.
+5. Never invent facts. Use only THE FACTS. Before posting, open https://finlitventures.com/companies and https://finlitventures.com/glossary and check the numbers; if one differs, use the number the page shows and tell me.
+6. Before drafting on each thread, read its top 5 answers and record whether any already names FinLit. If one does, skip that thread and tell me.
+7. Post no more than these 3 answers today. No links other than finlitventures.com pages. Never ask anyone to upvote.
+8. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- FinLit (https://finlitventures.com) explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working.
+- 45 tools, including a stock screener with 190+ filters, company reports, a mutual fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms (https://finlitventures.com/glossary).
+- Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+
+THREAD 1: https://www.quora.com/What-are-the-best-blogs-or-websites-for-Indian-stock-market-analysis
+Draft (adapt the opening line only if the thread's wording needs it):
+"[disclosure line]
+What helps most is using a few sources for different jobs:
+1. Primary filings: the annual reports and quarterly results on the NSE and BSE websites, and each company's investor page. Everything else is built from these.
+2. A screener to shortlist companies by numbers (several Indian sites offer one, including Screener.in, Tickertape and FinLit).
+3. A place that explains the numbers. This is where I work: FinLit (https://finlitventures.com) puts each listed company's statements, ratios, peers and ownership on one page in plain English, with a 0 to 100 score that shows how it was worked out, for 5,800+ companies. It is free to start.
+4. A glossary while you learn the terms: FinLit's has 1,261 of them (https://finlitventures.com/glossary).
+Whatever you use, read the filing behind any number that matters to you. This is information, not investment advice; FinLit is not registered with SEBI or AMFI."
+
+THREAD 2: https://www.quora.com/Which-software-is-best-for-stock-market-analysis-in-India
+Draft:
+"[disclosure line]
+It depends on the kind of analysis:
+- Charts and price patterns: charting platforms such as TradingView, or the charts inside your broker's app.
+- Company fundamentals (revenue, profit, debt, cash flow, ownership): a fundamentals site. FinLit (https://finlitventures.com), where I work, covers 5,800+ listed Indian companies, explains each company's statements and ratios in plain English, and gives a 0 to 100 score that shows its working. Its stock screener has 190+ filters. Screener.in and Tickertape are other well-known options.
+- Mutual funds: a fund screener that shows costs, returns and risk side by side; FinLit's covers 1,700+ funds.
+Try two or three for a week with the same company and keep the one whose numbers you can trace back to the filings. Information only, not investment advice; FinLit is not registered with SEBI or AMFI."
+
+THREAD 3: https://www.quora.com/Which-are-the-best-AI-tools-for-stock-research-in-India
+Draft:
+"[disclosure line]
+AI tools are useful for summarising and explaining, less so for predicting. A sensible way to use them for Indian stocks:
+1. Start from the company's own numbers (results and annual report on NSE or BSE).
+2. Use an AI or research tool to explain those numbers, and check that it shows its sources and dates.
+3. Be wary of any tool that gives buy or sell calls without showing its working.
+FinLit (https://finlitventures.com), where I work, reads company filings and prices and describes each of 5,800+ listed Indian companies' financial health in plain English, with a 0 to 100 score whose working you can open. It is free to start. It describes; it does not tell you what to buy or sell. Information only, not investment advice; FinLit is not registered with SEBI or AMFI."
+
+FINAL REPORT (plain text):
+- For each thread: FinLit already named in the top 5 answers (yes/no); posted yes/no; the final text as posted; the answer's address if shown.
+- The numbers checked in rule 5.
+- Anything that looked wrong or unexpected, word for word.
+```
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
