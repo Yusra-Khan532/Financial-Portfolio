@@ -77,6 +77,16 @@ server.on("stream", (stream, headers) => {
   const path = decodeURIComponent(u.pathname);
   if (path.startsWith("/api/")) {
     if (path === "/api/visits" || path === "/api/client-errors") return send(stream, headers, 204, "text/plain", Buffer.alloc(0), path);
+    // the company page's sections in one call (S6 part 2, backend/finlit/section_batch.py), made from each section's recorded answer
+    const batch = /^\/api\/batch\/stocks\/([^/]+)\/sections$/.exec(path);
+    if (batch) {
+      const st = u.searchParams.get("statement"), q = st ? `?statement=${st}` : "";
+      const parts = (u.searchParams.get("names") || "").split(",").filter(Boolean).map((n) => {
+        const rec = api.get(`/api/stocks/${batch[1]}/${n}${q}`);
+        return `"${n}":` + (rec && rec.status === 200 ? `{"status":200,"body":${rec.body.toString("utf8")}}` : `{"status":"missing"}`);
+      });
+      return send(stream, headers, 200, "application/json", Buffer.from(`{"sections":{${parts.join(",")}}}`), path + u.search, { "cache-control": "no-store" });
+    }
     const rec = api.get(path + u.search) || apiByPath.get(path);
     if (!rec) { console.log("no recorded answer:", path + u.search); return send(stream, headers, 404, "application/json", Buffer.from('{"status":"not_found"}'), "404", { "cache-control": "no-store" }); }
     return send(stream, headers, rec.status, rec.type, rec.body, path + u.search, { "cache-control": "no-store" });
