@@ -1,6 +1,6 @@
 // Financial history: annual / quarterly toggle, bars with growth labels, lines for EPS and margins, hover and keyboard tooltips,
 // direct labels (no legend boxes), "Show as table" on every chart, and the restyled tables with sticky headers.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { MINUS, nf } from "../../../lib/format";
 import {
   growthPercent, reportIncomeNote, incomeWord, statementWord, trendSentence,
@@ -10,6 +10,8 @@ import { periodLabel, ratioPct, yoy, type Series } from "../../../lib/prismRepor
 import { ChartTable, ShowTable, useWidth } from "../PrismCharts";
 import { ChartZoom, useZoomHeight } from "../../../components/ChartZoom";
 import { niceTicks } from "../../../lib/chartAxis";
+import { Info } from "../../Info";
+import { BENCH_TIP } from "../../../lib/prismTips";
 
 type Basis = "annual" | "quarterly";
 type Pt = { period: string; value: number | null; growth?: number | null };
@@ -201,20 +203,55 @@ export function HistoryCharts({ report }: { report: PrismReport }) {
 }
 
 const cell = (v: number | null | undefined, d?: number) => (v == null ? "—" : (v < 0 ? MINUS : "") + nf(Math.abs(v), d ?? (Math.abs(v) >= 1000 ? 0 : 2)));
+
+/** Task #660 part X (14-ph4): how many of the latest quarters a phone shows first (the latest quarter and the same quarter a year earlier). */
+export const QUARTERS_SHOWN = 5;
+
+/** Task #660 part X (14-ph4): a table box that slides sideways says so while more columns sit to its right: its right edge fades and a line under it
+ *  reads "Scroll sideways for more →" (it goes once the reader reaches the end, and never shows when the table fits). Styles: styles/prism660x.css. */
+export function SideScroll({ label, children }: { label: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const upd = () => setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 2);
+    upd();
+    el.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd);
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(upd) : null;   // a hidden tab panel shown, or "Show all quarters" pressed
+    ro?.observe(el); if (el.firstElementChild) ro?.observe(el.firstElementChild);
+    return () => { el.removeEventListener("scroll", upd); removeEventListener("resize", upd); ro?.disconnect(); };
+  }, []);
+  return (
+    <>
+      <div ref={ref} className={"pzr-tw" + (more ? " pzx-more" : "")} tabIndex={0} role="region" aria-label={label}>{children}</div>
+      {more && <p className="pzx-hint" aria-hidden="true">Scroll sideways for more →</p>}
+    </>
+  );
+}
+
 /** `part` (task #220, README 3.3): one table for a tab of 03 (Quarterly results, Annual results, Key financial ratios); all three when not given. */
 export function HistoryTables({ history, income, note = null, benchmark, part }: { history: PrismHistory; income: string; note?: string | null; benchmark?: PrismReport["benchmark"]; part?: "quarterly" | "annual" | "ratios" }) {
-  const table = (title: string, rows: { period: string; [k: string]: number | string | null }[], fields: [string, string][]) => (
-    <div className="pzr-htab"><h4>{title}</h4>
-      {rows.length ? <div className="pzr-tw" tabIndex={0} role="region" aria-label={`${title}, scrolls sideways on a small screen`}>
-        <table className="pzr-t"><thead><tr><th scope="col">Measure</th>{rows.map((r) => <th scope="col" key={r.period} className="n">{periodLabel(r.period)}</th>)}</tr></thead>
-          <tbody>{fields.map(([k, label]) => <tr key={k}><th scope="row">{label}</th>{rows.map((r) => <td key={r.period} className="n">{cell(r[k] as number | null)}</td>)}</tr>)}</tbody></table></div>
-        : <p className="pzr-empty">No reported history available for this statement basis.</p>}</div>
-  );
+  // task #660 part X (14-ph4): on a phone (480 px and narrower) the quarterly table shows the latest QUARTERS_SHOWN quarters first, with "Show all N
+  // quarters"; only CSS hides the earlier columns (.pzx-old), so a wider screen and the printed page always show every quarter
+  const [allQ, setAllQ] = useState(false);
+  const table = (title: string, rows: { period: string; [k: string]: number | string | null }[], fields: [string, string][], keep = 0) => {
+    const cut = keep > 0 && rows.length > keep, old = (i: number) => (cut && i < rows.length - keep ? "n pzx-old" : "n");
+    const noun = title === "Quarterly results" ? "quarters" : "periods";
+    return (
+      <div className={"pzr-htab" + (cut ? " pzx-cut" + (allQ ? " pzx-all" : "") : "")}><h4>{title}</h4>
+        {cut && <button type="button" className="pzx-qall pzr-noprint" aria-expanded={allQ} onClick={() => setAllQ(!allQ)}>{allQ ? `Show the latest ${keep} only` : `Show all ${rows.length} ${noun}`}</button>}
+        {rows.length ? <SideScroll label={`${title}, scrolls sideways on a small screen`}>
+          <table className="pzr-t"><thead><tr><th scope="col">Measure</th>{rows.map((r, i) => <th scope="col" key={r.period} className={old(i)}>{periodLabel(r.period)}</th>)}</tr></thead>
+            <tbody>{fields.map(([k, label]) => <tr key={k}><th scope="row">{label}</th>{rows.map((r, i) => <td key={r.period} className={old(i)}>{cell(r[k] as number | null)}</td>)}</tr>)}</tbody></table></SideScroll>
+          : <p className="pzr-empty">No reported history available for this statement basis.</p>}</div>
+    );
+  };
   const inc = income;
   return (
     <div className="pzr-tables">
       {part !== "ratios" && <p className="pzr-small">Oldest to newest · Amounts in ₹ crore · EPS in ₹ per share · Missing values shown as a dash.{note ? ` ${note}` : ""}</p>}
-      {(!part || part === "quarterly") && table("Quarterly results", history.quarterly, [["sales", inc], ["profit", "Owner-attributable net profit"], ["ebitda", "EBITDA"], ["eps", "EPS (₹)"]])}
+      {(!part || part === "quarterly") && table("Quarterly results", history.quarterly, [["sales", inc], ["profit", "Owner-attributable net profit"], ["ebitda", "EBITDA"], ["eps", "EPS (₹)"]], QUARTERS_SHOWN)}
       {(!part || part === "annual") && table("Annual results", history.annual, [["sales", inc], ["profit", "Owner-attributable net profit"], ["cashFlow", "Operating cash flow"], ["netWorth", "Book equity"]])}
       {(!part || part === "ratios") && <KeyRatios latest={history.latest} benchmark={benchmark} />}
     </div>
@@ -262,7 +299,7 @@ export function KeyRatios({ latest, benchmark }: { latest: Ratio[]; benchmark?: 
   return (
     <div className="pzr-htab"><h4>Key financial ratios</h4>
       <div className="pzr-kr">
-        {multiples.length > 0 && <div className="pzr-tw pzr-kr-v"><table className="pzr-t"><thead><tr><th scope="col">Valuation multiple</th><th scope="col" className="n">Company</th><th scope="col" className="n">Own 5-year median</th><th scope="col" className="n">{sector ? "Sector benchmark" : "Peer group median"}</th></tr></thead>
+        {multiples.length > 0 && <div className="pzr-tw pzr-kr-v"><table className="pzr-t"><thead><tr><th scope="col">Valuation multiple</th><th scope="col" className="n">Company</th><th scope="col" className="n">Own 5-year median</th><th scope="col" className="n">{/* task #660 part X (14-i3) */}{sector ? "Sector benchmark" : "Peer group median"}<Info g={sector ? BENCH_TIP.sector : BENCH_TIP.peers} /></th></tr></thead>
           <tbody>{multiples.map((m) => <tr key={m.label}><th scope="row">{m.label}</th><td className="n pzr-kr-co">{m.co ? ratioText(m.co) : "—"}</td><td className="n">{m.own ? ratioText(m.own) : "—"}</td><td className="n">{m.bm ? ratioText(m.bm) : "—"}</td></tr>)}</tbody></table></div>}
         {groups.map(([title, rows]) => one(title, rows))}
         {rest.length > 0 && one("Other", rest.map((r) => ({ label: r.label, r })))}

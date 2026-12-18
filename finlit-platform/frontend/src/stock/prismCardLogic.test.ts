@@ -45,8 +45,8 @@ describe("words and captions", () => {
   });
   it("uses the horizons and signal counts of the report, never invented ones", () => {
     expect(horizonCaption(H({}))).toBe("5–20 sessions"); expect(horizonCaption(H({ horizon: null }))).toBeNull();
-    expect(signalsLine(H({}))).toBe("14 of 14 signals available"); expect(signalsLine(H({ requiredCount: 0 }))).toBeNull();
-    expect(horizonLabel("Technical long term", H({ score: -57, rating: "Sell", horizon: "6–18 months" }))).toBe("Technical long term (6–18 months): −57 on a scale from minus 100 to plus 100, strong downtrend. 14 of 14 signals available.");
+    expect(signalsLine(H({}))).toBe("All 14 signals available");   // task #660 part X (14-3) expect(signalsLine(H({ requiredCount: 0 }))).toBeNull();
+    expect(horizonLabel("Technical long term", H({ score: -57, rating: "Sell", horizon: "6–18 months" }))).toBe("Technical long term (6–18 months): −57 on a scale from minus 100 to plus 100, strong downtrend. All 14 signals available.");
     expect(horizonLabel("Technical short term", H({ score: null }))).toContain("not available");
   });
   it("writes the alignment sentence from the two bands", () => {

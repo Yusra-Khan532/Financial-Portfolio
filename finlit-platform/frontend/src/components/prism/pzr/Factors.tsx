@@ -11,6 +11,8 @@ import {
   providerWords,
 } from "../../../lib/prism";
 import { BADGE_WORD, FILTER_WORD, filterFactors, partVar, sortFactors, type FactorFilter, type FactorSort } from "../../../lib/prismReport";
+import { Info } from "../../Info";
+import { CAGR_METRICS, cagrTip } from "../../../lib/prismTips";
 
 const FILTERS: FactorFilter[] = ["all", "strengths", "concerns", "estimated"];
 /** 01's description, behind a grey dot after the title (task #726, change 13). */
@@ -38,10 +40,11 @@ export function noteLines(texts: (string | null | undefined)[]): string[] {
 
 function Row({ row, review, part, group }: { row: PrismMetric; review: PrismReview; part: PartKey; group: string }) {
   const item = reviewItem(review, part, row.metric), st = standing(row), detail = factorDetail(row, group), reading = readingOf(row);
-  const lines = noteLines([item?.summary, detail, item?.comparisonText]);
+  const lines = noteLines([item?.summary, detail, item?.comparisonText]), name = item?.label || row.label;
   return (
     <li className={"pzr-fr " + st} id={`pzr-f-${row.metric}`}>
-      <span className="pzr-fr-n"><b>{item?.label || row.label}</b>
+      {/* task #660 part X (14-i2): the growth rates over several years carry an i ("Average yearly growth over five years.") */}
+      <span className="pzr-fr-n"><b>{name}{CAGR_METRICS.has(row.metric) && <Info g={cagrTip(name)} />}</b>
         {lines.map((t) => <small key={t}>{t}</small>)}</span>
       <span className="pzr-fr-v" data-l="Value">{row.value == null && item ? item.valueText : factorValue(row)}</span>
       <span className="pzr-fr-b" data-l="Position"><ReadingBar row={row} /></span>
