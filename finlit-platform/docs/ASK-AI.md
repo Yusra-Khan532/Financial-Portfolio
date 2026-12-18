@@ -971,6 +971,23 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   whether the set is due and why; never an answer's text or who started a run. While the set is due and no other check is asking, the job's probe starts it at any hour (at most every 30 minutes); a Console run cut short by a deploy (marked running, no answer for 10 minutes) no longer blocks it. `run-h2h-check --force` runs it at once. Tests:
   `tests/test_ask_566_job.py`.
 
+**B8, the head-to-head again (task #799, 18 Dec 2026).** The newest job run (11 Dec, run 2, Claude Haiku) passed 10 of the 13 prompts in the file
+(2 partial, 1 fail) against FinLit's 1 pass of the same 13 on 6 Dec; the other 13 of the 26 are not in the repository (the team's file
+`claude/multibagg/07-finlit-vs-iris-head-to-head.md` is not here), so the whole 26 cannot be re-run until they are added to `iris_h2h.json`.
+The three not passed, fixed at their cause:
+- **Q7** (Jaguar Land Rover's guidance against its results, four quarters; no answer): "Jaguar Land Rover", "Land Rover" and "JLR" read no
+  company. They now read Tata Motors Passenger Vehicles (NSE: TMPV), JLR's listed parent since the demerger (`companies.ALIASES`; "jaguar" alone
+  is not taken, it is also the animal), so its results, presentations and calls are read before the model.
+- **T2** (MF up and FPI down by more than 1 point, Nifty 50; "4 of 4 figures without a date or period"): the period was in the table's header
+  ("Jun to Sep 2026"). The code check now gives a table row its header's period and a list point its heading's or lead line's
+  (`bankcheck.dated_lines`); a figure with no period anywhere is still flagged.
+- **N3** (sectors into confirmed strength and the date of each; "no figure"): a question that asks on what date is answered by dates, so dated
+  lines count there (`bankcheck.ASKS_DATE`).
+The set grows to **100 prompts**: the 13 Iris prompts and 87 of the question bank (`iris_h2h.json` "bank": every 7th question of each of the 26
+buckets from its 3rd), graded by the same pass rule. The bank's totals are kept apart (`totals.bank`); the head-to-head counts only the Iris
+prompts (scorecard row "Head-to-head"). The changed set makes the job due; it now starts only in the quiet hours (21:30 to 08:30 IST, `irisjob.quiet_hours`: about an
+hour of answers), within a 150-minute limit. Model cost: one answer and one grade per prompt, about 100 a run, weekly or when the set changes.
+
 ## Shareholding screen (task #561, 6 Dec 2026)
 
 The team's head-to-head of 6 Dec 2026 asked for lists across an index ("Nifty 50 stocks where MF ownership rose more than 1 pt and FPI fell more
