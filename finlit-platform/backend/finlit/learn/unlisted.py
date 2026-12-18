@@ -122,13 +122,15 @@ def _numbers(quote: str, brackets_negative: bool = True, profit_measure: bool = 
     return [float(n) for n in nums]
 
 
+# a source table whose brackets hold shares ("(36.9)" of the total) or a second figure ("(13.54)" million TEUs beside the tonnes), not negatives
+BRACKETS_NOT_NEGATIVE = ("share", "figure")
 PROFIT_MEASURE = re.compile(r"profit|\bpat\b|^pat|income|earning|ebitda|margin|surplus|result", re.I)
 
 
 def _quote_has(quote: str, value: float, brackets: Optional[str] = None, measure: str = "net_profit") -> bool:
     """Does the exact quote show the figure with its sign (task #817: a sign that differs is refused)?"""
     v = float(value)
-    return any(abs(n - v) < 1e-9 for n in _numbers(quote, brackets != "share", bool(PROFIT_MEASURE.search(measure or ""))))
+    return any(abs(n - v) < 1e-9 for n in _numbers(quote, brackets not in BRACKETS_NOT_NEGATIVE, bool(PROFIT_MEASURE.search(measure or ""))))
 
 
 def names(data: Optional[Dict[str, Any]]) -> List[str]:
