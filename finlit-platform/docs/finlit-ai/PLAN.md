@@ -155,5 +155,12 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
 - [ ] D1 portfolio exposure answers
+- [ ] D18 memory and history: built (task #781, migration 276): the facts FinLit AI keeps about the member (`ask/facts.py`, `ai_member_facts`),
+  kept only when the member says "remember ..." in the chat or adds one in Account > FinLit AI ("What FinLit AI remembers about you": edit,
+  delete, add, delete all); "forget ..." and "what do you remember about me?" in the chat; never a secret; at most 30; used in the member's own
+  written answers in the note after the cached prefix (describe, never advise), and such an answer is never cached; remembering switched off
+  stops both. Search over past chats in Chat History: the kept questions, their subjects and the answers' key lines on the server
+  (`GET /api/ask/history?q=`), with the line that matched; this browser's list by its questions and the conversations kept here. Open: the live
+  check signed in (the team)
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
