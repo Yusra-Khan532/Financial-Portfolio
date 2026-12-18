@@ -349,5 +349,6 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
+- [ ] F3 (row 2, the Prism AI summary): built (task #832): with no model key the summary is written from the card by rules (`ask/prism_local.py`), the same 3-4 sentence stance, checked by the same rule as the model's (every one of 12,960 card variants passes or gets no text); not counted. Open: the comparison with the kept model summaries on the server before its mode can switch; the admin graders (rows 13-14) next
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11

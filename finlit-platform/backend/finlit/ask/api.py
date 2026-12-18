@@ -302,7 +302,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # Task #767 (docs/finlit-ai/NO-API.md: "an answer: card (B3) -> ... never an error"): with no model key at all, a first question may still be
     # answered without a model (an answer card, or the replies that never needed one); anything else is "not switched on", as before.
     keyless = not any_key(st)
-    if keyless and not (cards.enabled() and body.kind == "question" and not body.history):
+    if keyless and not ((cards.enabled() and body.kind == "question" and not body.history) or body.kind == "summary"):
         raise fail(503, "not_enabled", "FinLit AI's written answers are not switched on yet. The listed questions still answer at once.")
     store = request.app.state.store
     kind = body.kind
@@ -338,6 +338,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         raise fail(403, "plan_required", "Written answers from FinLit AI are part of the paid plans (60 a month on Combined, 100 on Gold and 300 on Platinum). "
                    "The listed questions answer at once on every plan.", plan="silver")
     await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)          # at most 6 questions a minute, whatever the allowance
+    if keyless and kind == "summary":
+        # FinLit AI plan F3 (docs/finlit-ai/NO-API.md row 2): with no model key at all, the Prism summary is written from the card by rules
+        # (ask/prism_local.py: the same stance, checked by the same rule); not taken from the month's summaries. No card: "not switched on", as before.
+        return await local_summary(request, st, store, ctx, body.symbol or "", cap, month)
     # Global Desk Part 20 (D121): the desk's tools are offered only while the desk is open to this member (administrators always)
     world_open = kind == "question" and await world_desk_open(request)
     if kind == "question" and guard.find(question):
@@ -1020,6 +1024,31 @@ async def swot_lookup(app, ctx: Ctx, question: str, history: List[Any]) -> Optio
     except Exception:
         log.warning("ask: the portfolio summary could not be read", exc_info=True)
         return None
+
+
+async def local_summary(request: Request, st, store, ctx: Ctx, symbol: str, cap: int, month) -> StreamingResponse:
+    """The FinLit Prism summary without a model (plan F3): the card read as this member, the stance by rules (prism_local.summary)."""
+    from . import prism_local
+    gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                       cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                       origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                       view_as=request.headers.get(VIEW_AS_HEADER))
+    try:
+        card = await asyncio.wait_for(tools._prism(gw, symbol), 15)
+    except Exception:
+        card = None
+    text = prism_local.summary(card)
+    if not text:
+        raise fail(503, "not_enabled", "FinLit AI's written answers are not switched on yet. The listed questions still answer at once.")
+    n = await quota.used(store.pool, ctx.user_id, month, "summary")
+    await served(store, "computed", False)
+
+    async def out() -> AsyncIterator[bytes]:
+        yield sse("meta", {**quota.status(cap, n, month), "cached": False, "subject": {"kind": "company", "id": symbol}})
+        yield sse("text", {"text": text})
+        yield sse("done", {"disclaimer": service.disclaimer_for("company"), "sources": ["get_finlit_prism"], "pages": [{"to": f"/prism/{symbol}", "label": f"FinLit Prism report: {symbol}"}],
+                           "engine": prism_local.ENGINE, "label": prism_local.LABEL, "counted": False})
+    return StreamingResponse(out(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
 
 async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, question: str) -> Optional[Dict[str, Any]]:
