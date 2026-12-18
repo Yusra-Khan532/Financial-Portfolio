@@ -6,7 +6,7 @@ import { NAV, columnsOf, moveIndex, navFor, sectionNo } from "../lib/sectionNav"
 describe("All sections panel", () => {
   it("lists every section with its icon, name and hint, and marks the current one", () => {
     const h = renderToStaticMarkup(<SectionsMenu items={navFor()} active="ratios" onPick={() => {}} />);
-    for (const [id, label, , hint] of NAV) { expect(h).toContain(`data-s="${id}"`); expect(h).toContain(`<b>${sectionNo(id) ? `<span class="sn-no">${sectionNo(id)}</span>` : ""}${label.replace("&", "&amp;")}</b>`); expect(h).toContain(hint.replace(/&/g, "&amp;")); }   // task #752: a hint may name "News & filings"
+    for (const [id, label, , hint] of NAV) { expect(h).toContain(`data-s="${id}"`); expect(h).toContain(`<b>${sectionNo(id) ? `<span class="sn-no">${sectionNo(id)}</span>` : ""}${label.replace(/&/g, "&amp;")}</b>`); expect(h).toContain(hint.replace(/&/g, "&amp;")); }   // task #752: a hint may name "News & filings"
     expect(h).toContain("All sections");
     expect(h.match(/aria-current="true"/g)).toHaveLength(1);
     expect(h).toMatch(/data-s="ratios"[^>]*aria-current|aria-current="true"[^>]*data-s="ratios"|class="smn-i on"[^>]*aria-current="true"[^>]*data-s="ratios"/);
