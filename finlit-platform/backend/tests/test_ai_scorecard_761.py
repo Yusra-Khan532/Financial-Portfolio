@@ -34,7 +34,7 @@ def test_every_row_names_its_target_and_status():
     assert r["name"] == "Cost" and r["target"] == SC.TARGETS["cost"] and r["lines"] == ["a", "b"]
     with pytest.raises(AssertionError):
         SC.row("cost", "great", "x")
-    assert list(SC.TARGETS) == ["untraced", "correct", "pagehit", "h2h", "fresh", "coverage", "cost", "speed"] == list(SC.NAMES)
+    assert list(SC.TARGETS) == ["untraced", "correct", "pagehit", "h2h", "fresh", "coverage", "cost", "speed", "unanswered"] == list(SC.NAMES)   # task #771
 
 
 def test_figures_without_a_source_from_live_answers_and_the_answer_check():
@@ -188,7 +188,7 @@ async def _route_checks(app, run, facts):  # noqa: F811
     assert rows["cost"]["numbers"]["answers"] == 3 and rows["cost"]["numbers"]["costUsd"] == pytest.approx(0.09)
     assert rows["cost"]["numbers"]["noModelPct"] == 70.0
     assert (rows["speed"]["numbers"]["firstN"], rows["speed"]["numbers"]["n"], rows["speed"]["numbers"]["firstMedian"]) == (2, 3, 1.4)
-    assert sum(body["counts"].values()) == 8
+    assert sum(body["counts"].values()) == 9      # task #771: the "Unanswered" row
 
 
 @pg

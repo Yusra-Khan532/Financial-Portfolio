@@ -146,6 +146,12 @@ asked for again on the task when a measurement shows it is needed.
   Read by FinLit AI with the document search and the Learn industry docs; `/api/kpis/company/<symbol>`, `/api/kpis/industry/<key>`; Console >
   FinLit AI shows the coverage. Job `doc-kpis` within $1.50 a day. Open: the live check and the first week's reads (values kept and dropped per
   industry); the deep report writers (A3) reading the table; the other 222 industries' measures
+- [ ] B7 never a dead end: built (task #771): the fallback ladder (`ask/ladder.py`, ASK-AI.md "Never a dead end"): main engine, stand-in (also
+  after a refusal, an empty answer and a failure after the first words), one retry, then an answer from FinLit's own data without a model, then
+  "what FinLit has on this"; no key, Free, the month used, Redis down and Postgres down all answer; withdrawn answers keep their facts; every error
+  can be asked again; every failure counted (`ask:failed:<day>`, the scorecard's Unanswered row, target 0); a refused key alerts the bell; the
+  nightly drill `ai-never-dead-end` (every engine off in-process, no API cost; 40 of 40 answered, peak 185 MB). Open: the live check and the first
+  week's counts; plugging the B3 answer cards into `ladder.card_hook` when B3 lands
 - [ ] A5 live numbers and version trimming
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates

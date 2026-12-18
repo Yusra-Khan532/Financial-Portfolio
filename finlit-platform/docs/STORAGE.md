@@ -58,6 +58,17 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `company_kpis` (migration 253): industry KPIs by company, period and measure; from filings (with document, page and quote) and from the yearly statements (cash flow, capex, net debt of every company) | new table; measured on a local copy filled to full coverage (510 companies of the five industries with six years of quarters and 12 measures each, plus 5,000 companies with 8 years of the three statement measures: 266,880 rows): 82 MB with its indexes. The statement rows are written afresh once a day (about 120,000 rows replaced; autovacuum reclaims the old ones) | the database | `DROP TABLE company_kpis` (the filing values are read again by the job, at its daily cap; the statement rows are made again the same day) |
 | `doc_kpi_reads` (migration 253): one row a document read for its KPIs (status, why values were dropped, cost) | new table, a few hundred bytes a document (at most the kept documents of the five industries) | the database | `DROP TABLE doc_kpi_reads` (every document would be read again) |
+**18 Dec 2026, task #771** (FinLit AI plan B7, never a dead end: new Redis keys only, no table, no migration, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Redis `ask:failed:<day>` (`finlit/ask/ladder.py` `count()`): one hash a day (India time): `total`, `reason:<code>`, `rung:<rung>` of every FinLit AI failure and the rung that answered instead | new keys, a few hundred bytes a day, kept 120 days | Redis (counts only: no member, no question, no answer text) | the keys expire on their own; `DEL` removes one |
+| Redis `ask:served:<day>` gains the field `fallback` (answers from FinLit's data without a model) | one more number in an existing hash | Redis | none needed |
+| Redis `ask:quota:owed:<kind>:<month>:<user>`: questions answered while Postgres did not answer, settled into `ai_usage` / `ai_summary_usage` by the member's next question | exists only during a Postgres outage; one small number per member, kept 40 days | Redis | settled and removed (`GETDEL`) by the next question; `DEL` drops it (in the member's favour) |
+| Redis `ask:alert:key:<engine>`: a refused API key alerted within the last 6 hours | one tiny key per engine, expires after 6 hours | Redis | expires on its own |
+| Redis `ask:drill:last` and `ask:drill:<day>` (job `ai-never-dead-end`, `finlit/ask/drill.py`): the drill's counts by rung, seconds and peak memory | one small JSON a day (kept 120 days) plus the newest | Redis (counts only) | `DEL` the keys; the scorecard then says the drill has not run |
+| `admin_alerts` key `ask:key_refused:<engine>` and its bell notification (existing tables, `jobs/alerts.Notifier`) | a row when an engine's key is refused | the database | resolved as any alert |
+
 **18 Dec 2026, task #762** (FinLit AI plan B4: one switch row and one Redis key a day, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
