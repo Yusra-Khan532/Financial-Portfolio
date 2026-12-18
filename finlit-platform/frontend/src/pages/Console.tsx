@@ -75,7 +75,7 @@ function Features() {
     onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ["admin-features"] }); qc.removeQueries({ queryKey: ["leadership"] }); toast(v.enabled ? "Switched on for everyone." : "Switched off: only administrators see it."); },
     onError: (e) => toast(msg(e)),
   });
-  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)",
+  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)",
     // task #645 (Global Desk Part 16): the desk's release switches; what each releases is spelled out in Console > World health > Release switches
     world_company_stats: "Global Desk: company-level statistics (each company's betas and event figures; sector figures are shown without it)", world_alerts: "Global Desk: alerts (Part 19; nothing is sent before this is on)", world_public_metrics: "Global Desk: new public metrics (the impact engine v2's gold-set scores on /world/methodology)",
     // task #621 (phase 1 packs): each pack ships behind its own switch; off = admins only

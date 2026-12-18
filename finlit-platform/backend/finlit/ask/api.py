@@ -43,6 +43,7 @@ from .gateway import MemberGateway
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
+from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import cards                # task #767 (plan B3): answer cards without a model
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
@@ -433,7 +434,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("done", {"disclaimer": service.disclaimer_for((subj or {}).get("kind")), "sources": cached.get("tools", []), "pages": cached.get("pages", []),
                                "engine": cached.get("engine") or eng, **({"level": cached["level"]} if cached.get("level") else {}),
                                **({"label": cached["label"]} if cached.get("label") else {}),
-                               **({"figures": cached["figures"]} if cached.get("figures") else {})})
+                               **({"figures": cached["figures"]} if cached.get("figures") else {}),
+                               **({"figureCheck": cached["figureCheck"]} if isinstance(cached.get("figureCheck"), dict) else {})})
             mem = cached.get("memory")              # task #349 PR 3: a replay is kept too, with the figures the first answer read
             if kind == "question" and isinstance(mem, dict) and isinstance(mem.get("topic"), list):
                 memory.keep(store.pool, ctx, question=question, result={"text": cached["text"], "stop": "end_turn"}, topic=mem["topic"],
@@ -857,12 +859,17 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         m = shape.measure(result["text"] or "")
         log.info("ask shape: style=%s kind=%s words=%s sections=%s points=%s figures=%s cited=%s problems=%s", "v2" if v2 else "v1", shape_kind,
                  m["words"], m["sections"], m["points"], m["figures"], m["citedFigures"], "; ".join(shape.problems(m, shape_kind, level)) or "-")
+        # Task #762 (B4): every figure checked against what this answer read; with the switch on, a point whose figure was not found is left out.
+        fc = await figure_check(store, result, done_, checking)
+        if fc and fc.get("replaced"):
+            yield sse("replace", {"text": result["text"]})
         if checking:                         # a test question: the text and its measures, nothing kept, nothing counted
             state["delivered"] = True
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(result["tools"])), "pages": [],
                                "engine": result.get("engine") or eng,
                                "check": {"style": "v2" if v2 else "v1", "engine": result.get("engine") or eng, "model": result.get("model"), "kind": shape_kind, "level": level, "measures": m, "problems": shape.problems(m, shape_kind, level),
-                                         "usage": result.get("usage"), "stop": result.get("stop"), "bank": done_.get("bank")}})
+                                         "usage": result.get("usage"), "stop": result.get("stop"), "bank": done_.get("bank"),
+                                         **({"figureCheck": figcheck.public(fc)} if fc else {})}})
             return
         await record(store, result, ctx=ctx, kind=kind, qtypes=done_.get("kinds"), seconds=time.monotonic() - started, first_seconds=first)
         await served(store, "fresh", figures=m["figures"], cited=m["citedFigures"])
@@ -882,6 +889,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             try:
                 await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, "level": level, **({"figures": figs} if figs else {}),
                                                        **({"label": world_label} if world_label else {}),
+                                                       **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {}),
                                                        **({"memory": snap} if snap else {})}, default=str),
                                       ex=SUMMARY_CACHE_SECONDS if kind == "summary" else CACHE_SECONDS)
             except Exception:
@@ -889,7 +897,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         state["delivered"] = True
         yield sse("done", {"disclaimer": service.disclaimer_for(subject.get("kind")), "sources": sorted(set(result["tools"])), "pages": links,
                            "engine": result.get("engine") or eng, **({"level": level} if level else {}), **({"figures": figs} if figs else {}),
-                           **({"label": world_label} if world_label else {})})
+                           **({"label": world_label} if world_label else {}),
+                           **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {})})
 
     state = {"delivered": False, "returned": False}
 
@@ -1050,6 +1059,35 @@ async def world_desk_open(request: Request) -> bool:
 def any_key(st) -> bool:
     """FinLit AI writes answers when any engine has its key (Claude, ChatGPT or Perplexity; ask/engine.py)."""
     return any(engines.keys(st).values())
+
+
+def _page_of(name: str, args: Dict[str, Any]) -> Optional[Dict[str, str]]:
+    """The FinLit page of one read (the first "Read on FinLit" link it gives), for a figure found in it."""
+    got = pages.page_links([(name, args or {})])
+    return got[0] if got else None
+
+
+async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], checking: bool) -> Optional[Dict[str, Any]]:
+    """Task #762 (FinLit AI B4, ask/figcheck.py): the answer's figures against the tool results it read (the cards read first and every tool round).
+    With the switch "ask_figure_check_hold" on, the points whose figure was not found are left out (result["text"] changes; "replaced" says so).
+    Counted for the scorecard unless it is a test question. Never breaks an answer: None when it cannot be done."""
+    if not result.get("text") or result.get("stop") in ("withdrawn", "withheld", "refusal"):
+        return None
+    try:
+        reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])
+        fc = figcheck.check(result["text"], reads, link_of=_page_of)
+        cut = 0
+        if fc["lines"] and not checking and await figcheck.hold_on(store.pool):
+            text, cut = figcheck.cut(result["text"], fc)
+            if cut:
+                result["text"] = text
+                fc = {**figcheck.check(text, reads, link_of=_page_of), "replaced": True, "cut": cut}
+        if not checking:
+            await figcheck.count(store.redis, fc, cut, service.IST)
+        return fc
+    except Exception:
+        log.warning("ask: the figure check could not be done", exc_info=True)
+        return None
 
 
 async def served(store, path: str, checking: bool = False, **counts: int) -> None:
