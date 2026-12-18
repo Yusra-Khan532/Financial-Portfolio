@@ -176,31 +176,53 @@ def test_the_canary_summary_is_ok_false_only_with_mismatches_and_none_when_nothi
     assert canary.summarise(["A"], [], [], now)["tolerancesPercent"]["price"] == 0.5
 
 
-class FakeProvider:
-    def __init__(self, prices):
-        self.prices = prices
-
-    async def get(self, path, params=None, timeout=10, retries=3, low=False, max_wait=None):
-        sym = params["symbol"]
-        if sym not in self.prices:
-            raise RuntimeError("down")
-        return {sym: {"current_price": self.prices[sym], "change": 1.0, "market_cap": 1000.0, "tradetime": "2026-10-30 15:30:00"}}
-
-
-async def test_the_canary_run_flags_a_wrong_stored_price_and_an_unreachable_provider(store):
-    now = ist(2026, 10, 30, 17, 0)
+async def _canary_rows(store, closes, stored, quoted_at):
+    """Made-up rows for the four reference companies (the real names are only keys here): the exchange's close, FinLit's stored close and quote, and
+    the annual accounts' share count (10 crore shares each)."""
+    import json
+    day = date(2026, 10, 30)
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM listing_quotes")
-        for s, p in (("RELIANCE", 1000), ("TCS", 4000), ("HDFCBANK", 1500), ("INFY", 1400)):
-            await conn.execute("INSERT INTO listing_quotes (symbol, price, market_cap) VALUES ($1, $2, 1000)", s, p)
-    prices = FakeProvider({"RELIANCE": 1001, "TCS": 4400, "HDFCBANK": 1500, "INFY": 1400})
-    first = await canary.run(store, prices, now)
-    assert first["ok"] is True and first["mismatches"] == [] and [m["symbol"] for m in first["watching"]] == ["TCS"]      # seen once: watching, no alert
-    got = await canary.run(store, prices, now + timedelta(hours=12), first)                                              # the same mismatch on the next run: confirmed
-    assert got["ok"] is False and [m["symbol"] for m in got["mismatches"]] == ["TCS"] and got["mismatches"][0]["field"] == "price"
+        for s in ("RELIANCE", "TCS", "HDFCBANK", "INFY"):
+            await conn.execute("DELETE FROM daily_candles WHERE symbol = $1", s)
+            await conn.execute("DELETE FROM price_daily WHERE symbol = $1", s)
+            await conn.execute("DELETE FROM snapshots WHERE symbol = $1 AND section = 'financials'", s)
+            p = stored[s]
+            await conn.execute("INSERT INTO listing_quotes (symbol, price, market_cap, traded_at) VALUES ($1, $2, $3, $4)", s, p, p * 10, quoted_at)
+            await conn.execute("INSERT INTO price_daily (symbol, day, close) VALUES ($1, $2, $3)", s, day, p)
+            await conn.execute("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ($1, 'consolidated', 'financials', $2, 'x', $3)",
+                               s, json.dumps({"yearly": {"pl": {"rows": {"diluted_shares_cr": [10.0, 10.0]}}}}), ist(2026, 10, 30, 18, 0))
+            if s in closes:
+                await conn.execute("INSERT INTO daily_candles (symbol, day, close, exch) VALUES ($1, $2, $3, 'NSE')", s, day, closes[s])
+
+
+async def test_the_canary_compares_with_the_exchange_close_and_needs_no_provider(store):
+    """Task #837: the reference is the exchange's own close (daily_candles), not FinEdge; a mismatch alerts on its second run; no candles: ok None."""
+    now = ist(2026, 10, 30, 19, 30)
+    stored = {"RELIANCE": 1000.0, "TCS": 4400.0, "HDFCBANK": 1500.0, "INFY": 1400.0}          # TCS: FinLit holds 4400, the exchange closed at 4000
+    await _canary_rows(store, {"RELIANCE": 1001.0, "TCS": 4000.0, "HDFCBANK": 1500.0, "INFY": 1400.0}, stored, ist(2026, 10, 30, 15, 30))
+    first = await canary.run(store, now)
+    assert first["ok"] is True and first["mismatches"] == [] and {m["symbol"] for m in first["watching"]} == {"TCS"}      # seen once: watching
+    assert {m["field"] for m in first["watching"]} == {"price", "lastClose", "marketCap"}   # 44,000 Cr against the exchange's 4,000 x 10 crore shares
+    assert "vs the exchange's 4000" in first["watching"][0]["message"] and "reference" in first
+    got = await canary.run(store, now + timedelta(hours=12), first)                 # the same mismatch on the next run: confirmed
+    assert got["ok"] is False and {m["symbol"] for m in got["mismatches"]} == {"TCS"}
     assert sorted(got["checked"]) == ["HDFCBANK", "INFY", "RELIANCE", "TCS"]
-    down = await canary.run(store, FakeProvider({}), now)
-    assert down["ok"] is None and len(down["errors"]) == 4
+    await _canary_rows(store, {}, stored, ist(2026, 10, 30, 15, 30))               # the exchange's candles hold nothing: nothing can be checked
+    down = await canary.run(store, now)
+    assert down["ok"] is None and len(down["errors"]) == 4 and "the exchange's candles hold no close" in down["errors"][0]
+    await _canary_rows(store, {"RELIANCE": 1000.0, "TCS": 4400.0, "HDFCBANK": 1500.0, "INFY": 1400.0}, stored, ist(2026, 10, 30, 11, 0))
+    mid = await canary.run(store, now)                                               # our quote from 11:00: not the close, so price and value are not compared
+    assert mid["ok"] is True and not mid.get("watching") and any("price not compared" in x for x in mid["skipped"])
+    async with store.pool.acquire() as conn:
+        for s in stored:
+            await conn.execute("DELETE FROM daily_candles WHERE symbol = $1", s)
+            await conn.execute("DELETE FROM snapshots WHERE symbol = $1 AND section = 'financials'", s)
+
+
+async def test_the_finedge_probe_is_apart_and_only_with_a_key(store):
+    from finlit.jobs import cli
+    assert await cli.finedge_probe(make_settings(finedge_api_key=""), store) == "not asked: no FinEdge key"
 
 
 async def test_the_freshness_facts_read_a_real_database_without_error(ingested):
