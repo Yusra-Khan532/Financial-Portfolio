@@ -315,6 +315,10 @@ asked for again on the task when a measurement shows it is needed.
   copy (`doc_section_archive`) once the switch `learn_version_trim` is on. Open: the live check after the first night; the team reads the
   counts and switches the trim on
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
+- [ ] F4 = B5 our own re-ranker: built (task #800): a MiniLM-L6 cross-encoder (Apache-2.0, int8 ONNX in the image, 23 MB; +57 MB loaded, 30
+  excerpts in 1.24 s on one thread, measured 18 Dec) reads the pool when the re-ranker's mode is local; the weekly retrieval test measures it
+  (`local-reranked`, `own-local-reranked`) beside the Haiku reader. Open: the first weekly numbers; the live memory read with hostwatch; the mode
+  switched to local only at equal page hit; B1b and dropping Perplexity's passage vectors (the rest of F4)
 - [ ] B8 the head-to-head again: built (task #799): the 11 Dec run passed 10 of the 13 Iris prompts in the file (Iris: 12 of all 26); Q7 (JLR read no
   company: now TMPV), T2 and N3 (the code check misread a table header's period and dates as no figure) fixed at their cause; the set grown to 100
   with 87 question-bank prompts (totals apart), run in the quiet hours. Open: the other 13 Iris prompts (the team's file is not in the
