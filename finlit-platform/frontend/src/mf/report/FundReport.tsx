@@ -26,11 +26,12 @@ import { fact, useReport, type Report } from "./data";
 import { GTip, LockIcon, Ring, Seg, BAND_COLOR, labelCls, tip } from "./ui";
 import { ScoreSec, TrendSec, ReturnsSec, RiskSec, CostSec, peekScore, peekTrend, peekReturns, peekRisk, peekCost } from "./sectionsA";
 import { GlobalLinksSlot } from "../../components/world/GlobalLinksSlot";
-import { HoldingsSec, MovesSec, CompareSec, FactsSec, Disclaimer, peekHoldings, peekMoves, peekCompare, peekFacts } from "./sectionsB";
+import { HoldingsSec, MovesSec, CompareSec, FactsSec, Disclaimer, FundFaqLine, peekHoldings, peekMoves, peekCompare, peekFacts } from "./sectionsB";
 import "../../styles/mfreport546.css";
 import "../../styles/mfaudit624b.css";   // task #624 (MF-21): the glance points fill their row
 import "../../styles/mfaudit624c.css";   // task #624 part 3 (MF-19, MF-20): the NAV chart tip and the stats strip
 import "../../styles/mfreport660s.css";   // task #660 part S: the figures' i, the selected chip black, pinned first columns and one-row chips on a phone
+import "../../styles/mfreport751.css";   // task #751: the section bar dark in light mode (A2), the questions block at the foot (A3)
 import { Info } from "../../components/Info";
 import { MF_TIP } from "../../lib/mfTips";
 import type { Glossary } from "../../lib/api";
@@ -162,6 +163,7 @@ function Report({ r }: { r: Report }) {
           </section>))}
       </div>
       <Disclaimer r={r} />
+      <FundFaqLine />{/* task #751 A3: the questions, apart from the nine sections, at the foot of the page */}
       <GTip root={root} />
     </div>
   );

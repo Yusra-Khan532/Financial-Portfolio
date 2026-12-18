@@ -24,6 +24,7 @@ import {
 import { SORTS } from "../lib/mfScreenDefs";
 import { keyLabel } from "../lib/mfCategories";
 import "../styles/task356.css";   // task #356: the preset rows
+import "../styles/mfscreener751.css";   // task #751 A4: the preset screens closed to one line on arrival
 import { FlowBars, RISK_RETURN_HELP, RiskReturn, flowHelp } from "../mf/screen/Graphics";
 import { Info } from "../components/Info";
 import { ScreenBar } from "../mf/screen/ScreenBar";   // task #740: the filters in the shared bar above the table
@@ -38,6 +39,11 @@ import "../styles/task533.css";   // task #533: Result at a glance closed on arr
 /** Task #350: Fund Compare as the screener's premium action: FinLit Gold treatment with a crown, first in the header row; same destination as before. */
 const COMPARE_GOLD = <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/funds/compare" title="Compare up to four funds side by side">Mutual fund compare <span aria-hidden="true">→</span></Link>;
 
+/** Task #751 A4: the closed line's second part: the preset groups, the preset that is on (it was chosen, or the address holds it) and the screens saved here. */
+export function presetLine(on: string | null, saved: number): string {
+  return [PRESET_GROUPS.map((g) => g.label).join(", "), on ? `On: ${on}` : null, saved ? `${saved} saved` : null].filter(Boolean).join(" · ");
+}
+
 export function MfScreenerPage() {
   const { has, toast } = useUI();
   const nav = useNavigate();
@@ -48,6 +54,9 @@ export function MfScreenerPage() {
   const fac = facets.data?.screen;
   const [text, setText] = useState(q.q);
   const [glance, setGlance] = useState(false);   // task #533 (team, 4 Dec 2026: "result at a glance shall be hidden at start"): closed on every arrival; Show opens it
+  // Task #751 A4 (Chinmay Jain, 16 Dec 2026: "Make the Preset screens panel smaller so results are visible"): closed on arrival as one slim line,
+  // "Preset screens · Show" (the questions line's look); Show opens the panel exactly as before, Hide closes it again
+  const [presetsOpen, setPresetsOpen] = useState(false);
   const [saved, setSaved] = useState<Saved[]>(loadSaved);
   const [tray, toggleTray, clearTray] = useTray();
   const rows = list.data?.items ?? [];
@@ -105,9 +114,17 @@ export function MfScreenerPage() {
 
       {DEMO && <p className="mfs-demo" role="note"><Icon name="info" /> Preview build: the real AMFI NAVs and returns of 67 schemes are shown, but expense ratio, fund size, SIP, risk, portfolio and category figures here are sample values for layout only.</p>}
       {/* Task #356 (team, 23 Nov 2026): the presets in labelled rows (Equity, Debt, Index and themes, Hybrid, Mutual Fund Score), the note on the heading's line. */}
-      <section className="mfs-presets" aria-labelledby="mfs-pl">
+      {!presetsOpen ? (
+        <div className="pfq-card mfs-pbar751">
+          <button type="button" aria-expanded={false} aria-controls="mfs-presets" onClick={() => setPresetsOpen(true)}>
+            <span><b>Preset screens</b><small>{presetLine(PRESETS.find((p) => presetOn(q, p))?.label ?? null, saved.length)}</small></span><span className="pfq-show" aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+      <section className="mfs-presets" id="mfs-presets" aria-labelledby="mfs-pl">
         <div className="mfs-phead"><span className="mfs-pl" id="mfs-pl">Preset screens</span>
-          <p className="mfs-pnote">Presets are plain starting points: they set filters you can change. They describe past figures and do not recommend any fund.</p></div>
+          <p className="mfs-pnote">Presets are plain starting points: they set filters you can change. They describe past figures and do not recommend any fund.</p>
+          <button type="button" className="mfs-phide751" aria-expanded={true} aria-controls="mfs-presets" onClick={() => setPresetsOpen(false)}>Hide ▴</button></div>
         <div className="mfs-pgroups">
           {PRESET_GROUPS.map((g) => (
             <div key={g.id} className="mfs-pgrp" role="group" aria-labelledby={`mfs-pg-${g.id}`}>
@@ -124,7 +141,7 @@ export function MfScreenerPage() {
                 <span key={s.name} className="mfs-saved"><button type="button" className="fgx-chip" onClick={() => setSp(new URLSearchParams(s.query))} title="A screen you saved in this browser">{s.name}</button>
                   <button type="button" className="mfs-x" aria-label={`Delete the saved screen ${s.name}`} onClick={() => dropSaved(s.name)}>×</button></span>))}</div></div>)}
         </div>
-      </section>
+      </section>)}
 
       {/* Task #740: the filters at the top in the shared filter bar, as on /funds (search, the filter row, + More filters, Reset, Hide filters, the pills
           and the match count); the table below takes the page's whole width. */}

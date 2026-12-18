@@ -17,6 +17,7 @@ import {
   requiredMonthly, rupees, short, money, times, toInput, toQuery, TAX_LIMITS, type SipState, type TaxRules,
 } from "../lib/sip";
 import "../styles/sip.css";
+import "../styles/sip660ab.css";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 import { useOpenPref } from "../components/DcfIntro";
 import { useAuthMaybe } from "../lib/auth";

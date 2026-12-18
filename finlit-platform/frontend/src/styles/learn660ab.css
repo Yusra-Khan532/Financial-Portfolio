@@ -1,0 +1,25 @@
+/* Task #660 part AB (13 Dec v2 pack), the Learn hub (/learn):
+   SW-6  the hub's search input fills its 48 px search bar (46 px tall), so the box a finger lands on is the input itself, not a 20 px line;
+         the bar keeps its size, border and icon.
+   SW-25 the economy tiles (.lk-etiles) no longer end with a lonely tile (8 tiles were 7 + 1 at 1440 px). From 900 px they sit 4 a row on
+         12 columns and the last rows share the width by count: 8 → 4 + 4, 7 → 4 + 3, 6 → 3 + 3, 5 → 3 + 2, 9 → 3 + 3 + 3, 10 → 4 + 3 + 3,
+         so rows are even or differ by one and every row fills the width; from 641 to 899 px 3 a row (8 → 3 + 3 + 2). A phone keeps its two a row.
+         (div.lk-etiles: this sheet loads before learn640.css, so the grid rule needs the element to win.) */
+.kh-sbox input[type="search"] { align-self: stretch; height: auto; min-height: 0; padding-top: 0; padding-bottom: 0; }
+
+@media (min-width: 900px) {
+  div.lk-etiles { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lk-etiles > * { grid-column: span 3; }
+  .lk-etiles > :nth-child(4n + 1):nth-last-child(3), .lk-etiles > :nth-child(4n + 1):nth-last-child(3) ~ *,
+  .lk-etiles > :nth-child(4n + 1):nth-last-child(6), .lk-etiles > :nth-child(4n + 1):nth-last-child(6) ~ *,
+  .lk-etiles > :nth-child(4n + 1):nth-last-child(9), .lk-etiles > :nth-child(4n + 1):nth-last-child(9) ~ *,
+  .lk-etiles > :first-child:nth-last-child(5), .lk-etiles > :first-child:nth-last-child(5) ~ * { grid-column: span 4; }
+  .lk-etiles > :first-child:nth-last-child(2), .lk-etiles > :first-child:nth-last-child(2) ~ *,
+  .lk-etiles > :nth-child(4):nth-last-child(2), .lk-etiles > :nth-child(4):nth-last-child(2) ~ * { grid-column: span 6; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  div.lk-etiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .lk-etiles > * { grid-column: span 2; }
+  .lk-etiles > :nth-child(3n + 1):nth-last-child(2), .lk-etiles > :nth-child(3n + 1):nth-last-child(2) ~ *,
+  .lk-etiles > :nth-child(3n + 1):nth-last-child(4), .lk-etiles > :nth-child(3n + 1):nth-last-child(4) ~ * { grid-column: span 3; }
+}

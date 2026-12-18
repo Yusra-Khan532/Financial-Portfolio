@@ -16,10 +16,12 @@ import { usePortfolio } from "../lib/portfolio";
 import { useDocTitle } from "../lib/title";
 import { useWatchlist, watch } from "../lib/watchlist";
 import "../styles/news-sentiments.css";
+import "../styles/sentiments660ab.css";
+import "../styles/news-sentiments751.css";   // task #751 E3: the tone scale card at the top, with Hide
 import { CompanySection } from "./CompanySection";
 import { Feed, type Token } from "./Feed";
 import { FilterPanel, FilterRail } from "./FilterPanel";
-import { HelpSection } from "./HelpSection";
+import { HelpSection, ToneScaleCard } from "./HelpSection";
 import { Masthead } from "./Masthead";
 import { AUTO_PAGES, AUTO_ROWS, DEFAULT_FILTERS, DIGEST_SECONDS, DURATIONS, KIND, PAGE, QUICK_VIEWS, WINDOW_MAX, byTone, countByTone, countByType, emptyText, feedCountText, fromFeed, fromOf, notScoredNote,
   groupByDay, loadedLine, spanWords, tickerOf, typeCountsOf, typeLabel, viewOn, windowDays, type Filters } from "./model";
@@ -183,6 +185,8 @@ export function NewsSentimentsPage() {
       <div className="ns-main">
         <Masthead counts={toneCounts} noneNote={noneNote} activeTones={filters.tones} onToggleTone={toggleTone} tape={visible} selectedId={current} onSelect={select} onJumpDay={jumpDay} today={today}
           countsNote={state === "ready" ? loadedLine(inDates.length, filed, filters.duration, more, filtered) : state === "loading" ? "Loading the filings…" : "The filings could not be loaded just now."} />
+
+        <ToneScaleCard />{/* task #751 E3: the tone scale, the first block under the page's header, with Hide */}
 
         <div className="ns-stack-12">
           <div className="ns-quick" role="group" aria-label="Quick views">

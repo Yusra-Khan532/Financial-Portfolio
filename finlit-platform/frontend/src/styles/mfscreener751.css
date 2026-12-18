@@ -1,0 +1,14 @@
+/* Task #751 A4 (Chinmay Jain, 16 Dec 2026, the change spec): on /funds/screener the Preset screens panel is closed on arrival, as one slim line in the
+   look of the "Questions about this page" line (its .pfq-card box, serif title, grey second line and "Show ▾"), so the results show on first load.
+   Show opens the panel exactly as it was (task356.css); its heading line gains "Hide ▴". Scoped to .mfs-page. */
+.mfs-page .mfs-pbar751 { margin: 0 0 16px; }
+.mfs-page .mfs-pbar751 > button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 14px 0; margin: 0;
+  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.mfs-page .mfs-pbar751 > button > span:first-child { display: grid; gap: 2px; min-width: 0; }
+.mfs-page .mfs-pbar751 > button b { font: 400 var(--fs-20)/1.25 var(--serif); color: var(--text); }
+.mfs-page .mfs-pbar751 > button small { font-size: var(--fs-13); color: var(--text-muted); }
+.mfs-page .mfs-pbar751 > button .pfq-show { flex: none; }
+.mfs-page .mfs-pbar751 > button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.mfs-page .mfs-phead .mfs-pnote { margin-left: auto; }
+.mfs-page .mfs-phide751 { flex: none; padding: 4px 2px; margin: -4px -2px -4px 0; border: 0; background: none; cursor: pointer; font: 700 var(--fs-14) var(--sans); color: var(--ui-t751-show); }
+.mfs-page .mfs-phide751:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }

@@ -35,6 +35,7 @@ current in the same pull request as each step. How FinLit AI works today is in `
 | FinLit's own vectors, made by the night job `own-embed` on our server (no API); measured weekly beside Perplexity's | `ask/ownvec.py`, `own_vectors` | #759 |
 | Learn sections cut at their sub-headings (`ai_piece`), searched by keywords, company names and our vectors; in `/api/learn/ai`, `/api/learn/pieces` and `search_documents` | `learn/chunker.py` `pieces`, `learn/search.py` | #760 |
 | Deep sector report standard, fact builder, audit; 5 pilot reports | `docs/learn-deep/`, `scripts/deep_report_*.py` | #754 |
+| The scorecard: the eight measures below on one page (Console > FinLit AI), each from FinLit's own records or said to be not measured | `ask/scorecard.py`, `AiScorecard.tsx` | #761 |
 
 Measured gaps: the Learn docs have no meaning search; one AI piece per section (the 1,500-word company section is one piece); the answer, the
 embeddings and the re-ranker all need an outside API; documents are rewritten by hand; nothing checks the figures of a finished answer before it
@@ -127,8 +128,17 @@ asked for again on the task when a measurement shows it is needed.
   (`scripts/learn_piece_eval.py`): FinLit AI's read today reached the answer for 0, whole sections for 47 (2,101 words read), pieces by
   keywords and companies for 157 (743 words read), with our vectors too for 159 (694 words). Open: the live check; the website's question vector (`OWN_QUERY_VECTORS=on`) after the
   bigger server
-- [ ] Scorecard page
-- [ ] B4 answer figure check
+- [ ] Scorecard page: built (task #761): Console > FinLit AI opens with the eight measures (GET /api/admin/ai-scorecard, `ask/scorecard.py`), each
+  read from what FinLit records with its date and source, or said to be not measured yet. New records for it: every answer counted by how it was
+  served and the figure lines of fresh answers (`ask:served:<day>`), and the seconds to the first words (`ask_cost_log.first_seconds`). Open: the
+  live check; the correctness test has no schedule (a weekly run is a next step, with its model cost measured first)
+- [ ] B4 answer figure check: built (task #762): every fresh answer's figures are looked for in what that answer read (the cards read first,
+  every tool round, the document pieces), in the scales of each figure's unit; the line under the answer ("12 of 14 figures found in the data
+  FinLit read for this answer") opens to each figure with a mark and the FinLit page it was found in, or "not found in what FinLit read".
+  Counted every day (Redis `ask:figcheck:<day>`). Leaving out a point whose figure was not found is built and tested but switched off
+  (Console > Data health > Features, "ask_figure_check_hold") until a week of counts shows how often a worked-out figure (a growth rate, a sum)
+  would be cut. Open: the live check; switching the cut on from the counts; the scorecard (task #761) reading `ask:figcheck` for its
+  "untraced figures" row beside the check runs
 - [ ] A2 industry KPIs from filings: built (task #763): one table `company_kpis` by company, period and measure. The kept results filings,
   presentations and call transcripts of the Banks, Cement, IT - Software, Pharma and Automobiles companies are read by the model for their
   industry's measures (the plan's list, 39 measures in all), each value kept only with its quote on its page and its figure printed there, a unit

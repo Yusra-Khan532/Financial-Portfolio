@@ -790,6 +790,34 @@ its page."
   articles (the prompt version changes) to add figures that only the five industries need, and would mix two checks in one reply. The pass
   uses the article writer's page reading, quote and figure checks, and its daily-cap pattern.
 - Tests: `backend/tests/test_kpis_763.py`, `frontend/src/components/admin/KpiCoverage.test.tsx`.
+## Every figure checked against what the answer read (task #762, FinLit AI plan B4)
+
+B4 of `docs/finlit-ai/PLAN.md`: "the answer's figures traced to the tool results and documents of that answer (the audit's method, live); an
+untraced figure is removed or the answer held, and each figure carries a "verified" mark that opens its source".
+
+- **What is checked** (`ask/figcheck.py`, run in `ask/api.py figure_check` once the answer is final): every figure the answer states, as written
+  with its unit ("41.2%", "₹2,40,893 Cr", "18.3x", "₹2.4 lakh crore", "25 bps"). A year, a quarter or year name (Q2, FY26), a date (17 Dec), a
+  list number, a lone digit, a name (5G, 2W) and anything inside a link are not figures. Each is looked for in the tool results of the same
+  answer (`memory.tool_results_of`: the company cards read first, the reads made before the model and every round of the model's own, the
+  document pieces of `search_documents` included).
+- **Found** means one number read, in a scale of the figure's own unit, rounds or cuts to the figure as written: a percent as read or as a
+  fraction (x100), crore as read or from rupees or lakh crore, lakh crore from crore or rupees, a multiple only as read, a plain ratio as read or
+  x100 or /100. Only the unit's own scales are tried, so a figure is not found by chance in a large read (240 KB of random numbers: 0 of 41
+  random figures found, 25 ms, 2.4 MB at most; with every scale for every figure it was 40 of 41).
+- **What the member sees** (`components/AskFigureCheck.tsx`, under the answer, before "Go deeper"): "12 of 14 figures found in the data FinLit
+  read for this answer", opening to each figure with a mark: found, with the FinLit page of the read it was found in (the same page as the
+  "Read on FinLit" chips), or "not found in what FinLit read (worked out from those figures, rounded another way, or from the web)". A figure
+  is never called wrong: a growth rate or a sum the answer worked out is not in the reads, and says so. Kept with the cached answer.
+- **Leaving out** (switch "ask_figure_check_hold", Console > Data health > Features; **off**): a point ("- ..." or "1. ...") with a figure not
+  found is taken out, with the line "1 point left out: its figure could not be found in what FinLit read for this answer." The lead line and
+  table rows are never cut. Off because the model's own arithmetic (a growth rate from two years' figures) is right more often than not, and
+  cutting it would remove good points; the daily counts show how often that happens before it is switched on.
+- **Counted** (Redis `ask:figcheck:<IST day>`, 120 days): answers, figures, found, notFound and cut, for every fresh answer; a cached answer and
+  an administrator's test question (`check`, which shows the check in its done event) are not counted, and nothing is ever cut in a test question.
+- **Decision on the "verified" mark** (task #762): each figure's mark is in the list under the answer, not beside the figure inside the text:
+  an answer of 14 figures with a mark and a link after each would be hard to read on a phone, and the list says the same with the page.
+- Never breaks an answer: a check that fails is logged and the answer is shown without the line.
+- Tests: `backend/tests/test_ask_figcheck_762.py`, `frontend/src/components/AskFigureCheck.test.tsx`.
 
 ## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
 
@@ -1003,3 +1031,27 @@ screens a whole index, through one public route that reads what FinLit already s
 - **Feedback**: Copy shows "Copied ✓"; a thumbs down on a FinLit AI answer asks Wrong data, Outdated, Didn't answer or Formatting, kept in
   `ai_feedback.reason` (migration 202) and shown in the administrators' list.
 - Tests: `frontend/src/components/AskUi628.test.tsx`, `aiFeedback628.test.tsx`, `backend/tests/test_ask_628.py`, `test_ai_feedback_366.py`.
+
+## The FinLit AI scorecard (task #761, 18 Dec 2026)
+
+Console > FinLit AI opens with the scorecard: the eight measures of `docs/finlit-ai/PLAN.md` ("every claim of better is one of these numbers"),
+from GET `/api/admin/ai-scorecard` (administrators only, never cached; `finlit/ask/scorecard.py`, `components/admin/AiScorecard.tsx`). Each row
+has its target, where it stands (target met, short of the target, part measured, not measured yet, not read just now), its number, the lines
+behind it, its date and where it comes from. Nothing is guessed: a measure FinLit does not record yet says so, and one store that does not answer
+is said on its own row only.
+
+| Measure | Read from |
+|---|---|
+| Figures without a source | the figure lines of every fresh answer and those with a source mark (`ask:served:<day>`, new), and the newest Answer check run; a proxy until step B4 traces each figure |
+| Correct figures | the newest correctness runs (task #617, sets `facts` and `indfin`); the test has no schedule yet |
+| Right page in the first 6 | the weekly retrieval test (`run:eval-doc-search`), the best way and every way |
+| Head-to-head | the newest run of the head-to-head set (`/api/jobs/ai-h2h-check`) against the other AI's 6 Dec counts; part measured while the set holds 13 of the 26 prompts |
+| Freshness | minutes from a filing reaching FinLit (`feed_items.created_at`) to its pages being searchable (`document_pages.passages_at`), filings read in 30 days |
+| Coverage | the deep reports (5 industries), companies with a deep document (0: step A4), companies named in the Learn pieces |
+| Cost | rupees per fresh answer (`ask_cost_log`, at FBIL's reference rate from the world data) and the share of answers served without a model (`ask:served:<day>`, new) |
+| Speed | seconds to the first words (`ask_cost_log.first_seconds`, new) and to the whole answer |
+
+New records written for it (docs/STORAGE.md, 18 Dec 2026): every answer counted by how it was served (fresh, cached, worked out from FinLit's
+data, the guard's reply, advice declined; test questions not counted) and the figure lines of fresh answers, one Redis hash a day kept 120 days;
+and the seconds to the first words of each fresh answer, a new column of the cost table. The listed questions answer in the browser and are not
+counted.

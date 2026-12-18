@@ -1,0 +1,457 @@
+"""Task #761 (FinLit AI plan, docs/finlit-ai/PLAN.md "The scorecard"): the eight measures of FinLit AI on one page, Console > FinLit AI.
+
+Every claim that FinLit AI is better is one of these numbers. Each is read from what FinLit already records, with its date and where it comes from;
+a measure FinLit does not record yet says so and why, never a guess:
+
+  1. untraced   figures without a source: the share of answer lines with a figure but no source mark (ask/shape.py measure()), counted on every fresh
+                answer since this task (Redis ask:served:<day>) and in the newest answer check run; a proxy until step B4 traces each figure to its tool
+  2. correct    correct figures: the newest correctness runs (task #617, ask_check_runs qset facts and indfin), the share judged correct
+  3. pagehit    page hit at 6: the weekly retrieval test (task #623, mf_meta run:eval-doc-search), the best way and each way's share
+  4. h2h        head-to-head: the newest Iris set run (task #566, ask/irisjob.py public()), FinLit's passes against the other AI's on 6 Dec
+  5. fresh      freshness: minutes from a filing reaching FinLit (feed_items.created_at) to its pages being searchable (document_pages.passages_at)
+  6. coverage   coverage: deep documents (Learn deep reports today; company documents are step A4) and the Learn pieces' companies
+  7. cost       cost: rupees per fresh answer (ask_cost_log, at the FBIL reference rate) and the share of answers served without a model
+  8. speed      speed: seconds to the first words of a fresh answer (ask_cost_log.first_seconds, since this task) and to the whole answer
+
+One measure that cannot be read never hides the others: each is worked out on its own and a fault is said plainly on its row.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import math
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
+
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import Response
+
+from ..auth.routes import NO_STORE, Ctx, admin_ctx
+
+log = logging.getLogger("finlit.ask.scorecard")
+admin = APIRouter(prefix="/api/admin/ai-scorecard", tags=["admin"])
+
+WINDOW_DAYS = 7                  # cost, speed, figures and served counts: the last 7 days (India time)
+FRESH_DAYS = 30                  # freshness: filings that reached FinLit in the last 30 days
+SERVED_KEY = "ask:served:{day}"  # ask/api.py served(): how each answer was served, and the figure lines of fresh answers
+SERVED_PATHS = ("fresh", "cached", "computed", "guard", "refusal")
+NO_MODEL = ("cached", "computed", "guard", "refusal")   # served without asking a model: no model cost
+TARGETS = {
+    "untraced": "0 figures without a source",
+    "correct": "above 95% correct (FinLit set)",
+    "pagehit": "above 56% of questions with the right page in the first 6",
+    "h2h": "more passes than the other AI on all 26 prompts",
+    "fresh": "under 1 hour from filing to answer",
+    "coverage": "every listed company with data has a deep document",
+    "cost": "most answers at no model cost",
+    "speed": "first words under 2 s for answer cards",
+}
+NAMES = {"untraced": "Figures without a source", "correct": "Correct figures", "pagehit": "Right page in the first 6", "h2h": "Head-to-head",
+         "fresh": "Freshness", "coverage": "Coverage", "cost": "Cost", "speed": "Speed"}
+STATUS = ("met", "short", "partial", "not_measured", "error")   # met the target / measured, below it / part measured / not recorded yet / not read
+
+
+def row(key: str, status: str, value: str, lines: Sequence[str] = (), as_of: Optional[str] = None, source: str = "",
+        numbers: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    assert status in STATUS, status
+    return {"key": key, "name": NAMES[key], "target": TARGETS[key], "status": status, "value": value, "lines": [l for l in lines if l],
+            "asOf": as_of, "source": source, "numbers": numbers or {}}
+
+
+def pct(a: float, b: float) -> Optional[float]:
+    return round(100.0 * a / b, 1) if b else None
+
+
+def quantile(xs: Sequence[float], q: float) -> Optional[float]:
+    """The q-th quantile (0..1) by the nearest rank; None for no values. Pure: tested."""
+    v = sorted(x for x in xs if x is not None)
+    if not v:
+        return None
+    i = max(0, min(len(v) - 1, math.ceil(q * len(v)) - 1))
+    return v[i]
+
+
+def days_back(today: date, n: int) -> List[str]:
+    return [(today - timedelta(days=i)).isoformat() for i in range(n)]
+
+
+def ist_today() -> date:
+    return (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date()
+
+
+async def served_totals(redis: Any, today: date, n: int = WINDOW_DAYS) -> Tuple[Dict[str, int], int]:
+    """The served counters of the last n days added up, and on how many of those days anything was counted."""
+    total: Dict[str, int] = {}
+    days = 0
+    for d in days_back(today, n):
+        raw = await redis.hgetall(SERVED_KEY.format(day=d))
+        if not raw:
+            continue
+        days += 1
+        for k, v in raw.items():
+            k = k.decode() if isinstance(k, bytes) else str(k)
+            total[k] = total.get(k, 0) + int(v)
+    return total, days
+
+
+# ------------------------------------------------------------------------------------------------------------------ the measures, one by one
+def untraced_row(served: Dict[str, int], served_days: int, check: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Measure 1. Pure: tested."""
+    lines: List[str] = []
+    live_fig, live_cited = served.get("figures", 0), served.get("cited", 0)
+    status, value = "not_measured", "Not counted yet"
+    nums: Dict[str, Any] = {}
+    if served.get("fresh"):
+        miss = max(0, live_fig - live_cited)
+        nums.update(liveFigures=live_fig, liveUncited=miss, liveAnswers=served["fresh"])
+        value = (f"{miss} of {live_fig} lines with a figure had no source mark" if live_fig else "No answer line carried a figure")
+        lines.append(f"Fresh answers, last {served_days} day{'s' if served_days != 1 else ''} counted: {served['fresh']}.")
+        status = "met" if miss == 0 else "short"
+    else:
+        lines.append("Fresh answers are counted from this release on (none counted yet).")
+    if check:
+        miss = max(0, check["figures"] - check["cited"])
+        nums.update(checkRun=check["id"], checkFigures=check["figures"], checkUncited=miss)
+        lines.append(f"Newest answer check (run {check['id']}, {check['qset']}, {check['day']}): {miss} of {check['figures']} lines with a figure had no source mark.")
+        if status == "not_measured":
+            status, value = ("met" if miss == 0 else "short"), f"{miss} of {check['figures']} lines with a figure had no source mark (answer check)"
+    lines.append("A source mark is counted, not yet traced to the figure it backs: step B4 traces each figure to the data the answer read.")
+    if status == "met":
+        status = "partial"           # the target is about traced figures; a mark is only the first half until B4
+    return row("untraced", status, value, lines, (check or {}).get("day"), "Each fresh answer's figure lines (ask/shape.py) and the Console's answer check", nums)
+
+
+def correct_row(runs: Dict[str, Optional[Dict[str, Any]]]) -> Dict[str, Any]:
+    """Measure 2: runs = {"facts": {...}, "indfin": {...}} the newest finished run of each with its summary. Pure: tested."""
+    lines: List[str] = []
+    nums: Dict[str, Any] = {}
+    facts, indfin = runs.get("facts"), runs.get("indfin")
+    for name, r in (("FinLit's own figures", facts), ("IndFin-Bench", indfin)):
+        if not r:
+            lines.append(f"{name}: no finished run yet (Console > FinLit AI > Answer check starts one).")
+            continue
+        o = r["summary"]["overall"]
+        nums[r["qset"]] = {"run": r["id"], "n": o["n"], "correctPct": o["correctPct"], "partialPct": o.get("partialPct"), "day": r["day"]}
+        lines.append(f"{name}: {o['correctPct']}% correct of {o['n']} ({r['day']}, run {r['id']}, {r['model'] or r['engine']}).")
+    lines.append("The test runs when it is started in the Console; it has no schedule yet.")
+    if not facts:
+        return row("correct", "not_measured", "No correctness run yet" if not indfin else f"IndFin-Bench {nums['indfin']['correctPct']}% (no FinLit run)",
+                   lines, (indfin or {}).get("day"), "The correctness test (task #617)", nums)
+    c = nums["facts"]["correctPct"]
+    return row("correct", "met" if c is not None and c > 95 else "short", f"{c}% correct (FinLit set, {nums['facts']['n']} questions)", lines, facts["day"],
+               "The correctness test (task #617)", nums)
+
+
+MODE_NAMES = {"keywords": "keywords", "both": "keywords + meaning", "funnel": "funnel", "reranked": "funnel + re-ranked", "own": "our vectors",
+              "own-funnel": "our vectors + funnel", "own-reranked": "our vectors + funnel + re-ranked"}
+
+
+def pagehit_row(run: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Measure 3, from the weekly retrieval test's last result. Pure: tested."""
+    src = "The weekly retrieval test on a frozen question set (task #623; our vectors since task #759)"
+    if not run or not run.get("summary"):
+        why = (run or {}).get("reason") or "the weekly retrieval test has not run yet"
+        return row("pagehit", "not_measured", "Not measured yet", [why[:1].upper() + why[1:] + "."], (run or {}).get("at"), src)
+    modes = {m: s for m, s in run["summary"].items() if isinstance(s, dict) and s.get("asked")}
+    if not modes:
+        return row("pagehit", "not_measured", "No question was asked in the last run", [], run.get("at"), src)
+    best = max(modes, key=lambda m: (modes[m].get("within6Pct") or 0))
+    b = modes[best]
+    lines = [f"{MODE_NAMES.get(m, m)}: {s.get('within6Pct')}% in the first 6, {s.get('firstPct')}% first ({s['asked']} questions)." for m, s in modes.items()]
+    prev = run.get("previous") or {}
+    pb = ((prev.get("summary") or {}).get(best) or {}).get("within6Pct") if isinstance(prev, dict) else None
+    if pb is not None:
+        lines.append(f"The run before: {pb}% for {MODE_NAMES.get(best, best)}.")
+    w = b.get("within6Pct")
+    return row("pagehit", "met" if w is not None and w > 56 else "short", f"{w}% ({MODE_NAMES.get(best, best)}, {b['asked']} questions)", lines,
+               str(run.get("at") or "")[:10] or None, src, {"best": best, "within6Pct": w, "modes": modes})
+
+
+def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any]) -> Dict[str, Any]:
+    """Measure 4: pub is ask/irisjob.py public(); baseline the 6 Dec counts of iris_h2h.json. Pure: tested."""
+    src = "The head-to-head set (task #566), FinLit's answers judged against each prompt's pass rule"
+    other = baseline.get("iris") or {}
+    total = int(baseline.get("prompts") or 26)
+    if not pub or not pub.get("run"):
+        return row("h2h", "not_measured", "No head-to-head run yet", [f"The other AI on {baseline.get('date')}: {other.get('pass')} passes of {total}."], None, src)
+    now = (pub.get("totals") or {}).get("now") or {}
+    asked = int(pub["run"].get("asked") or 0)
+    in_set = int((pub.get("set") or {}).get("prompts") or 0)
+    lines = [f"FinLit now: {now.get('pass', 0)} pass, {now.get('partial', 0)} partial, {now.get('fail', 0)} fail of the {asked} prompts asked "
+             f"(run {pub['run']['id']}, {str(pub['run'].get('finishedAt') or '')[:10]}).",
+             f"The other AI on {baseline.get('date')}: {other.get('pass')} pass, {other.get('partial')} partial, {other.get('fail')} fail of {total}.",
+             f"FinLit on {baseline.get('date')}: {(baseline.get('finlit') or {}).get('pass')} pass of {total}."]
+    if in_set < total:
+        lines.append(f"{total - in_set} of the {total} prompts are not in FinLit's set yet, so the whole comparison is not measured.")
+    passes = int(now.get("pass") or 0)
+    if in_set >= total and asked >= total:
+        status = "met" if passes > int(other.get("pass") or 0) else "short"
+    else:
+        status = "partial"
+    return row("h2h", status, f"{passes} passes of {asked} asked (the other AI: {other.get('pass')} of {total})", lines,
+               str(pub["run"].get("finishedAt") or "")[:10] or None, src, {"pass": passes, "asked": asked, "inSet": in_set, "otherPass": other.get("pass")})
+
+
+def fresh_row(minutes: Sequence[float], waiting: int, days: int = FRESH_DAYS) -> Dict[str, Any]:
+    """Measure 5: minutes from a filing reaching FinLit to its pages being searchable, for the filings read in the window; waiting = filings read
+    whose pages are not searchable yet. Pure: tested."""
+    src = "Filings reaching FinLit (feed) and their pages made searchable (document pages)"
+    if not minutes:
+        return row("fresh", "not_measured", "No filing read in the window", [f"Filings read in the last {days} days: none with both times kept."], None, src,
+                   {"waiting": waiting})
+    med, p90 = quantile(minutes, 0.5), quantile(minutes, 0.9)
+    under = sum(1 for m in minutes if m <= 60)
+    share = pct(under, len(minutes))
+    lines = [f"{len(minutes)} filings read in the last {days} days: half searchable within {fmt_minutes(med)}, 9 in 10 within {fmt_minutes(p90)}.",
+             f"{under} of {len(minutes)} ({share}%) within an hour.",
+             f"{waiting} filing{'s' if waiting != 1 else ''} read but not searchable yet." if waiting else "",
+             "Only the filings FinLit reads are counted (presentations, transcripts, annual reports, results); a filing never read is not in this number."]
+    return row("fresh", "met" if med is not None and med <= 60 else "short", f"Half within {fmt_minutes(med)}; {share}% within an hour", lines, None, src,
+               {"n": len(minutes), "medianMin": med, "p90Min": p90, "withinHourPct": share, "waiting": waiting})
+
+
+def fmt_minutes(m: Optional[float]) -> str:
+    if m is None:
+        return "—"
+    if m < 90:
+        return f"{round(m)} min"
+    if m < 48 * 60:
+        return f"{round(m / 60, 1)} h"
+    return f"{round(m / 1440, 1)} days"
+
+
+def coverage_row(deep_industries: int, full_industries: int, deep_companies: int, companies: Optional[int], piece_companies: Optional[int]) -> Dict[str, Any]:
+    """Measure 6. Pure: tested."""
+    lines = [f"Industry Full reports written to the deep standard: {deep_industries} of {full_industries}.",
+             f"Companies with a deep document: {deep_companies}" + (f" of {companies} listed companies with data." if companies else ".") +
+             " Company documents are step A4 of the plan.",
+             f"Companies named in the Learn pieces FinLit AI searches: {piece_companies}." if piece_companies is not None else ""]
+    status = "met" if companies and deep_companies >= companies else "short"
+    return row("coverage", status, f"{deep_companies} companies, {deep_industries} industries with a deep document", lines, None,
+               "The Learn library (deep reports, docs/learn-deep) and its AI pieces",
+               {"deepIndustries": deep_industries, "fullIndustries": full_industries, "deepCompanies": deep_companies, "companies": companies,
+                "pieceCompanies": piece_companies})
+
+
+def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_day: Optional[str], served: Dict[str, int], served_days: int) -> Dict[str, Any]:
+    """Measure 7. Pure: tested."""
+    src = "One row per fresh answer (the cost table) and the served counters; rupees at FBIL's reference rate"
+    lines: List[str] = []
+    nums: Dict[str, Any] = {"answers": answers, "costUsd": round(cost_usd, 6), "inrPerUsd": inr_per_usd}
+    per = cost_usd / answers if answers else None
+    if per is not None:
+        nums["perAnswerUsd"] = round(per, 6)
+        rupees = f"₹{per * inr_per_usd:.2f}" if inr_per_usd else None
+        lines.append(f"{answers} fresh answers in the last {WINDOW_DAYS} days cost ${cost_usd:.2f}" + (f" (₹{cost_usd * inr_per_usd:,.0f})" if inr_per_usd else "") +
+                     f": {rupees or f'${per:.4f}'} an answer.")
+        if inr_per_usd:
+            nums["perAnswerInr"] = round(per * inr_per_usd, 2)
+            lines.append(f"₹{inr_per_usd:.2f} a dollar (FBIL reference rate of {rate_day}).")
+        else:
+            lines.append("The rupee rate could not be read, so the cost is in dollars.")
+    else:
+        lines.append(f"No fresh answer in the last {WINDOW_DAYS} days.")
+    total = sum(served.get(p, 0) for p in SERVED_PATHS)
+    free = sum(served.get(p, 0) for p in NO_MODEL)
+    if total:
+        share = pct(free, total)
+        nums.update(served=total, noModel=free, noModelPct=share)
+        lines.append(f"Served without a model: {free} of {total} ({share}%): " +
+                     ", ".join(f"{served.get(p, 0)} {w}" for p, w in (("cached", "repeats"), ("computed", "worked out from FinLit's data"),
+                                                                     ("guard", "guard replies"), ("refusal", "advice declined"))) + ".")
+        lines.append("The listed questions answer in the browser and are not counted here.")
+        status = "met" if free * 2 > total else "short"
+    else:
+        lines.append("How answers are served is counted from this release on (none counted yet).")
+        status = "partial" if per is not None else "not_measured"
+    value = (f"{'₹%.2f' % nums['perAnswerInr'] if 'perAnswerInr' in nums else '$%.4f' % per} an answer" if per is not None else "No fresh answer") + \
+            (f"; {nums['noModelPct']}% without a model" if total else "")
+    return row("cost", status, value, lines, None, src, nums)
+
+
+def speed_row(first: Sequence[float], whole: Sequence[float]) -> Dict[str, Any]:
+    """Measure 8: seconds to the first words and to the whole answer, fresh answers of the window. Pure: tested."""
+    src = "One row per fresh answer (the cost table): seconds to the first words (since this task) and to the end"
+    lines: List[str] = []
+    nums: Dict[str, Any] = {}
+    if whole:
+        nums.update(wholeMedian=quantile(whole, 0.5), wholeP90=quantile(whole, 0.9), n=len(whole))
+        lines.append(f"Whole answer: half within {nums['wholeMedian']} s, 9 in 10 within {nums['wholeP90']} s ({len(whole)} answers, last {WINDOW_DAYS} days).")
+    if not first:
+        lines.append("The first words are timed from this release on (none timed yet).")
+        lines.append("Answer cards (step B3) are not built yet; their target is first words under 2 s.")
+        return row("speed", "not_measured" if not whole else "partial", f"Whole answer: half within {nums['wholeMedian']} s" if whole else "Not timed yet",
+                   lines, None, src, nums)
+    med, p90 = quantile(first, 0.5), quantile(first, 0.9)
+    under = sum(1 for s in first if s <= 2)
+    nums.update(firstMedian=med, firstP90=p90, firstN=len(first), firstUnder2Pct=pct(under, len(first)))
+    lines.insert(0, f"First words: half within {med} s, 9 in 10 within {p90} s; {nums['firstUnder2Pct']}% under 2 s ({len(first)} answers).")
+    lines.append("The 2 s target is set for answer cards (step B3, not built yet); here it is read on every fresh answer.")
+    return row("speed", "met" if med is not None and med <= 2 else "short", f"First words: half within {med} s", lines, None, src, nums)
+
+
+# ------------------------------------------------------------------------------------------------------------------ reading the stores
+async def _check_figures(conn) -> Optional[Dict[str, Any]]:
+    r = await conn.fetchrow("SELECT id, qset, finished_at FROM ask_check_runs WHERE status IN ('done', 'stopped') AND done > 0 "
+                            "AND coalesce(qset, 'fixed') IN ('fixed', 'bank', 'iris') ORDER BY id DESC LIMIT 1")
+    if not r:
+        return None
+    rows = await conn.fetch("SELECT checks FROM ask_check_answers WHERE run_id = $1", r["id"])
+    fig = cited = 0
+    for a in rows:
+        c = json.loads(a["checks"]) if isinstance(a["checks"], str) else (a["checks"] or {})
+        m = ((c or {}).get("fixed") or {}).get("measures") or {}
+        fig += int(m.get("figures") or 0)
+        cited += int(m.get("citedFigures") or 0)
+    return {"id": r["id"], "qset": r["qset"] or "fixed", "day": r["finished_at"].date().isoformat() if r["finished_at"] else None,
+            "figures": fig, "cited": cited}
+
+
+async def _correct_runs(conn) -> Dict[str, Optional[Dict[str, Any]]]:
+    from . import factcheck
+    out: Dict[str, Optional[Dict[str, Any]]] = {}
+    for qset in ("facts", "indfin"):
+        r = await conn.fetchrow("SELECT id, qset, engine, model, finished_at FROM ask_check_runs WHERE qset = $1 AND status IN ('done', 'stopped') "
+                                "AND done > 0 ORDER BY id DESC LIMIT 1", qset)
+        if not r:
+            out[qset] = None
+            continue
+        res = []
+        for a in await conn.fetch("SELECT kind, checks FROM ask_check_answers WHERE run_id = $1", r["id"]):
+            c = json.loads(a["checks"]) if isinstance(a["checks"], str) else (a["checks"] or {})
+            f = (c or {}).get("fact")
+            if isinstance(f, dict) and f.get("verdict"):
+                res.append({**f, "kind": a["kind"]})
+        out[qset] = {"id": r["id"], "qset": qset, "engine": r["engine"], "model": r["model"],
+                     "day": r["finished_at"].date().isoformat() if r["finished_at"] else None, "summary": factcheck.summary(res)}
+    return out
+
+
+async def _pagehit(conn) -> Optional[Dict[str, Any]]:
+    raw = await conn.fetchval("SELECT value FROM mf_meta WHERE key = 'run:eval-doc-search'")
+    if raw is None:
+        return None
+    return json.loads(raw) if isinstance(raw, str) else dict(raw)
+
+
+async def _fresh(conn, days: int = FRESH_DAYS) -> Tuple[List[float], int]:
+    rows = await conn.fetch(
+        "SELECT extract(epoch FROM (d.passages_at - f.first_at)) / 60.0 AS minutes FROM document_pages d "
+        "JOIN (SELECT link, min(created_at) AS first_at FROM feed_items WHERE link IS NOT NULL AND created_at >= now() - make_interval(days => $1) "
+        "GROUP BY link) f ON f.link = d.link WHERE d.passages_at IS NOT NULL AND d.passages_at >= f.first_at", days)
+    waiting = await conn.fetchval(
+        "SELECT count(*) FROM document_pages d WHERE d.passages_at IS NULL AND EXISTS (SELECT 1 FROM feed_items f WHERE f.link = d.link "
+        "AND f.created_at >= now() - make_interval(days => $1))", days)
+    return [float(r["minutes"]) for r in rows if r["minutes"] is not None], int(waiting or 0)
+
+
+async def _coverage(conn) -> Tuple[int, int, int, Optional[int], Optional[int]]:
+    from ..learn import pack
+    deep = len(pack.deep_ids())
+    full = await conn.fetchval("SELECT count(*) FROM doc WHERE status = 'live' AND has_full_report") or 0
+    companies = await conn.fetchval("SELECT count(*) FROM companies") if await conn.fetchval("SELECT to_regclass('companies') IS NOT NULL") else None
+    pieces = None
+    if await conn.fetchval("SELECT to_regclass('ai_piece') IS NOT NULL"):
+        pieces = await conn.fetchval("SELECT count(DISTINCT s) FROM ai_piece, unnest(symbols) AS s")
+    return deep, int(full), 0, (int(companies) if companies is not None else None), (int(pieces) if pieces is not None else None)
+
+
+async def _costs(conn, today: date) -> Tuple[int, float, List[float], List[float]]:
+    since = today - timedelta(days=WINDOW_DAYS - 1)
+    r = await conn.fetchrow("SELECT count(*) AS n, coalesce(sum(cost_usd), 0) AS cost FROM ask_cost_log WHERE day >= $1", since)
+    rows = await conn.fetch("SELECT seconds, first_seconds FROM ask_cost_log WHERE day >= $1", since)
+    whole = [round(float(x["seconds"]), 2) for x in rows if x["seconds"] is not None]          # real columns: 1.4 comes back as 1.3999999
+    first = [round(float(x["first_seconds"]), 2) for x in rows if x["first_seconds"] is not None]
+    return int(r["n"]), float(r["cost"] or 0), first, whole
+
+
+async def _inr(app) -> Tuple[Optional[float], Optional[str]]:
+    from .. import global_markets
+    data = await global_markets.data(app)
+    for r in data.get("rows") or []:
+        if r.get("key") == "usdinr" and r.get("last"):
+            return float(r["last"]), r.get("asOf") or r.get("as_of")
+    return None, None
+
+
+async def build(app) -> Dict[str, Any]:
+    """The eight rows, in the plan's order. Each is read on its own; a fault says so on its row."""
+    store = app.state.store
+    today = ist_today()
+    rows: List[Dict[str, Any]] = []
+
+    async def safe(key: str, make: Callable[[], Awaitable[Dict[str, Any]]]) -> None:
+        try:
+            rows.append(await make())
+        except Exception as e:      # one store not answering never hides the other measures
+            log.warning("ai scorecard: %s could not be read (%s)", key, type(e).__name__)
+            rows.append(row(key, "error", "Could not be read just now", [f"{type(e).__name__}: the store did not answer; the other rows are unaffected."]))
+
+    served: Dict[str, int] = {}
+    served_days = 0
+    try:
+        served, served_days = await served_totals(store.redis, today)
+    except Exception:
+        log.warning("ai scorecard: the served counters could not be read", exc_info=True)
+
+    async def m_untraced() -> Dict[str, Any]:
+        async with store.pool.acquire() as conn:
+            return untraced_row(served, served_days, await _check_figures(conn))
+
+    async def m_correct() -> Dict[str, Any]:
+        async with store.pool.acquire() as conn:
+            return correct_row(await _correct_runs(conn))
+
+    async def m_pagehit() -> Dict[str, Any]:
+        async with store.pool.acquire() as conn:
+            return pagehit_row(await _pagehit(conn))
+
+    async def m_h2h() -> Dict[str, Any]:
+        from . import irischeck, irisjob
+        return h2h_row(await irisjob.public(store.pool), irischeck.data()["baseline"])
+
+    async def m_fresh() -> Dict[str, Any]:
+        async with store.pool.acquire() as conn:
+            minutes, waiting = await _fresh(conn)
+        return fresh_row(minutes, waiting)
+
+    async def m_coverage() -> Dict[str, Any]:
+        async with store.pool.acquire() as conn:
+            return coverage_row(*await _coverage(conn))
+
+    costs: Dict[str, Any] = {}
+
+    async def m_cost() -> Dict[str, Any]:
+        async with store.pool.acquire() as conn:
+            n, usd, first, whole = await _costs(conn, today)
+        costs.update(first=first, whole=whole)
+        try:
+            rate, rate_day = await _inr(app)
+        except Exception:
+            rate, rate_day = None, None
+        return cost_row(n, usd, rate, rate_day, served, served_days)
+
+    async def m_speed() -> Dict[str, Any]:
+        if "whole" not in costs:
+            async with store.pool.acquire() as conn:
+                _, _, first, whole = await _costs(conn, today)
+            costs.update(first=first, whole=whole)
+        return speed_row(costs["first"], costs["whole"])
+
+    for key, make in (("untraced", m_untraced), ("correct", m_correct), ("pagehit", m_pagehit), ("h2h", m_h2h), ("fresh", m_fresh),
+                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed)):
+        await safe(key, make)
+    counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS}
+    return {"rows": rows, "counts": counts, "today": today.isoformat(), "windowDays": WINDOW_DAYS, "freshDays": FRESH_DAYS,
+            "builtAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "plan": "docs/finlit-ai/PLAN.md"}
+
+
+@admin.get("")
+async def get_scorecard(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
+    try:
+        body = await build(request.app)
+    except Exception:
+        log.exception("ai scorecard: not built")
+        return Response(content=json.dumps({"status": "unavailable", "detail": "The scorecard could not be put together just now."}), status_code=503,
+                        media_type="application/json", headers=NO_STORE)
+    return Response(content=json.dumps(body, default=str), media_type="application/json", headers=NO_STORE)

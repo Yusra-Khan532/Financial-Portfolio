@@ -30,7 +30,10 @@ Type=oneshot
 User=$RUN_USER
 Environment=FINLIT_HOME=$FINLIT_HOME
 ExecStart=$FINLIT_HOME/bin/auto-deploy.sh
-TimeoutStartSec=45min
+# 3 hours, not 45 minutes (18 Dec 2026): a deploy that changes what the database holds first takes a full backup, and on 18 Dec that backup alone ran
+# past 37 minutes, so the 45-minute limit stopped every run before its deploy (03:14 and 03:59 UTC) and nothing went live for 12 hours. One check runs at a
+# time (a lock), so a long run only makes the next checks wait; it never starts a second backup.
+TimeoutStartSec=3h
 Nice=10
 UNIT
 sudo tee /etc/systemd/system/finlit-auto-deploy.timer >/dev/null <<UNIT

@@ -1,0 +1,13 @@
+/* Task #660 part AB (13 Dec v2 pack, SW-25), the IPO page (/ipo), scoped under .ipd: the IPO cards no longer end with a lonely card (10 cards were
+   3 + 3 + 3 + 1 at 1440 px). The cards sit on 6 columns and the last rows share the width by count, so rows are even or differ by one and every
+   row fills the width: 3 a row from 1281 px (10 → 3 + 3 + 2 + 2, 11 → 3 + 3 + 3 + 2, 4 → 2 + 2, 2 → 2), 2 a row from 721 px (an odd last card takes
+   the row). One card alone, and the phone's one card a row, are as before. */
+@media (min-width: 1281px) {
+  .ipd .ipd-g3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ipd .ipd-g3 > * { grid-column: span 2; }
+  .ipd .ipd-g3 > :nth-child(3n + 1):nth-last-child(2), .ipd .ipd-g3 > :nth-child(3n + 1):nth-last-child(2) ~ *,
+  .ipd .ipd-g3 > :nth-child(3n + 1):nth-last-child(4), .ipd .ipd-g3 > :nth-child(3n + 1):nth-last-child(4) ~ * { grid-column: span 3; }
+}
+@media (min-width: 721px) and (max-width: 1280px) {
+  .ipd .ipd-g3 > :nth-child(odd):last-child:not(:first-child) { grid-column: 1 / -1; }
+}

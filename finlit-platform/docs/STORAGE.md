@@ -58,6 +58,19 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `company_kpis` (migration 253): industry KPIs by company, period and measure; from filings (with document, page and quote) and from the yearly statements (cash flow, capex, net debt of every company) | new table; measured on a local copy filled to full coverage (510 companies of the five industries with six years of quarters and 12 measures each, plus 5,000 companies with 8 years of the three statement measures: 266,880 rows): 82 MB with its indexes. The statement rows are written afresh once a day (about 120,000 rows replaced; autovacuum reclaims the old ones) | the database | `DROP TABLE company_kpis` (the filing values are read again by the job, at its daily cap; the statement rows are made again the same day) |
 | `doc_kpi_reads` (migration 253): one row a document read for its KPIs (status, why values were dropped, cost) | new table, a few hundred bytes a document (at most the kept documents of the five industries) | the database | `DROP TABLE doc_kpi_reads` (every document would be read again) |
+**18 Dec 2026, task #762** (FinLit AI plan B4: one switch row and one Redis key a day, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `feature_flags` row `ask_figure_check_hold` (migration 252) | new row, off: when on, FinLit AI leaves out a point whose figure was not found in what the answer read | the database | `DELETE FROM feature_flags WHERE name = 'ask_figure_check_hold'` (the code reads a missing row as off) |
+| Redis `ask:figcheck:<day>` (a hash: answers, figures, found, notFound, cut) | one key a day, five numbers, kept 120 days | Redis (counts only: nothing personal, no question or answer text) | `DEL` the keys; nothing else reads them yet |
+| The figure check kept with a cached answer (`figureCheck` in the existing `ask:*` answer cache) | at most 40 figures and their page names, a few KB, in keys that already exist and expire as before | Redis | none needed (the cache rebuilds itself) |
+**18 Dec 2026, task #761** (the FinLit AI scorecard; a new column and new Redis keys, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ask_cost_log.first_seconds` (migration `251_ask_first_words.sql`): seconds to the first words of each fresh answer, beside `seconds` | new column, empty for older rows; one real (4 bytes) per fresh answer | the database, in the cost table | `ALTER TABLE ask_cost_log DROP COLUMN first_seconds` (nothing reads it but the scorecard) |
+| `ask:served:YYYY-MM-DD` (`finlit/ask/api.py` `served()`): one hash a day (India time) counting answers by how they were served (fresh, cached, computed, guard, refusal) and the figure lines of fresh answers (figures, cited); no question, member or answer text | new keys; each expires 120 days after its last write, like `ask:usage:*`; a few hundred bytes a day | Redis | the keys expire on their own; `DEL` removes one at once |
 
 **18 Dec 2026, tasks #759 and #760** (FinLit AI plan B1 and B2: two new database tables, nothing removed or moved; created at the first deploy of these changes, `worker migrate`; the live database was 6.4 GB and the disk 68.4% used on 17 Dec 2026, `/api/jobs/status`):
 
@@ -65,6 +78,12 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `ai_piece` (migration 250, task #760): the Learn sections cut at their sub-headings for FinLit AI's search, rebuilt by the loader with the section chunks (`ai_chunk`) at every `learn-docs` run | new table; measured on a local copy of the whole library: 12,921 rows, 23 MB compacted with its indexes (`ai_chunk`: 8 MB); between two runs about twice that until autovacuum reclaims the old rows, as for `ai_chunk` | the database | drop the table and remove migration 250 (the loader then fails its insert, so revert the PR, not the table alone) |
 | `own_vectors` (migration 249, task #759): our own vectors, one row a window (384 bytes) | new table; measured locally: the 12,921 Learn pieces make 13,277 rows, 8.7 MB; a filing passage takes 1 to 2 rows, about 0.7 KB each with the index (the live count of passages is not measured here) | the database | `DELETE FROM own_vectors` (they are made again by the night job) |
+
+**18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `finlit-auto-deploy.service` TimeoutStartSec, 45 minutes to 3 hours | measured first: the backup before the deploy of migrations 249 and 250 ran past 37 minutes, so the limit stopped the runs at 03:14 and 03:59 UTC before their deploy (journal), with one `pg_dump` running and no copy left behind (`docker top`); set by hand at about 04:10 UTC as the drop-in `/etc/systemd/system/finlit-auto-deploy.service.d/timeout.conf` (`systemctl show` printed `TimeoutStartUSec=3h`), and in `install-auto-deploy.sh` for any reinstall | the server's systemd settings | `sudo rm /etc/systemd/system/finlit-auto-deploy.service.d/timeout.conf && sudo systemctl daemon-reload` |
 
 ## Console > Storage (live, administrators only)
 

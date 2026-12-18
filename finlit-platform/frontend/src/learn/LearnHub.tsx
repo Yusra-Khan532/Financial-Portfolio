@@ -315,6 +315,6 @@ export function LearnHubPage() {
     return () => window.clearTimeout(t);
   }, [q.data, hash]);
   if (q.isLoading) return <div className="wrap lk kh" aria-busy="true" ref={top}><div className="skeleton lk-skel" /></div>;
-  if (!q.data) return <div className="wrap lk kh"><h1 className="lk-title ui-title ui-title--read">FinLit Learn</h1><p className="lk-note">The Learn hub could not be loaded. Please try again shortly.</p><p><Link to="/learn/fno-academy">F&amp;O Academy</Link> · <Link to="/glossary">Glossary</Link></p></div>;
+  if (!q.data) return <div className="wrap lk kh"><h1 className="lk-title ui-title ui-title--read">FinLit Learn</h1><p className="lk-note">The Learn hub could not be loaded. Please try again shortly.</p><p><Link to="/glossary">Glossary</Link></p></div>;
   return <HubView h={q.data} />;
 }

@@ -20,9 +20,11 @@ The model is chosen in the Console from the list below (Perplexity also serves o
 Perplexity's own Sonar. Nothing is kept at Perplexity (store=False)."""
 from __future__ import annotations
 
+from ..lazymod import lazy
+
 from typing import Any, Dict, List, Optional, Tuple
 
-import openai
+openai = lazy("openai")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 
 from . import openai_engine as OE
 from . import service as S
