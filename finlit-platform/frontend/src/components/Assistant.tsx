@@ -68,7 +68,7 @@ import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
-type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
+type Msg = { role: "user" | "assistant"; content: string; /** task #827: the plain "cards left" line under an answer card (not an answer itself) */ cardsLeft?: boolean; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
     /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean;
     /** task #621 (pack 07): the fixed reply to an advice question, its note and "not counted" line */ fixedNote?: string; fixed?: string };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
@@ -408,7 +408,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
       if (a.card) {
         const c = a.card;
         setMsgs((m) => [...m, { role: "assistant", content: c.text, ai: { disclaimer: c.disclaimer, label: c.label.slice(0, 60) }, ...(safePages(c.pages).length ? { actions: safePages(c.pages) } : {}) },
-          ...(left ? [{ role: "assistant" as const, content: left }] : [])]);
+          ...(left ? [{ role: "assistant" as const, content: left, cardsLeft: true }] : [])]);
         return true;
       }
       const close = searchListed(q, company, 6, true);
@@ -518,7 +518,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setView("home");
   };
   // task #628: the footer's disclaimer is the latest answer's own (a written answer's from the server, a listed answer's from its text), once
-  const lastBot = view === "chat" ? [...msgs].reverse().find((m) => m.role === "assistant" && !m.ai?.status && m.content) : undefined;
+  const lastBot = view === "chat" ? [...msgs].reverse().find((m) => m.role === "assistant" && !m.ai?.status && m.content && !m.cardsLeft) : undefined;
   // (issue 12: a refusal describes no company, so it keeps the general line, not the company one)
   const footDisc = [...new Set((lastBot && !lastBot.ai?.refusal ? lastBot.ai?.disclaimer || disclaimerOf(lastBot.content) : "").split(/(?<=\.)\s+/).filter(Boolean))].join(" ")
     || "General information, not investment advice.";
@@ -800,7 +800,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           </div>}
           <form onSubmit={send}>
             <textarea ref={field} className="aif-in" value={text} onChange={(e) => { setText(e.target.value); setSgOpen(true); }} autoComplete="off" {...comboProps("aif-sg-bottom")}
-              placeholder={aiReady ? (company && view !== "home" ? `Ask anything, not just ${company}` : "Ask about a company, a fund or the market") : company && view !== "home" ? `Search ${company}'s questions (e.g. debt, dividend, P/E)` : "Search the questions (e.g. P/E, cash flow, debt)"}
+              placeholder={aiReady ? (company && view !== "home" ? `Ask anything, not just ${company}` : "Ask about a company, a fund or the market") : openCards ? "Ask a definition, a figure or a comparison, or search the questions" : company && view !== "home" ? `Search ${company}'s questions (e.g. debt, dividend, P/E)` : "Search the questions (e.g. P/E, cash flow, debt)"}
               aria-label={aiReady ? "Your question for FinLit AI" : "Search the listed questions"} />
             {counter}
             <kbd className="aif-enter" aria-hidden="true">Enter</kbd>
