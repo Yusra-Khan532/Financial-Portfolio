@@ -3,25 +3,9 @@
  "checked_on": "2026-12-18",
  "companies": [
   {
-   "key": "rashmi",
-   "name": "Rashmi Metaliks Ltd",
-   "cin": null,
-   "basic_industry": "Iron & Steel Products",
-   "ownership": [
-    "private"
-   ],
-   "parent": "Rashmi group",
-   "what": "An eastern Indian steel group's flagship company that makes ductile iron (DI) pipes, steel and steel intermediates such as pig iron, sponge iron and coke.",
-   "aliases": [
-    "Rashmi Metaliks",
-    "Rashmi group"
-   ],
-   "site": null
-  },
-  {
    "key": "atlascopco",
    "name": "Atlas Copco (India) Pvt Ltd",
-   "cin": null,
+   "cin": "U27106PN1960PTC020566",
    "basic_industry": "Compressors, Pumps & Diesel Engines",
    "ownership": [
     "foreign_owned"
@@ -31,7 +15,7 @@
    "aliases": [
     "Atlas Copco"
    ],
-   "site": null
+   "site": "https://www.atlascopco.com/en-in"
   },
   {
    "key": "ashirvad",
@@ -71,29 +55,12 @@
    "cin": null,
    "basic_industry": "Compressors, Pumps & Diesel Engines",
    "ownership": [
-    "private",
-    "ipo_candidate"
+    "private"
    ],
    "parent": null,
-   "what": "A Coimbatore maker of submersible, surface and solar pumps, with smaller PVC pipe, wire and cable businesses; it plans a share sale (IPO).",
+   "what": "A Coimbatore maker of submersible, surface and solar pumps, with smaller PVC pipe, wire and cable businesses.",
    "aliases": [
     "CRI Pumps"
-   ],
-   "site": null
-  },
-  {
-   "key": "powerica",
-   "name": "Powerica Ltd",
-   "cin": null,
-   "basic_industry": "Compressors, Pumps & Diesel Engines",
-   "ownership": [
-    "private",
-    "ipo_candidate"
-   ],
-   "parent": "Oberoi family",
-   "what": "A Mumbai maker of diesel generator sets on Cummins engines that also owns wind power plants in Gujarat; it filed its draft offer document with SEBI in August 2025.",
-   "aliases": [
-    "Powerica"
    ],
    "site": null
   },
@@ -114,97 +81,6 @@
   }
  ],
  "figures": [
-  {
-   "company": "rashmi",
-   "measure": "revenue",
-   "label": "Operating income (consolidated, Crisil-adjusted)",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 31691,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RashmiMetaliksLimited_April%2016_%202026_RR_392771.html",
-   "page": null,
-   "quote": "Operating income Rs crore 31691 28550"
-  },
-  {
-   "company": "rashmi",
-   "measure": "net_profit",
-   "label": "Reported profit after tax (consolidated)",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 2915,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RashmiMetaliksLimited_April%2016_%202026_RR_392771.html",
-   "page": null,
-   "quote": "Reported profit after tax (PAT) Rs crore 2915 3439"
-  },
-  {
-   "company": "rashmi",
-   "measure": "revenue_9m",
-   "label": "Consolidated turnover, first nine months",
-   "period": "Apr-Dec 2025 (9MFY2026)",
-   "period_end": "2025-12-31",
-   "value": 30000,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RashmiMetaliksLimited_April%2016_%202026_RR_392771.html",
-   "page": null,
-   "quote": "9MFY2026 consolidated turnover stood at around Rs 30,000 crore"
-  },
-  {
-   "company": "rashmi",
-   "measure": "capacity",
-   "label": "DI pipe manufacturing capacity",
-   "period": "December 2025",
-   "period_end": "2025-12-31",
-   "value": 2.4,
-   "unit": "million tonnes a year",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RashmiMetaliksLimited_April%2016_%202026_RR_392771.html",
-   "page": null,
-   "quote": "DI pipe manufacturing capacity of around 2.4 million tonnes per annum (MTPA) as on December 2025"
-  },
-  {
-   "company": "atlascopco",
-   "measure": "revenue",
-   "label": "Revenue (Crisil-adjusted)",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 5722,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AtlasCopcoIndiaPrivateLimited_September%2008_%202025_RR_377452.html",
-   "page": null,
-   "quote": "Revenue Rs.Crore 5722 4766 3935"
-  },
-  {
-   "company": "atlascopco",
-   "measure": "net_profit",
-   "label": "Profit after tax",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 879,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AtlasCopcoIndiaPrivateLimited_September%2008_%202025_RR_377452.html",
-   "page": null,
-   "quote": "Profit After Tax (PAT) Rs.Crore 879 729 526"
-  },
-  {
-   "company": "atlascopco",
-   "measure": "operating_margin",
-   "label": "Operating profitability",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 21.3,
-   "unit": "percent",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AtlasCopcoIndiaPrivateLimited_September%2008_%202025_RR_377452.html",
-   "page": null,
-   "quote": "Operating profitability improved to 21.3% in fiscal 2025 from 21.1% in fiscal 2024"
-  },
   {
    "company": "ashirvad",
    "measure": "revenue",
@@ -297,84 +173,6 @@
    "quote": "Revenue from exports stood at ~29% of the TOI in FY25"
   },
   {
-   "company": "cri",
-   "measure": "revenue",
-   "label": "Revenue",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 2894,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CRIPumpsPrivateLimited_February%2017_%202026_RR_387709.html",
-   "page": null,
-   "quote": "Revenue Rs crore 2894 2332"
-  },
-  {
-   "company": "cri",
-   "measure": "net_profit",
-   "label": "Profit after tax",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 231,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CRIPumpsPrivateLimited_February%2017_%202026_RR_387709.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore 231 174"
-  },
-  {
-   "company": "cri",
-   "measure": "revenue_9m",
-   "label": "Revenue, first nine months",
-   "period": "Apr-Dec 2025 (9MFY2026)",
-   "period_end": "2025-12-31",
-   "value": 2217,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CRIPumpsPrivateLimited_February%2017_%202026_RR_387709.html",
-   "page": null,
-   "quote": "during the first nine months of fiscal 2026 registering topline of Rs 2,217 crore"
-  },
-  {
-   "company": "cri",
-   "measure": "solar_pumps_9m",
-   "label": "Solar pump sales, first nine months",
-   "period": "Apr-Dec 2025 (9MFY2026)",
-   "period_end": "2025-12-31",
-   "value": 564,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CRIPumpsPrivateLimited_February%2017_%202026_RR_387709.html",
-   "page": null,
-   "quote": "Sales of solar pumps (24% of the overall revenue) almost doubled to Rs 564 crore on-year in the first nine months of fiscal 2026"
-  },
-  {
-   "company": "powerica",
-   "measure": "revenue",
-   "label": "Operating revenue (Crisil-adjusted)",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 2658,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PowericaLimited_November%2018_%202025_RR_383112.html",
-   "page": null,
-   "quote": "Operating revenue Rs crore 2658 2211"
-  },
-  {
-   "company": "powerica",
-   "measure": "net_profit",
-   "label": "Profit after tax",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 172,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PowericaLimited_November%2018_%202025_RR_383112.html",
-   "page": null,
-   "quote": "Profit after tax (PAT) Rs crore 172 229"
-  },
-  {
    "company": "manjushree",
    "measure": "revenue",
    "label": "Revenue from operations",
@@ -414,58 +212,6 @@
    "quote": "Exceptional Items 17,690 2,056"
   },
   {
-   "company": "cri",
-   "measure": "raw_material_share",
-   "label": "Raw materials as a share of manufacturing cost",
-   "period": "FY26 rationale",
-   "period_end": "2026-02-17",
-   "value": 60,
-   "unit": "percent",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CRIPumpsPrivateLimited_February%2017_%202026_RR_387709.html",
-   "page": null,
-   "quote": "Cost of these raw materials accounts for around 60% of the manufacturing cost"
-  },
-  {
-   "company": "cri",
-   "measure": "collection_days_low",
-   "label": "Collection period on PM-KUSUM sales, lower end",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 120,
-   "unit": "days",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CRIPumpsPrivateLimited_February%2017_%202026_RR_387709.html",
-   "page": null,
-   "quote": "collection period from state governments for sales under PM-KUSUM schemes stretched to 120–150 days"
-  },
-  {
-   "company": "cri",
-   "measure": "collection_days_high",
-   "label": "Collection period on PM-KUSUM sales, upper end",
-   "period": "FY25",
-   "period_end": "2025-03-31",
-   "value": 150,
-   "unit": "days",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CRIPumpsPrivateLimited_February%2017_%202026_RR_387709.html",
-   "page": null,
-   "quote": "collection period from state governments for sales under PM-KUSUM schemes stretched to 120–150 days"
-  },
-  {
-   "company": "powerica",
-   "measure": "ipo_fresh_issue",
-   "label": "Proposed fresh issue in its IPO (draft offer document)",
-   "period": "August 2025",
-   "period_end": "2025-08-31",
-   "value": 700,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PowericaLimited_November%2018_%202025_RR_383112.html",
-   "page": null,
-   "quote": "The proposed IPO, which entails a fresh issue to raise upto Rs 700 crore"
-  },
-  {
    "company": "nei",
    "measure": "export_share_prev",
    "label": "Exports as a share of total operating income (consolidated)",
@@ -479,19 +225,6 @@
    "quote": "Revenue from exports stood at ~29% of the TOI in FY25 (34% in FY24)"
   },
   {
-   "company": "rashmi",
-   "measure": "realisation_change",
-   "label": "Fall in domestic DI pipe and steel realisations against fiscal 2025",
-   "period": "fiscal 2026 to the rationale's date",
-   "period_end": "2026-04-16",
-   "value": 15,
-   "unit": "percent",
-   "source_kind": "rating_rationale",
-   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RashmiMetaliksLimited_April%2016_%202026_RR_392771.html",
-   "page": null,
-   "quote": "Domestic DI pipe and steel realisations declined by around 15% as against fiscal 2025"
-  },
-  {
    "company": "manjushree",
    "measure": "revenue_growth",
    "label": "Growth in revenue from operations",
@@ -503,6 +236,71 @@
    "link": "https://www.manjushreeindia.com/wp-content/uploads/2025/07/Manjushree-Technopack-Limited-AR_2024-25.pdf",
    "page": 5,
    "quote": "revenue from operations of ` 2,56,983 Lakhs higher by 21% compared"
+  },
+  {
+   "company": "atlascopco",
+   "measure": "revenue",
+   "label": "Turnover as defined in the Companies Act, as filed by the company in Form MGT-7 for FY24, in rupees (₹4,790.8 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 47907976549,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.atlascopco.com/content/dam/atlas-copco/local-countries/india/documents/Form-MGT-7-final-11-11-2024-new.pdf",
+   "page": null,
+   "quote": "(i) Turnover 47907976549.00"
+  },
+  {
+   "company": "cri",
+   "measure": "revenue",
+   "label": "Total operating income, FY24, combined with subsidiaries (₹2,380.33 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 2380.33,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,773.47 2,380.33 2,105.5"
+  },
+  {
+   "company": "cri",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24, combined with subsidiaries (₹139.51 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 139.51,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 63.34 139.51 148.92"
+  },
+  {
+   "company": "cri",
+   "measure": "revenue_9m",
+   "label": "Total operating income, Apr-Dec 2024, standalone, unaudited (₹2,105.5 Cr)",
+   "period": "Apr-Dec 2024 (9MFY25)",
+   "period_end": "2024-12-31",
+   "value": 2105.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+   "page": 2,
+   "quote": "(9MFY25), with TOI increasing to ₹2,105.5 crore from ₹1,660.84 crore in 9MFY24"
+  },
+  {
+   "company": "cri",
+   "measure": "solar_pumps_9m",
+   "label": "Solar pump sales, Apr-Dec 2024 (₹302 Cr; ₹133 Cr in FY24)",
+   "period": "Apr-Dec 2024 (9MFY25)",
+   "period_end": "2024-12-31",
+   "value": 302,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+   "page": 2,
+   "quote": "with sales of ₹133 crore in FY24 and ₹302 crore in the first nine months of FY25"
   }
  ],
  "totals": []
