@@ -2,7 +2,7 @@
 // Keyboard: Esc closes, ← → move between the calls shown on the page, Tab stays inside, focus starts on Close and returns to the card on close; the page
 // behind does not scroll. Drawn into <body> (with the page's .cdw class, so its colours follow) to sit above the site's header.
 // Real data only: the deck opens in place from FinLit's own copy of the PDF (the exchange's archive refuses to be shown inside another site), the
-// NSE letter is the company's own, "Follow" is the site's watchlist (the plan's limits as on the company report), Company report and News sentiments
+// NSE letter is the company's own, "Follow" is the site's watchlist (the plan's limits as on the company report), Company report and News & filings
 // are the site's pages, and the other calls are the server's own for that symbol.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
@@ -185,7 +185,7 @@ export function CallWindow({ call: c, position, total, onPrev, onNext, onClose, 
         <Brief key={c.id} c={c} onOpenOther={onOpenOther} />
         <div className="cdw-modal__foot">
           <Link className="cdw-btn cdw-btn--sm cdw-btn--primary" to={`/stocks/${encodeURIComponent(c.symbol)}`}>Company report →</Link>
-          <Link className="cdw-btn cdw-btn--sm" to={`/timeline/${encodeURIComponent(c.symbol)}`}>News sentiments</Link>
+          <Link className="cdw-btn cdw-btn--sm" to={`/news?co=${encodeURIComponent(c.symbol)}&range=90`}>News &amp; filings</Link>
         </div>
       </div>
     </div>,
