@@ -52,6 +52,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | The 6 sample docs of pack v1 (`backend/finlit/learn/data/samples/*.stored.json`, 319,013 bytes) | removed from the tree: v44 replaces them in full | git history, commit a0b894a15 (`git show a0b894a15:finlit-platform/backend/finlit/learn/data/samples/ad.stored.json`) | `git checkout a0b894a15 -- finlit-platform/backend/finlit/learn/data/samples` |
 | Rows of `doc`, `doc_section`, `doc_change` and the FinLit AI doc chunks | rewritten by the next `learn-docs` run (383 docs, 590 views) because the content hash changed; how many rows is not measured on the live database | the database | revert the PR; the next run writes the old docs back |
 
+**18 Dec 2026, task #762** (FinLit AI plan B4: one switch row and one Redis key a day, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `feature_flags` row `ask_figure_check_hold` (migration 252) | new row, off: when on, FinLit AI leaves out a point whose figure was not found in what the answer read | the database | `DELETE FROM feature_flags WHERE name = 'ask_figure_check_hold'` (the code reads a missing row as off) |
+| Redis `ask:figcheck:<day>` (a hash: answers, figures, found, notFound, cut) | one key a day, five numbers, kept 120 days | Redis (counts only: nothing personal, no question or answer text) | `DEL` the keys; nothing else reads them yet |
+| The figure check kept with a cached answer (`figureCheck` in the existing `ask:*` answer cache) | at most 40 figures and their page names, a few KB, in keys that already exist and expire as before | Redis | none needed (the cache rebuilds itself) |
 **18 Dec 2026, task #761** (the FinLit AI scorecard; a new column and new Redis keys, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
