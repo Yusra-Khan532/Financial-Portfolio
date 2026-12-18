@@ -1376,6 +1376,44 @@ FINAL REPORT (plain text):
     - **Part C, ValuePickr:** waiting for the founder to sign in. The report follows when it is posted.
 
 
+### P11-D. YouTube: up to 4 disclosed replies from FinLit's channel
+
+Given on 18 Dec 2026. It uses the YouTube rows of P11-B (rows 10–27). It replies only where someone asked for a tool, from the brand channel, with a disclosure and no links.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you help me reply to up to 4 YouTube comments where people asked for a research tool, from FinLit's own YouTube channel, each reply disclosed and genuinely useful.
+
+RULES (follow all of them):
+1. Post from the FinLit Ventures channel (@FinlitVentures), never from a personal channel. Before the first reply, open YouTube's account switcher and check which channel is active; if it is not @FinlitVentures, switch to it (if a login or code appears, stop and let me do it).
+2. Post at most 4 replies today, one per video, and only to comments that ask for a tool, screener, research site or an alternative to one. Never reply to a comment that did not ask.
+3. If a video's description or pinned comment forbids self-promotion or links, skip that comment and tell me.
+4. Every reply starts with "From the FinLit team:" and answers the question first. FinLit is one option, never the only one. Describe, never advise: no "best", "top", "buy", "sell", "multibagger", "guaranteed", and no claims about returns.
+5. No clickable links: write the site as plain text "finlitventures.com" (YouTube often hides comments with links). Never ask for likes, subscribes or follows.
+6. Never invent facts. Use only THE FACTS.
+7. You may post without asking me each time (I said so this morning), but show me the 4 chosen comments and your 4 drafts together first and wait for one "yes" for the set.
+8. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working.
+- 45 tools, including a stock screener with 190+ filters, company reports, a mutual fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms.
+- Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+
+STEPS
+1. Open the Google Sheet tab "FinLit community threads Dec 2026" (the one used in P11; rows 10 to 27 are the YouTube comments). If you cannot find it, ask me to open it.
+2. From those rows, pick the 4 best fits: the comment clearly asks for a tool or site; the video is about Indian stocks, mutual funds or company analysis; the comment is from the last 6 months; no FinLit reply exists yet. Prefer the rows the sheet marks as the most natural fits.
+3. Open each comment on YouTube, read the replies under it (skip it if someone already named FinLit), and draft a reply of 2 to 4 sentences, for example:
+   "From the FinLit team: for checking a company's fundamentals, a few Indian sites are worth trying, including Screener, Tickertape and our own FinLit (finlitventures.com). FinLit explains each listed company's statements, ratios and ownership in plain English, with a 0 to 100 score that shows its working, and is free to start. Information only, not advice."
+   Adapt it to what the person asked (stocks, mutual funds, screeners, beginner learning). For a mutual fund question, mention the fund screener for 1,700+ funds. For a beginner, mention the 1,261-term glossary.
+4. Show me the 4 comments (video title, comment text) and the 4 drafts together. After my "yes", post them.
+5. After posting, open each video signed out (or in a private window) and check whether the reply is visible; if YouTube hid it, record that.
+
+FINAL REPORT (plain text):
+- The channel used.
+- For each reply: video title and address, the comment answered (text only, no usernames), the reply as posted, visible when signed out yes/no.
+- Comments you skipped and why.
+- Anything that looked wrong or unexpected, word for word.
+```
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
