@@ -18,6 +18,8 @@ question. This module gives FinLit AI the same:
 Nothing here ever stops an answer or a job: a fault is logged and the search answers with what it has."""
 from __future__ import annotations
 
+from ..lazymod import lazy
+
 import base64
 import logging
 import re
@@ -26,7 +28,7 @@ from collections import OrderedDict
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import httpx
-import numpy as np
+np = lazy("numpy")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 
 log = logging.getLogger("finlit.ask.passages")
 

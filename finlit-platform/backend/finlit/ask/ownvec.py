@@ -21,6 +21,8 @@ memory gate, and a run pauses and then stops (to continue the next night) whenev
 Nothing here ever stops an answer or a job: without the model's files `encoder()` is None and every caller goes on without our vectors."""
 from __future__ import annotations
 
+from ..lazymod import lazy
+
 import hashlib
 import json
 import logging
@@ -30,7 +32,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-import numpy as np
+np = lazy("numpy")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 
 log = logging.getLogger("finlit.ask.ownvec")
 

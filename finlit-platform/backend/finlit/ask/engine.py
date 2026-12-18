@@ -20,6 +20,8 @@ times the cost, the slowest engine's wait, and no streaming (docs/ASK-AI.md, "Th
 questions instead. The switch is read at most once a minute; administrators may ask one engine on purpose (the Answer check does)."""
 from __future__ import annotations
 
+from ..lazymod import lazy
+
 import copy
 import csv
 import hashlib
@@ -30,8 +32,8 @@ import time
 from datetime import date, datetime, timedelta
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
-import anthropic
-import openai
+anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
+openai = lazy("openai")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 from .. import jsonx
 from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
@@ -262,7 +264,9 @@ async def _run_one(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict
                                 effort=effort, budget=budget)
 
 
-PROVIDER_ERRORS = (anthropic.APIError, openai.APIError)
+def provider_errors() -> Tuple[type, ...]:
+    """Both providers' error classes; a function, so naming them does not load the SDKs at import (finlit/lazymod.py)."""
+    return (anthropic.APIError, openai.APIError)
 
 
 async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[str, Any]], emit, prefetched: Optional[List[Any]], effort: str,
@@ -283,7 +287,7 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
     first = copy.deepcopy(messages)
     try:
         result = await _run_one(engine, st, cfg, gw, first, watched, prefetched, effort, claude_client, budget, max_tokens)
-    except PROVIDER_ERRORS as e:
+    except provider_errors() as e:
         stand_ins = [x for x in usable(st, cfg, spent) if x != engine]
         if wrote or not allow_fallback or not cfg.get("fallback", True) or not stand_ins:
             raise
@@ -295,7 +299,7 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
             second = copy.deepcopy(messages)
             try:
                 result = await _run_one(other, st, cfg, gw, second, watched, prefetched, effort, claude_client, budget, max_tokens)
-            except PROVIDER_ERRORS as e2:
+            except provider_errors() as e2:
                 if wrote or other == stand_ins[-1]:
                     raise
                 failed = e2
