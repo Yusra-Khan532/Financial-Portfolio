@@ -1861,9 +1861,9 @@
   },
   {
    "measure": "major_ports_overseas_mar26",
-   "label": "Fall in overseas cargo at the major ports, March 2026 on March 2025",
+   "label": "Change in overseas cargo at the major ports, March 2026 on March 2025",
    "period": "Mar 2026",
-   "value": 4.32,
+   "value": -4.32,
    "unit": "percent",
    "source_kind": "regulator_table",
    "link": "https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20March%202026.pdf",

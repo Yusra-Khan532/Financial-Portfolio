@@ -602,7 +602,8 @@
     "source_kind": "regulator_table",
     "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
     "page": 12,
-    "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86"
+    "quote": "2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79 854.86",
+    "brackets": "figure"
    },
    {
     "measure": "major_ports_iron_ore",
