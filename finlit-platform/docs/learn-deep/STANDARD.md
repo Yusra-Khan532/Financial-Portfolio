@@ -90,3 +90,12 @@ The figures that move with share prices are not fixed text: each is marked, and 
 - **Marks:** `<span class="lv" data-lv="c:HDFCBANK:pe_ttm:1">16.8</span>` (a company: symbol, field, format), `<span class="lv" data-lv="a:median_pe_ttm:1">9.4</span>` (the industry), `<span class="lv" data-lv="w:c:HDFCBANK:return_1y:rose/fell">fell</span>` (a word), `<span class="lv" data-lv="d">17 Dec 2026</span>` (the date). Format: the decimals, then `g` for Indian grouping (13,48,510), `s` for a written sign (+9.4 / −10.8), `l` for lakh crore. The text inside is the figure as written; a figure the night does not hold keeps it, and its tooltip says "As written on <date>".
 - **Ranking sentences stay as written, with their date:** a sentence whose meaning depends on the order of the figures ("the highest", "runs from … to …", "the largest by value is …", "below book") would be wrong the day the order changed, so its figures are not marked and it says the day they are of: "(prices of 17 Dec 2026)". The converter does this; check its list.
 - **Counts must agree with the sentence:** a mark on "24 of 40 rose" is only placed when the count is the fact file's own `rose_1y` / `with_return_1y`.
+
+
+## Study aids on the page (task #795, FinLit AI plan D12, 18 Dec 2026)
+Every Learn doc page adds three aids, read from the doc itself in the browser (`frontend/src/learn/analyst.ts`, `Analyst.tsx`): "The terms in this
+report" (from section 16's `<dl>`), "Explain this table" on every table and "Check what you read" (questions from the doc's tables and terms).
+What this asks of a report: section 16 defines 8-12 terms as a `<dl>` (`<dt>` the term, with its short form in brackets where the text uses one:
+"Net interest margin (NIM)", so a column headed "NIM %" is explained by it); a table's first column names the rows (company, group, quarter) and
+each other column holds one measure in one unit; a total, median or "All ..." row is in bold or starts with All, Total, Median, Industry or
+Overall, so it is never taken for the highest or lowest row; every table has a `<caption>`.
