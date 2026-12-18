@@ -19,6 +19,8 @@ export type SectorPagesData = {
     tooFew: [string, number, number | null][];
     quarter: string | null;
     quarterMonths: string | null;
+    /** Send-back of 18 Dec 2026: the database parts the server could not read for this model ("prism": a company with no score says "Prism not loaded"). */
+    notRead?: string[];
   };
 };
 

@@ -28,3 +28,16 @@ export function previewModel() {
   wl.forEach((r, k) => { const s = "W" + k; who[s] = [r[0], r[1], wlPeer[k] || "-"]; quotes.push([s, r[2], r[4], "2026-12-15", null, null]); watch.push(s); });
   return { model: { v: 1, D1, D2, D3, D4, D5, D6, D7, META }, who, quotes, holdings, watch };
 }
+
+// Send-back of 18 Dec 2026: the live server sends the site's four company sizes (finlit/sizes.py: L, M, S and X for Micro), the preview's sample only
+// three, so "undefined cap" on 117 of 227 live rows never showed in a test. This model is the preview's with the sizes the server sends: every other
+// sample Small cap of each sector is a Micro cap. The tests (src/sectorPages/sectorPages753.test.ts) and the mock API (MODEL=live) use it;
+// compare_live.py keeps the preview's own data, so it still compares value for value.
+export function liveLikeModel() {
+  const out = previewModel();
+  for (const rows of Object.values(out.model.D2.top)) {
+    let k = 0;
+    for (const r of rows) if (r[4] === "S" && k++ % 2 === 1) r[4] = "X";
+  }
+  return out;
+}

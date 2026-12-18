@@ -151,18 +151,23 @@ async def status(request: Request) -> Response:
 PAGES_NOT_LOADED = ("Sector Pulse and Sector Rotation are not loaded yet: the current data set has no Sectors view. "
                     "The sector job adds it on its next run.")
 PAGES_REBUILD_S = 3600        # the model is built once per release, and again at most hourly for the database parts (results, scores, peer labels)
+PAGES_RETRY_S = 60            # send-back of 18 Dec 2026: a model with a part that was not read is read again a minute later, never kept for the hour
+PAGES_KEEP_S = 300            # the keeper looks every 5 minutes: a new release (the sector job ran) or a part to read again is built before a visitor asks
+PAGES_KEEP_FIRST_S = 90       # first look after the process starts: after its start-up warm-up and the deploy's handover, not during them
 DB_PART_TIMEOUT_S = 30.0      # one database part that is slow is left out (null) rather than holding the page
 HOLDINGS_MAX = 500
 _pages_memo: Dict[str, Any] = {}
+_pages_bg: Dict[str, Any] = {}     # the one background rebuild of this process ("task"), so a stale or partial model is served while it runs
+_NOT_READ = object()               # a part that failed or was slow (never None: None is a part that legitimately has nothing, as peer() before a record)
 
 
-async def _part(name: str, coro: Any) -> Any:
-    """One database part of the model, or None (logged) when it fails or is slow: the rest of the page still shows, with that part's blanks."""
+async def _part(name: str, coro: Any, failed: Any = None) -> Any:
+    """One database part of the model, or `failed` (logged) when it fails or is slow: the rest of the page still shows, with that part's blanks."""
     try:
         return await asyncio.wait_for(coro, DB_PART_TIMEOUT_S)
     except Exception:  # noqa: BLE001
         log.warning("sector pages: %s not read; shown as not available", name, exc_info=True)
-        return None
+        return failed
 
 
 async def _pages_extra(store: Any, rel: Any) -> Dict[str, Any]:
@@ -222,34 +227,122 @@ async def _pages_extra(store: Any, rel: Any) -> Dict[str, Any]:
         return {n: sum(1 for x in nsec if _same_name(x, n)) for n in small}       # as /api/sectors/small/{slug} counts them
 
     keys = ("breadth", "results", "prism", "peer", "basic", "mcap", "names", "listed")
-    got = await asyncio.gather(*(_part(k, f()) for k, f in zip(keys, (breadth, results, prism, peer, basic, mcap, names, listed))))
-    return dict(zip(keys, got))
+    got = await asyncio.gather(*(_part(k, f(), _NOT_READ) for k, f in zip(keys, (breadth, results, prism, peer, basic, mcap, names, listed))))
+    out = {k: (None if v is _NOT_READ else v) for k, v in zip(keys, got)}
+    out["notRead"] = [k for k, v in zip(keys, got) if v is _NOT_READ]     # the page says "Prism not loaded" for these, not "Not rated"; read again soon
+    return out
 
 
-async def _pages_model(request: Request) -> Optional[Dict[str, Any]]:
-    """The memo: the model, its bytes and ETag, and the holdings lookup, built once per release (and at most hourly), one build at a time."""
-    from . import sector_pages
+def _pages_key(rel: Any) -> str:
+    return f"{rel}:{(rel / 'sectors' / '_board.json').stat().st_mtime_ns}:{(rel / sd.LEVELS_DIR / 'sectors' / '_board.json').stat().st_mtime_ns}:{int(time.time() // PAGES_REBUILD_S)}"
+
+
+def _pages_rel() -> Any:
     rel = sd.live_release()
     if rel is None or not (rel / sd.LEVELS_DIR / "sectors" / "_board.json").is_file():
         return None
-    key = f"{rel}:{(rel / 'sectors' / '_board.json').stat().st_mtime_ns}:{(rel / sd.LEVELS_DIR / 'sectors' / '_board.json').stat().st_mtime_ns}:{int(time.time() // PAGES_REBUILD_S)}"
-    if _pages_memo.get("key") != key:
-        async with _memo_locks.setdefault("_pages_memo", asyncio.Lock()):
-            if _pages_memo.get("key") != key:
-                extra = await _pages_extra(request.app.state.store, rel)
+    return rel
 
-                def render() -> Tuple[Any, Any, Any, Any]:
-                    from .looplag import off_loop
-                    off_loop("sector_api pages model")
-                    value = sector_pages.build(rel, extra)
-                    if not value:
-                        return None, None, None, None
-                    body = jsonx.dumps(value)
-                    return value, body, '"' + hashlib.sha1(body).hexdigest()[:20] + '"', sector_pages.lookup(rel, value)  # nosec B324 - cache validator
-                value, body, etag, look = await asyncio.to_thread(render)
-                _pages_memo.clear()
-                _pages_memo.update(key=key, value=value, body=body, etag=etag, look=look, peer=extra.get("peer"), names=extra.get("names") or {})
-    return _pages_memo if _pages_memo.get("value") else None
+
+async def _pages_build(store: Any, rel: Any, key: str) -> None:
+    """Read the database parts, build the model off the event loop and keep its bytes, ETag and holdings lookup. Only the bytes are kept, not the
+    model's Python objects (they were kept beside them before and only ever read for META.last)."""
+    from . import sector_pages
+    extra = await _pages_extra(store, rel)
+
+    def render() -> Tuple[Any, Any, Any, Any]:
+        from .looplag import off_loop
+        off_loop("sector_api pages model")
+        value = sector_pages.build(rel, extra)
+        if not value:
+            return None, None, None, None
+        body = jsonx.dumps(value)
+        return value["META"]["last"], body, '"' + hashlib.sha1(body).hexdigest()[:20] + '"', sector_pages.lookup(rel, value)  # nosec B324 - cache validator
+    last, body, etag, look = await asyncio.to_thread(render)
+    if body is None:
+        if _pages_memo.get("body") is None:
+            _pages_memo.clear()
+        return
+    not_read = list(extra.get("notRead") or [])
+    _pages_memo.clear()
+    _pages_memo.update(key=key, last=last, body=body, etag=etag, look=look, peer=extra.get("peer"), names=extra.get("names") or {},
+                       notRead=not_read, retryAt=(time.time() + PAGES_RETRY_S) if not_read else None)
+    if not_read:
+        log.warning("sector pages: built without %s; read again in %d s", ", ".join(not_read), PAGES_RETRY_S)
+
+
+def _pages_due(key: str) -> bool:
+    """The kept model is out of date (a new release, the hour's database read) or has a part that was not read and is due again."""
+    if _pages_memo.get("key") != key:
+        return True
+    return bool(_pages_memo.get("notRead")) and time.time() >= (_pages_memo.get("retryAt") or 0)
+
+
+def _pages_refresh(store: Any, rel: Any, key: str) -> None:
+    """Rebuild in the background (one at a time per process) while the kept model is served."""
+    t = _pages_bg.get("task")
+    if t is not None and not t.done():
+        return
+
+    async def run() -> None:
+        lock = _memo_locks.setdefault("_pages_memo", asyncio.Lock())
+        try:
+            async with lock:
+                if _pages_due(key):
+                    await _pages_build(store, rel, key)
+        except Exception:  # noqa: BLE001
+            log.warning("sector pages: background rebuild failed; the kept model is still served", exc_info=True)
+            if _pages_memo.get("notRead") is not None:
+                _pages_memo["retryAt"] = time.time() + PAGES_RETRY_S
+    _pages_bg["task"] = asyncio.create_task(run())
+
+
+async def _pages_model(request: Request) -> Optional[Dict[str, Any]]:
+    """The memo: the model's bytes and ETag and the holdings lookup, built once per release (and at most hourly), one build at a time.
+    Send-back of 18 Dec 2026: a model with a part that was not read (the Prism scores at 01:15 IST: every company said "Not rated") is never kept
+    for the hour: it is read again PAGES_RETRY_S later. Once a model is kept, a newer one is built in the background and the kept one is served
+    meanwhile, so no visitor waits for a rebuild (the first load took 10 to 14 s); only a process with no model at all builds while the visitor waits,
+    and pages_keeper() builds that one ahead of the first visitor."""
+    rel = _pages_rel()
+    if rel is None:
+        return None
+    key = _pages_key(rel)
+    store = request.app.state.store
+    if _pages_memo.get("body") is not None:
+        if _pages_due(key):
+            _pages_refresh(store, rel, key)
+        return _pages_memo
+    async with _memo_locks.setdefault("_pages_memo", asyncio.Lock()):
+        if _pages_memo.get("body") is None or _pages_due(key):
+            await _pages_build(store, rel, key)
+    return _pages_memo if _pages_memo.get("body") is not None else None
+
+
+async def pages_keeper(app: Any, first: float = PAGES_KEEP_FIRST_S, every: float = PAGES_KEEP_S, active: Any = None) -> None:
+    """Send-back of 18 Dec 2026 (small 3): the model is kept ready, so the first Gold visitor after a sector job (a new release) or after a new version
+    (a new process) does not wait 10 to 14 s. This process looks every PAGES_KEEP_S and builds only when the release changed, the hour's read is due
+    or a part is to be read again, and only while visitors are on the site (as the start-up warm-up: a quiet night never wakes the database).
+    Memory: the kept model is the same bytes a first visitor would have made this process keep (about 0.1 to 1 MB of JSON); the Python objects of
+    the model are no longer kept beside them, so a process keeps less than before."""
+    from . import wake
+    await asyncio.sleep(first)
+    while True:
+        try:
+            rel = _pages_rel() if sd.enabled() else None
+            if rel is not None and await (active or wake.visitor_active)(app.state.store.redis):
+                key = _pages_key(rel)
+                if _pages_memo.get("body") is None or _pages_due(key):
+                    async with _memo_locks.setdefault("_pages_memo", asyncio.Lock()):
+                        if _pages_memo.get("body") is None or _pages_due(key):
+                            t0 = time.perf_counter()
+                            await _pages_build(app.state.store, rel, key)
+                            log.info("sector pages: model kept ready in %.1f s%s", time.perf_counter() - t0,
+                                     " (without " + ", ".join(_pages_memo.get("notRead") or []) + ")" if _pages_memo.get("notRead") else "")
+        except asyncio.CancelledError:
+            raise
+        except Exception:  # noqa: BLE001
+            log.warning("sector pages: keeper could not build the model; a visitor builds it", exc_info=True)
+        await asyncio.sleep(every)
 
 
 @router.get("/api/sectors/pages")
@@ -300,7 +393,7 @@ async def sector_pages_holdings(request: Request, symbols: str = "") -> Response
                 return await peerlabels.label_words(conn, [s for s in want if s not in peer])
         peer = {**peer, **(await _part("holdings peer labels", more()) or {})}
     who = sector_pages.who(want, memo["look"], _nse_classes(), db_names, peer)
-    return _reply(request, {"date": memo["value"]["META"]["last"], "who": who}, started)
+    return _reply(request, {"date": memo["last"], "who": who}, started)
 
 
 @router.get("/api/sectors")
