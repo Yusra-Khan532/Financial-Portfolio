@@ -19,6 +19,8 @@ others"): Perplexity's Agent API takes the Responses format, so its answers get 
 its `Flavour` differs (its address, its web search, the settings it may refuse, the exact cost it reports)."""
 from __future__ import annotations
 
+from ..lazymod import lazy
+
 import asyncio
 import dataclasses
 import json
@@ -28,7 +30,7 @@ import time
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import httpx
-import openai
+openai = lazy("openai")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 
 from . import service as S
 from . import tools as T

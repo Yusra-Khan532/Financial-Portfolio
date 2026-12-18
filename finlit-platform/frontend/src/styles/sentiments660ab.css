@@ -1,0 +1,10 @@
+/* Task #660 part AB (13 Dec v2 pack), News sentiments (/timeline), scoped under .ns-root:
+   GS-6  the page's main-action button (.ns-btn--primary, "Company report →") takes the site's one action green (--btn-bg / --btn-hover /
+         --btn-fg, ui-tokens.css) instead of the page's own #1F6B4A / #8FD9B5. Chosen pills and the tone ticks keep their colours. */
+.ns-root .ns-btn--primary, .ns-root .ns-btn--primary:hover { filter: none; }
+.ns-root .ns-btn--primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+.ns-root .ns-btn--primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+
+/* SW-n8: the count beside a chosen filter ("All" in the filters card) sits on the chosen row's green tint; in dark the faint text there was
+   4.46:1 (rgb(147,169,155) on the tint over the card). On a chosen row it takes the page's second text colour: 5.15:1 dark (was 4.46), 6.03:1 light (was 4.63). */
+.ns-root .ns-check.is-on .ns-check__count { color: var(--ns-tx2); }

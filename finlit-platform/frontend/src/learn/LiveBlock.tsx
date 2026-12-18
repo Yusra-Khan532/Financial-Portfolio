@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { nf } from "../lib/format";
 import { type ChangeRow, type PulseState, day, cleanHtml } from "./learnApi";
 import "../styles/learn640e.css";   // the state dot (StateDot) is drawn on other pages too
+import "../styles/learn660ab.css";   // task #660 AB: even rows of economy tiles; the hub's search input fills its bar
 
 type Rec = Record<string, unknown>;
 const num = (v: unknown, d = 2) => (typeof v === "number" ? nf(v, Math.abs(v) >= 1000 ? 0 : d) : "–");

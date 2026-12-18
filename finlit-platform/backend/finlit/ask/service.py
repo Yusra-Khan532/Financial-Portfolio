@@ -7,6 +7,8 @@ say so and every finished answer is checked (ADVICE); one that reads like advice
 
 from __future__ import annotations
 
+from ..lazymod import lazy
+
 import asyncio
 import logging
 import re
@@ -16,7 +18,7 @@ from datetime import datetime
 from typing import Any, Awaitable, Callable, Dict, List, Optional
 from zoneinfo import ZoneInfo
 
-import anthropic
+anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 
 from . import tools as T
 from .knowledge import SYSTEM_RULES as KNOWLEDGE_RULES   # task #240: the team's finance reference
