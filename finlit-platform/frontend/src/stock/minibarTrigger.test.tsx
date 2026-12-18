@@ -54,3 +54,20 @@ describe("the trigger reads the section bar, not a header row", () => {
     expect(p).toContain("<MiniBar s={s} on={stuck && !folded} />");
   });
 });
+
+describe("the old header row and section-bar price block leave no styles behind", () => {
+  // nothing draws ".idr" (the header's old identity row) or ".mini" (the section bar's old price block, which the slim company bar replaced) any more;
+  // a generic ".mini" with opacity 0 would hide any later element given that name
+  const css = (f: string) => readFileSync(join(__dirname, "../styles", f), "utf8");
+  it("finlit.css has no .idr or .mini rule", () => {
+    const f = css("finlit.css");
+    expect(f).not.toMatch(/(^|[\s,}])\.idr\b/m);
+    expect(f).not.toMatch(/(^|[\s,}])\.mini\b(?!-)/m);
+  });
+  it("premium.css keeps the .badge rule without the old .mini .bd", () => {
+    const f = css("premium.css");
+    expect(f).not.toContain(".mini .bd");
+    expect(f).toMatch(/^\.badge \{ background: var\(--s3\);/m);
+  });
+});
+
