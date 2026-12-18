@@ -206,6 +206,18 @@ async def sync_companies(pool, companies: Iterable[Dict[str, Any]], basis: str, 
     return n
 
 
+async def set_cins(pool, cins: Dict[str, str]) -> int:
+    """A CIN printed in an official source (an offer document's first page) for a company that has none yet; one already held is never
+    changed here (a per-industry file can correct it)."""
+    n = 0
+    async with pool.acquire() as conn:
+        for key, c in cins.items():
+            if re.fullmatch(r"[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}", c or ""):
+                st = await conn.execute("UPDATE unlisted_company SET cin = $2, updated_at = now() WHERE key = $1 AND cin IS NULL", key, c)
+                n += st.endswith(" 1")
+    return n
+
+
 async def mark_listed(pool) -> Dict[str, List[str]]:
     """Compare every company's name with FinLit's listed universe (companies.name): one that is listed now is marked listed with its symbol and is
     never shown as unlisted; one marked listed that the universe no longer holds goes back to unlisted. Measured each run, never assumed."""

@@ -1853,6 +1853,210 @@
      "CNH INDUSTRIAL (INDIA) PVT LTD"
     ]
    }
+  },
+  {
+   "key": "razorpay-software",
+   "name": "Razorpay Software Limited",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ownership": [
+    "private",
+    "ipo_candidate"
+   ],
+   "parent": null,
+   "what": "Online payments for businesses (Razorpay); has filed to list.",
+   "aliases": [
+    "Razorpay"
+   ],
+   "source_names": {
+    "sebi": [
+     "Razorpay Software Limited"
+    ]
+   }
+  },
+  {
+   "key": "phonepe",
+   "name": "PhonePe Limited",
+   "basic_industry": "Financial Technology (Fintech)",
+   "ownership": [
+    "foreign_owned",
+    "ipo_candidate"
+   ],
+   "parent": "Walmart",
+   "what": "UPI payments app and financial services (PhonePe); has filed to list.",
+   "aliases": [
+    "PhonePe"
+   ],
+   "source_names": {
+    "sebi": [
+     "PhonePe Limited"
+    ]
+   }
+  },
+  {
+   "key": "msedcl",
+   "name": "Maharashtra State Electricity Distribution Company Limited",
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "government",
+    "ipo_candidate"
+   ],
+   "parent": "MSEB Holding Company Limited (Government of Maharashtra)",
+   "what": "Distributes electricity across Maharashtra (MSEDCL, Mahavitaran); has filed to list.",
+   "aliases": [
+    "MSEDCL",
+    "Mahavitaran"
+   ],
+   "source_names": {
+    "sebi": [
+     "Maharashtra State Electricity Distribution Company Limited"
+    ]
+   }
+  },
+  {
+   "key": "nlc-india-renewables",
+   "name": "NLC India Renewables Limited",
+   "basic_industry": "Power Generation",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group",
+    "ipo_candidate"
+   ],
+   "parent": "NLC India Limited",
+   "what": "Renewable power generation (NLC India group); has filed to list.",
+   "aliases": [
+    "NIRL"
+   ],
+   "source_names": {
+    "sebi": [
+     "NLC India Renewables Limited"
+    ]
+   }
+  },
+  {
+   "key": "south-eastern-coalfields",
+   "name": "South Eastern Coalfields Limited",
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group",
+    "ipo_candidate"
+   ],
+   "parent": "Coal India Limited",
+   "what": "Coal mining in Chhattisgarh and Madhya Pradesh (Coal India group); has filed to list.",
+   "aliases": [
+    "SECL"
+   ],
+   "source_names": {
+    "sebi": [
+     "South Eastern Coalfields Limited"
+    ]
+   }
+  },
+  {
+   "key": "il-jin-electronics-india",
+   "name": "IL JIN Electronics (India) Limited",
+   "basic_industry": "Consumer Electronics",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "ipo_candidate"
+   ],
+   "parent": "Amber Enterprises India Limited",
+   "what": "Electronics manufacturing services (Amber group); has filed to list.",
+   "aliases": [
+    "IL JIN"
+   ],
+   "source_names": {
+    "sebi": [
+     "IL JIN ELECTRONICS (INDIA) LIMITED"
+    ]
+   }
+  },
+  {
+   "key": "hindustan-coca-cola-holdings",
+   "name": "Hindustan Coca-Cola Holdings Limited",
+   "basic_industry": "Other Beverages",
+   "ownership": [
+    "ipo_candidate",
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Bottler of Coca-Cola beverages in India; has filed to list.",
+   "aliases": [
+    "HCCB"
+   ],
+   "source_names": {
+    "sebi": [
+     "Hindustan Coca-Cola Holdings Limited"
+    ]
+   }
+  },
+  {
+   "key": "carlsberg-india",
+   "name": "Carlsberg India Limited",
+   "basic_industry": "Breweries & Distilleries",
+   "ownership": [
+    "ipo_candidate",
+    "not_checked"
+   ],
+   "parent": "Carlsberg group",
+   "what": "Beer brewer (Carlsberg, Tuborg); has filed to list.",
+   "aliases": [],
+   "source_names": {
+    "sebi": [
+     "Carlsberg India Limited"
+    ]
+   }
+  },
+  {
+   "key": "snva-traveltech",
+   "name": "SNVA Traveltech Limited",
+   "basic_industry": "Tour, Travel Related Services",
+   "ownership": [
+    "ipo_candidate",
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Travel technology company (its offer document describes the business); has filed to list.",
+   "aliases": [],
+   "source_names": {
+    "sebi": [
+     "SNVA Traveltech Limited"
+    ]
+   }
+  },
+  {
+   "key": "sagar-defence-engineering",
+   "name": "Sagar Defence Engineering Limited",
+   "basic_industry": "Aerospace & Defense",
+   "ownership": [
+    "ipo_candidate",
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Unmanned and autonomous systems for defence; has filed to list.",
+   "aliases": [],
+   "source_names": {
+    "sebi": [
+     "Sagar Defence Engineering Limited"
+    ]
+   }
+  },
+  {
+   "key": "inox-air-products",
+   "name": "Inox Air Products Limited",
+   "basic_industry": "Industrial Gases",
+   "ownership": [
+    "ipo_candidate",
+    "not_checked"
+   ],
+   "parent": "INOX group and Air Products",
+   "what": "Industrial gases; has filed to list.",
+   "aliases": [],
+   "source_names": {
+    "sebi": [
+     "Inox Air Products Limited"
+    ]
+   }
   }
  ],
  "listed_names": {
