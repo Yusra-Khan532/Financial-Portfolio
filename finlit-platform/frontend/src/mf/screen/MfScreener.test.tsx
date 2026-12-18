@@ -55,6 +55,7 @@ describe("Mutual Fund Screener page", () => {
   it("a preset sets filters and shows as on; the score preset works for Gold (task #350)", async () => {
     mount();
     await screen.findByText("Alpha Mid Cap Fund");
+    fireEvent.click(screen.getByRole("button", { name: /^Preset screens/ }));   // task #751 A4: the presets open on request
     const p = screen.getByRole("button", { name: /Defence and aerospace funds/ });
     fireEvent.click(p);
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toContain("tags=defence"));

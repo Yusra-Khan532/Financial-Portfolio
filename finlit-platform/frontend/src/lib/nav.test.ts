@@ -23,7 +23,7 @@ describe("site map", () => {
     expect(names("markets")).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #317: Commodity prices is off the site; task #553: Markets today first; task #568: Global Desk sources; task #581: FinLit gauges after it; task #588: World markets before them
     expect(names("news")).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News sentiments", "News Journal"]);   // task #709: News sentiments right after News & filings   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
     expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "ETFs", "SIP Pulse"]);   // task #550
-    expect(names("learn")).toEqual(["Sector and economy docs", "Glossary", "F&O Academy", "Your bookmark", "Insights & blog", "Discussion forums"]);   // F&O Academy: MarketPulse ideas item 6 (26 Nov 2026)   // founder, 25 Nov 2026: the two sector guides are off the menu
+    expect(names("learn")).toEqual(["Sector and economy docs", "Glossary", "Your bookmark", "Insights & blog", "Discussion forums"]);   // task #751 D1: F&O Academy left Learn; the other five keep their order   // founder, 25 Nov 2026: the two sector guides are off the menu
     expect(names("apps")).toEqual(["Browser extension", "Connect AI assistants"]);
     // the rules for a heading: four words or fewer, one line under it, no plan names as headings
     for (const g of MENU) { expect(g.title.split(/\s+/).filter((w) => w !== "&").length, g.title).toBeLessThanOrEqual(4); expect(g.line.length, g.line).toBeLessThanOrEqual(59); expect(g.title).not.toMatch(/Gold|Silver|Basic/); }
@@ -44,7 +44,7 @@ describe("site map", () => {
   });
   it("founder, 25 Nov 2026: How to use Sector Pulse and How to use Sector Rotation are off the Learn menu and Find a page", () => {
     const learn = MENU.find((g) => g.id === "learn")!.items.map((i) => i.to);
-    expect(learn).toEqual(["/learn", "/glossary", "/learn/fno-academy", "/glossary#your-bookmarks", "/blog", "/forum"]);
+    expect(learn).toEqual(["/learn", "/glossary", "/glossary#your-bookmarks", "/blog", "/forum"]);   // task #751 D1
     const all = [DASHBOARD, ...MENU.flatMap((g) => g.items)].map((i) => i.to);
     expect(all).not.toContain("/learn/sector-signals");
     expect(all).not.toContain("/learn/sector-rotation");

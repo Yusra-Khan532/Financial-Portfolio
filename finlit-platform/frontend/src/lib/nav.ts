@@ -117,11 +117,11 @@ export const MENU: MenuGroup[] = [
     // task #550: where fund money went last month and how sector fund groups have done, from AMFI's data (free)
     i("/sip-pulse", "SIP Pulse", "Where fund money went last month and how sector funds have done", "activity", { added: "2026-12-06" }),
   ] },
-  { id: "learn", title: "Learn", line: "Glossary, F&O lessons, bookmarks, research notes, the forum", short: "Learn", icon: "book", items: [
+  { id: "learn", title: "Learn", line: "Glossary, bookmarks, research notes, the forum", short: "Learn", icon: "book", items: [
     i("/learn", "Sector and economy docs", "India's industries and economy explained, each section opening with a one-line answer", "book", { end: true, added: "2026-12-10" }),   // task #640: first in Learn (spec 8)
     i("/glossary", "Glossary", "Terms in plain words, with formulas", "book"),
-    // MarketPulse ideas, item 6 (founder, 26 Nov 2026): lessons with quizzes, inside Learn; open to everyone like the rest of Learn
-    i("/learn/fno-academy", "F&O Academy", "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator", "book", { added: "2026-11-29" }),
+    // Task #751 D1 (Chinmay Jain, 16 Dec 2026: "Remove F&O Academy from Learn"): its row (MarketPulse ideas, item 6) left the Learn group; the page, its
+    // lessons and its address /learn/fno-academy stay, and search still finds it (lib/navMenu.ts UNLISTED)
     i("/glossary#your-bookmarks", "Your bookmark", "The words you bookmarked from Word of the Day, beside the glossary", "book"),   // task #315 (the team's name); task #748 moved it to the glossary
     // founder, 25 Nov 2026: the two Sector Pulse and Sector Rotation guides are off the Learn menu (and Find a page); they stay at their
     // addresses and open from the "full guide" link on Sector Pulse and Sector Rotation
