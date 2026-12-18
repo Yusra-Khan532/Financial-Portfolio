@@ -42,3 +42,15 @@ Member limit: Gold 5 distinct calls a month (`LIMITS["gold"]["earnings_calls_per
 - [ ] Check logs for `nse_blocked` / `download_blocked`; if the exchange blocks, decide on another source.
 - [ ] Decide whether the 5 calls a month limit and Gold-only are right.
 - [ ] Review the wording "AI-summarised from the transcript. Check the quotes." and the advice-word list.
+
+## Without an outside model (FinLit AI plan F3, 18 Dec 2026)
+`earnings/local.py` answers the standard questions by quote retrieval: each question's cue words pick the transcript's own sentences (each its own
+quote), and the answer goes through the same `check_answer` as the model's, so nothing in it is written by anyone. "What changed vs last quarter"
+(two calls compared in words) has no local answer.
+- **Shadow, always:** after each run the job answers the newest calls the model answered, locally, and compares question by question (both found
+  it covered or not; the share of the model's quotes the local answer also holds); nothing is stored or shown; the averages are in the run summary
+  (`localShadow`, `/api/mf/status` run:refresh-earnings-calls).
+- **Local mode, the team's switch:** `EARNINGS_MODE=local` in the server's env makes the job answer new calls this way (stored with model
+  `local-quotes-1`), once the shadow numbers are at least equal. The job's gate still needs `GEMINI_API_KEY` set to run; running local mode with
+  no key at all is a later change of the gate.
+Tests: `backend/tests/test_earnings_local_f3.py`.
