@@ -10,6 +10,7 @@ import type { Quotes } from "../lib/globalSearch";
 import { AskRefused, DEPTHS, INTERRUPTED, TIMED_OUT, aboutPinned, askAi, disclaimerFor, isDepth, type AnswerDepth, pagesFor, safeFigures, safePages, safeRelation, safeSince, safeSubject, useAskQuota, type AskRelationTag, type AskSinceData, type AskSubject, type AskTurn } from "../lib/askAi";
 import { AskSince } from "./AskSince";   // task #349 PR 3: "since you last asked"
 import { AskRelation } from "./AskRelation";   // task #349 PR 4: holdings-aware answers
+import { AskFigureCheck, safeFigureCheck, type FigureCheck } from "./AskFigureCheck";   // task #762: every figure checked
 import { useAuth } from "../lib/auth";
 import { AskHistoryButton, AskHistoryView, AskMemoryNotice } from "./AskHistory";   // task #349 PR 2: question memory
 import { memoryApplies } from "../lib/askMemory";
@@ -69,6 +70,8 @@ type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "no
   since?: AskSinceData; sinceQ?: string;
   /** task #349 PR 5: the figures this answer read, with their dates (the server's summary), sent back with it on a follow-up */
   figures?: string;
+  /** task #762: each figure of the answer checked against the data it read */
+  figureCheck?: FigureCheck;
   /** task #349 PR 4: how the member is linked to the company ("You hold this", "In 2 of your funds" ...), shown on the answer */
   relation?: AskRelationTag[];
   /** task #349 fix C: what a written answer is about (meta.subject); the pinned company's tag, links and related questions only for a company answer */
@@ -344,9 +347,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
         // "" clears the words written before FinLit AI read more data (task #349): the bubble goes back to "Reading…"
         else if (e.type === "replace") patch((m) => ({ ...m, content: e.text, ai: { ...m.ai, status: e.text ? undefined : m.ai?.status || "Reading FinLit's data" } }));
         else if (e.type === "done") patch((m) => {
-          const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
+          const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), figureCheck = safeFigureCheck(e.figureCheck), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
-          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}) };
+          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
         else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
           ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
@@ -712,7 +715,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {/* task #628 (issue 3): the disclaimer stands once, in the footer under the box (by what the latest answer is about), not in every bubble */}
                 {m.role === "assistant" && m.ai && !m.ai.status && !m.ai.error && m.content && !(streaming && i === msgs.length - 1) && (() => {
                   const q = msgs.slice(0, i).reverse().find((x) => x.role === "user")?.content ?? "";   // task #366: copy and rate this answer
-                  return <>{m.ai.level && m.ai.level !== "deep" && !m.ai.refusal && !busy && <p className="aif-deeper"><button type="button" onClick={() => goDeeper(q)}
+                  return <>{m.figureCheck && !m.ai.refusal && <AskFigureCheck check={m.figureCheck} onLeave={() => { if (!big) setOpen(false); }} />}
+                    {m.ai.level && m.ai.level !== "deep" && !m.ai.refusal && !busy && <p className="aif-deeper"><button type="button" onClick={() => goDeeper(q)}
                     title="Ask the same question again for a full analysis (uses one written answer)">Go deeper <Icon name="arrow" /></button></p>}
                     <AiFeedback surface="ask" refKey={askRef(company, q)} text={m.content} question={q} engine={m.ai.engine} reasons /></>; })()}
                 {m.ai?.refusal && (m.ai.fixedNote || m.ai.fixed) && <FixedReplyNote note={m.ai.fixedNote} fixed={m.ai.fixed} />}

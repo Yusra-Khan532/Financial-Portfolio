@@ -18,7 +18,7 @@ export type AskEvent =
   | { type: "relation"; tags: AskRelationTag[] }
   | { type: "text"; text: string }
   | { type: "replace"; text: string }
-  | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; figures?: string; /** who wrote it (Console > FinLit AI > engine) */ engine?: string;
+  | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; figures?: string; /** task #762: each figure checked against what the answer read (components/AskFigureCheck.tsx parses it) */ figureCheck?: unknown; /** who wrote it (Console > FinLit AI > engine) */ engine?: string;
       /** task #613: the answering level it was written at (brief, standard, deep) */ level?: string;
       /** task #621 (pack 07): an advice question answered with the fixed reply, before the model; not counted in the member's answers */
       refusal?: boolean; note?: string; fixed?: string; counted?: boolean;
