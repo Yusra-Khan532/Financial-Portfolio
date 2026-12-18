@@ -1613,6 +1613,13 @@ FINAL REPORT (plain text):
       - In a normal browser /stocks/539149 waited 30+ s on "Contacting the data provider…".
       - This confirms task #758's cause: uncached companies take too long to load, and the app then swaps the page for an error state. The fix keeps the page's server-built content when that call fails or is slow, and puts the company's name in the title.
     - **Unexpected:** at 08:57–08:58 IST the live tests of /stocks/539149 and /stocks/TCS both returned "Server error (5xx)". They fetched fine from 09:00, during the server's memory-pressure spell (#720).
+  - *P1-E second run (18 Dec 2026, 09:15–09:22 IST), the same prompt, the same findings:*
+    - HTTPS: 0 non-HTTPS URLs. Sitemap: Success, 11,379 pages.
+    - /stocks/539149 again rendered "This report is unavailable right now", with "539149 research · FinLit" as the title; its /api/stocks/539149 and /financials calls failed ("Other error").
+    - /stocks/TALBROAUTO this time rendered the provider-failure card: "We could not build this report right now – The data provider did not answer for this company." Still no figures, and still the bare-code title.
+    - /stocks/TCS loaded in full.
+    - Both waiting states are covered by task #758 (PR #1735): the server's company text shows under the card, and the title names the company.
+    - The live version moved from 0abe85c to 774ec79 during the morning.
 
 
 ### P5-H. YouTube description under 1,000 characters, and X birth date visibility
