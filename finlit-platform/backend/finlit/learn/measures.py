@@ -147,6 +147,12 @@ OVERLAP: List[Dict[str, str]] = [
      "source": "Butterfly Gandhimathi Appliances' Annual Report 2025-26, notes 3.12.3-3.12.4 ('Crompton Greaves Consumer Electricals Limited "
                "(Holding Company) 1,34,09,663 ... 75.00%'): https://butterflyindia.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf; "
                "found by A3 batch 6 (task #846)"},
+    {"leave_out": "VARDHACRLC", "inside": "VTL",
+     "why": "Vardhman Acrylics is a subsidiary of Vardhman Textiles (70.74%): Vardhman Textiles' consolidated results and its market value "
+            "include it.",
+     "source": "Vardhman Acrylics' shareholding pattern at 30 Jun 2026, page 5 ('VARDHMAN TEXTILES LIMITED ... 56851144 ... 70.74'): "
+               "https://vardhman.com/Document/Report/Compliances/Shareholding/Vardhman%20Acrylics%20Ltd/SHP_30.06.2026.pdf; found by A3 batch 6 "
+               "(task #846)"},
 ]
 # Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
