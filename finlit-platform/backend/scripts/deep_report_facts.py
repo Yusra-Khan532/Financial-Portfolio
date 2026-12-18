@@ -107,7 +107,8 @@ def split_of(companies: List[Dict[str, Any]], industry: str, by: str = "basic_in
     groups: Dict[str, List[Dict[str, Any]]] = {}
     for c in companies:
         lab = (c.get(field) or "").strip()
-        groups.setdefault(NOT_SPLIT if lab in {industry, ""} else lab, []).append(c)
+        broad = {(c.get(k) or "").strip() for k in ("cls_macro", "cls_sector", "cls_industry") if k != field} | {industry, ""}
+        groups.setdefault(NOT_SPLIT if lab in broad else lab, []).append(c)
     real = [k for k in groups if k != NOT_SPLIT]
     if len(real) < 2:
         return None

@@ -125,13 +125,14 @@ def test_the_cement_facts_leave_grasim_india_cements_and_acc_out_of_the_sums():
 
 def test_the_split_ignores_broad_labels():
     facts = _load("deep_report_facts")
-    cos = [{"symbol": "A", "sector": "Private Sector Bank", "market_cap": 300, "cls_sector": "Financial Services"},
-           {"symbol": "B", "sector": "Public Sector Bank", "market_cap": 200},
-           {"symbol": "C", "sector": "Financial Services", "market_cap": 50, "cls_sector": "Financial Services"},
-           {"symbol": "D", "sector": "", "market_cap": 10}]
+    # task #776: the split reads NSE's basic industry from FinLit's classification table (`cls_basic`), no longer the screener's label
+    cos = [{"symbol": "A", "cls_basic": "Private Sector Bank", "market_cap": 300, "cls_sector": "Financial Services"},
+           {"symbol": "B", "cls_basic": "Public Sector Bank", "market_cap": 200},
+           {"symbol": "C", "cls_basic": "Financial Services", "market_cap": 50, "cls_sector": "Financial Services"},
+           {"symbol": "D", "cls_basic": "", "market_cap": 10}]
     s = facts.split_of(cos, "Banks")
     assert [(r["label"], r["companies"]) for r in s["rows"]] == [("Private Sector Bank", 1), ("Public Sector Bank", 1), ("Not classified", 2)]
-    assert facts.split_of([dict(c, sector="Banks") for c in cos], "Banks") is None
+    assert facts.split_of([dict(c, cls_basic="Banks") for c in cos], "Banks") is None
 
 
 # ------------------------------------------------------------------------------------------------ the reports and the audit
