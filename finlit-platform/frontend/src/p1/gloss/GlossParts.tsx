@@ -9,6 +9,7 @@ import { visits } from "../../lib/recentVisits";
 import type { Term } from "../../lib/glossary";
 import "../p1.css";
 import "./gloss.css";
+import "../../styles/glossary660ab.css";   // task #660 AB (SW-6): the glossary page's search input fills its bar (Glossary.tsx imports this module)
 
 export const EXAMPLE_NOTE = "Made-up round numbers, not a real company.";
 const FALLBACK = { symbol: "TCS", name: "TCS" };

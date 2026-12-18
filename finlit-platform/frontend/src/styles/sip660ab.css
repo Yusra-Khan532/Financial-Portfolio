@@ -1,0 +1,6 @@
+/* Task #660 part AB (13 Dec v2 pack, SW-6), the SIP calculator (/sip-calculator) on a phone: each amount field's input covers its whole 44 px box,
+   border included (44 px, was 42 px inside the 1 px borders), so the box a finger lands on is the input. The box keeps its size, border and
+   look: the input has no border or fill of its own and only reaches over the box's top and bottom line. */
+@media (max-width: 720px) {
+  .sip-page .sip-f-h .sip-box input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { height: calc(100% + 2px); margin-block: -1px; }
+}

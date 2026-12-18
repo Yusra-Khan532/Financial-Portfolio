@@ -13,9 +13,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from .. import jsonx
 from ..auth.routes import SYMBOL, Ctx, fail
 from ..outlook.router import gold_ctx
-from . import accuracy as A
-from . import job as calibration
-from .service import build_response
+# accuracy, job and service need numpy: imported inside the handlers, so the website starts without numpy (finlit/lazymod.py, 18 Dec 2026)
 
 router = APIRouter(prefix="/api/forecast")
 CACHE_SECONDS = 600
@@ -26,6 +24,7 @@ _sizes: list = [None, {}]   # (table stamp, {symbol: size})
 async def size_of(store, symbol: str) -> Optional[str]:
     """Large / Mid / Small by market value rank (the same rule and table the nightly job sizes companies with); None when not known."""
     from ..screener.data import get_table
+    from . import accuracy as A
     try:
         t = await get_table(store)
     except Exception:   # the table is optional: the ranges then use every company's figures, and the response says so
@@ -41,6 +40,8 @@ async def forecast(request: Request, symbol: str, statement: Optional[Literal["c
     sym = symbol.strip().upper()
     if not SYMBOL.match(sym):
         raise fail(400, "invalid_symbol", "That is not a stock symbol.")
+    from . import job as calibration
+    from .service import build_response
     store = request.app.state.store
     asked = statement or "consolidated"
     for st in ([asked, "standalone"] if asked == "consolidated" else [asked]):   # the company's default statement, as /api/outlook

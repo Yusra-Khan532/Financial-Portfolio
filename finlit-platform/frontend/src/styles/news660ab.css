@@ -1,0 +1,15 @@
+/* Task #660 part AB (13 Dec v2 pack), the News & filings page (/news), scoped under .fn-root:
+   GS-6  the page's main-action button (.fn-bp, "Catch me up") takes the site's one action green (--btn-bg / --btn-hover / --btn-fg, ui-tokens.css)
+         instead of the page's own #1F6B4A / #8FD9B5. Chosen chips, desks and day pills stay as they are (they are selections, not actions).
+   SW-27 the feed's tool row (The feed, Surprise me, search, order, row size) stays on one line while the feed is wide enough for every
+         control with a search box of at least 120 px (1280 px and wider screens; at 1440 it is 181 px); the search box is the part that gives way. A narrower feed wraps as before. */
+.fn-root .fn-bp, .fn-root .fn-bp:hover { filter: none; }
+.fn-root .fn-bp { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+.fn-root .fn-bp:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+
+.fn-root .fn-feed .fn-ctl { container-type: inline-size; container-name: fn-ctl; }
+@container fn-ctl (min-width: 745px) {
+  .fn-root .fn-ctl > .fn-wrapr:first-child { flex-wrap: nowrap; }
+  .fn-root .fn-ctl > .fn-wrapr:first-child > :not(.fn-q) { flex: none; }
+  .fn-root .fn-ctl > .fn-wrapr:first-child > .fn-q { flex: 1 1 160px; min-width: 120px; }
+}
