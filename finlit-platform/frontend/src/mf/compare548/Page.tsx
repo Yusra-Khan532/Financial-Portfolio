@@ -18,6 +18,7 @@ import { Matrix } from "./Matrix";
 import { Panel } from "./Panel";
 import { Chev, Dd, Dot, FName, Info, quickTip, tip, useOverlays } from "./ui";
 import "../../styles/fundcompare548.css";
+import "../../styles/fundcompare751.css";   // task #751 B1
 import { capFirst } from "../../lib/dots";
 
 const ICON: Record<string, React.ReactNode> = {

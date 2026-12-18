@@ -284,7 +284,7 @@ async def test_follow_a_share_and_a_client_and_get_one_notification_per_run(stor
         async with store.pool.acquire() as conn:
             n = await conn.fetch("SELECT title, body, link FROM notifications WHERE user_id = $1", uid)
         assert len(n) == 1 and n[0]["title"] == "New bulk or block deals: ACMESOLAR, IGIL"
-        assert n[0]["link"] == "/news?desk=deals&period=1d"                                              # task #727: the deals desk of News & filings
+        assert n[0]["link"] == "/markets/block-bulk-deals?period=1d"                                     # task #751 E1: the deals' Markets page
         body = n[0]["body"]
         assert body.count("IGIL:") == 3 and body.count("ACMESOLAR:") == 2 and "(block, ₹779.62 Cr)" in body        # each trade once: the bulk twins left out
         assert (await c.delete("/api/me/deal-follows/symbol/IGIL")).json()["symbols"] == []

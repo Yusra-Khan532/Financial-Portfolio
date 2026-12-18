@@ -56,7 +56,7 @@ function Where() { const l = useLocation(); return <output data-testid="where">{
 async function page(url = "/news", wait = true) {
   const { NewsFilingsPage } = await import("./NewsFilingsPage");
   render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={[url]}>
-    <Routes><Route path="/news" element={<><NewsFilingsPage /><Where /></>} /></Routes></MemoryRouter></QueryClientProvider>);
+    <Routes><Route path="/news" element={<><NewsFilingsPage /><Where /></>} /><Route path="/markets/block-bulk-deals" element={<Where />} /></Routes></MemoryRouter></QueryClientProvider>);
   if (wait) await screen.findAllByText("It secures repeat order worth INR 128 crore");
 }
 const feedAsked = () => st.asked.filter((u) => u.startsWith("/api/feed?"));
@@ -71,15 +71,17 @@ describe("task #727 News & filings: real data only", () => {
     expect(st.asked.some((u) => u.startsWith("/api/deals/summary?days=7"))).toBe(true);
   });
 
-  it("the desk switch carries real counts and keeps the desk in the address", async () => {
+  it("the desk switch carries real counts and keeps the desk in the address; Bulk & block deals opens their Markets page (task #751 E1)", async () => {
     await page();
     const tabs = within(screen.getByRole("tablist", { name: "News desks" }));
     await waitFor(() => expect(tabs.getByRole("tab", { name: "Bulk & block deals 4" })).toBeTruthy());
     expect(tabs.getByRole("tab", { name: "Filings 4" }).getAttribute("aria-selected")).toBe("true");
     expect(tabs.getByRole("tab", { name: "Market news 0" })).toBeTruthy();
+    fireEvent.click(tabs.getByRole("tab", { name: "Market news 0" }));
+    expect(screen.getByTestId("where").textContent).toBe("/news?desk=news");
     fireEvent.click(tabs.getByRole("tab", { name: "Bulk & block deals 4" }));
-    expect(screen.getByTestId("where").textContent).toBe("/news?desk=deals");
-    expect(screen.getByTestId("deals-desk")).toBeTruthy();
+    expect(screen.getByTestId("where").textContent).toBe("/markets/block-bulk-deals");
+    expect(screen.queryByTestId("deals-desk")).toBeNull();   // the desk is not drawn on News & filings any more
   });
 
   it("the week's numbers and the pulse come from the counts (day_topics)", async () => {

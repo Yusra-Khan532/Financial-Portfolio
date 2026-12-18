@@ -15,12 +15,12 @@ import { DealsRedirect } from "./Deals";
 afterEach(() => { cleanup(); });
 function Where() { const l = useLocation(); return <output data-testid="where">{l.pathname + l.search}</output>; }
 const page = (url: string) => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[url]}>
-  <Routes><Route path="/deals" element={<DealsRedirect />} /><Route path="/news" element={<Where />} /></Routes></MemoryRouter></QueryClientProvider>);
+  <Routes><Route path="/deals" element={<DealsRedirect />} /><Route path="/markets/block-bulk-deals" element={<Where />} /></Routes></MemoryRouter></QueryClientProvider>);
 const where = () => screen.getByTestId("where").textContent!;
 
 describe("lib/deals: the address and the requests", () => {
   it("defaults are left out of the address; every filter round-trips", () => {
-    expect(paramsFromFilters(NO_FILTERS)).toEqual({ desk: "deals" });   // task #727: the deals desk of News & filings
+    expect(paramsFromFilters(NO_FILTERS)).toEqual({});   // task #751 E1: the deals' own page, no desk
     const f = { ...NO_FILTERS, side: "sell" as const, kind: "block" as const, period: "custom" as const, from: "2026-11-01", to: "2026-11-27", q: "igil", min: "25", sort: "day" as const, dir: "asc" as const, page: 2, client: "SBI MUTUAL FUND" };
     expect(filtersFromParams(new URLSearchParams(paramsFromFilters(f)))).toEqual(f);
     expect(filtersFromParams(new URLSearchParams("period=custom&sort=bogus&page=-3"))).toEqual(NO_FILTERS);   // nonsense falls back to the defaults
@@ -38,22 +38,23 @@ describe("lib/deals: the address and the requests", () => {
   });
 });
 
-describe("task #727: the deals moved to News & filings, every old link still opens them", () => {
-  it("links to the deals are /news?desk=deals with their filters (company pages, IPO reports)", () => {
-    expect(dealsHref()).toBe("/news?desk=deals");
-    expect(dealsHref({ q: "IGIL", period: "1y" })).toBe("/news?desk=deals&q=IGIL&period=1y");
-    expect(dealsHref({ client: "SBI MUTUAL FUND" })).toBe("/news?desk=deals&client=SBI+MUTUAL+FUND");
+describe("tasks #727 and #751 E1: the deals moved to News & filings, then to their own Markets page; every old link still opens them", () => {
+  it("links to the deals are /markets/block-bulk-deals with their filters (company pages, IPO reports)", () => {
+    expect(dealsHref()).toBe("/markets/block-bulk-deals");
+    expect(dealsHref({ q: "IGIL", period: "1y" })).toBe("/markets/block-bulk-deals?q=IGIL&period=1y");
+    expect(dealsHref({ client: "SBI MUTUAL FUND" })).toBe("/markets/block-bulk-deals?client=SBI+MUTUAL+FUND");
   });
-  it("the old addresses keep every filter but `view`", () => {
-    expect(dealsRedirectTo("?view=deals&q=MPHASIS&period=30d")).toBe("/news?desk=deals&q=MPHASIS&period=30d");
-    expect(dealsRedirectTo("?view=deals")).toBe("/news?desk=deals");
-    expect(dealsRedirectTo("")).toBe("/news?desk=deals");
+  it("the old addresses keep every filter but `view` and `desk`", () => {
+    expect(dealsRedirectTo("?view=deals&q=MPHASIS&period=30d")).toBe("/markets/block-bulk-deals?q=MPHASIS&period=30d");
+    expect(dealsRedirectTo("?desk=deals&q=MPHASIS&period=30d")).toBe("/markets/block-bulk-deals?q=MPHASIS&period=30d");   // task #751: /news?desk=deals
+    expect(dealsRedirectTo("?view=deals")).toBe("/markets/block-bulk-deals");
+    expect(dealsRedirectTo("")).toBe("/markets/block-bulk-deals");
     expect(filtersFromParams(new URLSearchParams(dealsRedirectTo("?view=deals&client=GRAVITON+RESEARCH+CAPITAL+LLP&side=buy").split("?")[1])))
       .toEqual({ ...NO_FILTERS, client: "GRAVITON RESEARCH CAPITAL LLP", side: "buy" });
   });
-  it("/deals redirects to the deals desk with its parameters", () => {
+  it("/deals redirects to the deals page with its parameters", () => {
     page("/deals?side=buy");
-    expect(where()).toBe("/news?desk=deals&side=buy");
+    expect(where()).toBe("/markets/block-bulk-deals?side=buy");
   });
   it("the change since the deal can be sorted (the pack's table): it is a sort the address keeps and the request sends", () => {
     const f = filtersFromParams(new URLSearchParams("desk=deals&sort=since&dir=asc"));

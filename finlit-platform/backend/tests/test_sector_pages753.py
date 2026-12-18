@@ -229,7 +229,7 @@ def test_every_key_and_tuple_length_is_the_previews(model):
     assert len(row[14]) == len(row[15]) == len(M["D1"]["sectors"]["weeks"]) == sp.WEEKS == len(P["D1"]["sectors"]["weeks"])
     assert len(row[27]) == len(M["D1"]["sectors"]["tailDates"]) == len(P["D1"]["sectors"]["tailDates"]) == sp.TAIL and all(len(t) == 2 for t in row[27])
     assert isinstance(row[28], str) and isinstance(M["D3"]["ind"]["rows"][0][12], str)
-    assert set(M["META"]) == {"last", "market", "tooFew", "quarter", "quarterMonths"}
+    assert set(M["META"]) == {"last", "market", "tooFew", "quarter", "quarterMonths", "notRead"}   # notRead: send-back of 18 Dec 2026 (H-2)
     assert set(M["META"]["market"]) == {"nifty", "avg", "pct", "date", "monthAgoPct"} and all(len(x) == 3 for x in M["META"]["tooFew"])
     json.dumps(M, allow_nan=False)                       # what the route sends: no NaN anywhere
 
@@ -419,6 +419,7 @@ def live(tmp_path, monkeypatch):
     sd.publish(b, root, "20261215-0700")
     yield root
     sector_api._pages_memo.clear()
+    sector_api._pages_bg.pop("misses", None)
     sd.clear_cache()
 
 
@@ -448,3 +449,154 @@ async def test_routes_gold_gate_model_and_holdings(app, anon, live):  # noqa: F8
     finally:
         await free.aclose()
         await gold.aclose()
+
+
+# ------------------------------------------------------------------------------------------------ send-back of 18 Dec 2026 (Pranjal Jain; CHECKLIST H)
+def test_h1_the_model_sends_micro_caps_as_x(model):
+    sizes = {r[0]: r[4] for rows in model["D2"]["top"].values() for r in rows}
+    assert "X" in sizes.values() and set(sizes.values()) <= {"L", "M", "S", "X", None}      # TEX3 (Rs 900 Cr) is a Micro cap; the page names it
+
+
+def test_h5_a_name_in_capitals_reads_in_title_case():
+    assert sp.company_name("SKY GOLD AND DIAMONDS LIMITED", "SKYGOLD") == "Sky Gold and Diamonds"
+    assert sp.company_name("HDFC BANK LTD", "HDFCBANK") == "HDFC Bank" and sp.company_name("3M INDIA", "3MINDIA") == "3M India"
+    assert sp.company_name("Sky Gold And Diamonds Ltd", "SKYGOLD") == "Sky Gold and Diamonds"       # the company list's spelling
+    assert sp.company_name("Bank Of Maharashtra Limited", "MAHABANK") == "Bank of Maharashtra"
+    assert sp.company_name("The Federal Bank Limited", "FEDERALBNK") == "The Federal Bank"          # a first "The" stays
+    assert sp.company_name("KDDL Limited", "KDDL") == "KDDL" and sp.company_name("IFCI Limited", "IFCI") == "IFCI"   # F-02 unchanged
+    assert sp.company_name("JSW STEEL", "JSWSTEEL") == "JSW Steel" and sp.company_name("S.P. APPARELS", "SPAL") == "S.P. Apparels"
+
+
+def test_h5_the_short_forms_are_the_site_helpers_word_for_word():
+    import re
+    ts = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "lib" / "displayName.ts").read_text(encoding="utf-8")
+    block = re.search(r"export const ABBREV = new Set\(\((.*?)\)\.split\(\" \"\)\);", ts, re.S).group(1)
+    words = set(" ".join(re.findall(r'"([^"]*)"', block)).split())
+    assert words == set(sp.ABBREV), (sorted(words - set(sp.ABBREV)), sorted(set(sp.ABBREV) - words))
+
+
+def test_h2_meta_names_the_parts_that_were_not_read(rel):
+    x = extra()
+    x["prism"] = None
+    x["notRead"] = ["prism"]
+    m = sp.build(rel, x)
+    assert m["META"]["notRead"] == ["prism"]
+    assert all(r[5] is None for rows in m["D2"]["top"].values() for r in rows)
+    assert sp.build(rel, extra())["META"]["notRead"] == []
+
+
+class _Store:
+    def __init__(self):
+        self.redis = None
+
+
+class _Req:
+    def __init__(self):
+        class S:  # noqa: D401
+            pass
+        self.app = S()
+        self.app.state = S()
+        self.app.state.store = _Store()
+
+
+async def test_h2_a_model_with_a_part_not_read_is_read_again_and_the_kept_one_is_served_meanwhile(live, monkeypatch):
+    import asyncio
+    from finlit import sector_api
+    calls = []
+
+    async def fake_extra(store, rel):
+        calls.append(1)
+        x = extra()
+        if len(calls) == 1:                       # the first read: the Prism scores were slow
+            x["prism"] = None
+            x["notRead"] = ["prism"]
+        else:
+            x["notRead"] = []
+        return x
+    monkeypatch.setattr(sector_api, "_pages_extra", fake_extra)
+    monkeypatch.setattr(sector_api, "PAGES_RETRY_S", 0)
+    sector_api._pages_memo.clear()
+    req = _Req()
+    m = await sector_api._pages_model(req)
+    assert m and json.loads(m["body"])["META"]["notRead"] == ["prism"] and m["notRead"] == ["prism"]
+    first = m["etag"]
+    m2 = await sector_api._pages_model(req)        # due again: the kept model is served at once, a new read runs in the background
+    assert m2["etag"] == first
+    await sector_api._pages_bg["task"]
+    assert len(calls) == 2 and sector_api._pages_memo["notRead"] == [] and sector_api._pages_memo["etag"] != first
+    assert json.loads(sector_api._pages_memo["body"])["META"]["notRead"] == []
+    await sector_api._pages_model(req)             # complete and current: nothing is read again
+    await asyncio.sleep(0)
+    assert len(calls) == 2
+
+
+async def test_h2_a_part_missed_again_and_again_is_read_after_60_then_120_then_300_seconds(live, monkeypatch):
+    """The RAM session's advice (18 Dec 2026): under a slow database a part that keeps timing out is not asked for every minute."""
+    import time
+    from finlit import sector_api
+
+    async def slow_prism(store, rel):
+        return {**extra(), "prism": None, "notRead": ["prism"]}
+    monkeypatch.setattr(sector_api, "_pages_extra", slow_prism)
+    sector_api._pages_memo.clear()
+    sector_api._pages_bg.pop("misses", None)
+    waits = []
+    for _ in range(4):
+        await sector_api._pages_build(object(), sector_api._pages_rel(), "k")
+        waits.append(round(sector_api._pages_memo["retryAt"] - time.time()))
+    assert waits == [60, 120, 300, 300]
+
+    async def complete(store, rel):
+        return {**extra(), "notRead": []}
+    monkeypatch.setattr(sector_api, "_pages_extra", complete)
+    await sector_api._pages_build(object(), sector_api._pages_rel(), "k")      # a complete read starts the count again
+    assert sector_api._pages_memo["retryAt"] is None and sector_api._pages_bg["misses"] == 0
+    monkeypatch.setattr(sector_api, "_pages_extra", slow_prism)
+    await sector_api._pages_build(object(), sector_api._pages_rel(), "k")
+    assert round(sector_api._pages_memo["retryAt"] - time.time()) == 60
+
+
+async def test_h2_without_a_kept_model_a_complete_read_is_kept_for_the_hour(live, monkeypatch):
+    from finlit import sector_api
+
+    async def fake_extra(store, rel):
+        return {**extra(), "notRead": []}
+    monkeypatch.setattr(sector_api, "_pages_extra", fake_extra)
+    sector_api._pages_memo.clear()
+    m = await sector_api._pages_model(_Req())
+    assert m["notRead"] == [] and m["retryAt"] is None and "value" not in m and m["last"] == LAST
+
+
+async def test_h3_the_keeper_builds_the_model_before_a_visitor_asks(live, monkeypatch):
+    import asyncio
+    from finlit import sector_api
+    built = asyncio.Event()
+
+    async def fake_extra(store, rel):
+        built.set()
+        return {**extra(), "notRead": []}
+    monkeypatch.setattr(sector_api, "_pages_extra", fake_extra)
+    sector_api._pages_memo.clear()
+    req = _Req()
+
+    async def visitors(_redis):
+        return True
+    task = asyncio.create_task(sector_api.pages_keeper(req.app, first=0, every=3600, active=visitors))
+    try:
+        await asyncio.wait_for(built.wait(), 10)
+        for _ in range(100):
+            if sector_api._pages_memo.get("body"):
+                break
+            await asyncio.sleep(0.05)
+        assert sector_api._pages_memo.get("body") and sector_api._pages_memo["last"] == LAST
+    finally:
+        task.cancel()
+
+    async def quiet(_redis):
+        return False
+    sector_api._pages_memo.clear()
+    built.clear()
+    task = asyncio.create_task(sector_api.pages_keeper(req.app, first=0, every=3600, active=quiet))
+    await asyncio.sleep(0.3)
+    task.cancel()
+    assert not built.is_set() and not sector_api._pages_memo        # nobody on the site: the database is not woken

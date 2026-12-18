@@ -23,8 +23,9 @@ afterEach(() => { page?.destroy(); host?.remove(); page = null; host = null; });
 describe("task #550: SIP Pulse in the Mutual funds & ETFs section", () => {
   it("the menu group lists it after ETFs, with a New tag day, and the tools page (built from the same groups) shows it", () => {
     const g = MENU.find((x) => x.id === "funds")!;
-    expect(g.items.map((i) => i.to)).toEqual(["/funds", "/funds/screener", "/etfs", "/sip-pulse"]);
-    const it550 = g.items[3];
+    // task #751 (B1) put Compare funds after the screener; SIP Pulse still comes after ETFs
+    expect(g.items.map((i) => i.to)).toEqual(["/funds", "/funds/screener", "/funds/compare", "/etfs", "/sip-pulse"]);
+    const it550 = g.items[4];
     expect([it550.label, it550.added]).toEqual(["SIP Pulse", "2026-12-06"]);
     expect(TOOL_GROUPS.find((x) => x.title === g.title)!.items.map((i) => i.to)).toContain("/sip-pulse");
   });

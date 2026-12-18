@@ -25,7 +25,7 @@ const MOVED_709 = "News sentiments";
 /** Task #751 D1 (Chinmay Jain, the change spec: "Remove F&O Academy from the Learn menu"): the json's F&O Academy row is off the menus on purpose; the
  *  page stays at its address and in search (lib/learnMenu751.test.ts checks that). */
 const REMOVED_751 = "F&O Academy";
-const AFTER_JSON = new Set(["SIP Pulse", "World markets", "Global Desk sources", "FinLit gauges", "Sector and industry docs", "Economy docs", "Sector and economy docs"]);   // task #550 (6 Dec 2026); task #588 (7 Dec 2026); task #568 (7 Dec 2026); task #581 (7 Dec 2026); task #640 (10 Dec 2026)
+const AFTER_JSON = new Set(["Compare funds", "Block and Bulk Deals", "SIP Pulse", "World markets", "Global Desk sources", "FinLit gauges", "Sector and industry docs", "Economy docs", "Sector and economy docs"]);   // task #550 (6 Dec 2026); task #588 (7 Dec 2026); task #568 (7 Dec 2026); task #581 (7 Dec 2026); task #640 (10 Dec 2026)
 
 describe("task #553: the header menus are header-menus.json's", () => {
   it("the same seven menus, in the same order, with the same names, one-liners and panel widths", () => {
@@ -68,7 +68,7 @@ describe("task #553: the header menus are header-menus.json's", () => {
   });
   it("task #550's SIP Pulse, added after the json, sits in MF & ETF after ETFs (so in the phone menu too), at /sip-pulse, New for 14 days from 6 Dec", () => {
     const mf = site("funds").cols.flat().flatMap((g) => g.items);
-    expect(mf.map((it) => it.label)).toEqual(["Mutual funds", "Mutual fund screener", "Mutual Fund Score", "ETFs", "SIP Pulse"]);
+    expect(mf.map((it) => it.label)).toEqual(["Mutual funds", "Mutual fund screener", "Mutual Fund Score", "Compare funds", "ETFs", "SIP Pulse"]);   // task #751 B1: Compare funds
     const sip = mf.find((it) => it.label === "SIP Pulse")!;
     expect(sip.to).toBe("/sip-pulse");
     expect(isNew(sip, Date.parse("2026-12-06T12:00:00+05:30"))).toBe(true);
@@ -76,7 +76,7 @@ describe("task #553: the header menus are header-menus.json's", () => {
   });
   it("task #568's Global Desk sources, added after the json, ends the Markets group (so in the phone menu too) with task #581's FinLit gauges after it, New for 14 days from 7 Dec", () => {
     const mk = site("markets").cols.flat().flatMap((g) => g.items);
-    expect(mk.map((it) => it.label)).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #581 adds the gauges after it; task #588 puts World markets before the sources; task #640 puts Economy docs after India economy
+    expect(mk.map((it) => it.label)).toEqual(["Markets today", "Market events & index", "FII & DII flows", "Block and Bulk Deals", "India economy", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #581 adds the gauges after it; task #588 puts World markets before the sources; task #640 puts Economy docs after India economy
     const gd = mk.find((it) => it.label === "Global Desk sources")!;
     expect([gd.to, gd.icon, !!gd.gold]).toEqual(["/world/sources", "globe", false]);
     expect(gd.sub).toBe("Where FinLit's world news and market data come from, and how often each is read");

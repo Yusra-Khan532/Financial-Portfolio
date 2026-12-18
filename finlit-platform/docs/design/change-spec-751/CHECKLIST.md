@@ -96,18 +96,30 @@ A4.7 [x] Done when: Expanding shows the original panel unchanged and presets sti
 
 ## B1. Create a Mutual Fund Comparison page (like company Compare)
 
-B1.1 [ ] Build a page that mirrors the existing company Compare page: same layout, components, spacing and interaction pattern, but for mutual funds.
-B1.2 [ ] Fund picker with search (add/remove funds, 2 to 4 funds, same limit as the company Compare page if it differs).
-B1.3 [ ] Selected funds in the URL so a comparison is shareable.
-B1.4 [ ] Side-by-side rows using ONLY data already available on fund pages: category, AUM, NAV, Mutual Fund Score and its parts, returns (1Y/3Y/5Y), risk measures, expense ratio / cost, exit load, manager, top holdings, rolling/NAV trend chart rebased to 100.
-B1.5 [ ] Highlight the better value per row in the same way the company Compare page does.
-B1.6 [ ] Add "Compare funds" to the Mutual funds menu.
-B1.7 [ ] Do not change the existing "Compare mutual funds" button or the 08 Compare section on fund pages; if either currently links nowhere, report it and leave it.
-B1.8 [ ] Read-only use of existing fund data/APIs; no new data pipelines, no schema changes.
-B1.9 [ ] Do NOT touch: Company Compare page, fund detail pages, fund data/APIs (read only), scoring.
-B1.10 [ ] Done when: Page loads, search adds/removes funds, table and chart render for 2-4 funds.
-B1.11 [ ] Done when: Shareable URL restores the same comparison.
-B1.12 [ ] Done when: No existing page behaves differently.
+B1.1 [x] Build a page that mirrors the existing company Compare page: same layout, components, spacing and interaction pattern, but for mutual funds.
+      Evidence: P2: per D-02 the existing /funds/compare (task #548) is the fund compare page; it already follows the site's compare pattern (picker, columns, grouped rows, the leader per row, charts). Nothing of its layout changed; two row groups gained rows (below).
+B1.2 [x] Fund picker with search (add/remove funds, 2 to 4 funds, same limit as the company Compare page if it differs).
+      Evidence: P2: unchanged and measured: the picker searches all schemes, adds up to 4 and removes any (fundCompare548.test.tsx, 2 to 4 schemes).
+B1.3 [x] Selected funds in the URL so a comparison is shareable.
+      Evidence: P2: unchanged: `?ids=` holds the schemes in order; opening the same address restores them (measured: /funds/compare?ids=122639,120503,118989 in all 4 views).
+B1.4 [x] Side-by-side rows using ONLY data already available on fund pages: category, AUM, NAV, Mutual Fund Score and its parts, returns (1Y/3Y/5Y), risk measures, expense ratio / cost, exit load, manager, top holdings, rolling/NAV trend chart rebased to 100.
+      Evidence: P2: rows the page lacked are added from data the fund pages already read: a new group "Fund details" (Category from AMFI, NAV with its date, Fund manager from the fund facts) and "Top 5 holdings" in Holdings (from the monthly disclosure, with each weight). AUM, score and parts, 1Y/3Y/5Y, risk, expense ratio, exit load, growth of ₹100 (rebased to 100) were already there. Measured in all 4 views: Category "Flexi Cap Fund / ELSS- Tax Saver Fund / Mid Cap Fund", NAV "₹95.8963 / ₹119.8391 / ₹234.303", the top 5 with weights; a blank says why ("Fund managers are named in each scheme's factsheet (PDF) ...", "The fund house's monthly portfolio disclosure is not loaded yet."). fundCompare751.test.ts (8).
+B1.5 [x] Highlight the better value per row in the same way the company Compare page does.
+      Evidence: P2: unchanged: each ranked row marks its leader as before; the new rows are facts, not ranked (category, NAV, manager and holdings have no better or worse), as the page already treats exit load.
+B1.6 [x] Add "Compare funds" to the Mutual funds menu.
+      Evidence: P2: "Compare funds" added to the Mutual funds menu after the screener (side menu, header menu, phone menu, All pages, all from lib/nav.ts); /funds no longer lights up on /funds/compare (isHere takes a list of exceptions: an added option). The page keeps its own name "Mutual fund compare" (task #544) for the page header, feedback and FinLit AI (pageHeader.ts OWN_NAME). nav43, menusJson553, sipPulse550, wording544 updated or passing.
+B1.7 [x] Do not change the existing "Compare mutual funds" button or the 08 Compare section on fund pages; if either currently links nowhere, report it and leave it.
+      Evidence: P2: the "Compare mutual funds" button (FundReport.tsx, /funds/compare?ids=<code>) and section 08 are unchanged; the button already opens the page with the fund in slot 1 (ux660b.test.tsx passes).
+B1.8 [x] Read-only use of existing fund data/APIs; no new data pipelines, no schema changes.
+      Evidence: P2: read only: the page reads /api/mf/<code>, /facts and /portfolio as before; no new endpoint, job or table.
+B1.9 [x] Do NOT touch: Company Compare page, fund detail pages, fund data/APIs (read only), scoring.
+      Evidence: P2: the company Compare page, the fund pages, the fund APIs and the score are not touched (the diff shows only lib/fundCompare548.ts, mf/compare548/Matrix.tsx, Panel.tsx, Page.tsx, styles/fundcompare751.css, lib/nav.ts, lib/pageHeader.ts).
+B1.10 [x] Done when: Page loads, search adds/removes funds, table and chart render for 2-4 funds.
+      Evidence: P2: measured on the local build against live data in all 4 views: the six groups, the new rows for 3 funds, the screenshots `cmp-rows`, `cmp-details`.
+B1.11 [x] Done when: Shareable URL restores the same comparison.
+      Evidence: P2: the shareable address restores the same three schemes in all 4 views.
+B1.12 [x] Done when: No existing page behaves differently.
+      Evidence: P2: full frontend suite 1,145 files, 10,107 passed, 1 skipped; the page name of /funds/compare is unchanged (wording544).
 
 ## C1. Remove default returns; show an empty input with a comma-separated hint (Sharpe and Sortino)
 
@@ -151,16 +163,26 @@ D1.8 [x] Done when: No 404s or broken links introduced.
 
 ## E1. Move Bulk & block deals out of News and filings into a new Markets page
 
-E1.1 [ ] Create a new page in the Markets section named "Block and Bulk Deals" (suggested route /markets/block-bulk-deals).
-E1.2 [ ] Add it as a Markets tab/menu entry with that name.
-E1.3 [ ] The page shows the same data the card shows today: bulk vs block summary bars with bought/sold totals, "Largest this week" list, and the full list of all trades (what "All 731" opens today).
-E1.4 [ ] Reuse the existing data source and components; no new data logic.
-E1.5 [ ] Remove the card from the News and filings page, with the layout closing up cleanly (no empty gap).
-E1.6 [ ] If a link or route for "All 731" exists, point it to the new page.
-E1.7 [ ] Do NOT touch: Everything else on News and filings (filings list, filters, tone scale logic), existing bulk/block data feeds.
-E1.8 [ ] Done when: New page reachable from Markets with the exact name.
-E1.9 [ ] Done when: Card no longer on News and filings and no blank space is left.
-E1.10 [ ] Done when: Numbers on the new page equal what the card showed.
+E1.1 [x] Create a new page in the Markets section named "Block and Bulk Deals" (suggested route /markets/block-bulk-deals).
+      Evidence: P2: new page /markets/block-bulk-deals, h1 "Block and Bulk Deals", breadcrumb Home › Markets › Block and Bulk Deals (measured in all 4 views); in the server's page list (seo.py) with its own title and description, and in FinLit AI's page list.
+E1.2 [x] Add it as a Markets tab/menu entry with that name.
+      Evidence: P2: "Block and Bulk Deals" in the Markets group after FII & DII (header menu, side menu, phone menu, All pages).
+E1.3 [x] The page shows the same data the card shows today: bulk vs block summary bars with bought/sold totals, "Largest this week" list, and the full list of all trades (what "All 731" opens today).
+      Evidence: P2: the page shows the card (bulk and block bars with Bought and Sold, Largest this week) and under it the full list of every trade that "All 747" opened (the same DealsDesk). Measured: 702 bulk trades, Bought ₹7,873 Cr, Sold ₹7,655 Cr; 45 block trades, ₹3,548 Cr each side; the three largest; 70 rows on the first page.
+E1.4 [x] Reuse the existing data source and components; no new data logic.
+      Evidence: P2: the card moved as it was (newsFilings/DealsSnap.tsx, the same markup and hooks: useDealSummary); the list is the same DealsDesk with the same /api/deals calls. No new data logic.
+E1.5 [x] Remove the card from the News and filings page, with the layout closing up cleanly (no empty gap).
+      Evidence: P2: the card is gone from the News & filings rail; the rail now holds Decode the filing, My names and How the feed is sorted with no gap (measured in all 4 views, screenshot `news-rail`).
+E1.6 [x] If a link or route for "All 731" exists, point it to the new page.
+      Evidence: P2: "All 747 →" on the card, "see deals" in the week overview, the deals tab of the News desk bar, the IPO page's link, FinLit AI's page link and the deal alerts all open /markets/block-bulk-deals; old addresses (/news?desk=deals&..., /deals?...) redirect there with their filters (measured: /news?desk=deals&q=MPHASIS&period=30d → /markets/block-bulk-deals?q=MPHASIS&period=30d).
+E1.7 [x] Do NOT touch: Everything else on News and filings (filings list, filters, tone scale logic), existing bulk/block data feeds.
+      Evidence: P2: the filings list, filters and tone logic are untouched; the deals feeds and /api/deals are untouched (deals.py changed only its alert links and docstring).
+E1.8 [x] Done when: New page reachable from Markets with the exact name.
+      Evidence: P2: reachable from Markets with the exact name (nav43, menusJson553, blockBulkDeals751.test.tsx).
+E1.9 [x] Done when: Card no longer on News and filings and no blank space is left.
+      Evidence: P2: the card is no longer on News & filings and the rail closes up (screenshots `news-rail`, `news-top` in all 4 views).
+E1.10 [x] Done when: Numbers on the new page equal what the card showed.
+      Evidence: P2: the new page's card reads the same summary endpoint as the old card (useDealSummary with no filter), so the numbers are the same figures: 747 deals, ₹7,873 / ₹7,655 Cr bulk, ₹3,548 Cr block at 17 Dec 2026, 6:36 pm IST.
 
 ## E2. Announcement type must follow the BSE website categories and sub-categories
 
@@ -230,3 +252,8 @@ the FAQ block sits after section 09 and after the fund page's disclaimer drop-do
 D-04. D1: F&O Academy leaves the Learn menu (side menu, header menu, phone menu, All pages, footer, all built from the one Learn group) and the
 Learn hub. Its pages stay, and typing its name in the site search still finds it (the same as the XIRR calculator, task #484), since search is
 outside the Learn section.
+D-05. E1: the News desk bar keeps its "Bulk & block deals" tab with its count, but it now opens the new Markets page instead of drawing the
+desk inside News & filings (the card and the list live in one place). The News lead sentence "Bulk and block deals now live here too." is
+removed because it is no longer true. Old addresses keep working: they redirect with their filters.
+D-06. B1.6: the menu entry uses the spec's words "Compare funds"; the page keeps the name task #544 gave it ("Mutual fund compare") in the
+page header, feedback and FinLit AI, so no other page's wording changes. The new rows are facts (unranked), the same as exit load already is.

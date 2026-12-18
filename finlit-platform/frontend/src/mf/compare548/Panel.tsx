@@ -106,6 +106,12 @@ export function Panel(p: PanelProps) {
     {r.k === "aum" && <><Hd title="Fund size" k="aum" /><Bars funds={f} get={(x) => x.aum} fmt={(v) => `₹${nf(v, 0)} Cr`} label="Fund size" sort leadWord={null} extra={(x) => (x.aum.asOf ? `As of\t${dateIN(x.aum.asOf)}` : null)} /></>}
     <Hd title="Exit load" /><div className="mfc-exits">{f.map((x) => <span key={x.code}><FName f={x} /><small>{x.exit.v ?? <>Not in our data: {x.exit.why}</>}</small></span>)}</div></>;
   else if (r.viz === "hold") body = <HoldPanel picked={f} overlap={p.overlap} />;
+  // task #751 B1: the fund details side by side, in words, each with its date or reason (nothing to chart)
+  else if (r.viz === "about") body = <><Hd title="Fund details" right={<span className="mfc-tiny">as on each fund’s page</span>} />
+    <div className="mfc-exits mfc-about751">{f.map((x) => { const nav = rowOf("nav").get(x);
+      return <span key={x.code}><FName f={x} /><small>{x.category || "No category on file"}</small>
+        <small>NAV {nav.v != null ? <>{rowOf("nav").fmt(nav.v, x)}{nav.asOf ? `, ${dateIN(nav.asOf)}` : ""}</> : <>not in our data: {nav.why}</>}</small>
+        <small>Fund manager: {x.mgr.v ?? <>not in our data yet: {x.mgr.why}</>}</small></span>; })}</div></>;
   return (
     <aside className="mfc-cpanel" aria-label="Chart" aria-live="polite">
       <div className="mfc-pin">

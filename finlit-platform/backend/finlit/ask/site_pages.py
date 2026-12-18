@@ -98,12 +98,12 @@ PAGES: Tuple[Page, ...] = (
          "daily net buying and selling by foreign and domestic institutions, with month and period totals, and NSDL's fortnightly FPI flows by sector",
          (R("/api/flows", rows=30), R("/api/flows/sectors", rows=30)),
          r"\b(fii|dii|fpi|foreign (?:investors?|institutions?)|domestic institutions?|institutional (?:flows?|buying|selling))\b", (r"^/fii-dii/?$",)),
-    Page("deals", "Bulk and block deals", "/ipo",
+    Page("deals", "Block and Bulk Deals", "/markets/block-bulk-deals",   # task #751 E1: the deals' own Markets page (they were on the News page)
          "NSE's bulk, block and short-selling deals of the last days, at a glance and trade by trade; with symbol, every deal in one share; with id, "
          "every deal by one client",
          (R("/api/deals/summary", days="7"), R("/api/deals", days="7", q="{query}", rows=40), R("/api/deals/stock/{symbol}", needs="symbol", rows=40),
           R("/api/deals/client/{id}", needs="id", rows=40)),
-         r"\b(bulk deals?|block deals?|short[- ]sell\w*|who bought|who sold|big investors? (?:bought|sold))\b", (r"^/deals/?$",), "the client's name"),
+         r"\b(bulk deals?|block deals?|short[- ]sell\w*|who bought|who sold|big investors? (?:bought|sold))\b", (r"^/deals/?$", r"^/markets/block-bulk-deals/?$"), "the client's name"),
     Page("ipo", "IPOs", "/ipo/{id}",
          "upcoming, open and recent IPOs with price band, dates and size, every past IPO's listing gain against its grey-market premium (GMP); with id, "
          "one IPO in full",

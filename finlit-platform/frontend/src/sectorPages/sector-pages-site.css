@@ -20,3 +20,19 @@
 .shell-main > #content.sector-pages { padding-left: 2px; padding-right: 22px; padding-bottom: 20px; }
 @media (max-width:1100px) { .shell-main > #content.sector-pages { padding-right: 14px; } }
 @media (max-width:860px) { .shell-main > #content.sector-pages { padding: 12px 14px 20px; } }
+
+/* Send-back of 18 Dec 2026 (CHECKLIST H-6, the same kinds of fault at 1440 / 1024 / 768 / 390):
+   1. Inside a sector's Size filter now has a fourth chip (Micro, H-1); its group kept to one line and ran out of the card at 390 px. The group wraps
+      on a phone, with its "Size" label on the first line beside "All".
+   2. Sector Rotation, Full table, an opened sector: from 1100 px down the panel has two columns and "Its industries, by rank" sat alone at half width
+      in the second row, so at 768 px its names were cut ("Telecommu…") under the box pill. When it is alone in its row it takes the whole row, as the
+      pack itself does on a phone, and a name that still does not fit wraps instead of being cut. The key figures' notes above it ("went against
+      the 6-month direction") wrap too, as they already do on a phone, instead of ending in "…". */
+@media (max-width:640px) {
+  :is(#content.sector-pages) .chgrp { flex-wrap: wrap; row-gap: 6px; }
+}
+@media (max-width:1100px) {
+  :is(#content.sector-pages,#sp-layer) .rxg>.rxc:last-child:nth-child(odd) { grid-column: 1/-1; }
+  :is(#content.sector-pages,#sp-layer) .rxkn { white-space: normal; overflow: visible; line-height: 17px !important; }
+  :is(#content.sector-pages,#sp-layer) .rxk4 em { white-space: normal; overflow: visible; }
+}
