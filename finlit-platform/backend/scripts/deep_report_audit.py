@@ -368,6 +368,23 @@ def bases_rest(doc: Dict[str, Any], facts: Any) -> List[str]:
     return out
 
 
+def depth_warnings(doc: Dict[str, Any], facts: Any) -> List[str]:
+    """Task #766 (the comparison's items 1, 6 and 7; STANDARD.md "Deeper than the comparison's list"): warnings until A3 makes them rules."""
+    out = []
+    k = facts.get("kpis") or {}
+    if k.get("companies") and not re.search(r"<caption>[^<]*(?:KPI|operating figures)", " ".join(s.get("body_html") or "" for s in doc["sections"]), re.I):
+        out.append("warn: the fact file holds KPIs from filings but the report has no KPI table (STANDARD.md item 1, 6)")
+    cos = next((s.get("body_html") or "" for s in doc["sections"] if s["key"] == "cos"), "")
+    named = {html.unescape(x) for x in re.findall(r'href="/stocks/([^"]+)"', " ".join(s.get("body_html") or "" for s in doc["sections"]))}
+    cs = facts.get("companies") or []
+    if cos.count("<h3") < min(15, len(cs)):
+        out.append(f"warn: {cos.count('<h3')} company snapshots, the standard asks for {min(15, len(cs))} (item 7)")
+    missing = [c["symbol"] for c in cs if (c.get("market_cap") or 0) >= 10000 and c["symbol"] not in named]
+    if missing:
+        out.append(f"warn: {len(missing)} companies worth ₹10,000 Cr or more have no line in the report: {', '.join(missing[:8])}{' …' if len(missing) > 8 else ''} (item 7)")
+    return out
+
+
 def nested(doc: Dict[str, Any]) -> List[str]:
     """A live figure mark inside another (the converter run twice over a marked report) fills wrongly: an error."""
     return [f"{s['key']}: a live figure mark inside another mark (run scripts/deep_report_live.py with --fresh)"
@@ -390,6 +407,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     live_errors, marks = live_marks(doc, facts)
     errors += live_errors
     errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc)
+    warns += depth_warnings(doc, facts)
     if not marks:
         warns.append("warn: no live figure marks: its prices and returns stay as written (scripts/deep_report_live.py marks them)")
     stats = {"sections": len(doc["sections"]), "live_marks": marks, "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),

@@ -27,6 +27,7 @@ import re
 import statistics
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -150,6 +151,27 @@ def fetch_financials(base: str, symbols: List[str], prepare: List[str]) -> Dict[
 def q_rows(f: Dict[str, Any]) -> Any:
     q = ((f.get("quarterly") or {}).get("pl") or {})
     return q.get("periods") or [], q.get("rows") or {}
+
+
+KPI_KEY = {"Banks": "banks", "Cement & Cement Products": "cement", "IT - Software": "it", "Pharmaceuticals & Biotechnology": "pharma",
+           "Automobiles": "autos"}      # task #763's industries (finlit/ask/kpis.py INDUSTRY)
+
+
+def kpis_of(base: str, industry: str) -> Dict[str, Any]:
+    """Task #766 (the comparison's items 1 and 6): each company's operating figures from its own filings, as task #763 keeps them (each value with
+    its document, page and quote). Never worked out here; when FinLit cannot give them yet, the reason is recorded so the writer says so."""
+    key = KPI_KEY.get(industry)
+    if not key:
+        return {"status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"}
+    try:
+        got = get(base, f"/api/kpis/industry/{key}", tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": f"not available: /api/kpis/industry/{key} answered {exc.code} (task #763 not live, or the route needs a sign-in)"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    rows = [c for c in (got.get("companies") or []) if c.get("values")]
+    return {"status": "ok" if rows else "no values read yet", "source": f"{base}/api/kpis/industry/{key}", "measures": got.get("measures") or [],
+            "companies": rows, "rule": "Each figure is the company's own, from the document and page given with it; quote it with its period and source."}
 
 
 def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) -> Dict[str, Any]:
@@ -297,7 +319,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's "
                      "last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. "
                      "'measures' says what each results line means for this industry: use its words.",
-            "measures": measures.of(industry), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
+            "measures": measures.of(industry), "kpis": kpis_of(base, industry), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
 def main() -> None:

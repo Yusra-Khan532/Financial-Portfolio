@@ -281,3 +281,19 @@ async def test_the_page_date_is_the_date_of_the_figures_it_shows(app):  # noqa: 
         assert r.status_code == 200 and r.json()["as_of"] == "2026-12-19"
     async with st.pool.acquire() as conn:
         await conn.execute("DELETE FROM doc_figures")
+
+
+# ------------------------------------------------------------------------------------------------ the comparison's top-10 list (STANDARD.md)
+def test_the_fact_builder_never_guesses_kpis_and_the_audit_warns_where_the_standard_asks_for_more(monkeypatch):
+    facts = _load("deep_report_facts")
+    assert "no KPI list" in facts.kpis_of("https://example.invalid", "Textiles")["status"]
+
+    def refused(*a, **k):
+        raise OSError("offline")
+    monkeypatch.setattr(facts, "get", refused)
+    assert facts.kpis_of("https://example.invalid", "Banks")["status"].startswith("not available")
+    audit = _load("deep_report_audit")
+    doc, f = _report(BANKS), _facts(BANKS)
+    warns = audit.depth_warnings(doc, dict(f, kpis={"companies": [{"symbol": "HDFCBANK", "values": {"casa": 1}}]}))
+    assert any("KPI table" in w for w in warns) and any("₹10,000 Cr" in w for w in warns)
+    assert not any("KPI table" in w for w in audit.depth_warnings(doc, dict(f, kpis={"status": "not available"})))

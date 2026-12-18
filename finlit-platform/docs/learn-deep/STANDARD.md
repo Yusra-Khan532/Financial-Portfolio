@@ -68,6 +68,19 @@ Every mistake the team found came from a figure whose basis the fact file did no
 - **One date.** The page's date is the date of the figures it shows (the night's, else the written date); every "(prices of …)" and date mark is the fact file's date.
 - **Charts and length (decided in task #766):** no charts yet (a chart is its own feature, with its own data and accessibility checks; proposed as its own task); length stays 5,500–7,000 words of prose (the pilot reports run 7,000–7,200 words of prose, 8,600–9,300 with tables), because the page already offers "Answers only · 2 min" and the Quick view for a short read.
 
+### Deeper than the comparison's list (task #766, the owner's addition of 18 Dec 2026)
+The team listed ten things another site's reports carry that FinLit's did not. FinLit never copies or extracts another site's text or figures; each item is a rule filled only from FinLit's own data, official data and the companies' filings, or it waits for that data. Status as of task #766:
+| # | What | Rule | Status |
+|---|---|---|---|
+| 1, 6 | Per-company KPIs and operating figures (banks: CASA, GNPA, NNPA, PCR, CAR, credit cost; cement: volume, EBITDA per tonne; IT: constant-currency growth, deal wins, headcount; pharma: US/India, R&D; autos: volumes, EV share) | the fact builder copies `company_kpis` (task #763: each value with its document, page and quote) into `kpis`; where the fact file holds KPIs for an industry, the report carries a KPI table, each figure with its period and source document | **waits for #763** (PR #1732 open; its route needs a sign-in). The fact builder already asks for it and records `kpis.status` when it cannot read it; the audit warns when a fact file has KPIs and the report has no KPI table |
+| 2 | Adjusted profit beside reported | only where a filing states the one-off (amount, quote, document, page); FinLit never works out an "adjusted" figure itself | rule in force; the pilot reports name one-offs only from the pack's dated company statements |
+| 3 | Management commentary and guidance | quoted from a transcript or presentation with document, date and page, as "the company said"; never FinLit's forecast | rule in force; filled once A2/#763 keeps the passages with their page |
+| 4 | A section on the industry's defining issue | one extra industry-specific section (`<h3>` sub-headings inside "Growth drivers" or "Risks", or its own section after "Policy"), chosen from filings and official data, with its evidence | rule in force for A3; the pilot's drivers and risks already carry each industry's main issue |
+| 5, 8 | A regulation's estimated impact; cost sensitivity | only as history: "when X moved by Y in <period>, margins moved by Z", from FinLit's results data; never an estimate of what will happen | rule in force; nothing forecast in the pilot |
+| 7 | More mid-size and new companies profiled | at least 15 company snapshots (all companies when fewer), and every company worth ₹10,000 Cr or more not profiled gets a line in a "the next largest" table (value, P/E, latest revenue growth, link) | rule for A3; the audit warns until then (measured on the pilot: Banks 6, Pharma 26 and IT 1 such companies without a line; Autos has 14 snapshots) |
+| 9 | Segment outlook for the coming year | not as a forecast; allowed only as a table of what each company's management said about the next year, quoted and dated | rule for A3 (needs the commentary of item 3) |
+| 10 | A contents panel down the side on desktop; share buttons | a page feature, not report text: proposed as its own task (the section bar already lists every section) | left to its own task |
+
 After a deploy, `python scripts/deep_report_live_check.py` reads each deep report live as a visitor and compares its sections with its file (a held section is named); an administrator sees the held sections and the check results that hold them in `GET /api/admin/learn/held`.
 
 ## Live figures (task #764, plan A5, 18 Dec 2026)
