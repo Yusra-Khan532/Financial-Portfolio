@@ -509,10 +509,11 @@
 /* Task #751 A4 / E3: the "Hide ▴" of an opened panel in the colour of the questions line's "Show ▾" (styles/ai-top.css .pfq-card .pfq-show). */
 :root { --ui-t751-show: #0E6471; }
 :root[data-theme="dark"] { --ui-t751-show: #7CC7D2; }
-:root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }
-
 /* Task #779 (FinLit AI plan D17): the series colours of the charts under a FinLit AI answer (styles/ask-charts.css), in a colour-blind-safe order,
    checked with the data-viz palette validator (lightness band, chroma, CVD separation, normal-vision floor, contrast): light = --chart-1, --chart-4,
    --chart-2 on #FFFFFF; dark #3B82F6, #D97706, #0D9488 on #121317 (the dark --chart-1/4/2 are too light for the band). */
 :root { --ui-achart-1: var(--chart-1); --ui-achart-2: var(--chart-4); --ui-achart-3: var(--chart-2); }
 :root[data-theme="dark"] { --ui-achart-1: #3B82F6; --ui-achart-2: #D97706; --ui-achart-3: #0D9488; }
+
+:root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }
+

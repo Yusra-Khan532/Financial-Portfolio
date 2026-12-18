@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEven
 import { Link } from "react-router";
 import { axis, fmtValue, type AskChart as Chart } from "../lib/askCharts";
 import { fmtDate } from "../lib/format";
+import { ChartZoom } from "./ChartZoom";
 import "../styles/ask-charts.css";
 
 const H = 180, PAD = { top: 10, right: 12, bottom: 24, left: 56 };
@@ -68,6 +69,7 @@ export function AskChart({ chart, onLeave }: { chart: Chart; onLeave?: () => voi
           {chart.series.map((s, k) => <li key={s.name}><i className={`achart-sw achart-c${k + 1}${chart.kind === "line" ? " achart-sw-line" : ""}`} aria-hidden="true" />{s.name}</li>)}
         </ul>
       )}
+      <ChartZoom label={chart.title}>{/* the site's shared enlarge arrow, as on every chart */}
       <div className="achart-box" ref={box}>
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${chart.title}. ${chart.series.map((s) => `${s.name}: ${fmtValue(s.values[s.values.length - 1] ?? null, chart.unit)} in ${chart.x[n - 1]}`).join("; ")}.`}>
           {ax.ticks.map((t) => (
@@ -112,6 +114,7 @@ export function AskChart({ chart, onLeave }: { chart: Chart; onLeave?: () => voi
           </div>
         )}
       </div>
+      </ChartZoom>
       <details className="achart-table">
         <summary>See the figures</summary>
         <div className="achart-scroll">
