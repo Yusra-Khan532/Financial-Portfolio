@@ -14,6 +14,7 @@ import { ipoLists } from "../../../lib/fdNews";
 import { breadth, lvl, pct } from "../../../lib/fdMarket";
 import { MINUS } from "../../../lib/format";
 import { shortName } from "../../../lib/companyLabel";   // task 748 rework: no "Limited" in a one-line name
+import { useCo } from "../../../lib/fdNames";
 import type { WorldRow } from "../../../lib/worldRows";
 import type { Row } from "../../../lib/screener";
 import { Icon } from "../../../lib/icons";
@@ -25,7 +26,7 @@ import type { WeekData } from "./Week";
 
 const cls = (v: number | null | undefined) => (v == null || Math.abs(v) < 0.005 ? undefined : v > 0 ? "fd-up" : "fd-dn");
 const useWorld = () => useQuery<{ rows: WorldRow[] }>({ queryKey: ["global-markets"], queryFn: () => apiGet("/api/global-markets"), staleTime: 300_000, retry: 1 }).data?.rows;
-const label = (sym: string, name?: string | null) => (/^\d+$/.test(sym) && name ? name : sym);   // D-05 / U-08: a BSE code is never shown as a name
+// Task #748 (18 Dec, point 3): a chip names the company (no "Ltd"); the code and the full name are on hover. D-05 / U-08 kept: a BSE code is never a name.
 const signRs = (v: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}₹${Math.round(Math.abs(v)).toLocaleString("en-IN")}`;
 
 /** The header: "Updated 10:25 IST", the expand button (desktop) and the ⋯ menu. */
@@ -47,8 +48,10 @@ type Ctx = { money: MoneyData; week: WeekData; rows: readonly Row[]; onMoney: ()
 function Tile({ k, v, s, tip, off }: { k: string; v: ReactNode; s: ReactNode; tip?: string; off?: boolean }) {
   return <div className={"fd-btile" + (off ? " fd-btile-off" : "")}><span className="k">{k}{tip && <FdInfo text={tip} about={k} />}</span><b className="v">{v}</b><small className="s">{s}</small></div>;
 }
-const Chip = ({ sym, name, v }: { sym: string; name?: string | null; v: ReactNode }) => (
-  <Link className="fd-fchip" to={`/stocks/${encodeURIComponent(sym)}`}><b>{label(sym, name)}</b>{v}</Link>);
+function Chip({ sym, name, v }: { sym: string; name?: string | null; v: ReactNode }) {
+  const c = useCo()(sym, name);   // the price universe names an ETF or a share the row has no name for
+  return <Link className="fd-fchip" to={`/stocks/${encodeURIComponent(sym)}`} title={[c.full, c.code].filter(Boolean).join(" · ")}><b>{c.name}</b>{v}</Link>;
+}
 
 /** The four moments' content; `full` adds the four extra tiles of the full brief. */
 function useBrief({ money, week, rows }: Omit<Ctx, "onMoney">) {

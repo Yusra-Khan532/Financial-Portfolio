@@ -790,6 +790,37 @@ section, as-of date and access in each piece; the Learn docs join the same searc
   559 s (43 ms a piece, 13,277 windows); a search takes 15 to 60 ms by keywords.
 - Tests: `backend/tests/test_learn_760_pieces.py` (and `test_ownvec_759.py` for the vectors of the pieces).
 
+## Industry KPIs from filings (task #763, FinLit AI plan A2)
+
+A2 of `docs/finlit-ai/PLAN.md`: "per industry, the measures that matter, read from every results filing and presentation by the article writer
+(#620) and checked on their page ... plus cash flow, capex and net debt in rupees for all. Stored as a table by company, quarter and measure, with
+its page."
+
+- **The measures** (`ask/kpis.py MEASURES`): banks (deposits, advances, CASA, GNPA, NNPA, NIM, PCR, credit cost, CAR); cement (sales volume,
+  capacity, EBITDA per tonne, realisation); IT (constant-currency growth, deal wins, headcount, attrition, utilisation, revenue shares of North
+  America, Europe and India); pharma (US and India revenue, R&D spend and its share of revenue, ANDAs filed and pending); autos (vehicles sold in
+  all and by segment, exports, average selling price, EV share); and for every company cash flow from operations, capex and net debt, in crore.
+  A company's industry is NSE's (`company_classification.industry`): Banks, Cement & Cement Products, IT - Software, Pharmaceuticals &
+  Biotechnology, Automobiles (the five industries of the deep-report pilot).
+- **From filings** (job `doc-kpis`, newest first, at most 250 documents and $1.50 a day): each kept results filing, presentation and call
+  transcript of those companies is read with the article writer's page choice (the KPI pages first, about 24,000 tokens) for its industry's
+  measures. A value is kept only when its word-for-word quote is on its page (a quote on another page moves it there), its figure is printed
+  on that page and in the quote, its measure is its industry's, its unit is one the measure takes (lakh and billion become crore, bps become %,
+  lakh units become units), and its period is named ("Q2 FY27", "quarter ended September 30, 2026", "H1 FY27", "FY26") and falls before the
+  filing. A balance on 31 March is labelled with its quarter (Q4 FY26), so one balance is never listed twice. What is dropped is counted per
+  document, by reason (`doc_kpi_reads.checks`). The model is never asked to work anything out.
+- **From the statements**: cash flow from operations, capex (as a positive amount) and net debt (borrowings less cash) of every company for each
+  year of its stored yearly statements, made once a day with no model and no cost; a year missing a figure is left out.
+- **One value a period**: a results filing before a presentation before a call transcript before the statements, then the newest.
+- **Where it is read**: `search_documents` adds the KPIs of the (at most two) companies its best pages come from; `/api/learn/ai` adds the
+  industry's table (25 companies, each measure's latest value) to an industry doc's read; each value reads "34.1% (Q2 FY27) [Investor
+  presentation, 2026-10-18, p.2]", so FinLit AI cites it like a page and the figure check (task #762) finds it.
+  `/api/kpis/company/<symbol>` and `/api/kpis/industry/<key>` (signed-in members, the same for every plan) give the full rows with the document
+  and page; Console > FinLit AI shows the coverage (`/api/admin/kpis/coverage`).
+- **Decision** (task #763): the KPIs are read in their own pass, not inside the article writer's prompt. Folding them in would rewrite all 5,715
+  articles (the prompt version changes) to add figures that only the five industries need, and would mix two checks in one reply. The pass
+  uses the article writer's page reading, quote and figure checks, and its daily-cap pattern.
+- Tests: `backend/tests/test_kpis_763.py`, `frontend/src/components/admin/KpiCoverage.test.tsx`.
 ## Every figure checked against what the answer read (task #762, FinLit AI plan B4)
 
 B4 of `docs/finlit-ai/PLAN.md`: "the answer's figures traced to the tool results and documents of that answer (the audit's method, live); an

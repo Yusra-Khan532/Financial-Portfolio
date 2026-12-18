@@ -2,6 +2,7 @@
 // All: one row per asset class (value, today in ₹ and %, 1 year, share of total, its score, the short- and long-term trend words), a total row and
 // the summary bar, the Equity tab's filters and sorts, the signals and "Moved most today" (task #748, pack of 16 Dec 2026). Describes; never advises.
 import { SCORE_BANDS } from "./mfScore";
+import { coOf } from "./fdNames";   // task #748 (18 Dec): the Stock column sorts by the name it shows
 
 export type ClassKey = "eq" | "mf" | "etf";
 export type MoneyTab = "all" | ClassKey | "watch";
@@ -112,7 +113,7 @@ export const sectorsOf = (rows: readonly EqRow[]) => [...new Set(rows.map((r) =>
 /** The Equity table's sortable headers. */
 export type EqSortKey = "name" | "qty" | "value" | "today" | "prism" | "price";
 export function sortEq(rows: readonly EqRow[], key: EqSortKey, dir: 1 | -1): EqRow[] {
-  const v = (r: EqRow): number | string | null => key === "name" ? r.sym : key === "qty" ? r.qty ?? null : key === "value" ? r.value ?? null : key === "today" ? r.today : key === "price" ? r.price : r.prism;
+  const v = (r: EqRow): number | string | null => key === "name" ? coOf(r.sym, r.name).name : key === "qty" ? r.qty ?? null : key === "value" ? r.value ?? null : key === "today" ? r.today : key === "price" ? r.price : r.prism;
   return [...rows].sort((a, b) => {
     const x = v(a), y = v(b);
     if (x == null && y == null) return a.sym.localeCompare(b.sym);

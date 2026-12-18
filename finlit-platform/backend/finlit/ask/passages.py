@@ -491,6 +491,17 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
                 arts = await articles_for(conn, list(dict.fromkeys(p["link"] for p in got["pages"])), limit=2)
         except Exception:
             log.warning("passages: the articles could not be read", exc_info=True)
+    kpi_list: List[Dict[str, Any]] = []
+    if got["pages"] and store is not None:
+        try:     # task #763 (FinLit AI A2): the industry KPIs of the companies the best pages come from (at most two), each with its page
+            from . import kpis
+            async with store.pool.acquire() as conn:
+                for sym in list(dict.fromkeys(str(p.get("symbol") or "") for p in got["pages"] if p.get("symbol")))[:2]:
+                    c = kpis.compact_company(await kpis.for_company(conn, sym))
+                    if c["measures"]:
+                        kpi_list.append(c)
+        except Exception:
+            log.warning("passages: the KPIs could not be read", exc_info=True)
     learn: List[Dict[str, Any]] = []
     if len(query.strip()) >= 2 and hasattr(gw, "json"):
         try:     # task #760 (plan B2): the Learn docs join the same search: the best pieces of FinLit's sector and industry docs this member's plan opens
@@ -510,6 +521,9 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
         notes.append("articles: FinLit's article of each document the pages come from, in sections, every point checked word for word against its "
                      "page. Use them for the document's overview, guidance, segments and risks; cite a point as [<document>, <filed date>, p.<page>] "
                      "like a page.")
+    if kpi_list:
+        from .kpis import RULE as KPI_RULE
+        notes.append(KPI_RULE)
     if not got["pages"]:
         notes.append("No kept page matches; read_company_document reads a document whole, search_company_filings lists the filings by quarter.")
     if learn:
@@ -517,7 +531,7 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
                      "companies, with its as-of date), for context around the filings. Cite each by its cite line, never as a company filing; a "
                      "figure from the filing pages above wins over one from a Learn piece.")
     return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **({"articles": arts} if arts else {}),
-                **got, **({"learn": learn} if learn else {})},
+                **got, **({"kpis": kpi_list} if kpi_list else {}), **({"learn": learn} if learn else {})},
                source=SOURCE, routes=["/documents"], notes=notes)
 
 

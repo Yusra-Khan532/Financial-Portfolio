@@ -22,7 +22,8 @@ import { forYou, pct, yourGroups, type HeldShare, type YourGroup } from "../../.
 import type { StateKey } from "../../../lib/sectorHistory";
 import { nseName } from "../../../lib/groupNames";
 import { Icon } from "../../../lib/icons";
-import { codeLabel } from "../../../lib/fdWeek";
+import { useCo } from "../../../lib/fdNames";
+import { CoName } from "./CoName";   // task #748 (18 Dec): the company name first, the code on the small line
 import { alertSummary, bucketOf, BUCKETS, fired, groupAlerts, indMove, isNew, KIND_TAG, orderGroups, quarterOf, rankLine, stateRead, whenWord, type AGroup, type AKind, type AOrder, type Fired } from "../../../lib/fdAlerts";
 import { DrawerList, DrawerSearch, SeeAll, useFdDrawer } from "./Kit";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
@@ -95,7 +96,8 @@ function Chip({ k }: { k: StateKey | null }) {
 }
 
 const nameOf = (g: AGroup, h: Held) => (g.sym ? h.names.get(g.sym)?.name ?? null : null);
-const labelOf = (g: AGroup, h: Held) => (g.sym ? codeLabel(g.sym, nameOf(g, h)) : g.head);
+/** The panel row's small line: profit and revenue when the alert gives them, else its own line. */
+const lineOf = (x: AGroup) => (x.profit != null ? `Profit ${pc0(x.profit)}${x.rev != null ? ` · revenue ${pc0(x.rev)}` : ""}` : panelLine(x));
 const tagCls = (k: AKind) => "fd-tag fd-atag " + (k === "res" ? "a" : k === "ind" ? "b" : k === "mine" ? "g" : "");
 
 /** The panel's one line for a group without profit figures: an industry move as "Now <state> · Rank n of N industries", else the alert's line. */
@@ -127,7 +129,7 @@ function Detail({ g, h, onBack }: { g: AGroup; h: Held; onBack: () => void }) {
   return (
     <div className="fd-adt">
       <button type="button" className="fd-btn fd-sm" onClick={onBack} data-fd-first=""><span aria-hidden="true">← </span>All alerts</button>
-      <p className="fd-adt-h"><span className={tagCls(g.kind)}>{KIND_TAG[g.kind]}</span><b>{labelOf(g, h)}</b>{name && g.sym && name !== labelOf(g, h) && <small>{name}</small>}</p>
+      <p className="fd-adt-h"><span className={tagCls(g.kind)}>{KIND_TAG[g.kind]}</span>{g.sym ? <span className="fd-nm"><CoName sym={g.sym} name={name} /></span> : <b>{g.head}</b>}</p>
       <ul className="fd-adt-l">{g.items.map((f) => (
         <li key={f.id}><span className="fd-fa">{whenWord(f.at)}</span><b>{f.title}</b>{f.body && <span>{f.body}</span>}{f.link && <Link to={f.link}>Open <span aria-hidden="true">→</span></Link>}</li>))}</ul>
       {g.sym && <Link className="fd-hgo" to={`/stocks/${encodeURIComponent(g.sym)}`}>Company report <span aria-hidden="true">→</span></Link>}
@@ -137,13 +139,13 @@ function Detail({ g, h, onBack }: { g: AGroup; h: Held; onBack: () => void }) {
 
 /** The side panel: every alert, searchable, in groups by holding size (Biggest holding) or by day (Newest); a row opens its detail. */
 function AllAlerts({ groups, order, h, start }: { groups: AGroup[]; order: AOrder; h: Held; start?: string }) {
-  const [sel, setSel] = useState<string | null>(start ?? null);
+  const [sel, setSel] = useState<string | null>(start ?? null), co = useCo();
   const g = sel ? groups.find((x) => x.key === sel) : undefined;
   if (g) return <Detail g={g} h={h} onBack={() => setSel(null)} />;
   const rows = groups.map((x) => ({ key: x.key, group: order === "held" ? bucketOf(x.sym ? h.value.get(x.sym) : undefined) : whenWord(x.at),
-    search: [x.sym, nameOf(x, h), x.head, KIND_TAG[x.kind]].filter(Boolean).join(" "),
+    search: [x.sym, nameOf(x, h), x.sym ? co(x.sym, nameOf(x, h)).full : null, x.head, KIND_TAG[x.kind]].filter(Boolean).join(" "),
     node: <button type="button" className="fd-arow" onClick={() => setSel(x.key)}><span className={tagCls(x.kind)}>{KIND_TAG[x.kind]}</span>
-      <span className="fd-an2"><b>{labelOf(x, h)}</b><small>{x.profit != null ? `Profit ${pc0(x.profit)}${x.rev != null ? ` · revenue ${pc0(x.rev)}` : ""}` : panelLine(x)}</small></span>
+      <span className="fd-an2">{x.sym ? <CoName sym={x.sym} name={nameOf(x, h)} line={lineOf(x)} /> : <><b>{x.head}</b><small>{lineOf(x)}</small></>}</span>
       <span className="fd-fa">{whenWord(x.at)}</span><span aria-hidden="true">›</span></button> }));
   if (order === "held") rows.sort((a, b) => BUCKETS.indexOf(a.group as (typeof BUCKETS)[number]) - BUCKETS.indexOf(b.group as (typeof BUCKETS)[number]));
   return <DrawerList rows={rows} placeholder="Search alerts by stock or what happened" noun="alerts" />;
@@ -188,7 +190,7 @@ export function AlertsBody({ d, h }: { d: AlertsData; h: Held }) {
             <tbody>{list.slice(0, SHOW).map((g) => (
               <tr key={g.key} className="fd-clk" tabIndex={0} onClick={() => open(g.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(g.key); } }}>
                 <td className="l"><span className={tagCls(g.kind)}>{KIND_TAG[g.kind]}</span></td>
-                <td className="l"><span className="fd-nm"><b>{labelOf(g, h)}</b>{nameOf(g, h) && <small title={nameOf(g, h) || undefined}>{nameOf(g, h)}</small>}</span></td>
+                <td className="l"><span className="fd-nm">{g.sym ? <CoName sym={g.sym} name={nameOf(g, h)} /> : <b>{g.head}</b>}</span></td>
                 <td className="l"><What g={g} /></td>
                 <td className="fd-hs"><Hold g={g} h={h} /></td>
                 <td className="fd-fa">{whenWord(g.at)}</td>
