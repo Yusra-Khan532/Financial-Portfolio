@@ -1414,6 +1414,56 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P11-D report (18 Dec 2026):* 2 replies posted from the FinLit channel (@FinlitVentures). Each starts "From the FinLit team:", names Screener and Tickertape as well, and has no link.
+    - **Posted:**
+      - under "How I Create Scanners To Identify 100X Growth Stocks?" (Investing With Upsurge), answering the comment "VALUE SCREENER";
+      - under "MASTER Fundamental Analysis in 10 Simple steps!" (Vikas Agrawal), answering a request for a fundamental screener video.
+    - **Skipped, with the reason:**
+      - a momentum or reversal screen: FinLit is not described as having one;
+      - requests for a creator's own scripts or app;
+      - complaints about another site's prices;
+      - discussions that asked for nothing;
+      - a US channel;
+      - comments older than 6 months.
+      - Only 2 of the 4 allowed replies were used.
+    - **Not checked:** whether the replies show when signed out. The 25 Dec follow-up checks it.
+
+
+### P1-D. Search Console: ask Google to recrawl 10 pages it has not seen working
+
+Given on 18 Dec 2026 after P1-C. Each address was checked as Googlebot first, and all answered 200. There are no /stocks/ or /ipo/ pages until tasks #757 and #758 are live.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to the Google account that owns FinLit's Search Console. Today you ask Google to recrawl 10 pages that it last saw as missing or has not fetched yet. All 10 answer normally today (checked 18 Dec 2026, 06:30 IST).
+
+RULES (follow all of them):
+1. Use only URL Inspection, "Test live URL" and "Request indexing", and only for the 10 addresses below. Change no setting, remove nothing, validate nothing.
+2. For each address: first run "Test live URL". Only if the live test says "URL is available to Google" (or "Page can be indexed"), click "Request indexing". If the live test shows any problem, do not request; copy the problem word for word.
+3. If Google says the daily quota is reached ("Quota exceeded" or similar), stop and report which addresses are left.
+4. Never type or paste passwords, codes or keys. If a login or code appears, stop and let me do it.
+5. Keep a numbered log. End with the FINAL REPORT.
+
+THE 10 ADDRESSES (in this order):
+1. https://finlitventures.com/learn  (Search Console still lists it as 404 from 30 Nov; it loads today)
+2. https://finlitventures.com/companies/0-9
+3. https://finlitventures.com/companies/d
+4. https://finlitventures.com/companies/f
+5. https://finlitventures.com/companies/g
+6. https://finlitventures.com/companies/l
+7. https://finlitventures.com/companies/o
+8. https://finlitventures.com/etfs/NIFTYBEES
+9. https://finlitventures.com/etfs/SBIGOLD
+10. https://finlitventures.com/etfs/HDFCGOLD
+(Addresses 2 to 10 are "Discovered - currently not indexed". Do not request any /stocks/ or /ipo/ page today: fixes for those go live first.)
+
+For each address, record from URL Inspection before testing: the current status line ("URL is not on Google", "URL is on Google", and so on) and the reason shown. After the live test: "Page fetch", "Indexing allowed?", "User-declared canonical", and the page's screenshot result if shown (blank or not). Then whether "Request indexing" was clicked and the message Google showed ("Indexing requested" or other), word for word.
+
+FINAL REPORT (plain text):
+- One line per address: status before | live test result | requested yes/no | Google's message.
+- Any address skipped and why; any quota message.
+- Anything that looked wrong or unexpected, word for word.
+```
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
