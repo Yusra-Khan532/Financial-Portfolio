@@ -7,7 +7,7 @@ from finlit.learn.unlisted import _quote_has  # noqa: E402
 
 
 def test_written_forms_are_found():
-    assert _quote_has("a loss of Rs.1953 crore", 1953)
+    assert _quote_has("a loss of Rs.1953 crore", -1953)        # a loss reads as negative (#792 sign rule)
     assert _quote_has("crude steel 152.180 MT", 152.18)
     assert _quote_has("₹2,43,124 Cr", 243124)
     assert _quote_has("PAT −1,697.8", -1697.8)
