@@ -1,0 +1,14 @@
+/* Task #751 E3 (Chinmay Jain, 16 Dec 2026, the change spec): on /timeline (News sentiments) the tone scale card is the first block under the page's
+   header, open on arrival, with "Hide ▴"; folded it is one line, "The tone scale · Show ▾". On a wide screen its four rows sit two by two so the card
+   stays short. The questions card below is alone now and takes the whole width. Scoped to .ns-root. */
+.ns-root .ns-help.ns-help751 { grid-template-columns: minmax(0, 1fr); }
+.ns-root .ns-scale751.is-folded { padding: 0 var(--ns-s5); }
+.ns-root .ns-scale751__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ns-s4); }
+.ns-root .ns-scale751__head .ns-h2 { margin-bottom: 0; }
+.ns-root .ns-scale751__rows { display: grid; gap: var(--ns-s3); }
+@media (min-width: 1100px) { .ns-root .ns-scale751__rows { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ns-s6); } }
+.ns-root .ns-scale751__act { flex: none; min-height: 0; padding: 4px 2px; margin: -4px -2px; border: 0; background: none; cursor: pointer; font: 700 var(--fs-14) var(--sans); color: var(--ui-t751-show); }
+.ns-root .ns-scale751__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--ns-s3); width: 100%; min-height: 44px; padding: 14px 0; margin: 0;
+  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ns-root .ns-scale751__bar .ns-h2 { margin-bottom: 0; }
+.ns-root .ns-scale751__act:focus-visible, .ns-root .ns-scale751__bar:focus-visible { outline: 2px solid var(--ns-acc); outline-offset: 2px; }

@@ -45,8 +45,10 @@ const ID = (g: string) => (g === "portfolio" ? "mine" : g);   // the pack's "por
 const T544 = (s: string) => s.replace(/\bIPOs\b/g, "IPO").replace(/^Funds$/, "Mutual funds");
 const NAME = (n: string) => T544(({ "Company timeline": "News sentiments", "Concall Monitor": "Concall monitor" } as Record<string, string>)[n] ?? n);   // task #542: sentence case
 /** Task #484 (team, 1 Dec 2026, after the pack: "remove this calculator from here"): the XIRR calculator is off every menu; search still finds it. */
-const OFF_MENU = new Set(["/xirr-calculator"]);
-const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe");
+/** Task #751 D1 (Chinmay Jain, the change spec: "Remove F&O Academy from the Learn menu"): F&O Academy is off every menu and Learn's line no longer
+ *  names F&O lessons; the page keeps its address and search still finds it. */
+const OFF_MENU = new Set(["/xirr-calculator", "/learn/fno-academy"]);
+const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe").replace("Glossary, F&O lessons, bookmarks", "Glossary, bookmarks");
 /** Pages added to the menus after the pack, each by its own task: task #535 (5 Dec 2026) adds the News Journal under News & filings. */
 const ADDED = new Set(["/news/journal", "/sip-pulse", "/world/sources", "/world/gauges", "/world/markets", "/learn", "/learn#industries", "/learn#economy"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources; task #581: FinLit gauges; task #588: World markets; task #640: the three Learn docs rows
 /** Task #553 (header-menus.json, 6 Dec 2026, after the pack): Sector Pulse and Sector Rotation moved from Markets & economy to their own Sectors group
@@ -119,7 +121,9 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     expect([tl.label, tl.sub, MENU_NEW.has(tl.to)]).toEqual([NAME(packTl.name), packTl.info, packTl.badge === "new"]);
   });
   it("51 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added; task #581: FinLit gauges added; task #588: World markets added), 53 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
-    expect(PAGES).toHaveLength(54);   // task #640: the three Learn docs rows
+    expect(PAGES).toHaveLength(53);   // task #640: the three Learn docs rows; task #751 D1: F&O Academy off the menus
+    expect(PAGES.some((p) => p.to === "/learn/fno-academy")).toBe(false);
+    expect(SEARCHABLE.some((p) => p.to === "/learn/fno-academy")).toBe(true);   // task #751 D1: off the menus, still found by search
     expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Sector and industry docs", "Markets today", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges", "News Journal", "SIP Pulse", "Sector and economy docs"]);
     expect(PAGES.some((p) => p.to === "/xirr-calculator")).toBe(false);
     expect(SEARCHABLE).toHaveLength(56);
@@ -312,7 +316,7 @@ describe("All pages (Part E)", () => {
     const learn = screen.getByRole("button", { name: "Learn" });
     fireEvent.click(learn);
     expect(learn.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByRole("group", { name: "Learn" }).querySelectorAll("a")).toHaveLength(6);   // task #640: Sector and economy docs first   // founder, 6 Dec 2026: Insights & blog is listed with no posts too
+    expect(screen.getByRole("group", { name: "Learn" }).querySelectorAll("a")).toHaveLength(5);   // task #640: Sector and economy docs first; task #751 D1: F&O Academy off   // founder, 6 Dec 2026: Insights & blog is listed with no posts too
     expect(JSON.parse(sessionStorage.getItem(OPEN_SECTIONS_KEY)!)).toEqual(["learn"]);   // for this visit only
     expect(localStorage.getItem(ALL_PAGES_KEY)).toBe("open");                              // per device
     expect(all.querySelector(".nv-find")!.textContent).toContain("Find a page");
