@@ -1,0 +1,609 @@
+{
+ "doc_id": "A-M-healthcare",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "intas",
+   "name": "Intas Pharmaceuticals",
+   "cin": null,
+   "basic_industry": "Pharmaceuticals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "An Ahmedabad drugmaker, the flagship of the Chudgar Group, selling branded medicines in India and generics abroad through Accord Healthcare; ICRA names it India's sixth-largest domestic formulations company.",
+   "aliases": [
+    "Intas Pharmaceuticals Limited",
+    "Intas"
+   ],
+   "site": null
+  },
+  {
+   "key": "hetero",
+   "name": "Hetero Labs",
+   "cin": null,
+   "basic_industry": "Pharmaceuticals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The Hyderabad flagship of the Hetero Group, making active ingredients and finished medicines; its shares are held by its promoters and their associates.",
+   "aliases": [
+    "Hetero Labs Limited",
+    "Hetero"
+   ],
+   "site": null
+  },
+  {
+   "key": "macleods",
+   "name": "Macleods Pharmaceuticals",
+   "cin": null,
+   "basic_industry": "Pharmaceuticals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Mumbai drugmaker promoted by the Bawri family, strong in acute medicines such as anti-infectives in India, with nine plants and growing overseas sales.",
+   "aliases": [
+    "Macleods Pharmaceuticals Limited",
+    "Macleods"
+   ],
+   "site": null
+  },
+  {
+   "key": "serum",
+   "name": "Serum Institute of India",
+   "cin": null,
+   "basic_industry": "Pharmaceuticals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Pune vaccine maker promoted by the Poonawalla Group, one of the world's largest producers of measles and DTP vaccines.",
+   "aliases": [
+    "Serum Institute of India Private Limited",
+    "Serum Institute"
+   ],
+   "site": null
+  },
+  {
+   "key": "biological_e",
+   "name": "Biological E",
+   "cin": null,
+   "basic_industry": "Pharmaceuticals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Hyderabad maker of vaccines and medicines, founded in 1953 and held entirely by its promoters and their associate firms.",
+   "aliases": [
+    "Biological E. Limited",
+    "Biological E Limited"
+   ],
+   "site": null
+  },
+  {
+   "key": "sahrudaya",
+   "name": "Sahrudaya Health Care Private Limited",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Medicover AB (Sweden), through ABC Medicover Holdings BV; agreed on 6 Aug 2026 to sell it to KKR",
+   "what": "Runs Medicover's hospitals in India: 24 hospitals in Telangana, Andhra Pradesh and Maharashtra.",
+   "aliases": [
+    "Medicover Hospitals India",
+    "Sahrudaya Health Care",
+    "SHPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "agilus",
+   "name": "Agilus Diagnostics Limited",
+   "cin": null,
+   "basic_industry": "Healthcare Service Provider",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Fortis Healthcare Limited (listed)",
+   "what": "The diagnostics arm of the Fortis group (formerly SRL): pathology labs and collection centres that run medical tests.",
+   "aliases": [
+    "Agilus",
+    "SRL Diagnostics"
+   ],
+   "site": null
+  },
+  {
+   "key": "healthium",
+   "name": "Healthium Medtech Limited",
+   "cin": null,
+   "basic_industry": "Medical Equipment & Supplies",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Quinag Acquisition (FDI) Limited, 100% held by KKR since Sep 2024 (99.94% of Healthium)",
+   "what": "Makes surgical sutures, needles and other surgical and infection-prevention products, sold in India and exported.",
+   "aliases": [
+    "Healthium"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "intas",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 20855.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+   "page": 2,
+   "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+  },
+  {
+   "company": "intas",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1528.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+   "page": 4,
+   "quote": "IPL – Consolidated … FY2025 … PAT … 1,528.0"
+  },
+  {
+   "company": "intas",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA)",
+   "period": "Apr–Jun 2025 (Q1 FY2026)",
+   "period_end": "2025-06-30",
+   "value": 5778.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+   "page": 2,
+   "quote": "generated an operating income of Rs. 5,778.2 crore in Q1 FY2026 with a YoY growth of around 16%"
+  },
+  {
+   "company": "intas",
+   "measure": "revenue_growth",
+   "label": "Operating income growth, year on year (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 6,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+   "page": 2,
+   "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+  },
+  {
+   "company": "hetero",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (CareEdge, unaudited)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 16403.96,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130902_Hetero_Labs_Limited.pdf",
+   "page": 5,
+   "quote": "Brief Consolidated Financials (₹ crore) … March 31, 2025 (UA) … Total operating income … 16403.96"
+  },
+  {
+   "company": "hetero",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (CareEdge, unaudited)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1856.19,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130902_Hetero_Labs_Limited.pdf",
+   "page": 5,
+   "quote": "Brief Consolidated Financials (₹ crore) … March 31, 2025 (UA) … PAT … 1856.19"
+  },
+  {
+   "company": "hetero",
+   "measure": "revenue_growth",
+   "label": "Total operating income growth, year on year (CareEdge)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 13,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130902_Hetero_Labs_Limited.pdf",
+   "page": 1,
+   "quote": "with total operating income (TOI) growing by ~13% year-on-year (y-o-y) in FY25"
+  },
+  {
+   "company": "macleods",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (CareEdge, provisional)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 9383,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202508120856_Macleods_Pharmaceuticals_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials - Consolidated (₹ crore) … March 31, 2025 (Prov.) … Total operating income … 9,383"
+  },
+  {
+   "company": "macleods",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (CareEdge, provisional)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 2281,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202508120856_Macleods_Pharmaceuticals_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials - Consolidated (₹ crore) … March 31, 2025 (Prov.) … PAT … 2,281"
+  },
+  {
+   "company": "macleods",
+   "measure": "revenue_growth",
+   "label": "Total operating income growth, year on year (CareEdge)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 8,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202508120856_Macleods_Pharmaceuticals_Limited.pdf",
+   "page": 2,
+   "quote": "On a consolidated basis, MPL’s total operating income (TOI) grew by ~8% in FY25"
+  },
+  {
+   "company": "serum",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge, audited)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 9549.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "in FY24, company’s revenue moderated slightly to ₹9549 crore from ₹10190 crore reported in FY23"
+  },
+  {
+   "company": "serum",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge, audited)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 4279.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Brief Financials (₹ crore) … March 31, 2024 (A) … PAT … 4,279.00"
+  },
+  {
+   "company": "serum",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge, unaudited)",
+   "period": "Apr–Sep 2024 (H1 FY2025)",
+   "period_end": "2024-09-30",
+   "value": 5069.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Brief Financials (₹ crore) … H1FY25 (UA) … Total operating income … 5069.00"
+  },
+  {
+   "company": "biological_e",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 4977.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+   "page": 1,
+   "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
+  },
+  {
+   "company": "biological_e",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 753.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+   "page": 4,
+   "quote": "BEL (consolidated) … FY2025 … PAT … 753.3"
+  },
+  {
+   "company": "biological_e",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA, provisional)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 4976.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+   "page": 4,
+   "quote": "BEL (consolidated) … FY2026 (Prov.) … Operating income … 4,976.0"
+  },
+  {
+   "company": "biological_e",
+   "measure": "revenue_growth",
+   "label": "Revenue growth, year on year (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 91,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+   "page": 1,
+   "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
+  },
+  {
+   "company": "sahrudaya",
+   "measure": "revenue",
+   "label": "Operating income, FY2025, consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1810.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144959",
+   "page": 2,
+   "quote": "Operating income (OI; Rs. crore) 1,600.3 1,810.1"
+  },
+  {
+   "company": "sahrudaya",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY2025, consolidated (a loss)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": -200.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144959",
+   "page": 2,
+   "quote": "PAT (Rs. crore) -123.8 -200.3"
+  },
+  {
+   "company": "sahrudaya",
+   "measure": "beds",
+   "label": "Operational beds, 30 Jun 2026",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 4800,
+   "unit": "beds",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144959",
+   "page": 2,
+   "quote": "hospitals across the Telangana, Andhra Pradesh and Maharashtra markets, with an operational bed capacity of around 4,800 as on June 30, 2026."
+  },
+  {
+   "company": "sahrudaya",
+   "measure": "hospitals",
+   "label": "Hospitals",
+   "period": "Aug 2026",
+   "period_end": "2026-08-14",
+   "value": 24,
+   "unit": "hospitals",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144959",
+   "page": 1,
+   "quote": "has 24 hospitals with a capacity of around 4800 beds and 11,400 employees"
+  },
+  {
+   "company": "agilus",
+   "measure": "revenue",
+   "label": "Revenue, FY2025",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1402,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+   "page": null,
+   "quote": "Revenue Rs crore 1402 1371"
+  },
+  {
+   "company": "agilus",
+   "measure": "net_profit",
+   "label": "Reported profit after tax, FY2025",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 170,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_September%2001_%202025_RR_376305.html",
+   "page": null,
+   "quote": "Reported profit after tax (PAT) Rs crore 170 67"
+  },
+  {
+   "company": "healthium",
+   "measure": "revenue",
+   "label": "Operating income, FY2025, consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 860.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139561",
+   "page": 4,
+   "quote": "Operating income 835.4 860.9 418.6**"
+  },
+  {
+   "company": "healthium",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY2025, consolidated (a loss)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": -38.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139561",
+   "page": 4,
+   "quote": "PAT 37.2 -38.3 55.6"
+  },
+  {
+   "company": "healthium",
+   "measure": "revenue_h1",
+   "label": "Revenue from operations, Apr-Sep 2025 (H1 FY2026, provisional)",
+   "period": "Apr–Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 418.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139561",
+   "page": 4,
+   "quote": "Operating income 835.4 860.9 418.6**"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "ghe_cr",
+   "label": "Government health expenditure, 2022-23 (National Health Accounts)",
+   "period": "2022-23",
+   "value": 3.85,
+   "unit": "lakh crore rupees",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2265816",
+   "page": null,
+   "quote": "Government Health Expenditure (GHE) Increases by Threefold From ₹1.30 Lakh Crores to ₹3.85 Lakh Crores between 2013-14 and 2022-23"
+  },
+  {
+   "measure": "ghe_pct_gdp",
+   "label": "Government health expenditure as a share of GDP, 2022-23",
+   "period": "2022-23",
+   "value": 1.43,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2265816",
+   "page": null,
+   "quote": "The share of Government Health Expenditure (GHE) in the country’s Gross Domestic Product (GDP) has risen from 1.15% in 2013–14 to 1.43% in 2022–23."
+  },
+  {
+   "measure": "ghe_pct_gdp_new_series",
+   "label": "Government health expenditure as a share of GDP, 2022-23, new GDP series (base 2022-23)",
+   "period": "2022-23",
+   "value": 1.48,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2265816",
+   "page": null,
+   "quote": "As per the new GDP series with base year 2022-23, GHE as % of GDP is 1.48%."
+  },
+  {
+   "measure": "ghe_share_the",
+   "label": "Government's share of total health expenditure, 2022-23",
+   "period": "2022-23",
+   "value": 43.7,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2265816",
+   "page": null,
+   "quote": "The share of GHE in THE has increased by almost 15 percentage points, from 28.6% in 2013-14 to 43.7% in 2022–23."
+  },
+  {
+   "measure": "oope_share_the",
+   "label": "Out-of-pocket spending as a share of total health expenditure, 2022-23",
+   "period": "2022-23",
+   "value": 43.4,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2265816",
+   "page": null,
+   "quote": "Between 2013-14 and 2022–23, the share of OOPE in THE declined significantly by nearly 21 percentage points, from 64.2% to 43.4%."
+  },
+  {
+   "measure": "private_insurance_share_the",
+   "label": "Private health insurance as a share of total health expenditure, 2022-23",
+   "period": "2022-23",
+   "value": 9.2,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2265816",
+   "page": null,
+   "quote": "The share of Private Health Insurance in THE has also increased, from 3.4% to 9.2%"
+  },
+  {
+   "measure": "ghe_per_capita",
+   "label": "Government health expenditure per person, 2022-23",
+   "period": "2022-23",
+   "value": 2786,
+   "unit": "rupees",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2265816",
+   "page": null,
+   "quote": "In per capita terms, GHE has increased nearly 2.7 times, from Rs. 1,042 to Rs. 2,786 between 2013-14 and 2022-23."
+  },
+  {
+   "measure": "mohfw_budget",
+   "label": "Union Budget 2026-27: Ministry of Health and Family Welfare",
+   "period": "BE 2026-27",
+   "value": 106530.42,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221616",
+   "page": null,
+   "quote": "with a substantial enhancement in the allocation for the Ministry of Health & Family Welfare to ₹ 1,06,530.42 crores, reflecting an increase of nearly 10% over the Revised Estimates of FY 2025–26."
+  },
+  {
+   "measure": "pmjay_budget",
+   "label": "Union Budget 2026-27: PM-JAY",
+   "period": "BE 2026-27",
+   "value": 9500,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221616",
+   "page": null,
+   "quote": "The allocation for the Pradhan Mantri Jan Arogya Yojana (PM-JAY) in BE 2026–27 has been increased to ₹ 9,500 crore, registering an increase of ₹ 500 crore, representing a 5.56% rise over the Revised Estimates of FY 2025–26"
+  },
+  {
+   "measure": "nhm_budget",
+   "label": "Union Budget 2026-27: National Health Mission",
+   "period": "BE 2026-27",
+   "value": 39390,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221616",
+   "page": null,
+   "quote": "the allocation for the National Health Mission (NHM) has been enhanced to ₹ 39,390.00 crore, reflecting an increase of ₹ 2,289.93 crore, marking a 6.17% rise over the Revised Estimates of FY 2025–26 of ₹ 37,100.07 crore"
+  },
+  {
+   "measure": "biopharma_shakti",
+   "label": "Union Budget 2026-27: Bio Pharma Shakti",
+   "period": "2026-27",
+   "value": 10000,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221616",
+   "page": null,
+   "quote": "‘Bio Pharma Shakti’: ₹10,000 Crore National Initiative to Boost Biologics, Biosimilars & promote research in Pharma"
+  },
+  {
+   "measure": "pm_abhim_budget",
+   "label": "Union Budget 2026-27: PM-ABHIM",
+   "period": "BE 2026-27",
+   "value": 4770,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221616",
+   "page": null,
+   "quote": "PM-ABHIM Allocation Surges by 67.66% to ₹ 4,770 Crore in BE 2026–27"
+  }
+ ]
+}

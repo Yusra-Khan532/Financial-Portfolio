@@ -3,7 +3,7 @@
  "industry": "Pharmaceuticals & Biotechnology",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T10:49:16+00:00",
+ "fetched_at": "2026-12-18T11:06:37+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -29,46 +29,402 @@
   "status": "not available: /api/kpis/industry/pharma answered 401 (task #763 not live, or the route needs a sign-in)"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "intas",
+    "name": "Intas Pharmaceuticals",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "An Ahmedabad drugmaker, the flagship of the Chudgar Group, selling branded medicines in India and generics abroad through Accord Healthcare; ICRA names it India's sixth-largest domestic formulations company.",
+    "aliases": [
+     "Intas Pharmaceuticals Limited",
+     "Intas"
+    ],
+    "site": null
+   },
+   {
+    "key": "hetero",
+    "name": "Hetero Labs",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The Hyderabad flagship of the Hetero Group, making active ingredients and finished medicines; its shares are held by its promoters and their associates.",
+    "aliases": [
+     "Hetero Labs Limited",
+     "Hetero"
+    ],
+    "site": null
+   },
+   {
+    "key": "macleods",
+    "name": "Macleods Pharmaceuticals",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Mumbai drugmaker promoted by the Bawri family, strong in acute medicines such as anti-infectives in India, with nine plants and growing overseas sales.",
+    "aliases": [
+     "Macleods Pharmaceuticals Limited",
+     "Macleods"
+    ],
+    "site": null
+   },
+   {
+    "key": "serum",
+    "name": "Serum Institute of India",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Pune vaccine maker promoted by the Poonawalla Group, one of the world's largest producers of measles and DTP vaccines.",
+    "aliases": [
+     "Serum Institute of India Private Limited",
+     "Serum Institute"
+    ],
+    "site": null
+   },
+   {
+    "key": "biological_e",
+    "name": "Biological E",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Hyderabad maker of vaccines and medicines, founded in 1953 and held entirely by its promoters and their associate firms.",
+    "aliases": [
+     "Biological E. Limited",
+     "Biological E Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "cadila_pharma",
+    "name": "Cadila Pharmaceuticals",
+    "cin": null,
+    "basic_industry": "Pharmaceuticals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "An Ahmedabad maker of active ingredients, finished medicines and biotech products across more than 45 therapeutic areas.",
+    "aliases": [
+     "Cadila Pharmaceuticals Limited"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "intas",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 20855.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+    "page": 2,
+    "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+   },
+   {
+    "company": "intas",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1528.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+    "page": 4,
+    "quote": "IPL – Consolidated … FY2025 … PAT … 1,528.0"
+   },
+   {
+    "company": "intas",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA)",
+    "period": "Apr–Jun 2025 (Q1 FY2026)",
+    "period_end": "2025-06-30",
+    "value": 5778.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+    "page": 2,
+    "quote": "generated an operating income of Rs. 5,778.2 crore in Q1 FY2026 with a YoY growth of around 16%"
+   },
+   {
+    "company": "intas",
+    "measure": "revenue_growth",
+    "label": "Operating income growth, year on year (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 6,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+    "page": 2,
+    "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+   },
+   {
+    "company": "hetero",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, unaudited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 16403.96,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130902_Hetero_Labs_Limited.pdf",
+    "page": 5,
+    "quote": "Brief Consolidated Financials (₹ crore) … March 31, 2025 (UA) … Total operating income … 16403.96"
+   },
+   {
+    "company": "hetero",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (CareEdge, unaudited)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1856.19,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130902_Hetero_Labs_Limited.pdf",
+    "page": 5,
+    "quote": "Brief Consolidated Financials (₹ crore) … March 31, 2025 (UA) … PAT … 1856.19"
+   },
+   {
+    "company": "hetero",
+    "measure": "revenue_growth",
+    "label": "Total operating income growth, year on year (CareEdge)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 13,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130902_Hetero_Labs_Limited.pdf",
+    "page": 1,
+    "quote": "with total operating income (TOI) growing by ~13% year-on-year (y-o-y) in FY25"
+   },
+   {
+    "company": "macleods",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (CareEdge, provisional)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 9383,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202508120856_Macleods_Pharmaceuticals_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials - Consolidated (₹ crore) … March 31, 2025 (Prov.) … Total operating income … 9,383"
+   },
+   {
+    "company": "macleods",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (CareEdge, provisional)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2281,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202508120856_Macleods_Pharmaceuticals_Limited.pdf",
+    "page": 4,
+    "quote": "Brief Financials - Consolidated (₹ crore) … March 31, 2025 (Prov.) … PAT … 2,281"
+   },
+   {
+    "company": "macleods",
+    "measure": "revenue_growth",
+    "label": "Total operating income growth, year on year (CareEdge)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202508120856_Macleods_Pharmaceuticals_Limited.pdf",
+    "page": 2,
+    "quote": "On a consolidated basis, MPL’s total operating income (TOI) grew by ~8% in FY25"
+   },
+   {
+    "company": "serum",
+    "measure": "revenue",
+    "label": "Total operating income (CareEdge, audited)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 9549.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "in FY24, company’s revenue moderated slightly to ₹9549 crore from ₹10190 crore reported in FY23"
+   },
+   {
+    "company": "serum",
+    "measure": "net_profit",
+    "label": "Profit after tax (CareEdge, audited)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 4279.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Brief Financials (₹ crore) … March 31, 2024 (A) … PAT … 4,279.00"
+   },
+   {
+    "company": "serum",
+    "measure": "revenue",
+    "label": "Total operating income (CareEdge, unaudited)",
+    "period": "Apr–Sep 2024 (H1 FY2025)",
+    "period_end": "2024-09-30",
+    "value": 5069.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Brief Financials (₹ crore) … H1FY25 (UA) … Total operating income … 5069.00"
+   },
+   {
+    "company": "biological_e",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 4977.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 1,
+    "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
+   },
+   {
+    "company": "biological_e",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 753.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 4,
+    "quote": "BEL (consolidated) … FY2025 … PAT … 753.3"
+   },
+   {
+    "company": "biological_e",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA, provisional)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 4976.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 4,
+    "quote": "BEL (consolidated) … FY2026 (Prov.) … Operating income … 4,976.0"
+   },
+   {
+    "company": "biological_e",
+    "measure": "revenue_growth",
+    "label": "Revenue growth, year on year (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 91,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+    "page": 1,
+    "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
+   },
+   {
+    "company": "cadila_pharma",
+    "measure": "revenue",
+    "label": "Operating income, with CPL Pharmaceuticals combined (Acuité, provisional)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2585.47,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.acuite.in/documents/ratings/revised/30036-RR-20251111.pdf",
+    "page": 6,
+    "quote": "Particulars Unit FY 25 (Provisional) FY 24 (Actual) Operating Income Rs. Cr. 2585.47 2529.94"
+   },
+   {
+    "company": "cadila_pharma",
+    "measure": "net_profit",
+    "label": "Profit after tax, with CPL Pharmaceuticals combined (Acuité, provisional)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 19.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.acuite.in/documents/ratings/revised/30036-RR-20251111.pdf",
+    "page": 6,
+    "quote": "Key Financials … FY 25 (Provisional) … PAT Rs. Cr. 19.70"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [
    {
     "left_out": "NOVARTIND",
     "kept": "EVONILE",
-    "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
+    "why": "the same company (one ISIN) under two symbols (a BSE code beside the NSE symbol, or an old symbol left after a rename); counted once"
    },
    {
     "left_out": "SHUKRAPHAR",
     "kept": "SHUKRAMED",
-    "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
+    "why": "the same company (one ISIN) under two symbols (a BSE code beside the NSE symbol, or an old symbol left after a rename); counted once"
    }
   ],
-  "companies": 220,
-  "companies_100cr_plus": 159,
-  "total_value_cr": 3220035,
-  "total_value_text": "32,20,035",
-  "top5_share_pct": 41.1,
-  "top10_share_pct": 58.8,
+  "companies": 219,
+  "companies_100cr_plus": 158,
+  "total_value_cr": 3181304,
+  "total_value_text": "31,81,304",
+  "top5_share_pct": 41.6,
+  "top10_share_pct": 59.5,
+  "no_longer_listed": [
+   {
+    "symbol": "JBCHEPHARM",
+    "into": "TORNTPHARM",
+    "why": "J.B. Chemicals & Pharmaceuticals was amalgamated into Torrent Pharmaceuticals and dissolved (effective 8 Jul 2026; record date for the share swap 17 Jul 2026); its results stop at Jan-Mar 2026 and Torrent's carry the business.",
+    "source": "J.B. Chemicals' disclosure to BSE and NSE, 8 Jul 2026, page 2 ('the Scheme has become effective today i.e., 8th July, 2026 ... JB Chemicals stands amalgamated into and with Torrent Pharma and dissolved without being wound up'): https://jbpharma.com/download/disclosure-of-material-event-effective-date-of-amalgamation-08-07-2026/"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
   "median_pe": 31.9,
-  "median_pb": 3.9,
+  "median_pb": 3.8,
   "median_roe": 12.1,
-  "median_roce": 15.9,
-  "median_operating_margin": 15.1,
-  "median_sales_cagr": 11.5,
+  "median_roce": 15.7,
+  "median_operating_margin": 15.0,
+  "median_sales_cagr": 11.3,
   "median_profit_cagr": 10.5,
-  "median_return_1y": 14.8,
+  "median_return_1y": 14.3,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 42.1,
-  "with_pe_ttm": 42,
-  "rose_1y": 102,
+  "median_pe_ttm": 41.6,
+  "with_pe_ttm": 41,
+  "rose_1y": 101,
   "fell_1y": 44,
-  "with_return_1y": 146,
+  "with_return_1y": 145,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 144,
+  "with_pe": 143,
   "pe_stored_differs": [
    {
     "symbol": "TORNTPHARM",
@@ -245,7 +601,7 @@
    "pe_ttm": 46.18,
    "pe_stored_vs_ttm_pct": -1.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 15.7
+   "share_of_value_pct": 15.9
   },
   {
    "symbol": "DIVISLAB",
@@ -283,7 +639,7 @@
    "pe_ttm": 100.57,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 10.5
+   "share_of_value_pct": 10.6
   },
   {
    "symbol": "TORNTPHARM",
@@ -321,7 +677,7 @@
    "pe_ttm": 93.07,
    "pe_stored_vs_ttm_pct": -9.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 6.1
+   "share_of_value_pct": 6.2
   },
   {
    "symbol": "LAURUSLABS",
@@ -359,7 +715,7 @@
    "pe_ttm": 110.57,
    "pe_stored_vs_ttm_pct": -2.8,
    "pe_stored_differs": true,
-   "share_of_value_pct": 4.6
+   "share_of_value_pct": 4.7
   },
   {
    "symbol": "ZYDUSLIFE",
@@ -397,7 +753,7 @@
    "pe_ttm": 31.8,
    "pe_stored_vs_ttm_pct": 0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.1
+   "share_of_value_pct": 4.2
   },
   {
    "symbol": "CIPLA",
@@ -435,7 +791,7 @@
    "pe_ttm": 42.68,
    "pe_stored_vs_ttm_pct": -1.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.8
+   "share_of_value_pct": 3.9
   },
   {
    "symbol": "MANKIND",
@@ -587,7 +943,7 @@
    "pe_ttm": 19.4,
    "pe_stored_vs_ttm_pct": -4.4,
    "pe_stored_differs": true,
-   "share_of_value_pct": 3.1
+   "share_of_value_pct": 3.2
   },
   {
    "symbol": "GLENMARK",
@@ -968,44 +1324,6 @@
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 1.3
-  },
-  {
-   "symbol": "JBCHEPHARM",
-   "isin": null,
-   "name": "JB Chemicals & Pharmaceuticals Ltd",
-   "market_cap": 38730.77,
-   "pe": 54.59,
-   "pb": 9.31,
-   "roe": 17.06,
-   "roce": 21.88,
-   "dividend_yield": 1.2,
-   "debt_to_equity": 0.0,
-   "sales_cagr": 15.22,
-   "profit_cagr": 9.63,
-   "operating_margin": 23.41,
-   "return_1y": 45.75,
-   "ret_3m": 21.96,
-   "ret_6m": 26.99,
-   "pct_from_high": 3.86,
-   "sector": "Pharmaceuticals",
-   "market_cap_text": "38,731",
-   "cls_macro": "Healthcare",
-   "cls_sector": "Healthcare",
-   "nse_sector": "Healthcare",
-   "cls_industry": "Pharmaceuticals & Biotechnology",
-   "nse_industry": "Pharmaceuticals & Biotechnology",
-   "basic_industry": "Pharmaceuticals",
-   "ttm_net_profit": 709.46,
-   "ttm_quarters": [
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025",
-    "Mar 2026"
-   ],
-   "pe_ttm": 54.59,
-   "pe_stored_vs_ttm_pct": 0.0,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 1.2
   },
   {
    "symbol": "WOCKPHARMA",
@@ -2397,7 +2715,7 @@
    "pe_ttm": 21.02,
    "pe_stored_vs_ttm_pct": 5.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "IOLCP",
@@ -2430,7 +2748,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "GUJTHEM",
@@ -2463,7 +2781,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "SHUKRAMED",
@@ -10194,132 +10512,6 @@
    "pe_ttm": 33.04
   },
   {
-   "symbol": "JBCHEPHARM",
-   "name": "JB Chemicals & Pharmaceuticals Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [
-    "Mar 2025",
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025",
-    "Mar 2026"
-   ],
-   "revenue": [
-    949.5,
-    1093.9,
-    1084.9,
-    1064.7,
-    904.2
-   ],
-   "operating_profit": [
-    226.4,
-    300.9,
-    309.6,
-    295.8,
-    201.1
-   ],
-   "net_profit": [
-    145.7,
-    202.4,
-    207.8,
-    197.9,
-    101.4
-   ],
-   "other_income": [
-    14.5,
-    14.6,
-    15.3,
-    18.3,
-    12.0
-   ],
-   "total_income": [
-    964.0,
-    1108.5,
-    1100.2,
-    1083.0,
-    916.2
-   ],
-   "latest_quarter": "Mar 2026",
-   "revenue_yoy_pct": -4.8,
-   "revenue_qoq_pct": -15.1,
-   "net_profit_yoy_pct": -30.4,
-   "op_margin_pct": [
-    23.8,
-    27.5,
-    28.5,
-    27.8,
-    22.2
-   ],
-   "revenue_text": [
-    "949",
-    "1,094",
-    "1,085",
-    "1,065",
-    "904"
-   ],
-   "net_profit_text": [
-    "146",
-    "202",
-    "208",
-    "198",
-    "101"
-   ],
-   "other_income_text": [
-    "14",
-    "15",
-    "15",
-    "18",
-    "12"
-   ],
-   "total_income_text": [
-    "964",
-    "1,108",
-    "1,100",
-    "1,083",
-    "916"
-   ],
-   "total_income_yoy_pct": -5.0,
-   "years": [
-    "FY22",
-    "FY23",
-    "FY24",
-    "FY25",
-    "FY26"
-   ],
-   "revenue_yearly": [
-    2424,
-    3149,
-    3484,
-    3918,
-    4148
-   ],
-   "net_profit_yearly": [
-    385,
-    410,
-    553,
-    660,
-    709
-   ],
-   "operating_profit_yearly": [
-    543,
-    696,
-    897,
-    1032,
-    1107
-   ],
-   "op_margin_yearly_pct": [
-    22.4,
-    22.1,
-    25.7,
-    26.3,
-    26.7
-   ],
-   "revenue_cagr_4y_pct": 14.4,
-   "ttm_net_profit": 709.46,
-   "pe_ttm": 54.59
-  },
-  {
    "symbol": "WOCKPHARMA",
    "name": "Wockhardt Ltd",
    "unit": "₹ Cr",
@@ -10810,6 +11002,37 @@
    "revenue_cagr_4y_pct": 26.7,
    "ttm_net_profit": 439.15,
    "pe_ttm": 80.0
+  },
+  {
+   "symbol": "ENCUBE",
+   "name": "Encube Ethicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1098,
+    1369,
+    1912
+   ],
+   "net_profit_yearly": [
+    156,
+    250,
+    437
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
   }
  ],
  "pack": {
