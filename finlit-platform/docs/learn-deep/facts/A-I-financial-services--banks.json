@@ -4702,23 +4702,6 @@
      "IPPB"
     ],
     "site": "ippbonline.bank.in"
-   },
-   {
-    "key": "unity_sfb",
-    "name": "Unity Small Finance Bank Limited",
-    "cin": "U65990DL2021PLC385568",
-    "basic_industry": "Small Finance Bank",
-    "ownership": [
-     "private",
-     "subsidiary_of_listed_group"
-    ],
-    "parent": "Centrum Financial Services Limited (51%, Centrum Group) and Resilient Innovations Private Limited/BharatPe (49%)",
-    "what": "A small finance bank that took over the failed Punjab and Maharashtra Co-operative Bank in 2022 and lends to small businesses and microfinance borrowers.",
-    "aliases": [
-     "Unity Small Finance Bank",
-     "Unity SFB"
-    ],
-    "site": "unity.bank.in"
    }
   ],
   "figures": [
@@ -4864,45 +4847,6 @@
     "link": "https://ippbonline.bank.in/documents/d/ippb/annual-report-2024-25-english",
     "page": 38,
     "quote": "Net Profit/Net Loss for the year 133.85 34.23"
-   },
-   {
-    "company": "unity_sfb",
-    "measure": "advances",
-    "label": "Net advances, as at 31 Mar 2026",
-    "period": "31 Mar 2026",
-    "period_end": "2026-03-31",
-    "value": 11570,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144052",
-    "page": 2,
-    "quote": "Unity SFB’s net advances grew by 5% to Rs. 11,570 crore in FY2026"
-   },
-   {
-    "company": "unity_sfb",
-    "measure": "total_operating_income",
-    "label": "Total operating income (net interest income and non-interest income, excluding trading gains), FY26",
-    "period": "FY26 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 2056,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144052",
-    "page": 4,
-    "quote": "Total operating income^ 1,912# 2,056#"
-   },
-   {
-    "company": "unity_sfb",
-    "measure": "net_profit",
-    "label": "Profit after tax before fair value charges, FY26",
-    "period": "FY26 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 159,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144052",
-    "page": 4,
-    "quote": "Profit after tax 482* 159*"
    }
   ],
   "totals": [
