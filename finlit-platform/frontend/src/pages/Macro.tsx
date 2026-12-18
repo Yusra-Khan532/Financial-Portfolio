@@ -12,6 +12,7 @@ import { dateIN, fmtMonth, MINUS, nf } from "../lib/format";
 import { niceTicks } from "../lib/etf";
 import { RANGES, alignedCut, corrWords, correlation, cut, fmt, frac, heat, signed, toCsv, useMacro, type Card, type Macro, type Pt, type RangeKey, type SeriesOut } from "../lib/macro";
 import "../styles/macro.css";
+import "../styles/macro660ab.css";
 import { Info } from "../components/Info";
 
 /** Task #660 part R (23-i3): the i on the reserves heading, with the pack's text. */

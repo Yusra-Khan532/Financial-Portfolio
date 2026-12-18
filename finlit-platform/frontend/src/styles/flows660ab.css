@@ -1,0 +1,9 @@
+/* Task #660 part AB (13 Dec v2 pack, SW-6), FII & DII (/fii-dii) on a phone: the day-by-day table's sort buttons fill their heading cell, so the
+   whole 44 px heading (the site's --ui-ctl-h) is the tap area. Before, the 15 px button's own tap area was cut by the table box (overflow) and the
+   row under it, about 32-36 px. The heading text and its place do not change; the heading row grows from 34 to 44 px. */
+@media (max-width: 640px) {
+  .fl-tw .fl-t thead th:has(> .fl-sort) { padding-top: 0; padding-bottom: 0; }
+  .fl-tw .fl-t thead th > .fl-sort { display: flex; align-items: center; box-sizing: border-box; min-height: var(--ui-ctl-h, 44px); margin: 0 -12px; padding: 0 12px; width: calc(100% + 24px); }
+  .fl-tw .fl-t thead th:not(:first-child) > .fl-sort { justify-content: flex-end; }
+  .fl-tw .fl-t thead th > .fl-sort::after { content: none; }
+}
