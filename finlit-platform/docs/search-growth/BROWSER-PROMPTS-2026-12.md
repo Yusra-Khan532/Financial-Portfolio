@@ -22,7 +22,7 @@
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
 | P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments not searched yet | 30 min |
-| P7 | Chrome Web Store listing on the new logo | After code stage S9 (not live on 13 Dec 2026) | 20 min |
+| P7 | Chrome Web Store listing on the new logo (full prompt: `P7-CHROME-STORE.md`) | After code stage S9 is live (task #677, PR open 18 Dec 2026) | 20 min |
 | P12 | Monthly check | First Monday of each month | 30 min |
 
 ---
@@ -485,7 +485,7 @@ FINAL REPORT (paste-ready): status before and after; Edit possible yes/no; conne
 
 ## P7. Chrome Web Store listing on the new logo
 
-**Run only after code stage S9 is live**: it moves the extension's icons and store pictures to the new logo and builds the new package. On 12 Dec 2026 the extension (Chrome Web Store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1) still showed the retired walking-figure logo.
+**The full, current prompt is `P7-CHROME-STORE.md` (18 Dec 2026, task #677): use that one; the short version below is kept for the record.** **Run only after code stage S9 is live**: it moves the extension's icons and store pictures to the new logo and builds the new package. On 12 Dec 2026 the extension (Chrome Web Store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1) still showed the retired walking-figure logo.
 
 ```
 You are working in my browser for FinLit's Chrome extension. I am signed in to the Google account that owns the Chrome Web Store developer account.
