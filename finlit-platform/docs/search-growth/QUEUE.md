@@ -86,7 +86,8 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 | Item | Status | Next |
 |---|---|---|
 | About, Contact, FAQ, Terms, Privacy, research disclosures | Done | |
-| Editorial policy, corrections, data sources (S11, #679) | Building | Worker 2 |
+| Editorial policy, corrections, data sources (S11, #679) | In PR #1768 (green) | Merge; live checks; seo_audit after-measure |
+| Terms of use name the old data provider after 20 Dec; Global Desk says two working days, Contact says one (#847) | Building (worker 2) | One PR, wording pinned by tests |
 | Team page, named author and reviewer lines (S8, #784) | Founder | The team's names, roles and finance background, and who may be named; then code |
 | Company identity (legal name, CIN, address) on Contact and in Organization data | Founder | FOUNDER-STEPS.md Step 4 |
 | Privacy notice matching what runs now (L3, #689) | Founder (lawyer's read) | Launch pipeline |
