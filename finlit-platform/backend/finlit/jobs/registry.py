@@ -177,6 +177,7 @@ def _feed_check_hours_next(t: datetime) -> datetime:
     return step
 
 
+FEED_CHECK_RAISED_UNTIL = "2026-12-21T23:59:59+05:30"   # task #773: filing-feed-check ordered at 20 until then (Job.raised)
 FEED_CHECK_HOURS = TimeRule(_feed_check_hours, _feed_check_hours_next, "starts only from 16:00 to 02:00 IST and from 08:00 to 09:00, never in the "
                             "sector job's hours")
 
@@ -267,6 +268,15 @@ class Job:
     external: bool = False
     owns: Tuple[str, ...] = ()                      # freshness datasets this job keeps current
     what: str = ""
+    # A priority raised for a while (task #773, 18 Dec 2026): (the raised priority, the instant it ends, ISO with its offset). Until then the
+    # supervisor orders the job by the raised priority; from then on by `priority` again, with no deploy and no restart (priority_at).
+    raised: Optional[Tuple[int, str]] = None
+
+    def priority_at(self, now: datetime) -> int:
+        """The priority the supervisor orders by at `now`: the raised one until its end, then `priority`. Pure: tested."""
+        if self.raised and now < datetime.fromisoformat(self.raised[1]):
+            return self.raised[0]
+        return self.priority
 
     @property
     def command(self) -> str:
@@ -681,7 +691,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "(/api/jobs/filing-day)"),
         # task #773 (FinLit AI plan C0, FinEdge ends 20 Dec 2026): the day's announcements counted from FinEdge, the data platform and FinLit's
         # store, every evening hour, so the switch of the Announcements dataset is decided on measured numbers; two small requests a run
-        Job("filing-feed-check", ("filing-feed-check",), cls="light", priority=57, max_runtime_min=10, weight_mb=150, stall_min=8,
+        # Task #773 (the coordinator's decision of 18 Dec 2026): FinEdge ends on 20 Dec and the verdict needs evenings both sources answered, but
+        # after the jobs move of 18 Dec the check waited behind one run-alone job after another (calendars, results, world-news). Until 21 Dec 2026
+        # 23:59 IST it is ordered at priority 20 (above the world jobs); from 22 Dec it falls back to 57 by itself. Only the order changes: no job
+        # is skipped or weakened, every other job keeps its priority, memory, schedule and limit, and the world jobs still run on their turn.
+        Job("filing-feed-check", ("filing-feed-check",), cls="light", priority=57, raised=(20, FEED_CHECK_RAISED_UNTIL), max_runtime_min=10, weight_mb=150, stall_min=8,
             time_rule=FEED_CHECK_HOURS, sla=Sla("none"), resumable=True, catchup=True, max_attempts=3, probe="filing-feed", min_gap_min=55,
             what="The filing feed after FinEdge (task #773, docs/finlit-ai/PLAN.md C0): the day's and yesterday's market-wide announcements asked "
                  "of FinEdge (while it answers) and of the FinLit Data platform, and FinLit's stored filings read, each announcement kept once per "
