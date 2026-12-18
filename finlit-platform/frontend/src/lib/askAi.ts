@@ -24,6 +24,8 @@ export type AskEvent =
       refusal?: boolean; note?: string; fixed?: string; counted?: boolean;
       /** Global Desk Part 20 (task #649): "AI-assisted · not reviewed" on an answer that read the Global Desk */ label?: string }
   | { type: "error"; code: string; text: string }
+  /** task #779 (D17): charts drawn from the figures the answer's own tools returned (lib/askCharts.ts safeCharts) */
+  | { type: "charts"; charts?: unknown }
   /** task #775 (D16): an action the member confirms with a button (lib/askActions.ts safeAction), and a clarifying question (safeClarify) */
   | ({ type: "action" } & Record<string, unknown>)
   | ({ type: "clarify" } & Record<string, unknown>);

@@ -1089,6 +1089,26 @@ chat, never a test question, never again once answered (`clarified`):
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
 
+## Charts in answers (task #779, FinLit AI plan D17, 18 Dec 2026)
+
+A chart under an answer is drawn only from the figures the answer's own tools returned, never from the model's words (`ask/charts.py`):
+
+| Tool the answer read | Chart |
+|---|---|
+| `get_financials` | revenue and net profit by quarter or year, bars, in the statement's unit (₹ Cr), with the statement basis |
+| `get_price_history` | the closing price, a line; a long span keeps every n-th close and always the last, and says so |
+| `get_ratios` | the ratios the question names (ROE, ROCE, operating or net margin), else ROE and ROCE, by year, lines (%) |
+| `get_shareholding` | promoters, foreign and domestic institutions by quarter, lines (% of shares) |
+
+- At most two charts, the kind the question is about first ("why did the price fall" shows the price first). A series needs three figures; a
+  missing figure stays a gap (null), never an invented point. An answer withdrawn as advice or withheld gets none.
+- Each chart carries its source (the tool's own), its date (the tool's as-of) and the company page; the panel (`components/AskChart.tsx`) shows
+  a legend for two or more series, a hover or tap tooltip, "See the figures" (the same numbers as a table) and "Source: ..., as of ... Drawn from
+  the figures FinLit read for this answer." Plain SVG sized to its box (a phone gets a narrower chart, never smaller text).
+- Colours: `--ui-achart-1..3` in `styles/ui-tokens.css`, checked with the data-viz palette validator (lightness band, chroma, colour-blind
+  separation, normal-vision floor, contrast) on the light and dark surfaces.
+- Event `charts {charts: [...]}` before `done`; kept with a repeated answer in the answer cache (`ask:answer:*`, 30 minutes) and replayed with it.
+  Nothing new is stored on the server.
 ## Memory and history (task #781, FinLit AI plan D18, 18 Dec 2026)
 
 **What FinLit AI remembers about you** (`ask/facts.py`, table `ai_member_facts`, migration 276): facts the member gives FinLit AI, in their own
