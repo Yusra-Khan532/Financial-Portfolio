@@ -129,6 +129,12 @@ def test_a_documented_question_matches_only_itself(q, want):
     assert (p.question if p else None) == want
 
 
+def test_live_figures_inside_inline_tags_keep_their_units_together():
+    html = ('<details><summary>How concentrated is it?</summary><div><p>Worth ₹<span class="lf" data-fig="m">9,20,843</span> Cr, '
+            '<b>84.2</b>% of the value (<span data-fig="d">17 Dec 2026</span>).</p><p>Second line.</p></div></details>')
+    assert cards.faq_pairs(html) == [("How concentrated is it?", "Worth ₹9,20,843 Cr, 84.2% of the value (17 Dec 2026). Second line.")]
+
+
 def test_faq_pairs_are_read_from_the_sections_own_html():
     html = ('<details class="kd-dd" open=""><summary>Why are there no companies here?</summary><div><p>Indian Railways is a government '
             'department.</p></div></details><details><summary>Freight</summary><div>not a question</div></details>')

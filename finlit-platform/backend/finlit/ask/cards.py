@@ -94,9 +94,14 @@ def tier_of(levels: Sequence[str]) -> str:
     return "paid" if "paid" in levels else "free"
 
 
+_BLOCK = re.compile(r"</?(?:p|div|br|li|ul|ol|tr|td|th|table|thead|tbody|h[1-6]|details|summary|dt|dd|dl|section|blockquote)\b[^>]*>", re.I)
+
+
 def _plain(fragment: str) -> str:
-    t = re.sub(r"<br\s*/?>|</p>|</li>|</tr>", " ", fragment or "", flags=re.I)
-    return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", t)).split())
+    """A section's HTML as text: a block tag is a space, an inline tag (a live figure's <span>, <b>, <a>) is nothing, so "₹<span>9,20,843</span>
+    Cr" stays "₹9,20,843 Cr". Pure: tested."""
+    t = _BLOCK.sub(" ", fragment or "")
+    return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", "", t)).split())
 
 
 def sentences(text: str, n: int) -> str:
