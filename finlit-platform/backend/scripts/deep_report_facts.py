@@ -254,6 +254,9 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                 twice[e["left_out"]] = e["kept"]
     rows = [r for r in rows if r["symbol"] not in twice]
     no_longer = measures.gone(r["symbol"] for r in rows)       # A3 batch 1: a listing left after a merger is not a company of the group
+    if prices_from:     # task #817: the old file's companies were already filtered; its record of the listings left out carries over
+        seen = {e["symbol"] for e in no_longer}
+        no_longer += [e for e in (old.get("aggregate") or {}).get("no_longer_listed") or [] if e.get("symbol") not in seen]
     rows = [r for r in rows if r["symbol"] not in {e["symbol"] for e in no_longer}]
     rows.sort(key=lambda r: -(r.get("market_cap") or 0))
     cols = ("symbol", "isin", "name", "market_cap", "pe", "pb", "roe", "roce", "dividend_yield", "debt_to_equity", "sales_cagr", "profit_cagr",

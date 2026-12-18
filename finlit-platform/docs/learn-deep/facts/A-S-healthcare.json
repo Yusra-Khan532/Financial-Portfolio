@@ -3,7 +3,7 @@
  "industry": "Healthcare",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T10:26:58+00:00",
+ "fetched_at": "2026-12-18T11:16:24+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -548,14 +548,23 @@
     "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
    }
   ],
-  "companies": 351,
-  "companies_100cr_plus": 237,
-  "total_value_cr": 4188301,
-  "total_value_text": "41,88,301",
-  "top5_share_pct": 31.7,
-  "top10_share_pct": 46.1,
-  "total_value_cr_with_overlap": 4191128,
-  "total_value_text_with_overlap": "41,91,128",
+  "companies": 350,
+  "companies_100cr_plus": 236,
+  "total_value_cr": 4149570,
+  "total_value_text": "41,49,570",
+  "top5_share_pct": 32.0,
+  "top10_share_pct": 46.5,
+  "no_longer_listed": [
+   {
+    "symbol": "JBCHEPHARM",
+    "into": "TORNTPHARM",
+    "why": "J.B. Chemicals & Pharmaceuticals was amalgamated into Torrent Pharmaceuticals and dissolved (effective 8 Jul 2026; record date for the share swap 17 Jul 2026); its results stop at Jan-Mar 2026 and Torrent's carry the business.",
+    "source": "J.B. Chemicals' disclosure to BSE and NSE, 8 Jul 2026, page 2 ('the Scheme has become effective today i.e., 8th July, 2026 ... JB Chemicals stands amalgamated into and with Torrent Pharma and dissolved without being wound up'): https://jbpharma.com/download/disclosure-of-material-event-effective-date-of-amalgamation-08-07-2026/"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "total_value_cr_with_overlap": 4152398,
+  "total_value_text_with_overlap": "41,52,398",
   "overlap": [
    {
     "leave_out": "DRAGARWQ",
@@ -565,23 +574,23 @@
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
-  "median_pe": 34.6,
+  "median_pe": 34.4,
   "median_pb": 4.1,
   "median_roe": 11.9,
-  "median_roce": 15.5,
+  "median_roce": 15.4,
   "median_operating_margin": 15.6,
-  "median_sales_cagr": 13.4,
-  "median_profit_cagr": 12.4,
-  "median_return_1y": 12.3,
+  "median_sales_cagr": 13.2,
+  "median_profit_cagr": 12.7,
+  "median_return_1y": 12.1,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.1,
-  "median_pe_ttm": 47.0,
-  "with_pe_ttm": 72,
-  "rose_1y": 135,
+  "median_pe_ttm": 46.2,
+  "with_pe_ttm": 71,
+  "rose_1y": 134,
   "fell_1y": 72,
-  "with_return_1y": 207,
+  "with_return_1y": 206,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 219,
+  "with_pe": 218,
   "pe_stored_differs": [
    {
     "symbol": "TORNTPHARM",
@@ -724,16 +733,16 @@
   ],
   "split": {
    "by": "NSE's industry (FinLit's classification table)",
-   "total": 351,
+   "total": 350,
    "rows": [
     {
      "label": "Pharmaceuticals & Biotechnology",
-     "companies": 231,
-     "value_cr": 3282235,
-     "value_text": "32,82,235",
-     "share_of_value_pct": 78.4,
-     "median_pe_ttm": 42.7,
-     "with_pe_ttm": 43,
+     "companies": 230,
+     "value_cr": 3243504,
+     "value_text": "32,43,504",
+     "share_of_value_pct": 78.2,
+     "median_pe_ttm": 42.1,
+     "with_pe_ttm": 42,
      "symbols": [
       "SUNPHARMA",
       "DIVISLAB",
@@ -756,7 +765,6 @@
       "SAILIFE",
       "EMCURE",
       "AJANTPHARM",
-      "JBCHEPHARM",
       "WOCKPHARMA",
       "RUBICON",
       "PPLPHARMA",
@@ -974,7 +982,7 @@
      "companies": 92,
      "value_cr": 851123,
      "value_text": "8,51,123",
-     "share_of_value_pct": 20.3,
+     "share_of_value_pct": 20.5,
      "median_pe_ttm": 55.3,
      "with_pe_ttm": 28,
      "symbols": [
@@ -1209,7 +1217,7 @@
    "pe_ttm": 46.18,
    "pe_stored_vs_ttm_pct": -1.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 12.1
+   "share_of_value_pct": 12.2
   },
   {
    "symbol": "DIVISLAB",
@@ -1247,7 +1255,7 @@
    "pe_ttm": 100.57,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.1
+   "share_of_value_pct": 8.2
   },
   {
    "symbol": "TORNTPHARM",
@@ -1285,7 +1293,7 @@
    "pe_ttm": 93.07,
    "pe_stored_vs_ttm_pct": -9.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 4.7
+   "share_of_value_pct": 4.8
   },
   {
    "symbol": "LAURUSLABS",
@@ -1323,7 +1331,7 @@
    "pe_ttm": 110.57,
    "pe_stored_vs_ttm_pct": -2.8,
    "pe_stored_differs": true,
-   "share_of_value_pct": 3.5
+   "share_of_value_pct": 3.6
   },
   {
    "symbol": "APOLLOHOSP",
@@ -1513,7 +1521,7 @@
    "pe_ttm": 41.08,
    "pe_stored_vs_ttm_pct": -0.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.7
+   "share_of_value_pct": 2.8
   },
   {
    "symbol": "AUROPHARMA",
@@ -1589,7 +1597,7 @@
    "pe_ttm": 79.74,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.6
+   "share_of_value_pct": 2.7
   },
   {
    "symbol": "MANIPALHOS",
@@ -2231,44 +2239,6 @@
    "pe_stored_vs_ttm_pct": -1.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 1.0
-  },
-  {
-   "symbol": "JBCHEPHARM",
-   "isin": null,
-   "name": "JB Chemicals & Pharmaceuticals Ltd",
-   "market_cap": 38730.77,
-   "pe": 54.59,
-   "pb": 9.31,
-   "roe": 17.06,
-   "roce": 21.88,
-   "dividend_yield": 1.2,
-   "debt_to_equity": 0.0,
-   "sales_cagr": 15.22,
-   "profit_cagr": 9.63,
-   "operating_margin": 23.41,
-   "return_1y": 45.75,
-   "ret_3m": 21.96,
-   "ret_6m": 26.99,
-   "pct_from_high": 3.86,
-   "sector": "Pharmaceuticals",
-   "market_cap_text": "38,731",
-   "cls_macro": "Healthcare",
-   "cls_sector": "Healthcare",
-   "nse_sector": "Healthcare",
-   "cls_industry": "Pharmaceuticals & Biotechnology",
-   "nse_industry": "Pharmaceuticals & Biotechnology",
-   "basic_industry": "Pharmaceuticals",
-   "ttm_net_profit": 709.46,
-   "ttm_quarters": [
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025",
-    "Mar 2026"
-   ],
-   "pe_ttm": 54.59,
-   "pe_stored_vs_ttm_pct": 0.0,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.9
   },
   {
    "symbol": "WOCKPHARMA",
@@ -5245,7 +5215,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.1
   },
   {
    "symbol": "VIMTALABS",
