@@ -7,6 +7,14 @@ For one industry doc of FinLit Learn it collects, from FinLit's own public data 
   - the quarterly results of the largest `--top` companies (/api/stocks/<symbol>/financials): the last five quarters and five years;
   - the sums, medians, shares and growth rates a report quotes, worked out here so the writer copies a figure instead of computing it;
   - the text of the doc's current Quick view and Full report (the team's analyst-written pack v44: dated official figures and company statements).
+Task #766 (the team's comparison of 18 Dec 2026) added, so a writer never has to guess a basis or a sum:
+  - `measures`: what each results line means for this industry (a bank's revenue is its interest earned; other and total income are given beside
+    it), from finlit/learn/measures.py;
+  - `pe_ttm` per company (market value ÷ the last four quarters' profit attributable to shareholders, from the stored financials, the formula the
+    nightly figures use) and `aggregate.pe_stored_differs` (where the screener's stored P/E differs by more than 2%: task #770);
+  - `aggregate.split`: the industry by FinLit's sub-industry label, with a "Not classified" row, adding up to the total;
+  - `aggregate.overlap`: the companies left out of every sum because another listed company of the industry already includes them;
+  - `--prices-from <old facts>`: the companies and prices of the day a report was written, with today's results.
 Each figure carries the period it belongs to. A deep report may quote a number only if it appears in this file (scripts/deep_report_audit.py
 checks it). Read-only: GET requests to the public site, one a second.
 """
