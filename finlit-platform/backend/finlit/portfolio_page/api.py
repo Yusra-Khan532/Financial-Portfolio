@@ -26,7 +26,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from ..auth.entitlements import has, in_area, sees_all
 from ..auth.routes import Ctx, fail, ip_of, secure_ctx
 from ..diversification import api as div
-from . import inputs, member_cache
+from . import member_cache
+from .meta import build_meta   # pandas-free; the pandas part (inputs, metrics) is imported inside the worker-thread functions below
 
 log = logging.getLogger("finlit.portfolio_page")
 router = APIRouter(prefix="/api/portfolio")
@@ -110,6 +111,7 @@ def _plan_tag(ctx: Ctx) -> str:
 
 
 def _compute(prices: Dict[str, Any], index_rows: List[dict], meta: Dict[str, dict], week: str) -> dict:
+    from . import inputs                                   # pandas + scipy, loaded on the first use (18 Dec 2026: not at the website's start)
     return inputs.run(prices, index_rows, meta, week)      # pandas + scipy: runs in a worker thread
 
 
@@ -140,7 +142,7 @@ async def page(request: Request, body: PageIn, ctx: Ctx = Depends(member_ctx)) -
             index_rows = await div._index(app)
             if not index_rows:
                 raise fail(502, "provider_unavailable", "NIFTY 50 prices are not available right now, so the comparison cannot be worked out. Please try again in a moment.")
-            meta = inputs.build_meta(known, facts, await _sector_spellings(app), await app.state.store.classifications(known))
+            meta = build_meta(known, facts, await _sector_spellings(app), await app.state.store.classifications(known))
             try:
                 page_obj = await asyncio.to_thread(_compute, prices, index_rows, meta, week)
             except AssertionError:
@@ -280,7 +282,7 @@ def _score_compute(prices, nifty_rows, bench_rows, meta, symbols, values, cards,
     """pandas part (worker thread): the diversification score and the market measures, both with the score's own weights (score.weights_of: by value when
     every share has a value, else every share the same), against the chosen index; and, by value, what the top cards show (developer file 28)."""
     import numpy as np
-    from . import metrics, score
+    from . import inputs, metrics, score
     from ..mfportfolio import trend
     page_score = None
     market = None
@@ -356,7 +358,7 @@ async def _score_work(app, body: "ScoreIn", week: str) -> "tuple[bytes, bool]":
         last = p["c"][-1] if p and p.get("c") else None
         if s in qty and last:
             values[s] = float(qty[s]) * float(last)
-    meta = inputs.build_meta(known, facts, await _sector_spellings(app), await app.state.store.classifications(known)) if known else {}
+    meta = build_meta(known, facts, await _sector_spellings(app), await app.state.store.classifications(known)) if known else {}
     try:
         out = await asyncio.to_thread(_score_compute, prices, nifty_rows, bench_rows, meta, known, values, cards, week, body.horizon, body.risk, body.goal, body.benchmark)
     except AssertionError:
