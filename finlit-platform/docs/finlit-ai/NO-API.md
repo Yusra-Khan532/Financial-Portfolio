@@ -34,7 +34,7 @@ only new prose needs a writer, and that writer becomes our own model.
 | 1 | FinLit AI answers | `ask/engine.py`, `ask/service.py`, `ask/openai_engine.py`, `ask/perplexity_engine.py`; modes in table `ask_engine` | Claude (ASK_MODEL), OpenAI, Perplexity; every question; web search through the Claude engine ($10 per 1,000) | `/api/ask` 503 "not_enabled" (the browser's listed questions still answer); the stand-in engine is another outside API | answer cards (B3, E1) for what / how much / define / compare; quoted-sentence answers with sources for explain / why (F5); our own model for the rest (F6, F7) | hard |
 | 2 | Prism AI summary | same engine, kind "summary", kept 26 h | Claude; first view of a stock a day | card missing | template over the computed scores and their reasons (F3) | easy |
 | 3 | Re-ranker | `ask/rerank.py` (DOC_RERANK_MODEL) | Haiku; every document search | fused order kept | local cross-encoder, MiniLM-L6 class (B5, F4) | medium |
-| 4 | Question vector | `ask/passages.py` embed_query | Perplexity; every question | keywords only | our bge-small (built; `OWN_QUERY_VECTORS`, about 80 MB a web worker, on with the bigger server) (B1b, F4) | easy |
+| 4 | Question vector | `ask/passages.py` embed_query | Perplexity; every question | keywords only | our bge-small (built; `OWN_QUERY_VECTORS`), in one shared process for all web workers rather than about 80 MB in each (B1b, F4) | easy |
 | 5 | Passage vectors | job doc-index (hourly) | Perplexity | not embedded | own-embed already embeds them (B1); Perplexity dropped after the weekly test (F4) | easy |
 | 6 | Weekly retrieval test | `passages.evaluate`, job doc-search-test | Haiku writes new questions, plus rows 3-4 | the whole test is skipped (`worker.py` checks the Anthropic key), although its questions are already frozen | run the frozen set with no key, our vectors against keywords (F2) | easy |
 | 7 | Filing articles | `ask/articles.py`, job doc-articles (600 a day, $5 a day) | Haiku (DOC_ARTICLE_MODEL) | no article | template + quoted sentences found by section cues, each quote checked on its page as today (F3) | medium |
@@ -99,13 +99,40 @@ owner's step at the end (F8) and nothing breaks before it, because every feature
 ## Our own models: what fits, measured or sourced
 | Use | Model (open licence only: Apache-2.0 or MIT) | Size and speed | Fits the 2 GB server? |
 |---|---|---|---|
-| Vectors | bge-small-en-v1.5 int8 (in the image) | 121 MB loaded, about 263 ms a 512-token window (measured 18 Dec) | yes, quiet hours; the live question vector after the bigger server |
+| Vectors | bge-small-en-v1.5 int8 (in the image) | 121 MB loaded, about 263 ms a 512-token window (measured 18 Dec) | yes, quiet hours; the live question vector in one shared process (about 120 MB once, measured first) |
 | Re-ranker | a MiniLM-L6 class cross-encoder (22M parameters) | about 5 to 50 ms a pair on CPU depending on the machine (published figures; measure ours) | likely, measured before it ships (B5) |
-| Writer (batch) | a small open model such as Qwen3 1.7B or 4B (Apache-2.0), 4-bit, llama.cpp | about 1.4 GB (1.7B) to 2.5 GB (4B) of memory; about 5-8 tokens a second for 4B on a small CPU (published estimates; measure ours) | no: the server is a t3.small (2 vCPU, 2 GB, the jobs container capped at 800 MB); needs the bigger server, quiet hours only (F6) |
-| Writer (live answers) | the same model distilled on our checked answers (F7) | as above; or a GPU server (B6: about $300-700 a month, estimate) | no; decision on numbers in B6 |
+| Writer (batch) | a small open model such as Qwen3 1.7B or 4B (Apache-2.0), 4-bit, llama.cpp | about 1.4 GB (1.7B) to 2.5 GB (4B) of memory; about 5-8 tokens a second for 4B on a small CPU (published estimates; measure ours) | no: the server is a t3.small (2 vCPU, 2 GB, the jobs container capped at 800 MB); runs on the free machines instead (GitHub Actions' public-repository runners, Kaggle, an Always Free VM; F6) |
+| Writer (live answers) | the same model distilled on our checked answers (F7) | as above | no; see "Zero budget" below: precomputed answers, free machines and free hosted open models, never a paid server |
 
 Sources for the published figures: llama.cpp's llama-bench notes, the sentence-transformers efficiency notes, Qwen3's model cards (licence
 Apache-2.0). Every figure is measured on our own server before a step ships (hostwatch), as the 2 GB rule says.
+
+## Zero budget: how each part is done for free, several ways each (the owner, 18 Dec 2026)
+The owner: "We have not any kind of budget. We are just using the free credits of AWS for our server" and "the work should not be compromised in
+any way; find out multiple ways how it can be done." So no paid server, no paid GPU and no new paid service. The quality rule is what keeps the
+work from being compromised: **a feature moves from the outside model to our own only when its measures are at least equal**
+(the figure check, the quote check, the question bank, the head-to-head); until then the outside model stays on for that feature. Each need has
+several free routes, so no single free service is load-bearing.
+
+| Need | Route 1 | Route 2 | Route 3 | Route 4 | Never |
+|---|---|---|---|---|---|
+| A live answer on the site (instant, on the t3.small) | answer cards from our data (B3, E1) | quoted-sentence answers from our documents (F5) | **precomputed answers**: the most-asked questions (question bank, anonymous logs) answered every night by our own model on free machines, checked (B4, audit) and stored, served at once; the set grows nightly | free hosted open models already in the router (Groq, Cloudflare Workers AI's 10,000 daily neurons, Gemini's free tier, SambaNova, OpenRouter's free models), with the same checks | an error or a blank (B7: "what FinLit has on this") |
+| Batch writing (articles, summaries, "What changed" prose, rewrites, the precomputed answers) | GitHub Actions: this repository is public, so its standard runners are free with no minute cap (6 hours a job; jobs in parallel), through the offload contract already built (`world/offload/`: signed export, signed results, counts-only public logs) | Kaggle's free GPU hours (about 30 a week; the runner `world/offload/runners/kaggle_notebook.py` exists) for the larger model and the hard writing | an Oracle Always Free VM (`runners/oracle_helper.sh` exists; reported cut to 2 cores and 12 GB in June 2026, enough for a small 4-bit model) | our own server in the quiet hours for rules and templates; the router's free models for extra capacity | a paid machine |
+| Reading filings for figures (KPIs) | rules for tables and patterns, each value with its quote (F3) | the batch writer above, checked the same way | the router's free models | - | a value without its quote |
+| Finding the right piece | keywords and our document vectors (have) | our question vector in **one** shared small process for all web workers (about 120 MB once, measured before it ships), not one copy a worker | precomputed vectors for the question bank's questions | a MiniLM-class re-ranker in the same process (B5) | an outside call |
+| Training our own model (F7) | Kaggle's free GPU (a small model's adapter training fits one free GPU) | Google Colab's free GPU | GitHub Actions on CPU for the smallest model | - | a paid GPU |
+
+Limits of the free routes, and how the plan holds up if one closes:
+- **Public logs**: GitHub Actions logs of a public repository are public. The offload lint already fails a workflow that could print rows; the
+  writer jobs print counts only, read their inputs from a signed, short-lived address and never write artifacts. Only public data and our own
+  documents go to a free machine, **never a member's data**.
+- **Acceptable use**: GitHub's terms are for work related to the project's own software; heavy daily non-test compute on Actions could be
+  questioned. So Actions is never the only route: every task the offload contract runs also runs on Kaggle, the Always Free VM or (reduced) on
+  our server, as the world tasks already do.
+- **Free tiers change** (Oracle's allowance was reported halved in June 2026; hosted free tiers set their own daily caps). Every free route has
+  its own row on `/api/jobs/status`, and a closed route moves its work to the next one; the documents stay as they are (never blank) until it does.
+- **AWS free credits**: Track F needs no bigger server. If the credits cover a larger instance, the live question vector and the re-ranker get
+  more room; nothing in this plan waits for it.
 
 ## The steps (each its own task and pull request; see PLAN.md for order)
 - **F0. Measure every outside call**: one ledger row for every call (feature, provider, model, tokens, cost, seconds), including Gemini, filing
@@ -123,23 +150,25 @@ Apache-2.0). Every figure is measured on our own server before a step ships (hos
 - **F3. A local mode for every feature that has none** (rows 2, 7-14, 16-21): rules, templates and checked quotes; each one measured against the
   outside output on the same inputs before its mode can switch. Split into small pull requests by feature family (world, filings, reports,
   admin checks).
-- **F4. Our own finding**: B1b (our question vector live, after the bigger server), Perplexity dropped for passage vectors after the weekly test,
+- **F4. Our own finding**: B1b (our question vector live, in one shared process sized to the 2 GB server), Perplexity dropped for passage vectors after the weekly test,
   B5 (our own re-ranker). Then no outside call is needed to find a piece.
 - **F5. Answers from quoted sentences**: for explain / why / what changed questions that answer cards do not cover, an answer built from the best
   pieces' own sentences, each with its source and date, figures checked (B4), describe-never-advise checks as today; measured on the question
   bank against outside mode.
-- **F6. Our own writer**: a small open model on our server (after the bigger server), quiet hours only, for batch writing first (summaries,
-  "What changed" prose, results-season rewrites (C3)), audited like every document; then a rung in the answer ladder (B7) before any outside
-  model.
-- **F7. Our own model, trained on our checked text**: the F6 model fine-tuned on F1's pairs (a few hours on a rented GPU, cost stated on the
-  task before it runs), scored on the question bank, the head-to-head and the figure check; a feature moves to it only when it scores at least
+- **F6. Our own writer**: a small open model run on free machines through the existing offload contract (GitHub Actions first, Kaggle and an
+  Always Free VM as the other routes; see "Zero budget"), for batch writing first (summaries, "What changed" prose, filing articles,
+  results-season rewrites (C3)) and the nightly precomputed answers, audited like every document; then a rung in the answer ladder (B7) before
+  any outside model.
+- **F7. Our own model, trained on our checked text**: the F6 model fine-tuned on F1's pairs (on Kaggle's free GPU hours, or Colab's free GPU;
+  no paid GPU), scored on the question bank, the head-to-head and the figure check; a feature moves to it only when it scores at least
   equal to outside mode. This is B6's distillation, with the data F1 kept.
 - **F8. Switch off**: each feature's mode set to local once it has passed for 2 weeks in the drill and on the scorecard; the outside keys and
   the router's unused providers removed by the owner (the keys are in `.env.aws`); the leftover `google-genai` dependency removed.
 
 ## Rules
-- Nothing switches to local on the live site without its measure on the scorecard. The 2 GB rule holds: every local model states its measured
-  memory and runs in the quiet hours until the bigger server is in.
+- Nothing switches to local on the live site without its measure on the scorecard (at least equal to the outside model). The 2 GB rule holds:
+  every local model on our server states its measured memory and runs in the quiet hours.
+- No paid server, GPU or service (the owner, 18 Dec 2026): every step uses the free routes above, with at least two routes for each need.
 - Local mode keeps every existing check: figures traced (B4), quotes checked on their page, describe never advise, official links only.
 - Open-licence models only (Apache-2.0 or MIT), kept in the image like bge-small; no model downloaded at run time.
 - Training pairs never hold a member's own data.

@@ -132,7 +132,7 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   method, live); an untraced figure is removed or the answer held, and each figure carries a "verified" mark that opens its source.
 - **B5. Own re-ranker**: a small open cross-encoder in place of the Haiku reader, if B1 shows the memory for it; else stays.
 - **B6. Our own answer model (decision with numbers)**: after B3 measures the share still needing a model, compare Haiku as fallback against a
-  self-hosted open model (needs a GPU server, about $300-700 a month, estimate). Then: distil a small open model on thousands of verified,
+  self-hosted open model on free machines only (no budget, the owner 18 Dec 2026; the routes are in `NO-API.md` "Zero budget"). Then: distil a small open model on thousands of verified,
   audited FinLit answers (the question bank, the logs, the checked articles), so the model is ours and trained only on checked text.
 - **B7. Never a dead end** (the owner, 18 Dec; task #771): no question ends in an error, a blank or "could not answer". A ladder for every
   failure: the main engine, a stand-in engine (also after a refusal, an empty answer or a failure after the first words), an answer card from
@@ -191,11 +191,13 @@ with every outside key off and count what fails, then switch off feature by feat
 - **F3. A local mode for every feature that has none**: rules, templates and checked quotes for the Prism summary, filing articles, KPIs, concall
   summaries, SWOT wording, earnings answers, company briefs, the checks and graders and the Global Desk lines; each measured against the outside
   output before it can switch.
-- **F4. Our own finding**: B1b and B5; Perplexity dropped for vectors after the weekly test.
+- **F4. Our own finding**: B1b (one shared question-vector process, not one copy per web worker) and B5; Perplexity dropped for vectors after
+  the weekly test.
 - **F5. Answers from quoted sentences**: explain / why / what changed answered from the best pieces' own sentences with sources, figures checked.
-- **F6. Our own writer**: a small open model on our server (after the bigger server), batch writing in the quiet hours first, then a rung of the
-  answer ladder before any outside model.
-- **F7. Our own model trained on our checked text**: F6's model fine-tuned on F1's pairs; a feature moves only when it scores at least equal.
+- **F6. Our own writer**: a small open model on free machines (GitHub Actions through the offload contract, Kaggle's free GPU hours, an Always
+  Free VM), batch writing and nightly precomputed answers first, then a rung of the answer ladder before any outside model. No paid server or GPU.
+- **F7. Our own model trained on our checked text**: F6's model fine-tuned on F1's pairs on a free GPU (Kaggle, Colab); a feature moves only
+  when it scores at least equal.
 - **F8. Switch off**: each feature local after 2 weeks passing; the owner removes the keys.
 
 ## Never behind: every area of the public comparison closed (18 Dec 2026)
@@ -239,7 +241,7 @@ New steps from this table (each its own task and pull request, like every step):
 
 ## Order of work (each its own task and pull request)
 A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → C0 (urgent) → B7 → F0 → F1 (urgent: while the keys work) → F2 → B8 → A11 (before the A3 batches) → E1 → F5 → F3 (by feature family, alongside) → A8 → A6 → A7 → A9 → A10 → D13 → C5 → D16 → D17 → D18 → D15 → A3 (batches, alongside) → D2 → D3 →
-D5 → A4 → D14 → C3 → C4 → B5 and F4 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision; F6 and F7 once the bigger server is in), then D11 → F8 (the owner removes the keys). Since 18 Dec several sessions build in parallel, each with
+D5 → A4 → D14 → C3 → C4 → B5 and F4 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, free routes only), then D11 → F8 (the owner removes the keys). F6 and F7 start once F1 has pairs and F2's drill runs; they do not wait for a bigger server. Since 18 Dec several sessions build in parallel, each with
 its own queue; the order above is the priority when a session takes its next step. Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
 asked for again on the task when a measurement shows it is needed.
 
