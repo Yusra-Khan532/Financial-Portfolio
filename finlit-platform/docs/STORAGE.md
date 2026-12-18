@@ -66,6 +66,12 @@ Every change to what the server keeps is written here: what changed, what was re
 | `ai_piece` (migration 250, task #760): the Learn sections cut at their sub-headings for FinLit AI's search, rebuilt by the loader with the section chunks (`ai_chunk`) at every `learn-docs` run | new table; measured on a local copy of the whole library: 12,921 rows, 23 MB compacted with its indexes (`ai_chunk`: 8 MB); between two runs about twice that until autovacuum reclaims the old rows, as for `ai_chunk` | the database | drop the table and remove migration 250 (the loader then fails its insert, so revert the PR, not the table alone) |
 | `own_vectors` (migration 249, task #759): our own vectors, one row a window (384 bytes) | new table; measured locally: the 12,921 Learn pieces make 13,277 rows, 8.7 MB; a filing passage takes 1 to 2 rows, about 0.7 KB each with the index (the live count of passages is not measured here) | the database | `DELETE FROM own_vectors` (they are made again by the night job) |
 
+**18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `finlit-auto-deploy.service` TimeoutStartSec, 45 minutes to 3 hours | measured first: the backup before the deploy of migrations 249 and 250 ran past 37 minutes, so the limit stopped the runs at 03:14 and 03:59 UTC before their deploy (journal), with one `pg_dump` running and no copy left behind (`docker top`); set by hand at about 04:10 UTC as the drop-in `/etc/systemd/system/finlit-auto-deploy.service.d/timeout.conf` (`systemctl show` printed `TimeoutStartUSec=3h`), and in `install-auto-deploy.sh` for any reinstall | the server's systemd settings | `sudo rm /etc/systemd/system/finlit-auto-deploy.service.d/timeout.conf && sudo systemctl daemon-reload` |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.

@@ -394,7 +394,9 @@ if why="$(backup_reusable)"; then
   log "no new backup before the deploy: $why"
 else
   log "backup before the deploy${why:+ ($why)}"
+  b0="$(date +%s)"
   bash "$DEPLOY_SH" backup >> "$LOG" 2>&1 || log "WARNING: the backup before the deploy failed (the deploy goes on: a nightly backup exists)"
+  log "the backup before the deploy took $(( ($(date +%s) - b0) / 60 )) minutes (the service may run 3 hours: TimeoutStartSec in install-auto-deploy.sh)"
 fi
 before="$(image_id)"
 bash "$DEPLOY_SH" deploy >> "$LOG" 2>&1
