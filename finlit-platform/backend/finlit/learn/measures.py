@@ -88,6 +88,21 @@ OVERLAP: List[Dict[str, str]] = [
      "why": "Bajaj Finserv is the holding company of Bajaj Finance (and of the Bajaj insurance companies): its consolidated results and its market "
             "value include Bajaj Finance's.",
      "source": "FinLit pack v44, financial services ('Holding company for Bajaj Finance and Bajaj insurance'); Bajaj Finserv's consolidated results"},
+    {"leave_out": "SADBHAV", "inside": "SADBHIN",
+     "why": "Sadbhav Engineering holds 69.68% of Sadbhav Infrastructure Project, its road-assets subsidiary: Sadbhav Engineering's consolidated "
+            "results and its market value include it, so in a group holding both the holding company is left out.",
+     "source": "Sadbhav Infrastructure Project's shareholding pattern, 30 Sep 2026 (sadbhavinfra.co.in, Table II: Sadbhav Engineering Ltd 69.68%); "
+               "found by A3 batch 4 (task #817)"},
+    {"leave_out": "DRAGARWQ", "inside": "AGARWALEYE",
+     "why": "Dr Agarwal's Eye Hospital is a subsidiary of Dr Agarwal's Health Care (72.67%): the parent's consolidated results and its market value "
+            "include it.",
+     "source": "Dr Agarwal's Eye Hospital's shareholding pattern, 30 Jun 2026 (dragarwals.co.in: Dr. Agarwal's Health Care Limited 35,11,925 of "
+               "48,32,827 shares); found by A3 batch 4 (task #817)"},
+    {"leave_out": "BBTC", "inside": "BRITANNIA",
+     "why": "The Bombay Burmah Trading Corporation is the holding company that controls Britannia Industries: its consolidated results and its "
+            "market value include Britannia's.",
+     "source": "FinLit pack v44, food products ('Holding company that controls Britannia'); Bombay Burmah's consolidated results; found by A3 batch 4 "
+               "(task #817)"},
 ]
 # Not yet listed (their filings to be read first): Cholamandalam Financial Holdings (A3 batch 1), Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
