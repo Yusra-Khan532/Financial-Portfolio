@@ -17,6 +17,7 @@ current in the same pull request as each step. How FinLit AI works today is in `
   should be covered in pipeline so data could cover everything in very best way." (steps A6, A7, A8, D13)
 - "Reverse engineering the multi-bag AI's system … and then compare to ours, in which manner we are best and where we are falling": a
   comparison from public pages only (18 Dec) gave steps A9, B8 and D14.
+- "Make also the very best plan according to it that our Finlit AI should not be behind in any case": the "Never behind" table below.
 
 ## Rules that hold for every step
 - One step = one workspace task = one branch and pull request, proven live, as `docs/TASK-PROMPT.md` says. Never fold two steps together.
@@ -150,8 +151,47 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   orders, never trading permission), first one broker; the holdings feed D1's exposure answers and D10's brief; consent and removal in one click;
   nothing stored beyond the holdings. Needs the broker's developer account (for the team).
 
+## Never behind: every area of the public comparison closed (18 Dec 2026)
+The owner: "As in the comparison we found at many places, Finlit AI is behind. So make also the very best plan according to it that our Finlit AI
+should not be behind in any case." The comparison (public pages only) and a read of FinLit's own code gave the gaps below. Each row has a target
+that puts FinLit ahead, not level, the steps that reach it, the session that builds it and a date to check it; the comparison is re-run when the
+rows land (B8 for the answers, the whole table for the rest). Dates are targets, measured on the live site, never assumed.
+
+| Area | Them (public) | FinLit today | Target: ahead | Steps | Check by |
+|---|---|---|---|---|---|
+| Filing feed | ~30,000 announcements a month, one AI line each | FinEdge feeds announcements; it ends 20 Dec 2026; the data platform's copy is not measured | every announcement of every listed company, measured daily; a one-line summary and kind for each, within the hour; page-checked articles for results, decks and calls (they have no pages) | C0, C5, C2 | C0 20 Dec; C5 31 Dec |
+| Sector reports | 257, monthly, figures fixed, no citations, 52 stale | 5 deep, audited, live figures | all 227 industries deep and audited, plus 41 economy, 7 index and 45 tool docs (320), every figure live, nightly facts | A3 (two sessions, split by market value), C1, C3 | 227 by 10 Jan 2027 |
+| Company documents | stock pages, concall pages | company pages, concall monitor, no AI document | one audited document per listed company with data (~2,000), from facts, KPIs and checked articles | A4 | top 500 by 31 Jan |
+| Answers (head-to-head) | Iris 12 pass of 26 (6 Dec) | FinLit 7 of 26 (6 Dec, before B1-A5) | more passes than Iris on the 26 and on a 100-prompt set, re-run nightly on the scorecard | B8, D9 | 24 Dec |
+| Never failing | not described | stand-in engine only | no dead end; drill every night with all outside engines off | B7 | 24 Dec |
+| Free and visitors | 20 questions a month free; 2 for visitors | free plan: listed questions only; visitors cannot ask | answer cards (no model cost) for visitors and the free plan behind a Console switch (recommended: 3 a day for visitors, 30 a month free), written answers stay paid | B3, E1 | 28 Dec |
+| Alerts and briefs | WhatsApp, push, call reminders, briefs | in-app bell; email alerts off since 19 Nov; Global Desk briefs | a morning brief per member; web push on the installable app; reminders before results and calls; WhatsApp once the team's business account exists | D10, D15 | 31 Dec |
+| Alternate data | UPI, VAHAN, GST, AMFI, shipping | AMFI flows, FPI by sector, IIP, CPI, WPI, GDP, RBI | UPI, VAHAN, GST, e-way bills, power demand, each official and linked to industries; insider and SAST trades | A9, A10 | 10 Jan |
+| Portfolio | Zerodha sync, red flags, forecast | CAS import for every demat and fund house, Excel/CSV, red flags, risk, stress (wider than one broker) | exposure answers (D1), the brief (D10); a read-only broker link as an extra | D1, D14 | D1 24 Dec |
+| Chat actions | manages watchlists, asks back, memory, history search | read-only tools; no asking back; memory of questions only | add to a watchlist, set an alert, save a screen from chat (each confirmed by the member); a clarifying question when a question is ambiguous; charts drawn from the answer's own data; memory the member can see and edit; search over past chats | D16, D17, D18 | 10 Jan |
+| Concalls | timestamps, tone, Q&A | concall monitor; Q&A for top 300, 2 quarters | every company with a transcript, 8 quarters; promise tracker; tone described from the words used, never scored as advice | D3 | 10 Jan |
+| Apps and language | iPhone app; English only | installable web app (no push); AI answers in English or Hindi | push on the installable app (D15); the AI panel and documents in Hindi (D8) | D15, D8 | 31 Jan |
+| Model choice and cost | "all AI models" on the top plan | the Console picks the engine | answer cards free and instant for most questions (B3); our own model later (B6) | B3, B6 | B3 24 Dec |
+
+New steps from this table (each its own task and pull request, like every step):
+- **C0. The filing feed after FinEdge** (urgent, before 20 Dec): measure the announcements that arrive each day (count, companies, delay)
+  from FinEdge and from FinLit's data platform copy; switch the dataset in Console > Data source if the platform's is as complete; fill the
+  gap from the exchanges' official archives where it is not; the count shown daily on the scorecard.
+- **C5. A line for every filing**: each announcement of every listed company gets its kind and a one-line summary (rules first, the
+  cheapest model only where rules cannot), within the hour, with a daily cost cap; shown on the filings timeline and read by FinLit AI.
+- **E1. Answer cards for visitors and the free plan**: B3's no-model cards opened to visitors and the free plan behind a Console switch, with
+  daily and monthly limits; written answers stay on the paid plans (the plans of 27 Nov are unchanged until the team switches it on).
+- **A10. Insider and SAST trades**: the exchanges' insider-trading and substantial-acquisition disclosures, by company, in the ownership
+  pages and readable by FinLit AI.
+- **D15. Push and reminders**: web push on the installable app (keys in the server's env, set by the team), reminders before a holding's
+  results or call, the D10 brief as a push; WhatsApp as a channel once the team has its business account.
+- **D16. Actions from chat**: add to or remove from a watchlist, set an alert, save a screen, each shown as a button the member confirms;
+  a clarifying question when the question is ambiguous (which company, which period).
+- **D17. Charts in answers**: a chart drawn from the figures the answer read (never from the model's words), with its source.
+- **D18. Memory and history**: the facts FinLit AI keeps about the member, shown and editable; search over past chats.
+
 ## Order of work (each its own task and pull request)
-A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → B7 → B8 → A8 → A6 → A7 → A9 → D13 → A3 (batches, alongside) → D2 → D3 →
+A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → C0 (urgent) → B7 → B8 → E1 → A8 → A6 → A7 → A9 → A10 → D13 → C5 → D16 → D17 → D18 → D15 → A3 (batches, alongside) → D2 → D3 →
 D5 → A4 → D14 → C3 → C4 → B5 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Since 18 Dec several sessions build in parallel, each with
 its own queue; the order above is the priority when a session takes its next step. Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
 asked for again on the task when a measurement shows it is needed.
@@ -190,6 +230,8 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] D1 portfolio exposure answers
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] B7 never a dead end (task #771)
+- [ ] C0 the filing feed after FinEdge (urgent)
 - [ ] B8 the head-to-head again
+- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
