@@ -94,6 +94,10 @@ OVERLAP: List[Dict[str, str]] = [
     {"leave_out": "BHARTIHEXA", "inside": "BHARTIARTL",
      "why": "Bharti Hexacom is Bharti Airtel's mobile business in Rajasthan and the North East, a subsidiary: Airtel's consolidated results and its market value include Bharti Hexacom's.",
      "source": "FinLit pack v44, telecom ('Airtel's mobile business in Rajasthan and the North East'); Bharti Airtel's consolidated results; found by A3 batch 2 (task #803)"},
+    {"leave_out": "NTPCGREEN", "inside": "NTPC",
+     "why": "NTPC Green Energy is NTPC's renewable arm, a subsidiary (NTPC's promoter group holds 89.01%): NTPC's consolidated results and its market "
+            "value include NTPC Green Energy's.",
+     "source": "FinLit shareholding data (promoter 89.01%, Sep 2026); NTPC's consolidated results; found by A3 batch 3 (task #810)"},
 ]
 # Not yet listed (their filings to be read first): Cholamandalam Financial Holdings (A3 batch 1), Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 

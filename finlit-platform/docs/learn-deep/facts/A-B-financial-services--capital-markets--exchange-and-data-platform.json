@@ -1,0 +1,1397 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--exchange-and-data-platform",
+ "industry": "Capital Markets",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T09:27:10+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Exchange and Data Platform",
+  "column": "basic_industry",
+  "value": "Exchange and Data Platform",
+  "industry": "Capital Markets",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-financial-services--capital-markets--exchange-and-data-platform",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "ncdex",
+    "name": "National Commodity & Derivatives Exchange",
+    "cin": null,
+    "basic_industry": "Exchange and Data Platform",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A stock exchange recognised by SEBI whose trading is mostly in farm commodity derivatives such as guar seed, cotton cake, turmeric and coriander.",
+    "aliases": [
+     "NCDEX"
+    ],
+    "site": "ncdex.com"
+   },
+   {
+    "key": "cse",
+    "name": "Calcutta Stock Exchange",
+    "cin": null,
+    "basic_industry": "Exchange and Data Platform",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A stock exchange in Kolkata, one of the five SEBI lists as permanently recognised at 31 Mar 2026 (BSE, NSE, CSE, MCX and NCDEX); it has applied for exit and the exit is under process.",
+    "aliases": [],
+    "site": null
+   },
+   {
+    "key": "msei",
+    "name": "Metropolitan Stock Exchange of India",
+    "cin": null,
+    "basic_industry": "Exchange and Data Platform",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A stock exchange with a cash segment for shares, whose SEBI recognition was renewed for one year to 15 Sep 2026.",
+    "aliases": [
+     "MSEI"
+    ],
+    "site": null
+   },
+   {
+    "key": "indiainx",
+    "name": "India International Exchange (IFSC)",
+    "cin": null,
+    "basic_industry": "Exchange and Data Platform",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "BSE",
+    "what": "BSE's international exchange at GIFT IFSC, trading derivatives and listing bonds in foreign currency; BSE holds 65.27% of it.",
+    "aliases": [
+     "India INX"
+    ],
+    "site": null
+   },
+   {
+    "key": "pxil",
+    "name": "Power Exchange India",
+    "cin": null,
+    "basic_industry": "Exchange and Data Platform",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "One of the three power exchanges regulated by CERC, where electricity is bought and sold for the next day, in real time and for longer terms.",
+    "aliases": [
+     "PXIL"
+    ],
+    "site": null
+   },
+   {
+    "key": "hpx",
+    "name": "Hindustan Power Exchange",
+    "cin": null,
+    "basic_industry": "Exchange and Data Platform",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The newest of the three power exchanges regulated by CERC, trading electricity in the same markets as IEX and PXIL.",
+    "aliases": [
+     "HPX"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "ncdex",
+    "measure": "total_income",
+    "label": "Total income, consolidated",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 15337,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+    "page": 12,
+    "quote": "Total income 7,356 4,476 15,337 12,206"
+   },
+   {
+    "company": "ncdex",
+    "measure": "loss_after_tax",
+    "label": "Loss after tax, consolidated",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 4624,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+    "page": 12,
+    "quote": "Profit after tax (4,122) 26,283 (4,624) 23,609"
+   },
+   {
+    "company": "ncdex",
+    "measure": "exceptional_income",
+    "label": "Exceptional income, consolidated",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 34400,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+    "page": 12,
+    "quote": "Exceptional item (34) 37,732 (298) 34,400"
+   },
+   {
+    "company": "ncdex",
+    "measure": "profit_after_tax",
+    "label": "Profit after tax, consolidated",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 23609,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+    "page": 12,
+    "quote": "Profit after tax (4,122) 26,283 (4,624) 23,609"
+   },
+   {
+    "company": "ncdex",
+    "measure": "adtv",
+    "label": "Average daily traded volume",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 709,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+    "page": 58,
+    "quote": "The Exchange has recorded an Average Daily Trading Volume (ADTV) of ₹ 709 Crores for Financial Year 2025-26."
+   },
+   {
+    "company": "ncdex",
+    "measure": "capital_raised",
+    "label": "Equity raised by preferential issue",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 770,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+    "page": 13,
+    "quote": "One of the most defining strategic milestones for NCDEX during the year was the successful mobilisation of over ₹770 crore through a preferential equity issuance, following SEBI’s in-principle approval for our entry into the equity and equity derivatives business."
+   },
+   {
+    "company": "ncdex",
+    "measure": "futures_turnover",
+    "label": "Commodity futures turnover",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 141437,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 90,
+    "quote": "NCDEX Futures 1,35,621 1,41,437 4.3"
+   },
+   {
+    "company": "ncdex",
+    "measure": "options_notional_turnover",
+    "label": "Commodity options turnover (notional)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 33011,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 90,
+    "quote": "Options (notional) 12,427 33,011 165.6"
+   },
+   {
+    "company": "msei",
+    "measure": "cash_turnover",
+    "label": "Cash segment turnover",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 98,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 73,
+    "quote": "MSEI 26 98 274"
+   },
+   {
+    "company": "indiainx",
+    "measure": "revenue",
+    "label": "Revenue",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 470,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.bseindia.com/telugu/downloads1/5fb448fb-7894-41c0-93da-b43f2196b3e0.pdf",
+    "page": 185,
+    "quote": "Revenue 470 640"
+   },
+   {
+    "company": "indiainx",
+    "measure": "loss",
+    "label": "Loss for the year",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2580,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.bseindia.com/telugu/downloads1/5fb448fb-7894-41c0-93da-b43f2196b3e0.pdf",
+    "page": 185,
+    "quote": "Profit / (loss) for the year (2,580) (1,520)"
+   },
+   {
+    "company": "indiainx",
+    "measure": "derivatives_turnover",
+    "label": "Notional derivatives turnover",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 4.3,
+    "unit": "US$ billion",
+    "source_kind": "annual_report",
+    "link": "https://www.bseindia.com/telugu/downloads1/5fb448fb-7894-41c0-93da-b43f2196b3e0.pdf",
+    "page": 58,
+    "quote": "The notional trading turnover on INDIA INX’s derivatives for FY 2025-26 is USD 4.30 Billions."
+   },
+   {
+    "company": "pxil",
+    "measure": "dam_volume",
+    "label": "Day-ahead market volume",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 4.22,
+    "unit": "MU",
+    "source_kind": "regulator_table",
+    "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+    "page": 14,
+    "quote": "The volume of electricity transacted in the DAM of IEX, PXIL and HPX was 6860.58 MU, 4.22 MU and 0.16 MU, respectively."
+   },
+   {
+    "company": "pxil",
+    "measure": "rtm_volume",
+    "label": "Real-time market volume",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 6.86,
+    "unit": "MU",
+    "source_kind": "regulator_table",
+    "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+    "page": 14,
+    "quote": "The volume of electricity transacted in the RTM of IEX, PXIL and HPX was 5279.88 MU, 6.86 MU, 2.48 MU, respectively."
+   },
+   {
+    "company": "hpx",
+    "measure": "dam_volume",
+    "label": "Day-ahead market volume",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 0.16,
+    "unit": "MU",
+    "source_kind": "regulator_table",
+    "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+    "page": 14,
+    "quote": "The volume of electricity transacted in the DAM of IEX, PXIL and HPX was 6860.58 MU, 4.22 MU and 0.16 MU, respectively."
+   },
+   {
+    "company": "hpx",
+    "measure": "rtm_volume",
+    "label": "Real-time market volume",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2.48,
+    "unit": "MU",
+    "source_kind": "regulator_table",
+    "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+    "page": 14,
+    "quote": "The volume of electricity transacted in the RTM of IEX, PXIL and HPX was 5279.88 MU, 6.86 MU, 2.48 MU, respectively."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "cash_turnover_all",
+    "label": "Cash segment turnover, all exchanges",
+    "period": "FY26",
+    "value": 28026362,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 73,
+    "quote": "Total 3,00,61,781 2,80,26,362 -6.8"
+   },
+   {
+    "measure": "cash_turnover_all_prev",
+    "label": "Cash segment turnover, all exchanges",
+    "period": "FY25",
+    "value": 30061781,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 73,
+    "quote": "Total 3,00,61,781 2,80,26,362 -6.8"
+   },
+   {
+    "measure": "cash_turnover_change",
+    "label": "Cash segment turnover, change",
+    "period": "FY26",
+    "value": 6.8,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 73,
+    "quote": "Total 3,00,61,781 2,80,26,362 -6.8"
+   },
+   {
+    "measure": "cash_turnover",
+    "label": "Cash segment turnover, NSE",
+    "period": "FY26",
+    "value": 26062617,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 73,
+    "quote": "NSE 2,81,27,848 2,60,62,617 -7.3",
+    "symbol": "544937"
+   },
+   {
+    "measure": "cash_turnover_change",
+    "label": "Cash segment turnover change, NSE",
+    "period": "FY26",
+    "value": 7.3,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 73,
+    "quote": "NSE 2,81,27,848 2,60,62,617 -7.3",
+    "symbol": "544937"
+   },
+   {
+    "measure": "cash_turnover",
+    "label": "Cash segment turnover, BSE",
+    "period": "FY26",
+    "value": 1963647,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 73,
+    "quote": "BSE 19,33,907 19,63,647 1.5",
+    "symbol": "BSE"
+   },
+   {
+    "measure": "cash_turnover_change",
+    "label": "Cash segment turnover change, BSE",
+    "period": "FY26",
+    "value": 1.5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 73,
+    "quote": "BSE 19,33,907 19,63,647 1.5",
+    "symbol": "BSE"
+   },
+   {
+    "measure": "market_cap_all_india",
+    "label": "All-India market capitalisation",
+    "period": "31 Mar 2026",
+    "value": 41155003,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 73,
+    "quote": "All India 4,13,75,586 4,11,55,003 -0.5"
+   },
+   {
+    "measure": "eq_deriv_notional_turnover",
+    "label": "Equity derivatives notional turnover, NSE and BSE",
+    "period": "FY26",
+    "value": 110418,
+    "unit": "₹ lakh crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 30,
+    "quote": "overall combined notional turnover edged up by 4.3 per cent to ₹1,10,418 lakh crore, total contract volumes in options declined by 51.5 per cent"
+   },
+   {
+    "measure": "index_options_premium_turnover",
+    "label": "Index options premium turnover, BSE",
+    "period": "FY26",
+    "value": 48.2,
+    "unit": "₹ lakh crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 83,
+    "quote": "Premium Turnover Index 22.4 48.2 136 125",
+    "symbol": "BSE"
+   },
+   {
+    "measure": "index_options_premium_turnover",
+    "label": "Index options premium turnover, NSE",
+    "period": "FY26",
+    "value": 125,
+    "unit": "₹ lakh crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 83,
+    "quote": "Premium Turnover Index 22.4 48.2 136 125",
+    "symbol": "544937"
+   },
+   {
+    "measure": "index_options_premium_share",
+    "label": "Share of index options premium turnover, NSE",
+    "period": "FY26",
+    "value": 72.1,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 84,
+    "quote": "declined to 72.1 per cent (down from 85.9 per cent in 2024-25), while BSE's share expanded to 27.9 per cent from 14.1 per cent over the same period.",
+    "symbol": "544937"
+   },
+   {
+    "measure": "index_options_premium_share",
+    "label": "Share of index options premium turnover, BSE",
+    "period": "FY26",
+    "value": 27.9,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 84,
+    "quote": "declined to 72.1 per cent (down from 85.9 per cent in 2024-25), while BSE's share expanded to 27.9 per cent from 14.1 per cent over the same period.",
+    "symbol": "BSE"
+   },
+   {
+    "measure": "index_futures_share",
+    "label": "Share of index futures, NSE",
+    "period": "FY26",
+    "value": 98.9,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 83,
+    "quote": "In the index futures segment, NSE maintained a dominant 98.9 per cent market share during 2025-26.",
+    "symbol": "544937"
+   },
+   {
+    "measure": "options_contracts",
+    "label": "Options contracts traded, NSE and BSE",
+    "period": "FY26",
+    "value": 6460,
+    "unit": "crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 83,
+    "quote": "the volume of contracts traded in the options segment dropped significantly by 51.5 per cent to 6,460 crore, down from 13,321 crore in 2024-25. The futures segment also witnessed contraction, with the number of contracts traded declining by 17.7 per cent during the same period. This significant decline in F&O volumes during 2025-26 was possibly driven by a series of regulatory interventions –including increased contract sizes, the rationalization of weekly expiries, mandatory upfront premium collection etc. alongside an increase in the securities transaction tax."
+   },
+   {
+    "measure": "commodity_futures_turnover_all",
+    "label": "Commodity futures turnover, all exchanges",
+    "period": "FY26",
+    "value": 16643000,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 90,
+    "quote": "Futures 71,41,361 1,66,43,000 133.1"
+   },
+   {
+    "measure": "commodity_options_premium_all",
+    "label": "Commodity options premium turnover, all exchanges",
+    "period": "FY26",
+    "value": 1683116,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 90,
+    "quote": "Options (premium) 8,12,439 16,83,116 107.2"
+   },
+   {
+    "measure": "commodity_futures_turnover",
+    "label": "Commodity futures turnover, MCX",
+    "period": "FY26",
+    "value": 16488278,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 90,
+    "quote": "Futures 70,05,485 1,64,88,278 135.4",
+    "symbol": "MCX"
+   },
+   {
+    "measure": "commodity_options_premium",
+    "label": "Commodity options premium turnover, MCX",
+    "period": "FY26",
+    "value": 1672788,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 90,
+    "quote": "Options (premium) 8,07,693 16,72,788 107.1",
+    "symbol": "MCX"
+   },
+   {
+    "measure": "commodity_options_premium_change",
+    "label": "Commodity options premium turnover change, MCX",
+    "period": "FY26",
+    "value": 107.1,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 90,
+    "quote": "Options (premium) 8,07,693 16,72,788 107.1",
+    "symbol": "MCX"
+   },
+   {
+    "measure": "commodity_futures_turnover",
+    "label": "Commodity futures turnover, NSE",
+    "period": "FY26",
+    "value": 13286,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 90,
+    "quote": "Futures 250 13,286 5212.8",
+    "symbol": "544937"
+   },
+   {
+    "measure": "bullion_notional_change",
+    "label": "Bullion notional turnover change, all exchanges",
+    "period": "FY26",
+    "value": 491.7,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 90,
+    "quote": "the notional turnover of bullion contracts increased by 491.7 per cent to ₹817 trillion from ₹138 trillion in the previous year."
+   },
+   {
+    "measure": "mii_top10_holding",
+    "label": "Top-10 shareholders' holding, NSE",
+    "period": "31 Mar 2026",
+    "value": 39,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 106,
+    "quote": "the shareholding of top 10 shareholders at BSE, NSE and MSEI stands at 20 per cent, 39 per cent and 25.5 per cent, respectively.",
+    "symbol": "544937"
+   },
+   {
+    "measure": "mii_individual_holding",
+    "label": "Individuals' holding, MSEI",
+    "period": "31 Mar 2026",
+    "value": 48.3,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 106,
+    "quote": "individual investors emerged as the largest shareholder group in NSE and MSEI, holding 24 per cent and 48.3 per cent of shares, respectively."
+   },
+   {
+    "measure": "iex_dam_volume",
+    "label": "Day-ahead market volume, IEX",
+    "period": "Mar 2026",
+    "value": 6860.58,
+    "unit": "MU",
+    "source_kind": "regulator_table",
+    "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+    "page": 14,
+    "quote": "The volume of electricity transacted in the DAM of IEX, PXIL and HPX was 6860.58 MU, 4.22 MU and 0.16 MU, respectively.",
+    "symbol": "IEX"
+   },
+   {
+    "measure": "iex_rtm_volume",
+    "label": "Real-time market volume, IEX",
+    "period": "Mar 2026",
+    "value": 5279.88,
+    "unit": "MU",
+    "source_kind": "regulator_table",
+    "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+    "page": 14,
+    "quote": "The volume of electricity transacted in the RTM of IEX, PXIL and HPX was 5279.88 MU, 6.86 MU, 2.48 MU, respectively.",
+    "symbol": "IEX"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 954955,
+  "total_value_text": "9,54,955",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 52.3,
+  "median_pb": 20.3,
+  "median_roe": 38.8,
+  "median_roce": 43.6,
+  "median_operating_margin": 72.8,
+  "median_sales_cagr": 42.6,
+  "median_profit_cagr": 42.7,
+  "median_return_1y": 50.3,
+  "median_dividend_yield": 0.1,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 57.0,
+  "with_pe_ttm": 2,
+  "rose_1y": 2,
+  "fell_1y": 1,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [
+   {
+    "symbol": "BSE",
+    "pe_stored": 52.31,
+    "pe_ttm": 55.65,
+    "differs_pct": -6.0
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    1442.6,
+    1909.7,
+    2452.4,
+    2268.0,
+    2232.4
+   ],
+   "net_profit": [
+    755.9,
+    1002.9,
+    1327.1,
+    1287.4,
+    1263.7
+   ],
+   "revenue_text": [
+    "1,443",
+    "1,910",
+    "2,452",
+    "2,268",
+    "2,232"
+   ],
+   "net_profit_text": [
+    "756",
+    "1,003",
+    "1,327",
+    "1,287",
+    "1,264"
+   ],
+   "revenue_yoy_pct": 54.7,
+   "revenue_qoq_pct": -1.6,
+   "net_profit_yoy_pct": 67.2,
+   "net_profit_qoq_pct": -1.8,
+   "op_margin_pct": [
+    63.9,
+    64.3,
+    69.5,
+    67.9,
+    70.9
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "544937",
+   "isin": "INE721I01024",
+   "name": "National Stock Exchange Of India Ltd",
+   "market_cap": 668646.02,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 1.72,
+   "sector": "Financial Services",
+   "market_cap_text": "6,68,646",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Exchange and Data Platform",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 70.0
+  },
+  {
+   "symbol": "BSE",
+   "isin": "INE118H01025",
+   "name": "BSE Ltd",
+   "market_cap": 171519.35,
+   "pe": 52.31,
+   "pb": 20.28,
+   "roe": 38.76,
+   "roce": 42.79,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 57.34,
+   "profit_cagr": 76.71,
+   "operating_margin": 64.59,
+   "return_1y": 50.28,
+   "ret_3m": 21.29,
+   "ret_6m": -1.16,
+   "pct_from_high": 5.44,
+   "sector": "Financial Services",
+   "market_cap_text": "1,71,519",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Exchange and Data Platform",
+   "ttm_net_profit": 3082.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 55.65,
+   "pe_stored_vs_ttm_pct": -6.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 18.0
+  },
+  {
+   "symbol": "MCX",
+   "isin": "INE745G01043",
+   "name": "Multi Commodity Exchange Of India Ltd",
+   "market_cap": 105056.64,
+   "pe": 57.32,
+   "pb": 29.36,
+   "roe": 51.22,
+   "roce": 45.85,
+   "dividend_yield": 0.19,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 42.59,
+   "profit_cagr": 42.68,
+   "operating_margin": 72.84,
+   "return_1y": 102.52,
+   "ret_3m": 26.38,
+   "ret_6m": 46.24,
+   "pct_from_high": 1.86,
+   "sector": "Financial Services",
+   "market_cap_text": "1,05,057",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Exchange and Data Platform",
+   "ttm_net_profit": 1798.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 58.4,
+   "pe_stored_vs_ttm_pct": -1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 11.0
+  },
+  {
+   "symbol": "IEX",
+   "isin": "INE022Q01020",
+   "name": "Indian Energy Exchange Ltd",
+   "market_cap": 9732.81,
+   "pe": 18.65,
+   "pb": 6.67,
+   "roe": 35.8,
+   "roce": 43.63,
+   "dividend_yield": 3.2,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.14,
+   "profit_cagr": 19.05,
+   "operating_margin": 83.99,
+   "return_1y": -23.66,
+   "ret_3m": -4.0,
+   "ret_6m": -9.53,
+   "pct_from_high": 31.91,
+   "sector": "Exchange and Data Platform",
+   "market_cap_text": "9,733",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Exchange and Data Platform",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "544937",
+   "name": "National Stock Exchange Of India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    4066.8
+   ],
+   "operating_profit": [
+    3079.3
+   ],
+   "net_profit": [
+    2577.6
+   ],
+   "other_income": [
+    487.7
+   ],
+   "total_income": [
+    4554.5
+   ],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BSE",
+   "name": "BSE Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1068.4,
+    1244.1,
+    1563.5,
+    1566.0,
+    1432.7
+   ],
+   "operating_profit": [
+    680.3,
+    732.1,
+    1040.6,
+    1046.0,
+    973.1
+   ],
+   "net_profit": [
+    558.4,
+    601.8,
+    797.3,
+    874.0,
+    809.1
+   ],
+   "other_income": [
+    71.1,
+    89.8,
+    66.7,
+    140.7,
+    117.9
+   ],
+   "total_income": [
+    1139.5,
+    1334.0,
+    1630.2,
+    1706.7,
+    1550.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.1,
+   "revenue_qoq_pct": -8.5,
+   "net_profit_yoy_pct": 44.9,
+   "op_margin_pct": [
+    63.7,
+    58.8,
+    66.6,
+    66.8,
+    67.9
+   ],
+   "revenue_text": [
+    "1,068",
+    "1,244",
+    "1,564",
+    "1,566",
+    "1,433"
+   ],
+   "net_profit_text": [
+    "558",
+    "602",
+    "797",
+    "874",
+    "809"
+   ],
+   "other_income_text": [
+    "71",
+    "90",
+    "67",
+    "141",
+    "118"
+   ],
+   "total_income_text": [
+    "1,140",
+    "1,334",
+    "1,630",
+    "1,707",
+    "1,551"
+   ],
+   "total_income_yoy_pct": 36.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    743,
+    816,
+    1390,
+    2957,
+    4834
+   ],
+   "net_profit_yearly": [
+    254,
+    221,
+    778,
+    1326,
+    2497
+   ],
+   "operating_profit_yearly": [
+    213,
+    197,
+    400,
+    1500,
+    3079
+   ],
+   "op_margin_yearly_pct": [
+    28.7,
+    24.2,
+    28.8,
+    50.7,
+    63.7
+   ],
+   "revenue_cagr_4y_pct": 59.7,
+   "ttm_net_profit": 3082.31,
+   "pe_ttm": 55.65
+  },
+  {
+   "symbol": "MCX",
+   "name": "Multi Commodity Exchange Of India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    374.2,
+    665.6,
+    888.9,
+    702.0,
+    799.7
+   ],
+   "operating_profit": [
+    242.1,
+    495.2,
+    664.7,
+    494.0,
+    610.6
+   ],
+   "net_profit": [
+    197.5,
+    401.1,
+    529.8,
+    413.4,
+    454.6
+   ],
+   "other_income": [
+    26.6,
+    31.5,
+    36.4,
+    50.0,
+    51.6
+   ],
+   "total_income": [
+    400.8,
+    697.1,
+    925.3,
+    752.0,
+    851.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 113.7,
+   "revenue_qoq_pct": 13.9,
+   "net_profit_yoy_pct": 130.2,
+   "op_margin_pct": [
+    64.7,
+    74.4,
+    74.8,
+    70.4,
+    76.4
+   ],
+   "revenue_text": [
+    "374",
+    "666",
+    "889",
+    "702",
+    "800"
+   ],
+   "net_profit_text": [
+    "197",
+    "401",
+    "530",
+    "413",
+    "455"
+   ],
+   "other_income_text": [
+    "27",
+    "31",
+    "36",
+    "50",
+    "52"
+   ],
+   "total_income_text": [
+    "401",
+    "697",
+    "925",
+    "752",
+    "851"
+   ],
+   "total_income_yoy_pct": 112.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    367,
+    514,
+    684,
+    1113,
+    2302
+   ],
+   "net_profit_yearly": [
+    143,
+    149,
+    83,
+    560,
+    1332
+   ],
+   "operating_profit_yearly": [
+    162,
+    150,
+    64,
+    667,
+    1642
+   ],
+   "op_margin_yearly_pct": [
+    44.2,
+    29.2,
+    9.4,
+    60.0,
+    71.3
+   ],
+   "revenue_cagr_4y_pct": 58.3,
+   "ttm_net_profit": 1798.9,
+   "pe_ttm": 58.4
+  },
+  {
+   "symbol": "IEX",
+   "name": "Indian Energy Exchange Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "4 listed companies, worth ₹8.81 lakh Cr; NSE alone is about seven-tenths of it. Without NSE, which listed in September 2026 and has no comparable quarter in FinLit's data, revenue rose 55% and profit 67% in Jul–Sep 2026.",
+     "text": "Companies 4 3 with full data Total market value ₹8.81 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +67.2% 2 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 55.5× Companies with a profit Median 1-year move +76.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "NSE reported its first results as a listed company; BSE's options volumes dipped in Jul–Sep, then hit a record in October; MCX more than doubled profit.",
+     "text": "3 Nov NSE : profit ₹2,578 Cr (+23%) in its first results since listing; revenue from operations ₹4,067 Cr (+11%); a year-ago SEBI settlement provision is absent this time. 4 Nov BSE : profit ₹808 Cr (+45%); index options premium i ADTV i ₹22,531 Cr in Jul–Sep, then a record ₹35,481 Cr in October; cash-market ADTV a record ₹10,494 Cr. 3 Nov MCX : revenue ₹800 Cr (+114%); profit ₹455 Cr (+131%); options ADT ₹12.0 lakh Cr (+225%). Aug SEBI: 87.7% of individual F&O traders lost money in FY26; retail losses fell to ₹91,685 Cr from ₹1.12 lakh Cr, and unique traders to 78.6 lakh (−20%). SEBI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Exchanges where shares, derivatives and commodities trade, and the data businesses built on them.",
+     "text": "NSE is the world's largest derivatives exchange by contracts and earns most of its revenue from transaction charges on options. BSE has won a large share of index options since 2024 and runs StAR MF, the mutual-fund order platform. MCX is India's main commodity exchange, led by gold, silver and crude oil options; IEX runs most power trading. SEBI regulates the first three, CERC regulates IEX, and sets the rules that move volumes. Who does what Company What it does National Stock Exchange Of India National Stock Exchange (NSE) BSE BSE (Bombay Stock Exchange) Multi Commodity Exchange Of India Multi Commodity Exchange"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By market Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Stock exchanges National Stock Exchange Of India , BSE ₹7.76 lakh Cr +34.1% ₹809 Cr +44.9% Commodity exchange Multi Commodity Exchange Of India ₹1.05 lakh Cr +113.7% ₹455 Cr +130.2% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Exchange by exchange Exchange Revenue, Jul–Sep 2026 Profit Activity Reported NSE ₹4,067 Cr, +11% ₹2,578 Cr, +23% First results since listing 3 Nov BSE +34.1% ₹808 Cr, +45% Options premium ADTV ₹22,531 Cr; October record ₹35,481 Cr 4 Nov MCX ₹800 Cr, +114% ₹455 Cr, +131% Options ADT ₹12.0 lakh Cr (+225%); futures ₹62,819 Cr (+51%) 3 Nov IEX (power exchange) ₹203 Cr, +10.7% ₹139 Cr, +12.9% Power traded 39.7 BU (+12.7%); day-ahead price ₹5.7 a unit (+46%) Oct Sources: exchange results, Jul–Sep 2026, on NSE and BSE . NSE's profit is consolidated. FinLit's data lists IEX under Capital Markets without a sub-industry, so it is not in this page's totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "SEBI found 87.7% of individual F&O traders lost money in FY26; the number of traders fell 20% to 78.6 lakh.",
+     "text": "Measure Latest Period What it tells you Individual F&O traders who lost money 87.7% FY26 SEBI study, Aug 2026 Retail F&O losses ₹91,685 Cr FY26 ₹1.12 lakh Cr in FY25 Unique retail F&O traders 78.6 lakh (−20%) FY26 Fewer traders after SEBI's rules BSE options premium ADTV ₹35,481 Cr Oct 2026 A record Sources: SEBI study (Aug 2026) and Ministry of Finance reply in Parliament (11 Aug 2026); BSE."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Exchanges earn transaction charges on every trade, plus listing, data, clearing and technology fees. Operating margin was 70.9% against 63.9%.",
+     "text": "Options. Charges on premium turnover i are the biggest source at NSE and BSE. Cash market. Charges on share trading; steadier, smaller. Commodities. MCX earns on bullion, energy and metals futures and options. Costs. Mostly fixed technology and staff, so margins rise with volumes; MCX's EBITDA was 83% of revenue (₹664 Cr on ₹800 Cr)."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an exchange",
+     "lead": "Read premium turnover and market share in options first; they move revenue most.",
+     "text": "Check What it tells you Options premium ADTV i Fee-earning volume Market share BSE against NSE Transaction charges Revenue per unit of turnover SEBI rules Volumes can drop overnight Costs Mostly fixed Median P/E here is 55.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "3 of 3 stocks are above their 50-day average and 3 trade within 10% of their 52-week high; the median stock is 1.9% below its high and moved +22.2% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 3 of 3 11 Dec 2026 Within 10% of 52-week high 3 of 3 11 Dec 2026 Median from 52-week high −1.9% Latest price Median 3-month move +22.2% Weekly closes Value-weighted 3 months +22.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will options volumes hold under SEBI's rules? BSE's volumes fell in Jul–Sep, then reached a record in October.",
+     "text": "Supporting Pressuring October record at BSE SEBI's F&O rules MCX bullion options boom Fewer retail traders NSE now listed Volumes swing with volatility What would answer it: options premium turnover in Oct–Dec and any new SEBI measures."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 54.7% and net profit rose 67.2%. Profit grew at 2 of 2; the median company's sales grew 73.9%.",
+     "text": "Companies reported 2 of 3 Jul–Sep 2026 Revenue +54.7% ₹2,232 Cr combined Operating profit +71.7% Margin 70.9% (was 63.9%) Net profit +67.2% ₹1,264 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY BSE ₹1,433 Cr +34.1% +43.0% 67.9% ₹809 Cr +44.9% Multi Commodity Exchange Of India ₹800 Cr +113.7% +152.2% 76.3% ₹455 Cr +130.2% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "National Stock Exchange Of India is the largest at ₹6.09 lakh Cr, 69% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year National Stock Exchange Of India National Stock Exchange (NSE) 6,08,664 – – – – BSE BSE (Bombay Stock Exchange) 1,67,730 53.5× 38.8% +34.1% +56.5% Multi Commodity Exchange Of India Multi Commodity Exchange 1,04,521 57.6× 51.2% +113.7% +96.8% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 22.0% (+3.65 pts in a year) and domestic institutions 35.5% (+0.51 pts); promoters hold 0.0%.",
+     "text": "Foreign institutions 22.0% +3.65 pts in a year Domestic institutions 35.5% +0.51 pts in a year Promoters 0.0% 0.00 pts in a year Over the year, foreign investors added most at Multi Commodity Exchange Of India (+8.15 pts); domestic institutions added most at BSE (+5.98 pts). Company Promoter Change Foreign Change Domestic Change National Stock Exchange Of India – – 25.35% – 28.27% – BSE – – 17.10% +0.85 pts 25.89% +5.98 pts Multi Commodity Exchange Of India – – 29.84% +8.15 pts 50.81% −8.28 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "SEBI's derivatives rules decide volumes; it also regulates fees and listing.",
+     "text": "Rule What it does Source Equity derivatives rules One weekly expiry per exchange, larger contracts and upfront premium (from late 2024). SEBI Retail losses study 87.7% of individual traders lost money in FY26. SEBI Uniform charges Exchanges must charge all members the same rate. SEBI Power market coupling CERC plan to pool bids across power exchanges; IEX says timelines are uncertain. CERC"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "New SEBI curbs, lower volatility and fee cuts would show first.",
+     "text": "Risk The number that would show it early SEBI curbs Options premium turnover Low volatility Monthly volumes Fee competition Transaction charges per crore Technology outages SEBI actions"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 4 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Is NSE listed now? Yes, since 24 Sep 2026; its Jul–Sep results were its first as a listed company. How much did MCX grow? Revenue +114% and profit +131% in Jul–Sep 2026, on bullion options. Do most F&O traders lose money? Yes: 87.7% of individual traders lost money in FY26 (SEBI)."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "SEBI : trading behaviour of individual traders in equity derivatives (Aug 2026) SEBI Exchange results for Jul–Sep 2026: NSE, BSE, MCX FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +54.7%, profit +67.2%. Source: FinLit. NSE listed. Profit +23% in first results. Source: NSE. BSE. October premium ADTV a record ₹35,481 Cr. Source: BSE. MCX. Profit +131%. Source: MCX. Valuation. Median P/E 55.5×; median one-year return +76.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +54.7%, operating profit +71.7%, net profit +67.2% on a year earlier, across 2 companies; operating margin 70.9% against 63.9%.",
+     "text": "Revenue ₹2,232 Cr +54.7% YoY Operating profit ₹1,584 Cr +71.7% YoY Operating margin 70.9% was 63.9% Net profit ₹1,264 Cr +67.2% YoY Profit grew at 2 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −1.6% and operating profit +2.8%. FinLit quarterly results data. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 3 companies side by side. ROE runs from 38.8% to 51.2%, median 45.0%; median P/B 25.12×.",
+     "text": "Company Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year National Stock Exchange Of India 6,08,664 – – – 0.00% – – BSE 1,67,730 53.5× 20.72× 38.8% 0.00% 57.3% +56.5% Multi Commodity Exchange Of India 1,04,521 57.6× 29.53× 51.2% 0.20% 42.6% +96.8% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹7,136 Cr of annual revenue. BSE sells the most (68%).",
+     "text": "NSE dominates equity derivatives; BSE has won a large share of index options; MCX has most commodity trading. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr BSE 4,834 67.7% 2,497 51.7% 38.8% 57.3% Multi Commodity Exchange Of India 2,302 32.3% 1,332 57.8% 51.2% 42.6% FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "MCX's profit rose 131%: options trading, commodities and new products drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Index options Transaction charges BSE October record Bullion options MCX volumes Options ADT +225% Cash market Steady fees BSE cash ADTV record Mutual funds Order platforms BSE StAR MF"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "NSE called its listing a milestone; MCX reported record activity.",
+     "text": "Company What management said When NSE First results after listing; operating EBITDA ₹3,079 Cr; board approved selling up to 40% of the National Coal Exchange. Results, 3 Nov 2026 BSE Transaction charges ₹1,127.8 Cr (+42%); StAR MF transactions 24.52 crore (+21.9%). Results, 4 Nov 2026 MCX EBITDA ₹664 Cr; gold deliveries 5.68 tonnes; futures turnover +50.6%. Results, 3 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 25.12×, median P/E 55.5×. Lowest P/B: BSE (20.72×).",
+     "text": "Company P/B ROE P/E Dividend yield BSE 20.72× 38.8% 53.5× 0.00% Multi Commodity Exchange Of India 29.53× 51.2% 57.6× 0.20% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 22.0% (+3.65 pts in a year) and domestic institutions 35.5% (+0.51 pts); promoters hold 0.0%.",
+     "text": "Over the year, foreign investors added most at Multi Commodity Exchange Of India (+8.15 pts); domestic institutions added most at BSE (+5.98 pts). Company Promoter Change Foreign Change Domestic Change National Stock Exchange Of India – – 25.35% – 28.27% – BSE – – 17.10% +0.85 pts 25.89% +5.98 pts Multi Commodity Exchange Of India – – 29.84% +8.15 pts 50.81% −8.28 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "3 companies; National Stock Exchange Of India holds 69% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year National Stock Exchange Of India 6,08,664 69.1% – BSE 1,67,730 19.0% ₹4,834 Cr Multi Commodity Exchange Of India 1,04,521 11.9% ₹2,302 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +22.2%; over a year +76.7%, against +72.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high National Stock Exchange Of India +26.8% – – −1.2% BSE +5.8% +22.2% +56.5% −7.5% Multi Commodity Exchange Of India +15.4% +22.3% +96.8% −1.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 3 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "National Stock Exchange Of India ₹6,08,664 Cr National Stock Exchange (NSE) P/E –, ROE –, debt/equity –, 1 year –. Open the company report BSE ₹1,67,730 Cr BSE (Bombay Stock Exchange) Jul–Sep 2026: revenue ₹1,433 Cr ( +34.1% ), operating profit ₹973 Cr ( +43.0% ), net profit ₹809 Cr ( +44.9% ). P/E 53.5×, ROE 38.8%, debt/equity 0.00, 1 year +56.5% . Open the company report Multi Commodity Exchange Of India ₹1,04,521 Cr Multi Commodity Exchange Jul–Sep 2026: revenue ₹800 Cr ( +113.7% ), operating profit ₹611 Cr ( +152.2% ), net profit ₹455 Cr ( +130.2% ). P/E 57.6×, ROE 51.2%, debt/equity 0.00, 1 year +96.8% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "New SEBI curbs, lower volatility and fee cuts would show first.",
+     "text": "Risk Most exposed Why SEBI curbs Companies here Options premium turnover Low volatility Companies here Monthly volumes Fee competition Companies here Transaction charges per crore Technology outages Companies here SEBI actions"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Commodity options look strongest; equity options depend on SEBI and volatility.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Equity options Volatility, new products SEBI rules Premium ADTV Commodities Gold and silver demand Price swings MCX options ADT Cash and mutual funds Investor growth Market falls Cash ADTV Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: monthly turnover data; Oct–Dec results by 14 Feb 2027.",
+     "text": "Early Jan 2027 December turnover · Exchanges Volumes. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Is NSE listed now? Yes, since 24 Sep 2026; its Jul–Sep results were its first as a listed company. How much did MCX grow? Revenue +114% and profit +131% in Jul–Sep 2026, on bullion options. Do most F&O traders lose money? Yes: 87.7% of individual traders lost money in FY26 (SEBI)."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Premium turnover The value of the options premiums traded: the money that actually changes hands, and what exchange fees are charged on. ADTV Average daily turnover. For options, exchanges earn on the premium traded, so premium ADTV matters more than notional value."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 3 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources SEBI : trading behaviour of individual traders in equity derivatives (Aug 2026) SEBI Exchange results for Jul–Sep 2026: NSE, BSE, MCX FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

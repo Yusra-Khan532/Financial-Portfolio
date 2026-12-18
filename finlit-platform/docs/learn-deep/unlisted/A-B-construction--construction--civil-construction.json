@@ -1,0 +1,243 @@
+{
+ "doc_id": "A-B-construction--construction--civil-construction",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "meil",
+   "name": "Megha Engineering and Infrastructures Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "An engineering and construction company in Hyderabad that builds irrigation, water supply, hydrocarbon, transport, power and road projects.",
+   "aliases": [
+    "MEIL",
+    "Megha Engineering"
+   ],
+   "site": null
+  },
+  {
+   "key": "tpl",
+   "name": "Tata Projects Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons (73.25%)",
+   "what": "A Tata group engineering, procurement and construction company working in energy, industrial and urban infrastructure.",
+   "aliases": [
+    "Tata Projects"
+   ],
+   "site": null
+  },
+  {
+   "key": "spcpl",
+   "name": "Shapoorji Pallonji and Company Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Shapoorji Pallonji group",
+   "what": "The construction company of the Shapoorji Pallonji group, which also holds the group's investments.",
+   "aliases": [
+    "Shapoorji Pallonji",
+    "SPCPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "dra",
+   "name": "Dineshchandra R. Agrawal Infracon Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Gujarat-based contractor that builds roads, bridges, railways, high-speed rail, power transmission, urban transport and water projects, and owns road projects under the hybrid annuity model.",
+   "aliases": [
+    "DRAIPL",
+    "Dineshchandra R. Agrawal Infracon"
+   ],
+   "site": null
+  },
+  {
+   "key": "pil",
+   "name": "Patel Infrastructure Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Gujarat-based contractor that builds roads, bridges and buildings on an engineering, procurement and construction basis and owns a few road projects.",
+   "aliases": [
+    "Patel Infrastructure"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "meil",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 32580,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MeghaEngineeringandInfrastructuresLimited_January%2030_%202026_RR_387088.html",
+   "page": null,
+   "quote": "Revenue Rs crore 32580 31,947"
+  },
+  {
+   "company": "meil",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2683,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MeghaEngineeringandInfrastructuresLimited_January%2030_%202026_RR_387088.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 2683 2,600"
+  },
+  {
+   "company": "tpl",
+   "measure": "revenue",
+   "label": "Operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 17495,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataProjectsLimited_January%2029_%202026_RR_386097.html",
+   "page": null,
+   "quote": "Operating income Rs crore 17,495 17,803"
+  },
+  {
+   "company": "tpl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -696,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataProjectsLimited_January%2029_%202026_RR_386097.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore -696 82"
+  },
+  {
+   "company": "spcpl",
+   "measure": "revenue",
+   "label": "Operating income (standalone, provisional)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7941.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143410",
+   "page": 4,
+   "quote": "Operating income (Rs. crore) 7,209.9 7,941.2"
+  },
+  {
+   "company": "spcpl",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone, provisional)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 116.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143410",
+   "page": 4,
+   "quote": "PAT (Rs. crore) 249.5 116.8"
+  },
+  {
+   "company": "dra",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 6382,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501140113_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 5,701 6,382 2,716"
+  },
+  {
+   "company": "dra",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 311,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501140113_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 344 311 165"
+  },
+  {
+   "company": "dra",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "30 Sep 2024",
+   "period_end": "2024-09-30",
+   "value": 24089,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501140113_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+   "page": 2,
+   "quote": "DRAIPL has strong order book of ₹24,089 crore (Including one L1 project whose Letter of Award received subsequently) as of September 30, 2024"
+  },
+  {
+   "company": "pil",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3577,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160454_Patel_Infrastructure_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 2951 3577 2217"
+  },
+  {
+   "company": "pil",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 123,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160454_Patel_Infrastructure_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 73 123 95"
+  },
+  {
+   "company": "pil",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 14153,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604160454_Patel_Infrastructure_Limited.pdf",
+   "page": 2,
+   "quote": "PIL has an outstanding order book position of ₹14,153 crore as on December 31, 2025"
+  }
+ ],
+ "totals": []
+}

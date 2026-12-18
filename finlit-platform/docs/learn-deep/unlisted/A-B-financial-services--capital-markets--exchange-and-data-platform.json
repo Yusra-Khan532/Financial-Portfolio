@@ -1,0 +1,608 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--exchange-and-data-platform",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "ncdex",
+   "name": "National Commodity & Derivatives Exchange",
+   "cin": null,
+   "basic_industry": "Exchange and Data Platform",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A stock exchange recognised by SEBI whose trading is mostly in farm commodity derivatives such as guar seed, cotton cake, turmeric and coriander.",
+   "aliases": [
+    "NCDEX"
+   ],
+   "site": "ncdex.com"
+  },
+  {
+   "key": "cse",
+   "name": "Calcutta Stock Exchange",
+   "cin": null,
+   "basic_industry": "Exchange and Data Platform",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A stock exchange in Kolkata, one of the five SEBI lists as permanently recognised at 31 Mar 2026 (BSE, NSE, CSE, MCX and NCDEX); it has applied for exit and the exit is under process.",
+   "aliases": [],
+   "site": null
+  },
+  {
+   "key": "msei",
+   "name": "Metropolitan Stock Exchange of India",
+   "cin": null,
+   "basic_industry": "Exchange and Data Platform",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A stock exchange with a cash segment for shares, whose SEBI recognition was renewed for one year to 15 Sep 2026.",
+   "aliases": [
+    "MSEI"
+   ],
+   "site": null
+  },
+  {
+   "key": "indiainx",
+   "name": "India International Exchange (IFSC)",
+   "cin": null,
+   "basic_industry": "Exchange and Data Platform",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "BSE",
+   "what": "BSE's international exchange at GIFT IFSC, trading derivatives and listing bonds in foreign currency; BSE holds 65.27% of it.",
+   "aliases": [
+    "India INX"
+   ],
+   "site": null
+  },
+  {
+   "key": "pxil",
+   "name": "Power Exchange India",
+   "cin": null,
+   "basic_industry": "Exchange and Data Platform",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "One of the three power exchanges regulated by CERC, where electricity is bought and sold for the next day, in real time and for longer terms.",
+   "aliases": [
+    "PXIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "hpx",
+   "name": "Hindustan Power Exchange",
+   "cin": null,
+   "basic_industry": "Exchange and Data Platform",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The newest of the three power exchanges regulated by CERC, trading electricity in the same markets as IEX and PXIL.",
+   "aliases": [
+    "HPX"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "ncdex",
+   "measure": "total_income",
+   "label": "Total income, consolidated",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 15337,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+   "page": 12,
+   "quote": "Total income 7,356 4,476 15,337 12,206"
+  },
+  {
+   "company": "ncdex",
+   "measure": "loss_after_tax",
+   "label": "Loss after tax, consolidated",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 4624,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+   "page": 12,
+   "quote": "Profit after tax (4,122) 26,283 (4,624) 23,609"
+  },
+  {
+   "company": "ncdex",
+   "measure": "exceptional_income",
+   "label": "Exceptional income, consolidated",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 34400,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+   "page": 12,
+   "quote": "Exceptional item (34) 37,732 (298) 34,400"
+  },
+  {
+   "company": "ncdex",
+   "measure": "profit_after_tax",
+   "label": "Profit after tax, consolidated",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 23609,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+   "page": 12,
+   "quote": "Profit after tax (4,122) 26,283 (4,624) 23,609"
+  },
+  {
+   "company": "ncdex",
+   "measure": "adtv",
+   "label": "Average daily traded volume",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 709,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+   "page": 58,
+   "quote": "The Exchange has recorded an Average Daily Trading Volume (ADTV) of ₹ 709 Crores for Financial Year 2025-26."
+  },
+  {
+   "company": "ncdex",
+   "measure": "capital_raised",
+   "label": "Equity raised by preferential issue",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 770,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://ncdex.com/downloads/About-us/Annual-Reports/Annual%20Report%202025-26.pdf",
+   "page": 13,
+   "quote": "One of the most defining strategic milestones for NCDEX during the year was the successful mobilisation of over ₹770 crore through a preferential equity issuance, following SEBI’s in-principle approval for our entry into the equity and equity derivatives business."
+  },
+  {
+   "company": "ncdex",
+   "measure": "futures_turnover",
+   "label": "Commodity futures turnover",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 141437,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 90,
+   "quote": "NCDEX Futures 1,35,621 1,41,437 4.3"
+  },
+  {
+   "company": "ncdex",
+   "measure": "options_notional_turnover",
+   "label": "Commodity options turnover (notional)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 33011,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 90,
+   "quote": "Options (notional) 12,427 33,011 165.6"
+  },
+  {
+   "company": "msei",
+   "measure": "cash_turnover",
+   "label": "Cash segment turnover",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 98,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 73,
+   "quote": "MSEI 26 98 274"
+  },
+  {
+   "company": "indiainx",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 470,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.bseindia.com/telugu/downloads1/5fb448fb-7894-41c0-93da-b43f2196b3e0.pdf",
+   "page": 185,
+   "quote": "Revenue 470 640"
+  },
+  {
+   "company": "indiainx",
+   "measure": "loss",
+   "label": "Loss for the year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2580,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.bseindia.com/telugu/downloads1/5fb448fb-7894-41c0-93da-b43f2196b3e0.pdf",
+   "page": 185,
+   "quote": "Profit / (loss) for the year (2,580) (1,520)"
+  },
+  {
+   "company": "indiainx",
+   "measure": "derivatives_turnover",
+   "label": "Notional derivatives turnover",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 4.3,
+   "unit": "US$ billion",
+   "source_kind": "annual_report",
+   "link": "https://www.bseindia.com/telugu/downloads1/5fb448fb-7894-41c0-93da-b43f2196b3e0.pdf",
+   "page": 58,
+   "quote": "The notional trading turnover on INDIA INX’s derivatives for FY 2025-26 is USD 4.30 Billions."
+  },
+  {
+   "company": "pxil",
+   "measure": "dam_volume",
+   "label": "Day-ahead market volume",
+   "period": "Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 4.22,
+   "unit": "MU",
+   "source_kind": "regulator_table",
+   "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+   "page": 14,
+   "quote": "The volume of electricity transacted in the DAM of IEX, PXIL and HPX was 6860.58 MU, 4.22 MU and 0.16 MU, respectively."
+  },
+  {
+   "company": "pxil",
+   "measure": "rtm_volume",
+   "label": "Real-time market volume",
+   "period": "Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 6.86,
+   "unit": "MU",
+   "source_kind": "regulator_table",
+   "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+   "page": 14,
+   "quote": "The volume of electricity transacted in the RTM of IEX, PXIL and HPX was 5279.88 MU, 6.86 MU, 2.48 MU, respectively."
+  },
+  {
+   "company": "hpx",
+   "measure": "dam_volume",
+   "label": "Day-ahead market volume",
+   "period": "Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 0.16,
+   "unit": "MU",
+   "source_kind": "regulator_table",
+   "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+   "page": 14,
+   "quote": "The volume of electricity transacted in the DAM of IEX, PXIL and HPX was 6860.58 MU, 4.22 MU and 0.16 MU, respectively."
+  },
+  {
+   "company": "hpx",
+   "measure": "rtm_volume",
+   "label": "Real-time market volume",
+   "period": "Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 2.48,
+   "unit": "MU",
+   "source_kind": "regulator_table",
+   "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+   "page": 14,
+   "quote": "The volume of electricity transacted in the RTM of IEX, PXIL and HPX was 5279.88 MU, 6.86 MU, 2.48 MU, respectively."
+  }
+ ],
+ "totals": [
+  {
+   "measure": "cash_turnover_all",
+   "label": "Cash segment turnover, all exchanges",
+   "period": "FY26",
+   "value": 28026362,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 73,
+   "quote": "Total 3,00,61,781 2,80,26,362 -6.8"
+  },
+  {
+   "measure": "cash_turnover_all_prev",
+   "label": "Cash segment turnover, all exchanges",
+   "period": "FY25",
+   "value": 30061781,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 73,
+   "quote": "Total 3,00,61,781 2,80,26,362 -6.8"
+  },
+  {
+   "measure": "cash_turnover_change",
+   "label": "Cash segment turnover, change",
+   "period": "FY26",
+   "value": 6.8,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 73,
+   "quote": "Total 3,00,61,781 2,80,26,362 -6.8"
+  },
+  {
+   "measure": "cash_turnover",
+   "label": "Cash segment turnover, NSE",
+   "period": "FY26",
+   "value": 26062617,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 73,
+   "quote": "NSE 2,81,27,848 2,60,62,617 -7.3",
+   "symbol": "544937"
+  },
+  {
+   "measure": "cash_turnover_change",
+   "label": "Cash segment turnover change, NSE",
+   "period": "FY26",
+   "value": 7.3,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 73,
+   "quote": "NSE 2,81,27,848 2,60,62,617 -7.3",
+   "symbol": "544937"
+  },
+  {
+   "measure": "cash_turnover",
+   "label": "Cash segment turnover, BSE",
+   "period": "FY26",
+   "value": 1963647,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 73,
+   "quote": "BSE 19,33,907 19,63,647 1.5",
+   "symbol": "BSE"
+  },
+  {
+   "measure": "cash_turnover_change",
+   "label": "Cash segment turnover change, BSE",
+   "period": "FY26",
+   "value": 1.5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 73,
+   "quote": "BSE 19,33,907 19,63,647 1.5",
+   "symbol": "BSE"
+  },
+  {
+   "measure": "market_cap_all_india",
+   "label": "All-India market capitalisation",
+   "period": "31 Mar 2026",
+   "value": 41155003,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 73,
+   "quote": "All India 4,13,75,586 4,11,55,003 -0.5"
+  },
+  {
+   "measure": "eq_deriv_notional_turnover",
+   "label": "Equity derivatives notional turnover, NSE and BSE",
+   "period": "FY26",
+   "value": 110418,
+   "unit": "₹ lakh crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 30,
+   "quote": "overall combined notional turnover edged up by 4.3 per cent to ₹1,10,418 lakh crore, total contract volumes in options declined by 51.5 per cent"
+  },
+  {
+   "measure": "index_options_premium_turnover",
+   "label": "Index options premium turnover, BSE",
+   "period": "FY26",
+   "value": 48.2,
+   "unit": "₹ lakh crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 83,
+   "quote": "Premium Turnover Index 22.4 48.2 136 125",
+   "symbol": "BSE"
+  },
+  {
+   "measure": "index_options_premium_turnover",
+   "label": "Index options premium turnover, NSE",
+   "period": "FY26",
+   "value": 125,
+   "unit": "₹ lakh crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 83,
+   "quote": "Premium Turnover Index 22.4 48.2 136 125",
+   "symbol": "544937"
+  },
+  {
+   "measure": "index_options_premium_share",
+   "label": "Share of index options premium turnover, NSE",
+   "period": "FY26",
+   "value": 72.1,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 84,
+   "quote": "declined to 72.1 per cent (down from 85.9 per cent in 2024-25), while BSE's share expanded to 27.9 per cent from 14.1 per cent over the same period.",
+   "symbol": "544937"
+  },
+  {
+   "measure": "index_options_premium_share",
+   "label": "Share of index options premium turnover, BSE",
+   "period": "FY26",
+   "value": 27.9,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 84,
+   "quote": "declined to 72.1 per cent (down from 85.9 per cent in 2024-25), while BSE's share expanded to 27.9 per cent from 14.1 per cent over the same period.",
+   "symbol": "BSE"
+  },
+  {
+   "measure": "index_futures_share",
+   "label": "Share of index futures, NSE",
+   "period": "FY26",
+   "value": 98.9,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 83,
+   "quote": "In the index futures segment, NSE maintained a dominant 98.9 per cent market share during 2025-26.",
+   "symbol": "544937"
+  },
+  {
+   "measure": "options_contracts",
+   "label": "Options contracts traded, NSE and BSE",
+   "period": "FY26",
+   "value": 6460,
+   "unit": "crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 83,
+   "quote": "the volume of contracts traded in the options segment dropped significantly by 51.5 per cent to 6,460 crore, down from 13,321 crore in 2024-25. The futures segment also witnessed contraction, with the number of contracts traded declining by 17.7 per cent during the same period. This significant decline in F&O volumes during 2025-26 was possibly driven by a series of regulatory interventions –including increased contract sizes, the rationalization of weekly expiries, mandatory upfront premium collection etc. alongside an increase in the securities transaction tax."
+  },
+  {
+   "measure": "commodity_futures_turnover_all",
+   "label": "Commodity futures turnover, all exchanges",
+   "period": "FY26",
+   "value": 16643000,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 90,
+   "quote": "Futures 71,41,361 1,66,43,000 133.1"
+  },
+  {
+   "measure": "commodity_options_premium_all",
+   "label": "Commodity options premium turnover, all exchanges",
+   "period": "FY26",
+   "value": 1683116,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 90,
+   "quote": "Options (premium) 8,12,439 16,83,116 107.2"
+  },
+  {
+   "measure": "commodity_futures_turnover",
+   "label": "Commodity futures turnover, MCX",
+   "period": "FY26",
+   "value": 16488278,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 90,
+   "quote": "Futures 70,05,485 1,64,88,278 135.4",
+   "symbol": "MCX"
+  },
+  {
+   "measure": "commodity_options_premium",
+   "label": "Commodity options premium turnover, MCX",
+   "period": "FY26",
+   "value": 1672788,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 90,
+   "quote": "Options (premium) 8,07,693 16,72,788 107.1",
+   "symbol": "MCX"
+  },
+  {
+   "measure": "commodity_options_premium_change",
+   "label": "Commodity options premium turnover change, MCX",
+   "period": "FY26",
+   "value": 107.1,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 90,
+   "quote": "Options (premium) 8,07,693 16,72,788 107.1",
+   "symbol": "MCX"
+  },
+  {
+   "measure": "commodity_futures_turnover",
+   "label": "Commodity futures turnover, NSE",
+   "period": "FY26",
+   "value": 13286,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 90,
+   "quote": "Futures 250 13,286 5212.8",
+   "symbol": "544937"
+  },
+  {
+   "measure": "bullion_notional_change",
+   "label": "Bullion notional turnover change, all exchanges",
+   "period": "FY26",
+   "value": 491.7,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 90,
+   "quote": "the notional turnover of bullion contracts increased by 491.7 per cent to ₹817 trillion from ₹138 trillion in the previous year."
+  },
+  {
+   "measure": "mii_top10_holding",
+   "label": "Top-10 shareholders' holding, NSE",
+   "period": "31 Mar 2026",
+   "value": 39,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 106,
+   "quote": "the shareholding of top 10 shareholders at BSE, NSE and MSEI stands at 20 per cent, 39 per cent and 25.5 per cent, respectively.",
+   "symbol": "544937"
+  },
+  {
+   "measure": "mii_individual_holding",
+   "label": "Individuals' holding, MSEI",
+   "period": "31 Mar 2026",
+   "value": 48.3,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 106,
+   "quote": "individual investors emerged as the largest shareholder group in NSE and MSEI, holding 24 per cent and 48.3 per cent of shares, respectively."
+  },
+  {
+   "measure": "iex_dam_volume",
+   "label": "Day-ahead market volume, IEX",
+   "period": "Mar 2026",
+   "value": 6860.58,
+   "unit": "MU",
+   "source_kind": "regulator_table",
+   "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+   "page": 14,
+   "quote": "The volume of electricity transacted in the DAM of IEX, PXIL and HPX was 6860.58 MU, 4.22 MU and 0.16 MU, respectively.",
+   "symbol": "IEX"
+  },
+  {
+   "measure": "iex_rtm_volume",
+   "label": "Real-time market volume, IEX",
+   "period": "Mar 2026",
+   "value": 5279.88,
+   "unit": "MU",
+   "source_kind": "regulator_table",
+   "link": "https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf",
+   "page": 14,
+   "quote": "The volume of electricity transacted in the RTM of IEX, PXIL and HPX was 5279.88 MU, 6.86 MU, 2.48 MU, respectively.",
+   "symbol": "IEX"
+  }
+ ]
+}
