@@ -344,4 +344,8 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
+- [ ] D9 the learning loop: built (task #821): each thumbs-down on a FinLit AI answer labelled by the question bank (bank id, bucket, intent) and
+  matched to the Learn document FinLit's search finds, counted by bank id in `ai_learning_gap` (never a member's words; migration 302); the Answer
+  check's set "What members missed" (the nearest bank questions, the most missed first) and the next documents (`GET /api/admin/ai/learning`);
+  `note_unanswered` ready for B7's ladder (task #771). Open: B7 calling it once merged; A8's coverage table reading the next documents
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
