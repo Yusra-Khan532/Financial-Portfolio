@@ -22,6 +22,31 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## Final state when the old coordinator ended (18 Dec 2026, 13:25 UTC)
+The old coordinator session has ended. Its merge watchers and live-checks ran inside it and have stopped with it. Its hourly check-in
+(`trig_01WiVAgHkpQPDPDLDgRho2yx`) is disabled. Nothing waits on the old session.
+
+The owner approved each of these PRs by number to squash-merge on green: #1756, #1781, #1793, #1800, #1802, #1803, #1805, #1807,
+#1809, #1818, #1820, #1823, #1860, #1861, #1865, and #1830 (this handover). At 13:20 UTC the owner said "merge all instantly". None
+could merge then: each one either conflicted with `main` or had checks queued or failing. A merge needs all checks green and no conflict.
+
+| PR | State at 13:20 UTC | What it needs |
+| --- | --- | --- |
+| #1803, #1805 | all checks green, conflicts with main | B7 session merges main in; then merge |
+| #1781, #1800, #1802, #1809, #1823, #1860 | conflicts with main | B7 session merges main in; checks re-run; then merge (#1781 after #1756) |
+| #1807 | conflicts, plus a real failure (`test_connections_811.py`, `doc_passages_link_fkey`) | B7 session fixes both |
+| #1818, #1820 | base is another branch (`claude/794-ai-modes`, `claude/814-own-writer`) | retarget to main once those merge |
+| #1756, #1793, #1830, #1861, #1865 | checks queued in CI | merge when green (#1756 used its one flake re-run) |
+
+At 13:20 UTC the B7 session (`session_01RdUi2nEMVuTPDZvPDCkHLT`) was asked to fix all its conflicts first. It merges main into
+each branch, with no force-push, starting with #1803 and #1805.
+
+**The new coordinator's first job:** restart a merge watcher for each PR above. For each one: check that all checks are green and it
+doesn't conflict, then run
+`gh api -X PUT repos/Yusra-Khan532/Financial-Portfolio/pulls/<n>/merge -f merge_method=squash -f sha=<head sha>`.
+Then post the result on #796. Also wait for these to show in `https://finlitventures.com/api/health` and check them live:
+#1770 (5b9b03c), #1744 (91f1d59) and C2 (7c08023).
+
 ## The owner's standing instructions (word for word where quoted)
 - "Nothing to ask to me at any point. Whatever you recommend will be okay … I'm not available, so please don't ask me anything." Decide,
   don't ask. The only exception: an action that a session's own permission layer refused (see "Merging").
