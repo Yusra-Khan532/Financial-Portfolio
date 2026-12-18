@@ -8,6 +8,8 @@ import { inr } from "./AskCost";
 type Span = { calls: number; costUsd: number };
 export type OutsideFeature = { feature: string; label: string; providers: string[]; models: string[]; today: Span; week: Span & { failed: number };
   month: Span & { inputTokens: number; outputTokens: number; secondsPerCall: number | null }; updatedAt: string | null };
+export type Pairs = { features: { feature: string; pairs: number; today: number; storedMb: number; byVerdict: Record<string, number> }[];
+  total: number; storedMb: number; growth: { day: string; pairs: number; storedMb: number }[]; error?: string };
 export type OutsideAi = { today: string; features: OutsideFeature[]; totalUsd?: { today: number; week: number; month: number }; note?: string; error?: string };
 
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
@@ -18,9 +20,17 @@ export function money(usd: number): string {
   return `${inr(usd)} ($${usd.toFixed(usd < 1 ? 4 : 2)})`;
 }
 
+/** "1,200 (1,150 passed) · 40 today" for a feature's kept pairs; "None yet" without. Pure: tested. */
+export function pairCell(x?: Pairs["features"][number]): string {
+  if (!x || !x.pairs) return "None yet";
+  return `${n(x.pairs)} (${n(x.byVerdict.passed ?? 0)} passed) · ${n(x.today)} today`;
+}
+
 export function OutsideAiCard() {
   const q = useQuery({ queryKey: ["admin", "ai-costs", "by-feature"], queryFn: () => apiGet<OutsideAi>("/api/admin/ai-costs/by-feature"), staleTime: 60_000 });
+  const p = useQuery({ queryKey: ["admin", "ai-costs", "pairs"], queryFn: () => apiGet<Pairs>("/api/admin/ai-costs/pairs"), staleTime: 60_000 });
   const d = q.data;
+  const kept = new Map((p.data?.features ?? []).map((x) => [x.feature, x]));
   return (
     <section className="card acct-c asc" aria-busy={q.isLoading} aria-labelledby="oai-h">
       <h2 id="oai-h">Outside AI by feature</h2>
@@ -35,7 +45,7 @@ export function OutsideAiCard() {
           <div className="oai-wrap">
             <table className="oai-table">
               <caption className="muted">Per feature; the rollup is rewritten every hour</caption>
-              <thead><tr><th scope="col">Feature</th><th scope="col">Provider and model</th><th scope="col">Today</th><th scope="col">7 days</th><th scope="col">30 days</th></tr></thead>
+              <thead><tr><th scope="col">Feature</th><th scope="col">Provider and model</th><th scope="col">Today</th><th scope="col">7 days</th><th scope="col">30 days</th><th scope="col">Training pairs kept</th></tr></thead>
               <tbody>
                 {d.features.map((f) => (
                   <tr key={f.feature} data-key={f.feature}>
@@ -46,11 +56,14 @@ export function OutsideAiCard() {
                       <span className="muted">{money(f.week.costUsd)}</span></td>
                     <td>{n(f.month.calls)} calls<br /><span className="muted">{money(f.month.costUsd)} · {n(f.month.inputTokens)} in, {n(f.month.outputTokens)} out
                       {f.month.secondsPerCall != null ? ` · ${f.month.secondsPerCall} s a call` : ""}</span></td>
+                    <td>{pairCell(kept.get(f.feature))}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>}
+        {p.data && !p.data.error && <p className="asc-src muted">Training pairs kept (plan F1, for FinLit's own models): {n(p.data.total)} in all,
+          {" "}{p.data.storedMb} MB stored; export as JSON lines at /api/admin/ai-costs/pairs/export. Public inputs only: no member data.</p>}
         {d.note && <p className="asc-src muted">{d.note}</p>}
       </>}
     </section>
