@@ -11,6 +11,10 @@ current in the same pull request as each step. How FinLit AI works today is in `
 - "We have to make a proper RAG pipeline and put all this data in vectors, as after preparing all these documents we will be removing the API AI
   dependencies and will make our own AI system … and set the pipeline that those documents will be regularly updated, whatever new comes."
 - "How can we be 10x, 100x better than Multibagg AI and our own model."
+- Later the same day: "I want my our model, our AI, our data should be best to best. No one should be able to compare … I don't want any kind
+  of ways that our model fails or our model didn't work, our model didn't answer. I don't want that in any case." (step B7)
+- "isme government schemes or kuch update hi globally woh bhi include krna … team suggestion, that should be also in pipeline … and everything
+  should be covered in pipeline so data could cover everything in very best way." (steps A6, A7, A8, D13)
 
 ## Rules that hold for every step
 - One step = one workspace task = one branch and pull request, proven live, as `docs/TASK-PROMPT.md` says. Never fold two steps together.
@@ -68,6 +72,19 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
 - **A5. Live numbers in documents**: prices, P/E, returns and values in deep documents come from live blocks (as the Quick view's), so the text
   changes only when results or official data change; old section versions kept to the last few (with a copy first), so the database stays
   under about 0.5 GB (estimate of 18 Dec: up to 24 GB a year otherwise).
+- **A6. Government schemes and policy** (the owner, 18 Dec): a table and a document family for central schemes and policy, from official sources
+  only (PIB releases, the Union Budget documents, the ministries' scheme pages, RBI, GST council): each scheme with its ministry, outlay, period,
+  what it pays for, the industries it touches and, where the government publishes them, its beneficiary companies (PLI first). Linked into each
+  affected industry document and company answer; updated daily from new official releases; describe only (what the scheme is and whom it
+  touches, never what to buy).
+- **A7. World updates inside the knowledge** (the owner, 18 Dec): the Global Desk already gathers world stories, central-bank decisions,
+  commodities and currencies with its impact engine (tasks #556 to #654), and FinLit AI reads it when asked (`ask/world.py`). A7 puts the desk's
+  checked daily stories and its global links of each industry into the Learn pieces and the knowledge search, so an ordinary question about an
+  industry or company also sees the world moves that touch it, dated and sourced; a "World this week" document refreshed daily.
+- **A8. Everything covered** (the owner, 18 Dec): an inventory of every data family FinLit holds (from the jobs registry, the routes and the
+  tables: companies, filings, KPIs, shareholding, deals, corporate actions, results calendar, sectors, economy, schemes, world, funds, ETFs, IPOs,
+  the member's own data), each checked three ways: can FinLit AI read it (a tool or the search)? is it in a document? is it fresh (its job's last
+  run)? Shown as a coverage table on the scorecard; every gap becomes its own task until none is left. Run again monthly.
 
 ## Track B: our own retrieval and answers (RAG, fewer APIs)
 - **B1. Own vector search**: an open embedding model run on our own server (sized to the memory measured then; about 25-120 MB) for Learn
@@ -84,6 +101,11 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
 - **B6. Our own answer model (decision with numbers)**: after B3 measures the share still needing a model, compare Haiku as fallback against a
   self-hosted open model (needs a GPU server, about $300-700 a month, estimate). Then: distil a small open model on thousands of verified,
   audited FinLit answers (the question bank, the logs, the checked articles), so the model is ours and trained only on checked text.
+- **B7. Never a dead end** (the owner, 18 Dec; task #771): no question ends in an error, a blank or "could not answer". A ladder for every
+  failure: the main engine, a stand-in engine (also after a refusal, an empty answer or a failure after the first words), an answer card from
+  FinLit's own data without a model (B3), then a sourced "what FinLit has on this", never an invented figure. Redis or the database being down
+  never blocks a question. Every failure and every unanswered question counted (no member text shared) with a scorecard row, target 0; a daily
+  drill asks the question bank with each outside API switched off.
 
 ## Track C: freshness (the update pipeline)
 - **C1. Nightly facts**: the fact builder runs from the database (not the public API) for every industry; a document whose figures moved is
@@ -113,10 +135,15 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
 - **D12. From reader to analyst**: each deep document with its terms, a short self-check, and "explain this table" on every table, so FinLit is
   where a beginner learns to read an industry, not only where an expert looks one up.
 - **D9. The learning loop**: every thumbs-down and every unanswered question goes into the test sets and decides the next documents.
+- **D13. Team suggestions in the pipeline** (the owner, 18 Dec): the team's suggestions (a workspace task or note marked "AI suggestion", and
+  the team's comparison and check reports) are read by the coordinating session at every check-in, each answered on the workspace with what
+  will be done and when, and turned into a plan step, a document fix or a test question; the suggestion's status is kept on the workspace, so
+  nothing the team suggests is lost.
 
 ## Order of work (each its own task and pull request)
-A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → A3 (batches, alongside) → D2 → D3 → D5 → A4 → C3 → C4 → B5 →
-D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
+A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → B7 → A8 → A6 → A7 → D13 → A3 (batches, alongside) → D2 → D3 →
+D5 → A4 → C3 → C4 → B5 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Since 18 Dec several sessions build in parallel, each with
+its own queue; the order above is the priority when a session takes its next step. Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
 asked for again on the task when a measurement shows it is needed.
 
 ## PROGRESS (keep current)
@@ -152,4 +179,6 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B3 answer cards
 - [ ] D1 portfolio exposure answers
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
+- [ ] B7 never a dead end (task #771)
+- [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; D13 team suggestions
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
