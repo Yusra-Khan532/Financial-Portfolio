@@ -2,6 +2,7 @@
 // Task #727: the Bulk & block deals desk of News & filings (the pack's DealsDesk), moved from the IPO section. The pack's summary cards, filters,
 // sortable table and most active shares and clients, on the site's /api/deals data; and everything the old /ipo?view=deals page had, so its links
 // open the same thing: the period, short selling, the value filter, paging, a client's own card, the CSV, the empty and "today not yet" states.
+// Task #751 E1 (Chinmay Jain's change spec): the same desk is the Block and Bulk Deals page of Markets, /markets/block-bulk-deals; its address has no desk.
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
@@ -43,13 +44,13 @@ import { DealsDesk } from "./DealsDesk";
 
 afterEach(() => { cleanup(); asked.length = 0; });
 function Where() { const l = useLocation(); return <output data-testid="where">{l.pathname + l.search}</output>; }
-const page = (url = "/news?desk=deals") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[url]}>
-  <Routes><Route path="/news" element={<><DealsDesk /><Where /></>} /></Routes></MemoryRouter></QueryClientProvider>);
+const page = (url = "/markets/block-bulk-deals") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[url]}>
+  <Routes><Route path="/markets/block-bulk-deals" element={<><DealsDesk /><Where /></>} /></Routes></MemoryRouter></QueryClientProvider>);
 const where = () => screen.getByTestId("where").textContent!;
 
 describe("task #727: the deals desk (pack DealsDesk) on the site's deals data", () => {
   it("the head: NSE, each trade once, the period and when the deals were updated; the CSV carries the filters", () => {
-    page("/news?desk=deals&side=buy&period=30d");
+    page("/markets/block-bulk-deals?side=buy&period=30d");
     expect(document.querySelector(".fn-dhead")!.textContent).toMatch(/NSE’s bulk and block deals, each trade counted once · last 30 days · updated 27 Nov 2026/);
     const csv = screen.getByRole("link", { name: "Download CSV" }).getAttribute("href")!;
     expect(csv).toContain("/api/deals?days=30&kind=all&side=buy");
@@ -70,14 +71,14 @@ describe("task #727: the deals desk (pack DealsDesk) on the site's deals data", 
     try {
       page();
       fireEvent.click(within(screen.getByRole("group", { name: "Side" })).getByRole("button", { name: "Sell" }));
-      expect(where()).toBe("/news?desk=deals&side=sell");
+      expect(where()).toBe("/markets/block-bulk-deals?side=sell");
       fireEvent.click(within(screen.getByRole("group", { name: "Kind" })).getByRole("button", { name: "Block" }));
-      expect(where()).toBe("/news?desk=deals&side=sell&kind=block");
+      expect(where()).toBe("/markets/block-bulk-deals?side=sell&kind=block");
       fireEvent.click(within(screen.getByRole("group", { name: "Period" })).getByRole("button", { name: "90 days" }));
-      expect(where()).toBe("/news?desk=deals&side=sell&kind=block&period=90d");
+      expect(where()).toBe("/markets/block-bulk-deals?side=sell&kind=block&period=90d");
       fireEvent.change(screen.getByRole("searchbox"), { target: { value: "graviton" } });
       act(() => { vi.advanceTimersByTime(350); });
-      expect(where()).toBe("/news?desk=deals&side=sell&kind=block&period=90d&q=graviton");
+      expect(where()).toBe("/markets/block-bulk-deals?side=sell&kind=block&period=90d&q=graviton");
     } finally { vi.useRealTimers(); }
   });
 
@@ -103,20 +104,20 @@ describe("task #727: the deals desk (pack DealsDesk) on the site's deals data", 
     page();
     const head = document.querySelector(".fn-dt2 thead") as HTMLElement;
     fireEvent.click(within(head).getByRole("button", { name: "Date" }));
-    expect(where()).toBe("/news?desk=deals&sort=day");
+    expect(where()).toBe("/markets/block-bulk-deals?sort=day");
     expect(within(head).getByRole("button", { name: "Date ↓" }).closest("th")!.getAttribute("aria-sort")).toBe("descending");
     fireEvent.click(within(head).getByRole("button", { name: "Date ↓" }));
-    expect(where()).toBe("/news?desk=deals&sort=day&dir=asc");
+    expect(where()).toBe("/markets/block-bulk-deals?sort=day&dir=asc");
     fireEvent.click(within(head).getByRole("button", { name: /Since deal/ }));
-    expect(where()).toBe("/news?desk=deals&sort=since");
+    expect(where()).toBe("/markets/block-bulk-deals?sort=since");
   });
 
   it("a stock filters the table; a client opens its own card (net per share, both sides, alerts)", () => {
     page();
     fireEvent.click(screen.getAllByRole("button", { name: "GRAVITON RESEARCH CAPITAL LLP" })[0]);
-    expect(where()).toBe("/news?desk=deals&client=GRAVITON+RESEARCH+CAPITAL+LLP");
+    expect(where()).toBe("/markets/block-bulk-deals?client=GRAVITON+RESEARCH+CAPITAL+LLP");
     cleanup();
-    page("/news?desk=deals&client=GRAVITON+RESEARCH+CAPITAL+LLP");
+    page("/markets/block-bulk-deals?client=GRAVITON+RESEARCH+CAPITAL+LLP");
     const card = screen.getByRole("region", { name: "Deals by GRAVITON RESEARCH CAPITAL LLP" });
     expect(card.textContent).toContain("Both bought and sold: ACMESOLAR");
     expect(card.textContent).toContain("Alert me on new deals by GRAVITON RESEARCH CAPITAL LLP");
@@ -124,7 +125,7 @@ describe("task #727: the deals desk (pack DealsDesk) on the site's deals data", 
     cleanup();
     page();
     fireEvent.click(screen.getAllByRole("button", { name: "IGIL" })[0]);
-    expect(where()).toBe("/news?desk=deals&q=IGIL");
+    expect(where()).toBe("/markets/block-bulk-deals?q=IGIL");
   });
 
   it("most active shares and clients (pack ACTIVE, CLIENTS) and the anchor lock-ins moved with the deals", () => {
@@ -134,7 +135,7 @@ describe("task #727: the deals desk (pack DealsDesk) on the site's deals data", 
     const lk = screen.getByRole("region", { name: /Anchor lock-in ends ahead/ });
     expect(within(lk).getByRole("link", { name: "Veegaland Developers" }).getAttribute("href")).toBe("/ipo/41");
     fireEvent.click(within(lk).getByRole("button", { name: /63 trades: ₹398 Cr bought, ₹389 Cr sold/ }));
-    expect(where()).toBe("/news?desk=deals&period=30d&q=VEEGALAND");
+    expect(where()).toBe("/markets/block-bulk-deals?period=30d&q=VEEGALAND");
     expect(lk.textContent).toContain("None");
   });
 
@@ -142,15 +143,15 @@ describe("task #727: the deals desk (pack DealsDesk) on the site's deals data", 
     const keep = LIST;
     try {
       LIST = { ...keep, rows: [], total: 0, coverage: { ...COV, shorterThanPeriod: true } };
-      page("/news?desk=deals&period=1y&side=sell");
+      page("/markets/block-bulk-deals?period=1y&side=sell");
       expect(document.body.textContent).toContain("History from 21 Nov 2026");
       expect(document.body.textContent).toContain("No deals match these filters.");
       cleanup();
       LIST = { ...keep, rows: [], total: 0 };
-      page("/news?desk=deals&period=1d");
+      page("/markets/block-bulk-deals?period=1d");
       expect(document.body.textContent).toContain("No deals are held for today yet");
       fireEvent.click(screen.getByRole("button", { name: /latest day held/ }));
-      expect(where()).toBe("/news?desk=deals&period=custom&from=2026-11-27&to=2026-11-27");
+      expect(where()).toBe("/markets/block-bulk-deals?period=custom&from=2026-11-27&to=2026-11-27");
     } finally { LIST = keep; }
   });
 
@@ -158,10 +159,10 @@ describe("task #727: the deals desk (pack DealsDesk) on the site's deals data", 
     const keep = LIST;
     try {
       LIST = { ...keep, total: 120, pages: 3 };
-      page("/news?desk=deals&side=buy");
+      page("/markets/block-bulk-deals?side=buy");
       expect(document.querySelector(".fn-pager")!.textContent).toContain("Page 1 of 3 · 120 rows");
       fireEvent.click(screen.getByRole("button", { name: "Next →" }));
-      expect(where()).toBe("/news?desk=deals&side=buy&page=2");
+      expect(where()).toBe("/markets/block-bulk-deals?side=buy&page=2");
     } finally { LIST = keep; }
   });
 

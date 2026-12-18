@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Task #660 part R, deals desk (/news?desk=deals): 27-d2 (the anchor lock-in table shows the first 20, soonest first, then "Show all N"), 27-i3 (the
+// Task #660 part R, deals desk (/markets/block-bulk-deals): 27-d2 (the anchor lock-in table shows the first 20, soonest first, then "Show all N"), 27-i3 (the
 // shared i on "Anchor lock-in ends ahead") and 27-ph2 (on a phone the table's sort headers and links are tall enough to tap).
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -40,8 +40,8 @@ vi.mock("../components/DealFollow", () => ({ DealFollow: () => null }));
 import { DealsDesk } from "./DealsDesk";
 
 afterEach(cleanup);
-const page = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/news?desk=deals"]}>
-  <InfoProvider><Routes><Route path="/news" element={<DealsDesk />} /></Routes></InfoProvider></MemoryRouter></QueryClientProvider>);
+const page = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/markets/block-bulk-deals"]}>
+  <InfoProvider><Routes><Route path="/markets/block-bulk-deals" element={<DealsDesk />} /></Routes></InfoProvider></MemoryRouter></QueryClientProvider>);
 
 describe("task #660 R: the anchor lock-ins and the deals table", () => {
   it("27-d2: the first 20 lock-ins, then Show all 58 and back", () => {

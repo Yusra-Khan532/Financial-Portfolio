@@ -144,6 +144,9 @@ PUBLIC: Dict[str, Page] = {
     # task #621 part D (pack 03): Seasonality and cycles under Markets, public index figures with their source (behind p1_season, on from migration 210)
     "markets/seasonality": Page("Seasonality and Cycles: Indian Indices by Month | FinLit", "How each Indian index, sector and theme has done month by month, which sectors tend to lead in which months, and how leadership turned. Not a forecast.",
                                 "Seasonality and cycles", "Month-by-month returns of Indian indices, sectors and themes, which sectors led in which months, and how leadership turned year to year. It describes the past; it is not a forecast.", "Seasonality and cycles"),
+    # task #751 E1 (Chinmay Jain's change spec, 16 Dec 2026): NSE's bulk and block deals moved out of News & filings into their own Markets page
+    "markets/block-bulk-deals": Page("Block and Bulk Deals: NSE Trades by Client | FinLit", "NSE's bulk, block and short-selling deals, each trade counted once: bought and sold, the largest this week, every trade with its client. Information only.",
+                                     "Block and Bulk Deals", "NSE's bulk, block and short-selling deals, each trade counted once: who bought and sold, how much, and how the share has moved since.", "Block and Bulk Deals"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
@@ -246,7 +249,7 @@ REDIRECTS: Dict[str, str] = {
 # Task #329 (developer file 29, 23 Nov 2026): All IPOs (/ipo/all) is the second view of the one IPOs page; its filters carry over.
 KEEP_QUERY: Dict[str, str] = {
     "ipo/all": "/ipo?view=all",
-    "deals": "/news?desk=deals",             # Bulk & Block Deals (27 Nov 2026), on News & filings since task #727 (14 Dec 2026); its filters carry over
+    "deals": "/markets/block-bulk-deals",    # Bulk & Block Deals (27 Nov 2026), on News & filings (task #727, 14 Dec 2026), then its own Markets page (task #751 E1); its filters carry over
     # task #707 (live audit, 13 Dec 2026): Discover's Themes view is /discover (frontend discovery/model.ts pathOf); /discover/themes showed the same view as
     # a thin copy with its own canonical, so it opens /discover, its table's filters and sort kept
     "discover/themes": "/discover",

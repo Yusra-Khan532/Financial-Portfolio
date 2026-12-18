@@ -1,9 +1,11 @@
 // Task #727: the pack's top bar (src/components/Mast.jsx) inside the site's layout. The site header already draws the logo, the site search, the
 // theme switch and Sign in, so they are not drawn twice (pack README, "Never show two headers"): this bar keeps the desk switch (Filings · Bulk &
 // block deals · Market news, each with its real count), the "Live · N new" chip and the LATEST ticker of filings worth a look (pauses on hover or
-// focus, with its own pause button; each item opens its drawer).
+// focus, with its own pause button; each item opens its drawer). Task #751 E1: "Bulk & block deals" keeps its place and count and opens the deals'
+// own Markets page (/markets/block-bulk-deals).
 import type { View } from "./NewsFilingsPage";
 import { groupColor } from "./model";
+import { dealsHref } from "../lib/deals";
 
 const nf = (n: number) => n.toLocaleString("en-IN");
 
@@ -20,7 +22,8 @@ export function DeskBar({ v }: { v: View }) {
       <div className="fn-mrow">
         <nav className="fn-desks" role="tablist" aria-label="News desks">
           {desks.map(([k, l, n]) => (
-            <button key={k} type="button" className={"fn-desk" + (v.desk === k ? " fn-on" : "")} role="tab" aria-selected={v.desk === k} onClick={() => v.setDesk(k)}>
+            <button key={k} type="button" className={"fn-desk" + (v.desk === k ? " fn-on" : "")} role="tab" aria-selected={v.desk === k} onClick={() => (k === "deals" ? v.go(dealsHref()) : v.setDesk(k))}
+              title={k === "deals" ? "Opens Block and Bulk Deals, in Markets" : undefined}>
               {l}{n != null && <>{" "}<span className="fn-c fn-num">{nf(n)}</span></>}</button>))}
         </nav>
         {v.newN > 0 && <div className="fn-ml fn-row fn-g8">

@@ -81,7 +81,8 @@ const Account = lazy(() => import("./pages/Account").then((m) => ({ default: m.A
 const Dashboard = lazy(() => import("./pages/Dashboard").then((m) => ({ default: m.Dashboard })));
 const Console = lazy(() => import("./pages/Console").then((m) => ({ default: m.Console })));
 const IpoPage = lazy(() => import("./pages/Ipo").then((m) => ({ default: m.IpoPage })));
-const DealsRedirect = lazy(() => import("./pages/Deals").then((m) => ({ default: m.DealsRedirect })));   // /deals -> /news?desk=deals (task #727)
+const BlockBulkDealsPage = lazy(() => import("./pages/BlockBulkDeals").then((m) => ({ default: m.BlockBulkDealsPage })));   // task #751 E1: the deals' Markets page
+const DealsRedirect = lazy(() => import("./pages/Deals").then((m) => ({ default: m.DealsRedirect })));   // /deals -> /markets/block-bulk-deals (tasks #727, #751)
 const IpoAllRedirect = lazy(() => import("./pages/IpoHistory").then((m) => ({ default: m.IpoAllRedirect })));   // task #329: /ipo/all -> /ipo?view=all
 const IpoReportPage = lazy(() => import("./pages/IpoReport").then((m) => ({ default: m.IpoReportPage })));
 const StatusPage = lazy(() => import("./pages/Status").then((m) => ({ default: m.StatusPage })));
@@ -142,6 +143,7 @@ export default function App() {
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="markets" element={<MarketsToday />} />
             <Route path="markets/seasonality" element={<SeasonalityPage />} />
+            <Route path="markets/block-bulk-deals" element={<BlockBulkDealsPage />} />{/* task #751 E1: Block and Bulk Deals, public */}
             <Route path="tools" element={<AllToolsPage />} />
             <Route path="calculators" element={<CalculatorsHubPage />} />
             <Route path="methodology" element={<MethodologyHubPage />} />
