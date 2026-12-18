@@ -1643,7 +1643,7 @@ FINAL REPORT (plain text):
     - **LinkedIn** (from P5-G): the button "Visit website" goes to https://finlitventures.com.
 
 
-### P13. Structured data: Google's Rich Results Test and the Schema.org validator on 7 pages (read only)
+## P13. Structured data: Google's Rich Results Test and the Schema.org validator on 7 pages (read only)
 
 Given on 18 Dec 2026 (about 09:40 IST), in parallel with P1-E. No sign-in. Each of the 7 pages answered 200 to a single check as Googlebot at 09:35 IST. They carry these types: Organization, WebSite, Corporation, DefinedTerm, InvestmentFund, WebApplication, Article, FAQPage and BreadcrumbList. The live build is 0abe85c, before PR #1708's alternateName change.
 
