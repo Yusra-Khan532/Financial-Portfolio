@@ -153,28 +153,15 @@
    {
     "company": "yashoda",
     "measure": "revenue",
-    "label": "Revenue, consolidated (Crisil Ratings)",
-    "period": "FY2024",
-    "period_end": "2024-03-31",
-    "value": 2146,
+    "label": "Total operating income, consolidated (CareEdge rationale on its then subsidiary Graviti Pharmaceuticals, 22 Dec 2023)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 1674,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
-    "page": null,
-    "quote": "Key Financial Indicators (consolidated) As on / for the period ended March 31 Unit 2024 2023 Revenue Rs crore 2146"
-   },
-   {
-    "company": "yashoda",
-    "measure": "net_profit",
-    "label": "Profit after tax, consolidated (Crisil Ratings)",
-    "period": "FY2024",
-    "period_end": "2024-03-31",
-    "value": 422,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
-    "page": null,
-    "quote": "Profit after tax (PAT) Rs crore 422 304"
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202312141233_Graviti_Pharmaceuticals_Private_Limited.pdf",
+    "page": 2,
+    "quote": "For FY23, at consolidated level, the company reported total operating income (TOI) of ₹1,674 crore with PBILDT margin of about 29%."
    },
    {
     "company": "cloudnine",
