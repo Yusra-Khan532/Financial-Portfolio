@@ -25,6 +25,11 @@ state to #796. The newest version on `main` wins.
 ## The owner's standing instructions (word for word where quoted)
 - "Nothing to ask to me at any point. Whatever you recommend will be okay … I'm not available, so please don't ask me anything." Decide,
   don't ask. The only exception: an action that a session's own permission layer refused (see "Merging").
+- 18 Dec: "take these kind of decision by yourself. Whatever you can recommend. And if it asks for my approval, it is necessary, then I
+  will approve when I have time. But don't stop the work. Continue the work should be continuously working, doing." Decide everything;
+  where the owner's approval is truly needed (a merge a session's own layer refuses), list it on #796 and in the next message to the owner,
+  and keep the work going meanwhile.
+- "Continue the AI work with high speed without compromising anything."
 - "Merge it once CI is green." Squash-merge, only when every check on the PR's current head is success.
 - "Give regular commands to your other chats so that the work should never stop, continue to build." (the hourly check-in)
 - "If the works can be done parallelly, then open the multiple 3 to 4 chats under yourself … so that the work could be done fast." (now 8)
@@ -83,46 +88,45 @@ desktop 1440 and phone 390, light and dark (the site's theme is `localStorage["f
   `npx vitest run <path>`, `npx tsc -b --noEmit`; `bandit -r finlit-platform/backend/finlit -ll`.
 
 ### Merging
-The coordinator merges its own PRs on green. Each child session merges its own PRs on green **by hand at its check-ins**: some sessions'
-permission layers refuse an unattended background merge loop, and a refused action is never done another way. If a session's layer refuses
-even the single hand merge, the PR waits for the owner; the coordinator raises it with the owner and merges only on the owner's word (as for
-#1756, approved on 18 Dec: "Merge 1756 on green").
+The coordinator merges its own PRs on green, and PRs the owner approved by number, with the watcher above (it stops at the 2-hour background
+limit: restart it; `wait1781.sh` style wrappers wait for a PR's base to merge first). Each child session merges its own PRs on green at its
+check-ins or when a GitHub event wakes it. If a session's layer refuses its merge, the PR goes on the "Owner approvals waiting" list on #796
+and in the next message to the owner; it is merged only on the owner's word for that PR (approved so far: #1756, #1781, #1788). The work
+never waits for it.
 
-## The parallel sessions (18 Dec 2026)
-All tagged `finlit-ai` and `parallel`, in the owner's account, created from repo `Yusra-Khan532/Financial-Portfolio`. Each has its own
-queue; when a queue runs out the coordinator hands out the next free steps in the plan's order of work. Migration numbers are handed out by
-the coordinator so parallel PRs never collide: given so far 259-293 (see each queue); **the next free number is 294**.
+**CI capacity (18 Dec):** GitHub runs about 11 jobs at a time and the queue reached 145 runs. Every push restarts a PR's full run. Rule for
+all sessions: push a PR only when it is ready; do not merge main into an open PR unless GitHub shows a conflict; keep building locally.
 
-| Session | Doing now | Queue after it |
+## The parallel sessions (18 Dec 2026, 11:15 UTC)
+All tagged `finlit-ai` and `parallel`, in the owner's account, created from repo `Yusra-Khan532/Financial-Portfolio`. Migration numbers are
+handed out by the coordinator only (two branches once picked the same one): 284 F0, 285 F1, 286 F2, 287 F3-world, 288 F3-filings p1, 289 F5,
+290 F3-prism, 291 #789, 292-293 A12b, 294 F3-filings p2, 295 A12b reserve, 296 D4, 297 F6, 298 (unused), 299 D8 Hindi, 300 D14, 301 A10,
+302 D9, 303 A8, 304 C4, 305 B2, 306 A6, 307 A7, 308 A9, 309 D2, 310 E1, 311 not-trading listings. **The next free number is 312.**
+
+| Session | Open PRs | Doing now, then |
 |---|---|---|
-| `session_01RdUi2mHw1w9n4HviF6T9Tr` (#766 deep report fixes) | #770 P/E basis, PR #1766 (migration 283) | #789 data errors (Tech Mahindra's market value equals Wipro's first; 291), C1 nightly facts, A3 even-rank batches (with A11 and A12) |
-| `session_01RdUi2qbsddP4SvRhqdW33t` (A3 odd ranks) | A3 foundation PR #1753 (#776), A11 PR #1764 (#777) | A12a unlisted players in the documents (#790), A3 odd-rank batch 1 (#778; ships after A11 and A12a) |
-| `session_01RdUi2o1rwVETRzim49CRgq` (A12b) | A12b unlisted companies data pipeline (#791; 292-293) | D14 broker import (read-only), C3 |
-| `session_01RdUi2nhyetuDcynPbGTpG7` (C2) | C2 PR #1746 (#768), the cache-key test fix PR #1765; C0 PR #1749 merged | C5 a line for every filing incl. BSE-only (278), F3-filings (288), A8 (267), A6 (268), A7 (269), A9 (279), D2 (261), C4 (264) |
-| `session_01RdUi2qabzQpGY7Xyqh9LQz` (B3) | B3 answer cards PR #1748 (#767) | E1 (273), F5 (289), F3-prism and graders (290), D3 (262), D7 (265) |
-| `session_01RdUi2mMsu2yvazBJJXrb5H` (D1) | D1 portfolio answers PR #1744 (#769) | F0 (284), F1 training pairs, urgent (285), D10 (263), D15 (277), A10 (280) |
-| `session_01RdUi2nEMVuTPDZvPDCkHLT` (B7) | B7 PR #1756 (#771, owner approved the merge), F2 (#794; 286) on branch `claude/794-ai-modes` | B8 (281), F4 = B5 own re-ranker, D5 (270), A4 (271) |
-| `session_01RdUi2neR6YXMge5zN8A2uH` (D16-D18) | D16 PR #1754 merged; D17 charts PR #1755 (#779); D18 memory (#781) | F3-world (287), D12 (266) |
+| `session_01RdUi2mHw1w9n4HviF6T9Tr` (#766 fixes, A3 even) | #1766, #1779, #1787, #1790 (C1), #1808 (splits), #1816 (Banks sections), #1817 (A3 even batch 1) | the shared GONE commit onto #1776's branch; A3 even batch 2 (#822); the universe marks not-trading listings (311) |
+| `session_01RdUi2qbsddP4SvRhqdW33t` (A3 odd) | #1753, #1764 (A11), #1776 (A12a, the shared base), #1804, #1814, #1821 | batches 4-5, then on; adds SNOWMAN inside GATEWAY after the GONE commit |
+| `session_01RdUi2o1rwVETRzim49CRgq` (A12b and data readers) | #1774, #1783, #1794, #1810, #1815 (D14), #1822 (D9), #1827 (A10) | A9 official alternate data (308); C3 after #1790; A10 exchange route after #820 |
+| `session_01RdUi2nhyetuDcynPbGTpG7` (C2, filings) | #1746, #1789, #1791, #1796, #1798, #1813, #1824, #1825, #1826 (A8) | A6 (306), A7 (307), D2 (309) |
+| `session_01RdUi2qabzQpGY7Xyqh9LQz` (B3) | #1748 | E1 (310), F5 (289), F3-prism (290), D3, D7 |
+| `session_01RdUi2mMsu2yvazBJJXrb5H` (D1) | #1744 | F0 (284), F1 URGENT (285), D10, D15 |
+| `session_01RdUi2nEMVuTPDZvPDCkHLT` (B7, own AI) | #1756, #1781, #1788 (owner approved); #1793, #1800, #1802, #1803, #1805, #1807, #1809, #1818, #1820, #1823 (owner approval waiting) | B2 (305), C4 (304), D8 Hindi (299) |
+| `session_01RdUi2neR6YXMge5zN8A2uH` (D16-D18) | #1755, #1775 | StressLab test timeout fix, F3-world (287) |
 
-Free steps for any session whose queue empties, in order: F6 (our own writer on free machines through the offload contract, once F1 has
-pairs and F2's drill runs), F7 (training on a free GPU), then C3, B5, D4, D6, D8, B6 (migrations from 294).
+Still unassigned: F7 (training, once F1 holds 2,000 checked pairs), F8 (switch off), D11.
 
-## Where things stand (18 Dec 2026, 14:00 IST)
-- **The plan**: 54 steps. Merged 8 (A1, A2, A5, B1, B2, B4, C0, D16, plus the scorecard page), in open PRs 7 (B7, B3, C2, D1, D17, A11, A3
-  foundation), being built 4 (F2, C5, A12, D18), not started 35.
-- **Live**: the 5 pilot deep reports (Banks, Cement, IT - Software, Pharmaceuticals, Automobiles) with live figures filled from the night's
-  data (#1740, checked 18 Dec). A display bug found on that check (raw `<span class="lv">` markup in locked-section lines and the "Answers
-  only" view) is fixed in PR #1770; after it deploys, re-check the 5 reports in the 4 views and set task #764 done.
-- **The coordinator's own open PRs**: #1757 (Track F with zero budget, and A12), #1770 (the lead fix), and this handover's PR.
-- **Urgent**: FinEdge ends 20 Dec 23:59 IST. C0 (#1749) is merged: the filing-feed check decides on two evenings and the gap fill ships off;
-  the switch order for 20 Dec is on task #773 for the team. If anything about C0 is not done by 20 Dec 12:00 IST, it becomes the top priority
-  of two sessions.
-- **Data errors to fix** (task #789): Tech Mahindra's market value equals Wipro's (on live pages today), Siemens FY26 stored twice, a Rs
-  76,170 Cr Tata Motors PV one-off, P/B outliers, pe_ttm on only 15-20% of Rs 100 Cr+ companies (#770), 17 BSE+NSE double listings.
-- **Waiting on the team**: #542 (2 GB server, memory; the owner will move to a bigger server as the AWS credits allow; server commands,
-  restarts or a bigger server are asked on the task, never decided), the 20 Dec FinEdge switch order (#773).
-- **Owed done notes** (after live checks): #761, #762, #763, #764, #760, #759.
-- **Duplicate task**: #782 duplicates #780 (left as todo with a note; the workspace refuses cancel from in_progress).
+## Where things stand (18 Dec 2026, 11:15 UTC)
+- **Live**: dee922f (D16 actions from chat; #766 fixes 1-6 checked live; the Banks missing sections fix is #1816).
+- **Merged on 18 Dec**: #1740, #1747, #1749 (C0), #1754 (D16), #1757 (Track F + A12 plan), #1765, #1769 (D18), #1770 (#764 lead text,
+  waiting for deploy), #1777 (this file).
+- **Urgent**: FinEdge ends 20 Dec 23:59 IST. C0 is merged but not live yet; switch order on #773. If anything about C0 is open at
+  20 Dec 12:00 IST, it becomes two sessions' top priority.
+- **Data**: wrong returns from unadjusted splits fixed in #1808 (6 unexplained breaks listed on #812); 118 universe rows don't trade (PEL,
+  ISEC, IWEL, JBCHEPHARM, ACLGATI confirmed; GSPL being checked); double counts listed in measures.OVERLAP.
+- **For the team**: #820 (one read-only server command for the exchanges' insider data), #799 (13 Iris prompts missing from the repo),
+  #816 (Upstox keys if broker import is wanted), #766 paid sections need a Gold sign-in check, #542 (2 GB server).
+- **Owed done notes** (after live checks): #764 (after #1770 deploys), #761, #762, #763, #760, #759.
 
 ## Reports and files made for the owner (18 Dec)
 Made by the coordinator, outside the repo (in its scratchpad, sent to the owner): the AI system map and diagrams (pipeline flowchart,
@@ -145,3 +149,4 @@ coordinator creates its own (cron `48 * * * *`, into its own session) and disabl
 
 ## History
 - 18 Dec 2026: handover started by session `session_01RdUi2n4E3M1wqAVgHzBvf9` (the coordinator since the plan began).
+- 18 Dec 2026, 11:15 UTC: refreshed (sessions, migration register, approvals, CI capacity rule).
