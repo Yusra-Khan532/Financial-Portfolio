@@ -112,7 +112,7 @@ export function PhoneMenu() {
         <button type="button" className="flh-b flh-tile flh-pm-x" onClick={close} aria-label="Close the menu"><HIcon name="close" size={20} /></button>
       </div>
       <div className="flh-pm-s">
-        <button type="button" className="flh-b flh-pm-search" onClick={then(search)} aria-label="Search companies, funds and indices"><HIcon name="lens" size={16} />Search companies, funds, indices</button>
+        <button type="button" className="flh-b flh-pm-search" onClick={then(search)}><HIcon name="lens" size={16} />Search companies, funds, indices</button>
       </div>
       <nav aria-label="Site" className="flh-pm-nav"><MenuSections onPick={close} replace /></nav>
       <div className="flh-pm-foot">

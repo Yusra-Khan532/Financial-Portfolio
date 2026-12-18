@@ -7,6 +7,7 @@
 //   AXE_REPORT=1   also writes the dated report docs/launch-readiness/A11Y-AXE-<yyyy-mm-dd>.md (the measured table and every finding)
 //   AXE_BASELINE=1 rewrites e2e/axe-baseline.json from this run (only when findings were FIXED, or when a new page is added: say why in the PR)
 //   AXE_ONLY=glossary  only the pages whose name contains this text
+//   AXE_JSON=/path/out.json  also writes every finding with its elements (up to 4 per rule and view)
 // The guard: for each page, the serious and critical rules axe finds must be in that page's baseline list. A page whose list is empty is clean, and
 // any serious or critical finding there fails. Moderate and minor findings are reported, not guarded. Every rule of WCAG 2.0, 2.1 and 2.2 A and AA
 // runs, plus axe's best practices (landmarks, heading order); no rule is switched off. A page that did not render (no h1) fails too, so a blank
@@ -124,8 +125,9 @@ for (const [name] of pages) {
   for (const id of allowed) if (!seen.has(id)) fixed.push(`${name}: "${id}" no longer found (remove it from e2e/axe-baseline.json with AXE_BASELINE=1)`);
 }
 
-// ---- the dated report and the baseline, when asked
+// ---- the dated report, the raw results and the baseline, when asked
 const today = new Date().toISOString().slice(0, 10);
+if (process.env.AXE_JSON) fs.writeFileSync(process.env.AXE_JSON, JSON.stringify(results, null, 1));   // every finding with its elements, for working on fixes
 if (process.env.AXE_REPORT === "1") {
   const file = path.resolve(FRONT, `../docs/launch-readiness/A11Y-AXE-${today}.md`);
   fs.writeFileSync(file, report(today));

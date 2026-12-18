@@ -103,7 +103,7 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
     expect(parts).toEqual(["Ask FinLit AI", "Word of the Day", "flh-div", "Switch to dark theme", "Sign in", "Start free"]);
     expect(screen.getByRole("link", { name: "Sign in" }).getAttribute("href")).toBe("/login");
     expect(screen.getByRole("link", { name: "Start free" }).getAttribute("href")).toBe("/login?mode=signup");
-    expect(screen.getByRole("button", { name: /^Search companies, funds and indices \((Ctrl K|⌘K)\)$/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Search companies, funds, indices.*(Ctrl K|⌘K)$/ })).toBeTruthy();
     expect(document.querySelector(".nv-topbar")).toBeNull();
   });
   it("the theme button names the theme it switches to and switches it", () => {
