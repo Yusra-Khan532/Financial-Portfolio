@@ -284,7 +284,8 @@ NOT_READ: Dict[str, str] = {
     "plans|faq|services|about|contact|feedback|why-we-exist|mcp|browser-extension|legal/:doc|status|leadership-label|tools|premium|my-investments|research|calculators|methodology":
         "the site's own information and menu pages (Research is the menu of research tools; Calculators and Methodology, task #665, list the calculators and the method pages), no market data of their own",
     "eps-calculator|sip-calculator|xirr-calculator|sharpe-ratio-calculator|sortino-ratio-calculator": "calculators: FinLit AI works the same sums from the member's figures",
-    "learn/sector-rotation|learn/sector-signals|learn/fno-academy|learn/fno-academy/:slug|glossary|glossary/:id|blog|blog/:slug": "learning pages: lookup_glossary and get_insights_and_blogs read them",
+    "learn/sector-rotation|learn/sector-signals|learn/fno-academy|learn/fno-academy/:slug|glossary|glossary/:id|learn/paths|learn/paths/:slug|blog|blog/:slug":
+        "learning pages: lookup_glossary and get_insights_and_blogs read them (learn/paths, task #786: ordered lists of glossary terms)",
     "forum/*": "members' forum posts: their own words, not FinLit's data",
     "alerts|watchlist|holdings|mf-portfolio|etf-portfolio|portfolio": "the member's own lists: get_my_portfolio, get_my_funds and get_my_watchlists read them",
     "world/alerts|world/digest": "the member's own Global Desk alerts and exposure digests (task #648): built from their saved feeds, holdings and watchlists, which get_my_portfolio and get_my_watchlists read; the stories themselves are on the Global Desk's pages",
