@@ -141,6 +141,12 @@ OVERLAP: List[Dict[str, str]] = [
             "include REC's.",
      "source": "FinLit shareholding data (REC's promoter holding 52.63%, Sep 2026) and the team's pack (PFC's group loan book and consolidated "
                "profit); PFC's consolidated results; found by A3 batch 5 (task #824)"},
+    {"leave_out": "BUTTERFLY", "inside": "CROMPTON",
+     "why": "Butterfly Gandhimathi Appliances is a subsidiary of Crompton Greaves Consumer Electricals (75.00%): Crompton's consolidated results "
+            "and its market value include it.",
+     "source": "Butterfly Gandhimathi Appliances' Annual Report 2025-26, notes 3.12.3-3.12.4 ('Crompton Greaves Consumer Electricals Limited "
+               "(Holding Company) 1,34,09,663 ... 75.00%'): https://butterflyindia.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf; "
+               "found by A3 batch 6 (task #846)"},
 ]
 # Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
