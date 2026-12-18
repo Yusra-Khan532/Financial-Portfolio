@@ -661,6 +661,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Filing articles without an outside model (docs/finlit-ai/PLAN.md F3): each kept document's article written from its own "
                  "sentences by section cues and checked like the model's (quote on its page, figures printed there), compared with the model's "
                  "article of the same document; FinLit AI reads it only where no model article exists"),
+        # FinLit AI plan F3 (local modes): the industry KPIs of each document read by rules (no outside model), checked like the model's values
+        # and compared with them value by value; database and regular expressions only; at most 40 documents a run in market hours
+        Job("doc-kpis-local", ("read-local-kpis", "--max-minutes", "15", "--limit", "300"), cls="light", priority=64, max_runtime_min=25,
+            weight_mb=200, stall_min=15, interval_min=60, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5, probe="doc-kpis-local",
+            min_gap_min=30,
+            what="Industry KPIs without an outside model (docs/finlit-ai/PLAN.md F3): each results filing, presentation and transcript of the five "
+                 "industries (and every company's cash flow, capex and net debt) read by the measures' own words, the value and unit printed after "
+                 "them, checked like the model's values (quote on its page, figure printed, unit, period), compared value by value with the model's"),
         Job("doc-articles", ("write-doc-articles", "--max-minutes", "20", "--limit", "60"), cls="light", priority=61, max_runtime_min=30, weight_mb=150,
             stall_min=15, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="doc-articles", min_gap_min=30,
             what="FinLit AI's document articles (task #620, Multibagg's articles from long documents): a page-cited article for each kept document "
