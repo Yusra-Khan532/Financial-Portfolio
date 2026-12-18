@@ -108,11 +108,26 @@ Every change to what the server keeps is written here: what changed, what was re
 | What the website loads at start | pandas, scipy (#1730), the AI libraries and numpy (#1733) on first use only: 278 MB to 134 MB at start, measured locally | the code | revert the PRs |
 | The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
 
+**18 Dec 2026, task #773** (FinLit AI plan C0, the filing feed after FinEdge: two new database tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `filing_feed_seen` (migration 272): each announcement once per source (FinEdge, the platform, FinLit's store) with its exchange time and when it was first seen; no text, no member data | new table; about 120 bytes a row; roughly 1,000 to 3,000 announcements a day for each source answering (three until FinEdge ends, then two): about 110 to 170 MB a year (estimate, measured live from the first evening); never pruned by the job (a prune, after a verified copy, is the team's decision) | the database | drop the table and the job |
+| `filing_feed_daily` (migration 272): one row per day and source with the counts, delays and status | new table; three rows a day, kept | the database | drop the table |
+| `flows_meta` key `filing-feed:last` | the last run's summary | the database | delete the row |
+| `feature_flags` row `filing_feed_fill` (off) and, once on, the filings NSE lists that FinLit had not stored, added to `feed_items` as exchange filings | one row; then the missing filings only (de-duplicated by link) | the database | switch it off; the added rows are ordinary filings (source "Exchange filing") |
+
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `finlit-auto-deploy.service` TimeoutStartSec, 45 minutes to 3 hours | measured first: the backup before the deploy of migrations 249 and 250 ran past 37 minutes, so the limit stopped the runs at 03:14 and 03:59 UTC before their deploy (journal), with one `pg_dump` running and no copy left behind (`docker top`); set by hand at about 04:10 UTC as the drop-in `/etc/systemd/system/finlit-auto-deploy.service.d/timeout.conf` (`systemctl show` printed `TimeoutStartUSec=3h`), and in `install-auto-deploy.sh` for any reinstall | the server's systemd settings | `sudo rm /etc/systemd/system/finlit-auto-deploy.service.d/timeout.conf && sudo systemctl daemon-reload` |
+
+**18 Dec 2026, task #775** (FinLit AI plan D16, actions from chat: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ask_actions` (migration `274_ask_actions.sql`): one row per action FinLit AI proposes (add to or take off a watchlist, set an alert, save a screen) and what the member did with it (proposed, done, cancelled, failed with the route's code, undone); the action itself runs through the site's own routes and is stored where it always was (`user_state.watchlist`, `alerts`, `user_state.screens`) | new table; a row is about 300 bytes (the details shown, capped at 4,000 characters); a member's rows older than 180 days are deleted on their next proposal; deleted with the account (`ON DELETE CASCADE`). Size on the live database not measured yet (empty at deploy) | the database | `DROP TABLE ask_actions` (only the record of proposals goes; every watchlist, alert and screen stays) |
 
 ## Console > Storage (live, administrators only)
 

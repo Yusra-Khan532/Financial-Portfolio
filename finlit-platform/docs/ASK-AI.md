@@ -1056,3 +1056,36 @@ New records written for it (docs/STORAGE.md, 18 Dec 2026): every answer counted 
 data, the guard's reply, advice declined; test questions not counted) and the figure lines of fresh answers, one Redis hash a day kept 120 days;
 and the seconds to the first words of each fresh answer, a new column of the cost table. The listed questions answer in the browser and are not
 counted.
+
+## Actions from chat and asking back (task #775, FinLit AI plan D16, 18 Dec 2026)
+
+Until now every FinLit AI tool only read. A member can now ask the chat to do things, each shown as a card with a button and never done silently:
+
+| Ask | Proposed | Done by (when the member presses the button) |
+|---|---|---|
+| "add TCS and Infosys to my IT watchlist", "put this in my watchlist" (on a company page) | Add to watchlist, with the member's lists to pick from (the list the question named, or a new list of that name) | the watchlist store; on a plan that keeps watchlists on the account, PUT /api/me/watchlist first (its plan limits) |
+| "remove Wipro from my watchlist", "take HDFC Bank off my banks watchlist" | Remove (one list, or every list) | the same |
+| "alert me when TCS falls below 3,500", "notify me if Reliance moves 5% in a day", "tell me when ITC's P/E goes below 22", "remind me 3 days before TCS results", "alert me on any new filing by Infosys" | Set alert, saying the condition, where the measure stands now and whether it is already met | POST /api/alerts (the alert engine's plan, limit and duplicate checks) |
+| an answer that ran the screener ("companies with ROE above 20% and low debt") | Save screen, named from its filters | the saved screens store (the plan's number of screens), PUT /api/me/screens |
+
+- **Read by rules, not the model** (`ask/actions.py` `detect`): the ask is answered before anything is counted, cached or kept in the question
+  memory, on every signed-in plan (the free plan included: the site's own route decides when the button is pressed; written answers stay on the
+  paid plans). A question about the site ("how do I add a stock to my watchlist?") is answered as before.
+- **The server only proposes.** The `action` event carries what would change; the panel (`components/AskActionCard.tsx`, `lib/askActions.ts`)
+  runs it through the site's own stores and routes with the member's session and CSRF token, says what happened in the route's own words (a plan
+  limit, a duplicate alert), offers Undo and a link to the page. A watchlist is saved whole by the browser, so the server never writes it.
+- **Plans**: an alert on a measure outside the plan says which plan has it and offers no button (`alertengine.allowed`).
+- **Save a screen** comes from the filters of the answer's own `screen_stocks` call (never from the model's words); an index filter is not part
+  of a saved screen and is said to be left out. "save this screen" typed with no screen run says how.
+- **Recorded**: every proposal and what the member did (`done`, `cancelled`, `failed` with the route's code, `undone`) is a row of `ask_actions`
+  (migration 274, the member's own, 180 days, deleted with the account; POST /api/ask/actions/<id>); administrators read the totals by kind and
+  outcome at GET /api/ask/actions/summary. Daily counts in `ask:served:<day>` as `action` and `clarify`.
+
+**Asking back** (`ask/clarify.py`): before anything is counted and without the model, on a plan with written answers, only the first question of a
+chat, never a test question, never again once answered (`clarified`):
+- *Which company*: a business group's word that starts several listed companies' names and no company named ("tata results", "adani debt"):
+  the group's largest companies by market value as one-tap choices, each the same question with the company named in full. Not when the question
+  is about the group itself ("tata group companies") or on a page of the group's own company.
+- *Which period*: a figure question with "this year" / "last year" (financial year April to March, calendar year, or the last 12 months) or
+  "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
+- "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
