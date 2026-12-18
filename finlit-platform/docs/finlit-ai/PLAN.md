@@ -265,6 +265,15 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
 - [ ] D1 portfolio exposure answers
+- [ ] D16 actions from chat: built (task #775, migration 274): "add TCS and Infosys to my IT watchlist", "remove Wipro from my watchlist", "alert me
+  when TCS falls below 3,500" (price, day move, P/E, P/B, RSI, dividend yield, market cap, ROE, ROCE, debt to equity, FinLit Prism, results due,
+  new filing) are read by rules (`ask/actions.py`, no model, not counted) and proposed as a card with a button; an answer that ran a screen offers
+  "Save screen" from its own screener call. Nothing changes until the member presses it; then the site's own stores and routes do it (the
+  watchlist store and PUT /api/me/watchlist, POST /api/alerts, the saved screens store), with Undo; every proposal and its outcome in
+  `ask_actions`. On every signed-in plan (the route decides). Asking back (`ask/clarify.py`): a business group's word with no company ("tata
+  results": the group's largest companies as choices) and a period that reads two ways ("this year", "last year", "recently"), answered in one
+  tap, only on a first question and never again once answered. Open: the live check signed in (the team); a scorecard row for actions and
+  clarifications (counted daily in `ask:served` as "action" and "clarify")
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] B7 never a dead end (task #771)
 - [ ] C0 the filing feed after FinEdge (urgent)
