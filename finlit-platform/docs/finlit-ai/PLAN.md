@@ -340,7 +340,8 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
-- [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
+- [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; D13 team suggestions; D14 broker import (read-only)
+- [ ] A9 official alternate data: built (task #826): the nightly job `alt-data` stores GST collections (the GST Network's monthly release), vehicle registrations (FADA's monthly retail data, compiled from VAHAN) and mutual fund flows (AMFI, FinLit's copy) by month with each official link and date, each release checked by its own sums (migration 308, `/api/alt-data*`, docs/finlit-ai/ALT-DATA.md); each series linked to the Learn industries it describes. UPI is recorded as refused: NPCI's robots.txt keeps automated readers off and RBI answered "Unauthorised Access". Open: UPI (the team can ask NPCI or RBI for access), GST's route 1 (the GST portal's news page gives no release link to FinLit's reader; route 2, the editor's list of release files, works), the economy documents' section and the FinLit AI tool (after #1810, which changes the same tool-list hashes)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
