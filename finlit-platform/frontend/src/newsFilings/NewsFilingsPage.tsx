@@ -2,7 +2,10 @@
 // remove it from IPO section and add here", with the team's "News & filings" pack, finlit-news-filings-handoff.zip): /news rebuilt to the pack's
 // "A · Briefing" design, and the IPO section's "Bulk & block deals" (the team's "bear and bull": the pack moves exactly that view off /ipo, DATA-CONTRACT §3
 // "Remove that tab from /ipo") moved here as the pack's Bulk & block deals desk.
-//   Desks (the address keeps the desk: /news, /news?desk=deals, /news?desk=news): Filings · Bulk & block deals · Market news.
+//   Desks (the address keeps the desk: /news, /news?desk=news): Filings · Market news. Task #751 E1 (Chinmay Jain, 16 Dec 2026, the change spec:
+//   "Move bulk and block deals out of News and filings into a new Markets page"): the Bulk & block deals desk and its rail card are on the Markets
+//   page /markets/block-bulk-deals (pages/BlockBulkDeals.tsx); /news?desk=deals leads there with its filters, and the desk switch's "Bulk & block
+//   deals" (with its count) and This week's "see deals" open it.
 //   Filings: the intro (breadcrumb, title, read ring, Saved, Catch me up, Alerts for My names), This week in filings and the Filing pulse with its
 //   drill-down, the feed (search, Surprise me, order, row size, topic chips, switches, day pills, days → companies → filings, quick look, save, read,
 //   paging) and the rail (Decode the filing, the deals snapshot, My names, How the feed is sorted); the filing drawer and Catch me up.
@@ -13,11 +16,11 @@
 // headline, the level and the tone are the pack's rules (model.ts) on the fields the API sends. Read, saved, My names added or removed here and the
 // quiz's best streak stay in this browser (localStorage), as the pack's guest rule says. A blank says why.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet } from "../lib/api";
 import { feedUrl, todayIST, useFeedCounts, type FeedCounts, type FeedItem } from "../lib/feed";
-import { NO_FILTERS, useDealSummary } from "../lib/deals";
+import { NO_FILTERS, dealsRedirectTo, useDealSummary } from "../lib/deals";
 import { useJournal } from "../lib/newsJournal";
 import { useWatchlist } from "../lib/watchlist";
 import { usePortfolio } from "../lib/portfolio";
@@ -31,7 +34,6 @@ import { DeskBar } from "./DeskBar";
 import { WeekOverview, Drill } from "./WeekOverview";
 import { Feed } from "./Feed";
 import { Rail } from "./Rail";
-import { DealsDesk } from "./DealsDesk";
 import { MarketNews } from "./MarketNews";
 import { CatchUp, FilingDrawer, Layer } from "./Overlays";
 import { DISCLAIMER } from "./content";
@@ -69,7 +71,14 @@ const UI0: UI = { q: "", grp: "all", day: -1, hideRtn: true, keyOnly: false, byC
 const reduced = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function NewsFilingsPage() {
-  useDocTitle("News and filings", "Every exchange filing from the companies FinLit covers, sorted into plain topics, with routine paperwork tucked away; NSE's bulk and block deals; the FinLit News Journal.");
+  // task #751 E1: the deals desk's old address opens the Block and Bulk Deals page, its filters kept
+  const loc = useLocation();
+  if (new URLSearchParams(loc.search).get("desk") === "deals") return <Navigate to={dealsRedirectTo(loc.search)} replace />;
+  return <NewsFilings />;
+}
+
+function NewsFilings() {
+  useDocTitle("News and filings", "Every exchange filing from the companies FinLit covers, sorted into plain topics, with routine paperwork tucked away; the FinLit News Journal.");
   const v = useNewsView();
   const root = useRef<HTMLDivElement>(null);
   // the sticky desk bar sits under the site's sticky header, and the day headers and the rail under both: measure them
@@ -98,7 +107,6 @@ export function NewsFilingsPage() {
           {v.drill && <Drill v={v} />}
           <div className="fn-ab"><Feed v={v} /><Rail v={v} /></div>
         </>}
-        {v.desk === "deals" && <DealsDesk />}
         {v.desk === "news" && <MarketNews v={v} />}
         <p className="fn-card fn-disc">{DISCLAIMER}</p>
       </main>
@@ -115,7 +123,7 @@ function Intro({ v }: { v: View }) {
       <div className="fn-intro__l">
         <nav aria-label="Breadcrumb" className="fn-crumbs"><a href="/" onClick={(e) => { e.preventDefault(); v.go("/"); }}>Home</a><span aria-hidden="true">›</span><span>Results &amp; news</span><span aria-hidden="true">›</span><span className="fn-here">News &amp; filings</span></nav>
         <h1 className="ui-title fn-h1">News &amp; filings</h1>
-        <p className="fn-lead">Every exchange filing from the companies FinLit covers, sorted into plain topics, with routine paperwork tucked away. Bulk and block deals now live here too.</p>
+        <p className="fn-lead">Every exchange filing from the companies FinLit covers, sorted into plain topics, with routine paperwork tucked away.</p>
       </div>
       <div className="fn-acts">
         <span className={"fn-ring" + (v.readT > 0 && v.readN === v.readT ? " fn-done" : "")} role="status" aria-label={v.readL}>
