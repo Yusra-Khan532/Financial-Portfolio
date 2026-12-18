@@ -3,7 +3,7 @@
  "industry": "Power",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T09:01:47+00:00",
+ "fetched_at": "2026-12-18T09:56:03+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -699,10 +699,21 @@
   "listed_twice": [],
   "companies": 44,
   "companies_100cr_plus": 36,
-  "total_value_cr": 1868140,
-  "total_value_text": "18,68,140",
-  "top5_share_pct": 68.1,
-  "top10_share_pct": 89.4,
+  "total_value_cr": 1801125,
+  "total_value_text": "18,01,125",
+  "top5_share_pct": 70.7,
+  "top10_share_pct": 90.6,
+  "total_value_cr_with_overlap": 1868140,
+  "total_value_text_with_overlap": "18,68,140",
+  "overlap": [
+   {
+    "leave_out": "NTPCGREEN",
+    "inside": "NTPC",
+    "why": "NTPC Green Energy is NTPC's renewable arm, a subsidiary (NTPC's promoter group holds 89.01%): NTPC's consolidated results and its market value include NTPC Green Energy's.",
+    "source": "FinLit shareholding data (promoter 89.01%, Sep 2026); NTPC's consolidated results; found by A3 batch 3 (task #810)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
   "median_pe": 17.7,
   "median_pb": 1.8,
   "median_roe": 8.6,
@@ -713,8 +724,8 @@
   "median_return_1y": -15.3,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 1.1,
-  "median_pe_ttm": 20.3,
-  "with_pe_ttm": 19,
+  "median_pe_ttm": 18.2,
+  "with_pe_ttm": 21,
   "rose_1y": 9,
   "fell_1y": 24,
   "with_return_1y": 33,
@@ -762,6 +773,12 @@
     "pe_stored": 13.29,
     "pe_ttm": 13.85,
     "differs_pct": -4.0
+   },
+   {
+    "symbol": "RTNPOWER",
+    "pe_stored": 18.91,
+    "pe_ttm": 18.24,
+    "differs_pct": 3.7
    }
   ],
   "split": {
@@ -771,11 +788,11 @@
     {
      "label": "Power Generation",
      "companies": 33,
-     "value_cr": 903318,
-     "value_text": "9,03,318",
-     "share_of_value_pct": 48.4,
-     "median_pe_ttm": 19.5,
-     "with_pe_ttm": 12,
+     "value_cr": 836303,
+     "value_text": "8,36,303",
+     "share_of_value_pct": 46.4,
+     "median_pe_ttm": 18.2,
+     "with_pe_ttm": 13,
      "symbols": [
       "NTPC",
       "ADANIGREEN",
@@ -811,14 +828,16 @@
       "503657",
       "536709"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "NTPCGREEN"
+     ]
     },
     {
      "label": "Integrated Power Utilities",
      "companies": 6,
      "value_cr": 551539,
      "value_text": "5,51,539",
-     "share_of_value_pct": 29.5,
+     "share_of_value_pct": 30.6,
      "median_pe_ttm": 20.3,
      "with_pe_ttm": 5,
      "symbols": [
@@ -836,7 +855,7 @@
      "companies": 1,
      "value_cr": 248419,
      "value_text": "2,48,419",
-     "share_of_value_pct": 13.3,
+     "share_of_value_pct": 13.8,
      "median_pe_ttm": 15.3,
      "with_pe_ttm": 1,
      "symbols": [
@@ -849,7 +868,7 @@
      "companies": 2,
      "value_cr": 160627,
      "value_text": "1,60,627",
-     "share_of_value_pct": 8.6,
+     "share_of_value_pct": 8.9,
      "median_pe_ttm": 43.3,
      "with_pe_ttm": 1,
      "symbols": [
@@ -864,8 +883,8 @@
      "value_cr": 3919,
      "value_text": "3,919",
      "share_of_value_pct": 0.2,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
+     "median_pe_ttm": 8.5,
+     "with_pe_ttm": 1,
      "symbols": [
       "PTC"
      ],
@@ -896,49 +915,70 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 17,
+   "companies": 20,
    "revenue": [
-    130676.8,
-    123699.3,
-    133177.6,
-    153283.0,
-    163488.9
+    139961.3,
+    130921.2,
+    140841.6,
+    161409.9,
+    172423.2
    ],
    "net_profit": [
-    19822.4,
-    16376.2,
-    26518.0,
-    22839.0,
-    28111.0
+    20870.1,
+    16383.6,
+    25863.3,
+    22701.3,
+    28339.8
    ],
    "revenue_text": [
-    "1,30,677",
-    "1,23,699",
-    "1,33,178",
-    "1,53,283",
-    "1,63,489"
+    "1,39,961",
+    "1,30,921",
+    "1,40,842",
+    "1,61,410",
+    "1,72,423"
    ],
    "net_profit_text": [
-    "19,822",
-    "16,376",
-    "26,518",
-    "22,839",
-    "28,111"
+    "20,870",
+    "16,384",
+    "25,863",
+    "22,701",
+    "28,340"
    ],
-   "revenue_yoy_pct": 25.1,
-   "revenue_qoq_pct": 6.7,
-   "net_profit_yoy_pct": 41.8,
-   "net_profit_qoq_pct": 23.1,
+   "revenue_yoy_pct": 23.2,
+   "revenue_qoq_pct": 6.8,
+   "net_profit_yoy_pct": 35.8,
+   "net_profit_qoq_pct": 24.8,
    "op_margin_pct": [
-    37.0,
-    37.6,
-    34.5,
-    37.2,
-    35.9
-   ]
+    35.1,
+    36.1,
+    33.0,
+    35.5,
+    34.2
+   ],
+   "left_out": [
+    "NTPCGREEN"
+   ],
+   "with_overlap": {
+    "companies": 21,
+    "revenue_text": [
+     "1,40,574",
+     "1,31,574",
+     "1,41,754",
+     "1,62,517",
+     "1,73,361"
+    ],
+    "net_profit_text": [
+     "20,958",
+     "16,401",
+     "26,060",
+     "23,006",
+     "28,477"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
   },
-  "quarter_profit_grew": 14,
-  "quarter_profit_fell": 3,
+  "quarter_profit_grew": 13,
+  "quarter_profit_fell": 6,
   "quarter_in_loss": 0
  },
  "companies": [
@@ -978,7 +1018,7 @@
    "pe_ttm": 20.28,
    "pe_stored_vs_ttm_pct": -0.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 19.8
+   "share_of_value_pct": 20.5
   },
   {
    "symbol": "NTPC",
@@ -1016,7 +1056,7 @@
    "pe_ttm": 10.39,
    "pe_stored_vs_ttm_pct": 0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 16.5
+   "share_of_value_pct": 17.2
   },
   {
    "symbol": "POWERGRID",
@@ -1054,7 +1094,7 @@
    "pe_ttm": 15.34,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 13.3
+   "share_of_value_pct": 13.8
   },
   {
    "symbol": "ADANIGREEN",
@@ -1092,7 +1132,7 @@
    "pe_ttm": 98.93,
    "pe_stored_vs_ttm_pct": -1.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 9.9
+   "share_of_value_pct": 10.3
   },
   {
    "symbol": "ADANIENSOL",
@@ -1130,7 +1170,7 @@
    "pe_ttm": 43.3,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.6
+   "share_of_value_pct": 8.9
   },
   {
    "symbol": "TATAPOWER",
@@ -1168,7 +1208,7 @@
    "pe_ttm": 24.11,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 5.6
+   "share_of_value_pct": 5.8
   },
   {
    "symbol": "JSWENERGY",
@@ -1206,7 +1246,7 @@
    "pe_ttm": 39.22,
    "pe_stored_vs_ttm_pct": -5.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 4.9
+   "share_of_value_pct": 5.0
   },
   {
    "symbol": "NHPC",
@@ -1244,7 +1284,7 @@
    "pe_ttm": 17.84,
    "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.1
+   "share_of_value_pct": 4.3
   },
   {
    "symbol": "NTPCGREEN",
@@ -1282,7 +1322,7 @@
    "pe_ttm": 102.02,
    "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.6
+   "share_of_value_pct": null
   },
   {
    "symbol": "TORNTPOWER",
@@ -1320,7 +1360,7 @@
    "pe_ttm": 23.74,
    "pe_stored_vs_ttm_pct": 3.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 3.1
+   "share_of_value_pct": 3.2
   },
   {
    "symbol": "NLCINDIA",
@@ -1358,7 +1398,7 @@
    "pe_ttm": 7.73,
    "pe_stored_vs_ttm_pct": 3.8,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.6
+   "share_of_value_pct": 1.7
   },
   {
    "symbol": "ACMESOLAR",
@@ -1434,7 +1474,7 @@
    "pe_ttm": 21.09,
    "pe_stored_vs_ttm_pct": -2.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.1
+   "share_of_value_pct": 1.2
   },
   {
    "symbol": "CESC",
@@ -1472,7 +1512,7 @@
    "pe_ttm": 11.36,
    "pe_stored_vs_ttm_pct": -6.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 1.0
   },
   {
    "symbol": "CLEANMAX",
@@ -1581,7 +1621,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.7
+   "share_of_value_pct": 0.8
   },
   {
    "symbol": "VEDPOWER",
@@ -1675,8 +1715,13 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Generation",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -167.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1708,8 +1753,13 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Generation",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -374.08,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1779,10 +1829,15 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Trading",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 461.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.5,
+   "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -1812,11 +1867,16 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Generation",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 181.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.24,
+   "pe_stored_vs_ttm_pct": 3.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -2152,8 +2212,13 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Generation",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.11,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -2185,8 +2250,13 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Generation",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -1.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4413,15 +4483,48 @@
    "name": "Juniper Green Energy Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    291.2,
+    344.7
+   ],
+   "operating_profit": [
+    261.5,
+    312.6
+   ],
+   "net_profit": [
+    33.5,
+    30.6
+   ],
+   "other_income": [
+    33.0,
+    27.0
+   ],
+   "total_income": [
+    324.2,
+    371.6
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    362,
+    424,
+    570,
+    805
+   ],
+   "net_profit_yearly": [
+    -12,
+    40,
+    36,
+    40
+   ],
    "operating_profit_yearly": [],
    "op_margin_yearly_pct": null,
    "ttm_net_profit": null,
@@ -4492,18 +4595,125 @@
    "name": "GMR Power & Urban Infra Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1810.4,
+    1869.0,
+    2004.1,
+    1705.2,
+    1527.5
+   ],
+   "operating_profit": [
+    363.4,
+    368.8,
+    458.7,
+    453.5,
+    352.6
+   ],
+   "net_profit": [
+    888.4,
+    -168.5,
+    -111.7,
+    -41.5,
+    154.1
+   ],
+   "other_income": [
+    111.7,
+    133.6,
+    64.2,
+    44.0,
+    63.2
+   ],
+   "total_income": [
+    1922.0,
+    2002.6,
+    2068.2,
+    1749.2,
+    1590.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -15.6,
+   "revenue_qoq_pct": -10.4,
+   "net_profit_yoy_pct": -82.7,
+   "op_margin_pct": [
+    20.1,
+    19.7,
+    22.9,
+    26.6,
+    23.1
+   ],
+   "revenue_text": [
+    "1,810",
+    "1,869",
+    "2,004",
+    "1,705",
+    "1,527"
+   ],
+   "net_profit_text": [
+    "888",
+    "−169",
+    "−112",
+    "−41",
+    "154"
+   ],
+   "other_income_text": [
+    "112",
+    "134",
+    "64",
+    "44",
+    "63"
+   ],
+   "total_income_text": [
+    "1,922",
+    "2,003",
+    "2,068",
+    "1,749",
+    "1,591"
+   ],
+   "total_income_yoy_pct": -17.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4102,
+    5525,
+    4489,
+    6344,
+    7332
+   ],
+   "net_profit_yearly": [
+    -648,
+    1183,
+    -103,
+    1418,
+    600
+   ],
+   "operating_profit_yearly": [
+    495,
+    393,
+    1060,
+    1667,
+    1604
+   ],
+   "op_margin_yearly_pct": [
+    12.1,
+    7.1,
+    23.6,
+    26.3,
+    21.9
+   ],
+   "revenue_cagr_4y_pct": 15.6,
+   "ttm_net_profit": -167.63,
    "pe_ttm": null
   },
   {
@@ -4511,18 +4721,125 @@
    "name": "Reliance Power Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1974.0,
+    1872.8,
+    1887.3,
+    1956.3,
+    1830.0
+   ],
+   "operating_profit": [
+    617.7,
+    604.3,
+    576.3,
+    562.4,
+    512.1
+   ],
+   "net_profit": [
+    87.3,
+    25.1,
+    -494.0,
+    64.7,
+    30.1
+   ],
+   "other_income": [
+    93.1,
+    76.9,
+    59.1,
+    147.4,
+    59.8
+   ],
+   "total_income": [
+    2067.1,
+    1949.8,
+    1946.3,
+    2103.8,
+    1889.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -7.3,
+   "revenue_qoq_pct": -6.5,
+   "net_profit_yoy_pct": -65.5,
+   "op_margin_pct": [
+    31.3,
+    32.3,
+    30.5,
+    28.7,
+    28.0
+   ],
+   "revenue_text": [
+    "1,974",
+    "1,873",
+    "1,887",
+    "1,956",
+    "1,830"
+   ],
+   "net_profit_text": [
+    "87",
+    "25",
+    "−494",
+    "65",
+    "30"
+   ],
+   "other_income_text": [
+    "93",
+    "77",
+    "59",
+    "147",
+    "60"
+   ],
+   "total_income_text": [
+    "2,067",
+    "1,950",
+    "1,946",
+    "2,104",
+    "1,890"
+   ],
+   "total_income_yoy_pct": -8.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7503,
+    7543,
+    7893,
+    7583,
+    7620
+   ],
+   "net_profit_yearly": [
+    -964,
+    -471,
+    -2068,
+    2948,
+    -337
+   ],
+   "operating_profit_yearly": [
+    2735,
+    1885,
+    1157,
+    2108,
+    2363
+   ],
+   "op_margin_yearly_pct": [
+    36.5,
+    25.0,
+    14.7,
+    27.8,
+    31.0
+   ],
+   "revenue_cagr_4y_pct": 0.4,
+   "ttm_net_profit": -374.08,
    "pe_ttm": null
   },
   {
@@ -4656,38 +4973,252 @@
    "name": "PTC India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5458.7,
+    3405.4,
+    3897.5,
+    4773.8,
+    5812.1
+   ],
+   "operating_profit": [
+    275.4,
+    174.1,
+    145.0,
+    150.5,
+    142.8
+   ],
+   "net_profit": [
+    191.2,
+    114.0,
+    105.3,
+    98.0,
+    143.7
+   ],
+   "other_income": [
+    126.5,
+    72.3,
+    74.5,
+    53.6,
+    146.2
+   ],
+   "total_income": [
+    5585.2,
+    3477.7,
+    3972.1,
+    4827.4,
+    5958.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.5,
+   "revenue_qoq_pct": 21.7,
+   "net_profit_yoy_pct": -24.8,
+   "op_margin_pct": [
+    5.0,
+    5.1,
+    3.7,
+    3.2,
+    2.5
+   ],
+   "revenue_text": [
+    "5,459",
+    "3,405",
+    "3,898",
+    "4,774",
+    "5,812"
+   ],
+   "net_profit_text": [
+    "191",
+    "114",
+    "105",
+    "98",
+    "144"
+   ],
+   "other_income_text": [
+    "126",
+    "72",
+    "75",
+    "54",
+    "146"
+   ],
+   "total_income_text": [
+    "5,585",
+    "3,478",
+    "3,972",
+    "4,827",
+    "5,958"
+   ],
+   "total_income_yoy_pct": 6.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16856,
+    15971,
+    16763,
+    16241,
+    16771
+   ],
+   "net_profit_yearly": [
+    506,
+    446,
+    477,
+    900,
+    606
+   ],
+   "operating_profit_yearly": [
+    1575,
+    1352,
+    1062,
+    1130,
+    883
+   ],
+   "op_margin_yearly_pct": [
+    9.3,
+    8.5,
+    6.3,
+    7.0,
+    5.3
+   ],
+   "revenue_cagr_4y_pct": -0.1,
+   "ttm_net_profit": 461.06,
+   "pe_ttm": 8.5
   },
   {
    "symbol": "RTNPOWER",
    "name": "RattanIndia Power Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    653.7,
+    728.0,
+    787.7,
+    798.5,
+    702.9
+   ],
+   "operating_profit": [
+    51.7,
+    127.5,
+    129.6,
+    125.0,
+    98.1
+   ],
+   "net_profit": [
+    -31.6,
+    54.3,
+    42.8,
+    45.9,
+    38.4
+   ],
+   "other_income": [
+    89.7,
+    98.7,
+    67.4,
+    67.9,
+    84.9
+   ],
+   "total_income": [
+    743.4,
+    826.6,
+    855.1,
+    866.4,
+    787.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.5,
+   "revenue_qoq_pct": -12.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    7.9,
+    17.5,
+    16.5,
+    15.6,
+    14.0
+   ],
+   "revenue_text": [
+    "654",
+    "728",
+    "788",
+    "799",
+    "703"
+   ],
+   "net_profit_text": [
+    "−32",
+    "54",
+    "43",
+    "46",
+    "38"
+   ],
+   "other_income_text": [
+    "90",
+    "99",
+    "67",
+    "68",
+    "85"
+   ],
+   "total_income_text": [
+    "743",
+    "827",
+    "855",
+    "866",
+    "788"
+   ],
+   "total_income_yoy_pct": 6.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3260,
+    3231,
+    3364,
+    3284,
+    2991
+   ],
+   "net_profit_yearly": [
+    -1981,
+    -1870,
+    8897,
+    222,
+    52
+   ],
+   "operating_profit_yearly": [
+    803,
+    738,
+    646,
+    585,
+    405
+   ],
+   "op_margin_yearly_pct": [
+    24.6,
+    22.8,
+    19.2,
+    17.8,
+    13.6
+   ],
+   "revenue_cagr_4y_pct": -2.1,
+   "ttm_net_profit": 181.32,
+   "pe_ttm": 18.24
   },
   {
    "symbol": "RELINFRA",
