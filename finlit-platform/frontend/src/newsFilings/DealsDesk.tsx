@@ -7,7 +7,7 @@
 //   Kept from the deals page that was on /ipo (so nothing is lost and every old link opens the same thing): the period (today, 7, 30, 90 days, a year
 //   or two dates), the value filter, short selling as a kind, paging, a client's own card (every deal by one client, net per share, alerts on new
 //   deals), the stock's company report link, the anchor lock-ins ahead, what bulk and block deals are, the source and the note.
-// Every filter is in the address (desk=deals&q=…&period=…&client=…), so a view can be shared. Describes what was traded; never advises.
+// Every filter is in the address (q=…&period=…&client=…), so a view can be shared. Task #751 E1: the desk is the Markets page /markets/block-bulk-deals. Describes what was traded; never advises.
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { apiUrl } from "../lib/api";

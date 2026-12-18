@@ -1,0 +1,6 @@
+/* Task #751 B1 (Chinmay Jain, 16 Dec 2026, the change spec): the compare page's new "Top 5 holdings" cell, a short list of names, each with its weight
+   on the right, in the table's own type and colours; scoped to .mfc (the compare page). */
+.mfc .mfc-top751 { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; width: 100%; font-size: var(--fs-12); line-height: 1.4; }
+.mfc .mfc-top751 li { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
+.mfc .mfc-top751 li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mfc-t2); }
+.mfc .mfc-top751 li b { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
