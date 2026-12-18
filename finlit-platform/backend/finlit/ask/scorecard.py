@@ -45,9 +45,11 @@ TARGETS = {
     "coverage": "every listed company with data has a deep document",
     "cost": "most answers at no model cost",
     "speed": "first words under 2 s for answer cards",
+    "feed": "every announcement of every listed company, counted daily, after FinEdge ends (20 Dec 2026)",
 }
 NAMES = {"untraced": "Figures without a source", "correct": "Correct figures", "pagehit": "Right page in the first 6", "h2h": "Head-to-head",
-         "fresh": "Freshness", "coverage": "Coverage", "cost": "Cost", "speed": "Speed"}
+         "fresh": "Freshness", "coverage": "Coverage", "cost": "Cost", "speed": "Speed",
+         "feed": "Filing feed"}
 STATUS = ("met", "short", "partial", "not_measured", "error")   # met the target / measured, below it / part measured / not recorded yet / not read
 
 
@@ -208,6 +210,32 @@ def fresh_row(minutes: Sequence[float], waiting: int, days: int = FRESH_DAYS) ->
              "Only the filings FinLit reads are counted (presentations, transcripts, annual reports, results); a filing never read is not in this number."]
     return row("fresh", "met" if med is not None and med <= 60 else "short", f"Half within {fmt_minutes(med)}; {share}% within an hour", lines, None, src,
                {"n": len(minutes), "medianMin": med, "p90Min": p90, "withinHourPct": share, "waiting": waiting})
+
+
+def feed_row(summary: Dict[str, Any]) -> Dict[str, Any]:
+    """Task #773 (plan C0): the announcements counted each day from FinEdge, the FinLit Data platform and FinLit's own store, and the verdict
+    on the switch (finlit/filingfeed.py). Pure: tested."""
+    src = "The filing-feed check: FinEdge and the platform asked for the day's announcements every evening hour; FinLit's stored filings"
+    days = summary.get("days") or []
+    if not days:
+        return row("feed", "not_measured", "Not counted yet", ["The filing-feed check has not run yet (it runs every hour from 16:00 IST)."], None, src)
+    lines = []
+    for d in days[:3]:
+        part = []
+        for key, name in (("finedge", "FinEdge"), ("platform", "the platform"), ("exchange", "NSE's own list"), ("stored", "FinLit stored")):
+            x = d.get(key) or {}
+            if x.get("status") == "ok":
+                delay = f", half within {fmt_minutes(x['delayMedianMin'])}" if x.get("delayMedianMin") is not None else ""
+                part.append(f"{name} {x.get('announcements', 0):,} ({x.get('companies', 0):,} companies{delay})")
+            elif x.get("status"):
+                part.append(f"{name}: {x['status']}")
+        lines.append(f"{d['day']}: " + "; ".join(part) + (f"; FinEdge only: {d['finedgeOnly']:,}" if d.get("finedgeOnly") else "") + ".")
+    v = summary.get("verdict") or {}
+    lines.append(v.get("text") or "")
+    status = {"complete": "met", "short": "short"}.get(v.get("state"), "partial")
+    top = days[0]
+    best = max((top.get(k) or {}).get("announcements", 0) for k in ("finedge", "platform", "stored"))
+    return row("feed", status, f"{best:,} announcements on {top['day']}", lines, top["day"], src, {"verdict": v.get("state"), "sharePct": v.get("sharePct")})
 
 
 def fmt_minutes(m: Optional[float]) -> str:
@@ -375,7 +403,7 @@ async def _inr(app) -> Tuple[Optional[float], Optional[str]]:
 
 
 async def build(app) -> Dict[str, Any]:
-    """The eight rows, in the plan's order. Each is read on its own; a fault says so on its row."""
+    """The eight rows, in the plan's order, then the filing feed's daily count (task #773). Each is read on its own; a fault says so on its row."""
     store = app.state.store
     today = ist_today()
     rows: List[Dict[str, Any]] = []
@@ -446,8 +474,13 @@ async def build(app) -> Dict[str, Any]:
             costs.update(first=first, whole=whole)
         return speed_row(costs["first"], costs["whole"])
 
+    async def m_feed() -> Dict[str, Any]:
+        from .. import filingfeed
+        async with store.pool.acquire() as conn:
+            return feed_row(await filingfeed.summary(conn, today))
+
     for key, make in (("untraced", m_untraced), ("correct", m_correct), ("pagehit", m_pagehit), ("h2h", m_h2h), ("fresh", m_fresh),
-                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed)):
+                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed)):
         await safe(key, make)
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS}
     return {"rows": rows, "counts": counts, "today": today.isoformat(), "windowDays": WINDOW_DAYS, "freshDays": FRESH_DAYS,

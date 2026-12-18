@@ -25,11 +25,11 @@ beforeAll(() => {
 afterEach(() => cleanup());
 
 describe("task #528: News sentiments in Company 360", () => {
-  it("Company 360 lists News sentiments: free, marked new, opening the page at /timeline, after Annual reports & presentations", () => {
+  it("Company 360 lists News sentiments: free, opening News & filings (task #752: News sentiments merged into /news), after Annual reports & presentations", () => {
     expect(company.tools.map((t) => t[1])).toEqual(["Company report", "FinLit Prism", "Annual reports & presentations", "News sentiments", "Compare companies", "Chart builder", "Correlation charts"]);
-    expect([tool[2], tool[6], tool[7], tool[8]]).toEqual(["Free", "/timeline", "2026-11-29", false]);   // task #542: its added day, not a fixed "new" flag
-    expect(src("../App.tsx")).toContain('<Route path="timeline" element={<NewsSentimentsPage />} />');   // task #709: the V3 "Filing desk" page
-    expect(src("../lib/nav.ts")).toMatch(/i\("\/timeline", "News sentiments"/);   // the same name the menu and the page use
+    expect([tool[2], tool[6], tool[7], tool[8]]).toEqual(["Free", "/news", null, false]);   // task #752: the page it is part of; /news has no added day
+    expect(src("../App.tsx")).toContain('<Route path="timeline" element={<TimelineRedirect />} />');   // task #752: the old address leads to /news
+    expect(src("../lib/nav.ts")).toMatch(/"\/news": \["news sentiments"/);   // its name still finds the page in the site search
   });
 
   it("its words describe what the page shows and never advise", () => {
@@ -51,7 +51,7 @@ describe("task #528: News sentiments in Company 360", () => {
     expect(src("GoLiveMarkup.tsx")).toContain("{countWord(AREA_COUNT)} areas. {roundedCount(TOOL_COUNT)} tools. <em>");   // task #550: counted, never typed
   });
 
-  it("on the page: Company 360 says 7 tools, News sentiments carries its New tag, and its card opens /timeline", () => {
+  it("on the page: Company 360 says 7 tools, News sentiments has no New tag now, and its card opens /news (task #752)", () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-30T12:00:00+05:30"));   // task #542: within its 14 days
     onTestFinished(() => { vi.useRealTimers(); });
     const navigate = vi.fn();
@@ -63,12 +63,12 @@ describe("task #528: News sentiments in Company 360", () => {
       expect(container.querySelector('.lp-ex-a [data-area="1"] i')!.textContent).toBe("7");
       expect(container.querySelector(".lp-ex-k")!.textContent).toContain("Company 360 · 7 tools");
       const btn = [...container.querySelectorAll(".lp-ex-t [data-tool]")].find((b) => b.textContent!.startsWith("News sentiments")) as HTMLElement;
-      expect(btn.querySelector(".lp-new")!.textContent).toBe("New");
+      expect(btn.querySelector(".lp-new")).toBeNull();
       act(() => { btn.click(); });
       const go = [...container.querySelectorAll("a.lp-ex-go")].find((a) => a.textContent === "Open News sentiments →") as HTMLAnchorElement;
-      expect(go.getAttribute("href")).toBe("/timeline");
+      expect(go.getAttribute("href")).toBe("/news");
       act(() => { go.click(); });
-      expect(navigate).toHaveBeenCalledWith("/timeline");
+      expect(navigate).toHaveBeenCalledWith("/news");
     } finally { stop(); }
   });
 });
@@ -81,7 +81,7 @@ describe("task #542: the home page's New tags follow the 14-day rule", () => {
 
   it("every tool's added day is lib/nav's day for its page, and a tool without one has no day", () => {
     for (const t of tools) expect(t[7], t[1]).toBe(navAdded.get(t[6]) ?? null);
-    expect(tool[7]).toBe("2026-11-29");
+    expect(tool[7]).toBeNull();   // task #752: News sentiments opens /news, which has no added day
     for (const n of ["Sharpe ratio calculator", "Sortino ratio calculator"]) expect(tools.find((t) => t[1] === n)![7], n).toBe("2026-11-29");
   });
 
@@ -91,7 +91,7 @@ describe("task #542: the home page's New tags follow the 14-day rule", () => {
       expect(r, r.n).not.toHaveProperty("new");
       if (day.has(r.n)) expect(r.added ?? null, r.n).toBe(day.get(r.n));
     }
-    expect(row.added).toBe("2026-11-29");
+    expect(row.added ?? null).toBeNull();
     expect(src("./golive.js")).not.toMatch(/r\.new\b|x\[7\]\?/);
     expect(src("./golive.js")).toMatch(/newSince\(x\[7\]\)/);
   });
@@ -103,8 +103,8 @@ describe("task #542: the home page's New tags follow the 14-day rule", () => {
       let stop = () => {};
       try {
         act(() => { stop = initGoLive({ navigate: vi.fn(), searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: async () => null }); });
-        act(() => { (container.querySelector('.lp-ex-a [data-area="1"]') as HTMLElement).click(); });
-        const btn = [...container.querySelectorAll(".lp-ex-t [data-tool]")].find((b) => b.textContent!.startsWith("News sentiments"))!;
+        act(() => { (container.querySelector('.lp-ex-a [data-area="2"]') as HTMLElement).click(); /* Quant Lab */ });
+        const btn = [...container.querySelectorAll(".lp-ex-t [data-tool]")].find((b) => b.textContent!.startsWith("Sharpe ratio calculator"))!;   /* task #752: News sentiments has no day now */
         return !!btn.querySelector(".lp-new");
       } finally { stop(); unmount(); vi.useRealTimers(); }
     };

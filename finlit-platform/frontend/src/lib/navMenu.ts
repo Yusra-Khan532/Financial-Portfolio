@@ -59,7 +59,7 @@ export const sectionById = (id: string): MenuSection | undefined => RAIL.find((s
 
 /** The pack's NEW badge (data/pages.json `badge: "new"`): All my investments, ETF portfolio, Company timeline (News sentiments since task #480). A page with the day it was added (lib/nav `added`, task #542 item 17: 14 days)
  *  drops it on that day by itself. Other pages' own launch tags stay where they were (the header menus for visitors, the phone sheet). */
-export const MENU_NEW: ReadonlySet<string> = new Set(["/my-investments", "/etf-portfolio", "/timeline"]);
+export const MENU_NEW: ReadonlySet<string> = new Set(["/my-investments", "/etf-portfolio"]);   // task #752: /timeline is part of /news now
 export const showsNew = (p: Pick<NavItem, "to" | "added">, now: number = Date.now()) => MENU_NEW.has(p.to) && isNew(p, now);   // task #542 item 17: 14 days from the day added
 
 /** Every page with an address, in menu order: the 46 pages of the ten sections (the Pages tab with nothing typed, "46 pages" today). */
