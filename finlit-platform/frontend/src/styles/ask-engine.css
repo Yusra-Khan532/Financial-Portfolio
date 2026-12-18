@@ -52,7 +52,7 @@
 .asc-row.asc-met { border-left-color: var(--gain); } .asc-row.asc-short { border-left-color: var(--loss); } .asc-row.asc-partial { border-left-color: var(--gold); }
 .asc-row.asc-not_measured, .asc-row.asc-error { border-left-color: var(--muted); }
 .asc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.asc-head h3 { margin: 0; font-size: var(--fs-15); }
+.asc-head h3 { margin: 0; font-size: var(--ui-fs-h3); }
 .asc-chip { padding: 2px 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); font-size: var(--fs-12); white-space: nowrap; }
 .asc-chip-met { border-color: var(--gain); color: var(--gain); background: var(--gain-soft); }
 .asc-chip-short { border-color: var(--loss); color: var(--loss); background: var(--loss-soft); }
