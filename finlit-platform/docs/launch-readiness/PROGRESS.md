@@ -61,6 +61,11 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 - [ ] L2 (workspace task #668). One-click unsubscribe (`List-Unsubscribe` + `List-Unsubscribe-Post`) on the five member mails sent through `auth/mailer.py`, and a test that every non-transactional mail carries them.
 - [ ] L3 (workspace task #669). Drafts for the lawyer: the privacy notice in DPDP shape and with today's facts (hosting, locations, processors, encryption), and the terms with the paid-plan terms. The live text changes only after the lawyer's read.
 - [ ] L4 (workspace task #670). Two plan documents: the incident plan (one page: CERT-In within 6 hours, DPDP from May 2027) and the Mumbai migration plan (zero downtime, Sydney kept 1 week; also logs kept 180 days in India).
+  - Incident plan: written 18 Dec 2026, `INCIDENT-PLAN.md`:
+    - who is told; the first 15 minutes; the standard moves with the repository's own commands; restoring a backup and checking it first; the security steps (CERT-In within 6 hours, DPDP from May 2027); telling members; the incident note template;
+    - its Gaps: no written status message or banner, no on-call or phone alert, logs a few days only, no restore test, backups in one region, no "end every session" command, no grievance page, CERT-In filing details, clock sync;
+    - `backend/tests/test_incident_plan_670.py` keeps its commands, files and addresses true.
+  - The Mumbai migration plan stays open: it is the founder's decision.
 - [ ] L5 (workspace task #671). Accessibility: axe-core on the 15 main pages (light and dark, desktop and phone), with the findings fixed, one pull request per page group.
 - [ ] L6 (workspace task #672). Error tracking with no personal data, plus a daily "errors today" mail; and real-user Core Web Vitals (first-party, CSP-safe) in the admin console. The latter also measures search stage S6 on real visitors.
 - [ ] L7 (workspace task #673). Edge caching of public HTML at Cloudflare for a few minutes. Only for answers marked `public`, and only for requests without the session cookie (the 11 Dec rule).
