@@ -542,6 +542,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             <div className="aif-side-ft">
             {aiOn && user && qd && (qd.limit ?? 0) > 0 && <div className={"aif-quota" + ((qd.left ?? 0) <= Math.max(3, Math.round((qd.limit ?? 0) / 10)) ? " low" : "")} aria-label="Written answers left this month">
               <span>Answers left <b>{qd.left} of {qd.limit}</b></span>
+              {qd.summary && <small>Prism card summaries are counted apart ({qd.summary.limit} a month)</small>}
               <i aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, Math.round(((qd.left ?? 0) / (qd.limit || 1)) * 100)))}%` }} /></i>
               {qd.resets && <small>Renews on {dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}</small>}</div>}
             {plan !== "gold" && <Link className="aif-pro" to="/plans" onClick={() => setOpen(false)}><Icon name="lock" /><span><b>FinLit AI <em>Pro</em></b><small>Deeper analysis · More questions</small></span><Icon name="arrow" /></Link>}
@@ -748,6 +749,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             {footOpen && <div id="aif-fpop" className="aif-fpop" role="note">
               <p>{footDisc}</p>
               {quotaOn && qd && <p>FinLit AI: {qd.left} of {qd.limit} written answers left this month{qd.resets ? `; they renew on ${dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}` : ""}.</p>}
+              {/* task #660 (13-ab7): the AI summaries of a FinLit Prism card are a second allowance, counted apart from these questions */}
+              {quotaOn && qd?.summary && <p className="aif-sum">AI summaries of a FinLit Prism card are counted apart: {qd.summary.left} of {qd.summary.limit} left this month.</p>}
               {remembered && !big && <AskMemoryNotice onLeave={() => setOpen(false)} />}
             </div>}
           </div>

@@ -51,7 +51,7 @@ describe("Alerts: the 20 Nov pack's additions (task #272)", () => {
   });
   it("Order win at my companies opens Create alert on A list with the one kind, and saves one list alert", () => {
     open();
-    fireEvent.click(screen.getByRole("button", { name: /Order win at my companies/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^New\s*Order win at my companies/ }));   // task #660 (07-i): the tile, not its i ("What is Order win at my companies?")
     const dlg = screen.getByRole("dialog", { name: "Create alert" });
     expect(within(dlg).getByRole("button", { name: "A list", pressed: true })).toBeTruthy();
     expect((within(dlg).getByLabelText("List") as HTMLSelectElement).value).toBe("mine");

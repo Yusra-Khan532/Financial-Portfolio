@@ -15,8 +15,8 @@ export function Feed({ v }: { v: View }) {
   const tN = Object.fromEntries((src?.topics || []).map(([k, , n]) => [k, n]));
   const dayN = Object.fromEntries((c?.days || []).map(([d, n]) => [d, n]));
   const allN = src ? src.topics.reduce((a, t) => a + t[2], 0) : null;
-  const grps: { id: string; l: string; c: string; n: number | null }[] = [{ id: "all", l: "All topics", c: "var(--fn-acc)", n: allN },
-    ...GROUPS.map((g) => ({ id: g[0], l: g[1], c: g[4], n: src ? g[2].reduce((a, t) => a + (tN[t] || 0), 0) : null }))];
+  const grps: { id: string; l: string; c: string; d: string; n: number | null }[] = [{ id: "all", l: "All topics", c: "var(--fn-acc)", d: "Every filing and news item of the week, whatever its topic", n: allN },
+    ...GROUPS.map((g) => ({ id: g[0], l: g[1], c: g[4], d: g[3], n: src ? g[2].reduce((a, t) => a + (tN[t] || 0), 0) : null }))];
   const rtnN = v.all.filter((f) => f.lv === "rtn" && v.ok(f, { hideRtn: false, keyOnly: false })).length;
   const keyN = v.all.filter((f) => f.lv === "key" && v.ok(f, { keyOnly: false })).length;
   const coName = s.coF ? v.all.find((f) => f.sym === s.coF)?.co || s.coF : "";
@@ -49,11 +49,13 @@ export function Feed({ v }: { v: View }) {
               <button key={l} type="button" className={s.dense === k ? "fn-on" : ""} aria-pressed={s.dense === k} onClick={() => v.set({ dense: k })}>{l}</button>))}
           </div>
         </div>
-        <div className="fn-tchips fn-scr" role="group" aria-label="Topic">
+        <div className="fn-tchips fn-scr" role="group" aria-label="Topic" aria-describedby="fn-tdesc">
           {grps.map((g) => (
-            <button key={g.id} type="button" className={"fn-gchip" + (s.grp === g.id ? " fn-on" : "")} aria-pressed={s.grp === g.id} onClick={() => v.set({ grp: g.id, more: {} })}>
+            <button key={g.id} type="button" className={"fn-gchip" + (s.grp === g.id ? " fn-on" : "")} aria-pressed={s.grp === g.id} title={g.d} onClick={() => v.set({ grp: g.id, more: {} })}>
               <i style={{ background: g.c }} />{g.l}{g.n != null && <>{" "}<span className="fn-c fn-num">{nf(g.n)}</span></>}</button>))}
         </div>
+        {/* task #660 (28-i): what the chosen topic holds, in one line under the chips (each chip also carries it as its title) */}
+        <p className="fn-tdesc" id="fn-tdesc" aria-live="polite"><b>{grps.find((g) => g.id === s.grp)?.l ?? grps[0].l}:</b> {grps.find((g) => g.id === s.grp)?.d ?? grps[0].d}</p>
         <div className="fn-wrapr">
           <button type="button" className={"fn-sw" + (s.hideRtn ? " fn-on" : "")} aria-pressed={s.hideRtn} onClick={() => v.set({ hideRtn: !s.hideRtn })}><span className="fn-k" />Hide routine{" "}<span className="fn-c fn-num">{nf(rtnN)}</span></button>
           <button type="button" className={"fn-sw" + (s.keyOnly ? " fn-on" : "")} aria-pressed={s.keyOnly} onClick={() => v.set({ keyOnly: !s.keyOnly })}><span className="fn-k" />Only worth a look{" "}<span className="fn-c fn-num">{nf(keyN)}</span></button>

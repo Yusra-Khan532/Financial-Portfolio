@@ -2532,7 +2532,7 @@ export const PLANS = {
     },
     {
      "n": "Watchlists",
-     "line": "Track and manage the stocks you are following, with scores, notes and a target price beside each one.",
+     "line": "Track and manage the stocks you are following, with scores, notes and your own price level beside each one.",
      "k": "Stocks on your radar · Track and manage",
      "added": null,
      "usp": false,

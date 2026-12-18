@@ -322,3 +322,15 @@ a.lk-etile:hover { border-color: var(--text); }
 .lk .kd-t :is(td, th).kd-r { min-width: 0; }
 .lk .kd-t.kd-wide:not(:has(tr > :nth-child(4))) { min-width: 0; }
 .lk .kd-t:has(tr > :nth-child(3)) tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--s1); max-width: 44vw; min-width: 8em; box-shadow: inset -1px 0 0 var(--border); }
+
+/* Task #660 (part V, Learn) */
+/* 35-d3: the A to Z list's "Show all (N)" */
+.kh-azmore { margin: 8px 0 0; }
+/* 35-ph3: the industry filter chips (7, in 5 rows at 375 px) and a tool area's chips sit in one sideways row on a phone */
+.kh-ichips { display: contents; }
+@media (max-width: 640px) {
+  .kh-ifilt .kh-ichips { display: flex; flex-wrap: nowrap; gap: 6px; width: 100%; overflow-x: auto; padding-bottom: 4px; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .kh-ifilt .kh-ichips > * { flex: none; }
+  .kh-tchips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: 6px; }
+  .kh-tchips .lk-chip { flex: none; white-space: nowrap; }
+}

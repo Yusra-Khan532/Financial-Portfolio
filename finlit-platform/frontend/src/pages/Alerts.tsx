@@ -2,7 +2,7 @@ import { useFeature } from "../lib/features";
 import { BasketAlertsNote } from "../p1/baskets/BasketLog";
 import { PageHeader } from "../components/PageHeader";
 import { CoLogo } from "../components/CoLogo";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useFocusTrap } from "../lib/focusTrap";
 import { Link, useSearchParams } from "react-router";
@@ -12,28 +12,37 @@ import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import { DEMO } from "../lib/demo";
 import { useUniverse } from "../lib/screener";
-import { AlertComposer, type Preset } from "../components/AlertComposer";
+import { AlertComposer, focusSheet, type Preset } from "../components/AlertComposer";
+import { Info } from "../components/Info";
+import { RetryButton, Waiting } from "../components/LoadState";
 import { demoCheck, demoNudge, demoReset, noticeLabels, timeAgo, useAlertLists, useAlerts, useNotices, type AlertRow, type Channel } from "../lib/alerts";
 import { LIVE_NOTE, METRICS, TIER_LABEL, closeness, describe, fixedTarget, fmtValue, isEvent, tierLocked } from "../lib/alertCatalog";
 import { codeText } from "../lib/companyLabel";
 import { newSince } from "../lib/nav";
 
+// task #660 (SW-2, Alerts part): a list that did not arrive says so, with Retry and the site status; never a 0 or "No alerts yet" in its place
+export const STATUS_LINK = "See the site status";
+function LoadErr({ children, retry }: { children: ReactNode; retry?: () => unknown }) {
+  return <div className="formerr alx-err" role="alert">{children} <RetryButton retry={retry} /> <Link className="alx-stl" to="/status">{STATUS_LINK}</Link></div>;
+}
+
 const QUICK_ADDED = "2026-11-20";   // task #542 item 17: NEW for 14 days from the day added (lib/nav newSince)
 // Task #272: two new ones first, marked New, from Discover's What changed: one alert on the member's companies (equity portfolio and every watchlist).
-const QUICK: { t: string; d: string; icon: string; p: Preset; added?: string }[] = [
-  { t: "Order win at my companies", d: "Any company in my equity portfolio or watchlists files an order win", icon: "medal", p: { metric: "discover_filing", op: "event", list: "mine", kinds: ["order"] }, added: QUICK_ADDED },
-  { t: "New capacity at my companies", d: "A new plant, line or capacity is filed", icon: "factory", p: { metric: "discover_filing", op: "event", list: "mine", kinds: ["capacity"] }, added: QUICK_ADDED },
-  { t: "Price target", d: "Tell me when the price reaches a level", icon: "rupee", p: { metric: "price", op: "above" } },
-  { t: "Big move in a day", d: "5% or more, up or down", icon: "activity", p: { metric: "move_abs", op: "above", value: 5 } },
-  { t: "Volume spike", d: "3× the 20-day average", icon: "bars", p: { metric: "volume_x", op: "above", value: 3 } },
-  { t: "Oversold (RSI below 30)", d: "Often a sign of heavy selling", icon: "gauge", p: { metric: "rsi14", op: "below", value: 30 } },
-  { t: "Overbought (RSI above 70)", d: "Often a sign of a stretched rally", icon: "gauge", p: { metric: "rsi14", op: "above", value: 70 } },
-  { t: "Near the 52-week high", d: "Within 2% of the yearly peak", icon: "growth", p: { metric: "from_high52", op: "below", value: 2 } },
-  { t: "Gets cheap", d: "P/E falls to 15 or lower", icon: "percent", p: { metric: "pe", op: "below", value: 15 } },
-  { t: "Results announced", d: "A results date within 7 days", icon: "calendar", p: { metric: "result_soon", op: "event", value: 7 } },
-  { t: "Dividend or buyback news", d: "A headline mentions “dividend”", icon: "notes", p: { metric: "news_keyword", op: "event", keyword: "dividend" } },
-  { t: "Promoter holding falls", d: "Down 1 point or more in a quarter", icon: "users", p: { metric: "promoter_chg", op: "below", value: -1 } },
-  { t: "Profit milestone", d: "Quarterly net profit above a level", icon: "coins", p: { metric: "q_net_profit", op: "above" } },
+// task #660 (07-i): `i` is the tile's i text (what the alert watches and when it fires; describes, never advises)
+const QUICK: { t: string; d: string; i: string; icon: string; p: Preset; added?: string }[] = [
+  { t: "Order win at my companies", d: "Any company in my equity portfolio or watchlists files an order win", i: "Fires when a company in your equity portfolio or any watchlist files an order or contract win, as Discover sorts its filings. Checked on weekday evenings.", icon: "medal", p: { metric: "discover_filing", op: "event", list: "mine", kinds: ["order"] }, added: QUICK_ADDED },
+  { t: "New capacity at my companies", d: "A new plant, line or capacity is filed", i: "Fires when a company you own or watch files a new plant, production line or added capacity, as Discover sorts its filings. Checked on weekday evenings.", icon: "factory", p: { metric: "discover_filing", op: "event", list: "mine", kinds: ["capacity"] }, added: QUICK_ADDED },
+  { t: "Price target", d: "Tell me when the price reaches a level", i: "Fires when the last traded price crosses the level you set. Checked every few minutes while the market is open.", icon: "rupee", p: { metric: "price", op: "above" } },
+  { t: "Big move in a day", d: "5% or more, up or down", i: "Fires when the price moves 5% or more from yesterday's close in one session, up or down.", icon: "activity", p: { metric: "move_abs", op: "above", value: 5 } },
+  { t: "Volume spike", d: "3× the 20-day average", i: "Fires when the day's traded volume is 3 or more times its average of the last 20 days. It shows unusual trading, not which way the price went.", icon: "bars", p: { metric: "volume_x", op: "above", value: 3 } },
+  { t: "Oversold (RSI below 30)", d: "Often a sign of heavy selling", i: "RSI (14) measures how fast the price has moved over the last 14 days, on a 0 to 100 scale. Below 30: the price has fallen fast in the last 14 days.", icon: "gauge", p: { metric: "rsi14", op: "below", value: 30 } },
+  { t: "Overbought (RSI above 70)", d: "Often a sign of a stretched rally", i: "RSI (14) measures how fast the price has moved over the last 14 days, on a 0 to 100 scale. Above 70: the price has risen fast in the last 14 days.", icon: "gauge", p: { metric: "rsi14", op: "above", value: 70 } },
+  { t: "Near the 52-week high", d: "Within 2% of the yearly peak", i: "Fires when the price is within 2% of its highest level of the last 52 weeks.", icon: "growth", p: { metric: "from_high52", op: "below", value: 2 } },
+  { t: "Gets cheap", d: "P/E falls to 15 or lower", i: "Fires when the P/E (the price divided by the last year's earnings per share) falls to 15 or lower. It describes the price against earnings, not the company's quality.", icon: "percent", p: { metric: "pe", op: "below", value: 15 } },
+  { t: "Results announced", d: "A results date within 7 days", i: "Fires when the company has a results date within the next 7 days.", icon: "calendar", p: { metric: "result_soon", op: "event", value: 7 } },
+  { t: "Dividend or buyback news", d: "A headline mentions “dividend”", i: "Fires when a news headline or filing about the company mentions the word “dividend”. You can change the word in the form.", icon: "notes", p: { metric: "news_keyword", op: "event", keyword: "dividend" } },
+  { t: "Promoter holding falls", d: "Down 1 point or more in a quarter", i: "Fires when the promoters' share of the company falls by 1 percentage point or more from one quarter to the next.", icon: "users", p: { metric: "promoter_chg", op: "below", value: -1 } },
+  { t: "Profit milestone", d: "Quarterly net profit above a level", i: "Fires when the latest quarter's net profit is above the level you set, in ₹ crore.", icon: "coins", p: { metric: "q_net_profit", op: "above" } },
 ];
 const QUICK_FIRST = 6;   // the two new ones and the first four of the twelve
 const METRIC_ICON: Record<string, string> = { discover_filing: "medal", price: "rupee", move_abs: "activity", volume_x: "bars", rsi14: "gauge", from_high52: "growth", overall: "quality", prism_final: "quality", pe: "percent", result_soon: "calendar", news_keyword: "notes", promoter_chg: "users", q_net_profit: "coins" };
@@ -100,16 +109,16 @@ function AlertDrawer({ open, onClose, preset }: { open: boolean; onClose: () => 
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    addEventListener("keydown", k); const t = setTimeout(() => ref.current?.querySelector<HTMLElement>("#alx-stock, select, input")?.focus(), 60);
+    addEventListener("keydown", k); const t = setTimeout(() => focusSheet(ref.current, !!preset.symbol || !!preset.list), 60);   // task #660 (07-ab3)
     const prev = document.body.style.overflow; document.body.style.overflow = "hidden";
     return () => { removeEventListener("keydown", k); clearTimeout(t); document.body.style.overflow = prev; };
-  }, [open, onClose]);
+  }, [open, onClose]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!open) return null;
   return createPortal(
     <>
       <div className="scrim" onClick={onClose} />
       <div className="alx-drawer" role="dialog" aria-modal="true" aria-label="Create alert" ref={ref}>
-        <div className="alx-mh"><h2><Icon name="bell" />Create alert</h2><button className="alx-x" onClick={onClose} aria-label="Close">✕</button></div>
+        <div className="alx-mh"><h2 tabIndex={-1}><Icon name="bell" />Create alert</h2><button className="alx-x" onClick={onClose} aria-label="Close">✕</button></div>
         <AlertComposer preset={preset} compact onDone={() => setTimeout(onClose, 1600)} />
       </div>
     </>,
@@ -124,9 +133,9 @@ export function AlertsPage() {
   const [params] = useSearchParams();
   const { data } = useUniverse(DEMO);   // the company list is only needed by the demo (no server to ask)
   const rows = data?.rows || [];
-  const { alerts, limit, basketAlerts, loading, error, patch, remove } = useAlerts(rows);
+  const { alerts, limit, basketAlerts, loading, error, failed, refetch, patch, remove } = useAlerts(rows);
   const basketN = useFeature("p1_baskets_log") ? basketAlerts : 0;   // task #621 part F: a saved basket's alert counts as one of the plan's alerts
-  const { items, unread, markRead, clear } = useNotices();
+  const { items, unread, markRead, clear, ready: nReady, failed: nFailed, refetch: nRefetch } = useNotices();
   const { lists } = useAlertLists(alerts.some((a) => !!a.list));
   const listLabel = (ref?: string | null) => lists.find((l) => l.ref === ref)?.label;
   const [preset, setPreset] = useState<Preset>(() => {
@@ -134,7 +143,7 @@ export function AlertsPage() {
     if (!sym) return {};
     return { symbol: sym.toUpperCase(), ...(metric && METRICS[metric] ? { metric, op: METRICS[metric].ops[0], ...(Number.isFinite(value) && params.get("value") ? { value } : {}) } : {}) };
   });
-  const [tab, setTab] = useState<Tab>("mine"), [f, setF] = useState<Filter>("all"), [q, setQ] = useState("");
+  const [tab, setTab] = useState<Tab>("mine"), [f, setF] = useState<Filter>("all"), [q, setQ] = useState(() => params.get("q") || "");   // task #660 (07-ab7): the report's "Alert set · N" opens the list filtered to its share
   const [drawer, setDrawer] = useState(() => !!params.get("symbol")), [allQuick, setAllQuick] = useState(false);
   const closeDrawer = useMemo(() => () => setDrawer(false), []);
 
@@ -142,6 +151,9 @@ export function AlertsPage() {
   const week = items.filter((n) => Date.now() - new Date(n.createdAt).getTime() < 7 * 86_400_000).length;
   const shown = alerts.filter((a) => (f === "all" || a.status === f) && (!q.trim() || a.symbol.includes(q.trim().toUpperCase()) || a.label.toLowerCase().includes(q.trim().toLowerCase())));
   const used = counts.active + counts.paused + basketN;
+  // task #660 (SW-2): counts are shown only once their list has arrived ("–" while it waits or after it failed, never a false 0)
+  const aKnown = !loading && !failed, nKnown = nReady !== false && !nFailed;
+  const n = (known: boolean, v: number) => (known ? v : <span className="alx-na" title="Not known yet">–</span>);
   const fail = (e: unknown) => toast((e as { body?: { detail?: string } })?.body?.detail || "That did not work. Please try again.");
 
   if (!user && !DEMO) {
@@ -157,14 +169,14 @@ export function AlertsPage() {
       <PageHeader plan="free" title="Alerts" art="calendar" links={["/watchlist", "/holdings", "/results"]}
         description="Be told in the app or browser when a stock meets your price, technical, ratio, score or news rule."
         actions={<div className="alx-ha">
-          <span className="alx-used" title={`${plan[0].toUpperCase() + plan.slice(1)} plan`}><b>{used}</b> / {limit} alerts used{basketN > 0 && <BasketAlertsNote n={basketN} />}{plan !== "gold" && used >= limit - 1 && <button className="alx-link" onClick={() => upgrade(plan === "basic" ? "silver" : "gold", "More alerts")}>Get more</button>}</span>
+          <span className="alx-used" title={`${plan[0].toUpperCase() + plan.slice(1)} plan`}><b>{n(aKnown, used)}</b> / {limit} alerts used{basketN > 0 && <BasketAlertsNote n={basketN} />}{plan !== "gold" && aKnown && used >= limit - 1 && <button className="alx-link" onClick={() => upgrade(plan === "basic" ? "silver" : "gold", "More alerts")}>Get more</button>}</span>
           <button className="btn primary alx-new-btn" onClick={() => setDrawer(true)}><span aria-hidden="true">+</span> Create alert</button>
         </div>} />
 
       <div className="alx-k">
-        <div className="card"><span className="alx-ki"><Icon name="bell" /></span><div><b>{counts.active}</b><span>Active alerts</span></div></div>
-        <div className="card"><span className="alx-ki"><Icon name="activity" /></span><div><b>{week}</b><span>Triggered this week</span></div></div>
-        <div className="card"><span className="alx-ki"><Icon name="mail" /></span><div><b className={unread ? "gold" : ""}>{unread}</b><span>Unread</span></div></div>
+        <div className="card"><span className="alx-ki"><Icon name="bell" /></span><div><b>{n(aKnown, counts.active)}</b><span>Active alerts</span></div></div>
+        <div className="card"><span className="alx-ki"><Icon name="activity" /></span><div><b>{n(nKnown, week)}</b><span>Triggered this week</span></div></div>
+        <div className="card"><span className="alx-ki"><Icon name="mail" /></span><div><b className={unread ? "gold" : ""}>{n(nKnown, unread)}</b><span>Unread</span></div></div>
       </div>
 
       <div className="alx-main">
@@ -172,7 +184,7 @@ export function AlertsPage() {
             <div className="alx-lh">
               <h2>{tab === "mine" ? "My alerts" : "Triggered alerts"}</h2>
               <div className="alx-tabs" role="tablist" aria-label="Alerts">
-                <button role="tab" aria-selected={tab === "mine"} onClick={() => setTab("mine")}>My alerts <span>{alerts.length}</span></button>
+                <button role="tab" aria-selected={tab === "mine"} onClick={() => setTab("mine")}>My alerts {aKnown && <span>{alerts.length}</span>}</button>
                 <button role="tab" aria-selected={tab === "fired"} onClick={() => setTab("fired")}>History {unread > 0 && <span className="hot">{unread} new</span>}</button>
               </div>
             </div>
@@ -183,8 +195,8 @@ export function AlertsPage() {
                   <div className="alx-ft" role="group" aria-label="Status">{([["all", "All"], ["active", "Active"], ["paused", "Paused"], ["done", "Triggered"]] as const).map(([k, l]) => <button key={k} aria-pressed={f === k} onClick={() => setF(k)}>{l} {counts[k] > 0 && <small>({counts[k]})</small>}</button>)}</div>
                   <label className="alx-search"><Icon name="search" /><input aria-label="Search your alerts" placeholder="Search by stock or metric" value={q} onChange={(e) => setQ(e.target.value)} /></label>
                 </div>
-                {error && <div className="formerr">Your alerts could not be loaded. Please try again shortly.</div>}
-                {loading && <div className="skeleton" style={{ height: 120 }} />}
+                {error && <LoadErr retry={refetch}>Your alerts could not be loaded.</LoadErr>}
+                {loading && <><div className="skeleton" style={{ height: 120 }} /><Waiting className="muted alx-wait" role="status" retry={refetch}>Loading your alerts…</Waiting></>}
                 {!loading && !error && alerts.length === 0 && <div className="dw-empty"><span className="dw-ei"><Icon name="bell" /></span><b>No alerts yet</b><p>Pick a quick alert below, or press <b>Create alert</b> to build your own. {LIVE_NOTE}</p></div>}
                 <div className="alx-cards">
                   {shown.map((a) => <AlertCard key={a.id} a={a} listLabel={listLabel(a.list)} onPatch={(p) => patch.mutate({ id: a.id, ...p }, { onError: fail })} onRemove={() => remove.mutate(a.id, { onError: fail })} />)}
@@ -193,9 +205,11 @@ export function AlertsPage() {
               </>
             ) : (
               <>
-                <div className="alx-bar2"><span className="muted">{items.length ? `${items.length} recent` : "Nothing has fired yet"}</span><span className="alx-grow" />
+                <div className="alx-bar2"><span className="muted">{!nKnown ? "" : items.length ? `${items.length} recent` : "Nothing has fired yet"}</span><span className="alx-grow" />
                   {unread > 0 && <button className="btn" onClick={() => markRead()}>Mark all read</button>}{items.length > 0 && <button className="btn" onClick={() => clear()}>Clear all</button>}</div>
-                {items.length === 0 && <div className="dw-empty"><span className="dw-ei"><Icon name="bell" /></span><b>All quiet</b><p>When an alert fires, it is kept here with the time and a link to the stock.</p></div>}
+                {nFailed && <LoadErr retry={nRefetch}>Your alert history could not be loaded.</LoadErr>}
+                {!nKnown && !nFailed && <><div className="skeleton" style={{ height: 120 }} /><Waiting className="muted alx-wait" role="status" retry={nRefetch}>Loading the history…</Waiting></>}
+                {nKnown && items.length === 0 && <div className="dw-empty"><span className="dw-ei"><Icon name="bell" /></span><b>All quiet</b><p>When an alert fires, it is kept here with the time and a link to the stock.</p></div>}
                 <ul className="alx-hist">
                   {items.map((n) => (
                     <li key={n.id} className={n.read ? "" : "is-new"}>
@@ -216,9 +230,13 @@ export function AlertsPage() {
               {(allQuick ? QUICK : QUICK.slice(0, QUICK_FIRST)).map((x) => {
                 const isNew = newSince(x.added);   // read at render, so a page left open still drops the tag on day 15
                 const lock = tierLocked(METRICS[x.p.metric!].tier, plan);
-                return <button key={x.t} className={"alx-q" + (isNew ? " is-new" : "")} onClick={() => { setPreset(x.p.list ? { ...x.p } : { ...x.p, symbol: preset.symbol }); setDrawer(true); }}>
-                  {isNew && <em className="alx-qn">New</em>}<span className="alx-qi"><Icon name={x.icon} /></span><span><b>{x.t}</b><small>{x.d}</small></span>{lock && <em>{TIER_LABEL[METRICS[x.p.metric!].tier]}</em>}
-                </button>;
+                // task #660 (07-i): the i sits beside the tile's button (a button cannot hold another), in the tile's corner
+                return <div key={x.t} className="alx-qw">
+                  <button className={"alx-q" + (isNew ? " is-new" : "")} onClick={() => { setPreset(x.p.list ? { ...x.p } : { ...x.p, symbol: preset.symbol }); setDrawer(true); }}>
+                    {isNew && <em className="alx-qn">New</em>}<span className="alx-qi"><Icon name={x.icon} /></span><span><b>{x.t}</b><small>{x.d}</small></span>{lock && <em>{TIER_LABEL[METRICS[x.p.metric!].tier]}</em>}
+                  </button>
+                  <span className="alx-qinfo"><Info g={{ key: "alx-q-" + x.p.metric, label: x.t, what: x.i }} /></span>
+                </div>;
               })}
             </div>
             {!allQuick && <p className="alx-qnote">View all ({QUICK.length}): the {QUICK.length - 2} of today plus these two.</p>}

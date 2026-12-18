@@ -390,7 +390,8 @@ describe("the phone: header, bottom bar and phone menu (points 30 to 37, 62)", (
     width = 390; show("/sharpe-ratio-calculator");
     const bb = screen.getByRole("navigation", { name: "Quick links" });
     expect([...bb.children].map((c) => c.textContent)).toEqual(["Home", "Research", "Markets", "Portfolio", "Menu"]);
-    expect([...bb.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/", "/research", "/markets", "/dashboard"]);
+    // task #660 (37-g4): signed out, Portfolio opens the sign-in with a preview of what it shows (it went through the dashboard's loader)
+    expect([...bb.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/", "/research", "/markets", st.me.user ? "/dashboard" : "/login?next=%2Fdashboard&for=portfolio"]);
     expect([...bb.querySelectorAll('[aria-current="page"]')].map((a) => a.textContent)).toEqual(["Research"]);
     cleanup(); show("/dashboard");
     expect(document.querySelector('.flh-bb [aria-current="page"]')!.textContent).toBe("Portfolio");

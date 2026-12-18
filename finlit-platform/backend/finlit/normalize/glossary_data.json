@@ -14128,7 +14128,7 @@
    "formula": "P/E = Share price ÷ EPS",
    "id": "price-to-earnings-ratio-p-e",
    "letter": "P",
-   "finlit": "FinLit recalculates the provider's P/E at the latest price and leaves it blank when profit is not positive.",
+   "finlit": "FinLit recalculates the P/E from the company's filings at the latest price and leaves it blank when profit is not positive.",
    "aliases": [
     "P/E",
     "P/E, 3Y average",
@@ -15827,7 +15827,7 @@
    "formula": "ROCE % = EBIT ÷ (Shareholders' equity + Debt) × 100",
    "id": "return-on-capital-employed-roce",
    "letter": "R",
-   "finlit": "FinLit shows the provider's return on capital. Where none is sent, FinLit uses EBIT ÷ (total assets − current liabilities), not equity plus debt as above.",
+   "finlit": "FinLit shows the return on capital from the company's filings. Where none is reported, FinLit uses EBIT ÷ (total assets − current liabilities), not equity plus debt as above.",
    "aliases": [
     "ROCE",
     "ROCE, 3-year average",
@@ -15870,7 +15870,7 @@
    "formula": "ROE % = Net profit ÷ Average shareholders' equity × 100",
    "id": "return-on-equity-roe",
    "letter": "R",
-   "finlit": "FinLit shows the data provider's ROE: net profit ÷ shareholders' equity at the year end, not the average of two years.",
+   "finlit": "FinLit shows the ROE from the company's filings: net profit ÷ shareholders' equity at the year end, not the average of two years.",
    "aliases": [
     "ROE",
     "ROE, 3-year average",
@@ -20280,7 +20280,7 @@
    "what": "The share price divided by EPS: how many rupees investors pay for each rupee of yearly profit.",
    "read": "Compare P/E with the company's own history and its industry. A low P/E can mean cheap, or it can mean the market expects profits to fall.",
    "why": "It is the quickest way to judge whether a stock is cheap or expensive relative to its profits.",
-   "formula": "Share price ÷ earnings per share (trailing twelve months). The provider's figure, recalculated at the latest price; left blank when profit is zero or negative."
+   "formula": "Share price ÷ earnings per share (trailing twelve months). From the company's filings, recalculated at the latest price; left blank when profit is zero or negative."
   },
   "pb": {
    "label": "P/B",
@@ -20291,7 +20291,7 @@
    "what": "The share price divided by book value per share: what you pay for each rupee of net assets.",
    "read": "A P/B below 1 means the market values the company below its book value; find out why before calling it cheap.",
    "why": "Most useful for banks, insurers and asset-heavy companies, whose assets are close to their real value.",
-   "formula": "Share price ÷ book value per share. The provider's figure, recalculated at the latest price; left blank when equity is zero or negative."
+   "formula": "Share price ÷ book value per share. From the company's filings, recalculated at the latest price; left blank when equity is zero or negative."
   },
   "ps": {
    "label": "P/S",
@@ -20324,7 +20324,7 @@
    "what": "Enterprise value divided by EBITDA.",
    "read": "Widely used for telecom, energy and industrial firms. Lower is cheaper, within the same industry.",
    "why": "It compares companies fairly regardless of how much debt they use.",
-   "formula": "(Market cap + borrowings − cash and cash equivalents) ÷ trailing-twelve-month EBITDA from the provider; blank when EBITDA is not positive. Cash is the balance-sheet cash line only. Not shown for banks and lenders."
+   "formula": "(Market cap + borrowings − cash and cash equivalents) ÷ trailing-twelve-month EBITDA from the company's filings; blank when EBITDA is not positive. Cash is the balance-sheet cash line only. Not shown for banks and lenders."
   },
   "dividend_yield": {
    "label": "Dividend yield",
@@ -20456,7 +20456,7 @@
    "what": "How much profit a company makes for every ₹100 its shareholders have put in and left in the business.",
    "read": "Compare with peers and the company's own past. Check debt too: borrowing can push ROE up.",
    "why": "It shows whether owners' money is being used well; a business that earns more on each rupee can grow without asking for more.",
-   "formula": "The provider's return on equity: net profit ÷ shareholders' equity at the year end (not the average of two years). Blank when equity is zero or negative."
+   "formula": "Return on equity from the company's filings: net profit ÷ shareholders' equity at the year end (not the average of two years). Blank when equity is zero or negative."
   },
   "roce": {
    "label": "ROCE",
@@ -20467,7 +20467,7 @@
    "what": "Operating profit (EBIT) earned for every ₹100 of total capital used in the business, from both shareholders and lenders.",
    "read": "A ROCE consistently above the cost of borrowing (roughly 10–12% in India) suggests the business creates value.",
    "why": "Unlike ROE, it cannot be boosted by borrowing, so it is a fairer test of the business itself.",
-   "formula": "The provider's return on capital. Where the provider sends none, FinLit works out EBIT ÷ (total assets − current liabilities), with EBIT = profit before tax + finance costs. Not shown for banks and lenders."
+   "formula": "Return on capital from the company's filings. Where none is reported, FinLit works out EBIT ÷ (total assets − current liabilities), with EBIT = profit before tax + finance costs. Not shown for banks and lenders."
   },
   "roa": {
    "label": "ROA",
@@ -20500,7 +20500,7 @@
    "what": "Total borrowings divided by shareholders' equity: how much the company has borrowed for every rupee owners have put in. Some sources use total liabilities instead of borrowings.",
    "read": "Below 0.5 is generally comfortable for non-financial companies; banks are always much higher and need different measures.",
    "why": "More debt means fixed interest costs that must be paid even in bad years.",
-   "formula": "Total borrowings ÷ shareholders' equity, as sent by the provider. Borrowings are loans, bonds and debentures (an NBFC's deposits count too). Blank when equity is zero or negative. Not shown for banks and lenders."
+   "formula": "Total borrowings ÷ shareholders' equity, from the company's filings. Borrowings are loans, bonds and debentures (an NBFC's deposits count too). Blank when equity is zero or negative. Not shown for banks and lenders."
   },
   "lt_debt_to_equity": {
    "label": "Long-term debt / equity",

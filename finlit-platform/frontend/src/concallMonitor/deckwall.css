@@ -429,3 +429,9 @@
   .cdw .cdw-modal__bar, .cdw .cdw-modal__foot { padding: 12px 16px; }
   .cdw .cdw-modal__deck, .cdw .cdw-modal__brief { padding: 16px; }
 }
+
+/* Task #660 (26-i): each card's i for its Deck and AI summary labels, beside the card's button (a button cannot hold another), in line with the labels */
+.cdw .cdw-dk { position: relative; display: flex; width: 100%; min-width: 0; }
+.cdw .cdw-dk > .cdw-deck .cdw-row { padding-right: 30px; }
+.cdw .cdw-dkinfo { position: absolute; right: 18px; bottom: 21px; display: inline-flex; transition: transform var(--cdw-t) ease; }
+.cdw .cdw-dk:has(> .cdw-deck:is(:hover, :focus-visible)) > .cdw-dkinfo { transform: translateY(-3px); }   /* rides up with the card */

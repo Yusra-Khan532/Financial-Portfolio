@@ -17,6 +17,15 @@ from typing import Any, Dict, Optional, Tuple
 DATA = Path(__file__).resolve().parent / "data"
 FILE = DATA / "docs.jsonl.xz"
 MANIFEST = DATA / "docs_manifest.json"
+# Task #754 (18 Dec 2026, the deep sector reports): an industry's Full report written to the deeper standard (docs/learn-deep/STANDARD.md) is kept as
+# data/deep/<doc_id>.json in the pack's own shape and replaces the pack's Full report of that industry; the Quick view stays the pack's. Every number
+# in it comes from the fact file named in its "facts" field (scripts/deep_report_audit.py checks it before it is added here).
+DEEP = DATA / "deep"
+
+
+@lru_cache(maxsize=None)
+def deep_ids() -> Tuple[str, ...]:
+    return tuple(sorted(p.stem for p in DEEP.glob("*.json"))) if DEEP.is_dir() else ()
 
 
 @lru_cache(maxsize=1)
@@ -43,12 +52,14 @@ def version() -> Optional[str]:
 
 
 def has(doc_id: str, view: str = "quick") -> bool:
-    return (doc_id, view) in _index()
+    return (doc_id, view) in _index() or (view == "full" and doc_id in deep_ids())
 
 
 @lru_cache(maxsize=64)
 def doc(doc_id: str, view: str = "quick") -> Optional[Dict[str, Any]]:
-    """The pack's doc for one view, or None when the pack has no such file."""
+    """The pack's doc for one view (a deep report in place of its Full report, task #754), or None when the pack has no such file."""
+    if view == "full" and doc_id in deep_ids():
+        return json.loads((DEEP / f"{doc_id}.json").read_text(encoding="utf-8"))
     body = _index().get((doc_id, view))
     return json.loads(body) if body is not None else None
 

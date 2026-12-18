@@ -40,10 +40,14 @@ function Card({ p }: { p: JournalCard }) {
   );
 }
 
+export const LIVE_FIRST = 5;
 /** The live exchange feed beside the journal: the newest filings and results filings, each with its company, date and source. */
 export function LiveFeed({ limit = 10 }: { limit?: number }) {
   const q = useFeed("news,result", { limit, filed: true });
-  const rows = q.data || [];
+  const all = q.data || [];
+  // task #660 (28-d1): the newest 5 first (the list was 10 rows, about 1,100 px, beside the journal); the rest one tap away
+  const [more, setMore] = useState(false);
+  const rows = more ? all : all.slice(0, LIVE_FIRST);
   return (
     <section className="card nj-live" aria-labelledby="nj-live-h">
       <div className="nj-live-h"><h2 id="nj-live-h"><span className="nj-dot" aria-hidden="true" />Live from the exchanges</h2>
@@ -60,6 +64,7 @@ export function LiveFeed({ limit = 10 }: { limit?: number }) {
               <small>{x.source || "Exchange filing"}</small>
             </li>;
           })}</ul>)}
+      {all.length > LIVE_FIRST && <button type="button" className="nj-live-more" aria-expanded={more} onClick={() => setMore((m) => !m)}>{more ? "Show fewer" : `Show ${all.length - LIVE_FIRST} more`}</button>}
       <Link className="nj-more" to="/news">All news &amp; filings →</Link>
     </section>
   );

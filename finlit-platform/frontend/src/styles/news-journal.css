@@ -107,3 +107,12 @@
 .nj-form .nj-hint { display: block; margin-top: 2px; font-size: var(--fs-12); line-height: var(--lh-12); }
 .nj-form textarea { resize: vertical; }
 .nj-form textarea.nj-mono { font: var(--fs-14)/1.6 var(--font-mono, ui-monospace, monospace); }
+
+/* Task #660 (28-d1, 28-ph1): the live list shows 5 with "Show N more"; on a phone the company links are 32 px tall (they were 18) and the button 40 */
+.nj-live-more { align-self: flex-start; min-height: 36px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text);
+  font: var(--ui-fw-semibold) var(--fs-13)/1 var(--font-sans, sans-serif); cursor: pointer; }
+.nj-live-more:hover { border-color: var(--text); }
+@media (max-width: 640px) {
+  .nj-live-co a { min-height: 32px; }
+  .nj-live-more { min-height: 40px; }
+}

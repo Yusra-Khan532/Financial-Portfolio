@@ -12,7 +12,20 @@ export type ChartHelpEntry = {
   why: string;
   /** "How to use it" in place of "How to read it" and "Why it matters" (task #222: 18 News and filings, a list rather than a chart). */
   use?: string;
+  /** Task #660 (13-d3): the short form the company report opens with, when the first sentences of `what` and `read` would be too long. */
+  short?: string;
 };
+
+/** Task #660 (13 Dec v2 pack, row 13-d3: "chart i's are 365 to 900 characters, cut to 300 or fewer"): what the company report's chart i opens with,
+ *  its title and this line (what the chart shows and how to read it) at most BRIEF_MAX characters together; the full entry stays one tap away under
+ *  "More about this chart". Made from the entry's own words: its `short`, else `what` and the first sentence of `read` (or `use`), else `what` alone. */
+export const BRIEF_MAX = 300;
+const firstSentence = (s: string) => (/^.*?[.!?](?=\s|$)/.exec(s)?.[0] ?? s).trim();
+export function chartBrief(e: ChartHelpEntry): string {
+  if (e.short) return e.short;
+  const room = BRIEF_MAX - e.title.length - 1, both = `${e.what} ${firstSentence(e.use ?? e.read)}`;
+  return both.length <= room ? both : e.what;
+}
 
 /** Quarter or financial-year columns, depending on the Quarterly / Annual switch above the trend cards. */
 const PERIOD = "Quarter or financial year (April to March), following the Quarterly / Annual switch.";
@@ -548,6 +561,8 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
     y: "Rupees crore for profit and cash flow, per cent for cash conversion, one-off shares and growth.",
     read: "Paired bars compare reported and normalized profit: a big gap means part of the profit may not repeat. Cash conversion is operating cash flow divided by net profit; below 80% marks a gap year. A flag marks one-offs at 15% or more of profit, and receivables or inventory growing 10 or more points faster than revenue.",
     why: "Profit is an accounting opinion; cash is what arrives. When profit jumps from a one-off gain, or keeps running ahead of cash, the headline number may overstate what the business earns year after year.",
+
+    short: "Sets reported profit beside profit without one-off items and beside operating cash flow, year by year. A big gap between the paired bars means part of the profit may not repeat; a flag marks a year worth a closer look.",
   },
   "revenue-cash": {
     title: "Earnings & cash quality: revenue turning into cash",

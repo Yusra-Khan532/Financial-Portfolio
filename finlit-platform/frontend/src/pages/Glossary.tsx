@@ -3,7 +3,7 @@
 // rows that open (Why it matters, How to use it, the formula and How FinLit measures it), Other letters, the page's questions and the note under it.
 // Board 03's change list is in the data: the `change` mark and the rewritten entries. Words: lib/glossaryPack.ts. Styles: styles/glossary-pack.css.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { PageFaqs } from "../components/PageFaqs";
 import { Icon } from "../lib/icons";
 import { LETTERS, TERMS, TOPICS, search, type Term } from "../lib/glossary";
@@ -42,6 +42,11 @@ function Row({ t, open, onToggle, solo }: { t: Term; open: boolean; onToggle: ()
 /** Task #660 (35-d4): terms a view draws before "Show more": 50 in New and updated (it drew all 874 at once, an 83,448 px page), 25 in a letter
  *  or topic view (so the page opens under 6,000 px tall); a search shows 50 too. */
 const PAGE = 50, PAGE_AZ = 25;
+/** Task #660 (35-d5): FinLit words drew all 35 entries (3,519 px at 1440, 4,806 px at 375); it shows 12 at a time. */
+export const PAGE_FW = 12;
+
+/** Task #660 (35-1): on a term's own page the term is the page's h1 (it was "Glossary", with the term in this h2); the section heading says what follows. */
+const ONE_HEAD = "What it means";
 
 export function GlossaryPage() {
   const { id } = useParams();                                   // /glossary/<term>: one term on its own address (searchable and shareable)
@@ -50,7 +55,10 @@ export function GlossaryPage() {
   const nav = useNavigate();
   const [tab, setTab] = useState<Tab>("az"), [q, setQ] = useState(""), [topic, setTopic] = useState(""), [changed, setChanged] = useState(false);
   const counted = useMemo(() => letterCounts(TERMS, LETTERS, { topic, changed }), [topic, changed]);
-  const [letter, setLetter] = useState("A");   // the pack opens on A (0–9 holds one term)
+  // task #660 (35-g1): the chosen letter is kept in the address (?l=C), so a reload or a shared link opens on it; the pack opens on A (0–9 holds one term)
+  const [params, setParams] = useSearchParams();
+  const [letter, setLetter] = useState(() => { const l = (params.get("l") || "").toUpperCase(); return LETTERS.includes(l) ? l : "A"; });
+  const pickLetter = (l: string) => { setLetter(l); setParams((p) => { const n = new URLSearchParams(p); if (l === "A") n.delete("l"); else n.set("l", l); return n; }, { replace: true }); };
   const [opened, setOpened] = useState<Set<string> | null>(null);   // null: the first row of the view is open, as in the pack
   // task #660 (35-d4): a view draws PAGE terms, then "Show more"; the New and updated view has its own letter bar ("" = every letter)
   const [pages, setPages] = useState(1), [nuLetter, setNuLetter] = useState("");
@@ -75,7 +83,7 @@ export function GlossaryPage() {
     return pick(TERMS, { letter, topic, changed });
   }, [one, query, tab, topic, letter, changed, nuLetter]);
   const nuCounts = useMemo(() => letterCounts(TERMS, LETTERS, { changed: true }), []);
-  const size = tab === "az" && !query ? PAGE_AZ : PAGE, shown = one ? list : list.slice(0, pages * size);
+  const size = tab === "az" && !query ? PAGE_AZ : tab === "fw" && !query ? PAGE_FW : PAGE, shown = one ? list : list.slice(0, pages * size);
   const shownOpen = opened ?? new Set(list[0] && !query ? [list[0].id] : []);
   const isOpen = (t: Term) => !!one || shownOpen.has(t.id);
   const toggle = (t: Term) => { const n = new Set(shownOpen); if (n.has(t.id)) n.delete(t.id); else n.add(t.id); setOpened(n); };
@@ -88,7 +96,7 @@ export function GlossaryPage() {
       <nav className="gp-crumb" aria-label="Breadcrumb"><span>Learn</span><span aria-hidden="true">›</span><span aria-current="page">Glossary</span></nav>
       <header className="gp-head card" aria-labelledby="gp-title">
         <div className="gp-head-top">
-          <div><p className="gp-eyebrow">Learn</p><h1 id="gp-title" className="ui-title ui-title--read">Glossary</h1><p className="gp-desc">{DESC(C.terms)}</p></div>
+          <div><p className="gp-eyebrow">{one ? "Learn · Glossary" : "Learn"}</p><h1 id="gp-title" className="ui-title ui-title--read">{one ? one.term : "Glossary"}</h1><p className="gp-desc">{DESC(C.terms)}</p></div>
           <nav className="gp-links" aria-label="Related pages"><Link to="/blog">Insights &amp; blog →</Link><Link to="/faq">FAQs →</Link><Link to="/stocks/RELIANCE">Company report →</Link></nav>
         </div>
         <label className="gp-search"><Icon name="search" /><input ref={box} type="search" value={q} onChange={(e) => { setQ(e.target.value); fresh(); if (one) nav("/glossary"); }} placeholder={SEARCH_HINT(C.terms)} aria-label="Search the glossary" /><kbd>Ctrl K</kbd></label>
@@ -115,7 +123,7 @@ export function GlossaryPage() {
 
         <section className="gp-main" aria-labelledby="gp-h">
           {one ? <p className="gp-back"><Link to="/glossary">All {fmtCount(C.terms)} glossary terms</Link></p> : tab === "az" && !query && (<>
-            <div className="gp-letters" role="group" aria-label="Letters">{LETTERS.map((l) => <button key={l} type="button" aria-pressed={letter === l} disabled={!counted[l]} onClick={() => { setLetter(l); fresh(); }}>{l}</button>)}</div>
+            <div className="gp-letters" role="group" aria-label="Letters">{LETTERS.map((l) => <button key={l} type="button" aria-pressed={letter === l} disabled={!counted[l]} onClick={() => { pickLetter(l); fresh(); }}>{l}</button>)}</div>
             <div className="gp-chips" role="group" aria-label="Show">
               <button type="button" className="gp-chip" aria-pressed={!changed} onClick={() => { setChanged(false); fresh(); }}>All terms</button>
               <button type="button" className="gp-chip" aria-pressed={changed} onClick={() => { setChanged(true); fresh(); }}>New and updated</button>
@@ -125,7 +133,7 @@ export function GlossaryPage() {
               <button type="button" aria-pressed={!nuLetter} onClick={() => { setNuLetter(""); fresh(); }}>All</button>
               {LETTERS.map((l) => <button key={l} type="button" aria-pressed={nuLetter === l} disabled={!nuCounts[l]} onClick={() => { setNuLetter(l); fresh(); }}>{l}</button>)}
             </div>)}
-          <div className="gp-lh"><h2 id="gp-h">{heading}</h2>{!one && <span>{sub}</span>}</div>
+          <div className="gp-lh"><h2 id="gp-h">{one ? ONE_HEAD : heading}</h2>{!one && <span>{sub}</span>}</div>
           {list.length ? <ul className="gp-list">{shown.map((t) => <Row key={t.id} t={t} open={isOpen(t)} onToggle={() => toggle(t)} solo={!!one} />)}</ul>
             : <p className="gp-empty">No matching terms. Try a different word, or choose All topics.</p>}
           {shown.length < list.length && (
@@ -133,7 +141,7 @@ export function GlossaryPage() {
               <button type="button" className="gp-chip" onClick={() => setPages((n) => n + 1)}>Show {fmtCount(Math.min(size, list.length - shown.length))} more</button></p>)}
           {!one && tab === "az" && !query && (
             <div className="gp-other"><p className="gp-k">Other letters</p>
-              <div>{LETTERS.filter((l) => l !== letter && counted[l]).map((l) => <button key={l} type="button" onClick={() => { setLetter(l); fresh(); document.getElementById("gp-h")?.scrollIntoView?.({ block: "start", behavior: "smooth" }); }}><b>{l}</b> {counted[l]}</button>)}</div>
+              <div>{LETTERS.filter((l) => l !== letter && counted[l]).map((l) => <button key={l} type="button" onClick={() => { pickLetter(l); fresh(); document.getElementById("gp-h")?.scrollIntoView?.({ block: "start", behavior: "smooth" }); }}><b>{l}</b> {counted[l]}</button>)}</div>
             </div>)}
         </section>
       </div>

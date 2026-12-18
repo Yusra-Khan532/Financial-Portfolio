@@ -1,0 +1,12 @@
+/* Task #660 (06-ab2): the report's "Add to watchlist" list menu. Scoped to .rw-* (stock/ReportWatch.tsx). */
+.rw-box { position: relative; display: inline-flex; min-width: 0; }
+.rw-box > button { flex: 1 1 auto; min-width: 0; }
+.rw-menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; min-width: 220px; max-width: min(320px, calc(100vw - 32px)); margin: 0; padding: 6px; list-style: none;
+  border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); box-shadow: var(--ui-pop-shadow); }
+.rw-menu button { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0;
+  border-radius: var(--ui-r-mark); background: none; color: var(--text); text-align: left; font: 500 var(--fs-14)/1.3 var(--sans); cursor: pointer; }
+.rw-menu button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rw-menu button small { flex: none; color: var(--muted); font-weight: 400; }
+.rw-menu button:hover, .rw-menu button:focus-visible { background: var(--s2); }
+/* the phone action grid (mobile-app.css) clips its cells; this cell holds the menu, so it must not clip */
+:root:root main .hx-acts .actions > .rw-box.rw-box { overflow: visible; display: flex; }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { canon } from "../lib/aliases";
+import { BARS_MOVED, modeFor } from "../lib/stuckBars";   // task #660: on a phone or an upright tablet the stuck bars slide away on the way down
 import { visits } from "../lib/recentVisits";
 import { recents } from "../lib/mycompanies";
 import { useQueryClient } from "@tanstack/react-query";
@@ -52,11 +53,26 @@ import { coTitle, shortLabel } from "../lib/companyLabel";
 import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
 import "../styles/task725a.css";   // task #725 part A (company report pack of 14 Dec 2026): page-wide rules and sections 01 to 10, after every sheet it adjusts
 import "../styles/task725b.css";   // task #725 part B: sections 11 to 17 (dividends, shareholding, peers, industry, macro and Global links, news, discussions)
+import "../styles/report660u.css";   // task #660 part U (13 Dec v2 pack, company report rows), under .co-report, after every sheet it adjusts
+import { ChartHelpBrief } from "../components/ChartHelp";
 
 /** Task #502 R2: where a click lands a section's top (the site header, the sticky section bar and a gap): `jump` below scrolls the heading here, and the
  *  bar marks a section once its top passes the reading line a little below it (lib/scrollSpy), never only once the top reaches the bar. */
 export const LAND = 176;
 
+/** The section bar's state from `past`, how far the page has scrolled beyond the point where the bar sticks (its bottom edge less the top of the first
+ *  thing under it; 0 or less while it is still in its place). Stuck: the slim company bar (MiniBar) slides in above the tabs. 200 px further it folds away
+ *  and the small company chip at the bar's left shows instead (task #216, README 1.8). Where task #660's bar rule applies (`compact`: a phone, an upright
+ *  tablet or a short screen, lib/stuckBars modeFor) the chip shows at once: the site header, the bar and the 50 px company bar would cover 22% of a
+ *  375 x 812 screen, over the 20% that rule allows. */
+export const FOLD_AFTER = 200, UNFOLD_BELOW = 140;
+export function barState(past: number, wasFolded = false, compact = false): { stuck: boolean; folded: boolean } {
+  const stuck = past > 0.5;
+  if (compact) return { stuck, folded: stuck };
+  // folding takes the 50 px company bar away, and the browser may move the page by as much to keep the reader's place: it opens again only 60 px back,
+  // so it never flickers open and shut at the fold
+  return { stuck, folded: wasFolded ? past > UNFOLD_BELOW : past > FOLD_AFTER };
+}
 
 /** The dot on the Earnings & cash tab: it needs the section's own models, so it is a small component of its own (drawn only once the report is there). */
 function EarnDot({ s }: { s: NonNullable<ReturnType<typeof useSummary>["data"]> }) {
@@ -111,7 +127,7 @@ export function StockPage() {
   const [active, setActive] = useState<string | null>(null);
   const [stuck, setStuck] = useState(false);
   const [folded, setFolded] = useState(false);   // task #216 (README 1.8): 200 px past the bar the company bar folds away and a small chip shows instead
-  const idrow = useRef<HTMLDivElement>(null);
+  const idrow = useRef<HTMLDivElement>(null), secnav = useRef<HTMLDivElement>(null), wasFolded = useRef(false);
   const links = useRef<HTMLDivElement>(null);
   const pill = useRef<HTMLSpanElement>(null);
   const [edge, setEdge] = useState({ l: false, r: false });   // more sections beyond the left / right end of the bar: arrows and a fade say so
@@ -141,14 +157,21 @@ export function StockPage() {
       for (const [id] of navItems) { const h = headOf(id); if (h && !seen.has(h)) { seen.add(h); tops.push({ id, top: h.getBoundingClientRect().top }); } }   // two ids on one heading: the first keeps it
       setActive(activeSection(tops, LAND, innerHeight) ?? navItems[0]?.[0] ?? null);
     };
-    // The bar sticks once the identity row has gone 130 px above the top (also read here: the observer below does not fire on phones), and 200 px more folds it.
-    const fold = () => { const h = document.querySelector(".idr"); const bt = h ? h.getBoundingClientRect().bottom : Infinity; setFolded(bt < -70); if (bt < 130) setStuck(true); else if (bt > 200) setStuck(false); };
+    // The slim company bar and the chip: read from the section bar itself (barState). This waited for the header's ".idr" row, which the header no longer
+    // has, so neither ever showed; and the header row was the wrong signal anyway, because the bar sits below the whole header box (the Prism card, the
+    // score history and the key figures), so it opened 50 px of company bar in the middle of the page, off screen, and folded it before the bar arrived.
+    // `past` is the bar's bottom less the top of the row under it (idrow): both move together when the company bar opens, so the reading never feeds back.
+    // On a phone task #660 slides the stuck bar away with an inline `translate` (lib/stuckBars.ts): that is taken out of the reading, and the reading is
+    // taken again each time those bars have moved (BARS_MOVED), so the chip is right the moment the bar comes back.
+    const fold = () => {
+      const bar = secnav.current, under = idrow.current; if (!bar || !under) return;
+      const moved = parseFloat(bar.style.translate.split(" ")[1] ?? "") || 0;
+      const { stuck: st, folded: fo } = barState(bar.getBoundingClientRect().bottom - moved - under.getBoundingClientRect().top, wasFolded.current, modeFor(innerWidth, innerHeight) !== null);
+      wasFolded.current = fo; setStuck(st); setFolded(fo);
+    };
     const onScroll = () => { fold(); if (!tick) tick = requestAnimationFrame(upd); };
-    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); upd(); fold();
-    const hero = document.querySelector(".idr");
-    const io2 = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.bottom < 200), { rootMargin: "-130px 0px 0px 0px" });   // gone off the TOP of the screen, not merely below it
-    if (hero) io2.observe(hero);
-    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(tick); io2.disconnect(); };
+    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); addEventListener(BARS_MOVED, fold); upd(); fold();
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); removeEventListener(BARS_MOVED, fold); cancelAnimationFrame(tick); };
   }, [s, ratios, fin, own, peers, seg, events, navItems, shown]);
 
   // developer file 47: every long table keeps its header row in view while it scrolls past (lib/stickyHeads.ts)
@@ -196,12 +219,13 @@ export function StockPage() {
   // (PhoneFold is used directly, never through a component made inside this render, so a section keeps its state when the page draws again)
   return (
     <OpenAccess.Provider value={showcase.includes(symbol)}>
+    <ChartHelpBrief.Provider value={true}>{/* task #660 (13-d3): the chart i's open short here */}
     <>
       <Hero s={s} ratios={ratios} jump={jump} />
       <SwotStrip symbol={s.meta.symbol} wrap="wrap" />
       {/* task #532 (developer file 44c, P1 and P2): "01 At a glance" (dev-44 R1) and the Community strip under the header are removed; "17 Discussions"
           in the section bar, with its count, still leads to the discussions */}
-      <div className={"secnav" + (stuck ? " stuck" : "")} id="secnav">
+      <div className={"secnav" + (stuck ? " stuck" : "")} id="secnav" ref={secnav}>
         <MiniBar s={s} on={stuck && !folded} />
         <div className="wrap">
           {stuck && folded && <a className="sn-co" href="#top" title="Back to the top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
@@ -244,6 +268,7 @@ export function StockPage() {
       <div className="wrap"><p className="rp-plans" id="plans">The paid plans open more of every report: the scores, the checks and the full statements. <Link to="/plans">Compare the plans</Link></p></div>
       {partial && <div className="prep-toast" role="status"><i aria-hidden="true" />Ownership, peers, segments and announcements are still loading. Everything above is final.</div>}
     </>
+    </ChartHelpBrief.Provider>
     </OpenAccess.Provider>
   );
 }

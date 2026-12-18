@@ -1,0 +1,232 @@
+"""Task #759 (FinLit AI plan B1): FinLit's own vectors, made on our own server (ask/ownvec.py).
+
+What must hold:
+- Windows: a long text is read in windows of the model's 512 tokens, each repeating the text's context line, consecutive windows sharing tokens,
+  at most MAX_WINDOWS; an empty text has none.
+- A vector is kept as 384 signed bytes and read back as a unit row; a text's score is its best window's.
+- The job: the Learn sections first, then the passages (the retrieval test's pages first); every text stored as soon as it is made; a section the
+  loader rewrote is made again; rows whose text is gone are removed; it stops by itself (partial, resumable) when the host's free memory is low;
+  without the model in the image it does nothing and says why.
+- The search: with our question vector the meaning comes from our vectors (Perplexity is not asked); the company filter holds.
+- The retrieval test has the own modes; the job is registered in the night shift, bulk, under the memory gate, with its probe.
+- With the real model (when its files are here): a direct bank question finds the bank's asset-quality page."""
+
+import json
+from datetime import date, datetime, timezone
+
+import numpy as np
+import pytest
+
+from finlit.ask import docstore, ownvec as OV, passages as DP
+from finlit.jobs.registry import LIMIT_POLICY, build_jobs
+from test_integration import ingested, store  # noqa: F401
+
+pg = pytest.mark.integration
+
+TOPICS = ["margin", "deposit", "order", "capex", "guidance", "loan", "gnpa", "cement", "export", "dividend"]
+
+
+class FakeEncoder:
+    """A stand-in for the model: one dimension per topic word, so pages are told apart without the 34 MB file."""
+    version = "fake-v1"
+
+    def __init__(self):
+        self.calls = 0
+
+    def windows_of(self, context, text):
+        return [context + " " + text] if (text or "").strip() else []
+
+    def _v(self, text):
+        v = np.zeros(OV.DIMS, dtype=np.float32)
+        for i, w in enumerate(TOPICS):
+            if w in text.lower():
+                v[i] = 1.0
+        v[OV.DIMS - 1] = 0.05                    # never a zero vector
+        return v / np.linalg.norm(v)
+
+    def embed_windows(self, seqs):
+        self.calls += 1
+        return np.vstack([self._v(s) for s in seqs])
+
+    def query(self, text):
+        return self._v(text)
+
+
+# ------------------------------------------------------------------------------------------------------------------ pure parts
+
+def test_a_long_text_is_read_in_overlapping_windows_each_with_its_context():
+    ctx = [7, 8, 9]
+    ids = list(range(100, 1300))
+    w = OV.windows(ctx, ids, cls=1, sep=2)
+    assert len(w) == 3 and all(x[0] == 1 and x[-1] == 2 and x[1:4] == ctx and len(x) <= OV.WINDOW for x in w)
+    body = [x[4:-1] for x in w]
+    assert body[0][-OV.OVERLAP:] == body[1][:OV.OVERLAP]                                  # consecutive windows share tokens
+    assert body[0][0] == 100 and body[-1][-1] == 1299                                       # nothing at either end is lost
+    assert OV.windows(ctx, [], 1, 2) == [] and len(OV.windows(ctx, list(range(10_000)), 1, 2)) == OV.MAX_WINDOWS
+    assert len(OV.windows(list(range(400)), [5], 1, 2)[0]) == 2 + OV.WINDOW // 4 + 1       # a long context line never takes over the window
+
+
+def test_a_vector_is_kept_in_384_bytes_and_a_text_scores_by_its_best_window():
+    v = np.random.default_rng(1).normal(size=OV.DIMS).astype(np.float32)
+    v /= np.linalg.norm(v)
+    b = OV.pack(v)
+    assert len(b) == OV.DIMS and float(OV.unpack([b])[0] @ v) > 0.999
+    assert OV.unpack([]).shape == (0, OV.DIMS)
+    assert OV.best_per_ref(["a", "a", "b"], np.array([0.1, 0.9, 0.5])) == [("a", 0.9), ("b", 0.5)]
+
+
+def test_without_the_model_files_there_is_no_encoder(monkeypatch, tmp_path):
+    monkeypatch.setattr(OV, "MODEL_DIR", tmp_path)
+    OV.encoder.cache_clear()
+    try:
+        assert OV.encoder() is None
+    finally:
+        OV.encoder.cache_clear()
+
+
+def test_the_job_is_bulk_in_the_night_shift_under_the_memory_gate_with_its_probe():
+    j = next(x for x in build_jobs({}) if x.name == "own-embed")
+    assert j.cls == "bulk" and [w.window for w in j.windows] == ["NIGHT"] and j.weight_mb >= 350 and j.probe == "own-embed" and j.resumable
+    assert "own-embed" in j.argv and "--max-minutes" in j.argv and "own-embed" not in LIMIT_POLICY    # resumable: no entry needed
+    t = next(x for x in build_jobs({}) if x.name == "doc-search-test")
+    assert t.weight_mb >= 250                                                               # the test now loads our model too
+    assert {"own", "own-funnel", "own-reranked"} <= set(DP.MODES)
+
+
+# ------------------------------------------------------------------------------------------------------------------ with the database
+
+async def _clean(store):
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM own_vectors")
+        await conn.execute("DELETE FROM doc_passages")
+        await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://test759/%'")
+        await conn.execute("DELETE FROM ai_chunk WHERE doc_id = 'T759'")
+        await conn.execute("DELETE FROM doc WHERE doc_id = 'T759'")
+
+
+async def _learn(store, chunk_id, text):
+    async with store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO doc (doc_id, family, template, level, code, name, slug) VALUES ('T759', 'A', 'T1-D', 'industry', 'X', 'Test', "
+                           "'/learn/test759') ON CONFLICT DO NOTHING")
+        await conn.execute("INSERT INTO ai_chunk (chunk_id, doc_id, view, section_key, access, as_of, answer_line, text, tokens_est, page_version) "
+                           "VALUES ($1, 'T759', 'full', $2, 'free', $3, 'line', $4, 10, 1) ON CONFLICT (chunk_id) DO UPDATE SET text = EXCLUDED.text",
+                           chunk_id, chunk_id.split("#")[-1], datetime.now(timezone.utc), text)
+
+
+async def _keep(store, link, sym, kind, filed, pages):
+    assert await docstore.put_pages(store, link, sym, kind, f"{sym} {kind}", filed, pages)
+
+
+@pg
+async def test_the_job_makes_learn_then_passages_remakes_a_rewritten_section_and_removes_what_is_gone(store, monkeypatch):
+    await _clean(store)
+    enc = FakeEncoder()
+    monkeypatch.setattr(OV, "encoder", lambda: enc)
+    await _learn(store, "T759:full#bs", "Deposits and loans of the banks; GNPA fell")
+    await _keep(store, "https://test759/hdfc", "HDFCBANK", "Investor presentation", date(2026, 10, 18),
+                ["Asset quality: GNPA was 1.24% at the end of the quarter, against 1.33% a year ago", "Deposits grew 15.1% year on year; the loan book grew 10% in the quarter"])
+    await _keep(store, "https://test759/acc", "ACC", "Results filing", date(2026, 10, 20), ["Cement volumes rose in the quarter; the operating margin fell to 7.0%"])
+    assert await OV.has_work(store)
+    async with store.pool.acquire() as conn:
+        sections = await conn.fetchval("SELECT count(*) FROM ai_chunk")                    # other tests' Learn docs are loaded too
+    res = await OV.run(store, enc=enc, free=lambda: 4000, limit=100_000)
+    assert res["status"] == "ok" and res["made"]["learn"] == sections and res["made"]["passage"] == 3 and not res["moreToDo"]
+    assert res["totals"]["passages_done"] == 3 and res["totals"]["learn_done"] == sections and not await OV.has_work(store)
+    again = await OV.run(store, enc=enc, free=lambda: 4000)
+    assert again["made"] == {"learn": 0, "passage": 0, "windows": 0}                       # nothing is made twice
+    await _learn(store, "T759:full#bs", "Rewritten: capex guidance of the banks")           # the loader rewrote the section
+    assert (await OV.run(store, enc=enc, free=lambda: 4000))["made"]["learn"] == 1
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM document_pages WHERE link = 'https://test759/acc'")  # a pruned document takes its passages
+    assert (await OV.run(store, enc=enc, free=lambda: 4000))["removed"] == 1
+
+
+@pg
+async def test_the_job_stops_by_itself_when_the_server_is_short_of_memory(store, monkeypatch):
+    await _clean(store)
+    enc = FakeEncoder()
+    monkeypatch.setattr(OV, "encoder", lambda: enc)
+    await _keep(store, "https://test759/tcs", "TCS", "Call transcript", date(2026, 10, 10), ["Deal wins and margin guidance for the year"])
+    waits = []
+
+    async def sleep(s):
+        waits.append(s)
+
+    res = await OV.run(store, enc=enc, free=lambda: 120, sleep=sleep)
+    assert res["status"] == "partial" and "free memory" in res["reason"] and res["made"]["passage"] == 0 and waits == [20, 20, 20]
+    assert enc.calls == 0 and await OV.has_work(store)                                       # nothing was run; the next night continues
+
+
+@pg
+async def test_the_retrieval_tests_pages_are_made_first(store, monkeypatch):
+    await _clean(store)
+    enc = FakeEncoder()
+    monkeypatch.setattr(OV, "encoder", lambda: enc)
+    await _keep(store, "https://test759/new", "INFY", "Results filing", date(2026, 11, 1), ["Newest filing: the board declared an interim dividend of Rs 10"])
+    await _keep(store, "https://test759/old", "INFY", "Annual report", date(2025, 6, 1), ["Cover page of the annual report for the year", "Export markets grew in the year across regions", "The order book stood at a record at the end of the year"])
+    from finlit.mf import _set_meta
+    async with store.pool.acquire() as conn:
+        await _set_meta(conn, DP.TESTSET_KEY, {"items": [{"link": "https://test759/old", "page": 3, "question": "q"}]})
+        first = await OV.pending_passages(conn, enc.version, 1)
+        await _set_meta(conn, DP.TESTSET_KEY, {"items": []})
+    assert first[0]["page"] == 3 and first[0]["symbol"] == "INFY"
+
+
+@pg
+async def test_the_search_reads_our_vectors_and_never_asks_perplexity(store, monkeypatch):
+    await _clean(store)
+    enc = FakeEncoder()
+    monkeypatch.setattr(OV, "encoder", lambda: enc)
+    await _keep(store, "https://test759/lt", "LT", "Call transcript", date(2026, 10, 20),
+                ["Order inflow rose 22% to Rs 65,000 crore", "Our capex guidance for FY27 stays at Rs 18,000 crore", "Thank you all for joining"])
+    await _keep(store, "https://test759/ultra", "ULTRACEMCO", "Call transcript", date(2026, 10, 21), ["Capex guidance: new cement plants"])
+    await OV.run(store, enc=enc, free=lambda: 4000, limit=100_000)
+
+    async def no_perplexity(*a, **k):
+        raise AssertionError("Perplexity must not be asked in the own mode")
+    monkeypatch.setattr(DP, "embed_query", no_perplexity)
+    got = await DP.search(store, "how much will they spend on new plants and machinery", symbols=["LT"], own_qv=enc.query("capex guidance"),
+                          own_model=enc.version)
+    assert got["meaning"] >= 1 and got["pages"][0]["page"] == 2 and got["pages"][0]["symbol"] == "LT"     # by meaning; the company filter holds
+    funnel, _ = await DP.funnel_search(store, "LT capex guidance", {}, own_qv=enc.query("capex guidance"), own_model=enc.version)
+    assert funnel["pages"][0]["page"] == 2
+
+
+@pg
+async def test_with_the_real_model_a_bank_question_finds_the_banks_page(store, monkeypatch):
+    enc = OV.encoder()
+    if enc is None:
+        pytest.skip("the exported embedding model is not here (scripts/export_embed_model.py)")
+    await _clean(store)
+    await _keep(store, "https://test759/real-hdfc", "HDFCBANK", "Investor presentation", date(2026, 10, 18),
+                ["Asset quality: gross non-performing assets were 1.24% of advances and net NPA 0.42% at 30 September 2026",
+                 "Branch network: 9,500 branches across 4,000 cities"])
+    await _keep(store, "https://test759/real-acc", "ACC", "Results filing", date(2026, 10, 20),
+                ["Cement sales volume rose 12% to 11.2 million tonnes; EBITDA per tonne fell on higher fuel costs"])
+    async with store.pool.acquire() as conn:                 # the passages only (the Learn sections are the other tests' subject)
+        for r in await conn.fetch("SELECT id, symbol, kind, filed, page, text FROM doc_passages"):
+            vecs = enc.embed_windows(enc.windows_of(DP.header(r["symbol"], r["kind"], r["filed"], r["page"]), r["text"]))
+            await OV._store(conn, "passage", str(r["id"]), enc.version, vecs)
+    # measured 18 Dec 2026: a direct question finds its page (0.74 against 0.62); a loose paraphrase ("how much of the lending has gone bad") did
+    # not (0.57 against the branch page's 0.60): why Perplexity stays until the weekly retrieval test compares both (docs/ASK-AI.md, task #759)
+    q = enc.query("What is the gross NPA of HDFC Bank?")
+    async with store.pool.acquire() as conn:
+        top = await OV.search(conn, "passage", q, enc.version)
+        first = await conn.fetchrow("SELECT symbol, page FROM doc_passages WHERE id = $1", int(top[0][0]))
+    assert (first["symbol"], first["page"]) == ("HDFCBANK", 1)
+    await _clean(store)
+
+
+@pg
+async def test_the_weekly_retrieval_test_measures_our_vectors_beside_the_others(store, monkeypatch):
+    from finlit.ask import rerank as RR
+    from test_ask_623 import Reader, Writer, _docs
+    await _clean(store)
+    await _docs(store)
+    enc = FakeEncoder()
+    monkeypatch.setattr(OV, "encoder", lambda: enc)
+    monkeypatch.setattr(RR, "client_for", lambda key: Reader())
+    await OV.run(store, enc=enc, free=lambda: 4000, limit=100_000)
+    res = await DP.evaluate(store, "key", "", n=4, client=Writer())
+    assert {"keywords", "funnel", "reranked", "own", "own-funnel", "own-reranked"} == set(res["summary"])
+    assert res["summary"]["own"]["asked"] == res["tested"] and res["ownCoverage"]["model"] == "fake-v1" and res["ownCoverage"]["passages_done"] >= 4

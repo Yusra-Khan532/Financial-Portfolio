@@ -686,6 +686,33 @@ The retrieval test (#615; Multibagg's "page hit", 56% on their first try) could 
   `doc-search-history`. By hand on the server: `python -m finlit.worker eval-doc-search --sample 60`.
 - Tests: `backend/tests/test_ask_623.py`.
 
+## Our own vectors (task #759, FinLit AI plan B1, the owner, 18 Dec 2026)
+
+The owner: "we have to make a proper RAG pipeline and put all this data in vectors, as after preparing all these documents we will be removing
+the API AI dependencies and will make our own AI system". B1 of `docs/finlit-ai/PLAN.md`: the meaning of every filing passage and every Learn
+section made on our own server, so the search no longer needs Perplexity.
+
+- **The model**: the one already in the image for the Global Desk's stories (task #587): BAAI/bge-small-en-v1.5, int8 ONNX, 34 MB, pinned
+  revision, made at image build by `scripts/export_embed_model.py`. Read with onnxruntime alone, one thread (`ask/ownvec.py`).
+- **Measured on 18 Dec 2026** with that file: loaded, the process holds 121 MB (41 before); a question takes 8 ms; a 512-token window about
+  263 ms; 312 MB at the peak in batches of 4 (587 MB in batches of 8). The server had 122 MB free and 2 GB of swap in use that hour (task #542),
+  so the vectors are made by the `own-embed` job in the jobs container, in the night shift, under the memory gate, and the job stops by itself when
+  the host's free memory stays below `OWN_EMBED_MIN_FREE_MB` (300). The website never loads the model in this step.
+- **What is kept** (`own_vectors`, migration 249): one row per window of 512 tokens (64 shared with the next, at most 6 a text), each window
+  starting with the text's context line (company, kind of document, date and page; or the Learn doc, view and section), 384 signed bytes a
+  window (Perplexity's: 1,024). A text scores by its best window. A Learn section rewritten by the loader is made again (its text's hash); rows
+  whose text is gone are removed.
+- **The search**: `passages.search(..., own_qv=, own_model=)` and `funnel_search` take our question vector (the model's own retrieval instruction
+  before the question) in place of Perplexity's; keywords and the re-ranker are unchanged.
+- **Measured before it is used**: the weekly retrieval test (#623) now also runs `own`, `own-funnel` and `own-reranked` on the same frozen
+  questions, with `ownCoverage`; the job makes the test's pages first, so the two compare on the same pages within the first night.
+- **What is not done yet (B1b)**: the live answers still use Perplexity's vectors. They switch to ours when the weekly test shows ours find the
+  page as often (two weeks in a row), and when the website has the memory to hold the model for questions (about 80 MB a process, two
+  processes; the 4 GB server, or a measured headroom). A first sign: on a direct question ("What is the gross NPA of HDFC Bank?") the model found
+  the asset-quality page (0.74 against 0.62); on a loose paraphrase ("how much of the bank's lending has gone bad?") it put the branch page
+  first (0.60 against 0.57). The test, not one example, decides.
+- Tests: `backend/tests/test_ownvec_759.py`.
+
 ## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
 
 The owner: "our finlit AI not covering lot of pages on our website also as i tested now it didn't even read result page ... please solve these kind

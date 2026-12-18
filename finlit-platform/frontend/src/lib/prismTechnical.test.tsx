@@ -166,10 +166,10 @@ describe("report page section", () => {
     expect(t).toContain("Rising on both");
     expect(t).toContain("Short-term +64 (Up) × long-term +65 (Up) = Rising on both.");
     expect(h).toMatch(/aria-label="Technical short term \([^)]*\): \+64 on a scale from minus 100 to plus 100, strong uptrend\./);   // task #220: the score card's own trend card
-    expect(t).toContain("Volume flow (on-balance volume)");
+    expect(t).toContain("Volume on rising and falling days");   // task #660 part X (14-3): the plain name by its key, not the stored label
     expect(t).toContain("Stage 2: advancing");
     expect(t).toContain("Nifty Midcap 100");
-    expect(t).not.toContain("Sector relative strength");     // a signal the model switches off is not listed
+    expect(t).not.toContain("Strength against its sector");     // a signal the model switches off is not listed (task #660 part X: its plain name)
     expect(t).toMatch(/Supporting/); expect(t).toMatch(/Adverse|Neutral/);
     expect(h).toContain('aria-pressed="true"');
   });

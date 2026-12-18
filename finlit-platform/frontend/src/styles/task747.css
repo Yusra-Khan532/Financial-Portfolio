@@ -1,0 +1,22 @@
+/* Task #747 (Chinmay Jain, 16 Dec 2026): on /funds the Mutual fund market overview is a drop-down above the quick screens, closed at first, like
+   "How to read this table" just above it. The header line (title, (i), count and NAV date, Show / Hide) opens or closes the five cells.
+   Scoped to .mf-ov747; the panel itself keeps task468.css. */
+.mf-list > .mf-ov747 { margin: 0 0 16px; }
+.mf-ov747 > .mf-ov468-head { cursor: pointer; }
+.mf-ov747 > .mf-ov468-head h2 { min-width: 0; }
+.mf-ov747-show { background: none; border: 0; padding: 4px 2px; margin: -4px -2px; cursor: pointer; border-radius: var(--r-ctl); }
+.mf-ov747-show:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.mf-ov747-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.mf-ov747 .mf-ov468-meta { flex: 1 1 auto; text-align: right; }
+.mf-ov747-show { flex: none; }
+.mf-ov747.is-open .mf-ov747-show .mf-howto-chev { margin-bottom: -3px; transform: rotate(-135deg); }
+.mf-ov747 > .mf-ov468-row[hidden] { display: none; }
+.mf-ov747:not(.is-open) { padding-bottom: 16px; }
+/* phone: the title (its (i) after the last word) and Show / Hide on the first line, the count and NAV date under them */
+@media (max-width: 640px) {
+  .mf-ov747 > .mf-ov468-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; }
+  .mf-ov747 > .mf-ov468-head h2 { display: block; }
+  .mf-ov747 > .mf-ov468-head h2 > .info { vertical-align: middle; }   /* the (i) follows the last word, after a space (no re-spacing of the button itself) */
+  .mf-ov747 .mf-ov747-show { grid-column: 2; grid-row: 1; }
+  .mf-ov747 .mf-ov468-meta { grid-column: 1 / -1; grid-row: 2; text-align: left; }
+}

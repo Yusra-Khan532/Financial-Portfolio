@@ -81,7 +81,7 @@ export function ScoreBadge({ view, symbol, compact = false }: { view: BadgeView;
   if (view.kind === "none") return null;
   if (view.kind === "locked") return <PrismLock compact={compact} />;
   if (view.kind === "prism-none") return <div className="hs-badge band-na"><span className="hs-bk">FinLit Prism</span><span className="hs-bw">Prism: not rated yet</span><Link className="hs-bl" to={`/prism/${encodeURIComponent(symbol)}`}>Open the Prism page</Link></div>;
-  return <PrismBadge score={view.score} label={view.word} provisional={view.provisional} of100={!compact} size={compact ? "md" : "lg"} />;
+  return <PrismBadge score={view.score} label={view.word} provisional={view.provisional} of100={!compact} one size={compact ? "md" : "lg"} />;
 }
 
 /** Labelled facts shown to every plan (public): NSE's four levels, each under its own name (task #192: Macro sector, Sector, Industry, Basic

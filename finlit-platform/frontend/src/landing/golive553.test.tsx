@@ -210,6 +210,22 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     expect(container.querySelector(".lp-ex-k")!.textContent).toMatch(/^Follow the market · 10 tools/);
     stop();
   });
+  it("task #660 (37-i): every tool row says what it does, at 1440 and on a phone; the phone row's detail keeps the parts line", () => {
+    const g = PLANS.G.find((x) => x.rows.some((r) => r.n === "Stress Lab"))!;
+    const r = g.rows.find((x) => x.n === "Stress Lab")!;
+    expect(PLANS.G.every((x) => x.rows.every((y) => !!y.line))).toBe(true);
+    for (const w of [1440, 375]) {
+      const { container, stop } = landing(w);
+      act(() => { (container.querySelector(`[data-cqg="${g.id}"]`) as HTMLElement).click(); });
+      const find = () => [...container.querySelectorAll(".lq-n")].find((x) => x.querySelector("b")!.textContent!.startsWith("Stress Lab"))!;
+      expect(find().querySelector("small")!.textContent).toBe(r.line);
+      if (w === 375) {
+        act(() => { (find().closest("button") as HTMLElement).click(); });   // the list is drawn again on each press
+        expect(find().closest("li")!.querySelector(".lq-pd p")!.textContent).toBe(r.k);
+      }
+      stop(); cleanup();
+    }
+  });
   it("the plans table's row under Market: News Journal · Written by the FinLit team · Every source dated, ticked in all six plans", () => {
     const g = PLANS.G.find((x) => x.id === "market")!;
     const r = g.rows.find((x) => x.n === "News Journal")!;
@@ -217,7 +233,9 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     const { container, stop } = landing();
     act(() => { (container.querySelector('[data-cqg="market"]') as HTMLElement).click(); });
     const row = [...container.querySelectorAll(".lq-row")].find((x) => x.querySelector(".lq-n b")!.textContent!.startsWith("News Journal"))!;
-    expect(row.querySelector(".lq-n small")!.textContent).toBe("Written by the FinLit team · Every source dated");
+    // task #660 (37-i): the row says what the tool does (`line`); the parts line (`k`) is its title
+    expect(row.querySelector(".lq-n small")!.textContent).toBe(r.line);
+    expect(row.querySelector(".lq-n small")!.getAttribute("title")).toBe("Written by the FinLit team · Every source dated");
     expect(row.querySelectorAll(".lq-y")).toHaveLength(6);
     stop();
   });

@@ -8,7 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { DocView, plainText } from "./LearnDoc";
-import { HubView } from "./LearnHub";
+import { AZ_FIRST, HubView, PH_FILTER_PHONE, PH_SEARCH_PHONE } from "./LearnHub";
 import { DocLine } from "./EntryPoints";
 import { PEER_FILTERS, passes } from "./PeerFilters";
 import { cleanHtml, runs, sortTable, type DocPayload, type DocSection, type Hub } from "./learnApi";
@@ -116,6 +116,13 @@ describe("helpers", () => {
     expect(out).toMatch(/<a href="https:\/\/rbi\.org\.in" target="_blank" rel="noopener noreferrer">r<\/a>/);
     expect(out).toContain('<a href="/learn">l</a>');
     expect(out).toContain('<table class="kd-t">');
+  });
+  it("task #660 (35-ph1): cleanHtml puts a table that came without its scroll box into one (.kd-tw), and leaves a wrapped one alone", () => {
+    const bare = cleanHtml('<h3>Largest programmes</h3><table class="kd-t kd-wide"><thead><tr><th>Programme</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody><tr><td>x</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr></tbody></table>');
+    expect(bare).toMatch(/^<h3>Largest programmes<\/h3><div class="kd-tw"><table class="kd-t kd-wide">/);
+    const wrapped = cleanHtml('<div class="kd-tw"><table class="kd-t"><tbody><tr><td>1</td></tr></tbody></table></div>');
+    expect(wrapped.match(/kd-tw/g)).toHaveLength(1);
+    expect(cleanHtml("<table><tbody><tr><td>1</td></tr></tbody></table>")).toBe('<div class="kd-tw"><table class="kd-t"><tbody><tr><td>1</td></tr></tbody></table></div>');   // a bare table gets the doc table's class too
   });
   it("sortTable: numbers by value (₹, commas, minus signs), text A to Z, a second press reverses", () => {
     document.body.innerHTML = "<table><tbody><tr><td>B</td><td>₹1,200</td></tr><tr><td>A</td><td>−3</td></tr><tr><td>C</td><td>45.5</td></tr></tbody></table>";
@@ -246,5 +253,41 @@ describe("page description from a lead (CodeQL, PR #1423)", () => {
     expect(plainText("a <scr<script>ipt>alert(1)</script> b")).not.toMatch(/<script/i);
     expect(plainText("<img src=x onerror=alert(1)>words")).toBe("words");
     expect(plainText(undefined)).toBeUndefined();
+  });
+});
+
+describe("task #660 (35-d3, 35-ph3, 35-2)", () => {
+  const many = (n: number): Hub => {
+    const h = hub();
+    h.macros[0].sectors[0].industries = Array.from({ length: n }, (_, i) => ({ doc_id: "I" + i, name: `Industry ${String(i).padStart(2, "0")}`, to: null, companies: 30, state: null, subs: [] })) as Hub["macros"][0]["sectors"][0]["industries"];
+    return h;
+  };
+  it("35-d3: A to Z shows the first 12 and Show all (N); a filter shows every match", () => {
+    const { container } = wrap(<HubView h={many(59)} />);
+    const ind = container.querySelector("#industries")! as HTMLElement;
+    fireEvent.click(within(ind).getByRole("button", { name: "A to Z" }));
+    expect(AZ_FIRST).toBe(12);
+    expect(ind.querySelectorAll(".kh-az > li")).toHaveLength(12);
+    fireEvent.change(within(ind).getByPlaceholderText(/Type to filter/), { target: { value: "Industry 1" } });
+    expect(ind.querySelectorAll(".kh-az > li")).toHaveLength(10);   // 10 to 19: every match, no cap
+    fireEvent.change(within(ind).getByPlaceholderText(/Type to filter/), { target: { value: "" } });
+    fireEvent.click(within(ind).getByRole("button", { name: "Show all (59)" }));
+    expect(ind.querySelectorAll(".kh-az > li")).toHaveLength(59);
+  });
+  it("35-ph3: on a phone the hints are short and the filter chips are one sideways row", () => {
+    const mm = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: q.includes("max-width: 640px"), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
+    try {
+      const { container } = wrap(<HubView h={hub()} />);
+      expect(screen.getByPlaceholderText(PH_SEARCH_PHONE)).toBeTruthy();
+      expect(screen.getByPlaceholderText(PH_FILTER_PHONE)).toBeTruthy();
+      expect(container.querySelector(".kh-ifilt > .kh-ichips > .lk-chip")).toBeTruthy();
+    } finally { window.matchMedia = mm; }
+    const css = readFileSync(join(SRC, "styles/learn640.css"), "utf8");
+    expect(css).toMatch(/\.kh-ifilt \.kh-ichips \{ display: flex; flex-wrap: nowrap; gap: 6px; width: 100%; overflow-x: auto;/);
+    expect(css).toMatch(/\.kh-tchips \{ flex-wrap: nowrap; overflow-x: auto;/);
+  });
+  it("35-2: F&O module cards are not stretched to the tallest in their row", () => {
+    expect(readFileSync(join(SRC, "styles/academy.css"), "utf8")).toMatch(/\.fa-mods \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); gap: 16px; align-items: start; \}/);
   });
 });

@@ -71,7 +71,8 @@ function LeadTip({ text }: { text: string }) {
 export function LeadLine({ symbol, jump }: { symbol: string; jump: (id: string) => void }) {
   const q = useLeadership(symbol);
   const d = q.data;
-  if (q.isLoading || !d) return <div className="ld-line ld-wait" aria-hidden="true" />;
+  // task #660 (row 13-2): while the peers are read the box shows two skeleton lines (the site's .skeleton look), never an empty box
+  if (q.isLoading || !d) return <div className="ld-line ld-wait" aria-hidden="true"><span className="skeleton ld-sk" /><span className="skeleton ld-sk ld-sk2" /></div>;
   if (!d.available) return d.display ? <div className="ld-line"><span className="ld-empty" role="note">{d.display.line}</span></div> : null;   // switched off, or the first weekly run has not happened: nothing to say
   const parts = d.display.parts;
   return (

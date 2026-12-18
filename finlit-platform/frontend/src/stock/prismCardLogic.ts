@@ -3,6 +3,7 @@
 // How much each part counts is FinLit's own and is never shown: every arc is the same length.
 import { scoreBand, type ScoreBand } from "../lib/scoreBands";
 import { BANDS, fmtScore, ratingWord, scalePos, type TechHorizon, type TrendAlignment } from "../lib/prismTechnical";
+import { signalCount } from "../lib/prismTips";
 
 /** Words for a part's score, on the same scale as the overall label (Poor < 35 <= Weak < 50 <= Average < 65 <= Healthy < 80 <= Strong). The word carries the meaning; colour only decorates. */
 export const partWord = (v: number | null | undefined): [word: string, tone: "strong" | "healthy" | "mixed" | "weak" | "na"] =>
@@ -72,11 +73,11 @@ export const techEdgePos = (): number[] => TECH_EDGES.map((e) => scalePos(e));
 
 /** "5–20 sessions" and "6–18 months" come from the report itself; nothing is assumed when it does not say. */
 export const horizonCaption = (h: Pick<TechHorizon, "horizon">): string | null => h.horizon?.trim() || null;
-/** "14 of 14 signals available", or null when the report counts none. */
+/** "All 14 signals available" or "12 of 14 signals available" (task #660 part X, 14-3: the count in plain words), or null when the report counts none. */
 export function signalsLine(h: Pick<TechHorizon, "availableCount" | "requiredCount"> & { youngListing?: boolean }): string | null {
   if (h.requiredCount <= 0) return null;
   // task #247: a young listing is scored on every row as the indicator reads it; the count is of the rows with a full reading
-  return h.youngListing ? `${h.availableCount} of ${h.requiredCount} signals complete · Young listing` : `${h.availableCount} of ${h.requiredCount} signals available`;
+  return h.youngListing ? `${h.availableCount} of ${h.requiredCount} signals complete · Young listing` : signalCount(h);
 }
 /** What a screen reader hears for one horizon panel. */
 export function horizonLabel(title: string, h: TechHorizon): string {

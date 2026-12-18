@@ -12,6 +12,7 @@ import { LABEL, type PrismLatest } from "./PrismCard";
 import { PrismTechRow, TechAsOf } from "./PrismTechRow";
 import { PART_LINE, SCORE_NOTE_WITH_TECH, TECH_SUBTITLE, alignSentence, arcPath, basedOn, fmtNum, fundSubtitle, horizonCaption, horizonLabel, partTip, partWord, polar, ringArcs, signalsLine, techEdgePos, type CardPart } from "./prismCardLogic";
 import { InfoButton } from "../components/InfoButton";
+import { Info } from "../components/Info";
 
 const SHAPE: Record<TrendTone, string> = { strongpos: "▲▲", pos: "▲", neutral: "◆", neg: "▼", strongneg: "▼▼", na: "–" };
 const VSHAPE: Record<VerdictTone, string> = { pos: "▲", mixed: "◆", neg: "▼", na: "–" };
@@ -129,8 +130,9 @@ export function ScoreScale({ score, band }: { score: number | null; band: ScoreB
 }
 
 /** `row` (task #532 B5, D6): the pillar as one row of the side-by-side Prism box. What it measures is not drawn there, so it goes into its hover note and
- *  its spoken label ("… Measures: Sales and profit growth, steadiness and margins."). */
-export function PartCard({ p, index, hot, onHot, last, example, row = false }: { p: CardPart; index: number; hot: string | null; onHot: (k: string | null) => void; last: boolean; example: boolean; row?: boolean }) {
+ *  its spoken label ("… Measures: Sales and profit growth, steadiness and margins."). `info` (task #660, row 13-i4; the company report only): the shared
+ *  i button after the name, opening what the part measures and which way is better (the text its spoken label already carries). */
+export function PartCard({ p, index, hot, onHot, last, example, row = false, info = false }: { p: CardPart; index: number; hot: string | null; onHot: (k: string | null) => void; last: boolean; example: boolean; row?: boolean; info?: boolean }) {
   const band = prismWordBand(p.value), [word, tone] = partWord(p.value), hint = partHint(p.key), line = PART_LINE[p.key] ?? "";
   const measures = row && line ? ` Measures: ${line}.` : "";
   const tip = partTip(p.name, p.value, word) + measures;
@@ -138,7 +140,7 @@ export function PartCard({ p, index, hot, onHot, last, example, row = false }: {
     <div className={"pcx-card band-" + band + (hot === p.key ? " hot" : "")} role="group" tabIndex={0} aria-label={partTip(p.name, p.value, word) + (hint ? " " + hint.long : "") + measures + (example ? " Example numbers." : "")}
       style={{ "--pc": bandVar(band), "--i": index } as CSSProperties} onMouseEnter={() => onHot(p.key)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(p.key)} onBlur={() => onHot(null)}>
       <span className="pcx-ct"><CardRing value={p.value} band={band} /></span>
-      <h5>{p.name}</h5>
+      <h5>{p.name}{info && line ? <Info g={{ key: "part-" + p.key, label: p.name, what: line + ".", read: hint?.long }} /> : null}</h5>
       {!row && <p className="pcx-d">{line}</p>}
       <span className={"dk-st pcx-chip " + tone} title={`${word}. ${BAND_RULE}`} style={band === "na" ? undefined : ({ "--tc": bandInk(band) } as CSSProperties)}>{word}</span>
       {hint && <span className="pcx-hint">{p.key === "risk" ? "Higher = lower risk" : hint.short}</span>}
@@ -157,7 +159,7 @@ export function PillarsHead({ n, className = "pcx-pk" }: { n: number; className?
 
 /** `report` (task #532, the company report's card only; the Prism page keeps its own drawing): S1 the ring without "/ 100", S3 the caption, its note and
  *  the score scale in one column beside the ring (.pcx-rt), S4 "Made of four pillars · each is one arc of the ring" over the component cards. */
-export function FundamentalSection({ r, parts, example = false, report = false, children }: { r: PrismLatest["rating"]; parts: CardPart[]; example?: boolean; report?: boolean; /** the status words under the ring (rated or provisional, coverage, the reason when not rated) */ children?: ReactNode }) {
+export function FundamentalSection({ r, parts, example = false, report = false, infos = false, children }: { r: PrismLatest["rating"]; parts: CardPart[]; example?: boolean; report?: boolean; /** an i on each component card (task #660, 13-i4: the company report) */ infos?: boolean; /** the status words under the ring (rated or provisional, coverage, the reason when not rated) */ children?: ReactNode }) {
   const [hot, setHot] = useState<string | null>(null);
   const rated = r.status !== "NOT RATED" && r.final != null, [word] = LABEL[r.label];
   const techIn = parts.some((p) => p.key === "technical");
@@ -179,7 +181,7 @@ export function FundamentalSection({ r, parts, example = false, report = false, 
         <div className="pcx-cs">
           {report && !techIn ? <PillarsHead n={n} /> : <h4>{techIn ? "Components" : "Fundamental components"}</h4>}
           <div className="pcx-grid" style={{ "--n": n } as CSSProperties} role="group" aria-label={example ? "The components of Prism Fundamental (example numbers)" : "The components of Prism Fundamental"}>
-            {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} />)}
+            {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} info={infos} />)}
           </div>
         </div>
         {children && <div className="pcx-fs">{children}</div>}
@@ -215,7 +217,8 @@ function HorizonPanel({ title, h, index }: { title: string; h: TechHorizon; inde
 /** `bare` (task #220, README 3.2): only the two trend cards and the alignment card, with `after` under the alignment card; the Prism report's 02
  *  renders this same component again instead of a copy. */
 /** `foot` (task #328, developer file 27 change 1): the card's "Updated …" date and the full-report button close the technical panel, not a row of their own. */
-export function TechnicalSection({ a, report, onRecalculate, busy, bare = false, after, foot }: { a: TechAssessment | null; report: PrismLatest; onRecalculate?: () => void; busy?: boolean; bare?: boolean; after?: ReactNode; foot?: ReactNode }) {
+/** `alignTip` (task #660 part X, row 14-if): false drops the Trend alignment i, for the Prism report's repeat of the card (the card above keeps the one i). */
+export function TechnicalSection({ a, report, onRecalculate, busy, bare = false, after, foot, alignTip = true }: { a: TechAssessment | null; report: PrismLatest; onRecalculate?: () => void; busy?: boolean; bare?: boolean; after?: ReactNode; foot?: ReactNode; alignTip?: boolean }) {
   const al = a ? trendAlignment(a.shortTerm.score, a.longTerm.score) : null;
   return (
     <section className="pcx-sec tech" aria-label="Technical analysis, separate from Prism Fundamental">
@@ -232,7 +235,7 @@ export function TechnicalSection({ a, report, onRecalculate, busy, bare = false,
           {al && (
             <div className={"pcx-al " + al.tone} role="group" aria-label={`Trend alignment: ${al.label}. ${alignSentence(al)}`} style={{ "--pc": bandVar(vBand(al.tone)) } as CSSProperties}>
               <span className="pcx-ai" aria-hidden="true"><Icon name="bars" /></span>
-              <span className="pcx-ak">Trend alignment<InfoTip text={al.rule} /></span>
+              <span className="pcx-ak">Trend alignment{alignTip && <InfoTip text={al.rule} />}</span>
               <span className="pcx-asp" aria-hidden="true" />
               <span className="pcx-ash" aria-hidden="true">{VSHAPE[al.tone]}</span>
               <span className="pcx-at"><b>{al.label}</b><small>{alignSentence(al)}</small></span>

@@ -120,6 +120,17 @@ export function cleanHtml(html: string | null | undefined): string {
     }
     if (el.tagName === "A" && /^https?:/i.test(el.getAttribute("href") || "")) { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener noreferrer"); }
   });
+  // task #660 (35-ph1): a table scrolls inside its own box (.kd-tw, learn640.css), with its first column frozen, never the page. Most doc tables come
+  // wrapped; one that does not (the Gold sections are written separately) is wrapped here, so it cannot stretch a 315 px phone box to 620–764 px;
+  // a table without the doc table class gets it, so its cells wrap and its first column stays in view (learn640.css).
+  root.querySelectorAll("table").forEach((t) => {
+    if (!t.classList.contains("kd-t")) t.classList.add("kd-t");
+    if (t.parentElement?.classList.contains("kd-tw")) return;
+    const box = doc.createElement("div");
+    box.className = "kd-tw";
+    t.replaceWith(box);
+    box.appendChild(t);
+  });
   return root.innerHTML;
 }
 

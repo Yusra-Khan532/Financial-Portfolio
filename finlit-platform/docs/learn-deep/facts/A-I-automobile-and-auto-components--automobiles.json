@@ -1,0 +1,1940 @@
+{
+ "doc_id": "A-I-automobile-and-auto-components--automobiles",
+ "industry": "Automobiles",
+ "path": null,
+ "as_of": "2026-12-17",
+ "fetched_at": "2026-12-17T22:30:49+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises.",
+ "aggregate": {
+  "companies": 28,
+  "companies_100cr_plus": 22,
+  "total_value_cr": 2077509,
+  "total_value_text": "20,77,509",
+  "top5_share_pct": 75.8,
+  "top10_share_pct": 98.6,
+  "median_pe": 27.7,
+  "median_pb": 5.4,
+  "median_roe": 12.3,
+  "median_roce": 15.3,
+  "median_operating_margin": 10.4,
+  "median_sales_cagr": 21.7,
+  "median_profit_cagr": 32.6,
+  "median_return_1y": -5.9,
+  "median_dividend_yield": 0.1,
+  "median_debt_to_equity": 0.2,
+  "rose_1y": 7,
+  "fell_1y": 12,
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 11,
+   "revenue": [
+    230105.9,
+    243198.4,
+    287740.7,
+    284646.0,
+    300325.8
+   ],
+   "net_profit": [
+    90139.1,
+    12415.8,
+    22456.9,
+    17514.6,
+    10717.9
+   ],
+   "revenue_text": [
+    "2,30,106",
+    "2,43,198",
+    "2,87,741",
+    "2,84,646",
+    "3,00,326"
+   ],
+   "net_profit_text": [
+    "90,139",
+    "12,416",
+    "22,457",
+    "17,515",
+    "10,718"
+   ],
+   "revenue_yoy_pct": 30.5,
+   "revenue_qoq_pct": 5.5,
+   "net_profit_yoy_pct": -88.1,
+   "net_profit_qoq_pct": -38.8,
+   "op_margin_pct": [
+    10.4,
+    11.5,
+    13.2,
+    11.6,
+    11.1
+   ]
+  },
+  "quarter_profit_grew": 5,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit).",
+  "with_return_1y": 19,
+  "with_pe": 16
+ },
+ "companies": [
+  {
+   "symbol": "M&M",
+   "name": "Mahindra & Mahindra Ltd",
+   "market_cap": 431286.89,
+   "pe": 22.25,
+   "pb": 4.4,
+   "roe": 19.8,
+   "roce": 16.93,
+   "dividend_yield": 0.95,
+   "debt_to_equity": 1.53,
+   "sales_cagr": 21.74,
+   "profit_cagr": 56.65,
+   "operating_margin": 16.29,
+   "return_1y": -3.33,
+   "ret_3m": 13.52,
+   "ret_6m": 11.47,
+   "pct_from_high": 9.68,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "4,31,287",
+   "share_of_value_pct": 20.8
+  },
+  {
+   "symbol": "MARUTI",
+   "name": "Maruti Suzuki India Ltd",
+   "market_cap": 424663.55,
+   "pe": 31.76,
+   "pb": 3.92,
+   "roe": 12.34,
+   "roce": 15.21,
+   "dividend_yield": 1.04,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 21.1,
+   "profit_cagr": 27.31,
+   "operating_margin": 8.21,
+   "return_1y": -16.84,
+   "ret_3m": 11.79,
+   "ret_6m": -0.66,
+   "pct_from_high": 22.25,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "4,24,664",
+   "share_of_value_pct": 20.4
+  },
+  {
+   "symbol": "BAJAJ-AUTO",
+   "name": "Bajaj Auto Ltd",
+   "market_cap": 283350.27,
+   "pe": 22.33,
+   "pb": 8.01,
+   "roe": 35.71,
+   "roce": 30.1,
+   "dividend_yield": 1.45,
+   "debt_to_equity": 0.7,
+   "sales_cagr": 17.79,
+   "profit_cagr": 17.21,
+   "operating_margin": 20.85,
+   "return_1y": 16.34,
+   "ret_3m": -9.6,
+   "ret_6m": 5.44,
+   "pct_from_high": 17.31,
+   "sector": "2/3 Wheelers",
+   "market_cap_text": "2,83,350",
+   "share_of_value_pct": 13.6
+  },
+  {
+   "symbol": "EICHERMOT",
+   "name": "Eicher Motors Ltd",
+   "market_cap": 229390.38,
+   "pe": 38.57,
+   "pb": 8.88,
+   "roe": 23.04,
+   "roce": 24.5,
+   "dividend_yield": 0.99,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 21.83,
+   "profit_cagr": 32.57,
+   "operating_margin": 24.97,
+   "return_1y": 19.38,
+   "ret_3m": 12.4,
+   "ret_6m": 11.5,
+   "pct_from_high": 1.96,
+   "sector": "2/3 Wheelers",
+   "market_cap_text": "2,29,390",
+   "share_of_value_pct": 11.0
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "name": "TVS Motor Company Ltd",
+   "market_cap": 206425.3,
+   "pe": 55.64,
+   "pb": 18.76,
+   "roe": 33.72,
+   "roce": 26.19,
+   "dividend_yield": 0.28,
+   "debt_to_equity": 3.34,
+   "sales_cagr": 23.62,
+   "profit_cagr": 38.41,
+   "operating_margin": 12.83,
+   "return_1y": 23.16,
+   "ret_3m": 8.61,
+   "ret_6m": 36.28,
+   "pct_from_high": 6.28,
+   "sector": "2/3 Wheelers",
+   "market_cap_text": "2,06,425",
+   "share_of_value_pct": 9.9
+  },
+  {
+   "symbol": "HYUNDAI",
+   "name": "Hyundai Motor India Ltd",
+   "market_cap": 154382.86,
+   "pe": 34.97,
+   "pb": 7.85,
+   "roe": 22.45,
+   "roce": 27.16,
+   "dividend_yield": 1.11,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 4.82,
+   "profit_cagr": 4.87,
+   "operating_margin": 8.28,
+   "return_1y": -14.33,
+   "ret_3m": -8.03,
+   "ret_6m": -3.05,
+   "pct_from_high": 19.76,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "1,54,383",
+   "share_of_value_pct": 7.4
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "name": "Hero MotoCorp Ltd",
+   "market_cap": 105134.23,
+   "pe": 17.53,
+   "pb": 4.49,
+   "roe": 25.64,
+   "roce": 29.61,
+   "dividend_yield": 3.52,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 8.9,
+   "profit_cagr": 14.5,
+   "operating_margin": 14.23,
+   "return_1y": -9.99,
+   "ret_3m": 3.84,
+   "ret_6m": 6.77,
+   "pct_from_high": 13.17,
+   "sector": "2/3 Wheelers",
+   "market_cap_text": "1,05,134",
+   "share_of_value_pct": 5.1
+  },
+  {
+   "symbol": "TMPV",
+   "name": "Tata Motors Passenger Vehicles Ltd",
+   "market_cap": 93548.02,
+   "pe": null,
+   "pb": 0.93,
+   "roe": -1.46,
+   "roce": 0.21,
+   "dividend_yield": 1.18,
+   "debt_to_equity": 0.76,
+   "sales_cagr": 6.08,
+   "profit_cagr": null,
+   "operating_margin": 2.35,
+   "return_1y": -24.26,
+   "ret_3m": -12.6,
+   "ret_6m": -32.53,
+   "pct_from_high": 37.78,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "93,548",
+   "share_of_value_pct": 4.5
+  },
+  {
+   "symbol": "ATHERENERG",
+   "name": "Ather Energy Ltd",
+   "market_cap": 86261.32,
+   "pe": null,
+   "pb": 18.26,
+   "roe": -5.46,
+   "roce": -2.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 43.26,
+   "profit_cagr": null,
+   "operating_margin": -2.89,
+   "return_1y": 203.25,
+   "ret_3m": 30.79,
+   "ret_6m": 105.41,
+   "pct_from_high": 0.0,
+   "sector": "2/3 Wheelers",
+   "market_cap_text": "86,261",
+   "share_of_value_pct": 4.2
+  },
+  {
+   "symbol": "FORCEMOT",
+   "name": "Force Motors LTD",
+   "market_cap": 33191.05,
+   "pe": 28.28,
+   "pb": 7.29,
+   "roe": 25.77,
+   "roce": 32.38,
+   "dividend_yield": 0.2,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 35.43,
+   "profit_cagr": null,
+   "operating_margin": 13.63,
+   "return_1y": 48.13,
+   "ret_3m": 48.61,
+   "ret_6m": 38.23,
+   "pct_from_high": 4.89,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "33,191",
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "OLAELEC",
+   "name": "Ola Electric Mobility Ltd",
+   "market_cap": 14946.06,
+   "pe": null,
+   "pb": 4.34,
+   "roe": -49.15,
+   "roce": -26.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.53,
+   "sales_cagr": -50.09,
+   "profit_cagr": null,
+   "operating_margin": -79.82,
+   "return_1y": -5.86,
+   "ret_3m": -10.46,
+   "ret_6m": -24.22,
+   "pct_from_high": 37.88,
+   "sector": "2/3 Wheelers",
+   "market_cap_text": "14,946",
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "OLECTRA",
+   "name": "Olectra Greentech Ltd",
+   "market_cap": 7883.47,
+   "pe": 44.65,
+   "pb": 6.21,
+   "roe": 13.91,
+   "roce": 21.41,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.21,
+   "sales_cagr": 52.39,
+   "profit_cagr": 85.53,
+   "operating_margin": 12.38,
+   "return_1y": -18.07,
+   "ret_3m": -16.01,
+   "ret_6m": -22.78,
+   "pct_from_high": 38.27,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "7,883",
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "544563",
+   "name": "Zelio E Mobility Ltd",
+   "market_cap": 2601.34,
+   "pe": 55.02,
+   "pb": 23.32,
+   "roe": 25.45,
+   "roce": 31.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.18,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 12.59,
+   "return_1y": 152.58,
+   "ret_3m": 53.94,
+   "ret_6m": 114.28,
+   "pct_from_high": 17.26,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "2,601",
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "LANDMARK",
+   "name": "Landmark Cars Ltd",
+   "market_cap": 1687.62,
+   "pe": 27.12,
+   "pb": 2.76,
+   "roe": 10.17,
+   "roce": 15.42,
+   "dividend_yield": 0.37,
+   "debt_to_equity": 1.05,
+   "sales_cagr": 13.12,
+   "profit_cagr": -23.85,
+   "operating_margin": 3.12,
+   "return_1y": -20.73,
+   "ret_3m": -16.39,
+   "ret_6m": -1.62,
+   "pct_from_high": 30.58,
+   "sector": "Auto -Dealer",
+   "market_cap_text": "1,688",
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "PVSL",
+   "name": "Popular Vehicles & Services Ltd",
+   "market_cap": 611.24,
+   "pe": null,
+   "pb": 0.95,
+   "roe": -0.11,
+   "roce": 8.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.6,
+   "sales_cagr": 9.26,
+   "profit_cagr": null,
+   "operating_margin": 1.47,
+   "return_1y": -33.24,
+   "ret_3m": -16.33,
+   "ret_6m": -13.18,
+   "pct_from_high": 34.69,
+   "sector": "Auto -Dealer",
+   "market_cap_text": "611",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "MERCURYEV",
+   "name": "Mercury Ev-Tech Ltd",
+   "market_cap": 581.69,
+   "pe": 144.39,
+   "pb": 2.25,
+   "roe": 1.56,
+   "roce": 2.81,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 85.08,
+   "profit_cagr": 44.34,
+   "operating_margin": 7.48,
+   "return_1y": null,
+   "ret_3m": -20.01,
+   "ret_6m": 4.17,
+   "pct_from_high": 31.96,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "582",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "505141",
+   "name": "Scooters India Ltd",
+   "market_cap": 320.12,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -6.01,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -45.5,
+   "profit_cagr": 46.38,
+   "operating_margin": 43.63,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "320",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "HINDMOTORS",
+   "name": "Hindustan Motors Ltd",
+   "market_cap": 266.66,
+   "pe": null,
+   "pb": 8.15,
+   "roe": -11.55,
+   "roce": -11.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 59.98,
+   "profit_cagr": null,
+   "operating_margin": 56.24,
+   "return_1y": -25.64,
+   "ret_3m": -7.89,
+   "ret_6m": -24.18,
+   "pct_from_high": 41.64,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "267",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "COMPEAU",
+   "name": "Competent Automobiles Company Ltd",
+   "market_cap": 227.41,
+   "pe": 10.25,
+   "pb": 0.56,
+   "roe": 5.51,
+   "roce": 13.2,
+   "dividend_yield": 0.27,
+   "debt_to_equity": 1.1,
+   "sales_cagr": 7.21,
+   "profit_cagr": -13.63,
+   "operating_margin": 2.36,
+   "return_1y": -2.96,
+   "ret_3m": 5.28,
+   "ret_6m": 2.48,
+   "pct_from_high": 11.69,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "227",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "BIKEWO",
+   "name": "Bikewo Green Tech Ltd",
+   "market_cap": 226.25,
+   "pe": 22.44,
+   "pb": 5.41,
+   "roe": 7.83,
+   "roce": 11.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 130.6,
+   "profit_cagr": 271.59,
+   "operating_margin": 13.32,
+   "return_1y": 793.59,
+   "ret_3m": 60.6,
+   "ret_6m": 476.03,
+   "pct_from_high": 12.77,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "226",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "AMBAAUTO",
+   "name": "Amba Auto Sales & Services Ltd",
+   "market_cap": 183.89,
+   "pe": 10.64,
+   "pb": 6.38,
+   "roe": 48.69,
+   "roce": 63.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.14,
+   "sales_cagr": 33.45,
+   "profit_cagr": 179.87,
+   "operating_margin": 8.43,
+   "return_1y": null,
+   "ret_3m": -11.02,
+   "ret_6m": 2.5,
+   "pct_from_high": 27.02,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "184",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "TUNWAL",
+   "name": "Tunwal E-Motors Ltd",
+   "market_cap": 119.12,
+   "pe": 15.87,
+   "pb": 1.03,
+   "roe": 6.52,
+   "roce": 10.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 55.01,
+   "profit_cagr": 8.81,
+   "operating_margin": 4.97,
+   "return_1y": -44.97,
+   "ret_3m": -11.84,
+   "ret_6m": -23.13,
+   "pct_from_high": 49.2,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "119",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "WARDINMOBI",
+   "name": "Wardwizard Innovations & Mobility Ltd",
+   "market_cap": 89.64,
+   "pe": null,
+   "pb": 0.62,
+   "roe": -3.47,
+   "roce": 7.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.15,
+   "sales_cagr": 345.94,
+   "profit_cagr": null,
+   "operating_margin": 4.39,
+   "return_1y": null,
+   "ret_3m": -47.9,
+   "ret_6m": null,
+   "pct_from_high": 71.18,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "90",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "DELTIC",
+   "name": "Delta Autocorp Ltd",
+   "market_cap": 55.89,
+   "pe": 7.68,
+   "pb": 0.79,
+   "roe": 10.23,
+   "roce": 13.24,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 11.99,
+   "return_1y": -25.57,
+   "ret_3m": 11.03,
+   "ret_6m": -1.97,
+   "pct_from_high": 36.98,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "56",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544428",
+   "name": "Supertech Ev Ltd",
+   "market_cap": 31.02,
+   "pe": 96.54,
+   "pb": 0.61,
+   "roe": 7.77,
+   "roce": 12.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 220.07,
+   "profit_cagr": 303.1,
+   "operating_margin": 1.53,
+   "return_1y": -66.3,
+   "ret_3m": -29.28,
+   "ret_6m": -43.46,
+   "pct_from_high": 69.44,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "31",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "VICTORYEV",
+   "name": "Victory Electric Vehicles International Ltd",
+   "market_cap": 27.46,
+   "pe": 12.75,
+   "pb": 0.59,
+   "roe": 4.57,
+   "roce": 7.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -14.95,
+   "profit_cagr": 39.62,
+   "operating_margin": 11.86,
+   "return_1y": null,
+   "ret_3m": -31.85,
+   "ret_6m": -42.16,
+   "pct_from_high": 66.91,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "27",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544236",
+   "name": "Resourceful Automobile Ltd",
+   "market_cap": 12.28,
+   "pe": 8.74,
+   "pb": 0.67,
+   "roe": 8.23,
+   "roce": 9.87,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.69,
+   "sales_cagr": 10.66,
+   "profit_cagr": 53.19,
+   "operating_margin": 12.08,
+   "return_1y": -16.67,
+   "ret_3m": 26.36,
+   "ret_6m": -8.73,
+   "pct_from_high": 25.47,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "12",
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539402",
+   "name": "Naksh Precious Metals Ltd",
+   "market_cap": 4.34,
+   "pe": null,
+   "pb": 0.7,
+   "roe": -8.01,
+   "roce": -10.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -42.99,
+   "profit_cagr": -8.93,
+   "operating_margin": -53.89,
+   "return_1y": -27.29,
+   "ret_3m": -5.12,
+   "ret_6m": -13.56,
+   "pct_from_high": 42.16,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "4",
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "M&M",
+   "name": "Mahindra & Mahindra Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    46105.7,
+    52099.8,
+    54981.9,
+    58187.6,
+    57553.1
+   ],
+   "operating_profit": [
+    8929.1,
+    10106.5,
+    9716.4,
+    10565.0,
+    10221.5
+   ],
+   "net_profit": [
+    3673.3,
+    4674.6,
+    4667.6,
+    5454.5,
+    4587.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.8,
+   "revenue_qoq_pct": -1.1,
+   "net_profit_yoy_pct": 24.9,
+   "op_margin_pct": [
+    19.4,
+    19.4,
+    17.7,
+    18.2,
+    17.8
+   ],
+   "revenue_text": [
+    "46,106",
+    "52,100",
+    "54,982",
+    "58,188",
+    "57,553"
+   ],
+   "net_profit_text": [
+    "3,673",
+    "4,675",
+    "4,668",
+    "5,455",
+    "4,588"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    90171,
+    121269,
+    139078,
+    159211,
+    198639
+   ],
+   "net_profit_yearly": [
+    6577,
+    10282,
+    11269,
+    12929,
+    17099
+   ],
+   "revenue_cagr_4y_pct": 21.8
+  },
+  {
+   "symbol": "MARUTI",
+   "name": "Maruti Suzuki India Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    42344.2,
+    49904.1,
+    52462.5,
+    52469.8,
+    53355.5
+   ],
+   "operating_profit": [
+    5086.0,
+    5573.1,
+    6158.3,
+    4313.3,
+    4764.1
+   ],
+   "net_profit": [
+    3349.0,
+    3879.1,
+    3659.0,
+    3446.9,
+    2466.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.0,
+   "revenue_qoq_pct": 1.7,
+   "net_profit_yoy_pct": -26.4,
+   "op_margin_pct": [
+    12.0,
+    11.2,
+    11.7,
+    8.2,
+    8.9
+   ],
+   "revenue_text": [
+    "42,344",
+    "49,904",
+    "52,462",
+    "52,470",
+    "53,356"
+   ],
+   "net_profit_text": [
+    "3,349",
+    "3,879",
+    "3,659",
+    "3,447",
+    "2,466"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    88330,
+    117571,
+    141858,
+    152913,
+    183316
+   ],
+   "net_profit_yearly": [
+    3880,
+    8211,
+    13488,
+    14500,
+    14680
+   ],
+   "revenue_cagr_4y_pct": 20.0
+  },
+  {
+   "symbol": "BAJAJ-AUTO",
+   "name": "Bajaj Auto Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15734.7,
+    16204.5,
+    17832.5,
+    21688.8,
+    25125.6
+   ],
+   "operating_profit": [
+    3463.2,
+    3729.8,
+    3075.2,
+    4531.1,
+    4895.9
+   ],
+   "net_profit": [
+    2122.0,
+    2749.8,
+    3661.9,
+    3225.6,
+    3436.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 59.7,
+   "revenue_qoq_pct": 15.8,
+   "net_profit_yoy_pct": 61.9,
+   "op_margin_pct": [
+    22.0,
+    23.0,
+    17.2,
+    20.9,
+    19.5
+   ],
+   "revenue_text": [
+    "15,735",
+    "16,204",
+    "17,832",
+    "21,689",
+    "25,126"
+   ],
+   "net_profit_text": [
+    "2,122",
+    "2,750",
+    "3,662",
+    "3,226",
+    "3,436"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    33145,
+    36455,
+    44870,
+    50995,
+    62905
+   ],
+   "net_profit_yearly": [
+    6166,
+    6060,
+    7708,
+    7325,
+    10744
+   ],
+   "revenue_cagr_4y_pct": 17.4
+  },
+  {
+   "symbol": "EICHERMOT",
+   "name": "Eicher Motors Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6171.6,
+    6114.0,
+    6080.1,
+    6632.4,
+    7421.7
+   ],
+   "operating_profit": [
+    1511.9,
+    1556.7,
+    1513.7,
+    1590.6,
+    1759.5
+   ],
+   "net_profit": [
+    1369.5,
+    1420.6,
+    1520.0,
+    1462.5,
+    1573.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.3,
+   "revenue_qoq_pct": 11.9,
+   "net_profit_yoy_pct": 14.9,
+   "op_margin_pct": [
+    24.5,
+    25.5,
+    24.9,
+    24.0,
+    23.7
+   ],
+   "revenue_text": [
+    "6,172",
+    "6,114",
+    "6,080",
+    "6,632",
+    "7,422"
+   ],
+   "net_profit_text": [
+    "1,369",
+    "1,421",
+    "1,520",
+    "1,463",
+    "1,573"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10298,
+    14442,
+    16536,
+    18870,
+    23408
+   ],
+   "net_profit_yearly": [
+    1677,
+    2914,
+    4001,
+    4734,
+    5515
+   ],
+   "revenue_cagr_4y_pct": 22.8
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "name": "TVS Motor Company Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    14051.2,
+    14755.5,
+    15052.7,
+    16295.5,
+    19474.4
+   ],
+   "operating_profit": [
+    2122.4,
+    2270.2,
+    2186.9,
+    2357.5,
+    2725.5
+   ],
+   "net_profit": [
+    795.5,
+    841.3,
+    771.5,
+    1019.4,
+    1194.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 38.6,
+   "revenue_qoq_pct": 19.5,
+   "net_profit_yoy_pct": 50.2,
+   "op_margin_pct": [
+    15.1,
+    15.4,
+    14.5,
+    14.5,
+    14.0
+   ],
+   "revenue_text": [
+    "14,051",
+    "14,756",
+    "15,053",
+    "16,296",
+    "19,474"
+   ],
+   "net_profit_text": [
+    "795",
+    "841",
+    "772",
+    "1,019",
+    "1,195"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    24355,
+    31974,
+    39145,
+    44089,
+    56070
+   ],
+   "net_profit_yearly": [
+    757,
+    1329,
+    1686,
+    2236,
+    3018
+   ],
+   "revenue_cagr_4y_pct": 23.2
+  },
+  {
+   "symbol": "HYUNDAI",
+   "name": "Hyundai Motor India Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    17460.8,
+    17973.5,
+    18916.2,
+    16334.6,
+    20696.1
+   ],
+   "operating_profit": [
+    2428.9,
+    2018.3,
+    1966.0,
+    1511.7,
+    1974.5
+   ],
+   "net_profit": [
+    1572.3,
+    1234.4,
+    1255.6,
+    888.6,
+    1196.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.5,
+   "revenue_qoq_pct": 26.7,
+   "net_profit_yoy_pct": -23.9,
+   "op_margin_pct": [
+    13.9,
+    11.2,
+    10.4,
+    9.3,
+    9.5
+   ],
+   "revenue_text": [
+    "17,461",
+    "17,973",
+    "18,916",
+    "16,335",
+    "20,696"
+   ],
+   "net_profit_text": [
+    "1,572",
+    "1,234",
+    "1,256",
+    "889",
+    "1,196"
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    61437,
+    71302,
+    69193,
+    70763
+   ],
+   "net_profit_yearly": [
+    4709,
+    6060,
+    5640,
+    5432
+   ]
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "name": "Hero MotoCorp Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12218.4,
+    12486.8,
+    12978.3,
+    13126.4,
+    14970.5
+   ],
+   "operating_profit": [
+    1864.0,
+    1846.2,
+    1922.0,
+    1746.1,
+    1997.0
+   ],
+   "net_profit": [
+    1308.9,
+    1267.5,
+    1460.0,
+    1412.4,
+    1861.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.5,
+   "revenue_qoq_pct": 14.0,
+   "net_profit_yoy_pct": 42.2,
+   "op_margin_pct": [
+    15.3,
+    14.8,
+    14.8,
+    13.3,
+    13.3
+   ],
+   "revenue_text": [
+    "12,218",
+    "12,487",
+    "12,978",
+    "13,126",
+    "14,970"
+   ],
+   "net_profit_text": [
+    "1,309",
+    "1,268",
+    "1,460",
+    "1,412",
+    "1,861"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    29551,
+    34158,
+    37789,
+    40923,
+    47411
+   ],
+   "net_profit_yearly": [
+    2317,
+    2800,
+    3745,
+    4378,
+    5742
+   ],
+   "revenue_cagr_4y_pct": 12.5
+  },
+  {
+   "symbol": "TMPV",
+   "name": "Tata Motors Passenger Vehicles Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    72349.0,
+    70108.0,
+    105447.0,
+    95799.0,
+    96920.0
+   ],
+   "operating_profit": [
+    -1404.0,
+    879.0,
+    11259.0,
+    6176.0,
+    4866.0
+   ],
+   "net_profit": [
+    76170.0,
+    -3486.0,
+    5783.0,
+    775.0,
+    -5531.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.0,
+   "revenue_qoq_pct": 1.2,
+   "net_profit_yoy_pct": -107.3,
+   "op_margin_pct": [
+    -1.9,
+    1.3,
+    10.7,
+    6.4,
+    5.0
+   ],
+   "revenue_text": [
+    "72,349",
+    "70,108",
+    "1,05,447",
+    "95,799",
+    "96,920"
+   ],
+   "net_profit_text": [
+    "76,170",
+    "−3,486",
+    "5,783",
+    "775",
+    "−5,531"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    278454,
+    345967,
+    437928,
+    439695,
+    335582
+   ],
+   "net_profit_yearly": [
+    -11441,
+    2414,
+    31399,
+    27830,
+    82390
+   ],
+   "revenue_cagr_4y_pct": 4.8
+  },
+  {
+   "symbol": "ATHERENERG",
+   "name": "Ather Energy Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    898.9,
+    953.6,
+    1174.7,
+    1216.9,
+    1464.2
+   ],
+   "operating_profit": [
+    -132.5,
+    -72.0,
+    -69.6,
+    -33.1,
+    11.6
+   ],
+   "net_profit": [
+    -154.1,
+    -84.6,
+    -100.2,
+    -50.9,
+    1.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 62.9,
+   "revenue_qoq_pct": 20.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -14.7,
+    -7.6,
+    -5.9,
+    -2.7,
+    0.8
+   ],
+   "revenue_text": [
+    "899",
+    "954",
+    "1,175",
+    "1,217",
+    "1,464"
+   ],
+   "net_profit_text": [
+    "−154",
+    "−85",
+    "−100",
+    "−51",
+    "2"
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1789,
+    2255,
+    3672
+   ],
+   "net_profit_yearly": [
+    -1060,
+    -812,
+    -517
+   ]
+  },
+  {
+   "symbol": "FORCEMOT",
+   "name": "Force Motors LTD",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2081.4,
+    2128.6,
+    2549.8,
+    2440.0,
+    2924.7
+   ],
+   "operating_profit": [
+    362.8,
+    374.0,
+    414.3,
+    327.8,
+    433.6
+   ],
+   "net_profit": [
+    350.7,
+    406.1,
+    278.5,
+    216.6,
+    293.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 40.5,
+   "revenue_qoq_pct": 19.9,
+   "net_profit_yoy_pct": -16.2,
+   "op_margin_pct": [
+    17.4,
+    17.6,
+    16.2,
+    13.4,
+    14.8
+   ],
+   "revenue_text": [
+    "2,081",
+    "2,129",
+    "2,550",
+    "2,440",
+    "2,925"
+   ],
+   "net_profit_text": [
+    "351",
+    "406",
+    "279",
+    "217",
+    "294"
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3240,
+    5029,
+    6992,
+    8072,
+    9057
+   ],
+   "net_profit_yearly": [
+    -91,
+    134,
+    388,
+    801,
+    1212
+   ],
+   "revenue_cagr_4y_pct": 29.3
+  },
+  {
+   "symbol": "OLAELEC",
+   "name": "Ola Electric Mobility Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    690.0,
+    470.0,
+    265.0,
+    455.0,
+    420.0
+   ],
+   "operating_profit": [
+    -203.0,
+    -271.0,
+    -281.0,
+    -165.0,
+    -218.0
+   ],
+   "net_profit": [
+    -418.0,
+    -487.0,
+    -500.0,
+    -336.0,
+    -362.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -39.1,
+   "revenue_qoq_pct": -7.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -29.4,
+    -57.7,
+    -106.0,
+    -36.3,
+    -51.9
+   ],
+   "revenue_text": [
+    "690",
+    "470",
+    "265",
+    "455",
+    "420"
+   ],
+   "net_profit_text": [
+    "−418",
+    "−487",
+    "−500",
+    "−336",
+    "−362"
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4514,
+    2253
+   ],
+   "net_profit_yearly": [
+    -2276,
+    -1833
+   ]
+  },
+  {
+   "symbol": "OLECTRA",
+   "name": "Olectra Greentech Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "544563",
+   "name": "Zelio E Mobility Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "LANDMARK",
+   "name": "Landmark Cars Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "PVSL",
+   "name": "Popular Vehicles & Services Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "MERCURYEV",
+   "name": "Mercury Ev-Tech Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "505141",
+   "name": "Scooters India Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "HINDMOTORS",
+   "name": "Hindustan Motors Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "COMPEAU",
+   "name": "Competent Automobiles Company Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "BIKEWO",
+   "name": "Bikewo Green Tech Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    24,
+    54
+   ],
+   "net_profit_yearly": [
+    1,
+    3
+   ]
+  },
+  {
+   "symbol": "AMBAAUTO",
+   "name": "Amba Auto Sales & Services Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "TUNWAL",
+   "name": "Tunwal E-Motors Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "WARDINMOBI",
+   "name": "Wardwizard Innovations & Mobility Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "DELTIC",
+   "name": "Delta Autocorp Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  },
+  {
+   "symbol": "544428",
+   "name": "Supertech Ev Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": []
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "28 listed companies, worth ₹20.91 lakh Cr; carmakers are 55% of that and two-wheeler makers 44%. Two-wheeler makers' profit rose 44% in Jul–Sep 2026; carmakers' fell 4% on costs.",
+     "text": "Companies 28 17 with full data, 100% of value Total market value ₹20.91 lakh Cr Largest 5 hold 76% · 11 Dec 2026 Net profit, Jul–Sep 2026 +14.3% 14 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 33.0× Companies with a profit Median 1-year move −7.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Registrations hit a record, carmakers' margins fell, and two-wheeler makers rode exports and EVs.",
+     "text": "8 Dec November registrations i : two-wheelers 33.9 lakh (+28%, an all-time monthly record), cars and SUVs 4.74 lakh (+10.7%). Maruti's share rose to 40.2%. FADA 13 Nov Tata Motors PV : loss of ₹5,531 Cr after ₹6,738 Cr of charges for JLR job cuts and write-downs; JLR revenue +20%. 13 Nov Dispatches i : record 5.19 lakh cars to dealers in October (+12.4%). SIAM 27–28 Oct Maruti profit −26% and Hyundai −24%, both on record revenue; Bajaj standalone profit +35%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that design, build and sell cars, SUVs, motorcycles, scooters and three-wheelers, and listed dealer chains.",
+     "text": "India buys far more two-wheelers than cars: 33.9 lakh against 4.74 lakh in November. Carmakers earn more per vehicle; SUVs are now most car sales. Two-wheeler makers also export to Africa, Latin America and Asia. Each maker sells through dealers, so dispatches i and registrations i can differ. Who does what Company What it does Maruti Suzuki India Largest carmaker; 40% of November car registrations Mahindra & Mahindra SUVs (Thar, Scorpio, XUV) plus tractors and light trucks Bajaj Auto Motorcycles, three-wheelers, Chetak scooters; largest exporter Eicher Motors Royal Enfield motorcycles; trucks via VE Commercial Vehicles TVS Motor Company Scooters, motorcycles, iQube electric scooters Hyundai Motor India Cars; Chennai and Talegaon plants Hero MotoCorp Commuter motorcycles; Vida electric scooters Tata Motors Passenger Vehicles Tata cars and EVs in India; Jaguar Land Rover abroad Ather Energy Electric scooters Force Motors LTD Vans, utility vehicles, engines for others Ola Electric Mobility Electric scooters and motorcycles"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "Carmakers are 55% of the value, two- and three-wheeler makers 44%; listed dealers are small and have no figures yet.",
+     "text": "Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Passenger Cars & Utility Vehicles 8 5 ₹11.51 lakh Cr +24.6% −4.5% 29.0× 2/3 Wheelers 13 6 ₹9.28 lakh Cr +38.4% +44.1% 29.8× Auto Dealer 7 – – – – – Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Two-wheeler registrations set an all-time monthly record in November; car registrations rose 10.7% but car dealers hold 41–43 days of stock.",
+     "text": "Measure Latest Period What it tells you Two-wheeler registrations 33.85 lakh +28% Nov 2026 Rural +34%, urban +20% Car and SUV registrations 4.74 lakh +10.7% Nov 2026 Best November Car dispatches 5.19 lakh +12.4% Oct 2026 Record month Two-wheeler dispatches 25.78 lakh +16.1% Oct 2026 Festive build Vehicle exports 6.82 lakh +26% Oct 2026 Mostly two-wheelers Dealer stock days i 41–43 days Nov 2026 Against about 21 healthy EV share of cars 7.3% Nov 2026 Up from 4.1% Sources: FADA (8 Dec 2026); SIAM (13 Nov 2026). Diwali fell on 8 Nov 2026 against 20 Oct 2025."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Makers earn on volume and price over material costs; operating margin fell to 14.0% from 16.1% across the group.",
+     "text": "Volume. Factories run better when full; Maruti sold a record 6.97 lakh vehicles in Jul–Sep. Material costs. Steel, aluminium, copper, rubber and electronics are most of the cost; Hyundai's margin fell to 9.5% from 13.9%. Mix. SUVs and bigger motorcycles earn more; Royal Enfield and SUV makers benefit. Exports. Bajaj exported 7.79 lakh vehicles in Jul–Sep (+41%). Cash. Makers are paid by dealers quickly and mostly hold net cash; Maruti lost on the value of its investments this quarter."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Watch registrations, dispatches, dealer stock, commodity prices and loan rates.",
+     "text": "Indicator Latest Period What it means here Doc Registrations i +21% Nov 2026 Buyer demand – Dealer stock days i 41–43 days Nov 2026 Push against pull – WPI inflation 12.29% Oct 2026 Material costs WPI Repo rate 6.00% From 4 Dec 2026 Loan rates RBI policy Sources: FADA; Office of the Economic Adviser; RBI."
+    },
+    {
+     "key": "read",
+     "title": "How to read a vehicle maker",
+     "lead": "Read volumes, market share and margin, then check for one-offs and consolidation.",
+     "text": "Check What it tells you Volumes, domestic and export Demand Market share Competition Operating margin Costs against prices Exceptional item i Tata Motors PV's demerger gain a year ago Consolidated i Bajaj: +62% consolidated, +35% standalone Dealer stock days i Whether dispatches run ahead of buyers Median P/E here is 33.0×. Without Bajaj, whose consolidated figures are not like-for-like, profit rose 6% rather than 14%."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "10 of 17 stocks are above their 50-day average and 5 trade within 10% of their 52-week high; the median stock is 17.7% below its high and moved −2.8% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 10 of 17 11 Dec 2026 Within 10% of 52-week high 5 of 17 11 Dec 2026 Median from 52-week high −17.7% Latest price Median 3-month move −2.8% Weekly closes Value-weighted 3 months +3.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will carmakers' margins recover? Volumes are at records, but Maruti and Hyundai margins fell; two-wheeler makers held up on exports.",
+     "text": "Supporting Pressuring Record October dispatches, best November registrations Hyundai margin 9.5% against 13.9% Price increases taken during 2026 Car dealer stock 41–43 days Two-wheeler exports and EVs CAFE III from April 2027 What would answer it: Oct–Dec margins (by 14 Feb 2027) and December dealer stock."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 16 companies that reported, revenue rose 28.9% and net profit rose 14.3%. Profit grew at 9 of 16; the median company's sales grew 23.8%.",
+     "text": "Companies reported 16 of 17 Jul–Sep 2026 Revenue +28.9% ₹2,08,285 Cr combined Operating profit +12.3% Margin 14.0% (was 16.1%) Net profit +14.3% ₹16,682 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Maruti Suzuki India ₹53,356 Cr +26.0% −6.3% 8.9% ₹2,466 Cr −26.4% Mahindra & Mahindra ₹57,553 Cr +24.8% +14.5% 17.8% ₹4,588 Cr +24.9% Bajaj Auto ₹25,126 Cr +59.7% +41.4% 19.5% ₹3,436 Cr +61.9% Eicher Motors ₹7,422 Cr +20.3% +16.4% 23.7% ₹1,573 Cr +14.9% TVS Motor Company ₹19,474 Cr +38.6% +28.4% 14.0% ₹1,195 Cr +50.2% Hyundai Motor India ₹20,696 Cr +18.5% −18.7% 9.5% ₹1,196 Cr −23.9% Hero MotoCorp ₹14,970 Cr +22.5% +7.1% 13.3% ₹1,861 Cr +42.2% Tata Motors Passenger Vehicles ₹96,920 Cr +34.0% +446.6% 5.0% ₹−5,531 Cr −107.3% Ather Energy ₹1,464 Cr +62.9% +108.8% 0.8% ₹2 Cr From a loss Force Motors LTD ₹2,925 Cr +40.5% +19.5% 14.8% ₹294 Cr −16.2% Ola Electric Mobility ₹420 Cr −39.1% −7.4% -51.9% ₹−362 Cr Loss Olectra Greentech ₹687 Cr +4.6% – 13.4% ₹53 Cr +6.8% Landmark Cars ₹1,302 Cr +22.7% – 5.5% ₹15 Cr +110.6% Mercury Ev-Tech ₹30 Cr −11.5% – 21.2% ₹2 Cr −15.2% Popular Vehicles & Services ₹2,089 Cr +36.5% – 3.5% ₹2 Cr +286.0% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. The largest 15 are shown. Also left out, because one quarter's profit was larger than half the company's market value (a one-off or a data error): Tata Motors Passenger Vehicles Ltd. Not like-for-like: Bajaj Auto's consolidated revenue grew 60% against 34% for the company alone, so subsidiaries drive much of the jump; its own profit rose 35%."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Maruti Suzuki India is the largest at ₹4.32 lakh Cr, 21% of the group's value; the top five hold 76%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Maruti Suzuki India Largest carmaker 4,31,989 31.6× 12.3% +26.0% −14.6% Mahindra & Mahindra SUVs (Thar, Scorpio, XUV) plus tractors and light trucks 4,30,671 21.6× 19.8% +24.8% −5.7% Bajaj Auto Motorcycles, three-wheelers, Chetak scooters 2,83,625 21.9× 35.7% +59.7% +13.6% Eicher Motors Royal Enfield motorcycles 2,28,869 37.7× 23.0% +20.3% +15.5% TVS Motor Company Scooters, motorcycles, iQube electric scooters 2,09,323 54.5× 33.7% +38.6% +21.9% Hyundai Motor India Cars 1,58,324 34.4× 22.4% +18.5% −14.7% Hero MotoCorp Commuter motorcycles 1,09,337 18.1× 25.6% +22.5% −9.4% Tata Motors Passenger Vehicles Tata cars and EVs in India 98,060 – -1.5% +34.0% −26.3% Ather Energy Electric scooters 80,062 – -5.5% +62.9% +186.8% Force Motors LTD Vans, utility vehicles, engines for others 32,157 26.3× 25.8% +40.5% +40.7% Ola Electric Mobility Electric scooters and motorcycles 16,861 – -49.1% −39.1% −5.9% Olectra Greentech None 8,299 45.8× 13.9% +4.6% −13.4% Landmark Cars None 1,734 47.8× 6.4% +22.7% −19.5% Mercury Ev-Tech None 681 156.2× 1.6% −11.5% – Popular Vehicles & Services None 611 – -0.1% +36.5% −33.2% Hindustan Motors None 273 – -11.6% 0.0% −26.4% Competent Automobiles Company None 227 10.2× 5.5% +43.9% −3.0% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 18.8% (−2.83 pts in a year) and domestic institutions 22.2% (+2.45 pts); promoters hold 47.1%.",
+     "text": "Foreign institutions 18.8% −2.83 pts in a year Domestic institutions 22.2% +2.45 pts in a year Promoters 47.1% +0.21 pts in a year Over the year, foreign investors added most at Hero MotoCorp (+3.46 pts); cut most at Ather Energy (−8.51 pts); domestic institutions added most at Landmark Cars (+7.81 pts). Company Promoter Change Foreign Change Domestic Change Maruti Suzuki India 58.72% +0.44 pts 12.42% −3.36 pts 25.41% +2.78 pts Mahindra & Mahindra 18.39% −0.04 pts 33.35% −4.69 pts 34.24% +4.28 pts Bajaj Auto 55.95% +0.91 pts 8.87% −0.79 pts 13.31% +0.53 pts Eicher Motors 49.02% −0.04 pts 24.02% −2.96 pts 17.60% +2.88 pts TVS Motor Company 50.27% 0.00 pts 21.39% −1.50 pts 20.29% +1.94 pts Hyundai Motor India 82.50% 0.00 pts 3.19% −4.16 pts 11.90% +4.16 pts Hero MotoCorp 34.72% −0.01 pts 32.22% +3.46 pts 23.94% −2.45 pts Tata Motors Passenger Vehicles 42.50% −0.07 pts 15.32% −1.81 pts 17.92% +0.64 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 16 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "GST at 18% on small cars and bikes, CAFE III from April 2027 and the EV subsidy to March 2028 matter most.",
+     "text": "Rule What it does Source GST Small cars and two-wheelers up to 350cc at 18% since 22 Sep 2025; larger cars and bikes at 40%. GST Council CAFE III i From 1 Apr 2027 to 31 Mar 2032, fleet fuel use falls from 3.996 to 3.327 litres per 100 km; EVs count three times; credits can be traded. Ministry of Power / BEE PM E-DRIVE ₹2,500 per kWh, up to ₹5,000, on electric two-wheelers to 31 Mar 2028 while funds last. Ministry of Heavy Industries"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Costs, overstocked dealers and a post-festive slowdown would show first.",
+     "text": "Risk The number that would show it early Material costs Margins Dealer overstocking FADA stock days Post-festive slowdown December registrations Rates Loan rates JLR Tata Motors PV margin guidance (2–3%)"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 28 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "4 short answers, each taken from a section above.",
+     "text": "Which vehicle makers grew profit fastest? Two-wheeler makers: group profit +44.1%; Bajaj, TVS and Hero all grew strongly. Why did Maruti's profit fall? Higher commodity costs and losses on its investments, despite record sales. Why does Tata Motors PV show a huge fall? A year ago its profit included a one-off demerger gain; this quarter it booked ₹6,738 Cr of JLR charges. FinLit leaves it out of group totals. What is CAFE III? Fuel-economy targets for each carmaker's fleet from April 2027 to March 2032."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "FADA , November 2026 retail data SIAM , October 2026 data Ministry of Power , CAFE III (29 Sep 2026) Company results for Jul–Sep 2026 on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Two-wheelers led. 2/3-wheeler profit +44.1%. Source: FinLit results data. Carmakers squeezed. Car and SUV profit −4.5%. Source: FinLit results data. Records. Two-wheeler registrations 33.9 lakh in November. Source: FADA. Margins fell. Operating margin 14.0% against 16.1%. Source: FinLit results data. One-off. Tata Motors PV left out of totals. Source: FinLit; company filing."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +28.9%, operating profit +12.3%, net profit +14.3% on a year earlier, across 16 companies; operating margin 14.0% against 16.1%.",
+     "text": "Revenue ₹2,08,285 Cr +28.9% YoY Operating profit ₹28,565 Cr +12.3% YoY Operating margin 14.0% was 16.1% Net profit ₹16,682 Cr +14.3% YoY Profit grew at 9 of 16 Year on year In a loss 1 of 16 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +7.7% and operating profit +6.8%. FinLit quarterly results data. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 17 companies side by side. ROE runs from -49.1% to 35.7%, median 12.3%; median P/E 33.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Maruti Suzuki India 4,31,989 31.6× 3.90× 17.5× 12.3% 15.2% 0.00 11.7% 21.1% −14.6% Mahindra & Mahindra 4,30,671 21.6× 4.27× 12.5× 19.8% 16.9% 1.53 18.6% 21.7% −5.7% Bajaj Auto 2,83,625 21.9× 7.85× 16.3× 35.7% 30.1% 0.70 20.8% 17.8% +13.6% Eicher Motors 2,28,869 37.7× 8.68× 29.1× 23.0% 24.5% 0.01 24.7% 21.8% +15.5% TVS Motor Company 2,09,323 54.5× 18.38× 24.3× 33.7% 26.2% 3.34 15.0% 23.6% +21.9% Hyundai Motor India 1,58,324 34.4× 7.72× 17.8× 22.4% 27.2% 0.03 12.2% – −14.7% Hero MotoCorp 1,09,337 18.1× 4.65× 12.8× 25.6% 29.6% 0.03 14.9% 8.9% −9.4% Tata Motors Passenger Vehicles 98,060 – 0.91× 7.1× -1.5% 0.2% 0.76 5.6% 6.1% −26.3% Ather Energy 80,062 – 17.19× 4330.7× -5.5% -2.8% 0.19 -11.1% – +186.8% Force Motors LTD 32,157 26.3× 6.78× 16.5× 25.8% 32.4% 0.00 16.4% 35.4% +40.7% Ola Electric Mobility 16,861 – 4.34× – -49.1% -26.7% 0.53 -44.0% – −5.9% Olectra Greentech 8,299 45.8× 6.38× 22.6× 13.9% 21.4% 0.21 14.3% 52.4% −13.4% Landmark Cars 1,734 47.8× 3.05× 7.9× 6.4% 13.2% 0.85 5.4% – −19.5% Mercury Ev-Tech 681 156.2× 2.43× 46.8× 1.6% 2.8% 0.16 5.1% – – Popular Vehicles & Services 611 – 0.95× 4.7× -0.1% 8.1% 1.60 2.9% – −33.2% Hindustan Motors 273 – 8.41× – -11.6% -11.2% 0.00 -31.8% 60.0% −26.4% Competent Automobiles Company 227 10.2× 0.56× 5.1× 5.5% 13.2% 1.10 3.7% – −3.0% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 84% of the group's ₹10.09 lakh Cr of annual revenue, against 76% of its market value. Tata Motors Passenger Vehicles sells the most (33%).",
+     "text": "Maruti holds about 40% of car registrations; Mahindra, Tata and Hyundai follow. In two-wheelers, Hero, Honda (unlisted), TVS and Bajaj lead; Royal Enfield leads bigger motorcycles; Ather and Ola sell only EVs. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Tata Motors Passenger Vehicles 3,35,582 33.3% −1,632 -0.5% 0.2% 6.1% Mahindra & Mahindra 1,98,639 19.7% 17,099 8.6% 16.9% 21.7% Maruti Suzuki India 1,83,316 18.2% 14,680 8.0% 15.2% 21.1% Hyundai Motor India 70,763 7.0% 5,432 7.7% 27.2% – Bajaj Auto 62,905 6.2% 10,744 17.1% 30.1% 17.8% TVS Motor Company 56,070 5.6% 3,018 5.4% 26.2% 23.6% Hero MotoCorp 47,411 4.7% 5,742 12.1% 29.6% 8.9% Eicher Motors 23,408 2.3% 5,515 23.6% 24.5% 21.8% Force Motors LTD 9,057 0.9% 1,212 13.4% 32.4% 35.4% Popular Vehicles & Services 6,381 0.6% −13 -0.2% 8.1% – Landmark Cars 4,896 0.5% 37 0.8% 13.2% – Ather Energy 3,672 0.4% −517 -14.1% -2.8% – Competent Automobiles Company 2,434 0.2% 21 0.8% 13.2% – Olectra Greentech 2,312 0.2% 177 7.7% 21.4% 52.4% Ola Electric Mobility 2,253 0.2% −1,833 -81.4% -26.7% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "3 of 14 companies with a figure hold more cash than debt; median debt is 0.21× equity. Most stretched: Mercury Ev-Tech, with net debt 3.7× a year's operating profit.",
+     "text": "Most makers hold net cash; Tata Motors PV carries JLR's debt; Ola Electric is loss-making. Company Debt / equity Net debt / EBITDA ROCE ROE Maruti Suzuki India 0.00× 0.0× 15.2% 12.3% Mahindra & Mahindra 1.53× 3.4× 16.9% 19.8% Bajaj Auto 0.70× 1.4× 30.1% 35.7% Eicher Motors 0.01× 0.0× 24.5% 23.0% TVS Motor Company 3.34× 3.3× 26.2% 33.7% Hyundai Motor India 0.03× Net cash 27.2% 22.4% Hero MotoCorp 0.03× Net cash 29.6% 25.6% Tata Motors Passenger Vehicles 0.76× 2.5× 0.2% -1.5% Ather Energy 0.19× – -2.8% -5.5% Force Motors LTD 0.00× Net cash 32.4% 25.8% Ola Electric Mobility 0.53× – -26.7% -49.1% Olectra Greentech 0.21× 1.1× 21.4% 13.9% Landmark Cars 0.85× 1.7× 13.2% 6.4% Mercury Ev-Tech 0.16× 3.7× 2.8% 1.6% Popular Vehicles & Services 1.60× 3.4× 8.1% -0.1% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. The largest 15 by market value are shown. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "The GST cut, exports, SUVs, EVs and rural demand drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far GST cut Cheaper small cars and bikes Record registrations Exports Two-wheelers abroad Bajaj exports +41% SUVs Higher price per car Mahindra profit +24.9% EVs New segment EV share of cars 7.3% Rural demand Two-wheelers Rural two-wheelers +34%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Carmakers pointed to costs; two-wheeler makers to exports and EVs.",
+     "text": "Company What management said When Maruti Suzuki Revenue ₹53,355 Cr (+26%) on record sales of 6.97 lakh vehicles (+26.5%); profit ₹2,466 Cr (−26%), on commodity costs it linked to the West Asia conflict and losses on its investments. Results, 27 Oct 2026 Bajaj Auto Standalone revenue ₹20,003 Cr (+34%) and profit ₹3,354 Cr (+35%); exports 7.79 lakh vehicles (+41%); electric vehicles near 2 lakh against about 82,000. Consolidated profit rose 62%, with subsidiaries adding much of the growth. Results, 27 Oct 2026 Hyundai Motor India Record revenue ₹20,696 Cr (+18.5%); profit ₹1,196 Cr (−24%); operating margin 9.5% against 13.9% on commodity costs. Results, 28 Oct 2026 Tata Motors Passenger Vehicles Revenue ₹96,920 Cr (+34%); loss ₹5,531 Cr after ₹6,738 Cr of exceptional charges (JLR job cuts and write-downs). A year earlier, profit of ₹76,170 Cr included a one-off gain from the demerger. JLR cut its FY27 margin guidance to 2–3%. Results, 13 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 33.0×, median P/B 4.65×, median EV/EBITDA 16.5×. Lowest P/B: Competent Automobiles Company (0.56×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Maruti Suzuki India 31.6× 3.90× 17.5× 1.02% Mahindra & Mahindra 21.6× 4.27× 12.5× 0.95% Bajaj Auto 21.9× 7.85× 16.3× 1.45% Eicher Motors 37.7× 8.68× 29.1× 0.98% TVS Motor Company 54.5× 18.38× 24.3× 0.27% Hyundai Motor India 34.4× 7.72× 17.8× 1.07% Hero MotoCorp 18.1× 4.65× 12.8× 3.38% Tata Motors Passenger Vehicles – 0.91× 7.1× 1.12% Ather Energy – 17.19× 4330.7× 0.00% Force Motors LTD 26.3× 6.78× 16.5× 0.21% Ola Electric Mobility – 4.34× – 0.00% Olectra Greentech 45.8× 6.38× 22.6× 0.06% Landmark Cars 47.8× 3.05× 7.9× 0.36% Mercury Ev-Tech 156.2× 2.43× 46.8× 0.00% Popular Vehicles & Services – 0.95× 4.7× 0.00% Hindustan Motors – 8.41× – 0.00% Competent Automobiles Company 10.2× 0.56× 5.1× 0.27% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 18.8% (−2.83 pts in a year) and domestic institutions 22.2% (+2.45 pts); promoters hold 47.1%.",
+     "text": "Over the year, foreign investors added most at Hero MotoCorp (+3.46 pts); cut most at Ather Energy (−8.51 pts); domestic institutions added most at Landmark Cars (+7.81 pts). Company Promoter Change Foreign Change Domestic Change Maruti Suzuki India 58.72% +0.44 pts 12.42% −3.36 pts 25.41% +2.78 pts Mahindra & Mahindra 18.39% −0.04 pts 33.35% −4.69 pts 34.24% +4.28 pts Bajaj Auto 55.95% +0.91 pts 8.87% −0.79 pts 13.31% +0.53 pts Eicher Motors 49.02% −0.04 pts 24.02% −2.96 pts 17.60% +2.88 pts TVS Motor Company 50.27% 0.00 pts 21.39% −1.50 pts 20.29% +1.94 pts Hyundai Motor India 82.50% 0.00 pts 3.19% −4.16 pts 11.90% +4.16 pts Hero MotoCorp 34.72% −0.01 pts 32.22% +3.46 pts 23.94% −2.45 pts Tata Motors Passenger Vehicles 42.50% −0.07 pts 15.32% −1.81 pts 17.92% +0.64 pts Ather Energy 42.33% +1.11 pts 15.09% −8.51 pts 27.02% +3.41 pts Force Motors LTD 61.63% 0.00 pts 7.09% −3.18 pts 2.49% +1.01 pts Ola Electric Mobility 32.97% −3.81 pts 4.73% +1.49 pts 11.75% +4.97 pts Olectra Greentech 50.02% 0.00 pts 7.34% +0.29 pts 0.60% −0.08 pts Landmark Cars 49.93% +0.12 pts 2.21% −8.43 pts 21.24% +7.81 pts Mercury Ev-Tech 55.36% −3.82 pts 0.57% −1.33 pts – – Popular Vehicles & Services 61.38% +0.20 pts 10.27% −0.30 pts 9.68% −0.90 pts Hindustan Motors 32.34% 0.00 pts 0.02% −0.38 pts 2.14% −0.05 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 76% of the group's ₹20.91 lakh Cr; Maruti Suzuki India alone holds 21%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Maruti Suzuki India 4,31,989 20.7% ₹1,83,316 Cr Mahindra & Mahindra 4,30,671 20.6% ₹1,98,639 Cr Bajaj Auto 2,83,625 13.6% ₹62,905 Cr Eicher Motors 2,28,869 10.9% ₹23,408 Cr TVS Motor Company 2,09,323 10.0% ₹56,070 Cr Hyundai Motor India 1,58,324 7.6% ₹70,763 Cr Hero MotoCorp 1,09,337 5.2% ₹47,411 Cr Tata Motors Passenger Vehicles 98,060 4.7% ₹3,35,582 Cr Ather Energy 80,062 3.8% ₹3,672 Cr Force Motors LTD 32,157 1.5% ₹9,057 Cr Ola Electric Mobility 16,861 0.8% ₹2,253 Cr Olectra Greentech 8,299 0.4% ₹2,312 Cr Landmark Cars 1,734 0.1% ₹4,896 Cr Mercury Ev-Tech 681 0.0% ₹102 Cr Popular Vehicles & Services 611 0.0% ₹6,381 Cr Hindustan Motors 273 0.0% ₹12 Cr Competent Automobiles Company 227 0.0% ₹2,434 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −2.8%; over a year −7.6%, against +6.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Maruti Suzuki India +5.8% +8.6% −14.6% −20.9% Mahindra & Mahindra +4.0% +9.6% −5.7% −9.8% Bajaj Auto −6.0% −13.7% +13.6% −17.2% Eicher Motors +7.8% +6.4% +15.5% −0.8% TVS Motor Company −2.3% +6.1% +21.9% −5.0% Hyundai Motor India −9.2% −12.6% −14.7% −17.7% Hero MotoCorp +0.5% +4.2% −9.4% −11.4% Tata Motors Passenger Vehicles −10.7% −15.1% −26.3% −34.8% Ather Energy +6.3% +21.1% +186.8% −2.2% Force Motors LTD +27.8% +38.7% +40.7% −7.9% Ola Electric Mobility −1.6% −10.5% −5.9% −29.9% Olectra Greentech −4.6% −17.1% −13.4% −35.0% Landmark Cars −1.9% −14.6% −19.5% −28.7% Mercury Ev-Tech +7.8% −2.8% – −20.4% Popular Vehicles & Services −9.6% −16.3% −33.2% −34.7% Hindustan Motors −3.7% −7.3% −26.4% −40.3% Competent Automobiles Company +5.6% +5.3% −3.0% −11.7% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 16 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Maruti Suzuki India ₹4,31,989 Cr Largest carmaker; 40% of November car registrations Jul–Sep 2026: revenue ₹53,356 Cr ( +26.0% ), operating profit ₹4,764 Cr ( −6.3% ), net profit ₹2,466 Cr ( −26.4% ). P/E 31.6×, ROE 12.3%, debt/equity 0.00, 1 year −14.6% . Open the company report Mahindra & Mahindra ₹4,30,671 Cr SUVs (Thar, Scorpio, XUV) plus tractors and light trucks Jul–Sep 2026: revenue ₹57,553 Cr ( +24.8% ), operating profit ₹10,221 Cr ( +14.5% ), net profit ₹4,588 Cr ( +24.9% ). P/E 21.6×, ROE 19.8%, debt/equity 1.53, 1 year −5.7% . Open the company report Bajaj Auto ₹2,83,625 Cr Motorcycles, three-wheelers, Chetak scooters; largest exporter Jul–Sep 2026: revenue ₹25,126 Cr ( +59.7% ), operating profit ₹4,896 Cr ( +41.4% ), net profit ₹3,436 Cr ( +61.9% ). P/E 21.9×, ROE 35.7%, debt/equity 0.70, 1 year +13.6% . Open the company report Eicher Motors ₹2,28,869 Cr Royal Enfield motorcycles; trucks via VE Commercial Vehicles Jul–Sep 2026: revenue ₹7,422 Cr ( +20.3% ), operating profit ₹1,760 Cr ( +16.4% ), net profit ₹1,573 Cr ( +14.9% ). P/E 37.7×, ROE 23.0%, debt/equity 0.01, 1 year +15.5% . Open the company report TVS Motor Company ₹2,09,323 Cr Scooters, motorcycles, iQube electric scooters Jul–Sep 2026: revenue ₹19,474 Cr ( +38.6% ), operating profit ₹2,726 Cr ( +28.4% ), net profit ₹1,195 Cr ( +50.2% ). P/E 54.5×, ROE 33.7%, debt/equity 3.34, 1 year +21.9% . Open the company report Hyundai Motor India ₹1,58,324 Cr Cars; Chennai and Talegaon plants Jul–Sep 2026: revenue ₹20,696 Cr ( +18.5% ), operating profit ₹1,974 Cr ( −18.7% ), net profit ₹1,196 Cr ( −23.9% ). P/E 34.4×, ROE 22.4%, debt/equity 0.03, 1 year −14.7% . Open the company report Hero MotoCorp ₹1,09,337 Cr Commuter motorcycles; Vida electric scooters Jul–Sep 2026: revenue ₹14,970 Cr ( +22.5% ), operating profit ₹1,997 Cr ( +7.1% ), net profit ₹1,861 Cr ( +42.2% ). P/E 18.1×, ROE 25.6%, debt/equity 0.03, 1 year −9.4% . Open the company report Tata Motors Passenger Vehicles ₹98,060 Cr Tata cars and EVs in India; Jaguar Land Rover abroad Jul–Sep 2026: revenue ₹96,920 Cr ( +34.0% ), operating profit ₹4,866 Cr ( +446.6% ), net profit ₹−5,531 Cr ( −107.3% ). P/E –, ROE -1.5%, debt/equity 0.76, 1 year −26.3% . Open the company report Ather Energy ₹80,062 Cr Electric scooters Jul–Sep 2026: revenue ₹1,464 Cr ( +62.9% ), operating profit ₹12 Cr ( +108.8% ), net profit ₹2 Cr. P/E –, ROE -5.5%, debt/equity 0.19, 1 year +186.8% . Open the company report Force Motors LTD ₹32,157 Cr Vans, utility vehicles, engines for others Jul–Sep 2026: revenue ₹2,925 Cr ( +40.5% ), operating profit ₹434 Cr ( +19.5% ), net profit ₹294 Cr ( −16.2% ). P/E 26.3×, ROE 25.8%, debt/equity 0.00, 1 year +40.7% . Open the company report Ola Electric Mobility ₹16,861 Cr Electric scooters and motorcycles Jul–Sep 2026: revenue ₹420 Cr ( −39.1% ), operating profit ₹−218 Cr ( −7.4% ), net profit ₹−362 Cr. P/E –, ROE -49.1%, debt/equity 0.53, 1 year −5.9% . Open the company report Olectra Greentech ₹8,299 Cr . Jul–Sep 2026: revenue ₹687 Cr ( +4.6% ), operating profit ₹92 Cr (–), net profit ₹53 Cr ( +6.8% ). P/E 45.8×, ROE 13.9%, debt/equity 0.21, 1 year −13.4% . Open the company report Landmark Cars ₹1,734 Cr . Jul–Sep 2026: revenue ₹1,302 Cr ( +22.7% ), operating profit ₹72 Cr (–), net profit ₹15 Cr ( +110.6% ). P/E 47.8×, ROE 6.4%, debt/equity 0.85, 1 year −19.5% . Open the company report Mercury Ev-Tech ₹681 Cr . Jul–Sep 2026: revenue ₹30 Cr ( −11.5% ), operating profit ₹6 Cr (–), net profit ₹2 Cr ( −15.2% ). P/E 156.2×, ROE 1.6%, debt/equity 0.16, 1 year –. Open the company report Popular Vehicles & Services ₹611 Cr . Jul–Sep 2026: revenue ₹2,089 Cr ( +36.5% ), operating profit ₹73 Cr (–), net profit ₹2 Cr ( +286.0% ). P/E –, ROE -0.1%, debt/equity 1.60, 1 year −33.2% . Open the company report Hindustan Motors ₹273 Cr . Jul–Sep 2026: revenue ₹1 Cr ( 0.0% ), operating profit ₹−1 Cr (–), net profit ₹0 Cr ( +450.0% ). P/E –, ROE -11.6%, debt/equity 0.00, 1 year −26.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Carmakers face costs and CAFE III; EV makers face losses; Tata Motors PV faces JLR.",
+     "text": "Risk Most exposed Why Costs Maruti, Hyundai Margins fell CAFE III Petrol-heavy carmakers April 2027 EV losses Ola Electric Losses JLR Tata Motors PV Guidance cut to 2–3%"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Two-wheelers look strongest after profit rose 44%; carmakers need margins back above their 16% of a year ago.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Cars and SUVs Record dispatches; SUVs Costs; dealer stock Oct–Dec margins Two-wheelers Exports, rural, EVs Post-festive slowdown December registrations Electric two-wheelers Subsidy to March 2028 Losses at pure EV makers EV share Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: SIAM November data, December registrations, Oct–Dec results.",
+     "text": "Mid-Dec 2026 SIAM November dispatches · SIAM Factory output. 1 Jan 2027 Makers' December sales · Companies Monthly volumes. Early Jan 2027 December registrations · FADA Post-festive demand. By 14 Feb 2027 Oct–Dec results · Companies Margins."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "4 short answers, each taken from this page.",
+     "text": "Which vehicle makers grew profit fastest? Two-wheeler makers: group profit +44.1%; Bajaj, TVS and Hero all grew strongly. Why did Maruti's profit fall? Higher commodity costs and losses on its investments, despite record sales. Why does Tata Motors PV show a huge fall? A year ago its profit included a one-off demerger gain; this quarter it booked ₹6,738 Cr of JLR charges. FinLit leaves it out of group totals. What is CAFE III? Fuel-economy targets for each carmaker's fleet from April 2027 to March 2032."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Registrations Vehicles registered with transport offices in a month, published by the dealers' body FADA. The closest monthly measure of what buyers actually bought. Dispatches Vehicles sent from factories to dealers, published by the makers' body SIAM. Can run ahead of buyers' demand when dealers stock up. Dealer stock days How many days of sales dealers hold in stock. FADA treats about 21 days as healthy for cars; much more means makers have pushed too many cars to dealers. Exceptional item A one-time gain or loss, reported separately because it will not repeat. Consolidated Results that include a company's subsidiaries. When a company buys or takes control of another, its consolidated figures jump in a way that is not growth of the old business. CAFE norms Corporate Average Fuel Economy: a cap on the average fuel use (and CO₂) across all the cars a maker sells in a year. EVs and hybrids pull the average down."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 17 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources FADA , November 2026 retail data SIAM , October 2026 data Ministry of Power , CAFE III (29 Sep 2026) Company results for Jul–Sep 2026 on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

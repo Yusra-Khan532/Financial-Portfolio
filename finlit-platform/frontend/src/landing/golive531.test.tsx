@@ -103,7 +103,7 @@ describe("task #531: the explorer's video badge", () => {
     expect(rule(".lp-ex-t>button:hover .lp-i.has,.lp-ex-t>button[aria-pressed=true] .lp-i.has,.lp-ex-t .lp-i.has:hover,.lp-ex-t .lp-i.has:focus-visible")).toContain("background:var(--lpg-55)!important");
     expect(rule(".lp-ex-t>button .lp-i.has:active")).toContain("background:var(--gain)!important;color:var(--lpg-25)!important");
     expect(rule(":root[data-theme=dark] .lp-ex-t>button:hover .lp-i.has,:root[data-theme=dark] .lp-ex-t>button[aria-pressed=true] .lp-i.has,:root[data-theme=dark] .lp-ex-t .lp-i.has:hover,:root[data-theme=dark] .lp-ex-t .lp-i.has:focus-visible"))
-      .toContain("background:color-mix(in srgb,var(--gain) 16%,transparent)!important");
+      .toContain("background:color-mix(in srgb,var(--gain) 10%,transparent)!important");   // task #660 (37-d2): 10% (16% gave 4.49:1 on the chosen row)
     expect(rule(":root[data-theme=dark] .lp-ex-t>button .lp-i.has:active")).toContain("background:var(--gain)!important;color:var(--bg)!important");
     expect(css).toContain("@media (prefers-reduced-motion:reduce){.lp-ex-t .lp-i.has{transition:none}}");
   });
