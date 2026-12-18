@@ -286,7 +286,10 @@ asked for again on the task when a measurement shows it is needed.
   houses, 80 figures a quarter; TRAI's top-five broadband tables: Jio, BSNL and ACT, 8 figures a month), the per-industry files of A12a loaded
   through the same rules, the light weekday-night job `unlisted` (157 MB, 35 to 42 s measured) and the reasons for the 11 families not built yet
   (`docs/finlit-ai/UNLISTED.md`). Open: A12a's files; more readers (IRDAI, FADA, RBI, listed-debt results, rating rationales); FinLit AI's search
-  and entity names, the Learn search, A8's coverage and the scorecard (A12b parts 2 and 3); the fact builder reading `figures_for_doc`
+  and entity names, the Learn search, A8's coverage and the scorecard (A12b parts 2 and 3); the fact builder reading `figures_for_doc`.
+  A12b part 2 built (task #797): the General Insurance Council's monthly flash report (29 unlisted non-life insurers, 87 figures a month; IRDAI's
+  robots.txt keeps automated readers off) and FADA's monthly vehicle retail release (34 unlisted makers, 70 figures a month; SIAM is sold),
+  each checked on 3 and 2 months of real releases; RBI answered 418 (not read); a second free route recorded for every family not read
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
