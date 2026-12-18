@@ -1475,6 +1475,39 @@ FINAL REPORT (plain text):
       - Google showed "Temporary processing error" for the sitemap on /learn's record.
 
 
+### P5-F. Profiles: the same description and links everywhere (YouTube, Crunchbase, LinkedIn, X)
+
+Given on 18 Dec 2026 while the server was short of memory, so it does not open finlitventures.com. It fills gaps only and never deletes anything. LinkedIn's tool count stays as the founder decided.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you check that FinLit's own profiles on YouTube, Crunchbase, LinkedIn and X describe it the same way and all link back to the website, and fill only the gaps. Search engines and AI assistants use these profiles to tell FinLit apart from companies with similar names.
+
+RULES (follow all of them):
+1. Read each profile first and list what is missing or different from THE FACTS. Then show me all the changes for that profile at once and save only after my "yes".
+2. Fill only empty fields or fix wrong ones. Never delete posts, videos, people or links, never change a handle or address, and never change LinkedIn's "41+ tools" sentence (I decided to keep it).
+3. Never type or paste passwords, codes or keys. If a login, code or ID check appears, stop and let me do it.
+4. Never invent facts. Use only THE FACTS. If a field needs something not listed, write "ask the founder" in your log and leave it empty.
+5. Do not open finlitventures.com itself today (the server is busy); everything you need is below.
+6. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS:
+- Name: FinLit Ventures (the company); FinLit (the product). Website: https://finlitventures.com . Contact: contact@finlitventures.com
+- One line: Indian stock and mutual fund research platform.
+- Description (use as is, or cut at a sentence end to fit a limit): FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working. Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+- Founded: 2026, Jabalpur, Madhya Pradesh, India. Industry words: financial research, investment research, fintech.
+- The other profiles (for "links" fields): LinkedIn https://www.linkedin.com/company/finlitventures/ ; X https://x.com/FinLitVentures ; Instagram https://www.instagram.com/finlit.ventures/ ; YouTube https://www.youtube.com/@FinlitVentures ; Crunchbase https://www.crunchbase.com/organization/finlit-ventures ; Wellfound https://wellfound.com/company/finlit-ventures
+
+1. YOUTUBE (YouTube Studio > Customization > Basic info, for the channel @FinlitVentures; check the active channel first): record the channel name, description, links, contact email and country. Gaps to fill: description (THE FACTS' description), a link "Website" to https://finlitventures.com plus links to LinkedIn and X, contact email contact@finlitventures.com, country India (under Settings > Channel > Basic info). Do not change the channel name or handle.
+2. CRUNCHBASE (https://www.crunchbase.com/organization/finlit-ventures): record what the public page shows: name, short description, website, location, founded date, industries, social links, and any number of funds or companies it states. If anything is missing or wrong, use "Edit" / "Suggest an edit" (whichever Crunchbase offers) to fix only that, with THE FACTS. Record that the edit was submitted; Crunchbase may review it.
+3. LINKEDIN (company page, admin > Edit page): record the website, industry, company size, headquarters, founded year, specialties and the "Visit website" button. Fill only gaps: website https://finlitventures.com, founded 2026, headquarters Jabalpur, Madhya Pradesh, India, specialties "Stock research, Mutual fund research, Financial statements, Stock screener, Investor education". Industry and size: record only; ask me before changing.
+4. X (@FinLitVentures > Edit profile): record the website field and location. Fill only gaps: website https://finlitventures.com , location "Jabalpur, India". Do not change the name or bio.
+
+FINAL REPORT (plain text):
+- For each profile: what it showed before (each field), what you changed (before -> after), "saved" or "suggested, waiting for review", or "no change needed".
+- Anything you left for me ("ask the founder").
+- Anything that looked wrong or unexpected, word for word.
+```
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
