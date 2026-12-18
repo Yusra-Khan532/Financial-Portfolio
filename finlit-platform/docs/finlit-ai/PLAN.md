@@ -340,7 +340,8 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
-- [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
+- [ ] A6 government schemes and policy, part 1 built (task #825): `finlit/schemes.py`, 32 central schemes (PLI first) with ministry, purpose and NSE industries; each new PIB release linked to its scheme every evening (`gov-schemes`), outlay and period only from a release that states them; candidates for new schemes kept for a person; `GET /api/schemes` and FinLit AI's `get_government_schemes`. Open (part 2): links into each affected industry document ("Policy and regulation") and company answer, beneficiary companies where the government publishes them
+- [ ] A8 everything covered; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
