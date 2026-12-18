@@ -106,9 +106,10 @@ def split_of(companies: List[Dict[str, Any]], industry: str, by: str = "basic_in
     field = {"sector": "cls_sector", "industry": "cls_industry", "basic_industry": "basic_industry"}[by]
     groups: Dict[str, List[Dict[str, Any]]] = {}
     for c in companies:
+        # only a blank label is "Not classified": NSE reuses a name across levels (sector and industry "Construction", industry and basic
+        # industry "Cement & Cement Products"), and such a label is a real part of the split (A3 batch 1: Industrials lost Construction)
         lab = (c.get(field) or "").strip()
-        broad = {(c.get(k) or "").strip() for k in ("cls_macro", "cls_sector", "cls_industry") if k != field} | {industry, ""}
-        groups.setdefault(NOT_SPLIT if lab in broad else lab, []).append(c)
+        groups.setdefault(lab or NOT_SPLIT, []).append(c)
     real = [k for k in groups if k != NOT_SPLIT]
     if len(real) < 2:
         return None
