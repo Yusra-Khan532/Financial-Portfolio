@@ -1233,6 +1233,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
+    sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
@@ -2360,6 +2361,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 raise
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "ai-coverage":
+            from .ask import coverage
+            from .mf import record_run
+            res = await coverage.run(store)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str))
             return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
