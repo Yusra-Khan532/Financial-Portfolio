@@ -61,7 +61,13 @@ async function serve(demo, port) {   // build (demo or normal) and serve it with
   return url;
 }
 let base = (process.argv[2] || "").replace(/\/$/, ""), apiBase = (process.argv[3] || "").replace(/\/$/, "");
-if (/finlitventures\.com/i.test(base + apiBase)) { console.error("This audit runs against a local build only, never the live site."); process.exit(2); }
+// Local only: a given address must be this machine (the hostname is parsed, so no live or look-alike host can slip through).
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+for (const u of [base, apiBase].filter(Boolean)) {
+  let host = "";
+  try { host = new URL(u).hostname.toLowerCase(); } catch { /* not a URL: refused below */ }
+  if (!LOCAL_HOSTS.has(host)) { console.error(`This audit runs against a local build only, never the live site (got ${u}).`); process.exit(2); }
+}
 if (!base && pages.some((pg) => !pg[2]?.api)) base = await serve(true, 5197);
 if (!apiBase && pages.some((pg) => pg[2]?.api)) apiBase = await serve(false, 5196);
 const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
@@ -107,7 +113,8 @@ await browser.close();
 for (const s of servers) s.kill();
 
 // ---- the guard
-const baseline = fs.existsSync(BASELINE_FILE) ? JSON.parse(fs.readFileSync(BASELINE_FILE, "utf8")) : { pages: {} };
+let baseline = { pages: {} };   // read in one step (no exists-then-read race); a missing file = no baseline yet
+try { baseline = JSON.parse(fs.readFileSync(BASELINE_FILE, "utf8")); } catch (e) { if (e.code !== "ENOENT") throw e; }
 const failures = [], fixed = [];
 for (const [name] of pages) {
   const runs = results.filter((r) => r.page === name);
