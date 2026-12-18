@@ -88,7 +88,7 @@ def validate(data: Dict[str, Any]) -> List[str]:
             errors.append(f"{where}: its link host {host or '(none)'} is not official, the company's own site or (for a rating rationale) a "
                           f"SEBI-registered rating agency")
         q = str(f.get("quote") or "")
-        if q and isinstance(f.get("value"), (int, float)) and not _quote_has(q, f["value"], f.get("brackets")):
+        if q and isinstance(f.get("value"), (int, float)) and not _quote_has(q, f["value"], f.get("brackets"), str(f.get("measure") or "")):
             errors.append(f"{where}: its quote does not contain its value {f['value']}")
     for i, t in enumerate(data.get("totals") or []):
         # task #792: an official count or total of the whole industry (listed and unlisted), e.g. the RBI's count of commercial banks: the base of
@@ -99,30 +99,38 @@ def validate(data: Dict[str, Any]) -> List[str]:
                 errors.append(f"{where}: no {k}")
         if not isinstance(t.get("value"), (int, float)):
             errors.append(f"{where}: its value is not a number")
-        elif t.get("quote") and not _quote_has(str(t["quote"]), t["value"], t.get("brackets")):
+        elif t.get("quote") and not _quote_has(str(t["quote"]), t["value"], t.get("brackets"), str(t.get("measure") or "")):
             errors.append(f"{where}: its quote does not contain its value {t['value']}")
         if not _on(_host(t.get("link") or ""), OFFICIAL):
             errors.append(f"{where}: an industry total comes from an official host only (a regulator or industry body)")
     return errors
 
 
-def _numbers(quote: str, brackets_negative: bool = True) -> List[float]:
+def _numbers(quote: str, brackets_negative: bool = True, profit_measure: bool = True) -> List[float]:
     """Every number the quote shows, with its sign as written: "-696", "−1,697.8", "(59,051.92)" as in accounts and "a loss of 53" are
     negative; "Rs.1953", "152.180" and "2,43,124" read as written. A number inside a longer one (23456 in 1,23,456) is not one of them."""
     q = re.sub(r"(?<=\d),(?=\d)", "", quote).replace("\u2212", "-").replace("\u2013", "-")      # grouping removed; spaces kept (table cells)
     if brackets_negative:       # (59051.92) is -59051.92, as in accounts; a table whose brackets hold shares says so ("brackets": "share")
         q = re.sub(r"\(\s*(\d+(?:\.\d+)?)\s*\)", r"-\1", q)
-    q = re.sub(r"\b(loss(?:es)?(?: after tax| before tax)?(?: of)?\s+(?:Rs\.?\s*|₹\s*|INR\s*)?)(\d)", r"\1-\2", q, flags=re.I)   # a loss of 53
-    q = re.sub(r"\b((?:decrease|decreased|decline|declined|fall|fell|lower|down)\b[^\d\-]{0,40}?)(\d)", r"\1-\2", q, flags=re.I)   # decrease in X 4.32
+    if profit_measure:          # "a loss of 53" is a negative profit; "AT&C losses of 6.12%" is a loss ratio, not a profit
+        q = re.sub(r"\b((?:loss(?:es)?(?: after tax| before tax)?(?: of)?|negative)\s+(?:Rs\.?\s*|₹\s*|INR\s*)?)(\d)", r"\1-\2", q, flags=re.I)
+    # a change written as a fall: "fell by 4.3", "a decrease of 4.3", "Decrease in Overseas cargo 4.32" (never "declined to 1.8", a level)
+    q = re.sub(r"\b((?:decreased?|declined?|fell|fall(?:en)?)(?: by| of)?\s+(?:Rs\.?\s*|₹\s*)?)(\d)", r"\1-\2", q, flags=re.I)
+    q = re.sub(r"\b(decrease in [A-Za-z ]{1,30}?\s)(\d)", r"\1-\2", q, flags=re.I)
     q = q.replace("--", "-")
     nums = re.findall(r"(?<![\d.])-?\d+(?:\.\d+)?(?![\d])|(?<=[A-Za-z]\.)-?\d+(?:\.\d+)?(?![\d])", q)
     return [float(n) for n in nums]
 
 
-def _quote_has(quote: str, value: float, brackets: Optional[str] = None) -> bool:
+# a source table whose brackets hold shares ("(36.9)" of the total) or a second figure ("(13.54)" million TEUs beside the tonnes), not negatives
+BRACKETS_NOT_NEGATIVE = ("share", "figure")
+PROFIT_MEASURE = re.compile(r"profit|\bpat\b|^pat|income|earning|ebitda|margin|surplus|result", re.I)
+
+
+def _quote_has(quote: str, value: float, brackets: Optional[str] = None, measure: str = "net_profit") -> bool:
     """Does the exact quote show the figure with its sign (task #817: a sign that differs is refused)?"""
     v = float(value)
-    return any(abs(n - v) < 1e-9 for n in _numbers(quote, brackets != "share"))
+    return any(abs(n - v) < 1e-9 for n in _numbers(quote, brackets not in BRACKETS_NOT_NEGATIVE, bool(PROFIT_MEASURE.search(measure or ""))))
 
 
 def names(data: Optional[Dict[str, Any]]) -> List[str]:

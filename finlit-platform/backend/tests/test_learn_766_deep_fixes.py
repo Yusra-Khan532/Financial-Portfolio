@@ -310,11 +310,11 @@ def test_the_fact_builder_never_guesses_kpis_and_the_audit_warns_where_the_stand
 
 
 def test_a_listing_that_no_longer_trades_is_not_a_company_of_its_group():
-    """A3 batch 1 (18 Dec 2026): ICICI Securities (delisted 24 Mar 2025 into ICICI Bank) and Inox Wind Energy (merged into Inox Wind, 13 Jun 2025)
-    stayed on FinLit's list with a stale value and P/E. They are left out of the group altogether: counts, medians and sums."""
+    """A3 (18 Dec 2026): a listing left after a merger (ICICI Securities, Inox Wind Energy, J.B. Chemicals, Piramal Enterprises, ...) carries a
+    stale value and P/E: measures.GONE leaves it out of the group altogether, counts, medians and sums, in the nightly figures too."""
     from finlit.learn import figures
     gone = {e["symbol"] for e in measures.GONE}
-    assert {"ISEC", "IWEL"} <= gone and all(e["why"] and "http" in e["source"] for e in measures.GONE)
+    assert {"ISEC", "IWEL", "JBCHEPHARM", "PEL"} <= gone and all(e["why"] and "http" in e["source"] for e in measures.GONE)
     assert not gone & {e["leave_out"] for e in measures.OVERLAP}            # one rule per symbol
     rows = [{"symbol": "ANGELONE", "market_cap": 20000, "pe": 20.0, "ttm_net_profit": 1000},
             {"symbol": "ISEC", "market_cap": 30000, "pe": 15.0, "ttm_net_profit": 2000},

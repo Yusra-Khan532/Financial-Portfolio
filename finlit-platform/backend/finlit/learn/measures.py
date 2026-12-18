@@ -88,6 +88,24 @@ OVERLAP: List[Dict[str, str]] = [
      "why": "Bajaj Finserv is the holding company of Bajaj Finance (and of the Bajaj insurance companies): its consolidated results and its market "
             "value include Bajaj Finance's.",
      "source": "FinLit pack v44, financial services ('Holding company for Bajaj Finance and Bajaj insurance'); Bajaj Finserv's consolidated results"},
+    {"leave_out": "WAAREERTL", "inside": "WAAREEENER",
+     "why": "Waaree Renewable Technologies is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
+     "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: "
+               "https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"},
+    {"leave_out": "WAAREEINDO", "inside": "WAAREEENER",
+     "why": "Indosolar is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
+     "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: "
+               "https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"},
+    {"leave_out": "BAJAJHFL", "inside": "BAJFINANCE",
+     "why": "Bajaj Housing Finance is a subsidiary of Bajaj Finance (86.70% at 31 Mar 2026): Bajaj Finance's consolidated results include it.",
+     "source": "Bajaj Finance, consolidated financial statements FY26 (annual report 2025-26), page 22, note on the basis of consolidation: "
+               "'Bajaj Housing Finance Limited (BHFL) India 86.70% Subsidiary': "
+               "https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf"},
+    {"leave_out": "CHOLAHLDNG", "inside": "CHOLAFIN",
+     "why": "Cholamandalam Financial Holdings is the holding company of Cholamandalam Investment and Finance Company: its consolidated results and "
+            "its market value include Cholamandalam Investment's (and Cholamandalam MS General Insurance's).",
+     "source": "Cholamandalam Financial Holdings, audited results for the quarter and year ended 31 Mar 2026, page 7, note 2: 'Cholamandalam "
+               "Investment and Finance Company Limited (CIFCL) Subsidiary': https://files.cholamandalam.com/cholafhl/SE_Results_1_3970b422b9.pdf"},
     {"leave_out": "SADBHAV", "inside": "SADBHIN",
      "why": "Sadbhav Engineering holds 69.68% of Sadbhav Infrastructure Project, its road-assets subsidiary: Sadbhav Engineering's consolidated "
             "results and its market value include it, so in a group holding both the holding company is left out.",
@@ -113,24 +131,16 @@ OVERLAP: List[Dict[str, str]] = [
      "why": "NTPC Green Energy is NTPC's renewable arm, a subsidiary (NTPC's promoter group holds 89.01%): NTPC's consolidated results and its market "
             "value include NTPC Green Energy's.",
      "source": "FinLit shareholding data (promoter 89.01%, Sep 2026); NTPC's consolidated results; found by A3 batch 3 (task #810)"},
-    {"leave_out": "WAAREERTL", "inside": "WAAREEENER",
-     "why": "Waaree Renewable Technologies is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-     "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: "
-               "https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"},
-    {"leave_out": "WAAREEINDO", "inside": "WAAREEENER",
-     "why": "Indosolar is a subsidiary of Waaree Energies: Waaree Energies' consolidated results and market value include it.",
-     "source": "Waaree Energies' unaudited consolidated results, NSE, 27 Oct 2026, Annexure I page 7: "
-               "https://nsearchives.nseindia.com/corporate/WAAREE_27102026200856_OutcomeofBoardMeeting.pdf"},
-    {"leave_out": "BAJAJHFL", "inside": "BAJFINANCE",
-     "why": "Bajaj Housing Finance is a subsidiary of Bajaj Finance (86.70% at 31 Mar 2026): Bajaj Finance's consolidated results include it.",
-     "source": "Bajaj Finance, consolidated financial statements FY26 (annual report 2025-26), page 22, note on the basis of consolidation: "
-               "'Bajaj Housing Finance Limited (BHFL) India 86.70% Subsidiary': "
-               "https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf"},
-    {"leave_out": "CHOLAHLDNG", "inside": "CHOLAFIN",
-     "why": "Cholamandalam Financial Holdings is the holding company of Cholamandalam Investment and Finance Company: its consolidated results and "
-            "its market value include Cholamandalam Investment's (and Cholamandalam MS General Insurance's).",
-     "source": "Cholamandalam Financial Holdings, audited results for the quarter and year ended 31 Mar 2026, page 7, note 2: 'Cholamandalam "
-               "Investment and Finance Company Limited (CIFCL) Subsidiary': https://files.cholamandalam.com/cholafhl/SE_Results_1_3970b422b9.pdf"},
+    {"leave_out": "SNOWMAN", "inside": "GATEWAY",
+     "why": "Snowman Logistics is a subsidiary of Gateway Distriparks: Gateway's consolidated results and its market value include it.",
+     "source": "Gateway Distriparks' unaudited consolidated results for Jul-Sep 2026, pages 6 and 12 (Snowman Logistics Limited, Subsidiary "
+               "Company): https://www.gatewaydistriparks.com/Uploads/prospectus/2291pdctfile_Q2_FY_2026-27_FinancialResults.pdf; found by A3 "
+               "batch 5 (task #824)"},
+    {"leave_out": "RECLTD", "inside": "PFC",
+     "why": "REC is a subsidiary of Power Finance Corporation (its promoter, PFC, holds 52.63%): PFC's consolidated results and its market value "
+            "include REC's.",
+     "source": "FinLit shareholding data (REC's promoter holding 52.63%, Sep 2026) and the team's pack (PFC's group loan book and consolidated "
+               "profit); PFC's consolidated results; found by A3 batch 5 (task #824)"},
 ]
 # Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
@@ -150,6 +160,27 @@ GONE: List[Dict[str, str]] = [
      "source": "ICICI Bank, Annual Report 2025-26, consolidated notes, page 340 of the PDF ('ICICI Securities Limited has been delisted from stock "
                "exchanges on March 24, 2025 and became a wholly-owned subsidiary of the Bank'): "
                "https://www.icici.bank.in/content/dam/icicibank/managed-assets/docs/investor/annual-reports/2026/ICICI-BankAR2025-2026.pdf"},
+    {"symbol": "ACLGATI", "into": "ALLCARGO",
+     "why": "Allcargo Gati merged into Allcargo Logistics (effective 1 Nov 2025); Allcargo Logistics' results include its business since.",
+     "source": "Allcargo Logistics' outcome of the board meeting of 3 Nov 2026 (results for Jul-Sep 2026), page 8, note 8: 'AGL merged into the "
+               "Company with effect from November 01, 2025': "
+               "https://www.allcargologistics.com/cms/quarterly-earning-reports/November2026/gbu01AvhwxonYncMEaG5.pdf; found by A3 batch 5 (task #824)"},
+    {"symbol": "PEL", "into": "PIRAMALFIN",
+     "why": "Piramal Enterprises merged into Piramal Finance (effective 16 Sep 2025; record date 23 Sep 2025, from which it stopped trading).",
+     "source": "Piramal Finance's Regulation 51 intimation of 16 Sep 2025 ('PEL is merged with the Company and dissolved without being wound up'): "
+               "https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/composite-scheme-of-arrangement-2024/regulation-51-disclosure-effective-date-pfl-s.pdf"},
+    {"symbol": "GSPL", "into": "GUJGASLTD",
+     "why": "Gujarat State Petronet was amalgamated into Gujarat Gas (now Gujarat Energy) under the composite scheme, effective 1 May 2026; its "
+            "shares were suspended from trading from 12 May 2026.",
+     "source": "GSPL's letter to its shareholders of 30 Apr 2026, filed with BSE, page 3 ('trading in the equity shares of the GSPL shall be "
+               "suspended with effect from May 12, 2026'): https://www.bseindia.com/xml-data/corpfiling/AttachHis/6e123e66-6b6a-4a97-bd27-ddcfa9b1cd7f.pdf; "
+               "effective date: Gujarat Gas' letter of 1 May 2026: https://www.bseindia.com/xml-data/corpfiling/AttachHis/897e38a9-2666-498b-8ba7-cb70badbfea8.pdf"},
+    {"symbol": "JBCHEPHARM", "into": "TORNTPHARM",
+     "why": "J.B. Chemicals & Pharmaceuticals was amalgamated into Torrent Pharmaceuticals and dissolved (effective 8 Jul 2026; record date for the "
+            "share swap 17 Jul 2026); its results stop at Jan-Mar 2026 and Torrent's carry the business.",
+     "source": "J.B. Chemicals' disclosure to BSE and NSE, 8 Jul 2026, page 2 ('the Scheme has become effective today i.e., 8th July, 2026 ... JB "
+               "Chemicals stands amalgamated into and with Torrent Pharma and dissolved without being wound up'): "
+               "https://jbpharma.com/download/disclosure-of-material-event-effective-date-of-amalgamation-08-07-2026/"},
 ]
 
 
