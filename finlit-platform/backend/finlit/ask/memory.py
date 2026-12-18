@@ -416,15 +416,42 @@ async def count(pool, user_id: str) -> int:
                                        user_id, RETENTION_DAYS) or 0)
 
 
-async def list(pool, user_id: str, limit: int = 50) -> Dict[str, Any]:  # noqa: A001 - the name the design gives it
-    """The member's questions, newest first (rows past 180 days are deleted first), and how many are kept."""
+def _like(q: str) -> str:
+    """A search text as a LIKE pattern that matches it literally (% and _ are not wildcards here)."""
+    return "%" + re.sub(r"([\\%_])", r"\\\1", " ".join(q.split())[:100]) + "%"
+
+
+async def list(pool, user_id: str, limit: int = 50, q: str = "") -> Dict[str, Any]:  # noqa: A001 - the name the design gives it
+    """The member's questions, newest first (rows past 180 days are deleted first), and how many are kept. Task #781 (D18): `q` searches the
+    member's past chats: the question, the subject and the key lines of the answer (case-insensitive, the words as written); `matched` says how
+    many of them match. Only the member's own rows, as always."""
     limit = max(1, min(int(limit), MAX_ROWS))
+    q = " ".join((q or "").split())
     async with pool.acquire() as conn:
         await conn.execute("DELETE FROM ai_question_memory WHERE user_id = $1 AND asked_at < now() - make_interval(days => $2)", user_id, RETENTION_DAYS)
-        rows = await conn.fetch("SELECT id, asked_at, topic_key, subject_kind, subject_id, intent, question FROM ai_question_memory "
-                                "WHERE user_id = $1 ORDER BY asked_at DESC, id DESC LIMIT $2", user_id, limit)
+        if q:
+            pat = _like(q)
+            rows = await conn.fetch("SELECT id, asked_at, topic_key, subject_kind, subject_id, intent, question, points FROM ai_question_memory "
+                                    "WHERE user_id = $1 AND (question ILIKE $3 OR subject_id ILIKE $3 OR points::text ILIKE $3) "
+                                    "ORDER BY asked_at DESC, id DESC LIMIT $2", user_id, limit, pat)
+            matched = await conn.fetchval("SELECT count(*) FROM ai_question_memory WHERE user_id = $1 AND "
+                                          "(question ILIKE $2 OR subject_id ILIKE $2 OR points::text ILIKE $2)", user_id, pat)
+        else:
+            rows = await conn.fetch("SELECT id, asked_at, topic_key, subject_kind, subject_id, intent, question FROM ai_question_memory "
+                                    "WHERE user_id = $1 ORDER BY asked_at DESC, id DESC LIMIT $2", user_id, limit)
+            matched = None
         n = await conn.fetchval("SELECT count(*) FROM ai_question_memory WHERE user_id = $1", user_id)
-    return {"items": [_row(r) for r in rows], "count": int(n or 0)}
+    items = []
+    for r in rows:
+        item = _row(r)
+        if q:                                          # the key line that matched, so the member sees why the chat was found
+            pts = r["points"]
+            pts = json.loads(pts) if isinstance(pts, str) else (pts or [])
+            hit = next((p for p in pts if isinstance(p, str) and q.lower() in p.lower()), None)
+            if hit:
+                item["match"] = hit[:160]
+        items.append(item)
+    return {"items": items, "count": int(n or 0), **({"q": q, "matched": int(matched or 0)} if q else {})}
 
 
 async def clear(pool, user_id: str) -> int:
