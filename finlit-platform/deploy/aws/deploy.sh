@@ -274,6 +274,16 @@ app_limit_mb() {  # the website container's memory ceiling in MB: APP_MEM_LIMIT 
 
 handoff_need_mb() { echo $(( $(app_limit_mb) + ${HANDOFF_RESERVE_MB:-300} )); }   # app-b's whole ceiling plus a reserve
 
+# 18 Dec 2026: swap is not room to run in. With 2 GB of swap, memory + swap passed the check above even with under 200 MB of RAM free (01:00 UTC,
+# Prism's night run): app-b ran from swap, the disk was busy 99% of the time, the restarted app did not answer in time, both website containers stayed
+# up (both builds answered by turns) and every job's database call timed out. So the RAM alone (MemAvailable) must also hold HANDOFF_RAM_MB
+# (default 400, what a starting website container takes); with less, the in-place restart below is used, as for too little memory and swap.
+ram_mb() {   # RAM the server has free now (MemAvailable), in MB (empty when it cannot be read)
+  [ -r "${MEMINFO:-/proc/meminfo}" ] || return 0
+  awk '/^MemAvailable:/ {print int($2 / 1024)}' "${MEMINFO:-/proc/meminfo}"
+}
+handoff_ram_mb() { local v; v="$(envval HANDOFF_RAM_MB 2>/dev/null)"; v="${HANDOFF_RAM_MB:-$v}"; case "$v" in ''|*[!0-9]*) echo 400 ;; *) echo "$v" ;; esac; }
+
 retire_b() {  # app-b finishes the requests it is answering (stop_grace_period) and goes; only called once `app` answers
   [ -n "$(svc_cid app-b)" ] || return 0
   drain app-b
@@ -283,7 +293,7 @@ retire_b() {  # app-b finishes the requests it is answering (stop_grace_period) 
 }
 
 handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the current settings, and visitors never met a closed door on the way
-  local want free need
+  local want free need ram ram_need
   want="$(image_id "$IMAGE:current")"
   if ! svc_up app || { [ -n "$(svc_cid app-b)" ] && ! ping_in app; }; then
     # nothing to keep serving from `app` (a new server; it was stopped; or a handover failed at step 2 and app-b is the one serving): (re)start it.
@@ -303,13 +313,20 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
     return 0
   fi
   info "app runs build ${have_img:7:12} with settings ${have_hash:0:12}; wanted: build ${want:7:12} with settings ${wanted_hash:0:12}${1:+ ($1)}"
-  free="$(free_mb)"; need="$(handoff_need_mb)"
-  if [ -n "$free" ] && [ "$free" -lt "$need" ]; then
-    info "WARNING: only ${free} MB of memory and swap are free, under the ${need} MB a second website container needs (its $(app_limit_mb) MB ceiling + ${HANDOFF_RESERVE_MB:-300} MB):"
+  free="$(free_mb)"; need="$(handoff_need_mb)"; ram="$(ram_mb)"; ram_need="$(handoff_ram_mb)"
+  if { [ -n "$free" ] && [ "$free" -lt "$need" ]; } || { [ -n "$ram" ] && [ "$ram" -lt "$ram_need" ]; }; then
+    if [ -n "$free" ] && [ "$free" -lt "$need" ]; then
+      info "WARNING: only ${free} MB of memory and swap are free, under the ${need} MB a second website container needs (its $(app_limit_mb) MB ceiling + ${HANDOFF_RESERVE_MB:-300} MB):"
+    else
+      info "WARNING: only ${ram} MB of RAM is free, under the ${ram_need} MB a second website container needs to run outside swap (HANDOFF_RAM_MB):"
+    fi
     info "         no app-b; restarting app in place, so visitors wait (Caddy holds their requests) until it answers"
     dc up -d --no-deps --no-build --force-recreate app || return 1
     wait_app app || return 1
     record_settings
+    # an app-b left by an earlier handover cut off at step 2 (18 Dec 2026: it stayed up for hours next to app, on a server already short of RAM) goes
+    # too, once app answers on this build
+    if [ -n "$(svc_cid app-b)" ]; then sleep "$HANDOFF_SETTLE_S"; retire_b; fi
     return 0
   fi
   say "Zero-downtime handover, step 1 of 3: app-b starts on the new build; app keeps serving every visitor${free:+ ($free MB of memory and swap free, $need MB needed)}"
