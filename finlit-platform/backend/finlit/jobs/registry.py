@@ -341,6 +341,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 LIMIT_POLICY: Dict[str, str] = {
     "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
+    "promise-tracker": "deadline: starts no new company after --max-minutes 10 (limit 20) and records what it checked; database reads and one transaction per company",
     "ask-cards": "deadline: builds no new card after --max-minutes 20 (limit 30) and records what it built; 500 questions, each read against the Glossary and the Learn library in memory and at most two small database reads; measured 4 s for 500 questions on a copy of the full library",
     "ai-h2h-check": "fixed: ends in a second when the set is not due; when due, one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 19 minutes for 13 prompts and 38 for all 26 (limit 45); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
@@ -674,6 +675,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "memory and the Learn question log, counted by their words, topped up from the team's question bank), each given its card from the "
                  "Glossary and the Learn docs for the Free and the paid Learn tier, kept in Redis (ask:card:*) for 36 hours; no model, no outside "
                  "service; the share answered and the cards by kind at /api/mf/status (run:build-ask-cards)"),
+        # task #839 (FinLit AI plan D3): the management promise tracker, from the checked call-transcript articles and the stored results; light,
+        # database only (no model, no provider)
+        Job("promise-tracker", ("build-promises", "--max-minutes", "10"), cls="light", priority=74, max_runtime_min=20, weight_mb=200,
+            stall_min=10, windows=(W("NIGHT", 20),), sla=Sla("hours", 48), catchup=True, max_attempts=3, probe="promise-tracker", min_gap_min=60,
+            what="FinLit AI's promise tracker (task #839, docs/finlit-ai/PLAN.md D3): each guidance or margin point of the checked call-transcript "
+                 "articles read by rules as a claim (measure, range, period) and checked against the company's reported quarters, into promise_claims; "
+                 "no model; the counts at /api/mf/status (run:build-promises)"),
         Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=250,
             stall_min=20, daily_at=(13, 10), day_rule=_sunday, sla=Sla("hours", 192), catchup=True, max_attempts=3,
             what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
