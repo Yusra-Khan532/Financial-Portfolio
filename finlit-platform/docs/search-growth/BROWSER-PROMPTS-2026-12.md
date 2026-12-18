@@ -1602,6 +1602,19 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P1-E report (18 Dec 2026, 08:56–09:08 IST), read only; only "Test live URL" was used:*
+    - **HTTPS:** 0 non-HTTPS URLs ("Good job! No issues detected in the last 90 days"), 21 HTTPS examples, last updated 17 Dec. The P1-C note "Page is not served over HTTPS" on /learn pages could not be reproduced; it is closed.
+    - **Sitemaps:** one sitemap, https://finlitventures.com/sitemap.xml: Success, last read 17 Dec, 11,379 pages found.
+      - The "Temporary processing error" appears only in URL Inspection's Sitemaps field. It changed between lookups of the same page (sitemap.xml at 08:57, the error at 09:02), so it is Google's display, not a sitemap fault.
+    - **What Google renders for a soft-404 stock page:**
+      - /stocks/539149 and /stocks/TALBROAUTO render "This report is unavailable right now / Please try again in a moment." with no company numbers. The tab title shows only the code ("539149 research · FinLit"), although the meta description names the company.
+      - In both, the main data call /api/stocks/<code> fails in Google's renderer ("Other error", which usually means a time-out). On /stocks/TCS that call loads and the full report renders; only 16 side calls fail.
+      - No resource is blocked by robots.txt, and the page answers 200.
+      - In a normal browser /stocks/539149 waited 30+ s on "Contacting the data provider…".
+      - This confirms task #758's cause: uncached companies take too long to load, and the app then swaps the page for an error state. The fix keeps the page's server-built content when that call fails or is slow, and puts the company's name in the title.
+    - **Unexpected:** at 08:57–08:58 IST the live tests of /stocks/539149 and /stocks/TCS both returned "Server error (5xx)". They fetched fine from 09:00, during the server's memory-pressure spell (#720).
+
+
 ### P5-H. YouTube description under 1,000 characters, and X birth date visibility
 
 Given on 18 Dec 2026 after P5-G.
