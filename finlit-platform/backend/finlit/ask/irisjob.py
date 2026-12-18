@@ -82,7 +82,16 @@ async def has_work(store) -> bool:
     """The supervisor's probe: the set is due and nothing else is asking. The job then starts within the probe's gap, at any hour, so a changed set
     is asked again the same day (the clock alone gave it one try a night, and a try that found the Console busy counted as that night's run)."""
     ok, _ = await due(store.pool)
-    return ok and not await busy(store.pool)
+    # B8 (task #799): the set is 100 prompts (about an hour of answers through the site's own question path), so a run starts only in the quiet
+    # hours, 21:30 to 08:30 IST (the 2 GB rule: nothing heavy in market hours); a changed set waits for the evening, not for a week
+    return ok and quiet_hours() and not await busy(store.pool)
+
+
+def quiet_hours(now: Optional[datetime] = None) -> bool:
+    from .service import IST
+    t = (now or datetime.now(timezone.utc)).astimezone(IST)
+    m = t.hour * 60 + t.minute
+    return m >= 21 * 60 + 30 or m < 8 * 60 + 30
 
 
 async def admin_ctx(pool):
@@ -199,7 +208,7 @@ async def public(pool) -> Dict[str, Any]:
     out["prompts"] = [{k: p[k] for k in ("qid", "question", "group", "task", "wording", "baseline", "verdict", "score", "change", "notes")}
                       for p in b["prompts"]]
     out["totals"] = {"now": b["now"], "baselineSame": b["baselineSame"], "better": b["better"], "worse": b["worse"], "groups": b["groups"],
-                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}}
+                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"]}
     return out
 
 
