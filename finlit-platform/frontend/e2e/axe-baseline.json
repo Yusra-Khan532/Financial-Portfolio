@@ -27,10 +27,7 @@
     "news-journal": [],
     "global-desk": [],
     "calculators": [],
-    "sip-calculator": [
-      "aria-valid-attr-value",
-      "scrollable-region-focusable"
-    ],
+    "sip-calculator": [],
     "plans": [
       "aria-required-children"
     ],
