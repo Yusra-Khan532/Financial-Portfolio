@@ -200,7 +200,23 @@ def census(top: int = CENSUS_TOP) -> Dict[str, Any]:
     for 3.5 million live blocks, measured; once an hour. Strings, bytes and numbers are not tracked by the collector and are not counted."""
     import gc
     from collections import Counter
-    objs = gc.get_objects()
+    frozen = gc.get_freeze_count()
+    if frozen:
+        # The website freezes what is alive after its start and every 10 minutes (looplag.py), and gc.get_objects() does not list frozen objects:
+        # what was made since is collected first (short: frozen objects are not walked), then, with the collector off, everything is listed and
+        # frozen again, so the freeze is as it was and no collection walks the whole heap.
+        gc.collect()
+        enabled = gc.isenabled()
+        gc.disable()
+        try:
+            gc.unfreeze()
+            objs = gc.get_objects()
+        finally:
+            gc.freeze()
+            if enabled:
+                gc.enable()
+    else:
+        objs = gc.get_objects()
     try:
         counts: Counter = Counter(type(o) for o in objs)
         size: Dict[type, List[int]] = {}
@@ -219,7 +235,7 @@ def census(top: int = CENSUS_TOP) -> Dict[str, Any]:
     for t, n in counts.most_common(top):
         got = size.get(t) or [0]
         rows.append({"type": f"{t.__module__}.{t.__qualname__}", "n": n, "mb": round(n * (sum(got) / len(got)) / MB, 1)})
-    return {"tracked": tracked, "types": rows, "uncollected": len(gc.garbage), "gcCounts": list(gc.get_count())}
+    return {"tracked": tracked, "frozen": frozen, "types": rows, "uncollected": len(gc.garbage), "gcCounts": list(gc.get_count())}
 
 
 def snapshot(now: Optional[float] = None, with_census: bool = True) -> Dict[str, Any]:
