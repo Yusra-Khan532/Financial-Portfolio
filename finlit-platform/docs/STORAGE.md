@@ -121,6 +121,7 @@ Every change to what the server keeps is written here: what changed, what was re
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
+| `doc_kpis_local` (migration 294): each document's KPIs read by rules (no model), its check report and its comparison with the model's values | new table; one row per document of the five industries, a few KB each (estimate); never pruned | the database | drop the table and the job |
 | `doc_articles_local` (migration 288): each kept document's article written from its own sentences (no model), its check report and its comparison with the model's article | new table; one row per kept document (about 7,000 today), a few KB each (estimate); never pruned | the database | drop the table and the job |
 
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):

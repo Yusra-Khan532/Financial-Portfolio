@@ -1237,6 +1237,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
     p_la.add_argument("--max-minutes", type=float, default=15.0, help="start no new document after this many minutes")
     p_la.add_argument("--limit", type=int, default=400, help="documents written in this run")
+    p_lk = sub.add_parser("read-local-kpis", help="industry KPIs without an outside model (FinLit AI plan F3; finlit/ask/kpis_local.py): each document read by rules, compared with the model's values")
+    p_lk.add_argument("--max-minutes", type=float, default=15.0, help="start no new document after this many minutes")
+    p_lk.add_argument("--limit", type=int, default=300, help="documents read in this run")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
@@ -2380,6 +2383,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await articles_local.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "read-local-kpis":
+            from .ask import kpis_local
+            from .mf import record_run
+            try:
+                res = await kpis_local.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
