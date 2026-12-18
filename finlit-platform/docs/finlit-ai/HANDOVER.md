@@ -60,6 +60,7 @@ Late reports (13:13 to 13:19 UTC):
 - **B7 session, 13:21 UTC:** it fixed #1756 (bdf484f) and #1793 (be198ca), each merged with main, and fixed #1807's test plus its merge
   with main. It said it would start D8 Hindi, but was told to stop: D8 belongs to the C2 session (`claude/819-hindi`, migration 299).
   It was told to fix the conflicts on #1803, #1805, #1781, #1800, #1802, #1809, #1823 and #1860 instead.
+- **D8 part 2 (Hindi)**, from the C2 session: PR #1868 (`claude/819-hindi`, built on main, migration 299). 63 tests pass. Its switch `hindi` stays off until the 50-line read. It needs the owner's approval by number.
 - **D11 (#850)** is in PR #1867, built on #1820. It uses migration 305, and its switch `ask_no_meter` ships OFF. It needs the owner's
   approval by number. Two things to check:
   1. The test `test_leadership::test_weekly_run_then_api` fails after `test_own_writer_814.py` on #1820's head. The cause is the
