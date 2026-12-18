@@ -102,6 +102,7 @@ def test_a_figure_carries_its_sign_as_the_source_writes_it():
     assert not _quote_has("1,23,456", 23456)
     assert _quote_has("Bank borrowings 18.8 16.3 (38.6) (37.2) (36.9)", 36.9, "share")
     assert not _quote_has("Bank borrowings 18.8 16.3 (38.6) (37.2) (36.9)", 36.9)
+    assert _quote_has("2024 -25 254.51 50.18 19.73 150.13 193.52 (13.54) 186.79", 13.54, "figure")
     data = {"companies": [{"key": "x", "name": "X Ltd", "what": "Makes things.", "ownership": ["private"]}],
             "figures": [{"company": "x", "measure": "net_loss", "label": "Loss", "period": "FY26", "unit": "₹ Cr", "value": 53,
                          "source_kind": "rating_rationale", "link": "https://www.careratings.com/a.pdf", "quote": "a loss of 53"}]}
