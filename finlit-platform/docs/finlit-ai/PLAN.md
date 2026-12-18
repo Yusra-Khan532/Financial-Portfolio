@@ -17,6 +17,7 @@ current in the same pull request as each step. How FinLit AI works today is in `
   should be covered in pipeline so data could cover everything in very best way." (steps A6, A7, A8, D13)
 - "Reverse engineering the multi-bag AI's system … and then compare to ours, in which manner we are best and where we are falling": a
   comparison from public pages only (18 Dec) gave steps A9, B8 and D14.
+- The team (18 Dec): "Try to inbuilt every aspect for each sector, industry, sub industry etc" (step A11).
 - "Make also the very best plan according to it that our Finlit AI should not be behind in any case": the "Never behind" table below.
 
 ## Rules that hold for every step
@@ -88,6 +89,30 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   tables: companies, filings, KPIs, shareholding, deals, corporate actions, results calendar, sectors, economy, schemes, world, funds, ETFs, IPOs,
   the member's own data), each checked three ways: can FinLit AI read it (a tool or the search)? is it in a document? is it fresh (its job's last
   run)? Shown as a coverage table on the scorecard; every gap becomes its own task until none is left. Run again monthly.
+- **A11. Every aspect at every level** (the team's suggestion of 18 Dec: "Try to inbuilt every aspect for each sector, industry, sub
+  industry etc"): one aspect map that every deep document, at every level, is built and audited against.
+  1. *The aspects* (36, in 9 groups; each with what it means, where its figures come from, the section that holds it):
+     shape (what the businesses do, value chain from input to customer, sub-industries and their weights, organised against unorganised,
+     concentration and market shares); demand (end markets and segments, market size and growth from official data, exports and imports,
+     seasonality, cyclicality and past cycles); supply and costs (capacity and its use, raw materials and input costs with their official price
+     series, energy, labour, logistics, pricing power); money (business model, unit economics, margins over five years, working capital and cash
+     conversion, capital spending, debt); the latest results (the quarter, five quarters, who grew and who fell, management's own words, quoted);
+     players (the leaders, mid-size and new listings, market-share moves, deals, mergers, demergers and IPOs, ownership by promoters, FIIs, DIIs
+     and funds, insider and SAST trades); outside forces (policy and regulation, government schemes, taxes and duties, the world: global prices,
+     demand and peers, currency, rates); valuation and market (valuation against history and peers, the sector index and its breadth, fund
+     flows); what is changing (technology and disruption, sustainability and ESG disclosures, risks and who is most exposed, what to watch next
+     with dates).
+  2. *By level*: an economy (macro) document covers the whole economy's aspects and how each sector stands; a sector document compares its
+     industries on every aspect (where value, growth, margins and risks sit inside the sector, rotation); an industry document is the current
+     standard plus the missing aspects; a sub-industry document goes deepest on its own KPIs and players and links up to its industry, never
+     repeating it. Each level has its own template in STANDARD.md.
+  3. *By family*: about 20 industry families (banks, NBFCs, insurance, IT services, pharma, autos, auto parts, cement, metals, oil and gas,
+     power, telecom, FMCG, retail, real estate, capital goods, chemicals, textiles, media, logistics, travel and hotels, agri), each with its
+     own aspects and KPIs (the A2 measures, extended to every family), so a bank document never asks for "capacity" and a cement document never
+     for "CASA".
+  4. *Proof*: the audit checks every applicable aspect is present with its evidence, or says "not applicable" or "no data yet" with the
+     reason, never silently missing; each document's aspect coverage (target 100%) and its gaps on the scorecard; the 5 pilot reports re-checked
+     and filled first; every A3 batch built to it from the start.
 - **A9. Official alternate data** (from the public comparison of 18 Dec): UPI volumes (NPCI), vehicle registrations (VAHAN), GST collections
   (GSTN / Finance Ministry), mutual fund flows (AMFI), each from its official page with its link and date, stored by month, in the economy
   documents and readable by FinLit AI; linked to the industries each one describes (vehicles to autos, UPI to payments and banks).
@@ -160,7 +185,7 @@ rows land (B8 for the answers, the whole table for the rest). Dates are targets,
 | Area | Them (public) | FinLit today | Target: ahead | Steps | Check by |
 |---|---|---|---|---|---|
 | Filing feed | ~30,000 announcements a month, one AI line each | FinEdge feeds announcements; it ends 20 Dec 2026; the data platform's copy is not measured | every announcement of every listed company, measured daily; a one-line summary and kind for each, within the hour; page-checked articles for results, decks and calls (they have no pages) | C0, C5, C2 | C0 20 Dec; C5 31 Dec |
-| Sector reports | 257, monthly, figures fixed, no citations, 52 stale | 5 deep, audited, live figures | all 227 industries deep and audited, plus 41 economy, 7 index and 45 tool docs (320), every figure live, nightly facts | A3 (two sessions, split by market value), C1, C3 | 227 by 10 Jan 2027 |
+| Sector reports | 257, monthly, figures fixed, no citations, 52 stale | 5 deep, audited, live figures | every aspect at every level (A11), all 227 industries deep and audited, plus 41 economy, 7 index and 45 tool docs (320), every figure live, nightly facts | A11, A3 (two sessions, split by market value), C1, C3 | 227 by 10 Jan 2027 |
 | Company documents | stock pages, concall pages | company pages, concall monitor, no AI document | one audited document per listed company with data (~2,000), from facts, KPIs and checked articles | A4 | top 500 by 31 Jan |
 | Answers (head-to-head) | Iris 12 pass of 26 (6 Dec) | FinLit 7 of 26 (6 Dec, before B1-A5) | more passes than Iris on the 26 and on a 100-prompt set, re-run nightly on the scorecard | B8, D9 | 24 Dec |
 | Never failing | not described | stand-in engine only | no dead end; drill every night with all outside engines off | B7 | 24 Dec |
@@ -191,7 +216,7 @@ New steps from this table (each its own task and pull request, like every step):
 - **D18. Memory and history**: the facts FinLit AI keeps about the member, shown and editable; search over past chats.
 
 ## Order of work (each its own task and pull request)
-A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → C0 (urgent) → B7 → B8 → E1 → A8 → A6 → A7 → A9 → A10 → D13 → C5 → D16 → D17 → D18 → D15 → A3 (batches, alongside) → D2 → D3 →
+A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → C0 (urgent) → B7 → B8 → A11 (before the A3 batches) → E1 → A8 → A6 → A7 → A9 → A10 → D13 → C5 → D16 → D17 → D18 → D15 → A3 (batches, alongside) → D2 → D3 →
 D5 → A4 → D14 → C3 → C4 → B5 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Since 18 Dec several sessions build in parallel, each with
 its own queue; the order above is the priority when a session takes its next step. Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
 asked for again on the task when a measurement shows it is needed.
@@ -231,6 +256,7 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] B7 never a dead end (task #771)
 - [ ] C0 the filing feed after FinEdge (urgent)
+- [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
