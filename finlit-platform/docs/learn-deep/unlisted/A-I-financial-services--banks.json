@@ -1,0 +1,268 @@
+{
+ "doc_id": "A-I-financial-services--banks",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "hsbc_india",
+   "name": "The Hongkong and Shanghai Banking Corporation Limited – India Branches",
+   "cin": null,
+   "basic_industry": "Foreign Bank",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "The Hongkong and Shanghai Banking Corporation Limited (Hong Kong SAR), part of HSBC Holdings plc",
+   "what": "Runs HSBC's banking business in India through the branches of its Hong Kong-incorporated bank, lending to companies and taking deposits.",
+   "aliases": [
+    "HSBC India",
+    "HSBC – India Branches",
+    "HSBC India Branches"
+   ],
+   "site": "hsbc.co.in"
+  },
+  {
+   "key": "saraswat",
+   "name": "Saraswat Co-operative Bank Limited",
+   "cin": null,
+   "basic_industry": "Co-operative Bank",
+   "ownership": [
+    "cooperative"
+   ],
+   "parent": null,
+   "what": "A multi-state urban co-operative bank, owned by its members, that takes deposits from and lends to the public.",
+   "aliases": [
+    "Saraswat Bank",
+    "Saraswat Co-operative Bank"
+   ],
+   "site": "saraswat.bank.in"
+  },
+  {
+   "key": "ippb",
+   "name": "India Post Payments Bank Limited",
+   "cin": "U74999DL2016GOI304561",
+   "basic_industry": "Payments Bank",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (Department of Posts)",
+   "what": "A payments bank wholly owned by the Government of India that offers savings accounts and payments through the post office network; it may take deposits but not lend.",
+   "aliases": [
+    "India Post Payments Bank",
+    "IPPB"
+   ],
+   "site": "ippbonline.bank.in"
+  }
+ ],
+ "figures": [
+  {
+   "company": "hsbc_india",
+   "measure": "deposits",
+   "label": "Deposits, as at 31 Mar 2026 (₹2,49,193 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 2491933574,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Deposits 3 2,491,933,574 2,233,778,582"
+  },
+  {
+   "company": "hsbc_india",
+   "measure": "advances",
+   "label": "Advances, as at 31 Mar 2026 (₹1,54,998 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 1549980831,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Advances 9 1,549,980,831 1,382,778,219"
+  },
+  {
+   "company": "hsbc_india",
+   "measure": "interest_earned",
+   "label": "Interest earned, FY26 (₹23,683 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 236833432,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Interest earned 13 236,833,432 234,140,804"
+  },
+  {
+   "company": "hsbc_india",
+   "measure": "net_profit",
+   "label": "Net profit for the year, FY26 (₹6,608 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 66081691,
+   "unit": "rupees thousand",
+   "source_kind": "annual_report",
+   "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
+   "page": 5,
+   "quote": "Net profit for the year 66,081,691 61,768,605"
+  },
+  {
+   "company": "saraswat",
+   "measure": "deposits",
+   "label": "Deposits, as at 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 64161.19,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Deposits 64,161.19 55,481.27 15.64"
+  },
+  {
+   "company": "saraswat",
+   "measure": "advances",
+   "label": "Advances, as at 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 42464.35,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Advances 42,464.35 36,332.80 16.88"
+  },
+  {
+   "company": "saraswat",
+   "measure": "total_income",
+   "label": "Total income, FY26",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 5602.98,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Total Income 5,602.98 5,064.53 10.63"
+  },
+  {
+   "company": "saraswat",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 494.18,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.saraswat.bank.in/Assets/358077_Saraswat_AR%202026%20High%201_11092026_0358.pdf",
+   "page": 16,
+   "quote": "Profit after Tax carried to Balance Sheet 494.18 518.25 -4.64"
+  },
+  {
+   "company": "ippb",
+   "measure": "deposits",
+   "label": "Total deposits, as at 31 Mar 2025",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 19345.23,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://ippbonline.bank.in/documents/d/ippb/annual-report-2024-25-english",
+   "page": 38,
+   "quote": "Total Deposits 19,345.23 11,552.19"
+  },
+  {
+   "company": "ippb",
+   "measure": "total_income",
+   "label": "Total income, FY25",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 2148.12,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://ippbonline.bank.in/documents/d/ippb/annual-report-2024-25-english",
+   "page": 38,
+   "quote": "Total Income 2,148.12 1,265.29"
+  },
+  {
+   "company": "ippb",
+   "measure": "net_profit",
+   "label": "Net profit, FY25",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 133.85,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://ippbonline.bank.in/documents/d/ippb/annual-report-2024-25-english",
+   "page": 38,
+   "quote": "Net Profit/Net Loss for the year 133.85 34.23"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "commercial_banks",
+   "label": "Commercial banks in India (scheduled and non-scheduled)",
+   "period": "end-March 2025",
+   "value": 139,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+   "page": null,
+   "quote": "Out of these 139 commercial banks, 135 were classified as scheduled banks, while four were non-scheduled."
+  },
+  {
+   "measure": "public_sector_banks",
+   "label": "Public sector banks",
+   "period": "end-March 2025",
+   "value": 12,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+   "page": null,
+   "quote": "At end-March 2025, India's commercial banking sector consisted of 12 public sector banks (PSBs), 21 private sector banks (PVBs), 44 foreign banks (FBs), 11 small finance banks (SFBs), six payments banks (PBs), 43 regional rural banks (RRBs), and two local area banks (LABs)."
+  },
+  {
+   "measure": "private_sector_banks",
+   "label": "Private sector banks",
+   "period": "end-March 2025",
+   "value": 21,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+   "page": null,
+   "quote": "At end-March 2025, India's commercial banking sector consisted of 12 public sector banks (PSBs), 21 private sector banks (PVBs), 44 foreign banks (FBs), 11 small finance banks (SFBs), six payments banks (PBs), 43 regional rural banks (RRBs), and two local area banks (LABs)."
+  },
+  {
+   "measure": "foreign_banks",
+   "label": "Foreign banks",
+   "period": "end-March 2025",
+   "value": 44,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+   "page": null,
+   "quote": "At end-March 2025, India's commercial banking sector consisted of 12 public sector banks (PSBs), 21 private sector banks (PVBs), 44 foreign banks (FBs), 11 small finance banks (SFBs), six payments banks (PBs), 43 regional rural banks (RRBs), and two local area banks (LABs)."
+  },
+  {
+   "measure": "small_finance_banks",
+   "label": "Small finance banks",
+   "period": "end-March 2025",
+   "value": 11,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+   "page": null,
+   "quote": "At end-March 2025, India's commercial banking sector consisted of 12 public sector banks (PSBs), 21 private sector banks (PVBs), 44 foreign banks (FBs), 11 small finance banks (SFBs), six payments banks (PBs), 43 regional rural banks (RRBs), and two local area banks (LABs)."
+  },
+  {
+   "measure": "regional_rural_banks",
+   "label": "Regional rural banks",
+   "period": "end-March 2025",
+   "value": 43,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+   "page": null,
+   "quote": "At end-March 2025, India's commercial banking sector consisted of 12 public sector banks (PSBs), 21 private sector banks (PVBs), 44 foreign banks (FBs), 11 small finance banks (SFBs), six payments banks (PBs), 43 regional rural banks (RRBs), and two local area banks (LABs)."
+  }
+ ]
+}
