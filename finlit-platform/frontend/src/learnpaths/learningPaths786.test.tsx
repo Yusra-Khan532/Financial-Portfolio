@@ -3,9 +3,12 @@
 // why it comes there and its meaning, or a page), the paths before and after, and the closing note; a made-up path is "Page not found". /glossary
 // links the paths (a header link and the strip) and a term on a path says which, with its step. The data is a byte-for-byte copy of the backend's
 // (the crawler pages read that), and the words match the crawler pages' (backend tests/test_learning_paths_786.py).
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router";
+// a term page may ask the server for more (task #786 part 1, the company examples): no server here, so every answer is empty
+vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()), apiGet: async () => ({ examples: [] }) }));
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { HUB, LearningPathsPage, PATHS, PATHS_NOTE, pathOf, stepsOf } from "./LearningPaths";
@@ -15,10 +18,10 @@ import { TERMS } from "../lib/glossary";
 const BACKEND = resolve(__dirname, "../../../backend/finlit/data/learning_paths.json");
 const COPY = resolve(__dirname, "learningPaths.json");
 const open = (path: string) => render(
-  <MemoryRouter initialEntries={[path]}><Routes>
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={[path]}><Routes>
     <Route path="/learn/paths" element={<LearningPathsPage />} /><Route path="/learn/paths/:slug" element={<LearningPathsPage />} />
     <Route path="/glossary" element={<GlossaryPage />} /><Route path="/glossary/:id" element={<GlossaryPage />} />
-  </Routes></MemoryRouter>);
+  </Routes></MemoryRouter></QueryClientProvider>);
 
 afterEach(cleanup);
 
