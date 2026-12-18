@@ -159,6 +159,36 @@ Limits of the free routes, and how the plan holds up if one closes:
   Always Free VM as the other routes; see "Zero budget"), for batch writing first (summaries, "What changed" prose, filing articles,
   results-season rewrites (C3)) and the nightly precomputed answers, audited like every document; then a rung in the answer ladder (B7) before
   any outside model.
+  **Built (task #814, 18 Dec 2026, the groundwork; migration 297):** the offloaded task `own-writer` (`world/offload/writer.py` on the runner,
+  `world/offload/writer_tasks.py` and `ask/ownwriter.py` on the server, workflow `.github/workflows/offload-own-writer.yml`, the Kaggle route
+  `runners/kaggle_notebook.py` with `OFFLOAD_TASK=own-writer`, the job `own-writer`). What it does each night:
+  1. **Questions**: the most-asked (each question asked is labelled with its nearest bank question and only that bank id is counted, Redis
+     `ask:bankhits:<day>`: never the member or their words), then B8's head-to-head set, then the bank's widest-asked; at most 150; never a
+     question the bank refuses or one asking for advice.
+  2. **Packs**: each question read through the site's own routes **as the Free plan sees FinLit** (no member's data, no paid plan's figures,
+     so an answer can later be shown to anyone) with every outside AI host refused: the companies named (cards) and FinLit Learn's pieces, the
+     same reads as the ladder's data rung. Only the lines go to the runner; the reads stay on the server for the figure check.
+  3. **The subject check** (`writer.coverage`): a pack goes to the model only when its facts hold at least 75% of the question's own words.
+  4. **Writing**: Qwen3 1.7B (Apache-2.0; the Qwen team's own GGUF, Q8_0, pinned revision and SHA-256; the official repository has no 4-bit
+     file and a third party's quantisation is not used), llama-cpp-python (MIT) on the free machine's CPU, temperature 0.2, seeded,
+     thinking off. Downloaded by the free machine, never by our server.
+  5. **Checks, on the runner and again on the server**: every figure traced to the pack (B4 figure check), the site's advice check, a stricter
+     judgement check (no "undervalued", "reasonably valued", "good buy"...), the direction check ("rose from A to B" must have B above A),
+     the grounding check (every sentence that states something takes at least 60% of its content words from the facts) and "says nothing"
+     (only "the facts do not..."). Kept or dropped with the reason (table `own_answers`).
+  6. **Score and gate**: the drill scores the kept answers with the bank's own code checks against outside mode's newest answers
+     (`own_writer_scores`); nothing is shown to a member until 14 days in a row at least equal (`ownwriter.live_ready`). Serving the kept
+     answers as a ladder rung is the next step, behind that gate.
+
+  **Measured, 18 Dec 2026** (this container: 4 cores, like GitHub's public runners; the test store, which holds one company's full data and
+  FinLit Learn): the runner build 2 min 9 s the first night (the pip cache keeps it after); model download 1.83 GB in 24 s; **12 to 16 tokens
+  a second, about 7 s an answer**, so 150 answers take about 18 minutes (limit 200); peak memory 4.3 GB on the runner (16 GB on Actions).
+  Packs: 150 read in 5.9 s, peak 218 MB on our server, 46 KB compressed export. **Quality, read by hand on 30 packs**: without the subject
+  check the sentence checks kept 7, and 3 of those were wrong (crypto "taxed at slab rates", invented Nifty 50 fund-ownership and pledging
+  claims); with it 3 packs went to the model and 2 answers were kept, both correct. So a small model is safe here only on packs that hold
+  the question's subject, and the share it can answer depends on the packs: re-measure on the first live night (the live store has every
+  company and every Learn document). What it showed: a 1.7B model reverses directions and moves facts onto the wrong subject; figure checks
+  alone do not catch either.
 - **F7. Our own model, trained on our checked text**: the F6 model fine-tuned on F1's pairs (on Kaggle's free GPU hours, or Colab's free GPU;
   no paid GPU), scored on the question bank, the head-to-head and the figure check; a feature moves to it only when it scores at least
   equal to outside mode. This is B6's distillation, with the data F1 kept.

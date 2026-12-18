@@ -326,6 +326,12 @@ asked for again on the task when a measurement shows it is needed.
   (a network guard on both HTTP stacks, proved with the real SDKs); the drill runs with outside AI off and scores correctness against outside
   mode by the bank's code checks; ai-h2h-check skipped (not failed) with no key; the retrieval test asks its frozen set with no key. Open: the
   live check; the first night's drill with correctness; F3 builds each feature's real local way
+- [ ] F6 our own writer: groundwork built (task #814, migration 297): the offloaded task `own-writer` writes short answers to the most-asked
+  questions and the head-to-head set with Qwen3 1.7B (Apache-2.0, pinned, SHA-256 checked) on GitHub Actions' free CPU (Kaggle as the second
+  route) from packs of FinLit's own data read as the Free plan sees it; each answer checked on the runner and again on the server (figures
+  traced, advice, judgement, direction, grounding, subject) and kept or dropped; scored by the drill against outside mode; nothing shown until
+  14 days at least equal. Measured: about 7 s an answer on 4 cores; 2 of 30 test packs kept, both correct (NO-API.md F6). Open: the first live
+  night (needs `OFFLOAD_SECRET` and `OFFLOAD_GH_TOKEN`, already used by the world tasks), its kept share on the live store, then the ladder rung
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
 - [ ] B3 answer cards

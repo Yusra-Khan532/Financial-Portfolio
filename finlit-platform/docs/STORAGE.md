@@ -58,6 +58,15 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `company_kpis` (migration 253): industry KPIs by company, period and measure; from filings (with document, page and quote) and from the yearly statements (cash flow, capex, net debt of every company) | new table; measured on a local copy filled to full coverage (510 companies of the five industries with six years of quarters and 12 measures each, plus 5,000 companies with 8 years of the three statement measures: 266,880 rows): 82 MB with its indexes. The statement rows are written afresh once a day (about 120,000 rows replaced; autovacuum reclaims the old ones) | the database | `DROP TABLE company_kpis` (the filing values are read again by the job, at its daily cap; the statement rows are made again the same day) |
 | `doc_kpi_reads` (migration 253): one row a document read for its KPIs (status, why values were dropped, cost) | new table, a few hundred bytes a document (at most the kept documents of the five industries) | the database | `DROP TABLE doc_kpi_reads` (every document would be read again) |
+**18 Dec 2026, task #814** (FinLit AI plan F6, our own writer: three new tables and one Redis key a day, nothing removed or moved; created at the first deploy of this change, `worker migrate`; migration `297_own_writer.sql`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Table `own_writer_packs`: the night's questions (bank wording or the head-to-head set's), the lines of FinLit's own data on each (read as the Free plan sees FinLit) and the reads behind them, the share of the question's words they hold | new table, at most 150 rows, about 0.5 MB, replaced each night in one transaction | the database | `DROP TABLE own_writer_packs` (the next night rebuilds it) |
+| Table `own_answers`: every answer the runner sent, kept or dropped with the reason, its figures and traced figures, sources | new table, at most about 150 rows a night, kept 14 days (deleted by the results write) | the database | `DROP TABLE own_answers`; nothing reads it for members yet |
+| Table `own_writer_scores`: the drill's daily score of the kept answers against outside mode | new table, one row a day | the database | `DROP TABLE own_writer_scores`; the live gate then reads "not ready" |
+| Redis `ask:bankhits:<day>`: how often each bank question was the nearest to a question asked (the bank id and a count only; never a member or their words) | one small hash a day, expires after 20 days | Redis | `DEL` the keys; the most-asked order then falls back to the bank's own order |
+
 **18 Dec 2026, task #794** (FinLit AI plan F2: one new table and one switch row, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
