@@ -347,6 +347,9 @@ asked for again on the task when a measurement shows it is needed.
   unlisted file and every aspect, audited. Found on the way: four companies counted twice (Bajaj Housing Finance, Cholamandalam Financial Holdings,
   Waaree Renewable Technologies, Indosolar; `measures.OVERLAP`) and two listings that no longer trade (ICICI Securities, Inox Wind Energy;
   `measures.GONE`, left out of counts, medians and sums)
+  Even-rank batch 2 (task #822, 18 Dec 2026): Financial Services (sector: its five industries compared), Capital Goods (sector), Healthcare
+  (macro sector: how the economy pays for health, National Health Accounts and Budget), Private Sector Bank and Pharmaceuticals (sub-industries,
+  linking up); each with its unlisted file and every aspect, audited. J.B. Chemicals and Piramal Enterprises found no longer trading (GONE)
 - [ ] D18 memory and history: built (task #781, migration 276): the facts FinLit AI keeps about the member (`ask/facts.py`, `ai_member_facts`),
   kept only when the member says "remember ..." in the chat or adds one in Account > FinLit AI ("What FinLit AI remembers about you": edit,
   delete, add, delete all); "forget ..." and "what do you remember about me?" in the chat; never a secret; at most 30; used in the member's own
