@@ -1141,6 +1141,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_alerts.add_argument("--kind", choices=["live", "daily", "all"], default="all", help="live: price metrics (market hours); daily: the rest (evenings)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
+    sub.add_parser("errors-mail", help="mail the team today's errors list (server 5xx and browser errors by fingerprint; task #672)")
     p_q = sub.add_parser("refresh-quotes")
     p_q.add_argument("--max-minutes", type=float, default=QUOTES_BUDGET_S / 60, help="no new slice of companies after this long (the rest waits for the next run)")
     p_aud = sub.add_parser("audit-coverage", help="compare what the provider sends with what the reports show, for a random sample (exit 1 on any mismatch)")
@@ -1556,6 +1557,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "canary":
             from .jobs.cli import run_canary
             return await run_canary(settings, store)
+        if args.cmd == "errors-mail":
+            from .auth.mailer import ConsoleMailer, ResendMailer
+            from . import errortrack
+            mailer = ResendMailer(settings.resend_api_key, settings.mail_from) if settings.mail_mode == "resend" and settings.resend_api_key else ConsoleMailer(store.pool)
+            print(json.dumps(await errortrack.send_daily(store.redis, mailer, errortrack.mail_to(settings), settings.public_site_url)))
+            return 0
         if args.cmd in ("check-screens", "send-digest"):
             from .auth.mailer import ConsoleMailer, ResendMailer
             mailer = ResendMailer(settings.resend_api_key, settings.mail_from) if settings.mail_mode == "resend" and settings.resend_api_key else ConsoleMailer(store.pool)
