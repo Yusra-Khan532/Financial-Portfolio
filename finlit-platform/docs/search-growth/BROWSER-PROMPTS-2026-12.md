@@ -1243,6 +1243,15 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P10-D report (18 Dec 2026, about 05:33–05:56 IST).* Names and addresses are kept out of this file; signed as CTO with "I work on FinLit".
+    - **Numbers checked live first:** 5,800+ companies (5,887 shown) and 1,261 glossary terms.
+    - **Sent by email:**
+      - futurecaps: at 05:52.
+      - Learning Sharks: at 05:53. The founder took "free" out of "free stock screener".
+      - Finowings: at 05:56. Its contact form refuses any message with a link ("Error: Links are not allowed in the message."), so it went by email instead.
+    - **ValuePickr:** a forum account was made, giving its required profile link. It is apparently waiting for approval, so the topic is not posted yet.
+    - **Winvesta:** its support team replied about the guest-post proposal of the first run ("I've passed your guest-post propo…"); P10-E reads it.
+
 ### P11-C. Quora: three disclosed answers (posted after the founder's yes)
 
 Given on 18 Dec 2026. It uses threads 1 to 3 of P11's Quora list. Each answer is useful on its own, names other tools as well, and states the affiliation as Quora's rule asks. There are at most 3 answers, all by hand.
@@ -1296,6 +1305,64 @@ FinLit (https://finlitventures.com), where I work, reads company filings and pri
 FINAL REPORT (plain text):
 - For each thread: FinLit already named in the top 5 answers (yes/no); posted yes/no; the final text as posted; the answer's address if shown.
 - The numbers checked in rule 5.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P11-C report (18 Dec 2026, about 05:37–05:56 IST):* all 3 answers posted from the team's Quora account.
+    - **Disclosure:** each answer opens with "Disclosure: this account is run by the FinLit Ventures team, who build FinLit." The account's profile name is not the person's own, so the assistant chose a team disclosure; that is accurate.
+    - **FinLit before:** no thread named FinLit in its top answers.
+    - **Links:** Quora turned "Screener.in" into a link in answer 2, so it was retyped as "Screener". The finlitventures.com addresses show as plain text, not links.
+    - **One wrong number:** answer 2 says "FinLit's covers 8,500+ mutual funds". The assistant took it from the home page, which still showed 8,500+ (fixed tonight by PR #1709). P10-E part A corrects it to 1,700+.
+    - **Answers posted:**
+      - .../What-are-the-best-blogs-or-websites-for-Indian-stock-market-analysis/answer/…
+      - .../Which-software-is-best-for-stock-market-analysis-in-India/answer/…
+      - .../Which-are-the-best-AI-tools-for-stock-research-in-India/answer/…
+    - **While it ran:** /companies stayed on "Loading the company list…". That was during the 05:00–05:40 IST slow spell (#720, #757); checked at 06:00 IST, it loads all letters. The home page's "Six areas. 40+ tools." is a team decision (task #596: the count rounded down) and stays as it is, beside the exact "45 tools" elsewhere.
+
+### P10-E. Follow-ups: fix one Quora number, the Winvesta reply, the ValuePickr topic
+
+Given on 18 Dec 2026 after P10-D and P11-C.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Three short follow-ups from this morning's outreach. I am signed in to the same Quora account, the Gmail inbox that sends as contact@finlitventures.com, and ValuePickr (if it lets me in).
+
+RULES (follow all of them):
+1. Part A is a correction: do it without asking me. Parts B and C send or post something: show me the exact text first and send or post only after my "yes".
+2. Never type or paste passwords, login codes or keys. If a login or code appears, stop and let me do it.
+3. Never invent facts. Use only THE FACTS. Describe, never advise: no "best", "top", "buy", "sell" or similar.
+4. Sign every message with the same name and role as this morning's emails ("[name], CTO, FinLit"; ask me the name if you do not have it) and write "I work on FinLit".
+5. Never copy anyone's personal email address or phone number into your report; write "their address" instead.
+6. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working.
+- 45 tools, including a stock screener with 190+ filters, company reports, a mutual fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms.
+- The site counts 8,300+ mutual fund plans (every plan and option); 1,700+ is the number of funds. The home page's old "8,500+" is being corrected tonight; never use 8,500+.
+- Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+
+PART A: QUORA CORRECTION (no need to ask)
+1. Open https://www.quora.com/Which-software-is-best-for-stock-market-analysis-in-India/answer/Nishant-2819 and click Edit.
+2. Replace only "FinLit's covers 8,500+ mutual funds." with "FinLit's covers 1,700+ mutual funds." Change nothing else. Save.
+3. Reload the answer and copy the corrected line into your log.
+
+PART B: WINVESTA REPLY (Gmail)
+4. Open the reply from "Winvesta Support" with the subject starting "Re: Proposed guest post". Copy what they wrote, word for word, leaving out any personal email addresses or phone numbers.
+5. If they ask for something (a topic outline, a sample, a draft, an author bio, a deadline, a fee), tell me exactly what they asked. If they ask for a fee or a paid placement, stop: we do not pay for links.
+6. If they ask for a topic outline, draft a short reply with this outline and show it to me:
+   Title: How to read an Indian company's financial health from its filings: 6 numbers and where to find them
+   Outline: 1. Revenue growth over 3 and 5 years (profit and loss statement). 2. Operating margin and how steady it is. 3. Net profit compared with cash from operations (cash flow statement). 4. Debt to equity and interest cover (balance sheet). 5. Return on capital employed. 6. Promoter holding and pledged shares (shareholding pattern). Each section: what the number means, where it sits in the annual report or quarterly results on NSE or BSE, and one common mistake when reading it. About 1,200 to 1,500 words, written for beginners, with no stock tips and no buy or sell views. Author: [name], CTO, FinLit; one link to https://finlitventures.com in the author bio only, if their rules allow it.
+   Send only after my "yes". If they asked for something else, draft the reply that answers exactly that, using only THE FACTS, and show me.
+
+PART C: VALUEPICKR
+7. Open https://forum.valuepickr.com and check whether the account made this morning can sign in and post. If it shows that it is still waiting for approval, record the message word for word and stop Part C.
+8. If it can post: search for "FinLit" once more; if no topic exists, create the topic in the "Investor Toolkits" category with exactly this title and body, show it to me, and post after my "yes":
+   Title: FinLit: plain-English company reports and a 0-100 health score from filings (Indian stocks and funds)
+   Body: "Hi all, I work on FinLit (https://finlitventures.com), and since this section invites tools people have built, I wanted to share it and ask for honest feedback. For each of 5,800+ listed Indian companies it puts the financial statements, ratios, peers, ownership and filings on one page, explained in plain English, with a 0 to 100 score (FinLit Prism) that shows how it was worked out. There is also a stock screener with 190+ filters, a mutual fund screener for 1,700+ funds and a 1,261-term glossary. It is free to start. It gives readings, not tips: information only, not investment advice, and we are not registered with SEBI or AMFI. Two questions for this forum: which part of a company report do you find slowest to check today, and is there a figure you would want shown that most sites leave out? [name], CTO, FinLit"
+
+FINAL REPORT (plain text):
+- Part A: the corrected line as it now reads, or what stopped it.
+- Part B: Winvesta's reply word for word (no personal addresses); what they asked; the reply sent (text) or "not sent" and why.
+- Part C: approved yes/no and the message shown; topic posted yes/no and its address.
 - Anything that looked wrong or unexpected, word for word.
 ```
 
