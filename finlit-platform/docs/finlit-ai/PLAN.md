@@ -262,6 +262,10 @@ asked for again on the task when a measurement shows it is needed.
   copy (`doc_section_archive`) once the switch `learn_version_trim` is on. Open: the live check after the first night; the team reads the
   counts and switches the trim on
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
+- [ ] D5 research on demand: built (task #804): a sourced report for a company, a comparison of 2-4 companies or one of the five KPI industries,
+  built by code from FinLit's data with no outside model (page `/research-reports`, `finlit/research.py`, migration 270), every figure traced
+  (B4) and every line through the advice check; 49 of 49 figures traced on the test report. Open: the live check; an entry point in the menu or
+  from FinLit AI ("full report"); themes and every industry (after A3's facts); prose by our own writer (F6)
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards
