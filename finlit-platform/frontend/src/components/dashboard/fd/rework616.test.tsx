@@ -7,6 +7,8 @@
 // (4) Global markets said "open" beside figures of the day before: an open market now says its figure is the last close.
 import { cleanup, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+/** Task #748 (18 Dec): the rows name companies from the price universe; here it is given, with no request. */
+const uq = () => { const c = new QueryClient({ defaultOptions: { queries: { retry: false } } }); c.setQueryData(["universe"], { rows: [] }); return c; };
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -49,7 +51,7 @@ describe("(1) the money tile is section 01's figure", () => {
   });
   it("is fed from section 01's own rows on the page, not from a second price list", () => {
     const dash = read("pages/Dashboard.tsx"), frame = read("components/dashboard/fd/Frame.tsx");
-    expect(dash).toMatch(/today: money\.classes\.total\.today, todayPct: money\.classes\.total\.todayPct/);
+    expect(dash).toMatch(/today: moneyAll\.classes\.total\.today, todayPct: moneyAll\.classes\.total\.todayPct/);   // task #748 (18 Dec, point 1): section 01\'s figures for all portfolios
     expect(dash).toMatch(/<FiveFigures money=\{tileMoney\}/);
     expect(frame).not.toMatch(/useQuotesFor|useNotices\(/);
   });
@@ -98,7 +100,7 @@ describe("(3) the alerts tile and section 03 count the same alerts", () => {
   });
   it("says so in the section when the triggered alerts could not be loaded", () => {
     const d = { list: [], nNew: 0, own: 0, ready: true, failed: true, inds: { state: "none" as const, n: 0, changed: [], total: 0, week: null } };
-    render(<MemoryRouter><AlertsBody d={d} h={{ value: new Map(), names: new Map() }} /></MemoryRouter>);
+    render(<QueryClientProvider client={uq()}><MemoryRouter><AlertsBody d={d} h={{ value: new Map(), names: new Map() }} /></MemoryRouter></QueryClientProvider>);
     expect(screen.getByText("Your triggered alerts could not be loaded.")).toBeTruthy();
     expect(screen.queryByText("No alert has triggered yet.")).toBeNull();   // task #748 P3: the list says it failed, never "none"
   });
@@ -126,14 +128,14 @@ describe("(2) a slow or failed filings answer never hides the results", () => {
   const W: WeekData = { d: undefined, loading: true, failed: false, mine: [{ key: "a", date: "2026-12-14", name: "Sva India Ltd", more: 0 }], mineN: 1, market: [], marketN: 0,
     mineState: "ok", marketState: "ok", n: 3 };
   it("shows the results calendar while the meets and record dates wait, and says why each filings panel is empty", () => {
-    render(<MemoryRouter><WeekBody w={W} /></MemoryRouter>);
-    expect(screen.getByText("Sva India Ltd")).toBeTruthy();
+    render(<QueryClientProvider client={uq()}><MemoryRouter><WeekBody w={W} /></MemoryRouter></QueryClientProvider>);
+    expect(screen.getByText("Sva India").getAttribute("title")).toBe("Sva India Ltd");   // task #748 (18 Dec): no Ltd, the full name on hover
     expect(screen.getAllByText("Loading your week…")).toHaveLength(2);
     cleanup();
-    render(<MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true }} /></MemoryRouter>);
-    expect(screen.getByText("Sva India Ltd")).toBeTruthy();
+    render(<QueryClientProvider client={uq()}><MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true }} /></MemoryRouter></QueryClientProvider>);
+    expect(screen.getByText("Sva India").getAttribute("title")).toBe("Sva India Ltd");
     cleanup();
-    render(<MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true, mineState: "failed" }} /></MemoryRouter>);
+    render(<QueryClientProvider client={uq()}><MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true, mineState: "failed" }} /></MemoryRouter></QueryClientProvider>);
     expect(screen.getAllByText("Your week's filings could not be loaded just now. This tries again by itself every 30 seconds.")).toHaveLength(2);
     expect(screen.getByText(/Your companies' results dates could not be loaded just now/)).toBeTruthy();
   });

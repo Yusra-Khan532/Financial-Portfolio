@@ -123,9 +123,11 @@ describe("01-5 Share of total is centred, as the #748 preview", () => {
 describe("01-ph4 cut lines", () => {
   it("the name · industry line under a share keeps its one-line cut and carries its full words as a title", () => {
     money(D(), "eq");
-    const small = screen.getByText("Sun Pharmaceutical Industries Ltd · Pharmaceuticals & Biotechnology");
+    // task #748 (team, 18 Dec 2026, point 3): the name leads (no Ltd, the full name on hover); the small line is the code · industry, still cut to one line with its words as a title
+    const small = screen.getAllByText("SUNPHARMA · Pharmaceuticals & Biotechnology")[0];
     expect(small.tagName).toBe("SMALL");
-    expect(small.getAttribute("title")).toBe("Sun Pharmaceutical Industries Ltd · Pharmaceuticals & Biotechnology");
+    expect(small.getAttribute("title")).toBe("SUNPHARMA · Pharmaceuticals & Biotechnology");
+    expect(screen.getByRole("link", { name: "Sun Pharmaceutical Industries" }).getAttribute("title")).toBe("Sun Pharmaceutical Industries Ltd");
   });
   it("the five figures' label, value and line wrap (no \"…\")", () => {
     expect(css()).toContain(".fd .fd-bv, .fd .fd-bs { white-space: normal; overflow: visible; text-overflow: clip;");

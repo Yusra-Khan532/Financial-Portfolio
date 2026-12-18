@@ -72,5 +72,6 @@ export function weekOf(h: SectorHistory | undefined, boardDate: string | null | 
 
 /** Task #748 (pack 01 §07): the share of the member's shares in sectors that read "Below trend" on Sector Pulse (0 to 100). */
 export const belowShare = (list: readonly Leaf[]): number => list.filter((x) => x.key === "sold_off").reduce((a, x) => a + x.p, 0);
-/** The tag's tone for a state (the pack: Below trend red, Losing steam amber, Bouncing back and Rising together green, the rest plain). */
-export const stateTone = (k: StateKey): "r" | "a" | "g" | "" => (k === "sold_off" ? "r" : k === "losing" ? "a" : k === "bouncing" || k === "crash" || k === "rising" ? "g" : "");
+/** The tag's tone for a state: Sector Pulse's own colours (#753), Below trend amber and Losing steam red, as the Alerts table; Bouncing back and Rising together
+ *  green, the rest plain. Task #748 (team, 18 Dec 2026): the 16 Dec pack had them the other way round, so section 07 disagreed with Sector Pulse and Alerts. */
+export const stateTone = (k: StateKey): "r" | "a" | "g" | "" => (k === "sold_off" ? "a" : k === "losing" ? "r" : k === "bouncing" || k === "crash" || k === "rising" ? "g" : "");

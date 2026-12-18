@@ -151,7 +151,7 @@ describe("the section on the page", () => {
     expect(t.textContent).not.toMatch(/Score|trend/);
     const rows = within(t).getAllByRole("row").slice(1);
     expect(rows.map((r) => r.querySelector("td")!.textContent!.replace(/\d.*$/, ""))).toEqual(["Equity", "Mutual funds", "ETFs", "Total"]);
-    expect(rows[0].textContent).toContain("KARURVYSYA");   // the biggest rupee move among the shares
+    expect(rows[0].textContent).toContain("Karur Vysya Bank");   // task #748 (18 Dec, point 3): the biggest move names the company   // the biggest rupee move among the shares
     expect(rows[2].textContent).toContain("1 held · 1 followed");
     fireEvent.click(rows[1]); expect(onTab).toHaveBeenCalledWith("mf");
     fireEvent.keyDown(rows[2], { key: "Enter" }); expect(onTab).toHaveBeenCalledWith("etf");
@@ -202,10 +202,10 @@ describe("§4 the Equity tab (E14)", () => {
     expect(screen.getAllByRole("columnheader").map((h) => h.textContent!.replace(/[↕▲▼]/g, ""))).toEqual(["Stock", "Qty", "Value", "Today", "Fundamental score", "Short-term", "Long-term"]);
     expect(screen.getAllByRole("row")).toHaveLength(1 + 6);
     const first = () => within(screen.getAllByRole("row")[1]).getAllByRole("link")[0].textContent;
-    expect(first()).toBe("S8");   // value, highest first
+    expect(first()).toBe("Co 8");   // value, highest first (task #748, 18 Dec: the name leads, S8 on the small line)
     const today = screen.getByRole("button", { name: /^Today/ });
-    fireEvent.click(today); expect(today.closest("th")!.getAttribute("aria-sort")).toBe("descending"); expect(first()).toBe("S8");
-    fireEvent.click(today); expect(today.closest("th")!.getAttribute("aria-sort")).toBe("ascending"); expect(first()).toBe("S0");
+    fireEvent.click(today); expect(today.closest("th")!.getAttribute("aria-sort")).toBe("descending"); expect(first()).toBe("Co 8");
+    fireEvent.click(today); expect(today.closest("th")!.getAttribute("aria-sort")).toBe("ascending"); expect(first()).toBe("Co 0");
     fireEvent.click(screen.getByRole("button", { name: "See all 9 shares" })); expect(onAll).toHaveBeenCalled();
     expect(screen.getByRole("link", { name: "Open Equity portfolio →" }).getAttribute("href")).toBe("/holdings");
   });
