@@ -28,6 +28,15 @@ def test_a_message_keeps_its_shape_and_loses_its_values():
     assert a == E.fingerprint("server", "KeyError", 500, "finlit/api.py:812", E.clean("'INFY'"))       # the same fault on another company is one row
 
 
+def test_cleaning_stays_fast_on_long_or_crafted_messages():
+    import time
+    for bad in ("+" * 100_000, "0" * 100_000, "a" * 100_000, "a1" * 50_000, ("x." * 40_000) + "@", "a@" + "b." * 50_000):
+        t = time.perf_counter()
+        out = E.clean(bad)
+        assert time.perf_counter() - t < 0.05 and len(out) <= 160, bad[:10]
+    assert E.clean("trace 5f3a9c1e and 0xdeadbeef1 but not cafe or 1234") == "trace <id> and <id> but not cafe or #"
+
+
 def test_places_and_page_types_never_carry_an_identifier():
     stack = "TypeError: x is undefined\n    at Ln (https://finlitventures.com/assets/CompanyReport-B4x9_kQz.js:1:23456)\n    at https://finlitventures.com/assets/index-Zz81aaQQ.js:3:10"
     assert E.browser_place(stack) == "CompanyReport.js:1:23456" and E.browser_place("no stack") == ""

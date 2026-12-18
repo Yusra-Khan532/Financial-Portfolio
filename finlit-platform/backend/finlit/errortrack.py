@@ -41,9 +41,13 @@ KEY_COUNT, KEY_INFO, KEY_LAST = "errs:day:", "errs:info:", "errs:last:"
 PASS_ON = {"__call__", "dispatch", "call_next", "coro", "wrapped_app", "app"}   # middleware and router frames that only pass a request on
 SCOPE_NOTE = "finlit.error"  # an exception handler that answers a fault itself (a 503) names the fault here, so it is counted by its type
 
-_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+# Every pattern is linear in the message's length (bounded parts, no nested repetition), and the message is cut to READ_AT_MOST first, so a long
+# or crafted message cannot make the cleaning slow (CodeQL, PR #1801).
+READ_AT_MOST = 400
+_EMAIL = re.compile(r"(?<![\w.+-])[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,6}")
 _UUID = re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I)
-_HEX = re.compile(r"\b(?:0x)?[0-9a-f]*\d[0-9a-f]*[a-f][0-9a-f]*\b|\b(?:0x)?[0-9a-f]*[a-f][0-9a-f]*\d[0-9a-f]*\b", re.I)
+_WORD = re.compile(r"\w{1,200}")
+_HEXCHARS = frozenset("0123456789abcdefABCDEF")
 _QUOTED = re.compile(r"'[^']{0,200}'|\"[^\"]{0,200}\"|`[^`]{0,200}`")
 _URL = re.compile(r"\bhttps?://\S+")
 _NUM = re.compile(r"\d+(?:\.\d+)?")
@@ -54,14 +58,23 @@ _ASSET = re.compile(r"/assets/([A-Za-z0-9_.]+?)-[A-Za-z0-9_-]{6,}\.js:(\d+)(?::(
 _SEGMENT = re.compile(r"^[a-z][a-z\-_.]{0,40}$")
 
 
+def _hex_id(m: "re.Match[str]") -> str:
+    """A word that is a hex id (letters a-f mixed with digits, optionally 0x...) becomes <id>; any other word stays."""
+    w = m.group(0)
+    body = w[2:] if w[:2] in ("0x", "0X") else w
+    if body and set(body) <= _HEXCHARS and any(c.isdigit() for c in body) and any(c.isalpha() for c in body):
+        return "<id>"
+    return w
+
+
 def clean(message: str, limit: int = 160) -> str:
     """The message with what changes from one occurrence to the next (and anything personal) taken out: e-mail addresses, web addresses,
     quoted values, ids, upper-case codes such as company symbols, and numbers. 'Key (email)=(a@b.c) already exists' and 'User 1234 not found' keep their shape and lose their values."""
-    s = _EMAIL.sub("<email>", message or "")
+    s = _EMAIL.sub("<email>", (message or "")[:READ_AT_MOST])
     s = _URL.sub("<url>", s)
     s = _QUOTED.sub("'…'", s)
     s = _UUID.sub("<id>", s)
-    s = _HEX.sub("<id>", s)
+    s = _WORD.sub(_hex_id, s)
     s = _CODE.sub(lambda m: m.group(0) if m.group(0) in _KEEP else "<code>", s)
     s = _NUM.sub("#", s)
     s = _SPACE.sub(" ", s).strip()
