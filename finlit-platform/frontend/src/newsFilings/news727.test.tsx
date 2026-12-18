@@ -7,6 +7,8 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FeedItem } from "../lib/feed";
 
@@ -145,6 +147,25 @@ describe("task #727 News & filings: real data only", () => {
     await waitFor(() => expect(feedAsked().some((u) => u.includes("topic=people"))).toBe(true));
     fireEvent.click(screen.getByRole("button", { name: /My names only/ }));
     await waitFor(() => expect(feedAsked().some((u) => u.includes("symbol=JWL"))).toBe(true));
+  });
+
+  it("task #660 (28-i): one line under the topic chips says what the chosen topic holds; each chip carries it as its title", async () => {
+    await page();
+    const grp = screen.getByRole("group", { name: "Topic" });
+    const line = document.getElementById(grp.getAttribute("aria-describedby")!)!;
+    expect(line.textContent).toBe("All topics: Every filing and news item of the week, whatever its topic");
+    const ppl = within(grp).getByRole("button", { name: /Board & people/ });
+    expect(ppl.getAttribute("title")).toBe("Appointments, resignations and changes at the top");
+    fireEvent.click(ppl);
+    expect(line.textContent).toBe("Board & people: Appointments, resignations and changes at the top");
+  });
+
+  it("task #660 (28-ph1): on a phone the chips, day pills and switches are 40 px; small links and icon buttons get a larger tap area", () => {
+    const css = readFileSync(join(__dirname, "news-filings.css"), "utf8");
+    const phone = css.slice(css.indexOf("/* ---------- Task #660"));
+    expect(phone).toMatch(/\.fn-root :is\(\.fn-gchip, \.fn-dpill, \.fn-sw, \.fn-desk\) \{ height: auto; min-height: 40px; \}/);
+    expect(phone).toMatch(/\.fn-root \.fn-lnk::after \{ content: ""; position: absolute; inset: -12px -4px; \}/);
+    expect(phone).toMatch(/\.fn-root \.fn-ib::after \{ content: ""; position: absolute; inset: -7px; \}/);
   });
 
   it("the market news desk: the journal's empty state, with a way to the filings", async () => {

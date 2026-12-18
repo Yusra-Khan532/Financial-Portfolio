@@ -1,7 +1,7 @@
 // Task #408: the list's table (02-columns.md): four column sets, two-row grouped headers with their ⓘ, sorting both ways, Group by bands that open and
 // close, the bell and Details on each row, and the Details row with its six blocks (01-page.md section 3). Every figure comes from lib/watchlistData.ts;
 // a source that failed shows "Could not load. Try again." in its own cells only. Describes, never advises.
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { AlertButton } from "../components/AlertComposer";
 import { Tip } from "../components/sectors/pack/Common";
@@ -17,6 +17,7 @@ import {
 import { PriceChart } from "./Chart";
 import { ExtMark, Icon } from "../lib/icons";
 import { capFirst } from "../lib/dots";
+import { useMedia } from "../components/header/shared";
 
 const chev = <Icon name="chevronDown" size={16} />;
 const sortI = <svg aria-hidden="true" fill="none" height="10" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 12 12" width="10"><path d="m3 4.5 3-3 3 3M3 7.5l3 3 3-3" /></svg>;
@@ -74,7 +75,7 @@ function Head({ view, sort, dir, onSort, quarter }: { view: View; sort: string |
 }
 
 function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
-  const L = { "data-l": c.pl || c.t };
+  const L = { "data-l": c.pl || c.t, "data-k": c.k };
   const d = p.data, eq = d.err.quote(s.s), el = d.err.lead(s.s);
   const prismWhy = d.prismLocked ? PRISM_GOLD : NO_SCORE;
   const secWhy = d.sectorsLocked ? "Sector Pulse and Sector Rotation are not part of this plan." : "This company is not in an industry group with a reading.";
@@ -82,7 +83,7 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
     case "co": {
       const lg = p.logos.get(s.s);
       return <td className="c-co fp-l"><div className="wp-co">
-        <input type="checkbox" data-cmp={s.s} aria-label={`Select ${s.s} to compare`} checked={p.cmp.has(s.s)} onChange={(e) => p.onCmp(s.s, e.target.checked)} />
+        <label className="wl-cb"><input type="checkbox" data-cmp={s.s} aria-label={`Select ${s.s} to compare`} checked={p.cmp.has(s.s)} onChange={(e) => p.onCmp(s.s, e.target.checked)} /></label>
         <span className="wl-mono"><Logo src={lg?.logo} name={s.name} kind="stock" size={28} /></span>
         <div className="wl-cn"><span className="wl-sym"><Link to={`/stocks/${encodeURIComponent(s.s)}`}><b>{titleOf({ symbol: s.s, name: s.name })}</b></Link>
           {s.scr.length > 0 && <button type="button" className="wl-scb" data-scr={s.s} title={`In ${s.scr.length} Advanced screener screens: ${s.scr.map((x) => x.name).join(", ")}`} aria-label={`${s.s} is in ${s.scr.length} Advanced screener screen${s.scr.length === 1 ? "" : "s"}`} onClick={() => p.onScreens(s.s)}>{s.scr.length} screen{s.scr.length === 1 ? "" : "s"}</button>}
@@ -144,17 +145,32 @@ function Spark({ h, of }: { h: number[]; of: number }) {
     <path d={h.map((r, i) => (i ? "L" : "M") + X(i) + " " + Y(r)).join("")} /><circle cx={X(n - 1)} cy={Y(h[n - 1])} r={2.5} /></svg>;
 }
 
+/** Task #660 (06-ph1): on a phone the 3-month chart waits behind a button inside Details, so opening Details does not make the row 1,500 px tall. */
+function ChartSlot({ s, p }: { s: WStock; p: TableProps }) {
+  const phone = useMedia("(max-width: 760px)"), [want, setWant] = useState(false);
+  const d = p.data, ec = d.err.chart(s.s);
+  if (ec) return <Retry fn={ec} />;
+  if (phone && !want) return <button type="button" className="wl-lnk wl-chb" data-chart={s.s} onClick={() => setWant(true)}>Show the price chart</button>;
+  return <PriceChart sym={s.s} series={d.chart(s.s)} px={s.px} asOf={s.quoteAsOf} addedDay={s.added ? istDay(s.added) : null} target={s.target} />;
+}
+
 function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
   const d = p.data, o = p.open.has(s.s), S = s.sec;
+  const tr = trend(s.stS, s.ltS);
   const kv = (k: ReactNode, v: ReactNode) => <><dt>{k}</dt><dd>{v}</dd></>;
   const n = d.screens?.screens ?? null;
-  const ec = d.err.chart(s.s), ee = d.err.ev(s.s);
+  const ee = d.err.ev(s.s);
   return (
     <tr className="wl-x" id={`wlx-${s.s}`} hidden={!o}><td colSpan={span}>{o && <div className="wl-xg">
       <section className="wl-xc d-chart"><h3>Price · Last 3 months</h3>
-        {ec ? <Retry fn={ec} /> : <PriceChart sym={s.s} series={d.chart(s.s)} px={s.px} asOf={s.quoteAsOf} addedDay={s.added ? istDay(s.added) : null} target={s.target} />}
+        <ChartSlot s={s} p={p} />
         <ul className="wl-ret">{([["Since added", since(s), 2], ["1 month", s.m1, 1], ["3 months", s.m3, 1], ["1 year", s.y1, 1]] as const).map(([k, v, dd]) =>
-          <li key={k}><span>{k}</span>{v == null ? <b>—</b> : <b className={tone(v, dd)}>{pc(v, dd)}</b>}</li>)}</ul></section>
+          <li key={k}><span>{k}</span>{v == null ? <b>—</b> : <b className={tone(v, dd)}>{pc(v, dd)}</b>}</li>)}</ul>
+        {/* task #660 (06-4): the phone card shows price, since added and the target; the 52-week range and the trend are here */}
+        <dl className="wl-kv wl-xph">
+          <dt>52-week range</dt><dd>{s.px != null && s.h52 && s.l52 ? <>{rs(s.l52)} to {rs(s.h52)} · {rangeNote(s.px, s.h52)}</> : "No 52-week range yet"}</dd>
+          <dt>Trend</dt><dd>{tr ? <>{tr.phrase} · Short {tr.st} · Long {tr.lt}</> : d.prismLocked ? "Comes with FinLit Prism" : "No trend yet"}</dd>
+        </dl></section>
       <section className="wl-xc d-yours"><h3>Yours</h3>
         <div className="wl-f"><label htmlFor={`nt-${s.s}`}>Why you are watching</label><textarea id={`nt-${s.s}`} data-nt={s.s} maxLength={200} placeholder="Add a note" value={s.note} onChange={(e) => p.onNoteText(s.s, e.target.value)} /></div>
         <div className="wl-f"><label htmlFor={`tg-${s.s}`}>Target price (₹)</label><input id={`tg-${s.s}`} type="number" inputMode="decimal" min={0} step={0.05} placeholder="Set a target" data-tgt={s.s}
@@ -188,6 +204,17 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
         {!d.screensLocked && d.screens?.asOf && <p className="wl-foot2">Screens as of {dMon(d.screens.asOf)}. A screen narrows a list; it is not a recommendation.</p>}</section>
     </div>}</td></tr>
   );
+}
+
+/** Task #660 (06-i1 to 06-i4, 06-d3): in the card layouts the table's headers are hidden, so the view's i's sit in one line above the cards. */
+export function ColKey({ view, quarter }: { view: View; quarter: string | null }) {
+  const V = colsOf(view), G = groupHeads(quarter), seen = new Set<string>(), items: [string, string][] = [];
+  for (const c of V) {
+    if (c.g && !seen.has(c.g)) { seen.add(c.g); const [name, info] = G[c.g]; if (info) items.push([name, info]); }
+    if (c.i) items.push([c.pl || c.t, c.i]);
+  }
+  if (!items.length) return null;
+  return <p className="wl-keys" aria-label="What the figures mean">{items.map(([t, i]) => <span key={t} className="wl-key">{t}<Tip text={i} label={`About ${t}`} /></span>)}</p>;
 }
 
 export function WatchTable(p: TableProps) {

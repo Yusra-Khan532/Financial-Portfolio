@@ -4,13 +4,33 @@ import { Icon } from "../lib/icons";
 import { CALL_TYPES } from "./content";
 import { dayLabel, filedLabel, filedOn, groupByDay, initials, type DeckCall } from "./calls";
 import { Tip } from "./parts";
+import { useRef } from "react";
+import { useInfoPop } from "../components/Info";
+import { InfoButton } from "../components/InfoButton";
+import type { Glossary } from "../lib/api";
 
 const nf = (n: number) => n.toLocaleString("en-IN");
+
+/** Task #660 (26-i): the site's i (InfoButton) with the site's explanation popover, which opens on hover, focus or tap and closes on a tap outside. */
+function LabelsInfo({ g, company }: { g: Glossary; company: string }) {
+  const show = useInfoPop();
+  const touch = useRef(false);
+  return (
+    <InfoButton label={`What the Deck and AI summary labels mean for ${company}`} onPointerDown={(e) => { touch.current = e.pointerType === "touch" || e.pointerType === "pen"; }}
+      onMouseEnter={(e) => show(g, e.currentTarget)} onMouseLeave={() => show(null)} onFocus={(e) => show(g, e.currentTarget)} onBlur={() => show(null)}
+      onClick={(e) => { e.stopPropagation(); show(g, e.currentTarget, touch.current); }} />
+  );
+}
 
 export function DeckCard({ call: c, index, selected, onOpen, showDate = false }: { call: DeckCall; index: number; selected: boolean; onOpen: (id: string, el: HTMLElement) => void; showDate?: boolean }) {
   const t = CALL_TYPES[c.type];
   const when = c.time ? `${c.time} IST` : "Time not in filing";
+  const deckText = c.hasDeck ? "The company filed an investor presentation for this call." : c.deckWhy;
+  const sumText = c.hasAiSummary ? "An AI summary of the call's filed transcript or presentation. Paid plan." : c.summaryWhy || "Not enough filed material for a summary yet.";
+  // task #660 (26-i): the two labels' meaning also sits behind an i that opens on tap (the hover tips stay for the mouse). The card is one button, and
+  // a button cannot hold another, so the i sits beside it, over the card's corner next to the labels.
   return (
+    <div className="cdw-dk">
     <button
       type="button"
       className={`cdw-card cdw-deck cdw-deck--${t.key}${selected ? " is-sel" : ""}`}
@@ -39,16 +59,18 @@ export function DeckCard({ call: c, index, selected, onOpen, showDate = false }:
           </span>
         </span>
         <span className="cdw-row">
-          <Tip text={c.hasDeck ? "The company filed an investor presentation for this call." : c.deckWhy}>
+          <Tip text={deckText}>
             <span className={`cdw-badge ${c.hasDeck ? "cdw-badge--on" : "cdw-badge--off"}`}><Icon name="monitor" size={16} />{c.hasDeck ? "Deck" : "No deck"}</span>
           </Tip>
-          <Tip right text={c.hasAiSummary ? "An AI summary of the call's filed transcript or presentation. Paid plan." : c.summaryWhy || "Not enough filed material for a summary yet."}>
+          <Tip right text={sumText}>
             <span className={`cdw-badge ${c.hasAiSummary ? "cdw-badge--on" : "cdw-badge--off"}`}><Icon name="sparkle" size={16} />{c.hasAiSummary ? "AI summary" : "No summary"}</span>
           </Tip>
           {c.mine ? <span className="cdw-tag cdw-tag--mine">{c.mine === "portfolio" ? "Portfolio" : "Watchlist"}</span> : null}
         </span>
       </span>
     </button>
+    <span className="cdw-dkinfo"><LabelsInfo company={c.company} g={{ key: "cdw-labels-" + c.id, label: "Deck and AI summary", what: "", lines: [{ k: c.hasDeck ? "Deck:" : "No deck:", t: deckText || "" }, { k: c.hasAiSummary ? "AI summary:" : "No summary:", t: sumText }] }} /></span>
+    </div>
   );
 }
 

@@ -23,9 +23,11 @@
 .ext-three .ext-card { padding: 20px; }
 .ext-try { font: var(--fs-18)/1.7 var(--serif); }
 .ext-try mark { background: color-mix(in srgb, var(--gold) 22%, transparent); color: inherit; border-radius: var(--ui-r-mark); padding: 0 3px; }
-.ext-faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+/* task #660 (37-ph2): the whole question line is the tap target, 44 px tall (the summary was 22 px inside 12 px of padding); the row keeps its height */
+.ext-faq details { border-top: 1px solid var(--border); padding: 1px 0; }
+.ext-faq details[open] { padding-bottom: 12px; }
 .ext-faq details:first-of-type { border-top: 0; }
-.ext-faq summary { cursor: pointer; font-weight: 600; }
+.ext-faq summary { cursor: pointer; font-weight: 600; box-sizing: border-box; min-height: 44px; padding: 11px 0; }
 .ext-faq p { margin: 8px 0 0; }
 .ext-faq .pfq-pts { margin-top: 8px; padding-bottom: 0; }   /* task #445: answers as points, as in every Questions box */
 .ext-fine { font-size: var(--fs-12); color: var(--muted); }

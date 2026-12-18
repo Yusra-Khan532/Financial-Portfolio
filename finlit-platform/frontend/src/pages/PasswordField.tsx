@@ -3,7 +3,8 @@ import { Icon } from "../lib/icons";
 
 // The password box of sign-in, sign-up, reset and the account page. In its own file so those pages do not pull the whole sign-in page into the
 // first download (the sign-in page itself loads when it is opened).
-const PW_RULES: [string, (p: string) => boolean][] = [["10 or more characters", (p) => p.length >= 10], ["Not a common password", (p) => !/^(password|12345|qwerty|letmein|welcome|admin|finlit)/i.test(p)]];
+// task #660 (37-g2): an empty box ticks no rule (it showed a green ✓ for "Not a common password" before anything was typed)
+export const PW_RULES: [string, (p: string) => boolean][] = [["10 or more characters", (p) => p.length >= 10], ["Not a common password", (p) => p.length > 0 && !/^(password|12345|qwerty|letmein|welcome|admin|finlit)/i.test(p)]];
 
 export function PasswordField({ label = "Password", value, onChange, autoComplete, hint }: { label?: string; value: string; onChange: (v: string) => void; autoComplete: string; hint?: boolean }) {
   const [show, setShow] = useState(false);

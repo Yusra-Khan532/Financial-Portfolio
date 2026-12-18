@@ -1,5 +1,5 @@
 import { tradeTime } from "../lib/liveQuote";
-import { AlertButton } from "../components/AlertComposer";
+import { ReportAlert, ReportWatch } from "./ReportWatch";   // task #660 (06-ab2, 07-ab7)
 import { DropChev } from "../components/DropChev";
 import { LEVELS, LEVEL_LABEL } from "../lib/taxonomy";
 import { badgeView, marketCapLine, marketCapText, type Plan, type PrismInput } from "../lib/scoreBands";
@@ -122,13 +122,13 @@ function CompanyColumn({ s, jump, acts }: { s: Summary; jump: (id: string) => vo
 
 export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (id: string) => void }) {
   const { toast } = useUI();
-  const { seesAll, effPlan, prismIn, watch, toggleWatch, has } = useReportHeader(s);
+  const { seesAll, effPlan, prismIn, watch, toggleWatch, canAdd, addTo, has } = useReportHeader(s);
   const p = s.profile;
   // the four buttons, drawn in the company box of either layout
   const acts = (
     <span className="hx-acts icons"><div className="actions">
-      <AlertButton symbol={s.profile.symbol} className="ui-btn ui-btn--secondary ui-btn--sm" label="Set alert" />
-      <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-pressed={watch} aria-label={watch ? "Watching" : "Watchlist"} onClick={toggleWatch}><Icon name="spark" /><span>{watch ? "Watching" : "Watchlist"}</span>{!has(PLAN_FOR_WATCHLIST) && <Icon name="lock" className="lk" />}</button>
+      <ReportAlert symbol={s.profile.symbol} className="ui-btn ui-btn--secondary ui-btn--sm" label="Set alert" />
+      <ReportWatch symbol={p.symbol} watch={watch} toggleWatch={toggleWatch} canAdd={canAdd} addTo={addTo} locked={!has(PLAN_FOR_WATCHLIST)} className="ui-btn ui-btn--secondary ui-btn--sm" />
       <Link className="ui-btn ui-btn--secondary ui-btn--sm" to={`/dcf-calculator?sym=${encodeURIComponent(s.profile.symbol)}&load=1`} title="Value this company with the DCF calculator (Gold)"><Icon name="rupee" /><span>Value (DCF)</span>{!has("gold") && <Icon name="lock" className="lk" />}</Link>
       <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-label="Copy link to this report" onClick={() => { navigator.clipboard?.writeText(location.href.split("#")[0]).then(() => toast("Link to this report copied."), () => toast(location.href)); }}><Icon name="arrow" /><span>Share</span></button>
     </div></span>

@@ -1,0 +1,5 @@
+/* Task #660 (37-ph1): About, Why we exist, Services and Connect AI assistants. Their 40 px marketing title took three lines on a 375 px phone; it is
+   32 px there (two lines). Scoped to these four page heads (.pagehead.mh660); every other page head, and the desktop size, are unchanged. */
+@media (max-width: 640px) {
+  .pagehead.mh660 h1.ui-title--marketing { font-size: var(--fs-32); line-height: var(--lh-32); }
+}

@@ -14,7 +14,10 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 let signedIn = false;
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: signedIn ? { email: "a@b.c", name: "Asha" } : null, isAdmin: false, ready: true, signOut: vi.fn() }) }));
+vi.mock("../lib/auth", () => {
+  const authState = () => ({ user: signedIn ? { email: "a@b.c", name: "Asha" } : null, isAdmin: false, ready: true, signOut: vi.fn() });
+  return { useAuth: authState, useAuthMaybe: authState };
+});   // task #660 (37-g4): the bottom bar reads useAuthMaybe
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ theme: "light", toggleTheme: vi.fn(), plan: "basic" }) }));
 vi.mock("../lib/planGate", () => ({ useIsGold: () => false }));
 vi.mock("../components/PageFeedback", () => ({ HelpActions: () => <button type="button">Report a problem</button> }));
