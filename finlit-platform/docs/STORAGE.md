@@ -174,7 +174,7 @@ Where that server is (measured 13 Dec 2026, task #700): the FinData server, like
 The app image is built on GitHub and pulled, so the server seldom builds. The daily clean keeps `BUILD_CACHE_KEEP` (512mb, was 2gb) of build cache.
 
 ## Listings that no longer trade (task #789, 18 Dec 2026)
-`listing_seen` (migration 312): one row per listed symbol: the last night the provider's whole-market quote list held it (`last_seen`), the first
+`listing_seen` (migration 311): one row per listed symbol: the last night the provider's whole-market quote list held it (`last_seen`), the first
 day it was missing after that (`missing_since`, the day after its last stored close when FinLit holds one), that last close (`last_close`) and the
 night it was first counted as not trading (`stopped_on`). Written by the `listing` job inside its own transaction (`screener/trading.py`
 `record`); about 5,900 small rows, never pruned (a row is overwritten, never added twice). Nothing is deleted: a listing missing for more than 14
