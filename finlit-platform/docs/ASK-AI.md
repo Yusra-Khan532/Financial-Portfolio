@@ -1133,6 +1133,15 @@ not get a card (advice, why, outlook, another country, a filing period, a questi
 bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
 questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
 
+## Proof you can open: a figure opens its filing page (task #840, FinLit AI plan D7, part 1)
+
+B4's figure check (`ask/figcheck.py`) now splits each filing read (`read_company_document`, `search_documents`, `search_company_filings`) into its
+pages, so a figure found in a filing carries its document, filing date and page ("Results filing, 17 Oct 2026, p.7") and links to
+`/filing/<id>/<page>?f=<the figure>` (`id`: the first 16 hex of the filing link's md5, `figcheck.filing_id`; indexed by migration 315). That page
+(`pages/FilingPage.tsx`) shows the page as FinLit read it from the company's file (`GET /api/filings/{id}/{page}`, `ask/filingpage.py`, public, kept
+an hour), the sentences holding the figure marked and the first scrolled into view, the next and previous pages, and the exchange's own file opened
+at that page. A figure from any other read links where it did before. Part 2, replaying an answer on the same data, is the next step.
+
 ## The FinLit AI scorecard (task #761, 18 Dec 2026)
 
 Console > FinLit AI opens with the scorecard: the eight measures of `docs/finlit-ai/PLAN.md` ("every claim of better is one of these numbers"),
