@@ -23,7 +23,7 @@ from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
 from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, Weight, calibrate
-from .schedule import fmt_ist, ist, shift_start
+from .schedule import fmt_ist, ist, market_hours, shift_start
 
 log = logging.getLogger("finlit.jobs")
 TERM_GRACE_S = 20.0
@@ -449,6 +449,10 @@ class Supervisor:
         # work waiting every 20 minutes, priority 4) and doc-articles, and each freed light slot went to the better priority, so ath took it again and
         # again. A light job past its promise now goes before the others; every other job keeps its place as before.
         late_light = {n for n, j in self.jobs.items() if j.cls == "light" and n in states and sla_status(j, states[n], now).breached}
+        # 18 Dec 2026: quotes has no time promise, so every light job past its own went before it, and on a day of jobs running alone the world jobs
+        # (all late) took every turn: quotes last ran at 10:14 IST and not again that session. A market-hours job more than two of its slowest
+        # rhythm behind in market hours now counts as late too, and goes by its priority among the late ones.
+        late_light |= {n for n, j in self.jobs.items() if j.cls == "light" and j.interval_market and n in states and self._market_behind(j, states[n], now)}
         # A prerequisite that already delivered fresh input to a due dependent lets that dependent go first: prism repeats every 10 minutes and has the
         # better priority, so the night of 12 Nov 2026 it took every slot and presets (the screen lists and their history) never ran (task #64, D-1).
         yields = {p for n, j in self.jobs.items() if verdicts[n].due for p in j.prerequisites
@@ -466,6 +470,17 @@ class Supervisor:
                 reserved["mb"] += self.weight_mb(job)
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
         return plan
+
+    @staticmethod
+    def _market_behind(job: Job, st: JobState, now: datetime) -> bool:
+        """In market hours, a market-hours job whose last good run is more than two of its slowest intervals old (quotes: 2 x 15 minutes)."""
+        if not market_hours(now):
+            return False
+        every = job.interval_idle_min or job.interval_min
+        if not every:
+            return False
+        last = st.last_success_at
+        return last is None or (now - last).total_seconds() > 2 * every * 60
 
     def outstanding_mb(self) -> int:
         """Memory the running jobs are still expected to take: for each, its effective weight minus the peak it has reached so far (never below 0)."""
