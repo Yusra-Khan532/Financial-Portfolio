@@ -295,8 +295,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
 
 # Ratios that mean nothing for a lender (a bank or NBFC): its "debt" is its raw material, it has no gross margin or working capital,
-# and its operating cash flow moves with deposits and loans. They are neither shown nor scored for lenders.
-NOT_FOR_LENDERS = ("gross_margin", "ebitda_margin", "ebit_margin", "current_ratio", "quick_ratio", "asset_turnover", "debt_to_equity", "lt_debt_to_equity",
+# and its operating cash flow moves with deposits and loans. They are neither shown nor scored for lenders. Task #789: the provider's operating
+# margin is before interest for an NBFC (97% at Power Finance Corporation); a lender's operating margin is FinLit's own (opm, from its results,
+# after interest).
+NOT_FOR_LENDERS = ("operating_margin", "gross_margin", "ebitda_margin", "ebit_margin", "current_ratio", "quick_ratio", "asset_turnover", "debt_to_equity", "lt_debt_to_equity",
                    "debt_to_assets", "interest_coverage", "debt_to_fcf", "debtor_days", "inventory_days", "payable_days", "cash_conversion_cycle",
                    "cfo_to_pat", "fcf_to_pat", "ev_ebitda", "pfcf", "liabilities_to_assets")
 # With zero or negative equity these ratios flip sign or explode and say the opposite of the truth.
