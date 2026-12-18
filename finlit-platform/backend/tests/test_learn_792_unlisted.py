@@ -96,6 +96,7 @@ def test_a_figure_carries_its_sign_as_the_source_writes_it():
     assert _quote_has("Profit after tax (4,122) 26,283 (4,624) 23,609", -4624)       # accounts' brackets
     assert _quote_has("HFCL reported loss of Rs 232 crore on a total income of Rs 7,258 crore", -232)    # "a loss of"
     assert _quote_has("a loss of Rs.1953 crore", -1953) and _quote_has("crude 152.180 MT", 152.18)
+    assert _quote_has("Profit after tax (PAT) was negative Rs 273 crore in fiscal 2026", -273)       # Crisil's "negative"
     assert not _quote_has("Profit after tax (4,122) 26,283 (4,624) 23,609", 4624)    # the sign differs
     assert not _quote_has("Total 3,00,61,781 2,80,26,362 -6.8", 6.8)
     assert not _quote_has("1,23,456", 23456)
