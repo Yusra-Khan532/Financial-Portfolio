@@ -18,6 +18,7 @@ FinLit covers listed Indian stocks, mutual funds and ETFs, sectors, macro indica
 - [Glossary](https://finlitventures.com/glossary): 1,200+ investing terms in plain English, each on its own page with its formula and an example
 - [Plans](https://finlitventures.com/plans): what is free, and what the Mutual Fund + ETF, Equity Portfolio, Gold and Platinum plans add
 - [About](https://finlitventures.com/about) and [Research disclosures](https://finlitventures.com/legal/disclosures): who we are and how the scores are made
+- [Editorial policy](https://finlitventures.com/editorial-policy), [Corrections](https://finlitventures.com/corrections) and [Data sources](https://finlitventures.com/data-sources): how figures are made and checked, how to report an error, and where every figure comes from
 
 ## Company pages
 Every listed company has a page at https://finlitventures.com/stocks/SYMBOL (for example /stocks/TCS). The full list is in the [sitemap](https://finlitventures.com/sitemap.xml).
