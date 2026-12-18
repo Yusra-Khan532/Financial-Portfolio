@@ -71,7 +71,7 @@ function Section({ s, n, doc, skim, open, fold, unfold }: { s: DocSection; n: nu
         {s.held && <Held />}
         {s.ask && doc.ai_on && !skim && <button type="button" className="lk-ask" onClick={() => askAi(`Explain '${s.title}' in plain words`)} title={`Ask FinLit AI about "${s.title}"`}><Icon name="sparkle" size={16} />Ask</button>}
       </header>
-      {s.lead && (skim ? <button type="button" className="lk-lead lk-open" onClick={() => open(s.key)}>{s.lead}</button>
+      {s.lead && (skim ? <button type="button" className="lk-lead lk-open" onClick={() => open(s.key)}>{plainText(s.lead)}</button>
         : <p className="lk-lead" dangerouslySetInnerHTML={{ __html: cleanHtml(s.lead) }} />)}
       {!skim && (fold ? <button type="button" className="lk-btn lk-btn-2 lk-unf" onClick={unfold}><Icon name="chevronDown" size={16} />Show this section</button> : <Body s={s} doc={doc} />)}
     </section>
@@ -85,7 +85,7 @@ function LockGroup({ items, n, signedIn, skim }: { items: DocSection[]; n: numbe
       <h2>{items.length === 1 ? "1 more section, with the numbers behind it" : `${items.length} more sections, with the numbers behind each one`}</h2>
       {!skim && <p className="lk-sm">These open on {plan} and up. The title and one-line answer of each are here for every plan.</p>}
       <ol className="lk-lockl">{items.map((s) => (
-        <li key={s.key} id={s.key}><span className="lk-no">{s.no} of {n}</span><b>{s.title}</b><Icon name="lock" size={16} />{s.lead && <p>{s.lead}</p>}</li>))}</ol>
+        <li key={s.key} id={s.key}><span className="lk-no">{s.no} of {n}</span><b>{s.title}</b><Icon name="lock" size={16} />{s.lead && <p>{plainText(s.lead)}</p>}</li>))}</ol>
       {!skim && <p className="lk-acts">{!signedIn && <Link className="lk-btn" to="/login">Sign in</Link>}<Link className="lk-btn lk-btn-2" to="/plans">See plans</Link></p>}
     </section>
   );
@@ -163,7 +163,9 @@ export function DocView({ doc }: { doc: DocPayload }) {
   );
 }
 
-/** A lead's words for the page description: the browser's own parser reads the markup (nothing runs: a parsed document is inert), and only its text is kept. */
+/** A lead's words where it is shown as text (the page description, the skim view, a locked section's line): the browser's own parser reads the
+ *  markup (nothing runs: a parsed document is inert), and only its text is kept. A deep report's leads carry live-figure marks (task #764,
+ *  `<span class="lv" title=...>`), which must never show as raw markup. */
 export function plainText(html: string | undefined): string | undefined {
   if (!html) return html;
   return (new DOMParser().parseFromString(html, "text/html").body.textContent ?? "").replace(/\s+/g, " ").trim();
