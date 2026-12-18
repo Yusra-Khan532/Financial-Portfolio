@@ -38,6 +38,12 @@ Every change to what the server keeps is written here: what changed, what was re
 | `seo_facts` (migration 245): each company's compact facts record, the figures its page shows to search engines and AI crawlers (`finlit/seofacts.py`), one row per company and basis | new table; measured 1,298 bytes a row as stored (1,717 characters of JSON) for a large company on the test database, so about 8 MB for about 5,900 companies, under 0.2% of the database; filled by the nightly `score` job (at most 1,500 companies a night; it scores each company again once its score is 7 days old, so every listed company has a row within about a week) and by every full report build, and written for each company just before the `prune` job drops its stored report, in the same commit | the database (`seo_facts`); figures a visitor who is not signed in may see, each with its own date, no member data | drop the table and revert the PR: the company pages go back to reading stored reports only |
 | Rows of companies that leave the symbol list | kept (a few KB each); the page reads a row only for a company in `companies` | `seo_facts` | none needed |
 
+**18 Dec 2026, task #672 part 2** (new Redis keys, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `errs:day:YYYY-MM-DD`, `errs:info:YYYY-MM-DD`, `errs:last:YYYY-MM-DD` (`finlit/errortrack.py`): the day's errors by fingerprint (server answers of 500 or more by route, browser errors by kind and page type), with the cleaned message, the place in the code and first and last time; no address with its query, IP address, browser string, member id or e-mail address | new keys; each expires 30 days after its last write; at most 300 fingerprints a day (more fold into one "other" row). Measured on the test Redis: a full day of 300 fingerprints is 126,704 bytes, so 30 days stay under about 4 MB | Redis (counts only; nothing elsewhere depends on them) | revert the PR; the keys expire by themselves |
+
 **13 Dec 2026, task #678 part 3** (new Redis keys, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |

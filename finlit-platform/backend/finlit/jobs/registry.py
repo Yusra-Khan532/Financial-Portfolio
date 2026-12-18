@@ -361,6 +361,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "alerts-daily": "fixed: members' own alerts only; measured about 4 s",
     "screens": "fixed: members' saved screens only; measured about 2 s",
     "digest": "fixed: members who switched the digest on; measured about 6 s",
+    "errors-mail": "fixed: three Redis reads of today's error counts (at most 300 rows) and one mail to the team; measured under 1 s",
     "scores-live": "deadline: stops itself at --max-minutes; at most RT_PRISM_PER_RUN companies a run, what is left stays queued",
     "prune": "database: deletes old rows; measured about 9 s",
     "basket-changes": "database: each saved Query builder basket run once on the in-memory screener table (one table load, then a few milliseconds a basket) and its last run read and written; at most one bell alert a basket a day",
@@ -472,6 +473,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             sla=Sla("hours", 80), catchup=False, what="emails members when a company newly matches a saved screen"),
         Job("digest", ("send-digest",), priority=9, max_runtime_min=15, weight_mb=80, daily_at=(19, 10), day_rule=_sunday, sla=Sla("hours", 192),
             catchup=False, what="weekly week-ahead email"),
+        # task #672 (launch L6 part 2): today's errors (server 5xx and browser errors, by fingerprint; errortrack.py) mailed once to the team at 23:45 IST
+        Job("errors-mail", ("errors-mail",), priority=9, max_runtime_min=5, weight_mb=60, daily_at=(23, 45), sla=Sla("hours", 30), catchup=False,
+            deploy_hold_exempt=True, what="the day's errors list mailed to the team (one message a day)"),
         # ---------------------------------------------------------------- bulk: one at a time, in this order
         Job("prune", ("prune",), cls="bulk", priority=5, max_runtime_min=30, weight_mb=150, windows=(W("NIGHT", 20),), sla=Sla("hours", 30),
             owns=("disk",), what="old prices and logs out of the database (keeps the disk from filling); never-confirmed accounts after 7 days"),
