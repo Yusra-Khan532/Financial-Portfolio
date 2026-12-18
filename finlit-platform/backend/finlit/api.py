@@ -1188,6 +1188,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(mf_insights.router)   # before mf_api: its /api/mf/{code} would otherwise claim /api/mf/insights
     app.include_router(sip_pulse.router)     # task #550 SIP Pulse: before mf_api too, for the same reason (/api/mf/sip-pulse)
     app.include_router(__import__("finlit.mfflags.api", fromlist=["router"]).router)   # task #655: /api/mf/{code}/red-flags and /api/admin/mf-red-flags
+    app.include_router(__import__("finlit.mf_ai_swot", fromlist=["router"]).router)   # task #751 A1: /api/mf/{code}/ai-swot, the stored fund SWOT (reads only)
     app.include_router(__import__("finlit.fundcheck_api", fromlist=["router"]).router)   # task #656 (F): /api/admin/fund-checks, the nightly fund check's report
     app.include_router(mf_api.router)
     app.include_router(search_api.router)
