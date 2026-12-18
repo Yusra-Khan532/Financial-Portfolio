@@ -703,7 +703,18 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
         if asked:
             summary[mode] = {"asked": asked, "firstPct": round(100 * sum(v["first"] for v in rows_) / asked, 1),
                              f"within{k}Pct": round(100 * sum(v["within"] for v in rows_) / asked, 1)}
+    learn: Optional[Dict[str, Any]] = None       # task #844 (B2): FinLit Learn's pieces on their own question set, keywords and our vectors
+    try:
+        from ..learn import evaluate as learn_eval
+        left = 300.0 if deadline is None else max(0.0, min(300.0, deadline - time.monotonic()))
+        if left > 30:
+            async with store.pool.acquire() as conn:
+                learn = await learn_eval.measure(conn, enc, max_seconds=left)
+    except Exception as e:      # the Learn part never fails the filings' test
+        log.warning("retrieval test: the Learn pieces could not be measured", exc_info=True)
+        learn = {"error": f"{type(e).__name__}"}
     out: Dict[str, Any] = {"status": "ok" if tested else "partial", "summary": summary, "byKind": res, "questions": len(items), "tested": tested,
+                           **({"learn": learn} if learn is not None else {}),
                            "newQuestions": made, "errors": errors, "coverage": await stats(store), "seconds": round(time.monotonic() - started, 1),
                            "ownCoverage": (await ownvec.stats(store, enc.version)) if enc is not None else {"model": None, "reason": "the embedding model is not in this image"},
                            **({"stopped": stopped} if stopped else {})}
@@ -716,7 +727,10 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
                 out["previous"] = hist[-1]
             if summary:
                 from datetime import datetime, timezone
-                hist = (hist + [{"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tested": tested, "summary": summary}])[-HISTORY_RUNS:]
+                lsum = {w: {k: (learn.get(w) or {}).get(k) for k in ("sharePct", "firstPct", "wordsAvg")} for w in ("keywords", "meaning")
+                        if isinstance(learn, dict) and learn.get(w)}
+                hist = (hist + [{"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tested": tested, "summary": summary,
+                                 **({"learn": lsum} if lsum else {})}])[-HISTORY_RUNS:]
                 await _set_meta(conn, HISTORY_KEY, {"runs": hist})
     except Exception:
         log.warning("retrieval test: the history could not be kept", exc_info=True)

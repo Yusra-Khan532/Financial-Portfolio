@@ -290,7 +290,15 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B2 better pieces: built (task #760): 12,921 pieces from 9,164 sections; the Learn docs searched with the filings. Measured on 169 questions
   (`scripts/learn_piece_eval.py`): FinLit AI's read today reached the answer for 0, whole sections for 47 (2,101 words read), pieces by
   keywords and companies for 157 (743 words read), with our vectors too for 159 (694 words). Open: the live check; the website's question vector (`OWN_QUERY_VECTORS=on`) after the
-  bigger server
+  bigger server.
+  Task #844 (18 Dec 2026): each risk and each driver its own piece. The 732 risk and driver sections that are one table became one piece per
+  row (the industry's name, the item, and the table's header row with that row as written): 12,931 -> 15,041 pieces; a deep report's driver
+  under its own sub-heading stays as it was. The search's spread counts a section's Quick view and Full report as one. Measured on 229
+  questions (the 169 above plus 60 risk and driver rows, `finlit/learn/evaluate.py`), before -> after: keywords answered 213 -> 216, the
+  answer in the first piece 192 -> 196, words read 663 -> 622; with our own vectors 216 -> 219, first 191 -> 195, words 611 -> 566; risk and
+  driver questions 56 -> 60 and 57 -> 60 of 60. One topic question is lost by keywords only ("Is dependence on a few clients a risk for CDMO
+  businesses?": BPO's "Client budgets" rows now come first). Learn has no outside vectors; the filings' modes (keywords, outside and own
+  vectors) are unchanged by this step. The weekly retrieval test (job doc-search-test) now records the Learn measure beside the filings'.
 - [ ] Scorecard page: built (task #761): Console > FinLit AI opens with the eight measures (GET /api/admin/ai-scorecard, `ask/scorecard.py`), each
   read from what FinLit records with its date and source, or said to be not measured yet. New records for it: every answer counted by how it was
   served and the figure lines of fresh answers (`ask:served:<day>`), and the seconds to the first words (`ask_cost_log.first_seconds`). Open: the

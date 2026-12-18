@@ -174,11 +174,14 @@ def fuse(*lists: Sequence[str], k: int = RRF_K) -> List[str]:
 
 
 def spread(refs: Sequence[str], limit: int, per_section: int = MAX_PER_SECTION) -> List[str]:
-    """The first `limit` ids, at most `per_section` from one section ('doc:full#cos~3' and 'doc:full#cos~5' share 'doc:full#cos'). Pure: tested."""
+    """The first `limit` ids, at most `per_section` from one section ('doc:full#cos~3' and 'doc:full#cos~5' share 'doc:full#cos'). A section's
+    Quick view and Full report count as one section (task #844: the same risk row in both views took two of six places). Pure: tested."""
     seen: Dict[str, int] = {}
     out: List[str] = []
     for r in refs:
         sec = r.rsplit("~", 1)[0]
+        doc, _, rest = sec.partition(":")
+        sec = f"{doc}#{rest.split('#', 1)[-1]}" if "#" in rest else sec
         if seen.get(sec, 0) >= per_section:
             continue
         seen[sec] = seen.get(sec, 0) + 1
