@@ -1089,7 +1089,7 @@ questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and f
 
 The B3 cards above, opened to visitors (not signed in) and to the plans without written answers (Free, Mutual Fund + ETF, Equity Portfolio),
 behind a Console switch: **Console > Features, "FinLit AI: answer cards (no model) for visitors ... and the Free plan"** (`ai_cards_open`,
-migration 310, **off** until the team switches it on; administrators can always try it). While it is off, nothing changes: visitors and Free keep
+migration 314, **off** until the team switches it on; administrators can always try it). While it is off, nothing changes: visitors and Free keep
 the listed questions, and written answers stay on the paid plans of 27 Nov either way: this path never calls a model.
 
 - `GET /api/ask/card/open` -> `{"open"}` (the switch; true for administrators; a minute in the browser). The panel asks only when it is open.

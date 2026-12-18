@@ -1,6 +1,6 @@
 """Task #827 (docs/finlit-ai/PLAN.md E1): answer cards for visitors and the Free plan, POST /api/ask/card (finlit/ask/opencards.py).
 
-  1. Off by default (migration 310): 404 "not_open", nothing counted; the Console switch opens it.
+  1. Off by default (migration 314): 404 "not_open", nothing counted; the Console switch opens it.
   2. A visitor: 3 cards a day, counted by a daily hash (the address is never kept); a question with no card is never counted and gets links.
   3. A Free member: 30 a month, by account, CSRF checked; a paid member is never limited here; no model is ever called.
   4. Only from FinLit's own pages (Origin), and counted on the scorecard (computed, card, open_card)."""
@@ -112,5 +112,5 @@ def test_the_console_switch_accepts_the_name():
     from pathlib import Path
     src = (Path(__file__).parents[1] / "finlit/leadership_api.py").read_text()
     assert '"ai_cards_open"' in src and "opencards.reset()" in src
-    mig = (Path(__file__).parents[1] / "finlit/migrations/310_ai_cards_open.sql").read_text()
+    mig = (Path(__file__).parents[1] / "finlit/migrations/314_ai_cards_open.sql").read_text()
     assert "('ai_cards_open', false)" in mig and "ON CONFLICT (name) DO NOTHING" in mig
