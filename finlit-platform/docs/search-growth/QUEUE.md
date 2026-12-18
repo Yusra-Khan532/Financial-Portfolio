@@ -192,7 +192,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 |---|---|---|
 | One-click unsubscribe on the five member mails (L2, #668) | In PR #1778 (CI running) | Worker 4. These mails are switched off today (mailpolicy.ALERT_EMAILS is False); the headers are ready for when they are switched on |
 | Privacy notice and terms drafts for the lawyer (L3, #669) | Founder (lawyer's read) | Same as #689 above |
-| Incident plan and Mumbai plan (L4, #670) | Incident plan building (worker 6, 15:15 IST); Mumbai: founder decision | |
+| Incident plan and Mumbai plan (L4, #670) | Incident plan in PR #1812 (CI running; 9 gaps listed); Mumbai: founder decision | The gaps become their own tasks after the plan merges |
 | Accessibility audit (L5, #671) | Building | See F |
 | Real-visitor speed and error counts (L6, #672) | Building | See G |
 | Edge caching at Cloudflare (L7, #673) | Queued | After #720 (memory) is settled; Cloudflare setting needs a founder browser step |
