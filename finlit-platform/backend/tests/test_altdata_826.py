@@ -52,6 +52,31 @@ def test_vehicle_registrations_add_up_in_both_layouts():
     assert pts == [] and "do not add up" in why
 
 
+def test_the_gst_portal_s_news_list_gives_each_release_by_itself():
+    rel = gst.releases_in_news((FIX / "gst_news.json").read_text())
+    assert rel == [(date(2026, 11, 1), "https://tutorial.gst.gov.in/downloads/news/final_monthly_gst_data_for_nov_2026_for_publishing.pdf"),
+                   (date(2026, 10, 1), "https://tutorial.gst.gov.in/downloads/news/gst_revenue_report_final_for_publishing_oct_2026.pdf")]
+    assert gst.releases_in_news("not json") == []
+    nov, why = gst.parse(*_pages("gst_nov2026"))
+    assert why is None and {p.series: p.value for p in nov}["gst_gross"] == 216548.0 and nov[0].month == date(2026, 11, 1)
+    assert job.expected_month(date(2026, 12, 18)) == date(2026, 11, 1) and job.expected_month(date(2026, 12, 2)) == date(2026, 10, 1)
+    assert job.expected_month(date(2027, 1, 5)) == date(2026, 12, 1)
+
+
+async def test_links_json_is_flagged_stale_when_route_1_fails(monkeypatch):
+    async def allowed(http, url):
+        return None
+
+    class Down(_Http):
+        async def get(self, url, conditional=True, **kw):
+            raise RuntimeError("no answer within 30 s")
+
+    monkeypatch.setattr(job, "_allowed", allowed)
+    seen = job.editor_links("gst")
+    r = await job.read_gst(Down(), seen, today=date(2026, 12, 18))
+    assert r.detail.get("stale") and "links.json is stale" in r.why and "Nov 2026" in r.why and r.state == "waiting"
+
+
 def test_only_monthly_releases_are_taken_from_the_lists():
     links = vehicles.links_in((FIX / "fada_list.html").read_text())
     assert links and all(u.startswith("https://www.fada.in/images/press-release/") for u in links)
@@ -90,6 +115,8 @@ class _Http:
             return type("A", (), {"text": (FIX / "fada_list.html").read_text()})()
         if "vahan" in url:
             raise RuntimeError("no answer")
+        if "fomessage/newsupdates" in url:
+            return type("A", (), {"text": (FIX / "gst_news.json").read_text()})()
         return type("A", (), {"text": "<html>nothing here</html>"})()
 
     async def download(self, url, sink, max_bytes):
@@ -110,7 +137,10 @@ async def test_the_job_stores_each_month_once_and_records_every_family(pgstore, 
 
     def pages(data, n=4):
         u = data.decode()
-        return _pages("gst_aug2026")[0] if "gst" in u else _pages("fada_nov2026")[0] if "November" in u else ["nothing to read"]
+        for key, name in (("nov_2026", "gst_nov2026"), ("oct_2026", "gst_oct2026"), ("aug_2026", "gst_aug2026"), ("November", "fada_nov2026")):
+            if key in u:
+                return _pages(name)[0]
+        return ["nothing to read"]
 
     monkeypatch.setattr(job, "_allowed", allowed)
     monkeypatch.setattr(job, "pdf_pages", pages)
@@ -118,10 +148,11 @@ async def test_the_job_stores_each_month_once_and_records_every_family(pgstore, 
         await conn.execute("TRUNCATE alt_point, alt_source")
     out = await job.run(pgstore, http=_Http())
     fam = out["families"]
-    assert fam["gst"]["state"] == "ok" and fam["gst"]["added"] == 5 and fam["gst"]["month"] == "2026-08"
+    assert fam["gst"]["state"] == "ok" and fam["gst"]["added"] == 15 and fam["gst"]["month"] == "2026-11"   # Nov, Oct (route 1), Aug (links.json)
+    assert not (fam["gst"]["why"] or "").count("stale")
     assert fam["vehicles"]["state"] == "ok" and fam["vehicles"]["added"] == 7 and fam["vehicles"]["month"] == "2026-11"
     assert "VAHAN" in fam["vehicles"]["why"]
-    assert fam["upi"]["state"] == "refused" and "NPCI" in fam["upi"]["why"] and "RBI" in fam["upi"]["why"]
+    assert fam["upi"]["state"] == "refused" and all(w in fam["upi"]["why"] for w in ("NPCI", "PIB", "Financial Services", "RBI"))
     assert fam["amfi"]["state"] in ("ok", "waiting")
     again = await job.run(pgstore, families=["gst", "vehicles"], http=_Http())
     assert again["families"]["gst"]["added"] == 0 and "no new release" in again["families"]["gst"]["why"]
@@ -134,7 +165,7 @@ async def test_the_job_stores_each_month_once_and_records_every_family(pgstore, 
         fams = await store.families(conn)
     assert {s["key"] for s in autos} >= {"veh_total", "veh_2w", "veh_pv"}
     assert next(s for s in autos if s["key"] == "veh_total")["latest"]["value"] == 4172300.0
-    assert fams["upi"]["state"] == "refused" and fams["gst"]["lastMonth"] == "2026-08"
+    assert fams["upi"]["state"] == "refused" and fams["gst"]["lastMonth"] == "2026-11"
     assert api.NOTE.endswith("not investment advice.")
     async with pgstore.pool.acquire() as conn:
         await conn.execute("TRUNCATE alt_point, alt_source")

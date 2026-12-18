@@ -54,13 +54,13 @@ BY_KEY: Dict[str, Series] = {s.key: s for s in SERIES}
 
 FAMILIES: Dict[str, Dict[str, str]] = {
     "gst": {"name": "GST Network, monthly GST revenue release", "home": "https://www.gst.gov.in/newsandupdates",
-            "routes": "1. the GST portal's news page, which links each month's release; 2. the release files on tutorial.gst.gov.in the editor lists"},
+            "routes": "1. the GST portal's own news list, which links each month's release; 2. links.json, a fallback flagged when stale"},
     "vehicles": {"name": "FADA, monthly vehicle retail data (registrations from VAHAN)", "home": "https://www.fada.in/press-release-list.php",
                  "routes": "1. VAHAN's dashboard (vahan.parivahan.gov.in); 2. FADA's monthly release, compiled from VAHAN's registrations"},
     "amfi": {"name": "AMFI, monthly industry report", "home": "https://www.amfiindia.com/research-information/amfi-monthly",
              "routes": "1. FinLit's own copy of AMFI's monthly report (the mf-industry job); 2. AMFI's site through the server's relay (the same job)"},
     "upi": {"name": "NPCI, UPI product statistics", "home": "https://www.npci.org.in/what-we-do/upi/product-statistics",
-            "routes": "1. NPCI's product statistics page; 2. RBI's payment system indicators (rbi.org.in)"},
+            "routes": "1. NPCI's product statistics page; 2. PIB's and the Department of Financial Services' press releases; 3. RBI's payment system indicators"},
 }
 
 

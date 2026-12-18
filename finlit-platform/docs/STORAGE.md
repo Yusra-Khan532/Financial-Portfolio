@@ -139,7 +139,7 @@ Every change to what the server keeps is written here: what changed, what was re
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
-| `alt_point` (migration `308_alt_data.sql`): one value per series and month (GST collections, vehicle registrations, mutual fund flows) with its official link and date; a revised value adds a row and marks the old one superseded | new table; about 15 series x 12 months a year, a few hundred rows a year (kilobytes); a first run stored 68 | the database | `DROP TABLE alt_point` and revert the PR |
+| `alt_point` (migration `308_alt_data.sql`): one value per series and month (GST collections, vehicle registrations, mutual fund flows) with its official link and date; a revised value adds a row and marks the old one superseded | new table; about 15 series x 12 months a year, a few hundred rows a year (kilobytes); a first live run stored 78 | the database | `DROP TABLE alt_point` and revert the PR |
 | `alt_source` (same migration): each family's state (ok, refused with the reason, ...) and the release links already read | new table; four rows | the database | `DROP TABLE alt_source` |
 
 ## Console > Storage (live, administrators only)

@@ -11,6 +11,7 @@ import json
 import logging
 import time
 from pathlib import Path
+from datetime import date
 from typing import Any, Dict, List, Optional, Sequence
 from urllib.parse import urlsplit
 
@@ -99,27 +100,53 @@ async def _read_files(http, family: str, links: Sequence[str], seen: Sequence[st
     return r
 
 
-async def read_gst(http, seen: Sequence[str]) -> Reading:
+def expected_month(today: date) -> date:
+    """The newest month whose GST release should be out: the GST Network publishes on the first days of the next month."""
+    y, m = (today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12)
+    if today.day < 3:
+        y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+    return date(y, m, 1)
+
+
+def _month_in_link(u: str) -> Optional[date]:
+    import re
+    m = re.search(r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[_\-\s]*(20\d\d)", u.lower())
+    return date(int(m.group(2)), ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec").index(m.group(1)) + 1, 1) if m else None
+
+
+async def read_gst(http, seen: Sequence[str], today: Optional[date] = None) -> Reading:
+    """Route 1: the GST portal's own news list (JSON), which links each month's release; route 2: the editor's links.json, a fallback the job
+    flags as stale when route 1 fails and the newest listed release is older than the month that should be out."""
     links: List[str] = []
     route1 = None
-    why = await _allowed(http, gst.NEWS)
+    why = await _allowed(http, gst.NEWS_API)
     if why:
-        route1 = f"route 1 (the GST portal's news page): {why}"
+        route1 = f"route 1 (the GST portal's news list): {why}"
     else:
         try:
-            ans = await http.get(gst.NEWS, conditional=False)
-            links = gst.links_in(ans.text, gst.NEWS)
+            ans = await http.get(gst.NEWS_API, conditional=False)
+            links = [u for _, u in gst.releases_in_news(ans.text)]
             if not links:
-                route1 = "route 1 (the GST portal's news page): no release link on the page"
+                route1 = "route 1 (the GST portal's news list): no GST revenue release in the list"
         except Exception as e:
-            route1 = f"route 1 (the GST portal's news page): {e}"
-    for u in editor_links("gst"):                  # route 2: the release files the editor lists
-        if u not in links and urlsplit(u).hostname == gst.FILE_HOST:
+            route1 = f"route 1 (the GST portal's news list): {e}"
+    listed = [u for u in editor_links("gst") if urlsplit(u).hostname == gst.FILE_HOST]
+    for u in listed:                               # route 2: the release files the editor lists (fallback)
+        if u not in links:
             links.append(u)
     r = await _read_files(http, gst.FAMILY, links, seen, gst.parse)
+    notes = [x for x in (r.why, route1) if x]
     if route1:
         r.detail["route1"] = route1
-        r.why = "; ".join(x for x in (r.why, route1) if x)
+        newest = max((m for m in (_month_in_link(u) for u in listed) if m), default=None)
+        want = expected_month(today or date.today())
+        if newest is None or newest < want:
+            r.detail["stale"] = True
+            notes.append(f"links.json is stale: its newest release is for {newest.strftime('%b %Y') if newest else 'no month'}, "
+                         f"while {want.strftime('%b %Y')} should be out; route 1 is failing, so add the new release's link")
+            if r.state == "ok" and not r.points:
+                r.state = "waiting"
+    r.why = "; ".join(notes) or None
     return r
 
 
@@ -146,12 +173,12 @@ async def read_vehicles(http, seen: Sequence[str]) -> Reading:
 
 
 async def read_upi(http) -> Reading:
-    """NPCI's robots.txt is asked each run (the polite check, nothing else); RBI is not asked again: its site answered FinLit's first automated
-    request with an "Unauthorised Access" page (18 Dec 2026), and a refusal is respected, never worked around."""
+    """NPCI's robots.txt is asked each run (the polite check, nothing more). PIB, the Department of Financial Services and RBI refused or did not
+    answer FinLit's reader on 18 Dec 2026 and are not asked again: a refusal is recorded, never worked around."""
     a = await _allowed(http, upi.NPCI)
     if a is None:
-        return Reading(upi.FAMILY, "waiting", f"{upi.NPCI} now lets automated readers in (robots.txt); its reader is the next step (not built yet)")
-    return Reading(upi.FAMILY, "refused", f"route 1 (NPCI): {a}; route 2 (RBI): {upi.RBI_REFUSAL}")
+        return Reading(upi.FAMILY, "waiting", f"NPCI ({upi.NPCI}) now lets automated readers in (robots.txt); its reader is the next step")
+    return Reading(upi.FAMILY, "refused", f"route 1, NPCI: {a}; route 2, {upi.PRESS_REFUSAL}; route 3, RBI: {upi.RBI_REFUSAL}")
 
 
 async def run(st, families: Optional[Sequence[str]] = None, http=None, clock=time.monotonic) -> Dict[str, Any]:

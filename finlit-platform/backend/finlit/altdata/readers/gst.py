@@ -16,6 +16,10 @@ from . import INDIAN, mon, num
 
 FAMILY = "gst"
 NEWS = "https://www.gst.gov.in/newsandupdates"
+# The GST portal's news list as its own page loads it (JSON): each month's "Gross and Net GST revenue collections for the month of <Month>,
+# <year>" item carries the release file's link, so each release is found by itself (route 1).
+NEWS_API = "https://www.gst.gov.in/fomessage/newsupdates"
+RELEASE_TITLE = re.compile(r"gst\s+revenue\s+collections?\s+for\s+the\s+month\s+of\s+([A-Za-z]+)\s*,?\s*(\d{4})", re.I)
 FILE_HOST = "tutorial.gst.gov.in"
 LINK = re.compile(r"href=[\"']([^\"']*tutorial\.gst\.gov\.in/downloads/news/[^\"']+\.pdf)[\"']", re.I)
 WORDS = re.compile(r"gst.*(revenue|collection|data)|(revenue|collection|data).*gst", re.I)
@@ -29,6 +33,26 @@ def links_in(html: str, base: str = NEWS) -> List[str]:
         u = urljoin(base, m.group(1))
         if WORDS.search(u.rsplit("/", 1)[-1].replace("_", " ")) and u not in out:
             out.append(u)
+    return out
+
+
+def releases_in_news(body: str) -> List[tuple]:
+    """(month, link) of each GST revenue release in the portal's news list (JSON), newest month first."""
+    import json
+    try:
+        items = json.loads(body).get("data") or []
+    except Exception:
+        return []
+    out = []
+    for it in items:
+        m = RELEASE_TITLE.search(str(it.get("title") or ""))
+        if not m or not mon(m.group(1)):
+            continue
+        month = date(int(m.group(2)), mon(m.group(1)), 1)
+        found = links_in(str(it.get("content") or "")) or links_in(f'href="{it.get("linkURl") or ""}"')
+        if found:
+            out.append((month, found[0]))
+    out.sort(key=lambda x: x[0], reverse=True)
     return out
 
 

@@ -5,7 +5,7 @@
   readers/gst.py     GST collections: the GST Network's monthly release (gross, domestic, imports, refunds, net), checked by its own sums
   readers/vehicles.py vehicle registrations: FADA's monthly retail release (VAHAN's registrations by category), checked by the categories' sum
   readers/amfi.py    mutual fund flows: AMFI's monthly industry report, already stored by FinLit (mf_industry_months)
-  readers/upi.py     UPI: NPCI's and RBI's pages refuse automated readers (robots.txt / an "unauthorised" page): checked each run, recorded
+  readers/upi.py     UPI: NPCI (robots.txt), PIB (403), the Department of Financial Services (no answer) and RBI ("unauthorised") refuse: recorded
   job.py             the nightly `alt-data` job
   api.py             /api/alt-data, /api/alt-data/series/{key}, /api/alt-data/industry/{doc_id}
 """
