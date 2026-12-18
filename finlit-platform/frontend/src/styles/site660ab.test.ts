@@ -27,7 +27,10 @@ function rules(file: string, cond: string): { sel: string; style: CSSStyleDeclar
 /** Lays out n cards on a grid of `tracks` columns: each card takes the span of the last rule in `cond` that matches it, placed row by row
  *  (the browser's auto-placement for spans in source order). Returns the number of cards in each row and the tracks each row fills. */
 function layout(file: string, cond: string, wrap: string, grid: string, n: number, tracks: number) {
-  document.body.innerHTML = wrap.replace("$", `<${grid.split(".")[0]} class="${grid.split(".").slice(1).join(" ")}">${"<div></div>".repeat(n)}</${grid.split(".")[0]}>`);
+  const tag = grid.split(".")[0];
+  const inner = `<${tag} class="${grid.split(".").slice(1).join(" ")}">${"<div></div>".repeat(n)}</${tag}>`;
+  // `wrap` holds one "$" where the grid goes; every "$" is filled, and through a function so no "$" pattern in the text is read as a replacement code
+  document.body.innerHTML = wrap.replaceAll("$", () => inner);
   const cards = Array.from(document.body.querySelectorAll(`${grid} > *`));
   const rs = rules(file, cond).filter((r) => r.style.getPropertyValue("grid-column"));
   const span = (c: Element) => {
