@@ -66,6 +66,15 @@ Every change to what the server keeps is written here: what changed, what was re
 | `ai_piece` (migration 250, task #760): the Learn sections cut at their sub-headings for FinLit AI's search, rebuilt by the loader with the section chunks (`ai_chunk`) at every `learn-docs` run | new table; measured on a local copy of the whole library: 12,921 rows, 23 MB compacted with its indexes (`ai_chunk`: 8 MB); between two runs about twice that until autovacuum reclaims the old rows, as for `ai_chunk` | the database | drop the table and remove migration 250 (the loader then fails its insert, so revert the PR, not the table alone) |
 | `own_vectors` (migration 249, task #759): our own vectors, one row a window (384 bytes) | new table; measured locally: the 12,921 Learn pieces make 13,277 rows, 8.7 MB; a filing passage takes 1 to 2 rows, about 0.7 KB each with the index (the live count of passages is not measured here) | the database | `DELETE FROM own_vectors` (they are made again by the night job) |
 
+**18 Dec 2026, task #768** (FinLit AI plan C2, filing-day updates: one new database table and new rows in existing tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `filing_day` (migration 257): one row per new results filing, presentation or transcript the evening job `filing-day` handled, with the time of each step (filed on the exchange, stored by FinLit, kept, meaning, article, What changed line) and the read's outcome; no member data, no document text | new table; about 250 bytes a row; a few hundred rows on a results-season evening (about 60,000 a year, about 15 MB; estimate, not measured live yet); never pruned | the database | drop the table and remove the job (its lines in `doc_change` stay, kind `filing`) |
+| `doc_change` rows of kind `filing` (line key `filing:<symbol>:<fy>Q<q>`): one line per company and quarter in its industry's and sub-industry's Learn doc | new rows, rewritten in place when the quarter's figures arrive or another filing of the quarter is kept (never a second row); the Learn loader leaves them alone (it writes only the pack's own lines) | the database | `DELETE FROM doc_change WHERE kind = 'filing'` after a copy |
+| The filings' pages, passages and articles (`document_pages`, `doc_passages`, `doc_articles`, `doc_history`) | the same rows doc-history, doc-index and doc-articles write, only earlier in the evening; measured on 30 real filings of 12 companies: 923 pages kept | the database | as for those jobs |
+| `flows_meta` keys `filing-day:cursor` (the newest feed id read) and `filing-day:last` (the last run's summary) | two small rows | the database | delete the rows: the next run starts from the last 48 hours |
+
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
 
 | What | Done | Where it is now | Undo |

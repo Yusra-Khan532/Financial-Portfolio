@@ -1230,6 +1230,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ov = sub.add_parser("own-embed", help="FinLit's own vectors (task #759; finlit/ask/ownvec.py): every Learn piece (task #760) and every filing passage embedded on our own server by the image's bge-small model")
     p_ov.add_argument("--max-minutes", type=float, default=40.0, help="stop after this many minutes; the next run continues")
     p_ov.add_argument("--limit", type=int, default=4000, help="texts embedded in this run")
+    p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
+    p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
+    p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
@@ -2339,6 +2342,18 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             print(json.dumps(res, default=str)[:3000])
             from .jobs.reasons import PARTIAL_EXIT
             return PARTIAL_EXIT if res.get("status") == "partial" else 0
+        if args.cmd == "filing-day-updates":
+            from . import filingday
+            from .mf import record_run
+            try:
+                res = await filingday.run(store, limit=args.limit, max_minutes=args.max_minutes, anthropic_key=settings.anthropic_api_key or "",
+                                          perplexity_key=getattr(settings, "perplexity_api_key", "") or "")
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "write-doc-articles":
             from .ask import articles
             from .mf import record_run

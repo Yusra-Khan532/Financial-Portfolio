@@ -136,7 +136,7 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A2 industry KPIs from filings
 - [ ] A5 live numbers and version trimming
 - [ ] C1 nightly facts
-- [ ] C2 filing-day updates
+- [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
 - [ ] B3 answer cards
 - [ ] D1 portfolio exposure answers
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
