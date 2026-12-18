@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .normalize.glossary import TERMS
 from .report_format import day_text
-from . import seo_pages
+from . import datastory, seo_pages
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
@@ -206,6 +206,9 @@ JOURNAL_POST = re.compile(r"^news/journal/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #640: a FinLit Learn doc (/learn/sectors/<sector>[/<industry>[/<sub-industry>]], /learn/sectors/map/<macro>, /learn/economy/<slug>; task #723:
 # /learn/indices/<slug> and /learn/tools/<slug>); a real page only while the doc is published (web.py asks finlit.learn).
 LEARN_DOC = re.compile(r"^learn/(?:sectors|economy|indices|tools)/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$")
+# Task #787: FinLit's monthly data stories (/research/data, /research/data/<slug>); only the slugs in finlit/datastory.py are pages.
+DATA_STORIES = "research/data"
+DATA_STORY = re.compile(r"^research/data/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #662 (search pipeline S2): a value under these is answered only once web.py has looked it up the way its page does (an unknown value is a 404).
 LOOKUP_PREFIXES = ("etfs", "ipo", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
 SYMBOL_VALUE = re.compile(r"^[A-Za-z0-9&_.\-]{1,24}$")       # an ETF or company symbol in any case (the pages upper-case it), or an ETF's ISIN
@@ -296,6 +299,8 @@ def is_known(path: str) -> Optional[bool]:
         return None
     if LEARN_DOC.match(p):              # task #640: one Learn doc; answered only when it is published (web.py looks it up)
         return None
+    if p == DATA_STORIES or DATA_STORY.match(p):   # task #787: the data stories and one story; their figures come from the database (web.py)
+        return None if p == DATA_STORIES or p.rsplit("/", 1)[1] in datastory.BY_SLUG else False
     if p.startswith("companies/"):
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
     if p.startswith("discover/") and 1 <= p.count("/") <= 3:     # task #260: /discover/themes/<slug>, /discover/sectors/<macro>/<sector> ...
@@ -1395,6 +1400,73 @@ def render_blog_article(base: str, a: Dict[str, Any]) -> Rendered:
     return Rendered(200, _head(base, path, title, a["description"], True, ld, "article", image=image, extra=extra), body, "index", title)
 
 
+# ---------------------------------------------------------------------------------------------------------------- data stories (task #787)
+
+DATA_TERMS = (("debt-to-equity-ratio-d-e", "Debt-to-equity ratio (D/E)"), ("borrowings-total-debt", "Borrowings (total debt)"),
+              ("market-capitalisation-market-cap", "Market capitalisation"))
+
+
+def _story_table(head: Tuple[str, ...], rows: List[Tuple[str, ...]]) -> str:
+    return ("<table><thead><tr>" + "".join(f'<th scope="col">{_e(h)}</th>' for h in head) + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(f"<td>{_e(c)}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>")
+
+
+def render_data_story(base: str, story: Any, fig: Dict[str, Any], read_on: date) -> Rendered:
+    """/research/data/<slug>: a monthly data story (finlit/datastory.py) with its own head, Article data (the author is the organisation), the
+    answer-first figures, the sector and size tables, the method, the sources, the CSV and the disclaimer; the same words the page shows."""
+    path, url = story.path, f"{base}/{story.path}"
+    title = f"{story.seo_title} | {BRAND}"
+    t = datastory.texts(story, fig, read_on)
+    when = read_on.isoformat()
+    org = {"@type": "Organization", "name": SITE_NAME, "url": base + "/"}
+    art: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Article", "headline": story.title[:110], "description": story.description,
+                           "url": url, "mainEntityOfPage": url, "datePublished": when, "dateModified": when, "author": org,
+                           "publisher": {**org, "logo": {"@type": "ImageObject", "url": base + PUBLISHER_LOGO}}, "image": base + OG_IMAGE,
+                           "inLanguage": "en-IN", "isAccessibleForFree": True, "articleSection": "Data stories",
+                           "about": "Borrowings of listed Indian companies by sector", "citation": [x["url"] for x in t["sources"]],
+                           "associatedMedia": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{base}/api/data-stories/{story.slug}.csv"}}
+    ld = [_crumbs(base, [("Research", "/research"), ("Data stories", "/" + DATA_STORIES), (story.title, "/" + path)]), art]
+    extra = f'<meta property="article:published_time" content="{when}"><meta property="article:section" content="Data stories">'
+    lead = "<h2>The figures</h2>" + "".join(f"<p>{_e(x)}</p>" for x in t["lead"])
+    lead += "<h2>By sector</h2>" + _story_table(("Sector", "Companies counted", "Debt-free", "Share debt-free"),
+                                               [(r["sector"] + (" (fewer than %d companies)" % datastory.SMALL_GROUP if r["small"] else ""), f"{r['companies']:,}",
+                                                 f"{r['debtFree']:,}", datastory._pct(r["share"])) for r in fig["sectors"]]
+                                               + [("All sectors", f"{fig['counted']:,}", f"{fig['debtFree']:,}", datastory._pct(fig["share"]))])
+    lead += "<h2>By company size</h2>" + _story_table(("Size", "Market value", "Companies counted", "Debt-free", "Share debt-free"),
+                                                     [(r["size"], r["range"], f"{r['companies']:,}", f"{r['debtFree']:,}", datastory._pct(r["share"])) for r in fig["sizes"]])
+    lead += "<h2>Method</h2>" + "".join(f"<p>{_e(x)}</p>" for x in t["method"])
+    lead += "<h2>Sources</h2><ol>" + "".join(f'<li><a href="{_e(x["url"])}" rel="noopener" target="_blank">{_e(x["title"])}</a></li>' for x in t["sources"]) + "</ol>"
+    lead += ("<h2>Download and reuse</h2>"
+             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
+             f'<a href="/{DATA_STORIES}">All FinLit data stories</a></p>'
+             "<p>Free to quote with a link to this page, citing FinLit Ventures and the date the figures were read.</p>"
+             "<p>Terms used: " + ", ".join(f'<a href="/glossary/{tid}">{_e(name)}</a>' for tid, name in DATA_TERMS) + ".</p>"
+             f"<p>{_e(t['disclaimer'])}</p>")
+    byline = f"By {SITE_NAME} · Figures read on {datastory.day_text(read_on)} · {story.month_text}"
+    body = _body(story.title, [story.dek, byline], NAV[:5], path, lead=lead,
+                 lead_links=("/" + DATA_STORIES, "all finlit data stories") + tuple(f"/glossary/{tid}" for tid, _ in DATA_TERMS))
+    return Rendered(200, _head(base, path, title, story.description, True, ld, "article", extra=extra), body, "index", title)
+
+
+def render_data_stories(base: str, days: Dict[str, date]) -> Rendered:
+    """/research/data: the list of data stories, newest first."""
+    path = DATA_STORIES
+    title = f"Data Stories: Indian Listed Companies in Numbers | {BRAND}"
+    desc = ("FinLit's monthly data stories: original figures on listed Indian companies from FinLit's own stored filings, each with its method, "
+            "sources and a CSV table.")
+    items = sorted(datastory.STORIES, key=lambda s: s.month, reverse=True)
+    ld = [_crumbs(base, [("Research", "/research"), ("Data stories", "/" + path)]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": "FinLit data stories", "url": f"{base}/{path}", "description": desc,
+           "hasPart": [{"@type": "Article", "headline": s.title, "url": f"{base}/{s.path}"} for s in items]}]
+    lead = "<h2>The stories</h2><ul>" + "".join(
+        f'<li><a href="/{_e(s.path)}">{_e(s.title)}</a>: {_e(s.dek)}' + (f" Figures read on {_e(datastory.day_text(days[s.slug]))}." if s.slug in days else "") + "</li>"
+        for s in items) + "</ul>" + f"<p>{_e(datastory.DISCLAIMER)}</p>"
+    body = _body("FinLit data stories", ["Original figures on listed Indian companies, worked out from FinLit's own stored filings once a month. Each story "
+                                         "gives its method, its sources and its table as a CSV file. They describe; they never advise."],
+                 NAV[:5], path, lead=lead, lead_links=tuple("/" + s.path for s in items))
+    return Rendered(200, _head(base, path, title, desc, True, ld), body, "index", title)
+
+
 # ---------------------------------------------------------------------------------------------------------------- pages with a value (search pipeline S2, task #662)
 # Until 13 Dec 2026 these addresses were answered with their section's head whatever the value: /etfs/NIFTYBEES and /etfs/GOLDBEES both read "ETFs | FinLit"
 # (Google folds pages with one title and heading together as duplicates), and /etfs/zz-made-up answered 200 (a soft 404). Now web.py looks each value up
@@ -2024,7 +2096,7 @@ SITEMAP_KEY = "seo:sitemap:v2"
 
 def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = (),
                 journal: Tuple[Tuple[str, Optional[date]], ...] = (), learn: Tuple[str, ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
-                ipos: Tuple[Tuple[int, Optional[date]], ...] = ()) -> str:
+                ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None) -> str:
     seen = set()
     rows: List[str] = []
 
@@ -2044,6 +2116,10 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
     for slug in learn:                                # task #640: each published Learn doc (its own address; a single-child sub-industry's is its industry's)
         if LEARN_DOC.match(clean(slug)):
             add(clean(slug), today, "weekly", "0.7")
+    if stories is not None:                           # task #787: the data stories, each dated by the day its figures were read
+        add(DATA_STORIES, max(stories.values(), default=None), "monthly", "0.6")
+        for st in datastory.STORIES:
+            add(st.path, stories.get(st.slug), "monthly", "0.7")
     from .blog_articles import ARTICLES as BLOG
     for a in sorted(BLOG, key=lambda x: x["date"], reverse=True):   # task #594: the blog's articles, dated by their publishing day
         add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")
