@@ -1341,7 +1341,7 @@ THE FACTS (checked on the live site on 18 Dec 2026):
 - Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
 
 PART A: QUORA CORRECTION (no need to ask)
-1. Open https://www.quora.com/Which-software-is-best-for-stock-market-analysis-in-India/answer/Nishant-2819 and click Edit.
+1. Open https://www.quora.com/Which-software-is-best-for-stock-market-analysis-in-India and find this account's own answer (posted this morning, starting "Disclosure: this account is run by the FinLit Ventures team"), then click Edit.
 2. Replace only "FinLit's covers 8,500+ mutual funds." with "FinLit's covers 1,700+ mutual funds." Change nothing else. Save.
 3. Reload the answer and copy the corrected line into your log.
 
