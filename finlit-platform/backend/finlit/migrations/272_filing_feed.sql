@@ -2,7 +2,7 @@
 -- showed it, so the sources are compared on the same filings, measured, not guessed. The job `filing-feed-check` (finlit/filingfeed.py) asks,
 -- every hour of the evening and night, the market-wide announcement list of the day from FinEdge (while it answers) and from the FinLit Data
 -- platform (the same request, /corp-announcements), and reads FinLit's own stored feed (feed_items).
---   source       finedge | platform | stored
+--   source       finedge | platform | stored | exchange (NSE's own announcement list, read only while the gap fill is switched on)
 --   akey         the announcement: its exchange link when it has one (lower case, no query), else symbol|date|first 80 characters of its text
 --   symbol       the company's NSE symbol as the source gives it
 --   day          the announcement's date (IST)
@@ -11,7 +11,7 @@
 -- Nothing here holds member data or document text. Nothing is removed (the owner's rule: no delete without a verified copy): about 1,000 to
 -- 3,000 rows a day, roughly 110 to 170 MB a year (estimate); a prune, after a copy, is the team's decision (docs/STORAGE.md).
 CREATE TABLE IF NOT EXISTS filing_feed_seen (
-    source      text        NOT NULL CHECK (source IN ('finedge', 'platform', 'stored')),
+    source      text        NOT NULL CHECK (source IN ('finedge', 'platform', 'stored', 'exchange')),
     akey        text        NOT NULL,
     symbol      text,
     day         date        NOT NULL,
@@ -34,6 +34,11 @@ CREATE TABLE IF NOT EXISTS filing_feed_daily (
     checked_at   timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (day, source)
 );
+
+-- The gap fill (task #773): NSE's own announcement list of the day, read through the server's exchange relay when NSE refuses the server, and
+-- each filing FinLit has not stored added to the feed (de-duplicated by its exchange link). Off until the team switches it on (Console > Data
+-- health > Feature switches), on 20 Dec 2026 after the Announcements dataset is moved to the platform (docs/ops/DATA-SOURCE-CUTOVER.md).
+INSERT INTO feature_flags (name, enabled) VALUES ('filing_feed_fill', false) ON CONFLICT (name) DO NOTHING;
 
 DO $$
 BEGIN

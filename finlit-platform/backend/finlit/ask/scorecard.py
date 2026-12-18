@@ -222,7 +222,7 @@ def feed_row(summary: Dict[str, Any]) -> Dict[str, Any]:
     lines = []
     for d in days[:3]:
         part = []
-        for key, name in (("finedge", "FinEdge"), ("platform", "the platform"), ("stored", "FinLit stored")):
+        for key, name in (("finedge", "FinEdge"), ("platform", "the platform"), ("exchange", "NSE's own list"), ("stored", "FinLit stored")):
             x = d.get(key) or {}
             if x.get("status") == "ok":
                 delay = f", half within {fmt_minutes(x['delayMedianMin'])}" if x.get("delayMedianMin") is not None else ""

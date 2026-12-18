@@ -34,7 +34,9 @@ log = logging.getLogger("finlit.filingfeed")
 JOB = "filing-feed-check"
 PATH = "/corp-announcements"
 IST = timezone(timedelta(hours=5, minutes=30))
-SOURCES = ("finedge", "platform", "stored")
+SOURCES = ("finedge", "platform", "stored", "exchange")
+FILL_FLAG = "filing_feed_fill"     # feature_flags (migration 272): the gap fill from NSE's own list, off until the team switches it on
+FILL_BUDGET = 12                   # exchange requests a run at most (robots.txt, the relay's pause; two day lists and their retries)
 COMPLETE_SHARE = 0.99          # the platform holds at least this share of FinEdge's announcements of a day
 DELAY_SLACK_MIN = 30.0         # ... and is at most this much slower (median minutes from the exchange's time)
 VERDICT_DAYS = 3               # the last full days both sources answered
@@ -127,15 +129,19 @@ def verdict(days: List[Dict[str, Any]]) -> Dict[str, Any]:
     behind = max(slow) if slow else None
     ok = share >= COMPLETE_SHARE and (behind is None or behind <= DELAY_SLACK_MIN)
     pct = round(share * 100, 1)
+    n = len(both)
+    basis = (f"on {n} day(s) measured" + (f" (fewer than {VERDICT_DAYS}: FinEdge ends on 20 Dec 2026, so the decision is made on the days there are)"
+                                          if n < VERDICT_DAYS else ""))
     if ok:
-        text = (f"The platform held {pct}% of FinEdge's announcements over the last {len(both)} day(s)"
+        text = (f"The platform held {pct}% of FinEdge's announcements {basis}"
                 + (f", at most {behind:.0f} min slower" if behind is not None else "") + ": the team can switch Announcements to FinLit Data in Console > Data source.")
     else:
         why = [f"it held {pct}% of FinEdge's announcements (needs {COMPLETE_SHARE * 100:.0f}%)"] if share < COMPLETE_SHARE else []
         if behind is not None and behind > DELAY_SLACK_MIN:
             why.append(f"it was up to {behind:.0f} min slower (allowed {DELAY_SLACK_MIN:.0f})")
-        text = "Not as complete yet: " + "; ".join(why) + ". The gap is listed by day; it is filled from the exchanges' archives before FinEdge ends."
-    return {"state": "complete" if ok else "short", "text": text, "sharePct": pct, "slowerMin": behind, "days": [d["day"] for d in both]}
+        text = (f"Not as complete yet, {basis}: " + "; ".join(why) + ". The gap is listed by day; the gap fill from NSE's own list (switch "
+                f"{FILL_FLAG}) adds what FinLit has not stored.")
+    return {"state": "complete" if ok else "short", "text": text, "sharePct": pct, "slowerMin": behind, "days": [d["day"] for d in both], "basisDays": n}
 
 
 # ------------------------------------------------------------------------------------------------ the sources
@@ -188,6 +194,78 @@ async def stored_rows(conn: Any, day: date) -> List[Dict[str, Any]]:
     return list(out.values())
 
 
+# ------------------------------------------------------------------------------------------------ the gap fill (switch filing_feed_fill)
+def nse_rows(items: Iterable[dict], day: date) -> List[Dict[str, Any]]:
+    """NSE's announcement list shape (symbol, sm_name, desc, attchmntText, attchmntFile, an_dt "18-Dec-2026 17:02:11") -> the day's rows, each
+    with what the feed stores. Pure: tested."""
+    from .earnings.transcripts import _parse_ts
+    out = []
+    for a in items or []:
+        if not isinstance(a, dict):
+            continue
+        sym = str(a.get("symbol") or "").strip().upper()
+        t = _parse_ts(a.get("an_dt") or a.get("sort_date"))
+        if not sym or t is None or t.date() != day:
+            continue
+        link = str(a.get("attchmntFile") or "").strip()
+        text = " ".join(str(a.get("attchmntText") or "").split()) or str(a.get("desc") or "")
+        out.append({"akey": akey(link, sym, day, text), "symbol": sym, "company": str(a.get("sm_name") or sym)[:200],
+                    "exchange_at": t.astimezone(timezone.utc), "link": link.startswith("http"),
+                    "feed": {"date": day.isoformat(), "category": str(a.get("desc") or "General")[:80], "description": text[:1000],
+                             "link": link if link.startswith("https://") else None}})
+    return out
+
+
+async def fill_on(store: Any) -> bool:
+    try:
+        async with store.pool.acquire() as conn:
+            return bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FILL_FLAG))
+    except Exception:
+        return False
+
+
+async def fill(store: Any, days: Sequence[date], fetcher: Any = None) -> Dict[str, Any]:
+    """While the switch is on: NSE's own list of each day (through the server's exchange relay when NSE refuses the server; robots.txt obeyed),
+    counted as the source `exchange`, and each filing of a listed company FinLit has not stored (by its exchange link, else symbol, date and
+    text) added to the feed as an exchange filing. Never raises; a refusal is kept with its reason."""
+    if not await fill_on(store):
+        return {"state": "off", "note": f"switch {FILL_FLAG} is off (Console > Data health > Feature switches)"}
+    from .earnings.transcripts import Blocked, BudgetSpent, FetchFailed, Fetcher
+    from .feed import FILING_SOURCE, save_announcements
+    own = fetcher is None
+    f = fetcher or Fetcher(budget=FILL_BUDGET)
+    rep: Dict[str, Any] = {"state": "on", "days": {}}
+    now = datetime.now(timezone.utc)
+    try:
+        for day in days:
+            try:
+                items = await f.nse_announcements(None, day, day)
+            except (Blocked, BudgetSpent, FetchFailed) as e:
+                rep["days"][day.isoformat()] = {"status": f"refused: {str(e)[:120] or type(e).__name__}"}
+                continue
+            rows = nse_rows(items, day)
+            async with store.pool.acquire() as conn:
+                await _keep(conn, "exchange", day, rows, now)
+                await _daily(conn, day, "exchange", "ok")
+                have = {akey(r["link"], r["symbol"], day, r["title"]) for r in await conn.fetch(
+                    "SELECT symbol, link, title FROM feed_items WHERE source = $1 AND item_date = $2", FILING_SOURCE, day)}
+                listed = {r["symbol"] for r in await conn.fetch("SELECT symbol FROM companies WHERE symbol = ANY($1::text[])",
+                                                                sorted({r["symbol"] for r in rows}))}
+                missing = [r for r in rows if r["akey"] not in have and r["symbol"] in listed]
+                by: Dict[str, List[Dict[str, Any]]] = {}
+                for r in missing:
+                    by.setdefault(r["symbol"], []).append(r)
+                added = 0
+                for sym, rs in by.items():
+                    added += await save_announcements(conn, sym, rs[0]["company"], [r["feed"] for r in rs])
+            rep["days"][day.isoformat()] = {"status": "ok", "listed": len(rows), "missingFromStore": len(missing), "added": added,
+                                            "notListedHere": sum(1 for r in rows if r["symbol"] not in listed)}
+    finally:
+        if own:
+            await f.aclose()
+    return rep
+
+
 # ------------------------------------------------------------------------------------------------ the job
 async def _keep(conn: Any, source: str, day: date, rows: Iterable[Dict[str, Any]], now: datetime) -> int:
     rows = list(rows)
@@ -222,7 +300,8 @@ async def _daily(conn: Any, day: date, source: str, status: str) -> Dict[str, An
     return row
 
 
-async def run(store: Any, settings: Any, today: Optional[date] = None, platform_client: Any = None, finedge: Any = None) -> Dict[str, Any]:
+async def run(store: Any, settings: Any, today: Optional[date] = None, platform_client: Any = None, finedge: Any = None,
+              fill_fetcher: Any = None) -> Dict[str, Any]:
     """One check: today and yesterday (IST), each source asked once. Never raises for a source: its status says what happened."""
     started = time.monotonic()
     today = today or datetime.now(IST).date()
@@ -240,6 +319,11 @@ async def run(store: Any, settings: Any, today: Optional[date] = None, platform_
             for src, st in (("finedge", st_fe), ("platform", st_pl), ("stored", "ok")):
                 await _daily(conn, day, src, st)
         rep["days"][day.isoformat()] = {"finedge": st_fe, "platform": st_pl, "seen": got}
+    try:
+        rep["fill"] = await fill(store, [today, today - timedelta(days=1)], fill_fetcher)
+    except Exception as e:                    # the measurement above is kept whatever the fill does
+        log.exception("filing-feed: the gap fill failed")
+        rep["fill"] = {"state": "error", "error": type(e).__name__}
     async with store.pool.acquire() as conn:
         rep["summary"] = await summary(conn, today)
     rep["seconds"] = round(time.monotonic() - started, 1)
@@ -303,6 +387,9 @@ async def status(store: Any) -> Dict[str, Any]:
                           "complete": f"the platform holds at least {COMPLETE_SHARE * 100:.0f}% of FinEdge's announcements over the last {VERDICT_DAYS} "
                                       f"full days both answered, and is at most {DELAY_SLACK_MIN:.0f} min slower (median from the exchange's time)",
                           "switch": "Console > Data source, by the team (docs/ops/DATA-SOURCE-CUTOVER.md); this job changes no setting",
+                          "gapFill": f"switch {FILL_FLAG} (Console > Data health > Feature switches), off until the team turns it on: NSE's own list "
+                                     "of the day (through the server's exchange relay when NSE refuses the server), counted as `exchange`, and each "
+                                     "filing of a listed company FinLit has not stored added to the feed",
                           "hours": "every hour from 16:00 to 02:00 IST and at 08:00; never in market hours or the sector job's hours"}}
     _cache["v"] = (time.monotonic(), body)
     return body

@@ -86,6 +86,23 @@ def test_the_check_runs_in_the_evening_and_night_never_in_market_or_sector_hours
     assert "filing-feed" in build(None)
 
 
+def test_nses_own_list_gives_the_days_filings_with_what_the_feed_stores():
+    day = date(2026, 12, 18)
+    rows = FF.nse_rows([{"symbol": "ZZA", "sm_name": "Zz A Ltd", "desc": "Investor Presentation", "attchmntText": "Zz A has informed  the Exchange about Investor Presentation",
+                         "attchmntFile": "https://nsearchives.nseindia.com/corporate/ZZA_18122026170211_IP.pdf", "an_dt": "18-Dec-2026 17:02:11"},
+                        {"symbol": "ZZB", "desc": "Updates", "attchmntText": "", "attchmntFile": "-", "an_dt": "17-Dec-2026 23:00:00"},
+                        {"symbol": "", "an_dt": "18-Dec-2026 10:00:00"}], day)
+    assert len(rows) == 1 and rows[0]["symbol"] == "ZZA" and rows[0]["company"] == "Zz A Ltd"
+    assert rows[0]["exchange_at"] == datetime(2026, 12, 18, 17, 2, 11, tzinfo=IST).astimezone(timezone.utc)
+    assert rows[0]["feed"] == {"date": "2026-12-18", "category": "Investor Presentation", "link": "https://nsearchives.nseindia.com/corporate/ZZA_18122026170211_IP.pdf",
+                               "description": "Zz A has informed the Exchange about Investor Presentation"}
+
+
+def test_the_verdict_says_plainly_when_it_rests_on_fewer_than_three_days():
+    v = FF.verdict([_day("2026-12-19", 1000, 1000, 995), _day("2026-12-18", 1200, 1200, 1200)])
+    assert v["state"] == "complete" and v["basisDays"] == 2 and "on 2 day(s) measured (fewer than 3: FinEdge ends on 20 Dec 2026" in v["text"]
+
+
 # ------------------------------------------------------------------------------------------------ 2. with the real database
 from test_ask import pg  # noqa: E402
 from test_integration import store  # noqa: E402,F401
@@ -146,3 +163,60 @@ async def test_a_check_counts_each_source_filing_by_filing_and_says_what_the_pla
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM filing_feed_seen; DELETE FROM filing_feed_daily")
             await conn.execute("DELETE FROM feed_items WHERE symbol LIKE 'ZZFF%'")
+
+
+class NseList:
+    """NSE's announcement list, faked (the server reads it through its exchange relay)."""
+    def __init__(self, items, refuse=None):
+        self.items, self.refuse, self.asked = items, refuse, []
+
+    async def nse_announcements(self, symbol, since, until):
+        self.asked.append((symbol, since))
+        if self.refuse:
+            from finlit.earnings.transcripts import Blocked
+            raise Blocked(self.refuse)
+        return [a for a in self.items if a["an_dt"].startswith(since.strftime("%d-%b-%Y"))]
+
+    async def aclose(self):
+        pass
+
+
+@pg
+async def test_the_gap_fill_is_off_by_default_and_when_on_adds_only_what_the_store_lacks(store):  # noqa: F811
+    from finlit.feed import save_announcements
+    now = datetime.now(IST) - timedelta(minutes=30)
+    today = now.date()
+    stamp = now.strftime("%d%m%Y%H%M%S")
+    have = f"https://nsearchives.nseindia.com/corporate/ZZFG1_{stamp}_A.pdf"
+    lack = f"https://nsearchives.nseindia.com/corporate/ZZFG2_{stamp}_B.pdf"
+    an = now.strftime("%d-%b-%Y %H:%M:%S")
+    nse = NseList([{"symbol": "ZZFG1", "sm_name": "Zz Fill One", "desc": "Investor Presentation", "attchmntText": "Zz Fill One presentation", "attchmntFile": have.replace(".com/", ".in/"), "an_dt": an},
+                   {"symbol": "ZZFG2", "sm_name": "Zz Fill Two", "desc": "Outcome of Board Meeting", "attchmntText": "Zz Fill Two board meeting outcome", "attchmntFile": lack, "an_dt": an},
+                   {"symbol": "ZZNOTLISTED", "desc": "Updates", "attchmntText": "a company FinLit does not list", "attchmntFile": "", "an_dt": an}])
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM feed_items WHERE symbol LIKE 'ZZFG%'")
+        await conn.execute("INSERT INTO companies (symbol, name) VALUES ('ZZFG1', 'Zz Fill One'), ('ZZFG2', 'Zz Fill Two') ON CONFLICT (symbol) DO NOTHING")
+        await save_announcements(conn, "ZZFG1", "Zz Fill One", [{"date": today.isoformat(), "category": "Investor Presentation", "description": "x", "link": have}])
+        assert await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FF.FILL_FLAG) is False       # migration 272: off
+    try:
+        off = await FF.fill(store, [today], nse)
+        assert off["state"] == "off" and nse.asked == []                                 # off: NSE is not even asked
+        async with store.pool.acquire() as conn:
+            await conn.execute("UPDATE feature_flags SET enabled = true WHERE name = $1", FF.FILL_FLAG)
+        rep = await FF.fill(store, [today], nse)
+        assert nse.asked == [(None, today)]
+        assert rep["days"][today.isoformat()] == {"status": "ok", "listed": 3, "missingFromStore": 1, "added": 1, "notListedHere": 1}
+        again = await FF.fill(store, [today], nse)                                         # de-duplicated: nothing added twice
+        assert again["days"][today.isoformat()]["added"] == 0
+        async with store.pool.acquire() as conn:
+            assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol LIKE 'ZZFG%'") == 2
+            assert await conn.fetchval("SELECT link FROM feed_items WHERE symbol = 'ZZFG2'") == lack
+            assert await conn.fetchval("SELECT count(*) FROM filing_feed_seen WHERE source = 'exchange' AND symbol LIKE 'ZZ%'") == 3
+        refused = await FF.fill(store, [today], NseList([], refuse="www.nseindia.com refused the request (403)"))
+        assert refused["days"][today.isoformat()]["status"].startswith("refused: www.nseindia.com refused")
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = $1", FF.FILL_FLAG)
+            await conn.execute("DELETE FROM feed_items WHERE symbol LIKE 'ZZFG%'")
+            await conn.execute("DELETE FROM filing_feed_seen WHERE symbol LIKE 'ZZ%'")
+            await conn.execute("DELETE FROM filing_feed_daily")
