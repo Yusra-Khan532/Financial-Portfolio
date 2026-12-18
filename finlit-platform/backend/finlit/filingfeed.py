@@ -266,6 +266,88 @@ async def fill(store: Any, days: Sequence[date], fetcher: Any = None) -> Dict[st
     return rep
 
 
+# ------------------------------------------------------------------------------------------------ BSE-only companies (switch filing_feed_bse)
+BSE_FLAG = "filing_feed_bse"       # feature_flags (migration 278): BSE's own list for the companies listed only on BSE, off until the team turns it on
+BSE_PAGES = 30                     # pages of BSE's day list a run at most (50 rows a page: about 1,500 announcements)
+SAME_FILING_MIN = 10               # one company's filings this close in time with the same words count as the same filing (NSE and BSE copies)
+
+
+def bse_rows(items: Iterable[dict], day: date) -> List[Dict[str, Any]]:
+    """BSE's announcement list shape -> the day's rows with what the feed stores. Pure: tested. UNVERIFIED shape: unknown keys give no rows."""
+    from .earnings.transcripts import BSE_ATTACH
+    out = []
+    for a in items or []:
+        if not isinstance(a, dict):
+            continue
+        code = str(a.get("SCRIP_CD") or "").strip()
+        raw = str(a.get("DT_TM") or a.get("NEWS_DT") or "").strip()
+        try:
+            t = datetime.fromisoformat(raw[:19]).replace(tzinfo=IST)
+        except ValueError:
+            continue
+        if not code or t.date() != day:
+            continue
+        att = str(a.get("ATTACHMENTNAME") or "").strip()
+        link = BSE_ATTACH + att if att and "/" not in att and att.lower().endswith(".pdf") else ""
+        text = " ".join(str(a.get("HEADLINE") or a.get("NEWSSUB") or "").split())
+        out.append({"code": code, "company": str(a.get("SLONGNAME") or code)[:200], "exchange_at": t.astimezone(timezone.utc),
+                    "akey": akey(link, code, day, text), "words": text.lower()[:80],
+                    "feed": {"date": day.isoformat(), "category": str(a.get("CATEGORYNAME") or a.get("SUBCATNAME") or "General")[:80],
+                             "description": text[:1000], "link": link or None}})
+    return out
+
+
+async def bse_fill(store: Any, days: Sequence[date], fetcher: Any = None) -> Dict[str, Any]:
+    """While the switch is on: BSE's own list of each day, and each filing of a company FinLit lists only on BSE (companies.bse_code with no NSE
+    code) that the store lacks added to the feed under that company's FinLit symbol, de-duplicated by link and by company, time (SAME_FILING_MIN)
+    and words. Never raises; a refusal (robots.txt, 403 also through the relay) is kept with its reason."""
+    try:
+        async with store.pool.acquire() as conn:
+            on = bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", BSE_FLAG))
+    except Exception:
+        on = False
+    if not on:
+        return {"state": "off", "note": f"switch {BSE_FLAG} is off (Console > Data health > Feature switches)"}
+    from .earnings.transcripts import Blocked, BudgetSpent, FetchFailed, Fetcher
+    from .feed import FILING_SOURCE, save_announcements
+    own = fetcher is None
+    f = fetcher or Fetcher(budget=BSE_PAGES * 2 + 6)
+    rep: Dict[str, Any] = {"state": "on", "days": {}}
+    try:
+        for day in days:
+            rows: List[Dict[str, Any]] = []
+            status = "ok"
+            for page in range(1, BSE_PAGES + 1):
+                try:
+                    items, total = await f.bse_announcements(day, page)
+                except (Blocked, BudgetSpent, FetchFailed) as e:
+                    status = f"refused: {str(e)[:120] or type(e).__name__}"
+                    break
+                rows += bse_rows(items, day)
+                if not items or (total is not None and page * 50 >= total):
+                    break
+            async with store.pool.acquire() as conn:
+                only = {r["bse_code"]: (r["symbol"], r["name"]) for r in await conn.fetch(
+                    "SELECT symbol, name, bse_code FROM companies WHERE bse_code = ANY($1::text[]) AND coalesce(nse_code, '') = ''",
+                    sorted({r["code"] for r in rows}))}
+                mine = [r for r in rows if r["code"] in only]
+                have = await conn.fetch("SELECT symbol, link, title, created_at FROM feed_items WHERE source = $1 AND item_date = $2 AND symbol = ANY($3::text[])",
+                                        FILING_SOURCE, day, sorted({only[r["code"]][0] for r in mine}))
+                links = {akey(h["link"], h["symbol"], day, h["title"]) for h in have}
+                added = 0
+                for r in mine:
+                    sym, name = only[r["code"]]
+                    if r["akey"] in links or any(h["symbol"] == sym and r["words"][:40] in (h["title"] or "").lower() for h in have):
+                        continue
+                    added += await save_announcements(conn, sym, name or r["company"], [r["feed"]])
+            rep["days"][day.isoformat()] = {"status": status, "listed": len(rows), "bseOnlyCompanies": len({r["code"] for r in mine}),
+                                            "bseOnlyFilings": len(mine), "added": added}
+    finally:
+        if own:
+            await f.aclose()
+    return rep
+
+
 # ------------------------------------------------------------------------------------------------ the job
 async def _keep(conn: Any, source: str, day: date, rows: Iterable[Dict[str, Any]], now: datetime) -> int:
     rows = list(rows)
@@ -324,6 +406,11 @@ async def run(store: Any, settings: Any, today: Optional[date] = None, platform_
     except Exception as e:                    # the measurement above is kept whatever the fill does
         log.exception("filing-feed: the gap fill failed")
         rep["fill"] = {"state": "error", "error": type(e).__name__}
+    try:
+        rep["bse"] = await bse_fill(store, [today, today - timedelta(days=1)], fill_fetcher)
+    except Exception as e:                    # task #793: BSE-only companies; never stops the rest
+        log.exception("filing-feed: the BSE fill failed")
+        rep["bse"] = {"state": "error", "error": type(e).__name__}
     async with store.pool.acquire() as conn:
         rep["summary"] = await summary(conn, today)
     rep["seconds"] = round(time.monotonic() - started, 1)
