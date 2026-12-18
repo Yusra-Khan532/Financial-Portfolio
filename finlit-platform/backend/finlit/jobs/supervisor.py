@@ -454,7 +454,7 @@ class Supervisor:
         yields = {p for n, j in self.jobs.items() if verdicts[n].due for p in j.prerequisites
                   if p in self.jobs and verdicts[p].due and not self._waits_for_due(j, p, plan, now)}
         claim = self._alone_claim if (self._alone_claim in verdicts and verdicts[self._alone_claim].due and self._alone_claim not in self.running) else None
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in late_light, last[j.name], j.name in yields, j.priority,
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
                 continue
