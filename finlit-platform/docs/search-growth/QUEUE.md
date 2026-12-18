@@ -38,12 +38,12 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 
 | Task | Worker session | What | PR (13:45 IST check) |
 |---|---|---|---|
-| #677 S9 | `session_01RdUi2nuK33QvCNNRUCEzrZ` | Extension and Chrome Web Store pictures on the new logo; prompt P7 | #1763, CI running after a CodeQL fix |
-| #679 S11 | `session_01RdUi2mwuXU5qb9xrZ5KLmG` | `/editorial-policy`, `/corrections`, `/data-sources` | #1768, CI running |
-| #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page | building |
+| #677 S9, then #672 | `session_01RdUi2nuK33QvCNNRUCEzrZ` | Extension and store pictures on the new logo; then real-visitor speed and error counts | #1763 (green but the final backend gate); #672: #1786 (Web Vitals), part 2 (errors today and the daily mail) opening |
+| #679 S11 | `session_01RdUi2mwuXU5qb9xrZ5KLmG` | `/editorial-policy`, `/corrections`, `/data-sources` | #1768: one real test failure (FinLit AI page list), fix asked 14:40 IST |
+| #666 S6 | `session_01RdUi2ogmWFr4dntazXJPFp` | Speed: home page, then the company page; next the style sheet split | #1773 (home 3.98 s to 2.94 s), #1792 (company page 71 to 60 requests, layout shift 0.232 to 0.009), CI running |
 | #786 | `session_01RdUi2oXmn6MKYTD2bSTJJ2` | Live company examples on glossary terms; learning paths | #1762 (examples) green 05466258, merge first; #1771 (paths) CI running |
 | #788, #787 | `session_01RdUi2ovJbfSHXVXHoZjUh9` | Product Hunt pictures and texts; data story 1 | #1759 (Product Hunt, docs only) green 6ca6ad66; #1767 (data story) CI running; #1780 (L9 data checks) CI running |
-| #706 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site (API, MCP and well-known paths kept) | #1760 green 9df0c550 (live checks in the PR; signed-in members on the app host sign in again once) |
+| #706, then #671 | `session_01RdUi2mwN38Wu8gNHmdDVhg` | `app.finlitventures.com` pages 301 to the main site; then the accessibility audit | #1760 green 9df0c550 (live checks in the PR; signed-in members on the app host sign in again once); #671: #1784 (audit tool), #1795, #1797 (fixes) |
 
 Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, after its CI is green and its diff is reviewed.
 
