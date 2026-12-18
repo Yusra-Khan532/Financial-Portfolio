@@ -21,39 +21,21 @@
       "label-content-name-mismatch",
       "nested-interactive"
     ],
-    "etf": [
-      "label-content-name-mismatch"
-    ],
-    "glossary-term": [
-      "label-content-name-mismatch"
-    ],
-    "learn": [
-      "label-content-name-mismatch"
-    ],
-    "news-journal": [
-      "label-content-name-mismatch"
-    ],
-    "global-desk": [
-      "label-content-name-mismatch"
-    ],
-    "calculators": [
-      "label-content-name-mismatch"
-    ],
+    "etf": [],
+    "glossary-term": [],
+    "learn": [],
+    "news-journal": [],
+    "global-desk": [],
+    "calculators": [],
     "sip-calculator": [
       "aria-valid-attr-value",
-      "label-content-name-mismatch",
       "scrollable-region-focusable"
     ],
     "plans": [
-      "aria-required-children",
-      "label-content-name-mismatch"
+      "aria-required-children"
     ],
-    "about": [
-      "label-content-name-mismatch"
-    ],
-    "contact": [
-      "label-content-name-mismatch"
-    ],
+    "about": [],
+    "contact": [],
     "login": []
   }
 }
