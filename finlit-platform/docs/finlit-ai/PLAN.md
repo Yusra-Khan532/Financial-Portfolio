@@ -321,7 +321,13 @@ asked for again on the task when a measurement shows it is needed.
   repository); the first run on the 100 (tonight, once merged) and each prompt still not passed turned into its fix
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
-- [ ] B3 answer cards
+- [ ] B3 answer cards: built (task #767): a first question the Glossary, the Learn docs or FinLit's data answer outright gets a card at once,
+  no model, no question used (`ask/cards.py`): define, two terms side by side, India's economy figures, a company's figures, companies compared,
+  a doc's own answered question, a doc's section; every line with its source chip and date, the advice guard, Free never served paid text; the
+  nightly job `ask-cards` precomputes the 500 most-asked; counted as "computed" and as `card` on the scorecard. Measured
+  (`scripts/ask_cards_eval.py`): question bank 6 of 596 (1.0%), everyday set 37 of 51 with 51 of 51 outcomes as expected, company lookups 47 of
+  48, every figure traced to its source. Open: the live share from the logs (the job's first night and the scorecard's counters); widening to
+  more shapes (fund and ETF figures, results of a quarter) where the logs show demand
 - [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
   Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
   customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the

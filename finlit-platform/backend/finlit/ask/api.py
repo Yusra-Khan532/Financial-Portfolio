@@ -48,6 +48,7 @@ from . import mine     # task #349 PR 4: how the member is linked to the company
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
+from . import cards                # task #767 (plan B3): answer cards without a model
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
 from . import engine as engines   # Claude, ChatGPT or Perplexity (Console > FinLit AI > Engine)
 from . import depth                # the owner, 7 Dec 2026: answering levels (brief, standard, deep), no 200-word cap
@@ -298,7 +299,10 @@ async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(a
 @router.post("")
 async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
     st = request.app.state.settings
-    if not any_key(st):
+    # Task #767 (docs/finlit-ai/NO-API.md: "an answer: card (B3) -> ... never an error"): with no model key at all, a first question may still be
+    # answered without a model (an answer card, or the replies that never needed one); anything else is "not switched on", as before.
+    keyless = not any_key(st)
+    if keyless and not (cards.enabled() and body.kind == "question" and not body.history):
         raise fail(503, "not_enabled", "FinLit AI's written answers are not switched on yet. The listed questions still answer at once.")
     store = request.app.state.store
     kind = body.kind
@@ -398,6 +402,25 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("text", {"text": whatsnew.NOTHING_KEPT})
             yield sse("done", {"disclaimer": service.disclaimer_for("mine"), "sources": [], "pages": whatsnew.NOTHING_PAGES})
         return StreamingResponse(nothing(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    # Task #767 (docs/finlit-ai/PLAN.md B3): an answer card without a model. A first question the Glossary, the Learn docs or the company report
+    # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
+    # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
+    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history and not checking \
+        and body.depth != "deep" else None
+    if cd is not None:
+        n_c = await quota.used(store.pool, ctx.user_id, month, kind)
+        await served(store, "computed", checking, card=1, card_ms=int((time.monotonic() - started) * 1000))
+
+        async def card_answer() -> AsyncIterator[bytes]:
+            subj = cd.get("subject")
+            yield sse("meta", {**quota.status(cap, n_c, month), "cached": False, **({"subject": subj} if subj else {})})
+            yield sse("text", {"text": cd["text"]})
+            yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
+                               "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
+                               "card": cd["kind"], "level": "brief", "counted": False})
+        return StreamingResponse(card_answer(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    if keyless:                              # no card, and no model to write the answer
+        raise fail(503, "not_enabled", "FinLit AI's written answers are not switched on yet. The listed questions still answer at once.")
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
     since_on = bool(early and early.get("prev"))
     # Task #349 PR 4: how the member is linked to the companies the question is about (their shares, funds, ETFs, watchlists, alerts). Only for a
@@ -997,6 +1020,26 @@ async def swot_lookup(app, ctx: Ctx, question: str, history: List[Any]) -> Optio
     except Exception:
         log.warning("ask: the portfolio summary could not be read", exc_info=True)
         return None
+
+
+async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, question: str) -> Optional[Dict[str, Any]]:
+    """Task #767: the answer card for this question (ask/cards.py), read as this member (their plan's Learn tier and their view of the company
+    routes), within cards.LOOKUP_SECONDS; None means the written answer runs as before. Never breaks an answer."""
+    if not cards.enabled():
+        return None
+    from ..learn.access import doc_plan
+    from ..learn.search import access_levels
+    gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                       cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                       origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                       view_as=request.headers.get(VIEW_AS_HEADER))
+    try:
+        return await asyncio.wait_for(cards.card_for(store, gw, question, access_levels(doc_plan(ctx)), body.symbol), cards.LOOKUP_SECONDS)
+    except asyncio.TimeoutError:
+        log.info("ask: no answer card within %ss; the written answer runs", cards.LOOKUP_SECONDS)
+    except Exception:
+        log.warning("ask: the answer card failed; the written answer runs", exc_info=True)
+    return None
 
 
 async def whatsnew_lookup(store, ctx: Ctx, question: str) -> Optional[Dict[str, Any]]:
