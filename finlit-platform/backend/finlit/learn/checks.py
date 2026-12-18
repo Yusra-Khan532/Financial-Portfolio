@@ -109,7 +109,7 @@ OFFICIAL = ("gov.in", "nic.in", "rbi.org.in", "sebi.gov.in", "nseindia.com", "bs
 # Task #792 (plan A12a, the owner's 18 Dec rule: unlisted companies in the deep documents): the SEBI-registered credit rating agencies, whose
 # published rationales disclose an unlisted company's reported figures. Allowed as the source of an UNLISTED company's figures only (the audit's
 # unlisted check), never for a listed company's numbers or an industry figure.
-REGULATED_DISCLOSURE = ("crisil.com", "icra.in", "careratings.com", "careedge.in", "indiaratings.co.in", "acuite.in", "infomerics.com",
+REGULATED_DISCLOSURE = ("crisil.com", "crisilratings.com", "icra.in", "careratings.com", "careedge.in", "indiaratings.co.in", "acuite.in", "infomerics.com",
                         "brickworkratings.com")
 BROKERS = ("kotakneo.com", "kotaksecurities.com", "angelone.in", "jmfinancialservices.in", "zerodha.com", "groww.in", "dhan.co", "upstox.com", "sahi.com",
            "5paisa.com", "icicidirect.com", "hdfcsec.com", "motilaloswal.com", "sharekhan.com")
