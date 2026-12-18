@@ -221,3 +221,11 @@ def test_the_audit_refuses_a_moving_date_in_a_kept_sentence():
     doc = {"sections": [{"key": "peer", "lead": "", "body_html": '<p>The highest is X (prices of <span class="lv" data-lv="d">18 Dec 2026</span>).</p>'}]}
     assert deep_report_audit.frozen_dates(doc)
     assert "worth" in deep_report_audit.GENERIC
+
+
+def test_a_label_that_shares_another_levels_name_is_a_real_part_of_the_split():
+    cos = [{"symbol": "LT", "market_cap": 500, "cls_sector": "Construction", "cls_industry": "Construction"},
+           {"symbol": "SIEMENS", "market_cap": 300, "cls_sector": "Capital Goods", "cls_industry": "Electrical Equipment"},
+           {"symbol": "X", "market_cap": 10, "cls_sector": None, "cls_industry": None}]
+    sp = deep_report_facts.split_of(cos, "Industrials", "sector")
+    assert [(r["label"], r["companies"]) for r in sp["rows"]] == [("Construction", 1), ("Capital Goods", 1), ("Not classified", 1)]
