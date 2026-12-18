@@ -175,6 +175,12 @@ GONE: List[Dict[str, str]] = [
      "source": "GSPL's letter to its shareholders of 30 Apr 2026, filed with BSE, page 3 ('trading in the equity shares of the GSPL shall be "
                "suspended with effect from May 12, 2026'): https://www.bseindia.com/xml-data/corpfiling/AttachHis/6e123e66-6b6a-4a97-bd27-ddcfa9b1cd7f.pdf; "
                "effective date: Gujarat Gas' letter of 1 May 2026: https://www.bseindia.com/xml-data/corpfiling/AttachHis/897e38a9-2666-498b-8ba7-cb70badbfea8.pdf"},
+    {"symbol": "JBCHEPHARM", "into": "TORNTPHARM",
+     "why": "J.B. Chemicals & Pharmaceuticals was amalgamated into Torrent Pharmaceuticals and dissolved (effective 8 Jul 2026; record date for the "
+            "share swap 17 Jul 2026); its results stop at Jan-Mar 2026 and Torrent's carry the business.",
+     "source": "J.B. Chemicals' disclosure to BSE and NSE, 8 Jul 2026, page 2 ('the Scheme has become effective today i.e., 8th July, 2026 ... JB "
+               "Chemicals stands amalgamated into and with Torrent Pharma and dissolved without being wound up'): "
+               "https://jbpharma.com/download/disclosure-of-material-event-effective-date-of-amalgamation-08-07-2026/"},
 ]
 
 
