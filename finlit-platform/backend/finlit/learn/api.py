@@ -123,7 +123,11 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
            "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
            "as_of": built.get("as_of"), "questions": built.get("questions") or []}
     if figures.has_marks(out):      # task #764 (plan A5): a deep report's price-moved figures from the night's figures (the ones FinLit AI read)
-        figures.fill_doc(out, await figures.read(conn, doc_id), built.get("as_of"))
+        figs = await figures.read(conn, doc_id)
+        figures.fill_doc(out, figs, built.get("as_of"))
+        # task #766 (the team's comparison, point 2: "Data as of 16 Dec" over figures dated 17 Dec): the page's date is the date of the figures it
+        # shows, the night's when they were filled, else the date they were written on
+        out["figures_as_of"] = (figs or {}).get("as_of") or built.get("as_of")
     return out
 
 
@@ -380,7 +384,7 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
         "view": view, "to": _published(d), "slug": d["slug"], "level": d["level"], "family": d["family"], "has_full": bool(d.get("full_report")),
         # rework point 5: one data date, the hub's and every sector-family doc's; an economy, index or tool-guide doc's figures are the pack's, dated by
         # its text (task #723), so its as-of date is the text's own and its meta line names the release and the source
-        "as_of": (live.data_date() or (max(dates) if dates else None)) if d["family"] == "A" else (doc.get("as_of") or live.data_date()),
+        "as_of": doc.get("figures_as_of") or ((live.data_date() or (max(dates) if dates else None)) if d["family"] == "A" else (doc.get("as_of") or live.data_date())),
         "refresh": d.get("refresh") or ("Nightly (Sector Pulse); text reviewed twice a year" if d["family"] == "A" else None),
         "group": content.GROUP_OF.get(d["doc_id"]) or d.get("group"),
         "reading": reading(out["sections"]), "questions": questions(doc, d) if out["ai_on"] else [], "related": related(d),
