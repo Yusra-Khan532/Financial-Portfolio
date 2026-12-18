@@ -60,6 +60,20 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
   - plus the monthly restore-test script (newest dump into a scratch database, row counts compared, the result in the admin console).
 - [ ] L2 (workspace task #668). One-click unsubscribe (`List-Unsubscribe` + `List-Unsubscribe-Post`) on the five member mails sent through `auth/mailer.py`, and a test that every non-transactional mail carries them.
 - [ ] L3 (workspace task #669). Drafts for the lawyer: the privacy notice in DPDP shape and with today's facts (hosting, locations, processors, encryption), and the terms with the paid-plan terms. The live text changes only after the lawyer's read.
+  - **Drafts in review (18 Dec 2026, pull request "Task #669"), docs only; the live /legal pages are unchanged.**
+    - `DATA-FACTS-2026-12.md`: every kind of personal data, where it is stored, how long it is kept, who receives it, and what a member can do, as 67 numbered facts, each with `file:line`. It also lists what is not in the code.
+    - `PRIVACY-DRAFT-2026-12.md`: in DPDP Act 2023 shape (notice, purpose, consent and withdrawal, rights, grievance, children, transfer outside India, breach). Each sentence cites its fact.
+    - `TERMS-DRAFT-2026-12.md`: with the paid-plan terms. Prices are not copied; it points to /plans.
+    - Both are marked "DRAFT for the lawyer's review; not live". The founder's facts are placeholders, and the choices are "DECIDE:" lines.
+    - Found while measuring (for the founder and #689):
+      - account deletion leaves the mail-list row, page queries, feedback, older security-log rows and the Atlas form messages;
+      - there is no data export;
+      - several stores have no deletion rule;
+      - there is no age check;
+      - backups are encrypted in transit only;
+      - Logo.dev and the portfolio AI summary (Anthropic) are missing from the live notice;
+      - the live terms name FinEdge, whose feed ends on 20 Dec.
+    - The live notice already says AWS Sydney behind Cloudflare and names Anthropic, OpenAI, Perplexity and Groq (deployed version `dee922f`), so the old Render/Neon wording is gone.
 - [ ] L4 (workspace task #670). Two plan documents: the incident plan (one page: CERT-In within 6 hours, DPDP from May 2027) and the Mumbai migration plan (zero downtime, Sydney kept 1 week; also logs kept 180 days in India).
 - [ ] L5 (workspace task #671). Accessibility: axe-core on the 15 main pages (light and dark, desktop and phone), with the findings fixed, one pull request per page group.
 - [ ] L6 (workspace task #672). Error tracking with no personal data, plus a daily "errors today" mail; and real-user Core Web Vitals (first-party, CSP-safe) in the admin console. The latter also measures search stage S6 on real visitors.
