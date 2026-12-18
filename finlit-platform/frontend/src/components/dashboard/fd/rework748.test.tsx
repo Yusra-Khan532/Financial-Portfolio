@@ -152,7 +152,7 @@ describe("15, 16 · chips never overlap; movers cards are even", () => {
     expect(css).toContain("grid-auto-rows: 1fr");
     expect(css).toContain(".fd .fd-mvk .tr .fd-trp { display: inline-flex;");
     expect(css).toContain(".fd .fd-udt > span { white-space: nowrap; }");
-    expect(read("components/dashboard/fd/Money.tsx")).toContain("lab(h.sym, shortName(h.name))");
+    expect(read("components/dashboard/fd/Money.tsx")).toContain('<span className="fd-kn">{lab(h.sym, h.name)}</span>');   // the name without Ltd (task #748, 18 Dec: lab names first)
   });
 });
 

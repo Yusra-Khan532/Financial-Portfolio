@@ -4,6 +4,7 @@
 // link to Sector Pulse; Automatic N, Set by you N, Create an alert; phone switch Triggered · Your industries.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,6 +17,8 @@ import { AlertsBody, AlertsTools, indsHead, type AlertsData, type Held, type Ind
 import { FdDrawerProvider } from "./Kit";
 
 afterEach(cleanup);
+/** Task #748 (18 Dec): the rows name companies from the price universe (the Dashboard's cached answer); here it is given, with no request. */
+const qc = () => { const c = new QueryClient({ defaultOptions: { queries: { retry: false } } }); c.setQueryData(["universe"], { rows: [] }); return c; };
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
 const N = (id: number, o: Partial<Notice>): Notice => ({ id, alertId: null, symbol: null, kind: "alert", title: "", body: "", link: null, push: false, read: false, createdAt: "2026-12-10T05:00:00Z", ...o });
 const NOTES = [
@@ -61,7 +64,7 @@ describe("02 Alerts (task #748 P3: the Dashboard developer pack of 16 Dec, 01 sp
   const more = [N(5, { symbol: "INFY", title: "INFY – revenue and profit growth are 59 points apart", body: "Revenue +35% and net profit +94% against the same quarter last year.", link: "/stocks/INFY#quarter", createdAt: "2026-12-10T06:00:00Z" })];
   const D2: AlertsData = { ...DATA, list: fired([...NOTES, ...more]), own: 1 };
   const many = fired([...NOTES, ...more, ...["SBIN", "526443", "HDFCBANK", "ITC", "WIPRO"].map((sym, i) => N(10 + i, { symbol: sym, title: `${sym} – revenue and profit growth are 30 points apart`, body: `Revenue +${10 + i}% and net profit −${5 + i}% against the same quarter last year.`, createdAt: `2026-12-0${2 + i}T06:00:00Z` }))]);
-  const body = (d: AlertsData = D2) => render(<MemoryRouter><FdDrawerProvider><AlertsBody d={d} h={H} /></FdDrawerProvider></MemoryRouter>);
+  const body = (d: AlertsData = D2) => render(<QueryClientProvider client={qc()}><MemoryRouter><FdDrawerProvider><AlertsBody d={d} h={H} /></FdDrawerProvider></MemoryRouter></QueryClientProvider>);
   const rows = () => [...document.querySelectorAll(".fd-atb tbody tr")].map((r) => [...r.querySelectorAll("td")].map((td) => td.textContent).slice(0, 5).join("|"));
   beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-16T09:00:00Z")); });
   afterEach(() => { vi.useRealTimers(); try { localStorage.clear(); } catch { /* none */ } });
@@ -87,13 +90,13 @@ describe("02 Alerts (task #748 P3: the Dashboard developer pack of 16 Dec, 01 sp
     body();
     expect(screen.getAllByRole("group", { name: "Which alerts" })[0].textContent).toBe("All · 4Results · 2Industry moves · 1Set by you · 1");
     expect(rows()).toEqual([
-      "Results|RELIANCEReliance Industries|Profit grew much faster than revenueSep quarter, year on year|₹4,50,000you hold|9 Dec",
-      "Industry|RELIANCEReliance Industries|Sector rotation: Petroleum ProductsIndustry|₹4,50,000you hold|20 Nov",
-      "Set by you|TCSTata Consultancy Services|TCS crossed ₹3,000Set by you|₹50,000you hold|5 days ago",
+      "Results|Reliance IndustriesRELIANCE|Profit grew much faster than revenueSep quarter, year on year|₹4,50,000you hold|9 Dec",
+      "Industry|Reliance IndustriesRELIANCE|Sector rotation: Petroleum ProductsIndustry|₹4,50,000you hold|20 Nov",
+      "Set by you|Tata Consultancy ServicesTCS|TCS crossed ₹3,000Set by you|₹50,000you hold|5 days ago",
       "Results|INFY|Profit +94% · revenue +35%Sep quarter, year on year|Following|6 days ago"]);
     expect(document.querySelector(".fd-atb tbody tr:nth-child(4) .fd-aw .fd-up")!.textContent).toBe("Profit +94%");
     fireEvent.click(screen.getByRole("button", { name: "Newest" }));
-    expect(rows().map((r) => r.split("|")[1])).toEqual(["TCSTata Consultancy Services", "INFY", "RELIANCEReliance Industries", "RELIANCEReliance Industries"]);
+    expect(rows().map((r) => r.split("|")[1])).toEqual(["Tata Consultancy ServicesTCS", "INFY", "Reliance IndustriesRELIANCE", "Reliance IndustriesRELIANCE"]);
     expect(localStorage.getItem("fd748-alert-order")).toBe("new");
     cleanup(); body();
     expect(screen.getByRole("button", { name: "Newest" }).getAttribute("aria-pressed")).toBe("true");

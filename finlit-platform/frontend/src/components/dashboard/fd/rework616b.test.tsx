@@ -93,7 +93,7 @@ describe("(b) a fund or ETF list that failed is said, and the total waits for it
     expect(money).toMatch(/\{d\.missing && <p className="fd-wnone" role="status">\{d\.missing\}<\/p>\}/);
     expect(money).toMatch(/if \(d\.failed\.mf\) return .*Your mutual funds could not be loaded just now/);
     expect(money).toMatch(/if \(d\.failed\.etf\) return .*Your ETFs could not be loaded just now/);
-    expect(dash).toMatch(/missing: missingShort\(money\.failed\)/);
+    expect(dash).toMatch(/missing: missingShort\(moneyAll\.failed\)/);   // all portfolios (task #748, 18 Dec)
   });
 });
 
