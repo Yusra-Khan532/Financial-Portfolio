@@ -11,6 +11,14 @@ current in the same pull request as each step. How FinLit AI works today is in `
 - "We have to make a proper RAG pipeline and put all this data in vectors, as after preparing all these documents we will be removing the API AI
   dependencies and will make our own AI system … and set the pipeline that those documents will be regularly updated, whatever new comes."
 - "How can we be 10x, 100x better than Multibagg AI and our own model."
+- Later the same day: "I want my our model, our AI, our data should be best to best. No one should be able to compare … I don't want any kind
+  of ways that our model fails or our model didn't work, our model didn't answer. I don't want that in any case." (step B7)
+- "isme government schemes or kuch update hi globally woh bhi include krna … team suggestion, that should be also in pipeline … and everything
+  should be covered in pipeline so data could cover everything in very best way." (steps A6, A7, A8, D13)
+- "Reverse engineering the multi-bag AI's system … and then compare to ours, in which manner we are best and where we are falling": a
+  comparison from public pages only (18 Dec) gave steps A9, B8 and D14.
+- The team (18 Dec): "Try to inbuilt every aspect for each sector, industry, sub industry etc" (step A11).
+- "Make also the very best plan according to it that our Finlit AI should not be behind in any case": the "Never behind" table below.
 
 ## Rules that hold for every step
 - One step = one workspace task = one branch and pull request, proven live, as `docs/TASK-PROMPT.md` says. Never fold two steps together.
@@ -68,6 +76,46 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
 - **A5. Live numbers in documents**: prices, P/E, returns and values in deep documents come from live blocks (as the Quick view's), so the text
   changes only when results or official data change; old section versions kept to the last few (with a copy first), so the database stays
   under about 0.5 GB (estimate of 18 Dec: up to 24 GB a year otherwise).
+- **A6. Government schemes and policy** (the owner, 18 Dec): a table and a document family for central schemes and policy, from official sources
+  only (PIB releases, the Union Budget documents, the ministries' scheme pages, RBI, GST council): each scheme with its ministry, outlay, period,
+  what it pays for, the industries it touches and, where the government publishes them, its beneficiary companies (PLI first). Linked into each
+  affected industry document and company answer; updated daily from new official releases; describe only (what the scheme is and whom it
+  touches, never what to buy).
+- **A7. World updates inside the knowledge** (the owner, 18 Dec): the Global Desk already gathers world stories, central-bank decisions,
+  commodities and currencies with its impact engine (tasks #556 to #654), and FinLit AI reads it when asked (`ask/world.py`). A7 puts the desk's
+  checked daily stories and its global links of each industry into the Learn pieces and the knowledge search, so an ordinary question about an
+  industry or company also sees the world moves that touch it, dated and sourced; a "World this week" document refreshed daily.
+- **A8. Everything covered** (the owner, 18 Dec): an inventory of every data family FinLit holds (from the jobs registry, the routes and the
+  tables: companies, filings, KPIs, shareholding, deals, corporate actions, results calendar, sectors, economy, schemes, world, funds, ETFs, IPOs,
+  the member's own data), each checked three ways: can FinLit AI read it (a tool or the search)? is it in a document? is it fresh (its job's last
+  run)? Shown as a coverage table on the scorecard; every gap becomes its own task until none is left. Run again monthly.
+- **A11. Every aspect at every level** (the team's suggestion of 18 Dec: "Try to inbuilt every aspect for each sector, industry, sub
+  industry etc"): one aspect map that every deep document, at every level, is built and audited against.
+  1. *The aspects* (about 40, in 9 groups; each with what it means, where its figures come from, the section that holds it):
+     shape (what the businesses do, value chain from input to customer, sub-industries and their weights, organised against unorganised,
+     concentration and market shares); demand (end markets and segments, market size and growth from official data, exports and imports,
+     seasonality, cyclicality and past cycles); supply and costs (capacity and its use, raw materials and input costs with their official price
+     series, energy, labour, logistics, pricing power); money (business model, unit economics, margins over five years, working capital and cash
+     conversion, capital spending, debt); the latest results (the quarter, five quarters, who grew and who fell, management's own words, quoted);
+     players (the leaders, mid-size and new listings, market-share moves, deals, mergers, demergers and IPOs, ownership by promoters, FIIs, DIIs
+     and funds, insider and SAST trades); outside forces (policy and regulation, government schemes, taxes and duties, the world: global prices,
+     demand and peers, currency, rates); valuation and market (valuation against history and peers, the sector index and its breadth, fund
+     flows); what is changing (technology and disruption, sustainability and ESG disclosures, risks and who is most exposed, what to watch next
+     with dates).
+  2. *By level*: an economy (macro) document covers the whole economy's aspects and how each sector stands; a sector document compares its
+     industries on every aspect (where value, growth, margins and risks sit inside the sector, rotation); an industry document is the current
+     standard plus the missing aspects; a sub-industry document goes deepest on its own KPIs and players and links up to its industry, never
+     repeating it. Each level has its own template in STANDARD.md.
+  3. *By family*: about 20 industry families (banks, NBFCs, insurance, IT services, pharma, autos, auto parts, cement, metals, oil and gas,
+     power, telecom, FMCG, retail, real estate, capital goods, chemicals, textiles, media, logistics, travel and hotels, agri), each with its
+     own aspects and KPIs (the A2 measures, extended to every family), so a bank document never asks for "capacity" and a cement document never
+     for "CASA".
+  4. *Proof*: the audit checks every applicable aspect is present with its evidence, or says "not applicable" or "no data yet" with the
+     reason, never silently missing; each document's aspect coverage (target 100%) and its gaps on the scorecard; the 5 pilot reports re-checked
+     and filled first; every A3 batch built to it from the start.
+- **A9. Official alternate data** (from the public comparison of 18 Dec): UPI volumes (NPCI), vehicle registrations (VAHAN), GST collections
+  (GSTN / Finance Ministry), mutual fund flows (AMFI), each from its official page with its link and date, stored by month, in the economy
+  documents and readable by FinLit AI; linked to the industries each one describes (vehicles to autos, UPI to payments and banks).
 
 ## Track B: our own retrieval and answers (RAG, fewer APIs)
 - **B1. Own vector search**: an open embedding model run on our own server (sized to the memory measured then; about 25-120 MB) for Learn
@@ -84,6 +132,13 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
 - **B6. Our own answer model (decision with numbers)**: after B3 measures the share still needing a model, compare Haiku as fallback against a
   self-hosted open model (needs a GPU server, about $300-700 a month, estimate). Then: distil a small open model on thousands of verified,
   audited FinLit answers (the question bank, the logs, the checked articles), so the model is ours and trained only on checked text.
+- **B7. Never a dead end** (the owner, 18 Dec; task #771): no question ends in an error, a blank or "could not answer". A ladder for every
+  failure: the main engine, a stand-in engine (also after a refusal, an empty answer or a failure after the first words), an answer card from
+  FinLit's own data without a model (B3), then a sourced "what FinLit has on this", never an invented figure. Redis or the database being down
+  never blocks a question. Every failure and every unanswered question counted (no member text shared) with a scorecard row, target 0; a daily
+  drill asks the question bank with each outside API switched off.
+- **B8. The head-to-head again** (from the public comparison of 18 Dec): the 26 prompts of 6 Dec (FinLit 7 pass, 9 partial, 10 fail; Iris 12, 9,
+  5) asked again after B1, B2, B4, A2 and A5, the result on the scorecard, and every prompt still not passed turned into its fix (D9).
 
 ## Track C: freshness (the update pipeline)
 - **C1. Nightly facts**: the fact builder runs from the database (not the public API) for every industry; a document whose figures moved is
@@ -113,10 +168,57 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
 - **D12. From reader to analyst**: each deep document with its terms, a short self-check, and "explain this table" on every table, so FinLit is
   where a beginner learns to read an industry, not only where an expert looks one up.
 - **D9. The learning loop**: every thumbs-down and every unanswered question goes into the test sets and decides the next documents.
+- **D13. Team suggestions in the pipeline** (the owner, 18 Dec): the team's suggestions (a workspace task or note marked "AI suggestion", and
+  the team's comparison and check reports) are read by the coordinating session at every check-in, each answered on the workspace with what
+  will be done and when, and turned into a plan step, a document fix or a test question; the suggestion's status is kept on the workspace, so
+  nothing the team suggests is lost.
+- **D14. Broker import, read-only** (from the public comparison of 18 Dec): a member links one broker account to bring in holdings only (never
+  orders, never trading permission), first one broker; the holdings feed D1's exposure answers and D10's brief; consent and removal in one click;
+  nothing stored beyond the holdings. Needs the broker's developer account (for the team).
+
+## Never behind: every area of the public comparison closed (18 Dec 2026)
+The owner: "As in the comparison we found at many places, Finlit AI is behind. So make also the very best plan according to it that our Finlit AI
+should not be behind in any case." The comparison (public pages only) and a read of FinLit's own code gave the gaps below. Each row has a target
+that puts FinLit ahead, not level, the steps that reach it, the session that builds it and a date to check it; the comparison is re-run when the
+rows land (B8 for the answers, the whole table for the rest). Dates are targets, measured on the live site, never assumed.
+
+| Area | Them (public) | FinLit today | Target: ahead | Steps | Check by |
+|---|---|---|---|---|---|
+| Filing feed | ~30,000 announcements a month, one AI line each | FinEdge feeds announcements; it ends 20 Dec 2026; the data platform's copy is not measured | every announcement of every listed company, measured daily; a one-line summary and kind for each, within the hour; page-checked articles for results, decks and calls (they have no pages) | C0, C5, C2 | C0 20 Dec; C5 31 Dec |
+| Sector reports | 257, monthly, figures fixed, no citations, 52 stale | 5 deep, audited, live figures | every aspect at every level (A11), all 227 industries deep and audited, plus 41 economy, 7 index and 45 tool docs (320), every figure live, nightly facts | A11, A3 (two sessions, split by market value), C1, C3 | 227 by 10 Jan 2027 |
+| Company documents | stock pages, concall pages | company pages, concall monitor, no AI document | one audited document per listed company with data (~2,000), from facts, KPIs and checked articles | A4 | top 500 by 31 Jan |
+| Answers (head-to-head) | Iris 12 pass of 26 (6 Dec) | FinLit 7 of 26 (6 Dec, before B1-A5) | more passes than Iris on the 26 and on a 100-prompt set, re-run nightly on the scorecard | B8, D9 | 24 Dec |
+| Never failing | not described | stand-in engine only | no dead end; drill every night with all outside engines off | B7 | 24 Dec |
+| Free and visitors | 20 questions a month free; 2 for visitors | free plan: listed questions only; visitors cannot ask | answer cards (no model cost) for visitors and the free plan behind a Console switch (recommended: 3 a day for visitors, 30 a month free), written answers stay paid | B3, E1 | 28 Dec |
+| Alerts and briefs | WhatsApp, push, call reminders, briefs | in-app bell; email alerts off since 19 Nov; Global Desk briefs | a morning brief per member; web push on the installable app; reminders before results and calls; WhatsApp once the team's business account exists | D10, D15 | 31 Dec |
+| Alternate data | UPI, VAHAN, GST, AMFI, shipping | AMFI flows, FPI by sector, IIP, CPI, WPI, GDP, RBI | UPI, VAHAN, GST, e-way bills, power demand, each official and linked to industries; insider and SAST trades | A9, A10 | 10 Jan |
+| Portfolio | Zerodha sync, red flags, forecast | CAS import for every demat and fund house, Excel/CSV, red flags, risk, stress (wider than one broker) | exposure answers (D1), the brief (D10); a read-only broker link as an extra | D1, D14 | D1 24 Dec |
+| Chat actions | manages watchlists, asks back, memory, history search | read-only tools; no asking back; memory of questions only | add to a watchlist, set an alert, save a screen from chat (each confirmed by the member); a clarifying question when a question is ambiguous; charts drawn from the answer's own data; memory the member can see and edit; search over past chats | D16, D17, D18 | 10 Jan |
+| Concalls | timestamps, tone, Q&A | concall monitor; Q&A for top 300, 2 quarters | every company with a transcript, 8 quarters; promise tracker; tone described from the words used, never scored as advice | D3 | 10 Jan |
+| Apps and language | iPhone app; English only | installable web app (no push); AI answers in English or Hindi | push on the installable app (D15); the AI panel and documents in Hindi (D8) | D15, D8 | 31 Jan |
+| Model choice and cost | "all AI models" on the top plan | the Console picks the engine | answer cards free and instant for most questions (B3); our own model later (B6) | B3, B6 | B3 24 Dec |
+
+New steps from this table (each its own task and pull request, like every step):
+- **C0. The filing feed after FinEdge** (urgent, before 20 Dec): measure the announcements that arrive each day (count, companies, delay)
+  from FinEdge and from FinLit's data platform copy; switch the dataset in Console > Data source if the platform's is as complete; fill the
+  gap from the exchanges' official archives where it is not; the count shown daily on the scorecard.
+- **C5. A line for every filing**: each announcement of every listed company gets its kind and a one-line summary (rules first, the
+  cheapest model only where rules cannot), within the hour, with a daily cost cap; shown on the filings timeline and read by FinLit AI.
+- **E1. Answer cards for visitors and the free plan**: B3's no-model cards opened to visitors and the free plan behind a Console switch, with
+  daily and monthly limits; written answers stay on the paid plans (the plans of 27 Nov are unchanged until the team switches it on).
+- **A10. Insider and SAST trades**: the exchanges' insider-trading and substantial-acquisition disclosures, by company, in the ownership
+  pages and readable by FinLit AI.
+- **D15. Push and reminders**: web push on the installable app (keys in the server's env, set by the team), reminders before a holding's
+  results or call, the D10 brief as a push; WhatsApp as a channel once the team has its business account.
+- **D16. Actions from chat**: add to or remove from a watchlist, set an alert, save a screen, each shown as a button the member confirms;
+  a clarifying question when the question is ambiguous (which company, which period).
+- **D17. Charts in answers**: a chart drawn from the figures the answer read (never from the model's words), with its source.
+- **D18. Memory and history**: the facts FinLit AI keeps about the member, shown and editable; search over past chats.
 
 ## Order of work (each its own task and pull request)
-A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → A3 (batches, alongside) → D2 → D3 → D5 → A4 → C3 → C4 → B5 →
-D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
+A1 → B1 → B2 → scorecard live on one page → B4 → A2 → A5 → C1 → C2 → B3 → D1 → C0 (urgent) → B7 → B8 → A11 (before the A3 batches) → E1 → A8 → A6 → A7 → A9 → A10 → D13 → C5 → D16 → D17 → D18 → D15 → A3 (batches, alongside) → D2 → D3 →
+D5 → A4 → D14 → C3 → C4 → B5 → D4 → D6 → D7 → D8 → D10 → D12 → B6 (decision, then D11). Since 18 Dec several sessions build in parallel, each with
+its own queue; the order above is the priority when a session takes its next step. Points that add server work (B1, B4, C2, D2, D5) ship only with measured memory figures; the 4 GB server is
 asked for again on the task when a measurement shows it is needed.
 
 ## PROGRESS (keep current)
@@ -166,4 +268,10 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A3 all industry reports (5 of 227: the pilot). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
   sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
+- [ ] B7 never a dead end (task #771)
+- [ ] C0 the filing feed after FinEdge (urgent)
+- [ ] A11 every aspect at every level (the team's suggestion)
+- [ ] B8 the head-to-head again
+- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
+- [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11

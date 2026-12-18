@@ -69,7 +69,8 @@ def test_the_price_is_the_providers_own_or_the_price_list():
 
 
 def test_every_feature_has_a_name_for_the_console():
-    assert set(costlog.FEATURES) == {"concall-summary", "portfolio-summary", "doc-embed", "doc-query", "doc-search-test"}
+    # task #751 A1 added "mf-swot" (the fund page's AI summary)
+    assert set(costlog.FEATURES) == {"concall-summary", "portfolio-summary", "doc-embed", "doc-query", "doc-search-test", "mf-swot"}
 
 
 # ------------------------------------------------------------------------------------------------------------------ each feature writes its row
