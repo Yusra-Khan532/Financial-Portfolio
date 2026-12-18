@@ -434,12 +434,12 @@ export const AREAS = [
     "Every filing, news story and presentation of a company, each marked by the tone of its wording: positive, neutral or negative.",
     [
      "Exchange filings, news and investor presentations, newest first",
-     "Narrow them by tone, by the last day to 90 days, by announcement type, or to your watchlist or portfolio",
+     "Narrow them by tone, by how much a filing usually matters, by topic, by 7, 30 or 90 days, or to your watchlist and portfolio",
      "Pick one company to see the tone of its latest presentation, call transcript and results filing"
     ],
     "Free for everyone",
-    "/timeline",
-    "2026-11-29",
+    "/news",
+    null,
     false,
     [
      [
@@ -2194,7 +2194,7 @@ export const PLANS = {
      "n": "News sentiments",
      "line": "A company’s filings, news and presentations, each marked by the tone of its wording.",
      "k": "Filings · News · Presentations · The tone of each",
-     "added": "2026-11-29",
+     "added": null,
      "usp": false,
      "v": [
       "Y",

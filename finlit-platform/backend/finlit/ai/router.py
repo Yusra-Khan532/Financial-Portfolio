@@ -38,6 +38,8 @@ FACTS_ONLY_NOTE = "Summary unavailable right now; the facts below are complete"
 MAX_INVALID = 2                 # the first answer that fails a check, and the one retry on the next provider
 DEADLINE_S = 90.0               # no new provider is asked after this long
 FACTS_ONLY_RETRY = timedelta(hours=1)
+# HTTP answers that turn a request down before any model runs (a retired model id, a bad key): the call is given back (task #798).
+UNREAD = frozenset({400, 401, 403, 404})
 SKIP_TEXT = {"off": "switched off", "not-built": "client not built", "no-key": "key not set", "no-model": "no model id",
              "public-only": "public text only (member data)", "reserve": "reserve held for the brief", "exhausted": "day's calls used",
              "minute": "minute cap reached", "resting": "rate-limited, resting", "quota": "quota error", "error": "failed",
@@ -166,6 +168,8 @@ class Router:
                 continue
             except ProviderError as e:
                 await self._outcome(row, now, "error")
+                if e.status in UNREAD and self.quota.redis is not None:
+                    await self.quota.give_back(row, now)
                 note(row, "error", e.detail)
                 continue
             if self.quota.redis is not None:

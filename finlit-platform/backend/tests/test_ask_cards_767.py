@@ -336,3 +336,16 @@ def test_the_scorecard_counts_cards_within_computed_and_times_them():
     s = SC.speed_row([], [], 4, 2000)
     assert s["numbers"]["cardSeconds"] == 0.5 and "4 in the last 7 days, 0.5 s on average" in s["lines"][1]
     assert "none yet" in SC.speed_row([], [8.0])["lines"][2]
+
+
+@pg
+async def test_with_no_model_key_a_card_still_answers_and_anything_else_is_not_switched_on(app, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("ASK_CARDS", "on")
+    app.state.settings = dataclasses.replace(app.state.settings, anthropic_api_key="", openai_api_key="", perplexity_api_key="")
+    m = await signed_in(app, "nokey767@example.com", plan="gold")
+    r, ev = await ask(m, "What is ROE?")
+    assert r.status_code == 200 and next(d for e, d in ev if e == "done")["engine"] == "card", "docs/finlit-ai/NO-API.md: the card needs no key"
+    r, _ = await ask(m, "Why did TCS fall today?")
+    assert r.status_code == 503 and r.json()["detail"]["status"] == "not_enabled"
+    r, _ = await ask(m, "What is ROE?", history=[{"role": "user", "content": "hi"}, {"role": "assistant", "content": "Hello."}])
+    assert r.status_code == 503
