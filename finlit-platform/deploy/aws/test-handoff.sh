@@ -104,6 +104,10 @@ ok "200 MB of RAM free, lots of swap: app restarted in place, no app-b" "0:up ap
 ok "...and the log says why, with the figures" "1" "$(grep -c 'only 200 MB of RAM is free, under the 400 MB a second website container needs to run outside swap' "$T/calls")"
 start; echo NEW > "$T/current"; printf 'MemAvailable: 409600 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
 ok "400 MB of RAM free: the handover runs" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+# 9e. an app-b left running by a handover cut off at step 2, then a deploy with little RAM: app restarts in place and the leftover app-b goes too
+start; echo NEW > "$T/current"; touch "$T/run-app-b" "$T/ok-app-b"; echo OLD > "$T/img-app-b"; printf 'MemAvailable: 204800 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "little RAM with a leftover app-b: app restarted in place, then app-b retired" "0:up app;stop app-b;rm app-b" "$rc:$(ups)"
+ok "...app runs the new build, alone" "NEW:app" "$(cat "$T/img-app"):$(running)"
 echo "HANDOFF_RAM_MB=600" > "$T/env"
 start; echo NEW > "$T/current"; printf 'MemAvailable: 512000 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
 ok "HANDOFF_RAM_MB=600 in the env file: 500 MB of RAM is not enough" "0:up app" "$rc:$(ups)"
