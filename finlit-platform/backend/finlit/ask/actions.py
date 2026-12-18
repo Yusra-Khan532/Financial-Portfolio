@@ -39,19 +39,22 @@ RETENTION_DAYS = 180
 KINDS = ("watch_add", "watch_remove", "alert_set", "screen_save")
 NOTE = "Nothing changes until you press the button."
 
-_WATCH = r"watch\s*-?\s*lists?"
+# The question is cut to single spaces before these are read (detect), so each pattern uses one literal space: no two optional spaces next to each
+# other, which keeps every match linear in the question's length (at most 300 characters).
+_WATCH = r"watch(?:-| )?lists?"
 # "how do I add a stock to my watchlist?" is a question about the site, answered as before; "can you add TCS ..." and "please add ..." are asks
-_HELP = re.compile(r"^\s*(?:how|what|why|where|when|which|who|whose|is|are|does|did|do\s+i|do\s+you|can\s+i|could\s+i|should|would\s+i|will)\b", re.I)
-_POLITE = re.compile(r"^\s*(?:please\s+|pls\s+|kindly\s+)?(?:can|could|would|will)\s+you\b|^\s*(?:please|pls|kindly)\b", re.I)
-_ADD = re.compile(rf"\b(?:add|put|include|save|keep|place|pin|move)\s+(?P<what>.+?)\s+(?:to|in|into|on|onto|under)\s+(?:my|the|a|an)?\s*"
-                  rf"(?P<list>[A-Za-z0-9&' \-]{{0,40}}?)\s*{_WATCH}(?:\s+(?:called|named|list)\s+[\"“']?(?P<named>[^\"”'?.!]{{1,28}}))?", re.I)
-_REMOVE = re.compile(rf"\b(?:remove|delete|drop|take|unwatch|clear)\s+(?P<what>.+?)\s+(?:out\s+of|off(?:\s+of)?|from|out\s+from)\s+(?:all\s+)?(?:my|the)?\s*"
-                     rf"(?:all\s+)?(?P<list>[A-Za-z0-9&' \-]{{0,40}}?)\s*{_WATCH}(?:\s+(?:called|named)\s+[\"“']?(?P<named>[^\"”'?.!]{{1,28}}))?", re.I)
+_HELP = re.compile(r"^(?:how|what|why|where|when|which|who|whose|is|are|does|did|do i|do you|can i|could i|should|would i|will)\b", re.I)
+_POLITE = re.compile(r"^(?:(?:please|pls|kindly) )?(?:can|could|would|will) you\b|^(?:please|pls|kindly)\b", re.I)
+_LIST = r"(?P<list>(?:[A-Za-z0-9&'\-]+ ){0,4}?)"
+_NAMED = r"(?: (?:called|named|list) [\"“']?(?P<named>[^\"”'?.!]{1,28}))?"
+_ADD = re.compile(r"\b(?:add|put|include|save|keep|place|pin|move) (?P<what>.+?) (?:to|in|into|on|onto|under) (?:(?:my|the|a|an) )?" + _LIST + _WATCH + _NAMED, re.I)
+_REMOVE = re.compile(r"\b(?:remove|delete|drop|take|unwatch|clear) (?P<what>.+?) (?:out of|off of|off|from|out from) (?:all )?(?:(?:my|the) )?(?:all )?"
+                     + _LIST + _WATCH + _NAMED, re.I)
 _STRONG_LEAD = re.compile(r"\b(?:alert|notify|ping|warn)\s+me\b|\bset\s+(?:up\s+)?(?:an?\s+|my\s+|the\s+)?(?:price\s+)?alerts?\b|"
                           r"\b(?:create|add|make|put)\s+(?:an?\s+)?(?:price\s+)?alert\b|^\s*(?:price\s+)?alert\b", re.I)
 _WEAK_LEAD = re.compile(r"\b(?:tell|remind|inform|message|email|mail)\s+me\s+(?:\d{1,2}\s+days?\s+)?(?:when|if|once|whenever|as\s+soon\s+as|the\s+moment|before)\b", re.I)
 _THIS = re.compile(r"^\s*(?:this|it|this\s+(?:company|stock|share|one)|that(?:\s+(?:company|stock|share|one))?|the\s+(?:company|stock|share))\s*$", re.I)
-_SAVE_SCREEN = re.compile(r"\bsave\s+(?:this|the|that|my|these)?\s*(?:screen|screener|filters?|search)\b", re.I)
+_SAVE_SCREEN = re.compile(r"\bsave (?:(?:this|the|that|my|these) )?(?:screen|screener|filters?|search)\b", re.I)
 
 # The alert's condition. Below / above are plain; "crosses", "reaches", "hits" take the side from where the measure stands now.
 _BELOW = re.compile(r"\b(?:below|under|beneath|less\s+than|lower\s+than|falls?|falling|fell|drops?|dropping|dips?|declines?|slips?|sinks?|goes\s+down|comes\s+down|"

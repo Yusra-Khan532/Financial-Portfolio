@@ -72,10 +72,15 @@ export function safeClarify(e: unknown): AskClarify | null {
 
 /** A typed ask the panel sends to the server on every plan (the server proposes; the free plan's written answers stay off): the same words the
  *  server reads (backend ask/actions.py detect), loosely. A question about the site ("how do I add a stock to my watchlist?") is not one. */
-const HELP = /^\s*(?:how|what|why|where|when|which|who|whose|is|are|does|did|do\s+i|do\s+you|can\s+i|could\s+i|should|would\s+i|will)\b/i;
-const POLITE = /^\s*(?:please\s+|pls\s+|kindly\s+)?(?:can|could|would|will)\s+you\b|^\s*(?:please|pls|kindly)\b/i;
-const COMMAND = /\b(?:add|put|include|save|keep|place|pin|move|remove|delete|drop|take|unwatch|clear)\b.+\bwatch\s*-?\s*lists?\b|\b(?:alert|notify|ping|warn)\s+me\b|\bset\s+(?:up\s+)?(?:an?\s+|my\s+|the\s+)?(?:price\s+)?alerts?\b|\b(?:tell|remind|inform)\s+me\s+(?:\d{1,2}\s+days?\s+)?(?:when|if|once|whenever|before)\b|\bsave\s+(?:this|the|that|my|these)?\s*(?:screen|filters?)\b/i;
-export const isChatCommand = (q: string): boolean => q.length <= 300 && COMMAND.test(q) && (!HELP.test(q) || POLITE.test(q));
+const HELP = /^(?:how|what|why|where|when|which|who|whose|is|are|does|did|do i|do you|can i|could i|should|would i|will)\b/i;
+const POLITE = /^(?:(?:please|pls|kindly) )?(?:can|could|would|will) you\b|^(?:please|pls|kindly)\b/i;
+// read on the question cut to single spaces, so each pattern has one literal space and no two optional spaces meet (linear in its length)
+const COMMAND = /\b(?:add|put|include|save|keep|place|pin|move|remove|delete|drop|take|unwatch|clear) .+\bwatch(?:-| )?lists?\b|\b(?:alert|notify|ping|warn) me\b|\bset (?:up )?(?:(?:an?|my|the) )?(?:price )?alerts?\b|\b(?:tell|remind|inform) me (?:\d{1,2} days? )?(?:when|if|once|whenever|before)\b|\bsave (?:(?:this|the|that|my|these) )?(?:screen|filters?)\b/i;
+export const isChatCommand = (raw: string): boolean => {
+  if (raw.length > 300) return false;
+  const q = raw.replace(/\s+/g, " ").trim();
+  return COMMAND.test(q) && (!HELP.test(q) || POLITE.test(q));
+};
 
 export type ActionResult = { ok: boolean; text: string; code?: string; undo?: () => Promise<string> };
 const reason = (e: unknown, fallback: string): { text: string; code: string } => {

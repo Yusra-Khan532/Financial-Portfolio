@@ -285,3 +285,14 @@ def test_the_table_is_the_members_own_and_goes_with_the_account():
     sql = (Path(__file__).resolve().parents[1] / "finlit" / "migrations" / "274_ask_actions.sql").read_text()
     assert "REFERENCES users(id) ON DELETE CASCADE" in sql and "question" not in sql.split("CREATE TABLE")[1]
     assert json.dumps(actions.KINDS) and set(actions.KINDS) == {"watch_add", "watch_remove", "alert_set", "screen_save"}
+
+
+def test_no_rule_runs_long_on_any_input():
+    """CodeQL (PR #1754): no pattern may run long on many repeated spaces or words; the question is cut to single spaces first."""
+    for q in ["save" + " " * 5000 + "screen", "add " + "a " * 140 + "to my watchlist", "remove " + "x " * 140 + "from", "alert me " + "1 " * 140,
+              "set " + "the " * 70 + "alert", "please " * 40 + "add TCS to my watchlist"]:
+        t = time.perf_counter()
+        actions.detect(q)
+        clarify.period(q, date(2026, 12, 18))
+        assert time.perf_counter() - t < 0.05, q[:40]
+    assert actions.detect("save   this    screen").kind == "screen_save" and actions.detect("add TCS to my watch-list").kind == "watch_add"
