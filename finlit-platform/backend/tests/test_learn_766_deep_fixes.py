@@ -112,7 +112,7 @@ def test_the_banks_facts_carry_total_income_and_a_split_that_adds_up_to_41():
     hdfc = next(r for r in f["results_top"] if r["symbol"] == "HDFCBANK")
     assert hdfc["revenue_text"][-1] == "95,132" and hdfc["total_income_text"][-1] == "1,29,359" and hdfc["other_income_text"][-1] == "34,227"
     rows = {r["label"]: r["companies"] for r in f["aggregate"]["split"]["rows"]}
-    assert rows == {"Private Sector Bank": 18, "Public Sector Bank": 12, "Other Bank": 7, "Not classified": 4}
+    assert rows == {"Private Sector Bank": 19, "Public Sector Bank": 12, "Other Bank": 9, "Not classified": 1}   # NSE's basic industry; RBL Bank unplaced
     assert f["aggregate"]["quarter_sums"]["total_income_text"][-1] == "8,04,615"
 
 
@@ -123,15 +123,16 @@ def test_the_cement_facts_leave_grasim_india_cements_and_acc_out_of_the_sums():
     assert set(a["quarter_sums"]["left_out"]) == {"GRASIM", "INDIACEM", "ACC"}
 
 
-def test_the_split_ignores_broad_labels():
+def test_the_split_is_nses_basic_industry_and_always_adds_up():
     facts = _load("deep_report_facts")
-    cos = [{"symbol": "A", "sector": "Private Sector Bank", "market_cap": 300, "cls_sector": "Financial Services"},
-           {"symbol": "B", "sector": "Public Sector Bank", "market_cap": 200},
-           {"symbol": "C", "sector": "Financial Services", "market_cap": 50, "cls_sector": "Financial Services"},
-           {"symbol": "D", "sector": "", "market_cap": 10}]
+    cos = [{"symbol": "A", "basic_industry": "Private Sector Bank", "sector": "Financial Services", "market_cap": 300},
+           {"symbol": "B", "basic_industry": "Public Sector Bank", "market_cap": 200},
+           {"symbol": "C", "basic_industry": "Private Sector Bank", "market_cap": 50},
+           {"symbol": "D", "basic_industry": None, "sector": "Private Sector Bank", "market_cap": 10}]    # the screener's label is not used
     s = facts.split_of(cos, "Banks")
-    assert [(r["label"], r["companies"]) for r in s["rows"]] == [("Private Sector Bank", 1), ("Public Sector Bank", 1), ("Not classified", 2)]
-    assert facts.split_of([dict(c, sector="Banks") for c in cos], "Banks") is None
+    assert [(r["label"], r["companies"]) for r in s["rows"]] == [("Private Sector Bank", 2), ("Public Sector Bank", 1), ("Not classified", 1)]
+    assert sum(r["companies"] for r in s["rows"]) == s["total"] == 4
+    assert facts.split_of([dict(c, basic_industry="Cement & Cement Products") for c in cos], "Cement & Cement Products") is None
 
 
 # ------------------------------------------------------------------------------------------------ the reports and the audit
@@ -159,9 +160,13 @@ def test_the_audit_refuses_a_split_that_does_not_add_up(tmp_path):
                                        '<div class="kd-tw"><table class="kd-t"><thead><tr><th>Group</th><th>Listed</th></tr></thead><tbody>'
                                        "<tr><td>Private sector banks</td><td>19</td></tr><tr><td>Public sector banks</td><td>12</td></tr>"
                                        "<tr><td>Other banks</td><td>9</td></tr></tbody></table></div>")
-    errors = _audit_with(tmp_path, BANKS, change)
-    assert any("adds up to 40" in e for e in errors)
-    assert any("'Private Sector Bank' written '19'" in e for e in errors) and any("'Not classified'" in e for e in errors)
+    errors = _audit_with(tmp_path, BANKS, change)          # the team's table: NSE's counts, but the bank NSE has not placed left out
+    assert any("adds up to 40" in e for e in errors) and any("leaves out the row 'Not classified'" in e for e in errors)
+
+    def wrong(s):
+        s["overview"]["body_html"] = s["overview"]["body_html"].replace('<td>Private sector banks</td><td class="kd-r">19</td>',
+                                                                        '<td>Private sector banks</td><td class="kd-r">20</td>')
+    assert any("'Private Sector Bank' written '20'" in e for e in _audit_with(tmp_path, BANKS, wrong))
 
 
 def test_the_audit_refuses_a_pe_on_another_basis(tmp_path):

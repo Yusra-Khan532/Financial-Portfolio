@@ -162,17 +162,17 @@
    }
   ],
   "split": {
-   "by": "FinLit's sub-industry label (the screener's 'sector' column)",
+   "by": "NSE's basic industry (company_classification, as /api/taxonomy/companies gives it)",
    "total": 233,
    "rows": [
     {
      "label": "Pharmaceuticals",
-     "companies": 99,
-     "value_cr": 2966171,
-     "value_text": "29,66,171",
-     "share_of_value_pct": 90.6,
-     "median_pe_ttm": 41.6,
-     "with_pe_ttm": 37,
+     "companies": 222,
+     "value_cr": 3211108,
+     "value_text": "32,11,108",
+     "share_of_value_pct": 98.1,
+     "median_pe_ttm": 41.9,
+     "with_pe_ttm": 42,
      "symbols": [
       "SUNPHARMA",
       "DIVISLAB",
@@ -187,6 +187,7 @@
       "GLENMARK",
       "BIOCON",
       "ALKEM",
+      "ABBOTINDIA",
       "GLAND",
       "IPCALAB",
       "GLAXO",
@@ -196,6 +197,9 @@
       "JBCHEPHARM",
       "WOCKPHARMA",
       "PPLPHARMA",
+      "RUBICON",
+      "ACUTAAS",
+      "ENCUBE",
       "NEULANDLAB",
       "GRANULES",
       "APLLTD",
@@ -205,6 +209,7 @@
       "ERIS",
       "PFIZER",
       "ALIVUS",
+      "CORONA",
       "NATCOPHARM",
       "CAPLIPOINT",
       "ONESOURCE",
@@ -212,6 +217,7 @@
       "AKUMS",
       "MARKSANS",
       "CONCORDBIO",
+      "SYMBIOTEC",
       "AARTIPHARM",
       "VIYASH",
       "PGHL",
@@ -226,110 +232,69 @@
       "SUPRIYA",
       "SENORES",
       "INNOVACAP",
+      "EVONILE",
       "AARTIDRUGS",
       "IOLCP",
+      "GUJTHEM",
+      "SHUKRAMED",
+      "ZOTA",
       "SMSPHARMA",
       "MOREPENLAB",
+      "KPL",
       "RPGLIFE",
       "GUFICBIO",
       "UNICHEMLAB",
+      "SHUKRAPHAR",
+      "NOVARTIND",
       "SOLARA",
       "HIKAL",
       "SYNCOMF",
       "INDSWFTLAB",
+      "FREDUN",
+      "SAKAR",
       "PANACEABIO",
       "INDOCO",
+      "SAIPARENT",
       "VENUSREM",
+      "BETA",
       "NGLFINE",
       "HESTERBIO",
       "WINDLAS",
       "DCAL",
+      "BPLPHARMA",
       "BAFNAPH",
       "AMRUTANJAN",
       "KOPRAN",
       "BAJAJHCARE",
-      "JAGSNPHARM",
-      "LINCOLN",
-      "SIGACHI",
-      "THEMISMED",
-      "ZIMLAB",
-      "KILITCH",
-      "WANBURY",
-      "HALEOSLABS",
-      "500422",
-      "ALBERTDAVD",
-      "VALIANTLAB",
-      "AAREYDRUGS",
-      "MEDICAMEQ",
-      "LYKALABS",
-      "BROOKS",
-      "NECLIFE",
-      "MEDICO",
-      "BALPHARMA",
-      "KREBSBIO",
-      "ALPA",
-      "VINEETLAB",
-      "BIOFILCHEM",
-      "MANGALAM",
-      "LASA",
-      "ORTINGLOBE"
-     ]
-    },
-    {
-     "label": "Biotechnology",
-     "companies": 1,
-     "value_cr": 3213,
-     "value_text": "3,213",
-     "share_of_value_pct": 0.1,
-     "median_pe_ttm": null,
-     "with_pe_ttm": 0,
-     "symbols": [
-      "ADVENZYMES"
-     ]
-    },
-    {
-     "label": "Not classified",
-     "companies": 133,
-     "value_cr": 303859,
-     "value_text": "3,03,859",
-     "share_of_value_pct": 9.3,
-     "median_pe_ttm": 79.8,
-     "with_pe_ttm": 6,
-     "symbols": [
-      "ANTHEM",
-      "ABBOTINDIA",
-      "RUBICON",
-      "ACUTAAS",
-      "ENCUBE",
-      "CORONA",
-      "SYMBIOTEC",
-      "EVONILE",
-      "GUJTHEM",
-      "SHUKRAMED",
-      "ZOTA",
-      "KPL",
-      "SHUKRAPHAR",
-      "NOVARTIND",
-      "FREDUN",
-      "SAKAR",
-      "SAIPARENT",
-      "BETA",
-      "BPLPHARMA",
       "FERMENTA",
       "AHCL",
+      "JAGSNPHARM",
+      "LINCOLN",
       "SGRL",
+      "SIGACHI",
       "REMUS",
+      "THEMISMED",
+      "ZIMLAB",
       "544529",
       "AMANTA",
       "ANUHPHR",
+      "KILITCH",
       "INFLUX",
+      "WANBURY",
+      "HALEOSLABS",
+      "500422",
       "KRMAYURVED",
+      "ALBERTDAVD",
       "543616",
       "INFINIUM",
+      "VALIANTLAB",
       "544409",
       "JENBURPH",
+      "AAREYDRUGS",
+      "MEDICAMEQ",
       "AMBALALSA",
       "ACCPL",
+      "LYKALABS",
       "512600",
       "544694",
       "532039",
@@ -341,11 +306,12 @@
       "531739",
       "531569",
       "530163",
-      "543499",
       "524636",
+      "BROOKS",
       "BMLL",
       "540686",
       "524238",
+      "NECLIFE",
       "BALAXI",
       "531173",
       "530233",
@@ -357,26 +323,29 @@
       "530313",
       "544943",
       "531726",
+      "MEDICO",
       "511523",
       "PAR",
       "544738",
+      "BALPHARMA",
+      "KREBSBIO",
       "530317",
       "PARNAXLAB",
       "CURIS",
       "524202",
+      "ALPA",
       "532384",
       "524572",
       "540359",
       "538965",
-      "VAISHALI",
       "538964",
       "526075",
       "INDSWFTLTD",
       "544353",
+      "VINEETLAB",
       "537536",
       "VILINBIO",
       "SUNLOC",
-      "543963",
       "531398",
       "ZENITHDRUG",
       "ONYX",
@@ -385,7 +354,9 @@
       "VIVIMEDLAB",
       "523620",
       "542934",
+      "BIOFILCHEM",
       "541601",
+      "MANGALAM",
       "524711",
       "542724",
       "524663",
@@ -396,23 +367,20 @@
       "JFLLIFE",
       "524314",
       "544759",
-      "VIVOBIOT",
       "MEDICAPQ",
       "524516",
       "WALPAR",
       "524400",
       "524727",
       "524661",
-      "506365",
+      "LASA",
       "531210",
-      "539470",
       "530665",
       "531099",
       "MONOPHARMA",
       "531015",
-      "539206",
-      "SUNREST",
       "531762",
+      "ORTINGLOBE",
       "543594",
       "524606",
       "531521",
@@ -427,8 +395,40 @@
       "531219",
       "531207",
       "512101",
-      "ENNATURE",
       "SUN-RE"
+     ]
+    },
+    {
+     "label": "Biotechnology",
+     "companies": 6,
+     "value_cr": 61747,
+     "value_text": "61,747",
+     "share_of_value_pct": 1.9,
+     "median_pe_ttm": 95.2,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "ANTHEM",
+      "ADVENZYMES",
+      "VIVOBIOT",
+      "539470",
+      "539206",
+      "ENNATURE"
+     ]
+    },
+    {
+     "label": "Not classified",
+     "companies": 5,
+     "value_cr": 387,
+     "value_text": "387",
+     "share_of_value_pct": 0.0,
+     "median_pe_ttm": null,
+     "with_pe_ttm": 0,
+     "symbols": [
+      "543499",
+      "VAISHALI",
+      "543963",
+      "506365",
+      "SUNREST"
      ]
     }
    ],
@@ -522,7 +522,8 @@
    "pe_ttm": 45.47,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 15.2
+   "share_of_value_pct": 15.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "DIVISLAB",
@@ -558,7 +559,8 @@
    "pe_ttm": 100.52,
    "pe_stored_vs_ttm_pct": 0.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 10.3
+   "share_of_value_pct": 10.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "TORNTPHARM",
@@ -594,7 +596,8 @@
    "pe_ttm": 92.7,
    "pe_stored_vs_ttm_pct": -9.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 6.0
+   "share_of_value_pct": 6.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "LAURUSLABS",
@@ -630,7 +633,8 @@
    "pe_ttm": 110.13,
    "pe_stored_vs_ttm_pct": -2.4,
    "pe_stored_differs": true,
-   "share_of_value_pct": 4.5
+   "share_of_value_pct": 4.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ZYDUSLIFE",
@@ -666,7 +670,8 @@
    "pe_ttm": 31.79,
    "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.1
+   "share_of_value_pct": 4.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "CIPLA",
@@ -702,7 +707,8 @@
    "pe_ttm": 42.4,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.8
+   "share_of_value_pct": 3.8,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "DRREDDY",
@@ -738,7 +744,8 @@
    "pe_ttm": 41.59,
    "pe_stored_vs_ttm_pct": -1.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.6
+   "share_of_value_pct": 3.6,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "MANKIND",
@@ -774,7 +781,8 @@
    "pe_ttm": 51.63,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.5
+   "share_of_value_pct": 3.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AUROPHARMA",
@@ -810,7 +818,8 @@
    "pe_ttm": 27.63,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.4
+   "share_of_value_pct": 3.4,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "LUPIN",
@@ -846,7 +855,8 @@
    "pe_ttm": 19.34,
    "pe_stored_vs_ttm_pct": -4.1,
    "pe_stored_differs": true,
-   "share_of_value_pct": 3.1
+   "share_of_value_pct": 3.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "GLENMARK",
@@ -882,7 +892,8 @@
    "pe_ttm": 80.78,
    "pe_stored_vs_ttm_pct": -10.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 2.8
+   "share_of_value_pct": 2.8,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BIOCON",
@@ -918,7 +929,8 @@
    "pe_ttm": 155.0,
    "pe_stored_vs_ttm_pct": -11.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 2.1
+   "share_of_value_pct": 2.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ALKEM",
@@ -954,7 +966,8 @@
    "pe_ttm": 30.18,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.9
+   "share_of_value_pct": 1.9,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ANTHEM",
@@ -990,7 +1003,8 @@
    "pe_ttm": 95.23,
    "pe_stored_vs_ttm_pct": -1.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.8
+   "share_of_value_pct": 1.8,
+   "basic_industry": "Biotechnology"
   },
   {
    "symbol": "ABBOTINDIA",
@@ -1026,7 +1040,8 @@
    "pe_ttm": 34.44,
    "pe_stored_vs_ttm_pct": 2.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.7
+   "share_of_value_pct": 1.7,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "GLAND",
@@ -1062,7 +1077,8 @@
    "pe_ttm": 44.78,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.7
+   "share_of_value_pct": 1.7,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "IPCALAB",
@@ -1098,7 +1114,8 @@
    "pe_ttm": 34.08,
    "pe_stored_vs_ttm_pct": -2.4,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.5
+   "share_of_value_pct": 1.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "GLAXO",
@@ -1134,7 +1151,8 @@
    "pe_ttm": 41.63,
    "pe_stored_vs_ttm_pct": 2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.5
+   "share_of_value_pct": 1.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SAILIFE",
@@ -1170,7 +1188,8 @@
    "pe_ttm": 121.83,
    "pe_stored_vs_ttm_pct": -4.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.4
+   "share_of_value_pct": 1.4,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "EMCURE",
@@ -1206,7 +1225,8 @@
    "pe_ttm": 38.3,
    "pe_stored_vs_ttm_pct": -1.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.3
+   "share_of_value_pct": 1.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AJANTPHARM",
@@ -1242,7 +1262,8 @@
    "pe_ttm": 32.95,
    "pe_stored_vs_ttm_pct": 0.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.3
+   "share_of_value_pct": 1.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "JBCHEPHARM",
@@ -1278,7 +1299,8 @@
    "pe_ttm": 54.59,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.2
+   "share_of_value_pct": 1.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "WOCKPHARMA",
@@ -1314,7 +1336,8 @@
    "pe_ttm": 88.97,
    "pe_stored_vs_ttm_pct": 2.9,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.1
+   "share_of_value_pct": 1.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "PPLPHARMA",
@@ -1350,7 +1373,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.1
+   "share_of_value_pct": 1.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "RUBICON",
@@ -1386,7 +1410,8 @@
    "pe_ttm": 109.52,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.1
+   "share_of_value_pct": 1.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ACUTAAS",
@@ -1422,7 +1447,8 @@
    "pe_ttm": 78.45,
    "pe_stored_vs_ttm_pct": 0.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.1
+   "share_of_value_pct": 1.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ENCUBE",
@@ -1453,7 +1479,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "NEULANDLAB",
@@ -1489,7 +1516,8 @@
    "pe_ttm": 65.07,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "GRANULES",
@@ -1525,7 +1553,8 @@
    "pe_ttm": 32.48,
    "pe_stored_vs_ttm_pct": -5.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.7
+   "share_of_value_pct": 0.7,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "APLLTD",
@@ -1561,7 +1590,8 @@
    "pe_ttm": 26.22,
    "pe_stored_vs_ttm_pct": -2.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.7
+   "share_of_value_pct": 0.7,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "COHANCE",
@@ -1597,7 +1627,8 @@
    "pe_ttm": 457.07,
    "pe_stored_vs_ttm_pct": 1.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.7
+   "share_of_value_pct": 0.7,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SHILPAMED",
@@ -1633,7 +1664,8 @@
    "pe_ttm": 58.66,
    "pe_stored_vs_ttm_pct": -10.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.6
+   "share_of_value_pct": 0.6,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "JUBLPHARMA",
@@ -1669,7 +1701,8 @@
    "pe_ttm": 70.74,
    "pe_stored_vs_ttm_pct": -3.2,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.6
+   "share_of_value_pct": 0.6,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ERIS",
@@ -1705,7 +1738,8 @@
    "pe_ttm": 25.24,
    "pe_stored_vs_ttm_pct": -2.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "PFIZER",
@@ -1741,7 +1775,8 @@
    "pe_ttm": 19.94,
    "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ALIVUS",
@@ -1772,7 +1807,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "CORONA",
@@ -1808,7 +1844,8 @@
    "pe_ttm": 81.2,
    "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "NATCOPHARM",
@@ -1844,7 +1881,8 @@
    "pe_ttm": 19.89,
    "pe_stored_vs_ttm_pct": -2.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "CAPLIPOINT",
@@ -1880,7 +1918,8 @@
    "pe_ttm": 23.32,
    "pe_stored_vs_ttm_pct": -2.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ONESOURCE",
@@ -1916,7 +1955,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ASTRAZEN",
@@ -1947,7 +1987,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AKUMS",
@@ -1983,7 +2024,8 @@
    "pe_ttm": 39.81,
    "pe_stored_vs_ttm_pct": -2.1,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "MARKSANS",
@@ -2019,7 +2061,8 @@
    "pe_ttm": 23.14,
    "pe_stored_vs_ttm_pct": -2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "CONCORDBIO",
@@ -2055,7 +2098,8 @@
    "pe_ttm": 43.37,
    "pe_stored_vs_ttm_pct": -0.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SYMBIOTEC",
@@ -2086,7 +2130,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AARTIPHARM",
@@ -2122,7 +2167,8 @@
    "pe_ttm": 42.13,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "VIYASH",
@@ -2153,7 +2199,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "PGHL",
@@ -2184,7 +2231,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BLUEJET",
@@ -2215,7 +2263,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "STAR",
@@ -2246,7 +2295,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SANOFICONR",
@@ -2277,7 +2327,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SANOFI",
@@ -2308,7 +2359,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BLISSGVS",
@@ -2339,7 +2391,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ORCHPHARMA",
@@ -2370,7 +2423,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SPARC",
@@ -2401,7 +2455,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "FDC",
@@ -2432,7 +2487,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SUPRIYA",
@@ -2463,7 +2519,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SENORES",
@@ -2494,7 +2551,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "INNOVACAP",
@@ -2525,7 +2583,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "EVONILE",
@@ -2556,7 +2615,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AARTIDRUGS",
@@ -2592,7 +2652,8 @@
    "pe_ttm": 21.34,
    "pe_stored_vs_ttm_pct": 3.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "IOLCP",
@@ -2623,7 +2684,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "GUJTHEM",
@@ -2654,7 +2716,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SHUKRAMED",
@@ -2685,7 +2748,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ZOTA",
@@ -2716,7 +2780,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SMSPHARMA",
@@ -2747,7 +2812,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "MOREPENLAB",
@@ -2778,7 +2844,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "KPL",
@@ -2809,7 +2876,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "RPGLIFE",
@@ -2840,7 +2908,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "GUFICBIO",
@@ -2871,7 +2940,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "UNICHEMLAB",
@@ -2902,7 +2972,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SHUKRAPHAR",
@@ -2933,7 +3004,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "NOVARTIND",
@@ -2964,7 +3036,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SOLARA",
@@ -2995,7 +3068,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ADVENZYMES",
@@ -3026,7 +3100,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Biotechnology"
   },
   {
    "symbol": "HIKAL",
@@ -3057,7 +3132,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SYNCOMF",
@@ -3093,7 +3169,8 @@
    "pe_ttm": 30.59,
    "pe_stored_vs_ttm_pct": -9.8,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "INDSWFTLAB",
@@ -3124,7 +3201,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "FREDUN",
@@ -3155,7 +3233,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SAKAR",
@@ -3186,7 +3265,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "PANACEABIO",
@@ -3217,7 +3297,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "INDOCO",
@@ -3248,7 +3329,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SAIPARENT",
@@ -3279,7 +3361,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "VENUSREM",
@@ -3310,7 +3393,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BETA",
@@ -3341,7 +3425,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "NGLFINE",
@@ -3372,7 +3457,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "HESTERBIO",
@@ -3403,7 +3489,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "WINDLAS",
@@ -3434,7 +3521,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "DCAL",
@@ -3465,7 +3553,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BPLPHARMA",
@@ -3496,7 +3585,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BAFNAPH",
@@ -3527,7 +3617,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AMRUTANJAN",
@@ -3558,7 +3649,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "KOPRAN",
@@ -3589,7 +3681,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BAJAJHCARE",
@@ -3620,7 +3713,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "FERMENTA",
@@ -3651,7 +3745,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AHCL",
@@ -3682,7 +3777,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "JAGSNPHARM",
@@ -3713,7 +3809,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "LINCOLN",
@@ -3744,7 +3841,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SGRL",
@@ -3775,7 +3873,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SIGACHI",
@@ -3806,7 +3905,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "REMUS",
@@ -3837,7 +3937,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "THEMISMED",
@@ -3868,7 +3969,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ZIMLAB",
@@ -3899,7 +4001,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "544529",
@@ -3930,7 +4033,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AMANTA",
@@ -3961,7 +4065,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ANUHPHR",
@@ -3992,7 +4097,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "KILITCH",
@@ -4023,7 +4129,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "INFLUX",
@@ -4054,7 +4161,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "WANBURY",
@@ -4085,7 +4193,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "HALEOSLABS",
@@ -4116,7 +4225,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "500422",
@@ -4147,7 +4257,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "KRMAYURVED",
@@ -4178,7 +4289,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ALBERTDAVD",
@@ -4209,7 +4321,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "543616",
@@ -4240,7 +4353,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "INFINIUM",
@@ -4271,7 +4385,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "VALIANTLAB",
@@ -4302,7 +4417,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "544409",
@@ -4333,7 +4449,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "JENBURPH",
@@ -4364,7 +4481,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AAREYDRUGS",
@@ -4395,7 +4513,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "MEDICAMEQ",
@@ -4426,7 +4545,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "AMBALALSA",
@@ -4457,7 +4577,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ACCPL",
@@ -4488,7 +4609,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "LYKALABS",
@@ -4519,7 +4641,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "512600",
@@ -4550,7 +4673,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "544694",
@@ -4581,7 +4705,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "532039",
@@ -4612,7 +4737,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524506",
@@ -4643,7 +4769,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SATKARTAR",
@@ -4674,7 +4801,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524828",
@@ -4705,7 +4833,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "544445",
@@ -4736,7 +4865,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524790",
@@ -4767,7 +4897,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531739",
@@ -4798,7 +4929,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531569",
@@ -4829,7 +4961,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "530163",
@@ -4860,7 +4993,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "543499",
@@ -4891,7 +5025,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "524636",
@@ -4922,7 +5057,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BROOKS",
@@ -4953,7 +5089,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BMLL",
@@ -4984,7 +5121,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "540686",
@@ -5015,7 +5153,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524238",
@@ -5046,7 +5185,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "NECLIFE",
@@ -5077,7 +5217,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BALAXI",
@@ -5108,7 +5249,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531173",
@@ -5139,7 +5281,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "530233",
@@ -5170,7 +5313,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "MAKERSL",
@@ -5201,7 +5345,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SOTAC",
@@ -5232,7 +5377,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "NATCAPSUQ",
@@ -5263,7 +5409,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "QUESTLAB",
@@ -5294,7 +5441,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "542678",
@@ -5325,7 +5473,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "530313",
@@ -5356,7 +5505,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "544943",
@@ -5387,7 +5537,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531726",
@@ -5418,7 +5569,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "MEDICO",
@@ -5449,7 +5601,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "511523",
@@ -5480,7 +5633,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "PAR",
@@ -5516,7 +5670,8 @@
    "pe_ttm": 9.95,
    "pe_stored_vs_ttm_pct": 3.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "544738",
@@ -5547,7 +5702,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BALPHARMA",
@@ -5578,7 +5734,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "KREBSBIO",
@@ -5609,7 +5766,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "530317",
@@ -5640,7 +5798,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "PARNAXLAB",
@@ -5671,7 +5830,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "CURIS",
@@ -5702,7 +5862,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524202",
@@ -5733,7 +5894,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ALPA",
@@ -5764,7 +5926,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "532384",
@@ -5795,7 +5958,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524572",
@@ -5826,7 +5990,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "540359",
@@ -5857,7 +6022,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "538965",
@@ -5888,7 +6054,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "VAISHALI",
@@ -5919,7 +6086,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "538964",
@@ -5950,7 +6118,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "526075",
@@ -5981,7 +6150,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "INDSWFTLTD",
@@ -6012,7 +6182,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "544353",
@@ -6043,7 +6214,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "VINEETLAB",
@@ -6074,7 +6246,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "537536",
@@ -6105,7 +6278,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "VILINBIO",
@@ -6136,7 +6310,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "SUNLOC",
@@ -6167,7 +6342,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "543963",
@@ -6198,7 +6374,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "531398",
@@ -6229,7 +6406,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ZENITHDRUG",
@@ -6260,7 +6438,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ONYX",
@@ -6291,7 +6470,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "530125",
@@ -6322,7 +6502,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "540694",
@@ -6353,7 +6534,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "VIVIMEDLAB",
@@ -6384,7 +6566,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "523620",
@@ -6415,7 +6598,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "542934",
@@ -6446,7 +6630,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "BIOFILCHEM",
@@ -6477,7 +6662,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "541601",
@@ -6508,7 +6694,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "MANGALAM",
@@ -6539,7 +6726,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524711",
@@ -6570,7 +6758,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "542724",
@@ -6601,7 +6790,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524663",
@@ -6632,7 +6822,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524322",
@@ -6663,7 +6854,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "MEDIORG",
@@ -6694,7 +6886,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "538634",
@@ -6725,7 +6918,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524703",
@@ -6756,7 +6950,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "JFLLIFE",
@@ -6787,7 +6982,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524314",
@@ -6818,7 +7014,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "544759",
@@ -6849,7 +7046,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "VIVOBIOT",
@@ -6880,7 +7078,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Biotechnology"
   },
   {
    "symbol": "MEDICAPQ",
@@ -6911,7 +7110,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524516",
@@ -6942,7 +7142,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "WALPAR",
@@ -6973,7 +7174,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524400",
@@ -7004,7 +7206,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524727",
@@ -7035,7 +7238,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524661",
@@ -7066,7 +7270,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "LASA",
@@ -7097,7 +7302,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "506365",
@@ -7128,7 +7334,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "531210",
@@ -7159,7 +7366,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "539470",
@@ -7190,7 +7398,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Biotechnology"
   },
   {
    "symbol": "530665",
@@ -7221,7 +7430,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531099",
@@ -7252,7 +7462,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "MONOPHARMA",
@@ -7283,7 +7494,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531015",
@@ -7314,7 +7526,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "539206",
@@ -7345,7 +7558,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Biotechnology"
   },
   {
    "symbol": "SUNREST",
@@ -7376,7 +7590,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "531762",
@@ -7407,7 +7622,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ORTINGLOBE",
@@ -7438,7 +7654,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "543594",
@@ -7469,7 +7686,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524606",
@@ -7500,7 +7718,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531521",
@@ -7531,7 +7750,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524604",
@@ -7562,7 +7782,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "539680",
@@ -7593,7 +7814,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524546",
@@ -7624,7 +7846,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "530057",
@@ -7655,7 +7878,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "530207",
@@ -7686,7 +7910,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "524752",
@@ -7717,7 +7942,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "543444",
@@ -7748,7 +7974,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531686",
@@ -7779,7 +8006,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531219",
@@ -7810,7 +8038,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "531207",
@@ -7841,7 +8070,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "512101",
@@ -7872,7 +8102,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Pharmaceuticals"
   },
   {
    "symbol": "ENNATURE",
@@ -7903,7 +8134,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": null
+   "share_of_value_pct": null,
+   "basic_industry": "Biotechnology"
   },
   {
    "symbol": "SUN-RE",
@@ -7934,7 +8166,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": null
+   "share_of_value_pct": null,
+   "basic_industry": "Pharmaceuticals"
   }
  ],
  "results_top": [

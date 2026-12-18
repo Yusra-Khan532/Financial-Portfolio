@@ -102,14 +102,14 @@
    }
   ],
   "split": {
-   "by": "FinLit's sub-industry label (the screener's 'sector' column)",
+   "by": "NSE's basic industry (company_classification, as /api/taxonomy/companies gives it)",
    "total": 41,
    "rows": [
     {
      "label": "Private Sector Bank",
-     "companies": 18,
-     "value_cr": 4009870,
-     "value_text": "40,09,870",
+     "companies": 19,
+     "value_cr": 4011509,
+     "value_text": "40,11,509",
      "share_of_value_pct": 65.1,
      "median_pe_ttm": 13.2,
      "with_pe_ttm": 17,
@@ -131,7 +131,8 @@
       "KTKBANK",
       "TMB",
       "DCBBANK",
-      "CSBBANK"
+      "CSBBANK",
+      "DHANBANK"
      ]
     },
     {
@@ -159,35 +160,34 @@
     },
     {
      "label": "Other Bank",
-     "companies": 7,
-     "value_cr": 100172,
-     "value_text": "1,00,172",
-     "share_of_value_pct": 1.6,
+     "companies": 9,
+     "value_cr": 105425,
+     "value_text": "1,05,425",
+     "share_of_value_pct": 1.7,
      "median_pe_ttm": 9.2,
      "with_pe_ttm": 3,
      "symbols": [
       "AUBANK",
       "UJJIVANSFB",
       "EQUITASBNK",
+      "JSFB",
       "ESAFSFB",
       "UTKARSHBNK",
       "SURYODAY",
+      "CAPITALSFB",
       "FINOPB"
      ]
     },
     {
      "label": "Not classified",
-     "companies": 4,
-     "value_cr": 71286,
-     "value_text": "71,286",
-     "share_of_value_pct": 1.2,
+     "companies": 1,
+     "value_cr": 64393,
+     "value_text": "64,393",
+     "share_of_value_pct": 1.0,
      "median_pe_ttm": null,
      "with_pe_ttm": 0,
      "symbols": [
-      "RBLBANK",
-      "JSFB",
-      "DHANBANK",
-      "CAPITALSFB"
+      "RBLBANK"
      ]
     }
    ],
@@ -310,7 +310,8 @@
    "pe_ttm": 16.83,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 21.9
+   "share_of_value_pct": 21.9,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "ICICIBANK",
@@ -346,7 +347,8 @@
    "pe_ttm": 20.17,
    "pe_stored_vs_ttm_pct": -1.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 19.3
+   "share_of_value_pct": 19.3,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "SBIN",
@@ -382,7 +384,8 @@
    "pe_ttm": 11.06,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 16.2
+   "share_of_value_pct": 16.2,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "KOTAKBANK",
@@ -418,7 +421,8 @@
    "pe_ttm": 24.04,
    "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.4
+   "share_of_value_pct": 8.4,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "AXISBANK",
@@ -454,7 +458,8 @@
    "pe_ttm": 14.86,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 7.2
+   "share_of_value_pct": 7.2,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "PNB",
@@ -490,7 +495,8 @@
    "pe_ttm": 7.23,
    "pe_stored_vs_ttm_pct": 1.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.7
+   "share_of_value_pct": 2.7,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "UNIONBANK",
@@ -526,7 +532,8 @@
    "pe_ttm": 6.9,
    "pe_stored_vs_ttm_pct": 3.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 2.5
+   "share_of_value_pct": 2.5,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "BANKBARODA",
@@ -562,7 +569,8 @@
    "pe_ttm": 7.7,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.4
+   "share_of_value_pct": 2.4,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "INDIANB",
@@ -598,7 +606,8 @@
    "pe_ttm": 9.14,
    "pe_stored_vs_ttm_pct": 3.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 2.0
+   "share_of_value_pct": 2.0,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "CANBK",
@@ -634,7 +643,8 @@
    "pe_ttm": 5.61,
    "pe_stored_vs_ttm_pct": 0.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.9
+   "share_of_value_pct": 1.9,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "FEDERALBNK",
@@ -670,7 +680,8 @@
    "pe_ttm": 16.49,
    "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.4
+   "share_of_value_pct": 1.4,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "IDBI",
@@ -706,7 +717,8 @@
    "pe_ttm": 9.58,
    "pe_stored_vs_ttm_pct": 1.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.3
+   "share_of_value_pct": 1.3,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "AUBANK",
@@ -742,7 +754,8 @@
    "pe_ttm": 24.72,
    "pe_stored_vs_ttm_pct": -7.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.3
+   "share_of_value_pct": 1.3,
+   "basic_industry": "Other Bank"
   },
   {
    "symbol": "INDUSINDBK",
@@ -778,7 +791,8 @@
    "pe_ttm": 25.59,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.2
+   "share_of_value_pct": 1.2,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "BANKINDIA",
@@ -814,7 +828,8 @@
    "pe_ttm": 6.04,
    "pe_stored_vs_ttm_pct": -1.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.2
+   "share_of_value_pct": 1.2,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "MAHABANK",
@@ -850,7 +865,8 @@
    "pe_ttm": 8.99,
    "pe_stored_vs_ttm_pct": 1.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.2
+   "share_of_value_pct": 1.2,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "IDFCFIRSTB",
@@ -886,7 +902,8 @@
    "pe_ttm": 23.72,
    "pe_stored_vs_ttm_pct": -0.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.2
+   "share_of_value_pct": 1.2,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "RBLBANK",
@@ -917,7 +934,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.0
+   "share_of_value_pct": 1.0,
+   "basic_industry": null
   },
   {
    "symbol": "IOB",
@@ -953,7 +971,8 @@
    "pe_ttm": 8.51,
    "pe_stored_vs_ttm_pct": 6.0,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "YESBANK",
@@ -989,7 +1008,8 @@
    "pe_ttm": 13.27,
    "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "KARURVYSYA",
@@ -1025,7 +1045,8 @@
    "pe_ttm": 10.69,
    "pe_stored_vs_ttm_pct": -3.1,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "CENTRALBK",
@@ -1061,7 +1082,8 @@
    "pe_ttm": 6.1,
    "pe_stored_vs_ttm_pct": 1.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "UCOBANK",
@@ -1097,7 +1119,8 @@
    "pe_ttm": 9.73,
    "pe_stored_vs_ttm_pct": 2.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "BANDHANBNK",
@@ -1133,7 +1156,8 @@
    "pe_ttm": 13.2,
    "pe_stored_vs_ttm_pct": -0.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "CUB",
@@ -1169,7 +1193,8 @@
    "pe_ttm": 12.92,
    "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "J&KBANK",
@@ -1205,7 +1230,8 @@
    "pe_ttm": 6.62,
    "pe_stored_vs_ttm_pct": 3.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "SOUTHBANK",
@@ -1241,7 +1267,8 @@
    "pe_ttm": 9.14,
    "pe_stored_vs_ttm_pct": 2.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "PSB",
@@ -1277,7 +1304,8 @@
    "pe_ttm": 9.56,
    "pe_stored_vs_ttm_pct": 0.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Public Sector Bank"
   },
   {
    "symbol": "KTKBANK",
@@ -1313,7 +1341,8 @@
    "pe_ttm": 7.41,
    "pe_stored_vs_ttm_pct": 1.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "TMB",
@@ -1349,7 +1378,8 @@
    "pe_ttm": 6.87,
    "pe_stored_vs_ttm_pct": 2.8,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "UJJIVANSFB",
@@ -1385,7 +1415,8 @@
    "pe_ttm": 9.16,
    "pe_stored_vs_ttm_pct": -3.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Other Bank"
   },
   {
    "symbol": "DCBBANK",
@@ -1421,7 +1452,8 @@
    "pe_ttm": 8.17,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "EQUITASBNK",
@@ -1452,7 +1484,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Other Bank"
   },
   {
    "symbol": "CSBBANK",
@@ -1483,7 +1516,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "JSFB",
@@ -1514,7 +1548,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Other Bank"
   },
   {
    "symbol": "ESAFSFB",
@@ -1545,7 +1580,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Other Bank"
   },
   {
    "symbol": "UTKARSHBNK",
@@ -1576,7 +1612,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Other Bank"
   },
   {
    "symbol": "DHANBANK",
@@ -1607,7 +1644,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Private Sector Bank"
   },
   {
    "symbol": "SURYODAY",
@@ -1643,7 +1681,8 @@
    "pe_ttm": 6.0,
    "pe_stored_vs_ttm_pct": 1.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Other Bank"
   },
   {
    "symbol": "CAPITALSFB",
@@ -1674,7 +1713,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Other Bank"
   },
   {
    "symbol": "FINOPB",
@@ -1705,7 +1745,8 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Other Bank"
   }
  ],
  "results_top": [

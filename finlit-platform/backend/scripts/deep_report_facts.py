@@ -12,7 +12,7 @@ Task #766 (the team's comparison of 18 Dec 2026) added, so a writer never has to
     it), from finlit/learn/measures.py;
   - `pe_ttm` per company (market value ÷ the last four quarters' profit attributable to shareholders, from the stored financials, the formula the
     nightly figures use) and `aggregate.pe_stored_differs` (where the screener's stored P/E differs by more than 2%: task #770);
-  - `aggregate.split`: the industry by FinLit's sub-industry label, with a "Not classified" row, adding up to the total;
+  - `aggregate.split`: the industry by NSE's basic industry, with a "Not classified" row, adding up to the total;
   - `aggregate.overlap`: the companies left out of every sum because another listed company of the industry already includes them;
   - `--prices-from <old facts>`: the companies and prices of the day a report was written, with today's results.
 Each figure carries the period it belongs to. A deep report may quote a number only if it appears in this file (scripts/deep_report_audit.py
@@ -98,15 +98,15 @@ NOT_SPLIT = "Not classified"
 
 
 def split_of(companies: List[Dict[str, Any]], industry: str) -> Optional[Dict[str, Any]]:
-    """Task #766 (point 3: "41 listed banks" over a split of 19+12+9): the industry's split by FinLit's sub-industry label (the screener's `sector`
-    column), from the same companies the total counts, so the rows always add up to it. A company without a narrower label (blank, or the
-    sector's, macro sector's or industry's own name) is in a "Not classified" row. None when fewer than two labels split the industry."""
+    """Task #766 (point 3: "41 listed banks" over a split of 19+12+9): the industry's split by NSE's basic industry (`basic_industry`, from
+    company_classification: the table the nightly figures and the sub-industry docs read), from the same companies the total counts, so the rows
+    always add up to it. A company NSE has not given a basic industry is in a "Not classified" row (the team's 19+12+9 left out the one bank
+    without one). None when fewer than two basic industries split the industry."""
     from finlit.learn import figures
     groups: Dict[str, List[Dict[str, Any]]] = {}
     for c in companies:
-        lab = (c.get("sector") or "").strip()
-        broad = {(c.get(k) or "").strip() for k in ("cls_macro", "cls_sector", "nse_sector", "cls_industry", "nse_industry")} | {industry, ""}
-        groups.setdefault(NOT_SPLIT if lab in broad else lab, []).append(c)
+        lab = (c.get("basic_industry") or "").strip()
+        groups.setdefault(lab or NOT_SPLIT, []).append(c)
     real = [k for k in groups if k != NOT_SPLIT]
     if len(real) < 2:
         return None
@@ -120,8 +120,19 @@ def split_of(companies: List[Dict[str, Any]], industry: str) -> Optional[Dict[st
                      "median_pe_ttm": med([c.get("pe_ttm") for c in big]), "with_pe_ttm": sum(1 for c in big if c.get("pe_ttm") is not None),
                      "symbols": [c["symbol"] for c in cs]})
     assert sum(r["companies"] for r in rows) == len(companies)
-    return {"by": "FinLit's sub-industry label (the screener's 'sector' column)", "total": len(companies), "rows": rows,
+    return {"by": "NSE's basic industry (company_classification, as /api/taxonomy/companies gives it)", "total": len(companies), "rows": rows,
             "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included."}
+
+
+def basic_industries(base: str, symbols: List[str]) -> Dict[str, Optional[str]]:
+    """NSE's basic industry of each company (200 a call); a company NSE has not placed has none."""
+    out: Dict[str, Optional[str]] = {}
+    for i in range(0, len(symbols), 200):
+        part = symbols[i:i + 200]
+        time.sleep(1.0)
+        got = get(base, "/api/taxonomy/companies?symbols=" + urllib.parse.quote(",".join(part), safe=","))
+        out.update({k: (v or {}).get("basic_industry") for k, v in (got.get("companies") or {}).items()})
+    return out
 
 
 def fetch_financials(base: str, symbols: List[str], prepare: List[str]) -> Dict[str, Any]:
@@ -234,6 +245,9 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     agg["with_pe"] = grp["with_pe"]
     agg["pe_stored_differs"] = [{"symbol": c["symbol"], "pe_stored": c["pe"], "pe_ttm": c["pe_ttm"], "differs_pct": c["pe_stored_vs_ttm_pct"]}
                                 for c in big if c["pe_stored_differs"]]
+    bi = basic_industries(base, [c["symbol"] for c in companies])
+    for c in companies:
+        c["basic_industry"] = bi.get(c["symbol"])
     split = split_of(companies, industry)
     if split:
         agg["split"] = split

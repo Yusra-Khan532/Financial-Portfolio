@@ -122,7 +122,7 @@ asked for again on the task when a measurement shows it is needed.
 ## PROGRESS (keep current)
 - [ ] A1 pilot: 5 reports written and audited (PR #1707, 17-18 Dec 2026). Comparison against Multibagg done by the team (18 Dec 2026, task #766):
   8 faults, each now fixed where it starts with a check that fails if it returns (task #766): a bank's revenue named as interest earned with
-  other and total income beside it; the page date is the figures' date; the split by type of bank from the fact file, adding up (18+12+7+4=41);
+  other and total income beside it; the page date is the figures' date; the split by type of bank from NSE's basic industry in the fact file, adding up (19+12+9 and RBL Bank not yet classified = 41);
   one P/E basis (market value over the last four quarters' profit attributable to shareholders, `pe_ttm`, in the facts and every night; the
   stored P/E freezing is task #770); net profit named "attributable to shareholders"; cement sums leave out Grasim, The India Cements and ACC
   (one list, `learn/measures.py`, for the facts and the night); held sections listed for administrators (`/api/admin/learn/held`) and a live
