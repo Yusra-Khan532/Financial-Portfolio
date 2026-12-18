@@ -20,10 +20,15 @@ type FeedOpts = { scoped?: boolean; symbols?: string[]; q?: string; limit?: numb
 /** `kind` may name several kinds: "news,result" is the News & filings page (exchange news and results filings together). */
 export type Kinds = FeedItem["kind"] | `${FeedItem["kind"]},${FeedItem["kind"]}` | `${FeedItem["kind"]},${FeedItem["kind"]},${FeedItem["kind"]}`;
 export const feedUrl = (kind: Kinds, opts: FeedOpts, sym: string) => `/api/feed?kind=${kind}&limit=${opts.limit || 100}${sym ? `&symbol=${encodeURIComponent(sym)}` : ""}${opts.q ? `&q=${encodeURIComponent(opts.q)}` : ""}${opts.from && opts.to ? `&from_date=${opts.from}&to_date=${opts.to}` : ""}${opts.upcoming ? "&upcoming=true" : ""}${opts.manual ? "&manual=true" : ""}${opts.before ? `&before=${opts.before}` : ""}${opts.before && opts.beforeId ? `&before_id=${opts.beforeId}` : ""}${opts.filed ? "&filed=true" : ""}${opts.topics?.length ? `&topic=${opts.topics.join(",")}` : ""}${opts.category ? `&category=${encodeURIComponent(opts.category)}` : ""}`;
+/** The query key of one feed list (useFeed), so a page can cancel and ask again for exactly that list (task #660, 01-1). */
+export const feedKey = (kind: Kinds, opts: FeedOpts = {}) => {
+  const sym = (opts.symbols || []).slice(0, 60).join(","), none = !!opts.scoped && !sym;
+  return ["feed", kind, none ? "(none)" : sym, opts.q || "", opts.limit || 100, !!opts.fresh, opts.from || "", opts.to || "", !!opts.upcoming, !!opts.manual, opts.before || "", opts.beforeId || 0, !!opts.filed, (opts.topics || []).join(",")] as const;
+};
 export const useFeed = (kind: Kinds, opts: FeedOpts = {}) => {
   const sym = (opts.symbols || []).slice(0, 60).join(","), none = !!opts.scoped && !sym;   // "only my watchlist" with an empty watchlist is no companies, not all of them
   return useQuery({
-    queryKey: ["feed", kind, none ? "(none)" : sym, opts.q || "", opts.limit || 100, !!opts.fresh, opts.from || "", opts.to || "", !!opts.upcoming, !!opts.manual, opts.before || "", opts.beforeId || 0, !!opts.filed, (opts.topics || []).join(",")], staleTime: 60_000, retry: 1,
+    queryKey: feedKey(kind, opts), staleTime: 60_000, retry: 1,
     queryFn: () => none ? Promise.resolve<FeedItem[]>([]) : apiGet<{ items: FeedItem[] }>(feedUrl(kind, opts, sym), opts.fresh ? { cache: "reload" } : undefined).then((r) => r.items),
   });
 };

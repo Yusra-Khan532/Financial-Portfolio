@@ -100,7 +100,7 @@ const D = (o: Partial<MoneyData> = {}): MoneyData => {
     etfRows: [{ sym: "SILVERBEES", name: "Silver ETF", tracks: "Silver", held: true, value: 73480, chg: 0.24, rs: 176, y1: 11, y1Why: null },
       { sym: "GOLDBEES", name: "Gold ETF", tracks: "Gold", held: false, value: null, chg: 0.5, rs: null, y1: 20, y1Why: null }],
     ud: { eq: upDown(ROWS.map((r) => r.today)), mf: upDown([-0.17, 0.2]), etf: upDown([0.24]) }, nifty1y: -0.5, classes, failed: { eq: false, mf: false, etf: false }, missing: null,
-    mfHold: [], etfItems: [], periods: undefined, priced: "2026-12-16", navOn: "2026-12-14", quarter: "Sep 2026", loading: false, fundsLoading: false,
+    mfHold: [], etfItems: [], periods: undefined, priced: "2026-12-16", navOn: "2026-12-14", quarter: "Sep 2026", loading: false, fundsLoading: false, booksLoading: { mf: false, etf: false },
     counts: { all: 7, eq: 4, mf: 2, etf: 2, watch: 2, etfHeld: 1 }, ...o,
   } as unknown as MoneyData;
 };
