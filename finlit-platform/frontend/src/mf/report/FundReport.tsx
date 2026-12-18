@@ -18,6 +18,7 @@ import { useFundWishlist, WISH_MAX } from "../../lib/fundWishlist";
 import { croreOfText, croreText, glancePoints, ordinal, pctOfText, pctS, pctU, romLevel, toneOf } from "../../lib/mfReport";
 import { AumAlert, AumWatchPanel } from "../AumWatch";
 import { SwotStrip } from "../../swot/SwotBits";
+import { AiSwotCard } from "./AiSwot751";
 import { AmcMark } from "../SimilarFunds";
 import { planLabel } from "../Bits";
 import { ScoreAlertButton } from "../ScoreAlertButton";
@@ -145,6 +146,7 @@ function Report({ r }: { r: Report }) {
       <Glance r={r} go={go} />
       <SwotStrip code={r.d.code} />{/* task #551: "In your portfolio", the member's own AI summary lines about this fund */}
       <div className="msr-aum"><AumWatchPanel code={r.d.code} /></div>{/* task #497: an unusual AUM move is shown directly on the report (unchanged) */}
+      <AiSwotCard code={r.d.code} />{/* task #751 A1: the AI summary (SWOT), read from the nightly job's store; hidden when there is none */}
       <nav className="msr-secbar" aria-label="All sections" ref={barRef}>
         {SECS.map((s, i) => <button type="button" key={s.k} className={on === s.k ? "on" : ""} aria-current={on === s.k ? "true" : undefined} onClick={() => go(s.k)}><i>{String(i + 1).padStart(2, "0")}</i>{s.short}</button>)}
       </nav>
