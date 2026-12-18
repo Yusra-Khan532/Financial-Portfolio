@@ -46,10 +46,11 @@ TARGETS = {
     "cost": "most answers at no model cost",
     "speed": "first words under 2 s for answer cards",
     "feed": "every announcement of every listed company, counted daily, after FinEdge ends (20 Dec 2026)",
+    "families": "every data family FinLit holds: FinLit AI reads it, a document carries it, it is fresh",
 }
 NAMES = {"untraced": "Figures without a source", "correct": "Correct figures", "pagehit": "Right page in the first 6", "h2h": "Head-to-head",
          "fresh": "Freshness", "coverage": "Coverage", "cost": "Cost", "speed": "Speed",
-         "feed": "Filing feed"}
+         "feed": "Filing feed", "families": "Everything covered"}
 STATUS = ("met", "short", "partial", "not_measured", "error")   # met the target / measured, below it / part measured / not recorded yet / not read
 
 
@@ -403,7 +404,7 @@ async def _inr(app) -> Tuple[Optional[float], Optional[str]]:
 
 
 async def build(app) -> Dict[str, Any]:
-    """The eight rows, in the plan's order, then the filing feed's daily count (task #773). Each is read on its own; a fault says so on its row."""
+    """The eight rows, in the plan's order, then the filing feed's daily count (task #773) and the data families covered (plan A8, task #823). Each is read on its own; a fault says so on its row."""
     store = app.state.store
     today = ist_today()
     rows: List[Dict[str, Any]] = []
@@ -471,8 +472,18 @@ async def build(app) -> Dict[str, Any]:
         async with store.pool.acquire() as conn:
             return feed_row(await filingfeed.summary(conn, today))
 
+    async def m_families() -> Dict[str, Any]:
+        from . import coverage
+        async with store.pool.acquire() as conn:
+            r = coverage.scorecard_row(await coverage.build(conn))
+            try:
+                r["numbers"]["lastMonthly"] = await coverage.previous(conn)
+            except Exception:       # before migration 303 the monthly store is not there yet; the live table still shows
+                r["numbers"]["lastMonthly"] = None
+        return r
+
     for key, make in (("untraced", m_untraced), ("correct", m_correct), ("pagehit", m_pagehit), ("h2h", m_h2h), ("fresh", m_fresh),
-                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed)):
+                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed), ("families", m_families)):
         await safe(key, make)
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS}
     return {"rows": rows, "counts": counts, "today": today.isoformat(), "windowDays": WINDOW_DAYS, "freshDays": FRESH_DAYS,

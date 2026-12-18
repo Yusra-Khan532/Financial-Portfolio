@@ -62,5 +62,14 @@
 .asc-value b { font-variant-numeric: tabular-nums; }
 .asc-target, .asc-src { font-size: var(--fs-13); }
 .asc-lines { margin: 4px 0 0; padding-left: 18px; font-size: var(--fs-13); }
+/* plan A8 (task #823): the coverage table scrolls inside its card on a phone, never the page */
+.asc-cov-wrap { overflow-x: auto; margin-top: 8px; }
+.asc-cov { border-collapse: collapse; font-size: var(--fs-13); min-width: 640px; width: 100%; }
+.asc-cov caption { text-align: left; padding-bottom: 4px; }
+.asc-cov th, .asc-cov td { border-top: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.asc-cov thead th { font-weight: 600; }
+.asc-cov tbody th { font-weight: 500; }
+.asc-cov-no { color: var(--loss); font-weight: 600; }
+.asc-cov-yes { color: var(--gain); }
 .asc-lines li { margin: 2px 0; overflow-wrap: anywhere; }
 @media (max-width: 720px) { .asc-list { grid-template-columns: minmax(0, 1fr); } }
