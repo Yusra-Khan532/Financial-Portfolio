@@ -28,6 +28,7 @@ from . import figures, groups, measures, tree
 log = logging.getLogger(__name__)
 
 TOP = 25                    # results are worked out for the largest companies, as the fact builder's --top
+EXCEPTIONAL = 0.1           # an exceptional item a tenth or more of the quarter's profit is named
 MATERIAL = 0.01             # a quarter sum moves when it changes by 1% or more (restatements of a rupee are not a rewrite)
 
 RESULTS_SQL = """
@@ -62,7 +63,7 @@ def results_of(symbol: str, q: Any) -> Optional[Dict[str, Any]]:
         return None
     cont = last("net_profit_continuing")
     return {"symbol": symbol, "quarters": per[-5:], "revenue": rev, "net_profit": npf, "net_profit_continuing": cont or npf,
-            "operating_profit": last("operating_profit"), "discontinued": last("discontinued_profit")}
+            "operating_profit": last("operating_profit"), "discontinued": last("discontinued_profit"), "exceptional": last("exceptional_items")}
 
 
 def quarter_sums(results: List[Dict[str, Any]], left_out: List[str]) -> Optional[Dict[str, Any]]:
@@ -76,7 +77,12 @@ def quarter_sums(results: List[Dict[str, Any]], left_out: List[str]) -> Optional
     s = {k: [round(sum(r[k][i] or 0 for r in same), 1) for i in range(5)] for k in ("revenue", "net_profit", "net_profit_continuing")}
     one_offs = [{"symbol": r["symbol"], "quarter": qp[i], "reported": r["net_profit"][i], "continuing": r["net_profit_continuing"][i]}
                 for r in same for i in range(5) if r["net_profit_continuing"][i] != r["net_profit"][i]]
-    return {"quarters": qp, "companies": len(same), **s, "one_offs": one_offs}
+    # task #789 (Reliance Infrastructure, Jul-Sep 2025: Rs 1,911 Cr of profit with a Rs 1,509 Cr exceptional gain): a quarter whose exceptional
+    # items are a tenth or more of its profit is named, so a writer says so (the figure is the company's own; nothing is taken out of the sums)
+    exceptional = [{"symbol": r["symbol"], "quarter": qp[i], "exceptional": r["exceptional"][i], "net_profit": r["net_profit"][i]}
+                   for r in same if r.get("exceptional") for i in range(5)
+                   if r["exceptional"][i] and r["net_profit"][i] is not None and abs(r["exceptional"][i]) >= EXCEPTIONAL * max(abs(r["net_profit"][i]), 1.0)]
+    return {"quarters": qp, "companies": len(same), **s, "one_offs": one_offs, "exceptional": exceptional}
 
 
 def split_of(rows: List[Dict[str, Any]], g: Dict[str, Any], cls: Dict[str, Dict[str, Any]]) -> Optional[Dict[str, Any]]:

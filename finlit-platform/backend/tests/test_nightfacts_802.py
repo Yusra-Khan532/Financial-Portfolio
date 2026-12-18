@@ -34,6 +34,10 @@ def test_the_quarter_sums_are_given_as_reported_and_from_continuing_operations()
     assert s["one_offs"] == [{"symbol": "TMPV", "quarter": "Sep 2025", "reported": 76170, "continuing": -6446}]
     assert nightfacts.quarter_sums([tmpv, mm], ["TMPV"])["companies"] == 1        # a company inside another's results is left out
     assert nightfacts.results_of("X", {"periods": Q[:3], "rows": {}}) is None
+    rel = nightfacts.results_of("RELINFRA", {"periods": Q, "rows": {"revenue": [5000] * 5, "net_profit": [1911.19, 11.12, 918.07, 371.78, 233.93],
+                                                                    "exceptional_items": [1508.95, 20.0, -496.1, 140.56, -16.49]}})
+    got = nightfacts.quarter_sums([rel], [])["exceptional"]
+    assert [(x["quarter"], x["exceptional"]) for x in got] == [("Sep 2025", 1508.95), ("Dec 2025", 20.0), ("Mar 2026", -496.1), ("Jun 2026", 140.56)]
 
 
 def test_the_split_uses_the_first_level_down_with_two_labels_and_adds_up():
