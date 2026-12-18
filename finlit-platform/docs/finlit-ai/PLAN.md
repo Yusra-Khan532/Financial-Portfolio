@@ -267,6 +267,11 @@ asked for again on the task when a measurement shows it is needed.
   can be asked again; every failure counted (`ask:failed:<day>`, the scorecard's Unanswered row, target 0); a refused key alerts the bell; the
   nightly drill `ai-never-dead-end` (every engine off in-process, no API cost; 40 of 40 answered, peak 185 MB). Open: the live check and the first
   week's counts; plugging the B3 answer cards into `ladder.card_hook` when B3 lands
+- [ ] F2 one switch and the daily no-model drill: built (task #794): a mode per outside-AI feature (outside / local / off) and the global
+  `ai_outside` switch in Console > Data health > FinLit AI modes (`finlit/ai_modes.py`, migration 286); local never reaches an outside AI host
+  (a network guard on both HTTP stacks, proved with the real SDKs); the drill runs with outside AI off and scores correctness against outside
+  mode by the bank's code checks; ai-h2h-check skipped (not failed) with no key; the retrieval test asks its frozen set with no key. Open: the
+  live check; the first night's drill with correctness; F3 builds each feature's real local way
 - [ ] C1 nightly facts
 - [ ] C2 filing-day updates
 - [ ] B3 answer cards

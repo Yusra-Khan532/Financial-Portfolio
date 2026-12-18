@@ -13,6 +13,8 @@ and the cost (tokens) and speed (seconds) per answer, so Claude and ChatGPT are 
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import asyncio
 import json
 import logging
@@ -157,6 +159,7 @@ def grader_for(answered_by: str, keys: Dict[str, bool]) -> str:
     return other if keys.get(other) else ("claude" if keys.get("claude") else "openai")
 
 
+@_ai_feature("answer_check")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def grade(st, grader: str, openai_model: str, row: Dict[str, Any], answer: str) -> Optional[Dict[str, Any]]:
     prompt = grade_prompt(row, answer)
     try:

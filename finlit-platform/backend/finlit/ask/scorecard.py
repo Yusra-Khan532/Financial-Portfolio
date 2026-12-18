@@ -324,6 +324,16 @@ def unanswered_row(failed: Dict[str, int], failed_days: int, drill: Optional[Dic
         lines.append(f"Drill of {drill.get('day')} (every outside engine off, no API cost): {drill.get('useful')} of {drill.get('asked')} questions "
                      f"({drill.get('usefulPct')}%) still got an answer from FinLit's data: " +
                      ", ".join(f"{RUNG_WORDS.get(k, k)} {v}" for k, v in (drill.get("byRung") or {}).items()) + ".")
+        cor = drill.get("correct") if isinstance(drill.get("correct"), dict) else None
+        if cor and cor.get("overlap"):          # task #794 (F2): the no-model answers against outside mode, by the bank's own code checks
+            nums["drill"]["correct"] = cor
+            lines.append(f"Correctness with outside AI off: {cor['local']} against {cor['outside']} with it on, on the {cor['overlap']} questions both "
+                         f"answered (bank code checks, run {cor.get('outsideRun')}); a gap of {cor['gap']} points (a feature switches to local within 5).")
+        elif cor and cor.get("localAll") is not None:
+            lines.append(f"Correctness with outside AI off: {cor['localAll']} of 100 by the bank's code checks; no outside-mode answer of the same "
+                         "questions to compare yet (Console > Answer check, question bank).")
+        if drill.get("outsideCallsRefused"):
+            lines.append(f"{drill['outsideCallsRefused']} outside AI calls were refused during the drill (target 0: a no-model rung tried an outside host).")
     else:
         lines.append("The daily drill (job ai-never-dead-end) has not run yet.")
     drill_dead = int((drill or {}).get("byRung", {}).get("none", 0)) if isinstance(drill, dict) else 0

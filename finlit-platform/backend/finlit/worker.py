@@ -1522,6 +1522,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     # The two never-ending loops (waiting for the Redis flag; prices into Redis) start without a migration and without any query: the first thing they
     # need from Postgres, if anything, wakes it then. Every other command is a job: it connects, works, closes, and tells the wake budget (Redis) when.
     store = await Store.connect(settings, migrate=not looping)
+    from . import ai_modes        # task #794 (F2): every job follows the AI modes; local mode never reaches an outside AI host
+    ai_modes.install()
+    await ai_modes.load(store.pool)
+    _modes_keep = asyncio.create_task(ai_modes.keep_fresh(store.pool)) if not looping else None   # a long job sees a switch within a minute
     from . import dataplatform
     dataplatform.set_pool(store.pool)        # Part 13: the stored copy (frozen) and the shadow results use this process's pool
     if not looping:
@@ -2394,15 +2398,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "eval-doc-search":
             from .ask import passages
             from .mf import record_run
-            if not settings.anthropic_api_key:      # the questions are written by the model: nothing to test without its key (not a fault)
-                res = {"status": "skipped", "reason": "ANTHROPIC_API_KEY is not set"}
-            else:
-                try:
-                    res = await passages.evaluate(store, settings.anthropic_api_key, getattr(settings, "perplexity_api_key", ""), n=args.sample,
-                                                  max_minutes=args.max_minutes)
-                except Exception as e:     # recorded so /api/mf/status shows why, then failed
-                    await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
-                    raise
+            # Task #794 (F2, NO-API.md row 6): without ANTHROPIC_API_KEY (or in local mode) the frozen questions are still asked, keywords and
+            # FinLit's own vectors against each other; only new questions (written by the model) and the outside re-ranker wait for a key
+            try:
+                res = await passages.evaluate(store, settings.anthropic_api_key or "", getattr(settings, "perplexity_api_key", ""), n=args.sample,
+                                              max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:6000])
             return 0
