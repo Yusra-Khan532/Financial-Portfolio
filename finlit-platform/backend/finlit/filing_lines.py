@@ -232,8 +232,19 @@ def line_of(category: Optional[str], title: Optional[str], lead: Optional[str] =
 
 
 # ------------------------------------------------------------------------------------------------ the job
-TODO = ("SELECT id, category, title, lead FROM feed_items WHERE source = $1 AND (line IS NULL OR line_rules IS DISTINCT FROM $2 "
-        "OR (lead IS NOT NULL AND line_from_lead IS NOT TRUE)) ORDER BY id DESC LIMIT $3")
+MARKET_LIMIT = 4000
+IST_OFFSET_MIN = 330
+
+
+def market_hours(now: Optional[datetime] = None) -> bool:
+    """Monday to Friday 09:15 to 15:30 IST."""
+    from datetime import timedelta, timezone
+    t = (now or datetime.now(timezone.utc)).astimezone(timezone(timedelta(minutes=IST_OFFSET_MIN)))
+    return t.weekday() < 5 and (9, 15) <= (t.hour, t.minute) < (15, 30)
+TODO_NEW = "SELECT id, category, title, lead FROM feed_items WHERE line IS NULL AND source = $1 ORDER BY id DESC LIMIT $2"   # feed_items_line_todo_idx
+RECENT_IDS = 300_000            # the newest this many feed ids are looked at again for a newer rules version or a text that arrived since the line
+TODO_AGAIN = ("SELECT id, category, title, lead FROM feed_items WHERE id > (SELECT coalesce(max(id), 0) FROM feed_items) - $3 AND source = $1 "
+              "AND line IS NOT NULL AND (line_rules IS DISTINCT FROM $2 OR (lead IS NOT NULL AND line_from_lead IS NOT TRUE)) ORDER BY id DESC LIMIT $4")
 
 
 async def run(store: Any, max_minutes: float = 8.0, batch: int = 2000, limit: int = 200_000) -> Dict[str, Any]:
@@ -242,9 +253,12 @@ async def run(store: Any, max_minutes: float = 8.0, batch: int = 2000, limit: in
     from .feed import FILING_SOURCE
     started = time.monotonic()
     done, kinds = 0, {}
+    if market_hours():
+        limit = min(limit, MARKET_LIMIT)       # the backlog of old filings moves outside market hours; new filings need only dozens a run
     while done < limit and time.monotonic() - started < max_minutes * 60:
         async with store.pool.acquire() as conn:
-            rows = await conn.fetch(TODO, FILING_SOURCE, RULES, min(batch, limit - done))
+            n = min(batch, limit - done)
+            rows = await conn.fetch(TODO_NEW, FILING_SOURCE, n) or await conn.fetch(TODO_AGAIN, FILING_SOURCE, RULES, RECENT_IDS, n)
             if not rows:
                 break
             out = []
@@ -258,19 +272,21 @@ async def run(store: Any, max_minutes: float = 8.0, batch: int = 2000, limit: in
                 [o[0] for o in out], [o[1] for o in out], [o[2] for o in out], [o[3] for o in out], RULES)
         done += len(rows)
     async with store.pool.acquire() as conn:
-        left = await conn.fetchval("SELECT count(*) FROM (SELECT 1 FROM feed_items WHERE source = $1 AND (line IS NULL OR line_rules IS DISTINCT FROM $2) "
-                                   "LIMIT 100001) x", FILING_SOURCE, RULES)
-        newest = await conn.fetchval("SELECT extract(epoch FROM now() - min(created_at)) / 60 FROM feed_items WHERE source = $1 AND line IS NULL "
-                                     "AND created_at >= now() - interval '1 day'", FILING_SOURCE)
+        left = await conn.fetchval("SELECT count(*) FROM (SELECT 1 FROM feed_items WHERE line IS NULL AND source = $1 LIMIT 100001) x", FILING_SOURCE)
+        newest = await conn.fetchval("SELECT extract(epoch FROM now() - min(created_at)) / 60 FROM (SELECT created_at FROM feed_items WHERE line IS NULL "
+                                     "AND source = $1 ORDER BY id DESC LIMIT 500) x WHERE created_at >= now() - interval '1 day'", FILING_SOURCE)
     return {"status": "ok", "written": done, "kinds": dict(sorted(kinds.items(), key=lambda x: -x[1])[:20]), "left": int(left),
             "leftNote": "100,000 or more" if left > 100000 else None, "oldestWaitingTodayMin": round(float(newest), 1) if newest else None,
             "rules": RULES, "seconds": round(time.monotonic() - started, 1)}
 
 
 async def has_work(store: Any) -> Optional[bool]:
+    """The probe: a stored filing has no line yet, or a recent one has a newer text or older rules. Index reads, milliseconds."""
     from .feed import FILING_SOURCE
     try:
         async with store.pool.acquire() as conn:
-            return bool(await conn.fetchval(f"SELECT EXISTS ({TODO.replace('LIMIT $3', 'LIMIT 1')})", FILING_SOURCE, RULES))   # nosec B608 - a constant
+            if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM feed_items WHERE line IS NULL AND source = $1)", FILING_SOURCE):
+                return True
+            return bool(await conn.fetch(TODO_AGAIN, FILING_SOURCE, RULES, 20_000, 1))
     except Exception:
         return None
