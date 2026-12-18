@@ -36,6 +36,7 @@ import { MarketNews } from "./MarketNews";
 import { CatchUp, FilingDrawer, Layer } from "./Overlays";
 import { DISCLAIMER } from "./content";
 import "./news-filings.css";
+import "../styles/news660ab.css";
 
 export type Desk = "fil" | "deals" | "news";
 export const deskOf = (p: URLSearchParams): Desk => (p.get("desk") === "deals" ? "deals" : p.get("desk") === "news" ? "news" : "fil");

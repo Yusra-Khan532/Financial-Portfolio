@@ -16,6 +16,7 @@ import { usePortfolio } from "../lib/portfolio";
 import { useDocTitle } from "../lib/title";
 import { useWatchlist, watch } from "../lib/watchlist";
 import "../styles/news-sentiments.css";
+import "../styles/sentiments660ab.css";
 import "../styles/news-sentiments751.css";   // task #751 E3: the tone scale card at the top, with Hide
 import { CompanySection } from "./CompanySection";
 import { Feed, type Token } from "./Feed";

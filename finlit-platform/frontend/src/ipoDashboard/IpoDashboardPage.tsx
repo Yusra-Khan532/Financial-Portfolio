@@ -43,6 +43,7 @@ import "../styles/ipo-all-compact.css";
 import "../styles/ipo-calendar.css";
 import "../styles/ipo-views.css";
 import "./ipo-dashboard.css";
+import "./ipo660ab.css";
 
 export type View = "now" | "all" | "deals";
 /** The view the address asks for; otherwise the dashboard. */

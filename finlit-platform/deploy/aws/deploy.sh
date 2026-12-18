@@ -324,6 +324,9 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
     dc up -d --no-deps --no-build --force-recreate app || return 1
     wait_app app || return 1
     record_settings
+    # an app-b left by an earlier handover cut off at step 2 (18 Dec 2026: it stayed up for hours next to app, on a server already short of RAM) goes
+    # too, once app answers on this build
+    if [ -n "$(svc_cid app-b)" ]; then sleep "$HANDOFF_SETTLE_S"; retire_b; fi
     return 0
   fi
   say "Zero-downtime handover, step 1 of 3: app-b starts on the new build; app keeps serving every visitor${free:+ ($free MB of memory and swap free, $need MB needed)}"
