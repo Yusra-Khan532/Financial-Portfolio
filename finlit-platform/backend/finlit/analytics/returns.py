@@ -31,6 +31,50 @@ def _close_on_or_before(dates: List[date], closes: List[float], target: date) ->
     return (dates[found], closes[found]) if found is not None else None
 
 
+BREAK = 2.0          # task #812: a close half or less, or twice or more, of the day before is a break in the series
+ACTION_DAYS = 10     # a split or bonus dated within this many days of a break explains it
+MATCH = 0.25         # ...when the break is its factor within 25% (the day's own move, up to a 20% circuit, rides on it)
+
+
+def _factor(action: dict) -> Optional[float]:
+    """How many shares one becomes in a split or bonus ('1:10' face value, '1:1' bonus -> 2), or None."""
+    import re
+    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", str(action.get("ratio") or ""))][:2]
+    if len(nums) != 2 or min(nums) <= 0:
+        return None
+    a, b = nums
+    return (a + b) / min(a, b) if action.get("type") == "bonus" else max(a, b) / min(a, b)
+
+
+def breaks(dates: List[date], closes: List[float], actions: List[dict]) -> List[dict]:
+    """Task #812 (18 Dec 2026, JSW Dulux): every one-day break in a price series (the close half or less, or twice or more, of the day before),
+    each with the split or bonus that explains it, if any. FinEdge's daily history fell 10 to 1 on 16 Apr 2026 for JSW Dulux while its split's
+    record date is 22 Oct 2026 and FinEdge sent the split with no ratio, so its 1-year return read -91.9%. A break is explained only by a split or
+    bonus dated within ACTION_DAYS whose factor matches the break (within MATCH); its factor then corrects the price before it."""
+    changes = [a for a in actions or [] if a.get("type") in ("split", "bonus")]
+    out = []
+    for i in range(1, len(closes)):
+        a, b = closes[i - 1], closes[i]
+        if not a or not b or 1 / BREAK < b / a < BREAK:
+            continue
+        move = b / a
+        why = None
+        for ch in changes:
+            d = parse_date(ch.get("date"))
+            f = _factor(ch)
+            if d and f and abs((d - dates[i]).days) <= ACTION_DAYS and abs(move * f - 1) <= MATCH:
+                why = {"date": d.isoformat(), "type": ch["type"], "factor": f}
+                break
+        out.append({"date": dates[i], "before": a, "after": b, "explained": why})
+    return out
+
+
+def _span_note(bad: List[dict]) -> str:
+    b = bad[0]
+    return (f"Not shown: the price history jumps from Rs {b['before']:,.2f} to Rs {b['after']:,.2f} on {b['date'].strftime('%d %b %Y').lstrip('0')}, "
+            "and no split or bonus on record matches it, so a return across that day would compare unadjusted prices.")
+
+
 def trailing_returns(history: dict, actions: List[dict]) -> List[dict]:
     """Price, dividend and total return per period, by calendar offset from the last close.
     Dividends use split/bonus-adjusted amounts with ex-date inside the window."""
@@ -40,6 +84,7 @@ def trailing_returns(history: dict, actions: List[dict]) -> List[dict]:
         return []
     end_date, end_close = dates[-1], closes[-1]
     out = []
+    cuts = breaks(dates, closes, actions)
     for label, months in PERIODS:
         target = _months_back(end_date, months)
         start = _close_on_or_before(dates, closes, target)
@@ -48,6 +93,13 @@ def trailing_returns(history: dict, actions: List[dict]) -> List[dict]:
             out.append({"period": label, "price": None, "dividend": None, "total": None, "annualised": None})
             continue
         start_date, start_close = start
+        inside = [b for b in cuts if start_date < b["date"] <= end_date]
+        if any(not b["explained"] for b in inside):          # task #812: never a return across a break nothing explains
+            out.append({"period": label, "price": None, "dividend": None, "total": None, "annualised": None,
+                        "why": _span_note([b for b in inside if not b["explained"]])})
+            continue
+        for b in inside:                                      # an explained split or bonus the history was not adjusted for
+            start_close = start_close / b["explained"]["factor"]
         price_return = (end_close / start_close - 1) * 100
         dividend_return = dividends_between(actions, start_date, end_date) / start_close * 100
         total = price_return + dividend_return
@@ -62,8 +114,11 @@ def trailing_returns(history: dict, actions: List[dict]) -> List[dict]:
         })
     # A company listed less than five years ago (a recent IPO, or a demerged business such as Tata Motors' commercial-vehicle company) has
     # blank long periods: say what it did since it started trading, instead of leaving the table empty.
-    if len(dates) >= 20 and any(r["price"] is None for r in out) and dates[0] < end_date and closes[0]:
+    if len(dates) >= 20 and any(r["price"] is None and not r.get("why") for r in out) and dates[0] < end_date and closes[0] \
+            and not any(not b["explained"] for b in cuts):
         start_close = closes[0]
+        for b in cuts:                                        # explained splits or bonuses the history was not adjusted for (task #812)
+            start_close = start_close / b["explained"]["factor"]
         price_return = (end_close / start_close - 1) * 100
         dividend_return = dividends_between(actions, dates[0], end_date) / start_close * 100
         total = price_return + dividend_return
