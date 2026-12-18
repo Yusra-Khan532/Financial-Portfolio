@@ -1550,6 +1550,18 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P5-G report (18 Dec 2026), partly done.* Personal details are kept out of this file.
+    - **LinkedIn: saved.** The custom button reads "Visit website" with https://finlitventures.com, and the Message button is still on. LinkedIn's offer to share the edit as a post was declined.
+    - **YouTube: not published.** With both edits the description is 1,017 characters, over the limit of 1,000, so Publish stayed greyed out.
+      - Decided: cut the sentence " FinLit describes; it does not advise." (38 characters). The SEBI/AMFI line now says the same thing.
+      - Kept: " with formulas and examples" and ", with paid plans for more". P5-H publishes it.
+    - **X: nothing changed.**
+      - The browser assistant can't open a private window, and X blocks its page reader, so the signed-out check wasn't possible.
+      - The visibility settings sit behind the warning "Edit date of birth? This can only be changed a few times…". The prompt's rule made it Cancel there.
+      - Decided: press "Edit" only to reach the two visibility settings, set both to "Only you" and leave the date untouched. If the date fields look different, it cancels.
+      - With both settings at "Only you", the signed-out check is no longer needed. P5-H does this.
+
+
 ### P1-E. Search Console: the HTTPS report, sitemap errors, and what Google renders for a soft-404 stock page (read only)
 
 Given on 18 Dec 2026 (about 09:00 IST), in parallel with P5-G. It follows up the founder's notes in P1-C. It also checks the cause of task #758 (soft 404s), as Google's renderer sees it, before the fix.
@@ -1586,6 +1598,37 @@ FINAL REPORT (plain text):
 - Part A: the HTTPS counts and date; each reason with its count and examples; the 2 inspections.
 - Part B: one line per sitemap (address, last read, status, discovered); any error text word for word.
 - Part C: for 539149, TCS and TALBROAUTO each: the indexed reason; the live test result; the screenshot text; the <title>; whether "Preparing" is in the HTML; resources loaded vs couldn't be loaded, each failed one with its type and reason; the console messages.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+### P5-H. YouTube description under 1,000 characters, and X birth date visibility
+
+Given on 18 Dec 2026 after P5-G.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com). These are the two decisions left from P5-G. I have said yes to both.
+
+RULES (follow all of them):
+1. Change only what this prompt lists. Never delete anything else. Do not open finlitventures.com itself.
+2. Never type or paste passwords, codes or keys. If a login, password or code check appears, stop and let me do it.
+3. Never write a birth date or any other personal detail into your log or report. For the visibility settings, write only the setting names (for example "Only you", "Public").
+4. Keep a numbered log. End with the FINAL REPORT.
+
+1. YOUTUBE DESCRIPTION (YouTube Studio > Customization > Profile > Description, channel @FinlitVentures). Your two typed edits from P5-G stay: "1,261 glossary terms", and the ending "Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI."
+   a. Make one more cut: delete the sentence " FinLit describes; it does not advise." (with its leading space). The SEBI/AMFI line now says the same thing. Keep " with formulas and examples" and ", with paid plans for more".
+   b. Check the counter reads 1,000 or less (about 979), then Publish.
+   c. If the typed edits were lost, type them again first. Then copy the full description as published into your log.
+2. X BIRTH DATE VISIBILITY (@FinLitVentures, Edit profile > Birth date):
+   a. Click Birth date. On the warning "Edit date of birth? This can only be changed a few times…", click "Edit": it only opens the editor.
+   b. Write down the two visibility settings exactly as they read before you change anything ("Month and day" and "Year").
+   c. If either is not "Only you", set both to "Only you". Do not touch the day, month or year fields.
+   d. If the date fields are blank, reset, or look different from before, or if saving asks for anything about age or the date, click Cancel and stop. Report it to me.
+   e. Otherwise click Save in the Edit profile dialog. Reopen Edit profile > Birth date and record the two settings as they now read (if the warning appears again, Cancel is fine once you have read them).
+   f. The signed-out check is not needed: with both settings at "Only you", only the account owner sees the date.
+
+FINAL REPORT (plain text):
+- YouTube: published yes/no; the character count; the full description as published.
+- X: the two visibility settings before and after; whether the date fields were left untouched; anything that stopped you.
 - Anything that looked wrong or unexpected, word for word.
 ```
 
