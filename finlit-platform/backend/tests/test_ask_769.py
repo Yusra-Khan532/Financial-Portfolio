@@ -35,7 +35,7 @@ async def tidy(app):
     yield
     async with app.state.store.pool.acquire() as c:
         await c.execute("DELETE FROM company_exposure WHERE extracted_by = 'test-769'")
-        for t in ("company_classification", "quarter_light", "document_pages"):    # doc_passages go with their document (ON DELETE CASCADE)
+        for t in ("company_classification", "quarter_light", "document_pages", "company_kpis"):    # doc_passages go with their document (ON DELETE CASCADE)
             await c.execute(f"DELETE FROM {t} WHERE symbol = ANY($1::text[])", SYMS)   # nosec B608 - fixed table names
 
 
@@ -157,12 +157,16 @@ async def seed(app) -> None:
             "INSERT INTO company_exposure (symbol, level, fy, type, metric, value, unit, basis, source_doc_url, source_title, page, cited_text, quote_check, "
             "extracted_by, status, verified_by, verified_at) VALUES ('TCS', 'company', 2026, 'revenue_geo', 'north_america', 49.6, 'pct', 'disclosed', "
             "'https://example.org/tcs-ar.pdf', 'Integrated Annual Report 2025-26', 212, 'North America 49.6%', 'found', 'test-769', 'verified', 'test-769', now())")
+        await c.execute("DELETE FROM company_kpis WHERE symbol = ANY($1::text[])", SYMS)
         await c.execute("INSERT INTO document_pages (link, symbol, kind, title, filed, pages) VALUES "
                         "('https://example.org/inf-q2.pdf', 'INFY', 'Call transcript', 'Infosys Q2 FY27 earnings call', '2026-10-17', '[]'), "
                         "('https://example.org/zee-q2.pdf', 'ZEEL', 'Results', 'ZEEL Q2 FY27 results', '2026-11-10', '[]')")
         await c.execute("INSERT INTO doc_passages (link, symbol, kind, filed, page, text) VALUES "
                         "('https://example.org/inf-q2.pdf', 'INFY', 'Call transcript', '2026-10-17', 4, 'Clients in the United States held back discretionary spend this quarter.'), "
                         "('https://example.org/zee-q2.pdf', 'ZEEL', 'Results', '2026-11-10', 2, 'Advertising revenue in India fell on weak consumer demand.')")
+        await c.execute("INSERT INTO company_kpis (symbol, industry, measure, period, period_end, value, unit, value_std, unit_std, source, link, kind, filed, page, quote) "
+                        "VALUES ('INFY', 'it', 'geo_north_america', 'Q2 FY27', '2026-09-30', 57.9, '%', 57.9, '%', 'filing', 'https://example.org/inf-q2.pdf', "
+                        "'Call transcript', '2026-10-17', 4, 'North America 57.9%')")
 
 
 HOLD = [h("TCS", 10), h("INFY", 10), h("SUNPHARMA", 10), h("ZEEL", 100), {"symbol": "HDFCBANK", "qty": 1}]
@@ -214,9 +218,13 @@ async def test_which_of_my_holdings_depend_on_us_sales_says_the_report_page_and_
     assert tcs["symbol"] == "TCS" and tcs["figures"][0]["what"] == "Revenue from North America" and tcs["figures"][0]["value"] == "49.6%"
     assert tcs["figures"][0]["year"] == "FY26" and tcs["figures"][0]["source"]["page"] == 212 and "reviewer accepted" in tcs["basis"]
     assert any("North America or the Americas is not the US alone" in n for n in env["notes"])
+    # INFY has no reviewed disclosure but a KPI read from its filing and checked on its page (task #763): said as such, with the period and page
+    inf = by["kpi"]["holdings"][0]
+    assert inf["symbol"] == "INFY" and inf["figures"][0]["what"] == "Revenue share: North America" and inf["figures"][0]["value"] == "57.9%"
+    assert inf["figures"][0]["period"] == "Q2 FY27" and inf["figures"][0]["source"]["page"] == 4 and "industry KPI reader" in inf["basis"]
     # ZEEL has no company figure: the seeded industry default (Stress Lab), labelled as such, never as the company's figure
     others = [x for g in env["data"]["groups"] if g["status"] in ("default", "no_data") for x in g["holdings"]]
-    assert {x["symbol"] for x in others} == {"INFY", "SUNPHARMA", "ZEEL"}
+    assert {x["symbol"] for x in others} == {"SUNPHARMA", "ZEEL"}
     for x in others:
         assert ("FinLit team's judgement" in x.get("basis", "")) or x.get("why")
     await gw.aclose()
