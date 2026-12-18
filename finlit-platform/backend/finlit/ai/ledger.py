@@ -185,7 +185,11 @@ async def by_feature(pool: Any) -> Dict[str, Any]:
             "sum(input) AS input_30, sum(output) AS output_30, sum(seconds_sum) AS seconds_30, max(updated_at) AS updated "
             "FROM ai_cost_daily WHERE day > $1 - 30 GROUP BY feature ORDER BY sum(cost_usd) DESC NULLS LAST, feature", today)
     f = lambda v: round(float(v or 0), 4)  # noqa: E731
-    out = [{"feature": r["feature"], "label": costlog.FEATURES.get(r["feature"], r["feature"]), "providers": sorted(p for p in r["providers"] if p),
+    def label(f: str) -> str:
+        if f.startswith("router:"):                 # the AI router writes one feature per task ("router:impact")
+            return f"{costlog.FEATURES['router']}: {f.split(':', 1)[1]}"
+        return costlog.FEATURES.get(f, f)
+    out = [{"feature": r["feature"], "label": label(r["feature"]), "providers": sorted(p for p in r["providers"] if p),
             "models": sorted(m for m in r["models"] if m), "today": {"calls": int(r["calls_1"] or 0), "costUsd": f(r["cost_1"])},
             "week": {"calls": int(r["calls_7"] or 0), "failed": int(r["errors_7"] or 0), "costUsd": f(r["cost_7"])},
             "month": {"calls": int(r["calls_30"] or 0), "costUsd": f(r["cost_30"]), "inputTokens": int(r["input_30"] or 0),
