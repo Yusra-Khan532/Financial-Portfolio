@@ -139,12 +139,46 @@ export function Chart({ points, extra = 0 }: { points: HistoryPoint[]; /** task 
   const pts = readings(points);
   // task #167: in the enlarged dialog it draws as tall as the room left (its viewBox is scaled to the width, so the room is turned into viewBox units)
   const [ref, zh] = useZoomHeight<SVGSVGElement>(0), sw = ref.current?.clientWidth ?? 0;
+  const [bw, setBw] = useState(0);   // task #660 (13-cr3): the drawn width, read before paint and on resize, for the labels' room
+  useLayoutEffect(() => {
+    const el = ref.current; if (!el) return;
+    const read = () => setBw(el.clientWidth); read();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(read); ro.observe(el); return () => ro.disconnect();
+  }, [ref]);
   // task #725 (change 55): in the page the chart grows into the card's free room (taller lines, points and labels; the text keeps its size)
   const W = 520, H = zh > 0 && sw > 0 ? Math.max(230, Math.floor((zh * W) / sw)) : extra > 0 && sw > 0 ? 230 + Math.floor((extra * W) / sw) : 230, L = 34, R = 14, T = 14, B = 26;
   const x = (i: number) => L + (pts.length < 2 ? (W - L - R) / 2 : (i / (pts.length - 1)) * (W - L - R));
   const y = (v: number) => T + (1 - v / 100) * (H - T - B);
   const path = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.score!).toFixed(1)}`).join(" ");
   const n = pts.length, every = Math.max(1, Math.ceil(n / 8)), last = n - 1;
+  // task #660 (13-cr3: on a phone 2 to 35 labels overlapped): the drawing is 520 units wide at any width, so a label's room is worked out in units from
+  // its 12 px text (about 6.8 px a character) and the drawn width. Dates are kept newest first, each only where it clears the next kept one by 8 px;
+  // values are kept latest, first, highest and lowest first, then every other one that touches none already kept.
+  const kx = (bw || sw) > 0 ? W / (bw || sw) : 1, cw = 6.8 * kx;
+  const dates = new Set<number>();
+  if (n) {
+    dates.add(last);
+    let edge = n > 1 ? x(last) - dateIN(pts[last].date, { day: "numeric", month: "short" }).length * cw : -Infinity;
+    for (let i = last - 1; i >= 0; i--) {
+      if (i % every !== 0) continue;
+      const w = dateIN(pts[i].date, { day: "numeric", month: "short" }).length * cw, a = i === 0 ? x(i) : x(i) - w / 2, b = i === 0 ? x(i) + w : x(i) + w / 2;
+      if (b + 8 * kx <= edge) { dates.add(i); edge = a; }
+    }
+  }
+  const values = new Set<number>();
+  if (n) {
+    const vs = pts.map((p) => p.score!), hi = vs.indexOf(Math.max(...vs)), lo = vs.indexOf(Math.min(...vs));
+    const order = [last, 0, hi, lo, ...pts.map((_, i) => i)], box = (i: number) => ({ cx: x(i), cy: y(vs[i]) - 9, w: String(Math.round(vs[i])).length * cw });
+    // the 0 to 100 labels of the left axis are kept first: a value never sits on them
+    const axis = [0, 25, 50, 75, 100].map((g) => { const w = String(g).length * cw; return { cx: L - 6 - w / 2, cy: y(g) + 3, w }; });
+    const clear = (a: { cx: number; cy: number; w: number }, b: { cx: number; cy: number; w: number }) => Math.abs(a.cx - b.cx) >= (a.w + b.w) / 2 + 3 * kx || Math.abs(a.cy - b.cy) >= 13 * kx;
+    for (const i of order) {
+      if (values.has(i)) continue;
+      const a = box(i);
+      if (axis.every((b) => clear(a, b)) && [...values].every((j) => clear(a, box(j)))) values.add(i);
+    }
+  }
   const label = n ? `Score history: ${when(pts[0].date)} to ${when(pts[last].date)}, latest ${Math.round(pts[last].score!)} out of 100; 50 is neutral.` : "No score history yet.";
   return (
     <svg ref={ref} className="mo-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
@@ -155,8 +189,8 @@ export function Chart({ points, extra = 0 }: { points: HistoryPoint[]; /** task 
       {pts.map((p, i) => (
         <g key={p.date}>
           <circle cx={x(i)} cy={y(p.score!)} r={i === last ? 5 : 3.5} className={p.basis === "reconstructed" ? "rc" : "lv"}><title>{`${when(p.date)}: ${Math.round(p.score!)} (${p.label}${p.basis === "reconstructed" ? ", reconstructed" : ""})`}</title></circle>
-          <text x={x(i)} y={y(p.score!) - 9} textAnchor="middle" className={"pv" + (i === last ? " last" : "")}>{Math.round(p.score!)}</text>
-          {(i % every === 0 || i === last) && <text x={x(i)} y={H - 7} textAnchor={n > 1 && i === 0 ? "start" : n > 1 && i === last ? "end" : "middle"} className={"ax" + (i === last ? " last" : "")}>{dateIN(p.date, { day: "numeric", month: "short" })}</text>}
+          {values.has(i) && <text x={x(i)} y={y(p.score!) - 9} textAnchor="middle" className={"pv" + (i === last ? " last" : "")}>{Math.round(p.score!)}</text>}
+          {dates.has(i) && <text x={x(i)} y={H - 7} textAnchor={n > 1 && i === 0 ? "start" : n > 1 && i === last ? "end" : "middle"} className={"ax" + (i === last ? " last" : "")}>{dateIN(p.date, { day: "numeric", month: "short" })}</text>}
         </g>))}
     </svg>);
 }

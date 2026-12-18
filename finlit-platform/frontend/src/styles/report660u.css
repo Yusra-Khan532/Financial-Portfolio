@@ -1,0 +1,54 @@
+/* Task #660 part U (the 13 Dec v2 UI/UX pack, company report rows), under .co-report, after every sheet it adjusts. Each rule names its row. */
+
+/* 13-2: "Against peers" while the peers are read: two skeleton lines (the site's .skeleton look), never an empty box */
+.co-report .ld-wait { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.co-report .ld-wait .ld-sk { display: block; height: 10px; width: min(100%, 280px); border-radius: var(--ui-r-pill); }
+.co-report .ld-wait .ld-sk2 { width: min(60%, 170px); }
+
+/* 13-i3: the one i at the start of NSE's classification path */
+.co-report .hx-d .hx-cls .hc-i { display: inline-flex; align-items: center; }
+
+/* 13-d6: the price card is stretched to the Momentum card beside it; the room goes above the legend (under the chart), not under the card's last line */
+.co-report .grid.g3 > .card.acc-key.span2 { display: flex; flex-direction: column; }
+.co-report .grid.g3 > .card.acc-key.span2 > .cz.cz-r,
+.co-report .grid.g3 > .card.acc-key.span2 > .cz.cz-r > .cz-slot,
+.co-report .grid.g3 > .card.acc-key.span2 > .cz.cz-r > .cz-slot > .cz-host { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.co-report .grid.g3 > .card.acc-key.span2 > .cz.cz-r > .cz-slot > .cz-host > .legend { margin-top: auto; }
+
+/* 13-n2: no text under 12 px: the quarter table's "change vs last quarter" line and the "Made of four pillars" caption */
+.co-report .qtt-sub .qtt-subh { font-size: var(--fs-12); }
+.co-report .pcx-pk b, .co-report .pzs-pk b { font-size: var(--fs-12); }
+
+@media (max-width: 640px) {
+  /* 13-ph8: the peer-trend chips (All / Getting better / Steady ...) in one row that scrolls sideways, not three rows */
+  .co-report .rr-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .co-report .rr-filter::-webkit-scrollbar { display: none; }
+  .co-report .rr-filter > * { flex: none; }
+}
+
+/* 13-ph3: a table of periods shows the latest four on a phone (stock/PeriodCut), with "Show all periods"; the earlier columns are hidden by CSS only,
+   counted from the end past the columns that follow the periods (pcut-t0 to pcut-t3), so the label column and the change / trend columns stay */
+.co-report .pcut-b { display: none; }
+@media (max-width: 480px) {
+  .co-report .pcut-b { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 2px; padding: 0 2px; border: 0; background: none; color: var(--text); font: 600 var(--fs-13)/1.3 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .co-report .pcut-b:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
+  .co-report .pcut.pcut-t0:not(.pcut-all) table tr > :nth-child(n+2):nth-last-child(n+5),
+  .co-report .pcut.pcut-t1:not(.pcut-all) table tr > :nth-child(n+2):nth-last-child(n+6),
+  .co-report .pcut.pcut-t2:not(.pcut-all) table tr > :nth-child(n+2):nth-last-child(n+7),
+  .co-report .pcut.pcut-t3:not(.pcut-all) table tr > :nth-child(n+2):nth-last-child(n+8) { display: none; }
+}
+/* 13-ph3: every table that still scrolls sideways on a phone says so: its right edge fades while there are more columns (HScroll's has-more) and a
+   line under it reads "Scroll sideways for more →" */
+@media (max-width: 640px) {
+  .co-report .tw.has-more { -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), color-mix(in srgb, black 30%, transparent)); mask-image: linear-gradient(to right, black calc(100% - 28px), color-mix(in srgb, black 30%, transparent)); }
+  .co-report .cz-tbl:has(> .tw.has-more)::after { content: "Scroll sideways for more →"; display: block; margin: 6px 2px 0; text-align: right; font: 500 var(--fs-12)/1.4 var(--sans); color: var(--muted); }
+}
+
+/* 13-ph4: on a phone the report's small links, chips, dots and underlined terms (16 to 22 px tall) get a transparent tap area of 24 px or more that
+   moves nothing on screen (the way the i buttons have one); the table sliders are 24 px tall to touch, their track drawn as before */
+@media (max-width: 640px) {
+  .co-report :is(.info-term, .dn-dot, a.chip, .hc-doc, .hs-tz-go, .dtx-go, .dth-link, .up-line, .sh-how, .alx-link, .ld-fig, a:not([class])) { position: relative; }
+  .co-report :is(.info-term, .dn-dot, a.chip, .hc-doc, .hs-tz-go, .dtx-go, .dth-link, .up-line, .sh-how, .alx-link, .ld-fig, a:not([class]))::after { content: ""; position: absolute; inset: -4px -2px; z-index: 1; }
+  .co-report input.hs-range { height: 24px; }
+  .co-report select { min-height: 24px; }
+}

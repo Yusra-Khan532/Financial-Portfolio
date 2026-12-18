@@ -1,9 +1,13 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { placeFloating } from "../lib/floating";
-import { CHART_HELP, type ChartHelpEntry } from "../lib/chartHelp";
+import { CHART_HELP, chartBrief, type ChartHelpEntry } from "../lib/chartHelp";
 import { InfoButton } from "./InfoButton";
 
+
+/** Task #660 (13-d3): true under the company report, whose chart i's open short (the title and one or two sentences, 300 characters at most) with the
+ *  full explanation under "More about this chart". Other pages keep the full explanation at once. */
+export const ChartHelpBrief = createContext(false);
 
 /**
  * A small "?" that explains the chart it sits next to: what it shows, both axes, how to read it and why it matters.
@@ -19,9 +23,10 @@ export function ChartHelp({ id, entry: given, label }: { id: string; entry?: Cha
   const leave = useRef<number>(0);
   const [open, setOpen] = useState(false);
   const [pinned, setPinned] = useState(false);       // opened by a click or tap, so leaving the button does not close it
+  const brief = useContext(ChartHelpBrief), [more, setMore] = useState(false);
   const [pos, setPos] = useState<{ left: number; top: number; above: boolean; arrow: number; maxH: number } | null>(null);
 
-  const close = useCallback(() => { window.clearTimeout(leave.current); setOpen(false); setPinned(false); }, []);
+  const close = useCallback(() => { window.clearTimeout(leave.current); setOpen(false); setPinned(false); setMore(false); }, []);
 
   // Place the popover under the button, flip above when there is no room, and keep it inside the viewport.
   const place = useCallback(() => {
@@ -32,7 +37,7 @@ export function ChartHelp({ id, entry: given, label }: { id: string; entry?: Cha
     setPos({ left: pl.left, top: pl.top, above: pl.side === "above", arrow: Math.max(12, Math.min(p.offsetWidth - 12, r.left + r.width / 2 - pl.left)), maxH: pl.maxH });
   }, []);
 
-  useLayoutEffect(() => { if (open) place(); else setPos(null); }, [open, place]);
+  useLayoutEffect(() => { if (open) place(); else setPos(null); }, [open, more, place]);
 
   useEffect(() => {
     if (!open) return;
@@ -82,12 +87,15 @@ export function ChartHelp({ id, entry: given, label }: { id: string; entry?: Cha
           onMouseLeave={release}
         >
           <b className="chh-t">{entry.title}</b>
+          {brief && !more ? <>
+          <p className="chh-brief">{chartBrief(entry)}</p>
+          <button type="button" className="chh-more" aria-expanded={false} onClick={(e) => { e.stopPropagation(); setMore(true); setPinned(true); }}>More about this chart</button></> : <>
           <p><span>What it shows</span>{entry.what}</p>
           {entry.x && <p><span>X axis (across)</span>{entry.x}</p>}
           {entry.y && <p><span>Y axis (up)</span>{entry.y}</p>}
           {entry.use ? <p><span>How to use it</span>{entry.use}</p> : <>
           <p><span>How to read it</span>{entry.read}</p>
-          {entry.why && <p><span>Why it matters</span>{entry.why}</p>}</>}
+          {entry.why && <p><span>Why it matters</span>{entry.why}</p>}</>}</>}
         </div>,
         document.body,
       )}

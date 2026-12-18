@@ -25,6 +25,7 @@
 .fo-board b { color: var(--text); }
 .fo-note { font-size: var(--fs-13); color: var(--warn); }
 .fo-err { color: var(--loss); font-size: var(--fs-14); }
+.fo-why { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }   /* task #660 (13-g3): why "Join the discussion" cannot be pressed yet */
 .fo-pager { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
 .fo-q { border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 14px; margin: 10px 0; background: var(--s1); }
 .fo-q pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 6px 0; }

@@ -16,6 +16,7 @@ import {
 } from "../lib/dupontDeep";
 import { MINUS, nf } from "../lib/format";
 import { capFirst } from "../lib/dots";
+import { PeriodCut } from "./PeriodCut";   // task #660 (13-ph3)
 
 const sg = (v: number, d: number) => (v < 0 ? MINUS : "") + nf(v, d);
 const DIGITS: Record<string, number> = { margin: 2, turnover: 2, multiplier: 2, roa: 1, roe: 1, normRoe: 1, oneOff: 0 };
@@ -140,7 +141,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
         { key: "roa", label: "ROE and ROA", content: <>
       <div className="card dp-card">
         <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>ROE and ROA by year</h3><span className="s">{basis === "average" ? "Average balances" : "Year-end balances"} · {capFirst(view)} figures</span></div>
-        <HScroll className="" label="ROE and ROA table">
+        <PeriodCut periods={years.length}><HScroll className="" label="ROE and ROA table">
           <table className="dp-t">
             <caption className="sr-only">Net margin, asset turnover, equity multiplier, ROA, reported and normalized ROE and one-off share, by year</caption>
             <thead><tr><th scope="col" className="fp-l">Measure</th>{years.map((y) => <th scope="col" key={y.period}>{y.label}{y.fellBack ? <sup title="Average balances are not possible for this year, so its year-end figures are used">†</sup> : ""}</th>)}</tr></thead>
@@ -149,7 +150,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
                 <th scope="row" className="fp-l">{row.label}</th>{row.values.map((v, i) => <td key={years[i].period}>{fmtCell(row, v, i)}</td>)}
               </tr>))}</tbody>
           </table>
-        </HScroll>
+        </HScroll></PeriodCut>
         <p className="dp-hint faint" aria-live="polite">{hint ?? (gaps.length ? "Hover or tab to a dash to read why the figure is missing." : "")}</p>
         {gaps.length > 0 && <ul className="dp-gaps" aria-label="Why some cells are blank">{gaps.map((g) => <li key={g.reason.long}><b>{g.labels.join(", ")}:</b> {g.reason.long}</li>)}</ul>}
         <div className="dp-avgs">

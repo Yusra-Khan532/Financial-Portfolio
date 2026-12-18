@@ -185,6 +185,7 @@ export function PrismAiSummary({ symbol, name, r, parts, a, scoredAt, review }: 
   const quota = useQuery<AskQuota>({ queryKey: ["ask-quota", user?.id ?? null], queryFn: () => apiGet<AskQuota>("/api/ask/quota"), enabled: !!user, staleTime: 60_000, retry: false });
   const [state, setState] = useState<State>({ kind: "idle" });
   const [hidden, setHidden] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);   // task #660 (13-ab5): the card's own summary under a failure or a switched-off AI, opened on request
   const ctl = useRef<AbortController | null>(null);
   useEffect(() => () => ctl.current?.abort(), []);
   const q = quota.data;
@@ -194,10 +195,10 @@ export function PrismAiSummary({ symbol, name, r, parts, a, scoredAt, review }: 
   const day = dayOf(scoredAt);
 
   const run = async () => {
-    setHidden(false);
+    setHidden(false); setOwnOpen(false);
     if (!canAi) {
-      setState({ kind: "card", note: !q?.enabled && user && paid ? "FinLit AI's written answers are not switched on right now, so this summary is written from the card itself."
-        : user && paid ? `You have used this month's ${sq?.limit ?? 10} AI summaries${sq?.resets ? ` (they renew on ${renews(sq.resets)})` : ""}, so this summary is written from the card itself. Your FinLit AI questions are counted separately.`
+      setState({ kind: "card", note: !q?.enabled && user && paid ? "AI summary is unavailable right now. Try again later."
+        : user && paid ? `You have used this month's ${sq?.limit ?? 10} AI summaries${sq?.resets ? ` (they renew on ${renews(sq.resets)})` : ""}. Your FinLit AI questions are counted separately.`
           : "This summary is written from the card itself. An AI summary from FinLit AI (10 a month) is part of the paid plans." });
       return;
     }
@@ -207,14 +208,22 @@ export function PrismAiSummary({ symbol, name, r, parts, a, scoredAt, review }: 
     void quota.refetch();
   };
   const writing = state.kind === "writing";
-  const left = canAi && sq ? ` · ${capFirst(sq.left)} of ${sq.limit} left this month` : "";
-  const own = (note: string, warn: boolean) => (
-    <>
-      <p className={warn ? "pai2-msg" : "pai2-note"} role={warn ? "alert" : undefined}>{note}{!warn && (!user || !paid) ? <> <Link to="/plans">Compare plans</Link></> : null}</p>
-      <Pointers ps={cardSummary(name, r, parts, a, review)} />
-      <p className="pai2-meta"><span>The card's own summary{day ? `, from its scores of ${day}` : ""} · {DISCLAIMER}</span>
-        <button type="button" className="pai2-x" onClick={() => setHidden(true)}>Hide</button></p>
-    </>);
+  // task #660 (13-ab7): the counter names its own allowance, apart from the FinLit AI questions in the assistant
+  const left = canAi && sq ? ` · ${capFirst(sq.left)} of ${sq.limit} card summaries left this month, apart from your FinLit AI questions` : "";
+  // task #660 (13-ab5): when FinLit AI cannot write the summary for a member (switched off, the month's summaries used, or a failure), one short line
+  // says so and the card's own summary waits behind "Show the card's own summary" (it repeated the whole card, 635 to 1,136 px). A visitor or a Basic
+  // member, who asked for exactly that summary, still gets it at once.
+  const own = (note: string, warn: boolean) => {
+    const fold = warn || (!!user && paid), shown = !fold || ownOpen;
+    return (
+      <>
+        <p className={warn ? "pai2-msg" : "pai2-note"} role={warn ? "alert" : undefined}>{note}{!warn && (!user || !paid) ? <> <Link to="/plans">Compare plans</Link></> : null}</p>
+        {fold && <button type="button" className="pai2-own" aria-expanded={ownOpen} onClick={() => setOwnOpen((o) => !o)}>{ownOpen ? "Hide the card's own summary" : "Show the card's own summary"}</button>}
+        {shown && <Pointers ps={cardSummary(name, r, parts, a, review)} />}
+        <p className="pai2-meta"><span>{shown ? <>The card's own summary{day ? `, from its scores of ${day}` : ""} · </> : null}{DISCLAIMER}</span>
+          <button type="button" className="pai2-x" onClick={() => setHidden(true)}>Hide</button></p>
+      </>);
+  };
   return (
     <div className="pai2" data-state={state.kind} aria-live="polite">
       <div className="pai2-bar">

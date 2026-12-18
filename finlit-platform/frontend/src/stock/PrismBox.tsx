@@ -49,7 +49,7 @@ function FundBox({ r, example = false, status }: { r: PrismLatest["rating"]; exa
         <div className="pzs-pl">
           <PillarsHead n={n} className="pzs-pk" />
           <div className="pzs-grid" role="group" aria-label={example ? "The components of a Prism score (example numbers)" : "The components of the Prism score"}>
-            {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} row />)}
+            {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} row info />)}
           </div>
         </div>
       </div>

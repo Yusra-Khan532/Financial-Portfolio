@@ -53,6 +53,8 @@ import { coTitle, shortLabel } from "../lib/companyLabel";
 import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
 import "../styles/task725a.css";   // task #725 part A (company report pack of 14 Dec 2026): page-wide rules and sections 01 to 10, after every sheet it adjusts
 import "../styles/task725b.css";   // task #725 part B: sections 11 to 17 (dividends, shareholding, peers, industry, macro and Global links, news, discussions)
+import "../styles/report660u.css";   // task #660 part U (13 Dec v2 pack, company report rows), under .co-report, after every sheet it adjusts
+import { ChartHelpBrief } from "../components/ChartHelp";
 
 /** Task #502 R2: where a click lands a section's top (the site header, the sticky section bar and a gap): `jump` below scrolls the heading here, and the
  *  bar marks a section once its top passes the reading line a little below it (lib/scrollSpy), never only once the top reaches the bar. */
@@ -217,6 +219,7 @@ export function StockPage() {
   // (PhoneFold is used directly, never through a component made inside this render, so a section keeps its state when the page draws again)
   return (
     <OpenAccess.Provider value={showcase.includes(symbol)}>
+    <ChartHelpBrief.Provider value={true}>{/* task #660 (13-d3): the chart i's open short here */}
     <>
       <Hero s={s} ratios={ratios} jump={jump} />
       <SwotStrip symbol={s.meta.symbol} wrap="wrap" />
@@ -265,6 +268,7 @@ export function StockPage() {
       <div className="wrap"><p className="rp-plans" id="plans">The paid plans open more of every report: the scores, the checks and the full statements. <Link to="/plans">Compare the plans</Link></p></div>
       {partial && <div className="prep-toast" role="status"><i aria-hidden="true" />Ownership, peers, segments and announcements are still loading. Everything above is final.</div>}
     </>
+    </ChartHelpBrief.Provider>
     </OpenAccess.Provider>
   );
 }

@@ -37,7 +37,8 @@ describe("header", () => {
       expect(s).toContain("FinLit Prism · Gold"); expect(s).toContain("See what it says"); expect(s).toContain('href="/plans"'); expect(s).not.toContain("74"); expect(s).not.toMatch(/\bIQ\b/);
     }
     const g = wrap(badgeView("gold", false, { kind: "report", final: 74.2, word: "Healthy", status: "RATED" }));
-    expect(g).toContain('aria-label="FinLit Prism 74 out of 100: Healthy"'); expect(g).toContain('<b class="sbx-n">74</b>'); expect(g).toContain('data-band="hi"'); expect(g).not.toContain("74.2"); expect(g).not.toMatch(/\bIQ\b/);
+    // task #660 (13-4): one decimal, as the Prism card's ring (the owner's rule of 18 Dec 2026); it was a whole number (task #542 item 54)
+    expect(g).toContain('aria-label="FinLit Prism 74.2 out of 100: Healthy"'); expect(g).toContain('<b class="sbx-n">74.2</b>'); expect(g).toContain('data-band="hi"'); expect(g).not.toMatch(/\bIQ\b/);
     const n = wrap(badgeView("gold", false, { kind: "none" }));
     expect(n).toContain("Prism: not rated yet"); expect(n).toContain('href="/prism/RELIANCE"');
   });

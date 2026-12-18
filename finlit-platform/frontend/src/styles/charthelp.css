@@ -18,3 +18,7 @@
 :root[data-theme="light"] .chh-p { background: var(--s1); } :root[data-theme="light"] .chh-p::before { background: var(--s1); }
 @media (max-width: 480px) { .chh-p { font-size: var(--fs-13); padding: 11px 12px 3px; } }
 @media print { .chh, .chh-p { display: none !important; } }
+/* Task #660 (13-d3): the company report's short chart i (components/ChartHelp ChartHelpBrief): one paragraph, then "More about this chart" for the rest */
+.chh-p .chh-brief { color: var(--text); }
+.chh-more { display: inline-flex; align-items: center; min-height: 32px; margin: 0 0 8px; padding: 0; border: 0; background: none; color: var(--text); font: 600 var(--fs-13)/1.3 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.chh-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
