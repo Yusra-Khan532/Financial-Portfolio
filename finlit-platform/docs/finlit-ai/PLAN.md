@@ -352,4 +352,5 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
-- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
+- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D12, B6, D11
+- [ ] D10 the AI comes to you: built (task #831): the weekday-morning job `member-brief` gives each member a brief of what was filed and published about the companies they hold and follow (filings, results with FinLit's figures, insider and SAST trades once A10 merges, the day's Indian policy releases), each line with its figure and source link, one bell item linking to the new page `/brief` (switch: `prefs.morningBrief`), and a trend alert when a holding's margin or growth leaves its own range of the previous 8 quarters (migration 310, docs/finlit-ai/BRIEF.md). Measured: 1,000 members in 2 s, 106 MB. Open: "reports outside what it said it would" needs C1's guidance facts (#1790, not merged; added once it is), A6 schemes once built, D15 push
