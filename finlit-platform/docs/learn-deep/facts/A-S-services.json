@@ -3,7 +3,7 @@
  "industry": "Services",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T09:25:43+00:00",
+ "fetched_at": "2026-12-18T10:46:07+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -490,10 +490,21 @@
   "listed_twice": [],
   "companies": 601,
   "companies_100cr_plus": 217,
-  "total_value_cr": 1312306,
-  "total_value_text": "13,12,306",
+  "total_value_cr": 1312192,
+  "total_value_text": "13,12,192",
   "top5_share_pct": 64.5,
   "top10_share_pct": 73.5,
+  "total_value_cr_with_overlap": 1312306,
+  "total_value_text_with_overlap": "13,12,306",
+  "overlap": [
+   {
+    "leave_out": "SADBHAV",
+    "inside": "SADBHIN",
+    "why": "Sadbhav Engineering holds 69.68% of Sadbhav Infrastructure Project, its road-assets subsidiary: Sadbhav Engineering's consolidated results and its market value include it, so in a group holding both the holding company is left out.",
+    "source": "Sadbhav Infrastructure Project's shareholding pattern, 30 Sep 2026 (sadbhavinfra.co.in, Table II: Sadbhav Engineering Ltd 69.68%); found by A3 batch 4 (task #817)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
   "median_pe": 18.3,
   "median_pb": 2.4,
   "median_roe": 11.2,
@@ -504,8 +515,8 @@
   "median_return_1y": -6.0,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 31.1,
-  "with_pe_ttm": 25,
+  "median_pe_ttm": 30.2,
+  "with_pe_ttm": 31,
   "rose_1y": 80,
   "fell_1y": 103,
   "with_return_1y": 183,
@@ -549,10 +560,22 @@
     "differs_pct": -6.8
    },
    {
+    "symbol": "GPPL",
+    "pe_stored": 14.9,
+    "pe_ttm": 14.31,
+    "differs_pct": 4.1
+   },
+   {
     "symbol": "ALLCARGO",
     "pe_stored": 24.46,
     "pe_ttm": 25.98,
     "differs_pct": -5.9
+   },
+   {
+    "symbol": "HILINFRA",
+    "pe_stored": 39.82,
+    "pe_ttm": 24.77,
+    "differs_pct": 60.8
    },
    {
     "symbol": "KAPSTON",
@@ -574,11 +597,11 @@
     {
      "label": "Transport Infrastructure",
      "companies": 18,
-     "value_cr": 611140,
-     "value_text": "6,11,140",
+     "value_cr": 611026,
+     "value_text": "6,11,026",
      "share_of_value_pct": 46.6,
-     "median_pe_ttm": 42.0,
-     "with_pe_ttm": 4,
+     "median_pe_ttm": 24.8,
+     "with_pe_ttm": 9,
      "symbols": [
       "ADANIPORTS",
       "GMRAIRPORT",
@@ -599,7 +622,9 @@
       "GAYAHWS",
       "MEP"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "SADBHAV"
+     ]
     },
     {
      "label": "Transport Services",
@@ -741,8 +766,8 @@
      "value_cr": 255412,
      "value_text": "2,55,412",
      "share_of_value_pct": 19.5,
-     "median_pe_ttm": 23.9,
-     "with_pe_ttm": 8,
+     "median_pe_ttm": 28.2,
+     "with_pe_ttm": 9,
      "symbols": [
       "REDINGTON",
       "FSL",
@@ -1232,49 +1257,49 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 16,
+   "companies": 17,
    "revenue": [
-    73997.9,
-    82551.9,
-    85204.2,
-    89950.1,
-    97983.1
+    74297.3,
+    82844.1,
+    85521.4,
+    90281.9,
+    98322.2
    ],
    "net_profit": [
-    2812.3,
-    6332.6,
-    4104.6,
-    6642.1,
-    5071.1
+    2973.0,
+    6440.5,
+    4246.8,
+    6790.0,
+    5223.8
    ],
    "revenue_text": [
-    "73,998",
-    "82,552",
-    "85,204",
-    "89,950",
-    "97,983"
+    "74,297",
+    "82,844",
+    "85,521",
+    "90,282",
+    "98,322"
    ],
    "net_profit_text": [
-    "2,812",
-    "6,333",
-    "4,105",
-    "6,642",
-    "5,071"
+    "2,973",
+    "6,440",
+    "4,247",
+    "6,790",
+    "5,224"
    ],
-   "revenue_yoy_pct": 32.4,
+   "revenue_yoy_pct": 32.3,
    "revenue_qoq_pct": 8.9,
-   "net_profit_yoy_pct": 80.3,
-   "net_profit_qoq_pct": -23.7,
+   "net_profit_yoy_pct": 75.7,
+   "net_profit_qoq_pct": -23.1,
    "op_margin_pct": [
-    15.8,
-    21.1,
-    15.2,
-    18.2,
-    15.8
+    16.0,
+    21.2,
+    15.4,
+    18.4,
+    16.0
    ]
   },
   "quarter_profit_grew": 9,
-  "quarter_profit_fell": 4,
+  "quarter_profit_fell": 5,
   "quarter_in_loss": 2
  },
  "companies": [
@@ -2049,11 +2074,16 @@
    "cls_industry": "Transport Infrastructure",
    "nse_industry": "Transport Infrastructure",
    "basic_industry": "Port & Port services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 550.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.31,
+   "pe_stored_vs_ttm_pct": 4.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.6
   },
   {
@@ -3295,8 +3325,13 @@
    "cls_industry": "Transport Infrastructure",
    "nse_industry": "Transport Infrastructure",
    "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -13.52,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4361,11 +4396,16 @@
    "cls_industry": "Transport Infrastructure",
    "nse_industry": "Transport Infrastructure",
    "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 25.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.77,
+   "pe_stored_vs_ttm_pct": 60.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4658,10 +4698,15 @@
    "cls_industry": "Transport Infrastructure",
    "nse_industry": "Transport Infrastructure",
    "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 14.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 35.65,
+   "pe_stored_vs_ttm_pct": 0.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5884,8 +5929,13 @@
    "cls_industry": "Transport Infrastructure",
    "nse_industry": "Transport Infrastructure",
    "basic_industry": "Airport & Airport services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -45.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -6148,10 +6198,15 @@
    "cls_industry": "Transport Infrastructure",
    "nse_industry": "Transport Infrastructure",
    "basic_industry": "Road Assets–Toll, Annuity, Hybrid- Annuity",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 21.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.27,
+   "pe_stored_vs_ttm_pct": -2.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6813,10 +6868,15 @@
    "cls_industry": "Commercial Services & Supplies",
    "nse_industry": "Commercial Services & Supplies",
    "basic_industry": "Trading & Distributors",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 1.64,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 122.01,
+   "pe_stored_vs_ttm_pct": 1.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -7935,8 +7995,13 @@
    "cls_industry": "Transport Infrastructure",
    "nse_industry": "Construction",
    "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -134.22,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -8133,12 +8198,17 @@
    "cls_industry": "Transport Infrastructure",
    "nse_industry": "Construction",
    "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 51.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 2.21,
+   "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": null
   },
   {
    "symbol": "RUCHINFRA",
@@ -10376,7 +10446,7 @@
    "nse_sector": "Services",
    "cls_industry": "Transport Infrastructure",
    "nse_industry": "Transport Infrastructure",
-   "basic_industry": null,
+   "basic_industry": "Port & Port services",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -23424,19 +23494,126 @@
    "name": "Gujarat Pipavav Port Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    299.4,
+    292.2,
+    317.2,
+    331.8,
+    339.1
+   ],
+   "operating_profit": [
+    177.8,
+    160.4,
+    223.2,
+    214.0,
+    211.8
+   ],
+   "net_profit": [
+    160.7,
+    107.9,
+    142.2,
+    147.9,
+    152.7
+   ],
+   "other_income": [
+    20.2,
+    15.3,
+    16.2,
+    15.4,
+    17.3
+   ],
+   "total_income": [
+    319.6,
+    307.5,
+    333.4,
+    347.2,
+    356.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.3,
+   "revenue_qoq_pct": 2.2,
+   "net_profit_yoy_pct": -5.0,
+   "op_margin_pct": [
+    59.4,
+    54.9,
+    70.4,
+    64.5,
+    62.5
+   ],
+   "revenue_text": [
+    "299",
+    "292",
+    "317",
+    "332",
+    "339"
+   ],
+   "net_profit_text": [
+    "161",
+    "108",
+    "142",
+    "148",
+    "153"
+   ],
+   "other_income_text": [
+    "20",
+    "15",
+    "16",
+    "15",
+    "17"
+   ],
+   "total_income_text": [
+    "320",
+    "308",
+    "333",
+    "347",
+    "356"
+   ],
+   "total_income_yoy_pct": 11.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    744,
+    917,
+    988,
+    988,
+    1158
+   ],
+   "net_profit_yearly": [
+    197,
+    313,
+    342,
+    397,
+    515
+   ],
+   "operating_profit_yearly": [
+    413,
+    502,
+    573,
+    578,
+    708
+   ],
+   "op_margin_yearly_pct": [
+    55.5,
+    54.8,
+    58.0,
+    58.5,
+    61.1
+   ],
+   "revenue_cagr_4y_pct": 11.7,
+   "ttm_net_profit": 550.7,
+   "pe_ttm": 14.31
   },
   {
    "symbol": "NESCO",

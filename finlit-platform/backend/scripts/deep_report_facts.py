@@ -247,6 +247,11 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     else:
         rows = list(now_rows.values())
     twice = measures.listed_twice(rows)        # task #776: one company under its BSE code and its NSE symbol (same ISIN) counts once
+    if prices_from:     # task #817: the old file's companies are already counted once; its own record of the pairs carries over
+        have = {r["symbol"] for r in rows}
+        for e in (old.get("aggregate") or {}).get("listed_twice") or []:
+            if e.get("kept") in have and e.get("left_out") not in twice:
+                twice[e["left_out"]] = e["kept"]
     rows = [r for r in rows if r["symbol"] not in twice]
     rows.sort(key=lambda r: -(r.get("market_cap") or 0))
     cols = ("symbol", "isin", "name", "market_cap", "pe", "pb", "roe", "roce", "dividend_yield", "debt_to_equity", "sales_cagr", "profit_cagr",
