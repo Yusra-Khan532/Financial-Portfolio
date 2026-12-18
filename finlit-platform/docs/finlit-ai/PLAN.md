@@ -328,12 +328,19 @@ asked for again on the task when a measurement shows it is needed.
   results": the group's largest companies as choices) and a period that reads two ways ("this year", "last year", "recently"), answered in one
   tap, only on a first question and never again once answered. Open: the live check signed in (the team); a scorecard row for actions and
   clarifications (counted daily in `ask:served` as "action" and "clarify")
+- [ ] D18 memory and history: built (task #781, migration 276): the facts FinLit AI keeps about the member (`ask/facts.py`, `ai_member_facts`),
+  kept only when the member says "remember ..." in the chat or adds one in Account > FinLit AI ("What FinLit AI remembers about you": edit,
+  delete, add, delete all); "forget ..." and "what do you remember about me?" in the chat; never a secret; at most 30; used in the member's own
+  written answers in the note after the cached prefix (describe, never advise), and such an answer is never cached; remembering switched off
+  stops both. Search over past chats in Chat History: the kept questions, their subjects and the answers' key lines on the server
+  (`GET /api/ask/history?q=`), with the line that matched; this browser's list by its questions and the conversations kept here. Open: the live
+  check signed in (the team)
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] B7 never a dead end (task #771)
 - [ ] C0 the filing feed after FinEdge (urgent)
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] B8 the head-to-head again
-- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
+- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;

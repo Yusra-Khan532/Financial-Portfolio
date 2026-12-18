@@ -20,3 +20,20 @@
 .ai header .aim-hist .aim-hist-l { font-size: inherit; color: inherit; }
 /* task #628 (issue 10): History stays in the header in every mode, the full window with its side menu too */
 @media (max-width: 480px) { .ai header .aim-hist { padding: 0; width: 44px; min-height: 44px; } .ai header .aim-hist .aim-hist-l { display: none; } }
+
+/* Task #781 (D18): what FinLit AI remembers about the member (components/AccountAiFacts.tsx) and the search of Chat History (AskHistory.tsx) */
+.aim-facts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.aim-fact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.aim-fact-t { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; }
+.aim-fact-t > span { overflow-wrap: anywhere; color: var(--text); }
+.aim-fact-edit { display: grid; gap: 8px; width: 100%; }
+.aim-fact-add { display: grid; gap: 6px; }
+.aim-fact-add > label { font-weight: 600; font-size: var(--fs-13); color: var(--text); }
+.aim-fact-edit input, .aim-fact-add input, .aim-fact-add select, .aim-find input { min-height: 40px; padding: 0 12px; border: 1px solid var(--ui-field-line);
+  border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: inherit; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.aim-fact-add input { flex: 1 1 240px; }
+.aim-find { display: flex; gap: 8px; margin: 0 0 10px; }
+.aim-find input { flex: 1 1 auto; width: 100%; }
+.aim-match { color: var(--muted); font-size: var(--fs-12); overflow-wrap: anywhere; }
+.aim-acct + .aim-acct { margin-top: 16px; }
