@@ -1,0 +1,23 @@
+/* Task #751 (A1): the fund page's "AI summary - SWOT" card (mf/report/AiSwot751.tsx). The company brief's card (.cb, styles/company-brief.css) is used
+   as it is; these rules only make it compact and lay out the four blocks, and every one is scoped to .msw751. Site tokens only. */
+.msr .cb.msw751 { margin: 16px 0 0; padding: 14px 16px; }
+.msw751 .msw751-head { margin-bottom: 10px; align-items: baseline; }
+.msw751 .msw751-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.msw751 .msw751-q { min-width: 0; padding-left: 10px; border-left: 3px solid var(--border-strong); }
+.msw751 .msw751-strengths { border-left-color: var(--gain); }
+.msw751 .msw751-weaknesses { border-left-color: var(--loss); }
+.msw751 .msw751-opportunities { border-left-color: var(--gold); }
+.msw751 .msw751-threats { border-left-color: var(--muted); }
+.msw751 .msw751-q h3 { margin: 0 0 4px; }
+.msw751 .msw751-q ul { margin: 0; padding: 0 0 0 16px; }
+.msw751 .msw751-q li { font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); }
+.msw751 .msw751-q li + li { margin-top: 4px; }
+.msw751 .msw751-foot { margin-top: 10px; }
+@media (max-width: 700px) {
+  .msr .cb.msw751 { padding: 12px 14px; }
+  .msw751 .msw751-head { margin-bottom: 8px; }
+  .msw751 h2.msw751-title { font-size: var(--ui-fs-h3); line-height: var(--lh-16); }
+  .msw751 .msw751-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .msw751 .msw751-q li { font-size: var(--fs-13); line-height: var(--lh-13); }
+  .msw751 .msw751-q li + li { margin-top: 2px; }
+}
