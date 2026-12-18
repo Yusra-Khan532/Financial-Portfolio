@@ -352,4 +352,5 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
-- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
+- [ ] D2, D3, D5, A4, C3, B5, D4, D6, D7, D8, D10, D12, B6, D11
+- [ ] C4 "Since you last read" and "tell me when": built (task #845, migration 306, docs/finlit-ai/TELL-ME.md): every Learn doc tells a signed-in member which sections were rewritten or added since they last read it (by section version, `doc_read`) and how many What changed lines came since, each section a jump; "tell me when" a doc they follow changes, or a company or a topic is named in a Learn update (`learn_watch`, the hub's For you card), told once a night in one bell item by the `learn-tell-me` job after each learn-docs run. Measured: 1,000 members against 2,000 lines in 3.4 s, 113 MB

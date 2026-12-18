@@ -1214,6 +1214,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
+    sub.add_parser("learn-tell-me", help="nightly, after learn-docs: tells each member, once, what changed in the Learn docs, companies and topics they follow (task #845, plan C4; finlit/learn/tellme.py)")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -2299,6 +2300,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 from .jobs.reasons import PARTIAL_EXIT
                 log.warning("read-filings: %s", res.get("why"))
                 return PARTIAL_EXIT
+            return 0
+        if args.cmd == "learn-tell-me":
+            from .learn import tellme
+            from .mf import record_run
+            res = await tellme.run(store.pool)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:2000])
             return 0
         if args.cmd == "refresh-discovery":
             from .discovery import service as discovery_service
