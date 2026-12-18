@@ -91,7 +91,7 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   run)? Shown as a coverage table on the scorecard; every gap becomes its own task until none is left. Run again monthly.
 - **A11. Every aspect at every level** (the team's suggestion of 18 Dec: "Try to inbuilt every aspect for each sector, industry, sub
   industry etc"): one aspect map that every deep document, at every level, is built and audited against.
-  1. *The aspects* (36, in 9 groups; each with what it means, where its figures come from, the section that holds it):
+  1. *The aspects* (about 40, in 9 groups; each with what it means, where its figures come from, the section that holds it):
      shape (what the businesses do, value chain from input to customer, sub-industries and their weights, organised against unorganised,
      concentration and market shares); demand (end markets and segments, market size and growth from official data, exports and imports,
      seasonality, cyclicality and past cycles); supply and costs (capacity and its use, raw materials and input costs with their official price
