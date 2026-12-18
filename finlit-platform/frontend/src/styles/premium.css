@@ -206,7 +206,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
 .vd::before { box-shadow: none; }
 .tier.basic, .tier.silver, .tier.gold { background: transparent; border: 1px solid currentColor; }
 .tier.basic { color: var(--t-basic); } .tier.silver { color: var(--t-silver); } .tier.gold { color: var(--t-gold); }
-.badge, .mini .bd { background: var(--s3); color: var(--text); border: 1px solid var(--border-strong); box-shadow: none; border-radius: var(--r-ctl); font-family: var(--serif); font-weight: 500; }
+.badge { background: var(--s3); color: var(--text); border: 1px solid var(--border-strong); box-shadow: none; border-radius: var(--r-ctl); font-family: var(--serif); font-weight: 500; }
 .badge { width: 56px; height: 56px; font-size: var(--fs-20); }
 .search:hover, .icon-btn:hover { border-color: var(--text); }
 .search:hover { border-color: var(--border-strong); }
