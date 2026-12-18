@@ -72,6 +72,8 @@ async def _docs(store):
 async def test_the_questions_are_written_once_and_every_mode_is_measured(store, monkeypatch):
     await _docs(store)
     monkeypatch.setattr(RR, "client_for", lambda key: Reader())
+    from finlit.ask import ownvec
+    monkeypatch.setattr(ownvec, "encoder", lambda: None)            # without our model in the image (task #759's own modes: tests/test_ownvec_759.py)
     w = Writer()
     first = await DP.evaluate(store, "key", "", n=4, client=w)
     assert first["status"] == "ok" and first["questions"] == 4 and first["newQuestions"] == 4 and w.calls == 4 and first["tested"] == 4

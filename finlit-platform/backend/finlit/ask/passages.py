@@ -340,8 +340,11 @@ async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optio
 
 async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None, kinds: Optional[Sequence[str]] = None, since: Optional[Any] = None,
                  k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None, until: Optional[Any] = None, latest: bool = False,
-                 rerank_key: str = "", rerank_client: Any = None, redis: Any = None, env: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
+                 rerank_key: str = "", rerank_client: Any = None, redis: Any = None, env: Optional[Dict[str, str]] = None,
+                 own_qv: Optional[np.ndarray] = None, own_model: Optional[str] = None) -> Dict[str, Any]:
     """The best pages for the question across the kept documents: keyword and meaning searches fused, grouped by page, each page whole.
+    With own_qv (the question's vector from our own model, task #759, ask/ownvec.py) the meaning comes from FinLit's own vectors instead of
+    Perplexity's: the retrieval test's "own" modes, and the live search once that test shows ours are not worse.
     Narrowed first by company, kind of document, filing dates and (latest) the newest document of each company and kind (task #618).
     With the Anthropic key (rerank_key), the 30 best pages are re-ordered by a reader before the best k are kept (task #622, ask/rerank.py)."""
     from . import rerank as RR
@@ -356,7 +359,12 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
             return {"pages": [], "searched": 0, "keyword": 0, "meaning": 0}
         flt, fargs = _filters(symbols, kinds, since, 2, until, links)
         kw = await _keyword(conn, q, flt, fargs)
-        qv = qvec if qvec is not None else await embed_query(key, q)
+        qv = None if own_qv is not None else (qvec if qvec is not None else await embed_query(key, q))
+        if own_qv is not None and own_model:
+            from . import ownvec
+            flt1, fargs1 = _filters(symbols, kinds, since, 1, until, links)
+            ids = [str(r["id"]) for r in await conn.fetch(f"SELECT id FROM doc_passages WHERE true{flt1} ORDER BY filed DESC NULLS LAST LIMIT {DENSE_ROWS}", *fargs1)]   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
+            dense = [int(r) for r, _ in await ownvec.search(conn, "passage", own_qv, own_model, refs=ids)]
         if qv is not None:
             flt1, fargs1 = _filters(symbols, kinds, since, 1, until, links)
             rows = await conn.fetch(f"SELECT id, emb FROM doc_passages WHERE emb IS NOT NULL{flt1} ORDER BY filed DESC NULLS LAST LIMIT {DENSE_ROWS}", *fargs1)   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
@@ -438,7 +446,8 @@ SOURCE = ("FinLit's Documents: the companies' own results filings, investor pres
 
 
 async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str = "", k: int = 6, qvec: Optional[np.ndarray] = None,
-                        rerank_key: str = "", rerank_client: Any = None, env: Optional[Dict[str, str]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+                        rerank_key: str = "", rerank_client: Any = None, env: Optional[Dict[str, str]] = None,
+                        own_qv: Optional[np.ndarray] = None, own_model: Optional[str] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """The metadata-first funnel (task #618): the documents the question is about (ask/funnel.py), searched; when nothing matches there, wider
     one step at a time (the period, then the kind of document; never another company). Returns the pages and what the search was narrowed by."""
     from . import funnel as FN
@@ -450,7 +459,8 @@ async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str 
             widened.append(step)
         used = q
         got = await search(store, query, q["symbols"] or None, q["kinds"] or None, q["since"], k=k, key=key, qvec=qvec, until=q["until"],
-                           latest=q["latest"], rerank_key=rerank_key, rerank_client=rerank_client, redis=getattr(store, "redis", None), env=env)
+                           latest=q["latest"], rerank_key=rerank_key, rerank_client=rerank_client, redis=getattr(store, "redis", None), env=env,
+                           own_qv=own_qv, own_model=own_model)
         if got["pages"]:
             break
     out = FN.describe(used, widened if got["pages"] else [])
@@ -552,7 +562,7 @@ def sample_pages(rows: List[Dict[str, Any]], n: int) -> List[Dict[str, Any]]:
 TESTSET_KEY = "doc-search-testset"       # mf_meta: the frozen questions, so one week's numbers compare with the last (task #623)
 HISTORY_KEY = "doc-search-history"       # mf_meta: the summary of the last HISTORY_RUNS runs
 HISTORY_RUNS = 26
-MODES = ("keywords", "both", "funnel", "reranked")
+MODES = ("keywords", "both", "funnel", "reranked", "own", "own-funnel", "own-reranked")   # own*: FinLit's own vectors (task #759) in place of Perplexity's
 
 
 async def _write_question(client: Any, model: str, p: Dict[str, Any]) -> Optional[str]:
@@ -617,6 +627,8 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
         import anthropic
         client = anthropic.AsyncAnthropic(api_key=anthropic_key, max_retries=2, timeout=60.0)
     items, made = await frozen_questions(store, client, model, n, deadline)
+    from . import ownvec
+    enc = ownvec.encoder()
     res: Dict[str, Dict[str, int]] = {}
     errors, tested, stopped = 0, 0, None
     for p in items:
@@ -626,11 +638,20 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
         tested += 1
         target = (p["link"], int(p["page"]))
         qv = await embed_query(perplexity_key, p["question"]) if perplexity_key else None     # the question's meaning once, for every mode that uses it
+        ov = enc.query(p["question"]) if enc is not None else None                            # and once from our own model (task #759)
         for mode in MODES:
             if mode == "both" and not perplexity_key:
                 continue
+            if mode.startswith("own") and ov is None:
+                continue
             try:
-                if mode == "funnel":
+                if mode == "own":
+                    got = await search(store, p["question"], symbols=[p["symbol"]], k=k, own_qv=ov, own_model=enc.version)
+                elif mode == "own-funnel":
+                    got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version)
+                elif mode == "own-reranked":
+                    got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version, rerank_key=anthropic_key)
+                elif mode == "funnel":
                     got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv)
                 elif mode == "reranked":
                     got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, rerank_key=anthropic_key)
@@ -655,6 +676,7 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
                              f"within{k}Pct": round(100 * sum(v["within"] for v in rows_) / asked, 1)}
     out: Dict[str, Any] = {"status": "ok" if tested else "partial", "summary": summary, "byKind": res, "questions": len(items), "tested": tested,
                            "newQuestions": made, "errors": errors, "coverage": await stats(store), "seconds": round(time.monotonic() - started, 1),
+                           "ownCoverage": (await ownvec.stats(store, enc.version)) if enc is not None else {"model": None, "reason": "the embedding model is not in this image"},
                            **({"stopped": stopped} if stopped else {})}
     if not items:
         out["reason"] = "no page to test yet (the doc-index job has not split any document)"
