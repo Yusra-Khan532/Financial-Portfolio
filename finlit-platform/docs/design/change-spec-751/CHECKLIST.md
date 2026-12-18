@@ -20,22 +20,38 @@ H8. [ ] Report the list of changed files and anything you were unsure about.
 
 ## A1. Add a low-cost AI SWOT summary to every mutual fund page (fund detail)
 
-A1.1 [ ] Every mutual fund detail page. New card placed directly under the hero block (fund name, NAV, score strip, the three insight chips and the red alert strip) and above the 01-09 section tab bar.
-A1.2 [ ] Reuse the look of the AI "About" brief already used on the company report page (reuse that component/styling; do not edit it).
-A1.3 [ ] Add one compact card titled "AI summary - SWOT" with four short blocks: Strengths, Weaknesses, Opportunities, Threats (max 2 bullets each, one line per bullet).
-A1.4 [ ] Use a cheap, fast model ("the cheapest fast model available in our stack").
-A1.5 [ ] Generate once per fund and store the result (cache); never generate on page view.
-A1.6 [ ] Regenerate only when the fund's underlying data refreshes (batch job), and keep generation cost per fund minimal.
-A1.7 [ ] Input only fields already present on the fund page (score, returns, risk, cost, holdings, AUM, manager, category).
-A1.8 [ ] The model must not invent figures or use outside data.
-A1.9 [ ] Wording must be descriptive of past data only: no buy/sell/hold advice, no predictions.
-A1.10 [ ] Add a one-line footer: "AI-generated from fund data. Information only, not investment advice."
-A1.11 [ ] If a summary is missing or generation failed, hide the card completely (no empty box, no error text).
-A1.12 [ ] Do NOT touch: Hero block, score strip, chips, alert strip, tab bar, all nine sections, existing data and scoring.
-A1.13 [ ] Done when: Card shows on every fund page that has a cached summary; hidden otherwise.
-A1.14 [ ] Done when: No model call happens on page load.
-A1.15 [ ] Done when: Card is compact (does not push the first section below the fold on a laptop screen more than necessary).
-A1.16 [ ] Done when: No other element on the page has moved or changed.
+A1.1 [x] Every mutual fund detail page. New card placed directly under the hero block (fund name, NAV, score strip, the three insight chips and the red alert strip) and above the 01-09 section tab bar.
+      Evidence: P3: `AiSwotCard` is drawn after the AUM-watch strip (the last part of the hero block) and before the 01-09 section bar (aiSwot751.test.tsx checks the order in FundReport.tsx; measured in all 4 views on the local build).
+A1.2 [x] Reuse the look of the AI "About" brief already used on the company report page (reuse that component/styling; do not edit it).
+      Evidence: P3: the card is the company brief's card (`section.block.cb`, styles/company-brief.css, its .cb-head, .cb-eyebrow and .cb-faint) used as it is; company-brief.css is not edited. Its own compact layout is a new scoped file (styles/mfswot751.css).
+A1.3 [x] Add one compact card titled "AI summary - SWOT" with four short blocks: Strengths, Weaknesses, Opportunities, Threats (max 2 bullets each, one line per bullet).
+      Evidence: P3: title "AI summary - SWOT", four blocks Strengths, Weaknesses, Opportunities, Threats, at most 2 lines each (server and page both cut at 2); one line per point on a laptop (2 x 2 blocks; lines asked at most 10 words, kept at most 12).
+A1.4 [x] Use a cheap, fast model ("the cheapest fast model available in our stack").
+      Evidence: P3: claude-haiku-5-5, the cheapest model in the site's price list (test checks it is the lowest input price in ask/engine.py CLAUDE_MODELS); MF_SWOT_MODEL can change it.
+A1.5 [x] Generate once per fund and store the result (cache); never generate on page view.
+      Evidence: P3: written by the mf-swot job into `mf_ai_swot` (migration 255), one row per fund; GET /api/mf/{code}/ai-swot only reads that row.
+A1.6 [x] Regenerate only when the fund's underlying data refreshes (batch job), and keep generation cost per fund minimal.
+      Evidence: P3: the job writes a fund again only when its fingerprint changes (the month of its returns, size, expense ratio, exit load, managers, category, holdings disclosure date, prompt version), not with each day's NAV: about once a month. One call of about 700 tokens in and 120 out per fund; a second call only when a block lost every line; daily cap MF_SWOT_PER_DAY 2,500 and MF_SWOT_USD_PER_DAY $3; cost kept per fund and in the AI cost log (feature mf-swot).
+A1.7 [x] Input only fields already present on the fund page (score, returns, risk, cost, holdings, AUM, manager, category).
+      Evidence: P3: the input is built from the rows and answers the fund page reads (mf_schemes returns and risk, /facts, /portfolio, the similar-fund medians of "At a glance"): category, plan, fund house, returns, risk, expense ratio, exit load, size, managers, holdings. Decision D-07: the Mutual Fund Score is left out (Gold only; this card is the same for every visitor).
+A1.8 [x] The model must not invent figures or use outside data.
+      Evidence: P3: the prompt allows only the input; every line is checked before it is kept: a figure not in the input drops the line (swot/words.invented, the portfolio SWOT's check); tested.
+A1.9 [x] Wording must be descriptive of past data only: no buy/sell/hold advice, no predictions.
+      Evidence: P3: advice words (the portfolio SWOT's list: buy, sell, hold, exit, switch, add, target, best, should ...) and prediction words (will, would, could, may, might, expect, likely, potential, forecast, outlook, future, safe ...) drop the line; tested.
+A1.10 [x] Add a one-line footer: "AI-generated from fund data. Information only, not investment advice."
+      Evidence: P3: footer "AI-generated from fund data. Information only, not investment advice." word for word (tested).
+A1.11 [x] If a summary is missing or generation failed, hide the card completely (no empty box, no error text).
+      Evidence: P3: no summary, a partial one, a 404 or a failed load: the component returns nothing (tested: the container is empty); a failed job try never replaces a good summary and is never sent.
+A1.12 [x] Do NOT touch: Hero block, score strip, chips, alert strip, tab bar, all nine sections, existing data and scoring.
+      Evidence: P3: FundReport.tsx gains one import and one line; the hero, score strip, chips, alert strip, tab bar, sections, data and scoring are untouched (measured: the name, the chips and the AUM strip at the same place with and without the card in all 4 views).
+A1.13 [x] Done when: Card shows on every fund page that has a cached summary; hidden otherwise.
+      Evidence: P3: on the local build the card shows when a stored summary is served and is absent when the server has none (the live server today). It shows on live pages once the job has written them (first night after the deploy; only a server with the Anthropic key writes them).
+A1.14 [x] Done when: No model call happens on page load.
+      Evidence: P3: the page asks only /api/mf/{code}/ai-swot (one request, measured; not again on a 404); the endpoint reads the table and never calls the model (backend test: the model stand-in's call count does not change across page reads).
+A1.15 [x] Done when: Card is compact (does not push the first section below the fold on a laptop screen more than necessary).
+      Evidence: P3: 241 px on a 1440 x 900 laptop (2 x 2 blocks), 426 px on a 390 px phone (one column, smaller lines); without a summary nothing moves.
+A1.16 [x] Done when: No other element on the page has moved or changed.
+      Evidence: P3: measured in all 4 views: the fund name, the chips and the AUM strip keep their place; only what is under the card moves down by its height. The fund page tests (fundReport546, fundReport751, fundFaq656) pass unchanged.
 
 ## A2. Make the top section slider (01 Score ... 09 Facts) dark in light mode
 
@@ -257,3 +273,8 @@ desk inside News & filings (the card and the list live in one place). The News l
 removed because it is no longer true. Old addresses keep working: they redirect with their filters.
 D-06. B1.6: the menu entry uses the spec's words "Compare funds"; the page keeps the name task #544 gave it ("Mutual fund compare") in the
 page header, feedback and FinLit AI, so no other page's wording changes. The new rows are facts (unranked), the same as exit load already is.
+D-07. A1.7 lists the score among the inputs the card may use. The Mutual Fund Score, its parts and its rank are Gold only, and the card is one
+stored text shown to every visitor, so the score is left out of the input: the card uses returns, risk, cost, size, managers, category and
+holdings, which every visitor sees. The figures are dated on the card ("Figures as of ..."), since the summary is written once a month, not daily.
+D-08. E2 needs BSE's own category for every filing, and the feed holds NSE's announcements only (no BSE category field). That needs a new BSE
+pipeline, which the spec avoids elsewhere; the question with three options is posted on the task (18 Dec 2026) and E2 waits for the answer.
