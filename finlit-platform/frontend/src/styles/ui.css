@@ -46,7 +46,7 @@
 /* Titles and headings */
 .ui-eyebrow { margin: 0 0 6px; font: var(--ui-fw-semibold) var(--fs-12)/var(--lh-12) var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
 .ui-title { margin: 0; font: var(--ui-fw-medium) var(--fs-page-title)/var(--lh-32) var(--font-serif); color: var(--text); }
-.ui-title--read { font-size: var(--ui-fs-title-read); line-height: var(--lh-40); }
+.ui-title--read { font-size: var(--ui-fs-title-read); line-height: var(--lh-32); }   /* task #660 (SW-11): 32/40, as every app page's title */
 .ui-title--marketing { font-size: var(--ui-fs-title-marketing); line-height: var(--ui-lh-64); }
 .ui-h2 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); color: var(--text); }
 .ui-h2--marketing, h2.ui-h2--marketing { font-size: var(--ui-fs-h2-marketing); line-height: var(--lh-40); }   /* h2.: wins over a section rule such as .sec-h h2 */
@@ -85,3 +85,12 @@
 .ui-rows-body { display: grid; gap: 8px; }
 .ui-rows-row { display: block; min-width: 0; }
 .ui-rows--tiles .ui-rows-body { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+
+/* Task #660 (GS-4 and GS-5, the 13 Dec v2 pack: "Add a pressed style to every button (darker shade)"; "Add hover to every button type from one shared
+   style"): one shared hover and pressed tint for every button, a faint wash of the button's own text colour drawn inside its box (an inset shadow, so
+   no size, place, colour or stacking changes). :where() keeps it at zero weight, so a button with its own shadow (a raised card, a focus ring, a pill
+   with an edge) keeps it, and a page's own hover still decides the rest. Hover only where there is a mouse; pressed everywhere (a phone tap). */
+@media (hover: hover) {
+  :where(button, [role="button"], .btn, .ui-btn):where(:not(:disabled, [aria-disabled="true"])):hover { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 6%, transparent); }
+}
+:where(button, [role="button"], .btn, .ui-btn):where(:not(:disabled, [aria-disabled="true"])):active { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 12%, transparent); }

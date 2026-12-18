@@ -11,8 +11,9 @@ import { addDays, isRealDay, useQuarterResults, type QResp, type QRow } from "..
 import { useResultsCalendar, useResultsCalendarMine, type CalDayOut } from "../../../lib/resultsCalendar";
 import { I7, TipScope, useNarrow } from "./Tip710";
 import { TIPS } from "./texts710b";
-import { coFull, coSub, coTitle, dShort, dayCounts, dayLine, dayListTitle, dayState, dueNextLine, initials, monthCells, monthTitle, money, pct, tone } from "./logic710b";
+import { coFull, coSub, coTitle, dShort, dayCounts, dayLine, dayListTitle, dayState, dayTitle, dueNextLine, initials, monthCells, monthTitle, money, pct, tone } from "./logic710b";
 import { dayName, metLine } from "../v710/format";
+import { RetryButton, Waiting } from "../../LoadState";
 import "../../../styles/results710b.css";
 
 const DISCLAIMER = "Reported figures from company filings to NSE; verdicts compare each company with its industry this quarter. Not a recommendation. Information only, not investment advice.";
@@ -104,15 +105,15 @@ function Body({ c, kpi }: { c: CalViewData; kpi: QResp | undefined }) {
     <button type="button" className="b7-pg" onClick={goToday}>Today</button><button type="button" className="b7-pg" aria-label="Next month" onClick={() => setMonth(shiftMonth(month, 1))}>→</button></div>;
   const title = monthTitle(from);
   const list = <section className={phone ? "b7-pdl" : "b7-kd"} aria-label="Selected day">
-    <div className="b7-kd-h"><h3>{dayListTitle(day, counts)}</h3>{dueLine && <span className="b7-mut">{dueLine}</span>}</div>
-    {dayQ.isError ? <p className="b7-mut">The day's companies could not be loaded. Please try again shortly.</p>
-      : !dayQ.data ? <p className="b7-mut">Loading…</p>
+    <div className="b7-kd-h"><h3>{!dayQ.data && !monthQ.data ? `${dayTitle(day)} · –` : dayListTitle(day, counts)}</h3>{dueLine && <span className="b7-mut">{dueLine}</span>}</div>
+    {dayQ.isError ? <p className="b7-mut" role="alert">The day's companies could not be loaded. <RetryButton retry={() => dayQ.refetch()} /></p>
+      : !dayQ.data ? <Waiting className="b7-mut" retry={() => dayQ.refetch()}>Loading…</Waiting>
       : !rows.length ? <p className="b7-mut b7-empty">{onlyMine ? "None of your watchlist companies on this day." : "No results on this day. Pick a day with a coloured mark."}</p>
       : <>{rows.map((r) => <DayRow key={r.symbol} r={r} locked={locked} phone={phone} />)}
         {total > rows.length && <p className="b7-mut b7-more">The {rows.length} largest by market value are listed; {total.toLocaleString("en-IN")} companies are on this day.</p>}</>}
   </section>;
   return <>
-    {monthQ.isError && <p className="formerr">The calendar could not be loaded. Please try again shortly.</p>}
+    {monthQ.isError && <p className="formerr" role="alert">The calendar could not be loaded. <RetryButton retry={() => monthQ.refetch()} /></p>}
     {phone ? <section className="b7-pk" aria-label="Results calendar">
       <div className="b7-pk-h"><h2 className="b7-serif">{title} <I7 id="cal" tip={TIPS.cal} label="About the results calendar" /></h2>{nav}</div>
       <div className="b7-pk-o">{sw}</div>

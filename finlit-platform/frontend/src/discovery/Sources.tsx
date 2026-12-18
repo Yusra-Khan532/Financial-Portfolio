@@ -7,6 +7,7 @@
 // Describes what companies said and filed; never a pick.
 // Task #505 (the team's pack of 3 Dec 2026, dev-46, D10): eight grey cards in the view's shape while it loads (it can take several seconds), and plainer
 // words: the banner speaks of the content first ("Free for now · What management said on its latest results call, by topic …"), "877 put a figure on it".
+import { RetryButton } from "../components/LoadState";
 import { Fragment, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useRotationMap } from "../lib/rotation";
@@ -22,7 +23,7 @@ import { afterDot, capFirst } from "../lib/dots";
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
 
 function Status({ q, children, cards }: { q: { isError: boolean; data?: unknown }; children: () => React.ReactNode; cards?: boolean }) {
-  if (q.isError) return <p className="dsc-empty" role="alert">This view could not be loaded just now. Please try again in a moment.</p>;
+  if (q.isError) return <p className="dsc-empty" role="alert">This view could not be loaded just now. <RetryButton /></p>;   // task #660 (SW-2): Retry, not "try again"
   if (!q.data) return cards ? <div className="dsc-skel" aria-busy="true" aria-label="Loading the earnings-call views">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
     : <p className="dsc-empty" aria-busy="true">Loading…</p>;
   return <>{children()}</>;

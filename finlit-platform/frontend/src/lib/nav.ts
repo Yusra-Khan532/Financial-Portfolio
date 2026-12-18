@@ -61,7 +61,7 @@ export const MENU: MenuGroup[] = [
     i("/documents", "Annual reports & presentations", "Annual reports and investor presentations of listed companies", "layers"),
   ] },
   // Task #553 (header-menus.json, HEADER-SPEC "Research"): Sector Pulse and Sector Rotation moved from Markets to their own Sectors group, shown in
-  // Research (a soft green box with "Moved here from Markets"); one group, so the side menu, the header, the phone menu and the footer place them alike
+  // Research (a soft green box; task #660 SW-9 took its "Moved here from Markets" label off); one group, so the side menu, the header, the phone menu and the footer place them alike
   { id: "sectors", title: "Sectors", line: "Industries below trend, recovering or pulling ahead", short: "Sectors", icon: "activity", items: [
     // task #411 (bug 2): Sector Rotation (/sectors/rotation) has its own item, so Sector Pulse is not marked there; its industry pages stay under it
     i("/sectors", "Sector Pulse", "Which NSE industries are below trend, bouncing back or losing steam, read by FinLit after every close", "activity", { not: "/sectors/rotation", gold: true, model: true }),
@@ -176,8 +176,9 @@ const withScore = (g: HeaderGroup): HeaderGroup => ({ ...g, items: g.items.flatM
 
 export const HEADER_MENUS: HeaderMenu[] = [
   { id: "mine", label: "My portfolio", line: G("mine").line, width: 400, left: -8, cols: [[{ items: [DASHBOARD] }, hg("mine")]] },
+  // task #660 (SW-9, the 13 Dec v2 pack: "remove the 'moved' label"): the Sectors box keeps its soft green, without "Moved here from Markets"
   { id: "research", label: "Research", line: "Find stocks, read one company in depth, read the sectors, compare and value.", width: 1140, left: -140,
-    cols: [[hg("find")], [hg("company")], [hg("sectors", { highlight: true, badge: "Moved here from Markets" }), hg("compare")], [hg("calc")]] },
+    cols: [[hg("find")], [hg("company")], [hg("sectors", { highlight: true }), hg("compare")], [hg("calc")]] },
   { id: "markets", label: "Markets", line: "The index, institutional money and the economy.", width: 430, left: -8, movedOut: true, cols: [[hg("markets")]] },
   { id: "news", label: "Results & news", line: G("news").line, width: 430, left: -8, cols: [[hg("news")]] },
   { id: "funds", label: "MF & ETF", line: "Find, screen and compare mutual funds and ETFs", width: 430, left: -8, cols: [[withScore(hg("funds"))]] },

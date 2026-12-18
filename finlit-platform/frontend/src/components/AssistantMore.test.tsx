@@ -216,7 +216,8 @@ describe("Assistant away from a company page", () => {
 });
 
 describe("Assistant full window (task #52)", () => {
-  it("a button opens the full window, Esc leaves it first and then closes the chat, and the choice is remembered", () => {
+  // task #660 (GS-8, the 13 Dec v2 pack): "Escape and Back close it" — one Esc now closes the panel from the full window too (it only left the full window)
+  it("a button opens the full window, Esc closes the chat from it, and the choice is remembered", () => {
     localStorage.removeItem("finlit-ai-full");
     open("/about");
     const dlg = () => screen.getByRole("dialog", { name: "FinLit AI assistant" });
@@ -225,9 +226,8 @@ describe("Assistant full window (task #52)", () => {
     expect(dlg().className).toMatch(/\bfull\b/); expect(localStorage.getItem("finlit-ai-full")).toBe("1");
     expect(document.body.style.overflow).toBe("hidden");
     act(() => { fireEvent.keyDown(document, { key: "Escape" }); });
-    expect(dlg().className).not.toMatch(/\bfull\b/); expect(document.body.style.overflow).not.toBe("hidden");
-    act(() => { fireEvent.keyDown(document, { key: "Escape" }); });
-    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull(); expect(document.body.style.overflow).not.toBe("hidden");
+    expect(localStorage.getItem("finlit-ai-full")).toBe("1");
     localStorage.removeItem("finlit-ai-full");
   });
 });

@@ -12,6 +12,7 @@ import { useNseName } from "../../../lib/taxonomy";
 import { displayName } from "../../../lib/displayName";
 import { BOX, WORD, keyOf } from "../../../lib/pulsePack";
 import { useQuarterResults, type QRow } from "../../../lib/qresults";
+import { RetryButton, Waiting } from "../../LoadState";
 import { useRotationMap, type RotationRow } from "../../../lib/rotation";
 import { useSectorBoard, type GroupRow as PulseRow } from "../../../lib/sectors";
 import { agreeOf, nameKey, type Ind } from "../pack/IndustriesView";
@@ -99,7 +100,9 @@ function Panel({ i, g, phone, onCompany, onAll }: { i: Ind; g: GroupRow; phone: 
   const perf = perfRows(i);
   const all = <button type="button" className="b7-lnk end" onClick={onAll}>See all {n0(i.companies)} companies in {g.label} →</button>;
   const beat = i.beatShare == null ? "–" : `${Math.round(i.beatShare)}%`;
-  const bigBody = lockedRows ? <p className="b7-mut b7-lock">{LOCK_TEXT}</p> : !rows.length ? <p className="b7-mut">{q.isLoading ? "Loading…" : q.isError ? "The companies could not be loaded. Please try again shortly." : "No company in this group has declared yet."}</p> : null;
+  const bigBody = lockedRows ? <p className="b7-mut b7-lock">{LOCK_TEXT}</p> : !rows.length ? (q.isLoading ? <Waiting className="b7-mut" retry={() => q.refetch()}>Loading…</Waiting>
+    : q.isError ? <p className="b7-mut" role="alert">The companies could not be loaded. <RetryButton retry={() => q.refetch()} /></p>
+    : <p className="b7-mut">No company in this group has declared yet.</p>) : null;
   if (phone) return <div className="b7-pc-d">
     <div className="b7-dh">How its companies did <I7 id={"perf-" + i.name} tip={TIPS.perf} /></div>
     {locked ? <p className="b7-mut b7-lock">Each group's figures are part of every paid plan. {n0(i.declared)} of {n0(i.companies)} companies have declared.</p> : <>

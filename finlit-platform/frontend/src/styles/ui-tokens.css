@@ -26,7 +26,7 @@
   /* Type: the existing --fs-12 to --fs-40 scale (typescale.css) stays, and --fs-page-title stays there too (32px, 28px on a phone).
      One size is added for marketing titles. */
   --ui-fs-64: 64px;  --ui-lh-64: 68px;
-  --ui-fs-title-read: var(--fs-40);          /* legal, glossary, learn, blog, FAQ */
+  --ui-fs-title-read: var(--fs-32);          /* legal, glossary, learn, blog, FAQ; task #660 (SW-11, the 13 Dec v2 pack: "H1 32/500 serif") was 40 */
   --ui-fs-title-marketing: var(--ui-fs-64);  /* home, about, plans, services */
   --ui-fs-h2: var(--fs-24);
   --ui-fs-h2-marketing: var(--fs-40);

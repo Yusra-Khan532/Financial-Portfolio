@@ -18,6 +18,7 @@ import {
   firstDir, groupRuns, headClick, nFilters, nMore, resetFilters, startsGroup, toQuery, type ColSet, type DeclChoice, type Dir, type Filters, type SortKey,
 } from "./model";
 import { I, Sheet, useTips } from "./Tip";
+import { RetryButton, Waiting } from "../../LoadState";
 import { TIPS } from "./tips";
 
 const PAGES = [25, 50, 100] as const;
@@ -384,7 +385,7 @@ function Notes({ c }: { c: Ctx }) {
     {c.dateErr && <div className="r7-err" role="alert">{c.dateErr} <button type="button" className="r7-lnk" onClick={() => c.apply({ ...c.f, sel: {} })}>Show the whole quarter</button></div>}
     {c.lockedErr && <div className="r7-err" role="alert">{c.lockedErr} <button type="button" className="r7-lnk" onClick={() => c.need("Filtering and sorting by results figures is part of every paid plan.")}>See paid plans</button>
       <button type="button" className="r7-lnk" onClick={() => c.apply({ ...c.f, growth: DEFAULT_GROWTH, price: { ...DEFAULT_PRICE, w52: NO_SIDE, ath: NO_SIDE }, flagged: false, verdict: "", sort: "date", dir: "desc" })}>Remove those filters</button></div>}
-    {c.res.isError && !c.dateErr && !c.lockedErr && <div className="r7-err" role="alert">The results could not be loaded. Please try again shortly.</div>}
+    {c.res.isError && !c.dateErr && !c.lockedErr && <div className="r7-err" role="alert">The results could not be loaded. <RetryButton retry={() => c.res.refetch()} /></div>}
     {c.d?.locked && <div className="r7-cap"><span><b>The Free plan shows who declared and when.</b> Every paid plan shows every figure, growth against last year and last quarter, margins, the result against its industry, the sales-and-profit flag, all the sorting and filters, and a CSV download.</span>
       <button type="button" className="btn primary" onClick={() => c.need("Quarter results figures are part of every paid plan.")}>See paid plans</button></div>}
   </>;
@@ -401,7 +402,7 @@ function DesktopCompanies({ c }: { c: Ctx }) {
     <Notes c={c} />
     <section className="r7-tc" aria-label="Companies">
       <div className="r7-tc-h">
-        <div className="r7-tc-t"><b>{q?.label ?? "Results"}</b><span className="mut">{d ? showingText(c.offset, c.per, total) : "Loading…"}<span className="r7-tc-u"> · figures in ₹ crore</span></span></div>
+        <div className="r7-tc-t"><b>{q?.label ?? "Results"}</b><span className="mut">{d ? showingText(c.offset, c.per, total) : c.res.isError ? "–" : "Loading…"}<span className="r7-tc-u"> · figures in ₹ crore</span></span></div>
         <div className="r7-tc-r">
           <Segs label="Columns" value={set} opts={COL_SETS} onPick={(v) => setSet(v as ColSet)} />
           <label className="r7-tsel"><span>Sort</span><select value={c.f.sort} aria-label="Sort" onChange={(e) => c.setSort(e.target.value as SortKey)}>
@@ -414,7 +415,7 @@ function DesktopCompanies({ c }: { c: Ctx }) {
         </div>
       </div>
       {glance && <Glance c={c} onHide={() => setGlance(false)} onMore={() => { setMore(true); setGlance(false); }} />}
-      {c.res.isLoading && !d ? <div className="r7-skel" role="status" aria-label="Loading the companies" />
+      {c.res.isLoading && !d ? <Waiting as="div" retry={() => c.res.refetch()}><div className="r7-skel" role="status" aria-label="Loading the companies" /></Waiting>
         : !d?.rows.length ? (c.dateErr ? null : <Empty c={c} />) : <Table c={c} set={set} />}
       {!!d?.rows.length && <div className="r7-tbar bot">
         <div className="r7-tbl"><span className="r7-cnt">{showingText(c.offset, c.per, total)}</span><span className="r7-sgn"><I id="signs" text="What the signs mean" label="What the signs mean" tip={TIPS.signs} up sm /></span></div>
@@ -505,9 +506,9 @@ function PhoneCompanies({ c }: { c: Ctx }) {
           {SORTS.flatMap(([k, l]) => (["desc", "asc"] as Dir[]).map((dir) => <option key={k + dir} value={`${k}:${dir}`}>{l} · {dirLabel(k, dir)}</option>))}</select></label>
     </div>
     {c.f.industry && <div className="r7-act"><button className="r7-tagx" type="button" onClick={() => c.apply({ ...c.f, industry: "" })}>Industry: {short(c.f.industry)} ×</button></div>}
-    <div className="r7-pcount"><span>{d ? showingText(c.offset, c.per, total) : "Loading…"}</span><I id="how-p" text="How we judge" label="How we judge a result" tip={TIPS.how} /></div>
+    <div className="r7-pcount"><span>{d ? showingText(c.offset, c.per, total) : c.res.isError ? "–" : "Loading…"}</span><I id="how-p" text="How we judge" label="How we judge a result" tip={TIPS.how} /></div>
     <Notes c={c} />
-    {c.res.isLoading && !d ? <div className="r7-skel" role="status" aria-label="Loading the companies" /> : !rows.length ? (c.dateErr ? null : <Empty c={c} />) : groups.map((g, i) => <Fragment key={(g.date ?? "all") + i}>
+    {c.res.isLoading && !d ? <Waiting as="div" retry={() => c.res.refetch()}><div className="r7-skel" role="status" aria-label="Loading the companies" /></Waiting> : !rows.length ? (c.dateErr ? null : <Empty c={c} />) : groups.map((g, i) => <Fragment key={(g.date ?? "all") + i}>
       {g.date && <h3 className="r7-pday">{dLong(g.date)} · {count(byDay.get(g.date) ?? g.rows.length)} {(byDay.get(g.date) ?? g.rows.length) === 1 ? "company" : "companies"}</h3>}
       {g.rows.map((r) => <Fragment key={r.symbol}>{!grouped && <p className="r7-pdate">Declared {dShort(r.date)}</p>}
         <Card r={r} c={c} open={c.openRow === r.symbol} onToggle={() => c.setOpenRow(c.openRow === r.symbol ? null : r.symbol)} /></Fragment>)}

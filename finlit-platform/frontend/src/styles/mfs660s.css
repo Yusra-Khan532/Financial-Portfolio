@@ -22,3 +22,11 @@
   .mfs-table thead .mfs-hl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .mfs-table thead .mfs-hsh { display: inline; }
 }
+
+/* Task #660 (SW-21, the 13 Dec v2 pack: "default columns fit the page width on a 1440 px desktop; wrap long text cells to two lines"): at 1440 the
+   default columns were 1,373 px in the 1,158 px card (215 px sideways). The headings may take two lines ("Volatility / 3 yrs", "Mutual Fund /
+   Score") and the figure cells' side padding is 8 px (was 12): the table is 1,158 px, every row the same height as before. */
+@media (min-width: 1100px) {
+  .mfs-table thead th:not(.mfs-n) { white-space: normal; }
+  .mfs-table :is(th, td):not(.mfs-n) { padding-inline: 8px; }
+}

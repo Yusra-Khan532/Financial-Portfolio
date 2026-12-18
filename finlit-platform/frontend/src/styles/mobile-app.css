@@ -15,6 +15,10 @@
   .ma-hub { display: block; position: sticky; top: calc(65px + env(safe-area-inset-top, 0px)); z-index: calc(var(--z-header) - 1); background: var(--bg); border-bottom: 1px solid var(--border); }
   .ma-hub-row { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; scrollbar-width: none; scroll-padding-inline: 12px; overscroll-behavior-x: contain; }
   .ma-hub-row::-webkit-scrollbar { display: none; }
+  /* task #660 (20-ph1): the row fades at the edge where more chips are (one scrolling row, like the site's other chip strips) */
+  .ma-hub-row.more-r { -webkit-mask-image: var(--ui-more-right-mask); mask-image: var(--ui-more-right-mask); }
+  .ma-hub-row.more-l { -webkit-mask-image: var(--ui-more-left-mask); mask-image: var(--ui-more-left-mask); }
+  .ma-hub-row.more-l.more-r { -webkit-mask-image: var(--ui-more-both-mask); mask-image: var(--ui-more-both-mask); }
   .ma-chip { position: relative; flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong);
     background: var(--s1); color: var(--text); font: var(--ui-fw-medium) var(--fs-13)/1 var(--font-sans); white-space: nowrap; text-decoration: none; }
   :root:root .ma-hub .ma-chip { border-radius: var(--ui-r-pill); }   /* a card rule on links inside main gave it 12px corners */

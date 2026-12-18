@@ -10,3 +10,6 @@ export function countsOf(results: Record<string, Finding[]>): Record<string, num
 export function byRule(results: Record<string, Finding[]>): Record<string, number>;
 export function worseThan(counts: Record<string, number>, base: Record<string, number>): [string, number][];
 export function readBaseline(file?: string): Record<string, number> | null;
+export const TYPE_BASELINE: string;
+export function checkType(text: string, opts?: { css?: boolean }): Finding[];
+export function scanType(root?: string): Record<string, Finding[]>;

@@ -4,6 +4,7 @@
 //   heading 56 px from the top, widths from the weights, every heading sorts but Rotation · Pulse); row details; Rows 25 | 50 | 100 and pages.
 //   Phone: search + Filters + Sort, company cards whose ▸ opens the same three parts, and a Filters bottom sheet.
 // No required props: it reads the address (?q= ?open= ?theme= ?sector= …) and the member (plan, lists) itself. Describes; never a pick.
+import { RetryButton } from "../../LoadState";   // task #660 (SW-2): a failed load offers Retry and the site status
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { watch } from "../../../lib/watchlist";
@@ -164,7 +165,7 @@ export function AllCompanies715() {
   const sortOpts = sortOptions(me.gold, f.sort, f.dir);
   const mine = (s: string) => me.portfolio.has(s) || me.watchlist.has(s);
 
-  if (data.isError) return <div className="d7b d7b-co"><p className="d7b-empty" role="alert">All companies could not be loaded just now. Please try again in a moment.</p></div>;
+  if (data.isError) return <div className="d7b d7b-co"><p className="d7b-empty" role="alert">All companies could not be loaded just now. <RetryButton /></p></div>;
   if (!ready) return <div className="d7b d7b-co"><p className="d7b-empty" aria-busy="true">Loading the companies…</p></div>;
 
   const themeOpts = names.themes.filter((t) => t.n > 0).slice().sort((a, b) => Number(a.broad) - Number(b.broad) || a.label.localeCompare(b.label));

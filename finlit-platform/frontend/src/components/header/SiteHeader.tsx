@@ -122,6 +122,14 @@ export function SiteHeader({ onSearch }: { onSearch?: () => void }) {
     const away = (e: PointerEvent) => { if (!(e.target as Element | null)?.closest?.(".flh-m")) intent.closeAll(); };
     addEventListener("pointerdown", away); return () => removeEventListener("pointerdown", away);
   }, [intent.open]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // task #660 (SW-9, the 13 Dec v2 pack: "close on scroll"): an open menu closes once the page scrolls 24 px, so a panel never stays over the table
+  // the reader scrolled to (it stayed open while the pointer rested on the bar)
+  useEffect(() => {
+    if (!intent.open) return;
+    const y0 = scrollY;
+    const s = () => { if (Math.abs(scrollY - y0) > 24) intent.closeAll(); };
+    addEventListener("scroll", s, { passive: true }); return () => removeEventListener("scroll", s);
+  }, [intent.open]);   // eslint-disable-line react-hooks/exhaustive-deps
   const onKey = (e: React.KeyboardEvent) => {   // Esc closes and returns focus to the menu's button
     if (e.key !== "Escape") return;
     if (intent.open) { const id = intent.open.slice(4); intent.closeAll(); btns.current[id]?.focus(); }

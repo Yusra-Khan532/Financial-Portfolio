@@ -6,3 +6,7 @@
 .ls-retry:hover, .ls-retry:focus-visible { border-color: var(--gold); }
 .ls-again { min-height: 28px; display: inline-flex; align-items: center; font-style: italic; }
 .ll-full .ls-note { margin-top: 12px; justify-content: center; }
+/* task #660 (38-2): "See site status" beside Retry; a quiet underlined link with a 44px tall tap area on a phone, the look unchanged */
+.ls-status { position: relative; color: var(--muted); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.ls-status:hover, .ls-status:focus-visible { color: var(--text); }
+@media (max-width: 860px) { .ls-status::after { content: ""; position: absolute; inset: -13px -4px; } }

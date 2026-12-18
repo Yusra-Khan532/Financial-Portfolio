@@ -42,7 +42,7 @@ export type Load = { wait: boolean; failed: boolean; retry: () => unknown };
 /** Task #660 (03-6): a card waiting on its figures says so (after 10 s "Taking longer than usual." + Retry); a failed call says it failed, with Retry,
  *  never the "Needs…" line that reads as if the list were too short. Null when neither, so the card's own empty line shows. */
 function CardLoad({ l, children }: { l?: Load; children: ReactNode }) {
-  if (l?.failed) return <p className="eqc-x"><LoadFailed retry={l.retry} what="the figures" /></p>;
+  if (l?.failed) return <p className="eqc-x"><LoadFailed retry={l.retry} what="the figures" status={false} /></p>;   // task #660 (38-2): the page's failure line carries the status link, not each of the three cards
   if (l?.wait) return <Waiting className="eqc-x" role="status" retry={l.retry}>{children}</Waiting>;
   return null;
 }

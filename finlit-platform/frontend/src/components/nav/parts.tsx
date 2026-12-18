@@ -117,12 +117,13 @@ export function MenuHead({ id, title, line, small, hid }: { id: string; title: s
   </div>;
 }
 
-/* ---- the menu position (pack Part G): side menu by default; a member can move it to the top bar and back. Saved with the account (lib/prefs mirrors it to
-   the server) and in this browser, read before the first paint. Visitors keep the side menu: the choice belongs to an account. ---- */
+/* ---- the menu position (pack Part G): a member can move it between the top bar and the side and back. Saved with the account (lib/prefs mirrors it to
+   the server) and in this browser, read before the first paint. Task #660 (SW-8, the 13 Dec v2 pack: "top-menu-only was agreed"): the top bar is the
+   default, for visitors too (the side menu was the default, and visitors always had it); the choice stays. ---- */
 export function useNavPosition(): { pos: NavPosition; member: boolean; move: (to: NavPosition) => void } {
   const p = usePrefs();
   const member = !!useAuthMaybe()?.user;
-  return { pos: member ? p.navPosition : "side", member, move: moveMenu };
+  return { pos: p.navPosition, member, move: moveMenu };
 }
 export function moveMenu(to: NavPosition) {
   const back = prefs.get().navPosition;

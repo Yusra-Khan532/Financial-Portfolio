@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkText, countsOf, readBaseline, scan, worseThan } from "../../scripts/check-ui.mjs";
+import { checkText, checkType, countsOf, readBaseline, scan, scanType, TYPE_BASELINE, worseThan } from "../../scripts/check-ui.mjs";
 
 describe("UI build check (task #310)", () => {
   it("no file has more findings than its starting point in ui-baseline.json", () => {
@@ -41,6 +41,32 @@ describe("UI build check (task #310)", () => {
     expect(checkText(css, { css: true }).map((x) => `${x.line} ${x.rule}`)).toEqual(["1 radius", "3 font-size", "4 font-weight", "5 raw colour", "11 chart colour on a control"]);
     expect(checkText(".e { color: #0E6471; }", { css: true, isToken: true })).toEqual([]);
     expect(checkText("const s = { borderRadius: 8, fontSize: 13 };   // see task #227").map((x) => x.rule)).toEqual(["radius", "font-size"]);
+  });
+
+  // Task #660 (SW-10): sizes off the type scale that the check above never saw: a number size inside the `font:` shorthand, and the
+  // in-between size tokens (--ui-fs-11, --ui-fs-12-5 ...). Each file is held at its own starting point in ui-baseline-type.json.
+  it("no file has more off-scale sizes than its starting point in ui-baseline-type.json", () => {
+    const base = readBaseline(TYPE_BASELINE);
+    expect(base, "ui-baseline-type.json is committed next to package.json").not.toBeNull();
+    const results = scanType();
+    expect(Object.keys(results).length).toBeGreaterThan(5);
+    expect(worseThan(countsOf(results), base!).map(([f, n]) => `${f}: ${n}, starting point ${base![f] || 0}`)).toEqual([]);
+    // The menu sheet that every page loads is on the scale now (it had 11 shorthand sizes of 11.5 to 18 px).
+    expect(results["src/styles/nav43.css"]).toBeUndefined();
+  });
+
+  it("the type-scale checker reads the font shorthand and the off-scale tokens, and skips comments and token definitions", () => {
+    const css = [
+      ".a { font: 600 11px/1.3 var(--sans); }",
+      ".b { font: 600 var(--fs-12)/1.3 var(--sans); }",
+      ".c { font-size: var(--ui-fs-11); }",
+      ".d { font-size: var(--ui-fs-64); }",
+      "/* font: 500 13px/1 x */",
+      ":root { --ui-fs-11: 11px; }",
+      ".e { font: 500 12.5px var(--sans); }",
+    ].join("\n");
+    expect(checkType(css, { css: true }).map((x) => `${x.line} ${x.rule}`)).toEqual(["1 size in font shorthand", "3 off-scale size token", "7 size in font shorthand"]);
+    expect(checkType('const s = { fontSize: "var(--ui-fs-15)" };').map((x) => x.rule)).toEqual(["off-scale size token"]);
   });
 
   it("is wired into CI: the frontend workflow runs `npm test`, and package.json has the check and baseline scripts", () => {

@@ -16,7 +16,7 @@
   font: 400 var(--fs-13)/1.5 var(--sans); text-align: left; text-transform: none; letter-spacing: 0; white-space: normal;
   --dn: var(--gold); animation: dn-fade .18s ease-out; }
 .dn-pop.dn-good { --dn: var(--gain); } .dn-pop.dn-warn { --dn: var(--k4); } .dn-pop.dn-note { --dn: var(--border-strong); }
-.dn-pop .dn-t { display: block; font: 700 var(--ui-fs-11)/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--dn); margin-bottom: 4px; }
+.dn-pop .dn-t { display: block; font: 700 var(--fs-12)/1.3 var(--sans);   /* task #660 (SW-10): 12 px, the scale's smallest (was 11) */  letter-spacing: .12em; text-transform: uppercase; color: var(--dn); margin-bottom: 4px; }
 .dn-pop.dn-note .dn-t { color: var(--muted); }
 .dn-pop .dn-b, .dn-pop .dn-b p { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--text); }
 .dn-pop .dn-b p + p { margin-top: 8px; }

@@ -55,6 +55,18 @@ main:has(> .blg), main:has(> * > .blg) { background: transparent; }
   :root:root main .blg .blg-a-head h1 { font-size: var(--fs-blg-title) !important; line-height: 1.1 !important; }
 }
 
+/* Task #660 (36-ph1, the 13 Dec v2 pack: "H1 takes 4 lines at 36 px -> 26-28 px on phone"): under 600 px the blog home's title and an article's title
+   are 28 px with a 1.15 line (they were 36 px: 4 lines on the home, 3 on an article), so the first screen shows the start of the page. */
+@media (max-width: 600px) {
+  .blg { --fs-blg-title: var(--fs-28); }
+  :root:root main .blg .blg-a-head h1 { line-height: 1.15 !important; }
+  :root:root .blg .blg-hero h1 { font-size: var(--fs-28) !important; line-height: 1.15 !important; }
+}
+/* Task #660 (SW-n3): the contents links of an article were 17 px tall; a transparent tap area 4 px above and below (25 px; the rows are 8 px apart,
+   so two never overlap), the look unchanged */
+.blg :is(.blg-toc, .blg-m-toc) a { position: relative; }
+.blg :is(.blg-toc, .blg-m-toc) a::after { content: ""; position: absolute; inset: -4px -2px; }
+
 /* Task #742 (Chinmay Jain, 15 Dec 2026: "There exist only darkmode of the insight and blog page ... make light mode of the same ... Don't change anything
    in dark mode just make changes in light mode and follow the colour combination that is present in website for light mode"). The blog home
    (/blog, the menu's "Insights & blog", with every ?cat= / ?type= / ?q= view) and the article's "Keep reading" band were drawn on the handoff's night
@@ -97,9 +109,11 @@ main:has(> .blg), main:has(> * > .blg) { background: transparent; }
 :root[data-theme="light"] .blg .blg-see-all { border-color: var(--border-strong); color: var(--text); }
 :root[data-theme="light"] .blg .blg-see-all:hover { border-color: var(--text-3); }
 :root[data-theme="light"] .blg .blg-empty p { color: var(--text-2); }
-/* the mint buttons (Subscribe, Show all articles) take the light theme's green, as the article's Subscribe does */
-:root[data-theme="light"] .blg.blg-home .blg-btn-mint { background: var(--green); color: var(--surface); }
-:root[data-theme="light"] .blg.blg-home .blg-btn-mint:hover { background: var(--green-hover); color: var(--surface); }
+/* task #660 (GS-6, SW-14, the 13 Dec v2 pack: "one green token for all main buttons"): in light the blog's main buttons (Subscribe, Show all articles)
+   were the blog's own #1F6B49, a second main-action green; they take the site's main-action token (ui-tokens.css --btn-bg, #1F7A55, white 5.4:1).
+   Dark keeps the blog's night-green design (task #742: "don't change anything in dark mode"). */
+:root[data-theme="light"] .blg.blg .blg-btn-mint, :root[data-theme="light"] .blg.blg .blg-btn-green { background: var(--btn-bg); color: var(--btn-fg); }
+:root[data-theme="light"] .blg.blg .blg-btn-mint:hover, :root[data-theme="light"] .blg.blg .blg-btn-green:hover { background: var(--btn-hover); color: var(--btn-fg); }
 /* the newsletter box: the article's light box (cream band), its 1px edge kept so nothing moves */
 :root[data-theme="light"] .blg.blg-home .blg-news .blg-box { background: var(--surface-2); border-color: var(--border); }
 :root[data-theme="light"] .blg.blg-home .blg-news h2 { color: var(--text); }

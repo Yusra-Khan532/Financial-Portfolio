@@ -215,7 +215,18 @@ describe("hover intent, the click guard and Esc (points 13 to 16)", () => {
     expect(row.getAttribute("href")).toBe("/sectors");
     fireEvent.mouseEnter(row);
     expect(p.querySelector(".flh-foot p")!.textContent).toMatch(/^Sector Pulse: Which NSE industries/);
-    expect(p.textContent).toContain("Moved here from Markets");   // the Sectors group moved to Research
+    expect(p.textContent).toContain("Sector Rotation");   // the Sectors group moved to Research
+    expect(p.textContent).not.toContain("Moved here from Markets");   // task #660 (SW-9): the "moved" label is gone
+  });
+  it("task #660 (SW-9): an open menu closes once the page scrolls (it stayed open while the pointer rested on the bar)", () => {
+    show("/");
+    fireEvent.click(btn("research"), { detail: 1 });
+    expect(panel("research")).toBeTruthy();
+    act(() => { Object.defineProperty(window, "scrollY", { configurable: true, value: 10 }); dispatchEvent(new Event("scroll")); });
+    expect(panel("research")).toBeTruthy();   // a nudge of the wheel keeps it
+    act(() => { Object.defineProperty(window, "scrollY", { configurable: true, value: 400 }); dispatchEvent(new Event("scroll")); });
+    expect(panel("research")).toBeNull();
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
   });
 });
 

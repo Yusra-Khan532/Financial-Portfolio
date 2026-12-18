@@ -23,7 +23,7 @@ import { newSince } from "../lib/nav";
 // task #660 (SW-2, Alerts part): a list that did not arrive says so, with Retry and the site status; never a 0 or "No alerts yet" in its place
 export const STATUS_LINK = "See the site status";
 function LoadErr({ children, retry }: { children: ReactNode; retry?: () => unknown }) {
-  return <div className="formerr alx-err" role="alert">{children} <RetryButton retry={retry} /> <Link className="alx-stl" to="/status">{STATUS_LINK}</Link></div>;
+  return <div className="formerr alx-err" role="alert">{children} <RetryButton retry={retry} status={false} /> <Link className="alx-stl" to="/status">{STATUS_LINK}</Link></div>;
 }
 
 const QUICK_ADDED = "2026-11-20";   // task #542 item 17: NEW for 14 days from the day added (lib/nav newSince)

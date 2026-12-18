@@ -12,6 +12,7 @@
 // its header comes down with the page under the stuck view tabs (lib/pinnedHead.ts moves the real header, so it lines up, sorts and explains as itself),
 // Company stays frozen with a shadow once something is under it, the right edge fades while columns wait there, a sideways bar stays at the bottom of the
 // window while the table's own is below it, and the header leaves with the last row. A theme page has a Stage column; Long term holds only the trend.
+import { RetryButton } from "../components/LoadState";   // task #660 (SW-2): a failed load offers Retry
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -323,7 +324,7 @@ function Panel({ r }: { r: DRow }) {
     <div className="dsc-pg">
       <section className="dsc-bx dsc-why"><h4>Why it is in {thLabel}</h4>
         {q.isPending ? <p className="dsc-src" role="status">Loading what the company says…</p>
-          : q.isError ? <p className="dsc-src">The presentation’s passages could not be loaded just now. Please try again in a moment.</p>
+          : q.isError ? <p className="dsc-src" role="alert">The presentation’s passages could not be loaded just now. <RetryButton retry={() => q.refetch()} /></p>
           : lead ? (lead.kind === "sentence" ? <blockquote>“{lead.t}”{lead.page ? <small> · Page {lead.page}</small> : null}</blockquote>
             : <div className="dsc-slide"><em>Slide text</em><p>{lead.t}</p>{lead.page ? <small>page {lead.page}</small> : null}</div>)
           : <p className="dsc-src">No passage FinLit kept names {thLabel} directly, so none is quoted. It was placed by the words below.</p>}
