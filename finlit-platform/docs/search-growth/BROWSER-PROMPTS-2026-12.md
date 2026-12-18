@@ -1464,6 +1464,17 @@ FINAL REPORT (plain text):
 - Anything that looked wrong or unexpected, word for word.
 ```
 
+  - *P1-D report (18 Dec 2026, 06:44–07:04 IST):* 9 of 10 recrawls requested; each got "Indexing requested — URL was added to a priority crawl queue". No quota message.
+    - **Requested:** /learn (it was a 404 from 30 Nov, and its live test now passes), /companies/0-9, d, f, g, l and o, /etfs/SBIGOLD and /etfs/HDFCGOLD.
+    - **Not requested:** /etfs/NIFTYBEES failed Google's live test with "Server error (5xx)".
+      - Checked at 08:10 IST: it answered 503 after 56 s, then 200 after 28 s, while other ETF pages took about 1 s.
+      - At that time the server had been short of memory for at least 60 minutes and reported "database unreadable; stale data". Recorded on #720.
+      - Request it again once the server is healthy.
+    - **Founder's notes:**
+      - /companies/0-9 and /companies/d showed "URL is unknown to Google" with no referring sitemap. The letter lists are reached by links from /companies, not from the sitemap.
+      - Google showed "Temporary processing error" for the sitemap on /learn's record.
+
+
 ## P12. Monthly check (first Monday of each month)
 
 ```
