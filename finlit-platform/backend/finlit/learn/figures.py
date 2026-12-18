@@ -120,7 +120,8 @@ ROWS_SQL = """
 SELECT k.symbol, COALESCE(NULLIF(s.market_cap, 0), NULLIF(l.market_cap, 0))::float8 AS market_cap, s.pe::float8 AS pe, s.pb::float8 AS pb,
        s.dividend_yield::float8 AS dividend_yield, s.return_1y::float8 AS return_1y,
        NULLIF(s.metrics ->> 'ret_3m', '')::float8 AS ret_3m, NULLIF(s.metrics ->> 'ret_6m', '')::float8 AS ret_6m,
-       NULLIF(s.metrics ->> 'pct_from_high', '')::float8 AS pct_from_high, s.updated_at
+       NULLIF(s.metrics ->> 'pct_from_high', '')::float8 AS pct_from_high, s.updated_at,
+       COALESCE(NULLIF(s.metrics ->> 'ttm_net_profit_continuing', ''), NULLIF(s.metrics ->> 'ttm_net_profit', ''))::float8 AS ttm_scored
 FROM company_classification k
 JOIN LATERAL (SELECT market_cap, pe, pb, dividend_yield, return_1y, metrics, updated_at FROM scores
               WHERE symbol = k.symbol AND model = 'v1' ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true
@@ -129,13 +130,21 @@ WHERE k.industry = $1
 """
 
 
-# Task #766 (point 4): the last four quarters' profit attributable to shareholders, from the stored financials (the section
+# Task #766 (point 4): the last four quarters' profit attributable to shareholders, from the stored financials (task #770: from continuing
+# operations when a quarter's discontinued profit is material, the site's rule for every ratio that judges the business, normalize/statements
+# with_continuing; Hindustan Unilever's Oct-Dec 2025 gain of Rs 4,485 Cr made its P/E 33.5 instead of 47.7) (the section
 # /api/stocks/<symbol>/financials serves, consolidated first: the one deep_report_facts.py reads)
 TTM_SQL = """
-SELECT DISTINCT ON (symbol) symbol, (body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit
+SELECT DISTINCT ON (symbol) symbol,
+       COALESCE(body::jsonb #> '{quarterly,pl,rows,net_profit_continuing}', body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit
 FROM snapshots WHERE section = 'financials' AND symbol = ANY($1::text[])
 ORDER BY symbol, (statement = 'consolidated') DESC
 """
+
+
+def ttm_rows(rows: Dict[str, Any]) -> Optional[float]:
+    """The last four quarters' profit of a results table's rows: continuing operations where the table carries them (task #770)."""
+    return ttm_of((rows or {}).get("net_profit_continuing") or (rows or {}).get("net_profit"))
 
 
 def ttm_of(net_profit: Any) -> Optional[float]:
@@ -154,12 +163,15 @@ async def compute(conn, industry: str) -> Optional[Dict[str, Any]]:
         return None
     try:
         async with conn.transaction():      # a savepoint: a failed read leaves the rest of the night's work untouched
-            ttm = {r["symbol"]: ttm_of(r["net_profit"]) for r in await conn.fetch(TTM_SQL, [r["symbol"] for r in rows])}
+            missing = [r["symbol"] for r in rows if r.get("ttm_scored") is None]       # only those the scores do not hold (task #770)
+            ttm = {r["symbol"]: ttm_of(r["net_profit"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
     except Exception:       # the P/E on its own basis is left out; every other figure stays
         log.exception("learn figures: %s last four quarters' profit not read", industry)
         ttm = {}
     for r in rows:
-        r["ttm_net_profit"] = ttm.get(r["symbol"])
+        # task #770: the scored four quarters (every scored company; continuing operations where material), else the stored financials'
+        scored = _num(r.pop("ttm_scored", None))
+        r["ttm_net_profit"] = scored if scored is not None else ttm.get(r["symbol"])
     stamps = [r["updated_at"] for r in rows if r.get("updated_at")]
     as_of = max(stamps).date().isoformat() if stamps else None
     return {"as_of": as_of, "source": SOURCE, "group": group_of(rows), "companies": companies_of(rows)}
