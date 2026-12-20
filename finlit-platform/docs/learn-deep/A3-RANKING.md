@@ -46,27 +46,27 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 40 | even | `A-I-capital-goods--electrical-equipment` | Electrical Equipment | industry | 137 | 15,86,178 |  |
 | 41 | odd | `A-I-automobile-and-auto-components--auto-components` | Auto Components | industry | 184 | 15,35,302 | deep |
 | 42 | even | `A-I-consumer-services--retailing` | Retailing | industry | 87 | 15,03,662 |  |
-| 43 | odd | `A-S-chemicals` | Chemicals | sector | 340 | 14,43,087 |  |
+| 43 | odd | `A-S-chemicals` | Chemicals | sector | 340 | 14,43,087 | deep |
 | 44 | even | `A-B-automobile-and-auto-components--auto-components--auto-components-equipments` | Auto Components & Equipments | sub | 157 | 13,64,085 |  |
-| 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 |  |
+| 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 | deep |
 | 46 | even | `A-M-services` | Services | macro | 601 | 13,11,787 |  |
-| 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 |  |
+| 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 | deep |
 | 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 |  |
-| 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 |  |
+| 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 | deep |
 | 50 | even | `A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles` | Passenger Cars & Utility Vehicles | sub | 8 | 11,44,326 |  |
-| 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 |  |
+| 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 | deep |
 | 52 | even | `A-B-financial-services--insurance--life-insurance` | Life Insurance | sub | 6 | 9,61,889 |  |
-| 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 |  |
+| 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 | deep |
 | 54 | even | `A-I-capital-goods--aerospace-defense` | Aerospace & Defense | industry | 33 | 9,42,809 |  |
-| 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 |  |
+| 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 | deep |
 | 56 | even | `A-B-automobile-and-auto-components--automobiles--2-3-wheelers` | 2/3 Wheelers | sub | 13 | 9,30,888 |  |
-| 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 |  |
+| 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 | deep |
 | 58 | even | `A-S-construction` | Construction | sector | 180 | 9,17,821 |  |
 | 59 | odd | `A-I-construction-materials--cement-cement-products` | Cement & Cement Products | industry | 46 | 9,17,531 | deep |
 | 60 | even | `A-B-construction-materials--cement-cement-products--cement-cement-products` | Cement & Cement Products | sub | 45 | 9,17,458 |  |
-| 61 | odd | `A-B-construction--construction--civil-construction` | Civil Construction | sub | 176 | 9,13,439 |  |
+| 61 | odd | `A-B-construction--construction--civil-construction` | Civil Construction | sub | 176 | 9,13,439 | deep |
 | 62 | even | `A-B-capital-goods--aerospace-defense--aerospace-defense` | Aerospace & Defense | sub | 29 | 9,09,441 |  |
-| 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 |  |
+| 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 | deep |
 | 64 | even | `A-I-fast-moving-consumer-goods--diversified-fmcg` | Diversified FMCG | industry | 5 | 8,90,749 |  |
 | 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 |  |
 | 66 | even | `A-I-healthcare--healthcare-services` | Healthcare Services | industry | 92 | 8,53,950 |  |
