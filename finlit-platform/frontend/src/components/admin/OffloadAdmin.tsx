@@ -18,7 +18,11 @@ type Pair = { symbol: string; beta: number; corr: number; n: number };
 export type AnalogTrigger = { key: string; label: string; episodes: number; open: number; first: string | null; last: string | null; figures: number };
 export type AnalogKind = { key: string; label: string; events: number; used: number; first: string | null; last: string | null; figures: number; identification: string };
 export type AnalogSummary = { triggers: AnalogTrigger[]; events: AnalogKind[]; sectors: number; episodes?: number; eventCount?: number };
-type Results = { rows: number; companies: number; asOf: string | null; computedAt: string | null; fullCompanies: number; reducedCompanies: number;
+/** Task #814 (FinLit AI F6): our own writer's answers of the last run, kept or dropped (by reason), its score against outside mode and the live gate. */
+export type WriterSummary = { ownWriter: true; packs: number; toWrite: number; kept: number; dropped: Record<string, number>; writer: "model" | "facts" | null;
+  model: string; licence: string; score: { day: string; own: number | null; outside: number | null; gap: number | null; overlap: number } | null;
+  live: { ready: boolean; daysPassed: number; daysNeeded: number } };
+type Results = Partial<WriterSummary> & { rows: number; companies: number; asOf: string | null; computedAt: string | null; fullCompanies: number; reducedCompanies: number;
   factors: Record<string, string>; windows: number[]; examples: { factor: string; label: string; highest: Pair[]; lowest: Pair[] }[]; note: string; error?: string;
   snapshotId?: string; scope?: "full" | "reduced"; nTooSmall?: number; analogs?: AnalogSummary };
 export type OffloadTask = { name: string; title: string; what: string; runner: string; runnerLabel: string; workflow: string | null; deadlineMin: number; everyH: number;
@@ -36,6 +40,11 @@ const span = (a: string | null, b: string | null) => (a ? `${a} to ${b ?? a}` : 
 /** The results held, in one line: companies and figures (the betas), or episodes, events and figures (Part 14b's analogs). */
 export function heldText(r: Results): string {
   const when = `Data to ${r.asOf ?? "—"} · Stored ${ago(r.computedAt)}`;
+  if (r.ownWriter) {
+    const dropped = Object.values(r.dropped ?? {}).reduce((a, b) => a + b, 0);
+    return `${num(r.kept ?? 0)} answers kept · ${num(dropped)} dropped · ${num(r.packs ?? 0)} packs (${num(r.toWrite ?? 0)} sent to the model) · ${when}` +
+      `${r.writer === "facts" ? " · the server's facts-only version (no model)" : ""}`;
+  }
   if (r.analogs) {
     const a = r.analogs;
     return `${num(a.episodes ?? 0)} episodes · ${num(a.eventCount ?? 0)} events · ${num(a.sectors)} sectors · ${num(r.rows)} figures` +
@@ -114,6 +123,17 @@ function TaskCard({ t }: { t: OffloadTask }) {
               <td>{e.highest.length ? e.highest.map((p) => <div key={p.symbol}>{`${p.symbol} ${p.corr.toFixed(2)} (beta ${p.beta.toFixed(2)})`}</div>) : "—"}</td>
               <td>{e.lowest.length ? e.lowest.map((p) => <div key={p.symbol}>{`${p.symbol} ${p.corr.toFixed(2)} (beta ${p.beta.toFixed(2)})`}</div>) : "—"}</td></tr>))}</tbody>
         </table></div>
+        <p className="muted wd-off-note">{r.note}</p>
+      </>}
+      {r.ownWriter && <>
+        <h4 className="wd-adm-sub">Our own writer: checks and score</h4>
+        <ul className="wd-off-writer">
+          <li>Dropped by reason: {Object.keys(r.dropped ?? {}).length ? Object.entries(r.dropped ?? {}).map(([k, v]) => `${k} ${num(v)}`).join(" · ") : "none"}</li>
+          <li>Against the outside model (the bank's code checks): {r.score && r.score.own != null && r.score.outside != null
+            ? `${r.score.own} against ${r.score.outside} on ${num(r.score.overlap)} questions (${r.score.day})` : "not scored yet"}</li>
+          <li>Shown to members: {r.live?.ready ? "ready (at least equal for every one of the last days)" : `not yet: ${num(r.live?.daysPassed ?? 0)} of ${num(r.live?.daysNeeded ?? 14)} days at least equal`}</li>
+          <li>Model: {r.model} ({r.licence})</li>
+        </ul>
         <p className="muted wd-off-note">{r.note}</p>
       </>}
       {r.analogs && r.rows > 0 && <>

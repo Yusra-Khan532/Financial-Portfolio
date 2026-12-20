@@ -98,6 +98,11 @@ _LENDING = {"capacity": "a lender has no production capacity; its size is its lo
             "energy_labour": "energy and logistics are not material costs for a lender; staff costs are in its operating costs",
             "value_chain": "a lender has no input-to-customer chain; how it earns is under the business model",
             "trade": "lending is not exported or imported; foreign borrowing is under currency and rates"}
+_INSURANCE = {"capacity": "an insurer has no production capacity; its size is its premium and the solvency capital behind it (in the KPIs)",
+              "inputs": "an insurer buys no raw materials; its main costs are claims and commissions, under margins and the KPIs",
+              "energy_labour": "energy and logistics are not material costs for an insurer; staff costs are in its operating expenses",
+              "value_chain": "an insurer's chain is its distribution, under the business model",
+              "trade": "insurance is not exported or imported as goods; reinsurance placed abroad is under the business model"}
 _SERVICES = {"inputs": "a services business buys no raw materials; its main cost is people (under energy, labour and logistics)",
              "capacity": "a services business has no plant capacity; its capacity is its people (headcount and utilisation in the KPIs)"}
 
@@ -109,7 +114,7 @@ FAMILIES: Dict[str, Dict[str, Any]] = {
     "capital_markets": {"industries": ["Capital Markets"], "kpis": ["average daily turnover", "active clients", "assets under management",
                                                                      "market share"], "na": dict(_SERVICES, trade="market services are not traded abroad as goods")},
     "insurance": {"industries": ["Insurance"], "kpis": ["gross written premium", "value of new business", "VNB margin", "persistency",
-                                                         "combined ratio", "solvency ratio"], "na": dict(_LENDING, value_chain="an insurer's chain is its distribution, under the business model")},
+                                                         "combined ratio", "solvency ratio"], "na": _INSURANCE},
     "fintech": {"industries": ["Financial Technology (Fintech)"], "kpis": ["payment volumes", "users", "take rate"], "na": _SERVICES},
     "it_services": {"industries": ["IT - Software", "IT - Services"], "kpis": ["constant-currency growth", "deal wins (TCV)", "headcount",
                                                                                  "attrition", "utilisation", "revenue by geography"], "na": _SERVICES},
