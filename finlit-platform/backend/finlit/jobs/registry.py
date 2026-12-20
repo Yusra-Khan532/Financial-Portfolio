@@ -737,6 +737,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "source with when it was first seen; counts, companies and delay from the exchange's time per day and source, what one source "
                  "has that the other has not, and the verdict on switching Announcements (the team switches it in Console > Data source); "
                  "every hour 16:00 to 02:00 IST and at 08:00 (/api/jobs/filing-feed)"),
+        # task #793 (FinLit AI plan C5): a line for every filing, by rules alone (no model); database and regular expressions only, every 15
+        # minutes so a new filing has its line within the hour; in market hours at most filing_lines.MARKET_LIMIT lines a run
+        Job("filing-lines", ("filing-lines", "--max-minutes", "6"), cls="light", priority=56, max_runtime_min=12, weight_mb=150, stall_min=10,
+            interval_min=15, sla=Sla("hours", 2), resumable=True, catchup=True, max_attempts=5, probe="filing-lines", min_gap_min=10,
+            what="A line for every filing (task #793, docs/finlit-ai/PLAN.md C5): each exchange announcement FinLit stores gets its kind and a "
+                 "one-line summary made by rules from its own category, subject and opening text (no model; every figure in a line printed in the "
+                 "filing), newest first; sent by /api/feed as line and lineKind for the filings timeline and FinLit AI"),
         Job("doc-articles", ("write-doc-articles", "--max-minutes", "20", "--limit", "60"), cls="light", priority=61, max_runtime_min=30, weight_mb=150,
             stall_min=15, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="doc-articles", min_gap_min=30,
             what="FinLit AI's document articles (task #620, Multibagg's articles from long documents): a page-cited article for each kept document "
