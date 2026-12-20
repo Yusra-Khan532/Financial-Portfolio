@@ -11,6 +11,8 @@ NPAs (Q6), TCS and HCLTech revenue by geography (Q11), passenger-vehicle market 
 from __future__ import annotations
 
 import json
+import re
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -63,6 +65,11 @@ def test_a_combined_figure_is_asked_only_with_an_industry_a_sum_word_and_a_measu
 
 
 # ------------------------------------------------------------------------------------------------ 2. the card
+def _day(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%b %Y')}"
+
+
 def _key_section(doc_id: str):
     d = json.loads((DEEP / f"{doc_id}.json").read_text(encoding="utf-8"))
     return d, next(s for s in d["sections"] if s["key"] == "key")
@@ -74,8 +81,8 @@ def test_the_bullets_are_the_reports_own_sentences_by_their_label():
     labels = [r[0] for r in rows]
     assert labels[:3] == ["size", "profit", "income"] and "state banks" in labels
     profit = O.pick(rows, ["profit"])
-    assert len(profit) == 1 and "₹1,22,534 Cr of net profit attributable to shareholders in Jul–Sep 2026" in profit[0]
-    assert O.pick(rows, ["npa"])[0].startswith("State banks.") and "gross NPA at 1.69%" in O.pick(rows, ["npa"])[0]
+    assert len(profit) == 1 and re.search(r"₹[\d,]+ Cr of net profit attributable to shareholders in \w{3}–\w{3} 20\d\d", profit[0])
+    assert O.pick(rows, ["npa"])[0].startswith("State banks.") and re.search(r"gross NPA at [\d.]+%", O.pick(rows, ["npa"])[0])
 
 
 class FakeConn:
@@ -96,7 +103,7 @@ async def test_the_card_of_a_combined_figure_cites_the_section_and_its_date():
     assert c["kind"] == "sums" and c["pages"] == [{"to": "/learn/sectors/financial-services/banks?view=full#key", "label": "Learn: Banks"}]
     lines = c["text"].splitlines()
     assert lines[0] == "Key highlights: Banks (FinLit Learn, Full report)"
-    assert any("₹1,22,534 Cr" in x and x.endswith("[FinLit Learn: Banks › Key highlights · 17 Dec 2026]") for x in lines)
+    assert any(x.startswith("- Profit. ") and O.FIGURE.search(x) and x.endswith(f"[FinLit Learn: Banks › Key highlights · {_day(d['as_of'])}]") for x in lines)
     assert not any("Income." in x for x in lines)                                                      # only the measure asked
     assert cards.passes_guard(c) is not None
     # nothing to say: no card
@@ -142,17 +149,18 @@ async def test_a_question_about_no_industry_reads_no_report(app, monkeypatch):  
     assert r.status_code == 200 and "task #868" not in _sent(client) and '"page": "learn_docs"' not in _sent(client)
 
 
-@pytest.mark.parametrize("doc,measure,start,figure", [
-    (IT, "income", "The quarter in rupees.", "₹2,45,403 Cr of revenue"),
-    (IT, "size", "A concentrated group.", "₹27,75,974 Cr"),
-    ("A-I-construction-materials--cement-cement-products", "profit", "Profit down, mostly on one-offs.", "₹2,494 Cr"),
-    ("A-I-healthcare--pharmaceuticals-biotechnology", "income", "Sales up, profit down.", "₹1,04,506 Cr"),
-    (AUTOS, "profit", "Profit, as reported.", "₹10,768 Cr"),
+# The reports are written again as their data moves (the figures change), so these check what a bullet states, not its figures.
+@pytest.mark.parametrize("doc,measure,start,word", [
+    (IT, "income", "The quarter in rupees.", "revenue"),
+    (IT, "size", "A concentrated group.", "worth"),
+    ("A-I-construction-materials--cement-cement-products", "profit", "Profit down, mostly on one-offs.", "net profit"),
+    ("A-I-healthcare--pharmaceuticals-biotechnology", "income", "Sales up, profit down.", "sold"),
+    (AUTOS, "profit", "Profit, as reported.", "net profit"),
 ])
-def test_each_report_names_its_bullets_in_its_own_words_and_the_text_decides(doc, measure, start, figure):
+def test_each_report_names_its_bullets_in_its_own_words_and_the_text_decides(doc, measure, start, word):
     _, k = _key_section(doc)
     got = O.pick(O.bullets(k["body_html"]), [measure])
-    assert len(got) == 1 and got[0].startswith(start + " ") and figure in got[0]
+    assert len(got) == 1 and got[0].startswith(start + " ") and word in got[0] and O.FIGURE.search(got[0])
 
 
 def test_plain_text_closes_up_the_spaces_round_a_live_value():
