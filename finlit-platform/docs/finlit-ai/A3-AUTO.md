@@ -120,6 +120,10 @@ fairly free. So the job can be done there to update the documents, deep reports.
 - **Sunday, on the server, one weekly job (IST):** the facts of the queued docs (C1's `doc_facts`, #1790, once it is live), the second check
   and the audit of the returned sections, held or published versions in `deep_auto_doc`, then the `learn-docs` run lays the published reports
   over the seed, cuts them into Learn pieces (B2) and the `own-embed` job gives them our vectors (B1); then step f's weekly coverage loop.
+- **Never older than 90 days** (the public comparison of 20 Dec 2026 found 52 reports there past 90 days, their date labels not matching their
+  data period): every report states both its data period (the prices' date and the latest quarter) and the day it was written
+  (`data_period`, `written`); a published pipeline report is queued for its rewrite at 75 days (`store.REWRITE_DAYS`), so with a weekly pass
+  it never passes 90 (`MAX_DAYS`); any report past 90 days, the pipeline's or a session's, is shown in red on the Console panel.
 - **Weekday nights stay light:** A5's live prices and C2's filing-day lines only.
 - **Turns:** the job has a rhythm (weekly) and a weight, so the supervisor's starved rule of task #861 (PR #1883: a due job waiting longer than
   its rhythm plus 3 hours goes first) applies to it; it yields to the memory gate like every job and never starves or slows another.

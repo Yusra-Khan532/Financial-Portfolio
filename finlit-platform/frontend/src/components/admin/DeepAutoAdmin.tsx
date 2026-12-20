@@ -11,7 +11,9 @@ export type DeepAutoDoc = { docId: string; version: number; mode: "shadow" | "ne
 export type DeepAutoQueueRow = { rank: number; queue: string; doc_id: string; name: string; level: string };
 export type DeepAutoData = { switch: boolean; queue: { total: number; next: DeepAutoQueueRow[]; sessionRanks: Record<string, number> } | null;
   docs: DeepAutoDoc[]; shadow: { docs: number; audit_pass: number; untraced: number; held_slots: number; slots: number } | null;
-  counts: Record<string, number>; note?: string };
+  counts: Record<string, number>; note?: string;
+  rewrites?: { due: { doc_id: string; age_days: number; late: boolean }[]; late: { doc_id: string; age_days: number }[]; rewriteDays: number; maxDays: number;
+    sessionReportsLate: { doc_id: string; as_of: string; age_days: number }[] } };
 
 const n = (v: number | undefined) => (v ?? 0).toLocaleString("en-IN");
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
@@ -41,6 +43,10 @@ export function DeepAutoAdmin() {
         {c.note && <p className="muted">{c.note}</p>}
         {c.shadow && <p><b>Shadow run:</b> {n(c.shadow.docs)} reports written beside the sessions'; {n(c.shadow.audit_pass)} pass the audit; untraced figures {n(c.shadow.untraced)};
           {" "}{n(c.shadow.held_slots)} of {n(c.shadow.slots)} slots held.</p>}
+        {c.rewrites && <p><b>Never older than {c.rewrites.maxDays} days:</b> {n(c.rewrites.due.length)} rewrites due (written {c.rewrites.rewriteDays} or more days ago);
+          {" "}{c.rewrites.late.length || c.rewrites.sessionReportsLate.length
+            ? <span className="error">past {c.rewrites.maxDays} days: {[...c.rewrites.late.map((d) => d.doc_id), ...c.rewrites.sessionReportsLate.map((d) => `${d.doc_id} (a session's)`)].join(", ")}</span>
+            : `none past ${c.rewrites.maxDays} days`}.</p>}
         <p className="muted">{["written", "held", "published"].map((s) => `${s} ${n(c.counts[s])}`).join(" · ")}</p>
         {c.docs.length > 0 && <div className="tw"><table className="acct-t">
           <caption>Each doc's latest version</caption>

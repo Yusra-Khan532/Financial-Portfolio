@@ -122,3 +122,21 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     body = r.json()
     assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 56}
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
+
+
+async def test_the_90_day_guard_queues_a_rewrite_at_75_days_and_flags_any_report_past_90(store):  # noqa: F811
+    from datetime import date
+    got = auto.build(AUTOS, _facts(), {})
+    assert got["report"]["data_period"] == {"prices": "2026-12-17", "quarter": "Jul–Sep 2026"} and got["report"]["written"]
+    async with store.pool.acquire() as conn:
+        await _clean(conn)
+        for v, (doc, days) in enumerate([("A-I-power--power", 74), ("A-I-construction--construction", 75), ("A-I-chemicals--chemicals-petrochemicals", 95)], 1):
+            await conn.execute("""INSERT INTO deep_auto_doc (doc_id, version, mode, status, facts, report, sha256, written_at)
+                                  VALUES ($1, 1, 'new', 'published', '{}'::jsonb, '{}'::jsonb, 'x', now() - make_interval(days => $2))""", doc, days)
+        due = await auto.due_rewrites(conn, date.today())
+        assert [(d["doc_id"], d["late"]) for d in due] == [("A-I-chemicals--chemicals-petrochemicals", True), ("A-I-construction--construction", False)]
+        body = await auto.summary(conn)
+        assert body["rewrites"]["maxDays"] == 90 and len(body["rewrites"]["late"]) == 1
+        assert isinstance(body["rewrites"]["sessionReportsLate"], list)
+        await _clean(conn)
+

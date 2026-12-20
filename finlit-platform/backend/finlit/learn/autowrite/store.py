@@ -28,6 +28,10 @@ from . import brief, handles, queue, sections
 log = logging.getLogger(__name__)
 
 FLAG = "deep_auto_publish"
+# the 90-day guard (the coordinator, 20 Dec 2026, from the public comparison: 52 reports there were past 90 days): a published pipeline report is
+# queued for its rewrite once REWRITE_DAYS old, so with a weekly pass it is never older than MAX_DAYS; any report past MAX_DAYS is flagged
+REWRITE_DAYS = 75
+MAX_DAYS = 90
 MODES = ("shadow", "new", "rewrite")
 
 
@@ -132,6 +136,33 @@ async def summary(conn, limit: int = 40) -> Dict[str, Any]:
                      "untraced": sum(int(d["scores"].get("untraced") or 0) for d in shadow),
                      "held_slots": sum(int(d["scores"].get("held") or 0) for d in shadow),
                      "slots": sum(int(d["scores"].get("slots") or 0) for d in shadow)}
+    due = await due_rewrites(conn)
+    from datetime import date
+    from .. import pack
+    seed_late = []                       # a session's report on main past MAX_DAYS: its session rewrites it (the pipeline never does)
+    for d in pack.deep_ids():
+        if d in pack.OVERLAY:
+            continue
+        a = _day((pack.doc(d, "full") or {}).get("as_of"))
+        if a and (date.today() - a).days > MAX_DAYS:
+            seed_late.append({"doc_id": d, "as_of": a.isoformat(), "age_days": (date.today() - a).days})
     return {"switch": await switch_on(conn), "queue": {"total": len(q), "next": q[:limit], "sessionRanks": dict(queue.SESSION_RANKS)},
+            "rewrites": {"due": due, "late": [d for d in due if d["late"]], "rewriteDays": REWRITE_DAYS, "maxDays": MAX_DAYS,
+                         "sessionReportsLate": seed_late},
             "docs": sorted(docs, key=lambda d: (d["status"] != "held", d["docId"])), "shadow": shadow_scores,
             "counts": {s: sum(1 for d in docs if d["status"] == s) for s in ("written", "held", "published", "superseded")}}
+
+
+async def due_rewrites(conn, today: Optional[Any] = None) -> List[Dict[str, Any]]:
+    """The published pipeline reports the weekly pass rewrites now (written REWRITE_DAYS or more days ago), oldest first, each with its age;
+    `late` marks one already past MAX_DAYS (it should never happen; the Console panel shows it)."""
+    from datetime import date
+    today = today or date.today()
+    rows = await conn.fetch("SELECT doc_id, written_at FROM deep_auto_doc WHERE status = 'published' ORDER BY written_at")
+    out = []
+    for r in rows:
+        age = (today - r["written_at"].date()).days
+        if age >= REWRITE_DAYS:
+            out.append({"doc_id": r["doc_id"], "why": "rewrite", "age_days": age, "late": age > MAX_DAYS})
+    return out
+
