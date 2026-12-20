@@ -24,8 +24,8 @@ from datetime import date
 from typing import Any, Dict, List, Optional
 
 from .. import jsonx
-from . import figures, groups, measures, tree
 from ..screener import trading
+from . import figures, groups, measures, tree
 
 log = logging.getLogger(__name__)
 
