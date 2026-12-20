@@ -76,8 +76,11 @@ async def test_a_second_unfit_answer_is_not_shown_and_not_counted(app):
     enable(app, client)
     m = await signed_in(app, "st404b@example.com", plan="gold")
     r, ev = await summary(m)
-    assert r.status_code == 200 and ev[-1][0] == "error" and ev[-1][1]["code"] == "unfit" and "Summarise again" in ev[-1][1]["text"]
+    # task #771: twice unfit is not a dead end: the unfit text is cleared, and the card's figures from FinLit's own data take its place
+    assert r.status_code == 200 and ev[-1][0] == "done" and ev[-1][1]["reason"] == "unfit" and ev[-1][1]["counted"] is False
     assert ("replace", {"text": ""}) in ev
+    last = [d["text"] for e, d in ev if e == "replace"][-1]
+    assert last.strip() and OLD not in last
     assert (await m.get("/api/ask/quota")).json()["summary"]["used"] == 0
 
 
