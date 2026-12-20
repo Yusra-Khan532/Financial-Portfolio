@@ -11,7 +11,9 @@ are repeated on other pages). When a page changes what it shows, change its entr
 from __future__ import annotations
 
 import html
+import json
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 
@@ -375,7 +377,7 @@ TEXT: Dict[str, PageText] = {
             ("How the Global Desk reads the world", ("Three steps: Read (official sites, market data and news feeds), Check (a backup takes over if a source stops answering) and Show (on the Global Desk, with the source named).",)),
             ("Coverage map", ("A grid of areas against regions: how many sources the desk has in each, and how many FinLit reads today.", "Choosing a square lists its sources.",)),
             ("Explore the sources", ("Search, a State switch (All, Live now, Coming), Area and Region lists, and two views: By topic or Table.", "By topic shows each topic's first choice and backups; Table lists Source, Topic, Region, How often and State.",)),
-            ("What the states mean", ("A side column explains the states, from Serving now and Standing by to Not answering, Paused and Coming.", "Boxes follow on FinLit gauges, Methodology and corrections, How FinLit uses AI, and Report a problem, with a reply within two working days.",)),
+            ("What the states mean", ("A side column explains the states, from Serving now and Standing by to Not answering, Paused and Coming.", "Boxes follow on FinLit gauges, Methodology and corrections, How FinLit uses AI, and Report a problem, where a person reads every message and the team usually replies within one working day.",)),
         ),
         (("See the gauges", "/world/gauges"), ("Read the methodology", "/world/methodology"), ("Markets today", "/markets"),)),
     "world/gauges": PageText(
@@ -385,7 +387,7 @@ TEXT: Dict[str, PageText] = {
             ("Coming", ("Gauges not built yet, Policy path and India activity pulse, each with the reason.",)),
             ("How to read a gauge", ("\"As of\" is the day the inputs describe, not the day FinLit worked it out.", "\"A dash means an input is missing or too old; the reason is shown, and nothing is filled in.\"",)),
             ("Where the inputs come from", ("Every source a gauge reads is in the Global Desk's register, linked as Global Desk sources.",)),
-            ("Report a problem", ("Readers can write in with the gauge and the day; the team replies within two working days.",)),
+            ("Report a problem", ("Readers can write in with the gauge and the day; a person reads every message, and the team usually replies within one working day.",)),
         ),
         (("Global Desk sources", "/world/sources"), ("Markets today", "/markets"), ("India economy", "/macro"),)),
     "world/markets": PageText(
@@ -477,8 +479,9 @@ TEXT: Dict[str, PageText] = {
             ("Who leads the research", ("A portrait and profile of the person who leads FinLit's research, an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
             ("What we work on", ("Four cards: Research (how a company earns, how much debt it carries and whether the price asks too much), Portfolio thinking (how much sits in each name and what could go wrong together), Explaining, and Beyond India (options abroad, their costs and risks).",)),
             ("Three habits", ("Think for yourself, Keep it simple and Stay steady, each in one line, followed by a button, Why we started FinLit.",)),
+            ("Our standards", ("Under How we publish, three cards open the Editorial policy (how figures and readings are made and checked), Corrections (how to report an error and how fixes are dated) and Data sources (every source and how often it is read).",)),   # task #679
         ),
-        (("Why we started FinLit", "/why-we-exist"),)),
+        (("Why we started FinLit", "/why-we-exist"), ("Editorial policy", "/editorial-policy"), ("Data sources", "/data-sources"))),
     "why-we-exist": PageText(
         "FinLit's Why we exist page tells, in a few short paragraphs, why the company was started: many Indian investors have SIPs and shares but no plan for the money. It then describes the three kinds of investor the team meets, the four things FinLit offers, a six-step loop of review and change, and three working principles.",
         (
@@ -543,7 +546,7 @@ TEXT: Dict[str, PageText] = {
             ("Who we are", ("FinLit Ventures (FinLit) offers investment research information, portfolio reviews and planning conversations through this website.",)),
             ("Information, not advice", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, its research is information only and not investment advice, and nothing on the site is an offer, or advice to trade or keep, any security.",)),
             ("Using the site", ("You may use the site for your own personal, lawful purposes, but not scrape it, try to break its security or resell its data.",)),
-            ("Accuracy", ("Figures come from company filings and a market data provider (FinEdge) and pass automated checks before a report is published, but data can still be late, incomplete or wrong and prices may lag the exchange, so the terms ask you to check the company's own filings before acting.",)),
+            ("Accuracy", ("Figures come from company filings and market data providers and pass automated checks before a report is published, but data can still be late, incomplete or wrong and prices may lag the exchange, so the terms ask you to check the company's own filings before acting.",)),
             ("Plans and payments", ("Paid website plans are not on sale yet, sessions and reviews from the Services page are arranged with the team directly, and changes to prices or features are announced before they apply.",)),
             ("Liability", ("As far as the law allows, FinLit is not liable for losses from decisions made using the site.",)),
             ("Contact", ("Questions go to contact@finlitventures.com.",)),
@@ -619,6 +622,11 @@ METHOD_HUB: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = (
         ("/world/sources", "Global Desk sources", "Where the desk reads the world, how a backup takes over when a source stops answering, and how FinLit uses AI."),
         ("/world/gauges", "FinLit gauges", "Each gauge's sum written out with that day's inputs, under How it is computed, with its sources and history."),
     )),
+    ("How FinLit publishes", (
+        ("/editorial-policy", "Editorial policy", "How figures, scores and readings are made and checked, how AI-written text is checked, and why no one pays for placement."),
+        ("/corrections", "Corrections", "How to report an error from any page, what the team does with it, and how fixes are recorded and dated."),
+        ("/data-sources", "Data sources", "Every source behind FinLit's figures, with what each gives and how often it is read."),
+    )),
     ("Calculators and words", (
         ("/calculators", "Calculators", "The formula each calculator uses, from P/E and DCF to SIP growth and the Sharpe and Sortino ratios."),
         ("/glossary", "Glossary", "Term cards with a How FinLit measures it line where FinLit works a figure out in its own way."),
@@ -642,3 +650,13 @@ TEXT["methodology"] = PageText(
     (("FinLit Prism", (PRISM_NOTE,)),),
     lists=tuple((title, tuple((name, path, line) for path, name, line in items)) for title, items in METHOD_HUB),
 )
+
+
+# Task #679 (search pipeline S11): /editorial-policy, /corrections and /data-sources (frontend/src/pages/Trust.tsx). Their words are read from
+# trust_pages.json, a byte-for-byte copy of frontend/src/content/trust.json (tests/test_trust_pages_679.py keeps the two equal), so crawlers and the
+# Markdown copies read exactly what people see: the answer, then each card under its own heading, then the links to the other trust pages.
+TRUST = json.loads((Path(__file__).resolve().parent / "trust_pages.json").read_text(encoding="utf-8"))
+for _k, _pg in TRUST["pages"].items():
+    TEXT[_k] = PageText(_pg["answer"], tuple((x["heading"], tuple(x["lines"])) for x in _pg["sections"]), tuple((x["label"], x["to"]) for x in _pg["see"]),
+                        lists=(("How FinLit works", tuple((x["label"], x["to"], next((a["text"] for a in TRUST["about"] if a["to"] == x["to"]), x["label"] + " on FinLit."))
+                                                         for x in TRUST["links"] if x["to"] != "/" + _k)),))
