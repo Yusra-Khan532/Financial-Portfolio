@@ -6,7 +6,7 @@
    "key": "hsbc_india",
    "name": "The Hongkong and Shanghai Banking Corporation Limited – India Branches",
    "cin": null,
-   "basic_industry": "Foreign Bank (Banks)",
+   "basic_industry": "Other Bank",
    "ownership": [
     "foreign_owned"
    ],
@@ -23,7 +23,7 @@
    "key": "dbs_india",
    "name": "DBS Bank India Limited",
    "cin": "U65999DL2018FLC329236",
-   "basic_industry": "Foreign Bank (Banks)",
+   "basic_industry": "Other Bank",
    "ownership": [
     "foreign_owned"
    ],
@@ -39,7 +39,7 @@
    "key": "saraswat",
    "name": "Saraswat Co-operative Bank Limited",
    "cin": null,
-   "basic_industry": "Co-operative Bank (Banks)",
+   "basic_industry": "Other Bank",
    "ownership": [
     "cooperative"
    ],
@@ -55,7 +55,7 @@
    "key": "bajaj_life",
    "name": "Bajaj Life Insurance Limited",
    "cin": null,
-   "basic_industry": "Life Insurance (Insurance)",
+   "basic_industry": "Life Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -71,7 +71,7 @@
    "key": "axis_max_life",
    "name": "Axis Max Life Insurance Limited",
    "cin": null,
-   "basic_industry": "Life Insurance (Insurance)",
+   "basic_industry": "Life Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -87,7 +87,7 @@
    "key": "tata_aia_life",
    "name": "Tata AIA Life Insurance Company Limited",
    "cin": null,
-   "basic_industry": "Life Insurance (Insurance)",
+   "basic_industry": "Life Insurance",
    "ownership": [
     "private",
     "foreign_owned"
@@ -104,7 +104,7 @@
    "key": "bajaj_general",
    "name": "Bajaj General Insurance Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -120,7 +120,7 @@
    "key": "tata_aig",
    "name": "Tata AIG General Insurance Company Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "private",
     "foreign_owned"
@@ -137,7 +137,7 @@
    "key": "united_india",
    "name": "United India Insurance Company Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "government"
    ],
@@ -153,7 +153,7 @@
    "key": "hdfc_ergo",
    "name": "HDFC Ergo General Insurance Company Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -169,7 +169,7 @@
    "key": "kotak_amc",
    "name": "Kotak Mahindra Asset Management Company Limited",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -186,7 +186,7 @@
    "key": "axis_amc",
    "name": "Axis Asset Management Company Limited",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "subsidiary_of_listed_group"
    ],

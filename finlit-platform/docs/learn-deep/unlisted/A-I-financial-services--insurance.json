@@ -6,7 +6,7 @@
    "key": "bajaj_life",
    "name": "Bajaj Life Insurance Limited",
    "cin": null,
-   "basic_industry": "Life Insurance (Insurance)",
+   "basic_industry": "Life Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -22,7 +22,7 @@
    "key": "absli",
    "name": "Aditya Birla Sun Life Insurance Company Limited",
    "cin": null,
-   "basic_industry": "Life Insurance (Insurance)",
+   "basic_industry": "Life Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -39,7 +39,7 @@
    "key": "axis_max_life",
    "name": "Axis Max Life Insurance Limited",
    "cin": null,
-   "basic_industry": "Life Insurance (Insurance)",
+   "basic_industry": "Life Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -55,7 +55,7 @@
    "key": "tata_aia_life",
    "name": "Tata AIA Life Insurance Company Limited",
    "cin": null,
-   "basic_industry": "Life Insurance (Insurance)",
+   "basic_industry": "Life Insurance",
    "ownership": [
     "private",
     "foreign_owned"
@@ -72,7 +72,7 @@
    "key": "kotak_life",
    "name": "Kotak Mahindra Life Insurance Company Limited",
    "cin": null,
-   "basic_industry": "Life Insurance (Insurance)",
+   "basic_industry": "Life Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -88,7 +88,7 @@
    "key": "bajaj_general",
    "name": "Bajaj General Insurance Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -104,7 +104,7 @@
    "key": "tata_aig",
    "name": "Tata AIG General Insurance Company Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "private",
     "foreign_owned"
@@ -121,7 +121,7 @@
    "key": "united_india",
    "name": "United India Insurance Company Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "government"
    ],
@@ -137,7 +137,7 @@
    "key": "oriental",
    "name": "The Oriental Insurance Company Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "government"
    ],
@@ -153,7 +153,7 @@
    "key": "national",
    "name": "National Insurance Company Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "government"
    ],
@@ -169,7 +169,7 @@
    "key": "hdfc_ergo",
    "name": "HDFC Ergo General Insurance Company Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -185,7 +185,7 @@
    "key": "sbi_general",
    "name": "SBI General Insurance Company Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -201,7 +201,7 @@
    "key": "care_health",
    "name": "Care Health Insurance Limited",
    "cin": null,
-   "basic_industry": "General Insurance (Insurance)",
+   "basic_industry": "General Insurance",
    "ownership": [
     "subsidiary_of_listed_group"
    ],

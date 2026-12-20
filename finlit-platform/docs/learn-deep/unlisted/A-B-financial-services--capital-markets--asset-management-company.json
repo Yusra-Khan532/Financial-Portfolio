@@ -6,7 +6,7 @@
    "key": "kotak_amc",
    "name": "Kotak Mahindra Asset Management Company Limited",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -23,7 +23,7 @@
    "key": "axis_amc",
    "name": "Axis Asset Management Company Limited",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -39,7 +39,7 @@
    "key": "dsp_mf",
    "name": "DSP Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],
@@ -54,7 +54,7 @@
    "key": "mirae_mf",
    "name": "Mirae Asset Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],
@@ -69,7 +69,7 @@
    "key": "tata_mf",
    "name": "Tata Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],
@@ -82,7 +82,7 @@
    "key": "bandhan_mf",
    "name": "Bandhan Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],
@@ -95,7 +95,7 @@
    "key": "edelweiss_mf",
    "name": "Edelweiss Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],
@@ -108,7 +108,7 @@
    "key": "ppfas_mf",
    "name": "PPFAS Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],
@@ -123,7 +123,7 @@
    "key": "invesco_mf",
    "name": "Invesco Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],
@@ -136,7 +136,7 @@
    "key": "motilal_mf",
    "name": "Motilal Oswal Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],
@@ -149,7 +149,7 @@
    "key": "hsbc_mf",
    "name": "HSBC Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],
@@ -162,7 +162,7 @@
    "key": "franklin_mf",
    "name": "Franklin Templeton Mutual Fund",
    "cin": null,
-   "basic_industry": "Asset Management Company (Capital Markets)",
+   "basic_industry": "Asset Management Company",
    "ownership": [
     "private"
    ],

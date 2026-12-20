@@ -51,6 +51,13 @@ def _on(host: str, bases) -> bool:
     return any(host == b or host.endswith("." + b) for b in bases)
 
 
+def _basic_industries() -> set:
+    """The NSE basic industry names FinLit's taxonomy holds (the Learn tree's file), the names the A12b loader can place."""
+    from . import tree
+    rows, _ = tree.nse_rows()
+    return {r["basic_industry"].strip() for r in rows}
+
+
 def validate(data: Dict[str, Any]) -> List[str]:
     """Errors in one unlisted file: a company without its fields, a figure without value, unit, period, source kind, link or quote, a link on a
     host that may not source it, a price figure, or a figure of a company the file does not name."""
@@ -61,6 +68,11 @@ def validate(data: Dict[str, Any]) -> List[str]:
             errors.append(f"unlisted: company {k!r} needs its key, name and one plain sentence of what it does")
         if not set(c.get("ownership") or []) <= set(OWNERSHIP) or not c.get("ownership"):
             errors.append(f"unlisted: company {k!r} ownership must be one or more of {', '.join(OWNERSHIP)}")
+        if (c.get("basic_industry") or "").strip() not in _basic_industries():
+            # the A12b loader places each company by its NSE basic industry (unlisted/store.place) and skips the whole file on a name the
+            # taxonomy does not hold ("Foreign Bank", "Life Insurance (Insurance)"): refused here, where the file is written
+            errors.append(f"unlisted: company {k!r} basic_industry {c.get('basic_industry')!r} is not an NSE basic industry "
+                          "(finlit/data/nse_classification.json); a foreign, co-operative or small finance bank is 'Other Bank'")
     for i, f in enumerate(data.get("figures") or []):
         where = f"unlisted figure {i + 1} ({f.get('company')}, {f.get('measure')})"
         co = cos.get(f.get("company"))
