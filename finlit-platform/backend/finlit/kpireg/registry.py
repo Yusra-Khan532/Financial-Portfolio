@@ -247,11 +247,42 @@ INSURANCE = Industry(
     ),
 )
 
-INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE)
+# ---------------------------------------------------------------------------------------------------- NBFC and housing finance (task #887, group 4)
+REG52 = "the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results"
+LENDERS = ("Non Banking Financial Company (NBFC)", "Housing Finance Company", "Microfinance Institutions", "Financial Institution")
+_R52 = ("Printed with the results by every lender with listed debt (" + REG52 + "); a lender with no listed debt may print it only in its "
+        "presentation, and a blank says which.")
+
+FINANCE = Industry(
+    key="nbfc", name="Finance (NBFC and housing finance)",
+    levels=(("industry", "Finance"), ("basic_industry", "Non Banking Financial Company (NBFC)"), ("basic_industry", "Housing Finance Company"),
+            ("basic_industry", "Microfinance Institutions")),
+    note=("Lenders outside banking print their asset quality and capital with their results as " + REG52 + "; holding and investment companies "
+          "in the same NSE industry lend little, so these KPIs do not apply to them."),
+    kpis=(
+        Kpi("gnpa", "Gross Stage 3 (gross NPA)", "Gross Stage 3 (non-performing) loans as a % of gross loans, at the end of the quarter.", "%",
+            (RESULTS, DECK), "The share of the loan book overdue for more than 90 days, before provisions.", _R52, sources=("gnpa",),
+            applies=LENDERS),
+        Kpi("nnpa", "Net Stage 3 (net NPA)", "Net Stage 3 loans (after provisions) as a % of net loans, at the end of the quarter.", "%",
+            (RESULTS, DECK), "Bad loans still on the books after the provisions set aside for them.", _R52, sources=("nnpa",), applies=LENDERS),
+        Kpi("car", "Capital adequacy ratio (CRAR)", "Capital as a % of risk-weighted assets, at the end of the quarter, as RBI defines it for the "
+            "lender.", "%", (RESULTS, DECK), "The lender's capital cushion; RBI sets the minimum for each kind of lender.", _R52,
+            sources=("car",), applies=LENDERS),
+        Kpi("pcr", "Provision coverage ratio", "Provisions on Stage 3 loans as a % of gross Stage 3 loans, at the end of the quarter.", "%",
+            (RESULTS, DECK), "How much of the bad loans is already covered by provisions.", _R52, sources=("pcr",), applies=LENDERS),
+        Kpi("lcr", "Liquidity coverage ratio", "High-quality liquid assets as a % of the net cash outflow of the next 30 days of stress.", "%",
+            (RESULTS, DECK), "Whether the lender holds enough cash and liquid securities for a month of stress; RBI sets the minimum.", _R52,
+            sources=("lcr",), applies=LENDERS),
+        Kpi("debt_equity", "Debt to equity", "Borrowings as a multiple of net worth, at the end of the quarter.", "x", (RESULTS,),
+            "How much of the lending is funded by borrowing rather than the shareholders' money.", _R52, sources=("debt_equity",),
+            applies=LENDERS),
+    ),
+)
+
+INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
-PLANNED = ("Finance (NBFC and housing "
-           "finance)", "Power", "Telecommunication", "Metals & Mining", "Fast Moving Consumer Goods", "Chemicals", "Realty", "Capital Goods",
+PLANNED = ("Power", "Telecommunication", "Metals & Mining", "Fast Moving Consumer Goods", "Chemicals", "Realty", "Capital Goods",
            "Airlines", "Hotels", "Retail")
 
 

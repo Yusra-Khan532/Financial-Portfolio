@@ -26,6 +26,7 @@ from fastapi.responses import Response
 from .. import jsonx
 from . import bank_results as BR
 from . import insurance_results as IR
+from . import nbfc_results as NR
 from . import registry as R
 
 log = logging.getLogger("finlit.kpireg")
@@ -287,7 +288,8 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
 
 # ---------------------------------------------------------------------------------------------------- the job (rules, no model)
 # (NSE industry, reader id, reader): each rule reader reads the kept results filings of the companies NSE classifies in its industry
-READERS: Tuple[Tuple[str, str, Any], ...] = (("Banks", BR.READER, BR.read), ("Insurance", IR.READER, IR.read))
+READERS: Tuple[Tuple[str, str, Any], ...] = (("Banks", BR.READER, BR.read), ("Insurance", IR.READER, IR.read),
+                                              ("Finance", NR.READER, NR.read))
 
 
 async def _symbols(conn: Any, industry: str) -> List[str]:

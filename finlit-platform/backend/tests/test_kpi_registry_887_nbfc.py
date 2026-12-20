@@ -1,0 +1,72 @@
+"""Task #887 (UPGRADE-PLAN.md L1a), group 4: NBFC and housing finance in the Industry KPI registry, read by rules from the ratios SEBI's
+Regulation 52(4) makes a lender with listed debt print with its results.
+
+1. The registry: six KPIs in FinLit's one vocabulary (gnpa, nnpa, car, pcr as for banks), for lenders only. 2. The reader: three quarters of
+each ratio; a Stage 3 amount in crore is never taken; debt-equity in times; net not above gross. 3. A holding company sees "not applicable".
+"""
+from __future__ import annotations
+
+import re
+from datetime import date
+
+from finlit.ask import kpis as K
+from finlit.kpireg import nbfc_results as NR
+from finlit.kpireg import registry as R
+from finlit.kpireg import service as S
+
+HEAD = """ABC FINANCE LIMITED
+STATEMENT OF STANDALONE UNAUDITED FINANCIAL RESULTS FOR THE QUARTER AND HALF YEAR ENDED 30 SEPTEMBER 2026
+Particulars Quarter ended Half year ended Year ended
+30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026
+"""
+RATIOS = HEAD + """Disclosures under Regulation 52(4)
+(a) Debt-equity ratio 4.12 4.05 3.98 4.12 3.98 4.01
+(b) Gross Stage 3 assets 3,456.20 3,401.10 3,102.00 3,456.20 3,102.00 3,250.75
+(c) Gross Stage 3 (%) 2.15% 2.21% 2.40% 2.15% 2.40% 2.30%
+(d) Net Stage 3 (%) 0.98% 1.01% 1.10% 0.98% 1.10% 1.05%
+(e) Capital to risk-weighted assets ratio (CRAR) 19.8% 20.1% 21.3% 19.8% 21.3% 20.6%
+(f) Provision coverage ratio 55.0% 54.6% 54.1% 55.0% 54.1% 54.4%
+(g) Liquidity coverage ratio 142% 150% 131% 142% 131% 138%
+"""
+
+
+def _by(vals):
+    return {(v["kpi"], v["period"]): v for v in vals}
+
+
+def test_the_lender_kpis_share_the_bank_vocabulary_and_apply_to_lenders_only():
+    f = R.FINANCE
+    assert set(f.kpi_ids) == {"gnpa", "nnpa", "car", "pcr", "lcr", "debt_equity"}
+    assert {"gnpa", "nnpa", "car", "pcr"} <= {m.key for m in K.MEASURES["banks"]}             # the same keys as a bank's
+    assert set(f.kpi_ids) <= {k for k, _, _, _ in NR.LABELS}
+    assert all(k.applies == R.LENDERS and k.read and k.not_filed for k in f.kpis)
+    assert R.find("housing-finance-company")[0] is f and R.for_classification("Finance", "Holding Company") is f
+    words = " ".join(f"{k.name} {k.definition} {k.read} {k.not_filed}" for k in f.kpis) + f.note
+    assert not re.findall(r"\b(buy|sell|hold|reduce|avoid|accumulate|target|best|multibagger|top pick|overvalued|undervalued)\b", words, re.I)
+    assert "Insurance" not in R.PLANNED and not any(p.startswith("Finance") for p in R.PLANNED)
+
+
+def test_an_nbfcs_ratios_three_quarters_and_never_the_stage_3_amount():
+    vals, checks = NR.read([RATIOS], date(2026, 10, 25))
+    got = _by(vals)
+    assert got[("gnpa", "Q2 FY27")]["value"] == 2.15 and got[("gnpa", "Q2 FY26")]["value"] == 2.40   # the % line, not 3,456.20 crore
+    assert got[("nnpa", "Q1 FY27")]["value"] == 1.01 and got[("car", "Q2 FY27")]["value"] == 19.8
+    assert got[("pcr", "Q2 FY27")]["value"] == 55.0 and got[("lcr", "Q2 FY27")]["value"] == 142.0
+    de = got[("debt_equity", "Q2 FY27")]
+    assert de["value"] == 4.12 and de["unit"] == "x" and got[("gnpa", "Q2 FY27")]["unit"] == "%"
+    assert checks == {} and len(vals) == 18
+
+
+def test_net_stage_3_above_gross_drops_both():
+    page = HEAD + "Gross Stage 3 (%) 0.50% 2.21% 2.40% 2.15% 2.40% 2.30%\nNet Stage 3 (%) 0.98% 1.01% 1.10% 0.98% 1.10% 1.05%\n"
+    vals, checks = NR.read([page], date(2026, 10, 25))
+    got = _by(vals)
+    assert ("gnpa", "Q2 FY27") not in got and ("nnpa", "Q2 FY27") not in got and checks == {"nnpa above gnpa": 1}
+
+
+def test_a_holding_company_sees_not_applicable():
+    t = S.table(R.FINANCE, [{"symbol": "ZZHOLD", "name": "ZZ Holdings", "basic_industry": "Holding Company"}], [], [], {}, date(2026, 12, 20))
+    cells = [c for lst in t["companies"][0]["kpis"].values() for c in lst]
+    assert len(cells) == 30 and all(c["reason"] == "not_applicable" for c in cells)
+    assert "holding company" in cells[0]["why"].lower()
+    assert S.value_text(4.12, "x") == "4.12x"
