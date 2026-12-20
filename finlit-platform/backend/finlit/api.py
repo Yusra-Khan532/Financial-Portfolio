@@ -645,6 +645,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ipogmp", fromlist=["router"]).router)   # /api/ipos/gmp-record: GMP against the actual listing (IPO calendar)
     app.include_router(__import__("finlit.ipoapi", fromlist=["router"]).router)   # /api/ipos/history and /api/ipos/record/{id}: all IPOs and the IPO report
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
+    app.include_router(__import__("finlit.brief.api", fromlist=["router"]).router)   # /api/me/brief: the member's own morning briefs (task #831, D10)
     app.include_router(__import__("finlit.altdata.api", fromlist=["router"]).router)   # /api/alt-data*: official alternate data by month (task #826, A9)
     app.include_router(__import__("finlit.insider.api", fromlist=["router"]).router)   # /api/insider*: insider (Form C) and SAST trades as filed (task #820, A10)
     app.include_router(__import__("finlit.filings_desk", fromlist=["router"]).router)   # /api/filings/desk and /items: the News & filings page's one list of facets (task #752)
@@ -1274,6 +1275,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.finedge_capture_api", fromlist=["router"]).router)   # /api/admin/finedge-capture and /api/jobs/finedge-capture: the FinEdge capture's progress
     app.include_router(__import__("finlit.data_source_api", fromlist=["router"]).router)   # /api/admin/data-source: Console > Data source (Part 13)
     app.include_router(__import__("finlit.dochistory", fromlist=["router"]).router)   # GET /api/jobs/doc-history: FinLit AI's filing history, counts (task #560)
+    app.include_router(__import__("finlit.schemes", fromlist=["router"]).router)   # GET /api/schemes: government schemes from official releases (task #825, plan A6)
     app.include_router(__import__("finlit.filingday", fromlist=["router"]).router)   # GET /api/jobs/filing-day: filing-day updates, measured minutes (task #768)
     app.include_router(__import__("finlit.filingfeed", fromlist=["router"]).router)   # GET /api/jobs/filing-feed: the filing feed after FinEdge (task #773)
     app.include_router(__import__("finlit.ask.irisjob", fromlist=["router"]).router)   # GET /api/jobs/ai-h2h-check: the head-to-head set's verdicts (task #566)

@@ -9,7 +9,10 @@ import { useDocTitle } from "../lib/title";
 import { Icon } from "../lib/icons";
 import { LiveBlock } from "./LiveBlock";
 import { PeerFilters } from "./PeerFilters";
+import { FigureSources, useFigureNumbers } from "./FigureSources";
+import { ReportCharts } from "./ReportCharts";
 import { SinceLine } from "./TellMe";
+import { HighlightsBox } from "./Highlights";
 import { HUB, PLAN_NAME, askAi, cleanHtml, follow, isGone, runs, sortTable, useLearnDoc, type DocPayload, type DocSection } from "./learnApi";
 import "../styles/learn640.css";
 import { LevelSwitch, SectionWords, useReaderLevel } from "../components/ReaderWords";
@@ -33,6 +36,7 @@ function Body({ s, doc, terms = [] }: { s: DocSection; doc: DocPayload; terms?: 
   const box = useRef<HTMLDivElement>(null);
   const whole = useRef<HTMLDivElement>(null);           // task #795: the section's text and blocks, for "Explain this table" on every table
   const html = useMemo(() => cleanHtml(s.body_html), [s.body_html]);
+  useFigureNumbers(box, html, `src-${s.key}`);          // task #890 (A14, step c): each sourced figure numbered, its source listed below
   useEffect(() => {          // the doc tables' sort buttons (kd-sort): sort in place, a second press reverses
     const el = box.current;
     if (!el) return;
@@ -57,7 +61,9 @@ function Body({ s, doc, terms = [] }: { s: DocSection; doc: DocPayload; terms?: 
       <TableExplainers box={whole} html={html + (s.blocks || []).map((b) => b.html || "").join("")} terms={terms} docTitle={doc.title} aiOn={!!doc.ai_on} />
       {peer && html && <PeerFilters kind={peer} box={box} />}
       {s.kind ? <LiveBlock kind={s.kind} data={s.data} level={doc.level} /> : null}
+      <ReportCharts charts={s.charts} notes={s.chart_notes} />
       {html && <div ref={box} className="lk-html" dangerouslySetInnerHTML={{ __html: html }} />}
+      <FigureSources html={html} id={`src-${s.key}`} />
       {(s.blocks || []).map((b) => (
         <div key={b.id} className={"lk-blk" + (b.locked ? " is-locked" : "")}>
           {b.held ? <><div className="lk-bh"><b>{b.title}</b><Held /></div><div dangerouslySetInnerHTML={{ __html: cleanHtml(b.html) }} /></>
@@ -155,6 +161,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
             : <Link className="lk-btn lk-btn-2" to="/plans" title="FinLit AI comes with paid plans">FinLit AI comes with paid plans</Link>}
         </span>
       </div>
+      <HighlightsBox box={doc.highlights} />
       <LevelSwitch level={level} onChange={setLevel} />
       <SinceLine since={doc.since} jump={jump} />
       <TermsPanel terms={terms} />
