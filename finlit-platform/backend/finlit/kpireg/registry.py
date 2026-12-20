@@ -84,10 +84,10 @@ BANKS = Industry(
             "What bad loans cost the bank in the period, against the size of its loan book.",
             "Credit cost is not in " + BANK_FORMAT + "; banks that print it do so in the presentation or the call, each on its own base, and "
             "FinLit does not work it out for a bank that does not.", sources=("credit_cost",)),
-        Kpi("crar", "Capital adequacy ratio (CRAR)", "Total capital as a % of risk-weighted assets under Basel III, at the end of the quarter.", "%",
+        Kpi("car", "Capital adequacy ratio (CRAR)", "Total capital as a % of risk-weighted assets under Basel III, at the end of the quarter.", "%",
             (RESULTS, DECK), "The bank's capital cushion against its risk-weighted loans and investments; RBI sets the minimum.",
             "Every listed bank must print it in its results filing (" + BANK_FORMAT + "); a blank here is FinLit's, never the bank's.",
-            sources=("car", "crar"), required=True),
+            sources=("car",), required=True),
         Kpi("cet1", "CET1 ratio", "Common equity tier 1 capital as a % of risk-weighted assets under Basel III, at the end of the quarter.", "%",
             (RESULTS, DECK), "The core part of the capital cushion: equity and reserves, without bonds counted as capital.",
             "Every listed bank must print it in its results filing (" + BANK_FORMAT + "); a blank here is FinLit's, never the bank's.",

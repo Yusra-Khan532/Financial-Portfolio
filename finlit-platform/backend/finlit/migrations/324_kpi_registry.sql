@@ -7,7 +7,7 @@
 CREATE TABLE IF NOT EXISTS kpi_rule_values (
     id          bigserial   PRIMARY KEY,
     symbol      text        NOT NULL,
-    kpi         text        NOT NULL,                   -- the registry's KPI id (crar, cet1, gnpa, nnpa, roa, ...)
+    kpi         text        NOT NULL,                   -- the registry's KPI id (car, cet1, gnpa, nnpa, roa, ...: the measure keys of company_kpis)
     period      text        NOT NULL,                   -- Q2 FY27
     period_end  date        NOT NULL,
     value       double precision NOT NULL,              -- as printed, in the KPI's unit
