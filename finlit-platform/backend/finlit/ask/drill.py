@@ -108,6 +108,28 @@ def correctness(local: Dict[str, float], outside: Dict[str, float], run: Optiona
     return out
 
 
+async def own_writer_score(store: Any, today: Any) -> Dict[str, Any]:
+    """Task #814 (F6): every kept answer of our own writer (written in the last 72 hours) scored by the bank's own code checks, as the drill
+    scores its no-model answers, against outside mode's newest answers to the same questions; recorded in own_writer_scores (the live gate,
+    ask/ownwriter.live_ready, reads it). The head-to-head set's own prompts (H2H-...) are not bank questions and are not scored here."""
+    from . import ownwriter, qbank
+    answers = await ownwriter.kept(store.pool)
+    by_id = {str(r["id"]): r for r in (qbank.bank().get("questions") or []) if isinstance(r, dict) and r.get("id")}
+    keys = [k for k in answers if k in by_id]
+    mine = local_scores([by_id[k] for k in keys], [answers[k] for k in keys])
+    theirs, run_id = await outside_scores(store.pool, list(mine))
+    rec = correctness(mine, theirs, run_id)
+    rec["answers"] = len(mine)
+    async with store.pool.acquire() as conn:
+        last = await conn.fetchval("SELECT run_id FROM own_answers WHERE writer = 'model' ORDER BY written_at DESC LIMIT 1")
+        counts = await conn.fetch("SELECT status, count(*) AS n FROM own_answers WHERE run_id = $1 GROUP BY 1", last) if last else []
+    n = {r["status"]: int(r["n"]) for r in counts}
+    if mine:
+        await ownwriter.record_score(store.pool, today, rec, n.get("kept", 0), n.get("dropped", 0))
+    rec.update(kept=n.get("kept", 0), dropped=n.get("dropped", 0), live=await ownwriter.live_ready(store.pool, today))
+    return rec
+
+
 def peak_mb() -> float:
     """This process's peak resident memory so far (Linux reports kilobytes)."""
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
@@ -197,6 +219,10 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
         rec["correct"] = correctness(mine, theirs, run_id)
     except Exception:
         log.warning("%s: correctness could not be compared", JOB, exc_info=True)
+    try:
+        rec["ownWriter"] = await own_writer_score(store, today)
+    except Exception:
+        log.warning("%s: the own writer's answers could not be scored", JOB, exc_info=True)
     body = json.dumps(rec)
     try:
         async with store.redis.pipeline(transaction=False) as p:
