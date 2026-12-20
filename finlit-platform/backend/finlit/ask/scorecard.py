@@ -405,7 +405,7 @@ def unanswered_row(failed: Dict[str, int], failed_days: int, drill: Optional[Dic
         lines.append("Failures are counted from this release on (none counted yet).")
     as_of = None
     if isinstance(drill, dict) and drill.get("asked"):
-        nums["drill"] = {k: drill.get(k) for k in ("day", "asked", "useful", "usefulPct", "byRung", "seconds", "peakMb")}
+        nums["drill"] = {k: drill.get(k) for k in ("day", "asked", "useful", "usefulPct", "byRung", "workingNotes", "seconds", "peakMb")}
         as_of = drill.get("day")
         lines.append(f"Drill of {drill.get('day')} (every outside engine off, no API cost): {drill.get('useful')} of {drill.get('asked')} questions "
                      f"({drill.get('usefulPct')}%) still got an answer from FinLit's data: " +
@@ -422,8 +422,18 @@ def unanswered_row(failed: Dict[str, int], failed_days: int, drill: Optional[Dic
             lines.append(f"{drill['outsideCallsRefused']} outside AI calls were refused during the drill (target 0: a no-model rung tried an outside host).")
     else:
         lines.append("The daily drill (job ai-never-dead-end) has not run yet.")
+    # Task #866: never a working note or planning text as an answer (target 0 shown). A reply that was only a note fell to the next rung
+    # (reason working_note above); planning sentences cut from a whole answer are counted apart (not failures).
+    notes_fell = int(failed.get("reason:working_note", 0))
+    cut_n, cut_answers = int(failed.get("notes_cut", 0)), int(failed.get("notes_cut_answers", 0))
+    drill_notes = int(drill.get("workingNotes") or 0) if isinstance(drill, dict) and drill.get("asked") else 0
+    nums["workingNotes"] = {"fellToNextRung": notes_fell, "sentencesCut": cut_n, "answersCut": cut_answers, "drillShown": drill_notes}
+    if notes_fell or cut_n or drill_notes or failed_days:
+        lines.append(f"Working notes (target 0 shown): {notes_fell} replies were only a working note, a plan or a timeout message and fell to the "
+                     f"next rung; {cut_n} planning sentences were cut from {cut_answers} answers"
+                     + (f"; {drill_notes} drill answers still held one." if isinstance(drill, dict) and drill.get("asked") else "."))
     drill_dead = int((drill or {}).get("byRung", {}).get("none", 0)) if isinstance(drill, dict) else 0
-    if dead or drill_dead:
+    if dead or drill_dead or drill_notes:
         status = "short"
     elif total or failed_days or nums.get("drill"):
         status = "met" if nums.get("drill") else "partial"
