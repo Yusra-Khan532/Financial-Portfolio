@@ -1,6 +1,6 @@
 {
  "doc_id": "A-I-financial-services--banks",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
   {
    "key": "hsbc_india",
@@ -18,6 +18,22 @@
     "HSBC India Branches"
    ],
    "site": "hsbc.co.in"
+  },
+  {
+   "key": "dbs_india",
+   "name": "DBS Bank India Limited",
+   "cin": "U65999DL2018FLC329236",
+   "basic_industry": "Other Bank",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "DBS Bank Ltd., Singapore",
+   "what": "A wholly owned Indian subsidiary of Singapore's DBS Bank that lends to companies and households and took over the erstwhile Lakshmi Vilas Bank.",
+   "aliases": [
+    "DBS Bank India",
+    "DBIL"
+   ],
+   "site": null
   },
   {
    "key": "saraswat",
@@ -104,6 +120,58 @@
    "link": "https://www.about.hsbc.co.in/-/media/india/en/financial-information/annual-reports/260730-annual-report-2026.pdf",
    "page": 5,
    "quote": "Net profit for the year 66,081,691 61,768,605"
+  },
+  {
+   "company": "dbs_india",
+   "measure": "deposits",
+   "label": "Deposits, as at 31 Mar 2025 (₹83,314 crore)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 83314,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DBSBankIndiaLimited_January%2028_%202026_RR_387116.html",
+   "page": null,
+   "quote": "With gross advances of Rs 55,360 crore and total deposits of Rs 83,314 crore as of March 31, 2025 the bank maintains a relatively small presence in the Indian banking sector."
+  },
+  {
+   "company": "dbs_india",
+   "measure": "advances",
+   "label": "Net advances, as at 31 Mar 2025 (₹53,972 crore)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 53972,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DBSBankIndiaLimited_January%2028_%202026_RR_387116.html",
+   "page": null,
+   "quote": "It had total net advances of Rs 53,972 crore as on March 31, 2025."
+  },
+  {
+   "company": "dbs_india",
+   "measure": "total_income",
+   "label": "Total income, FY25 (₹11,332 crore)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 11332,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DBSBankIndiaLimited_January%2028_%202026_RR_387116.html",
+   "page": null,
+   "quote": "Total income Rs crore 11,332 9,409 6,705"
+  },
+  {
+   "company": "dbs_india",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹684 crore)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 684,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DBSBankIndiaLimited_January%2028_%202026_RR_387116.html",
+   "page": null,
+   "quote": "It reported a profit after tax (PAT) of Rs 684 crore in fiscal 2025 as against a net profit of Rs 377 crore in fiscal 2024."
   },
   {
    "company": "saraswat",

@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-M-telecommunication",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "bsnl",
@@ -158,7 +158,7 @@
     "value": 174451,
     "unit": "towers",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142081",
     "page": 1,
     "quote": "As on September 30, 2025, SDIL had 1,74,451 towers, wherein RJIL is the anchor tenant."
    },
@@ -171,8 +171,8 @@
     "value": 8603,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
-    "page": 3,
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142081",
+    "page": 4,
     "quote": "Operating income* 7,966 8,603"
    },
    {
@@ -184,8 +184,8 @@
     "value": -2995,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
-    "page": 3,
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142081",
+    "page": 4,
     "quote": "PAT -3,038 -2,995"
    },
    {
@@ -210,7 +210,7 @@
     "value": 6805.6,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=133830",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/133830",
     "page": 2,
     "quote": "Operating income 5063.9 6805.6"
    },
@@ -228,6 +228,32 @@
     "quote": "Total operating income (TOI) increased by 9% to ₹2,321 crore in FY25 from ₹2,128 crore in FY24."
    },
    {
+    "company": "ttsl",
+    "measure": "revenue",
+    "label": "Consolidated revenue (Tata Tele: Tata Teleservices with its listed associate Tata Teleservices (Maharashtra), as Crisil Ratings combines them)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 3629,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataTeleservicesLimited_October%2029_%202025_RR_380309.html",
+    "page": null,
+    "quote": "Consolidated revenue stood at Rs 3,629 crore and operating margin was healthy at 34.6% for fiscal 2025, as against Rs 3,294 crore and 33.8%, respectively, in fiscal 2024."
+   },
+   {
+    "company": "ttsl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Tata Tele, combined as Crisil Ratings reads it)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": -1653,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataTeleservicesLimited_October%2029_%202025_RR_380309.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore -1653 -1606"
+   },
+   {
     "company": "svarn",
     "measure": "operating_income",
     "label": "Operating income (consolidated)",
@@ -236,7 +262,7 @@
     "value": 871.5,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143352",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
     "page": 3,
     "quote": "Operating income 708.3 871.5"
    },
@@ -249,7 +275,7 @@
     "value": 42.5,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143352",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143982",
     "page": 3,
     "quote": "PAT 29.1 42.5"
    }
