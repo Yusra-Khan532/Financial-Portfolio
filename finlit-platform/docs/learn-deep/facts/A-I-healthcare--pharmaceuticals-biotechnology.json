@@ -41,7 +41,7 @@
      "private"
     ],
     "parent": null,
-    "what": "An Ahmedabad drugmaker, the flagship of the Chudgar Group, selling branded medicines in India and generics abroad through Accord Healthcare; ICRA names it India's sixth-largest domestic formulations company.",
+    "what": "An Ahmedabad drugmaker, the flagship of the Chudgar Group, selling branded medicines in India and generics abroad through Accord Healthcare; CareEdge names it India's sixth-largest pharmaceutical company in the domestic formulation market.",
     "aliases": [
      "Intas Pharmaceuticals Limited",
      "Intas"
@@ -97,38 +97,6 @@
     "site": null
    },
    {
-    "key": "biological_e",
-    "name": "Biological E",
-    "cin": null,
-    "basic_industry": "Pharmaceuticals",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "A Hyderabad maker of vaccines and medicines, founded in 1953 and held entirely by its promoters and their associate firms.",
-    "aliases": [
-     "Biological E. Limited",
-     "Biological E Limited"
-    ],
-    "site": null
-   },
-   {
-    "key": "bharat_biotech",
-    "name": "Bharat Biotech International",
-    "cin": null,
-    "basic_industry": "Biotechnology",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "A Hyderabad vaccine maker promoted by Dr Krishna Ella, selling mostly to government immunisation programmes.",
-    "aliases": [
-     "Bharat Biotech International Limited",
-     "Bharat Biotech"
-    ],
-    "site": null
-   },
-   {
     "key": "cadila_pharma",
     "name": "Cadila Pharmaceuticals",
     "cin": null,
@@ -148,54 +116,54 @@
    {
     "company": "intas",
     "measure": "revenue",
-    "label": "Operating income, consolidated (ICRA)",
+    "label": "Total operating income, consolidated (CareEdge, audited)",
     "period": "FY2025",
     "period_end": "2025-03-31",
-    "value": 20855.5,
+    "value": 20844,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
-    "page": 2,
-    "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604120411_Intas_Pharmaceuticals_Limited.pdf",
+    "page": 5,
+    "quote": "Brief Financials (₹ crore) … March 31, 2025 (A) … Total operating income … 20,844"
    },
    {
     "company": "intas",
     "measure": "net_profit",
-    "label": "Profit after tax, consolidated (ICRA)",
+    "label": "Profit after tax, consolidated (CareEdge, audited)",
     "period": "FY2025",
     "period_end": "2025-03-31",
-    "value": 1528.0,
+    "value": 1529,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
-    "page": 4,
-    "quote": "IPL – Consolidated … FY2025 … PAT … 1,528.0"
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604120411_Intas_Pharmaceuticals_Limited.pdf",
+    "page": 5,
+    "quote": "Brief Financials (₹ crore) … March 31, 2025 (A) … PAT … 1,529"
    },
    {
     "company": "intas",
     "measure": "revenue",
-    "label": "Operating income, consolidated (ICRA)",
-    "period": "Apr–Jun 2025 (Q1 FY2026)",
-    "period_end": "2025-06-30",
-    "value": 5778.2,
+    "label": "Total operating income, consolidated (CareEdge, unaudited)",
+    "period": "Apr–Dec 2025 (9M FY2026)",
+    "period_end": "2025-12-31",
+    "value": 19833,
     "unit": "rupees crore",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
-    "page": 2,
-    "quote": "generated an operating income of Rs. 5,778.2 crore in Q1 FY2026 with a YoY growth of around 16%"
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604120411_Intas_Pharmaceuticals_Limited.pdf",
+    "page": 5,
+    "quote": "Brief Financials (₹ crore) … Dec 31, 2025 (UA) … Total operating income … 19,833"
    },
    {
     "company": "intas",
     "measure": "revenue_growth",
-    "label": "Operating income growth, year on year (ICRA)",
+    "label": "Total operating income growth, year on year (CareEdge)",
     "period": "FY2025",
     "period_end": "2025-03-31",
     "value": 6,
     "unit": "per cent",
     "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
-    "page": 2,
-    "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604120411_Intas_Pharmaceuticals_Limited.pdf",
+    "page": 3,
+    "quote": "IPL’s total operating income (TOI) grew by 6% FY25 on y-o-y and remained healthy at ~₹20,800 crore"
    },
    {
     "company": "hetero",
@@ -313,110 +281,6 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130125_Serum_Institute_of_India_Private_Limited.pdf",
     "page": 3,
     "quote": "Brief Financials (₹ crore) … H1FY25 (UA) … Total operating income … 5069.00"
-   },
-   {
-    "company": "biological_e",
-    "measure": "revenue",
-    "label": "Operating income, consolidated (ICRA)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 4977.2,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
-    "page": 1,
-    "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
-   },
-   {
-    "company": "biological_e",
-    "measure": "net_profit",
-    "label": "Profit after tax, consolidated (ICRA)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 753.3,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
-    "page": 4,
-    "quote": "BEL (consolidated) … FY2025 … PAT … 753.3"
-   },
-   {
-    "company": "biological_e",
-    "measure": "revenue",
-    "label": "Operating income, consolidated (ICRA, provisional)",
-    "period": "FY2026",
-    "period_end": "2026-03-31",
-    "value": 4976.0,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
-    "page": 4,
-    "quote": "BEL (consolidated) … FY2026 (Prov.) … Operating income … 4,976.0"
-   },
-   {
-    "company": "biological_e",
-    "measure": "revenue_growth",
-    "label": "Revenue growth, year on year (ICRA)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 91,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
-    "page": 1,
-    "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
-   },
-   {
-    "company": "bharat_biotech",
-    "measure": "revenue",
-    "label": "Operating income, consolidated (ICRA, provisional)",
-    "period": "FY2026",
-    "period_end": "2026-03-31",
-    "value": 1584.3,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147326",
-    "page": 2,
-    "quote": "with OI increasing to Rs. 1,584.3 crore from Rs. 1,466.5 crore in FY2025"
-   },
-   {
-    "company": "bharat_biotech",
-    "measure": "net_profit",
-    "label": "Profit after tax, consolidated (ICRA, provisional)",
-    "period": "FY2026",
-    "period_end": "2026-03-31",
-    "value": 148.3,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147326",
-    "page": 4,
-    "quote": "BBIL (consolidated) … FY2026* … PAT … 148.3"
-   },
-   {
-    "company": "bharat_biotech",
-    "measure": "net_profit",
-    "label": "Profit after tax, consolidated (ICRA)",
-    "period": "FY2025",
-    "period_end": "2025-03-31",
-    "value": 291.4,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147326",
-    "page": 4,
-    "quote": "BBIL (consolidated) FY2025 … Operating income (OI) 1,466.5 … PAT 291.4"
-   },
-   {
-    "company": "bharat_biotech",
-    "measure": "revenue_growth",
-    "label": "Revenue growth, year on year (ICRA)",
-    "period": "FY2026",
-    "period_end": "2026-03-31",
-    "value": 8.0,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147326",
-    "page": 1,
-    "quote": "The company reported revenue growth of 8.0% in FY2026"
    },
    {
     "company": "cadila_pharma",
@@ -12082,5 +11946,6 @@
     }
    ]
   }
- }
+ },
+ "pack_source": "the team's pack (finlit/learn/pack.team_doc), never the deep report (task #777)"
 }
