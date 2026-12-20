@@ -53,6 +53,8 @@ from . import memory   # task #349 PR 2: question memory (stores what was asked;
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
+from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
+from ..learn import tree as learn_tree
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import cards                # task #767 (plan B3): answer cards without a model
@@ -793,6 +795,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             for wn_, wa_ in wreads:
                 asked.append((wn_, wa_))
                 await emit("status", {"text": tools.label(wn_, wa_)})
+            # Task #868: a question about one industry with a deep report that asks its combined figures, a peer table or a KPI reads that industry's
+            # Learn doc first (its Full report's parts and its KPI table), with a note to use it before the web.
+            own = ownreports.preread(question, ownreports.slugs_of(learn_tree.by_slug()), want) if kind == "question" and wn is None else None
+            if own and not (here and here[0] == "learn_docs"):
+                asked.append(own[0])
+                await emit("status", {"text": "Reading FinLit's own industry report"})
             res = await within([tools.run(gw, n, a) for n, a in asked], until) if asked else []
             reads = [(r, x) for r, x in zip(asked, res) if x is not None]          # a read not finished in time is left out
             if len(reads) < len(asked):
@@ -800,6 +808,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             note = routing.note(kinds) + ("\n" + service.stance_note(question) if kind == "question" and service.stance_note(question) else "")   # task #270
             if pnote:                         # task #614: the page the member is on, and the FinLit pages the question points to
                 note = (note + "\n" if note else "") + pnote
+            if own:                           # task #868: FinLit's own report first
+                note = (note + "\n" if note else "") + own[1]
             wnote = world_ai.note(question, body.page) if world_open else ""
             if wnote:                         # Part 20: the desk's tools, its citations and its wording, after the cached prefix
                 note = (note + "\n" if note else "") + wnote
