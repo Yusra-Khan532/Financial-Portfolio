@@ -13,6 +13,9 @@ const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) =>
 const AllToolsPage = lazy(() => import("./pages/AllTools").then((m) => ({ default: m.AllToolsPage })));
 const CalculatorsHubPage = lazy(() => import("./pages/Hubs").then((m) => ({ default: m.CalculatorsHubPage })));   // task #665: the /calculators hub
 const MethodologyHubPage = lazy(() => import("./pages/Hubs").then((m) => ({ default: m.MethodologyHubPage })));   // task #665: the /methodology hub
+const EditorialPolicyPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.EditorialPolicyPage })));   // task #679 (S11): the trust pages
+const CorrectionsPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.CorrectionsPage })));
+const DataSourcesPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.DataSourcesPage })));
 const Research = lazy(() => import("./pages/Research").then((m) => ({ default: m.Research })));
 const PlansPage = lazy(() => import("./pages/Plans").then((m) => ({ default: m.PlansPage })));   // task #295: the landing page no longer holds the plans band, so /plans loads on its own
 const Services = lazy(() => import("./pages/Services").then((m) => ({ default: m.Services })));
@@ -52,6 +55,7 @@ const OrderFlowPage = lazy(() => import("./pages/OrderFlow").then((m) => ({ defa
 const BrowserExtensionPage = lazy(() => import("./pages/BrowserExtension").then((m) => ({ default: m.BrowserExtensionPage })));
 const CompaniesPage = lazy(() => import("./pages/Companies").then((m) => ({ default: m.CompaniesPage })));
 const GlossaryPage = lazy(() => import("./pages/Glossary").then((m) => ({ default: m.GlossaryPage })));
+const ResearchReports = lazy(() => import("./pages/ResearchReports").then((m) => ({ default: m.ResearchReports })));   // task #804 (D5): research on demand
 const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.WatchlistPage })));
 const SectorPagesRoute = lazy(() => import("./sectorPages/SectorPages").then((m) => ({ default: m.SectorPagesRoute })));   // task #753: Sector Pulse and Sector Rotation, one frame
 const LearnSectorRotationPage = lazy(() => import("./pages/LearnSectorRotation").then((m) => ({ default: m.LearnSectorRotationPage })));
@@ -94,6 +98,8 @@ const TimelineRedirect = lazy(() => import("./newsFilings/NewsFilingsPage").then
 // task #535: the FinLit News Journal (world and market news written by the team, beside the live exchange feed)
 const NewsJournalPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPage })));
 const NewsJournalPostPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPostPage })));
+const DataStoriesPage = lazy(() => import("./datastory/DataStory").then((m) => ({ default: m.DataStoriesPage })));   // task #787: FinLit's monthly data stories
+const DataStoryPage = lazy(() => import("./datastory/DataStory").then((m) => ({ default: m.DataStoryPage })));
 const WorldSourcesPage = lazy(() => import("./pages/WorldSources").then((m) => ({ default: m.WorldSourcesPage })));   // Global Desk Part 0 (docs/WORLD.md)
 const WorldDriversPage = lazy(() => import("./pages/WorldDrivers").then((m) => ({ default: m.WorldDriversPage })));   // Global Desk Part 9 (docs/WORLD.md, task #580)
 const WorldGaugesPage = lazy(() => import("./pages/WorldGauges").then((m) => ({ default: m.WorldGaugesPage })));   // Global Desk Part 26 (task #581)
@@ -148,6 +154,9 @@ export default function App() {
             <Route path="tools" element={<AllToolsPage />} />
             <Route path="calculators" element={<CalculatorsHubPage />} />
             <Route path="methodology" element={<MethodologyHubPage />} />
+            <Route path="editorial-policy" element={<EditorialPolicyPage />} />{/* task #679 (S11): how FinLit makes and checks what it publishes */}
+            <Route path="corrections" element={<CorrectionsPage />} />
+            <Route path="data-sources" element={<DataSourcesPage />} />
             <Route path="screener" element={<Screener />} />
             <Route path="query-builder" element={<QueryBuilder />} />
             <Route path="baskets" element={<Navigate to="/query-builder?view=baskets" replace />} />{/* founder, 25 Nov 2026: My baskets is on the Query builder page */}
@@ -191,6 +200,8 @@ export default function App() {
             <Route path="reverse-valuation" element={<ReverseValuationPage />} />
             <Route path="outlook" element={<OutlookIndexPage />} />
             <Route path="outlook/:symbol" element={<OutlookPage />} />
+            <Route path="research/data" element={<DataStoriesPage />} />
+            <Route path="research/data/:slug" element={<DataStoryPage />} />
             <Route path="research/stress-lab" element={<StressLabIndexPage />} />
             <Route path="superinvestors" element={<SuperinvestorsPage />} />
             <Route path="discover/*" element={<DiscoveryPage />} />
@@ -260,6 +271,7 @@ export default function App() {
             <Route path="timeline/:symbol" element={<TimelineRedirect />} />
             <Route path="companies" element={<CompaniesPage />} />
             <Route path="companies/:letter" element={<CompaniesPage />} />
+            <Route path="research-reports" element={<ResearchReports />} />
             <Route path="glossary" element={<GlossaryPage />} />
             <Route path="glossary/:id" element={<GlossaryPage />} />
             <Route path="browser-extension" element={<BrowserExtensionPage />} />

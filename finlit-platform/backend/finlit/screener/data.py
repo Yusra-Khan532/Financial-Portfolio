@@ -27,6 +27,7 @@ from ..advanced.derive import AGG_GROWTH, COMPONENTS
 from .catalog import BY_KEY, CAPS, CATALOG, INDEX_LISTS, P2_CHECKS, P2_COMPARE
 from .compute import METRICS_VERSION, MULTIPLES
 from .listing import metrics_of
+from . import trading
 from ..presets.industry import sector_map
 from .. import prism_screen
 
@@ -482,6 +483,7 @@ async def _listing(store, state: dict) -> None:
                                  "WHERE NOT EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') ORDER BY c.symbol")
         lq = await conn.fetch(f"SELECT symbol, {', '.join(QUOTE_COLS)} FROM listing_quotes")  # nosec B608 - fixed column names
     state["light"], state["lq"] = await asyncio.to_thread(_listing_maps, light, lq)
+    state["gone"] = await trading.not_trading(store.pool)     # task #789: listings that no longer trade, with the listing refresh's record
 
 
 def _listing_maps(light: Any, lq: Any) -> Tuple[Dict[str, dict], Dict[str, dict]]:
@@ -599,7 +601,8 @@ def _build(state: dict) -> Table:
         if fill:
             rows[i] = {**r, "metrics": {**m, **fill}}
     light = [with_listing({**r, **{k: lq.get(r["symbol"], {}).get(k) for k in QUOTE_COLS}}) for r in state["light"].values()]
-    t = Table(rows + light, state["mem"], state["move"], state["fno"], state.get("prism"), state.get("isin"))
+    # task #789: a listing that no longer trades (missing from the market-wide list for weeks) and a rights entitlement are not companies here
+    t = Table(trading.leave_out(rows + light, state.get("gone") or {}), state["mem"], state["move"], state["fno"], state.get("prism"), state.get("isin"))
     t.sig = state.get("sig") or {}      # when the newest quote and the newest score were written: the page header names them (task #64, S-9)
     return t
 
