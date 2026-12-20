@@ -50,10 +50,11 @@ TARGETS = {
     "speed": "first words under 2 s for answer cards",
     "feed": "every announcement of every listed company, counted daily, after FinEdge ends (20 Dec 2026)",
     "unanswered": "0 questions without an answer",
+    "families": "every data family FinLit holds: FinLit AI reads it, a document carries it, it is fresh",
 }
 NAMES = {"untraced": "Figures without a source", "correct": "Correct figures", "pagehit": "Right page in the first 6", "h2h": "Head-to-head",
          "fresh": "Freshness", "coverage": "Coverage", "cost": "Cost", "speed": "Speed",
-         "feed": "Filing feed", "unanswered": "Unanswered"}
+         "feed": "Filing feed", "unanswered": "Unanswered", "families": "Everything covered"}
 STATUS = ("met", "short", "partial", "not_measured", "error")   # met the target / measured, below it / part measured / not recorded yet / not read
 
 
@@ -259,9 +260,16 @@ def fmt_minutes(m: Optional[float]) -> str:
     return f"{round(m / 1440, 1)} days"
 
 
-def coverage_row(deep_industries: int, full_industries: int, deep_companies: int, companies: Optional[int], piece_companies: Optional[int]) -> Dict[str, Any]:
-    """Measure 6. Pure: tested."""
+def coverage_row(deep_industries: int, full_industries: int, deep_companies: int, companies: Optional[int], piece_companies: Optional[int],
+                 aspects: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+    """Measure 6. Pure: tested. `aspects` (task #777, plan A11): each deep document's aspect coverage (learn/aspects.py)."""
+    asp = aspects or []
+    full_cov = sum(1 for a in asp if a.get("coverage_pct") == 100.0)
+    gaps = sorted(asp, key=lambda a: a.get("coverage_pct") or 0)[:3]
     lines = [f"Industry Full reports written to the deep standard: {deep_industries} of {full_industries}.",
+             (f"Aspect coverage (every aspect at every level, plan A11): {full_cov} of {len(asp)} deep documents at 100%; the lowest: " +
+              "; ".join(f"{a['doc_id']} {a.get('coverage_pct')}% (no data yet: {', '.join(a.get('no_data') or []) or 'none'})" for a in gaps) + ".")
+             if asp else "",
              f"Companies with a deep document: {deep_companies}" + (f" of {companies} listed companies with data." if companies else ".") +
              " Company documents are step A4 of the plan.",
              f"Companies named in the Learn pieces FinLit AI searches: {piece_companies}." if piece_companies is not None else ""]
@@ -269,7 +277,7 @@ def coverage_row(deep_industries: int, full_industries: int, deep_companies: int
     return row("coverage", status, f"{deep_companies} companies, {deep_industries} industries with a deep document", lines, None,
                "The Learn library (deep reports, docs/learn-deep) and its AI pieces",
                {"deepIndustries": deep_industries, "fullIndustries": full_industries, "deepCompanies": deep_companies, "companies": companies,
-                "pieceCompanies": piece_companies})
+                "pieceCompanies": piece_companies, "aspects": asp})
 
 
 def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_day: Optional[str], served: Dict[str, int], served_days: int) -> Dict[str, Any]:
@@ -299,6 +307,10 @@ def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_d
                      ", ".join(f"{served.get(p, 0)} {w}" for p, w in (("cached", "repeats"), ("computed", "worked out from FinLit's data"),
                                                                      ("guard", "guard replies"), ("refusal", "advice declined"),
                                                                      ("fallback", "from FinLit's data when no model could answer"))) + ".")
+        if served.get("card"):       # task #767 (plan B3): answer cards, counted inside "computed"
+            nums.update(cards=served["card"], cardPct=pct(served["card"], total))
+            lines.append(f"Answer cards (step B3): {served['card']} of the {served.get('computed', 0)} worked out from FinLit's data, "
+                         f"{nums['cardPct']}% of all answers served.")
         lines.append("The listed questions answer in the browser and are not counted here.")
         status = "met" if free * 2 > total else "short"
     else:
@@ -309,8 +321,17 @@ def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_d
     return row("cost", status, value, lines, None, src, nums)
 
 
-def speed_row(first: Sequence[float], whole: Sequence[float]) -> Dict[str, Any]:
-    """Measure 8: seconds to the first words and to the whole answer, fresh answers of the window. Pure: tested."""
+def card_line(cards: int, card_ms: int) -> Tuple[str, Dict[str, Any]]:
+    """Task #767: the answer cards of the window and their average seconds from the question to the card (the whole card is sent at once)."""
+    if not cards:
+        return "Answer cards (step B3) are timed from their release on (none yet); their target is first words under 2 s.", {}
+    avg = round(card_ms / cards / 1000.0, 2)
+    return (f"Answer cards (step B3): {cards} in the last {WINDOW_DAYS} days, {avg} s on average from the question to the whole card "
+            f"(target: under 2 s)."), {"cards": cards, "cardSeconds": avg}
+
+
+def speed_row(first: Sequence[float], whole: Sequence[float], cards: int = 0, card_ms: int = 0) -> Dict[str, Any]:
+    """Measure 8: seconds to the first words and to the whole answer, fresh answers of the window; and the answer cards' time. Pure: tested."""
     src = "One row per fresh answer (the cost table): seconds to the first words (since this task) and to the end"
     lines: List[str] = []
     nums: Dict[str, Any] = {}
@@ -319,14 +340,19 @@ def speed_row(first: Sequence[float], whole: Sequence[float]) -> Dict[str, Any]:
         lines.append(f"Whole answer: half within {nums['wholeMedian']} s, 9 in 10 within {nums['wholeP90']} s ({len(whole)} answers, last {WINDOW_DAYS} days).")
     if not first:
         lines.append("The first words are timed from this release on (none timed yet).")
-        lines.append("Answer cards (step B3) are not built yet; their target is first words under 2 s.")
+        cl, cn = card_line(cards, card_ms)
+        lines.append(cl)
+        nums.update(cn)
         return row("speed", "not_measured" if not whole else "partial", f"Whole answer: half within {nums['wholeMedian']} s" if whole else "Not timed yet",
                    lines, None, src, nums)
     med, p90 = quantile(first, 0.5), quantile(first, 0.9)
     under = sum(1 for s in first if s <= 2)
     nums.update(firstMedian=med, firstP90=p90, firstN=len(first), firstUnder2Pct=pct(under, len(first)))
     lines.insert(0, f"First words: half within {med} s, 9 in 10 within {p90} s; {nums['firstUnder2Pct']}% under 2 s ({len(first)} answers).")
-    lines.append("The 2 s target is set for answer cards (step B3, not built yet); here it is read on every fresh answer.")
+    cl, cn = card_line(cards, card_ms)
+    lines.append(cl)
+    nums.update(cn)
+    lines.append("The 2 s target is set for answer cards (step B3); here it is read on every fresh answer too.")
     return row("speed", "met" if med is not None and med <= 2 else "short", f"First words: half within {med} s", lines, None, src, nums)
 
 
@@ -437,6 +463,20 @@ async def _fresh(conn, days: int = FRESH_DAYS) -> Tuple[List[float], int]:
     return [float(r["minutes"]) for r in rows if r["minutes"] is not None], int(waiting or 0)
 
 
+def deep_aspects() -> List[Dict[str, Any]]:
+    """Task #777: each deep document's aspect coverage, read from its file (no database work)."""
+    from ..learn import aspects, pack
+    out = []
+    for doc_id in pack.deep_ids():
+        try:
+            _, cov = aspects.of_doc(pack.doc(doc_id, "full") or {})
+        except Exception:   # noqa: BLE001  a file that cannot be read shows as no coverage, never breaks the scorecard
+            cov = {"coverage_pct": None, "no_data": []}
+        out.append({"doc_id": doc_id, "coverage_pct": cov.get("coverage_pct"), "covered": cov.get("covered"),
+                    "applicable": cov.get("applicable"), "no_data": cov.get("no_data") or []})
+    return out
+
+
 async def _coverage(conn) -> Tuple[int, int, int, Optional[int], Optional[int]]:
     from ..learn import pack
     deep = len(pack.deep_ids())
@@ -467,7 +507,7 @@ async def _inr(app) -> Tuple[Optional[float], Optional[str]]:
 
 
 async def build(app) -> Dict[str, Any]:
-    """The eight rows, in the plan's order, then the filing feed's daily count (task #773). Each is read on its own; a fault says so on its row."""
+    """The eight rows, in the plan's order, then the filing feed's daily count (task #773) and the data families covered (plan A8, task #823). Each is read on its own; a fault says so on its row."""
     store = app.state.store
     today = ist_today()
     rows: List[Dict[str, Any]] = []
@@ -509,7 +549,7 @@ async def build(app) -> Dict[str, Any]:
 
     async def m_coverage() -> Dict[str, Any]:
         async with store.pool.acquire() as conn:
-            return coverage_row(*await _coverage(conn))
+            return coverage_row(*await _coverage(conn), aspects=deep_aspects())
 
     costs: Dict[str, Any] = {}
 
@@ -528,7 +568,7 @@ async def build(app) -> Dict[str, Any]:
             async with store.pool.acquire() as conn:
                 _, _, first, whole = await _costs(conn, today)
             costs.update(first=first, whole=whole)
-        return speed_row(costs["first"], costs["whole"])
+        return speed_row(costs["first"], costs["whole"], served.get("card", 0), served.get("card_ms", 0))
 
     async def m_feed() -> Dict[str, Any]:
         from .. import filingfeed
@@ -540,8 +580,18 @@ async def build(app) -> Dict[str, Any]:
         failed, days = await ladder.totals(store.redis, days_back(today, WINDOW_DAYS))
         return unanswered_row(failed, days, await drill.last(store.redis))
 
+    async def m_families() -> Dict[str, Any]:
+        from . import coverage
+        async with store.pool.acquire() as conn:
+            r = coverage.scorecard_row(await coverage.build(conn))
+            try:
+                r["numbers"]["lastMonthly"] = await coverage.previous(conn)
+            except Exception:       # before migration 303 the monthly store is not there yet; the live table still shows
+                r["numbers"]["lastMonthly"] = None
+        return r
+
     for key, make in (("untraced", m_untraced), ("correct", m_correct), ("pagehit", m_pagehit), ("h2h", m_h2h), ("fresh", m_fresh),
-                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed), ("unanswered", m_unanswered)):
+                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed), ("unanswered", m_unanswered), ("families", m_families)):
         await safe(key, make)
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS}
     return {"rows": rows, "counts": counts, "today": today.isoformat(), "windowDays": WINDOW_DAYS, "freshDays": FRESH_DAYS,
