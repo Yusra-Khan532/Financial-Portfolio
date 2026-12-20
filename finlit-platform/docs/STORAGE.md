@@ -246,6 +246,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `member_trend_alert` (same migration): one short row per member, company, quarter and measure already alerted | new table | the database | `DROP TABLE member_trend_alert` |
 | `notifications` rows of kind `brief` and `trend` | one a member a morning, plus one per trend break | the existing bell table | the member clears them |
 
+**20 Dec 2026, task #892** (mutual funds apart from DII: no new table, nothing removed or moved; rows added by the `mf-holdings` job once it runs):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `alt_point` rows of family `shp_mf`, series `shp_mf:<SYMBOL>`: each company's Mutual Funds % from its quarterly shareholding pattern, one row per quarter with the filing's link, filing date and read date; a revised filing adds a row and supersedes the old one | rows in an existing table; about 2,500 companies x 4 quarters a year, about 10,000 small rows a year (about 3 MB) | the database | `DELETE FROM alt_point WHERE family = 'shp_mf'` (after a copy: `COPY (SELECT * FROM alt_point WHERE family = 'shp_mf') TO ...`) and revert the PR |
+| `alt_source` rows `shp_mf` (the source's state and reason) and `shp_mf/YYYY-MM` (the filings handled in that filing month, so none is asked for twice) | rows in an existing table; one a month, each up to about 2,500 links (about 250 KB) | the database | `DELETE FROM alt_source WHERE family = 'shp_mf' OR family LIKE 'shp\_mf/%'` |
+
 **18 Dec 2026, task #826** (FinLit AI plan A9, official alternate data: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |

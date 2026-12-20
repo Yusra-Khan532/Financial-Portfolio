@@ -1,0 +1,18 @@
+SYNTHETIC FIXTURE (task #892): constructed in SEBI's pre-2022 prescribed layout, made-up company and figures; not a real filing.
+Shareholding Pattern under Regulation 31 of SEBI (LODR) Regulations, 2015
+Name of Listed Entity: Example Industries Limited
+Shareholding pattern for the quarter ended September 30, 2020
+Table I - Summary Statement holding of specified securities
+(A) Promoter & Promoter Group 6 25,50,00,000 25,50,00,000 51.00
+(B) Public 3,80,000 24,50,00,000 24,50,00,000 49.00
+Total 3,80,006 50,00,00,000 50,00,00,000 100.00
+Table III - Statement showing shareholding pattern of the Public shareholder
+(1) Institutions
+(a) Mutual Funds/ UTI 15 2,00,00,000 2,00,00,000 4.00 2,00,00,000 4.00
+(e) Foreign Portfolio Investors 290 9,00,00,000 9,00,00,000 18.00 9,00,00,000 18.00
+(f) Financial Institutions/ Banks 4 50,00,000 50,00,000 1.00 50,00,000 1.00
+(g) Insurance Companies 5 1,50,00,000 1,50,00,000 3.00 1,50,00,000 3.00
+Sub-Total (B)(1) 314 13,00,00,000 13,00,00,000 26.00 13,00,00,000 26.00
+(3) Non-institutions
+Sub-Total (B)(3) 3,79,686 11,50,00,000 11,50,00,000 23.00 11,50,00,000 23.00
+Total Public Shareholding (B)=(B)(1)+(B)(2)+(B)(3) 3,80,000 24,50,00,000 24,50,00,000 49.00

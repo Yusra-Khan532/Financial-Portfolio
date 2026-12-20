@@ -133,6 +133,11 @@ def classify(question: str, named_company: bool = False, on_company_page: bool =
         got.add("holdings")
         if "funds" in got and not _FUNDS.search(_FUND_ONLY.sub(" ", q)):
             got.discard("funds")                               # "MF ownership rose" names a holder, not a fund question
+    elif named_company and _FUND_ONLY.search(q) and not _FUNDS.search(_FUND_ONLY.sub(" ", q)):
+        # task #892 (seen 20 Dec 2026): "how did mutual fund holding in HDFC Bank change?" asks who owns one company's shares, not about a fund:
+        # the shareholding tools answer it (mutual funds apart from DII, from the company's own shareholding pattern), not the fund tools
+        got.add("holdings")
+        got.discard("funds")
     named_sectors = [f"sector:{k}" for k, rx in _SECTORS.items() if rx.search(q)]
     if not named_sectors and _SECTORS_Q.search(q):
         got.add("sectors")
@@ -199,7 +204,8 @@ ROUTES: Dict[str, Dict[str, object]] = {
     "funds": {"label": "mutual funds",
               "finlit": ["search_funds", "get_fund_details", "get_my_funds"],
               "sites": ["amfiindia.com", "sebi.gov.in", "morningstar.com", "nism.ac.in"]},
-    "holdings": {"label": "ownership moves across an index",
+    "holdings": {"label": "who owns a company's shares (one company: get_shareholding, whose mutualFunds is mutual funds apart from DII; "
+                          "moves across an index: screen_shareholding)",
                  "finlit": ["screen_shareholding", "get_shareholding", "get_company_section"],
                  "sites": ["nseindia.com", "bseindia.com", "trendlyne.com", "moneycontrol.com"]},
     "sectors": {"label": "sectors and industries",
