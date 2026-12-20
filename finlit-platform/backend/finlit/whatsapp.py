@@ -53,8 +53,9 @@ CODE_LEN, CODE_HOURS = 6, 24
 PER_MESSAGE = 5                 # alerts in one WhatsApp message; the rest are named as "+N more"
 FRESH_HOURS = 24                # an alert older than this is not sent late (it is still in the bell)
 AUTO_KINDS = ("alert", "screen", "basket")   # automatic notifications forwarded when the member keeps "auto" on (no alert of their own behind them)
-START_RE = re.compile(r"^\s*(?:START|JOIN)\s*[:\-]?\s*([A-Z0-9]{6})\s*$")
-STOP_RE = re.compile(r"^\s*(?:STOP|UNSUBSCRIBE|END|CANCEL)\s*$")
+# both are matched on norm(text): spaces collapsed, at most 60 characters, upper case, so neither pattern can backtrack on a long message
+START_RE = re.compile(r"^(?:START|JOIN)[ :\-]{0,3}([A-Z0-9]{6})$")
+STOP_RE = re.compile(r"^(?:STOP|UNSUBSCRIBE|END|CANCEL)$")
 FOOTER = "Information only, not investment advice. Reply STOP to switch off WhatsApp alerts."
 STATUSES = ("STOPPED", "STARTING", "SCAN_QR_CODE", "WORKING", "FAILED")
 
@@ -193,6 +194,10 @@ async def bot_number(waha: Optional[Waha] = None) -> str:
 
 # ------------------------------------------------------------------------------------------------------------------------------ helpers
 
+def norm(text: Any) -> str:
+    return " ".join(str(text or "")[:200].split())[:60].upper()
+
+
 def new_code() -> str:
     return "".join(secrets.choice(CODE_ALPHABET) for _ in range(CODE_LEN))
 
@@ -274,7 +279,7 @@ async def handle_message(pool, waha: Waha, site: str, payload: Dict[str, Any], e
     chat = str(payload.get("from") or "")
     if payload.get("fromMe") or not chat or chat.endswith("@g.us") or chat.endswith("@newsletter") or chat.startswith("status@"):
         return "ignored"
-    text = str(payload.get("body") or "").strip().upper()
+    text = norm(payload.get("body"))
     async with pool.acquire() as conn:
         if not await log(conn, "in", str(payload.get("body") or "")[:500], chat_id=chat, wa_id=event_id or payload.get("id")):
             return "duplicate"

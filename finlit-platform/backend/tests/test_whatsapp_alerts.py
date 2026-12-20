@@ -69,7 +69,8 @@ def test_channel_and_message_rules():
     text = W.compose(items, "https://finlitventures.com")
     assert text.startswith("*FinLit alerts (7)*") and text.count("• ") == W.PER_MESSAGE and "+2 more" in text
     assert "https://finlitventures.com/stocks/RELIANCE" in text and "not investment advice" in text and "Reply STOP" in text
-    assert W.START_RE.match("START AB23CD") and W.START_RE.match(" start: ab23cd ".upper()) and not W.START_RE.match("START")
+    assert W.START_RE.match(W.norm("START AB23CD")) and W.START_RE.match(W.norm(" start:  ab23cd ")) and not W.START_RE.match(W.norm("START"))
+    assert W.STOP_RE.match(W.norm(" stop\n")) and not W.START_RE.match(W.norm("JOIN" + "\t" * 50000 + "x"))     # a long message is cut, never slow
     assert W.number_of(CHAT) == "+919812345678" and W.number_of("12345@lid") is None and W.mask("+919812345678") == "+91 ••••••5678"
     assert W.wa_link("919000000001", "AB23CD") == "https://wa.me/919000000001?text=START%20AB23CD"
     assert len(W.new_code()) == 6 and not set(W.new_code()) & set("01IO")
