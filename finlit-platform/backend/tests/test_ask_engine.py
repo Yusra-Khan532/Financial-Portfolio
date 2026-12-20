@@ -252,15 +252,28 @@ async def test_the_other_engine_answers_when_one_fails_before_any_word_reached_t
     assert res["text"] == "P/E is price over earnings." and ("status", {"text": "Answering another way"}) in events
 
 
-async def test_no_stand_in_once_words_are_on_screen_when_switched_off_or_without_the_other_key():
-    with pytest.raises(openai.APIConnectionError):           # words already on the member's screen: the error is said, not a second answer
+async def test_a_stand_in_answers_whole_even_after_words_reached_the_member_task_771():
+    """Task #771 (gap 2): words already on the member's screen and then a failure: the half answer is cleared and the stand-in writes it whole,
+    never a half answer with an error under it."""
+    res, events = await run_engine("openai", {"fallback": True}, FakeClient([{"text": ["Whole answer."]}]),
+                                   OAClient([{"text": ["Half"], "fail_after_text": openai.APIConnectionError(request=REQ)}]))
+    assert res["engine"] == "claude" and res["fellBack"] == "openai" and res["text"] == "Whole answer."
+    names = [e for e, _ in events]
+    assert ("replace", {"text": ""}) in events and names.index("replace") > names.index("text")     # cleared after the half, before the whole
+
+
+async def test_without_a_stand_in_a_passing_fault_is_asked_once_more_then_reaches_the_caller_task_771():
+    """Switched off, or no other key: no stand-in; a passing fault (connection) is retried once on the same engine, then the error reaches the
+    caller (ask/api.py answers from FinLit's own data, ask/ladder.py)."""
+    oa = OAClient([openai.APIConnectionError(request=REQ), {"text": ["Second try."]}])
+    res, events = await run_engine("openai", {"fallback": False}, FakeClient([{"text": ["x"]}]), oa)
+    assert res["engine"] == "openai" and res["text"] == "Second try." and res["fellBack"] == "openai"
+    with pytest.raises(openai.APIConnectionError):
+        await run_engine("openai", {"fallback": False}, FakeClient([{"text": ["x"]}]),
+                         OAClient([openai.APIConnectionError(request=REQ), openai.APIConnectionError(request=REQ)]))
+    with pytest.raises(openai.APIConnectionError):
         await run_engine("openai", {"fallback": True}, FakeClient([{"text": ["x"]}]),
-                         OAClient([{"text": ["Half"], "fail_after_text": openai.APIConnectionError(request=REQ)}]))
-    with pytest.raises(openai.APIConnectionError):
-        await run_engine("openai", {"fallback": False}, FakeClient([{"text": ["x"]}]), OAClient([openai.APIConnectionError(request=REQ)]))
-    with pytest.raises(openai.APIConnectionError):
-        await run_engine("openai", {"fallback": True}, FakeClient([{"text": ["x"]}]), OAClient([openai.APIConnectionError(request=REQ)]),
-                         st=settings(claude=False))
+                         OAClient([openai.APIConnectionError(request=REQ), openai.APIConnectionError(request=REQ)]), st=settings(claude=False))
 
 
 async def test_claude_answers_through_the_switch_as_before():
