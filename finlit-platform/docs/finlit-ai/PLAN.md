@@ -26,8 +26,9 @@ current in the same pull request as each step. How FinLit AI works today is in `
 ## Rules that hold for every step
 - One step = one workspace task = one branch and pull request, proven live, as `docs/TASK-PROMPT.md` says. Never fold two steps together.
 - Every number shown is traced to FinLit's data or a filing; describe, never advise; official links only; never name or copy Multibagg's text.
-- The server is 2 GB and short of memory (task #542, measured 17 Dec 2026); the owner will move to a bigger server in a few days, as the budget
-  allows (18 Dec 2026). Until then every new job runs in the
+- The server is 2 GB and short of memory (task #542, measured 17 Dec 2026); since 20 Dec 2026 there is no budget for a bigger server (the owner:
+  "we have to do all in the current server by finding out the multiple ways by your own, but the work should not be compromised in any
+  case"; UPGRADE-PLAN.md 5a, task #898). Every new job fits the current server, runs in the
   quiet hours and is measured (hostwatch) before it ships; nothing slows the site in market hours. Background jobs never stop.
 - Secrets only in `/opt/finlit/.env.aws`. Shared caches never mix members or plans.
 
@@ -286,11 +287,11 @@ asked for again on the task when a measurement shows it is needed.
   84, pharma 43 of 148)
 - [ ] B1 own vector search: built (task #759, PR #1715, merged 18 Dec 2026): the night job makes our vectors, the weekly retrieval test measures
   them beside Perplexity's. Open: the first night's run and test (B1 is done when they are read live); B1b, the live answer on our vectors, after
-  the test shows ours are not worse and the bigger server is in
+  the test shows ours are not worse, on the current server by one shared process (task #898)
 - [ ] B2 better pieces: built (task #760): 12,921 pieces from 9,164 sections; the Learn docs searched with the filings. Measured on 169 questions
   (`scripts/learn_piece_eval.py`): FinLit AI's read today reached the answer for 0, whole sections for 47 (2,101 words read), pieces by
-  keywords and companies for 157 (743 words read), with our vectors too for 159 (694 words). Open: the live check; the website's question vector (`OWN_QUERY_VECTORS=on`) after the
-  bigger server
+  keywords and companies for 157 (743 words read), with our vectors too for 159 (694 words). Open: the live check; the website's question vector (`OWN_QUERY_VECTORS=on`) on the
+  current server by one shared process (task #898)
 - [ ] Scorecard page: built (task #761): Console > FinLit AI opens with the eight measures (GET /api/admin/ai-scorecard, `ask/scorecard.py`), each
   read from what FinLit records with its date and source, or said to be not measured yet. New records for it: every answer counted by how it was
   served and the figure lines of fresh answers (`ask:served:<day>`), and the seconds to the first words (`ask_cost_log.first_seconds`). Open: the
@@ -326,7 +327,7 @@ asked for again on the task when a measurement shows it is needed.
   296). Open: a FinLit AI tool over it for second-order and holdings questions; more terms
 - [ ] B1b our question vector live (F4 part 2): built (task #808): the document search uses our own bge-small question vector when there is no
   Perplexity key or the question-vector mode is local, under the memory switch OWN_QUERY_VECTORS (82 MB a worker, 3.8 ms a question, measured).
-  Open: the switch on once the memory allows (one shared process after the bigger server); the mode to local at an equal weekly page hit
+  Open: the switch on once the memory allows (one shared process on the current server, task #898); the mode to local at an equal weekly page hit
 - [ ] F4 = B5 our own re-ranker: built (task #800): a MiniLM-L6 cross-encoder (Apache-2.0, int8 ONNX in the image, 23 MB; +57 MB loaded, 30
   excerpts in 1.24 s on one thread, measured 18 Dec) reads the pool when the re-ranker's mode is local; the weekly retrieval test measures it
   (`local-reranked`, `own-local-reranked`) beside the Haiku reader. Open: the first weekly numbers; the live memory read with hostwatch; the mode

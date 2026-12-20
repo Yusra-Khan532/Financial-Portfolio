@@ -351,7 +351,7 @@ Still to start: F8 (the switch-off, last), B8's 13 missing Iris prompts (when th
   (market-mood since 07:45 UTC, offload-dispatch since 04:25). Host: about 250-300 MB available and 1.25 GB of swap. Fixes:
   - #1861 (C0 first) is approved;
   - the scheduler fix is being built (C2 session);
-  - a bigger server is the owner's decision.
+  - a bigger server is the owner's decision; on 20 Dec 15:43 UTC the owner decided there is no budget now: everything fits the current 2 GB server, nothing compromised (UPGRADE-PLAN.md 5a, task #898, C2).
 
   Read the state with `/api/jobs/status`, read-only. Never touch the server.
 - **C0 (FinEdge ends 20 Dec 23:59 IST)**: the job `filing-feed-check` has never run yet (memory). If anything about C0 is open at
