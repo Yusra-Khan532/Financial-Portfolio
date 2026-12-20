@@ -16,6 +16,8 @@ per document when it arrives, a structured article from a long filing, every lin
 
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import json
 import logging
 import os
@@ -325,6 +327,7 @@ async def has_work(store: Any, key: str, env: Optional[Dict[str, str]] = None) -
         return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", MAX_TRIES, PROMPT_VERSION))   # nosec B608 - a constant fragment, every value bound
 
 
+@_ai_feature("filing_articles")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, env: Optional[Dict[str, str]] = None, client: Any = None,
               links: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     """The doc-articles job: the newest documents without a (current) article, within today's caps; resumable (each run continues). `links`
