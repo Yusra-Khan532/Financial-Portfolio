@@ -1478,7 +1478,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ad.add_argument("--only", nargs="+", metavar="FEATURE", help="check only these feature groups: stocks screeners funds etfs indices commodities macro flows news logos dhan jobs keys")
     p_ad.add_argument("--quick", action="store_true", help="smaller samples and no heavy checks (about half the time)")
     p_ad.add_argument("--json", default="/tmp/audit-data.json", help="where to write the same findings as JSON (default /tmp/audit-data.json)")  # nosec B108 - the founder asked for exactly this report path; the file holds findings only
-    sub.add_parser("canary", help="re-fetch a few reference companies from the provider and compare them with what we hold (recorded at /api/jobs/status)")
+    sub.add_parser("canary", help="compare a few reference companies' stored price, close and market value with the exchange's own close (daily_candles), no provider call; one FinEdge probe while it has a key (task #837; recorded at /api/jobs/status)")
     p_drain = sub.add_parser("drain-queue")
     p_drain.add_argument("--loop", action="store_true")
     return parser
