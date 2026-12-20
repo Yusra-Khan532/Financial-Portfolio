@@ -203,8 +203,10 @@ def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
         lines.append(f"- How to read it: {t['how']} {src}")
     if t.get("formula"):
         lines.append(f"- Formula: {t['formula']} {src}")
-    if t.get("example"):
-        lines.append(f"- Example: {t['example']} {src}")
+    ex = t.get("example")
+    if ex:      # the Glossary's Worked example is 3 to 5 numbered steps (glossary_parts.py); an older entry may keep one sentence
+        steps = [" ".join(str(x).split()) for x in ex] if isinstance(ex, list) else [" ".join(str(ex).split())]
+        lines.append("- Example: " + " ".join(steps) + f" {src}")     # the steps in order, as one line (no step numbers: every figure is the entry's own)
     if t.get("finlit"):
         lines.append(f"- On FinLit: {t['finlit']} {src}")
     return {"kind": "define", "text": "\n".join(lines), "pages": [_gloss_link(t)], "sources": ["lookup_glossary"], "shared": True,
