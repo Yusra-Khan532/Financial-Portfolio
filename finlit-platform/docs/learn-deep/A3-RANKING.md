@@ -57,7 +57,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 |  |
 | 52 | even | `A-B-financial-services--insurance--life-insurance` | Life Insurance | sub | 6 | 9,61,889 | deep |
 | 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 |  |
-| 54 | even | `A-I-capital-goods--aerospace-defense` | Aerospace & Defense | industry | 33 | 9,42,809 |  |
+| 54 | even | `A-I-capital-goods--aerospace-defense` | Aerospace & Defense | industry | 33 | 9,42,809 | deep |
 | 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 |  |
 | 56 | even | `A-B-automobile-and-auto-components--automobiles--2-3-wheelers` | 2/3 Wheelers | sub | 13 | 9,30,888 |  |
 | 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 |  |
