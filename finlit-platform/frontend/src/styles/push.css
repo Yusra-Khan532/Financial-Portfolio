@@ -1,0 +1,13 @@
+/* Task #854 (FinLit AI plan D15): Account > Appearance > "Notifications on this device". Scoped to .psh (no global class). */
+.psh .psh-note { margin: 0; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--surface-2); color: var(--muted); }
+.psh .psh-kinds { border: 0; margin: 0 0 12px; padding: 0; display: grid; gap: 12px; }
+.psh .psh-kinds legend { font-weight: var(--ui-fw-medium); margin-bottom: 8px; padding: 0; }
+.psh .psh-kinds .sw { align-items: flex-start; flex-wrap: wrap; }
+.psh .psh-hint { display: block; flex-basis: 100%; color: var(--muted); font-size: var(--fs-13); line-height: 1.45; margin-top: 2px; }
+.psh .psh-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.psh .psh-state { margin: 0 0 12px; }
+.psh .psh-others { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+.psh .psh-others h3 { font-size: var(--ui-fs-h3); margin: 0 0 8px; }
+.psh .psh-others ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.psh .psh-others li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-width: 0; }
+.psh .psh-others li > span { min-width: 0; overflow-wrap: anywhere; }
