@@ -20,6 +20,8 @@ Information only, not investment advice.
 
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import json
 import logging
 from datetime import datetime, timezone
@@ -116,6 +118,7 @@ async def model_call(app):
     return call
 
 
+@_ai_feature("swot_wording")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def _reword(app, key: str, kind: str, shown: Dict[str, Any], hidden: Dict[str, Any], goal: Dict[str, Any]) -> None:
     """Background: the model words the points; the checked sentences replace the rules' ones in the cached summary."""
     try:

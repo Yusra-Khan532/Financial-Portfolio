@@ -30,6 +30,8 @@ A source failing is recorded on the source and the run is "partial"; only the da
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import hashlib
 import os
 import re
@@ -278,6 +280,7 @@ async def router_ready(store, env: Optional[Dict[str, str]] = None) -> bool:
     return any(providers.readiness(r, env)[0] == "ready" for r in providers.order(rows, "card"))
 
 
+@_ai_feature("world_lines")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def summarise(store, now: Optional[datetime] = None, limit: int = SUMMARY_PER_RUN, router: Any = None) -> Dict[str, Any]:
     from ..ai.clients import Prompt
     from ..ai.router import Router, card

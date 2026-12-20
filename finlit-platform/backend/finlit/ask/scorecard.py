@@ -259,9 +259,16 @@ def fmt_minutes(m: Optional[float]) -> str:
     return f"{round(m / 1440, 1)} days"
 
 
-def coverage_row(deep_industries: int, full_industries: int, deep_companies: int, companies: Optional[int], piece_companies: Optional[int]) -> Dict[str, Any]:
-    """Measure 6. Pure: tested."""
+def coverage_row(deep_industries: int, full_industries: int, deep_companies: int, companies: Optional[int], piece_companies: Optional[int],
+                 aspects: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+    """Measure 6. Pure: tested. `aspects` (task #777, plan A11): each deep document's aspect coverage (learn/aspects.py)."""
+    asp = aspects or []
+    full_cov = sum(1 for a in asp if a.get("coverage_pct") == 100.0)
+    gaps = sorted(asp, key=lambda a: a.get("coverage_pct") or 0)[:3]
     lines = [f"Industry Full reports written to the deep standard: {deep_industries} of {full_industries}.",
+             (f"Aspect coverage (every aspect at every level, plan A11): {full_cov} of {len(asp)} deep documents at 100%; the lowest: " +
+              "; ".join(f"{a['doc_id']} {a.get('coverage_pct')}% (no data yet: {', '.join(a.get('no_data') or []) or 'none'})" for a in gaps) + ".")
+             if asp else "",
              f"Companies with a deep document: {deep_companies}" + (f" of {companies} listed companies with data." if companies else ".") +
              " Company documents are step A4 of the plan.",
              f"Companies named in the Learn pieces FinLit AI searches: {piece_companies}." if piece_companies is not None else ""]
@@ -269,7 +276,7 @@ def coverage_row(deep_industries: int, full_industries: int, deep_companies: int
     return row("coverage", status, f"{deep_companies} companies, {deep_industries} industries with a deep document", lines, None,
                "The Learn library (deep reports, docs/learn-deep) and its AI pieces",
                {"deepIndustries": deep_industries, "fullIndustries": full_industries, "deepCompanies": deep_companies, "companies": companies,
-                "pieceCompanies": piece_companies})
+                "pieceCompanies": piece_companies, "aspects": asp})
 
 
 def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_day: Optional[str], served: Dict[str, int], served_days: int) -> Dict[str, Any]:
@@ -359,6 +366,16 @@ def unanswered_row(failed: Dict[str, int], failed_days: int, drill: Optional[Dic
         lines.append(f"Drill of {drill.get('day')} (every outside engine off, no API cost): {drill.get('useful')} of {drill.get('asked')} questions "
                      f"({drill.get('usefulPct')}%) still got an answer from FinLit's data: " +
                      ", ".join(f"{RUNG_WORDS.get(k, k)} {v}" for k, v in (drill.get("byRung") or {}).items()) + ".")
+        cor = drill.get("correct") if isinstance(drill.get("correct"), dict) else None
+        if cor and cor.get("overlap"):          # task #794 (F2): the no-model answers against outside mode, by the bank's own code checks
+            nums["drill"]["correct"] = cor
+            lines.append(f"Correctness with outside AI off: {cor['local']} against {cor['outside']} with it on, on the {cor['overlap']} questions both "
+                         f"answered (bank code checks, run {cor.get('outsideRun')}); a gap of {cor['gap']} points (a feature switches to local within 5).")
+        elif cor and cor.get("localAll") is not None:
+            lines.append(f"Correctness with outside AI off: {cor['localAll']} of 100 by the bank's code checks; no outside-mode answer of the same "
+                         "questions to compare yet (Console > Answer check, question bank).")
+        if drill.get("outsideCallsRefused"):
+            lines.append(f"{drill['outsideCallsRefused']} outside AI calls were refused during the drill (target 0: a no-model rung tried an outside host).")
     else:
         lines.append("The daily drill (job ai-never-dead-end) has not run yet.")
     drill_dead = int((drill or {}).get("byRung", {}).get("none", 0)) if isinstance(drill, dict) else 0
@@ -425,6 +442,20 @@ async def _fresh(conn, days: int = FRESH_DAYS) -> Tuple[List[float], int]:
         "SELECT count(*) FROM document_pages d WHERE d.passages_at IS NULL AND EXISTS (SELECT 1 FROM feed_items f WHERE f.link = d.link "
         "AND f.created_at >= now() - make_interval(days => $1))", days)
     return [float(r["minutes"]) for r in rows if r["minutes"] is not None], int(waiting or 0)
+
+
+def deep_aspects() -> List[Dict[str, Any]]:
+    """Task #777: each deep document's aspect coverage, read from its file (no database work)."""
+    from ..learn import aspects, pack
+    out = []
+    for doc_id in pack.deep_ids():
+        try:
+            _, cov = aspects.of_doc(pack.doc(doc_id, "full") or {})
+        except Exception:   # noqa: BLE001  a file that cannot be read shows as no coverage, never breaks the scorecard
+            cov = {"coverage_pct": None, "no_data": []}
+        out.append({"doc_id": doc_id, "coverage_pct": cov.get("coverage_pct"), "covered": cov.get("covered"),
+                    "applicable": cov.get("applicable"), "no_data": cov.get("no_data") or []})
+    return out
 
 
 async def _coverage(conn) -> Tuple[int, int, int, Optional[int], Optional[int]]:
@@ -499,7 +530,7 @@ async def build(app) -> Dict[str, Any]:
 
     async def m_coverage() -> Dict[str, Any]:
         async with store.pool.acquire() as conn:
-            return coverage_row(*await _coverage(conn))
+            return coverage_row(*await _coverage(conn), aspects=deep_aspects())
 
     costs: Dict[str, Any] = {}
 
