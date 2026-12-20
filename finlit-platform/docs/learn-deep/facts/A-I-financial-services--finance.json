@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-I-financial-services--finance",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "exim",
@@ -62,6 +62,69 @@
      "Credila"
     ],
     "site": "credila.com"
+   },
+   {
+    "key": "sidbi",
+    "name": "Small Industries Development Bank of India",
+    "cin": null,
+    "basic_industry": "Financial Institution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India and state-owned financial institutions",
+    "what": "The state-owned development bank for small businesses: it refinances banks and NBFCs that lend to micro, small and medium enterprises and lends to some directly.",
+    "aliases": [
+     "SIDBI"
+    ],
+    "site": "sidbi.in"
+   },
+   {
+    "key": "hero_fincorp",
+    "name": "Hero FinCorp Limited",
+    "cin": null,
+    "basic_industry": "Non Banking Financial Company (NBFC)",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Hero MotoCorp Ltd (40.4%) and the Munjal family's companies (37.7%), as on 31 Dec 2025",
+    "what": "An NBFC that lends for Hero two-wheelers, used cars, homes (through Hero Housing Finance), small businesses and personal needs.",
+    "aliases": [
+     "Hero FinCorp",
+     "HFCL"
+    ],
+    "site": "herofincorp.com"
+   },
+   {
+    "key": "kotak_prime",
+    "name": "Kotak Mahindra Prime Limited",
+    "cin": null,
+    "basic_industry": "Non Banking Financial Company (NBFC)",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Kotak Mahindra Bank Ltd (51% directly, the rest through Kotak Securities)",
+    "what": "The Kotak group's NBFC for car loans, dealer funding and loans against property; its results are inside Kotak Mahindra Bank's (a bank, outside this industry).",
+    "aliases": [
+     "Kotak Prime",
+     "KMPL"
+    ],
+    "site": "kotak.com"
+   },
+   {
+    "key": "citicorp_finance",
+    "name": "Citicorp Finance (India) Limited",
+    "cin": null,
+    "basic_industry": "Non Banking Financial Company (NBFC)",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Citigroup Inc.",
+    "what": "Citigroup's Indian NBFC, which sold its consumer loans to Axis Bank in March 2023 and now lends to institutions and commercial real estate.",
+    "aliases": [
+     "CFIL",
+     "Citicorp Finance"
+    ],
+    "site": null
    }
   ],
   "figures": [
@@ -142,6 +205,240 @@
     "link": "https://www.credila.com/pdfs/Financial-Results-March-31-2026.pdf",
     "page": 10,
     "quote": "(a) Gross Stage 3 (%) 0.26% 0.26% 0.19% 0.26% 0.19%"
+   },
+   {
+    "company": "sidbi",
+    "measure": "total_operating_income",
+    "label": "Total operating income (net interest income plus non-interest income, without trading gains), FY26 (₹10,159 crore; read 20 Dec 2026 13:47 IST)",
+    "period": "FY26 (year to 31 Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 10159,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "Total operating income^ 10,006 10,159"
+   },
+   {
+    "company": "sidbi",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY26 (₹5,493 crore; read 20 Dec 2026 13:47 IST)",
+    "period": "FY26 (year to 31 Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 5493,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "Profit after tax 4,811 5,493"
+   },
+   {
+    "company": "sidbi",
+    "measure": "total_assets",
+    "label": "Total assets, 31 Mar 2026 (₹6.32 lakh crore; read 20 Dec 2026 13:47 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 6.32,
+    "unit": "₹ lakh crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "Total assets (Rs. lakh crore) 5.68 6.32"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "total_income",
+    "label": "Total income, consolidated, FY25 (₹9,601 crore; read 20 Dec 2026 13:48 IST)",
+    "period": "FY25 (year to 31 Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 9601,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "Total income 7,458 8,843 6,224 8,021 9,601 6,851"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, FY25 (₹110 crore; read 20 Dec 2026 13:48 IST)",
+    "period": "FY25 (year to 31 Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 110,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "PAT 602 58 (284) 637 110 (232)"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "net_profit_9m",
+    "label": "Profit after tax, consolidated, Apr-Dec 2025 (a loss of ₹232 crore; read 20 Dec 2026 13:48 IST)",
+    "period": "Apr-Dec 2025 (9M FY26, unaudited)",
+    "period_end": "2025-12-31",
+    "value": -232,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "PAT 602 58 (284) 637 110 (232)"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "managed_assets",
+    "label": "Total managed assets, consolidated, 31 Dec 2025 (₹61,895 crore; read 20 Dec 2026 13:48 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 61895,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "Total managed assets 50,124 57,317 55,062 55,144 63,947 61,895"
+   },
+   {
+    "company": "kotak_prime",
+    "measure": "total_income",
+    "label": "Total income, FY26 (₹5,354 crore; read 20 Dec 2026 13:49 IST)",
+    "period": "FY26 (year to 31 Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 5354,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
+    "page": 3,
+    "quote": "Total income 4,904 5,354"
+   },
+   {
+    "company": "kotak_prime",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY26 (₹1,063 crore; read 20 Dec 2026 13:49 IST)",
+    "period": "FY26 (year to 31 Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1063,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
+    "page": 3,
+    "quote": "Profit/[(loss) after tax] 1,000 1,063"
+   },
+   {
+    "company": "kotak_prime",
+    "measure": "total_assets",
+    "label": "Total assets, 31 Mar 2026 (₹52,999 crore; read 20 Dec 2026 13:49 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 52999,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
+    "page": 3,
+    "quote": "Total assets 48,123 52,999"
+   },
+   {
+    "company": "kotak_prime",
+    "measure": "gross_stage3",
+    "label": "Gross stage 3, 31 Mar 2026 (2.5%; read 20 Dec 2026 13:49 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2.5,
+    "unit": "% of loans",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
+    "page": 3,
+    "quote": "Gross stage 3 2.7% 2.5%"
+   },
+   {
+    "company": "citicorp_finance",
+    "measure": "total_income",
+    "label": "Total income, FY25 (₹593 crore; read 20 Dec 2026 13:50 IST)",
+    "period": "FY25 (year to 31 Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 593,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141770",
+    "page": 4,
+    "quote": "Total income 462 593 461"
+   },
+   {
+    "company": "citicorp_finance",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (₹241 crore; read 20 Dec 2026 13:50 IST)",
+    "period": "FY25 (year to 31 Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 241,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141770",
+    "page": 4,
+    "quote": "Profit after tax 198 241 136"
+   },
+   {
+    "company": "citicorp_finance",
+    "measure": "managed_assets",
+    "label": "Total managed assets, 31 Mar 2025 (₹8,405 crore; read 20 Dec 2026 13:50 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 8405,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141770",
+    "page": 4,
+    "quote": "Total managed assets 5,509 8,405 6,870"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "gross_stage3",
+    "label": "Gross stage 3, consolidated, 31 Dec 2025 (4.9%; read 20 Dec 2026 13:48 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 4.9,
+    "unit": "% of loans",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "Gross stage 3 4.4% 5.7% 5.3% 4.1% 5.2% 4.9%"
+   },
+   {
+    "company": "sidbi",
+    "measure": "gross_npa",
+    "label": "Gross NPA, 31 Mar 2026 (0.12%; read 20 Dec 2026 13:47 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 0.12,
+    "unit": "% of loans",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "Gross NPA 0.04% 0.12%"
+   },
+   {
+    "company": "sidbi",
+    "measure": "capital_adequacy",
+    "label": "Capital adequacy (CRAR), 31 Mar 2026 (20.07%; read 20 Dec 2026 13:47 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 20.07,
+    "unit": "% of risk-weighted assets",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "CRAR 19.62% 20.07%"
+   },
+   {
+    "company": "kotak_prime",
+    "measure": "capital_adequacy",
+    "label": "Capital adequacy (CRAR), 31 Mar 2026 (23.6%; read 20 Dec 2026 13:49 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 23.6,
+    "unit": "% of risk-weighted assets",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143501",
+    "page": 3,
+    "quote": "CRAR 23.6% 23.6%"
    }
   ],
   "totals": [],
