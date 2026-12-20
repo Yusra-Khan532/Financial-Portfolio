@@ -7,6 +7,7 @@ import pytest
 
 from finlit.api import create_app
 from finlit.auth import crypto
+from finlit.auth.routes import _code_hash
 from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
 
 pytestmark = pytest.mark.integration
@@ -826,9 +827,17 @@ async def test_the_reset_email_carries_the_code_and_the_link_and_stores_no_code(
     body = (await last_mail(app, "asha@example.com"))["body"]
     code = await code_from_mail(app, "asha@example.com")
     assert "expires in 15 minutes" in body and "/reset-password?token=" in body and "Never share this code" in body
-    keys = [k async for k in app.state.store.redis.scan_iter(match="auth:resetcode:*")]
-    stored = [await app.state.store.redis.get(k) for k in keys]
-    assert stored and all(code.encode() not in (v or b"") for v in stored)                # only a keyed hash is kept
+    # only a keyed hash is kept: the stored value is exactly the HMAC of the code (64 hex characters), never the code. Checked exactly, not as
+    # "the code is not a substring of the value": a hex hash can hold a run of digits, so that check failed now and then by chance (CI, 18 Dec 2026).
+    redis = app.state.store.redis
+    keys = [k.decode() if isinstance(k, bytes) else k async for k in redis.scan_iter(match="auth:resetcode:*")]
+    keys = [k for k in keys if ":tries:" not in k]
+    assert len(keys) == 1
+    v = await redis.get(keys[0])
+    v = v.decode() if isinstance(v, bytes) else v
+    user_id = keys[0].rsplit(":", 1)[1]
+    assert re.fullmatch(r"[0-9a-f]{64}", v) and v != code
+    assert v == _code_hash(app.state.settings.secret_key, user_id, code)
 
 
 

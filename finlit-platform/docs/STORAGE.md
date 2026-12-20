@@ -65,6 +65,14 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `company_kpis` (migration 253): industry KPIs by company, period and measure; from filings (with document, page and quote) and from the yearly statements (cash flow, capex, net debt of every company) | new table; measured on a local copy filled to full coverage (510 companies of the five industries with six years of quarters and 12 measures each, plus 5,000 companies with 8 years of the three statement measures: 266,880 rows): 82 MB with its indexes. The statement rows are written afresh once a day (about 120,000 rows replaced; autovacuum reclaims the old ones) | the database | `DROP TABLE company_kpis` (the filing values are read again by the job, at its daily cap; the statement rows are made again the same day) |
 | `doc_kpi_reads` (migration 253): one row a document read for its KPIs (status, why values were dropped, cost) | new table, a few hundred bytes a document (at most the kept documents of the five industries) | the database | `DROP TABLE doc_kpi_reads` (every document would be read again) |
+**18 Dec 2026, task #794** (FinLit AI plan F2: one new table and one switch row, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Table `ai_feature_modes` (migration `286_ai_feature_modes.sql`): one row per AI feature whose mode was set in the Console (outside / local / off) | new table, at most about 21 rows | the database | `DROP TABLE ai_feature_modes` (every feature then runs outside, as before) |
+| `feature_flags` row `ai_outside` (on) | new row; off forces every AI feature to local | the database | `DELETE FROM feature_flags WHERE name = 'ai_outside'` (read as on) |
+| `ask:drill:last` / `ask:drill:<day>` gain `correct` and `outsideCallsRefused` | a few more numbers in existing JSON | Redis | none needed |
+
 **18 Dec 2026, task #771** (FinLit AI plan B7, never a dead end: new Redis keys only, no table, no migration, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
@@ -112,6 +120,7 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `doc_figures` (migration 254): each deep report's price-moved figures, worked out from the stored scores by every `learn-docs` run | new table; 5 rows (one per deep report), about 10 to 60 KB of JSON each (measured locally) | the database | drop the table and remove migration 254 with the PR (the page then shows the figures as written) |
 | `doc_figures.figures` (task #766): each night also reads every industry company's last four quarters of net profit from `snapshots` (financials section, read only) and adds `pe_ttm` per company, `median_pe_ttm`, `with_pe_ttm`, `total_value_cr_gross` and `left_out` to the same JSON; the group sums leave out the companies `finlit/learn/measures.py` OVERLAP names | no new table; a few hundred bytes more per row | the database | revert the PR (the next night writes the JSON without the new keys) |
+| `doc_figures` by level (task #776): a deep report of a macro sector, sector or sub-industry reads its own group's companies (`finlit/learn/groups.py`; before, `industry = <name>`); the `industry` column holds `<level>:<name>` for those (an industry doc keeps its name) | no new table; one row per deep doc as before. Measured from the 18 Dec universe: the largest row (Consumer Discretionary, 1,500 companies) about 274 KB, all 227 docs about 4.2 MB once all are deep, each row overwritten nightly | the database | revert the PR (a sub-industry doc then reads its parent industry again; macro and sector docs show their figures as written) |
 | `doc_section_archive` (migration 254): the copies of old Learn section versions taken out of `doc_section` | new table, empty until the switch is on; each batch of up to 500 versions is gzip-compressed NDJSON of every column as stored, with its SHA-256 and row count | the database | `finlit.learn.versions.restore(conn, id)` writes a batch back (it refuses a batch whose SHA-256 does not match) |
 | Old Learn section versions (`doc_section`, not current) | measured every night (flows_meta `learn:versions`, `GET /api/admin/learn/versions`); **removed only while `learn_version_trim` is on** (off at deploy), at most 10,000 a night, each batch only after its copy in `doc_section_archive` is read back and its SHA-256 and count match, in the same transaction. Kept always: the current version, the newest 5 of each section, the newest of each calendar quarter, and every version of the last 30 days | the copies in `doc_section_archive`; also the nightly backups (14 days on the FinData server) | switch `learn_version_trim` off (Console > Data health > Features); restore any batch as above |
 | The 5 deep reports (`finlit/learn/data/deep/*.json`) | their price-moved figures wrapped in marks (`<span class="lv" data-lv="…">`); the text is unchanged except 2 wordings ("rose 53.9%", "15 of the 40"), and 39 of the 46 ranking sentences kept as written now say "(prices of 17 Dec 2026)" (the other 7 already named their date); the next `learn-docs` run writes one new version of each changed section | the repository and the database | revert the PR; the next run writes the old text back |
@@ -125,8 +134,9 @@ Every change to what the server keeps is written here: what changed, what was re
 | `unlisted_flag` (migration 292): a document to rebuild because a newest-period or changed unlisted figure arrived | new table; measured locally: 176 rows on the first run, about 180 a month; cleared (never removed) by the builder | the database | as above |
 | `unlisted_industry_total` (migration 292): an industry's official counts and totals from A12a's per-industry files ("totals"), the base of a listed-and-unlisted count or a market share; official hosts only, never changed in place | new table; a few rows per document (empty until A12a's files land) | the database | as above |
 | `unlisted_source` (migration 292): one row per source family (13), its last read, period, link, SHA-256, counts and unmatched names | new table; 13 rows | the database | as above |
+| `unlisted_figure` and `unlisted_industry_total`, task #797 (A12b part 2): the General Insurance Council's and FADA's monthly figures | no new table; measured locally on the November 2026 releases: 157 figure rows and 8 industry totals a month (under 1 MB a year) | the database | revert the PR (the rows stay, marked by `reader` 'gic' and 'fada') |
 | The image: `docs/learn-deep/unlisted/` copied to `/app/finlit/unlisted/files/` (Dockerfile) | one folder of small JSON files (now only its README) | the image | remove the Dockerfile line |
-| TRAI's release PDF (about 6 MB) | streamed to a temporary file while it is read (the first 6 pages), deleted when the read ends; never kept in Redis | the jobs container's temporary folder, for seconds | nothing to undo |
+| TRAI's release PDF (about 6 MB), and since task #797 GI Council's (450 KB) and FADA's (740 KB) | streamed to a temporary file while it is read (the first 6 pages), deleted when the read ends; never kept in Redis | the jobs container's temporary folder, for seconds | nothing to undo |
 
 **18 Dec 2026, the server's RAM** (the server swapped every minute: 157 to 274 MB of RAM free, 1.6 GB of swap used, compressed swap `zram0` 950 of 953 MB full, the disk busy 85 to 99%, a page's first byte 13.2 s; measured with `/api/jobs/status` and the owner's read-only commands at 08:40 to 09:20 IST):
 
@@ -164,6 +174,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `ai_member_facts` (migration `276_ai_member_facts.sql`): the facts a member asked FinLit AI to remember, in their own words (at most 30 of 200 characters per member), shown and editable in Account > FinLit AI | new table; at most about 7 KB per member; deleted with the account (`ON DELETE CASCADE`) and by the member (one, or all). Size on the live database not measured yet (empty at deploy) | the database | `DROP TABLE ai_member_facts` (the members' facts go; take a copy first with `pg_dump -t ai_member_facts` and check its checksum) |
+
+**18 Dec 2026, task #820** (FinLit AI plan A10, insider and SAST trades: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `insider_trade` (migration `301_insider_trades.sql`): one row per trade read from an insider-trading (Form C) or SAST (Regulation 29) filing already in `feed_items`, kept only when the form's own sum agrees; the person's name and category as filed, never a PAN, address or telephone number | new table; about 200 bytes a row with its indexes; some 100,000 rows a year (estimate: 150 to 300 such filings a day, 1 to 3 rows each; not measured on the live feed), about 40 MB a year | the database | `DROP TABLE insider_trade` and revert the PR; nothing else reads it but `/api/insider*` |
+| `insider_read` (same migration): one row per filing tried (ok, none, not a form, no text, failed with its retry date), so a file is never fetched twice | new table; one short row per filing | the database | `DROP TABLE insider_read` |
 
 ## Console > Storage (live, administrators only)
 
