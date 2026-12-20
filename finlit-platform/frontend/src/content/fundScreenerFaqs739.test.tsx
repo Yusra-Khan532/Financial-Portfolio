@@ -43,7 +43,7 @@ describe("task #739: the Mutual fund screener has its own questions", () => {
   });
 
   it("the layout draws it under the page: the screener is not one of the pages that place their own copy", () => {
-    expect(read("components/Layout.tsx")).toContain("<PageDisclaimer /><PageFaqs />");
+    expect(read("components/Layout.tsx")).toContain("<PageDisclaimer /><Suspense fallback={null}><PageFaqs /></Suspense>");   // S6 (task #666): loaded after the first view
     expect(read("components/PageFaqs.tsx")).not.toMatch(/OWN_PLACE[^\n]*"\/funds\/screener"/);
     expect(read("pages/MfScreener.tsx")).not.toContain("<PageFaqs");
   });

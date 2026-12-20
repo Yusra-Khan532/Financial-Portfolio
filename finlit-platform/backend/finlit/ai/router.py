@@ -160,7 +160,10 @@ class Router:
             kind = providers.kind_of(row)
             try:
                 model = await self.model_for(row)
-                reply = await clients.complete(await self.http(), kind, model, prompt, self.env)
+                from . import ledger      # task #780 (plan F0): every routed call measured, the failed ones too
+                async with ledger.timed(f"router:{task}", str(getattr(kind, "name", None) or row["id"]), model, route=f"router:{task}") as rec:
+                    reply = await clients.complete(await self.http(), kind, model, prompt, self.env)
+                    rec.usage = {"input": int((reply.usage or {}).get("in") or 0), "output": int((reply.usage or {}).get("out") or 0)}
             except QuotaError as e:
                 if self.quota.redis is not None:
                     await self.quota.quota_hit(row, now, e.daily, e.retry_after, e.detail)
