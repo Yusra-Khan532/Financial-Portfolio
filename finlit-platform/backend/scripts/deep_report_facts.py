@@ -283,7 +283,9 @@ def fpi_summary(got: Dict[str, Any], sectors: List[str], level: str, name: str, 
             hit = next((x for x in f.get("sectors") or [] if (x.get("sector") or "").lower() == sec.lower()), None)
             if hit:
                 rows.append({"fortnight": f["label"], "end": f["end"], "equityNetCr": hit.get("equityNetCr"),
-                             "equityHoldingsCr": hit.get("equityHoldingsCr"), "url": f.get("url")})
+                             "equityHoldingsCr": hit.get("equityHoldingsCr"), "url": f.get("url"),
+                             "src": {"doc": f"NSDL, FPI investment by sector, {f['label']}", "url": f.get("url"), "page": None,
+                                     "date": f["end"], "kind": "official"} if (f.get("url") or "").startswith("https://") else None})
         if not rows:
             out["sectors"][sec] = {"why": f"NSDL's reports name no sector {sec!r}"}
             continue
@@ -343,6 +345,61 @@ def alt_summary(got: Dict[str, Any], source: str, points: int = 13) -> Dict[str,
     return {"status": "ok" if have else "linked, no reading stored yet", "source": source, "series": series, "withReadings": have,
             "note": got.get("note"), "rule": "Quote a series with its month and its publisher; it describes the economy around the group, never "
                                              "the companies' own figures."}
+
+
+# ---------------------------------------------------------------------------------------------------- figure sources (A14's contract, #890 step c)
+_MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+_MNAME = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+_QW = {3: "Jan–Mar", 6: "Apr–Jun", 9: "Jul–Sep", 12: "Oct–Dec"}
+
+
+def period_of_filing(text: str) -> Optional[str]:
+    """The quarter a results filing is for, from its subject ("... results for the period ended September 30, 2026", "quarter ended 30.09.2026"),
+    in the fact file's label ("Sep 2026"); None when it names none. Pure: tested."""
+    t = (text or "").lower()
+    m = re.search(r"(?:period|quarter|half year|year|months)\s+ended\s+(?:on\s+)?([a-z]+)\s+(\d{1,2}),?\s+(20\d\d)", t) or \
+        re.search(r"(?:period|quarter|half year|year|months)\s+ended\s+(?:on\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]+),?\s+(20\d\d)", t)
+    if m:
+        a, b, y = m.groups()
+        mon = _MON.get((a if a.isalpha() else b)[:3])
+        if mon:
+            return f"{_MNAME[mon - 1]} {y}"
+    m = re.search(r"ended\s+(?:on\s+)?(\d{1,2})[./-](\d{1,2})[./-](20\d\d)", t)
+    if m and 1 <= int(m.group(2)) <= 12:
+        return f"{_MNAME[int(m.group(2)) - 1]} {m.group(3)}"
+    return None
+
+
+def results_srcs(items: List[Dict[str, Any]], name: str, quarters: List[str]) -> Dict[str, Dict[str, Any]]:
+    """Each of the company's quarters' source from its exchange results filings in FinLit's filing feed (/api/feed kind=result): {"Sep 2026":
+    {doc, url, page, date, kind: results}}, A14's shape; the newest filing of a quarter wins; a quarter with no filing in the feed has none.
+    Pure: tested."""
+    out: Dict[str, Dict[str, Any]] = {}
+    for x in sorted(items, key=lambda i: i.get("date") or "", reverse=True):
+        link = x.get("link") or ""
+        if x.get("source") != "Exchange filing" or not link.startswith("https://"):
+            continue
+        q = period_of_filing(f"{x.get('title') or ''} {x.get('line') or ''}")
+        if q in quarters and q not in out:
+            mon, yr = q.split()
+            out[q] = {"doc": f"{name}, results for {_QW.get(_MNAME.index(mon) + 1, mon)} {yr}"[:160], "url": link, "page": None,
+                      "date": (x.get("date") or "")[:10], "kind": "results"}
+    return out
+
+
+def add_results_srcs(base: str, results: List[Dict[str, Any]]) -> None:
+    """Adds `src` (quarter -> source) to each company of results_top, one feed request a second; a company whose feed cannot be read keeps none."""
+    for item in results:
+        if item.get("error") or not item.get("quarters"):
+            continue
+        time.sleep(1.0)
+        try:
+            got = get(base, f"/api/feed?kind=result&symbol={urllib.parse.quote(item['symbol'], safe='')}&limit=40", tries=1)
+        except Exception:   # noqa: BLE001 - the figure is then written unmarked, never with a wrong source
+            continue
+        srcs = results_srcs(got.get("items") or [], item.get("name") or item["symbol"], item["quarters"])
+        if srcs:
+            item["src"] = srcs
 
 
 def unlisted_of(doc_id: str) -> Dict[str, Any]:
@@ -537,6 +594,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         agg["quarter_profit_grew"] = sum(1 for x in yoy if x > 0)
         agg["quarter_profit_fell"] = sum(1 for x in yoy if x <= 0)
         agg["quarter_in_loss"] = sum(1 for r in same if (r["net_profit"][-1] or 0) < 0)
+    add_results_srcs(base, results)       # A14's figure sources (#890 step c): each quarter's results filing
     return {"doc_id": doc_id, "industry": industry, "path": d.get("path"), "as_of": as_of,
             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": base,
             "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's "

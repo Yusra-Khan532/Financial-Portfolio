@@ -200,3 +200,33 @@ def test_the_official_series_keep_13_months_and_a_series_with_no_reading_says_wh
         raise urllib.error.HTTPError(path, 404, "nf", {}, None)
     monkeypatch.setattr(facts, "get", nf)
     assert facts.alt_data_of("https://x", "A-I-none")["status"] == "no official series is linked to this group"
+
+
+# ---------------------------------------------------------------------------------------------------- A14's figure sources (#890 step c)
+FEED = [
+    {"source": "FinEdge results calendar", "link": None, "date": "2026-10-17", "title": "HDFC Bank Ltd: board meeting for results"},
+    {"source": "Exchange filing", "link": "https://nsearchives.nseindia.com/corporate/HDFC_Q2.pdf", "date": "2026-10-17",
+     "title": "HDFC Bank Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026."},
+    {"source": "Exchange filing", "link": "https://nsearchives.nseindia.com/corporate/HDFC_Q1.pdf", "date": "2026-07-19",
+     "title": "Financial results", "line": "Financial results for the quarter ended 30.06.2026"},
+    {"source": "Exchange filing", "link": "http://insecure/x.pdf", "date": "2026-04-19", "title": "results for the quarter ended March 31, 2026"},
+]
+
+
+def test_each_quarters_results_figure_takes_its_exchange_filing_as_source():
+    facts = _facts()
+    s = facts.results_srcs(FEED, "HDFC Bank", ["Jun 2026", "Sep 2026", "Mar 2026"])
+    assert s["Sep 2026"] == {"doc": "HDFC Bank, results for Jul–Sep 2026", "url": "https://nsearchives.nseindia.com/corporate/HDFC_Q2.pdf",
+                             "page": None, "date": "2026-10-17", "kind": "results"}
+    assert s["Jun 2026"]["url"].endswith("HDFC_Q1.pdf") and "Mar 2026" not in s                # not an https document: no source
+    assert facts.period_of_filing("results for the quarter ended 31st March, 2026") == "Mar 2026"
+    assert facts.period_of_filing("board meeting intimation") is None
+
+
+def test_the_nsdl_rows_carry_their_release_as_source():
+    facts = _facts()
+    b = facts.fpi_summary({**NSDL, "fortnights": [dict(f, url=(f.get("url") or "").replace("https://nsdl", "https://www.fpi.nsdl.co.in"))
+                                                  for f in NSDL["fortnights"]]}, ["Financial Services"], "industry", "Banks", fortnights=3)
+    r = b["sectors"]["Financial Services"]["fortnights"][0]
+    assert r["src"] == {"doc": "NSDL, FPI investment by sector, 16–30 Nov 2026", "url": "https://www.fpi.nsdl.co.in/2026-11-30.html",
+                        "page": None, "date": "2026-11-30", "kind": "official"}
