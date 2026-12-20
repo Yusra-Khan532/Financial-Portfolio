@@ -299,9 +299,11 @@ async def test_golden_no_link_means_the_same_request_and_the_same_cache_key(app,
 async def test_basic_members_are_refused_as_before_and_get_no_relation(app):
     m, uid = await member(app, "hold-basic@example.com", plan="basic")
     await put_state(app, uid, [h("RELIANCE", 40, 2400, owned=True)])
-    enable(app, FakeClient([{"text": ["x"]}]))
+    client = FakeClient([{"text": ["x"]}])
+    enable(app, client)
     r, ev = await ask_q(m)
-    assert r.status_code == 403 and ev == []
+    # task #771: Free gets FinLit's own data without a model (it was a 403), still with no relation block and nothing from the model
+    assert r.status_code == 200 and "relation" not in [e for e, _ in ev] and ev[-1][1]["upgrade"] is True and client.calls == []
     assert await ask_api.relation_lookup(None, None, app.state.store, Ctx(user_id=uid, plan="basic"), ask_api.AskIn(question="reliance?"), "reliance?", None) is None
 
 
