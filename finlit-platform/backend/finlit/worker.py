@@ -1215,6 +1215,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
+    p_rw = sub.add_parser("learn-rewrites", help="results season (task #838, plan C3): --export writes a brief per flagged Full report for a writer; --import audits rewritten sections and publishes or holds each (finlit/learn/rewrites.py)")
+    p_rw.add_argument("--export", metavar="DIR", help="write one brief (JSON) per flagged Full report into this folder")
+    p_rw.add_argument("--import", dest="import_files", nargs="+", metavar="FILE", help="rewritten sections (JSON: one object or a list) to audit and publish or hold")
     p_mb = sub.add_parser("member-brief", help="weekday mornings: each member's brief of what was filed and published about the companies they hold and follow, and trend alerts on holdings (task #831; finlit/brief/)")
     p_mb.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
     p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows; UPI recorded as refused (task #826; finlit/altdata/)")
@@ -1263,6 +1266,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
+    p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
+    p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
+    p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
     p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
     p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
     p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
@@ -2391,6 +2397,29 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 log.warning("read-filings: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
+        if args.cmd == "learn-rewrites":
+            from pathlib import Path as _P
+            from .learn import rewrites
+            out: Dict[str, Any] = {"exported": 0, "published": 0, "held": 0, "issues": []}
+            async with store.pool.acquire() as conn:
+                if args.export:
+                    d = _P(args.export)
+                    d.mkdir(parents=True, exist_ok=True)
+                    for item in await rewrites.queue(conn):
+                        b = await rewrites.brief(conn, item["docId"])
+                        if b:
+                            (d / f"{item['docId']}.json").write_text(json.dumps(b, indent=1, default=str, ensure_ascii=False))
+                            out["exported"] += 1
+                for f in args.import_files or []:
+                    items = json.loads(_P(f).read_text())
+                    for it in (items if isinstance(items, list) else [items]):
+                        res = await rewrites.submit(conn, it["doc_id"], it["section_key"], it.get("lead") or "", it["body_html"],
+                                                    it.get("written_by") or "a session", it.get("view") or "full", it.get("facts_digest"))
+                        out[res["status"] if res["status"] in ("published", "held") else "held"] += 1
+                        if res["issues"]:
+                            out["issues"].append({"doc": it["doc_id"], "section": it["section_key"], "issues": res["issues"][:5]})
+            print(json.dumps(out, default=str, ensure_ascii=False)[:6000])
+            return 0
         if args.cmd == "member-brief":
             from .brief import job as brief_job
             from .mf import record_run
@@ -2586,6 +2615,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await articles.run(store, settings.anthropic_api_key, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "kpi-registry":
+            from .kpireg import service as kpireg
+            from .mf import record_run
+            try:
+                res = await kpireg.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
