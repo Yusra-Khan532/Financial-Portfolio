@@ -2783,6 +2783,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 refused, disk_full = bool((res.get("run") or {}).get("key_refused")), str(res.get("stop") or "").startswith("disk")
                 wrong_host = res.get("status") == "skipped"            # Part 13: FINEDGE_BASE_URL is not FinEdge's own host: nothing captured
                 limited = bool((res.get("run") or {}).get("dailyLimit"))   # FinEdge's daily limit (owner, 1 Dec 2026): stopped, alerted
+                from .finedge_capture import plan_ended
+                ended = plan_ended(res)                                # task #899: FinEdge's plan ended on 20 Dec 2026: a completed run, said plainly
+                if ended:
+                    await record_run(store, args.cmd, {"status": "ok", "summary": ended})
+                    print(ended)
+                    return 0
                 if res.get("status") == "limit-wait":                  # already stopped for today: no call, recorded as waiting, not a failure
                     await record_run(store, args.cmd, {"status": "ok", "summary": f"finedge capture: {res.get('stop')}"})
                     print(f"finedge capture: {res.get('stop')}")
