@@ -23,6 +23,7 @@ import { AddSharesDialog, CompanyCombo, rowsToChanges, suggest, type AddRow, typ
 import type { CompanyHit } from "../lib/companySearch";
 import { clearPortfolioServer, undoClearPortfolioServer } from "../lib/account";
 import { PdfImport } from "../components/PdfImport";
+import { BACK_WORDS, BrokerConsent, takeImport, useBrokerStatus } from "../portfolio/BrokerLink";   // task #816 (D14): link a broker, read-only
 import { ACCEPT, entriesAndAmountsFromFile, type Entry, type GridAmounts } from "../lib/holdingsFile";
 import { addedMessage, attachAmounts, fileNotes, newHolding, tradeRows, tradesMessage, updateHeld, type Amounts, type ImportOpts } from "../lib/importAdd";
 import { fundsFromMissing, fundsFromSkipped, stillSkipped } from "../lib/importFunds";
@@ -140,6 +141,9 @@ export function HoldingsPage() {
   const [impNotes, setImpNotes] = useState<string[]>([]), [etfNote, setEtfNote] = useState(""), [etfPf, setEtfPf] = useState<string | null>(null);
   const file = useRef<HTMLInputElement>(null), [busy, setBusy] = useState(false), [pdf, setPdf] = useState<File | null>(null);
   const matcher = useMemo(() => makeMatcher(index), [index]);
+  // task #816 (FinLit AI D14): a broker link, read-only. Offered only while the server says so (switch broker_link, the app registered); its holdings
+  // come back here as ?broker=<nonce> and go through the same import as an uploaded broker file, so every line is checked before it is added.
+  const brokerStatus = useBrokerStatus(!DEMO), [brokerWin, setBrokerWin] = useState(false), brokerTaken = useRef("");
   const localBefore = useRef<PState | null>(null), addBox = useRef<HTMLInputElement>(null);   // Clear portfolio: the list as it was, if the server cannot be reached for Undo
   const mode: Mode = "eq";   // the final pages pack reads the list as equal amounts throughout
 
@@ -232,6 +236,21 @@ export function HoldingsPage() {
     if (patch) portfolio.update(mine[0].id, patch);
     return !!patch;
   };
+  useEffect(() => {   // task #816: the broker link's holdings, once the company list is loaded; or the reason it brought none
+    const nonce = params.get("broker"), back = params.get("broker_error");
+    if (!nonce && !back) return;
+    if (back) { toast(BACK_WORDS[back] ?? BACK_WORDS.broker); const n = new URLSearchParams(params); n.delete("broker_error"); setParams(n, { replace: true }); return; }
+    if (!nonce || !matcher || brokerTaken.current === nonce) return;
+    brokerTaken.current = nonce;
+    const n = new URLSearchParams(params); n.delete("broker"); setParams(n, { replace: true });
+    setBusy(true);
+    void (async () => {
+      try { const { file: f, data } = await takeImport(nonce); const r = await entriesAndAmountsFromFile(f, matcher); await add(r.entries, `${data.broker} (linked, read-only)`, true, r.amounts); }
+      catch { toast(BACK_WORDS.expired); }
+      finally { setBusy(false); }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the link's return arrives and the company list is ready; add is the page's own import
+  }, [params, matcher]);
   const add = async (entries: Entry[], from?: string, confirmNames = !!from, amounts?: GridAmounts) => {
     if (!entries.length) { toast(from ? `No shares found in ${from}. It should have a column with the ISINs or the share names (ISIN, Symbol, Stock, Instrument or Company).` : "No share names found. Put one ISIN, name or ticker per line, or paste the ISIN or Name column from your broker."); return; }
     if (!index.length) { toast("The company list is still loading. Try again in a moment."); return; }
@@ -471,6 +490,7 @@ export function HoldingsPage() {
             <button type="button" role="menuitem" onClick={() => setAddWin({ tab: "search", pre: null })}><b>Add several</b><small>Several shares in one window</small></button>
             <button type="button" role="menuitem" onClick={() => setAddWin({ tab: "paste", pre: null })}><b>Import: paste a list</b><small>Names, symbols or ISINs, one a line</small></button>
             <button type="button" role="menuitem" onClick={() => setAddWin({ tab: "upload", pre: null })}><b>Import: upload a broker file or CAS</b><small>Excel, CSV or PDF; read by ISIN</small></button>
+            {brokerStatus.data?.offered && <button type="button" role="menuitem" onClick={() => setBrokerWin(true)}><b>Import: link {brokerStatus.data.broker.name}, read-only</b><small>Holdings only; checked before they are added</small></button>}
             <span className="eqx-menu-sep" role="separator" /></>} clear={<>
             <ClearPortfolio count={symbols.length} noun="share" kind="equity" className="eqx-clear" goes={["the quantities you added", "the figures worked out from them: score, diversification and risk"]}
               onClear={async () => { const before = portfolio.get(); await clearPortfolioServer(); localBefore.current = before; portfolio.reset(); }}
@@ -487,6 +507,7 @@ export function HoldingsPage() {
               : <SellWindow p={lots} symbol={esWin.symbol} title={tt} name={nm} onClose={() => setEsWin(null)} onSave={(sale) => { portfolio.addMany([sale]); toast(`Sale of ${tt} recorded.`); }} />; })()}
           {addWin && <AddSharesDialog tab={addWin.tab} pre={addWin.pre} index={index} isin={isinOf} held={heldSet} info={coInfo} pfs={pfList} defaultPf={goTo} onClose={() => setAddWin(null)}
             onUpload={() => file.current?.click()} uploadNote={UPLOAD_NOTE} onSave={(rows) => { saveRows(rows); setAddWin(null); }} />}
+          {brokerWin && brokerStatus.data?.offered && <BrokerConsent status={brokerStatus.data} onClose={() => setBrokerWin(false)} />}
           {pdf && <PdfImport file={pdf} index={index} search={idx.data} held={symbols} heldQty={qtyBySymbol} room={Math.max(0, cap - allSymbols.length)} etf={has(PLAN_FOR_PORTFOLIO) && !DEMO} onClose={() => setPdf(null)}
             account={importAcct(goTo)}
             onAdd={(picks, info) => {   // task #191: a statement brings each share's quantity; task #323: and its average buy price, or the Rate when chosen

@@ -1,0 +1,16 @@
+/* Task #679: the trust pages (pages/Trust.tsx) on the About page's parts (.pagehead, .sec, .feat, site.css). Class prefix tr679- (checked unused
+   elsewhere). Cards are one to a row on a phone and two from 760px; each card's heading is an H2 drawn like a .feat card's title. */
+.tr679-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 760px) { .tr679-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tr679-grid > div { min-width: 0; }
+.tr679-card { height: 100%; box-sizing: border-box; }
+.tr679-card h2 { margin: 0 0 10px; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-16) var(--font-sans); letter-spacing: -.005em; color: var(--text); }
+.tr679-card p { margin: 0 0 10px; color: var(--muted); font-size: var(--fs-14); line-height: 1.6; overflow-wrap: anywhere; }
+.tr679-card p:last-child { margin-bottom: 0; }
+.tr679-act { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+.tr679-act .btn svg { width: 16px; height: 16px; margin-right: 6px; }
+.tr679-more ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; margin: 10px 0 0; }
+.tr679-more a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--ui-r-pill, 999px); color: var(--text); text-decoration: none; font-size: var(--fs-14); background: var(--s1); }
+.tr679-more a:hover { border-color: var(--gold); }
+.tr679-note { margin: 20px 0 0; color: var(--muted); font-size: var(--fs-13); line-height: 1.5; max-width: 80ch; }
+.tr679-see { margin: 20px 2px 0; font-size: var(--fs-14); color: var(--muted); line-height: 1.6; }

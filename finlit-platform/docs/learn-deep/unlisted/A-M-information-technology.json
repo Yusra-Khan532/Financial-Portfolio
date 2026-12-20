@@ -1,22 +1,7 @@
 {
  "doc_id": "A-M-information-technology",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
-  {
-   "key": "ibm",
-   "name": "IBM India Private Limited",
-   "cin": null,
-   "basic_industry": "Computers - Software & Consulting",
-   "ownership": [
-    "foreign_owned"
-   ],
-   "parent": "International Business Machines Corporation (USA)",
-   "what": "The Indian arm of IBM: sells computer systems, software, consulting and IT services in India and delivers services to IBM companies abroad.",
-   "aliases": [
-    "IBM India"
-   ],
-   "site": null
-  },
   {
    "key": "ust",
    "name": "US Technology International Private Limited",
@@ -48,6 +33,22 @@
    "aliases": [
     "Samsung Data Systems India",
     "SDS India"
+   ],
+   "site": null
+  },
+  {
+   "key": "ascendion",
+   "name": "Ascendion Digital Solutions Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Collabera group",
+   "what": "Moving from IT staffing to IT managed and digital engineering services for enterprise clients.",
+   "aliases": [
+    "Ascendion Digital Solutions",
+    "Ascendion"
    ],
    "site": null
   },
@@ -179,71 +180,6 @@
  ],
  "figures": [
   {
-   "company": "ibm",
-   "measure": "operating_income",
-   "label": "Operating income (consolidated)",
-   "period": "FY2025 (Apr 2024-Mar 2025)",
-   "period_end": "2025-03-31",
-   "value": 32935.1,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
-   "page": 1,
-   "quote": "The company reported a consolidated operating income of Rs. 32,935.1 crore in FY2025 and Rs. 17,520 crore in H1 FY2026"
-  },
-  {
-   "company": "ibm",
-   "measure": "operating_income_half_year",
-   "label": "Operating income (consolidated, unaudited), half year",
-   "period": "H1 FY2026 (Apr-Sep 2025)",
-   "period_end": "2025-09-30",
-   "value": 17520,
-   "unit": "rupees crore",
-   "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
-   "page": 1,
-   "quote": "The company reported a consolidated operating income of Rs. 32,935.1 crore in FY2025 and Rs. 17,520 crore in H1 FY2026"
-  },
-  {
-   "company": "ibm",
-   "measure": "operating_margin",
-   "label": "Operating profit margin",
-   "period": "FY2025 (Apr 2024-Mar 2025)",
-   "period_end": "2025-03-31",
-   "value": 18.2,
-   "unit": "per cent",
-   "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
-   "page": 1,
-   "quote": "operating profit margins (OPM) remained healthy at 15.1% in H1 FY2026 and 18.2% in FY2025 (FY2024: 17.7%)"
-  },
-  {
-   "company": "ibm",
-   "measure": "pat_to_operating_income",
-   "label": "Profit after tax as a share of operating income",
-   "period": "FY2025 (Apr 2024-Mar 2025)",
-   "period_end": "2025-03-31",
-   "value": 12.0,
-   "unit": "per cent",
-   "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
-   "page": 3,
-   "quote": "PAT/OI 9.2% 12.0%"
-  },
-  {
-   "company": "ibm",
-   "measure": "revenue_share_from_ibm_group",
-   "label": "Share of revenue from services to IBM Corporation and fellow subsidiaries (more than)",
-   "period": "FY2026 rationale (9 Feb 2026)",
-   "period_end": "2026-02-09",
-   "value": 70,
-   "unit": "per cent",
-   "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140814",
-   "page": 1,
-   "quote": "IBM India derives more than 70% of its revenues from services provided to the parent and fellow subsidiaries"
-  },
-  {
    "company": "ust",
    "measure": "total_income",
    "label": "Total income, UST-India (five group companies combined)",
@@ -281,6 +217,58 @@
    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
    "page": 1,
    "quote": "with revenues derived from both logistics services (~51%) and IT consultancy/services (~49%)"
+  },
+  {
+   "company": "ascendion",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 1320,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+   "page": null,
+   "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 1320"
+  },
+  {
+   "company": "ascendion",
+   "measure": "pat",
+   "label": "Reported profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 32.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+   "page": null,
+   "quote": "Reported Profit after tax (PAT) Rs crore 32.7"
+  },
+  {
+   "company": "ascendion",
+   "measure": "revenue_half_year",
+   "label": "Revenue, half year",
+   "period": "H1 FY2026 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 775,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+   "page": null,
+   "quote": "In the first half of fiscal 2026, the company achieved revenue of Rs 775 crore"
+  },
+  {
+   "company": "ascendion",
+   "measure": "operating_margin_half_year",
+   "label": "Operating margin, half year",
+   "period": "H1 FY2026 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 8.9,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+   "page": null,
+   "quote": "Operating margin improved to 8.9% in the first half of fiscal 2026 from less than 1% in the corresponding period of fiscal 2025"
   },
   {
    "company": "indium",
@@ -395,7 +383,7 @@
    "value": 43050.4,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
    "page": 4,
    "quote": "Operating income (Revenue from Operations) 40,206.3 43,050.4"
   },
@@ -408,7 +396,7 @@
    "value": 484.6,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
    "page": 4,
    "quote": "PAT 515.1 484.6"
   },
@@ -421,7 +409,7 @@
    "value": 1.8,
    "unit": "per cent",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
    "page": 2,
    "quote": "operating margins declined to 1.8% in FY2025 from 2.0% in FY2024 (3.1% in FY2023)"
   },
@@ -434,7 +422,7 @@
    "value": 72,
    "unit": "per cent",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139270",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
    "page": 2,
    "quote": "Apple, Hewlett-Packard (HP), Cisco, Lenovo and Dell collectively generating around 72% of revenues in FY2025"
   },
@@ -447,7 +435,7 @@
    "value": 1943.2,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146131",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146131",
    "page": 4,
    "quote": "Operating income 1,561.8 1,943.2"
   },
@@ -460,7 +448,7 @@
    "value": 263.1,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146131",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146131",
    "page": 4,
    "quote": "PAT 248.1 263.1"
   },
@@ -473,7 +461,7 @@
    "value": 150,
    "unit": "megawatts",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146131",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146131",
    "page": 2,
    "quote": "950-1,000 MW by FY2029 from 150 MW in FY2026"
   },
@@ -515,6 +503,45 @@
    "link": "https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Management-Discussion-And-Analysis.pdf",
    "page": 3,
    "quote": "Nxtra Data Limited (data centre arm) also reported strong 17% revenue growth led by capacity augmentation."
+  },
+  {
+   "company": "nxtra",
+   "measure": "operating_income",
+   "label": "Operating revenue",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 2434,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
+   "page": null,
+   "quote": "In fiscal 2026, the operating revenue grew ~18% to Rs 2,434 crore from Rs 2,079 crore in fiscal 2025"
+  },
+  {
+   "company": "nxtra",
+   "measure": "operating_margin",
+   "label": "Operating margin",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 40.3,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
+   "page": null,
+   "quote": "The operating margin remained healthy at 40.3% in fiscal 2026."
+  },
+  {
+   "company": "nxtra",
+   "measure": "pat",
+   "label": "Adjusted profit after tax",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 241,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
+   "page": null,
+   "quote": "Adjusted profit after tax (PAT) Rs crore 241 224"
   },
   {
    "company": "stt",

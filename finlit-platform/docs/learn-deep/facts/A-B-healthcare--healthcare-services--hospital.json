@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-B-healthcare--healthcare-services--hospital",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "yashoda",
@@ -41,7 +41,7 @@
      "private"
     ],
     "parent": null,
-    "what": "A family-run hospital group that operates three multispecialty hospitals in Hyderabad under the Yashoda brand, focused on tertiary and quaternary care.",
+    "what": "A family-run hospital group that operates four large multispecialty hospitals in Hyderabad under the Yashoda brand, focused on tertiary and quaternary care.",
     "aliases": [
      "Yashoda Healthcare Services Private Limited",
      "Yashoda Hospitals"
@@ -150,19 +150,6 @@
    }
   ],
   "figures": [
-   {
-    "company": "yashoda",
-    "measure": "revenue",
-    "label": "Total operating income, consolidated (CareEdge rationale on its then subsidiary Graviti Pharmaceuticals, 22 Dec 2023)",
-    "period": "FY2023",
-    "period_end": "2023-03-31",
-    "value": 1674,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202312141233_Graviti_Pharmaceuticals_Private_Limited.pdf",
-    "page": 2,
-    "quote": "For FY23, at consolidated level, the company reported total operating income (TOI) of ₹1,674 crore with PBILDT margin of about 29%."
-   },
    {
     "company": "cloudnine",
     "measure": "revenue",
@@ -513,6 +500,32 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
     "page": 4,
     "quote": "Brief Financials (₹ crore) (Consolidated) … March 31, 2024 (A) … PBILDT … 144.34"
+   },
+   {
+    "company": "yashoda",
+    "measure": "revenue",
+    "label": "Revenue, consolidated (Crisil Ratings)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 2146,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+    "page": null,
+    "quote": "Revenue | Rs crore | 2146 | 1667"
+   },
+   {
+    "company": "yashoda",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (Crisil Ratings)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 422,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YashodaHealthcareServicesPrivateLimited_April%2002_%202025_RR_365790.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) | Rs crore | 422 | 304"
    }
   ],
   "status": "ok",
