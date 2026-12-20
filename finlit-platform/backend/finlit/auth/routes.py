@@ -1329,7 +1329,23 @@ def feed_json(r: Any) -> Dict[str, Any]:
     from ..feed import topic_of
     return {"id": r["id"], "kind": r["kind"], "title": r["title"], "symbol": r["symbol"], "company": r["company"], "source": r["source"], "link": r["link"],
             "date": r["item_date"].isoformat(), "category": r["category"], "period": r["period"], "summary": r["summary"], "auto": r["auto"],
-            "topic": r["topic"] or topic_of(r["kind"], r["category"], r["title"]), "sentiment": _sentiment_json(r), "notScored": _not_scored_json(r)}
+            "topic": r["topic"] or topic_of(r["kind"], r["category"], r["title"]), "sentiment": _sentiment_json(r), "notScored": _not_scored_json(r),
+            **_line_json(r)}
+
+
+def _line_json(r: Any) -> Dict[str, Any]:
+    """Task #793 (plan C5): the filing's one-line summary and its kind, made by rules from its own text (finlit/filing_lines.py); a filing the job
+    has not reached yet gets the same line made now, so a line is never missing. Only exchange filings get one (news and calendar rows do not)."""
+    from ..feed import FILING_SOURCE
+    keys = set(r.keys()) if hasattr(r, "keys") else set()
+    if r["source"] != FILING_SOURCE:
+        return {}
+    line = r["line"] if "line" in keys else None
+    kind = r["line_kind"] if "line_kind" in keys else None
+    if not line:
+        from ..filing_lines import line_of
+        line, kind = line_of(r["category"], r["title"])
+    return {"line": line, "lineKind": kind}
 
 
 def _not_scored_json(r: Any) -> Optional[Dict[str, Any]]:
@@ -1393,7 +1409,7 @@ def _feed_filters(kind: str, symbol: str, q: str, filed: bool, topic: str, categ
     return where, args
 
 
-FEED_LIST_COLS = "id, kind, title, symbol, company, source, link, item_date, category, period, summary, auto, topic"   # what feed_json reads (never `lead`, the filing text)
+FEED_LIST_COLS = "id, kind, title, symbol, company, source, link, item_date, category, period, summary, auto, topic, line, line_kind"   # what feed_json reads (never `lead`, the filing text)
 FEED_KIND_NAMES = ("news", "result", "document")
 # Task #736: whether the item holds its own words now (a lead from the exchange or its PDF), without reading them: an item Not scored for want of
 # words whose lead has arrived since is read at the next news-sentiment run (sentiment.not_scored "pending"). A yes or no: the text is never sent.
