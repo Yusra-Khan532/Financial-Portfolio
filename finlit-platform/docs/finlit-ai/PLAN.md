@@ -327,8 +327,6 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] B1b our question vector live (F4 part 2): built (task #808): the document search uses our own bge-small question vector when there is no
   Perplexity key or the question-vector mode is local, under the memory switch OWN_QUERY_VECTORS (82 MB a worker, 3.8 ms a question, measured).
   Open: the switch on once the memory allows (one shared process after the bigger server); the mode to local at an equal weekly page hit
-- [ ] F4 part 3 our passage vectors: built (task #809): with the passage-vector mode local, doc-index sends nothing to Perplexity and the search
-  reads our vectors with our question vector. Open: switching the mode at an equal weekly page hit; then Perplexity's key removable (F8)
 - [ ] F4 = B5 our own re-ranker: built (task #800): a MiniLM-L6 cross-encoder (Apache-2.0, int8 ONNX in the image, 23 MB; +57 MB loaded, 30
   excerpts in 1.24 s on one thread, measured 18 Dec) reads the pool when the re-ranker's mode is local; the weekly retrieval test measures it
   (`local-reranked`, `own-local-reranked`) beside the Haiku reader. Open: the first weekly numbers; the live memory read with hostwatch; the mode
