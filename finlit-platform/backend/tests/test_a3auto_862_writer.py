@@ -163,3 +163,15 @@ def test_a_figure_in_a_sentence_about_another_company_and_the_wrong_direction_ar
     assert any("wrong direction" in w for w in deep_writer.attribution("Alpha Motors' shares rose {{c.A.ret_1y}} over the year.", slot))
     assert any("group's figure" in w for w in deep_writer.attribution("Alpha Motors earns {{g.median_roe}}.", slot))
     assert deep_writer.attribution("Alpha Motors earns {{c.A.roe}} against a median of {{g.median_roe}}.", slot) == []
+
+
+def test_names_with_a_digit_and_the_labels_years_are_not_figures_but_other_years_are():
+    slot = {"id": "x", "words": [0, 500], "handles": [{"id": "q.label", "text": "Jul–Sep 2026", "means": "q"},
+                                                       {"id": "p.quick.pol.1", "text": "18%", "means": "a"}, {"id": "p.quick.pol.5", "text": "18%", "means": "b"}]}
+    assert deep_writer.bare_figures("2/3-wheelers near their 52-week high in 2026.", ["Jul–Sep 2026"]) == []
+    assert deep_writer.bare_figures("Sales doubled since 2019.", ["Jul–Sep 2026"]) == ["2019."]
+    text, problems = deep_writer.bind("GST on small cars is 18%.", slot)
+    assert text == "GST on small cars is {{p.quick.pol.1}}." and problems == []          # the same pack figure twice: either handle
+    reg = handles.Registry(json.loads((FACTS / "A-I-automobile-and-auto-components--automobiles.json").read_text(encoding="utf-8")))
+    assert reg.check("Two-wheeler and 2/3-wheelers makers reported in 2026 near their 52-week highs.") == []
+    assert any("2019" in e for e in reg.check("They have grown since 2019."))
