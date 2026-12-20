@@ -1218,6 +1218,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_rw = sub.add_parser("learn-rewrites", help="results season (task #838, plan C3): --export writes a brief per flagged Full report for a writer; --import audits rewritten sections and publishes or holds each (finlit/learn/rewrites.py)")
     p_rw.add_argument("--export", metavar="DIR", help="write one brief (JSON) per flagged Full report into this folder")
     p_rw.add_argument("--import", dest="import_files", nargs="+", metavar="FILE", help="rewritten sections (JSON: one object or a list) to audit and publish or hold")
+    p_mb = sub.add_parser("member-brief", help="weekday mornings: each member's brief of what was filed and published about the companies they hold and follow, and trend alerts on holdings (task #831; finlit/brief/)")
+    p_mb.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
     p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows; UPI recorded as refused (task #826; finlit/altdata/)")
     p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi"), help="only this family (repeatable)")
     sub.add_parser("learn-tell-me", help="nightly, after learn-docs: tells each member, once, what changed in the Learn docs, companies and topics they follow (task #845, plan C4; finlit/learn/tellme.py)")
@@ -1391,6 +1393,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_od.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_od.add_argument("--task", default=None, help="only this offloaded task")
     p_od.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the NIGHT window too), or run the reduced version on the server now")
+    p_ow = sub.add_parser("own-writer", help="every 30 minutes: FinLit AI's own writer (task #814, plan F6; ask/ownwriter.py): in the NIGHT window the night's data packs of the most-asked questions (FinLit's data as the Free plan sees it, no outside AI), then the own-writer task sent to GitHub Actions (a small open model writes; every answer checked here before it is kept); the facts-only version when the runner did not deliver")
+    p_ow.add_argument("--max-minutes", type=float, default=15.0, help="stop reading packs after this many minutes")
+    p_ow.add_argument("--force", choices=("packs", "dispatch", "fallback"), default=None, help="read the packs now, send now, or store the facts-only version now")
     p_is = sub.add_parser("impact-stats", help="every 30 minutes on weekday nights: Global Desk factor statistics (Part 14a) and analogs and event studies (Part 14b); sends the factor-betas and analog-stats tasks to GitHub Actions (workflow_dispatch), expires a run past its deadline and, when the runner did not deliver, computes the reduced version on the server (factor-betas: the 35 sectors and the 100 largest companies; analog-stats: the 35 sectors; world/offload/factors.py and analogs.py; docs/WORLD.md Part 14)")
     p_is.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_is.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the night too), or run the reduced version on the server now")
@@ -1988,6 +1993,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
             return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
+        if args.cmd == "own-writer":
+            from .ask import ownwriter
+            from .mf import record_run
+            from .jobs.reasons import PARTIAL_EXIT
+            try:
+                result = await ownwriter.run(settings, store, max_minutes=args.max_minutes, force=args.force)
+            except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(json.dumps(result, default=str)[:3000])
+            return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
         if args.cmd == "impact-stats":
             from .world.offload import dispatch as offload_dispatch
             from .world.offload.factors import TASK as FACTOR_TASK
@@ -2397,6 +2413,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                         if res["issues"]:
                             out["issues"].append({"doc": it["doc_id"], "section": it["section_key"], "issues": res["issues"][:5]})
             print(json.dumps(out, default=str, ensure_ascii=False)[:6000])
+            return 0
+        if args.cmd == "member-brief":
+            from .brief import job as brief_job
+            from .mf import record_run
+            res = await brief_job.run(store, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
             return 0
         if args.cmd == "alt-data":
             from .altdata import job as alt_job

@@ -4,7 +4,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { OffloadAdmin, actionText, stateText, type OffloadRun, type OffloadView } from "./OffloadAdmin";
+import { OffloadAdmin, actionText, heldText, stateText, type OffloadRun, type OffloadView } from "./OffloadAdmin";
 import { bannerLines, type JobsStatus } from "../../lib/jobsStatus";
 
 const NOW = Date.now();
@@ -116,6 +116,15 @@ describe("Console > Data health > Offloaded work (Part 24)", () => {
     } finally {
       VIEW.tasks.pop();
     }
+  });
+
+  it("shows our own writer's answers (task #814): kept, dropped, packs sent to the model, and the facts-only version said plainly", () => {
+    const base = VIEW.tasks[0].results;
+    const r = { ...base, ownWriter: true as const, packs: 150, toWrite: 41, kept: 23, dropped: { unsupported: 9, untraced: 4 }, writer: "model" as const,
+      model: "Qwen/Qwen3-1.7B-GGUF@90862c4b9d27/Qwen3-1.7B-Q8_0.gguf", licence: "Apache-2.0", score: null, live: { ready: false, daysPassed: 0, daysNeeded: 14 } };
+    expect(heldText(r)).toMatch(/^23 answers kept · 13 dropped · 150 packs \(41 sent to the model\) · Data to 2026-12-04/);
+    expect(heldText({ ...r, writer: "facts" })).toContain("the server's facts-only version (no model)");
+    expect(heldText(base)).toMatch(/^2,140 companies/);
   });
 
   it("words states and actions plainly", () => {
