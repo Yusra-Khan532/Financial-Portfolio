@@ -380,6 +380,8 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     # task #845 (plan C4): "Since you last read": the sections rewritten or added and the What changed lines published since this member's last read
     from . import tellme
     since = await tellme.since(conn, ctx.user_id, d["doc_id"], view, {x["key"]: x["title"] for x in out["sections"]})
+    from . import highlights        # task #890 (A14, step b): the Key highlights box, built by code from the night's figures and facts
+    out["highlights"] = await highlights.for_doc(conn, d)
     if record and ctx.user_id:
         await conn.execute("""INSERT INTO doc_visit (member_id, doc_id, last_seen) VALUES ($1, $2, now())
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
