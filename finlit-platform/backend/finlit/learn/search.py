@@ -28,7 +28,8 @@ _STOP = {"what", "which", "who", "whom", "how", "why", "when", "where", "is", "a
 def query_vector(question: str) -> Tuple[Any, Optional[str]]:
     """The question's vector by our own model, with the model's version, when the website is set to make one (OWN_QUERY_VECTORS=on in the server's
     settings) and the model is in the image; else (None, None) and the search runs on keywords and companies. Off by default: the model adds about
-    80 MB to each website worker (measured, task #759), which waits for the larger server; the jobs make the vectors of the pieces meanwhile."""
+    80 MB to each website worker (measured, task #759). The route on the current 2 GB server is one shared int8 model loaded once for all workers
+    (task #898, docs/ASK-AI.md task #808); the jobs make the vectors of the pieces meanwhile."""
     if os.environ.get("OWN_QUERY_VECTORS", "off").strip().lower() != "on" or len((question or "").strip()) < 2:
         return None, None
     try:

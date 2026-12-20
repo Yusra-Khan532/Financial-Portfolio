@@ -104,10 +104,110 @@ BANKS = Industry(
     ),
 )
 
-INDUSTRIES: Tuple[Industry, ...] = (BANKS,)
+# ---------------------------------------------------------------------------------------------------- the next four (task #887, group 2)
+# Their KPIs are the measures task #763 already reads from presentations and calls (ask/kpis.py MEASURES), so the ids are those keys. None is in
+# a regulator's results format: each company chooses what it prints, so a blank is often the company's choice, and the reason says so.
+_OWN = "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+
+IT = Industry(
+    key="it", name="IT - Software",
+    levels=(("industry", "IT - Software"), ("basic_industry", "Computers - Software & Consulting"), ("basic_industry", "Software Products")),
+    note=("IT companies print their operating figures in the quarterly presentation, fact sheet or press release, each on its own definitions "
+          "(constant-currency growth over the quarter or the year; attrition over twelve months; utilisation with or without trainees)."),
+    kpis=(
+        Kpi("cc_growth", "Revenue growth in constant currency", "Revenue growth with currency moves taken out, over the quarter or the year, as "
+            "the company prints it.", "%", (DECK, CALL), "Growth from the business itself, not from the rupee or other currencies; the "
+            "company says whether it is over the quarter or the year.", _OWN + " Smaller companies that bill mostly in rupees often do not print it.",
+            sources=("cc_growth",)),
+        Kpi("deal_wins", "Deal wins (total contract value)", "Total contract value of the deals signed in the quarter.", "usd_mn", (DECK, CALL),
+            "Work signed for the coming years; companies count it differently (new deals only, or renewals too).",
+            _OWN + " Several companies print no deal value at all.", sources=("deal_wins",)),
+        Kpi("headcount", "Employees", "Total employees at the end of the quarter.", "count", (DECK, CALL, RESULTS),
+            "The size of the workforce; changes show hiring or cuts.", _OWN, sources=("headcount",)),
+        Kpi("attrition", "Attrition", "Employees who left over the last twelve months, as a % of employees.", "%", (DECK, CALL),
+            "How many people leave; companies print voluntary or total attrition, so the basis is read with the figure.", _OWN,
+            sources=("attrition",)),
+        Kpi("utilisation", "Utilisation", "Billed effort as a % of available effort, excluding trainees when both are printed.", "%", (DECK, CALL),
+            "How much of the workforce is on paid work.", _OWN + " Many companies stopped printing it.", sources=("utilisation",)),
+        Kpi("geo_north_america", "Revenue share: North America", "Share of revenue from North America (or the Americas, or the US).", "%",
+            (DECK,), "Where the revenue comes from.", _OWN, sources=("geo_north_america",)),
+        Kpi("geo_europe", "Revenue share: Europe", "Share of revenue from Europe, with the UK when printed together.", "%", (DECK,),
+            "Where the revenue comes from.", _OWN, sources=("geo_europe",)),
+        Kpi("geo_india", "Revenue share: India", "Share of revenue from India.", "%", (DECK,), "Where the revenue comes from.", _OWN,
+            sources=("geo_india",)),
+    ),
+)
+
+PHARMA = Industry(
+    key="pharma", name="Pharmaceuticals & Biotechnology",
+    levels=(("industry", "Pharmaceuticals & Biotechnology"), ("basic_industry", "Pharmaceuticals"), ("basic_industry", "Biotechnology")),
+    note=("Pharma companies print their market split and research figures in the presentation; the US filings (ANDAs) are counted by the "
+          "company, cumulatively or in the period, as it says."),
+    kpis=(
+        Kpi("us_revenue", "US revenue", "Revenue from the US (or North America) formulations in the quarter.", "cr", (DECK, CALL),
+            "The size of the US generics business.", _OWN + " A company with no US business has none.", sources=("us_revenue",)),
+        Kpi("india_revenue", "India revenue", "Revenue from India (branded generics or domestic formulations) in the quarter.", "cr", (DECK, CALL),
+            "The size of the India business.", _OWN, sources=("india_revenue",)),
+        Kpi("rnd_spend", "R&D spend", "Research and development expense in the quarter.", "cr", (DECK, CALL, RESULTS),
+            "Money spent on new products.", _OWN, sources=("rnd_spend",)),
+        Kpi("rnd_pct", "R&D spend, % of revenue", "Research and development expense as a % of revenue, as the company prints it.", "%",
+            (DECK, CALL), "Research spending against the size of the company.", _OWN, sources=("rnd_pct",)),
+        Kpi("anda_filed", "ANDAs filed", "Abbreviated new drug applications filed with the US FDA, cumulative or in the period as printed.", "count",
+            (DECK,), "The pipeline of US generic products.", _OWN + " Only companies selling generics in the US file ANDAs.",
+            sources=("anda_filed",)),
+        Kpi("anda_pending", "ANDAs pending approval", "ANDAs awaiting US FDA approval at the end of the quarter.", "count", (DECK,),
+            "US products still to be approved.", _OWN + " Only companies selling generics in the US file ANDAs.", sources=("anda_pending",)),
+    ),
+)
+
+CEMENT = Industry(
+    key="cement", name="Cement & Cement Products",
+    levels=(("industry", "Cement & Cement Products"), ("basic_industry", "Cement & Cement Products")),
+    note="Cement companies print volume, capacity and per-tonne figures in the presentation or press release, on their own basis (with or without clinker).",
+    kpis=(
+        Kpi("volume", "Sales volume", "Cement (and clinker, when printed together) sold in the quarter.", "mt", (DECK, CALL, RESULTS),
+            "How much the company sold.", _OWN, sources=("volume",)),
+        Kpi("capacity", "Installed capacity", "Installed cement grinding capacity at the end of the quarter.", "mtpa", (DECK, CALL),
+            "How much the plants can make in a year.", _OWN, sources=("capacity",)),
+        Kpi("ebitda_per_tonne", "EBITDA per tonne", "Operating profit (EBITDA) per tonne sold.", "rs_t", (DECK, CALL),
+            "Profit on each tonne; companies differ on whether other operating income is in.", _OWN, sources=("ebitda_per_tonne",)),
+        Kpi("realisation", "Realisation per tonne", "Net sales revenue per tonne sold.", "rs_t", (DECK, CALL),
+            "The price received for each tonne, after discounts.", _OWN, sources=("realisation",)),
+    ),
+)
+
+AUTOS = Industry(
+    key="autos", name="Automobiles",
+    levels=(("industry", "Automobiles"), ("basic_industry", "Passenger Cars & Utility Vehicles"), ("basic_industry", "2/3 Wheelers"),
+            ("basic_industry", "Auto Dealer")),
+    note=("Vehicle makers print quarterly volumes by segment in the presentation or press release (monthly sales reports are not in this "
+          "table); a segment the company does not make has no figure."),
+    kpis=(
+        Kpi("vol_total", "Vehicles sold", "Total vehicles sold in the quarter.", "units", (DECK, RESULTS, CALL), "How many vehicles the company sold.",
+            _OWN, sources=("vol_total",)),
+        Kpi("vol_pv", "Passenger vehicles sold", "Cars and utility vehicles sold in the quarter.", "units", (DECK, CALL), "Passenger vehicle sales.",
+            _OWN + " A company that makes no passenger vehicles has none.", sources=("vol_pv",)),
+        Kpi("vol_cv", "Commercial vehicles sold", "Commercial vehicles sold in the quarter.", "units", (DECK, CALL), "Commercial vehicle sales.",
+            _OWN + " A company that makes no commercial vehicles has none.", sources=("vol_cv",)),
+        Kpi("vol_2w", "Two-wheelers sold", "Motorcycles and scooters sold in the quarter.", "units", (DECK, CALL), "Two-wheeler sales.",
+            _OWN + " A company that makes no two-wheelers has none.", sources=("vol_2w",)),
+        Kpi("vol_3w", "Three-wheelers sold", "Three-wheelers sold in the quarter.", "units", (DECK, CALL), "Three-wheeler sales.",
+            _OWN + " A company that makes no three-wheelers has none.", sources=("vol_3w",)),
+        Kpi("vol_tractor", "Tractors sold", "Tractors sold in the quarter.", "units", (DECK, CALL), "Tractor sales.",
+            _OWN + " A company that makes no tractors has none.", sources=("vol_tractor",)),
+        Kpi("vol_export", "Vehicles exported", "Vehicles exported in the quarter.", "units", (DECK, CALL), "Sales outside India.", _OWN,
+            sources=("vol_export",)),
+        Kpi("asp", "Average selling price", "Revenue per vehicle, as the company prints it.", "rs", (DECK, CALL),
+            "The average price per vehicle; it moves with the mix of models.", _OWN, sources=("asp",)),
+        Kpi("ev_share", "Electric vehicles, share of volume", "Electric vehicles as a % of vehicles sold.", "%", (DECK, CALL),
+            "How much of the volume is electric.", _OWN, sources=("ev_share",)),
+    ),
+)
+
+INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
-PLANNED = ("IT - Software", "Pharmaceuticals & Biotechnology", "Cement & Cement Products", "Automobiles", "Insurance", "Finance (NBFC and housing "
+PLANNED = ("Insurance", "Finance (NBFC and housing "
            "finance)", "Power", "Telecommunication", "Metals & Mining", "Fast Moving Consumer Goods", "Chemicals", "Realty", "Capital Goods",
            "Airlines", "Hotels", "Retail")
 
