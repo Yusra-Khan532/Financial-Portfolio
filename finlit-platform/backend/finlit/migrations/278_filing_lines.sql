@@ -14,8 +14,3 @@ ALTER TABLE feed_items ADD COLUMN IF NOT EXISTS line_from_lead boolean;
 ALTER TABLE feed_items ADD COLUMN IF NOT EXISTS line_at timestamptz;
 -- The job's queue: filings still to be given a line (or by older rules), newest first; a partial index stays small once the backlog is done.
 CREATE INDEX IF NOT EXISTS feed_items_line_todo_idx ON feed_items (id DESC) WHERE line IS NULL AND source = 'Exchange filing';
-
--- Part 2 (task #793): BSE's own announcement list for the companies FinLit lists only on BSE (no NSE code), read by the filing-feed check through the
--- server's exchange relay when BSE refuses the server, each missing filing added to the feed (then given its line like any other). Off until the
--- team switches it on (Console > Data health > Feature switches).
-INSERT INTO feature_flags (name, enabled) VALUES ('filing_feed_bse', false) ON CONFLICT (name) DO NOTHING;
