@@ -946,6 +946,19 @@ async def admin_held(request: Request, ctx: Ctx = Depends(admin_ctx)):
     return _json(out, headers={"Cache-Control": "no-store"})
 
 
+# ------------------------------------------------------------------------------------------------------------------------ task #802 (plan C1)
+@admin.get("/facts")
+async def admin_facts(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Every doc's nightly facts as kept: when they were worked out, and the docs whose written figures moved (what moved, and since when), the
+    newest first: the list the rewrite step (C3) starts from."""
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT doc_id, level, grp, as_of, digest, moved, moved_at, made_at FROM doc_facts ORDER BY moved_at DESC NULLS LAST, doc_id")
+    out = [{"docId": r["doc_id"], "level": r["level"], "group": r["grp"], "asOf": r["as_of"].isoformat() if r["as_of"] else None,
+            "madeAt": r["made_at"].isoformat(), "movedAt": r["moved_at"].isoformat() if r["moved_at"] else None,
+            "moved": jsonx.loads(r["moved"]) if isinstance(r["moved"], (str, bytes)) else r["moved"]} for r in rows]
+    return _json({"docs": len(out), "moved": sum(1 for x in out if x["movedAt"]), "items": out}, headers={"Cache-Control": "no-store"})
+
+
 # ------------------------------------------------------------------------------------------------------------------------ task #845 (plan C4)
 class WatchIn(BaseModel):
     kind: str = Field(pattern=r"^(company|topic)$")

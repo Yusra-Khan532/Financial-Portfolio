@@ -640,6 +640,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
     app.include_router(__import__("finlit.learn.api", fromlist=["admin"]).admin)   # /api/admin/learn/versions: section versions and deep-report figures (task #764)
     app.include_router(__import__("finlit.unlisted.api", fromlist=["router"]).router)   # /api/unlisted/*: unlisted companies and their reported figures (task #806, FinLit AI A12b)
+    app.include_router(__import__("finlit.brokerlink", fromlist=["router"]).router)   # /api/me/broker/*: broker import, read-only (task #816, FinLit AI D14; switch broker_link)
     app.include_router(__import__("finlit.ask.learning", fromlist=["admin"]).admin)   # /api/admin/ai/learning: the learning loop's counts (task #821, FinLit AI D9)
     _kpis = __import__("finlit.ask.kpis", fromlist=["router"])
     app.include_router(_kpis.router)   # /api/kpis/company/{symbol}, /api/kpis/industry/{key}: industry KPIs from filings (task #763, FinLit AI A2)
@@ -662,6 +663,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from . import milestones as _ms
     app.include_router(_ms.router)   # /api/stocks/{symbol}/milestones: the company history timeline (task #496), before the generic section route too
     app.include_router(_ms.admin)   # /api/admin/milestones/*
+    from . import whatsapp as _wa
+    app.include_router(_wa.router)   # /api/whatsapp/hook (WAHA's webhook) and /api/me/whatsapp*: WhatsApp alerts for paid members (docs/WHATSAPP.md)
+    app.include_router(_wa.admin)    # /api/admin/whatsapp*: Console > WhatsApp
     from . import newsjournal as _nj
     app.include_router(_nj.router)   # /api/news-journal: the FinLit News Journal, world and market news written by the team (task #535)
     app.include_router(_nj.admin)   # /api/admin/news-journal*
@@ -1280,6 +1284,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ask.check", fromlist=["admin"]).admin)   # /api/admin/ask-check: the Answer check (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.engine", fromlist=["admin"]).admin)   # /api/admin/ask-engine: Claude, ChatGPT or both (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.scorecard", fromlist=["admin"]).admin)   # /api/admin/ai-scorecard: the FinLit AI plan's eight measures (task #761)
+    app.include_router(__import__("finlit.research", fromlist=["router"]).router)   # /api/research: research on demand, no outside model (task #804, D5)
     app.include_router(__import__("finlit.world.local_lines", fromlist=["admin"]).admin)   # /api/admin/world-local: plan F3's world one-liners measure (task #852)
     app.include_router(__import__("finlit.connections", fromlist=["router"]).router)   # /api/connections: the connection map (task #811, D4)
     app.include_router(__import__("finlit.ai_modes", fromlist=["admin"]).admin)   # /api/admin/ai-modes: outside / local / off per AI feature (task #794, F2)

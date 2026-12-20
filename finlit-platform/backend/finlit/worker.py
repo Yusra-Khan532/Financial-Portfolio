@@ -1139,6 +1139,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_probe.add_argument("symbol", nargs="?", default="RELIANCE")
     p_alerts = sub.add_parser("check-alerts", help="evaluate members' alerts and watchlist targets; notify in the app and by email")
     p_alerts.add_argument("--kind", choices=["live", "daily", "all"], default="all", help="live: price metrics (market hours); daily: the rest (evenings)")
+    sub.add_parser("send-whatsapp", help="send members' fresh alerts on WhatsApp (opted-in paid members only; needs WAHA_URL)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
     p_q = sub.add_parser("refresh-quotes")
@@ -1248,6 +1249,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
+    p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
+    p_la.add_argument("--max-minutes", type=float, default=15.0, help="start no new document after this many minutes")
+    p_la.add_argument("--limit", type=int, default=400, help="documents written in this run")
     p_fl = sub.add_parser("filing-lines", help="a line for every filing (task #793, FinLit AI plan C5; finlit/filing_lines.py): kind and one-line summary by rules, newest first")
     p_fl.add_argument("--max-minutes", type=float, default=6.0, help="stop after this many minutes; the next run continues")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
@@ -1593,6 +1597,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             else:
                 from .digest import send_digests
                 print(await send_digests(store.pool, mailer, settings.public_site_url), "digests sent")
+            return 0
+        if args.cmd == "send-whatsapp":
+            from . import whatsapp as wa
+            if not wa.enabled():
+                print({"status": "not_configured", "detail": "WAHA_URL / WAHA_API_KEY are not set"})
+                return 0
+            out = await wa.send_pending(store.pool, settings.public_site_url)
+            out["pruned"] = await wa.prune(store.pool)
+            print(out)
             return 0
         if args.cmd == "check-alerts":
             from .alerts import check_alerts
@@ -2492,6 +2505,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
             await record_run(store, args.cmd, {k: v for k, v in res.items() if k != "summary"} | {"verdict": res["summary"]["verdict"].get("state")})
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "write-local-articles":
+            from .ask import articles_local
+            from .mf import record_run
+            try:
+                res = await articles_local.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
         if args.cmd == "filing-lines":

@@ -404,6 +404,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "lab-scanner": "deadline: no new batch of stocks after --max-minutes 12 (limit 16); what it checked is stored with a 'stopped early after N of M stocks' note; stored candles only; measured 26 s and 229 MB at its peak for 2,300 stocks on one core",
     "alerts-flag": "fixed: one flag in Redis; measured about 4 s",
     "alerts-daily": "fixed: members' own alerts only; measured about 4 s",
+    "whatsapp-send": "fixed: opted-in paid members only, one message each a run with a random 3 to 8 s gap, at most WHATSAPP_MEMBER_DAILY a member and WHATSAPP_DAILY_CAP in all a day; one WAHA call a member",
     "screens": "fixed: members' saved screens only; measured about 2 s",
     "digest": "fixed: members who switched the digest on; measured about 6 s",
     "scores-live": "deadline: stops itself at --max-minutes; at most RT_PRISM_PER_RUN companies a run, what is left stays queued",
@@ -514,6 +515,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             windows=(W("MORNING", 4), W("AFTER_CLOSE", 4), W("NIGHT", 4)), what="refreshes the 'any member alert exists' flag"),
         Job("alerts-daily", ("check-alerts", "--kind", "daily"), priority=9, max_runtime_min=10, weight_mb=80, honours_pause=False, stall_min=10,
             daily_at=(19, 10), day_rule=_weekdays, sla=Sla("hours", 80), catchup=False, what="daily member alerts, weekdays after the close"),
+        Job("whatsapp-send", ("send-whatsapp",), priority=6, max_runtime_min=10, weight_mb=60, honours_pause=False, stall_min=10,
+            interval_min=5, active_hours=(7, 23), sla=Sla("none"), catchup=False, gate=Gate("WAHA_URL", "WhatsApp is not set up (WAHA_URL empty; docs/WHATSAPP.md)", kind="set"),
+            what="forwards members' fresh alerts to WhatsApp (opted-in paid members; batched, paced and capped)"),
         Job("screens", ("check-screens",), priority=9, max_runtime_min=15, weight_mb=80, windows=(W("MORNING", 20),), day_rule=_weekdays,
             sla=Sla("hours", 80), catchup=False, what="emails members when a company newly matches a saved screen"),
         Job("digest", ("send-digest",), priority=9, max_runtime_min=15, weight_mb=80, daily_at=(19, 10), day_rule=_sunday, sla=Sla("hours", 192),
@@ -750,6 +754,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "source with when it was first seen; counts, companies and delay from the exchange's time per day and source, what one source "
                  "has that the other has not, and the verdict on switching Announcements (the team switches it in Console > Data source); "
                  "every hour 16:00 to 02:00 IST and at 08:00 (/api/jobs/filing-feed)"),
+        # FinLit AI plan F3 (local modes): each kept document's article from its own sentences by rules, no outside model, compared with the
+        # model's article of the same document; database and regular expressions only; at most 40 documents a run in market hours
+        Job("doc-articles-local", ("write-local-articles", "--max-minutes", "15", "--limit", "400"), cls="light", priority=63, max_runtime_min=25,
+            weight_mb=200, stall_min=15, interval_min=60, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5, probe="doc-articles-local",
+            min_gap_min=30,
+            what="Filing articles without an outside model (docs/finlit-ai/PLAN.md F3): each kept document's article written from its own "
+                 "sentences by section cues and checked like the model's (quote on its page, figures printed there), compared with the model's "
+                 "article of the same document; FinLit AI reads it only where no model article exists"),
         # task #793 (FinLit AI plan C5): a line for every filing, by rules alone (no model); database and regular expressions only, every 15
         # minutes so a new filing has its line within the hour; in market hours at most filing_lines.MARKET_LIMIT lines a run
         Job("filing-lines", ("filing-lines", "--max-minutes", "6"), cls="light", priority=56, max_runtime_min=12, weight_mb=150, stall_min=10,

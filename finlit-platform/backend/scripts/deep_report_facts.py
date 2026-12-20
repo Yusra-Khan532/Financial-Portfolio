@@ -195,6 +195,20 @@ def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional
             "companies": rows, "rule": "Each figure is the company's own, from the document and page given with it; quote it with its period and source."}
 
 
+def unlisted_of(doc_id: str) -> Dict[str, Any]:
+    """Task #792 (plan A12a): the industry's unlisted players from their checked, source-cited file (docs/learn-deep/unlisted/<doc_id>.json),
+    each figure with its period, link, page and exact quote; never a price figure. Without a file, the reason, so the report says it."""
+    from finlit.learn import unlisted
+    data = unlisted.load(doc_id)
+    if not data:
+        return {"status": f"no unlisted file yet (docs/learn-deep/unlisted/{doc_id}.json)", "companies": [], "figures": []}
+    errors = unlisted.validate(data)
+    if errors:
+        raise SystemExit("unlisted file refused: " + "; ".join(errors[:5]))
+    return dict(data, status="ok", rule="Unlisted companies: reported figures only, each with its period and source; never a market value, "
+                                        "P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live.")
+
+
 def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) -> Dict[str, Any]:
     from finlit.learn import figures, groups, measures, tree
     d = tree.by_id().get(doc_id)
@@ -222,6 +236,11 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         rows = list(now_rows.values())
     twice = measures.listed_twice(rows)        # task #776: one company under its BSE code and its NSE symbol (same ISIN) counts once
     rows = [r for r in rows if r["symbol"] not in twice]
+    no_longer = measures.gone(r["symbol"] for r in rows)       # A3 batch 1: a listing left after a merger is not a company of the group
+    if prices_from:     # task #817: the old file's companies were already filtered; its record of the listings left out carries over
+        seen = {e["symbol"] for e in no_longer}
+        no_longer += [e for e in (old.get("aggregate") or {}).get("no_longer_listed") or [] if e.get("symbol") not in seen]
+    rows = [r for r in rows if r["symbol"] not in {e["symbol"] for e in no_longer}]
     rows.sort(key=lambda r: -(r.get("market_cap") or 0))
     cols = ("symbol", "isin", "name", "market_cap", "pe", "pb", "roe", "roce", "dividend_yield", "debt_to_equity", "sales_cagr", "profit_cagr",
             "operating_margin", "return_1y", "ret_3m", "ret_6m", "pct_from_high", "sector")
@@ -254,6 +273,10 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                             for k, v in sorted(twice.items())],
            "companies": grp["companies"], "companies_100cr_plus": grp["companies_100cr_plus"], "total_value_cr": total, "total_value_text": inr(total),
            "top5_share_pct": grp["top5_share_pct"], "top10_share_pct": grp["top10_share_pct"]}
+    if no_longer:
+        agg["no_longer_listed"] = no_longer
+        agg["no_longer_listed_rule"] = ("These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, "
+                                        "median and sum; the method names them with the source.")
     overlap = measures.left_out(c["symbol"] for c in companies)
     if overlap:
         agg.update({"total_value_cr_with_overlap": gross, "total_value_text_with_overlap": inr(gross), "overlap": overlap,
@@ -374,7 +397,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                       "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly "
                               "figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."},
             "measures": measures.of_group(c.get("cls_industry") for c in companies) if g["level"] in ("macro", "sector") else measures.of(industry),
-            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies]), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
+            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies]),
+            "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
 def main() -> None:
