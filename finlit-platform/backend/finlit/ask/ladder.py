@@ -1,0 +1,368 @@
+"""Task #771 (FinLit AI plan B7, the owner 18 Dec 2026: "I don't want any kind of ways that our model fails or our model didn't work, our model
+didn't answer"): no question asked of FinLit AI ends in an error, a blank or "could not answer".
+
+The fallback ladder (docs/ASK-AI.md "Never a dead end"). Each rung is tried only when the one above gave nothing the member can use:
+
+  1. engine     the engine the Console's switch chose (ask/engine.py)
+  2. standin    the next engine of the fallback order: after a provider error, a refusal with no text, an empty answer, or a failure after the
+                first words (the half answer is cleared and the stand-in writes it whole; never a half answer with an error under it). With no
+                stand-in, a passing fault (busy, connection, timeout, 5xx) is retried once on the same engine after a short pause ("retry").
+  3. data       an answer without a model, from FinLit's own data: the B3 answer cards when they are in (`card_hook`), else the figures this
+                answer already read (the company cards, the Learn pieces), each with its source and date, else a few quick reads made now
+                (the companies the question names, FinLit Learn's pieces on its words); never an outside API
+  4. have       "what FinLit has on this": says what is missing and why, and the FinLit pages that hold the nearest figures
+  5. none       a real dead end (the scorecard's target is 0; only when even rung 4 could not be put together)
+
+Every failure and every rung used is counted, a day at a time (Redis `ask:failed:<day>`, India time, kept 120 days; reasons and rungs only,
+never a member's words or id), shown as the "Unanswered" row of the scorecard (ask/scorecard.py). A refused API key raises an alert in the
+team's bell (jobs/alerts.Notifier, at most once per 6 hours per engine). Describe, never advise: every line of a no-model answer is checked
+with the same advice check as a written answer, and the figures are FinLit's own, never worked out or invented.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import re
+import time
+from datetime import datetime
+from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
+
+log = logging.getLogger("finlit.ask.ladder")
+
+FAILED_KEY = "ask:failed:{day}"
+KEEP_DAYS = 120
+RUNGS = ("standin", "retry", "data", "have", "none")
+# Why an answer did not come from the first engine as asked. Each is a field of ask:failed:<day> ("reason:<code>").
+REASONS = {
+    "busy": "the provider was busy (rate limit)",
+    "key_refused": "the provider refused the API key",
+    "unreachable": "the provider could not be reached or timed out",
+    "refused_request": "the provider refused the request (400)",
+    "provider_status": "the provider answered with an error status",
+    "failed": "an error inside FinLit while putting the answer together",
+    "declined": "the model declined with no text",
+    "slow": "time ran out before any word",
+    "ran_out": "time ran out; FinLit AI said what it had read",
+    "empty": "the model wrote nothing",
+    "unfit": "the summary was not a short stance twice",
+    "after_words": "the engine failed after its first words",
+    "no_key": "no engine has an API key",
+    "withdrawn": "the answer read like advice and was withdrawn",
+    "withheld": "a Global Desk answer failed the desk's wording check",
+    "allowance_used": "the month's questions were used up",
+    "free_plan": "the plan has no written answers",
+    "redis_down": "Redis did not answer (the per-minute limit let the question through)",
+    "db_down": "Postgres did not answer (the allowance is settled later)",
+}
+FALLBACK_SECONDS = 12.0          # the whole no-model rung (its quick reads included) finishes within this
+RETRY_PAUSE = 1.5                # the pause before the same engine is asked once more (a passing fault, no stand-in)
+ALERT_EVERY = 6 * 3600           # a refused key raises the alert at most this often per engine (the Notifier also de-duplicates)
+CARD_READS = 2                   # companies read for a no-model answer when nothing was read yet
+PIECES = 3                       # FinLit Learn pieces in a no-model answer
+TEXT_WORDS = 70                  # words of one Learn piece shown
+DATA_INTRO = "FinLit AI could not write a full answer just now, so here is what FinLit's own data shows on this, each with its source:"
+DATA_INTRO_NO_MODEL = "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):"
+HAVE_INTRO = "FinLit does not hold a figure that answers this directly"
+ALLOWANCE_NOTE = ("You have used all {cap} FinLit AI questions of your plan this month; they renew on {renews}. This answer comes from FinLit's own "
+                  "data, without a written answer, and did not use a question.")
+FREE_NOTE = ("Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The "
+             "listed questions answer at once on every plan.")
+FACTS_AFTER_WITHDRAWN = "The figures FinLit read for this question, to judge for yourself:"
+
+# The B3 answer cards (docs/finlit-ai/PLAN.md B3, built in parallel): `card_hook` is set by that module when it is in, as
+# async (gw, question, symbol, reads) -> {"text", "tools"?, "calls"?, "pages"?} or None. Until then the minimal answer below is used.
+CardHook = Callable[..., Awaitable[Optional[Dict[str, Any]]]]
+card_hook: Optional[CardHook] = None
+
+
+def _today(tz) -> str:
+    return datetime.now(tz).date().isoformat()
+
+
+def reason_of(exc: BaseException) -> str:
+    """The reason code of a provider or internal error. Named by class name, so the SDKs need not be loaded to tell them apart."""
+    names = {c.__name__ for c in type(exc).__mro__}
+    if "RateLimitError" in names:
+        return "busy"
+    if "AuthenticationError" in names or "PermissionDeniedError" in names:
+        return "key_refused"
+    if names & {"APIConnectionError", "APITimeoutError", "TimeoutError", "ConnectError", "ReadTimeout"}:
+        return "unreachable"
+    if "BadRequestError" in names:
+        return "refused_request"
+    if "APIStatusError" in names or "InternalServerError" in names:
+        return "provider_status"
+    return "failed"
+
+
+TRANSIENT = ("busy", "unreachable", "provider_status")
+
+
+async def count(redis: Any, reason: str, rung: str, tz: Any = None, checking: bool = False) -> None:
+    """One failure (its reason) and the rung that answered instead, in today's ask:failed:<day> (India time). Test questions and the drill are
+    not counted here (the drill keeps its own record). Never breaks an answer."""
+    if checking or redis is None:
+        return
+    try:
+        from .service import IST
+        k = FAILED_KEY.format(day=_today(tz or IST))
+        async with redis.pipeline(transaction=False) as p:
+            p.hincrby(k, "total", 1)
+            p.hincrby(k, f"reason:{reason if reason in REASONS else 'failed'}", 1)
+            p.hincrby(k, f"rung:{rung if rung in RUNGS else 'none'}", 1)
+            p.expire(k, KEEP_DAYS * 86400)
+            await p.execute()
+    except Exception:   # nosec B110 - a counter must never break an answer
+        pass
+
+
+async def totals(redis: Any, days: Sequence[str]) -> Tuple[Dict[str, int], int]:
+    """The failure counts of these days added up, and how many of the days had a record."""
+    out: Dict[str, int] = {}
+    seen = 0
+    for d in days:
+        h = await redis.hgetall(FAILED_KEY.format(day=d))
+        if not h:
+            continue
+        seen += 1
+        for k, v in h.items():
+            k = k.decode() if isinstance(k, bytes) else str(k)
+            out[k] = out.get(k, 0) + int(v)
+    return out, seen
+
+
+async def alert_key_refused(store: Any, engine: str) -> None:
+    """A refused API key is a real alert in the team's bell (jobs/alerts.Notifier: every administrator, linking to /console), at most once every
+    6 hours per engine (a Redis mark; without Redis the Notifier's own de-duplication still holds). Never raises; run in the background."""
+    name = {"openai": "OpenAI", "perplexity": "Perplexity"}.get(engine, "Anthropic")
+    try:
+        redis = getattr(store, "redis", None)
+        if redis is not None:
+            try:
+                if not await redis.set(f"ask:alert:key:{engine}", "1", ex=ALERT_EVERY, nx=True):
+                    return
+            except Exception:   # nosec B110 - Redis down: the Notifier below still de-duplicates by its own table
+                pass
+        from ..jobs.alerts import Notifier
+        await Notifier(store.pool, None, redis).alert(
+            f"ask:key_refused:{engine}", f"FinLit AI: the {name} API key was refused",
+            f"The {name} API refused FinLit's key just now (authentication). FinLit AI answered from another engine or from FinLit's own data "
+            f"meanwhile. Check {name.upper() if engine != 'claude' else 'ANTHROPIC'}_API_KEY in /opt/finlit/.env.aws and the provider's dashboard "
+            "(credit, key revoked).")
+    except Exception:
+        log.warning("ask: the refused-key alert could not be raised", exc_info=True)
+
+
+# ---------------------------------------------------------------------------------------------------- the no-model answer
+def _num(x: Any) -> Optional[float]:
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if v == v and v not in (float("inf"), float("-inf")) else None
+
+
+def _fmt(v: float) -> str:
+    return f"{v:,.2f}".rstrip("0").rstrip(".") if abs(v) < 1000 else f"{v:,.0f}"
+
+
+def _env(text: Any) -> Optional[Dict[str, Any]]:
+    """A tool result's envelope (ask/tools.run: {"tool", "data", "source", "asOf", ...}), or None."""
+    if isinstance(text, list):          # a tool_result content given as blocks
+        text = "".join(b.get("text", "") if isinstance(b, dict) else str(getattr(b, "text", "")) for b in text)
+    if not isinstance(text, str) or not text.startswith("{"):
+        return None
+    try:
+        env = json.loads(text)
+    except ValueError:
+        return None
+    return env if isinstance(env, dict) else None
+
+
+def _day(x: Any) -> Optional[str]:
+    s = str(x or "")[:10]
+    return s if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s) else None
+
+
+def card_lines(data: Dict[str, Any], as_of: Any = None) -> List[str]:
+    """A company card (get_company_card's data) as plain lines, every figure FinLit's own with its period. Pure: tested."""
+    sym = str(data.get("symbol") or "").upper()
+    prof = data.get("profile") if isinstance(data.get("profile"), dict) else {}
+    tax = data.get("classification") if isinstance(data.get("classification"), dict) else {}
+    name = prof.get("name") or prof.get("companyName") or sym
+    where = " · ".join(str(x) for x in (tax.get("sector") or prof.get("sector"), tax.get("industry") or prof.get("industry")) if x)
+    out = [f"**{name}** ({sym})" + (f", {where}" if where else "")]
+    q = data.get("quote") if isinstance(data.get("quote"), dict) else {}
+    price = _num(q.get("price"))
+    if price:
+        chg = _num(q.get("changePct") if q.get("changePct") is not None else q.get("pChange"))
+        day = _day(q.get("asOf"))
+        out.append(f"- Price: ₹{_fmt(price)}" + (f" ({chg:+.2f}% on the day)" if chg is not None else "") + (f", as of {day}" if day else ""))
+    r52 = data.get("range52") if isinstance(data.get("range52"), dict) else {}
+    hi, lo = _num(r52.get("high")), _num(r52.get("low"))
+    if hi and lo:
+        out.append(f"- 52-week range: ₹{_fmt(lo)} to ₹{_fmt(hi)}")
+    metrics = [m for m in (data.get("keyMetrics") or []) if isinstance(m, dict) and _num(m.get("value")) is not None][:8]
+    if metrics:
+        parts = []
+        for m in metrics:
+            unit = str(m.get("unit") or "")
+            v = _fmt(_num(m["value"]) or 0.0)
+            val = f"{v}%" if unit == "%" else f"₹{v} Cr" if unit in ("Cr", "₹ Cr", "crore") else f"{v}{(' ' + unit) if unit and unit not in ('x',) else ('x' if unit == 'x' else '')}"
+            parts.append(f"{m.get('label') or m.get('key')} {val}" + (f" ({m['period']})" if m.get("period") else ""))
+        out.append("- Key figures: " + "; ".join(parts))
+    rets = [r for r in (data.get("returns") or []) if isinstance(r, dict) and _num(r.get("price")) is not None][:5]
+    if rets:
+        out.append("- Price returns: " + "; ".join(f"{r.get('period')} {_num(r['price']):+.1f}%" for r in rets))
+    prism = data.get("finlitPrism") if isinstance(data.get("finlitPrism"), dict) else {}
+    score = _num(prism.get("score") if prism.get("score") is not None else prism.get("final"))
+    if score is not None and prism.get("label"):
+        out.append(f"- FinLit Prism: {_fmt(score)} of 100 ({prism['label']})")
+    day = _day(as_of)
+    out.append(f"Source: FinLit's {sym} company page (finlitventures.com/stocks/{sym})" + (f", as of {day}" if day else "") + ".")
+    return out if len(out) > 2 else []
+
+
+_WORD = re.compile(r"[a-z][a-z0-9&-]{3,}")
+_COMMON = {"what", "which", "when", "where", "does", "about", "with", "from", "that", "this", "have", "will", "there", "their", "much", "many",
+           "company", "companies", "india", "indian", "today", "latest", "outlook", "explain", "tell"}
+
+
+def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
+    """The pieces in order of how many of the question's own words their document and heading carry (the search's order kept among equals);
+    a piece whose title shares none of them goes last. Pure: tested."""
+    words = {w for w in _WORD.findall((question or "").lower()) if w not in _COMMON}
+
+    def hits(p: Dict[str, Any]) -> int:
+        title = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''}".lower()
+        return sum(1 for w in words if w in title)
+    return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
+
+
+def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
+    """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
+    out: List[str] = []
+    for p in on_topic(pieces, question)[:PIECES]:
+        if not isinstance(p, dict) or not str(p.get("text") or "").strip():
+            continue
+        words = str(p["text"]).split()
+        text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "")
+        cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
+        link = str(p.get("link") or "")
+        out.append(f"- {text} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
+    return out
+
+
+def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "") -> Tuple[List[str], List[Tuple[str, Dict[str, Any]]]]:
+    """The readable facts of what an answer read (memory.tool_results_of), and the reads they came from. Company cards and Learn pieces (also
+    inside a document search) become lines; other reads are left to their page links. Pure: tested."""
+    lines: List[str] = []
+    used: List[Tuple[str, Dict[str, Any]]] = []
+    seen_cards: set = set()
+    for name, args, text in reads:
+        env = _env(text)
+        if not env or not isinstance(env.get("data"), dict):
+            continue
+        data = env["data"]
+        if name == "get_company_card" and str(data.get("symbol") or "") not in seen_cards:
+            got = card_lines(data, env.get("asOf"))
+            if got:
+                seen_cards.add(str(data.get("symbol") or ""))
+                lines += ([""] if lines else []) + got
+                used.append((name, args))
+        elif name == "search_documents" and isinstance(data.get("learn"), list):
+            got = piece_lines(data["learn"], question or str((args or {}).get("query") or ""))
+            if got:
+                lines += ([""] if lines else []) + ["From FinLit Learn:"] + got
+                used.append((name, args))
+    return lines, used
+
+
+def describe_only(lines: List[str]) -> List[str]:
+    """Every line passes the same advice check as a written answer (service.reads_like_advice); a line that does not is left out."""
+    from .service import reads_like_advice
+    return [x for x in lines if not x.strip() or not reads_like_advice(x)]
+
+
+def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, str]]]:
+    """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
+    with the nearest figures (the companies named, the pages the question's words point to, Learn). Never empty. Pure: tested."""
+    from . import site_pages
+    links: List[Dict[str, str]] = []
+    for s in list(dict.fromkeys(x.upper() for x in named if x))[:3]:
+        links.append({"to": f"/stocks/{s}", "label": f"{s} company report"})
+    for p in site_pages.pages_for(question, 3):
+        to = site_pages.link_of(p, {})
+        if not any(x["to"] == to for x in links):
+            links.append({"to": to, "label": p.title})
+    if not any(x["to"].startswith("/learn") for x in links):
+        links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
+    lines = [f"{HAVE_INTRO}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed. "
+             "The nearest figures FinLit has are on these pages:"]
+    lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
+    lines.append("Ask again in a few minutes for a full written answer, or ask about one company, one figure or one period.")
+    return "\n".join(lines), links
+
+
+async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
+    """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
+    question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
+    from . import tools as T
+    jobs: List[Tuple[str, Dict[str, Any], Awaitable[Any]]] = []
+    for s in list(dict.fromkeys(x.upper() for x in named if x))[:CARD_READS]:
+        jobs.append(("get_company_card", {"symbol": s}, T.run(gw, "get_company_card", {"symbol": s})))
+
+    async def pieces() -> Dict[str, Any]:
+        got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
+        return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
+    if len(question.strip()) >= 2 and hasattr(gw, "json"):
+        jobs.append(("search_documents", {"query": question[:200]}, pieces()))
+    if not jobs:
+        return []
+    tasks = [asyncio.ensure_future(j) for _, _, j in jobs]
+    done, pending = await asyncio.wait(tasks, timeout=max(0.5, until - time.monotonic()))
+    for p in pending:
+        p.cancel()
+    out: List[Tuple[str, Dict[str, Any], Any]] = []
+    for (name, args, _), t in zip(jobs, tasks):
+        if t in done and not t.cancelled() and t.exception() is None:
+            r = t.result()
+            if isinstance(r, dict) and not r.get("error"):
+                out.append((name, args, r.get("text")))
+    return out
+
+
+async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
+                   reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
+                   read_more: bool = True) -> Dict[str, Any]:
+    """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty."""
+    until = time.monotonic() + seconds
+    who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    try:
+        if card_hook is not None:                  # B3: the answer cards, when they are in
+            try:
+                got = await asyncio.wait_for(card_hook(gw, question, symbol, list(reads)), timeout=max(0.5, until - time.monotonic()))
+            except Exception:
+                log.warning("ask ladder: the answer card could not be made", exc_info=True)
+                got = None
+            if isinstance(got, dict) and str(got.get("text") or "").strip():
+                return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []), "tools": list(got.get("tools") or []),
+                        "pages": list(got.get("pages") or [])}
+        lines, used = facts_of(reads, question)
+        quick = False
+        if not lines and read_more and gw is not None:
+            more = await _quick_reads(gw, question, who, until)
+            lines, used = facts_of(more, question)
+            quick = True
+        lines = describe_only(lines)
+        if any(x.strip() and not x.startswith(("Source:", "From FinLit Learn:")) for x in lines):
+            from . import pages as P
+            links = P.page_links(used) if used else []
+            if quick:              # only Learn was searched here, never the filings: no "documents" link
+                links = [x for x in links if x.get("to") != "/documents"]
+            return {"rung": "data", "text": "\n".join([intro, ""] + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
+    except Exception:
+        log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
+    text, links = have_text(question, who)
+    return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}

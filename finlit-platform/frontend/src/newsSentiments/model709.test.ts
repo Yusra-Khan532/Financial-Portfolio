@@ -2,7 +2,6 @@
 // the filings loaded, the empty states, the day groups and the tone tape's fit.
 import { describe, expect, it } from "vitest";
 import type { FeedItem } from "../lib/feed";
-import { useDigest } from "./useDigest";
 import { ANNOUNCEMENT_TYPES, DOCS_LABEL, QUICK_VIEWS, byTone, countByTone, countByType, dayLabel, emptyText, feedCountText, fromFeed, fromOf, groupByDay, loadedLine,
   spanWords, tapeFit, tickerOf, typeCountsOf, viewOn, type NsItem } from "./model";
 
@@ -98,5 +97,4 @@ describe("task #709: days, the ticker, the tape and the empty states", () => {
     expect(emptyText({ ...base, toneOn: true, more: true })).toBe("No filing of this tone among those loaded. Load older filings, or pick another tone.");
     expect(emptyText({ ...base, filtered: true })).toBe("No filings match these filters.");
   });
-  it("Play digest's hook is exported for the page (stepping is checked on the page)", () => { expect(typeof useDigest).toBe("function"); });
 });

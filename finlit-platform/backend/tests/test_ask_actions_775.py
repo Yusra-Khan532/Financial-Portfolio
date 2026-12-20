@@ -219,7 +219,8 @@ async def test_the_free_plan_gets_actions_too_but_no_written_answers(app):  # no
     m = await signed_in(app, "act775free@example.com")
     r, ev = await ask(m, "remove Wipro from my watchlist")
     assert r.status_code == 200 and dict(ev)["action"]["kind"] == "watch_remove"
-    assert (await ask(m, "What is ROCE?"))[0].status_code == 403                          # written answers stay on the paid plans
+    r2, ev2 = await ask(m, "What is ROCE?")                                                # written answers stay on the paid plans: task #771,
+    assert r2.status_code == 200 and ev2[-1][1]["engine"] == "finlit-data" and ev2[-1][1]["upgrade"] is True   # FinLit's data, no model
     await m.aclose()
 
 

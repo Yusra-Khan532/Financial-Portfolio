@@ -22,8 +22,9 @@ const FIRST = 6;   // task #328 (developer file 27, change 7): six shown first (
 const safe = (link: string | null) => (link && /^https?:\/\//.test(link) ? link : null);
 const shortName = (n: string) => n.replace(/\s+(Ltd\.?|Limited)$/i, "").trim();
 
-/** The Company timeline's address for a company (task #470). */
-export const timelineHref = (symbol: string) => `/timeline/${encodeURIComponent(symbol.toUpperCase())}`;
+/** The company's filings on News & filings (task #470's Company timeline; task #752: News sentiments merged into /news, the last 90 days of the
+ *  company's filings with its own filings section below). */
+export const timelineHref = (symbol: string) => `/news?co=${encodeURIComponent(symbol.toUpperCase())}&range=90`;
 
 /** Task #470: the report's News and filings section is now a pointer: how many filings are held and the newest one's date, and a button that opens the
  *  Company timeline for the same company, where the filings, their filters, the presentations and the Sentiment analysis are. */
@@ -35,7 +36,7 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; sym
   return (
     <section className="block nf-block nf-moved">
       {/* task #725 (change 57): the count line is a grey dot at the end of the section description, no longer a two-line note above the list */}
-      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News sentiments page, under Results, IPO & news." noteTitle="What is held"
+      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News & filings page, under Results, IPO & news." noteTitle="What is held"
         note={<>{e ? (fs.length ? <>{fs.length} filing{fs.length === 1 ? "" : "s"} with NSE in the feed{nRoutine > 0 ? ` (${nRoutine} routine)` : ""}, the newest on {dayMon(fs[0].date)}. </> : "No filings in the feed for this company yet. ") : null}
           The list with its filters, the investor presentations and the Sentiment analysis are on one page.</>} />
       <div className="card nf-go-card" id="announcements">

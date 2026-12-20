@@ -4931,28 +4931,28 @@
    {
     "company": "cci",
     "measure": "revenue",
-    "label": "Turnover (Annexure-I, column 'Turnover (in Rs Cr.) 2024-25')",
+    "label": "Turnover, FY25 (Ministry of Heavy Industries' Rajya Sabha answer of 1 Aug 2025, Annexure-I, column 'Turnover (in Rs Cr.) 2024-25', as released by PIB)",
     "period": "FY25",
     "period_end": "2025-03-31",
     "value": 325,
     "unit": "rupees crore",
     "source_kind": "regulator_table",
-    "link": "https://www.heavyindustries.gov.in/sites/default/files/2025-08/rsauq_1518.pdf",
-    "page": 2,
-    "quote": "325"
+    "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2151387",
+    "page": null,
+    "quote": "Cement Corporation of India Ltd. 440.31 417.05 325 95.29 95.05 31"
    },
    {
     "company": "cci",
     "measure": "net_profit",
-    "label": "Net profit (Public Enterprises Survey 2024-25, Annexure-I, column '2024-25', ₹ in lakhs)",
+    "label": "Net profit (Public Enterprises Survey 2024-25, Statement B, column '2024-25', ₹ in lakhs)",
     "period": "FY25",
     "period_end": "2025-03-31",
     "value": 3105,
     "unit": "rupees lakh",
     "source_kind": "regulator_table",
-    "link": "https://heavyindustries.gov.in/sites/default/files/2026-03/lsauq_2941.pdf",
-    "page": 3,
-    "quote": "3105"
+    "link": "https://www.dpe.gov.in/static/uploads/2026/01/6edbe12612df5d8cd06fe6386e1cf809.pdf",
+    "page": 2,
+    "quote": "50 Cement Corporation of India Ltd. 3105 9505 9529"
    }
   ],
   "status": "ok",

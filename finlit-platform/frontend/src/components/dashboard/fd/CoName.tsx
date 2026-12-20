@@ -7,8 +7,12 @@ export function CoName({ sym, name, line, tag, lineClass }: { sym: string | null
   /** a tag after the name ("Held", "Yours") */ tag?: ReactNode; lineClass?: string }) {
   const c = useCo()(sym, name);
   const small = c.code != null || (line != null && line !== false && line !== "");
+  const sep = c.code != null && line != null && line !== false && line !== "" ? " · " : "";
+  // task #660 01-ph4 (live check 18 Dec): the small line keeps its cut ("JUNIPER · Raising of funds through Qualified Institutions Pl…"), so when it
+  // is plain words it carries them whole on hover
+  const words = typeof line === "string" || line == null || line === false ? `${c.code ?? ""}${sep}${typeof line === "string" ? line : ""}` : undefined;
   return (<>
     <b title={c.full}>{c.name}{tag}</b>
-    {small && <small className={lineClass}>{c.code}{c.code != null && line != null && line !== false && line !== "" ? " · " : ""}{line}</small>}
+    {small && <small className={lineClass} title={words || undefined}>{c.code}{sep}{line}</small>}
   </>);
 }
