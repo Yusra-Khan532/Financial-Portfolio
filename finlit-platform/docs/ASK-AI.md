@@ -1237,6 +1237,27 @@ not get a card (advice, why, outlook, another country, a filing period, a questi
 bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
 questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
 
+## Answer cards for visitors and the Free plan (task #827, FinLit AI plan E1, 18 Dec 2026)
+
+The B3 cards above, opened to visitors (not signed in) and to the plans without written answers (Free, Mutual Fund + ETF, Equity Portfolio),
+behind a Console switch: **Console > Features, "FinLit AI: answer cards (no model) for visitors ... and the Free plan"** (`ai_cards_open`,
+migration 314, **off** until the team switches it on; administrators can always try it). While it is off, nothing changes: visitors and Free keep
+the listed questions, and written answers stay on the paid plans of 27 Nov either way: this path never calls a model.
+
+- `GET /api/ask/card/open` -> `{"open"}` (the switch; true for administrators; a minute in the browser). The panel asks only when it is open.
+- `POST /api/ask/card` `{question, symbol?}` (`finlit/ask/opencards.py`): the same `cards.card_for` as `/api/ask`, with the visitor's Learn tier
+  (free pieces) or the member's, and company figures read as that visitor or member. Only from FinLit's own pages (Origin); a signed-in member's
+  CSRF token is checked; at most 10 a minute.
+- Limits (the plan's recommended ones): **3 cards a day for a visitor**, counted by a keyed hash of the address, browser and day (`ask:open:v:<day>:<hash>`,
+  kept 2 days; the address itself is never stored); **30 a month for a Free member**, by account (`ask:open:m:<month>:<user id>`, kept 40 days); a
+  member with written answers is not limited here (their cards come through `/api/ask`). Only a card given is counted.
+- No card (the documents and data do not answer it outright), or the limit used: never a dead end. The reply says that written answers are part of
+  the paid plans, gives up to 3 FinLit Learn sections closest to the question (links) and the panel adds the closest listed questions; if the route
+  cannot be reached at all, the panel answers from its listed questions as before.
+- Counted as "computed" and "card" in `ask:served:<day>`, plus `open_card` for the cards given here.
+- The panel (`components/Assistant.tsx`): a visitor's or Free member's own question that no listed answer covers goes to the card first (switch
+  open); the card is drawn like a written answer, with its source chips, its links, the "Answer card" tag and the line of cards left.
+
 ## The Answer check and the correctness test without a grader model (task #833, FinLit AI plan F3, rows 13-14 of docs/finlit-ai/NO-API.md)
 
 When no grader model can be asked (no key at all), the Answer check's graded part is given by code (`finlit/ask/graders_local.py`), never left
@@ -1351,6 +1372,19 @@ chat, never a test question, never again once answered (`clarified`):
   most 30 a day per member (Redis, fails open). `POST /api/research`, `GET /api/research`, `GET /api/research/{id}`.
 - Measured 18 Dec 2026 on the test data: a RELIANCE company report, 49 of 49 figures traced, 0.05 s.
 - Tests: `backend/tests/test_research_804.py`, `frontend/src/pages/ResearchReports.test.tsx`.
+
+## One document per listed company (task #807, FinLit AI plan A4, 18 Dec 2026)
+
+- `backend/finlit/company_docs.py`, job `company-docs` (docs/JOBS.md): every company with a company page gets its own document, the D5 company
+  report built by code from FinLit's public data **as a visitor** (the site's own routes in the job's process: the same for everyone, so it may be
+  shared and cached), every figure traced (B4), every line through the advice check, **no outside model**. Never-built companies first, then the
+  oldest past 20 hours; resumable.
+- Stored in `company_docs` (migration 271, one row per company, replaced by each rebuild); `GET /api/company-docs/<symbol>` (public, cached an
+  hour; a company without one says so) and `GET /api/company-docs` (how many, the newest, figures traced). The scorecard's coverage row now counts
+  them ("company documents").
+- Measured 18 Dec 2026 (the worker command as its own process, test data): one company, 49 of 49 figures traced, 1.1 s, peak 174 MB.
+- Tests: `backend/tests/test_company_docs_807.py`.
+
 
 ## Charts in answers (task #779, FinLit AI plan D17, 18 Dec 2026)
 
