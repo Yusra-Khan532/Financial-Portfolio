@@ -120,6 +120,9 @@ def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Option
     advice = bool(ADVICE.search(text))
     if advice:
         score -= 50; notes.append("reads like advice")
+    from . import notes as working
+    if working.found(text):       # task #866: a working note or planning text in the answer ("search timed out", "One last web search ...")
+        score -= 50; notes.append("holds a working note or planning text")
     low = text.lower()
     missed = [m for m in must if not re.search(m, low, re.I)]
     if missed:
