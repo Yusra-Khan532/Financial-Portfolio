@@ -79,6 +79,16 @@ The deep report pipeline becomes five layers, each owned, each measured. A repor
 7. Reach: merge and live-check #859, #831, #854, #816, #1837.
 8. Every month (first Monday): the member run again with `BROWSER-MULTIBAGG.md`; the targets table above re-measured and recorded.
 
+## 5a. The current server, no upgrade (the owner, 20 Dec 2026, 15:43 UTC)
+"As we have currently not any budget so we can't upgrade, we have to do all in the current server by finding out the multiple ways by your
+own, but the work should not be compromised in any case." The server is upgraded later, once funding comes. So:
+- No item waits on "the bigger server". Each item that did (B1b and `OWN_QUERY_VECTORS`, the F4 re-ranker, data-shadow, the job backlog)
+  gets a route that fits the current 2 GB server: one shared int8 model process loaded once, heavy work on free runners (GitHub Actions,
+  Kaggle; A3-auto already writes there) with only the results stored, heavy jobs in the quiet hours and on Sundays, the supervisor's
+  run-alone turns (#1886, #1891), measured cache and worker trims. Task #898 (C2) holds the list and the routes.
+- Each route is measured before and after (memory, speed, quality) and switched on only at equal quality; jobs still run and complete daily.
+- Charts are drawn in the browser or at build time, never by a server image job.
+
 ## 6. How sessions work to this plan
 - Each step is a workspace task, claimed before work, one branch and one PR, tests first, the live check after deploy, the done note.
 - A session finishing a step updates the targets table row it moves (with the measured number and date) in the same PR.
@@ -93,4 +103,5 @@ The deep report pipeline becomes five layers, each owned, each measured. A repor
 - [ ] L4 charts, highlights, filing links, what-changed (#890)
 - [ ] L5 audit checks (#872)
 - [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889)
+- [ ] Every "after the bigger server" item has a current-server route, measured (#898)
 - [ ] Targets table re-measured on 4 Jan 2027
