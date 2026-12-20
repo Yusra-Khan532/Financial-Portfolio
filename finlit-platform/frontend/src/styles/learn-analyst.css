@@ -1,0 +1,37 @@
+/* Task #795 (FinLit AI plan D12): the study aids on a Learn doc (learn/Analyst.tsx): the terms panel, "Explain this table" on every table and
+   "Check what you read". Scoped la- classes; tokens only, so light and dark follow the theme; everything wraps at phone width. */
+.la-terms { margin: 12px 0 0; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.la-terms > summary { cursor: pointer; padding: 10px 14px; font: 600 var(--fs-14) var(--sans); color: var(--text); }
+.la-terms > summary:focus-visible, .la-xbtn:focus-visible, .la-xask:focus-visible, .la-opt:focus-visible, .la-again:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.la-terms dl { display: grid; gap: 10px; margin: 0; padding: 0 14px 14px; }
+.la-terms dl > div { display: grid; gap: 2px; }
+.la-terms dt { font-weight: 600; color: var(--text); }
+.la-terms dd { margin: 0; color: var(--muted); font-size: var(--fs-14); overflow-wrap: anywhere; }
+.la-x { margin: 8px 0 6px; }
+.la-xbtn, .la-xask { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--border-strong);
+  border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
+.la-xbtn[aria-expanded="true"] { background: var(--s2); }
+/* inside a section's own HTML, where the doc's charts make every svg full width (learn640.css): the button's icon keeps its own size */
+.lk-html .la-x svg, .lk-body .la-x svg { display: inline-block; width: 16px; height: 16px; flex: none; }
+.la-xbtn, .la-xask { width: auto; white-space: nowrap; max-width: 100%; }
+.la-xbox { margin: 8px 0 0; padding: 10px 14px; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: var(--r-ctl); background: var(--s2); }
+.la-xbox ul { margin: 0 0 8px; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-14); color: var(--text); }
+.la-xbox li { overflow-wrap: anywhere; }
+.la-check { margin: 24px 0 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.la-check h2 { margin: 0 0 4px; }
+.la-sm { margin: 0 0 12px; color: var(--muted); font-size: var(--fs-14); }
+.la-qs { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.la-n { color: var(--muted); }
+.la-qs fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.la-qs legend { padding: 0; margin-bottom: 8px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.la-opts { display: grid; gap: 6px; }
+.la-opt { text-align: left; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1);
+  color: var(--text); font: 500 var(--fs-14) var(--sans); cursor: pointer; overflow-wrap: anywhere; }
+.la-opt:hover:not(:disabled) { border-color: var(--gold); }
+.la-opt:disabled { cursor: default; }
+.la-opt.is-right { border-color: var(--gain); background: var(--gain-soft); }
+.la-opt.is-wrong { border-color: var(--loss); background: var(--loss-soft); }
+.la-why { margin: 6px 0 0; font-size: var(--fs-14); color: var(--text); overflow-wrap: anywhere; }
+.la-why a, .la-again { color: var(--text); font-weight: 600; text-decoration: underline; }
+.la-again { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.la-score { margin: 12px 0 0; font-weight: 600; color: var(--text); }
