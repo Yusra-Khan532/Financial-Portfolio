@@ -9,8 +9,9 @@ the guard and advice replies that never used a model. Asked as the first adminis
 cached, nothing kept in the question memory, nothing counted in ask:failed), five a minute (under the endpoint's six).
 
 Recorded in Redis `ask:drill:last` and `ask:drill:<day>` (120 days): how many were asked, how many got a useful answer (FinLit's figures or
-pieces, or the guard / advice reply), how many got only "what FinLit has", how many ended without an answer (target 0), by rung; the seconds and
-the process's peak memory. Never a question's or an answer's text. Shown on the scorecard's "Unanswered" row (ask/scorecard.py).
+pieces, or the guard / advice reply), how many got only "what FinLit has", how many ended without an answer (target 0), by rung; how many
+answers still held a working note or planning text (task #866, ask/notes.py, target 0; one that is only a note counts as no answer); the seconds
+and the process's peak memory. Never a question's or an answer's text. Shown on the scorecard's "Unanswered" row (ask/scorecard.py).
 """
 from __future__ import annotations
 
@@ -49,9 +50,11 @@ def sample(day_number: int, n: int = SAMPLE) -> List[Dict[str, Any]]:
 
 
 def rung_of(got: Dict[str, Any]) -> str:
-    """The rung one drill answer came from: data / have (the ladder), guard / refusal (fixed replies), none (no answer). Pure: tested."""
+    """The rung one drill answer came from: data / have (the ladder), guard / refusal (fixed replies), none (no answer). Pure: tested.
+    Task #866: an answer that is only a working note, a plan or a timeout message is no answer ("none")."""
+    from . import notes
     done = got.get("done")
-    if not isinstance(done, dict) or not str(got.get("text") or "").strip():
+    if not isinstance(done, dict) or not str(got.get("text") or "").strip() or notes.only_note(str(got.get("text") or "")):
         return "none"
     if done.get("fallback") in ("data", "have"):
         return str(done["fallback"])
@@ -61,15 +64,15 @@ def rung_of(got: Dict[str, Any]) -> str:
     return "computed"            # served without a model by another path (the portfolio summary, "what's new" with nothing kept)
 
 
-def summarise(rungs: List[str], seconds: float, peak_mb: float, day: str) -> Dict[str, Any]:
-    """The record of one drill. Pure: tested."""
+def summarise(rungs: List[str], seconds: float, peak_mb: float, day: str, noted: int = 0) -> Dict[str, Any]:
+    """The record of one drill. `noted` (task #866): answers that still held a working note or planning text (target 0). Pure: tested."""
     by: Dict[str, int] = {}
     for r in rungs:
         by[r] = by.get(r, 0) + 1
     useful = sum(v for k, v in by.items() if k in USEFUL)
     asked = len(rungs)
     return {"day": day, "asked": asked, "useful": useful, "usefulPct": round(useful * 100 / asked, 1) if asked else None,
-            "answered": asked - by.get("none", 0), "byRung": by, "seconds": round(seconds, 1), "peakMb": round(peak_mb, 1)}
+            "answered": asked - by.get("none", 0), "byRung": by, "workingNotes": int(noted), "seconds": round(seconds, 1), "peakMb": round(peak_mb, 1)}
 
 
 def local_scores(rows: List[Dict[str, Any]], texts: List[str]) -> Dict[str, float]:
@@ -211,7 +214,8 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
             if i + 1 < len(rows):
                 await asyncio.sleep(max(0.0, gap - (time.monotonic() - t0)))
     ai_modes._state.update(saved_modes)           # this process's modes as they were (the job's process ends here anyway)
-    rec = summarise(rungs, time.monotonic() - started, peak_mb(), today.isoformat())
+    from . import notes
+    rec = summarise(rungs, time.monotonic() - started, peak_mb(), today.isoformat(), noted=sum(1 for t in texts if t and notes.found(t)))
     rec["outsideCallsRefused"] = sum(ai_modes.blocked.values()) - refused_before     # a no-model rung that tried an outside host (target 0)
     try:
         mine = local_scores(rows[:len(texts)], texts)
