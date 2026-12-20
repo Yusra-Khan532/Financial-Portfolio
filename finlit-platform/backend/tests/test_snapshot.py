@@ -56,9 +56,10 @@ def test_price_ranges(reliance_sections):
 def test_corrections_from_page_audit(reliance_sections):
     s = reliance_sections
     metrics = {m["key"]: m for m in s["summary"]["keyMetrics"]}
-    # 1. P/E is FinEdge's own figure as sent (41.36x in its daily price-ratio file for 28 Sep); it is no longer re-priced at the live quote
-    # (the old expectation was 40.86x, our own override of FinEdge's number), and the period says which day it is for
-    assert metrics["pe"]["value"] == 41.36 and metrics["pe"]["period"] == "As of 28 Sep 2026"
+    # 1. P/E is FinLit's own (task #874): market cap Rs 1,602,253 Cr over the last four quarters' attributable profit Rs 39,219 Cr = 40.85x, the
+    # basis of the industry reports and screener (FinEdge's own 41.36x of 28 Sep was shown until 20 Dec 2026), and the tile names that basis
+    assert metrics["pe"]["value"] == 40.85 == round(1602252.58 / 39219, 2) and metrics["pe"]["period"] == "TTM"
+    assert metrics["pe"]["basis"] == "Standalone, last 4 quarters, attributable profit"
     # 2. FinEdge's TTM ROCE duplicated TTM ROE; we show FY26 ROCE and say so
     assert metrics["roe"]["value"] != metrics["roce"]["value"] and metrics["roce"]["period"] == "FY26"
     assert s["summary"]["dataQuality"]["notes"]

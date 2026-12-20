@@ -236,6 +236,12 @@ def stored_figures(sections: Dict[str, dict]) -> Tuple[Dict[str, dict], Dict[str
         vals = ps(qpl, row)[-4:]
         out[key] = ours(round(sum(vals), 2) if len(vals) == 4 and None not in vals else None, f"financials.quarterly.pl.rows.{row} (last 4 added)", "statement",
                         "FinEdge statement lines converted to Rs crore", (qpl.get("periods") or [None])[-1])
+    # task #874: FinLit's own P/E must be the page's market cap over the last four quarters' profit; the continuing-operations figure keeps its
+    # own note (one-offs named) and is judged by it
+    pe = latest.get("pe") or {}
+    if pe.get("rule") == "override" and "last 4 quarters" in str(pe.get("basis") or "") and "continuing" not in str(pe.get("basis")):
+        mc, profit = out["mcap_quote"]["value"], out["profit_ttm"]["value"]
+        out["pe"]["expect"] = round(mc / profit, 2) if mc and profit and profit > 0 else None
     out["book_value_ps"] = ours(metrics.get("book_value_ps"), "scores.metrics.book_value_ps (equity / diluted shares)", "statement")
     sh = ps(pl, "diluted_shares_cr")
     out["shares"] = ours(round(sh[-1] * 1e7) if sh and sh[-1] else None, "financials.yearly.pl.rows.diluted_shares_cr x 1e7", "statement")
@@ -285,6 +291,12 @@ def judge(key: str, raw: dict, ours: dict) -> Tuple[Optional[float], str, str]:
         return diff, "explained", f"our stored quote is from {ours.get('asOf')}, FinEdge's now is from {raw.get('asOf')}"
     if key in ("pe", "pb") and ours.get("rule") == "finedge" and raw.get("asOf") and str(ours.get("period") or "").lower() != f"as of {_pretty(raw.get('asOf'))}".lower():
         return diff, "explained", f"our stored figure is FinEdge's of {ours.get('period')}; FinEdge's file has since moved to {raw.get('asOf')}"
+    if key == "pe" and "expect" in ours:
+        want = ours["expect"]
+        if want is None or abs(_diff_pct(ov, want) or 0) > TOLERANCE_PCT:
+            return diff, "MISMATCH", f"our P/E {ov}x is not the page's market cap over the last four quarters' profit ({want}x)"
+        return diff, "explained", (f"FinLit's own P/E: market cap over the last four quarters' attributable profit ({want}x), the basis of its reports and "
+                                   "screener; FinEdge's is its own basis and date")
     if ours.get("rule") == "override" and ours.get("note"):
         return diff, "explained", "override: " + ours["note"]
     if key in ("sales_year", "profit_year", "eps") and raw.get("period") and ours.get("period") != raw.get("period"):
