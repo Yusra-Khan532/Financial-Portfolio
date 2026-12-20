@@ -422,6 +422,10 @@ async def run(store, max_minutes: float = 3.0, http: Optional[Http] = None, now:
             summary = await summarise(store, now, router=router)
         except Exception as e:      # the router is never a reason for the wire to fail
             summary = {"asked": 0, "written": 0, "error": type(e).__name__}
+    local: Dict[str, Any] = {"made": 0, "lines": 0}
+    if summaries and time.monotonic() - started < max_minutes * 60:   # task #852 (plan F3): the same line with no model, kept beside the model's
+        from . import local_lines
+        local = await local_lines.run(store, "wire", now)
     await write_groups(store, got["groups"], now)
     if got["new"] or linked["linked"] or summary.get("written"):
         await new_generation(store)
@@ -430,7 +434,7 @@ async def run(store, max_minutes: float = 3.0, http: Optional[Http] = None, now:
     async with store.pool.acquire() as conn:
         sources_24h = int(await conn.fetchval("SELECT count(DISTINCT source_id) FROM news_items WHERE fetched_at >= $1", now - timedelta(hours=24)) or 0)
     return {"status": "ok" if not failed and not got["left"] else "partial", "sources": len(rows), "read": len(todo) - len(got["left"]),
-            "new": got["new"], "narrowed": got["narrowed"], "failed": failed, "notReached": got["left"], "notRead": skipped, "linked": linked, "summaries": summary,
+            "new": got["new"], "narrowed": got["narrowed"], "failed": failed, "notReached": got["left"], "notRead": skipped, "linked": linked, "summaries": summary, "localLines": local,
             "pruned": pruned, "sourcesWithItems24h": sources_24h, "requests": http.calls, "seconds": round(time.monotonic() - started, 1)}
 
 

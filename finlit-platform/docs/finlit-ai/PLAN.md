@@ -376,6 +376,11 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
+- [ ] F3 world, part 1 (task #852, migration 287): the Global Desk's story and wire one-liners with no model (`world/local_lines.py`): the
+  story's first headline that reads as a report, cleaned; the wire item's headline with its publisher; each through the model line's own check
+  (schema, figures only from the headlines, the desk wording check). Shadow only: kept beside the model's line in `world_local_lines` with how
+  they compare, read at `/api/admin/world-local`; nothing on the desk changes. Open: the switch (F2's mode table) once the measure is read;
+  parts 2 to 5 (classification, impact cards, exposure extraction, brief prose)
 - [ ] D12 from reader to analyst: built (task #795): on every Learn doc, read from the doc itself in the browser (`learn/analyst.ts`,
   `learn/Analyst.tsx`; no model, nothing stored, migration 266 not used): "The terms in this report" at the top (every term its terms section
   defines); "Explain this table" on every table of every open section (what it shows, how many rows, what each column measures in the doc's own
