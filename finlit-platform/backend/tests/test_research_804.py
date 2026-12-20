@@ -98,9 +98,23 @@ def test_the_figure_check_reads_hostile_text_in_linear_time():
     # Text full of "](" or of spaces once took time growing with its square; now each is read once.
     import time as _t
     from finlit.ask import figcheck
-    for bad in ["](" * 100_000, " " * 200_000 + "x", "- " + " " * 200_000 + "5%"]:
+    for bad in ["](" * 100_000, " " * 200_000 + "x", "- " + " " * 200_000 + "5%", "#" * 200_000 + "x", "|" + " " * 200_000 + "x",
+                " " * 200_000 + "|" + " " * 200_000 + ":x", "1" * 200_000 + ". 5%"]:
         t0 = _t.perf_counter()
         figcheck.figures_in(bad)
         assert _t.perf_counter() - t0 < 0.5
     got = figcheck.figures_in("1. Revenue rose 12.5% to ₹4,200 Cr [link](https://x.com/a/2025/99) on 17 Dec\n   - Margin 21.1%\n## Profit 7,364 crore")
     assert [f["text"] for f in got] == ["12.5%", "₹4,200 Cr", "21.1%", "7,364 crore"]
+
+
+def test_the_line_marks_come_off_as_the_old_pattern_took_them():
+    # the plain-code mark reader (CodeQL fix) gives the same body as the old r"^\s*(?:\d{1,2}\.|[-*]|#+)\s+" on every kind of line
+    import re as _re
+    from finlit.ask import figcheck
+    old = _re.compile(r"^\s*(?:\d{1,2}\.|[-*]|#+)\s+")
+    lines = ["1. Sales 12%", "12. Sales", "123. Sales", "  - Margin 21.1%", "-5% fall", "* star", "*bold*", "## Profit", "#1 rank", "###",
+             "#  ", "1.5 times", "  3.  spaced", "plain 4%", "", "   ", "-", "- ", "9.", "9. ", "\t- tab", "a. letter", "１. wide digit"]
+    for ln in lines:
+        assert figcheck._after_mark(ln) == old.sub("", ln, count=1), ln
+    for ln in ["|---|---|", "| :--- | ---: |", "---", "  |  --", ":--", "| a | b |", "|-", "- item", "  "]:
+        assert bool(figcheck.TABLE_RULE.match(ln)) == bool(_re.match(r"^\s*\|?\s*:?-{2,}", ln)), ln
