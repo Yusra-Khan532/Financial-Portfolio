@@ -50,8 +50,39 @@ SOURCE_NUM = re.compile(r"(?<![\w.])-?(?:" + _NUM + r")(?:[eE][-+]?\d+)?")
 YEAR = re.compile(r"(19|20)\d\d")
 DATE_AFTER = re.compile(r"^\s?(?:" + MONTHS + r")\b", re.I)
 DATE_BEFORE = re.compile(r"\b(?:" + MONTHS + r")\.?\s?$", re.I)   # a month, never "Margin" or "Market"
-TABLE_RULE = re.compile(r"^\s*\|?\s*:?-{2,}")
-LINK = re.compile(r"\]\([^)]*\)|https?://\S+")
+# a table's rule line ("|---|", "| :-- |", "---"). One optional "|" and the spaces after it in one group, so a line of spaces is read once, not once per
+# space (CodeQL polynomial-regex alert on #1800: "^\s*\|?\s*" let two runs of spaces share the same spaces)
+TABLE_RULE = re.compile(r"^\s*(?:\|\s*)?:?-{2,}")
+# a link's address (never a figure). The address stops at a space or a bracket, so text full of "](" is read once, not once per "](" (CodeQL
+# polynomial-regex alert on #1800: the figure check now also reads text built from a member's request)
+LINK = re.compile(r"\]\([^()\s]*\)|https?://\S+")
+
+
+def _after_mark(line: str) -> str:
+    r"""The line without its list number ("1."), bullet ("-", "*") or heading mark ("##") and the spaces after it, as the old pattern
+    r"^\s*(?:\d{1,2}\.|[-*]|#+)\s+" did, but by plain code that reads each character once (CodeQL polynomial-regex alert on #1800: the figure
+    check reads text built from a member's request, and a regex there took time growing with the square of a run of '#' or spaces). A mark
+    with no space after it ("-5%", "#1", "12.5") is not a mark. Pure: tested."""
+    n = len(line)
+    i = 0
+    while i < n and line[i].isspace():
+        i += 1
+    j = i
+    if j < n and line[j] in "-*":
+        j += 1
+    elif j < n and line[j] == "#":
+        while j < n and line[j] == "#":
+            j += 1
+    else:
+        while j < n and j - i < 2 and line[j].isdecimal():     # what \d reads
+            j += 1
+        if j == i or j >= n or line[j] != ".":
+            return line
+        j += 1
+    k = j
+    while k < n and line[k].isspace():
+        k += 1
+    return line[k:] if k > j else line
 
 
 def _value(num: str) -> float:
@@ -77,7 +108,7 @@ def figures_in(text: str) -> List[Dict[str, Any]]:
         marked = s.startswith(("- ", "* ", "#", "|")) or bool(re.match(r"^\d{1,2}\.\s", s))
         if lead_at is None and not marked:
             lead_at = i
-        body = re.sub(r"^\s*(?:\d{1,2}\.|[-*]|#+)\s+", "", line)        # the list number, bullet or heading mark of the line
+        body = _after_mark(line)                                          # the list number, bullet or heading mark of the line (one pass)
         for m in FIGURE.finditer(body):
             num = m.group("num")
             pre, post = (m.group("pre") or ""), (m.group("post") or "").strip().lower()

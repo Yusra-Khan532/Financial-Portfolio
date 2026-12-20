@@ -51,6 +51,7 @@ import "./styles/mobile-app.css";   // the phone app (docs/MOBILE-APP.md): secti
 import "./styles/social-follow.css";   // task #549: Follow on LinkedIn and Follow on Instagram in every footer (after mobile-app.css)
 import "./styles/ask-check.css";
 import "./styles/ask-engine.css";
+import "./styles/research-reports.css";
 // Task #553: the one header (components/header), after every page sheet so the older global button, link and focus rules do not reach into it; every
 // rule is .flh-scoped. overlay.css and the premium layer stay last: they style no part of the header.
 import "./styles/flh.css";

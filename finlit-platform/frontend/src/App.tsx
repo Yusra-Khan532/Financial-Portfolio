@@ -53,6 +53,7 @@ const BrowserExtensionPage = lazy(() => import("./pages/BrowserExtension").then(
 const CompaniesPage = lazy(() => import("./pages/Companies").then((m) => ({ default: m.CompaniesPage })));
 const GlossaryPage = lazy(() => import("./pages/Glossary").then((m) => ({ default: m.GlossaryPage })));
 const FilingPage = lazy(() => import("./pages/FilingPage").then((m) => ({ default: m.FilingPage })));   // task #840 (D7): a filing page from an answer's figure
+const ResearchReports = lazy(() => import("./pages/ResearchReports").then((m) => ({ default: m.ResearchReports })));   // task #804 (D5): research on demand
 const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.WatchlistPage })));
 const SectorPagesRoute = lazy(() => import("./sectorPages/SectorPages").then((m) => ({ default: m.SectorPagesRoute })));   // task #753: Sector Pulse and Sector Rotation, one frame
 const LearnSectorRotationPage = lazy(() => import("./pages/LearnSectorRotation").then((m) => ({ default: m.LearnSectorRotationPage })));
@@ -259,6 +260,7 @@ export default function App() {
             <Route path="timeline/:symbol" element={<TimelineRedirect />} />
             <Route path="companies" element={<CompaniesPage />} />
             <Route path="companies/:letter" element={<CompaniesPage />} />
+            <Route path="research-reports" element={<ResearchReports />} />
             <Route path="glossary" element={<GlossaryPage />} />
             <Route path="glossary/:id" element={<GlossaryPage />} />
             <Route path="filing/:id/:page" element={<FilingPage />} />
