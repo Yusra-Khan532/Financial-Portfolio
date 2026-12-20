@@ -59,9 +59,10 @@ FOUNDED = date(2026, 12, 1)     # the owner, 27 Nov 2026: founded December 2026.
 CONTACT_EMAIL = "contact@finlitventures.com"   # the owner, 27 Nov 2026: FinLit's address (frontend content/site.ts COMPANY.email says the same)
 # FinLit's own profiles, as the Organization's sameAs and llms.txt's "Who FinLit is" give them. A profile is added only once its link is confirmed:
 # LinkedIn (27 Nov 2026), Instagram (task #549, 6 Dec), X, Crunchbase and the YouTube channel made that morning (the founder's P5 reports of 13 Dec,
-# task #690). Facebook when a Page exists.
+# task #690), Wellfound's company profile (live from the P5-E report of 18 Dec, task #765). Facebook when a Page exists; Tracxn once its profile is up.
 PROFILES = ("https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/",
-            "https://x.com/FinLitVentures", "https://www.youtube.com/@FinlitVentures", "https://www.crunchbase.com/organization/finlit-ventures")
+            "https://x.com/FinLitVentures", "https://www.youtube.com/@FinlitVentures", "https://www.crunchbase.com/organization/finlit-ventures",
+            "https://wellfound.com/company/finlit-ventures")
 
 
 @dataclass(frozen=True)
