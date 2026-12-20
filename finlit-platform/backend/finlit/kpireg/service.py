@@ -161,7 +161,31 @@ def value_text(value: float, unit: str) -> str:
     return f"{v:g} {unit}".strip()
 
 
-def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "") -> Dict[str, Any]:
+# A14's figure-source contract (docs/finlit-ai/SOURCES.md, learn/sources.py, task #890 step c): every filed cell carries `src`
+SRC_KIND = {R.RESULTS: "results", R.DECK: "presentation", "Investor day": "presentation", R.CALL: "call"}
+SRC_WORD = {"results": "results", "presentation": "investor presentation", "call": "earnings call"}
+_QWORDS = {3: "Jan–Mar", 6: "Apr–Jun", 9: "Jul–Sep", 12: "Oct–Dec"}
+
+
+def src_of(v: Dict[str, Any], name: str) -> Optional[Dict[str, Any]]:
+    """The figure's source in A14's shape: {doc, url, page, date, kind}, e.g. "ABC Bank, results for Jul–Sep 2026", the filing's link, its page
+    and filed day; checked by learn/sources.check when it is there (None when it would mislead: the cell then has no src). Pure: tested."""
+    end, filed = v.get("period_end"), v.get("filed")
+    if not v.get("link") or not filed or not hasattr(end, "month"):
+        return None
+    kind = SRC_KIND.get(v.get("kind") or "", "filing")
+    word = SRC_WORD.get(kind, "exchange filing")
+    raw = {"doc": f"{name}, {word} for {_QWORDS.get(end.month, end.strftime('%b'))} {end.year}"[:160], "url": v["link"],
+           "page": v.get("page") if isinstance(v.get("page"), int) and v["page"] >= 1 else None,
+           "date": filed.isoformat() if hasattr(filed, "isoformat") else str(filed)[:10], "kind": kind}
+    try:
+        from ..learn import sources as SRC   # A14's helper (#1913); until it is on main the shape is kept as built here
+    except ImportError:
+        return raw if raw["url"].startswith("https://") else None
+    return SRC.check(raw)
+
+
+def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "", name: str = "") -> Dict[str, Any]:
     """One filled cell. Every value kept is checked (a rule value is the line copied from its page; a model value passed task #763's check:
     its quote and figure are on the cited page), so `checked` is always true here; the fields B3's answer cards and A14's charts read."""
     return {"id": f"{v['source']}:{v['id']}" if v.get("id") is not None else None, "kpi": v["kpi"], "label": label, "value": v["value"],
@@ -170,7 +194,7 @@ def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "") -> Dict[str
             "updatedAt": v["made_at"].isoformat() if hasattr(v.get("made_at"), "isoformat") else v.get("made_at"),
             "document": {"kind": v["kind"], "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"],
                          **({"title": titles[v["link"]]} if titles.get(v["link"]) else {})},
-            "quote": v.get("quote")}
+            "quote": v.get("quote"), "src": src_of(v, name or v.get("symbol") or "")}
 
 
 def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence[Dict[str, Any]], docs: Sequence[Dict[str, Any]],
@@ -204,7 +228,7 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                 if v is not None:
                     filled += 1
                     per_kpi[k.id]["filled"] += 1
-                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name)})
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name, name)})
                     continue
                 window = [d for d in by_doc.get(sym, []) if d.get("filed") and reports_on(d["filed"]) == end]
                 r = reason(k, name, end, today, window, read)
