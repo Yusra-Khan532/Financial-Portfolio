@@ -62,12 +62,17 @@ Its fixes, #1861 and #1865, are merged and wait for main's CI and the deploy. At
 includes #1770, #1744 and C2.
 
 ## Rules added on 20 Dec 2026 (keep them)
-- **Merges need no per-PR approval (the owner, 20 Dec 08:08 UTC).** "Everything is approved, no need my approval ... you just
-  continue to do the work." This replaces "approvals are per PR number": the coordinator squash-merges every FinLit AI PR as soon
-  as all its checks are green and it has no conflict with main, and never asks the owner per PR again. Sessions mark a PR that is not
-  ready to ship as a draft (`gh api -X POST repos/Yusra-Khan532/Financial-Portfolio/pulls/<n>/ccr/convert_to_draft`), and send the
-  coordinator any must-merge-after pair; the coordinator's watcher skips drafts and holds a PR until the one it follows has merged.
-  PRs that are not FinLit AI work (dependabot, other tasks HANDOVER doesn't list) stay out of this unless the owner says otherwise.
+- **Every PR and every merge is approved (the owner, 20 Dec 08:08 and 11:45 UTC).** "All permission given to you, all approval is
+  given to you, to all PRs and merge." Never ask the owner for approval of anything, and never list PR numbers for approval. The
+  coordinator squash-merges each PR as soon as all its checks are green and it has no conflict with main. Sessions mark a PR that is not
+  ready to ship as a draft (`gh api -X POST repos/Yusra-Khan532/Financial-Portfolio/pulls/<n>/ccr/convert_to_draft`) and send the
+  coordinator any must-merge-after pair; the watcher skips drafts and holds a PR until the one it follows has merged. For PRs outside
+  FinLit AI work (dependabot, other tasks), two more guards keep main and the site safe: the checks must have run in the last 72 hours
+  (older checks ran against an old main; the PR needs main merged in first), and a PR that changes the server setup (Docker, deploy,
+  Redis, nginx) merges only in the quiet gap 21:30-23:00 IST.
+- **C0 merge gate (20 Dec 11:32 UTC).** Every main merge deploys, and each deploy moves the jobs container and restarts the jobs'
+  memory settle. While an urgent job is waiting for its first run (filing-feed-check on FinEdge's last day), hold the other merges
+  and merge only the fix for that job (#1877).
 - **`PLAN.md` conflicts (05:30 UTC).** Almost every merge to main made the open PRs conflict on `docs/finlit-ai/PLAN.md` PROGRESS, and
   each re-merge restarted that PR's CI. When a PR resolves a conflict, it takes main's `PLAN.md` exactly
   (`git checkout origin/main -- finlit-platform/docs/finlit-ai/PLAN.md`) and puts its line in the PR body under "PROGRESS line for
