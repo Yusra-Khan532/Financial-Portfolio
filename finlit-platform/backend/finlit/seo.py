@@ -187,6 +187,7 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "world/calendar",  # Global Desk calendar (task #582): behind the world_desk switch until the desk opens (Part 6), never indexed before
            "world/story",     # Global Desk story pages (task #591, Part 6): behind the world_desk switch, never indexed before the desk opens
            "world/brief",     # Global Desk India pre-open brief and evening wrap (task #641, Part 11): members only, behind the world_desk switch
+           "brief",           # FinLit AI D10 (task #831): the member's own morning brief, built from their holdings and watchlists; members only, never indexed
            "world/sectors",   # Global Desk sector heat and analog explorer (task #642, Part 17): behind the world_desk switch and the Gold tier, never indexed
            "world/alerts",    # Global Desk saved feeds, alerts and preferences (task #648, Part 19): members only, behind world_desk and world_alerts
            "world/digest",    # Global Desk exposure digest (task #648, Part 19): a member's own digest, never indexed
