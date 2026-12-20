@@ -314,11 +314,12 @@ important information in the market." The model is unchanged (the founder's choi
 - **Matching** (`memory.match`, no model). Only for a signed-in Silver or Gold member who remembers (`prefs.aiMemory`) and has a question kept
   between 1 hour and 30 days ago: one cheap read (`memory.has_recent`) decides; anyone else is answered exactly as before. Then the subject is
   worked out once (`api.subject_of`, the same steps as before, reused for the answer) and `memory.topic_of` gives the topic. **Strong:** the same
-  topic key, asked 1 hour to 30 days ago. **Weak:** the same subject (a company, fund, ETF or sector; not "all funds" or "the market") with another
-  intent: the figures block, no "said before". **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
+  topic key, asked 1 hour to 30 days ago. **Another question on the subject** (the same company, fund, ETF or sector with another intent: asked
+  about the price, now about FinLit Prism or EPS) gets **no** since block since task #867 (the owner's member run of 20 Dec 2026: such a line opened
+  answers it had nothing to do with); it is counted as `weak_other_question`. **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
   administrator's "view as", or when the newest question on the subject is under an hour old (the member has just read it). Every miss and hit is
-  counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`) and
-  `ask:memory:hit:<day>` (`strong`, `weak`), kept 120 days.
+  counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`,
+  `weak_other_question`) and `ask:memory:hit:<day>` (`strong`; `weak` before task #867), kept 120 days.
 - **What changed** (`memory.diff`, deterministic): the price before and after (₹ and % change, both dates; a price older than the one compared is
   never a change); FinLit Prism when it moved 1 point or more, a new label, each part that moved 1 point or more, and "FinLit updated the Prism
   formula on …" when both model versions are known and differ (the company card does not carry the version, so this shows only when a tool
