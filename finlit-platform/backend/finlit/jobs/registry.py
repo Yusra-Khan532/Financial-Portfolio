@@ -737,6 +737,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "meaning and its checked article made, and one line per company and quarter written in its industry's Learn \"What changed\" with "
                  "FinLit's own figures for that quarter; outside market hours and the sector job's hours; the time of each step kept per filing "
                  "(/api/jobs/filing-day)"),
+        # FinLit AI plan A6 (task #825): each new PIB release (the official wire's pib-rss items) linked to the central scheme it names, the outlay
+        # and period only from a release that states them, a release announcing a scheme not yet listed kept for a person; database only.
+        Job("gov-schemes", ("gov-schemes", "--limit", "20000"), cls="light", priority=71, max_runtime_min=10, weight_mb=120, stall_min=8,
+            daily_at=(21, 50), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
+            what="Government schemes (plan A6, finlit/schemes.py): the PIB releases not read yet linked to the central scheme each names, outlays and "
+                 "periods only from a release that states them, new-scheme releases kept for a person (gov_schemes, /api/schemes, FinLit AI's "
+                 "get_government_schemes); every evening at 21:50 IST"),
         # FinLit AI plan F0 (task #780): every outside AI call is a row of ai_cost_log (ai/ledger.py); this sums the last 3 days per feature into
         # ai_cost_daily for Console > FinLit AI, "Outside AI by feature". One grouped INSERT, database only.
         Job("ai-cost-rollup", ("ai-cost-rollup",), cls="light", priority=73, max_runtime_min=5, weight_mb=100, stall_min=4, interval_min=60,

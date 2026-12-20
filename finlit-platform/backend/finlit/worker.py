@@ -1252,6 +1252,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
+    gs = sub.add_parser("gov-schemes", help="FinLit AI plan A6 (task #825; finlit/schemes.py): PIB releases linked to the central schemes they name")
+    gs.add_argument("--limit", type=int, default=20000)
     sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
@@ -2547,6 +2549,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 raise
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "gov-schemes":
+            from . import schemes
+            from .mf import record_run
+            res = await schemes.run(store, limit=args.limit)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str))
             return 0
         if args.cmd == "ai-cost-rollup":
             from .ai import ledger
