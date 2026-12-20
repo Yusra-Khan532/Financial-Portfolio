@@ -61,6 +61,24 @@ while also asking that merges be approved per PR number. So the coordinator stil
 Its fixes, #1861 and #1865, are merged and wait for main's CI and the deploy. At that time the live version was b54eb60, which already
 includes #1770, #1744 and C2.
 
+## Rules added on 20 Dec 2026 (keep them)
+- **`PLAN.md` conflicts (05:30 UTC).** Almost every merge to main made the open PRs conflict on `docs/finlit-ai/PLAN.md` PROGRESS, and
+  each re-merge restarted that PR's CI. When a PR resolves a conflict, it takes main's `PLAN.md` exactly
+  (`git checkout origin/main -- finlit-platform/docs/finlit-ai/PLAN.md`) and puts its line in the PR body under "PROGRESS line for
+  PLAN.md". New PRs leave `PLAN.md` alone. The coordinator applies the PROGRESS lines of merged PRs in one batched PR every few hours.
+  This departs on purpose from "update PROGRESS in the same pull request", for CI throughput.
+- **Main's CI pile-up (05:50 UTC).** Each merge starts a full Platform CI run on main. With many merges, the runs of the intermediate
+  commits starve the one that matters. Auto-deploy ships only the newest green main commit, so the coordinator may cancel the queued or
+  running Platform CI runs of intermediate main commits (`POST .../actions/runs/<id>/cancel`; any of them can be re-run). It keeps the
+  newest commit, the one before it, and any commit an urgent deploy waits on. No test is skipped: the newest commits run the full suite.
+  On 20 Dec, 18 runs were cancelled this way, and the C0 fixes went live 15 minutes later.
+- **Shared usage budget (07:15 UTC).** All sessions share one account's 5-hour usage limit. It stopped every session from 06:00 to 06:50
+  UTC on 20 Dec. So: no sleeping or polling inside a turn (waits run as background tasks or through `send_later`), at most 3 subagents per
+  session at a time, and short turns.
+- **The shared OVERLAP/GONE list** (`measures.py`, on #1776's branch) has one editor, the A3-odd session. Other sessions send it
+  entries, each proven by a filing (`/filing/<id>/<page>` or the company's own consolidated results), and merge its branch up their
+  stacks.
+
 ## Final state when the old coordinator ended (18 Dec 2026, 13:25 UTC)
 The old coordinator session has ended. Its merge watchers and live-checks ran inside it and have stopped with it. Its hourly check-in
 (`trig_01WiVAgHkpQPDPDLDgRho2yx`) is disabled. Nothing waits on the old session.
@@ -324,3 +342,4 @@ coordinator creates its own (cron `48 * * * *`, into its own session) and disabl
 - 18 Dec 2026, 13:05 UTC: full refresh before the coordinator session ends (approved PRs, decisions on sources, ICRA, F5, storage,
   jobs starvation, the register to 320, every session's queue).
 - 20 Dec 2026, 03:55 UTC: coordinator changed to `session_01BUFeL6xBz8c1EHHE7fuFQb`; 5 approved PRs merged; parallel sessions not reachable.
+- 20 Dec 2026, 08:00 UTC: rules added (PLAN.md conflicts, main CI pile-up, shared usage budget, one editor for the OVERLAP list); C0 fixes live at 06:05 UTC; 25 PRs merged since 03:45 UTC.
