@@ -41,6 +41,13 @@ ALONE_SETTLE_S = 600.0
 # Measured on the server on 11 Dec 2026: prism (p95 692 MB) and presets (717 MB) can never have their weight plus the bulk reserve free in the 800 MB
 # container, so they always run alone; without this every one of their runs began with ten idle minutes.
 ALONE_NEAR_MB = 50
+# ... and a job with nothing of ours running for ALONE_STEADY_S, while the free memory read in that time stayed within ALONE_STEADY_MB, starts then
+# (task #881, 20 Dec 2026): nothing of ours is still giving memory back, so the rest of the ten minutes cannot free more. On the 2 GB server the
+# gate's free memory (the server's MemAvailable less HOST_RESERVE_MB) swings between about 0 and 200 MB with the website's own use, so the
+# ALONE_NEAR_MB rule almost never held and every run-alone job began with ten idle minutes: 58 jobs waiting, 19 late, 17 overdue and 18 never run
+# at 14:46 UTC that day, with nothing running. With a 60 s tick this is three readings in a row.
+ALONE_STEADY_S = 180.0
+ALONE_STEADY_MB = 30
 IDLE_WINDOW_S = 6 * 3600.0
 # 20 Dec 2026 (the coordinator, from the live /api/jobs/status): on the 2 GB host nearly every job runs alone, and the world jobs, always past
 # their promise, took every run-alone turn: own-embed, doc-kpis, learning-loop, learn-tell-me and connection-map had never been attempted since
@@ -162,6 +169,7 @@ class Supervisor:
         # recent good run time (resources.runtime_s, read with the weights), and the light jobs started in such a wait (_between_ok)
         self.runtimes: Dict[str, Optional[float]] = {}
         self._between: set = set()
+        self._last_busy: float = clock.now().timestamp()   # task #881: a start counts as busy, so the steady wait begins after it
         self._alone_claim: Optional[str] = None     # the job waiting to run alone: it is looked at first, so frequent jobs cannot keep it out
         self._draining = False                      # the last deploy flag read was a draining (or deploying) one
 
@@ -339,7 +347,7 @@ class Supervisor:
             # server's free memory (resources.free_memory_mb), even quotes (190 MB) ran alone, each after ten idle minutes: on 18 Dec quotes did not
             # run from 10:14 to past 17:40 IST. Right after a start (one reading only) the job still gives the memory the ten minutes, as before.
             known = bool(self._idle_free) and self._idle_free[0][0] <= now.timestamp() - ALONE_SETTLE_S
-            if left > 0 and not ((never_fits or known) and avail >= most - ALONE_NEAR_MB):
+            if left > 0 and not ((never_fits or known) and avail >= most - ALONE_NEAR_MB) and not self._memory_steady(now):
                 return f"{head}; starts in {int(left // 60) + 1} min if memory does not free up first"
             log.warning("%s starts alone: needs about %s MB, %s MB free, at most %s MB with no job running", job.name, need, int(avail), most)
         self._alone_since.pop(job.name, None)
@@ -480,6 +488,8 @@ class Supervisor:
         snap = self.resources.snapshot()
         if not self.running:
             self._idle_free.append((now.timestamp(), int(snap.free_mb)))
+        else:
+            self._last_busy = now.timestamp()          # the last tick a job of ours ran (ALONE_STEADY_S counts from it)
         self._idle_free = [(t, f) for t, f in self._idle_free if t > now.timestamp() - IDLE_WINDOW_S][-500:]
         # 11 Dec 2026: the free memory read now does not yet include what a job that started a minute ago will still take: a bulk job loads for
         # a while before it reaches its weight, and a second heavy job started into that gap pushed the container over its limit (SIGKILL). Every
@@ -536,6 +546,15 @@ class Supervisor:
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
         self._between = {n for n in self._between if n in self.running} | set(plan.between)
         return plan
+
+    def _memory_steady(self, now: datetime) -> bool:
+        """True when no job of ours has run for ALONE_STEADY_S and the free memory read in that time (at least three readings) moved by no more than
+        ALONE_STEADY_MB: nothing of ours is still giving memory back, so the rest of a run-alone job's wait cannot free more (task #881)."""
+        t = now.timestamp()
+        if t - self._last_busy < ALONE_STEADY_S:
+            return False
+        recent = [f for ts, f in self._idle_free if ts >= t - ALONE_STEADY_S]
+        return len(recent) >= 3 and max(recent) - min(recent) <= ALONE_STEADY_MB
 
     def _between_ok(self, job: Job, plan: Plan, free_mb: float, reserved: Dict[str, float], now: datetime) -> str:
         """"" when a light job may start while plan.alone waits for memory, else the reason it may not (added to the waiting line). It may when:

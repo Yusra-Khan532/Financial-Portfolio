@@ -50,6 +50,7 @@ from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
 from .gateway import MemberGateway
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
+from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
@@ -812,6 +813,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if kind == "question" and wn is None and shape_kind != "greeting":
                 prior = next((t.content for t in reversed(body.history) if t.role == "user"), "") if body.history and len(question.split()) < 8 else ""
                 label = qbank.classify(f"{prior} {question}".strip() if prior else question)
+                if not checking:     # task #814 (F6): the most-asked questions: the nearest bank question's id counted, never the member or their words
+                    await ownwriter.count_hit(store.redis, label, datetime.now(service.IST).date())
                 if prior:
                     label.refusal = qbank.refusal_of(question)          # a refusal is read from the new words only
                 note = (note + "\n" if note else "") + qbank.note(label, kinds, question, level=level or "standard")
