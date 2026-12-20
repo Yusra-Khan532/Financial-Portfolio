@@ -21,6 +21,7 @@ from __future__ import annotations
 from ..lazymod import lazy
 
 import base64
+import asyncio
 import logging
 import re
 import time
@@ -340,6 +341,16 @@ async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optio
     return [r["link"] for r in rows]
 
 
+def own_query_first() -> bool:
+    """Task #808 (B1b): the question-vector AI mode (task #794, finlit/ai_modes.py) is local or off, or outside AI is off. Before that switch is
+    deployed, never: Perplexity's vector stays whenever its key is set."""
+    try:
+        from .. import ai_modes
+    except ImportError:
+        return False
+    return not ai_modes.outside("query_vector")
+
+
 async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None, kinds: Optional[Sequence[str]] = None, since: Optional[Any] = None,
                  k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None, until: Optional[Any] = None, latest: bool = False,
                  rerank_key: str = "", rerank_client: Any = None, redis: Any = None, env: Optional[Dict[str, str]] = None,
@@ -361,6 +372,11 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
             return {"pages": [], "searched": 0, "keyword": 0, "meaning": 0}
         flt, fargs = _filters(symbols, kinds, since, 2, until, links)
         kw = await _keyword(conn, q, flt, fargs)
+        if own_qv is None and qvec is None and (not key or own_query_first()):
+            # task #808 (B1b, F4 part 2): our own question vector (bge-small, in the image) in place of Perplexity's when the question-vector AI
+            # mode is local or there is no Perplexity key, while the server's memory switch OWN_QUERY_VECTORS is on (learn/search.query_vector)
+            from ..learn.search import query_vector
+            own_qv, own_model = await asyncio.to_thread(query_vector, q)
         qv = None if own_qv is not None else (qvec if qvec is not None else await embed_query(key, q))
         if own_qv is not None and own_model:
             from . import ownvec
