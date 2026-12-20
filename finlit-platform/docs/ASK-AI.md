@@ -1204,6 +1204,17 @@ not get a card (advice, why, outlook, another country, a filing period, a questi
 bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
 questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
 
+## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
+
+With no model key at all, `POST /api/ask` kind "summary" writes the FinLit Prism summary from the card by rules (`finlit/ask/prism_local.py`):
+the business (Fundamental and growth, Quality), the share price against earnings (Valuation), how the share has traded (Risk, and whether the
+recent and longer trends agree), then what the parts mean together, each in the method's own words for a high, middling or low part
+(`ask/prism_meaning.PARTS`). No score, no band word, no list, no advice: the text passes `service.stance_problems`, the rule the model's summary
+must pass, or no text is given (then "not switched on", as before). A card with no overall rating says so. Not taken from the month's summaries;
+`done` carries `engine: "local"` and the label "Written from the FinLit Prism card by FinLit's rules, no AI model". Tested over every band
+combination of the four parts and the two trends (12,960 cards: every text passes the rule; 46 of 1,296 rated cards with at most one scored part
+get none).
+
 ## The FinLit AI scorecard (task #761, 18 Dec 2026)
 
 Console > FinLit AI opens with the scorecard: the eight measures of `docs/finlit-ai/PLAN.md` ("every claim of better is one of these numbers"),
