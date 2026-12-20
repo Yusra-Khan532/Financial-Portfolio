@@ -108,4 +108,5 @@ def test_a_competitor_is_never_a_source():
 def test_the_listed_iris_regtech_may_be_named_the_competitors_assistant_never():
     ok = '<p><a href="/stock/IRIS">IRIS RegTech Solutions</a> earned <span class="lv" data-lv="c:IRIS:pe_ttm:1">30.1×</span>.</p>'
     assert not A.BANNED_NAMES.search(ok)
+    assert not A.BANNED_NAMES.search('<p><a href="/stocks/IRISDOREME">Iris Clothings</a> grew 40.3%.</p>')
     assert A.BANNED_NAMES.search("<p>Ask Iris about it.</p>") and A.BANNED_NAMES.search("<p>Multibagg says so.</p>")
