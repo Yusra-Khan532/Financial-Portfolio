@@ -98,3 +98,8 @@ def test_the_learn_wording_check_refuses_valuation_labels():
     from finlit.learn import checks
     assert any(re.search(p, "The stock is overvalued against peers.", re.I) for p, _ in checks.CALLS)
     assert not any(re.search(p, "Its P/E of 21.0× is above the median of 18.0×.", re.I) for p, _ in checks.CALLS)
+
+
+def test_a_competitor_is_never_a_source():
+    assert any("competitor" in e for e in _errs(_doc('<p>Revenue ₹1,234 Cr (<a href="https://www.screener.in/company/X/">x</a>).</p>')))
+    assert not any("competitor" in e for e in _errs(_doc('<p>Revenue ₹1,234 Cr (<a href="https://www.nseindia.com/x">NSE</a>).</p>')))

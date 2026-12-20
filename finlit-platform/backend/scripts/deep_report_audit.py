@@ -462,6 +462,8 @@ _VAL_WORDS = re.compile(r"\b(over-?valued|under-?valued|fairly valued|attractive
 _BANK_KPI_ZERO = re.compile(r"\b(GNPA|NNPA|gross NPA|net NPA|CASA|NIM|net interest margin|PCR|provision coverage|CRAR|capital adequacy)\b[^.<]{0,60}?(?<![\d.])0\.0+\s*%", re.I)
 _EBIT = re.compile(r"\bEBIT\b(?!DA)[^.<]{0,40}?₹\s?([\d,]+(?:\.\d+)?)")
 _EBITDA = re.compile(r"\bEBITDA\b[^.<]{0,40}?₹\s?([\d,]+(?:\.\d+)?)")
+COMPETITORS = ("multibagg.ai", "multibagg.com", "screener.in", "trendlyne.com", "tickertape.in", "moneycontrol.com", "valueresearchonline.com",
+               "marketsmojo.com", "stockedge.com", "simplywall.st", "tijorifinance.com", "finology.in", "stockanalysis.com", "morningstar.in")
 _DATED = re.compile(r"\b(?:19|20)\d\d\b|\bFY\s?\d\d|\b" + MONTH + r"\b|\bQ[1-4]\b", re.I)
 
 
@@ -480,7 +482,8 @@ def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
       - a table's Total row whose parts do not add up;
       - EBIT above EBITDA in one sentence without the other-income note;
       - a source in the method with no date;
-      - valuation labels ("overvalued", "cheap", "fair value of"): describe, never advise.
+      - valuation labels ("overvalued", "looks cheap", "upside of"): describe, never advise;
+      - a competitor's site as a source (FinLit's figures come only from its own data, filings and official sources).
     Bank revenue labels, profit and P/E bases and the split's sums are checked by bases() and bases_rest()."""
     errs: List[str] = []
     warns: List[str] = []
@@ -494,6 +497,9 @@ def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
             for m in _EMPTY_FIGURE.finditer(prose):
                 ctx = prose[max(0, m.start() - 40): m.end() + 30]
                 errs.append(f"{key} {part}: a figure with its number missing: …{ctx}…")
+            for host in re.findall(r'href="https?://(?:www\.)?([^/"]+)', h):
+                if any(host == c or host.endswith("." + c) for c in COMPETITORS):
+                    errs.append(f"{key} {part}: a competitor as a source ({host}): FinLit's figures come only from its own data, filings and official sources")
             for m in _VAL_WORDS.finditer(t):
                 errs.append(f"{key} {part}: a valuation label ({m.group(0)!r}): describe the multiple and its comparison, never a verdict")
             for m in _BANK_KPI_ZERO.finditer(t):
