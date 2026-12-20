@@ -321,6 +321,9 @@ asked for again on the task when a measurement shows it is needed.
   nightly drill `ai-never-dead-end` (every engine off in-process, no API cost; 40 of 40 answered, peak 185 MB). Open: the live check and the first
   week's counts; plugging the B3 answer cards into `ladder.card_hook` when B3 lands
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
+- [ ] D4 the connection map: built (task #811): company, industry, raw material, customer group, policy and indicator links from the classification
+  and each company's own filing pages by a fixed lexicon (two pages, with sentences and pages), nightly, no model (`/api/connections`, migration
+  296). Open: a FinLit AI tool over it for second-order and holdings questions; more terms
 - [ ] B1b our question vector live (F4 part 2): built (task #808): the document search uses our own bge-small question vector when there is no
   Perplexity key or the question-vector mode is local, under the memory switch OWN_QUERY_VECTORS (82 MB a worker, 3.8 ms a question, measured).
   Open: the switch on once the memory allows (one shared process after the bigger server); the mode to local at an equal weekly page hit
@@ -333,16 +336,6 @@ asked for again on the task when a measurement shows it is needed.
   (a network guard on both HTTP stacks, proved with the real SDKs); the drill runs with outside AI off and scores correctness against outside
   mode by the bank's code checks; ai-h2h-check skipped (not failed) with no key; the retrieval test asks its frozen set with no key. Open: the
   live check; the first night's drill with correctness; F3 builds each feature's real local way
-- [ ] F6 our own writer: groundwork built (task #814, migration 297): the offloaded task `own-writer` writes short answers to the most-asked
-  questions and the head-to-head set with Qwen3 1.7B (Apache-2.0, pinned, SHA-256 checked) on GitHub Actions' free CPU (Kaggle as the second
-  route) from packs of FinLit's own data read as the Free plan sees it; each answer checked on the runner and again on the server (figures
-  traced, advice, judgement, direction, grounding, subject) and kept or dropped; scored by the drill against outside mode; nothing shown until
-  14 days at least equal. Measured: about 7 s an answer on 4 cores; 2 of 30 test packs kept, both correct (NO-API.md F6). Open: the first live
-  night (needs `OFFLOAD_SECRET` and `OFFLOAD_GH_TOKEN`, already used by the world tasks), its kept share on the live store, then the ladder rung
-- [x] B6 the decision with numbers, free routes only (task #818): NO-API.md "B6". At most about 38% of the bank's questions need prose (by
-  intent; B3's measure replaces the estimate); our own writer costs nil and is safe only on packs that hold the question's subject; Workers
-  AI's free 10,000 Neurons a day give about 1,200 answers a day from Apache-2.0 Qwen3 30B-A3B (official rates), the next comparison writer to
-  build; Groq's free plan is reported cut to 100 requests a day per model (unconfirmed): spare only; no paid fallback; F7 starts at 2,000 F1 pairs
 - [ ] B8 the head-to-head again: built (task #799): the 11 Dec run passed 10 of the 13 Iris prompts in the file (Iris: 12 of all 26); Q7 (JLR read no
   company: now TMPV), T2 and N3 (the code check misread a table header's period and dates as no figure) fixed at their cause; the set grown to 100
   with 87 question-bank prompts (totals apart), run in the quiet hours. Open: the other 13 Iris prompts (the team's file is not in the
@@ -375,7 +368,12 @@ asked for again on the task when a measurement shows it is needed.
   sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
 - [ ] B7 never a dead end (task #771)
-- [ ] A11 every aspect at every level (the team's suggestion)
+- [ ] A11 every aspect at every level (the team's suggestion of 18 Dec): built (task #777): `finlit/learn/aspects.py`, 42 aspects in 9 groups,
+  3 level-only aspects (macro, sector, sub-industry) and the industry's own measures, the 57 industries in 30 families (each with its KPIs and
+  the aspects that do not apply, with the reason); each deep report carries `aspects`, the audit refuses one left out and the method lists
+  every one not covered with its reason (B7: never a dead end); coverage per document on the scorecard. The 5 pilots re-checked and filled:
+  Banks 60.5%, Pharma 67.4%, IT - Software 75.6%, Cement 76.2%, Automobiles 79.1% covered, the rest "no data yet" with the reason (cash flow,
+  capex, BRSR, insider trades A10, KPIs A2). Open: the live check; raising coverage as A2, A6, A9 and A10 bring their data
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec): A12b part 1 built (task #791, part of #790):
   migration 292 (`unlisted_company`, `unlisted_figure`, `unlisted_flag`, `unlisted_industry_total`, `unlisted_source`; a figure without link on its family's hosts, exact
   quote, period, value and unit is refused, and so is any price-based measure; a stored figure is never changed in place; a new newest period or
@@ -400,4 +398,5 @@ asked for again on the task when a measurement shows it is needed.
   words, the highest and lowest row of each figure as printed, never a total row, never across a column of mixed units; "Ask FinLit AI about
   this table" where the plan has FinLit AI); "Check what you read": 3 to 5 questions from the doc's own tables and terms, answered in place with
   the reason and the section to read, the best score kept on this device. Open: the live check (the team)
-- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, B6, D11
+- [ ] D2, D3, D5, A4, C3, B5, D4, D6, D7, D8, D10, B6, D11
+- [ ] C4 "Since you last read" and "tell me when": built (task #845, migration 306, docs/finlit-ai/TELL-ME.md): every Learn doc tells a signed-in member which sections were rewritten or added since they last read it (by section version, `doc_read`) and how many What changed lines came since, each section a jump; "tell me when" a doc they follow changes, or a company or a topic is named in a Learn update (`learn_watch`, the hub's For you card), told once a night in one bell item by the `learn-tell-me` job after each learn-docs run. Measured: 1,000 members against 2,000 lines in 3.4 s, 113 MB
