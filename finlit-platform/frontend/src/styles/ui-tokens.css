@@ -9,6 +9,7 @@
 /* Corners, type, widths and controls. `:root[data-theme]` gives these the same weight as the older theme layers' blocks, and
    loading later makes them win (calm.css used to set --r-card: 16px here). */
 :root, :root[data-theme] {
+  --ui-wa-qr-bg: #fff;   /* Console > WhatsApp: a QR code is scanned only on white, in both themes (styles/whatsapp.css) */
   /* Task #508: every (i) button, wherever it is, reads clearly: the letter in the secondary text colour, the ring in the same colour at 72%
      (about 4.5:1 on the light site and 7:1 on the dark one, against 2.1:1 and 2.5:1 before). --muted changes with the theme, so these follow it. */
   --ui-info-ink: var(--muted);
