@@ -13,7 +13,7 @@
   "operating_profit": "total income less interest paid and operating costs, before provisions and tax (pre-provision operating profit)",
   "op_margin": "operating profit as a share of total income",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "aggregate": {
   "companies": 41,
@@ -4658,7 +4658,7 @@
     "key": "hsbc_india",
     "name": "The Hongkong and Shanghai Banking Corporation Limited – India Branches",
     "cin": null,
-    "basic_industry": "Foreign Bank",
+    "basic_industry": "Other Bank",
     "ownership": [
      "foreign_owned"
     ],
@@ -4675,7 +4675,7 @@
     "key": "saraswat",
     "name": "Saraswat Co-operative Bank Limited",
     "cin": null,
-    "basic_industry": "Co-operative Bank",
+    "basic_industry": "Other Bank",
     "ownership": [
      "cooperative"
     ],
@@ -4691,7 +4691,7 @@
     "key": "ippb",
     "name": "India Post Payments Bank Limited",
     "cin": "U74999DL2016GOI304561",
-    "basic_industry": "Payments Bank",
+    "basic_industry": "Public Sector Bank",
     "ownership": [
      "government"
     ],

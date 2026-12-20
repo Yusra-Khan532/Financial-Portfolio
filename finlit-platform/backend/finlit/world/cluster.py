@@ -30,6 +30,8 @@ it passes the router's checks, with its label. Describes; never advises.
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import math
 import re
 from array import array
@@ -448,6 +450,7 @@ SUMMARY_SYSTEM = ("You write FinLit's one-line summary of a news story, from the
                   "candidate list that the sentence names]}.")
 
 
+@_ai_feature("world_lines")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def summarise(store, now: datetime, limit: int = SUMMARY_PER_RUN, router: Any = None) -> Dict[str, Any]:
     from ..ai.clients import Prompt
     from ..ai.router import Router, card
