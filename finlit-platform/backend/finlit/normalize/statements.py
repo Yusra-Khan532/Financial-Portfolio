@@ -149,8 +149,19 @@ def _operating_profit(r: Row) -> Optional[float]:
         return crore(income - cost) if income is not None and cost is not None else None
     if revenue is None or expenses is None:
         return None
-    operating_expenses = expenses - (to_number(r.get("financeCosts")) or 0) - (to_number(r.get("depreciationAndAmortisation")) or 0)
+    # task #789 (found by the odd A3 session, 18 Dec 2026): a lender's interest cost is the cost of its business, not a financing choice, so an
+    # NBFC's operating profit is struck after it, as a bank's already is (expenditureExcludingProvisions above). Adding it back made Power Finance
+    # Corporation's operating margin 97% and Bajaj Finance's 68%; after interest they are 37% and 33% (FY26, measured on their stored results).
+    finance = 0 if lender_row(r) else (to_number(r.get("financeCosts")) or 0)
+    operating_expenses = expenses - finance - (to_number(r.get("depreciationAndAmortisation")) or 0)
     return crore(revenue - operating_expenses)
+
+
+def lender_row(r: Row) -> bool:
+    """One year's or quarter's results of a lender (a bank or an NBFC): its income is mostly interest earned (the test is_bank applies)."""
+    interest = to_number(r.get("interestEarned")) or 0
+    base = max(to_number(r.get("revenueFromOperations")) or 0, to_number(r.get("income")) or 0)
+    return interest > 0 and (not to_number(r.get("revenueFromOperations")) or interest >= 0.5 * base)
 
 
 PL_FIELDS = {
@@ -395,12 +406,7 @@ def latest(table: dict, key: str) -> Optional[float]:
 def is_bank(pl_rows: List[Row]) -> bool:
     """A lender: a bank, or an NBFC such as Bajaj Finance. Their income is mostly interest earned, their 'debt' is their raw material
     and their working capital, gross margin and asset turnover mean nothing, so those are not shown or scored for them."""
-    for row in _ordered(pl_rows)[-2:]:
-        interest = to_number(row.get("interestEarned")) or 0
-        base = max(to_number(row.get("revenueFromOperations")) or 0, to_number(row.get("income")) or 0)
-        if interest > 0 and (not to_number(row.get("revenueFromOperations")) or interest >= 0.5 * base):
-            return True
-    return False
+    return any(lender_row(row) for row in _ordered(pl_rows)[-2:])
 
 
 def fiscal_year_end_month(table: dict) -> int:
