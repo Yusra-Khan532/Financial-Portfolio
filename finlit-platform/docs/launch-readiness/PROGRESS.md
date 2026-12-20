@@ -61,6 +61,20 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 - [ ] L2 (workspace task #668). One-click unsubscribe (`List-Unsubscribe` + `List-Unsubscribe-Post`) on the five member mails sent through `auth/mailer.py`, and a test that every non-transactional mail carries them.
   - **In review (18 Dec 2026, pull request "Task #668").** Measured first, every place the backend sends mail: account mails (sign-up, reset code and link, "already a member", "mobile already linked", `auth/routes.py`) and the team's own "Raise a Query" notice (`page_feedback.py`) carry no unsubscribe; the Console's mails (`mailer.py`) and the world alerts already carried both headers; the job and data-health notices are bell only. The five member mails (weekly digest, rule alerts through `alertengine.deliver`, which also carries the rotation, target and P&L flag alerts, saved screens, basket alerts, Mutual Fund Score alerts) now go through `finlit/member_mail.py`, which reuses `mailer.py`'s scheme (the member's `mail_contacts` row, its signed token, `POST /api/mail/unsubscribe`, `mailer.unsubscribe_headers`): both headers through Resend's `headers`, a footer "why you get this / Unsubscribe: <link>" with what it stops, and never a mail to an unsubscribed address. What a click turns off follows what `mailer.py` records: the address, so every mail that is not an account mail. The `/unsubscribe` page now says account mails still arrive. Note: `mailpolicy.ALERT_EMAILS` is off (owner, 19 Nov 2026), so these five are not sent today; this is what they carry when it is on. Guard: `tests/test_unsubscribe_668.py` (each mail's headers and footer, the one-click POST on a real database stops the next mail, account mails carry none, and no `mailer.send` in `finlit/` bypasses `member_mail` except the account mails and the team's notice).
 - [ ] L3 (workspace task #669). Drafts for the lawyer: the privacy notice in DPDP shape and with today's facts (hosting, locations, processors, encryption), and the terms with the paid-plan terms. The live text changes only after the lawyer's read.
+  - **Drafts in review (18 Dec 2026, pull request "Task #669"), docs only; the live /legal pages are unchanged.**
+    - `DATA-FACTS-2026-12.md`: every kind of personal data, where it is stored, how long it is kept, who receives it, and what a member can do, as 67 numbered facts, each with `file:line`. It also lists what is not in the code.
+    - `PRIVACY-DRAFT-2026-12.md`: in DPDP Act 2023 shape (notice, purpose, consent and withdrawal, rights, grievance, children, transfer outside India, breach). Each sentence cites its fact.
+    - `TERMS-DRAFT-2026-12.md`: with the paid-plan terms. Prices are not copied; it points to /plans.
+    - Both are marked "DRAFT for the lawyer's review; not live". The founder's facts are placeholders, and the choices are "DECIDE:" lines.
+    - Found while measuring (for the founder and #689):
+      - account deletion leaves the mail-list row, page queries, feedback, older security-log rows and the Atlas form messages;
+      - there is no data export;
+      - several stores have no deletion rule;
+      - there is no age check;
+      - backups are encrypted in transit only;
+      - Logo.dev and the portfolio AI summary (Anthropic) are missing from the live notice;
+      - the live terms name FinEdge, whose feed ends on 20 Dec.
+    - The live notice already says AWS Sydney behind Cloudflare and names Anthropic, OpenAI, Perplexity and Groq (deployed version `dee922f`), so the old Render/Neon wording is gone.
 - [ ] L4 (workspace task #670). Two plan documents: the incident plan (one page: CERT-In within 6 hours, DPDP from May 2027) and the Mumbai migration plan (zero downtime, Sydney kept 1 week; also logs kept 180 days in India).
   - Incident plan: written 18 Dec 2026, `INCIDENT-PLAN.md`:
     - who is told; the first 15 minutes; the standard moves with the repository's own commands; restoring a backup and checking it first; the security steps (CERT-In within 6 hours, DPDP from May 2027); telling members; the incident note template;
