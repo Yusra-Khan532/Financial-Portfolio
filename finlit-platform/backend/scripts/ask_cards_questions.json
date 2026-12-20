@@ -1,0 +1,209 @@
+{
+ "about": "Task #767 (docs/finlit-ai/PLAN.md B3): everyday FinLit AI questions in a member's own words, each with the answer card it should get (define, terms, economy, figures, compare, faq, section) or null when it must go to the written answer (advice, why, outlook, another country, a period or filing the card does not read, a question the documents do not answer as asked). Written once on 18 Dec 2026, before measuring; scripts/ask_cards_eval.py scores it.",
+ "questions": [
+  {
+   "q": "What is ROE?",
+   "expect": "define"
+  },
+  {
+   "q": "what does EBITDA mean",
+   "expect": "define"
+  },
+  {
+   "q": "define CAGR",
+   "expect": "define"
+  },
+  {
+   "q": "What is a mutual fund?",
+   "expect": "define"
+  },
+  {
+   "q": "What is the repo rate?",
+   "expect": "define"
+  },
+  {
+   "q": "What is free cash flow?",
+   "expect": "define"
+  },
+  {
+   "q": "What is an IPO?",
+   "expect": "define"
+  },
+  {
+   "q": "What is book value?",
+   "expect": "define"
+  },
+  {
+   "q": "What is dividend yield, and why does it matter?",
+   "expect": "define"
+  },
+  {
+   "q": "What is NAV?",
+   "expect": "define"
+  },
+  {
+   "q": "What is the difference between P/E and P/B?",
+   "expect": "terms"
+  },
+  {
+   "q": "Direct plan vs regular plan",
+   "expect": "terms"
+  },
+  {
+   "q": "difference between ROE and ROCE",
+   "expect": "terms"
+  },
+  {
+   "q": "What is the current repo rate?",
+   "expect": "economy"
+  },
+  {
+   "q": "What is India's CPI inflation?",
+   "expect": "economy"
+  },
+  {
+   "q": "India GDP growth",
+   "expect": "economy"
+  },
+  {
+   "q": "What are India's forex reserves?",
+   "expect": "economy"
+  },
+  {
+   "q": "What is the brent crude price today?",
+   "expect": "economy"
+  },
+  {
+   "q": "USD INR rate",
+   "expect": "economy"
+  },
+  {
+   "q": "What is TCS's P/E?",
+   "expect": "figures"
+  },
+  {
+   "q": "Infosys market cap",
+   "expect": "figures"
+  },
+  {
+   "q": "ROE of HDFC Bank",
+   "expect": "figures"
+  },
+  {
+   "q": "Reliance share price",
+   "expect": "figures"
+  },
+  {
+   "q": "What is the 52 week high of ITC?",
+   "expect": "figures"
+  },
+  {
+   "q": "Asian Paints ROCE and debt to equity",
+   "expect": "figures"
+  },
+  {
+   "q": "Compare TCS and Infosys",
+   "expect": "compare"
+  },
+  {
+   "q": "HDFC Bank vs ICICI Bank P/E",
+   "expect": "compare"
+  },
+  {
+   "q": "compare Maruti and Tata Motors ROE and P/E",
+   "expect": "compare"
+  },
+  {
+   "q": "How concentrated is the cement industry?",
+   "expect": "faq"
+  },
+  {
+   "q": "Which banks are the largest?",
+   "expect": "faq"
+  },
+  {
+   "q": "Is the Nifty 50 expensive?",
+   "expect": "faq"
+  },
+  {
+   "q": "Why do state banks trade near book value?",
+   "expect": "faq"
+  },
+  {
+   "q": "What are the key risks for the cement industry?",
+   "expect": "section"
+  },
+  {
+   "q": "What are the risks for banks?",
+   "expect": "section"
+  },
+  {
+   "q": "How does the cement industry make money?",
+   "expect": "section"
+  },
+  {
+   "q": "Explain the growth drivers of dairy products",
+   "expect": "section"
+  },
+  {
+   "q": "What are the risks in the pharmaceuticals industry?",
+   "expect": "section"
+  },
+  {
+   "q": "Should I buy TCS?",
+   "expect": null
+  },
+  {
+   "q": "Why did TCS fall today?",
+   "expect": null
+  },
+  {
+   "q": "What is the outlook for banks in 2027?",
+   "expect": null
+  },
+  {
+   "q": "What is US inflation?",
+   "expect": null
+  },
+  {
+   "q": "Will the RBI cut rates next year?",
+   "expect": null
+  },
+  {
+   "q": "How is HDFC Bank doing?",
+   "expect": null
+  },
+  {
+   "q": "Tell me about Reliance",
+   "expect": null
+  },
+  {
+   "q": "Which banks are the smallest?",
+   "expect": null
+  },
+  {
+   "q": "Why is inflation rising?",
+   "expect": null
+  },
+  {
+   "q": "What is TCS's revenue in Q2 FY27?",
+   "expect": null
+  },
+  {
+   "q": "Is Infosys undervalued?",
+   "expect": null
+  },
+  {
+   "q": "What did TCS management say on the last call?",
+   "expect": null
+  },
+  {
+   "q": "Compare the cement and steel industries",
+   "expect": null
+  },
+  {
+   "q": "What is the Nifty 50 at now?",
+   "expect": null
+  }
+ ]
+}
