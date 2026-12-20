@@ -1,7 +1,9 @@
 // Console > Data source (Part 13, 30 Nov 2026): the switch from FinEdge to the FinLit Data Platform (finlit/data_source_api.py, administrators only).
 // The main switch moves every dataset at once; each dataset also has its own switch. Every switch is logged and undone in one click. The compare
 // view asks both sources for one company and shows them side by side (differences over 0.5% marked), with a CSV download. Styles: styles/data-source-admin.css (ds-).
-import { useState } from "react";
+// Task #899: a dataset's own switch to FinLit Data or Frozen asks first when the dataset is not ready (Cancel / Switch anyway); the server answers
+// 409 without confirmNotReady. Shadow still serves FinEdge (the platform is only compared), so it never asks; nor does FinEdge, the way back.
+import { useEffect, useId, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend, apiUrl, csrfToken } from "../../lib/api";
 import { dateFormat } from "../../lib/format";
@@ -35,6 +37,8 @@ const SECTION_LABEL: Record<string, string> = { summary: "Summary", financials: 
 
 export const MODE_LABEL: Record<Mode, string> = { finedge: "FinEdge", shadow: "Shadow", platform: "FinLit Data", frozen: "Frozen" };
 const MODES: Mode[] = ["finedge", "shadow", "platform", "frozen"];
+const NEEDS_READY: Mode[] = ["platform", "frozen"];
+type Ask = { dataset: string; label: string; mode: Mode; readiness: string };
 const when = (s: string | null) => (s ? dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s)) : "—");
 const show = (v: unknown) => (v === null || v === undefined || v === "" ? "—" : String(v));
 const errText = (e: unknown, fallback: string) => (e instanceof ApiError ? (e.body?.detail as string) || fallback : fallback);
@@ -51,7 +55,8 @@ export function DataSourceAdmin() {
   };
   const main = useMutation({ mutationFn: (target: "finedge" | "platform") => apiSend<DataSourceState>("POST", "/api/admin/data-source/main", { target, includeNotReady }), onSuccess: done,
     onError: (e) => setMsg(errText(e, "The switch did not go through."))});
-  const one = useMutation({ mutationFn: (v: { dataset: string; mode: Mode }) => apiSend<DataSourceState>("POST", "/api/admin/data-source/mode", v), onSuccess: done,
+  const [ask, setAsk] = useState<Ask | null>(null);
+  const one = useMutation({ mutationFn: (v: { dataset: string; mode: Mode; confirmNotReady?: boolean }) => apiSend<DataSourceState>("POST", "/api/admin/data-source/mode", v), onSuccess: done,
     onError: (e) => setMsg(errText(e, "The switch did not go through."))});
   const undo = useMutation({ mutationFn: (id: number) => apiSend<DataSourceState>("POST", "/api/admin/data-source/undo", { id }), onSuccess: done,
     onError: (e) => setMsg(errText(e, "Nothing to undo."))});
@@ -66,6 +71,14 @@ export function DataSourceAdmin() {
     const name = target === "finedge" ? "FinEdge data" : "FinLit Data platform";
     const extra = target === "platform" && !includeNotReady ? " Datasets not ready yet stay where they are." : "";
     if (window.confirm(`Switch all datasets to ${name}?${extra}`)) main.mutate(target);
+  };
+  const switchOne = (d: Dataset, m: Mode) => {
+    const rd = ready[d.dataset];
+    if (NEEDS_READY.includes(m) && !rd?.ready) {
+      setAsk({ dataset: d.dataset, label: d.label, mode: m, readiness: rd ? `${rd.cleanNights} of ${rd.needed} clean nights` : "no readiness figures yet" });
+      return;
+    }
+    one.mutate({ dataset: d.dataset, mode: m });
   };
   return (
     <>
@@ -106,7 +119,7 @@ export function DataSourceAdmin() {
                       <div className="ds-seg" role="group" aria-label={`${d.label} mode`}>
                         {MODES.map((m) => (
                           <button key={m} type="button" aria-pressed={d.mode === m} disabled={one.isPending || d.mode === m}
-                            onClick={() => one.mutate({ dataset: d.dataset, mode: m })}>{MODE_LABEL[m]}</button>
+                            onClick={() => switchOne(d, m)}>{MODE_LABEL[m]}</button>
                         ))}
                       </div>
                     </td>
@@ -119,6 +132,8 @@ export function DataSourceAdmin() {
             </tbody>
           </table>
         </div>
+        {ask && <NotReadyAsk ask={ask} onCancel={() => setAsk(null)}
+          onSwitch={() => { one.mutate({ dataset: ask.dataset, mode: ask.mode, confirmNotReady: true }); setAsk(null); }} />}
       </section>
 
       <Readiness r={r} />
@@ -152,6 +167,29 @@ export function DataSourceAdmin() {
         <ul>{r.replaces.map((j) => <li key={j.job}><b>{j.job}</b>: {j.what}</li>)}</ul>
       </section>
     </>
+  );
+}
+
+/** Task #899: the question before a not-ready dataset leaves FinEdge's live answers. Cancel has the focus; Escape or a click outside cancels. */
+function NotReadyAsk({ ask, onCancel, onSwitch }: { ask: Ask; onCancel: () => void; onSwitch: () => void }) {
+  const cancel = useRef<HTMLButtonElement>(null), id = useId();
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null;
+    cancel.current?.focus();
+    return () => back?.focus?.();
+  }, []);
+  return (
+    <div className="ds-back" onMouseDown={(e) => { if (e.target === e.currentTarget) onCancel(); }}>
+      <div className="ds-dlg" role="alertdialog" aria-modal="true" aria-labelledby={id + "t"} aria-describedby={id + "d"}
+        onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); onCancel(); } }}>
+        <h3 id={id + "t"}>Switch {ask.label} to {MODE_LABEL[ask.mode]}?</h3>
+        <p id={id + "d"}>{ask.label} is not ready: {ask.readiness}. Switch it to {MODE_LABEL[ask.mode]} anyway?</p>
+        <div className="ds-dlg-row">
+          <button ref={cancel} type="button" onClick={onCancel}>Cancel</button>
+          <button type="button" className="ds-dlg-go" onClick={onSwitch}>Switch anyway</button>
+        </div>
+      </div>
+    </div>
   );
 }
 

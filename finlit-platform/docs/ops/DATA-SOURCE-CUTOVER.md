@@ -37,6 +37,7 @@ FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`
 4. **13–14 Dec, second group:** statements, ratios, metrics, price ratios, announcements, transcripts, indices, commodities.
 5. **14 Dec, last:** prices and quote (the most visible).
    - After a day of checks, press the **FinLit Data platform** main switch. It moves every dataset that is ready; tick "include not-ready datasets" only on purpose.
+   - A dataset's own switch to FinLit Data or Frozen asks first when that dataset is not ready ("Announcements is not ready: 0 of 4 clean nights. Switch it to FinLit Data anyway?", Cancel / Switch anyway); the API answers 409 unless `confirmNotReady: true` is sent (task #899). Shadow and FinEdge never ask.
 6. **Before 20 Dec:**
    - copy the FinEdge export (`/data/exports/finedge_capture`) off the server;
    - leave `FINEDGE_API_KEY` in place: the safety net needs it to see the refusal;
