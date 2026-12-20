@@ -38,5 +38,13 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
   `kpi_rule_values` (migration 324) and `company_kpis` (migration 253).
 
 ## Industries
-Banks (pilot: Banks, Private Sector Bank, Public Sector Bank, Other Bank). Next, one pull request each with its coverage measured: IT, Pharma,
-Cement, Autos and two-wheelers, Insurance, NBFC/HFC, Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods, Airlines, Hotels, Retail.
+| Industry (NSE) | Levels | KPIs | Source of figures |
+|---|---|---|---|
+| Banks | Banks; Private Sector Bank, Public Sector Bank, Other Bank | casa, nim, gnpa, nnpa, pcr, credit_cost, car, cet1, roa, roe | rules (results filing: car, cet1, gnpa, nnpa, roa); task #763 reader (the rest) |
+| IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india | task #763 reader (presentations, calls) |
+| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | task #763 reader |
+| Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | task #763 reader |
+| Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
+
+Next, one pull request each with its coverage measured: Insurance, NBFC/HFC, Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
+Airlines, Hotels, Retail.
