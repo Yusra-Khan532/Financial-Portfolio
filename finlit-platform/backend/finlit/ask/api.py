@@ -952,6 +952,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         if result["text"]:                   # task #610: web sources as tidy links (no brackets around them, no tracking parameters), for every answer
             linked = shape.plain_words(shape.clean_links(result["text"]))     # task #628: no "supplied excerpts", one "Sources:" line
             linked = shape.tool_names(linked, TOOL_TITLES)                     # task #867: a tool's title, never its internal name
+            linked = shape.competitors(linked)                                 # task #867: never a competitor as a source
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})

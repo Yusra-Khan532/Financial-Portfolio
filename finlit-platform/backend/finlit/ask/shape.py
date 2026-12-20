@@ -119,6 +119,32 @@ def tool_names(text: str, titles: Dict[str, str]) -> str:
     return pat.sub(lambda m: titles[m.group(1)], text)
 
 
+# Task #867 (point 4): never a competitor as a source. A credit ("via Multibagg", "(Multibagg)", "from Multibagg's page") and a link to a
+# competitor's site are taken out of every answer; the source the competitor named stays ("UltraTech presentation"). Counted by the caller.
+COMPETITOR_NAMES = ("Multibagg",)
+_COMP_NAME = "|".join(re.escape(n) for n in COMPETITOR_NAMES)
+_COMP_LINK = re.compile(r"\[[^\]\n]{0,120}\]\(https?://(?:www\.)?(?:" + _COMP_NAME.lower() + r")\.[a-z.]{2,8}[^)\s]*\)", re.I)
+_COMP_URL = re.compile(r"https?://(?:www\.)?(?:" + _COMP_NAME.lower() + r")\.[a-z.]{2,8}\S*", re.I)
+_COMP_CREDIT = re.compile(r"(?:,\s*|\s+)(?:via|from|on|per|according to|as shown on|as per)\s+(?:the\s+)?(?:" + _COMP_NAME + r")(?:'s)?(?:\.(?:ai|com|in))?"
+                          r"(?:\s+(?:page|site|website|data|platform|AI|Iris))?\b", re.I)
+_COMP_LEAD = re.compile(r"(^|(?<=[.!?]\s)|(?<=\n))(?:as per|according to|per|from|on)\s+(?:the\s+)?(?:" + _COMP_NAME + r")(?:'s)?(?:\.(?:ai|com|in))?"
+                        r"(?:\s+(?:page|site|website|data|platform|AI|Iris))?\s*,\s*(\w)", re.I | re.M)
+_COMP_PAREN = re.compile(r"\s*\((?:" + _COMP_NAME + r")(?:\.(?:ai|com|in))?\)", re.I)
+
+
+def competitors(text: str) -> str:
+    """The answer without a competitor's credit or link (task #867). Pure: tested."""
+    if not text or not re.search(_COMP_NAME, text, re.I):
+        return text or ""
+    out = _COMP_LINK.sub("", text)
+    out = _COMP_URL.sub("", out)
+    out = _COMP_LEAD.sub(lambda m: m.group(1) + m.group(2).upper(), out)           # "As per Multibagg data, margins rose." -> "Margins rose."
+    out = _COMP_CREDIT.sub("", out)
+    out = _COMP_PAREN.sub("", out)
+    out = re.sub(r":[ \t]*(?:and|,)[ \t]+", ": ", out)                            # "Source: [link] and RBI" -> "Source: RBI"
+    return re.sub(r"[ \t]+([,.;)])", r"\1", re.sub(r"[ \t]{2,}", " ", out))
+
+
 def measure(text: str) -> Dict[str, Any]:
     """Task #601: a comparison table counts as one block ("tables", its rows in "tableRows"); its cells are not counted as words, points or
     paragraphs, so a comparison answer is measured on the lead line and the points around the table."""
