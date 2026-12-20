@@ -33,7 +33,9 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
+from ..normalize.common import consecutive_quarters
 from . import groups, measures
+from ..screener import trading
 
 log = logging.getLogger(__name__)
 
@@ -128,7 +130,8 @@ JOIN LATERAL (SELECT market_cap, pe, pb, dividend_yield, return_1y, metrics, upd
               WHERE symbol = k.symbol AND model = 'v1' ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true
 LEFT JOIN listing_quotes l ON l.symbol = k.symbol AND l.market_cap > 0
 WHERE {where}
-"""
+  AND NOT EXISTS (SELECT 1 FROM listing_seen n WHERE n.symbol = k.symbol AND n.missing_since <= current_date - $1::int)
+"""     # task #789: a listing that no longer trades is not a company of the group; $1 is trading.GRACE_DAYS (screener/trading.py)
 
 
 # Task #766 (point 4): the last four quarters' profit attributable to shareholders, from the stored financials (task #770: from continuing
@@ -137,21 +140,24 @@ WHERE {where}
 # /api/stocks/<symbol>/financials serves, consolidated first: the one deep_report_facts.py reads)
 TTM_SQL = """
 SELECT DISTINCT ON (symbol) symbol,
-       COALESCE(body::jsonb #> '{quarterly,pl,rows,net_profit_continuing}', body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit
+       COALESCE(body::jsonb #> '{quarterly,pl,rows,net_profit_continuing}', body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit,
+       (body::jsonb #> '{quarterly,pl,periodEnds}') AS ends
 FROM snapshots WHERE section = 'financials' AND symbol = ANY($1::text[])
 ORDER BY symbol, (statement = 'consolidated') DESC
 """
 
 
-def ttm_rows(rows: Dict[str, Any]) -> Optional[float]:
-    """The last four quarters' profit of a results table's rows: continuing operations where the table carries them (task #770)."""
-    return ttm_of((rows or {}).get("net_profit_continuing") or (rows or {}).get("net_profit"))
+def ttm_rows(rows: Dict[str, Any], ends: Any = None) -> Optional[float]:
+    """The last four quarters' profit of a results table's rows: continuing operations where the table carries them (task #770), and only
+    when the four quarters follow one another (task #789)."""
+    return ttm_of((rows or {}).get("net_profit_continuing") or (rows or {}).get("net_profit"), ends)
 
 
-def ttm_of(net_profit: Any) -> Optional[float]:
-    """The sum of the last four quarters' net profit, or None without four figures."""
+def ttm_of(net_profit: Any, ends: Any = None) -> Optional[float]:
+    """The sum of the last four quarters' net profit, or None without four figures or when the four do not follow one another (task #789)."""
     q = jsonx.loads(net_profit) if isinstance(net_profit, (str, bytes)) else net_profit
-    if not isinstance(q, list) or len(q) < 4:
+    e = jsonx.loads(ends) if isinstance(ends, (str, bytes)) else ends
+    if not isinstance(q, list) or len(q) < 4 or not consecutive_quarters(e):
         return None
     last = [_num(x) for x in q[-4:]]
     return round(sum(last), 2) if all(x is not None for x in last) else None
@@ -161,14 +167,14 @@ async def compute(conn, industry: str, group: Optional[Dict[str, Any]] = None) -
     """One group's figures from the stored scores, or None when FinLit holds no company of it. `group` is learn/groups.of(doc) (task #776);
     without it, the industry named."""
     g = group or groups.of({"level": "industry", "industry": industry})
-    cond, args = groups.where(g)
-    rows = [dict(r) for r in await conn.fetch(ROWS_SQL.format(where=cond), *args)]
+    cond, args = groups.where(g, first=2)      # $1 is the not-trading grace (task #789)
+    rows = [dict(r) for r in await conn.fetch(ROWS_SQL.format(where=cond), trading.GRACE_DAYS, *args)]
     if not rows:
         return None
     try:
         async with conn.transaction():      # a savepoint: a failed read leaves the rest of the night's work untouched
             missing = [r["symbol"] for r in rows if r.get("ttm_scored") is None]       # only those the scores do not hold (task #770)
-            ttm = {r["symbol"]: ttm_of(r["net_profit"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
+            ttm = {r["symbol"]: ttm_of(r["net_profit"], r["ends"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
     except Exception:       # the P/E on its own basis is left out; every other figure stays
         log.exception("learn figures: %s last four quarters' profit not read", groups.key(g))
         ttm = {}

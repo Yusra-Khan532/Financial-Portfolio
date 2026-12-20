@@ -174,11 +174,14 @@ def fuse(*lists: Sequence[str], k: int = RRF_K) -> List[str]:
 
 
 def spread(refs: Sequence[str], limit: int, per_section: int = MAX_PER_SECTION) -> List[str]:
-    """The first `limit` ids, at most `per_section` from one section ('doc:full#cos~3' and 'doc:full#cos~5' share 'doc:full#cos'). Pure: tested."""
+    """The first `limit` ids, at most `per_section` from one section ('doc:full#cos~3' and 'doc:full#cos~5' share 'doc:full#cos'). A section's
+    Quick view and Full report count as one section (task #844: the same risk row in both views took two of six places). Pure: tested."""
     seen: Dict[str, int] = {}
     out: List[str] = []
     for r in refs:
         sec = r.rsplit("~", 1)[0]
+        doc, _, rest = sec.partition(":")
+        sec = f"{doc}#{rest.split('#', 1)[-1]}" if "#" in rest else sec
         if seen.get(sec, 0) >= per_section:
             continue
         seen[sec] = seen.get(sec, 0) + 1
@@ -236,19 +239,27 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
             have = await conn.fetch("SELECT DISTINCT s FROM ai_piece, unnest(symbols) s WHERE s = ANY($1::text[])", cands)
             named = symbols_in(question, [r["s"] for r in have])
         named += [x for x in names_in(question, await company_names(conn)) if x not in named]
+    about: List[str] = []
     if named:
         rows = await conn.fetch(
             "SELECT p.piece_id FROM ai_piece p WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) "
             "AND p.symbols && $3::text[] ORDER BY cardinality(p.symbols), p.view DESC, p.piece_id LIMIT $4",
             *args, [s.upper() for s in named], CANDIDATES)
-        lists.append([r["piece_id"] for r in rows])
+        about = [r["piece_id"] for r in rows]
+        lists.append(about)
     if qv is not None and model:
         from ..ask import ownvec
         allowed = [r["piece_id"] for r in await conn.fetch(
             "SELECT p.piece_id FROM ai_piece p WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[]))", *args)]
         if allowed:
             lists.append([ref for ref, _ in await ownvec.search(conn, "learn", qv, model, allowed, top=CANDIDATES)])
-    picked = spread(fuse(*lists), limit)
+    fused = fuse(*lists)
+    if about:
+        # task #778: a question that names companies reads first the pieces about them, then the rest by score (with 15 deep reports, a
+        # company's piece could fall behind other industries' pieces that merely share the question's words)
+        mine = set(about)
+        fused = [r for r in fused if r in mine] + [r for r in fused if r not in mine]
+    picked = spread(fused, limit)
     if not picked:
         return []
     rows = await conn.fetch(

@@ -12,7 +12,7 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from finlit import etf, seo, siteproxy
+from finlit import etf, ipoapi, seo, siteproxy
 from finlit import superinvestors as si
 from finlit.web import mount_frontend
 
@@ -150,6 +150,10 @@ def site(tmp_path, monkeypatch):
             return None
 
         async def fetch(self, q, *a):
+            if q is ipoapi.ROWS_SQL:            # task #757: every IPO's record at once, for the crawler pages
+                return [dict(IPO_ROW)]
+            if q is ipoapi.MORE_ALL_SQL:
+                return [{"ig_id": 1913, "people": None, "objects": None, "company": None, "documents": None}]
             if "ipo_gmp" in q:
                 return [{"ig_id": 1913, "day": date(2026, 12, 24)}]
             if "FROM companies c WHERE EXISTS" in q:
@@ -184,6 +188,7 @@ def site(tmp_path, monkeypatch):
     app.state.settings, app.state.store = S(), type("St", (), {"pool": Pool(), "redis": Redis()})()
     assert mount_frontend(app, tmp_path)
     seo._cache.clear()
+    ipoapi._records.update(t=0.0, rows=None, more=None, task=None, lock=None)
     return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
 
 

@@ -368,9 +368,11 @@ def _transport(calls):
 
 
 @pg
-async def test_the_job_reads_each_family_on_its_rhythm_and_records_the_rest(store, monkeypatch):  # noqa: F811
+async def test_the_job_reads_each_family_on_its_rhythm_and_records_the_rest(store, monkeypatch, tmp_path):  # noqa: F811
     await _fresh(store)
     monkeypatch.delenv("AMFI_RELAY_URL", raising=False)
+    # the families' own rhythm and counts; the repository's per-industry files (A12a, which the job loads first) are tested on their own above
+    monkeypatch.setattr(F, "folder", lambda: tmp_path)
     async with store.pool.acquire() as conn:
         await conn.execute("INSERT INTO companies (symbol, name) VALUES ('HDFCAMC', 'HDFC Asset Management Company Ltd.'), "
                            "('BHARTIARTL', 'Bharti Airtel Ltd.'), ('IDEA', 'Vodafone Idea Ltd.') ON CONFLICT (symbol) DO NOTHING")

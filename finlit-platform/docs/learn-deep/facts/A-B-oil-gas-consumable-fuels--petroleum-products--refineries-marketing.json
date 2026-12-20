@@ -1,0 +1,3024 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing",
+ "industry": "Petroleum Products",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T09:00:21+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Refineries & Marketing",
+  "column": "basic_industry",
+  "value": "Refineries & Marketing",
+  "industry": "Petroleum Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "nayara",
+    "name": "Nayara Energy Limited",
+    "cin": null,
+    "basic_industry": "Refineries & Marketing",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": null,
+    "what": "Runs the Vadinar refinery in Gujarat and a chain of fuel retail outlets; Rosneft Singapore and the Kesani consortium hold 49.20% each.",
+    "aliases": [
+     "Nayara Energy",
+     "Nayara",
+     "Essar Oil"
+    ],
+    "site": null
+   },
+   {
+    "key": "hmel",
+    "name": "HPCL-Mittal Energy Limited",
+    "cin": null,
+    "basic_industry": "Refineries & Marketing",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": null,
+    "what": "Runs the Guru Gobind Singh refinery and a petrochemical cracker at Bathinda, Punjab; HPCL and Mittal Energy Investment hold 48.99% each.",
+    "aliases": [
+     "HPCL-Mittal Energy",
+     "HMEL"
+    ],
+    "site": null
+   },
+   {
+    "key": "nrl",
+    "name": "Numaligarh Refinery Limited",
+    "cin": null,
+    "basic_industry": "Refineries & Marketing",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Oil India Limited (listed); its results are inside Oil India's consolidated results",
+    "what": "Runs the Numaligarh refinery in Assam; a subsidiary of Oil India.",
+    "aliases": [
+     "Numaligarh Refinery",
+     "NRL"
+    ],
+    "site": null
+   },
+   {
+    "key": "hrrl",
+    "name": "HPCL Rajasthan Refinery Limited",
+    "cin": null,
+    "basic_industry": "Refineries & Marketing",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "government"
+    ],
+    "parent": "Hindustan Petroleum Corporation Limited (listed), its joint venture",
+    "what": "Builds and runs the refinery at Pachpadra, Rajasthan, a joint venture of HPCL.",
+    "aliases": [
+     "HPCL Rajasthan Refinery",
+     "HRRL"
+    ],
+    "site": null
+   },
+   {
+    "key": "rbml",
+    "name": "Reliance BP Mobility Limited",
+    "cin": null,
+    "basic_industry": "Refineries & Marketing",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "foreign_owned"
+    ],
+    "parent": "Reliance Industries Limited (listed) holds 51%, BP 49%; its results are inside Reliance's consolidated results",
+    "what": "Runs fuel retail outlets under the Jio-bp brand, selling fuel bought mainly from Reliance's refinery; Reliance holds 51% and BP 49%.",
+    "aliases": [
+     "Reliance BP Mobility",
+     "Jio-bp",
+     "RBML"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "nayara",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹1,28,876 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 128876,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141016_Nayara_Energy_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 132,652 128,876 31,357"
+   },
+   {
+    "company": "nayara",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (₹6,061 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6061,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141016_Nayara_Energy_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 12,085 6,061 2,325"
+   },
+   {
+    "company": "nayara",
+    "measure": "retail_outlets",
+    "label": "Operational fuel retail outlets, 30 Jun 2025 (6,700+)",
+    "period": "30 Jun 2025",
+    "period_end": "2025-06-30",
+    "value": 6700,
+    "unit": "outlets",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141016_Nayara_Energy_Limited.pdf",
+    "page": 2,
+    "quote": "with 6,700+ operational retail outlets as on June 30, 2025"
+   },
+   {
+    "company": "nayara",
+    "measure": "refining_capacity",
+    "label": "Refining capacity, 1 Apr 2026 (20,000 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "period_end": "2026-04-01",
+    "value": 20000,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "NAYARA ENERGY LIMITED NEL, Vadinar GUJARAT 20000"
+   },
+   {
+    "company": "hmel",
+    "measure": "revenue",
+    "label": "Operating income, FY2025 (₹81,474.8 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 81474.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+    "page": 4,
+    "quote": "Operating income 74,173.6 81,474.8 53,012.9"
+   },
+   {
+    "company": "hmel",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY2025 (a loss of ₹602.0 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -602.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+    "page": 4,
+    "quote": "PAT 1,843.5 -602.0 -18.4"
+   },
+   {
+    "company": "hmel",
+    "measure": "revenue_9m",
+    "label": "Operating income, Apr-Dec 2025 (₹53,012.9 crore)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 53012.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+    "page": 4,
+    "quote": "Operating income 74,173.6 81,474.8 53,012.9"
+   },
+   {
+    "company": "hmel",
+    "measure": "throughput",
+    "label": "Crude throughput, FY2026 (about 11.7 million tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 11.7,
+    "unit": "million tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+    "page": 2,
+    "quote": "The throughput was ~11.7 MMTPA in FY2026, indicating healthy capacity utilisation."
+   },
+   {
+    "company": "hmel",
+    "measure": "refining_capacity",
+    "label": "Refining capacity, 1 Apr 2026 (11,300 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "period_end": "2026-04-01",
+    "value": 11300,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "HPCL–MITTAL ENERGY LIMITED HMEL, GGSR PUNJAB 11300"
+   },
+   {
+    "company": "nrl",
+    "measure": "revenue",
+    "label": "Revenue from operations, FY26, standalone (₹26,392.75 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 26392.75,
+    "unit": "rupees crore",
+    "source_kind": "listed_debt_results",
+    "link": "https://nsearchives.nseindia.com/content/debt/WDM/nrl_11052026144322_Financials-NRL-signed.pdf",
+    "page": 2,
+    "quote": "Revenue from Operations 7,142.02 6,526.70 6,927.34 26,392.75 25,146.68"
+   },
+   {
+    "company": "nrl",
+    "measure": "net_profit",
+    "label": "Net profit, FY26, standalone (₹3,057.19 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3057.19,
+    "unit": "rupees crore",
+    "source_kind": "listed_debt_results",
+    "link": "https://nsearchives.nseindia.com/content/debt/WDM/nrl_11052026144322_Financials-NRL-signed.pdf",
+    "page": 2,
+    "quote": "Net Profit / (Loss) for the period ( VII -VIII ) 977.47 866.65 616.89 3,057.19 1,607.78"
+   },
+   {
+    "company": "nrl",
+    "measure": "grm",
+    "label": "Average gross refining margin, FY26 ($13.43 a barrel)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 13.43,
+    "unit": "US dollars a barrel",
+    "source_kind": "listed_debt_results",
+    "link": "https://nsearchives.nseindia.com/content/debt/WDM/nrl_11052026144322_Financials-NRL-signed.pdf",
+    "page": 7,
+    "quote": "13.43 per barrel (FY2024-25: $ 5.14 per barrel)"
+   },
+   {
+    "company": "nrl",
+    "measure": "refining_capacity",
+    "label": "Refining capacity, 1 Apr 2026 (3,000 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "period_end": "2026-04-01",
+    "value": 3000,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "NUMALIGARH REFINERY LIMITED NRL, Numaligarh ASSAM 3000"
+   },
+   {
+    "company": "hrrl",
+    "measure": "refining_capacity",
+    "label": "Refining capacity, 1 Apr 2026 (9,000 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "period_end": "2026-04-01",
+    "value": 9000,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "HPCL RAJASTHAN REFINERY LIMITED HRRL, Pachpadra RAJASTHAN 9000"
+   },
+   {
+    "company": "rbml",
+    "measure": "revenue",
+    "label": "Total operating income, FY26, consolidated (₹65,002 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 65002,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120719_Reliance_BP_Mobility_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 50,875 65,002"
+   },
+   {
+    "company": "rbml",
+    "measure": "revenue_prev",
+    "label": "Total operating income, FY25, consolidated (₹50,875 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 50875,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120719_Reliance_BP_Mobility_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 50,875 65,002"
+   },
+   {
+    "company": "rbml",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY26, consolidated (₹1,852 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1852,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120719_Reliance_BP_Mobility_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 1,747 1,852"
+   },
+   {
+    "company": "rbml",
+    "measure": "operating_profit",
+    "label": "PBILDT (operating profit), FY26 (₹2,813 crore)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2813,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120719_Reliance_BP_Mobility_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT 2,654 2,813"
+   },
+   {
+    "company": "rbml",
+    "measure": "bp_investment",
+    "label": "BP group's investment for its 49% stake, FY21 (₹7,628 crore)",
+    "period": "FY21",
+    "period_end": "2021-03-31",
+    "value": 7628,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120719_Reliance_BP_Mobility_Limited.pdf",
+    "page": 4,
+    "quote": "BPGIL (subsidiary of BP) acquired 49% equity stake in RBML for an aggregate investment of ₹7,628 crore in FY21"
+   },
+   {
+    "company": "rbml",
+    "measure": "retail_outlets",
+    "label": "Fuel retail outlets, 31 Mar 2026 (2,199)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2199,
+    "unit": "outlets",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120719_Reliance_BP_Mobility_Limited.pdf",
+    "page": 2,
+    "quote": "As on March 31, 2026, the company operated 2,199 fuel retail outlets against 1,916 outlets as on March 31, 2025"
+   },
+   {
+    "company": "rbml",
+    "measure": "retail_outlets_may",
+    "label": "Fuel retail outlets, 31 May 2026 (2,230)",
+    "period": "31 May 2026",
+    "period_end": "2026-05-31",
+    "value": 2230,
+    "unit": "outlets",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202607120719_Reliance_BP_Mobility_Limited.pdf",
+    "page": 2,
+    "quote": "The number of fuel retail outlets further increased to 2,230 as on May 31, 2026."
+   },
+   {
+    "company": "nayara",
+    "measure": "throughput_ytd",
+    "label": "Crude processed, Apr-Nov 2026 (10,922 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 10922,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "NEL-VADINAR,GUJARAT 502 741 1442 1659 1670 1583 1692 1632 10922"
+   },
+   {
+    "company": "nayara",
+    "measure": "throughput_fy",
+    "label": "Crude processed, FY26 (18,851 thousand tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 18851,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "NEL-VADINAR,GUJARAT 1665 1762 1709 1691 1406 1244 1546 1554 1592 1589 1438 1654 18851"
+   },
+   {
+    "company": "hmel",
+    "measure": "throughput_ytd",
+    "label": "Crude processed, Apr-Nov 2026 (8,935 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 8935,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "HMEL-GGSR, BATHINDA, PUNJAB 1088 1128 1098 1130 1146 1122 1146 1077 8935"
+   },
+   {
+    "company": "hmel",
+    "measure": "throughput_fy",
+    "label": "Crude processed, FY26 (11,654 thousand tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 11654,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "HMEL-GGSR, BATHINDA, PUNJAB 1067 1113 1074 894 1057 966 1084 443 640 1155 989 1171 11654"
+   },
+   {
+    "company": "nrl",
+    "measure": "throughput_ytd",
+    "label": "Crude processed, Apr-Nov 2026 (2,130 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2130,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "NRL-NUMALIGARH, ASSAM 264 257 270 257 272 273 271 265 2130"
+   },
+   {
+    "company": "nrl",
+    "measure": "throughput_fy",
+    "label": "Crude processed, FY26 (3,113 thousand tonnes)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3113,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "NRL-NUMALIGARH, ASSAM 277 272 250 259 248 246 190 277 284 262 255 291 3113"
+   },
+   {
+    "company": "hrrl",
+    "measure": "throughput_ytd",
+    "label": "Crude processed, Jun-Nov 2026, its first months (1,460 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1460,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "HRRL, PACHPADRA, RAJASTHAN 142 109 44 339 369 456 1460"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "refining_capacity",
+    "label": "All-India installed refining capacity, 1 Apr 2026 (2,67,116 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 267116,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "ALL INDIA TOTAL 267116"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the RIL, Jamnagar refinery, 1 Apr 2026 (33,000 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 33000,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "RIL, Jamnagar GUJARAT 33000",
+    "symbol": "RELIANCE"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the RPL (SEZ), Jamnagar (Reliance) refinery, 1 Apr 2026 (35,200 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 35200,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "RPL (SEZ), Jamnagar GUJARAT 35200",
+    "symbol": "RELIANCE"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the IOC, Panipat refinery, 1 Apr 2026 (15,000 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 15000,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "IOC, Panipat HARYANA 15000",
+    "symbol": "IOC"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the IOC, Paradip refinery, 1 Apr 2026 (15,000 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 15000,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "IOC, Paradip ODISHA 15000",
+    "symbol": "IOC"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the IOC, Koyali refinery, 1 Apr 2026 (13,700 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 13700,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "IOC, Koyali GUJARAT 13700",
+    "symbol": "IOC"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the BPC, Kochi refinery, 1 Apr 2026 (15,500 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 15500,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "BPC, Kochi KERALA 15500",
+    "symbol": "BPCL"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the BPC, Mumbai refinery, 1 Apr 2026 (12,000 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 12000,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "BPC, Mumbai MAHARASHTRA 12000",
+    "symbol": "BPCL"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the BPC, Bina refinery, 1 Apr 2026 (7,800 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 7800,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "BPC, Bina MADHYA PRADESH 7800",
+    "symbol": "BPCL"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the HPC, Vizag refinery, 1 Apr 2026 (15,000 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 15000,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "HPC, Vizag ANDHRA PRADESH 15000",
+    "symbol": "HINDPETRO"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the HPC, Mumbai refinery, 1 Apr 2026 (9,500 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 9500,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "HPC, Mumbai MAHARASHTRA 9500",
+    "symbol": "HINDPETRO"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the MRPL, Mangalore refinery, 1 Apr 2026 (15,000 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 15000,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "MRPL, Mangalore KARNATAKA 15000",
+    "symbol": "MRPL"
+   },
+   {
+    "measure": "refinery_capacity",
+    "label": "Installed capacity of the CPCL, Manali refinery, 1 Apr 2026 (10,500 thousand tonnes a year)",
+    "period": "1 Apr 2026",
+    "value": 10500,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+    "page": null,
+    "quote": "CPCL,Manali CHENNAI 10500",
+    "symbol": "CHENNPETRO"
+   },
+   {
+    "measure": "crude_processed_all_india_ytd",
+    "label": "Crude processed by All refineries in India, Apr-Nov 2026 (184,009 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 184009,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "GRAND TOTAL 21618 22238 22227 23776 23147 22878 24086 24038 184009"
+   },
+   {
+    "measure": "crude_processed_all_india_fy",
+    "label": "Crude processed by All refineries in India, FY26 (271,991 thousand tonnes)",
+    "period": "FY26",
+    "value": 271991,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "GRAND TOTAL 21864 23304 22248 23310 22324 21067 22530 22314 23862 23808 21879 23482 271991"
+   },
+   {
+    "measure": "crude_processed_ioc_ytd",
+    "label": "Crude processed by Indian Oil's refineries, Apr-Nov 2026 (50,378 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 50378,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "IOCL TOTAL 6572 6529 6064 6134 5738 6236 6573 6532 50378",
+    "symbol": "IOC"
+   },
+   {
+    "measure": "crude_processed_ioc_fy",
+    "label": "Crude processed by Indian Oil's refineries, FY26 (75,450 thousand tonnes)",
+    "period": "FY26",
+    "value": 75450,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "IOCL TOTAL 6121 6361 6201 6185 5781 5644 6332 6237 6858 6729 6128 6875 75450",
+    "symbol": "IOC"
+   },
+   {
+    "measure": "crude_processed_ril_ytd",
+    "label": "Crude processed by Reliance's two Jamnagar refineries, Apr-Nov 2026 (47,430 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 47430,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "RIL TOTAL 5380 5478 5236 6317 6293 6097 6357 6272 47430",
+    "symbol": "RELIANCE"
+   },
+   {
+    "measure": "crude_processed_ril_fy",
+    "label": "Crude processed by Reliance's two Jamnagar refineries, FY26 (67,329 thousand tonnes)",
+    "period": "FY26",
+    "value": 67329,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "RIL TOTAL 4664 5773 5610 5826 5869 5548 5565 5707 6209 5766 5376 5417 67329",
+    "symbol": "RELIANCE"
+   },
+   {
+    "measure": "crude_processed_bpcl_ytd",
+    "label": "Crude processed by BPCL's refineries, Apr-Nov 2026 (27,248 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 27248,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "BPCL-TOTAL 3381 3426 3399 3584 3580 3251 3407 3220 27248",
+    "symbol": "BPCL"
+   },
+   {
+    "measure": "crude_processed_bpcl_fy",
+    "label": "Crude processed by BPCL's refineries, FY26 (40,993 thousand tonnes)",
+    "period": "FY26",
+    "value": 40993,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "BPCL-TOTAL 3379 3516 3523 3642 3190 3012 3436 3528 3481 3623 3323 3342 40993",
+    "symbol": "BPCL"
+   },
+   {
+    "measure": "crude_processed_hpcl_ytd",
+    "label": "Crude processed by HPCL's own refineries (Mumbai and Visakh), Apr-Nov 2026 (16,998 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 16998,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "HPCL-TOTAL 2076 2229 2218 2114 2154 1932 2127 2148 16998",
+    "symbol": "HINDPETRO"
+   },
+   {
+    "measure": "crude_processed_mrpl_ytd",
+    "label": "Crude processed by MRPL's Mangalore refinery, Apr-Nov 2026 (11,378 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 11378,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "MRPL-MANGALORE,KARNATAKA 1442 1446 1417 1455 1243 1458 1484 1433 11378",
+    "symbol": "MRPL"
+   },
+   {
+    "measure": "crude_processed_mrpl_fy",
+    "label": "Crude processed by MRPL's Mangalore refinery, FY26 (16,774 thousand tonnes)",
+    "period": "FY26",
+    "value": 16774,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "MRPL-MANGALORE,KARNATAKA 1512 1169 737 1521 1484 1387 1544 1474 1543 1532 1397 1475 16774",
+    "symbol": "MRPL"
+   },
+   {
+    "measure": "crude_processed_cpcl_ytd",
+    "label": "Crude processed by Chennai Petroleum's Manali refinery, Apr-Nov 2026 (7,092 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 7092,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "CPCL-MANALI, TAMILNADU 910 1001 937 1009 1002 578 653 1001 7092",
+    "symbol": "CHENNPETRO"
+   },
+   {
+    "measure": "crude_processed_cpcl_fy",
+    "label": "Crude processed by Chennai Petroleum's Manali refinery, FY26 (11,710 thousand tonnes)",
+    "period": "FY26",
+    "value": 11710,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "CPCL-MANALI, TAMILNADU 930 1040 1010 1049 1060 904 760 952 1074 1021 920 989 11710",
+    "symbol": "CHENNPETRO"
+   },
+   {
+    "measure": "crude_processed_hpcl_mumbai_fy",
+    "label": "Crude processed by HPCL's Mumbai refinery, FY26 (10,007 thousand tonnes)",
+    "period": "FY26",
+    "value": 10007,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "HPCL-MUMBAI,MAHARASHTRA 831 848 828 855 882 847 706 835 828 828 823 896 10007",
+    "symbol": "HINDPETRO"
+   },
+   {
+    "measure": "crude_processed_hpcl_visakh_fy",
+    "label": "Crude processed by HPCL's Visakh refinery, FY26 (16,036 thousand tonnes)",
+    "period": "FY26",
+    "value": 16036,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/production/crude-processing",
+    "page": null,
+    "quote": "HPCL-VISAKH,ANDHRA PRADESH 1412 1444 1300 1381 1339 1264 1360 1300 1346 1296 1226 1368 16036",
+    "symbol": "HINDPETRO"
+   },
+   {
+    "measure": "retail_outlets",
+    "label": "Fuel retail outlets in India, all companies, 1 Apr 2026 (1,03,023)",
+    "period": "1 Apr 2026",
+    "value": 103023,
+    "unit": "outlets",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1787131130_Statewise_Retail_Outlets.xls",
+    "page": null,
+    "quote": "ALL INDIA TOTAL 45104 49077 51870 53418 56190 59595 62585 64625 69089 77095 83027 86855 90084 96724 103023"
+   },
+   {
+    "measure": "retail_outlets_prev",
+    "label": "Fuel retail outlets in India, all companies, 1 Apr 2025 (96,724)",
+    "period": "1 Apr 2025",
+    "value": 96724,
+    "unit": "outlets",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1787131130_Statewise_Retail_Outlets.xls",
+    "page": null,
+    "quote": "ALL INDIA TOTAL 45104 49077 51870 53418 56190 59595 62585 64625 69089 77095 83027 86855 90084 96724 103023"
+   },
+   {
+    "measure": "diesel_retail_share_psu",
+    "label": "PSU and JV marketers' share of diesel retail sales, Oct 2026 (about 86.9%)",
+    "period": "Oct 2026",
+    "value": 86.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 12,
+    "quote": "PSU/JV retail market share to around 86.9%"
+   },
+   {
+    "measure": "diesel_retail_private_growth",
+    "label": "Private marketers' diesel retail sales, Oct 2026 against Oct 2025 (down 42.1%)",
+    "period": "Oct 2026",
+    "value": -42.1,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 12,
+    "quote": "while private OMC retail sales declined by 42.1%"
+   },
+   {
+    "measure": "diesel_retail_psu_growth",
+    "label": "PSU marketers' diesel retail sales, Oct 2026 against Oct 2025 (up 26.9%)",
+    "period": "Oct 2026",
+    "value": 26.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 12,
+    "quote": "In retail sales, PSU OMCs recorded a sales growth of 26.9%"
+   },
+   {
+    "measure": "petrol_consumption",
+    "label": "Petrol consumption, Oct 2026 (3.76 million tonnes, up 3.5%)",
+    "period": "Oct 2026",
+    "value": 3.76,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 7,
+    "quote": "MS (Petrol) consumption during the month of October 2026 with a volume of 3.76 MMT"
+   },
+   {
+    "measure": "diesel_consumption",
+    "label": "Diesel consumption, Oct 2026 (8.53 million tonnes, up 12.0%)",
+    "period": "Oct 2026",
+    "value": 8.53,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 7,
+    "quote": "HSD (Diesel) consumption during the month of October 2026 with a volume of 8.53 MMT"
+   },
+   {
+    "measure": "diesel_consumption_growth",
+    "label": "Diesel consumption growth, Oct 2026 on Oct 2025 (12.0%)",
+    "period": "Oct 2026",
+    "value": 12.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 7,
+    "quote": "registered growth of 12.0% over the volume of 7.62 MMT"
+   },
+   {
+    "measure": "pol_consumption",
+    "label": "All petroleum products consumed, Oct 2026 (20.49 million tonnes, up 2.7%)",
+    "period": "Oct 2026",
+    "value": 20.49,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 7,
+    "quote": "The consumption of petroleum products in October 2026 with a volume of 20.49 MMT registered a growth of 2.7%"
+   },
+   {
+    "measure": "ethanol_blending",
+    "label": "Ethanol blended in petrol, Oct 2026 (20.0%)",
+    "period": "Oct 2026",
+    "value": 20.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 7,
+    "quote": "Ethanol blending in Petrol was 20.0% during Oct'26"
+   },
+   {
+    "measure": "wpi_mineral_oils",
+    "label": "Wholesale price inflation of mineral oils, Oct 2026 (45.57%)",
+    "period": "Oct 2026",
+    "value": 45.57,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 6,
+    "quote": "prices of Mineral Oils and Crude Petroleum and Natural Gas registered year-on-year increases of 45.57% and 70.80%"
+   },
+   {
+    "measure": "wpi_crude_gas",
+    "label": "Wholesale price inflation of crude petroleum and natural gas, Oct 2026 (70.80%)",
+    "period": "Oct 2026",
+    "value": 70.8,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1795436709_ICR_Oct26.pdf",
+    "page": 6,
+    "quote": "prices of Mineral Oils and Crude Petroleum and Natural Gas registered year-on-year increases of 45.57% and 70.80%"
+   },
+   {
+    "measure": "petrol_consumption_nov",
+    "label": "Petrol consumption, Nov 2026 (3,858.7 thousand tonnes, up 9.71%)",
+    "period": "Nov 2026",
+    "value": 3858.7,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1796124665_WEB_UPLOAD_FLASH_REPORT_NOV26.pdf",
+    "page": 1,
+    "quote": "Petrol 3,858.7 3,517.1 3,428.4 9.71 2.59 30,352.2 28,371.8 6.98"
+   },
+   {
+    "measure": "petrol_consumption_ytd",
+    "label": "Petrol consumption, Apr-Nov 2026 (30,352.2 thousand tonnes, up 6.98%)",
+    "period": "Apr-Nov 2026",
+    "value": 30352.2,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1796124665_WEB_UPLOAD_FLASH_REPORT_NOV26.pdf",
+    "page": 1,
+    "quote": "Petrol 3,858.7 3,517.1 3,428.4 9.71 2.59 30,352.2 28,371.8 6.98"
+   },
+   {
+    "measure": "diesel_consumption_nov",
+    "label": "Diesel consumption, Nov 2026 (8,281.4 thousand tonnes, down 3.21%)",
+    "period": "Nov 2026",
+    "value": 8281.4,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1796124665_WEB_UPLOAD_FLASH_REPORT_NOV26.pdf",
+    "page": 1,
+    "quote": "Diesel 8,281.4 8,556.5 8,166.0 -3.21 4.78 64,753.6 61,854.4 4.69"
+   },
+   {
+    "measure": "diesel_consumption_ytd",
+    "label": "Diesel consumption, Apr-Nov 2026 (64,753.6 thousand tonnes, up 4.69%)",
+    "period": "Apr-Nov 2026",
+    "value": 64753.6,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1796124665_WEB_UPLOAD_FLASH_REPORT_NOV26.pdf",
+    "page": 1,
+    "quote": "Diesel 8,281.4 8,556.5 8,166.0 -3.21 4.78 64,753.6 61,854.4 4.69"
+   },
+   {
+    "measure": "atf_consumption_nov",
+    "label": "Jet fuel (ATF) consumption, Nov 2026 (770.5 thousand tonnes, down 2.24%)",
+    "period": "Nov 2026",
+    "value": 770.5,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1796124665_WEB_UPLOAD_FLASH_REPORT_NOV26.pdf",
+    "page": 1,
+    "quote": "ATF 770.5 788.2 748.0 -2.24 5.37 5,989.5 5,978.8 0.18"
+   },
+   {
+    "measure": "lpg_consumption_nov",
+    "label": "LPG consumption, Nov 2026 (2,467.2 thousand tonnes, down 13.21%)",
+    "period": "Nov 2026",
+    "value": 2467.2,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=menu/1796124665_WEB_UPLOAD_FLASH_REPORT_NOV26.pdf",
+    "page": 1,
+    "quote": "LPG** 2,467.2 2,842.7 2,664.6 -13.21 6.68 18,679.2 21,932.8 -14.83"
+   },
+   {
+    "measure": "crude_imports_ytd",
+    "label": "Crude oil imported, Apr-Nov 2026 (1,66,252 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 166252,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/import-export",
+    "page": null,
+    "quote": "CRUDE OIL 18468 22421 19592 21405 19142 22262 23314 19648 166252"
+   },
+   {
+    "measure": "product_imports_ytd",
+    "label": "Petroleum products imported, Apr-Nov 2026 (17,598 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 17598,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/import-export",
+    "page": null,
+    "quote": "PRODUCT IMPORT* 1730 2191 2128 1887 2207 2498 2390 2567 17598"
+   },
+   {
+    "measure": "lpg_imports_ytd",
+    "label": "LPG imported, Apr-Nov 2026 (9,100 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 9100,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/import-export",
+    "page": null,
+    "quote": "LPG 678 1131 1012 858 1295 1393 1255 1478 9100"
+   },
+   {
+    "measure": "product_exports_ytd",
+    "label": "Petroleum products exported, Apr-Nov 2026 (36,934 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 36934,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/import-export",
+    "page": null,
+    "quote": "TOTAL PRODUCT EXPORT 3518 3741 3833 5524 4944 5231 5355 4788 36934"
+   },
+   {
+    "measure": "diesel_exports_ytd",
+    "label": "Diesel (HSD) exported, Apr-Nov 2026 (16,228 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 16228,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/import-export",
+    "page": null,
+    "quote": "HSD 1627 1484 1339 2438 2089 2267 2715 2269 16228"
+   },
+   {
+    "measure": "petrol_exports_ytd",
+    "label": "Petrol (MS) exported, Apr-Nov 2026 (8,325 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 8325,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/import-export",
+    "page": null,
+    "quote": "MS! 887 910 974 1348 1304 957 974 972 8325"
+   },
+   {
+    "measure": "atf_exports_ytd",
+    "label": "Jet fuel (ATF) exported, Apr-Nov 2026 (3,698 thousand tonnes, provisional)",
+    "period": "Apr-Nov 2026",
+    "value": 3698,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/import-export",
+    "page": null,
+    "quote": "ATF# 426 469 414 439 403 526 529 493 3698"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 14,
+  "companies_100cr_plus": 9,
+  "total_value_cr": 2129376,
+  "total_value_text": "21,29,376",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 8.4,
+  "median_pb": 1.6,
+  "median_roe": 20.2,
+  "median_roce": 21.0,
+  "median_operating_margin": 8.5,
+  "median_sales_cagr": 13.4,
+  "median_profit_cagr": 11.1,
+  "median_return_1y": -13.3,
+  "median_dividend_yield": 3.4,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 8.1,
+  "with_pe_ttm": 7,
+  "rose_1y": 3,
+  "fell_1y": 6,
+  "with_return_1y": 9,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 9,
+  "pe_stored_differs": [
+   {
+    "symbol": "IOC",
+    "pe_stored": 4.37,
+    "pe_ttm": 4.27,
+    "differs_pct": 2.3
+   },
+   {
+    "symbol": "BPCL",
+    "pe_stored": 8.26,
+    "pe_ttm": 8.06,
+    "differs_pct": 2.5
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    723345.9,
+    796709.6,
+    822715.8,
+    940149.2,
+    933471.0
+   ],
+   "net_profit": [
+    36695.0,
+    44278.6,
+    43297.0,
+    6118.7,
+    57371.2
+   ],
+   "revenue_text": [
+    "7,23,346",
+    "7,96,710",
+    "8,22,716",
+    "9,40,149",
+    "9,33,471"
+   ],
+   "net_profit_text": [
+    "36,695",
+    "44,279",
+    "43,297",
+    "6,119",
+    "57,371"
+   ],
+   "revenue_yoy_pct": 29.0,
+   "revenue_qoq_pct": -0.7,
+   "net_profit_yoy_pct": 56.3,
+   "net_profit_qoq_pct": 837.6,
+   "op_margin_pct": [
+    11.1,
+    11.3,
+    10.9,
+    3.5,
+    12.0
+   ],
+   "left_out": [
+    "CHENNPETRO"
+   ],
+   "with_overlap": {
+    "companies": 7,
+    "revenue_text": [
+     "7,43,380",
+     "8,16,148",
+     "8,43,171",
+     "9,69,508",
+     "9,55,526"
+    ],
+    "net_profit_text": [
+     "37,414",
+     "45,280",
+     "44,719",
+     "7,150",
+     "59,618"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 0,
+  "total_value_cr_with_overlap": 2146453,
+  "total_value_text_with_overlap": "21,46,453",
+  "overlap": [
+   {
+    "leave_out": "CHENNPETRO",
+    "inside": "IOC",
+    "why": "Chennai Petroleum is a subsidiary of Indian Oil (51.89%): Indian Oil's consolidated results and its market value include CPCL's.",
+    "source": "Indian Oil's Integrated Annual Report 2025-26, 'Our group business portfolio' ('CHENNAI PETROLEUM CORPORATION LTD. (CPCL) Subsidiary (51.89% Holding)'): https://iocl.com/uploads/Integrated-Annual-Report-2025-26/corporate-overview/our-group-business-portfolio.html (read 20 Dec 2026)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total."
+ },
+ "companies": [
+  {
+   "symbol": "RELIANCE",
+   "isin": "INE002A01018",
+   "name": "Reliance Industries Ltd",
+   "market_cap": 1690146.36,
+   "pe": 20.5,
+   "pb": 1.78,
+   "roe": 8.69,
+   "roce": 9.1,
+   "dividend_yield": 0.48,
+   "debt_to_equity": 0.41,
+   "sales_cagr": 17.21,
+   "profit_cagr": 10.46,
+   "operating_margin": 12.65,
+   "return_1y": -19.13,
+   "ret_3m": 1.84,
+   "ret_6m": -5.96,
+   "pct_from_high": 22.48,
+   "sector": "Refineries & Marketing",
+   "market_cap_text": "16,90,146",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": 82110.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.58,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 79.4
+  },
+  {
+   "symbol": "IOC",
+   "isin": "INE242A01010",
+   "name": "Indian Oil Corporation Ltd",
+   "market_cap": 201651.27,
+   "pe": 4.37,
+   "pb": 0.88,
+   "roe": 20.25,
+   "roce": 20.99,
+   "dividend_yield": 5.78,
+   "debt_to_equity": 0.6,
+   "sales_cagr": 11.62,
+   "profit_cagr": 14.24,
+   "operating_margin": 6.87,
+   "return_1y": -13.35,
+   "ret_3m": 10.62,
+   "ret_6m": 1.08,
+   "pct_from_high": 24.4,
+   "sector": "Refineries & Marketing",
+   "market_cap_text": "2,01,651",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": 47242.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.27,
+   "pe_stored_vs_ttm_pct": 2.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 9.5
+  },
+  {
+   "symbol": "BPCL",
+   "isin": "INE029A01011",
+   "name": "Bharat Petroleum Corporation Ltd",
+   "market_cap": 127356.85,
+   "pe": 8.26,
+   "pb": 1.29,
+   "roe": 15.58,
+   "roce": 16.86,
+   "dividend_yield": 3.4,
+   "debt_to_equity": 0.5,
+   "sales_cagr": 11.43,
+   "profit_cagr": 9.84,
+   "operating_margin": 3.66,
+   "return_1y": -19.2,
+   "ret_3m": -1.94,
+   "ret_6m": -4.69,
+   "pct_from_high": 25.09,
+   "sector": "Refineries & Marketing",
+   "market_cap_text": "1,27,357",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": 15803.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.06,
+   "pe_stored_vs_ttm_pct": 2.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 6.0
+  },
+  {
+   "symbol": "HINDPETRO",
+   "isin": "INE094A01015",
+   "name": "Hindustan Petroleum Corporation Ltd",
+   "market_cap": 82782.94,
+   "pe": 58.07,
+   "pb": 1.58,
+   "roe": 2.73,
+   "roce": 3.65,
+   "dividend_yield": 4.95,
+   "debt_to_equity": 1.31,
+   "sales_cagr": 12.09,
+   "profit_cagr": 11.1,
+   "operating_margin": 0.66,
+   "return_1y": -16.42,
+   "ret_3m": 10.95,
+   "ret_6m": -3.39,
+   "pct_from_high": 23.48,
+   "sector": "Refineries & Marketing",
+   "market_cap_text": "82,783",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": 1437.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 57.6,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.9
+  },
+  {
+   "symbol": "MRPL",
+   "isin": "INE103A01014",
+   "name": "Mangalore Refinery & Petrochemicals Ltd",
+   "market_cap": 26437.95,
+   "pe": 6.0,
+   "pb": 1.55,
+   "roe": 25.91,
+   "roce": 29.13,
+   "dividend_yield": 4.64,
+   "debt_to_equity": 0.54,
+   "sales_cagr": 15.62,
+   "profit_cagr": null,
+   "operating_margin": 5.74,
+   "return_1y": 4.98,
+   "ret_3m": -8.79,
+   "ret_6m": -5.17,
+   "pct_from_high": 29.82,
+   "sector": "Refineries & Marketing",
+   "market_cap_text": "26,438",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": 4414.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.99,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "CHENNPETRO",
+   "isin": "INE178A01016",
+   "name": "Chennai Petroleum Corporation Ltd",
+   "market_cap": 17077.2,
+   "pe": 2.94,
+   "pb": 1.23,
+   "roe": 41.95,
+   "roce": 49.04,
+   "dividend_yield": 7.59,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 13.41,
+   "profit_cagr": 64.54,
+   "operating_margin": 8.46,
+   "return_1y": 23.43,
+   "ret_3m": -22.5,
+   "ret_6m": -5.78,
+   "pct_from_high": 31.62,
+   "sector": "Refineries & Marketing",
+   "market_cap_text": "17,077",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": 5701.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 3.0,
+   "pe_stored_vs_ttm_pct": -2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "526873",
+   "isin": "INE184D01026",
+   "name": "Rajasthan Securities Ltd",
+   "market_cap": 574.25,
+   "pe": 9.82,
+   "pb": 4.15,
+   "roe": 42.31,
+   "roce": 45.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.29,
+   "sales_cagr": 643.74,
+   "profit_cagr": null,
+   "operating_margin": 59.86,
+   "return_1y": 87.96,
+   "ret_3m": 28.53,
+   "ret_6m": 49.07,
+   "pct_from_high": 4.23,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "574",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": 58.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.82,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "RAJPUTANA",
+   "isin": "INE0VHU01019",
+   "name": "Rajputana Biodiesel Ltd",
+   "market_cap": 154.73,
+   "pe": 14.08,
+   "pb": 3.48,
+   "roe": 24.73,
+   "roce": 32.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.32,
+   "sales_cagr": 73.07,
+   "profit_cagr": 83.95,
+   "operating_margin": 13.75,
+   "return_1y": -11.55,
+   "ret_3m": 11.84,
+   "ret_6m": 5.19,
+   "pct_from_high": 20.86,
+   "sector": "Oil Gas & Consumable Fuels",
+   "market_cap_text": "155",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543805",
+   "isin": "INE0NYN01016",
+   "name": "Resgen Ltd",
+   "market_cap": 100.68,
+   "pe": 8.42,
+   "pb": 1.48,
+   "roe": 15.04,
+   "roce": 18.24,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 0.0,
+   "profit_cagr": 0.0,
+   "operating_margin": 16.9,
+   "return_1y": -32.03,
+   "ret_3m": 7.82,
+   "ret_6m": -6.8,
+   "pct_from_high": 39.92,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "101",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532435",
+   "isin": "INE799C01049",
+   "name": "Sanmit Infra Ltd",
+   "market_cap": 67.16,
+   "pe": 25.95,
+   "pb": 1.76,
+   "roe": 6.78,
+   "roce": 10.69,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.42,
+   "sales_cagr": 3.73,
+   "profit_cagr": 1.85,
+   "operating_margin": 4.93,
+   "return_1y": -46.37,
+   "ret_3m": -11.9,
+   "ret_6m": -36.08,
+   "pct_from_high": 52.25,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "67",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "523232",
+   "isin": "INE369D01023",
+   "name": "Continental Petroleums Ltd",
+   "market_cap": 62.24,
+   "pe": 18.28,
+   "pb": 0.73,
+   "roe": 3.97,
+   "roce": 7.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.21,
+   "sales_cagr": -29.48,
+   "profit_cagr": -23.71,
+   "operating_margin": 7.39,
+   "return_1y": -34.49,
+   "ret_3m": -2.89,
+   "ret_6m": -21.04,
+   "pct_from_high": 37.18,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "62",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "530053",
+   "isin": "INE055E01034",
+   "name": "Real Eco-energy Ltd",
+   "market_cap": 40.0,
+   "pe": 55.0,
+   "pb": 5.75,
+   "roe": 10.4,
+   "roce": 2.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.68,
+   "sales_cagr": 201.47,
+   "profit_cagr": 5.06,
+   "operating_margin": 26.4,
+   "return_1y": -24.36,
+   "ret_3m": -23.0,
+   "ret_6m": -15.2,
+   "pct_from_high": 30.56,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "40",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543400",
+   "isin": "INE0JFE01012",
+   "name": "Omnipotent Industries Ltd",
+   "market_cap": 1.83,
+   "pe": null,
+   "pb": 0.11,
+   "roe": -3.25,
+   "roce": -2.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -20.15,
+   "return_1y": -36.9,
+   "ret_3m": 32.5,
+   "ret_6m": 0.95,
+   "pct_from_high": 51.9,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "2",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "KOTYARK",
+   "isin": "INE0J0B01017",
+   "name": "Kotyark Industries Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": 10.16,
+   "roce": 16.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.5,
+   "sales_cagr": 33.95,
+   "profit_cagr": 9.39,
+   "operating_margin": 11.17,
+   "return_1y": 41.76,
+   "ret_3m": 5.34,
+   "ret_6m": -8.94,
+   "pct_from_high": 27.39,
+   "sector": "Oil Gas & Consumable Fuels",
+   "market_cap_text": null,
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Refineries & Marketing",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "RELIANCE",
+   "name": "Reliance Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    258898.0,
+    269496.0,
+    298621.0,
+    311850.0,
+    332861.0
+   ],
+   "operating_profit": [
+    45885.0,
+    46018.0,
+    44141.0,
+    47517.0,
+    56616.0
+   ],
+   "net_profit": [
+    18165.0,
+    18645.0,
+    16971.0,
+    20946.0,
+    25548.0
+   ],
+   "other_income": [
+    4482.0,
+    4914.0,
+    4447.0,
+    6550.0,
+    5793.0
+   ],
+   "total_income": [
+    263380.0,
+    274410.0,
+    303068.0,
+    318400.0,
+    338654.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.6,
+   "revenue_qoq_pct": 6.7,
+   "net_profit_yoy_pct": 40.6,
+   "op_margin_pct": [
+    17.7,
+    17.1,
+    14.8,
+    15.2,
+    17.0
+   ],
+   "revenue_text": [
+    "2,58,898",
+    "2,69,496",
+    "2,98,621",
+    "3,11,850",
+    "3,32,861"
+   ],
+   "net_profit_text": [
+    "18,165",
+    "18,645",
+    "16,971",
+    "20,946",
+    "25,548"
+   ],
+   "other_income_text": [
+    "4,482",
+    "4,914",
+    "4,447",
+    "6,550",
+    "5,793"
+   ],
+   "total_income_text": [
+    "2,63,380",
+    "2,74,410",
+    "3,03,068",
+    "3,18,400",
+    "3,38,654"
+   ],
+   "total_income_yoy_pct": 28.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    721634,
+    892944,
+    914472,
+    980136,
+    1075675
+   ],
+   "net_profit_yearly": [
+    60705,
+    66702,
+    69621,
+    69648,
+    80775
+   ],
+   "operating_profit_yearly": [
+    110460,
+    142908,
+    162233,
+    165444,
+    178949
+   ],
+   "op_margin_yearly_pct": [
+    15.3,
+    16.0,
+    17.7,
+    16.9,
+    16.6
+   ],
+   "revenue_cagr_4y_pct": 10.5,
+   "ttm_net_profit": 82110.0,
+   "pe_ttm": 20.58
+  },
+  {
+   "symbol": "IOC",
+   "name": "Indian Oil Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    206447.1,
+    236257.2,
+    236899.3,
+    281933.1,
+    268039.4
+   ],
+   "operating_profit": [
+    16245.0,
+    22745.4,
+    24803.8,
+    4062.0,
+    33797.5
+   ],
+   "net_profit": [
+    7817.6,
+    13006.9,
+    14458.1,
+    -1630.7,
+    21407.9
+   ],
+   "other_income": [
+    644.3,
+    1160.5,
+    1775.0,
+    445.9,
+    673.6
+   ],
+   "total_income": [
+    207091.4,
+    237417.7,
+    238674.3,
+    282379.0,
+    268712.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.8,
+   "revenue_qoq_pct": -4.9,
+   "net_profit_yoy_pct": 173.8,
+   "op_margin_pct": [
+    7.9,
+    9.6,
+    10.5,
+    1.4,
+    12.6
+   ],
+   "revenue_text": [
+    "2,06,447",
+    "2,36,257",
+    "2,36,899",
+    "2,81,933",
+    "2,68,039"
+   ],
+   "net_profit_text": [
+    "7,818",
+    "13,007",
+    "14,458",
+    "−1,631",
+    "21,408"
+   ],
+   "other_income_text": [
+    "644",
+    "1,160",
+    "1,775",
+    "446",
+    "674"
+   ],
+   "total_income_text": [
+    "2,07,091",
+    "2,37,418",
+    "2,38,674",
+    "2,82,379",
+    "2,68,713"
+   ],
+   "total_income_yoy_pct": 29.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    736731,
+    951410,
+    881235,
+    859363,
+    901453
+   ],
+   "net_profit_yearly": [
+    25102,
+    9792,
+    41730,
+    13598,
+    42096
+   ],
+   "operating_profit_yearly": [
+    47742,
+    30699,
+    75591,
+    35991,
+    77062
+   ],
+   "op_margin_yearly_pct": [
+    6.5,
+    3.2,
+    8.6,
+    4.2,
+    8.5
+   ],
+   "revenue_cagr_4y_pct": 5.2,
+   "ttm_net_profit": 47242.13,
+   "pe_ttm": 4.27
+  },
+  {
+   "symbol": "BPCL",
+   "name": "Bharat Petroleum Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    121604.7,
+    136653.1,
+    134947.9,
+    159527.0,
+    157817.9
+   ],
+   "operating_profit": [
+    9761.2,
+    11686.6,
+    10076.5,
+    -4054.8,
+    8972.8
+   ],
+   "net_profit": [
+    6191.5,
+    7188.4,
+    5624.5,
+    -1872.7,
+    4863.1
+   ],
+   "other_income": [
+    952.8,
+    645.7,
+    950.6,
+    1249.3,
+    349.4
+   ],
+   "total_income": [
+    122557.5,
+    137298.8,
+    135898.5,
+    160776.4,
+    158167.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.8,
+   "revenue_qoq_pct": -1.1,
+   "net_profit_yoy_pct": -21.5,
+   "op_margin_pct": [
+    8.0,
+    8.6,
+    7.5,
+    -2.5,
+    5.7
+   ],
+   "revenue_text": [
+    "1,21,605",
+    "1,36,653",
+    "1,34,948",
+    "1,59,527",
+    "1,57,818"
+   ],
+   "net_profit_text": [
+    "6,191",
+    "7,188",
+    "5,625",
+    "−1,873",
+    "4,863"
+   ],
+   "other_income_text": [
+    "953",
+    "646",
+    "951",
+    "1,249",
+    "349"
+   ],
+   "total_income_text": [
+    "1,22,557",
+    "1,37,299",
+    "1,35,899",
+    "1,60,776",
+    "1,58,167"
+   ],
+   "total_income_yoy_pct": 29.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    432570,
+    533547,
+    506993,
+    500517,
+    522820
+   ],
+   "net_profit_yearly": [
+    11682,
+    2131,
+    26859,
+    13337,
+    25843
+   ],
+   "operating_profit_yearly": [
+    19137,
+    10888,
+    44082,
+    25401,
+    41202
+   ],
+   "op_margin_yearly_pct": [
+    4.4,
+    2.0,
+    8.7,
+    5.1,
+    7.9
+   ],
+   "revenue_cagr_4y_pct": 4.9,
+   "ttm_net_profit": 15803.29,
+   "pe_ttm": 8.06
+  },
+  {
+   "symbol": "HINDPETRO",
+   "name": "Hindustan Petroleum Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    110397.0,
+    124582.6,
+    123693.4,
+    145225.1,
+    139113.5
+   ],
+   "operating_profit": [
+    6852.2,
+    6997.7,
+    9210.8,
+    -16122.3,
+    9048.3
+   ],
+   "net_profit": [
+    3859.3,
+    4011.4,
+    6065.3,
+    -12264.7,
+    3625.2
+   ],
+   "other_income": [
+    522.3,
+    606.5,
+    620.0,
+    618.9,
+    461.9
+   ],
+   "total_income": [
+    110919.3,
+    125189.1,
+    124313.3,
+    145844.0,
+    139575.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.0,
+   "revenue_qoq_pct": -4.2,
+   "net_profit_yoy_pct": -6.1,
+   "op_margin_pct": [
+    6.2,
+    5.6,
+    7.4,
+    -11.1,
+    6.5
+   ],
+   "revenue_text": [
+    "1,10,397",
+    "1,24,583",
+    "1,23,693",
+    "1,45,225",
+    "1,39,114"
+   ],
+   "net_profit_text": [
+    "3,859",
+    "4,011",
+    "6,065",
+    "−12,265",
+    "3,625"
+   ],
+   "other_income_text": [
+    "522",
+    "606",
+    "620",
+    "619",
+    "462"
+   ],
+   "total_income_text": [
+    "1,10,919",
+    "1,25,189",
+    "1,24,313",
+    "1,45,844",
+    "1,39,575"
+   ],
+   "total_income_yoy_pct": 25.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    374127,
+    466499,
+    461969,
+    466724,
+    478866
+   ],
+   "net_profit_yearly": [
+    7294,
+    -6980,
+    16015,
+    6736,
+    18047
+   ],
+   "operating_profit_yearly": [
+    10244,
+    -7207,
+    24928,
+    16551,
+    30633
+   ],
+   "op_margin_yearly_pct": [
+    2.7,
+    -1.5,
+    5.4,
+    3.5,
+    6.4
+   ],
+   "revenue_cagr_4y_pct": 6.4,
+   "ttm_net_profit": 1437.21,
+   "pe_ttm": 57.6
+  },
+  {
+   "symbol": "MRPL",
+   "name": "Mangalore Refinery & Petrochemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    25952.9,
+    29720.1,
+    28493.0,
+    41609.0,
+    35590.4
+   ],
+   "operating_profit": [
+    1488.6,
+    2784.6,
+    1783.1,
+    1317.6,
+    3278.9
+   ],
+   "net_profit": [
+    627.4,
+    1450.9,
+    117.0,
+    945.7,
+    1900.8
+   ],
+   "other_income": [
+    61.2,
+    39.3,
+    59.2,
+    70.9,
+    49.5
+   ],
+   "total_income": [
+    26014.2,
+    29759.5,
+    28552.2,
+    41679.8,
+    35639.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 37.1,
+   "revenue_qoq_pct": -14.5,
+   "net_profit_yoy_pct": 203.0,
+   "op_margin_pct": [
+    5.7,
+    9.4,
+    6.3,
+    3.2,
+    9.2
+   ],
+   "revenue_text": [
+    "25,953",
+    "29,720",
+    "28,493",
+    "41,609",
+    "35,590"
+   ],
+   "net_profit_text": [
+    "627",
+    "1,451",
+    "117",
+    "946",
+    "1,901"
+   ],
+   "other_income_text": [
+    "61",
+    "39",
+    "59",
+    "71",
+    "50"
+   ],
+   "total_income_text": [
+    "26,014",
+    "29,759",
+    "28,552",
+    "41,680",
+    "35,640"
+   ],
+   "total_income_yoy_pct": 37.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    86064,
+    124736,
+    105223,
+    109277,
+    105155
+   ],
+   "net_profit_yearly": [
+    2958,
+    2655,
+    3597,
+    56,
+    1925
+   ],
+   "operating_profit_yearly": [
+    4931,
+    6497,
+    7696,
+    2293,
+    6235
+   ],
+   "op_margin_yearly_pct": [
+    5.7,
+    5.2,
+    7.3,
+    2.1,
+    5.9
+   ],
+   "revenue_cagr_4y_pct": 5.1,
+   "ttm_net_profit": 4414.32,
+   "pe_ttm": 5.99
+  },
+  {
+   "symbol": "CHENNPETRO",
+   "name": "Chennai Petroleum Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    20033.6,
+    19438.4,
+    20455.3,
+    29358.8,
+    22055.5
+   ],
+   "operating_profit": [
+    1144.5,
+    1478.0,
+    2036.1,
+    1554.9,
+    3201.1
+   ],
+   "net_profit": [
+    719.2,
+    1001.6,
+    1421.8,
+    1031.3,
+    2247.0
+   ],
+   "other_income": [
+    6.2,
+    29.0,
+    20.9,
+    17.7,
+    18.9
+   ],
+   "total_income": [
+    20039.9,
+    19467.4,
+    20476.1,
+    29376.5,
+    22074.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.1,
+   "revenue_qoq_pct": -24.9,
+   "net_profit_yoy_pct": 212.4,
+   "op_margin_pct": [
+    5.7,
+    7.6,
+    10.0,
+    5.3,
+    14.5
+   ],
+   "revenue_text": [
+    "20,034",
+    "19,438",
+    "20,455",
+    "29,359",
+    "22,055"
+   ],
+   "net_profit_text": [
+    "719",
+    "1,002",
+    "1,422",
+    "1,031",
+    "2,247"
+   ],
+   "other_income_text": [
+    "6",
+    "29",
+    "21",
+    "18",
+    "19"
+   ],
+   "total_income_text": [
+    "20,040",
+    "19,467",
+    "20,476",
+    "29,376",
+    "22,074"
+   ],
+   "total_income_yoy_pct": 10.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    60474,
+    90908,
+    79273,
+    71050,
+    78611
+   ],
+   "net_profit_yearly": [
+    1352,
+    3532,
+    2745,
+    214,
+    3103
+   ],
+   "operating_profit_yearly": [
+    2724,
+    5697,
+    4476,
+    1016,
+    4757
+   ],
+   "op_margin_yearly_pct": [
+    4.5,
+    6.3,
+    5.6,
+    1.4,
+    6.1
+   ],
+   "revenue_cagr_4y_pct": 6.8,
+   "ttm_net_profit": 5701.82,
+   "pe_ttm": 3.0
+  },
+  {
+   "symbol": "526873",
+   "name": "Rajasthan Securities Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    46.2,
+    0.6,
+    61.2,
+    5.0,
+    48.8
+   ],
+   "operating_profit": [
+    -0.1,
+    -24.2,
+    58.1,
+    -9.1,
+    35.8
+   ],
+   "net_profit": [
+    34.2,
+    -24.0,
+    61.1,
+    -4.9,
+    26.2
+   ],
+   "other_income": [
+    46.2,
+    0.6,
+    14.9,
+    4.7,
+    0.5
+   ],
+   "total_income": [
+    46.2,
+    0.6,
+    76.1,
+    9.7,
+    49.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.6,
+   "revenue_qoq_pct": 871.5,
+   "net_profit_yoy_pct": -23.5,
+   "op_margin_pct": [
+    -0.3,
+    -4394.5,
+    94.9,
+    -181.1,
+    73.4
+   ],
+   "revenue_text": [
+    "46",
+    "1",
+    "61",
+    "5",
+    "49"
+   ],
+   "net_profit_text": [
+    "34",
+    "−24",
+    "61",
+    "−5",
+    "26"
+   ],
+   "other_income_text": [
+    "46",
+    "1",
+    "15",
+    "5",
+    "1"
+   ],
+   "total_income_text": [
+    "46",
+    "1",
+    "76",
+    "10",
+    "49"
+   ],
+   "total_income_yoy_pct": 6.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    null,
+    null,
+    8,
+    61
+   ],
+   "net_profit_yearly": [
+    0,
+    -1,
+    0,
+    7,
+    81
+   ],
+   "operating_profit_yearly": [
+    0,
+    -1,
+    0,
+    0,
+    34
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    -2.4,
+    54.9
+   ],
+   "ttm_net_profit": 58.49,
+   "pe_ttm": 9.82
+  },
+  {
+   "symbol": "RAJPUTANA",
+   "name": "Rajputana Biodiesel Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    24,
+    54,
+    67,
+    122
+   ],
+   "net_profit_yearly": [
+    2,
+    5,
+    6,
+    11
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    9,
+    15
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    13.3,
+    12.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543805",
+   "name": "Resgen Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "532435",
+   "name": "Sanmit Infra Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "523232",
+   "name": "Continental Petroleums Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "530053",
+   "name": "Real Eco-energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543400",
+   "name": "Omnipotent Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    97,
+    7,
+    34,
+    20,
+    0
+   ],
+   "net_profit_yearly": [
+    -1,
+    0,
+    0,
+    -4,
+    0
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -1,
+    0,
+    -4,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -1.0,
+    -8.5,
+    -1.4,
+    -19.8,
+    null
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KOTYARK",
+   "name": "Kotyark Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "14 listed companies, worth ₹22.05 lakh Cr. Revenue rose 29% in Jul–Sep 2026 and profit +59.4%; the median stock trades at 7.3× earnings and is down 11% in a year.",
+     "text": "Companies 14 6 with full data Total market value ₹22.05 lakh Cr Largest 5 hold 99% · 11 Dec 2026 Net profit, Jul–Sep 2026 +59.4% 6 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 7.3× Companies with a profit Median 1-year move −11.3% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Refining margins tripled on the West Asia crisis; the government kept taxing fuel exports and cut those levies on 1 Dec.",
+     "text": "1 Dec Export levy i on diesel cut to ₹8 a litre (with road cess) from ₹14, and on jet fuel to ₹7.5 from ₹12.5. Ministry of Finance 16 Nov Levy on diesel exports raised to ₹14 a litre and jet fuel to ₹12.5; the petrol export levy was removed on 1 Nov. Ministry of Finance Oct–Nov BPCL refining margin i $32.53 a barrel (a year earlier $10.78); HPCL $32.15 ($8.80); Chennai Petroleum $20.41 ($9.04). 30 Oct Indian Oil : profit ₹21,630 Cr against a loss in Apr–Jun; Reliance : oil-to-chemicals EBITDA ₹25,203 Cr (+68%). Oct Indian refineries processed 24.1 million tonnes of crude in October, 7% more than a year earlier. PPAC"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that refine crude oil into petrol, diesel, jet fuel and LPG, and sell them through pumps and to industry.",
+     "text": "Reliance runs the world's largest refining site at Jamnagar and exports much of its output. The state marketers (Indian Oil, BPCL, HPCL) refine and also run most of India's fuel pumps and LPG distribution, so they earn both refining and marketing margins and carry LPG under-recoveries i . MRPL (an ONGC company) and Chennai Petroleum (an Indian Oil company) are stand-alone refiners. Who does what Company What it does Reliance Industries Refining, retail, telecom (Jio) Indian Oil Corporation Largest state refiner and fuel marketer Bharat Petroleum Corporation State refiner and fuel marketer Hindustan Petroleum Corporation State refiner and fuel marketer (ONGC group) Mangalore Refinery & Petrochemicals Refinery in Mangaluru (ONGC group) Chennai Petroleum Corporation Refinery in Chennai (Indian Oil group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 99% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Reliance Reliance Industries ₹17.38 lakh Cr +28.6% ₹25,548 Cr +40.6% State refiner-marketers Indian Oil Corporation , Bharat Petroleum Corporation , Hindustan Petroleum Corporation ₹4.23 lakh Cr +28.9% ₹29,896 Cr +67.3% Stand-alone refiners Mangalore Refinery & Petrochemicals , Chennai Petroleum Corporation ₹0.45 lakh Cr +25.4% ₹4,148 Cr +208.0% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Refiner by refiner Company Refining margin, Jul–Sep 2026 A year earlier Profit Also BPCL $32.53 $10.78 −21.5% (FinLit) LPG under-recoveries ₹17,334 Cr so far HPCL $32.15 $8.80 −6.1% (FinLit) LPG under-recoveries ₹18,049 Cr Chennai Petroleum $20.41 $9.04 ₹2,271 Cr Crude processed fell to 2.59 million tonnes during a shutdown MRPL – – ₹1,881 Cr (₹639 Cr) Throughput 4.18 million tonnes (4.43) Indian Oil – – ₹21,630 Cr (₹7,610 Cr) ₹7,243 Cr of LPG compensation booked in Apr–Sep Reliance Oil-to-chemicals EBITDA ₹25,203 Cr, +68% – ₹25,548 Cr, +41% Largest fuel exporter Source: company results, Jul–Sep 2026 (Oct–Nov), on NSE . Indian Oil and MRPL profits are standalone. Brackets: a year earlier."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India processed 24.1 million tonnes of crude in October 2026 (+7%) and used 20.5 million tonnes of fuel, the most since March.",
+     "text": "Measure Latest Period What it tells you Crude processed 24.1 million tonnes (+7%) Oct 2026 Refineries running hard Fuel consumption 20.5 million tonnes Oct 2026 Highest since March Petrol demand +7% Apr–Nov 2026 Steady growth Diesel export levy i ₹8 a litre From 1 Dec 2026 Down from ₹14 Sources: PPAC provisional data; Ministry of Finance notifications."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Refiners earn the margin per barrel; marketers earn on pump prices that the government watches closely. Operating margin was 12.0% against 10.9%.",
+     "text": "Refining margin i . Diesel and jet fuel prices minus crude; the West Asia crisis lifted them above $30 a barrel. Marketing. Pump prices change rarely; when crude falls, marketers gain, and when it rises, they lose. LPG. Cooking gas is sold below cost; the government compensates part of the under-recovery i . Exports. Taxed by the export levy i since March 2026, which matters most to Reliance."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a refiner",
+     "lead": "Read the refining margin, stock gains and LPG losses separately before profit.",
+     "text": "Check What it tells you Refining margin i Core refining earnings Inventory gains or losses Crude price moves on stocks held LPG under-recovery i Losses on cooking gas Throughput How much crude was processed Export levy Tax on exported fuel Median P/E here is 7.3×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 6 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 22.8% below its high and moved −0.1% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 2 of 6 11 Dec 2026 Within 10% of 52-week high 0 of 6 11 Dec 2026 Median from 52-week high −22.8% Latest price Median 3-month move −0.1% Weekly closes Value-weighted 3 months +2.7% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can margins near $32 a barrel last? They rose on the West Asia crisis, and the government cut the diesel export levy on 1 Dec.",
+     "text": "Supporting Pressuring Margins tripled Margins depend on the crisis Fuel demand at a seven-month high Export levies still in place Indian Oil back in profit LPG losses at state marketers What would answer it: refining margins and LPG compensation in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 6 companies that reported, revenue rose 28.5% and net profit rose 59.4%. Profit grew at 4 of 6; the median company's sales grew 29.2%.",
+     "text": "Companies reported 6 of 6 Jul–Sep 2026 Revenue +28.5% ₹9,55,478 Cr combined Operating profit +41.2% Margin 12.0% (was 10.9%) Net profit +59.4% ₹59,592 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Reliance Industries ₹3,32,861 Cr +28.6% +23.4% 17.0% ₹25,548 Cr +40.6% Indian Oil Corporation ₹2,68,039 Cr +29.8% +108.0% 12.6% ₹21,408 Cr +173.8% Bharat Petroleum Corporation ₹1,57,818 Cr +29.8% −8.1% 5.7% ₹4,863 Cr −21.5% Hindustan Petroleum Corporation ₹1,39,114 Cr +26.0% +32.0% 6.5% ₹3,625 Cr −6.1% Mangalore Refinery & Petrochemicals ₹35,590 Cr +37.1% +120.3% 9.2% ₹1,901 Cr +203.0% Chennai Petroleum Corporation ₹22,055 Cr +10.1% +179.7% 14.5% ₹2,247 Cr +212.4% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 6 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. State marketers' profits swing with LPG losses and stock gains as well as refining margins: BPCL's profit fell 21% even though its margin tripled, because a year earlier it earned more on marketing."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Reliance Industries is the largest at ₹17.38 lakh Cr, 79% of the group's value; the top five hold 99%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Reliance Industries Refining, retail, telecom (Jio) 17,37,578 21.8× 8.7% +28.6% −15.2% Indian Oil Corporation Largest state refiner and fuel marketer 2,08,387 4.4× 20.2% +29.8% −8.9% Bharat Petroleum Corporation State refiner and fuel marketer 1,31,023 8.1× 15.6% +29.8% −16.7% Hindustan Petroleum Corporation State refiner and fuel marketer (ONGC group) 83,740 57.6× 2.7% +26.0% −13.8% Mangalore Refinery & Petrochemicals Refinery in Mangaluru (ONGC group) 27,337 6.5× 25.9% +37.1% +8.0% Chennai Petroleum Corporation Refinery in Chennai (Indian Oil group) 17,384 3.1× 42.0% +10.1% +26.4% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 6 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 15.6% (−1.45 pts in a year) and domestic institutions 20.2% (+1.04 pts); promoters hold 51.5%.",
+     "text": "Foreign institutions 15.6% −1.45 pts in a year Domestic institutions 20.2% +1.04 pts in a year Promoters 51.5% +0.34 pts in a year Over the year, foreign investors added most at Chennai Petroleum Corporation (+6.99 pts); cut most at Reliance Industries (−1.98 pts); domestic institutions added most at Reliance Industries (+1.39 pts). Company Promoter Change Foreign Change Domestic Change Reliance Industries 50.44% +0.43 pts 16.67% −1.98 pts 21.72% +1.39 pts Indian Oil Corporation 51.50% 0.00 pts 8.61% +0.91 pts 10.05% −0.48 pts Bharat Petroleum Corporation 52.98% 0.00 pts 16.66% +0.13 pts 21.58% +0.28 pts Hindustan Petroleum Corporation 54.90% 0.00 pts 13.07% −1.41 pts 22.11% −0.14 pts Mangalore Refinery & Petrochemicals 88.58% 0.00 pts 2.45% +1.24 pts 0.54% −0.91 pts Chennai Petroleum Corporation 67.29% 0.00 pts 15.79% +6.99 pts 1.18% −1.42 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 6 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Fuel exports are taxed and revised every two weeks; LPG prices and compensation are set by the government.",
+     "text": "Rule What it does Source Export levy i Introduced 27 Mar 2026; diesel ₹8 and jet fuel ₹7.5 a litre from 1 Dec; petrol nil from 1 Nov. Ministry of Finance LPG compensation Government pays state marketers for part of LPG losses. Ministry of Petroleum Pump prices Set by marketers, watched by the government. PPAC"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Falling margins, higher export levies or unpaid LPG losses would show first.",
+     "text": "Risk The number that would show it early Margins fall back Singapore and company refining margins Export levy raised Fortnightly notifications LPG losses Under-recoveries and compensation Crude spike Indian crude basket price"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 14 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did BPCL's profit fall when its margin tripled? A year earlier it earned more on marketing; this year LPG losses and costs offset part of the refining gain. What is the export levy? A tax per litre on fuel exports since 27 Mar 2026; from 1 Dec it is ₹8 on diesel and ₹7.5 on jet fuel, and nil on petrol. Who gains most from refining margins? Stand-alone refiners such as Chennai Petroleum and MRPL, and Reliance, which refines most and exports most."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PPAC : crude processed and consumption, October 2026 Ministry of Finance : export levy changes, Nov 2026; CBIC notification 59/2026 (30 Nov) Company results for Jul–Sep 2026: Reliance, Indian Oil, BPCL, HPCL, MRPL, Chennai Petroleum FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +28.5%, profit +59.4%. Source: FinLit. Margins. Above $32 at BPCL and HPCL. Source: filings. Export levy cut. Diesel ₹8 a litre from 1 Dec. Source: Ministry of Finance. Throughput. 24.1 million tonnes in October (+7%). Source: PPAC. Valuation. Median P/E 7.3×; median one-year return −11.3%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +28.5%, operating profit +41.2%, net profit +59.4% on a year earlier, across 6 companies; operating margin 12.0% against 10.9%.",
+     "text": "Revenue ₹9,55,478 Cr +28.5% YoY Operating profit ₹1,14,915 Cr +41.2% YoY Operating margin 12.0% was 10.9% Net profit ₹59,592 Cr +59.4% YoY Profit grew at 4 of 6 Year on year In a loss 0 of 6 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −1.4% and operating profit +235.3%. FinLit quarterly results data. Figures cover 6 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 6 companies side by side. ROE runs from 2.7% to 42.0%, median 17.9%; median P/E 7.3×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Reliance Industries 17,37,578 21.8× 1.89× 9.1× 8.7% 9.1% 0.41 16.6% 17.2% −15.2% Indian Oil Corporation 2,08,387 4.4× 0.89× 3.8× 20.2% 21.0% 0.60 8.6% 11.6% −8.9% Bharat Petroleum Corporation 1,31,023 8.1× 1.26× 5.5× 15.6% 16.9% 0.50 7.9% 11.4% −16.7% Hindustan Petroleum Corporation 83,740 57.6× 1.57× 11.8× 2.7% 3.6% 1.31 6.4% 12.1% −13.8% Mangalore Refinery & Petrochemicals 27,337 6.5× 1.67× 4.2× 25.9% 29.1% 0.54 5.9% 15.6% +8.0% Chennai Petroleum Corporation 17,384 3.1× 1.31× 2.2× 42.0% 49.0% 0.16 6.0% 13.4% +26.4% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 6 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 98% of the group's ₹31.63 lakh Cr of annual revenue, against 99% of its market value. Reliance Industries sells the most (34%).",
+     "text": "Reliance is the largest refiner and exporter; Indian Oil is the largest refiner-marketer; BPCL and HPCL follow; MRPL and Chennai Petroleum are subsidiaries of ONGC and Indian Oil. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Reliance Industries 10,75,675 34.0% 80,775 7.5% 9.1% 17.2% Indian Oil Corporation 9,01,453 28.5% 42,096 4.7% 21.0% 11.6% Bharat Petroleum Corporation 5,22,820 16.5% 25,843 4.9% 16.9% 11.4% Hindustan Petroleum Corporation 4,78,866 15.1% 18,047 3.8% 3.6% 12.1% Mangalore Refinery & Petrochemicals 1,05,155 3.3% 1,925 1.8% 29.1% 15.6% Chennai Petroleum Corporation 78,611 2.5% 3,103 3.9% 49.0% 13.4% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 6 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "0 of 6 companies with a figure hold more cash than debt; median debt is 0.52× equity. Most stretched: Mangalore Refinery & Petrochemicals, with net debt 2.2× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Reliance Industries 0.41× 1.3× 9.1% 8.7% Indian Oil Corporation 0.60× 1.7× 21.0% 20.2% Bharat Petroleum Corporation 0.50× 1.1× 16.9% 15.6% Hindustan Petroleum Corporation 1.31× 1.7× 3.6% 2.7% Mangalore Refinery & Petrochemicals 0.54× 2.2× 29.1% 25.9% Chennai Petroleum Corporation 0.16× 0.2× 49.0% 42.0% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 6 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Margins above $30 a barrel drive this sub-industry; demand and exports matter too.",
+     "text": "Driver What it means for companies here The evidence so far Refining margins Core earnings $32.53 at BPCL Fuel demand Volumes 20.5 million tonnes in October Exports Reliance's earnings Levy cut to ₹8 a litre"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Reliance's refining earnings rose 68%; Indian Oil swung back to profit.",
+     "text": "Company What management said When Reliance Oil-to-chemicals EBITDA ₹25,203 Cr (+68%) on refining margins; profit ₹25,548 Cr (+41%). Results, 30 Oct 2026 Indian Oil Standalone profit ₹21,630 Cr against a loss in Apr–Jun; LPG compensation of ₹7,243 Cr booked in Apr–Sep. Results, 30 Oct 2026 Chennai Petroleum Record refining margin of $20.41 a barrel despite a maintenance shutdown; interim dividend ₹25 a share. Results, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 7.3×, median P/B 1.44×, median EV/EBITDA 4.9×. Lowest P/B: Indian Oil Corporation (0.89×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Reliance Industries 21.8× 1.89× 9.1× 0.47% Indian Oil Corporation 4.4× 0.89× 3.8× 5.59% Bharat Petroleum Corporation 8.1× 1.26× 5.5× 3.31% Hindustan Petroleum Corporation 57.6× 1.57× 11.8× 4.90% Mangalore Refinery & Petrochemicals 6.5× 1.67× 4.2× 4.49% Chennai Petroleum Corporation 3.1× 1.31× 2.2× 7.45% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 15.6% (−1.45 pts in a year) and domestic institutions 20.2% (+1.04 pts); promoters hold 51.5%.",
+     "text": "Over the year, foreign investors added most at Chennai Petroleum Corporation (+6.99 pts); cut most at Reliance Industries (−1.98 pts); domestic institutions added most at Reliance Industries (+1.39 pts). Company Promoter Change Foreign Change Domestic Change Reliance Industries 50.44% +0.43 pts 16.67% −1.98 pts 21.72% +1.39 pts Indian Oil Corporation 51.50% 0.00 pts 8.61% +0.91 pts 10.05% −0.48 pts Bharat Petroleum Corporation 52.98% 0.00 pts 16.66% +0.13 pts 21.58% +0.28 pts Hindustan Petroleum Corporation 54.90% 0.00 pts 13.07% −1.41 pts 22.11% −0.14 pts Mangalore Refinery & Petrochemicals 88.58% 0.00 pts 2.45% +1.24 pts 0.54% −0.91 pts Chennai Petroleum Corporation 67.29% 0.00 pts 15.79% +6.99 pts 1.18% −1.42 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 99% of the group's ₹22.05 lakh Cr; Reliance Industries alone holds 79%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Reliance Industries 17,37,578 78.8% ₹10,75,675 Cr Indian Oil Corporation 2,08,387 9.4% ₹9,01,453 Cr Bharat Petroleum Corporation 1,31,023 5.9% ₹5,22,820 Cr Hindustan Petroleum Corporation 83,740 3.8% ₹4,78,866 Cr Mangalore Refinery & Petrochemicals 27,337 1.2% ₹1,05,155 Cr Chennai Petroleum Corporation 17,384 0.8% ₹78,611 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 6 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −0.1%; over a year −11.3%, against −14.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Reliance Industries −1.6% +2.3% −15.2% −20.3% Indian Oil Corporation +1.8% +9.9% −8.9% −21.9% Bharat Petroleum Corporation −6.4% −2.4% −16.7% −22.9% Hindustan Petroleum Corporation +0.5% +9.9% −13.8% −22.6% Mangalore Refinery & Petrochemicals −8.0% −6.0% +8.0% −27.4% Chennai Petroleum Corporation −20.4% −25.9% +26.4% −30.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 6 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Reliance Industries ₹17,37,578 Cr Refining, retail, telecom (Jio) Jul–Sep 2026: revenue ₹3,32,861 Cr ( +28.6% ), operating profit ₹56,616 Cr ( +23.4% ), net profit ₹25,548 Cr ( +40.6% ). P/E 21.8×, ROE 8.7%, debt/equity 0.41, 1 year −15.2% . Open the company report Indian Oil Corporation ₹2,08,387 Cr Largest state refiner and fuel marketer Jul–Sep 2026: revenue ₹2,68,039 Cr ( +29.8% ), operating profit ₹33,797 Cr ( +108.0% ), net profit ₹21,408 Cr ( +173.8% ). P/E 4.4×, ROE 20.2%, debt/equity 0.60, 1 year −8.9% . Open the company report Bharat Petroleum Corporation ₹1,31,023 Cr State refiner and fuel marketer Jul–Sep 2026: revenue ₹1,57,818 Cr ( +29.8% ), operating profit ₹8,973 Cr ( −8.1% ), net profit ₹4,863 Cr ( −21.5% ). P/E 8.1×, ROE 15.6%, debt/equity 0.50, 1 year −16.7% . Open the company report Hindustan Petroleum Corporation ₹83,740 Cr State refiner and fuel marketer (ONGC group) Jul–Sep 2026: revenue ₹1,39,114 Cr ( +26.0% ), operating profit ₹9,048 Cr ( +32.0% ), net profit ₹3,625 Cr ( −6.1% ). P/E 57.6×, ROE 2.7%, debt/equity 1.31, 1 year −13.8% . Open the company report Mangalore Refinery & Petrochemicals ₹27,337 Cr Refinery in Mangaluru (ONGC group) Jul–Sep 2026: revenue ₹35,590 Cr ( +37.1% ), operating profit ₹3,279 Cr ( +120.3% ), net profit ₹1,901 Cr ( +203.0% ). P/E 6.5×, ROE 25.9%, debt/equity 0.54, 1 year +8.0% . Open the company report Chennai Petroleum Corporation ₹17,384 Cr Refinery in Chennai (Indian Oil group) Jul–Sep 2026: revenue ₹22,055 Cr ( +10.1% ), operating profit ₹3,201 Cr ( +179.7% ), net profit ₹2,247 Cr ( +212.4% ). P/E 3.1×, ROE 42.0%, debt/equity 0.16, 1 year +26.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Falling margins, higher export levies or unpaid LPG losses would show first.",
+     "text": "Risk Most exposed Why Margins fall back Companies here Singapore and company refining margins Export levy raised Companies here Fortnightly notifications LPG losses Companies here Under-recoveries and compensation Crude spike Companies here Indian crude basket price"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Stand-alone refiners gain most from high margins; state marketers depend on LPG compensation.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Reliance Margins; petrochemicals Export levy Oil-to-chemicals EBITDA State marketers Margins; demand LPG losses Under-recoveries Stand-alone refiners Margins Shutdowns Refining margin Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: export levy reviews every two weeks; Oct–Dec results by 14 Feb 2027.",
+     "text": "16 Dec 2026 Next export levy review · Ministry of Finance Diesel and jet fuel exports. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did BPCL's profit fall when its margin tripled? A year earlier it earned more on marketing; this year LPG losses and costs offset part of the refining gain. What is the export levy? A tax per litre on fuel exports since 27 Mar 2026; from 1 Dec it is ₹8 on diesel and ₹7.5 on jet fuel, and nil on petrol. Who gains most from refining margins? Stand-alone refiners such as Chennai Petroleum and MRPL, and Reliance, which refines most and exports most."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Export levy Special additional excise duty on fuel exports, charged per litre since 27 Mar 2026 to keep fuel at home during the West Asia crisis. Revised every two weeks. Refining margin Gross refining margin (GRM): what a refinery earns per barrel, the value of its fuels minus the cost of crude. LPG under-recovery The gap between what cooking gas costs state marketers and the price they are allowed to charge; the government compensates part of it."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 6 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources PPAC : crude processed and consumption, October 2026 Ministry of Finance : export levy changes, Nov 2026; CBIC notification 59/2026 (30 Nov) Company results for Jul–Sep 2026: Reliance, Indian Oil, BPCL, HPCL, MRPL, Chennai Petroleum FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
