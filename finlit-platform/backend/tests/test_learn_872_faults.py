@@ -106,7 +106,9 @@ def test_a_competitor_is_never_a_source():
 
 
 def test_the_listed_iris_regtech_may_be_named_the_competitors_assistant_never():
+    # #1911's names_another_site: a listed company of the report's group whose name begins like a banned word is a company, not that site
+    facts = {"companies": [{"symbol": "IRIS", "name": "IRIS Regtech Solutions Ltd"}, {"symbol": "IRISDOREME", "name": "Iris Clothings Ltd"}]}
     ok = '<p><a href="/stock/IRIS">IRIS RegTech Solutions</a> earned <span class="lv" data-lv="c:IRIS:pe_ttm:1">30.1×</span>.</p>'
-    assert not A.BANNED_NAMES.search(ok)
-    assert not A.BANNED_NAMES.search('<p><a href="/stocks/IRISDOREME">Iris Clothings</a> grew 40.3%.</p>')
-    assert A.BANNED_NAMES.search("<p>Ask Iris about it.</p>") and A.BANNED_NAMES.search("<p>Multibagg says so.</p>")
+    assert not A.names_another_site(ok, facts)
+    assert not A.names_another_site('<p><a href="/stocks/IRISDOREME">Iris Clothings</a> grew 40.3%.</p>', facts)
+    assert A.names_another_site("<p>Ask Iris about it.</p>", facts) and A.names_another_site("<p>Multibagg says so.</p>", facts)
