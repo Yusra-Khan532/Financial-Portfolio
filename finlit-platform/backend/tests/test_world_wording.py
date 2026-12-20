@@ -21,6 +21,8 @@ EXEMPT_NAMES = {
     ("finlit/world/brief.py", "SYSTEM"): "Part 11's instruction to the AI router's model for the brief (it names what the model may not say); never shown",
     ("finlit/world/offload/deep_writer.py", "SYSTEM"): "task #862: the instruction to FinLit's own writer on the runner (it names the words the "
                                                        "model may not use); never shown",
+    ("finlit/world/offload/writer.py", "SYSTEM"): "task #814 (F6): the instruction to FinLit's own writer model on the free runner (it names the words "
+                                                  "the model may not use); never shown, and every answer is checked for those words on the runner and the server",
 }
 EXEMPT_TEXTS = {
     ("finlit/world/tag_data.py", "bond sell off"): "a phrase the tagger looks for in third-party headlines; never shown",
