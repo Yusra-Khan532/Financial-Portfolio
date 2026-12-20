@@ -179,8 +179,10 @@ async def score(row: Dict[str, Any], answer: str, error: Optional[str], client: 
         ok = matches(row["kind"], float(row["gold"]), answer)
         return {"score": 100.0 if ok else 0.0, "verdict": "correct" if ok else "wrong", "gold": row["goldText"],
                 "why": "the answer states the right figure" if ok else f"the answer does not state {row['goldText']}"}
-    if client is None:
-        return {"score": 0.0, "verdict": "unjudged", "why": "no Claude key for the judge", "gold": row.get("goldText")}
+    if client is None:                # plan F3 (NO-API.md row 14): no judge model, so the right answer's figures are looked for by code
+        from .graders_local import fact_judge
+        j = fact_judge(row, answer)
+        return {"score": POINTS.get(j["verdict"], 0.0), **j, "gold": row.get("goldText")}
     j = await judge(client, model, row, answer)
     return {"score": POINTS.get(j["verdict"], 0.0), **j, "gold": row.get("goldText")}
 

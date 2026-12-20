@@ -56,6 +56,7 @@ from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's ow
 from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
 from ..learn import tree as learn_tree
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
+from . import notes     # task #866 (FinLit AI B7): never a working note or planning text as an answer
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import cards                # task #767 (plan B3): answer cards without a model
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
@@ -628,7 +629,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             log.exception("ask: the growth rewrite failed; the checked figure is added under the first answer")
             r2 = {"text": "", "stop": "failed"}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
-        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+        if r2.get("stop") != "end_turn" or engines.no_answer(r2):     # task #866: a rewrite that is only a working note keeps the first answer
             fixed = text + growth.correction(wrong)
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage}
@@ -680,7 +681,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             r2 = {"text": "", "stop": "failed"}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
         extra = [("read_company_document", {"symbol": sym, "document": k}) for k in sorted(kinds_hit)]
-        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+        if r2.get("stop") != "end_turn" or engines.no_answer(r2):     # task #866: a rewrite that is only a working note keeps the first answer
             fixed = text + disclosed.pointer(hits)
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage, "calls": list(result.get("calls") or []) + extra}
@@ -930,7 +931,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 why = engines.no_answer(result) or "empty"
                 log.warning("ask: %s for %s ended with no text (stop=%s, output tokens=%s)", kind, body.symbol, result.get("stop"),
                             (result.get("usage") or {}).get("output"))
-        if err is not None or why in ("unfit", "declined", "slow", "empty"):
+            elif engines.no_answer(result) == "working_note":
+                # Task #866: every engine's reply was only a working note, a plan or a timeout message: a dead end, so FinLit's own data answers
+                why = "working_note"
+                log.warning("ask: %s for %s ended as a working note only (stop=%s, %s words)", kind, body.symbol, result.get("stop"),
+                            len((result.get("text") or "").split()))
+        if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note"):
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
             try:
@@ -976,6 +982,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
+        if result["text"]:                   # task #866: a plan or a timeout note left in a full answer is cut ("One last web search ...")
+            cleaned, cut_n = notes.cut(result["text"])
+            if cut_n and cleaned:
+                log.info("ask: %d planning or working-note sentences cut from an answer", cut_n)
+                result["text"] = cleaned
+                yield sse("replace", {"text": cleaned})
+                await ladder.count_cut(store.redis, cut_n, checking=checking)
         # Global Desk Part 20 (D121): an answer that read the desk passes the desk's wording checker (profile "desk") or is withheld; one that
         # passes carries D5's fixed label "AI-assisted · not reviewed" (the done event's `label`).
         world_read = world_open and world_ai.used(result["tools"])
