@@ -143,7 +143,21 @@ def site_checks(doc: Dict[str, Any], facts: Any = None) -> List[str]:
     return out
 
 
-def depth(doc: Dict[str, Any]) -> List[str]:
+def names_another_site(text: str, facts: Any = None) -> bool:
+    """A banned name (another site or its labels) in the text. A listed company of the group whose name only begins like one (IRIS RegTech
+    Solutions, Iris Clothings: their first two words begin the name as the fact file holds it) is a company, not that site (task #869, for
+    A3-odd's Software Products and Garments reports). Pure: tested."""
+    listed = [re.findall(r"[a-z0-9&]+", re.sub(r"\s+(ltd|limited)\.?$", "", str(c.get("name") or ""), flags=re.IGNORECASE).lower())
+              for c in (facts or {}).get("companies") or []]
+    plain = re.sub(r"<[^>]+>", " ", text or "")        # the words as read (a link's address is a stock symbol, not a site)
+    for m in BANNED_NAMES.finditer(plain):
+        after = re.findall(r"[a-z0-9&]+", plain[m.start():m.start() + 160].lower())
+        if not any(len(n) >= 2 and after[:2] == n[:2] for n in listed):
+            return True
+    return False
+
+
+def depth(doc: Dict[str, Any], facts: Any = None) -> List[str]:
     out = []
     keys = [s["key"] for s in doc["sections"]]
     out += [f"missing section {k}" for k in REQUIRED if k not in keys]
@@ -159,7 +173,7 @@ def depth(doc: Dict[str, Any]) -> List[str]:
         if need and have < need:
             out.append(f"{s['key']}: {have} words of prose (at least {need})")
     for s in doc["sections"]:
-        if BANNED_NAMES.search((s.get("body_html") or "") + (s.get("lead") or "")):
+        if names_another_site((s.get("body_html") or "") + " " + (s.get("lead") or ""), facts):
             out.append(f"{s['key']}: names another site or its labels")
     return out
 
@@ -517,7 +531,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     errors, warns = [], []
     for line in site_checks(doc, facts):
         (errors if line.startswith("error") else warns).append(line)
-    errors += depth(doc)
+    errors += depth(doc, facts)
     errors += circular(doc, facts)
     errors += audit_numbers(doc, facts)
     live_errors, marks = live_marks(doc, facts)

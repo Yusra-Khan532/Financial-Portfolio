@@ -68,3 +68,19 @@ def test_the_figures_date_is_the_day_their_prices_traded():
     assert figures.figures_day(None, friday_close) is None
     late_evening = datetime(2026, 12, 18, 19, 0, tzinfo=timezone.utc)             # 00:30 IST on 19 Dec, still Friday's prices
     assert figures.figures_day(late_evening, friday_close) == "2026-12-18"
+
+
+def test_a_listed_company_whose_name_begins_like_a_banned_one_is_a_company_not_that_site():
+    # A3-odd's Software Products and Garments reports name IRIS RegTech Solutions and Iris Clothings, listed companies of their groups (as their
+    # fact files hold them); the bare word, or a company the group does not list, is still refused
+    facts = {"companies": [{"symbol": "IRIS", "name": "IRIS Regtech Solutions Ltd"}, {"symbol": "IRISDOREME", "name": "Iris Clothings Ltd"}]}
+    assert not audit.names_another_site('<p><a href="/stocks/IRIS">IRIS RegTech Solutions</a> grew its sales.</p>', facts)
+    assert not audit.names_another_site("<p>Iris Clothings, a kids' wear maker, and IRIS <b>Regtech</b>'s revenue.</p>", facts)
+    assert audit.names_another_site("<p>Iris says the sector looks cheap.</p>", facts)
+    assert audit.names_another_site("<p>IRIS Research notes a turn.</p>", facts)
+    assert audit.names_another_site("<p>IRIS RegTech Solutions grew.</p>", {"companies": []})       # not a listed company of this group
+    assert audit.names_another_site("<p>a multibagger story</p>", facts) and audit.names_another_site("<p>our research desk</p>", facts)
+    assert not audit.names_another_site("<p>IRIS Business Services filed results.</p>", None)            # the rule's own exception holds
+    doc = {"doc_id": "x", "sections": [{"key": "cos", "lead": "", "body_html": "<p>IRIS RegTech Solutions grew.</p>"}]}
+    assert not any("names another site" in e for e in audit.depth(doc, facts))
+    assert any("names another site" in e for e in audit.depth(doc, {"companies": []}))
