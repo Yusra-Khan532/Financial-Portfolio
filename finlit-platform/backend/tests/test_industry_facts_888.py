@@ -176,3 +176,27 @@ async def test_the_insider_route_counts_an_industrys_trades(app):  # noqa: F811
         async with app.state.store.pool.acquire() as c:
             await c.execute("DELETE FROM insider_trade WHERE symbol = 'ZZ8INS'")
             await c.execute("DELETE FROM company_classification WHERE symbol = 'ZZ8INS'")
+
+
+# ---------------------------------------------------------------------------------------------------- step d: the official series of A9
+ALT = {"docId": "A-I-x", "note": "Official monthly figures ...", "series": [
+    {"key": "veh_2w", "label": "Vehicle registrations, two-wheelers", "unit": "units", "family": "vehicles", "what": "Two-wheelers registered",
+     "latest": {"month": "2026-11", "value": 1500000}, "mom": 3.2, "yoy": 8.1, "points": [{"month": f"2025-{m:02d}", "value": m} for m in range(1, 13)]
+     + [{"month": "2026-01", "value": 13}, {"month": "2026-02", "value": 14}]},
+    {"key": "gst", "label": "GST collections", "unit": "cr", "family": "gst", "what": "GST", "latest": None, "mom": None, "yoy": None, "points": []}]}
+
+
+def test_the_official_series_keep_13_months_and_a_series_with_no_reading_says_why(monkeypatch):
+    facts = _facts()
+    a = facts.alt_summary(ALT, "https://x/api/alt-data/industry/A-I-x")
+    v, g = a["series"]
+    assert a["status"] == "ok" and a["withReadings"] == 1 and len(v["points"]) == 13 and v["points"][-1]["value"] == 14 and v["yoy"] == 8.1
+    assert "points" not in g and "no reading stored yet" in g["why"] and "never the companies' own" in a["rule"]
+    empty = facts.alt_summary({"series": [dict(ALT["series"][1])]}, "s")
+    assert empty["status"] == "linked, no reading stored yet"
+    import urllib.error
+
+    def nf(base, path, tries=3):
+        raise urllib.error.HTTPError(path, 404, "nf", {}, None)
+    monkeypatch.setattr(facts, "get", nf)
+    assert facts.alt_data_of("https://x", "A-I-none")["status"] == "no official series is linked to this group"

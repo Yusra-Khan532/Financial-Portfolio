@@ -312,6 +312,39 @@ def insider_of(base: str, level: str, name: str, days: int = 90) -> Dict[str, An
     return {"status": "ok" if got.get("trades") else "no insider or SAST trade read for these companies in the period", "source": base + path, **got}
 
 
+def alt_data_of(base: str, doc_id: str, points: int = 13) -> Dict[str, Any]:
+    """Task #888 (UPGRADE-PLAN.md L1), step d: the official monthly series A9 links to this report's group (task #826: GST collections, vehicle
+    registrations, UPI, AMFI flows; /api/alt-data/industry/<doc_id>), each with its latest month, change on the month and the year, its last
+    `points` months and its publisher's release; a series with no reading stored yet keeps the reason, so a report never fills it in."""
+    path = f"/api/alt-data/industry/{urllib.parse.quote(doc_id)}"
+    try:
+        got = get(base, path, tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": "no official series is linked to this group" if exc.code == 404 else f"not available: {path} answered {exc.code}"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    return alt_summary(got, base + path, points)
+
+
+def alt_summary(got: Dict[str, Any], source: str, points: int = 13) -> Dict[str, Any]:
+    """The fact file's alt_data block from the A9 payload. Pure: tested."""
+    series = []
+    for x in got.get("series") or []:
+        pts = (x.get("points") or [])[-points:]
+        row = {k: x.get(k) for k in ("key", "label", "unit", "family", "what", "latest", "mom", "yoy")}
+        if pts:
+            row["points"] = pts
+        else:
+            row["why"] = "no reading stored yet: FinLit has not read this series' release (its family's state is on /macro)"
+        series.append(row)
+    if not series:
+        return {"status": "no official series is linked to this group", "source": source}
+    have = sum(1 for r in series if r.get("points"))
+    return {"status": "ok" if have else "linked, no reading stored yet", "source": source, "series": series, "withReadings": have,
+            "note": got.get("note"), "rule": "Quote a series with its month and its publisher; it describes the economy around the group, never "
+                                             "the companies' own figures."}
+
+
 def unlisted_of(doc_id: str) -> Dict[str, Any]:
     """Task #792 (plan A12a): the industry's unlisted players from their checked, source-cited file (docs/learn-deep/unlisted/<doc_id>.json),
     each figure with its period, link, page and exact quote; never a price figure. Without a file, the reason, so the report says it."""
@@ -519,6 +552,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "ownership": ownership_of(base, g["level"], g["value"], companies, as_of),
             "fpi_flows": fpi_flows_of(base, g["level"], g["value"], companies),
             "insider": insider_of(base, g["level"], g["value"]),
+            "alt_data": alt_data_of(base, doc_id),
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
