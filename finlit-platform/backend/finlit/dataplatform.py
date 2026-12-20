@@ -8,7 +8,7 @@ request belongs to a dataset (profile, statements, prices ...), and each dataset
     platform  the platform serves; where it has nothing, the stored copy
     frozen    FinLit's last good stored figures (the raw FinEdge copy, finedge_raw), then the platform
 
-Safety net: once FinEdge refuses the key (401/403, confirmed by a second request to another endpoint), every dataset on finedge or shadow falls
+Safety net: once FinEdge refuses the key (401/403, or 402/410 once its plan ends; confirmed by a second request to another endpoint), every dataset on finedge or shadow falls
 through to the platform, then the stored copy, for every process within a minute; one admin alert; a visitor never gets an error page for it.
 
 Zero change while a dataset is on finedge: FinEdgeClient.get() asks route() (a dictionary lookup in memory, no await, never raises) and then runs
@@ -88,6 +88,10 @@ PLATFORM_TIMEOUT = httpx.Timeout(6.0, connect=2.0, pool=20.0)   # a visitor neve
 PLATFORM_CONCURRENCY = 4      # platform requests in flight per client (its own limit, never FinEdge's)
 PLATFORM_WAIT_S = 3.0         # the longest wait for one of those slots
 CONFIRM_EVERY_S = 60.0        # a process checks a FinEdge 401/403 at most once a minute
+# 20 Dec 2026 (task #773): FinEdge ended at 23:59 IST that day. How a provider says "your plan has ended" varies: 401 or 403 (the key), 402
+# (Payment Required) or 410 (Gone). The safety net counts all four, still only once a second, different request answers the same way, so one
+# endpoint the plan never covered (a 403 on one path) is still not a refused key.
+PLAN_ENDED = (401, 402, 403, 410)
 FROZEN_TIMEOUT_MS = 2000
 SHADOW_SAMPLE = 0.05           # share of a shadow dataset's live requests also asked of the platform
 SHADOW_QUEUE, SHADOW_MAX_BYTES, SHADOW_DEDUPE = 50, 512 * 1024, 2000
@@ -357,7 +361,7 @@ async def confirm_refused(client: Any, path: str, status: int) -> bool:
             second = resp.status_code
         except Exception:
             second = None                                  # the host did not answer: not a refused key
-        if second not in (401, 403):
+        if second not in PLAN_ENDED:
             await r.delete(CONFIRM_LOCK)                   # not the key: a later refusal is checked again
             return False
         refused = {"since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": int(status), "path": path.split("?")[0][:80]}

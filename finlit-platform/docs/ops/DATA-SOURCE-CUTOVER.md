@@ -22,7 +22,7 @@ FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`
 | FinLit Data | The platform. Where it has nothing: FinLit's stored copy. |
 | Frozen | FinLit's stored copy (the raw FinEdge capture). Where there is none: the platform. |
 
-**Safety net:** if FinEdge refuses the key on two different requests, every dataset still on FinEdge or Shadow uses the platform, then the stored copy, within a minute in every process.
+**Safety net:** if FinEdge refuses the key on two different requests (401 or 403; since 20 Dec 2026 also 402 Payment Required or 410 Gone, the ways a provider may say its plan has ended), every dataset still on FinEdge or Shadow uses the platform, then the stored copy, within a minute in every process.
 - One admin alert goes out (`finedge:fallback`), and no error page is shown.
 - "FinEdge answers again" in the Console, or a successful canary, steps back.
 - site-api moves to the platform by itself after 3 different refused requests, or at once with `FINEDGE_ROUTE=platform`.
