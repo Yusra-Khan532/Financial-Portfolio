@@ -1284,6 +1284,22 @@ chat, never a test question, never again once answered (`clarified`):
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
 
+## Research on demand (task #804, FinLit AI plan D5, 18 Dec 2026)
+
+- `backend/finlit/research.py`, page `/research-reports` (`frontend/src/pages/ResearchReports.tsx`; private, never indexed): a sourced report for
+  **a company**, **a comparison of 2 to 4 companies** or **an industry** (the five with industry measures: banks, cement, IT, pharma, autos),
+  built in about a second from FinLit's own data, **with no outside model** (zero budget, NO-API.md).
+- It reads as the member (their plan, exactly what the website shows them): the company card, the quarterly and yearly results, the industry
+  measures read from filings with their document and page (task #763), the checked articles of the newest filings (each point with its page,
+  task #620), FinLit's own strengths and watch-outs; for an industry, its measures by company and FinLit Learn's pieces.
+- Written by code: figures copied with their periods, never worked out. Then audited: every line through the advice check, every figure traced to
+  a read by the B4 figure check (`ask/figcheck.py`); a line whose figure is not found is left out, and the report says "N of N figures traced".
+  A read that is not available is listed under "Not available in this report", never filled in.
+- Kept per member (table `research_reports`, migration 270); the same report asked again the same day on the same plan is served from it. At
+  most 30 a day per member (Redis, fails open). `POST /api/research`, `GET /api/research`, `GET /api/research/{id}`.
+- Measured 18 Dec 2026 on the test data: a RELIANCE company report, 49 of 49 figures traced, 0.05 s.
+- Tests: `backend/tests/test_research_804.py`, `frontend/src/pages/ResearchReports.test.tsx`.
+
 ## Charts in answers (task #779, FinLit AI plan D17, 18 Dec 2026)
 
 A chart under an answer is drawn only from the figures the answer's own tools returned, never from the model's words (`ask/charts.py`):
@@ -1333,6 +1349,11 @@ A chart under an answer is drawn only from the figures the answer's own tools re
   `OWN_QUERY_VECTORS=on` (in `/opt/finlit/.env.aws`, a quiet-hours restart) once the memory allows.
 - Measured weekly by the retrieval test's `own`, `own-funnel` and `own-reranked` modes beside Perplexity's; the question-vector mode goes local
   only at an equal page hit. Tests: `backend/tests/test_own_question_vector_808.py`.
+- **Task #809 (F4 part 3, NO-API.md row 5): our own passage vectors in place of Perplexity's.** With the passage-vector AI mode local (task #794),
+  the hourly job `doc-index` still cuts every new document into passages (the keyword search's step) but sends nothing to Perplexity; FinLit's own
+  vectors of the passages come from the night job `own-embed` (B1), and the search then also uses our own question vector (Perplexity's question
+  vector cannot search passages that only have ours). Perplexity's stored vectors are kept as they are (nothing deleted). Switched only when the
+  weekly retrieval test shows ours at least equal (the `own` modes against Perplexity's).
 
 ## Our own re-ranker (task #800, FinLit AI plan F4 = B5, 18 Dec 2026)
 

@@ -1,7 +1,7 @@
 """Task #777 (FinLit AI plan A11, the team's suggestion of 18 Dec 2026: "Try to inbuilt every aspect for each sector, industry, sub industry etc"):
 one aspect map that every deep document, at every level, is built and audited against.
 
-1. ASPECTS: 42 aspects in 9 groups. Each says what it means, where its figures come from (FinLit's data, official data, the companies' own
+1. ASPECTS: 43 aspects in 9 groups. Each says what it means, where its figures come from (FinLit's data, official data, the companies' own
    filings) and the section of the deep report that normally holds it (docs/learn-deep/STANDARD.md).
 2. LEVEL: three aspects that only one level has: how each sector stands (macro), the industries compared (sector), the link up to the parent
    industry (sub-industry); the KPIs from filings belong to industries and sub-industries.
@@ -56,6 +56,9 @@ ASPECTS: Dict[str, Tuple[str, str, str, str, str]] = {
     "share_moves": ("players", "Market-share moves", "who gained or lost share of revenue or value, from FinLit's figures", "results_top, companies", "peer"),
     "deals": ("players", "Deals, mergers, demergers and IPOs", "the dated corporate actions that changed the group", "filings, pack text", "drivers"),
     "ownership": ("players", "Ownership", "promoters, foreign and domestic institutions and funds", "FinLit shareholding data, pack text", "val"),
+    "unlisted": ("players", "Unlisted and foreign-owned players", "the largest unlisted players (private, foreign-owned, government, "
+                 "cooperative, subsidiaries of listed groups, IPO candidates) with their reported figures, period and source; never a price figure",
+                 "docs/learn-deep/unlisted (regulators, industry bodies, offer documents, annual reports, rating rationales)", "peer"),
     "insider": ("players", "Insider and SAST trades", "the exchanges' insider-trading and substantial-acquisition disclosures", "exchange disclosures (plan A10)", "watch"),
     # 7. outside forces
     "policy": ("outside", "Policy and regulation", "the dated rules and who they affect", "official sources", "policy"),
