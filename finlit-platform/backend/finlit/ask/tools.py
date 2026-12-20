@@ -21,6 +21,7 @@ from . import risk as R   # task #563: index and USD/INR series, portfolio risk
 from . import passages as DP     # task #615: every kept company document searched by keywords and meaning (search_documents)
 from . import site_pages as SP   # task #614: every other FinLit page, read as the member (read_finlit_page)
 from . import world as W         # Global Desk Part 20 (task #649): the desk's tools, offered only while the desk is open to the member
+from . import companies as C     # task #867: names for the codes a member saved
 from . import myexposure as MX   # task #769 (plan D1): the member's holdings joined with results, disclosed exposures and filings
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
@@ -77,8 +78,22 @@ async def get_my_watchlists(gw: Gateway, a: Dict[str, Any]) -> Out:
     state = await gw.json("/api/me/state", subject="Your saved lists")
     wl = (state or {}).get("watchlist") or {}
     lists = [{"name": x.get("name"), "symbols": x.get("symbols") or x.get("items") or []} for x in wl.get("lists") or []]
-    return Out({"lists": lists}, source=SOURCE_MINE, routes=["/api/me/state"],
-               notes=[] if lists else ["The member has no watchlists on FinLit yet."])
+    if not lists:
+        return Out({"lists": lists}, source=SOURCE_MINE, routes=["/api/me/state"], notes=["The member has no watchlists on FinLit yet."])
+    # Task #867 (point 3, the owner's member run of 20 Dec 2026): a saved BSE code reached the answer as "532124 (a BSE code)". Each saved code now
+    # comes with its company's symbol and name from FinLit's company list, so an answer names the company, never the code.
+    codes = list(dict.fromkeys(str(s) for x in lists for s in x["symbols"] if s))
+    try:
+        named = await C.names_of(gw, codes)
+    except Exception:
+        named = {}
+    for x in lists:
+        x["companies"] = [{"code": str(s), **({"symbol": named[str(s)][0], "name": named[str(s)][1]} if str(s) in named else {})} for s in x["symbols"] if s]
+    notes = ["Name each company by its name (companies[].name), never by its code."]
+    unknown = [c for c in codes if c not in named]
+    if unknown:
+        notes.append(f"FinLit's company list does not know {', '.join(unknown[:5])}: say it is a saved code FinLit could not match to a listed company.")
+    return Out({"lists": lists}, source=SOURCE_MINE, routes=["/api/me/state", "/api/stocks/search-index"], notes=notes)
 
 
 # ------------------------------------------------------------------ the company page, as the member sees it (task #211 rework, 18 Nov 2026)
