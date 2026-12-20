@@ -1,0 +1,307 @@
+{
+ "doc_id": "A-I-capital-goods--industrial-products",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "atlascopco",
+   "name": "Atlas Copco (India) Pvt Ltd",
+   "cin": "U27106PN1960PTC020566",
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Atlas Copco AB, Sweden (99.9%)",
+   "what": "The Indian arm of Sweden's Atlas Copco, making air and gas compressors, construction equipment and industrial tools at Chakan and Talegaon in Maharashtra; delisted in 2011.",
+   "aliases": [
+    "Atlas Copco"
+   ],
+   "site": "https://www.atlascopco.com/en-in"
+  },
+  {
+   "key": "ashirvad",
+   "name": "Ashirvad Pipes Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Plastic Products - Industrial",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Aliaxis group, Belgium (wholly owned)",
+   "what": "A Bengaluru maker of CPVC and PVC pipes and fittings, wholly owned by the Belgian piping group Aliaxis.",
+   "aliases": [
+    "Ashirvad Pipes",
+    "Ashirvad"
+   ],
+   "site": null
+  },
+  {
+   "key": "nei",
+   "name": "National Engineering Industries Ltd",
+   "cin": null,
+   "basic_industry": "Abrasives & Bearings",
+   "ownership": [
+    "private"
+   ],
+   "parent": "C. K. Birla group",
+   "what": "A Jaipur maker of ball and roller bearings and railway axle boxes sold under the NBC Bearings brand, part of the C. K. Birla group.",
+   "aliases": [
+    "NBC Bearings",
+    "NEIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "cri",
+   "name": "C.R.I. Pumps Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Compressors, Pumps & Diesel Engines",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Coimbatore maker of submersible, surface and solar pumps, with smaller PVC pipe, wire and cable businesses.",
+   "aliases": [
+    "CRI Pumps"
+   ],
+   "site": null
+  },
+  {
+   "key": "manjushree",
+   "name": "Manjushree Technopack Ltd",
+   "cin": null,
+   "basic_industry": "Packaging",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "PAG Asia IV LP (ultimate holding company from 24 March 2025; Advent International before)",
+   "what": "A Bengaluru maker of rigid plastic packaging (bottles, jars, closures and preforms) for consumer goods companies, owned by a private equity fund.",
+   "aliases": [
+    "Manjushree"
+   ],
+   "site": "manjushreeindia.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "ashirvad",
+   "measure": "revenue",
+   "label": "Operating income (standalone)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 4315.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147340",
+   "page": 4,
+   "quote": "Operating income 4,508.0 4,315.6"
+  },
+  {
+   "company": "ashirvad",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 59.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147340",
+   "page": 4,
+   "quote": "PAT 28.2 59.2"
+  },
+  {
+   "company": "ashirvad",
+   "measure": "operating_margin",
+   "label": "Operating profit margin",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7.8,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147340",
+   "page": 1,
+   "quote": "The OPM improved to 7.8% in FY2026 from 6.7% in FY2025"
+  },
+  {
+   "company": "nei",
+   "measure": "revenue",
+   "label": "Total operating income (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3848.44,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 3,980.87 3,848.44"
+  },
+  {
+   "company": "nei",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 364.82,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 224.50 364.82"
+  },
+  {
+   "company": "nei",
+   "measure": "capacity",
+   "label": "Installed capacity, ball and roller bearings",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 201,
+   "unit": "million pieces a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+   "page": 4,
+   "quote": "ball and roller bearings with a total installed capacity of 201 million pieces per annum"
+  },
+  {
+   "company": "nei",
+   "measure": "export_share",
+   "label": "Exports as a share of total operating income (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 29,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+   "page": 2,
+   "quote": "Revenue from exports stood at ~29% of the TOI in FY25"
+  },
+  {
+   "company": "manjushree",
+   "measure": "revenue",
+   "label": "Revenue from operations",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 256983,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.manjushreeindia.com/wp-content/uploads/2025/07/Manjushree-Technopack-Limited-AR_2024-25.pdf",
+   "page": 5,
+   "quote": "Revenue from Operations 2,56,983 2,11,700"
+  },
+  {
+   "company": "manjushree",
+   "measure": "net_profit",
+   "label": "Profit for the year (after exceptional items)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 24763,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.manjushreeindia.com/wp-content/uploads/2025/07/Manjushree-Technopack-Limited-AR_2024-25.pdf",
+   "page": 5,
+   "quote": "Profit for the year 24,763 14,079"
+  },
+  {
+   "company": "manjushree",
+   "measure": "exceptional_items",
+   "label": "Exceptional items",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 17690,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.manjushreeindia.com/wp-content/uploads/2025/07/Manjushree-Technopack-Limited-AR_2024-25.pdf",
+   "page": 5,
+   "quote": "Exceptional Items 17,690 2,056"
+  },
+  {
+   "company": "nei",
+   "measure": "export_share_prev",
+   "label": "Exports as a share of total operating income (consolidated)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 34,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601120119_National_Engineering_Industries_Limited.pdf",
+   "page": 2,
+   "quote": "Revenue from exports stood at ~29% of the TOI in FY25 (34% in FY24)"
+  },
+  {
+   "company": "manjushree",
+   "measure": "revenue_growth",
+   "label": "Growth in revenue from operations",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 21,
+   "unit": "percent",
+   "source_kind": "annual_report",
+   "link": "https://www.manjushreeindia.com/wp-content/uploads/2025/07/Manjushree-Technopack-Limited-AR_2024-25.pdf",
+   "page": 5,
+   "quote": "revenue from operations of ` 2,56,983 Lakhs higher by 21% compared"
+  },
+  {
+   "company": "atlascopco",
+   "measure": "revenue",
+   "label": "Turnover as defined in the Companies Act, as filed by the company in Form MGT-7 for FY24, in rupees (₹4,790.8 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 47907976549,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.atlascopco.com/content/dam/atlas-copco/local-countries/india/documents/Form-MGT-7-final-11-11-2024-new.pdf",
+   "page": null,
+   "quote": "(i) Turnover 47907976549.00"
+  },
+  {
+   "company": "cri",
+   "measure": "revenue",
+   "label": "Total operating income, FY24, combined with subsidiaries (₹2,380.33 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 2380.33,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,773.47 2,380.33 2,105.5"
+  },
+  {
+   "company": "cri",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24, combined with subsidiaries (₹139.51 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 139.51,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 63.34 139.51 148.92"
+  },
+  {
+   "company": "cri",
+   "measure": "revenue_9m",
+   "label": "Total operating income, Apr-Dec 2024, standalone, unaudited (₹2,105.5 Cr)",
+   "period": "Apr-Dec 2024 (9MFY25)",
+   "period_end": "2024-12-31",
+   "value": 2105.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+   "page": 2,
+   "quote": "(9MFY25), with TOI increasing to ₹2,105.5 crore from ₹1,660.84 crore in 9MFY24"
+  },
+  {
+   "company": "cri",
+   "measure": "solar_pumps_9m",
+   "label": "Solar pump sales, Apr-Dec 2024 (₹302 Cr; ₹133 Cr in FY24)",
+   "period": "Apr-Dec 2024 (9MFY25)",
+   "period_end": "2024-12-31",
+   "value": 302,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120320_C.R.I._Pumps_Private_Limited.pdf",
+   "page": 2,
+   "quote": "with sales of ₹133 crore in FY24 and ₹302 crore in the first nine months of FY25"
+  }
+ ],
+ "totals": []
+}
