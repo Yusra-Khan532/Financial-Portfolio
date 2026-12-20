@@ -52,6 +52,7 @@ them merges: the coordinator merges a PR only once the owner approves its number
 | `session_01BUFeL7AoWZNwNG6eWRhPtD` | data, A12b plus D9, D10, D11, C3 and C4: #1822, #1832, #1837, #1815, #1855, #1850, #1867; the #1794 and #1810 chain |
 | `session_01BUFeL6vLcKH7oNV4Su8yyi` | B3: #1748 (the base), then #1833, #1834, #1836, #1844, #1848, #1852; then #843 |
 | `session_01BUFeL7eTQVWnX562MZdBVW` | D12 and D16-D18: #1755; StressLab A4.7, F3-world (287), D15 (319); the #769 live check |
+| `session_01BUFeL5vewaAXMQjZMFULss` | (added 12:20 UTC) A3-auto, task #862: the pipeline writes the deep reports (steps a-f), the Sunday server job, the weekly coverage loop; migration 322 |
 
 **Green and clean on 20 Dec, waiting for the owner's approval by number:** #1753, #1766 (after #1753), #1775, #1779, #1783, #1808,
 #1816, #1827, #1840, #1845, #1846, #1851, #1863, #1866, #1868. On 20 Dec the owner wrote "all every kind of permission is given",
@@ -89,6 +90,41 @@ includes #1770, #1744 and C2.
 - **The shared OVERLAP/GONE list** (`measures.py`, on #1776's branch) has one editor, the A3-odd session. Other sessions send it
   entries, each proven by a filing (`/filing/<id>/<page>` or the company's own consolidated results), and merge its branch up their
   stacks.
+
+## 20 Dec 2026 afternoon (12:45 UTC): what changed
+- **C0:** #1877 (filing-feed-check gets its turn: it had no time promise, so the supervisor never counted it late) merged as 48e2612 at
+  12:29 UTC. The superseded main run for 1860df3 was cancelled. The merge watcher holds all other merges until `/api/jobs/status` shows
+  filing-feed-check's `lastSuccessAt`, then releases them, #1776 first. C2 reports the first measured day on #773. If the job has not run by
+  20:30 IST, the team's fallback is one forced run on the server (team only).
+- **Task #861, fair turn (D16):** five FinLit AI jobs (own-embed, doc-kpis, learning-loop, learn-tell-me, connection-map) had never run,
+  because world-* jobs are always late and the jobs container idles at 40-190 MB free. D16 built the fix on `claude/861-fair-turn` (no
+  migration). A due job that has waited longer than its rhythm + 3 h counts as starved and goes before the late light jobs. In a 24 h
+  simulation on the live table, own-embed went from 0 to 5 runs. Starvation notes are on #759, #763, #811, #821 and #845.
+- **Task #862, A3-auto (the 8th session, `session_01BUFeL5vewaAXMQjZMFULss`):** the owner asked that "the pipeline write the documents
+  automatically in their vector format". The plan:
+  - Code fills every number from the fact file, and a free model writes only the prose around fixed placeholders, on the offload runner
+    (#1818's contract; Actions, with Kaggle as the second route).
+  - The audit, advice, aspect and live-mark checks run on the runner and again on the server, and a failing section is held.
+  - Sections are stored as versioned DB sections, then cut into Learn pieces with own-embed vectors.
+  - A shadow run on the 65 session-written reports comes first. A Console switch stays off until the numbers match the sessions'.
+  - Migration 322 is reserved for it; the next free number is 323.
+- **Sunday job (the owner, 12:40 UTC):** the server side of A3-auto runs as a weekly Sunday job, because the market is closed and the
+  server is fairly free: fact rebuilds, checks, publish, pieces, vectors, and the coverage loop. The prose is written off the server the
+  night before. Weeknights keep only A5 prices and C2 filing-day lines. First, the session measures one Sunday of `/api/jobs/status`
+  (21 Dec) and builds on #861. A heavy first backfill runs only in batches in the 21:30-23:00 IST window.
+- **Coverage and upgrade loop (the owner, 12:35 UTC):** "Make strong documents, deep documents, everything should be covered so that the
+  question user asks." Each week, every doc is tested against the question bank, B8's set, D9's unanswered and thumbs-down questions and
+  the competitor coverage notes. Each gap becomes a new aspect, a new fact or a section rewrite, and each doc gets a "questions answered"
+  score. The A3-odd and data-even sessions also cover their industry's question-bank questions in each report they write.
+- **Multibagg read as a subscriber:** `docs/finlit-ai/BROWSER-MULTIBAGG.md` holds eight prompts (M1-M8) for the owner to paste into the
+  browser extension, signed in to Multibagg and FinLit. They cover reports, a five-industry side-by-side, company pages, the filing feed,
+  Iris against FinLit AI (13 head-to-head prompts plus 30 industry prompts), member features, and their checked faults. Each FINAL REPORT
+  comes to the coordinator; its gaps go to the A3-auto coverage loop, STANDARD.md, B8 or new tasks, and its faults become audit checks.
+  The team's full 26-prompt file of 6 Dec is still not in the repository (13 of its prompts are in `iris_h2h.json`).
+- **Workspace tasks marked done with live evidence on 20 Dec:** #760 (B2), #764 (A5), #762 (B4, by B3; the member-only view is for the
+  team to check). Sessions marked #777, #776 and #770 done.
+- **Progress report:** a 6-page PDF made for the owner on 20 Dec. Of the plan's 55 steps: Done 3, Live 21, Part live 7, Deploying 2,
+  In review 19, Building 1, Parked 2. Deep reports: 5 on main, 60 in PRs, about 30 being written, 132 not started.
 
 ## Final state when the old coordinator ended (18 Dec 2026, 13:25 UTC)
 The old coordinator session has ended. Its merge watchers and live-checks ran inside it and have stopped with it. Its hourly check-in
