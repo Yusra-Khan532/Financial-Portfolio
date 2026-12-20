@@ -93,6 +93,16 @@ from the tools the answer used), cached answers too; the panel shows them as "Re
 Meet/Con. Call Updates", which the Documents page used to count (8 of Reliance's 9; 195 of the newest 200 filings site-wide, 55 real). The same rule
 is in `frontend/src/lib/feed.ts docType` and `pages.doc_type`.
 
+## The learning loop (task #821, FinLit AI plan D9, 18 Dec 2026)
+
+"Every thumbs-down and every unanswered question goes into the test sets and decides the next documents." The night job `learning-loop`
+(`finlit/ask/learning.py`) reads each new thumbs-down once, labels its question with the question bank (bank id, bucket, intent; rules only) and
+the Learn document FinLit's keyword search finds, and counts it in `ai_learning_gap` by bank id: the member's words stay only in `ai_feedback`,
+for administrators. Console > FinLit AI > Answer check has the question set "What members missed": the bank questions nearest to what members
+missed, the most missed first, graded like the bank's test set. `GET /api/admin/ai/learning` gives the counts, the next documents (the Learn
+documents most missed questions should have answered) and how many missed questions no document answers. The answer ladder (task #771) counts its
+unanswered questions with `learning.note_unanswered` once it lands.
+
 ## Speed
 
 - Instant listed answers first; the model is used only for the rest.
