@@ -59,7 +59,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 |  |
 | 54 | even | `A-I-capital-goods--aerospace-defense` | Aerospace & Defense | industry | 33 | 9,42,809 | deep |
 | 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 |  |
-| 56 | even | `A-B-automobile-and-auto-components--automobiles--2-3-wheelers` | 2/3 Wheelers | sub | 13 | 9,30,888 |  |
+| 56 | even | `A-B-automobile-and-auto-components--automobiles--2-3-wheelers` | 2/3 Wheelers | sub | 13 | 9,30,888 | deep |
 | 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 |  |
 | 58 | even | `A-S-construction` | Construction | sector | 180 | 9,17,821 |  |
 | 59 | odd | `A-I-construction-materials--cement-cement-products` | Cement & Cement Products | industry | 46 | 9,17,531 | deep |
