@@ -1216,6 +1216,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
     p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows; UPI recorded as refused (task #826; finlit/altdata/)")
     p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi"), help="only this family (repeatable)")
+    p_it = sub.add_parser("insider-trades", help="nightly: the insider-trading (Form C) and SAST (Regulation 29) filings in the feed, read from their PDFs by rules and checked by their own sums (task #820; finlit/insider/)")
+    p_it.add_argument("--limit", type=int, default=150, help="PDFs read in this run")
+    p_it.add_argument("--max-minutes", type=float, default=10.0, help="start no new PDF after this many minutes; the next run continues")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -1358,10 +1361,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_wa.add_argument("--max-minutes", type=float, default=3.0, help="no new member after this long; the rest next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
-    p_ul = sub.add_parser("refresh-unlisted", help="weekday nights: unlisted companies and their reported figures (FinLit AI A12b, task #791): the register and the per-industry files, the listed check, then each free official source family on its own rhythm (AMFI fund-house AUM, TRAI's operator tables), rules only, each figure with its link, period and quote (finlit/unlisted/job.py; docs/finlit-ai/UNLISTED.md)")
+    p_ul = sub.add_parser("refresh-unlisted", help="weekday nights: unlisted companies and their reported figures (FinLit AI A12b, task #791): the register and the per-industry files, the listed check, then each free official source family on its own rhythm (AMFI fund-house AUM, TRAI's operator tables, GI Council's insurer-wise premiums, FADA's maker-wise vehicle retail), rules only, each figure with its link, period and quote (finlit/unlisted/job.py; docs/finlit-ai/UNLISTED.md)")
     p_ul.add_argument("--max-minutes", type=float, default=5.0, help="no new source family is started after this long; the rest next run")
     p_ul.add_argument("--force", action="store_true", help="read every family now, whatever its rhythm (a one-off check)")
-    p_ul.add_argument("--family", action="append", help="only this family (amfi, trai); may be given more than once")
+    p_ul.add_argument("--family", action="append", help="only this family (amfi, trai, gic, fada); may be given more than once")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
     p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
     p_ac = sub.add_parser("run-ai-canary", help="daily: the AI router's canary, a small fixed set through each enabled provider, one batched call each; a provider whose score drops is demoted (ai/canary.py; docs/WORLD.md Part 23)")
@@ -2330,6 +2333,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             if res.get("status") == "partial":     # no family could be read: degraded with the reason, never a failure; the next run tries again
                 from .jobs.reasons import PARTIAL_EXIT
                 log.warning("alt-data: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
+        if args.cmd == "insider-trades":
+            from .insider import job as insider_job
+            from .mf import record_run
+            res = await insider_job.run(store, limit=args.limit, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # the exchange refused every file it was asked for: degraded with the reason, the files are tried again
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("insider-trades: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
         if args.cmd == "refresh-discovery":
