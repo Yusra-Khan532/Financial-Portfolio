@@ -69,8 +69,10 @@ def test_the_price_is_the_providers_own_or_the_price_list():
 
 
 def test_every_feature_has_a_name_for_the_console():
-    # task #751 A1 added "mf-swot" (the fund page's AI summary)
-    assert set(costlog.FEATURES) == {"concall-summary", "portfolio-summary", "doc-embed", "doc-query", "doc-search-test", "mf-swot"}
+    # task #751 A1 added "mf-swot" (the fund page's AI summary); task #780 (plan F0) every other outside call, measured through ai/ledger.py
+    assert set(costlog.FEATURES) == {"concall-summary", "portfolio-summary", "doc-embed", "doc-query", "doc-search-test", "mf-swot",
+                                     "doc-articles", "doc-kpis", "answer-check", "bank-check", "fact-check", "rerank", "earnings-call",
+                                     "company-brief", "router"}
 
 
 # ------------------------------------------------------------------------------------------------------------------ each feature writes its row
