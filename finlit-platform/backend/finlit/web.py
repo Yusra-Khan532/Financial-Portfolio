@@ -55,8 +55,6 @@ SITE_HEADERS = {
 
 
 FUND_KIN_MAX = 6
-IPO_MORE_SQL = ("SELECT detail -> 'people' AS people, detail -> 'objects' AS objects, detail -> 'company' AS company, detail -> 'documents' AS documents "
-                "FROM ipo_gmp WHERE ig_id = $1")
 
 
 async def fund_row(pool, code: int) -> Optional[dict]:
@@ -155,18 +153,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                                          "ter_date": t.get("asOf"), "ter_why": None if t.get("value") is not None else t.get("unavailable")})
         if head == "ipo":
             from . import ipoapi
-            hit, rec = seo.recall(f"ipo:{value}")
+            hit, rec = seo.recall(f"ipo:{value}")        # a number with no IPO, kept ten minutes, so a made-up address is not looked up again and again
             if not hit:
-                async with app.state.store.pool.acquire() as conn:
-                    r = await conn.fetchrow(ipoapi.ROWS_SQL, int(value))
-                    # task #665 (part 8): the offer document's details the IPO report shows (who runs the issue, what the money is for, the documents)
-                    more = await conn.fetchrow(IPO_MORE_SQL, int(value)) if r else None
-                rec = ipoapi.row(dict(r), ipoapi._today()) if r else None    # the same fields the IPO report shows
-                if rec is not None:
-                    m = dict(more) if more else {}
-                    rec["more"] = {"issue": ipoapi._j(r["issue"]) or {}, "timetable": ipoapi._j(r["tt"]) or {},
-                                   **{k: ipoapi._j(m.get(k)) for k in ("people", "objects", "company", "documents")}}
-                seo.remember(f"ipo:{value}", rec)  # type: ignore[arg-type]
+                # task #757: every IPO's record from one copy in memory (ipoapi.crawler_record), not two statements per page
+                rec = await ipoapi.crawler_record(app.state.store, int(value))
+                if rec is None:
+                    seo.remember(f"ipo:{value}", None)
             return seo.render_ipo(base, int(value), rec) if rec else seo.not_found(base)  # type: ignore[arg-type]
         if head == "sectors":
             from . import sector_data as sd
@@ -236,13 +228,24 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         if seo.JOURNAL_POST.match(p):   # task #535: a News Journal post, only while it is published
             post = await newsjournal.published_for_seo(request.app.state.store.pool, p.rsplit("/", 1)[1])
             return seo.render_journal_post(base, post) if post else seo.not_found(base)
+        if p == seo.DATA_STORIES or seo.DATA_STORY.match(p):   # task #787: the data stories; a story's figures are read once and kept (finlit/datastory.py)
+            from . import datastory
+            if p == seo.DATA_STORIES:
+                return seo.render_data_stories(base, await datastory.read_days(request.app.state.store))
+            story = datastory.BY_SLUG.get(p.rsplit("/", 1)[1])
+            got = await datastory.figures(request.app.state.store, story) if story else None
+            if story is None:
+                return seo.not_found(base)
+            return seo.render_data_story(base, story, *got) if got else None    # no stored figures yet: the plain app, which says so
         if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
             from .learn.site import seo_page
             return await seo_page(request, base, p)
         head, _, value = p.rpartition("/")
         if head in seo.LOOKUP_PREFIXES:  # task #662: an ETF, an IPO, a sector, an investor, a timeline, FinLit Prism, a posted article
             return await looked_up(request, base, head, value)
-        return seo.render_term(base, p.split("/", 1)[1]) or seo.not_found(base)
+        tid = p.split("/", 1)[1]
+        from . import glossary_examples   # task #786: a ratio term's worked example on two listed companies' stored figures (None: no example)
+        return seo.render_term(base, tid, await glossary_examples.for_term(request.app, tid) if tid in seo.TERMS else None) or seo.not_found(base)
 
     async def rendered(request: Request, path: str) -> Optional[seo.Rendered]:
         """This address's head and content; the 404 version for an address that does not exist; None when a lookup failed (the plain shell is served).
@@ -309,9 +312,14 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                     ipos = tuple((r["ig_id"], r["day"]) for r in await conn.fetch("SELECT ig_id, COALESCE(listing_date, close_date, open_date) AS day FROM ipo_gmp ORDER BY ig_id"))
             except Exception:   # nosec B110 - no IPO table yet: the sitemap just leaves IPOs out
                 ipos = ()
+            try:                # task #787: the data stories, dated by the day their figures were read
+                from . import datastory
+                stories = await datastory.read_days(request.app.state.store)
+            except Exception:   # nosec B110 - no data story table yet: the sitemap just leaves them out
+                stories = None
             from .learn.site import sitemap_paths
             body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["updated_at"].date() if r["updated_at"] else None) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos)
+                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories)
             try:
                 await redis.set(seo.SITEMAP_KEY, body, ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time

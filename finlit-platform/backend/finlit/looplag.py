@@ -219,8 +219,12 @@ def off_loop(name: str) -> None:
 # on the small server, and with its pages swapped out while the jobs use the memory, it takes far longer. So:
 # - after the start-up warm-up, everything alive is moved out of the collector's sight (gc.freeze): it is never walked again. Objects that are
 #   frozen are still freed as soon as nothing refers to them (reference counting); only a reference cycle among them would wait for the next unfreeze;
-# - every FREEZE_EVERY_S the collector's own young objects that survived a collection are frozen too, so a full collection only ever walks what
-#   was made since (GC_FREEZE=0 switches this off; GC_FREEZE=start keeps only the start-up freeze);
+# - every FREEZE_EVERY_S what was made since the last freeze is collected IN FULL and what survives is frozen too, so a full collection only ever
+#   walks what was made since (GC_FREEZE=0 switches this off; GC_FREEZE=start keeps only the start-up freeze). 18 Dec 2026 (the server's RAM): this
+#   step collected the young generations only (gc.collect(1)) and then froze everything, so a reference cycle that had already reached the oldest
+#   generation and become garbage was frozen with the rest and kept until the next daily unfreeze: the website grew to about 870 MB in a day.
+#   Measured locally (six steps, cycles in the oldest generation): 44 MB kept with collect(1), 2 MB with a full collection, which takes about 4 ms
+#   because frozen objects are never walked;
 # - once a day, in the quiet hours (UNFREEZE_IST), it is unfrozen, collected once in full and frozen again, so a reference cycle among old objects
 #   is freed at a time nobody is waiting (one full collection a day instead of one every few minutes);
 # - every full collection of 0.1 s or more is timed and kept (gc.callbacks), so the admin console shows whether a stall was the collector.
@@ -303,7 +307,7 @@ def freeze_step(now: Optional[float] = None) -> str:
             gc.freeze()
             GC_WATCH.last_unfreeze = today
             return "unfrozen"
-    gc.collect(1)     # the young generations only (short): what survives them is long-lived
+    gc.collect()      # in full, but only over what is not frozen (made in the last FREEZE_EVERY_S): short; garbage cycles are never frozen
     gc.freeze()
     return "frozen"
 
