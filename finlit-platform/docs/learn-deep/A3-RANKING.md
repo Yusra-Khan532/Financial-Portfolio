@@ -53,7 +53,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 |  |
 | 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 | deep |
 | 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 |  |
-| 50 | even | `A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles` | Passenger Cars & Utility Vehicles | sub | 8 | 11,44,326 |  |
+| 50 | even | `A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles` | Passenger Cars & Utility Vehicles | sub | 8 | 11,44,326 | deep |
 | 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 |  |
 | 52 | even | `A-B-financial-services--insurance--life-insurance` | Life Insurance | sub | 6 | 9,61,889 |  |
 | 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 |  |
