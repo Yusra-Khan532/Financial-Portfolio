@@ -75,3 +75,58 @@ async def give_back(pool, user_id: str, month: date, kind: Kind = "question") ->
 
 def status(limit: int, n: int, month: date) -> Dict[str, Any]:
     return {"limit": limit, "used": min(n, limit), "left": max(limit - n, 0), "resets": next_month(month).isoformat()}
+
+
+# ---------------------------------------------------------------------------------------------------- task #771: Postgres down, settled later
+OWED_KEY = "ask:quota:owed:{kind}:{month}:{user}"
+OWED_DAYS = 40
+
+
+async def owe(redis, user_id: str, month: date, kind: Kind = "question") -> int:
+    """Task #771 (FinLit AI B7): the allowance table could not be written (Postgres did not answer), so the question is answered and owed: one more
+    in Redis, settled into the table by the member's next question that reaches it (`settle`). Returns the number owed now; raises when Redis
+    does not answer either (then the caller answers from FinLit's data without a model, and nothing is owed)."""
+    k = OWED_KEY.format(kind=kind, month=month.isoformat(), user=user_id)
+    async with redis.pipeline(transaction=False) as p:
+        p.incr(k)
+        p.expire(k, OWED_DAYS * 86400)
+        n, _ = await p.execute()
+    return int(n)
+
+
+async def settle(pool, redis, user_id: str, month: date, limit: int, kind: Kind = "question") -> int:
+    """Questions owed from a Postgres outage added to the month's count (never past the allowance). Returns how many were settled; 0 when none was
+    owed or Redis does not answer. Never raises."""
+    try:
+        k = OWED_KEY.format(kind=kind, month=month.isoformat(), user=user_id)
+        owed = int(await redis.getdel(k) or 0)
+    except Exception:
+        return 0
+    if owed <= 0:
+        return 0
+    table = "ai_usage" if kind == "question" else "ai_summary_usage"      # one of two fixed names, never from input
+    try:
+        async with pool.acquire() as conn:
+            await conn.execute(f"INSERT INTO {table} (user_id, month, used) VALUES ($1, $2, LEAST($3::int, $4::int)) "    # nosec B608 - fixed table name
+                               f"ON CONFLICT (user_id, month) DO UPDATE SET used = LEAST({table}.used + $3::int, $4::int), updated_at = now()",
+                               user_id, month, owed, limit)
+    except Exception:
+        import logging
+        logging.getLogger("finlit.ask").warning("ask: %d owed question(s) could not be settled; kept owed", owed, exc_info=True)
+        try:                                         # not settled: owed again, for the next question
+            await redis.incrby(k, owed)
+            await redis.expire(k, OWED_DAYS * 86400)
+        except Exception:   # nosec B110 - both stores failing in the same second: the owed questions are lost, in the member's favour
+            pass
+        return 0
+    return owed
+
+
+async def unowe(redis, user_id: str, month: date, kind: Kind = "question") -> None:
+    """An owed question whose answer could not be given is taken back off what is owed."""
+    try:
+        k = OWED_KEY.format(kind=kind, month=month.isoformat(), user=user_id)
+        if int(await redis.decr(k)) < 0:
+            await redis.set(k, 0, ex=OWED_DAYS * 86400)
+    except Exception:   # nosec B110 - in the member's favour
+        pass
