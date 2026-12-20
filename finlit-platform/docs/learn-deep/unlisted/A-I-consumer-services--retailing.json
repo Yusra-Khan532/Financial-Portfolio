@@ -1,6 +1,6 @@
 {
  "doc_id": "A-I-consumer-services--retailing",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
   {
    "key": "rrvl",
@@ -48,6 +48,24 @@
    "aliases": [
     "Croma",
     "Infiniti Retail"
+   ],
+   "site": null
+  },
+  {
+   "key": "lulu",
+   "name": "Lulu International Shopping Malls Private Limited",
+   "cin": null,
+   "basic_industry": "Diversified Retail",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Lulu Group, headquartered in Abu Dhabi",
+   "what": "Owns and runs Lulu malls and Lulu hypermarkets in India, earning from its own stores and from leasing mall space.",
+   "aliases": [
+    "Lulu International",
+    "Lulu Malls",
+    "Lulu Hypermarket"
    ],
    "site": null
   }
@@ -325,6 +343,45 @@
    "link": "https://rilstaticasset.akamaized.net/sites/default/files/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
    "page": 145,
    "quote": "Less: GST Recovered 42,883 39,891"
+  },
+  {
+   "company": "lulu",
+   "measure": "revenue",
+   "label": "Operating income, FY26 provisional, consolidated (₹6,308.2 crore; read 20 Dec 2026 17:48 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 6308.2,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144317",
+   "page": 4,
+   "quote": "Operating income 5,448.5 6,308.2"
+  },
+  {
+   "company": "lulu",
+   "measure": "op_margin",
+   "label": "OPBDIT over operating income, FY26 provisional, consolidated (read 20 Dec 2026 17:48 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 14.7,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144317",
+   "page": 4,
+   "quote": "OPBDIT/OI 13.3% 14.7%"
+  },
+  {
+   "company": "lulu",
+   "measure": "hypermarkets",
+   "label": "Standalone hypermarkets in India (read 20 Dec 2026 17:48 IST)",
+   "period": "Jul 2026",
+   "period_end": "2026-07-21",
+   "value": 17,
+   "unit": "hypermarkets",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144317",
+   "page": 1,
+   "quote": "Apart from this, it operates 17 standalone hypermarkets across India."
   }
  ],
  "totals": []
