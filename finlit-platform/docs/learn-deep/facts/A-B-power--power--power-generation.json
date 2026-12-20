@@ -1,0 +1,5418 @@
+{
+ "doc_id": "A-B-power--power--power-generation",
+ "industry": "Power",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T09:57:44+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Power Generation",
+  "column": "basic_industry",
+  "value": "Power Generation",
+  "industry": "Power",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-power--power--power-generation",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "dvc",
+    "name": "Damodar Valley Corporation",
+    "cin": null,
+    "basic_industry": "Integrated Power Utilities",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India and the governments of West Bengal and Jharkhand",
+    "what": "A statutory corporation formed under an act of Parliament with capital from the Government of India and the governments of West Bengal and Jharkhand; it generates thermal and hydro power and supplies it in the Damodar valley.",
+    "aliases": [
+     "Damodar Valley"
+    ],
+    "site": null
+   },
+   {
+    "key": "renew",
+    "name": "Renew Private Limited",
+    "cin": null,
+    "basic_industry": "Power Generation",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": null,
+    "what": "A renewable power developer that builds and runs wind and solar plants and sells their power under long contracts.",
+    "aliases": [
+     "ReNew Private"
+    ],
+    "site": null
+   },
+   {
+    "key": "greenko",
+    "name": "Greenko Energy Holdings",
+    "cin": null,
+    "basic_industry": "Power Generation",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": null,
+    "what": "A renewable power group running wind, hydro and solar plants and building pumped-storage projects in India.",
+    "aliases": [
+     "Greenko"
+    ],
+    "site": null
+   },
+   {
+    "key": "sgipl",
+    "name": "Sembcorp Green Infra Private Limited",
+    "cin": null,
+    "basic_industry": "Power Generation",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Sembcorp Industries (Singapore)",
+    "what": "A wind and solar power producer in India owned by Singapore's Sembcorp Industries.",
+    "aliases": [
+     "Sembcorp Green Infra",
+     "SGIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "thdc",
+    "name": "THDC India Limited",
+    "cin": null,
+    "basic_industry": "Power Generation",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "NTPC Ltd (74.5%) and the Government of Uttar Pradesh",
+    "what": "A government-owned generator that runs the Tehri and Koteshwar hydro plants, the Tehri pumped-storage plant and the Khurja coal plant.",
+    "aliases": [
+     "THDC India",
+     "THDC"
+    ],
+    "site": null
+   },
+   {
+    "key": "neepco",
+    "name": "North Eastern Electric Power Corporation Limited",
+    "cin": null,
+    "basic_industry": "Power Generation",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "NTPC Ltd",
+    "what": "A government-owned generator running hydro and gas plants in India's north-eastern states.",
+    "aliases": [
+     "NEEPCO",
+     "North Eastern Electric Power"
+    ],
+    "site": null
+   },
+   {
+    "key": "mahagenco",
+    "name": "Maharashtra State Power Generation Company Limited",
+    "cin": null,
+    "basic_industry": "Power Generation",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Maharashtra",
+    "what": "Maharashtra's state-owned generator, running the state's coal plants and selling their power to the state distribution company.",
+    "aliases": [
+     "MAHAGENCO",
+     "Maharashtra State Power Generation"
+    ],
+    "site": null
+   },
+   {
+    "key": "uprvunl",
+    "name": "Uttar Pradesh Rajya Vidyut Utpadan Nigam Limited",
+    "cin": null,
+    "basic_industry": "Power Generation",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Uttar Pradesh",
+    "what": "Uttar Pradesh's state-owned thermal power generator.",
+    "aliases": [
+     "UPRVUNL"
+    ],
+    "site": null
+   },
+   {
+    "key": "rrvunl",
+    "name": "Rajasthan Rajya Vidyut Utpadan Nigam Limited",
+    "cin": null,
+    "basic_industry": "Power Generation",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Rajasthan",
+    "what": "Rajasthan's state-owned power generator, mainly coal and lignite plants.",
+    "aliases": [
+     "RRVUNL"
+    ],
+    "site": null
+   },
+   {
+    "key": "tsgenco",
+    "name": "Telangana State Power Generation Corporation Limited",
+    "cin": null,
+    "basic_industry": "Power Generation",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Telangana",
+    "what": "Telangana's state-owned generator of thermal and hydro power.",
+    "aliases": [
+     "TSGENCO",
+     "Telangana State Power Generation"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "dvc",
+    "measure": "operating_income",
+    "label": "Total operating income, FY24 provisional (₹25,056 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 25056.0,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+    "page": 4,
+    "quote": "Total operating income 25,411.87 25,056.00"
+   },
+   {
+    "company": "dvc",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY24 provisional (₹811 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 811.42,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+    "page": 4,
+    "quote": "PAT 686 811.42"
+   },
+   {
+    "company": "dvc",
+    "measure": "capacity_mw",
+    "label": "Generation capacity, 10 Dec 2024 (6,701.1 MW)",
+    "period": "10 Dec 2024",
+    "period_end": "2024-12-10",
+    "value": 6701.1,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+    "page": 4,
+    "quote": "DVC had a generation capacity of 6,701.1 MW (6,540 MW thermal, 147.2 MW hydel and 13.9 MW Solar)"
+   },
+   {
+    "company": "dvc",
+    "measure": "plf",
+    "label": "Thermal plant load factor, FY24 (77%)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 77,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120142_Damodar_Valley_Corporation.pdf",
+    "page": 3,
+    "quote": "The PLF of DVC improved to 77% in FY24"
+   },
+   {
+    "company": "renew",
+    "measure": "operating_income",
+    "label": "Total operating income, FY26 consolidated (₹14,391 Cr)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 14391,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+    "page": 8,
+    "quote": "Total operating income 9384 10740 14391"
+   },
+   {
+    "company": "renew",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY26 consolidated (₹1,335 Cr)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1335,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+    "page": 8,
+    "quote": "Profit after tax (PAT) 683 697 1335"
+   },
+   {
+    "company": "renew",
+    "measure": "capacity_gw",
+    "label": "Operational capacity, 30 Jun 2026 (13.5 GW)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 13.5,
+    "unit": "GW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+    "page": 4,
+    "quote": "The Renew Group’s operational portfolio increased to 13.5 GW as on June 30, 2026, from ~11.2 GW as on March 31, 2025. Concurrently, the group continued to execute its capital recycling strategy through the monetisation of solar assets aggregating 0.6 GW and two transmission assets."
+   },
+   {
+    "company": "greenko",
+    "measure": "operating_income",
+    "label": "Total operating income, FY25 consolidated (₹5,612 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5612,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121258_Greenko_Energies_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 5,654 5,913 5,612"
+   },
+   {
+    "company": "greenko",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 consolidated (₹66 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 66,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121258_Greenko_Energies_Private_Limited.pdf",
+    "page": 5,
+    "quote": "PAT 115 -396 66"
+   },
+   {
+    "company": "greenko",
+    "measure": "capacity_gw",
+    "label": "Operational capacity, end of Sep 2025 (6.7 GW)",
+    "period": "Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 6.7,
+    "unit": "GW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121258_Greenko_Energies_Private_Limited.pdf",
+    "page": 3,
+    "quote": "The Greenko Group has an operational capacity of ~6.7 GW as of September 2025 end (PY: 5.5 GW). The operational portfolio is diversified in terms of technology and geography with the group being present in 14 Indian states."
+   },
+   {
+    "company": "sgipl",
+    "measure": "operating_income",
+    "label": "Operating income, FY25 consolidated provisional (₹2,361 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2361.3,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136102",
+    "page": 5,
+    "quote": "Operating income 1,793.6 2,285.5 2,361.3"
+   },
+   {
+    "company": "sgipl",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 consolidated provisional (₹299 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 298.8,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136102",
+    "page": 5,
+    "quote": "PAT 272.5 359.4 298.8"
+   },
+   {
+    "company": "sgipl",
+    "measure": "capacity_gw",
+    "label": "Consolidated operating capacity, May 2025 (3.13 GW)",
+    "period": "May 2025",
+    "period_end": "2025-05-31",
+    "value": 3.13,
+    "unit": "GW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136102",
+    "page": 1,
+    "quote": "SGIPL’s consolidated operating capacity increased to 3.13 GW as of May 2025 from 2.7 GW in May 2024"
+   },
+   {
+    "company": "dvc",
+    "measure": "thermal_capacity_mw",
+    "label": "DVC: thermal capacity monitored by CEA, Oct 2026 (6,540.0 MW)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 6540.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 1,
+    "quote": "Total DVC 6540.00 44000.00 3450.00 3541.59 3191.12 102.65 110.98 24853.00 24124.77 23381.25 97.07 103.18 70.39 72.79 65.58 73.83 71.82 69.61"
+   },
+   {
+    "company": "dvc",
+    "measure": "thermal_generation_gwh",
+    "label": "DVC: thermal generation, Apr–Oct 2026 (24,124.77 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 24124.77,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 1,
+    "quote": "Total DVC 6540.00 44000.00 3450.00 3541.59 3191.12 102.65 110.98 24853.00 24124.77 23381.25 97.07 103.18 70.39 72.79 65.58 73.83 71.82 69.61"
+   },
+   {
+    "company": "dvc",
+    "measure": "thermal_generation_last_year_gwh",
+    "label": "DVC: thermal generation, Apr–Oct 2025 (23,381.25 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 23381.25,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 1,
+    "quote": "Total DVC 6540.00 44000.00 3450.00 3541.59 3191.12 102.65 110.98 24853.00 24124.77 23381.25 97.07 103.18 70.39 72.79 65.58 73.83 71.82 69.61"
+   },
+   {
+    "company": "dvc",
+    "measure": "thermal_plf",
+    "label": "DVC: thermal plant load factor, Apr–Oct 2026 (71.82%)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 71.82,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 1,
+    "quote": "Total DVC 6540.00 44000.00 3450.00 3541.59 3191.12 102.65 110.98 24853.00 24124.77 23381.25 97.07 103.18 70.39 72.79 65.58 73.83 71.82 69.61"
+   },
+   {
+    "company": "thdc",
+    "measure": "thermal_capacity_mw",
+    "label": "THDC: thermal capacity monitored by CEA, Oct 2026 (1,320.0 MW)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 1320.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 4,
+    "quote": "Total THDC 1320.00 8200.00 763.00 827.78 425.59 108.49 194.50 4864.00 5207.30 2971.65 107.06 175.23 77.69 84.29 43.34 71.75 76.81 73.86"
+   },
+   {
+    "company": "thdc",
+    "measure": "thermal_generation_gwh",
+    "label": "THDC: thermal generation, Apr–Oct 2026 (5,207.3 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 5207.3,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 4,
+    "quote": "Total THDC 1320.00 8200.00 763.00 827.78 425.59 108.49 194.50 4864.00 5207.30 2971.65 107.06 175.23 77.69 84.29 43.34 71.75 76.81 73.86"
+   },
+   {
+    "company": "thdc",
+    "measure": "thermal_generation_last_year_gwh",
+    "label": "THDC: thermal generation, Apr–Oct 2025 (2,971.65 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 2971.65,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 4,
+    "quote": "Total THDC 1320.00 8200.00 763.00 827.78 425.59 108.49 194.50 4864.00 5207.30 2971.65 107.06 175.23 77.69 84.29 43.34 71.75 76.81 73.86"
+   },
+   {
+    "company": "thdc",
+    "measure": "thermal_plf",
+    "label": "THDC: thermal plant load factor, Apr–Oct 2026 (76.81%)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 76.81,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 4,
+    "quote": "Total THDC 1320.00 8200.00 763.00 827.78 425.59 108.49 194.50 4864.00 5207.30 2971.65 107.06 175.23 77.69 84.29 43.34 71.75 76.81 73.86"
+   },
+   {
+    "company": "thdc",
+    "measure": "hydro_capacity_mw",
+    "label": "THDC: hydro capacity monitored by CEA, Oct 2026 (2,400.0 MW)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 2400.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total THDC 2400.00 5810.00 493.00 483.95 462.83 98.16 104.56 3384.00 3547.27 3602.84 104.82 98.46"
+   },
+   {
+    "company": "thdc",
+    "measure": "hydro_generation_gwh",
+    "label": "THDC: hydro generation, Apr–Oct 2026 (3,547.27 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 3547.27,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total THDC 2400.00 5810.00 493.00 483.95 462.83 98.16 104.56 3384.00 3547.27 3602.84 104.82 98.46"
+   },
+   {
+    "company": "thdc",
+    "measure": "hydro_generation_last_year_gwh",
+    "label": "THDC: hydro generation, Apr–Oct 2025 (3,602.84 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 3602.84,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total THDC 2400.00 5810.00 493.00 483.95 462.83 98.16 104.56 3384.00 3547.27 3602.84 104.82 98.46"
+   },
+   {
+    "company": "neepco",
+    "measure": "hydro_capacity_mw",
+    "label": "NEEPCO: hydro capacity monitored by CEA, Oct 2026 (1,496.0 MW)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 1496.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 2,
+    "quote": "Total NEEPCO. 1496.00 5869.00 733.00 576.50 677.37 78.65 85.11 4593.00 4359.16 4528.72 94.91 96.26"
+   },
+   {
+    "company": "neepco",
+    "measure": "hydro_generation_gwh",
+    "label": "NEEPCO: hydro generation, Apr–Oct 2026 (4,359.16 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 4359.16,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 2,
+    "quote": "Total NEEPCO. 1496.00 5869.00 733.00 576.50 677.37 78.65 85.11 4593.00 4359.16 4528.72 94.91 96.26"
+   },
+   {
+    "company": "neepco",
+    "measure": "hydro_generation_last_year_gwh",
+    "label": "NEEPCO: hydro generation, Apr–Oct 2025 (4,528.72 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 4528.72,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 2,
+    "quote": "Total NEEPCO. 1496.00 5869.00 733.00 576.50 677.37 78.65 85.11 4593.00 4359.16 4528.72 94.91 96.26"
+   },
+   {
+    "company": "mahagenco",
+    "measure": "thermal_capacity_mw",
+    "label": "MAHAGENCO: thermal capacity monitored by CEA, Oct 2026 (10,872.0 MW)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 10872.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "MAHAGENCO 10872.00 61600.00 5527.00 5307.51 4162.18 96.03 127.52 34535.00 35282.18 31185.17 102.16 113.14 69.91 67.99 52.12 63.52 64.85 56.84"
+   },
+   {
+    "company": "mahagenco",
+    "measure": "thermal_generation_gwh",
+    "label": "MAHAGENCO: thermal generation, Apr–Oct 2026 (35,282.18 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 35282.18,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "MAHAGENCO 10872.00 61600.00 5527.00 5307.51 4162.18 96.03 127.52 34535.00 35282.18 31185.17 102.16 113.14 69.91 67.99 52.12 63.52 64.85 56.84"
+   },
+   {
+    "company": "mahagenco",
+    "measure": "thermal_generation_last_year_gwh",
+    "label": "MAHAGENCO: thermal generation, Apr–Oct 2025 (31,185.17 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 31185.17,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "MAHAGENCO 10872.00 61600.00 5527.00 5307.51 4162.18 96.03 127.52 34535.00 35282.18 31185.17 102.16 113.14 69.91 67.99 52.12 63.52 64.85 56.84"
+   },
+   {
+    "company": "mahagenco",
+    "measure": "thermal_plf",
+    "label": "MAHAGENCO: thermal plant load factor, Apr–Oct 2026 (64.85%)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 64.85,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "MAHAGENCO 10872.00 61600.00 5527.00 5307.51 4162.18 96.03 127.52 34535.00 35282.18 31185.17 102.16 113.14 69.91 67.99 52.12 63.52 64.85 56.84"
+   },
+   {
+    "company": "uprvunl",
+    "measure": "thermal_capacity_mw",
+    "label": "UPRVUNL: thermal capacity monitored by CEA, Oct 2026 (9,115.0 MW)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 9115.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "UPRVUNL 9115.00 51950.00 4622.00 3992.69 3288.51 86.38 121.41 30714.00 28692.57 25283.33 93.42 113.48 65.92 58.88 48.49 63.04 61.29 55.43"
+   },
+   {
+    "company": "uprvunl",
+    "measure": "thermal_generation_gwh",
+    "label": "UPRVUNL: thermal generation, Apr–Oct 2026 (28,692.57 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 28692.57,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "UPRVUNL 9115.00 51950.00 4622.00 3992.69 3288.51 86.38 121.41 30714.00 28692.57 25283.33 93.42 113.48 65.92 58.88 48.49 63.04 61.29 55.43"
+   },
+   {
+    "company": "uprvunl",
+    "measure": "thermal_generation_last_year_gwh",
+    "label": "UPRVUNL: thermal generation, Apr–Oct 2025 (25,283.33 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 25283.33,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "UPRVUNL 9115.00 51950.00 4622.00 3992.69 3288.51 86.38 121.41 30714.00 28692.57 25283.33 93.42 113.48 65.92 58.88 48.49 63.04 61.29 55.43"
+   },
+   {
+    "company": "uprvunl",
+    "measure": "thermal_plf",
+    "label": "UPRVUNL: thermal plant load factor, Apr–Oct 2026 (61.29%)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 61.29,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "UPRVUNL 9115.00 51950.00 4622.00 3992.69 3288.51 86.38 121.41 30714.00 28692.57 25283.33 93.42 113.48 65.92 58.88 48.49 63.04 61.29 55.43"
+   },
+   {
+    "company": "rrvunl",
+    "measure": "thermal_capacity_mw",
+    "label": "RRVUNL: thermal capacity monitored by CEA, Oct 2026 (8,180.5 MW)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 8180.5,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "RRVUNL 8180.50 45950.00 3753.00 3816.18 2903.58 101.68 131.43 24517.00 25761.88 21824.97 105.08 118.04 65.36 66.80 50.41 61.78 65.15 55.11"
+   },
+   {
+    "company": "rrvunl",
+    "measure": "thermal_generation_gwh",
+    "label": "RRVUNL: thermal generation, Apr–Oct 2026 (25,761.88 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 25761.88,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "RRVUNL 8180.50 45950.00 3753.00 3816.18 2903.58 101.68 131.43 24517.00 25761.88 21824.97 105.08 118.04 65.36 66.80 50.41 61.78 65.15 55.11"
+   },
+   {
+    "company": "rrvunl",
+    "measure": "thermal_generation_last_year_gwh",
+    "label": "RRVUNL: thermal generation, Apr–Oct 2025 (21,824.97 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 21824.97,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "RRVUNL 8180.50 45950.00 3753.00 3816.18 2903.58 101.68 131.43 24517.00 25761.88 21824.97 105.08 118.04 65.36 66.80 50.41 61.78 65.15 55.11"
+   },
+   {
+    "company": "rrvunl",
+    "measure": "thermal_plf",
+    "label": "RRVUNL: thermal plant load factor, Apr–Oct 2026 (65.15%)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 65.15,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "RRVUNL 8180.50 45950.00 3753.00 3816.18 2903.58 101.68 131.43 24517.00 25761.88 21824.97 105.08 118.04 65.36 66.80 50.41 61.78 65.15 55.11"
+   },
+   {
+    "company": "tsgenco",
+    "measure": "thermal_capacity_mw",
+    "label": "TSGENCO: thermal capacity monitored by CEA, Oct 2026 (7,180.0 MW)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 7180.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "TSGENCO 7180.00 40800.00 3758.00 3224.31 1490.05 85.80 216.39 23008.00 19615.71 14938.85 85.26 131.31 73.87 60.36 35.49 66.14 54.37 55.29"
+   },
+   {
+    "company": "tsgenco",
+    "measure": "thermal_generation_gwh",
+    "label": "TSGENCO: thermal generation, Apr–Oct 2026 (19,615.71 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 19615.71,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "TSGENCO 7180.00 40800.00 3758.00 3224.31 1490.05 85.80 216.39 23008.00 19615.71 14938.85 85.26 131.31 73.87 60.36 35.49 66.14 54.37 55.29"
+   },
+   {
+    "company": "tsgenco",
+    "measure": "thermal_generation_last_year_gwh",
+    "label": "TSGENCO: thermal generation, Apr–Oct 2025 (14,938.85 GWh)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 14938.85,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "TSGENCO 7180.00 40800.00 3758.00 3224.31 1490.05 85.80 216.39 23008.00 19615.71 14938.85 85.26 131.31 73.87 60.36 35.49 66.14 54.37 55.29"
+   },
+   {
+    "company": "tsgenco",
+    "measure": "thermal_plf",
+    "label": "TSGENCO: thermal plant load factor, Apr–Oct 2026 (54.37%)",
+    "period": "Apr–Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 54.37,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+    "page": 1,
+    "quote": "TSGENCO 7180.00 40800.00 3758.00 3224.31 1490.05 85.80 216.39 23008.00 19615.71 14938.85 85.26 131.31 73.87 60.36 35.49 66.14 54.37 55.29"
+   },
+   {
+    "company": "thdc",
+    "measure": "operating_income",
+    "label": "Operating income, FY25 consolidated (₹2,712 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2712.4,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139943",
+    "page": 5,
+    "quote": "Operating income (Rs. crore) 2,011.2 2,712.4 2,721.7"
+   },
+   {
+    "company": "thdc",
+    "measure": "operating_income_h1",
+    "label": "Operating income, Apr–Sep 2025 consolidated (₹2,722 Cr)",
+    "period": "H1 FY26",
+    "period_end": "2025-09-30",
+    "value": 2721.7,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139943",
+    "page": 5,
+    "quote": "Operating income (Rs. crore) 2,011.2 2,712.4 2,721.7"
+   },
+   {
+    "company": "thdc",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 consolidated (₹731 Cr)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 731.0,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139943",
+    "page": 5,
+    "quote": "PAT (Rs. crore) 597.0 731.0 598.0"
+   },
+   {
+    "company": "thdc",
+    "measure": "capacity_mw",
+    "label": "Operational capacity (3,657 MW)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-29",
+    "value": 3657,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139943",
+    "page": 5,
+    "quote": "It has an operational capacity of 3,657 MW"
+   },
+   {
+    "company": "thdc",
+    "measure": "receivable_days",
+    "label": "Receivable days, Apr–Sep 2025 (around 90)",
+    "period": "H1 FY26",
+    "period_end": "2025-09-30",
+    "value": 90,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139943",
+    "page": 4,
+    "quote": "remained at around 90 days in H1FY2026"
+   },
+   {
+    "company": "thdc",
+    "measure": "tariff_khurja",
+    "label": "Levelised tariff of the Khurja thermal plant (about ₹5.3 a unit)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-29",
+    "value": 5.3,
+    "unit": "₹ per unit",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139943",
+    "page": 2,
+    "quote": "~Rs. 5.3 per unit for the Khurja thermal power"
+   },
+   {
+    "company": "thdc",
+    "measure": "tariff_tehri_psp",
+    "label": "Levelised tariff of the Tehri pumped-storage plant, fixed charges only (about ₹6 a unit)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-29",
+    "value": 6,
+    "unit": "₹ per unit",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139943",
+    "page": 2,
+    "quote": "~Rs. 6 per unit for the 1,000-MW Tehri pumped storage plant"
+   },
+   {
+    "company": "thdc",
+    "measure": "ntpc_stake",
+    "label": "Stake NTPC bought from the Government of India in March 2020 (74.5%)",
+    "period": "Mar 2020",
+    "period_end": "2020-03-31",
+    "value": 74.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139943",
+    "page": 5,
+    "quote": "NTPC had acquired the GoI’s 74.5% stake in THDC in March 2020"
+   },
+   {
+    "company": "neepco",
+    "measure": "operating_income",
+    "label": "Total operating income, FY24 (₹4,226 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 4226,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140350_North_Eastern_Electric_Power_Corpn_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 4,541 4,226 3,157"
+   },
+   {
+    "company": "neepco",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY24 (₹548 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 548,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140350_North_Eastern_Electric_Power_Corpn_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 397 548 411"
+   },
+   {
+    "company": "neepco",
+    "measure": "capacity_mw",
+    "label": "Installed capacity (2,057 MW)",
+    "period": "Mar 2025",
+    "period_end": "2025-03-13",
+    "value": 2057,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140350_North_Eastern_Electric_Power_Corpn_Limited.pdf",
+    "page": 2,
+    "quote": "With a total installed capacity of 2,057 MW, NEEPCO is the largest power producer in the NE region"
+   },
+   {
+    "company": "neepco",
+    "measure": "debtors",
+    "label": "Debtors outstanding, FY24 (₹837 Cr)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 837,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140350_North_Eastern_Electric_Power_Corpn_Limited.pdf",
+    "page": 2,
+    "quote": "decrease in debtors outstanding from ₹944 crore in FY23 to ₹837 crore in FY24"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "installed_capacity_all_india",
+    "label": "All-India installed capacity, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 569346.92,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+   },
+   {
+    "measure": "installed_capacity_coal",
+    "label": "All-India coal capacity, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 225067.51,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+   },
+   {
+    "measure": "installed_capacity_res",
+    "label": "All-India renewable (RES) capacity excluding large hydro, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 257382.39,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+   },
+   {
+    "measure": "installed_capacity_hydro",
+    "label": "All-India hydro capacity, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 52314.66,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+   },
+   {
+    "measure": "installed_capacity_nuclear",
+    "label": "All-India nuclear capacity, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 8780.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+   },
+   {
+    "measure": "installed_capacity_thermal",
+    "label": "All-India thermal capacity (coal, lignite, gas, diesel), 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 250869.87,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+   },
+   {
+    "measure": "installed_capacity_private",
+    "label": "Private sector installed capacity, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 312150.97,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "17 PVT SECTOR 73092.51 1830.00 5408.50 71.99 80403.00 6001.00 225746.97 0.00 312150.97"
+   },
+   {
+    "measure": "installed_capacity_state",
+    "label": "State sector installed capacity, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 130638.03,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "16 STATE SECTOR 77045.00 900.00 6497.60 216.35 84658.96 27524.94 18454.13 0.00 130638.03"
+   },
+   {
+    "measure": "installed_capacity_central",
+    "label": "Central sector installed capacity, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 126557.92,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "18 CENTRAL SECTOR 74930.00 3640.00 7237.91 0.00 85807.91 18788.72 13181.29 8780.00 126557.92"
+   },
+   {
+    "measure": "installed_capacity_solar",
+    "label": "All-India solar capacity, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 180537.42,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "5189.26 59769.02 10869.17 1017.52 180537.42 257382.39"
+   },
+   {
+    "measure": "installed_capacity_wind",
+    "label": "All-India wind capacity, 30 Nov 2026 (CEA)",
+    "period": "30 Nov 2026",
+    "value": 59769.02,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+    "page": 1,
+    "quote": "5189.26 59769.02 10869.17 1017.52 180537.42 257382.39"
+   },
+   {
+    "measure": "all_india_thermal_generation_gwh",
+    "label": "All-India thermal generation, Apr–Oct 2026 (CEA, GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 847006.25,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL THERMAL 250869.86 1479037.00 128455.00 125197.32 97656.54 97.46 128.20 840728.00 847006.25 752583.26 100.75 112.55 74.87 70.94 57.64 70.97 70.13 64.46"
+   },
+   {
+    "measure": "all_india_thermal_generation_last_year_gwh",
+    "label": "All-India thermal generation, Apr–Oct 2025 (CEA, GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 752583.26,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL THERMAL 250869.86 1479037.00 128455.00 125197.32 97656.54 97.46 128.20 840728.00 847006.25 752583.26 100.75 112.55 74.87 70.94 57.64 70.97 70.13 64.46"
+   },
+   {
+    "measure": "all_india_thermal_generation_vs_last_year_pct",
+    "label": "All-India thermal generation as % of Apr–Oct 2025 (CEA)",
+    "period": "Apr–Oct 2026",
+    "value": 112.55,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL THERMAL 250869.86 1479037.00 128455.00 125197.32 97656.54 97.46 128.20 840728.00 847006.25 752583.26 100.75 112.55 74.87 70.94 57.64 70.97 70.13 64.46"
+   },
+   {
+    "measure": "all_india_thermal_plf",
+    "label": "All-India thermal plant load factor, Apr–Oct 2026 (CEA)",
+    "period": "Apr–Oct 2026",
+    "value": 70.13,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL THERMAL 250869.86 1479037.00 128455.00 125197.32 97656.54 97.46 128.20 840728.00 847006.25 752583.26 100.75 112.55 74.87 70.94 57.64 70.97 70.13 64.46"
+   },
+   {
+    "measure": "all_india_thermal_plf_last_year",
+    "label": "All-India thermal plant load factor, Apr–Oct 2025 (CEA)",
+    "period": "Apr–Oct 2026",
+    "value": 64.46,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL THERMAL 250869.86 1479037.00 128455.00 125197.32 97656.54 97.46 128.20 840728.00 847006.25 752583.26 100.75 112.55 74.87 70.94 57.64 70.97 70.13 64.46"
+   },
+   {
+    "measure": "all_india_hydro_generation_gwh",
+    "label": "All-India hydro generation, Apr–Oct 2026 (CEA, GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 106698.0,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL HYDRO 52314.66 168769.00 15778.00 12691.27 16437.39 80.44 77.21 122362.00 106698.00 123602.89 87.20 86.32"
+   },
+   {
+    "measure": "all_india_hydro_generation_last_year_gwh",
+    "label": "All-India hydro generation, Apr–Oct 2025 (CEA, GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 123602.89,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL HYDRO 52314.66 168769.00 15778.00 12691.27 16437.39 80.44 77.21 122362.00 106698.00 123602.89 87.20 86.32"
+   },
+   {
+    "measure": "all_india_hydro_generation_vs_last_year_pct",
+    "label": "All-India hydro generation as % of Apr–Oct 2025 (CEA)",
+    "period": "Apr–Oct 2026",
+    "value": 86.32,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL HYDRO 52314.66 168769.00 15778.00 12691.27 16437.39 80.44 77.21 122362.00 106698.00 123602.89 87.20 86.32"
+   },
+   {
+    "measure": "all_india_nuclear_generation_gwh",
+    "label": "All-India nuclear generation, Apr–Oct 2026 (CEA, GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 38297.25,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL NUCLEAR 8780.00 62734.00 5512.00 5897.29 4808.57 106.99 122.64 35917.00 38297.25 32082.42 106.63 119.37 85.19 90.28 73.61 95.08 84.93 71.52"
+   },
+   {
+    "measure": "all_india_nuclear_plf",
+    "label": "All-India nuclear plant load factor, Apr–Oct 2026 (CEA)",
+    "period": "Apr–Oct 2026",
+    "value": 84.93,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 2,
+    "quote": "TOTAL NUCLEAR 8780.00 62734.00 5512.00 5897.29 4808.57 106.99 122.64 35917.00 38297.25 32082.42 106.63 119.37 85.19 90.28 73.61 95.08 84.93 71.52"
+   },
+   {
+    "measure": "all_india_conventional_generation_gwh",
+    "label": "All-India generation from thermal, nuclear, hydro and Bhutan imports, Apr–Oct 2026 (CEA, GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 998285.68,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 3,
+    "quote": "ALL INDIA TOTAL 311964.53 1714950.00 150199.00 144413.41 119842.17 96.15 120.50 1003417.00 998285.68 915636.33 99.49 109.03"
+   },
+   {
+    "measure": "all_india_conventional_generation_last_year_gwh",
+    "label": "The same, Apr–Oct 2025 (CEA, GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 915636.33,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 3,
+    "quote": "ALL INDIA TOTAL 311964.53 1714950.00 150199.00 144413.41 119842.17 96.15 120.50 1003417.00 998285.68 915636.33 99.49 109.03"
+   },
+   {
+    "measure": "all_india_conventional_generation_vs_last_year_pct",
+    "label": "The same as % of Apr–Oct 2025 (CEA)",
+    "period": "Apr–Oct 2026",
+    "value": 109.03,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 3,
+    "quote": "ALL INDIA TOTAL 311964.53 1714950.00 150199.00 144413.41 119842.17 96.15 120.50 1003417.00 998285.68 915636.33 99.49 109.03"
+   },
+   {
+    "measure": "central_thermal_plf",
+    "label": "Central sector thermal plant load factor, Apr–Oct 2026 (CEA)",
+    "period": "Apr–Oct 2026",
+    "value": 71.83,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 1,
+    "quote": "CENTRAL SECTOR 85807.91 526812.00 44683.00 43501.68 36224.80 97.36 120.09 300246.00 294758.03 264335.69 98.17 111.51 76.64 72.03 63.72 74.63 71.83 67.95"
+   },
+   {
+    "measure": "state_thermal_plf",
+    "label": "State sector thermal plant load factor, Apr–Oct 2026 (CEA)",
+    "period": "Apr–Oct 2026",
+    "value": 63.93,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+    "page": 1,
+    "quote": "STATE SECTOR 84658.96 467975.00 41105.00 38951.61 28130.77 94.76 138.47 264891.00 261263.24 223395.04 98.63 116.95 70.84 65.13 49.73 66.17 63.93 57.14"
+   },
+   {
+    "measure": "private_thermal_plf",
+    "label": "Private sector thermal plant load factor, Apr–Oct 2026 (CEA)",
+    "period": "Apr–Oct 2026",
+    "value": 74.76,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 4,
+    "quote": "TOTAL PVT. SECTOR 80403.00 484250.00 42667.00 42744.03 33300.97 100.18 128.36 275591.00 290984.98 264852.53 105.59 109.87 77.42 75.85 59.39 72.35 74.76 68.28"
+   },
+   {
+    "measure": "bhutan_import_gwh",
+    "label": "Power imported from Bhutan, Apr–Oct 2026 (CEA, GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 6284.18,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-1_2026-OCT.pdf",
+    "page": 1,
+    "quote": "BHUTAN IMP 0.00 4410.00 454.00 627.53 939.67 138.22 66.78 4410.00 6284.18 7367.76 142.50 85.29"
+   },
+   {
+    "measure": "bhutan_import_last_year_gwh",
+    "label": "Power imported from Bhutan, Apr–Oct 2025 (CEA, GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 7367.76,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-1_2026-OCT.pdf",
+    "page": 1,
+    "quote": "BHUTAN IMP 0.00 4410.00 454.00 627.53 939.67 138.22 66.78 4410.00 6284.18 7367.76 142.50 85.29"
+   },
+   {
+    "measure": "coal_stock_total_kt",
+    "label": "Coal stock at thermal plants, 17 Dec 2026 (CEA, '000 tonnes)",
+    "period": "17 Dec 2026",
+    "value": 28150.74,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/daily/fuel/17-12-2026/dailyCoal1-2026-12-17.pdf",
+    "page": 6,
+    "quote": "Region-wise/All India total 225188 0 0.0 24767.16 3383.59 28150.74 0"
+   },
+   {
+    "measure": "coal_stock_imported_kt",
+    "label": "Imported coal in that stock, 17 Dec 2026 (CEA, '000 tonnes)",
+    "period": "17 Dec 2026",
+    "value": 3383.59,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/daily/fuel/17-12-2026/dailyCoal1-2026-12-17.pdf",
+    "page": 6,
+    "quote": "Region-wise/All India total 225188 0 0.0 24767.16 3383.59 28150.74 0"
+   },
+   {
+    "measure": "coal_stock_capacity_mw",
+    "label": "Coal capacity covered by the daily coal report, 17 Dec 2026 (MW)",
+    "period": "17 Dec 2026",
+    "value": 225188,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/daily/fuel/17-12-2026/dailyCoal1-2026-12-17.pdf",
+    "page": 6,
+    "quote": "Region-wise/All India total 225188 0 0.0 24767.16 3383.59 28150.74 0"
+   },
+   {
+    "measure": "ntpc_thermal_capacity_mw",
+    "label": "NTPC Ltd: thermal capacity monitored by CEA, Oct 2026 (MW)",
+    "period": "Oct 2026",
+    "value": 58767.23,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NTPC Ltd. 58767.23 375875.00 32096.00 30920.00 26871.60 96.34 115.07 215523.00 213062.53 197333.32 98.86 107.97 77.06 74.55 65.26 75.69 74.61 69.34",
+    "symbol": "NTPC"
+   },
+   {
+    "measure": "ntpc_thermal_generation_gwh",
+    "label": "NTPC Ltd: thermal generation, Apr–Oct 2026 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 213062.53,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NTPC Ltd. 58767.23 375875.00 32096.00 30920.00 26871.60 96.34 115.07 215523.00 213062.53 197333.32 98.86 107.97 77.06 74.55 65.26 75.69 74.61 69.34",
+    "symbol": "NTPC"
+   },
+   {
+    "measure": "ntpc_thermal_generation_last_year_gwh",
+    "label": "NTPC Ltd: thermal generation, Apr–Oct 2025 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 197333.32,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NTPC Ltd. 58767.23 375875.00 32096.00 30920.00 26871.60 96.34 115.07 215523.00 213062.53 197333.32 98.86 107.97 77.06 74.55 65.26 75.69 74.61 69.34",
+    "symbol": "NTPC"
+   },
+   {
+    "measure": "ntpc_thermal_generation_vs_last_year_pct",
+    "label": "NTPC Ltd: thermal generation as % of Apr–Oct 2025",
+    "period": "Apr–Oct 2026",
+    "value": 107.97,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NTPC Ltd. 58767.23 375875.00 32096.00 30920.00 26871.60 96.34 115.07 215523.00 213062.53 197333.32 98.86 107.97 77.06 74.55 65.26 75.69 74.61 69.34",
+    "symbol": "NTPC"
+   },
+   {
+    "measure": "ntpc_thermal_plf",
+    "label": "NTPC Ltd: thermal plant load factor, Apr–Oct 2026",
+    "period": "Apr–Oct 2026",
+    "value": 74.61,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NTPC Ltd. 58767.23 375875.00 32096.00 30920.00 26871.60 96.34 115.07 215523.00 213062.53 197333.32 98.86 107.97 77.06 74.55 65.26 75.69 74.61 69.34",
+    "symbol": "NTPC"
+   },
+   {
+    "measure": "ntpc_thermal_plf_last_year",
+    "label": "NTPC Ltd: thermal plant load factor, Apr–Oct 2025",
+    "period": "Apr–Oct 2026",
+    "value": 69.34,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NTPC Ltd. 58767.23 375875.00 32096.00 30920.00 26871.60 96.34 115.07 215523.00 213062.53 197333.32 98.86 107.97 77.06 74.55 65.26 75.69 74.61 69.34",
+    "symbol": "NTPC"
+   },
+   {
+    "measure": "nhpc_hydro_capacity_mw",
+    "label": "NHPC: hydro capacity monitored by CEA, Oct 2026 (MW)",
+    "period": "Oct 2026",
+    "value": 7501.2,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NHPC 7501.20 33547.00 2727.00 2144.49 1815.06 78.64 118.15 27095.00 23148.45 18473.32 85.43 125.31",
+    "symbol": "NHPC"
+   },
+   {
+    "measure": "nhpc_hydro_generation_gwh",
+    "label": "NHPC: hydro generation, Apr–Oct 2026 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 23148.45,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NHPC 7501.20 33547.00 2727.00 2144.49 1815.06 78.64 118.15 27095.00 23148.45 18473.32 85.43 125.31",
+    "symbol": "NHPC"
+   },
+   {
+    "measure": "nhpc_hydro_generation_last_year_gwh",
+    "label": "NHPC: hydro generation, Apr–Oct 2025 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 18473.32,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NHPC 7501.20 33547.00 2727.00 2144.49 1815.06 78.64 118.15 27095.00 23148.45 18473.32 85.43 125.31",
+    "symbol": "NHPC"
+   },
+   {
+    "measure": "nhpc_hydro_generation_vs_last_year_pct",
+    "label": "NHPC: hydro generation as % of Apr–Oct 2025",
+    "period": "Apr–Oct 2026",
+    "value": 125.31,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total NHPC 7501.20 33547.00 2727.00 2144.49 1815.06 78.64 118.15 27095.00 23148.45 18473.32 85.43 125.31",
+    "symbol": "NHPC"
+   },
+   {
+    "measure": "sjvn_hydro_capacity_mw",
+    "label": "SJVN: hydro capacity monitored by CEA, Oct 2026 (MW)",
+    "period": "Oct 2026",
+    "value": 1972.02,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total SJVNL 1972.02 9244.00 651.00 609.93 762.40 93.69 80.00 7725.00 6851.97 8295.22 88.70 82.60",
+    "symbol": "SJVN"
+   },
+   {
+    "measure": "sjvn_hydro_generation_gwh",
+    "label": "SJVN: hydro generation, Apr–Oct 2026 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 6851.97,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total SJVNL 1972.02 9244.00 651.00 609.93 762.40 93.69 80.00 7725.00 6851.97 8295.22 88.70 82.60",
+    "symbol": "SJVN"
+   },
+   {
+    "measure": "sjvn_hydro_generation_last_year_gwh",
+    "label": "SJVN: hydro generation, Apr–Oct 2025 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 8295.22,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total SJVNL 1972.02 9244.00 651.00 609.93 762.40 93.69 80.00 7725.00 6851.97 8295.22 88.70 82.60",
+    "symbol": "SJVN"
+   },
+   {
+    "measure": "sjvn_hydro_generation_vs_last_year_pct",
+    "label": "SJVN: hydro generation as % of Apr–Oct 2025",
+    "period": "Apr–Oct 2026",
+    "value": 82.6,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+    "page": 3,
+    "quote": "Total SJVNL 1972.02 9244.00 651.00 609.93 762.40 93.69 80.00 7725.00 6851.97 8295.22 88.70 82.60",
+    "symbol": "SJVN"
+   },
+   {
+    "measure": "sjvn_thermal_capacity_mw",
+    "label": "SJVN: thermal capacity monitored by CEA, Oct 2026 (MW)",
+    "period": "Oct 2026",
+    "value": 1320.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 4,
+    "quote": "Total SJVNL 1320.00 4500.00 432.00 421.81 0.00 97.64 0.00 2343.00 2394.22 0.00 102.19 0.00 42.95 54.76",
+    "symbol": "SJVN"
+   },
+   {
+    "measure": "sjvn_thermal_generation_gwh",
+    "label": "SJVN: thermal generation, Apr–Oct 2026 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 2394.22,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 4,
+    "quote": "Total SJVNL 1320.00 4500.00 432.00 421.81 0.00 97.64 0.00 2343.00 2394.22 0.00 102.19 0.00 42.95 54.76",
+    "symbol": "SJVN"
+   },
+   {
+    "measure": "nlc_thermal_capacity_mw",
+    "label": "NLC India: thermal capacity monitored by CEA, Oct 2026 (MW)",
+    "period": "Oct 2026",
+    "value": 3640.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 2,
+    "quote": "Total NLC 3640.00 22190.00 1865.00 1370.76 1467.15 73.50 93.43 12547.00 9676.60 9389.78 77.12 103.05 68.87 50.62 54.18 67.11 51.76 50.23",
+    "symbol": "NLCINDIA"
+   },
+   {
+    "measure": "nlc_thermal_generation_gwh",
+    "label": "NLC India: thermal generation, Apr–Oct 2026 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 9676.6,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 2,
+    "quote": "Total NLC 3640.00 22190.00 1865.00 1370.76 1467.15 73.50 93.43 12547.00 9676.60 9389.78 77.12 103.05 68.87 50.62 54.18 67.11 51.76 50.23",
+    "symbol": "NLCINDIA"
+   },
+   {
+    "measure": "nlc_thermal_generation_last_year_gwh",
+    "label": "NLC India: thermal generation, Apr–Oct 2025 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 9389.78,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 2,
+    "quote": "Total NLC 3640.00 22190.00 1865.00 1370.76 1467.15 73.50 93.43 12547.00 9676.60 9389.78 77.12 103.05 68.87 50.62 54.18 67.11 51.76 50.23",
+    "symbol": "NLCINDIA"
+   },
+   {
+    "measure": "nlc_thermal_plf",
+    "label": "NLC India: thermal plant load factor, Apr–Oct 2026",
+    "period": "Apr–Oct 2026",
+    "value": 51.76,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 2,
+    "quote": "Total NLC 3640.00 22190.00 1865.00 1370.76 1467.15 73.50 93.43 12547.00 9676.60 9389.78 77.12 103.05 68.87 50.62 54.18 67.11 51.76 50.23",
+    "symbol": "NLCINDIA"
+   },
+   {
+    "measure": "nlc_thermal_plf_last_year",
+    "label": "NLC India: thermal plant load factor, Apr–Oct 2025",
+    "period": "Apr–Oct 2026",
+    "value": 50.23,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+    "page": 2,
+    "quote": "Total NLC 3640.00 22190.00 1865.00 1370.76 1467.15 73.50 93.43 12547.00 9676.60 9389.78 77.12 103.05 68.87 50.62 54.18 67.11 51.76 50.23",
+    "symbol": "NLCINDIA"
+   },
+   {
+    "measure": "rattanindia_capacity_mw",
+    "label": "RattanIndia Power: thermal capacity monitored by CEA, Oct 2026 (MW)",
+    "period": "Oct 2026",
+    "value": 1350.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 3,
+    "quote": "RATTANINDIA 1350.00 10200.00 869.00 920.72 868.95 105.95 105.96 5897.00 5961.06 5552.11 101.09 107.37 86.52 91.67 86.51 85.05 85.97 80.08",
+    "symbol": "RTNPOWER"
+   },
+   {
+    "measure": "rattanindia_generation_gwh",
+    "label": "RattanIndia Power: generation, Apr–Oct 2026 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 5961.06,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 3,
+    "quote": "RATTANINDIA 1350.00 10200.00 869.00 920.72 868.95 105.95 105.96 5897.00 5961.06 5552.11 101.09 107.37 86.52 91.67 86.51 85.05 85.97 80.08",
+    "symbol": "RTNPOWER"
+   },
+   {
+    "measure": "rattanindia_plf",
+    "label": "RattanIndia Power: plant load factor, Apr–Oct 2026",
+    "period": "Apr–Oct 2026",
+    "value": 85.97,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 3,
+    "quote": "RATTANINDIA 1350.00 10200.00 869.00 920.72 868.95 105.95 105.96 5897.00 5961.06 5552.11 101.09 107.37 86.52 91.67 86.51 85.05 85.97 80.08",
+    "symbol": "RTNPOWER"
+   },
+   {
+    "measure": "gipcl_capacity_mw",
+    "label": "Gujarat Industries Power: thermal capacity monitored by CEA, Oct 2026 (MW)",
+    "period": "Oct 2026",
+    "value": 500.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 2,
+    "quote": "GIPCL 500.00 2850.00 268.00 289.88 290.23 108.16 99.88 1562.00 1749.68 1791.06 112.02 97.69 75.63 77.92 78.02 64.85 68.13 69.75",
+    "symbol": "GIPCL"
+   },
+   {
+    "measure": "gipcl_generation_gwh",
+    "label": "Gujarat Industries Power: generation, Apr–Oct 2026 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 1749.68,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 2,
+    "quote": "GIPCL 500.00 2850.00 268.00 289.88 290.23 108.16 99.88 1562.00 1749.68 1791.06 112.02 97.69 75.63 77.92 78.02 64.85 68.13 69.75",
+    "symbol": "GIPCL"
+   },
+   {
+    "measure": "gipcl_plf",
+    "label": "Gujarat Industries Power: plant load factor, Apr–Oct 2026",
+    "period": "Apr–Oct 2026",
+    "value": 68.13,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 2,
+    "quote": "GIPCL 500.00 2850.00 268.00 289.88 290.23 108.16 99.88 1562.00 1749.68 1791.06 112.02 97.69 75.63 77.92 78.02 64.85 68.13 69.75",
+    "symbol": "GIPCL"
+   },
+   {
+    "measure": "jswel_ratnagiri_capacity_mw",
+    "label": "JSW Energy (CEA row 'JSWEL'): thermal capacity monitored, Oct 2026 (MW)",
+    "period": "Oct 2026",
+    "value": 1160.0,
+    "unit": "MW",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 2,
+    "quote": "JSWEL 1160.00 6900.00 515.00 673.07 554.94 130.69 121.29 3648.00 3776.27 4336.89 103.52 87.07 57.83 77.99 64.30 62.71 63.38 72.79",
+    "symbol": "JSWENERGY"
+   },
+   {
+    "measure": "jswel_ratnagiri_generation_gwh",
+    "label": "JSW Energy (CEA row 'JSWEL'): generation, Apr–Oct 2026 (GWh)",
+    "period": "Apr–Oct 2026",
+    "value": 3776.27,
+    "unit": "GWh",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 2,
+    "quote": "JSWEL 1160.00 6900.00 515.00 673.07 554.94 130.69 121.29 3648.00 3776.27 4336.89 103.52 87.07 57.83 77.99 64.30 62.71 63.38 72.79",
+    "symbol": "JSWENERGY"
+   },
+   {
+    "measure": "jswel_ratnagiri_plf",
+    "label": "JSW Energy (CEA row 'JSWEL'): plant load factor, Apr–Oct 2026",
+    "period": "Apr–Oct 2026",
+    "value": 63.38,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+    "page": 2,
+    "quote": "JSWEL 1160.00 6900.00 515.00 673.07 554.94 130.69 121.29 3648.00 3776.27 4336.89 103.52 87.07 57.83 77.99 64.30 62.71 63.38 72.79",
+    "symbol": "JSWENERGY"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 33,
+  "companies_100cr_plus": 26,
+  "total_value_cr": 836773,
+  "total_value_text": "8,36,773",
+  "top5_share_pct": 82.8,
+  "top10_share_pct": 93.8,
+  "total_value_cr_with_overlap": 903788,
+  "total_value_text_with_overlap": "9,03,788",
+  "overlap": [
+   {
+    "leave_out": "NTPCGREEN",
+    "inside": "NTPC",
+    "why": "NTPC Green Energy is NTPC's renewable arm, a subsidiary (NTPC's promoter group holds 89.01%): NTPC's consolidated results and its market value include NTPC Green Energy's.",
+    "source": "FinLit shareholding data (promoter 89.01%, Sep 2026); NTPC's consolidated results; found by A3 batch 3 (task #810)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "median_pe": 17.2,
+  "median_pb": 1.8,
+  "median_roe": 6.5,
+  "median_roce": 6.7,
+  "median_operating_margin": 29.7,
+  "median_sales_cagr": 13.3,
+  "median_profit_cagr": 16.5,
+  "median_return_1y": -22.9,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 1.1,
+  "median_pe_ttm": 18.7,
+  "with_pe_ttm": 13,
+  "rose_1y": 6,
+  "fell_1y": 17,
+  "with_return_1y": 23,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 20,
+  "pe_stored_differs": [
+   {
+    "symbol": "JSWENERGY",
+    "pe_stored": 37.17,
+    "pe_ttm": 39.22,
+    "differs_pct": -5.2
+   },
+   {
+    "symbol": "NLCINDIA",
+    "pe_stored": 8.02,
+    "pe_ttm": 7.73,
+    "differs_pct": 3.8
+   },
+   {
+    "symbol": "ACMESOLAR",
+    "pe_stored": 35.76,
+    "pe_ttm": 36.82,
+    "differs_pct": -2.9
+   },
+   {
+    "symbol": "SJVN",
+    "pe_stored": 20.62,
+    "pe_ttm": 21.09,
+    "differs_pct": -2.2
+   },
+   {
+    "symbol": "KPIGREEN",
+    "pe_stored": 13.29,
+    "pe_ttm": 13.85,
+    "differs_pct": -4.0
+   },
+   {
+    "symbol": "RTNPOWER",
+    "pe_stored": 18.12,
+    "pe_ttm": 18.69,
+    "differs_pct": -3.0
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 14,
+   "revenue": [
+    68199.8,
+    66953.9,
+    74252.3,
+    77611.4,
+    83441.3
+   ],
+   "net_profit": [
+    9732.2,
+    7319.0,
+    13814.5,
+    10487.0,
+    13328.2
+   ],
+   "revenue_text": [
+    "68,200",
+    "66,954",
+    "74,252",
+    "77,611",
+    "83,441"
+   ],
+   "net_profit_text": [
+    "9,732",
+    "7,319",
+    "13,814",
+    "10,487",
+    "13,328"
+   ],
+   "revenue_yoy_pct": 22.3,
+   "revenue_qoq_pct": 7.5,
+   "net_profit_yoy_pct": 36.9,
+   "net_profit_qoq_pct": 27.1,
+   "op_margin_pct": [
+    36.3,
+    35.3,
+    35.9,
+    39.3,
+    37.7
+   ],
+   "left_out": [
+    "NTPCGREEN"
+   ],
+   "with_overlap": {
+    "companies": 15,
+    "revenue_text": [
+     "68,812",
+     "67,607",
+     "75,165",
+     "78,718",
+     "84,380"
+    ],
+    "net_profit_text": [
+     "9,820",
+     "7,336",
+     "14,012",
+     "10,792",
+     "13,466"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
+  },
+  "quarter_profit_grew": 8,
+  "quarter_profit_fell": 5,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "NTPC",
+   "isin": "INE733E01010",
+   "name": "NTPC Ltd",
+   "market_cap": 308984.32,
+   "pe": 10.43,
+   "pb": 1.45,
+   "roe": 13.92,
+   "roce": 9.21,
+   "dividend_yield": 2.9,
+   "debt_to_equity": 1.29,
+   "sales_cagr": 10.93,
+   "profit_cagr": 13.07,
+   "operating_margin": 21.22,
+   "return_1y": 0.03,
+   "ret_3m": -1.8,
+   "ret_6m": -9.69,
+   "pct_from_high": 23.11,
+   "sector": "Power Generation",
+   "market_cap_text": "3,08,984",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 29725.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.39,
+   "pe_stored_vs_ttm_pct": 0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 36.9
+  },
+  {
+   "symbol": "ADANIGREEN",
+   "isin": "INE364U01010",
+   "name": "Adani Green Energy Ltd",
+   "market_cap": 185389.68,
+   "pe": 97.89,
+   "pb": 8.5,
+   "roe": 8.68,
+   "roce": 7.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 5.2,
+   "sales_cagr": 32.85,
+   "profit_cagr": 51.06,
+   "operating_margin": 63.26,
+   "return_1y": 9.02,
+   "ret_3m": -12.67,
+   "ret_6m": -24.08,
+   "pct_from_high": 31.01,
+   "sector": "Power Generation",
+   "market_cap_text": "1,85,390",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 1874.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 98.93,
+   "pe_stored_vs_ttm_pct": -1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 22.2
+  },
+  {
+   "symbol": "JSWENERGY",
+   "isin": "INE121E01018",
+   "name": "JSW Energy Ltd",
+   "market_cap": 90949.95,
+   "pe": 37.17,
+   "pb": 2.29,
+   "roe": 6.32,
+   "roce": 7.2,
+   "dividend_yield": 0.41,
+   "debt_to_equity": 2.21,
+   "sales_cagr": 22.25,
+   "profit_cagr": 23.0,
+   "operating_margin": 39.35,
+   "return_1y": 7.66,
+   "ret_3m": -6.38,
+   "ret_6m": -10.76,
+   "pct_from_high": 19.64,
+   "sector": "Power Generation",
+   "market_cap_text": "90,950",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 2318.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 39.22,
+   "pe_stored_vs_ttm_pct": -5.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 10.9
+  },
+  {
+   "symbol": "NHPC",
+   "isin": "INE848E01016",
+   "name": "NHPC Ltd",
+   "market_cap": 77135.82,
+   "pe": 17.74,
+   "pb": 1.75,
+   "roe": 9.89,
+   "roce": 4.63,
+   "dividend_yield": 2.1,
+   "debt_to_equity": 1.31,
+   "sales_cagr": 3.78,
+   "profit_cagr": 2.95,
+   "operating_margin": 36.81,
+   "return_1y": -1.3,
+   "ret_3m": 0.22,
+   "ret_6m": 2.04,
+   "pct_from_high": 11.59,
+   "sector": "Power Generation",
+   "market_cap_text": "77,136",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 4324.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.84,
+   "pe_stored_vs_ttm_pct": -0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.2
+  },
+  {
+   "symbol": "NTPCGREEN",
+   "isin": "INE0ONG01011",
+   "name": "NTPC Green Energy Ltd",
+   "market_cap": 67014.64,
+   "pe": 103.99,
+   "pb": 3.52,
+   "roe": 2.76,
+   "roce": 2.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.54,
+   "sales_cagr": 29.36,
+   "profit_cagr": 9.91,
+   "operating_margin": 51.06,
+   "return_1y": -10.65,
+   "ret_3m": -6.6,
+   "ret_6m": -16.35,
+   "pct_from_high": 33.69,
+   "sector": "Power",
+   "market_cap_text": "67,015",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 656.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 102.02,
+   "pe_stored_vs_ttm_pct": 1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "NLCINDIA",
+   "isin": "INE589A01014",
+   "name": "NLC India Ltd",
+   "market_cap": 29981.85,
+   "pe": 8.02,
+   "pb": 1.33,
+   "roe": 16.57,
+   "roce": 7.42,
+   "dividend_yield": 2.48,
+   "debt_to_equity": 1.2,
+   "sales_cagr": 12.18,
+   "profit_cagr": 21.81,
+   "operating_margin": 21.18,
+   "return_1y": -7.28,
+   "ret_3m": -14.47,
+   "ret_6m": -28.5,
+   "pct_from_high": 44.23,
+   "sector": "Power Generation",
+   "market_cap_text": "29,982",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 3876.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.73,
+   "pe_stored_vs_ttm_pct": 3.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 3.6
+  },
+  {
+   "symbol": "ACMESOLAR",
+   "isin": "INE622W01025",
+   "name": "Acme Solar Holdings Ltd",
+   "market_cap": 27864.98,
+   "pe": 35.76,
+   "pb": 2.93,
+   "roe": 9.05,
+   "roce": 6.36,
+   "dividend_yield": 0.05,
+   "debt_to_equity": 3.17,
+   "sales_cagr": 44.0,
+   "profit_cagr": 97.9,
+   "operating_margin": 71.11,
+   "return_1y": 75.06,
+   "ret_3m": 0.02,
+   "ret_6m": 23.99,
+   "pct_from_high": 17.25,
+   "sector": "Power",
+   "market_cap_text": "27,865",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 756.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 36.82,
+   "pe_stored_vs_ttm_pct": -2.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 3.3
+  },
+  {
+   "symbol": "SJVN",
+   "isin": "INE002L01015",
+   "name": "SJVN Ltd",
+   "market_cap": 20851.49,
+   "pe": 20.62,
+   "pb": 1.36,
+   "roe": 6.6,
+   "roce": 6.74,
+   "dividend_yield": 2.82,
+   "debt_to_equity": 2.23,
+   "sales_cagr": 12.75,
+   "profit_cagr": -17.16,
+   "operating_margin": 49.6,
+   "return_1y": -27.38,
+   "ret_3m": -18.57,
+   "ret_6m": -28.1,
+   "pct_from_high": 40.25,
+   "sector": "Power Generation",
+   "market_cap_text": "20,851",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 988.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.09,
+   "pe_stored_vs_ttm_pct": -2.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "CLEANMAX",
+   "isin": "INE647U01026",
+   "name": "Clean Max Enviro Energy Solutions Ltd",
+   "market_cap": 15104.33,
+   "pe": 75.76,
+   "pb": 3.08,
+   "roe": 4.08,
+   "roce": 5.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.56,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 44.15,
+   "return_1y": null,
+   "ret_3m": -11.19,
+   "ret_6m": -1.07,
+   "pct_from_high": 16.17,
+   "sector": "Power",
+   "market_cap_text": "15,104",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 197.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 76.51,
+   "pe_stored_vs_ttm_pct": -1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "NAVA",
+   "isin": "INE725A01030",
+   "name": "Nava Ltd",
+   "market_cap": 14720.92,
+   "pe": 15.74,
+   "pb": 1.6,
+   "roe": 10.15,
+   "roce": 11.08,
+   "dividend_yield": 1.06,
+   "debt_to_equity": 0.32,
+   "sales_cagr": 10.98,
+   "profit_cagr": 13.2,
+   "operating_margin": 34.33,
+   "return_1y": -7.88,
+   "ret_3m": -3.81,
+   "ret_6m": -13.89,
+   "pct_from_high": 29.71,
+   "sector": "Power Generation",
+   "market_cap_text": "14,721",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 941.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.63,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "JNPR",
+   "isin": "INE05C901015",
+   "name": "Juniper Green Energy Ltd",
+   "market_cap": 14145.3,
+   "pe": 349.61,
+   "pb": 4.13,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 30.46,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -6.24,
+   "ret_6m": null,
+   "pct_from_high": 12.68,
+   "sector": "Power",
+   "market_cap_text": "14,145",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "VEDPOWER",
+   "isin": "INE694L01019",
+   "name": "Vedanta Power Ltd",
+   "market_cap": 13475.18,
+   "pe": null,
+   "pb": 7.04,
+   "roe": -88.44,
+   "roce": -28.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.01,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 11.63,
+   "return_1y": null,
+   "ret_3m": 6.53,
+   "ret_6m": -17.56,
+   "pct_from_high": 34.35,
+   "sector": "Power",
+   "market_cap_text": "13,475",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "JPPOWER",
+   "isin": "INE351F01018",
+   "name": "Jaiprakash Power Ventures Ltd",
+   "market_cap": 7929.46,
+   "pe": 16.72,
+   "pb": 0.62,
+   "roe": 3.72,
+   "roce": 4.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 11.0,
+   "profit_cagr": 15.92,
+   "operating_margin": 24.33,
+   "return_1y": -34.15,
+   "ret_3m": -22.67,
+   "ret_6m": -34.84,
+   "pct_from_high": 52.68,
+   "sector": "Power Generation",
+   "market_cap_text": "7,929",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "GMRP&UI",
+   "isin": "INE0CU601026",
+   "name": "GMR Power & Urban Infra Ltd",
+   "market_cap": 6849.52,
+   "pe": null,
+   "pb": 3.5,
+   "roe": -8.49,
+   "roce": 10.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 5.71,
+   "sales_cagr": 15.63,
+   "profit_cagr": null,
+   "operating_margin": 17.19,
+   "return_1y": -22.91,
+   "ret_3m": -4.99,
+   "ret_6m": -13.83,
+   "pct_from_high": 28.52,
+   "sector": "Power Generation",
+   "market_cap_text": "6,850",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": -167.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "RPOWER",
+   "isin": "INE614G01033",
+   "name": "Reliance Power Ltd",
+   "market_cap": 6517.98,
+   "pe": null,
+   "pb": 0.41,
+   "roe": -2.32,
+   "roce": 4.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.86,
+   "sales_cagr": -0.81,
+   "profit_cagr": null,
+   "operating_margin": 22.64,
+   "return_1y": -58.28,
+   "ret_3m": -25.41,
+   "ret_6m": -40.89,
+   "pct_from_high": 59.99,
+   "sector": "Power Generation",
+   "market_cap_text": "6,518",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": -374.08,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "KPIGREEN",
+   "isin": "INE542W01025",
+   "name": "KPI Green Energy Ltd",
+   "market_cap": 6103.27,
+   "pe": 13.29,
+   "pb": 1.81,
+   "roe": 13.62,
+   "roce": 9.91,
+   "dividend_yield": 0.2,
+   "debt_to_equity": 1.84,
+   "sales_cagr": 91.93,
+   "profit_cagr": 85.09,
+   "operating_margin": 31.18,
+   "return_1y": -30.09,
+   "ret_3m": 5.41,
+   "ret_6m": -26.02,
+   "pct_from_high": 42.81,
+   "sector": "Power Generation",
+   "market_cap_text": "6,103",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 440.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.85,
+   "pe_stored_vs_ttm_pct": -4.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "RTNPOWER",
+   "isin": "INE399K01017",
+   "name": "RattanIndia Power Ltd",
+   "market_cap": 3388.54,
+   "pe": 18.12,
+   "pb": 0.7,
+   "roe": 3.84,
+   "roce": 6.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.78,
+   "sales_cagr": 13.91,
+   "profit_cagr": null,
+   "operating_margin": 16.53,
+   "return_1y": -32.3,
+   "ret_3m": -11.62,
+   "ret_6m": -32.22,
+   "pct_from_high": 40.42,
+   "sector": "Power Generation",
+   "market_cap_text": "3,389",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 181.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.69,
+   "pe_stored_vs_ttm_pct": -3.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "GIPCL",
+   "isin": "INE162A01010",
+   "name": "Gujarat Industries Power Company Ltd",
+   "market_cap": 2290.58,
+   "pe": 4.41,
+   "pb": 0.58,
+   "roe": 13.1,
+   "roce": 6.21,
+   "dividend_yield": 2.78,
+   "debt_to_equity": 0.99,
+   "sales_cagr": 2.23,
+   "profit_cagr": 17.04,
+   "operating_margin": 29.73,
+   "return_1y": -1.62,
+   "ret_3m": -21.24,
+   "ret_6m": -8.71,
+   "pct_from_high": 30.23,
+   "sector": "Power Generation",
+   "market_cap_text": "2,291",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "UEL",
+   "isin": "INE899L01030",
+   "name": "Ujaas Energy Ltd",
+   "market_cap": 2083.67,
+   "pe": 318.37,
+   "pb": 22.0,
+   "roe": 6.96,
+   "roce": 9.15,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": -13.86,
+   "profit_cagr": null,
+   "operating_margin": 29.56,
+   "return_1y": 4.03,
+   "ret_3m": -27.71,
+   "ret_6m": 7.51,
+   "pct_from_high": 46.54,
+   "sector": "Power",
+   "market_cap_text": "2,084",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "KPEL",
+   "isin": "INE127T01021",
+   "name": "KP Energy Ltd",
+   "market_cap": 1073.87,
+   "pe": 6.15,
+   "pb": 1.83,
+   "roe": 29.77,
+   "roce": 29.39,
+   "dividend_yield": 0.29,
+   "debt_to_equity": 0.78,
+   "sales_cagr": 83.61,
+   "profit_cagr": 97.34,
+   "operating_margin": 14.77,
+   "return_1y": -54.78,
+   "ret_3m": -26.83,
+   "ret_6m": -54.31,
+   "pct_from_high": 64.08,
+   "sector": "Power",
+   "market_cap_text": "1,074",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "GREENPOWER",
+   "isin": "INE999K01014",
+   "name": "Orient Green Power Company Ltd",
+   "market_cap": 936.09,
+   "pe": 14.81,
+   "pb": 0.75,
+   "roe": 5.06,
+   "roce": 7.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 2.83,
+   "profit_cagr": null,
+   "operating_margin": 38.32,
+   "return_1y": -34.0,
+   "ret_3m": -11.82,
+   "ret_6m": -28.81,
+   "pct_from_high": 40.71,
+   "sector": "Power Generation",
+   "market_cap_text": "936",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": 63.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.71,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "SURANAT&P",
+   "isin": "INE130B01031",
+   "name": "Surana Telecom & Power Ltd",
+   "market_cap": 194.04,
+   "pe": 5.89,
+   "pb": 0.92,
+   "roe": 15.56,
+   "roce": 13.65,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 15.46,
+   "profit_cagr": 46.4,
+   "operating_margin": 38.63,
+   "return_1y": -29.98,
+   "ret_3m": -14.75,
+   "ret_6m": -22.86,
+   "pct_from_high": 38.41,
+   "sector": "Power Generation",
+   "market_cap_text": "194",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539337",
+   "isin": "INE725P01012",
+   "name": "Waaree Technologies Ltd",
+   "market_cap": 182.14,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 183.37,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 169.66,
+   "profit_cagr": 97.06,
+   "operating_margin": -20.89,
+   "return_1y": -24.91,
+   "ret_3m": -17.86,
+   "ret_6m": -35.45,
+   "pct_from_high": 57.5,
+   "sector": "Power",
+   "market_cap_text": "182",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526025",
+   "isin": "INE064L01015",
+   "name": "Globus Constructors & Developers Ltd",
+   "market_cap": 140.5,
+   "pe": null,
+   "pb": 18.4,
+   "roe": -1.6,
+   "roce": -1.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -100.0,
+   "profit_cagr": -64.64,
+   "operating_margin": -69142.86,
+   "return_1y": 9.56,
+   "ret_3m": 0.2,
+   "ret_6m": 9.16,
+   "pct_from_high": 32.06,
+   "sector": "Power",
+   "market_cap_text": "140",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": -0.11,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "INDOWIND",
+   "isin": "INE227G01018",
+   "name": "Indowind Energy Ltd",
+   "market_cap": 133.96,
+   "pe": null,
+   "pb": 0.43,
+   "roe": -0.61,
+   "roce": 0.34,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 16.73,
+   "profit_cagr": -71.61,
+   "operating_margin": 5.57,
+   "return_1y": -49.94,
+   "ret_3m": -6.46,
+   "ret_6m": -13.4,
+   "pct_from_high": 53.52,
+   "sector": "Power Generation",
+   "market_cap_text": "134",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": -1.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "EMKAYTOOLS",
+   "isin": "INE332S01011",
+   "name": "Emkay Taps & Cutting Tools Ltd",
+   "market_cap": 103.51,
+   "pe": 6.74,
+   "pb": 0.36,
+   "roe": 5.37,
+   "roce": 6.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -22.16,
+   "profit_cagr": -69.76,
+   "operating_margin": 83.84,
+   "return_1y": -22.93,
+   "ret_3m": -0.58,
+   "ret_6m": -2.14,
+   "pct_from_high": 23.56,
+   "sector": "Power",
+   "market_cap_text": "104",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ENERGYDEV",
+   "isin": "INE306C01019",
+   "name": "Energy Development Company Ltd",
+   "market_cap": 60.08,
+   "pe": null,
+   "pb": 12.32,
+   "roe": -219.44,
+   "roce": 2.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 25.83,
+   "sales_cagr": 8.13,
+   "profit_cagr": -44.19,
+   "operating_margin": 20.83,
+   "return_1y": -35.27,
+   "ret_3m": -9.32,
+   "ret_6m": -22.61,
+   "pct_from_high": 39.73,
+   "sector": "Power Generation",
+   "market_cap_text": "60",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "541445",
+   "isin": "INE799N01012",
+   "name": "Waa Solar Ltd",
+   "market_cap": 51.46,
+   "pe": 79.17,
+   "pb": 0.27,
+   "roe": -0.26,
+   "roce": 4.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.76,
+   "sales_cagr": -8.86,
+   "profit_cagr": -30.67,
+   "operating_margin": 36.78,
+   "return_1y": -29.65,
+   "ret_3m": -10.75,
+   "ret_6m": -31.07,
+   "pct_from_high": 50.71,
+   "sector": "Power",
+   "market_cap_text": "51",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "KARMAENG",
+   "isin": "INE725L01011",
+   "name": "Karma Energy Ltd",
+   "market_cap": 39.92,
+   "pe": 16.51,
+   "pb": 0.94,
+   "roe": 5.66,
+   "roce": 1.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -15.31,
+   "profit_cagr": null,
+   "operating_margin": 6.57,
+   "return_1y": -33.18,
+   "ret_3m": -12.44,
+   "ret_6m": -16.2,
+   "pct_from_high": 37.91,
+   "sector": "Power Generation",
+   "market_cap_text": "40",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539013",
+   "isin": "INE776O01018",
+   "name": "Gita Renewable Energy Ltd",
+   "market_cap": 26.74,
+   "pe": null,
+   "pb": 2.15,
+   "roe": -0.04,
+   "roce": 0.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 5.92,
+   "profit_cagr": -75.65,
+   "operating_margin": 7.01,
+   "return_1y": -31.0,
+   "ret_3m": -5.98,
+   "ret_6m": -14.73,
+   "pct_from_high": 42.68,
+   "sector": "Power",
+   "market_cap_text": "27",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "534612",
+   "isin": "INE436N01029",
+   "name": "Advance Metering Technology Ltd",
+   "market_cap": 25.34,
+   "pe": null,
+   "pb": 0.33,
+   "roe": -10.64,
+   "roce": -8.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": -2.78,
+   "profit_cagr": 3.75,
+   "operating_margin": -30.69,
+   "return_1y": -30.43,
+   "ret_3m": -9.57,
+   "ret_6m": -21.26,
+   "pct_from_high": 39.31,
+   "sector": "Power",
+   "market_cap_text": "25",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "503657",
+   "isin": "INE255E01030",
+   "name": "Veer Energy & Infrastructure Ltd",
+   "market_cap": 21.83,
+   "pe": 23.67,
+   "pb": 0.33,
+   "roe": 1.4,
+   "roce": 2.1,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -9.66,
+   "profit_cagr": -9.18,
+   "operating_margin": 15.84,
+   "return_1y": -5.24,
+   "ret_3m": 5.46,
+   "ret_6m": 12.34,
+   "pct_from_high": 4.71,
+   "sector": "Power",
+   "market_cap_text": "22",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "536709",
+   "isin": "INE138O01029",
+   "name": "Ind Renewable Energy Ltd",
+   "market_cap": 16.69,
+   "pe": null,
+   "pb": 0.69,
+   "roe": -4.67,
+   "roce": -3.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.26,
+   "sales_cagr": -100.0,
+   "profit_cagr": 67.76,
+   "operating_margin": -101.11,
+   "return_1y": 2.45,
+   "ret_3m": -17.57,
+   "ret_6m": 17.85,
+   "pct_from_high": 23.32,
+   "sector": "Power",
+   "market_cap_text": "17",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Generation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "NTPC",
+   "name": "NTPC Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    44785.8,
+    45845.7,
+    49687.8,
+    50741.0,
+    54269.9
+   ],
+   "operating_profit": [
+    12815.8,
+    14569.6,
+    15320.5,
+    16230.6,
+    15626.9
+   ],
+   "net_profit": [
+    5066.8,
+    5488.7,
+    10486.5,
+    6721.1,
+    7029.6
+   ],
+   "other_income": [
+    476.3,
+    459.1,
+    722.8,
+    400.6,
+    445.7
+   ],
+   "total_income": [
+    45262.1,
+    46304.8,
+    50410.6,
+    51141.5,
+    54715.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.2,
+   "revenue_qoq_pct": 7.0,
+   "net_profit_yoy_pct": 38.7,
+   "op_margin_pct": [
+    28.6,
+    31.8,
+    30.8,
+    32.0,
+    28.8
+   ],
+   "revenue_text": [
+    "44,786",
+    "45,846",
+    "49,688",
+    "50,741",
+    "54,270"
+   ],
+   "net_profit_text": [
+    "5,067",
+    "5,489",
+    "10,486",
+    "6,721",
+    "7,030"
+   ],
+   "other_income_text": [
+    "476",
+    "459",
+    "723",
+    "401",
+    "446"
+   ],
+   "total_income_text": [
+    "45,262",
+    "46,305",
+    "50,411",
+    "51,142",
+    "54,716"
+   ],
+   "total_income_yoy_pct": 20.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    132669,
+    176207,
+    178501,
+    188138,
+    187385
+   ],
+   "net_profit_yearly": [
+    16676,
+    16913,
+    20812,
+    23422,
+    27053
+   ],
+   "operating_profit_yearly": [
+    40280,
+    47729,
+    51093,
+    54128,
+    55286
+   ],
+   "op_margin_yearly_pct": [
+    30.4,
+    27.1,
+    28.6,
+    28.8,
+    29.5
+   ],
+   "revenue_cagr_4y_pct": 9.0,
+   "ttm_net_profit": 29725.75,
+   "pe_ttm": 10.39
+  },
+  {
+   "symbol": "ADANIGREEN",
+   "name": "Adani Green Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3008.0,
+    2618.0,
+    3502.0,
+    4431.0,
+    4258.0
+   ],
+   "operating_profit": [
+    2603.0,
+    2241.0,
+    2882.0,
+    3985.0,
+    3797.0
+   ],
+   "net_profit": [
+    583.0,
+    -41.0,
+    397.0,
+    845.0,
+    673.0
+   ],
+   "other_income": [
+    241.0,
+    219.0,
+    225.0,
+    232.0,
+    262.0
+   ],
+   "total_income": [
+    3249.0,
+    2837.0,
+    3727.0,
+    4663.0,
+    4520.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 41.6,
+   "revenue_qoq_pct": -3.9,
+   "net_profit_yoy_pct": 15.4,
+   "op_margin_pct": [
+    86.5,
+    85.6,
+    82.3,
+    89.9,
+    89.2
+   ],
+   "revenue_text": [
+    "3,008",
+    "2,618",
+    "3,502",
+    "4,431",
+    "4,258"
+   ],
+   "net_profit_text": [
+    "583",
+    "−41",
+    "397",
+    "845",
+    "673"
+   ],
+   "other_income_text": [
+    "241",
+    "219",
+    "225",
+    "232",
+    "262"
+   ],
+   "total_income_text": [
+    "3,249",
+    "2,837",
+    "3,727",
+    "4,663",
+    "4,520"
+   ],
+   "total_income_yoy_pct": 39.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5133,
+    7792,
+    9220,
+    11212,
+    12928
+   ],
+   "net_profit_yearly": [
+    489,
+    974,
+    1100,
+    1444,
+    1652
+   ],
+   "operating_profit_yearly": [
+    3539,
+    4931,
+    7297,
+    8888,
+    10768
+   ],
+   "op_margin_yearly_pct": [
+    68.9,
+    63.3,
+    79.1,
+    79.3,
+    83.3
+   ],
+   "revenue_cagr_4y_pct": 26.0,
+   "ttm_net_profit": 1874.0,
+   "pe_ttm": 98.93
+  },
+  {
+   "symbol": "JSWENERGY",
+   "name": "JSW Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5177.4,
+    4081.8,
+    4498.6,
+    5207.1,
+    6368.5
+   ],
+   "operating_profit": [
+    2996.5,
+    2029.6,
+    2249.7,
+    2873.2,
+    3617.5
+   ],
+   "net_profit": [
+    704.7,
+    419.9,
+    371.6,
+    471.0,
+    1056.4
+   ],
+   "other_income": [
+    183.7,
+    172.8,
+    352.3,
+    229.4,
+    289.2
+   ],
+   "total_income": [
+    5361.1,
+    4254.5,
+    4850.9,
+    5436.6,
+    6657.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.0,
+   "revenue_qoq_pct": 22.3,
+   "net_profit_yoy_pct": 49.9,
+   "op_margin_pct": [
+    57.9,
+    49.7,
+    50.0,
+    55.2,
+    56.8
+   ],
+   "revenue_text": [
+    "5,177",
+    "4,082",
+    "4,499",
+    "5,207",
+    "6,368"
+   ],
+   "net_profit_text": [
+    "705",
+    "420",
+    "372",
+    "471",
+    "1,056"
+   ],
+   "other_income_text": [
+    "184",
+    "173",
+    "352",
+    "229",
+    "289"
+   ],
+   "total_income_text": [
+    "5,361",
+    "4,255",
+    "4,851",
+    "5,437",
+    "6,658"
+   ],
+   "total_income_yoy_pct": 24.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8167,
+    10332,
+    11486,
+    11745,
+    18901
+   ],
+   "net_profit_yearly": [
+    1729,
+    1478,
+    1723,
+    1951,
+    2239
+   ],
+   "operating_profit_yearly": [
+    3569,
+    3282,
+    5382,
+    5221,
+    10064
+   ],
+   "op_margin_yearly_pct": [
+    43.7,
+    31.8,
+    46.9,
+    44.4,
+    53.2
+   ],
+   "revenue_cagr_4y_pct": 23.3,
+   "ttm_net_profit": 2318.85,
+   "pe_ttm": 39.22
+  },
+  {
+   "symbol": "NHPC",
+   "name": "NHPC Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3365.3,
+    2220.7,
+    2815.5,
+    3808.3,
+    4482.6
+   ],
+   "operating_profit": [
+    2026.9,
+    211.6,
+    1195.9,
+    2352.2,
+    2875.8
+   ],
+   "net_profit": [
+    1021.4,
+    219.1,
+    1460.2,
+    1095.9,
+    1549.1
+   ],
+   "other_income": [
+    264.7,
+    272.1,
+    305.0,
+    151.4,
+    187.0
+   ],
+   "total_income": [
+    3630.0,
+    2492.8,
+    3120.5,
+    3959.7,
+    4669.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 33.2,
+   "revenue_qoq_pct": 17.7,
+   "net_profit_yoy_pct": 51.7,
+   "op_margin_pct": [
+    60.2,
+    9.5,
+    42.5,
+    61.8,
+    64.2
+   ],
+   "revenue_text": [
+    "3,365",
+    "2,221",
+    "2,816",
+    "3,808",
+    "4,483"
+   ],
+   "net_profit_text": [
+    "1,021",
+    "219",
+    "1,460",
+    "1,096",
+    "1,549"
+   ],
+   "other_income_text": [
+    "265",
+    "272",
+    "305",
+    "151",
+    "187"
+   ],
+   "total_income_text": [
+    "3,630",
+    "2,493",
+    "3,121",
+    "3,960",
+    "4,670"
+   ],
+   "total_income_yoy_pct": 28.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    9189,
+    10607,
+    9632,
+    10380,
+    11615
+   ],
+   "net_profit_yearly": [
+    3524,
+    3890,
+    3624,
+    3007,
+    3766
+   ],
+   "operating_profit_yearly": [
+    5187,
+    6268,
+    4868,
+    5520,
+    5236
+   ],
+   "op_margin_yearly_pct": [
+    56.5,
+    59.1,
+    50.5,
+    53.2,
+    45.1
+   ],
+   "revenue_cagr_4y_pct": 6.0,
+   "ttm_net_profit": 4324.24,
+   "pe_ttm": 17.84
+  },
+  {
+   "symbol": "NTPCGREEN",
+   "name": "NTPC Green Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    612.3,
+    653.3,
+    912.6,
+    1106.9,
+    938.2
+   ],
+   "operating_profit": [
+    529.6,
+    567.4,
+    774.5,
+    988.7,
+    829.7
+   ],
+   "net_profit": [
+    87.6,
+    17.5,
+    197.1,
+    304.8,
+    137.5
+   ],
+   "other_income": [
+    44.4,
+    30.9,
+    29.9,
+    14.8,
+    62.6
+   ],
+   "total_income": [
+    656.7,
+    684.2,
+    942.5,
+    1121.7,
+    1000.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 53.2,
+   "revenue_qoq_pct": -15.2,
+   "net_profit_yoy_pct": 57.0,
+   "op_margin_pct": [
+    86.5,
+    86.9,
+    84.9,
+    89.3,
+    88.4
+   ],
+   "revenue_text": [
+    "612",
+    "653",
+    "913",
+    "1,107",
+    "938"
+   ],
+   "net_profit_text": [
+    "88",
+    "17",
+    "197",
+    "305",
+    "137"
+   ],
+   "other_income_text": [
+    "44",
+    "31",
+    "30",
+    "15",
+    "63"
+   ],
+   "total_income_text": [
+    "657",
+    "684",
+    "942",
+    "1,122",
+    "1,001"
+   ],
+   "total_income_yoy_pct": 52.4,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2210,
+    2858
+   ],
+   "net_profit_yearly": [
+    475,
+    523
+   ],
+   "operating_profit_yearly": [
+    1917,
+    2475
+   ],
+   "op_margin_yearly_pct": [
+    86.7,
+    86.6
+   ],
+   "ttm_net_profit": 656.85,
+   "pe_ttm": 102.02
+  },
+  {
+   "symbol": "NLCINDIA",
+   "name": "NLC India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4178.4,
+    4443.1,
+    5042.5,
+    4716.8,
+    4732.4
+   ],
+   "operating_profit": [
+    1399.8,
+    1479.5,
+    1774.4,
+    1471.4,
+    1367.8
+   ],
+   "net_profit": [
+    665.1,
+    666.0,
+    1393.5,
+    436.3,
+    1380.7
+   ],
+   "other_income": [
+    168.3,
+    364.1,
+    154.8,
+    151.1,
+    94.3
+   ],
+   "total_income": [
+    4346.7,
+    4807.1,
+    5197.2,
+    4867.9,
+    4826.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.3,
+   "revenue_qoq_pct": 0.3,
+   "net_profit_yoy_pct": 107.6,
+   "op_margin_pct": [
+    33.5,
+    33.3,
+    35.2,
+    31.2,
+    28.9
+   ],
+   "revenue_text": [
+    "4,178",
+    "4,443",
+    "5,042",
+    "4,717",
+    "4,732"
+   ],
+   "net_profit_text": [
+    "665",
+    "666",
+    "1,393",
+    "436",
+    "1,381"
+   ],
+   "other_income_text": [
+    "168",
+    "364",
+    "155",
+    "151",
+    "94"
+   ],
+   "total_income_text": [
+    "4,347",
+    "4,807",
+    "5,197",
+    "4,868",
+    "4,827"
+   ],
+   "total_income_yoy_pct": 11.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11948,
+    16165,
+    12999,
+    15283,
+    17490
+   ],
+   "net_profit_yearly": [
+    1093,
+    1396,
+    1854,
+    2621,
+    3522
+   ],
+   "operating_profit_yearly": [
+    4163,
+    5841,
+    3536,
+    4840,
+    5588
+   ],
+   "op_margin_yearly_pct": [
+    34.8,
+    36.1,
+    27.2,
+    31.7,
+    32.0
+   ],
+   "revenue_cagr_4y_pct": 10.0,
+   "ttm_net_profit": 3876.49,
+   "pe_ttm": 7.73
+  },
+  {
+   "symbol": "ACMESOLAR",
+   "name": "Acme Solar Holdings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    467.8,
+    496.8,
+    547.9,
+    857.5,
+    887.0
+   ],
+   "operating_profit": [
+    400.2,
+    444.5,
+    478.8,
+    734.3,
+    753.5
+   ],
+   "net_profit": [
+    115.1,
+    113.7,
+    139.3,
+    235.3,
+    268.4
+   ],
+   "other_income": [
+    133.6,
+    120.0,
+    157.1,
+    96.3,
+    120.1
+   ],
+   "total_income": [
+    601.4,
+    616.8,
+    704.9,
+    953.8,
+    1007.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 89.6,
+   "revenue_qoq_pct": 3.4,
+   "net_profit_yoy_pct": 133.2,
+   "op_margin_pct": [
+    85.6,
+    89.5,
+    87.4,
+    85.6,
+    84.9
+   ],
+   "revenue_text": [
+    "468",
+    "497",
+    "548",
+    "858",
+    "887"
+   ],
+   "net_profit_text": [
+    "115",
+    "114",
+    "139",
+    "235",
+    "268"
+   ],
+   "other_income_text": [
+    "134",
+    "120",
+    "157",
+    "96",
+    "120"
+   ],
+   "total_income_text": [
+    "601",
+    "617",
+    "705",
+    "954",
+    "1,007"
+   ],
+   "total_income_yoy_pct": 67.5,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1405,
+    2023
+   ],
+   "net_profit_yearly": [
+    252,
+    499
+   ],
+   "operating_profit_yearly": [
+    1235,
+    1781
+   ],
+   "op_margin_yearly_pct": [
+    87.9,
+    88.0
+   ],
+   "ttm_net_profit": 756.76,
+   "pe_ttm": 36.82
+  },
+  {
+   "symbol": "SJVN",
+   "name": "SJVN Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1032.4,
+    1082.0,
+    1496.5,
+    1394.4,
+    2244.3
+   ],
+   "operating_profit": [
+    860.0,
+    837.6,
+    909.7,
+    884.3,
+    1584.9
+   ],
+   "net_profit": [
+    307.9,
+    224.4,
+    -118.0,
+    224.9,
+    657.4
+   ],
+   "other_income": [
+    45.9,
+    42.5,
+    52.0,
+    34.4,
+    46.0
+   ],
+   "total_income": [
+    1078.3,
+    1124.5,
+    1548.5,
+    1428.8,
+    2290.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 117.4,
+   "revenue_qoq_pct": 61.0,
+   "net_profit_yoy_pct": 113.5,
+   "op_margin_pct": [
+    83.3,
+    77.4,
+    60.8,
+    63.4,
+    70.6
+   ],
+   "revenue_text": [
+    "1,032",
+    "1,082",
+    "1,496",
+    "1,394",
+    "2,244"
+   ],
+   "net_profit_text": [
+    "308",
+    "224",
+    "−118",
+    "225",
+    "657"
+   ],
+   "other_income_text": [
+    "46",
+    "42",
+    "52",
+    "34",
+    "46"
+   ],
+   "total_income_text": [
+    "1,078",
+    "1,124",
+    "1,548",
+    "1,429",
+    "2,290"
+   ],
+   "total_income_yoy_pct": 112.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2417,
+    2938,
+    2579,
+    3072,
+    4528
+   ],
+   "net_profit_yearly": [
+    990,
+    1359,
+    911,
+    820,
+    642
+   ],
+   "operating_profit_yearly": [
+    1726,
+    2230,
+    1817,
+    2221,
+    3350
+   ],
+   "op_margin_yearly_pct": [
+    71.4,
+    75.9,
+    70.4,
+    72.3,
+    74.0
+   ],
+   "revenue_cagr_4y_pct": 17.0,
+   "ttm_net_profit": 988.72,
+   "pe_ttm": 21.09
+  },
+  {
+   "symbol": "CLEANMAX",
+   "name": "Clean Max Enviro Energy Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    422.5,
+    557.5,
+    832.2,
+    727.6
+   ],
+   "operating_profit": [
+    263.1,
+    267.6,
+    420.9,
+    524.5
+   ],
+   "net_profit": [
+    27.6,
+    55.4,
+    48.5,
+    65.8
+   ],
+   "other_income": [
+    43.8,
+    82.1,
+    42.0,
+    23.2
+   ],
+   "total_income": [
+    466.3,
+    639.6,
+    874.1,
+    750.9
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1913
+   ],
+   "net_profit_yearly": [
+    94
+   ],
+   "operating_profit_yearly": [
+    1132
+   ],
+   "op_margin_yearly_pct": [
+    59.2
+   ],
+   "ttm_net_profit": 197.41,
+   "pe_ttm": 76.51
+  },
+  {
+   "symbol": "NAVA",
+   "name": "Nava Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    963.7,
+    991.1,
+    1142.8,
+    1211.8,
+    1252.3
+   ],
+   "operating_profit": [
+    315.3,
+    442.6,
+    371.2,
+    526.5,
+    477.6
+   ],
+   "net_profit": [
+    129.5,
+    222.0,
+    127.1,
+    277.3,
+    315.4
+   ],
+   "other_income": [
+    26.0,
+    70.4,
+    52.0,
+    57.0,
+    83.2
+   ],
+   "total_income": [
+    989.7,
+    1061.5,
+    1194.8,
+    1268.8,
+    1335.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.9,
+   "revenue_qoq_pct": 3.3,
+   "net_profit_yoy_pct": 143.6,
+   "op_margin_pct": [
+    32.7,
+    44.7,
+    32.5,
+    43.4,
+    38.1
+   ],
+   "revenue_text": [
+    "964",
+    "991",
+    "1,143",
+    "1,212",
+    "1,252"
+   ],
+   "net_profit_text": [
+    "129",
+    "222",
+    "127",
+    "277",
+    "315"
+   ],
+   "other_income_text": [
+    "26",
+    "70",
+    "52",
+    "57",
+    "83"
+   ],
+   "total_income_text": [
+    "990",
+    "1,062",
+    "1,195",
+    "1,269",
+    "1,336"
+   ],
+   "total_income_yoy_pct": 34.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3348,
+    3528,
+    3818,
+    3984,
+    4291
+   ],
+   "net_profit_yearly": [
+    518,
+    928,
+    944,
+    1091,
+    787
+   ],
+   "operating_profit_yearly": [
+    1319,
+    1568,
+    1719,
+    1835,
+    1717
+   ],
+   "op_margin_yearly_pct": [
+    39.4,
+    44.4,
+    45.0,
+    46.1,
+    40.0
+   ],
+   "revenue_cagr_4y_pct": 6.4,
+   "ttm_net_profit": 941.83,
+   "pe_ttm": 15.63
+  },
+  {
+   "symbol": "JNPR",
+   "name": "Juniper Green Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    291.2,
+    344.7
+   ],
+   "operating_profit": [
+    261.5,
+    312.6
+   ],
+   "net_profit": [
+    33.5,
+    30.6
+   ],
+   "other_income": [
+    33.0,
+    27.0
+   ],
+   "total_income": [
+    324.2,
+    371.6
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    362,
+    424,
+    570,
+    805
+   ],
+   "net_profit_yearly": [
+    -12,
+    40,
+    36,
+    40
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VEDPOWER",
+   "name": "Vedanta Power Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026"
+   ],
+   "revenue": [
+    1836.0
+   ],
+   "operating_profit": [
+    179.0
+   ],
+   "net_profit": [
+    -449.0
+   ],
+   "other_income": [
+    8.0
+   ],
+   "total_income": [
+    1844.0
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5453
+   ],
+   "net_profit_yearly": [
+    -1713
+   ],
+   "operating_profit_yearly": [
+    1040
+   ],
+   "op_margin_yearly_pct": [
+    19.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "JPPOWER",
+   "name": "Jaiprakash Power Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GMRP&UI",
+   "name": "GMR Power & Urban Infra Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1810.4,
+    1869.0,
+    2004.1,
+    1705.2,
+    1527.5
+   ],
+   "operating_profit": [
+    363.4,
+    368.8,
+    458.7,
+    453.5,
+    352.6
+   ],
+   "net_profit": [
+    888.4,
+    -168.5,
+    -111.7,
+    -41.5,
+    154.1
+   ],
+   "other_income": [
+    111.7,
+    133.6,
+    64.2,
+    44.0,
+    63.2
+   ],
+   "total_income": [
+    1922.0,
+    2002.6,
+    2068.2,
+    1749.2,
+    1590.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -15.6,
+   "revenue_qoq_pct": -10.4,
+   "net_profit_yoy_pct": -82.7,
+   "op_margin_pct": [
+    20.1,
+    19.7,
+    22.9,
+    26.6,
+    23.1
+   ],
+   "revenue_text": [
+    "1,810",
+    "1,869",
+    "2,004",
+    "1,705",
+    "1,527"
+   ],
+   "net_profit_text": [
+    "888",
+    "−169",
+    "−112",
+    "−41",
+    "154"
+   ],
+   "other_income_text": [
+    "112",
+    "134",
+    "64",
+    "44",
+    "63"
+   ],
+   "total_income_text": [
+    "1,922",
+    "2,003",
+    "2,068",
+    "1,749",
+    "1,591"
+   ],
+   "total_income_yoy_pct": -17.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4102,
+    5525,
+    4489,
+    6344,
+    7332
+   ],
+   "net_profit_yearly": [
+    -648,
+    1183,
+    -103,
+    1418,
+    600
+   ],
+   "operating_profit_yearly": [
+    495,
+    393,
+    1060,
+    1667,
+    1604
+   ],
+   "op_margin_yearly_pct": [
+    12.1,
+    7.1,
+    23.6,
+    26.3,
+    21.9
+   ],
+   "revenue_cagr_4y_pct": 15.6,
+   "ttm_net_profit": -167.63,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RPOWER",
+   "name": "Reliance Power Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1974.0,
+    1872.8,
+    1887.3,
+    1956.3,
+    1830.0
+   ],
+   "operating_profit": [
+    617.7,
+    604.3,
+    576.3,
+    562.4,
+    512.1
+   ],
+   "net_profit": [
+    87.3,
+    25.1,
+    -494.0,
+    64.7,
+    30.1
+   ],
+   "other_income": [
+    93.1,
+    76.9,
+    59.1,
+    147.4,
+    59.8
+   ],
+   "total_income": [
+    2067.1,
+    1949.8,
+    1946.3,
+    2103.8,
+    1889.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -7.3,
+   "revenue_qoq_pct": -6.5,
+   "net_profit_yoy_pct": -65.5,
+   "op_margin_pct": [
+    31.3,
+    32.3,
+    30.5,
+    28.7,
+    28.0
+   ],
+   "revenue_text": [
+    "1,974",
+    "1,873",
+    "1,887",
+    "1,956",
+    "1,830"
+   ],
+   "net_profit_text": [
+    "87",
+    "25",
+    "−494",
+    "65",
+    "30"
+   ],
+   "other_income_text": [
+    "93",
+    "77",
+    "59",
+    "147",
+    "60"
+   ],
+   "total_income_text": [
+    "2,067",
+    "1,950",
+    "1,946",
+    "2,104",
+    "1,890"
+   ],
+   "total_income_yoy_pct": -8.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7503,
+    7543,
+    7893,
+    7583,
+    7620
+   ],
+   "net_profit_yearly": [
+    -964,
+    -471,
+    -2068,
+    2948,
+    -337
+   ],
+   "operating_profit_yearly": [
+    2735,
+    1885,
+    1157,
+    2108,
+    2363
+   ],
+   "op_margin_yearly_pct": [
+    36.5,
+    25.0,
+    14.7,
+    27.8,
+    31.0
+   ],
+   "revenue_cagr_4y_pct": 0.4,
+   "ttm_net_profit": -374.08,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KPIGREEN",
+   "name": "KPI Green Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    634.3,
+    662.9,
+    795.8,
+    693.8,
+    727.2
+   ],
+   "operating_profit": [
+    225.5,
+    235.7,
+    290.9,
+    245.6,
+    268.9
+   ],
+   "net_profit": [
+    109.1,
+    117.8,
+    145.3,
+    85.6,
+    91.9
+   ],
+   "other_income": [
+    6.8,
+    13.2,
+    14.4,
+    16.0,
+    14.3
+   ],
+   "total_income": [
+    641.1,
+    676.0,
+    810.2,
+    709.8,
+    741.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.6,
+   "revenue_qoq_pct": 4.8,
+   "net_profit_yoy_pct": -15.7,
+   "op_margin_pct": [
+    35.6,
+    35.6,
+    36.6,
+    35.4,
+    37.0
+   ],
+   "revenue_text": [
+    "634",
+    "663",
+    "796",
+    "694",
+    "727"
+   ],
+   "net_profit_text": [
+    "109",
+    "118",
+    "145",
+    "86",
+    "92"
+   ],
+   "other_income_text": [
+    "7",
+    "13",
+    "14",
+    "16",
+    "14"
+   ],
+   "total_income_text": [
+    "641",
+    "676",
+    "810",
+    "710",
+    "742"
+   ],
+   "total_income_yoy_pct": 15.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    230,
+    644,
+    1024,
+    1735,
+    2696
+   ],
+   "net_profit_yearly": [
+    43,
+    110,
+    162,
+    320,
+    476
+   ],
+   "operating_profit_yearly": [
+    109,
+    208,
+    337,
+    564,
+    958
+   ],
+   "op_margin_yearly_pct": [
+    47.4,
+    32.4,
+    32.9,
+    32.5,
+    35.5
+   ],
+   "revenue_cagr_4y_pct": 85.0,
+   "ttm_net_profit": 440.63,
+   "pe_ttm": 13.85
+  },
+  {
+   "symbol": "RTNPOWER",
+   "name": "RattanIndia Power Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    653.7,
+    728.0,
+    787.7,
+    798.5,
+    702.9
+   ],
+   "operating_profit": [
+    51.7,
+    127.5,
+    129.6,
+    125.0,
+    98.1
+   ],
+   "net_profit": [
+    -31.6,
+    54.3,
+    42.8,
+    45.9,
+    38.4
+   ],
+   "other_income": [
+    89.7,
+    98.7,
+    67.4,
+    67.9,
+    84.9
+   ],
+   "total_income": [
+    743.4,
+    826.6,
+    855.1,
+    866.4,
+    787.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.5,
+   "revenue_qoq_pct": -12.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    7.9,
+    17.5,
+    16.5,
+    15.6,
+    14.0
+   ],
+   "revenue_text": [
+    "654",
+    "728",
+    "788",
+    "799",
+    "703"
+   ],
+   "net_profit_text": [
+    "−32",
+    "54",
+    "43",
+    "46",
+    "38"
+   ],
+   "other_income_text": [
+    "90",
+    "99",
+    "67",
+    "68",
+    "85"
+   ],
+   "total_income_text": [
+    "743",
+    "827",
+    "855",
+    "866",
+    "788"
+   ],
+   "total_income_yoy_pct": 6.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3260,
+    3231,
+    3364,
+    3284,
+    2991
+   ],
+   "net_profit_yearly": [
+    -1981,
+    -1870,
+    8897,
+    222,
+    52
+   ],
+   "operating_profit_yearly": [
+    803,
+    738,
+    646,
+    585,
+    405
+   ],
+   "op_margin_yearly_pct": [
+    24.6,
+    22.8,
+    19.2,
+    17.8,
+    13.6
+   ],
+   "revenue_cagr_4y_pct": -2.1,
+   "ttm_net_profit": 181.32,
+   "pe_ttm": 18.69
+  },
+  {
+   "symbol": "GIPCL",
+   "name": "Gujarat Industries Power Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "UEL",
+   "name": "Ujaas Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KPEL",
+   "name": "KP Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GREENPOWER",
+   "name": "Orient Green Power Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    131.0,
+    36.0,
+    38.6,
+    81.4,
+    143.3
+   ],
+   "operating_profit": [
+    99.9,
+    13.0,
+    10.1,
+    55.2,
+    113.3
+   ],
+   "net_profit": [
+    80.9,
+    -22.9,
+    -17.6,
+    23.4,
+    80.6
+   ],
+   "other_income": [
+    4.4,
+    4.1,
+    8.0,
+    4.8,
+    3.2
+   ],
+   "total_income": [
+    135.4,
+    40.1,
+    46.6,
+    86.2,
+    146.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.4,
+   "revenue_qoq_pct": 76.0,
+   "net_profit_yoy_pct": -0.4,
+   "op_margin_pct": [
+    76.2,
+    36.1,
+    26.2,
+    67.8,
+    79.1
+   ],
+   "revenue_text": [
+    "131",
+    "36",
+    "39",
+    "81",
+    "143"
+   ],
+   "net_profit_text": [
+    "81",
+    "−23",
+    "−18",
+    "23",
+    "81"
+   ],
+   "other_income_text": [
+    "4",
+    "4",
+    "8",
+    "5",
+    "3"
+   ],
+   "total_income_text": [
+    "135",
+    "40",
+    "47",
+    "86",
+    "147"
+   ],
+   "total_income_yoy_pct": 8.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    311,
+    258,
+    271,
+    263,
+    293
+   ],
+   "net_profit_yearly": [
+    35,
+    33,
+    37,
+    39,
+    69
+   ],
+   "operating_profit_yearly": [
+    213,
+    169,
+    187,
+    169,
+    183
+   ],
+   "op_margin_yearly_pct": [
+    68.6,
+    65.5,
+    68.9,
+    64.3,
+    62.4
+   ],
+   "revenue_cagr_4y_pct": -1.5,
+   "ttm_net_profit": 63.63,
+   "pe_ttm": 14.71
+  },
+  {
+   "symbol": "SURANAT&P",
+   "name": "Surana Telecom & Power Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539337",
+   "name": "Waaree Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526025",
+   "name": "Globus Constructors & Developers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.2
+   ],
+   "net_profit": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "other_income": [],
+   "total_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "revenue_text": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    0,
+    0,
+    0,
+    null
+   ],
+   "net_profit_yearly": [
+    -2,
+    -12,
+    7,
+    4,
+    0
+   ],
+   "operating_profit_yearly": [
+    -1,
+    0,
+    -1,
+    0,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    -1400.0,
+    null,
+    null
+   ],
+   "ttm_net_profit": -0.11,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "INDOWIND",
+   "name": "Indowind Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    17.6,
+    6.0,
+    5.2,
+    8.3,
+    15.4
+   ],
+   "operating_profit": [
+    10.3,
+    -0.6,
+    -2.1,
+    4.3,
+    8.2
+   ],
+   "net_profit": [
+    4.6,
+    0.4,
+    -7.5,
+    2.1,
+    3.1
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    0.0,
+    0.1,
+    0.2
+   ],
+   "total_income": [
+    17.7,
+    6.2,
+    5.3,
+    8.4,
+    15.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -12.4,
+   "revenue_qoq_pct": 85.3,
+   "net_profit_yoy_pct": -33.0,
+   "op_margin_pct": [
+    58.9,
+    -10.1,
+    -40.0,
+    52.3,
+    53.0
+   ],
+   "revenue_text": [
+    "18",
+    "6",
+    "5",
+    "8",
+    "15"
+   ],
+   "net_profit_text": [
+    "5",
+    "0",
+    "−7",
+    "2",
+    "3"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "18",
+    "6",
+    "5",
+    "8",
+    "16"
+   ],
+   "total_income_yoy_pct": -12.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    25,
+    34,
+    40,
+    34,
+    40
+   ],
+   "net_profit_yearly": [
+    0,
+    -19,
+    7,
+    1,
+    0
+   ],
+   "operating_profit_yearly": [
+    7,
+    14,
+    16,
+    11,
+    15
+   ],
+   "op_margin_yearly_pct": [
+    26.5,
+    41.2,
+    39.9,
+    31.5,
+    36.0
+   ],
+   "revenue_cagr_4y_pct": 13.2,
+   "ttm_net_profit": -1.92,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "33 listed companies, worth ₹8.74 lakh Cr. Revenue rose 25% in Jul–Sep 2026 and profit +50.5%; the median stock trades at 35.4× earnings and is down 2% in a year.",
+     "text": "Companies 33 12 with full data Total market value ₹8.74 lakh Cr Largest 5 hold 84% · 11 Dec 2026 Net profit, Jul–Sep 2026 +50.5% 9 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 35.4× Companies with a profit Median 1-year move −2.5% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Coal plants ran harder, hydro output recovered and renewables kept adding capacity; generators' profit rose about half.",
+     "text": "31 Oct NTPC : generation 117.9 billion units (+12.9%); its coal PLF i 75.11% in Apr–Sep against 68.35% for the rest of India; profit +40.7%. Oct Adani Green : operational capacity i 20.76 GW (+24%); battery storage at Khavda 6.63 GWh. 4–5 Nov NHPC : profit +51.7%, helped by partial commissioning of Subansiri Lower and Teesta-V's return to generation. 1 Dec Power use in November 136.54 billion units (+11%); peak demand 235.56 GW. Ministry of Power"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that own power plants and sell electricity, mostly under long contracts with state distribution companies.",
+     "text": "NTPC is the largest generator, mainly coal, and owns NTPC Green. NHPC and SJVN are state-owned hydropower companies; NLC India mines lignite and generates. Adani Green, ACME Solar, Clean Max and Juniper build solar and wind farms; JSW Energy and Nava mix thermal, hydro and renewables. State generators earn a regulated return on equity; renewable producers earn fixed tariffs for 25 years. Who does what Company What it does NTPC Largest power generator; state-owned Adani Green Energy Solar and wind power JSW Energy Thermal, hydro and renewables NHPC Hydropower; state-owned NTPC Green Energy Renewables (NTPC group) NLC India Lignite mining and power; state-owned Acme Solar Holdings Solar and hybrid power SJVN Hydropower; state-owned Nava Power and ferro alloys Clean Max Enviro Energy Solutions Renewables for companies Juniper Green Energy Renewables (Juniper Green Energy) Vedanta Power Power (Vedanta Power)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 84% of the value.",
+     "text": "By owner and fuel Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth State-owned generators NTPC , NHPC , NLC India , SJVN ₹4.40 lakh Cr +23.2% ₹10,617 Cr +50.4% Renewable producers Adani Green Energy , NTPC Green Energy , Acme Solar Holdings , Clean Max Enviro Energy Solutions , Juniper Green Energy ₹3.15 lakh Cr +48.8% ₹1,079 Cr +37.3% Private mixed generators JSW Energy , Nava , Vedanta Power ₹1.18 lakh Cr +24.1% ₹1,372 Cr +64.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Generator by generator Company Capacity and output Jul–Sep 2026 Reported NTPC Group 91,506 MW; generation 117.9 BU (+12.9%); coal PLF 75.11% (Apr–Sep) Profit ₹7,351 Cr, +40.7% 31 Oct Adani Green Operational 20.76 GW (+24%); storage 6.63 GWh Revenue +41.6%, profit +15.4% (FinLit) 21 Oct JSW Energy Installed above 15 GW; 813 MW added in the quarter Profit ₹1,141 Cr, +38%, a record Oct NHPC Subansiri Lower partly commissioned; Teesta-V back; Apr–Sep generation +14% Profit ₹1,549 Cr, +51.7% 4 Nov SJVN Revenue includes ₹243 Cr for earlier periods after a tariff order Profit ₹658 Cr, +114% 30 Oct Sources: company results and operating updates, Jul–Sep 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Coal plants across India ran at a 70.37% PLF in Apr–Sep 2026, up from 66.02%; India added 28.78 GW of renewables in Apr–Oct.",
+     "text": "Measure Latest Period What it tells you Coal PLF, all India 70.37% Apr–Sep 2026 66.02% a year earlier Power use 136.54 BU (+11%) Nov 2026 Demand growth Renewables added 28.78 GW Apr–Oct 2026 Total about 303 GW Exchange price ₹4.09 a unit Nov 2026 ₹6.66 in October Thermal under construction 39,545 MW 2026 New coal plants Sources: CEA (via NTPC, 31 Oct 2026); Ministry of Power ; MNRE ; IEX ; PIB ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Generators earn on capacity and units sold; state generators earn a regulated return, renewables a fixed tariff. Operating margin was 38.9% against 37.7%.",
+     "text": "Coal plants. Paid for capacity plus fuel cost; a higher PLF i earns incentives. Renewables. Fixed tariffs for 25 years; growth comes from adding capacity. Hydro. Output depends on rainfall and river flows; new projects add regulated equity. Merchant sales. Some power is sold on the exchange at market prices, which spiked in October."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a power generator",
+     "lead": "Read capacity added, plant use and tariffs before profit.",
+     "text": "Check What it tells you Capacity added Growth PLF i How hard plants run Regulated equity Earnings base for state generators Receivables from discoms Payment risk Debt Cost of building Median P/E here is 35.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "3 of 12 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 24.4% below its high and moved −7.2% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 3 of 12 11 Dec 2026 Within 10% of 52-week high 0 of 12 11 Dec 2026 Median from 52-week high −24.4% Latest price Median 3-month move −7.2% Weekly closes Value-weighted 3 months −6.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can generators keep growing profit as fast? Profit rose 50.5% on higher demand, prices and plant use.",
+     "text": "Supporting Pressuring Demand +11% in November Exchange prices fell back in November Coal plants running harder One-off prior-period income (SJVN) Renewables adding capacity Transmission delays for new projects What would answer it: plant use and capacity added in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 9 companies that reported, revenue rose 24.9% and net profit rose 50.5%. Profit grew at 9 of 9; the median company's sales grew 33.2%.",
+     "text": "Companies reported 9 of 12 Jul–Sep 2026 Revenue +24.9% ₹79,433 Cr combined Operating profit +29.2% Margin 38.9% (was 37.7%) Net profit +50.5% ₹13,067 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY NTPC ₹54,270 Cr +21.2% +21.9% 28.8% ₹7,030 Cr +38.7% Adani Green Energy ₹4,258 Cr +41.6% +45.9% 89.2% ₹673 Cr +15.4% JSW Energy ₹6,368 Cr +23.0% +20.7% 56.8% ₹1,056 Cr +49.9% NHPC ₹4,483 Cr +33.2% +41.9% 64.2% ₹1,549 Cr +51.7% NTPC Green Energy ₹938 Cr +53.2% +56.7% 88.4% ₹137 Cr +57.0% NLC India ₹4,732 Cr +13.3% −2.3% 28.9% ₹1,381 Cr +107.6% Acme Solar Holdings ₹887 Cr +89.6% +88.3% 84.9% ₹268 Cr +133.2% SJVN ₹2,244 Cr +117.4% +84.3% 70.6% ₹657 Cr +113.5% Nava ₹1,252 Cr +29.9% +51.5% 38.1% ₹315 Cr +143.6% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 12 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "NTPC is the largest at ₹3.11 lakh Cr, 36% of the group's value; the top five hold 84%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year NTPC Largest power generator 3,10,681 10.3× 13.9% +21.2% −2.5% Adani Green Energy Solar and wind power 1,90,545 104.0× 8.7% +41.6% +19.7% JSW Energy Thermal, hydro and renewables 89,556 38.1× 6.3% +23.0% +7.9% NHPC Hydropower 77,427 18.2× 9.9% +33.2% +2.4% NTPC Green Energy Renewables (NTPC group) 67,621 104.3× 2.8% +53.2% −9.3% NLC India Lignite mining and power 31,134 8.1× 16.6% +13.3% −3.2% Acme Solar Holdings Solar and hybrid power 28,406 35.4× 9.1% +89.6% +84.6% SJVN Hydropower 20,907 21.6× 6.6% +117.4% −24.5% Nava Power and ferro alloys 15,455 16.2× 10.2% +29.9% −3.9% Clean Max Enviro Energy Solutions Renewables for companies 14,870 75.6× 4.1% – – Juniper Green Energy Renewables (Juniper Green Energy) 13,558 335.1× – – – Vedanta Power Power (Vedanta Power) 13,362 – -88.4% – – Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 12 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 11.7% (−0.00 pts in a year) and domestic institutions 17.1% (+2.19 pts); promoters hold 61.5%.",
+     "text": "Foreign institutions 11.7% −0.00 pts in a year Domestic institutions 17.1% +2.19 pts in a year Promoters 61.5% −1.37 pts in a year Over the year, foreign investors added most at NHPC (+3.12 pts); cut most at JSW Energy (−1.22 pts); domestic institutions added most at Acme Solar Holdings (+11.07 pts). Company Promoter Change Foreign Change Domestic Change NTPC 51.10% 0.00 pts 15.79% −0.61 pts 29.87% +0.93 pts Adani Green Energy 62.44% 0.00 pts 11.33% +0.04 pts 5.29% +2.31 pts JSW Energy 66.53% −2.73 pts 10.91% −1.22 pts 16.71% +5.15 pts NHPC 61.39% −6.01 pts 13.17% +3.12 pts 14.27% +3.72 pts NTPC Green Energy 89.01% 0.00 pts 1.58% −0.21 pts 5.29% +0.65 pts NLC India 69.47% −2.73 pts 4.61% +1.37 pts 13.64% −0.21 pts Acme Solar Holdings 71.40% −12.01 pts 6.44% +0.87 pts 17.46% +11.07 pts SJVN 81.85% 0.00 pts 2.66% +0.11 pts 3.80% −0.52 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 9 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Capacity plans and storage support shape growth; regulators set tariffs.",
+     "text": "Rule What it does Source Thermal expansion 39,545 MW of coal plants under construction. PIB Storage support ₹14,500 Cr for 92 GWh of storage, FY27–FY31. PMO Renewable targets National non-fossil capacity goals. MNRE Tariffs Set by central and state commissions. CEA"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Delays in transmission, weak rainfall and late payments would show first.",
+     "text": "Risk The number that would show it early Transmission delays Capacity commissioned against plan Rainfall Hydro generation Discom payments Receivables Coal supply Coal stocks at plants"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 33 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did generators' profits jump? Higher demand, coal plants running harder and new capacity; SJVN also booked income for earlier periods. How fast are renewables growing? India added 28.78 GW in Apr–Oct 2026; Adani Green's capacity rose 24% to 20.76 GW. What is PLF? How much a plant produced against its maximum; NTPC's coal plants ran at 75.11%."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Power MNRE CEA PIB Company results for Jul–Sep 2026: NTPC, Adani Green, JSW Energy, NHPC, SJVN FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +24.9%, profit +50.5%. Source: FinLit. Plant use. Coal PLF 70.37% across India. Source: CEA. NTPC. Generation +12.9%. Source: NTPC. Renewables. Adani Green 20.76 GW. Source: Adani Green. Valuation. Median P/E 35.4×; median one-year return −2.5%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +24.9%, operating profit +29.2%, net profit +50.5% on a year earlier, across 9 companies; operating margin 38.9% against 37.7%.",
+     "text": "Revenue ₹79,433 Cr +24.9% YoY Operating profit ₹30,931 Cr +29.2% YoY Operating margin 38.9% was 37.7% Net profit ₹13,067 Cr +50.5% YoY Profit grew at 9 of 9 Year on year In a loss 0 of 9 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +8.1% and operating profit +2.9%. FinLit quarterly results data. Figures cover 12 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 12 companies side by side. ROE runs from -88.4% to 16.6%, median 8.7%; median P/E 35.4×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year NTPC 3,10,681 10.3× 1.44× 9.0× 13.9% 9.2% 1.29 29.5% 10.9% −2.5% Adani Green Energy 1,90,545 104.0× 9.03× 21.1× 8.7% 7.1% 5.20 83.3% 32.9% +19.7% JSW Energy 89,556 38.1× 2.35× 13.7× 6.3% 7.2% 2.21 53.2% 22.2% +7.9% NHPC 77,427 18.2× 1.80× 16.9× 9.9% 4.6% 1.31 45.1% 3.8% +2.4% NTPC Green Energy 67,621 104.3× 3.53× – 2.8% 2.9% 1.54 86.6% – −9.3% NLC India 31,134 8.1× 1.35× 8.5× 16.6% 7.4% 1.20 31.9% 12.2% −3.2% Acme Solar Holdings 28,406 35.4× 2.90× 15.5× 9.1% 6.4% 3.17 88.0% – +84.6% SJVN 20,907 21.6× 1.43× 11.8× 6.6% 6.7% 2.23 74.0% 12.8% −24.5% Nava 15,455 16.2× 1.64× 7.5× 10.2% 11.1% 0.32 40.0% 11.0% −3.9% Clean Max Enviro Energy Solutions 14,870 75.6× 3.08× 15.6× 4.1% 5.2% 3.56 59.2% – – Juniper Green Energy 13,558 335.1× 3.96× – – – – – – – Vedanta Power 13,362 – 6.94× – -88.4% -28.9% 3.01 19.1% – – FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 12 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 92% of the group's ₹2.70 lakh Cr of annual revenue, against 84% of its market value. NTPC sells the most (69%).",
+     "text": "NTPC is the largest generator; Adani Green the largest renewable producer; NHPC and SJVN lead hydro; JSW Energy is the largest private mixed generator here. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr NTPC 1,87,385 69.4% 27,053 14.4% 9.2% 10.9% JSW Energy 18,901 7.0% 2,239 11.8% 7.2% 22.2% NLC India 17,490 6.5% 3,522 20.1% 7.4% 12.2% Adani Green Energy 12,928 4.8% 1,652 12.8% 7.1% 32.9% NHPC 11,615 4.3% 3,766 32.4% 4.6% 3.8% Vedanta Power 5,453 2.0% −1,713 -31.4% -28.9% – SJVN 4,528 1.7% 642 14.2% 6.7% 12.8% Nava 4,291 1.6% 787 18.3% 11.1% 11.0% NTPC Green Energy 2,858 1.1% 523 18.3% 2.9% – Acme Solar Holdings 2,023 0.7% 499 24.7% 6.4% – Clean Max Enviro Energy Solutions 1,913 0.7% 94 4.9% 5.2% – Juniper Green Energy 805 0.3% 40 5.0% – – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 12 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "0 of 11 companies with a figure hold more cash than debt; median debt is 2.21× equity. Most stretched: NTPC Green Energy, with net debt 11.8× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE NTPC 1.29× 4.8× 9.2% 13.9% Adani Green Energy 5.20× 9.3× 7.1% 8.7% JSW Energy 2.21× 7.1× 7.2% 6.3% NHPC 1.31× 9.6× 4.6% 9.9% NTPC Green Energy 1.54× 11.8× 2.9% 2.8% NLC India 1.20× 4.8× 7.4% 16.6% Acme Solar Holdings 3.17× 9.4× 6.4% 9.1% SJVN 2.23× 9.3× 6.7% 6.6% Nava 0.32× 0.1× 11.1% 10.2% Clean Max Enviro Energy Solutions 3.56× 9.9× 5.2% 4.1% Vedanta Power 3.01× 5.6× -28.9% -88.4% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 12 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Demand rose 11% in November: demand, renewables and storage drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Demand More units sold November +11% Renewables New capacity Adani Green +24% Storage New contracts Adani Green 6.63 GWh Hydro New projects Subansiri Lower"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "NTPC said much of its FY27 capacity is back-ended; Adani Green kept its 50 GW goal.",
+     "text": "Company What management said When NTPC Group capacity 91,506 MW; more than 37 GW under construction; much of FY27's additions due in Oct–Mar. Results call, 31 Oct 2026 Adani Green On track for 50 GW by 2030; energy sold +32% in Apr–Sep. Results, Oct 2026 JSW Energy Installed capacity above 15 GW; 1.7 GW added in Apr–Sep, 1.4 GW of it renewable; aims for about 30 GW by 2030. Results, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 35.4×, median P/B 2.62×, median EV/EBITDA 13.7×. Lowest P/B: NLC India (1.35×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield NTPC 10.3× 1.44× 9.0× 2.89% Adani Green Energy 104.0× 9.03× 21.1× 0.00% JSW Energy 38.1× 2.35× 13.7× 0.41% NHPC 18.2× 1.80× 16.9× 2.09% NTPC Green Energy 104.3× 3.53× – 0.00% NLC India 8.1× 1.35× 8.5× 2.38% Acme Solar Holdings 35.4× 2.90× 15.5× 0.05% SJVN 21.6× 1.43× 11.8× 2.82% Nava 16.2× 1.64× 7.5× 1.01% Clean Max Enviro Energy Solutions 75.6× 3.08× 15.6× 0.00% Juniper Green Energy 335.1× 3.96× – 0.00% Vedanta Power – 6.94× – 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 11.7% (−0.00 pts in a year) and domestic institutions 17.1% (+2.19 pts); promoters hold 61.5%.",
+     "text": "Over the year, foreign investors added most at NHPC (+3.12 pts); cut most at JSW Energy (−1.22 pts); domestic institutions added most at Acme Solar Holdings (+11.07 pts). Company Promoter Change Foreign Change Domestic Change NTPC 51.10% 0.00 pts 15.79% −0.61 pts 29.87% +0.93 pts Adani Green Energy 62.44% 0.00 pts 11.33% +0.04 pts 5.29% +2.31 pts JSW Energy 66.53% −2.73 pts 10.91% −1.22 pts 16.71% +5.15 pts NHPC 61.39% −6.01 pts 13.17% +3.12 pts 14.27% +3.72 pts NTPC Green Energy 89.01% 0.00 pts 1.58% −0.21 pts 5.29% +0.65 pts NLC India 69.47% −2.73 pts 4.61% +1.37 pts 13.64% −0.21 pts Acme Solar Holdings 71.40% −12.01 pts 6.44% +0.87 pts 17.46% +11.07 pts SJVN 81.85% 0.00 pts 2.66% +0.11 pts 3.80% −0.52 pts Nava 50.03% −0.10 pts 9.74% −0.63 pts 0.47% 0.00 pts Clean Max Enviro Energy Solutions 49.28% – 13.88% – 19.44% – Juniper Green Energy 85.94% – 2.91% – 9.53% – Vedanta Power 56.38% – 6.80% – 10.72% – Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 84% of the group's ₹8.74 lakh Cr; NTPC alone holds 36%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year NTPC 3,10,681 35.6% ₹1,87,385 Cr Adani Green Energy 1,90,545 21.8% ₹12,928 Cr JSW Energy 89,556 10.3% ₹18,901 Cr NHPC 77,427 8.9% ₹11,615 Cr NTPC Green Energy 67,621 7.7% ₹2,858 Cr NLC India 31,134 3.6% ₹17,490 Cr Acme Solar Holdings 28,406 3.3% ₹2,023 Cr SJVN 20,907 2.4% ₹4,528 Cr Nava 15,455 1.8% ₹4,291 Cr Clean Max Enviro Energy Solutions 14,870 1.7% ₹1,913 Cr Juniper Green Energy 13,558 1.6% ₹805 Cr Vedanta Power 13,362 1.5% ₹5,453 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 12 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.2%; over a year −2.5%, against +6.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high NTPC −4.6% −6.4% −2.5% −22.7% Adani Green Energy −18.2% −8.8% +19.7% −29.1% JSW Energy −6.5% −7.0% +7.9% −20.9% NHPC −2.6% +2.1% +2.4% −11.3% NTPC Green Energy −2.6% −7.5% −9.3% −33.1% NLC India −5.0% −15.8% −3.2% −42.1% Acme Solar Holdings −1.9% +0.6% +84.6% −15.7% SJVN −6.5% −18.3% −24.5% −40.1% Nava +0.2% −1.1% −3.9% −26.2% Clean Max Enviro Energy Solutions +0.9% −11.5% – −17.5% Juniper Green Energy −7.0% −9.8% – −16.3% Vedanta Power −2.1% +1.9% – −34.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 12 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "NTPC ₹3,10,681 Cr Largest power generator; state-owned Jul–Sep 2026: revenue ₹54,270 Cr ( +21.2% ), operating profit ₹15,627 Cr ( +21.9% ), net profit ₹7,030 Cr ( +38.7% ). P/E 10.3×, ROE 13.9%, debt/equity 1.29, 1 year −2.5% . Open the company report Adani Green Energy ₹1,90,545 Cr Solar and wind power Jul–Sep 2026: revenue ₹4,258 Cr ( +41.6% ), operating profit ₹3,797 Cr ( +45.9% ), net profit ₹673 Cr ( +15.4% ). P/E 104.0×, ROE 8.7%, debt/equity 5.20, 1 year +19.7% . Open the company report JSW Energy ₹89,556 Cr Thermal, hydro and renewables Jul–Sep 2026: revenue ₹6,368 Cr ( +23.0% ), operating profit ₹3,618 Cr ( +20.7% ), net profit ₹1,056 Cr ( +49.9% ). P/E 38.1×, ROE 6.3%, debt/equity 2.21, 1 year +7.9% . Open the company report NHPC ₹77,427 Cr Hydropower; state-owned Jul–Sep 2026: revenue ₹4,483 Cr ( +33.2% ), operating profit ₹2,876 Cr ( +41.9% ), net profit ₹1,549 Cr ( +51.7% ). P/E 18.2×, ROE 9.9%, debt/equity 1.31, 1 year +2.4% . Open the company report NTPC Green Energy ₹67,621 Cr Renewables (NTPC group) Jul–Sep 2026: revenue ₹938 Cr ( +53.2% ), operating profit ₹830 Cr ( +56.7% ), net profit ₹137 Cr ( +57.0% ). P/E 104.3×, ROE 2.8%, debt/equity 1.54, 1 year −9.3% . Open the company report NLC India ₹31,134 Cr Lignite mining and power; state-owned Jul–Sep 2026: revenue ₹4,732 Cr ( +13.3% ), operating profit ₹1,368 Cr ( −2.3% ), net profit ₹1,381 Cr ( +107.6% ). P/E 8.1×, ROE 16.6%, debt/equity 1.20, 1 year −3.2% . Open the company report Acme Solar Holdings ₹28,406 Cr Solar and hybrid power Jul–Sep 2026: revenue ₹887 Cr ( +89.6% ), operating profit ₹753 Cr ( +88.3% ), net profit ₹268 Cr ( +133.2% ). P/E 35.4×, ROE 9.1%, debt/equity 3.17, 1 year +84.6% . Open the company report SJVN ₹20,907 Cr Hydropower; state-owned Jul–Sep 2026: revenue ₹2,244 Cr ( +117.4% ), operating profit ₹1,585 Cr ( +84.3% ), net profit ₹657 Cr ( +113.5% ). P/E 21.6×, ROE 6.6%, debt/equity 2.23, 1 year −24.5% . Open the company report Nava ₹15,455 Cr Power and ferro alloys Jul–Sep 2026: revenue ₹1,252 Cr ( +29.9% ), operating profit ₹478 Cr ( +51.5% ), net profit ₹315 Cr ( +143.6% ). P/E 16.2×, ROE 10.2%, debt/equity 0.32, 1 year −3.9% . Open the company report Clean Max Enviro Energy Solutions ₹14,870 Cr Renewables for companies P/E 75.6×, ROE 4.1%, debt/equity 3.56, 1 year –. Open the company report Juniper Green Energy ₹13,558 Cr Renewables (Juniper Green Energy) P/E 335.1×, ROE –, debt/equity –, 1 year –. Open the company report Vedanta Power ₹13,362 Cr Power (Vedanta Power) P/E –, ROE -88.4%, debt/equity 3.01, 1 year –. Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Delays in transmission, weak rainfall and late payments would show first.",
+     "text": "Risk Most exposed Why Transmission delays Companies here Capacity commissioned against plan Rainfall Companies here Hydro generation Discom payments Companies here Receivables Coal supply Companies here Coal stocks at plants"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Renewables and storage look strongest; coal and hydro depend on demand and rain.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Coal Demand, plant use Coal supply PLF Renewables Capacity additions Transmission delays GW commissioned Hydro New projects Rainfall Generation Storage Government support Battery costs GWh contracted Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: monthly power demand data; Oct–Dec results by 14 Feb 2027.",
+     "text": "1 Jan 2027 December power demand · Ministry of Power Demand. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did generators' profits jump? Higher demand, coal plants running harder and new capacity; SJVN also booked income for earlier periods. How fast are renewables growing? India added 28.78 GW in Apr–Oct 2026; Adani Green's capacity rose 24% to 20.76 GW. What is PLF? How much a plant produced against its maximum; NTPC's coal plants ran at 75.11%."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "PLF Plant load factor: how much a power plant produced against what it could produce running all the time. Operational capacity Capacity that is built and generating, not just contracted or under construction."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 12 companies of the 33 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Power MNRE CEA PIB Company results for Jul–Sep 2026: NTPC, Adani Green, JSW Energy, NHPC, SJVN FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
