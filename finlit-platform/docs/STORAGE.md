@@ -137,6 +137,14 @@ Every change to what the server keeps is written here: what changed, what was re
 | The image: `docs/learn-deep/unlisted/` copied to `/app/finlit/unlisted/files/` (Dockerfile) | one folder of small JSON files (now only its README) | the image | remove the Dockerfile line |
 | TRAI's release PDF (about 6 MB), and since task #797 GI Council's (450 KB) and FADA's (740 KB) | streamed to a temporary file while it is read (the first 6 pages), deleted when the read ends; never kept in Redis | the jobs container's temporary folder, for seconds | nothing to undo |
 
+**18 Dec 2026, task #821** (FinLit AI plan D9, the learning loop; migration 302):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ai_learning_gap`: counts of missed questions by bank id, kind of miss, reason and Learn document; never a member's words | new table; measured locally: 1,000 votes on 10 different questions made 46 rows (one per bank question, reason and document); a few thousand rows a year at most | the database | drop the table and remove migration 302 with the PR |
+| `ai_learning_mark`: how far the votes have been read | new table, 1 row | the database | as above |
+| `ask_check_runs` constraint: the question set "members" allowed | the check constraint recreated with one more value; no rows changed | the database | recreate it without 'members' |
+
 **18 Dec 2026, the server's RAM** (the server swapped every minute: 157 to 274 MB of RAM free, 1.6 GB of swap used, compressed swap `zram0` 950 of 953 MB full, the disk busy 85 to 99%, a page's first byte 13.2 s; measured with `/api/jobs/status` and the owner's read-only commands at 08:40 to 09:20 IST):
 
 | What | Done | Where it is now | Undo |
@@ -151,10 +159,18 @@ Every change to what the server keeps is written here: what changed, what was re
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
+| `ai_coverage_runs` (migration 303, task #823): the FinLit AI coverage table once a month (summary and the checks of each data family; no member data) | new table; one row a month of about 10 KB: about 120 KB a year; never pruned | the database | drop the table and the job |
 | `filing_feed_seen` (migration 272): each announcement once per source (FinEdge, the platform, FinLit's store) with its exchange time and when it was first seen; no text, no member data | new table; about 120 bytes a row; roughly 1,000 to 3,000 announcements a day for each source answering (three until FinEdge ends, then two): about 110 to 170 MB a year (estimate, measured live from the first evening); never pruned by the job (a prune, after a verified copy, is the team's decision) | the database | drop the table and the job |
 | `filing_feed_daily` (migration 272): one row per day and source with the counts, delays and status | new table; three rows a day, kept | the database | drop the table |
 | `flows_meta` key `filing-feed:last` | the last run's summary | the database | delete the row |
 | `feature_flags` row `filing_feed_fill` (off) and, once on, the filings NSE lists that FinLit had not stored, added to `feed_items` as exchange filings | one row; then the missing filings only (de-duplicated by link) | the database | switch it off; the added rows are ordinary filings (source "Exchange filing") |
+
+**18 Dec 2026, task #793** (FinLit AI plan C5, a line for every filing: five new nullable columns on `feed_items` and one partial index, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `feed_items.line`, `line_kind`, `line_rules`, `line_from_lead`, `line_at` (migration 278): each exchange filing's one-line summary and kind, made by rules | new nullable columns (adding them rewrites no row); then about 120 bytes a filing as the job fills them (estimate; the table's size is read in Console > Storage) | the database | drop the columns |
+| `feed_items_line_todo_idx`: the filings still without a line | a partial index, built at the migration like migration 237's `feed_kind_newest_idx` (writes to `feed_items` wait while it builds; the deploy runs in its window); it shrinks to nothing once the backlog is done | the database | drop the index |
 
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
 
@@ -174,11 +190,19 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `ai_member_facts` (migration `276_ai_member_facts.sql`): the facts a member asked FinLit AI to remember, in their own words (at most 30 of 200 characters per member), shown and editable in Account > FinLit AI | new table; at most about 7 KB per member; deleted with the account (`ON DELETE CASCADE`) and by the member (one, or all). Size on the live database not measured yet (empty at deploy) | the database | `DROP TABLE ai_member_facts` (the members' facts go; take a copy first with `pg_dump -t ai_member_facts` and check its checksum) |
 
+**18 Dec 2026, task #826** (FinLit AI plan A9, official alternate data: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `alt_point` (migration `308_alt_data.sql`): one value per series and month (GST collections, vehicle registrations, mutual fund flows) with its official link and date; a revised value adds a row and marks the old one superseded | new table; about 15 series x 12 months a year, a few hundred rows a year (kilobytes); a first live run stored 78 | the database | `DROP TABLE alt_point` and revert the PR |
+| `alt_source` (same migration): each family's state (ok, refused with the reason, ...) and the release links already read | new table; four rows | the database | `DROP TABLE alt_source` |
+
 **18 Dec 2026, task #820** (FinLit AI plan A10, insider and SAST trades: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `insider_trade` (migration `301_insider_trades.sql`): one row per trade read from an insider-trading (Form C) or SAST (Regulation 29) filing already in `feed_items`, kept only when the form's own sum agrees; the person's name and category as filed, never a PAN, address or telephone number | new table; about 200 bytes a row with its indexes; some 100,000 rows a year (estimate: 150 to 300 such filings a day, 1 to 3 rows each; not measured on the live feed), about 40 MB a year | the database | `DROP TABLE insider_trade` and revert the PR; nothing else reads it but `/api/insider*` |
+| `world_local_lines` (migration `287_world_local_lines.sql`, task #852, FinLit AI plan F3): one row per Global Desk story (its newest version) and per official wire item: the one-liner made with no model, the model's line of the same item when it has one, and how the two compare | new table; about 400 bytes a row with its index; a few hundred rows a day (estimate, not measured: the desk is not open yet), some 50 MB a year; a story's row is replaced when its version moves; nothing is removed | the database | `DROP TABLE world_local_lines` and revert the PR; only `/api/admin/world-local` reads it (the desk never does) |
 | `insider_read` (same migration): one row per filing tried (ok, none, not a form, no text, failed with its retry date), so a file is never fetched twice | new table; one short row per filing | the database | `DROP TABLE insider_read` |
 
 **18 Dec 2026, task #845** (FinLit AI plan C4, "Since you last read" and "tell me when": three new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):

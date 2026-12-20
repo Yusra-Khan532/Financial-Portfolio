@@ -80,3 +80,12 @@ describe("task #542 follow-up: wrapping quote marks go wherever filing titles ar
     expect(unwrapQuotes("Outcome of 'the Board' meeting")).toBe("Outcome of 'the Board' meeting");
   });
 });
+
+describe("task #793 (FinLit AI plan C5): the server's line for a filing", () => {
+  it("is shown when the server made one, else the tidied title as before", () => {
+    const e = { title: "Infosys Limited has informed the Exchange about Transcript", category: "Analysts/Institutional Investor Meet/Con. Call Updates" };
+    expect(headline({ ...e, line: "Transcript of the earnings call" })).toBe("Transcript of the earnings call");
+    expect(headline({ ...e, line: "  " })).toBe(headline(e));
+    expect(headline({ ...e, line: null })).toBe(headline(e));
+  });
+});
