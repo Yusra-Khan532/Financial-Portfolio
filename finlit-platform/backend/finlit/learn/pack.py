@@ -64,5 +64,12 @@ def doc(doc_id: str, view: str = "quick") -> Optional[Dict[str, Any]]:
     return json.loads(body) if body is not None else None
 
 
+def team_doc(doc_id: str, view: str = "quick") -> Optional[Dict[str, Any]]:
+    """Task #777: the team's own analyst-written doc of the pack, never a deep report in its place (the fact builder reads this, so a deep
+    report's fact file never holds the report's own text: a figure is traced to the team's text and FinLit's data, not to itself)."""
+    body = _index().get((doc_id, view))
+    return json.loads(body) if body is not None else None
+
+
 def keys() -> Tuple[Tuple[str, str], ...]:
     return tuple(_index().keys())
