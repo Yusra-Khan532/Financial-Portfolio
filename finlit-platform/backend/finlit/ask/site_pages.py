@@ -280,6 +280,7 @@ BY_KEY: Dict[str, Page] = {p.key: p for p in PAGES}
 # Website routes no page above reads, each with why FinLit AI does not need it (tests/test_ask_614.py): the member's own account and settings,
 # admin and job routes, a file or an export, a lookup another FinLit AI tool already makes, or a page with no data of its own.
 NOT_READ: Dict[str, str] = {
+    "research/data|research/data/:slug": "FinLit's monthly data stories (task #787): a table worked out once a month from the stored company figures FinLit AI already reads through the screener; the page, its CSV and its Markdown copy carry the story itself",
     "login|forgot-password|reset-password|verify-email|unsubscribe|account|account/:tab|admin|admin/login|admin/feedback|console": "the member's account or the team's console",
     "plans|faq|services|about|contact|feedback|why-we-exist|mcp|browser-extension|legal/:doc|status|leadership-label|tools|premium|my-investments|research|calculators|methodology":
         "the site's own information and menu pages (Research is the menu of research tools; Calculators and Methodology, task #665, list the calculators and the method pages), no market data of their own",

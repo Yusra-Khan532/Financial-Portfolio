@@ -95,6 +95,8 @@ const TimelineRedirect = lazy(() => import("./newsFilings/NewsFilingsPage").then
 // task #535: the FinLit News Journal (world and market news written by the team, beside the live exchange feed)
 const NewsJournalPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPage })));
 const NewsJournalPostPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPostPage })));
+const DataStoriesPage = lazy(() => import("./datastory/DataStory").then((m) => ({ default: m.DataStoriesPage })));   // task #787: FinLit's monthly data stories
+const DataStoryPage = lazy(() => import("./datastory/DataStory").then((m) => ({ default: m.DataStoryPage })));
 const WorldSourcesPage = lazy(() => import("./pages/WorldSources").then((m) => ({ default: m.WorldSourcesPage })));   // Global Desk Part 0 (docs/WORLD.md)
 const WorldDriversPage = lazy(() => import("./pages/WorldDrivers").then((m) => ({ default: m.WorldDriversPage })));   // Global Desk Part 9 (docs/WORLD.md, task #580)
 const WorldGaugesPage = lazy(() => import("./pages/WorldGauges").then((m) => ({ default: m.WorldGaugesPage })));   // Global Desk Part 26 (task #581)
@@ -191,6 +193,8 @@ export default function App() {
             <Route path="reverse-valuation" element={<ReverseValuationPage />} />
             <Route path="outlook" element={<OutlookIndexPage />} />
             <Route path="outlook/:symbol" element={<OutlookPage />} />
+            <Route path="research/data" element={<DataStoriesPage />} />
+            <Route path="research/data/:slug" element={<DataStoryPage />} />
             <Route path="research/stress-lab" element={<StressLabIndexPage />} />
             <Route path="superinvestors" element={<SuperinvestorsPage />} />
             <Route path="discover/*" element={<DiscoveryPage />} />

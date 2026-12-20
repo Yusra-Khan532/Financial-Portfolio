@@ -228,6 +228,15 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         if seo.JOURNAL_POST.match(p):   # task #535: a News Journal post, only while it is published
             post = await newsjournal.published_for_seo(request.app.state.store.pool, p.rsplit("/", 1)[1])
             return seo.render_journal_post(base, post) if post else seo.not_found(base)
+        if p == seo.DATA_STORIES or seo.DATA_STORY.match(p):   # task #787: the data stories; a story's figures are read once and kept (finlit/datastory.py)
+            from . import datastory
+            if p == seo.DATA_STORIES:
+                return seo.render_data_stories(base, await datastory.read_days(request.app.state.store))
+            story = datastory.BY_SLUG.get(p.rsplit("/", 1)[1])
+            got = await datastory.figures(request.app.state.store, story) if story else None
+            if story is None:
+                return seo.not_found(base)
+            return seo.render_data_story(base, story, *got) if got else None    # no stored figures yet: the plain app, which says so
         if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
             from .learn.site import seo_page
             return await seo_page(request, base, p)
@@ -303,9 +312,14 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                     ipos = tuple((r["ig_id"], r["day"]) for r in await conn.fetch("SELECT ig_id, COALESCE(listing_date, close_date, open_date) AS day FROM ipo_gmp ORDER BY ig_id"))
             except Exception:   # nosec B110 - no IPO table yet: the sitemap just leaves IPOs out
                 ipos = ()
+            try:                # task #787: the data stories, dated by the day their figures were read
+                from . import datastory
+                stories = await datastory.read_days(request.app.state.store)
+            except Exception:   # nosec B110 - no data story table yet: the sitemap just leaves them out
+                stories = None
             from .learn.site import sitemap_paths
             body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["updated_at"].date() if r["updated_at"] else None) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos)
+                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories)
             try:
                 await redis.set(seo.SITEMAP_KEY, body, ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time
