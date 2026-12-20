@@ -1,0 +1,22 @@
+/* Task #831 (FinLit AI D10): the morning brief page (pages/Brief.tsx). Site tokens only, so light and dark both follow the theme. */
+.brf { display: grid; gap: 16px; }
+.brf-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.brf-days { display: flex; flex-wrap: wrap; gap: 6px; }
+.brf-days button { min-height: 36px; padding: 0 12px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s1); color: var(--text);
+  font: 500 var(--fs-13) var(--sans); cursor: pointer; }
+.brf-days button[aria-pressed="true"] { border-color: var(--gold); background: var(--s2); }
+.brf-days button:focus-visible, .brf a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.brf-grp { display: grid; gap: 8px; --ui-fs-h3: var(--fs-16); }   /* the 16px group title, set on the h3 role token (task #310's heading rule) */
+.brf-grp h2 { margin: 0; font: 600 var(--ui-fs-h3) var(--sans); color: var(--text); }
+.brf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.brf-i { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); min-width: 0; }
+.brf-i.is-trend { border-color: var(--gold); }
+.brf-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: var(--fs-14); color: var(--text); }
+.brf-h a { color: var(--text); font-weight: 600; text-decoration: none; }
+.brf-h a:hover { text-decoration: underline; }
+.brf-k { font-size: var(--fs-12); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.brf-t { margin: 0; font-size: var(--fs-14); color: var(--text); overflow-wrap: anywhere; }
+.brf-f { margin: 0; font: 600 var(--fs-14) var(--sans); color: var(--text); overflow-wrap: anywhere; }
+.brf-s { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: var(--fs-13); color: var(--muted); }
+.brf-s a { color: var(--muted); }
+.brf-note { font-size: var(--fs-13); color: var(--muted); margin: 0; }
