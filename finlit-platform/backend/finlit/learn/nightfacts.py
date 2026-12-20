@@ -24,6 +24,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional
 
 from .. import jsonx
+from ..screener import trading
 from . import figures, groups, measures, tree
 
 log = logging.getLogger(__name__)
@@ -101,8 +102,8 @@ def split_of(rows: List[Dict[str, Any]], g: Dict[str, Any], cls: Dict[str, Dict[
 async def build(conn, d: Dict[str, Any], top: int = TOP) -> Optional[Dict[str, Any]]:
     """One doc's facts from the database, or None when FinLit holds no company of its group."""
     g = groups.of(d)
-    cond, args = groups.where(g)
-    rows = [dict(r) for r in await conn.fetch(figures.ROWS_SQL.format(where=cond), *args)]
+    cond, args = groups.where(g, first=2)      # $1 is the not-trading grace, as in figures.compute (task #789)
+    rows = [dict(r) for r in await conn.fetch(figures.ROWS_SQL.format(where=cond), trading.GRACE_DAYS, *args)]
     if not rows:
         return None
     rows.sort(key=lambda r: -(_n(r.get("market_cap")) or 0))

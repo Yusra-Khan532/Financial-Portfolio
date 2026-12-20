@@ -24,6 +24,7 @@ frontend/node_modules
 node_modules
 
 frontend/dist-guard-*/
+frontend/dist-axe*/
 frontend/.layout-guard/
 frontend/dist-width-guard/
 frontend/.width-guard/
