@@ -81,8 +81,8 @@ FAMILIES: Tuple[Family, ...] = (
     Family("funds", "Mutual funds", ("mf_schemes", "mf_history", "mf_holdings"), ("search_funds", "get_fund_details"), ("mf", "portfolios", "score-mf")),
     Family("etfs", "ETFs", ("etf_funds", "etf_history"), ("list_etfs", "get_etf"), ("etf",)),
     Family("ipos", "IPOs", ("ipos", "ipo_gmp"), ("get_ipo_calendar",), ("ipo-gmp", "ipo-prices")),
-    Family("member", "The member's own data (portfolio, funds, watchlists)", ("user_companies", "mf_holding_lots"),
-           ("get_my_portfolio", "get_my_funds", "get_my_watchlists"), (), doc=PRIVATE,
+    Family("member", "The member's own data (portfolio, funds, watchlists, past FinLit AI questions)", ("user_companies", "mf_holding_lots", "ai_question_memory"),
+           ("get_my_portfolio", "get_my_funds", "get_my_watchlists", "get_my_past_chats"), (), doc=PRIVATE,
            note="Private: never in a shared document; changed by the member, not by a job."),
 )
 
