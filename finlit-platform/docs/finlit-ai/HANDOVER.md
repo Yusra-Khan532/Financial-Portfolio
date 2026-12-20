@@ -99,11 +99,7 @@ includes #1770, #1744 and C2.
   adding a confirmation for a not-ready dataset switch, and verifying platform-served announcements in Monday market hours.
 - **Offload keys (`BROWSER-OFFLOAD.md`):** the fine-grained token `finlit-offload-dispatch` (this repo, Actions read/write, expires
   21 Dec 2027) and a fresh 64-character OFFLOAD_SECRET are set in GitHub Actions and in `/opt/finlit/.env.aws` (backup
-  `.env.aws.bak-20261221`, checksum matched; checked by name and length only). **21 Dec 21:30-23:00 IST, one step at a time:**
-  add `FINEDGE_ROUTE=platform`, then `deploy.sh restart app` (no visitor gap; site-api is in the app container), then once
-  `/api/jobs/status` shows no long job, `deploy.sh jobs force`. Then check Console > Data health > Offloaded work shows both keys set.
-  Then copy the FinEdge export off the server with a sha256 manifest (C2's steps 4-5 on #899). Browser prompts: `BROWSER-OFFLOAD.md`,
-  `BROWSER-CUTOVER.md`.
+  `.env.aws.bak-20261221`, checksum matched; checked by name and length only). **Done the same night (the owner asked to do it at once; 01:00 IST, no job running):** `FINEDGE_ROUTE=platform` added (backup `.env.aws.bak-21dec`), `deploy.sh restart app` (in place, about 45 s held), `deploy.sh jobs force`; Console > Data health > Offloaded work reads both keys "set". The FinEdge export (642 MB, 128 files) is copied to the backup server `~/finedge_capture_20261221/`, sha256 ALL-MATCH (docs/STORAGE.md, 21 Dec). The first full offload is due 21 Dec from 23:00 IST (tonight's reduced results were already in). The earlier scheduled GitHub runs all failed with "not-set-up secret=0" (no secret then). Browser prompts: `BROWSER-OFFLOAD.md`, `BROWSER-CUTOVER.md`, `BROWSER-AFTER-RESTART.md`.
 - **Main red at 00:00 IST:** test_fpi_sectors (date-driven) → #1915 merged by hand (232aa20). Every older main run was cancelled.
   Module-load date flakes (test_seo_next_results663, test_ask_whatsnew) → B7's #1917. The other 11 date constants were audited as safe.
   A PR that failed only on these needs main merged in, not a re-run.

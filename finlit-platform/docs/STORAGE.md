@@ -285,6 +285,17 @@ Where that server is (measured 13 Dec 2026, task #700): the FinData server, like
 |---|---|---|---|
 | The linked WhatsApp session of FinLit's own number (WAHA's login keys for that one number; a few MB). Members' data is not in it: their opt-ins and the message log are in Postgres (`whatsapp_links`, `whatsapp_log`, migration 309; the log is pruned after 30 days by the `whatsapp-send` job). | The `waha` container keeps the session here so a restart or deploy does not need a new QR scan. Losing it only means scanning the QR again in Console > WhatsApp. | named volume `finlit_waha_sessions`, mounted at `/app/.sessions` in `waha` only | Console > WhatsApp > Log out; remove `whatsapp` from `COMPOSE_PROFILES`; `docker compose ... stop waha`; then, after a copy (`docker run --rm -v finlit_waha_sessions:/s -v /opt/finlit/backups:/b alpine tar czf /b/waha_sessions.tgz -C /s .` and its checksum), `docker volume rm finlit_waha_sessions` |
 
+**21 Dec 2026, 00:30 to 01:20 IST, task #899 (FinEdge ended) and the offload keys** (settings added and one copy made off the server; nothing removed; the owner ran each command in the server window and the result was read before the next; restarts done at 01:00 IST with no job running, the owner's exception to the 21:30-23:00 gap for that night):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `/opt/finlit/.env.aws` | backups first: `.env.aws.bak-20261221` (before the offload keys) and `.env.aws.bak-21dec` (before FINEDGE_ROUTE), each with a matching sha256. Added `OFFLOAD_GH_TOKEN` (93 characters), `OFFLOAD_SECRET` (a new random 64-character value, the same as the GitHub Actions secret, checked different from the token) and `FINEDGE_ROUTE=platform` (line 123). Checked by name and length only; no value was shown | the server's settings file; the two backups beside it | `sudo cp -p /opt/finlit/.env.aws.bak-21dec /opt/finlit/.env.aws` (or `.bak-20261221`), then `deploy.sh restart app` and `deploy.sh jobs force` |
+| Website and jobs read the new settings | `deploy.sh restart app` (only 350 MB free, under the 400 MB `app-b` needs, so app restarted in place; Caddy held requests about 45 s, `/api/health` ok) and `deploy.sh jobs force` (no job running; the supervisor started 19:30 UTC). Console > Data health > Offloaded work then read both keys "set" | running containers | the undo above |
+| The FinEdge export (`/data/exports/finedge_capture` in the `scores_export` volume: 642 MB, 128 files) | copied to the backup server (the FinData server, `ubuntu@54.66.237.222`) into `~/finedge_capture_20261221/` (outside `/srv/finlit-backups`, so the dump pruning never touches it), with the manifest `~/finedge_capture.sha256` (128 lines, made on the live server). There, `sha256sum -c` printed ALL-MATCH (642 MB, 128 files). The original stays on the live server | both servers; the manifest in `/home/ubuntu/finedge_capture.sha256` on the live server and beside the copy | nothing to undo; the copy can be removed there only by the owner's decision |
+| Console > Data source: Announcements | Shadow → FinLit Data (00:43 IST, the switch log has the row); the other 17 datasets unchanged | Redis/database switch rows | Undo on the switch-log row |
+
+The stored copy of FinEdge's answers (`finedge_raw`) is inside the database, so it is also in every nightly dump on the backup server (the newest there: 20 Dec 18:54 IST).
+
 **13 Dec 2026, task #682** (a new Docker volume; nothing removed or moved; created at the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
