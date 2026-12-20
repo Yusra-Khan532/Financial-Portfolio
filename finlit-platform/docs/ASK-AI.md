@@ -146,7 +146,7 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
 | Rung | What answers | When |
 |---|---|---|
 | 1 `engine` | the engine the Console's switch chose | always first |
-| 2 `standin` / `retry` | the next engine of the fallback order (`ask/engine.py` `answer()`); with no stand-in, a passing fault (busy, connection, timeout, 5xx) is asked once more on the same engine after 1.5 s | a provider error, a refusal with no text, an empty answer, a deadline with no text, and a failure **after the first words** (the half answer is cleared with `replace ""` and the stand-in writes it whole). Nothing new starts after 50 s (`STANDIN_BY`) |
+| 2 `standin` / `retry` | the next engine of the fallback order (`ask/engine.py` `answer()`); with no stand-in, a passing fault (busy, connection, timeout, 5xx) is asked once more on the same engine after 1.5 s | a provider error, a refusal with no text, an empty answer, a deadline with no text, a reply that is **only a working note, a plan or a timeout message** (task #866, reason `working_note`), and a failure **after the first words** (the half answer is cleared with `replace ""` and the stand-in writes it whole). Nothing new starts after 50 s (`STANDIN_BY`) |
 | 3 `data` | an answer **without any model** from FinLit's own data: the B3 answer cards when they are in (`ladder.card_hook`), else the figures this answer already read (company cards: name, sector, price, 52-week range, key figures with their periods, returns, FinLit Prism on a plan that has it; FinLit Learn pieces with their cite and link), else quick reads made now (the companies named, Learn's pieces on the question's words; no outside API), all within 12 s | every engine failed, or rung 2 had no time |
 | 4 `have` | "what FinLit has on this": FinLit holds no figure that answers it, why that can be, nothing guessed, and the FinLit pages with the nearest figures (the companies named, the pages the question's words point to, Learn) | rung 3 found nothing to show |
 | `none` | a real dead end | the scorecard's target is 0 |
@@ -178,6 +178,29 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
   "Ask again"; an answer from FinLit's data carries the line "From FinLit's data · no written answer". The Prism card summary shows a fallback as its
   card's own summary with the reason (never "Written by FinLit AI").
 - Tests: `backend/tests/test_ask_771.py` (every gap), `frontend/src/components/AssistantNeverDeadEnd771.test.tsx`.
+
+### Never a working note or planning text (task #866, 20 Dec 2026)
+
+Seen in the owner's Multibagg and FinLit member run of 20 Dec 2026 (M6): Q5 and Q6 ended with only a note the model wrote to itself ("SBI's
+presentation search timed out"), and Q3 kept planning text in the answer ("One last web search ..."). `backend/finlit/ask/notes.py` (pure, no
+model) sorts each sentence into a **note** (a plan of a retrieval step: "Let me search ...", "I'll now check ...", "One last web search ...",
+"Searching the filings..."; or a tool's timeout or failure: "... search timed out", "the PDF link returned nothing"), **narration** (the model
+telling its own past steps: "I found ...", "I couldn't find ...") or substance. Answer framing such as "Let's look at three ratios" or "Let me
+explain" is kept, and so is a market fact ("NSE's website timed out on 24 Feb 2021"); table rows, "Sources:" lines and FinLit's own markers are
+never touched.
+
+- **Only a note** (`only_note`: a note or narration, and fewer than 12 words of substance, or fewer than 25 with no figure): `engine.no_answer`
+  returns `working_note`, so the reply is a dead end and falls down the ladder like an empty answer: the stand-in engine, then FinLit's own data
+  (the B3 cards, the figures read), then "what FinLit has on this". Its words are cleared from the panel. A growth or not-disclosed rewrite that
+  is only a note keeps the first answer.
+- **A plan in a whole answer** (`cut`): the note sentences are cut, the rest of each line kept in order, and the answer replaced (`replace`).
+  Counted apart in `ask:failed:<day>` as `notes_cut` (sentences) and `notes_cut_answers`, without raising `total` (not a failure).
+- **The drill** counts drill answers that still hold a note (`workingNotes`, target 0; one that is only a note is rung `none`). The **Answer
+  check** takes 50 points off an answer that holds one ("holds a working note or planning text").
+- **The scorecard's Unanswered row** shows "Working notes (target 0 shown)": replies that fell to the next rung, sentences cut, and the drill's
+  count (`numbers.workingNotes`); a drill answer that still held a note makes the row `short`.
+- Tests: `backend/tests/test_working_notes_866.py` (the M6 replies, real answers never taken for notes, the stand-in and FinLit's data
+  answering through `POST /api/ask`, the cut and its count, the drill, the Answer check, the scorecard).
 
 ## AI modes: outside, local or off (task #794, FinLit AI plan F2, docs/finlit-ai/NO-API.md "The switch")
 
@@ -314,11 +337,12 @@ important information in the market." The model is unchanged (the founder's choi
 - **Matching** (`memory.match`, no model). Only for a signed-in Silver or Gold member who remembers (`prefs.aiMemory`) and has a question kept
   between 1 hour and 30 days ago: one cheap read (`memory.has_recent`) decides; anyone else is answered exactly as before. Then the subject is
   worked out once (`api.subject_of`, the same steps as before, reused for the answer) and `memory.topic_of` gives the topic. **Strong:** the same
-  topic key, asked 1 hour to 30 days ago. **Weak:** the same subject (a company, fund, ETF or sector; not "all funds" or "the market") with another
-  intent: the figures block, no "said before". **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
+  topic key, asked 1 hour to 30 days ago. **Another question on the subject** (the same company, fund, ETF or sector with another intent: asked
+  about the price, now about FinLit Prism or EPS) gets **no** since block since task #867 (the owner's member run of 20 Dec 2026: such a line opened
+  answers it had nothing to do with); it is counted as `weak_other_question`. **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
   administrator's "view as", or when the newest question on the subject is under an hour old (the member has just read it). Every miss and hit is
-  counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`) and
-  `ask:memory:hit:<day>` (`strong`, `weak`), kept 120 days.
+  counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`,
+  `weak_other_question`) and `ask:memory:hit:<day>` (`strong`; `weak` before task #867), kept 120 days.
 - **What changed** (`memory.diff`, deterministic): the price before and after (₹ and % change, both dates; a price older than the one compared is
   never a change); FinLit Prism when it moved 1 point or more, a new label, each part that moved 1 point or more, and "FinLit updated the Prism
   formula on …" when both model versions are known and differ (the company card does not carry the version, so this shows only when a tool
@@ -1203,6 +1227,37 @@ text and table, the India economy page's JSON, the company routes' values in the
 not get a card (advice, why, outlook, another country, a filing period, a question the docs do not answer as asked) got none; (3) each card of the
 bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
 questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
+
+## The Answer check and the correctness test without a grader model (task #833, FinLit AI plan F3, rows 13-14 of docs/finlit-ai/NO-API.md)
+
+When no grader model can be asked (no key at all), the Answer check's graded part is given by code (`finlit/ask/graders_local.py`), never left
+out: direct (the first line carries the question's words or a figure), specific (figure lines with a source mark and a date), clear (no
+paragraph-long lead or point, a length in reason), and for the question bank its rules grade from its own code checks. Each such grade says
+`grader: "code"`, so a run graded by code is never mistaken for one graded by a model. The correctness test (task #617) judges a written right
+answer (IndFin-Bench) by its figures, read with Indian units, within the test's own tolerances: all found correct, some partial, none wrong; a
+right answer with no figure stays unjudged.
+
+## FinLit's own reports and KPI facts first (task #868, B3, 20 Dec 2026)
+
+Seen in the owner's member run of 20 Dec 2026 (M6, `docs/finlit-ai/runs/MULTIBAGG-2026-12-20.md`): asked for the combined profit of India's banks,
+FinLit AI said no combined figure exists while FinLit's own Banks report states ₹1,22,534 Cr for the 24 largest (Jul-Sep 2026); CASA, PSU bank
+NPAs, TCS and HCLTech geography and auto market shares ended without figures. The figures were on FinLit; the answer did not reach them first.
+`finlit/ask/ownreports.py`, no model and no outside service:
+
+- **The card of an industry's combined figure** (kind `sums`, from `cards.library_card`, before the doc FAQ and section cards): a question naming
+  one of the five industries with a deep Full report (banks, IT software, automobiles, cement, pharma; by the words people use: "PSU banks",
+  "IT services companies", "carmakers", "drugmakers" ...), a combined-figure word ("combined", "total", "together", "aggregate", "industry-wide")
+  and a measure the Key highlights state (profit, revenue or income, market value, loans and deposits, NPAs) gets that section's one-line answer
+  and the first bullet that states the measure with a rupee figure (NPAs a percentage), the report's own sentences, each with
+  "FinLit Learn: <industry> › Key highlights · <date>" and the link to the Full report. A question naming one company ("Ltd") gets none.
+- **The report read before the model** (`ask/api.py` prepare): a question about one of those industries that asks a combined figure, a peer table
+  ("which", "top", "compare", "fastest", "market share" ...) or one of its KPIs (CASA, GNPA, NNPA, NIM, credit cost, CRAR, attrition, deal wins,
+  geography, BFSI, EBITDA per tonne, volumes, EV share, US generics ...) reads the industry's Learn doc first (`read_finlit_page`, page
+  `learn_docs`: the sections this plan opens, the parts of the Full report that answer it and the KPI table from the companies' filings,
+  `ask/kpis.py`), shown as "Reading FinLit's own industry report", with a note to take sums, peer tables and KPI rows from it, cite the doc,
+  section and date, say which companies a sum covers, and search the web only for what it does not hold. A question naming companies but no
+  industry ("TCS and HCLTech's revenue by geography") counts when it asks a KPI and every company it names is in the same report (the companies
+  each packaged report links to); companies of two industries read no report.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
