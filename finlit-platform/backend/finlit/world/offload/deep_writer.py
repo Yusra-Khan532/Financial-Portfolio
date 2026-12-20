@@ -199,6 +199,61 @@ def attribution(text: str, slot: Dict[str, Any]) -> List[str]:
     return out
 
 
+# a claim that ranks: "the highest P/E", "the largest by value", "the lowest margin"
+TOP = re.compile(r"\b(highest|largest|biggest|most|top|best-performing|fastest|strongest|leads?|leading)\b", re.I)
+BOTTOM = re.compile(r"\b(lowest|smallest|least|weakest|slowest|worst)\b", re.I)
+
+
+def _value(h: Dict[str, Any]) -> Optional[float]:
+    m = FIG.search(h.get("text") or "")
+    if not m:
+        return None
+    v = float(m.group(3).replace(",", ""))
+    neg = (m.group(1) in ("-", "−")) or (h.get("text") or "").startswith("−") or h.get("sign") == "−"
+    return -v if neg else v
+
+
+def superlatives(text: str, slot: Dict[str, Any]) -> List[str]:
+    """A sentence that calls a company's figure the highest (or the lowest) holds the slot unless it is, among every company of that figure the
+    slot was offered (the brief's own list: the companies the table shows). Measured 20 Dec 2026: the writer called Maruti Suzuki's P/E of 31.6x
+    the highest beside TVS Motor's 53.9x, and its one-year return of -16.8% the highest."""
+    by_field: Dict[str, Dict[str, float]] = {}
+    for h in slot.get("handles") or []:
+        p = h["id"].split(".")
+        if p[0] in ("c", "r") and len(p) >= 3 and not h["id"].endswith(".name"):
+            v = _value(h)
+            if v is not None:
+                by_field.setdefault(".".join(p[2:]), {})[p[1]] = v
+    names = _names(slot)
+    out: List[str] = []
+    sentences = re.findall(r"(?:[^.!?]|[.!?](?=\d)|[.](?=[A-Za-z0-9_&-]+[.|}]))+(?:[.!?]+|$)", text or "")
+    clauses = [c for sent in sentences for c in re.split(r";|\bwhile\b|\bwhereas\b|\bbut\b|\bfollowed by\b|\bthen\b|\band\b(?=\s+[A-Za-z&{])", sent)]
+    for sent in clauses:
+        words_only = re.sub(r"\b(second|third|fourth|fifth|next|among the)\s+(highest|largest|biggest|lowest|smallest)\b", " ",
+                            HANDLE.sub(" ", sent), flags=re.I)
+        up, down = TOP.search(words_only), BOTTOM.search(words_only)
+        if not (up or down) or (up and down):
+            continue
+        for m in HANDLE.finditer(sent):
+            p = m.group(1).split(".")
+            if p[0] not in ("c", "r") or len(p) < 3 or m.group(1).endswith(".name"):
+                continue
+            field, sym = ".".join(p[2:]), p[1]
+            vals = by_field.get(field) or {}
+            if sym not in vals or len(vals) < 2:
+                continue
+            best = max(vals, key=vals.get) if up else min(vals, key=vals.get)
+            if vals[sym] != vals[best]:
+                out.append(f"calls {names.get(sym, sym)}'s {field} the {'highest' if up else 'lowest'}, but {names.get(best, best)}'s is "
+                           f"{'higher' if up else 'lower'}")
+    return out
+
+
+def capitalise(text: str) -> str:
+    """Sentences start with a capital (the 4B model wrote all in lower case)."""
+    return re.sub(r"(^|[.!?]\s+|\n\s*)([a-z])", lambda m: m.group(1) + m.group(2).upper(), text or "")
+
+
 def words(text: str) -> int:
     return len(HANDLE.sub("x", text or "").split())
 
@@ -309,8 +364,8 @@ def compute(export: Dict[str, Any], writer: Optional[Writer] = None,
                     why = ["the writer failed"]
                     continue
                 gen_s, toks, res["tokens"] = gen_s + (clock() - t1), toks + n, res["tokens"] + n
-                text, bad = bind(clean(raw), slot)
-                why = bad + check(text, slot) + attribution(text, slot)
+                text, bad = bind(capitalise(clean(raw)), slot)
+                why = bad + check(text, slot) + attribution(text, slot) + superlatives(text, slot)
                 if not why:
                     res["slots"][slot["id"]] = text
                     res["first_try" if attempt == 0 else "retried"] += 1
