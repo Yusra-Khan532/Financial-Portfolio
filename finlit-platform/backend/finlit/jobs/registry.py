@@ -681,6 +681,15 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's head-to-head set (task #566): its prompts asked through the site's own question path with the Answer check on (no "
                  "allowance used, nothing cached or remembered) and scored, only when the set changed or the last run is 7 days old (then at any hour, 30 min after the last try, while no other check is asking); each prompt's "
                  "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check"),
+        # task #807 (FinLit AI A4): one document per listed company (finlit/company_docs.py), built by code from FinLit's public data, no model;
+        # light, the night shift; resumable (the companies never built first, then the oldest)
+        Job("company-docs", ("company-docs", "--max-minutes", "25", "--limit", "400"), cls="light", priority=74, max_runtime_min=35, weight_mb=300,
+            stall_min=12, windows=(W("NIGHT", 40),), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3, probe="company-docs",
+            min_gap_min=30,
+            what="One document per listed company (task #807, FinLit AI A4): the company report of D5 (overview, results, industry measures from "
+                 "filings with their page, checked filing articles, strengths and watch-outs) built by code from FinLit's public data as a visitor "
+                 "(the same for everyone), every figure traced, no outside model; the companies never built first, then the oldest past 20 hours; "
+                 "resumable; served at /api/company-docs/<symbol>"),
         # task #811 (FinLit AI D4): the connection map (finlit/connections.py), rules over the classification and the filing passages, no model;
         # light, the night shift, once a night
         Job("connection-map", ("connection-map", "--max-minutes", "20"), cls="light", priority=75, max_runtime_min=30, weight_mb=250, stall_min=12,
@@ -745,6 +754,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "(a top-tier story only once its card is published), one line in each industry and sub-industry document the desk's active driver "
                  "rules reach (headline, outlet, date, the channel and what the rule says it tends to do), at most 3 a document a day, checked like "
                  "every Learn line; at most hourly, outside market hours and the sector job's hours; nothing while the world_desk switch is off"),
+        # FinLit AI plan A6 (task #825): each new PIB release (the official wire's pib-rss items) linked to the central scheme it names, the outlay
+        # and period only from a release that states them, a release announcing a scheme not yet listed kept for a person; database only.
+        Job("gov-schemes", ("gov-schemes", "--limit", "20000"), cls="light", priority=71, max_runtime_min=10, weight_mb=120, stall_min=8,
+            daily_at=(21, 50), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
+            what="Government schemes (plan A6, finlit/schemes.py): the PIB releases not read yet linked to the central scheme each names, outlays and "
+                 "periods only from a release that states them, new-scheme releases kept for a person (gov_schemes, /api/schemes, FinLit AI's "
+                 "get_government_schemes); every evening at 21:50 IST"),
         # FinLit AI plan F0 (task #780): every outside AI call is a row of ai_cost_log (ai/ledger.py); this sums the last 3 days per feature into
         # ai_cost_daily for Console > FinLit AI, "Outside AI by feature". One grouped INSERT, database only.
         Job("ai-cost-rollup", ("ai-cost-rollup",), cls="light", priority=73, max_runtime_min=5, weight_mb=100, stall_min=4, interval_min=60,
@@ -799,6 +815,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "per tonne; constant-currency growth, attrition; US revenue, R&D; volumes by segment, EV share), every value's quote checked on its "
                  "page and its figure found there; within a daily cap (DOC_KPIS_PER_DAY, DOC_KPIS_USD_PER_DAY); without the Anthropic key only "
                  "the statement rows; resumable"),
+        Job("kpi-registry", ("kpi-registry", "--max-minutes", "10", "--limit", "200"), cls="light", priority=63, max_runtime_min=15, weight_mb=180,
+            stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="kpi-registry", min_gap_min=30,
+            what="The Industry KPI registry's rule readers (task #887, docs/finlit-ai/UPGRADE-PLAN.md L1a): each kept results filing of a bank "
+                 "read by rules, no model, for the analytical ratios SEBI's format makes every bank print (capital adequacy, CET1, gross and net "
+                 "NPA %, return on assets), three quarters a filing, each value kept with its page and line; newest first; database only; the "
+                 "per-company tables at /api/kpi-registry; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
