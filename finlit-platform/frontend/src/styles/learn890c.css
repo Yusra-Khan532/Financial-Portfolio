@@ -1,0 +1,12 @@
+/* Task #890 (FinLit AI A14, step c): figure sources in a deep report (learn/FigureSources.tsx). The marked figure keeps the text colour with a
+   dotted underline; its number links to the list under the section. Scoped lkf- classes plus the writers' fsrc mark; the site's tokens. */
+.lk-html .fsrc { color: inherit; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
+.lk-html a.fsrc:hover { text-decoration-style: solid; }
+.lkf-n { font-size: var(--fs-12); line-height: 0; margin-left: 1px; }
+.lkf-n a { color: var(--muted); text-decoration: none; padding: 0 1px; }
+.lkf-n a:focus-visible, .lkf-list a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lkf { margin: 12px 0 0; padding: 8px 10px; border-top: 1px solid var(--border); }
+.lk .lkf-h { margin: 0 0 4px; font: 600 var(--fs-12) var(--sans); color: var(--muted); }
+.lkf-list { margin: 0; padding-left: 20px; font-size: var(--fs-12); color: var(--muted); display: grid; gap: 2px; overflow-wrap: anywhere; }
+.lkf-list a { color: var(--text); font-weight: 600; }
+.lkf-list li:target { background: var(--gold-soft); }
