@@ -3,6 +3,7 @@
 // and the entry points read these routes of backend/finlit/learn/api.py. The server decides what each plan receives (spec 9): a locked section
 // arrives as a stub (title, one-line answer, the plan that opens it), so nothing here hides paid text; it never had it.
 import type { Since } from "./TellMe";
+import type { ReportChart } from "./ReportCharts";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../lib/api";
 import { openAiWith } from "../components/assistantEvents";
@@ -14,6 +15,8 @@ export type ChangeRow = { doc_id: string; doc: string; to: string; family: Famil
 export type DocSection = {
   no: number; key: string; title: string; short?: string | null; access: "free" | "paid"; lead: string; locked: boolean; opens_on?: string;
   writing?: boolean; held?: boolean; lenses?: string[]; body_html?: string; ask?: boolean; blocks?: DocBlock[]; kind?: string; data?: unknown; loading?: boolean;
+  /** task #890 (A14): a deep report's charts on this section (Full report, open sections only), and why a chart is not drawn */
+  charts?: ReportChart[]; chart_notes?: string[];
 };
 export type Crumb = { name: string; to: string | null };
 export type Related = { doc_id: string; name: string; to: string; why: string };
