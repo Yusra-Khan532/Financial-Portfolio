@@ -69,3 +69,13 @@ def test_the_standard_lists_every_aspect_with_its_questions():
         assert f"`{r['id']}`" in std, r["id"]
     for aid in M.NEW_ASPECTS:
         assert M.META[aid][1][0] in std, aid
+
+
+def test_the_kpi_table_speaks_the_registry_s_vocabulary():
+    assert M.kpi_keys("Banks")[:9] == ["deposits", "advances", "casa", "gnpa", "nnpa", "nim", "pcr", "credit_cost", "car"]
+    assert "crar" not in M.kpi_keys("Banks") and M.kpi_keys("Realty") == ["cfo", "capex", "net_debt"]
+    assert "kpi_keys" in M.record("kpi_table") and "company_kpis" in M.record("kpi_table")["facts"][0]
+
+
+def test_bucket_labels_agreed_with_the_routing_owner():
+    assert "XIM" in M.META["taxes"][2] and "COM" in M.META["world"][2]          # B3, task #897

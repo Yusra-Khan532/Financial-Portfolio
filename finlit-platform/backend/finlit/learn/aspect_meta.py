@@ -129,9 +129,9 @@ META: Dict[str, Tuple[List[str], List[str], List[str], str]] = {
     "policy": (["official sources"], ["What rules affect this industry?", "Did any regulation change recently?"], ["REG"], _R_DATED),
     "schemes": (["PIB", "ministries", "Budget"], ["Which government schemes help this industry?", "How much PLI money went to this industry?"],
                 ["FIS", "REG"], _R_DATED),
-    "taxes": (["GST Council", "CBIC", "Budget"], ["What GST rate applies to this industry?", "What import duties apply?"], ["FIS", "PFT"], _R_DATED),
+    "taxes": (["GST Council", "CBIC", "Budget"], ["What GST rate applies to this industry?", "What import duties apply?"], ["FIS", "PFT", "XIM"], _R_DATED),
     "world": (["official data", "pack text"], ["How do global prices affect this industry?", "How do Indian companies compare with global peers?"],
-              ["MAC", "CMD"], _R_FIG),
+              ["MAC", "CMD", "COM"], _R_FIG),
     "currency_rates": (["RBI", "FBIL"], ["How does the rupee affect these companies?", "How do interest rates affect this industry?"],
                        ["CUR", "CBK"], _R_FIG),
     # 8. valuation and market
@@ -162,7 +162,7 @@ META: Dict[str, Tuple[List[str], List[str], List[str], str]] = {
                                                                       "What licences or capital does a new company need?"], ["COM", "REG"], _R_FIG),
     "esg_metrics": (["SEBI BRSR filings"], ["What are the emissions of these companies?", "How much green power do they use?"],
                     ["ESG"], _R_DATED + "; each measure with its year and company, from its BRSR"),
-    "kpi_table": (["Industry KPI registry (task #887)"], ["What is each bank's CASA ratio, NIM and gross NPA?",
+    "kpi_table": (["Industry KPI registry (task #887): company_kpis rows, keyed by kpi_keys(industry)"], ["What is each bank's CASA ratio, NIM and gross NPA?",
                                                           "Which IT company has the highest attrition?"], ["COM", "BNK"],
                   "covered: every listed company's row for five quarters; a missing value with its reason, never 0.00 (audit faults(): bank KPI 0.0%)"),
     "reg_transition": (["filings", "RBI", "IRDAI", "SEBI"], ["How will the new expected credit loss rules affect banks?",
@@ -194,7 +194,17 @@ def record(aid: str) -> Dict[str, Any]:
     grp, title, what, source, section = base
     return {"id": aid, "group": grp, "title": title, "what": what, "source": source, "section": section, "levels": list(levels),
             "families": list(families) if families else None, "facts": facts, "questions": questions, "buckets": buckets, "rule": rule,
-            "standard": 2 if aid in NEW_ASPECTS else 1}
+            "standard": 2 if aid in NEW_ASPECTS else 1,
+            **({"kpi_keys": "kpi_keys(industry): the company_kpis measure keys (finlit/ask/kpis.py MEASURES; CRAR is car)"} if aid == "kpi_table" else {})}
+
+
+def kpi_keys(industry: Optional[str]) -> List[str]:
+    """The per-company KPI table's measure keys for an NSE industry: the company_kpis vocabulary (finlit/ask/kpis.py MEASURES, shared with the
+    Industry KPI registry of task #887; capital adequacy (CRAR) is `car`), the industry's own set and then the measures every industry has.
+    An industry the registry does not cover yet gives only the common ones."""
+    from finlit.ask import kpis
+    fam = kpis.INDUSTRY.get(industry or "")
+    return [m.key for m in (kpis.MEASURES.get(fam, ()) if fam else ())] + [m.key for m in kpis.MEASURES["all"]]
 
 
 def all_records() -> List[Dict[str, Any]]:
