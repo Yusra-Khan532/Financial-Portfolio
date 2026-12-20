@@ -551,9 +551,9 @@ async def has_recent(pool, user_id: str) -> bool:
 
 
 async def match(pool, user_id: str, topic: Tuple[str, str, str, str]) -> Tuple[Optional[Dict[str, Any]], str]:
-    """The earlier answer this question repeats, and how: "strong" the same topic key; "weak" the same subject with another intent (a specific
-    subject only: a company, a fund, an ETF, a sector; not "all funds" or "the market"). Only when the newest row of the subject was asked at least
-    1 hour ago (asked 10 minutes ago, the member has just read it) and the matched row at most 30 days ago. Returns (row or None, the reason)."""
+    """The earlier answer this question repeats: the same topic key (subject and intent), a "strong" match. The same subject with another intent is
+    no match since task #867 (it is counted as "weak_other_question"). Only when the newest row of the subject was asked at least 1 hour ago (asked
+    10 minutes ago, the member has just read it) and the matched row at most 30 days ago. Returns (row or None, the reason)."""
     key, sk, sid, _ = topic
     async with pool.acquire() as conn:
         rows = await conn.fetch(
@@ -570,9 +570,10 @@ async def match(pool, user_id: str, topic: Tuple[str, str, str, str]) -> Tuple[O
     strong = by.get(True)
     if strong is not None:
         return _match_row(strong, "strong"), "strong"
-    if sid in ("all", "india"):
-        return None, "weak_general"
-    return _match_row(by[False], "weak"), "weak"
+    # Task #867 (the owner's member run of 20 Dec 2026): a "since you last asked" line about another question on the same subject (asked about
+    # the price, now about FinLit Prism or EPS) opened answers it had nothing to do with. The block is given only when it concerns the question
+    # asked: the same subject asked with the same intent (a strong match). Another question on the subject is counted, never shown.
+    return None, ("weak_general" if sid in ("all", "india") else "weak_other_question")
 
 
 def _match_row(r: Any, how: str) -> Dict[str, Any]:
