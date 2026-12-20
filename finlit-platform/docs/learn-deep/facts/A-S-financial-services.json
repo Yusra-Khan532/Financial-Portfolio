@@ -40,13 +40,13 @@
  },
  "unlisted": {
   "doc_id": "A-S-financial-services",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "hsbc_india",
     "name": "The Hongkong and Shanghai Banking Corporation Limited – India Branches",
     "cin": null,
-    "basic_industry": "Foreign Bank",
+    "basic_industry": "Other Bank",
     "ownership": [
      "foreign_owned"
     ],
@@ -63,7 +63,7 @@
     "key": "saraswat",
     "name": "Saraswat Co-operative Bank Limited",
     "cin": null,
-    "basic_industry": "Co-operative Bank",
+    "basic_industry": "Other Bank",
     "ownership": [
      "cooperative"
     ],
@@ -340,6 +340,37 @@
      "PNB MetLife"
     ],
     "site": null
+   },
+   {
+    "key": "sidbi",
+    "name": "Small Industries Development Bank of India",
+    "cin": null,
+    "basic_industry": "Financial Institution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India and state-owned financial institutions",
+    "what": "The state-owned development bank for small businesses: it refinances banks and NBFCs that lend to micro, small and medium enterprises and lends to some directly.",
+    "aliases": [
+     "SIDBI"
+    ],
+    "site": "sidbi.in"
+   },
+   {
+    "key": "hero_fincorp",
+    "name": "Hero FinCorp Limited",
+    "cin": null,
+    "basic_industry": "Non Banking Financial Company (NBFC)",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Hero MotoCorp Ltd (40.4%) and the Munjal family's companies (37.7%), as on 31 Dec 2025",
+    "what": "An NBFC that lends for Hero two-wheelers, used cars, homes (through Hero Housing Finance), small businesses and personal needs.",
+    "aliases": [
+     "Hero FinCorp",
+     "HFCL"
+    ],
+    "site": "herofincorp.com"
    }
   ],
   "figures": [
@@ -1031,6 +1062,136 @@
     "period_end": "2026-11-30",
     "value": 1.16,
     "unit": "% of the industry total (IRDAI)"
+   },
+   {
+    "company": "sidbi",
+    "measure": "total_operating_income",
+    "label": "Total operating income (net interest income plus non-interest income, without trading gains), FY26 (₹10,159 crore; read 20 Dec 2026 13:47 IST)",
+    "period": "FY26 (year to 31 Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 10159,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "Total operating income^ 10,006 10,159"
+   },
+   {
+    "company": "sidbi",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY26 (₹5,493 crore; read 20 Dec 2026 13:47 IST)",
+    "period": "FY26 (year to 31 Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 5493,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "Profit after tax 4,811 5,493"
+   },
+   {
+    "company": "sidbi",
+    "measure": "total_assets",
+    "label": "Total assets, 31 Mar 2026 (₹6.32 lakh crore; read 20 Dec 2026 13:47 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 6.32,
+    "unit": "₹ lakh crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "Total assets (Rs. lakh crore) 5.68 6.32"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "total_income",
+    "label": "Total income, consolidated, FY25 (₹9,601 crore; read 20 Dec 2026 13:48 IST)",
+    "period": "FY25 (year to 31 Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 9601,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "Total income 7,458 8,843 6,224 8,021 9,601 6,851"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, FY25 (₹110 crore; read 20 Dec 2026 13:48 IST)",
+    "period": "FY25 (year to 31 Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 110,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "PAT 602 58 (284) 637 110 (232)"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "net_profit_9m",
+    "label": "Profit after tax, consolidated, Apr-Dec 2025 (a loss of ₹232 crore; read 20 Dec 2026 13:48 IST)",
+    "period": "Apr-Dec 2025 (9M FY26, unaudited)",
+    "period_end": "2025-12-31",
+    "value": -232,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "PAT 602 58 (284) 637 110 (232)"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "managed_assets",
+    "label": "Total managed assets, consolidated, 31 Dec 2025 (₹61,895 crore; read 20 Dec 2026 13:48 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 61895,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "Total managed assets 50,124 57,317 55,062 55,144 63,947 61,895"
+   },
+   {
+    "company": "hero_fincorp",
+    "measure": "gross_stage3",
+    "label": "Gross stage 3, consolidated, 31 Dec 2025 (4.9%; read 20 Dec 2026 13:48 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 4.9,
+    "unit": "% of loans",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141946",
+    "page": 6,
+    "quote": "Gross stage 3 4.4% 5.7% 5.3% 4.1% 5.2% 4.9%"
+   },
+   {
+    "company": "sidbi",
+    "measure": "gross_npa",
+    "label": "Gross NPA, 31 Mar 2026 (0.12%; read 20 Dec 2026 13:47 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 0.12,
+    "unit": "% of loans",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "Gross NPA 0.04% 0.12%"
+   },
+   {
+    "company": "sidbi",
+    "measure": "capital_adequacy",
+    "label": "Capital adequacy (CRAR), 31 Mar 2026 (20.07%; read 20 Dec 2026 13:47 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 20.07,
+    "unit": "% of risk-weighted assets",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144814",
+    "page": 2,
+    "quote": "CRAR 19.62% 20.07%"
    }
   ],
   "totals": [
