@@ -22,14 +22,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 DEEP = Path(__file__).resolve().parents[1] / "finlit" / "learn" / "data" / "deep"
 
 
-def rank(rows: List[Dict[str, Any]], cls: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+def rank(rows: List[Dict[str, Any]], cls: Dict[str, Dict[str, Any]], extra: bool = False) -> List[Dict[str, Any]]:
+    """The docs with a Full report in value order; `extra` (task #862): instead the family-A docs with no Full report yet (A3-extra)."""
     from finlit.learn import groups, tree
     from finlit.learn import measures
     rows = measures.once([dict(r, isin=r.get("isin") or (cls.get(r["symbol"]) or {}).get("isin")) for r in rows])   # one company, one count
     cap = {r["symbol"]: r.get("market_cap") or 0 for r in rows}
     out = []
     for d in tree.by_id().values():
-        if d.get("family") != "A" or not d.get("full_report"):
+        if d.get("family") != "A" or bool(d.get("full_report")) == extra:
             continue
         g = groups.of(d)
         syms = groups.members(g, cap, cls)
