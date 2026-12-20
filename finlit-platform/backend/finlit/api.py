@@ -1017,7 +1017,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return cached(request, body, etag, "public, max-age=300, stale-while-revalidate=1800", started)
 
     @app.get("/api/stocks/{symbol}/{name}")
-    async def section(request: Request, symbol: str, name: str, statement: str = Query("consolidated")):
+    async def section(request: Request, symbol: str, name: str, statement: str = Query("consolidated"), stored: str = Query("")):
         started = time.perf_counter()
         symbol = symbol.strip().upper()
         if not SYMBOL.match(symbol):
@@ -1029,6 +1029,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             return JSONResponse({"status": "unknown_section", "sections": sorted(allowed)}, status_code=404)
         hit = await app.state.store.get_section(symbol, statement, name)
         if hit is None:
+            if stored == "only":   # task #867: FinLit AI reads the other basis only when it is stored; asking must not queue a build (~21 upstream calls)
+                return JSONResponse({"status": "not_stored", "symbol": symbol, "statement": statement}, status_code=404, headers={"Cache-Control": "no-store"})
             return await missing(request, symbol, statement, name)
         if name.startswith("price-"):
             await rebuild_if_old(symbol, statement, hit[0])

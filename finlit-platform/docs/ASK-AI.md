@@ -264,6 +264,20 @@ substitute for current data and comes only after evaluated examples exist (and t
   on the server: `docker compose -f deploy/aws/docker-compose.aws.yml exec api python scripts/ask_eval.py`). When the set passes over time and
   enough good examples exist, the reference's next step (fine-tuning on stable patterns) can be weighed; it is not needed for current data.
 
+## Every profit figure names its basis (task #867 point 5, 20 Dec 2026)
+
+An answer gave HDFC Bank's profit without saying it was standalone, and without the consolidated figure (Rs 20,700.03 Cr). Now:
+
+- `get_financials` says which statements its figures are (`statementBasis`). When the consolidated statements are out of date and the report
+  shows the standalone ones instead (the report's `dataQuality.basis`), it says `standalone`, not `consolidated`, with a note.
+- When the other basis is stored too, its profit and loss for the same view (annual or quarterly, same number of periods) comes beside the
+  figures as `otherBasis`, with a note that the company files both. When it is not stored, a note says so.
+- The other basis is read with `?stored=only` on `/api/stocks/{symbol}/{section}`: a part that is not stored answers 404 `not_stored` and nothing
+  is queued (a build costs about 21 upstream calls). Without `stored=only` the route behaves as before.
+- The finance rules in the instructions: every profit, EPS and P/E figure names its basis ("standalone net profit", "consolidated net profit");
+  when the company files both, the answer gives both.
+- Tests: `backend/tests/test_mcp_basis_867.py`.
+
 ## Question memory (task #349, PR 2, 23 Nov 2026)
 
 FinLit AI keeps a Silver or Gold member's questions so that a later answer can say what changed "since you last asked" (the next PR). This PR
