@@ -321,10 +321,18 @@ asked for again on the task when a measurement shows it is needed.
   nightly drill `ai-never-dead-end` (every engine off in-process, no API cost; 40 of 40 answered, peak 185 MB). Open: the live check and the first
   week's counts; plugging the B3 answer cards into `ladder.card_hook` when B3 lands
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
+- [ ] B1b our question vector live (F4 part 2): built (task #808): the document search uses our own bge-small question vector when there is no
+  Perplexity key or the question-vector mode is local, under the memory switch OWN_QUERY_VECTORS (82 MB a worker, 3.8 ms a question, measured).
+  Open: the switch on once the memory allows (one shared process after the bigger server); the mode to local at an equal weekly page hit
 - [ ] F4 = B5 our own re-ranker: built (task #800): a MiniLM-L6 cross-encoder (Apache-2.0, int8 ONNX in the image, 23 MB; +57 MB loaded, 30
   excerpts in 1.24 s on one thread, measured 18 Dec) reads the pool when the re-ranker's mode is local; the weekly retrieval test measures it
   (`local-reranked`, `own-local-reranked`) beside the Haiku reader. Open: the first weekly numbers; the live memory read with hostwatch; the mode
   switched to local only at equal page hit; B1b and dropping Perplexity's passage vectors (the rest of F4)
+- [ ] F2 one switch and the daily no-model drill: built (task #794): a mode per outside-AI feature (outside / local / off) and the global
+  `ai_outside` switch in Console > Data health > FinLit AI modes (`finlit/ai_modes.py`, migration 286); local never reaches an outside AI host
+  (a network guard on both HTTP stacks, proved with the real SDKs); the drill runs with outside AI off and scores correctness against outside
+  mode by the bank's code checks; ai-h2h-check skipped (not failed) with no key; the retrieval test asks its frozen set with no key. Open: the
+  live check; the first night's drill with correctness; F3 builds each feature's real local way
 - [ ] B8 the head-to-head again: built (task #799): the 11 Dec run passed 10 of the 13 Iris prompts in the file (Iris: 12 of all 26); Q7 (JLR read no
   company: now TMPV), T2 and N3 (the code check misread a table header's period and dates as no figure) fixed at their cause; the set grown to 100
   with 87 question-bank prompts (totals apart), run in the quiet hours. Open: the other 13 Iris prompts (the team's file is not in the
@@ -383,4 +391,5 @@ asked for again on the task when a measurement shows it is needed.
   this table" where the plan has FinLit AI); "Check what you read": 3 to 5 questions from the doc's own tables and terms, answered in place with
   the reason and the section to read, the best score kept on this device. Open: the live check (the team)
 - [ ] D2 part 1 built (task #835): the history test tool `history_test` (what happened after past cases of a move, every case dated, never a forecast). Open: sensitivity from measured cost shares, plain-language screens returning tables
-- [ ] D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, B6, D11
+- [ ] D3, D5, A4, C3, B5, D4, D6, D7, D8, D10, B6, D11
+- [ ] C4 "Since you last read" and "tell me when": built (task #845, migration 306, docs/finlit-ai/TELL-ME.md): every Learn doc tells a signed-in member which sections were rewritten or added since they last read it (by section version, `doc_read`) and how many What changed lines came since, each section a jump; "tell me when" a doc they follow changes, or a company or a topic is named in a Learn update (`learn_watch`, the hub's For you card), told once a night in one bell item by the `learn-tell-me` job after each learn-docs run. Measured: 1,000 members against 2,000 lines in 3.4 s, 113 MB
