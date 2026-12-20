@@ -176,11 +176,31 @@ KPI_KEY = {"Banks": "banks", "Cement & Cement Products": "cement", "IT - Softwar
            "Automobiles": "autos"}      # task #763's industries (finlit/ask/kpis.py INDUSTRY)
 
 
-def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional[List[str]] = None) -> Dict[str, Any]:
+def registry_kpis(base: str, name: str, symbols: Optional[List[str]] = None) -> Optional[Dict[str, Any]]:
+    """Task #887 (UPGRADE-PLAN.md L1a): the Industry KPI registry's per-company table (public, /api/kpi-registry/industry/<slug>): every listed
+    company of the industry or basic industry, five quarters, each figure with its document, page and line, each blank with its reason. None when
+    the registry does not cover the industry (or the route is not live yet), so the older source is used."""
+    from finlit.kpireg import registry as kreg
+    from finlit.kpireg import report as krep
+    if kreg.find(name) is None:
+        return None
+    path = f"/api/kpi-registry/industry/{kreg.slug(name)}"
+    try:
+        body = get(base, path, tries=1)
+    except Exception:   # noqa: BLE001 - not live yet: the older source
+        return None
+    return krep.fact_block(body, base + path, symbols)
+
+
+def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional[List[str]] = None, group: Optional[str] = None) -> Dict[str, Any]:
     """Task #766 (the comparison's items 1 and 6): each company's operating figures from its own filings, as task #763 keeps them (each value with
-    its document, page and quote). Never worked out here; when FinLit cannot give them yet, the reason is recorded so the writer says so."""
+    its document, page and quote). Never worked out here; when FinLit cannot give them yet, the reason is recorded so the writer says so.
+    Task #887: an industry the KPI registry covers takes its table (its basic industry's, for a sub-industry report: `group`)."""
     if level in ("macro", "sector"):
         return {"status": f"not at the {level} level: the KPIs from filings are read per industry (task #763); the industry reports carry them"}
+    reg = registry_kpis(base, group if level == "sub" and group else industry, symbols)
+    if reg is not None:
+        return reg
     key = KPI_KEY.get(industry)
     if not key:
         return {"status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"}
@@ -398,7 +418,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                       "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly "
                               "figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."},
             "measures": measures.of_group(c.get("cls_industry") for c in companies) if g["level"] in ("macro", "sector") else measures.of(industry),
-            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies]),
+            "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies], g.get("value")),
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
