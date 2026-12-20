@@ -103,3 +103,9 @@ def test_the_learn_wording_check_refuses_valuation_labels():
 def test_a_competitor_is_never_a_source():
     assert any("competitor" in e for e in _errs(_doc('<p>Revenue ₹1,234 Cr (<a href="https://www.screener.in/company/X/">x</a>).</p>')))
     assert not any("competitor" in e for e in _errs(_doc('<p>Revenue ₹1,234 Cr (<a href="https://www.nseindia.com/x">NSE</a>).</p>')))
+
+
+def test_the_listed_iris_regtech_may_be_named_the_competitors_assistant_never():
+    ok = '<p><a href="/stock/IRIS">IRIS RegTech Solutions</a> earned <span class="lv" data-lv="c:IRIS:pe_ttm:1">30.1×</span>.</p>'
+    assert not A.BANNED_NAMES.search(ok)
+    assert A.BANNED_NAMES.search("<p>Ask Iris about it.</p>") and A.BANNED_NAMES.search("<p>Multibagg says so.</p>")
