@@ -1257,6 +1257,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
+    p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
+    p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
+    p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
     p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
     p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
     p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
@@ -2538,6 +2541,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await articles.run(store, settings.anthropic_api_key, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "kpi-registry":
+            from .kpireg import service as kpireg
+            from .mf import record_run
+            try:
+                res = await kpireg.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise

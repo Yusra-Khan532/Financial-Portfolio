@@ -65,6 +65,13 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `company_kpis` (migration 253): industry KPIs by company, period and measure; from filings (with document, page and quote) and from the yearly statements (cash flow, capex, net debt of every company) | new table; measured on a local copy filled to full coverage (510 companies of the five industries with six years of quarters and 12 measures each, plus 5,000 companies with 8 years of the three statement measures: 266,880 rows): 82 MB with its indexes. The statement rows are written afresh once a day (about 120,000 rows replaced; autovacuum reclaims the old ones) | the database | `DROP TABLE company_kpis` (the filing values are read again by the job, at its daily cap; the statement rows are made again the same day) |
 | `doc_kpi_reads` (migration 253): one row a document read for its KPIs (status, why values were dropped, cost) | new table, a few hundred bytes a document (at most the kept documents of the five industries) | the database | `DROP TABLE doc_kpi_reads` (every document would be read again) |
+**20 Dec 2026, task #887** (UPGRADE-PLAN.md L1a, the Industry KPI registry, Banks pilot: two new database tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`; filled by the new `kpi-registry` job, rules only, no model):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `kpi_rule_values` (migration 324): KPI values read by rules from the tables an industry must file (first: the analytical ratios of each bank results filing: CRAR, CET1, % gross and net NPA, RoA), each with its document, page, line, column date and basis | new table; about 15 rows (a few hundred bytes each) per bank results filing, at most the kept results filings of the 41 listed banks (8 quarters each): under 5,000 rows | the database | `DROP TABLE kpi_rule_values` (the job reads the filings again) |
+| `kpi_rule_reads` (migration 324): one row a document read by a rule reader (status, what was dropped and why) | new table, a few hundred bytes a document | the database | `DROP TABLE kpi_rule_reads` (every filing would be read again) |
+
 **18 Dec 2026, task #804** (FinLit AI plan D5, research on demand: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
