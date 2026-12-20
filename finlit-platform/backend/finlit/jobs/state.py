@@ -73,6 +73,18 @@ class MemoryState:
                 out[r["job"]].append(int(peak))
         return {k: v for k, v in out.items() if v}
 
+    async def recent_durations(self, days: int = 14, runs: int = 20) -> Dict[str, List[float]]:
+        """{job: [seconds, newest first]} of its good runs (the same rule as resources.DURATIONS_SQL)."""
+        out: Dict[str, List[float]] = {}
+        newest = max((r["started_at"] for r in self.runs), default=None)
+        for r in reversed(self.runs):
+            d = r.get("duration_s")
+            if not d or d <= 0 or r["status"] not in ("ok", "partial") or (newest and r["started_at"] <= newest - timedelta(days=days)):
+                continue
+            if len(out.setdefault(r["job"], [])) < runs:
+                out[r["job"]].append(float(d))
+        return {k: v for k, v in out.items() if v}
+
 
 class PgState:
     def __init__(self, pool: Any) -> None:
@@ -130,6 +142,10 @@ class PgState:
     async def recent_peaks(self, days: int = 14, runs: int = 20) -> Dict[str, List[int]]:
         from .resources import recent_peaks
         return await recent_peaks(self.pool, days, runs)
+
+    async def recent_durations(self, days: int = 14, runs: int = 20) -> Dict[str, List[float]]:
+        from .resources import recent_durations
+        return await recent_durations(self.pool, days, runs)
 
     async def recent_runs(self, limit: int = 40, job: Optional[str] = None) -> List[Dict[str, Any]]:
         async with self.pool.acquire() as conn:

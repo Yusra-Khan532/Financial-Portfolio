@@ -21,6 +21,7 @@ from __future__ import annotations
 from ..lazymod import lazy
 
 import base64
+import asyncio
 import logging
 import re
 import time
@@ -340,10 +341,20 @@ async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optio
     return [r["link"] for r in rows]
 
 
+def own_query_first() -> bool:
+    """Task #808 (B1b): the question-vector AI mode (task #794, finlit/ai_modes.py) is local or off, or outside AI is off. Before that switch is
+    deployed, never: Perplexity's vector stays whenever its key is set."""
+    try:
+        from .. import ai_modes
+    except ImportError:
+        return False
+    return not ai_modes.outside("query_vector")
+
+
 async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None, kinds: Optional[Sequence[str]] = None, since: Optional[Any] = None,
                  k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None, until: Optional[Any] = None, latest: bool = False,
                  rerank_key: str = "", rerank_client: Any = None, redis: Any = None, env: Optional[Dict[str, str]] = None,
-                 own_qv: Optional[np.ndarray] = None, own_model: Optional[str] = None) -> Dict[str, Any]:
+                 own_qv: Optional[np.ndarray] = None, own_model: Optional[str] = None, local_rerank: bool = False) -> Dict[str, Any]:
     """The best pages for the question across the kept documents: keyword and meaning searches fused, grouped by page, each page whole.
     With own_qv (the question's vector from our own model, task #759, ask/ownvec.py) the meaning comes from FinLit's own vectors instead of
     Perplexity's: the retrieval test's "own" modes, and the live search once that test shows ours are not worse.
@@ -361,6 +372,11 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
             return {"pages": [], "searched": 0, "keyword": 0, "meaning": 0}
         flt, fargs = _filters(symbols, kinds, since, 2, until, links)
         kw = await _keyword(conn, q, flt, fargs)
+        if own_qv is None and qvec is None and (not key or own_query_first()):
+            # task #808 (B1b, F4 part 2): our own question vector (bge-small, in the image) in place of Perplexity's when the question-vector AI
+            # mode is local or there is no Perplexity key, while the server's memory switch OWN_QUERY_VECTORS is on (learn/search.query_vector)
+            from ..learn.search import query_vector
+            own_qv, own_model = await asyncio.to_thread(query_vector, q)
         qv = None if own_qv is not None else (qvec if qvec is not None else await embed_query(key, q))
         if own_qv is not None and own_model:
             from . import ownvec
@@ -380,7 +396,10 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
         found_by = {pid: ("keywords and meaning" if pid in kw and pid in dense else "keywords" if pid in kw else "meaning") for pid, _ in fused}
         hits = await conn.fetch("SELECT id, link, symbol, kind, filed, page, text FROM doc_passages WHERE id = ANY($1)", [pid for pid, _ in fused])
         by_id = {r["id"]: r for r in hits}
-        reading = (rerank_key or rerank_client is not None) and RR.settings_of(env)["on"]
+        # task #800 (F4 = B5): our own re-ranker reads the pool when the re-ranker's AI mode is local (or the retrieval test asks for it)
+        from . import ownrank
+        local = (local_rerank or ownrank.mode_is_local()) and ownrank.available()
+        reading = (rerank_key or rerank_client is not None or local) and RR.settings_of(env)["on"]
         pool = max(k, RR.POOL) if reading else k
         pages: "OrderedDict[Tuple[str, int], Dict[str, Any]]" = OrderedDict()
         best_text: Dict[Tuple[str, int], str] = {}
@@ -399,7 +418,7 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
         if reading:      # task #622: the reader re-orders the pool; every page is kept in the order, the best k go on
             keys = list(pages)
             items = [{**pages[x], "excerpt": RR.excerpt(best_text[x], q)} for x in keys]
-            new, reranked = await RR.rerank(q, items, k, rerank_key, client=rerank_client, env=env, redis=redis)
+            new, reranked = await RR.rerank(q, items, k, rerank_key, client=rerank_client, env=env, redis=redis, local=local)
             if new is not None:
                 for i in new:
                     pages[keys[i]]["fusedRank"] = i + 1      # where the fused search had put it
@@ -449,7 +468,7 @@ SOURCE = ("FinLit's Documents: the companies' own results filings, investor pres
 
 async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str = "", k: int = 6, qvec: Optional[np.ndarray] = None,
                         rerank_key: str = "", rerank_client: Any = None, env: Optional[Dict[str, str]] = None,
-                        own_qv: Optional[np.ndarray] = None, own_model: Optional[str] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+                        own_qv: Optional[np.ndarray] = None, own_model: Optional[str] = None, local_rerank: bool = False) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """The metadata-first funnel (task #618): the documents the question is about (ask/funnel.py), searched; when nothing matches there, wider
     one step at a time (the period, then the kind of document; never another company). Returns the pages and what the search was narrowed by."""
     from . import funnel as FN
@@ -462,7 +481,7 @@ async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str 
         used = q
         got = await search(store, query, q["symbols"] or None, q["kinds"] or None, q["since"], k=k, key=key, qvec=qvec, until=q["until"],
                            latest=q["latest"], rerank_key=rerank_key, rerank_client=rerank_client, redis=getattr(store, "redis", None), env=env,
-                           own_qv=own_qv, own_model=own_model)
+                           own_qv=own_qv, own_model=own_model, local_rerank=local_rerank)
         if got["pages"]:
             break
     out = FN.describe(used, widened if got["pages"] else [])
@@ -591,7 +610,7 @@ def sample_pages(rows: List[Dict[str, Any]], n: int) -> List[Dict[str, Any]]:
 TESTSET_KEY = "doc-search-testset"       # mf_meta: the frozen questions, so one week's numbers compare with the last (task #623)
 HISTORY_KEY = "doc-search-history"       # mf_meta: the summary of the last HISTORY_RUNS runs
 HISTORY_RUNS = 26
-MODES = ("keywords", "both", "funnel", "reranked", "own", "own-funnel", "own-reranked")   # own*: FinLit's own vectors (task #759) in place of Perplexity's
+MODES = ("keywords", "both", "funnel", "reranked", "own", "own-funnel", "own-reranked", "local-reranked", "own-local-reranked")   # task #800: *local-reranked: our own re-ranker   # own*: FinLit's own vectors (task #759) in place of Perplexity's
 
 
 async def _write_question(client: Any, model: str, p: Dict[str, Any]) -> Optional[str]:
@@ -673,11 +692,19 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
                 continue
             if mode.startswith("own") and ov is None:
                 continue
+            if mode.endswith("local-reranked"):      # task #800: only when the image has our re-ranker
+                from . import ownrank
+                if not ownrank.available():
+                    continue
             try:
                 if mode == "own":
                     got = await search(store, p["question"], symbols=[p["symbol"]], k=k, own_qv=ov, own_model=enc.version)
                 elif mode == "own-funnel":
                     got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version)
+                elif mode == "own-local-reranked":     # task #800: our vectors, then our own re-ranker (no outside call at all)
+                    got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version, local_rerank=True)
+                elif mode == "local-reranked":         # task #800: the funnel with Perplexity's vectors when there, then our own re-ranker
+                    got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, local_rerank=True)
                 elif mode == "own-reranked":
                     got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version, rerank_key=anthropic_key)
                 elif mode == "funnel":
