@@ -135,6 +135,15 @@ def _split_long(html: str) -> List[str]:
         pos = m.end()
     if html[pos:].strip():
         blocks += _table_runs(html[pos:])
+    # task #777: a list longer than a run (a report's "Not covered here, and why") is cut between its items, never inside one
+    cut: List[str] = []
+    for b in blocks:
+        if "<table" not in b.lower() and re.search(r"</li>", b, re.I) and _words(*_text(b)) > PART_WORDS:
+            items = re.split(r"(?<=</li>)", b, flags=re.I)
+            cut += [x for x in items if x.strip()]
+        else:
+            cut.append(b)
+    blocks = cut
     runs: List[str] = []
     cur, n, has_table = "", 0, False
     for b in blocks:
