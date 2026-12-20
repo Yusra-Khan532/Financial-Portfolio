@@ -38,6 +38,19 @@ def test_the_rung_is_listed_and_named():
     assert ladder.engine_of("own") == "finlit-own" and ladder.engine_of("data") == "finlit-data" and ladder.engine_of("have") == "finlit-data"
 
 
+@pg
+async def test_the_cache_reads_again_after_a_reset_even_just_after_the_machine_started(store, monkeypatch):  # noqa: F811
+    # time.monotonic() starts near zero when a machine boots: a reset must still make the next question read the database
+    await _clean(store)
+    await _open_gate(store)
+    await _keep(store)
+    import time as _time
+    monkeypatch.setattr(_time, "monotonic", lambda: 5.0)
+    ownwriter.reset()
+    assert (await ownwriter.answer_for(store.pool, Q)) is not None
+    await _clean(store)
+
+
 async def _clean(store):  # noqa: F811
     async with store.pool.acquire() as conn:
         for t in ("own_answers", "own_writer_scores"):

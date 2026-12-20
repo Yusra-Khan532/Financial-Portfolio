@@ -302,7 +302,7 @@ async def live_ready(pool: Any, today: Optional[date] = None) -> Dict[str, Any]:
 # Every kept answer was written from a pack read as the Free plan sees FinLit, so it is the same for every member: no plan's figures leak.
 SERVE_MAX_AGE_H = 36.0          # one night's answers, with room for a late run
 SERVE_CACHE_S = 600.0           # the gate and the kept answers are read from the database at most every 10 minutes per process
-_serve: Dict[str, Any] = {"at": 0.0, "ready": False, "answers": {}}
+_serve: Dict[str, Any] = {"at": None, "ready": False, "answers": {}}     # at: when last read (time.monotonic()), None = never
 
 
 def norm_question(q: Any) -> str:
@@ -313,12 +313,12 @@ def norm_question(q: Any) -> str:
 
 def reset() -> None:
     """Read the gate and the kept answers again at the next question (the Console's switches and the tests)."""
-    _serve.update(at=0.0, ready=False, answers={})
+    _serve.update(at=None, ready=False, answers={})
 
 
 async def _serving(pool: Any, now: Optional[float] = None) -> Tuple[bool, Dict[str, Dict[str, Any]]]:
     now = time.monotonic() if now is None else now
-    if now - float(_serve["at"]) <= SERVE_CACHE_S:
+    if _serve["at"] is not None and now - float(_serve["at"]) <= SERVE_CACHE_S:   # never "fresh" by a zero: monotonic time starts near 0 at boot
         return bool(_serve["ready"]), dict(_serve["answers"])
     ready, answers = False, {}
     try:
