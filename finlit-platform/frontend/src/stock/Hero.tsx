@@ -6,7 +6,7 @@ import { badgeView, marketCapLine, marketCapText, type Plan, type PrismInput } f
 import { priceBand, useTrading } from "../lib/trading";
 import { Link } from "react-router";
 import { Icon } from "../lib/icons";
-import { MINUS, fmtDateTime, fmtUnit, nf, signed } from "../lib/format";
+import { MINUS, fmtDate, fmtDateTime, fmtUnit, nf, signed } from "../lib/format";
 import { useUI } from "../lib/ui";
 import { ThemeChips } from "./DiscoverThemes";
 import { Spark } from "../charts/Small";
@@ -70,12 +70,15 @@ export function LayoutPick({ value, onPick, hidden }: { value: ReportLayout; onP
 /** The price, its change and the last trade time (or why no price is shown). */
 function PriceBlock({ s }: { s: Summary }) {
   const q = s.quote, good = (q.change ?? 0) >= 0, cov = s.dataQuality.coverage;
+  const gone = useTrading(s.profile.symbol).data?.notTrading;   // task #789: a listing that no longer trades says so, with since when and why
   return (
     <div className="hxd-px">
       <span className="hx-price"><span className="hx-rs">₹</span>{q.price == null ? MINUS : nf(q.price)}</span>
       {q.change != null && <span className={"chip " + (good ? "up" : "down")}>{(q.change > 0 ? "+" : q.change < 0 ? MINUS : "") + nf(Math.abs(q.change))} · {capFirst(signed(q.changePct))}</span>}
       {q.price != null && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
       {q.price == null && cov && cov.reasons.length > 0 && <span className="cov-note" role="note">No price shown: {cov.reasons[0]}.</span>}
+      {gone && <span className="cov-note" role="note">Not trading since {fmtDate(gone.since || gone.missingSince)}: {gone.source}. Its last price and
+        market value are left out of FinLit's counts, sums and screens.</span>}
     </div>
   );
 }
