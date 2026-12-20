@@ -344,6 +344,7 @@ BREADTH_WEIGHT_MB = 400        # the sector job's prepare stage (panel memory-ma
 ROTATION_SETS_WEIGHT_MB = 600   # measured on big_fixture.py's real-size folder (2,820 stocks): 459 MB at its peak and 98 s on a busy machine (the industry rotation as the sector job builds it, the four size groups, then 300 one-stock groups at a time); 600 leaves a margin
 LEARNING_WEIGHT_MB = 200       # task #821: the learning loop's measured peak (docs/JOBS.md row "learning-loop")
 UNLISTED_WEIGHT_MB = 200       # task #791: the unlisted job's measured peak (docs/JOBS.md row "unlisted")
+TRADE_POLICY_WEIGHT_MB = 150   # task #884: 123 MB peak measured for the worker process storing DGFT's two saved lists (docs/JOBS.md row "trade-policy")
 FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: set FUND_LOADS_ENABLED=1 in /opt/finlit/.env.aws and restart", wants="1", default="1", forced=True)
 
 
@@ -362,6 +363,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "ai-never-dead-end": "measured: 40 questions at five a minute, each a no-model answer of a few seconds (its reads capped at 12 s, a question cut at 45 s): 8 min 16 s measured on 18 Dec 2026 against a 25-minute limit; a run cut short records nothing, so the probe starts tonight's drill again",
     "ai-h2h-check": "fixed: ends in a second when the set is not due; when due (only in the quiet hours, 21:30 to 08:30 IST, since B8 grew the set to 100 prompts), one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 145 minutes for all 100 and about 60 at the usual 35 s an answer (limit 150); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
+    "trade-policy": "fixed: robots.txt and three DGFT list pages, 4 s apart, and one robots.txt check on CBIC: five requests, each cut at 15 s, so at most about 1.5 minutes (limit 5); each family is stored as it is read, so a run stopped at its limit keeps what it read and the next night reads the lists again",
     "eod-candles": "fixed: two downloads and two inserts, done in a minute; a run stopped at its limit stored nothing half-way (each exchange's file is one statement) and the probe asks again 10 minutes later",
     "ath": "deadline: stops itself after --max-minutes 8 (limit 12)",
     "coverage": "deadline: stops itself after --max-minutes 13 and records what it checked (limit 22)",
@@ -807,6 +809,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "from FADA's monthly retail data (compiled from VAHAN), mutual fund flows from FinLit's copy of AMFI's monthly report; each release "
                  "checked by its own sums and stored by month with its link (alt_point, a revised value supersedes the old); UPI recorded as refused "
                  "(NPCI's robots.txt; PIB, DFS and RBI refused or did not answer); robots.txt asked first, at most 3 files a family a run, a release read once (finlit/altdata/)"),
+        # task #884 (FinLit AI A8 gap): official trade-policy notices. Light and short: robots.txt and three DGFT list pages a few seconds apart,
+        # one robots.txt check on CBIC. Measured on the saved lists (20 Dec 2026): 403 notices parsed and stored in 0.33 s, 123 MB peak for the
+        # whole worker process; the live run adds only the requests' waits (4 s apart, each cut at 15 s).
+        Job("trade-policy", ("trade-policy",), priority=46, max_runtime_min=5, weight_mb=TRADE_POLICY_WEIGHT_MB, stall_min=4,
+            windows=(W("NIGHT", 20),), sla=Sla("hours", 50), catchup=True, max_attempts=3,
+            what="Trade policy and tariffs (task #884, FinLit AI A8): DGFT's notifications, public notices and trade notices, read from their "
+                 "list pages once a night (robots.txt asked first, one request at a time 4 s apart, FinLit's own agent); each new notice kept once "
+                 "with its number, date, title as published, official link and the HS chapters its title names, mapped to Learn industries "
+                 "(trade_notice, never changed in place; a corrigendum is its own row); a refused or failed list is recorded and the run is partial, "
+                 "never failed; CBIC's customs notifications recorded as refused (its certificate chain does not verify) (finlit/tradepolicy/)"),
         # task #820 (FinLit AI A10): insider and SAST trades from the filings already in the feed. Light like filing-text (one small PDF at a time;
         # 165 MB peak measured for the whole worker process reading 40 real filings in 15.5 s, Dabur's 35-page batch the largest), its own lane, resumable.
         Job("insider-trades", ("insider-trades", "--max-minutes", "10", "--limit", "150"), priority=45, max_runtime_min=15, weight_mb=200, stall_min=12,

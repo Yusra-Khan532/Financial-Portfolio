@@ -72,7 +72,9 @@ FAMILIES: Tuple[Family, ...] = (
     Family("rbi", "RBI policy", ("macro_points",), ("get_india_economy",), ("macro",), sections=(("T3", "hist"),), fresh_hours=8 * 24),
     Family("schemes", "Government schemes and policy", (), (), (), sections=(("T1", "pol"),),
            note="Plan step A6: no store, tool or job yet."),
-    Family("trade", "Trade policy and tariffs", (), (), (), sections=(("T11", "us"),), note="A Learn hub only: no store, tool or job yet."),
+    Family("trade", "Trade policy and tariffs", ("trade_notice",), ("get_trade_policy",), ("trade-policy",), sections=(("T11", "us"),),
+           fresh_hours=50, note="Task #884: DGFT's notifications, public notices and trade notices (trade_notice, the nightly trade-policy job, "
+                                "get_trade_policy); CBIC's customs notifications refused (its certificate chain does not verify)."),
     Family("orders", "Order books and order wins", (), (), (), sections=(("T12", "wins"), ("T1", "ob")), note="A Learn hub only: no store or tool yet."),
     Family("world", "World updates (Global Desk)", ("news_stories", "world_briefs", "world_quotes_daily"),
            ("get_world_stories", "get_world_story", "get_world_driver", "get_world_brief", "get_global_links"), ("world-cluster", "world-brief", "world-markets"),

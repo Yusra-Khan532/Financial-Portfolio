@@ -235,6 +235,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `alt_point` (migration `308_alt_data.sql`): one value per series and month (GST collections, vehicle registrations, mutual fund flows) with its official link and date; a revised value adds a row and marks the old one superseded | new table; about 15 series x 12 months a year, a few hundred rows a year (kilobytes); a first live run stored 78 | the database | `DROP TABLE alt_point` and revert the PR |
 | `alt_source` (same migration): each family's state (ok, refused with the reason, ...) and the release links already read | new table; four rows | the database | `DROP TABLE alt_source` |
 
+**20 Dec 2026, task #884** (FinLit AI plan A8 gap, trade policy and tariffs: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `trade_notice` (migration `323_trade_policy.sql`): one row per official trade-policy notice (DGFT's notifications, public notices and trade notices): family, number and year, title as published, date of issue, official link, the HS codes and chapters its title states and the Learn industries they map to, first seen, the SHA-256 of the row's source; never changed in place (a trigger refuses an UPDATE); a corrigendum is its own row linked to the notice it corrects | new table; measured on the test database with DGFT's two saved lists of 20 Dec 2026: 403 rows, 376 KB with its indexes (481 bytes a row on average); DGFT lists about 230 notifications and 180 public notices over three years, so a few hundred rows a year. Nothing is removed | the database | `DROP TABLE trade_notice; DROP FUNCTION trade_notice_no_update()` and revert the PR (take a copy first with `pg_dump -t trade_notice` and check its checksum) |
+| `trade_source` (same migration): each family's state (ok, refused with the reason, ...), last try and success, the list pages read, the rows listed and refused | new table; four rows (32 KB with its index) | the database | `DROP TABLE trade_source` |
+
 **18 Dec 2026, task #820** (FinLit AI plan A10, insider and SAST trades: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
