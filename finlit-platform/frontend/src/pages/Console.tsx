@@ -1,4 +1,5 @@
 import { JobsBanner } from "../components/JobsBanner";
+import { AiModes } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -77,7 +78,7 @@ function Features() {
     onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ["admin-features"] }); qc.removeQueries({ queryKey: ["leadership"] }); toast(v.enabled ? "Switched on for everyone." : "Switched off: only administrators see it."); },
     onError: (e) => toast(msg(e)),
   });
-  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)",
+  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", ai_outside: "Outside AI models (off = every AI feature runs locally, no outside AI host is called; per feature: FinLit AI modes below)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)",
     // task #773 (FinLit AI plan C0): the filing feed's gap fill from NSE's own list, off until the team switches it on (20 Dec 2026)
     filing_feed_fill: "Filing feed gap fill: NSE's own announcement list added where FinLit's feed lacks a filing (switch on after Announcements moves to the FinLit Data platform)",
     // task #645 (Global Desk Part 16): the desk's release switches; what each releases is spelled out in Console > World health > Release switches
@@ -120,7 +121,7 @@ export function Console() {
       {tab === "users" && <Users />}
       {tab === "lab" && <LabAccess />}
       {tab === "content" && <ContentAdmin />}
-      {tab === "data" && <><Health /><OffloadAdmin /><ScoreAdminPanel /><FundLoads /><FundChecksAdmin /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><NotifyList /></>}
+      {tab === "data" && <><Health /><OffloadAdmin /><ScoreAdminPanel /><FundLoads /><FundChecksAdmin /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><AiModes /><NotifyList /></>}
       {tab === "storage" && <StorageAdmin />}
       {tab === "visitors" && <VisitorsAdmin />}
       {tab === "monitoring" && <Monitoring />}

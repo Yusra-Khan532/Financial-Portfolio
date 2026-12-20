@@ -11,6 +11,8 @@ Answer check's other sets score the shape and the wording; this one scores wheth
   it (correct, partial, wrong). correct = 100, partial = 50, wrong or missing = 0."""
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import json
 import logging
 import re
@@ -155,6 +157,7 @@ JUDGE = ("You check one answer from FinLit AI against the right answer. Question
 POINTS = {"correct": 100.0, "partial": 50.0, "wrong": 0.0, "missing": 0.0}
 
 
+@_ai_feature("factcheck")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def judge(client: Any, model: str, row: Dict[str, Any], answer: str) -> Dict[str, Any]:
     try:
         msg = await ledger.anthropic(client, "fact-check", route="ask:factcheck", model=model, max_tokens=200, messages=[{"role": "user", "content": JUDGE.format(

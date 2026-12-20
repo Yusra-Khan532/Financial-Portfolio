@@ -24,6 +24,8 @@ are made. Read by FinLit AI with the document search (ask/passages.py) and the L
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import json
 import logging
 import os
@@ -586,6 +588,7 @@ async def refresh_statements(store: Any, max_seconds: float = 600.0) -> Dict[str
     return {"companies": companies, "rows": rows, "of": len(syms), "seconds": round(time.monotonic() - started, 1)}
 
 
+@_ai_feature("doc_kpis")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, env: Optional[Dict[str, str]] = None, client: Any = None) -> Dict[str, Any]:
     """The doc-kpis job: the statement rows once a day, then the newest documents of the five industries without a (current) read, within
     today's caps; resumable (each run continues)."""

@@ -10,6 +10,8 @@ and writes nothing: there is no invented text.
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import asyncio
 import hashlib
 import ipaddress
@@ -739,6 +741,7 @@ def evaluate(row, result, parts, read, pages, name, symbol, today, points_only) 
 
 
 # ------------------------------------------------------------------------------------------------ the run
+@_ai_feature("company_brief")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(store, settings, provider=None, fetcher=None, env: Optional[Mapping[str, str]] = None, today: Optional[date] = None, symbols: Optional[List[str]] = None,
               max_writes: Optional[int] = None, max_minutes: float = 40.0, sleep=asyncio.sleep) -> dict:
     import os
