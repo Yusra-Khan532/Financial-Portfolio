@@ -1,6 +1,6 @@
 {
  "doc_id": "A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
   {
    "key": "hetero",
@@ -62,6 +62,38 @@
    "what": "An Ahmedabad maker of active ingredients, finished medicines and biotech products across more than 45 therapeutic areas.",
    "aliases": [
     "Cadila Pharmaceuticals Limited"
+   ],
+   "site": null
+  },
+  {
+   "key": "intas",
+   "name": "Intas Pharmaceuticals",
+   "cin": null,
+   "basic_industry": "Pharmaceuticals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "An Ahmedabad drugmaker, the flagship of the Chudgar Group, selling branded medicines in India and generics abroad through Accord Healthcare; ICRA names it India's sixth-largest domestic formulations company.",
+   "aliases": [
+    "Intas Pharmaceuticals Limited",
+    "Intas"
+   ],
+   "site": null
+  },
+  {
+   "key": "biological_e",
+   "name": "Biological E",
+   "cin": null,
+   "basic_industry": "Pharmaceuticals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Hyderabad maker of vaccines and medicines, founded in 1953 and held entirely by its promoters and their associate firms.",
+   "aliases": [
+    "Biological E. Limited",
+    "Biological E Limited"
    ],
    "site": null
   }
@@ -209,6 +241,110 @@
    "link": "https://www.acuite.in/documents/ratings/revised/30036-RR-20251111.pdf",
    "page": 6,
    "quote": "Key Financials … FY 25 (Provisional) … PAT Rs. Cr. 19.70"
+  },
+  {
+   "company": "intas",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA; read 20 Dec 2026 17:49 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 20855.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+   "page": 2,
+   "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+  },
+  {
+   "company": "intas",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA; read 20 Dec 2026 17:49 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1528.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+   "page": 4,
+   "quote": "PAT 1,162.1 1,528.0 255.8"
+  },
+  {
+   "company": "intas",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA; read 20 Dec 2026 17:49 IST)",
+   "period": "Apr–Jun 2025 (Q1 FY2026)",
+   "period_end": "2025-06-30",
+   "value": 5778.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+   "page": 2,
+   "quote": "generated an operating income of Rs. 5,778.2 crore in Q1 FY2026 with a YoY growth of around 16%"
+  },
+  {
+   "company": "intas",
+   "measure": "revenue_growth",
+   "label": "Operating income growth, year on year (ICRA; read 20 Dec 2026 17:49 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 6,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138894",
+   "page": 2,
+   "quote": "following an operating income of Rs. 20,855.5 crore in FY2025 with a growth of around 6%"
+  },
+  {
+   "company": "biological_e",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA; read 20 Dec 2026 17:50 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 4977.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+   "page": 1,
+   "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
+  },
+  {
+   "company": "biological_e",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA; read 20 Dec 2026 17:50 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 753.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+   "page": 4,
+   "quote": "PAT 805.4 753.3 NA"
+  },
+  {
+   "company": "biological_e",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA, provisional; read 20 Dec 2026 17:50 IST)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 4976.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+   "page": 4,
+   "quote": "Operating income 2606.0 4977.2 4,976.0"
+  },
+  {
+   "company": "biological_e",
+   "measure": "revenue_growth",
+   "label": "Revenue growth, year on year (ICRA; read 20 Dec 2026 17:50 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 91,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144017",
+   "page": 1,
+   "quote": "After a 91% growth in revenues to Rs. 4,977.2 crore in FY2025"
   }
  ]
 }

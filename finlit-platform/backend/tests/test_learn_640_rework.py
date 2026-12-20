@@ -270,8 +270,11 @@ async def test_5_the_hub_and_every_doc_show_the_same_data_date(app, release):  #
         hub = (await c.get("/api/learn/hub")).json()
         assert hub["as_of"] == SESSION
         # task #766 (the team's comparison, point 2): a deep report's page carries the date of the figures it shows: the night's when they were
-        # filled, else the date it was written on (none are filled here); every other doc and view carries the session
-        deep = {d["path"]: d["as_of"] for d in (jsonx.loads(f.read_bytes()) for f in pack.DEEP.glob("*.json")) if d.get("view") == "full"}
+        # filled (doc_figures), else the date it was written on; every other doc and view carries the session
+        deep = {d["path"]: (d["doc_id"], d["as_of"]) for d in (jsonx.loads(f.read_bytes()) for f in pack.DEEP.glob("*.json")) if d.get("view") == "full"}
+        async with app.state.store.pool.acquire() as conn:
+            night = {r["doc_id"]: r["as_of"].isoformat() for r in await conn.fetch("SELECT doc_id, as_of FROM doc_figures WHERE as_of IS NOT NULL")}
+        deep = {path: night.get(doc_id) or written for path, (doc_id, written) in deep.items()}
         for path in (PSB_PATH, AD_PATH, MM_PATH):
             for view in ("quick", "full"):
                 out = (await c.get("/api/learn/doc", params={"path": path, "view": view})).json()
