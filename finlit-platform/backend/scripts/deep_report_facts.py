@@ -237,7 +237,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     fin = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)), [c["symbol"] for c in companies[:top]])
     for c in companies:
         per, qr = q_rows(fin.get(c["symbol"]) or {})
-        c["ttm_net_profit"] = figures.ttm_of(qr.get("net_profit")) if per else None
+        c["ttm_net_profit"] = figures.ttm_rows(qr) if per else None          # continuing operations where material (task #770)
         c["ttm_quarters"] = per[-4:] if c["ttm_net_profit"] is not None else None
         c["pe_ttm"] = figures.pe_ttm(c)
         # the stored P/E (the screener's, often the data provider's own on its own date: task #770) beside the report's basis

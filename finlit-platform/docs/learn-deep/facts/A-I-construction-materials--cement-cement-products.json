@@ -13,7 +13,7 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "aggregate": {
   "companies": 46,
@@ -94,12 +94,6 @@
     "differs_pct": 2.3
    },
    {
-    "symbol": "PRSMJOHNSN",
-    "pe_stored": 21.04,
-    "pe_ttm": 13.34,
-    "differs_pct": 57.7
-   },
-   {
     "symbol": "MANGLMCEM",
     "pe_stored": 25.48,
     "pe_ttm": 24.54,
@@ -122,12 +116,6 @@
     "pe_stored": 11.16,
     "pe_ttm": 10.7,
     "differs_pct": 4.3
-   },
-   {
-    "symbol": "NCLIND",
-    "pe_stored": 6.48,
-    "pe_ttm": 8.17,
-    "differs_pct": -20.7
    },
    {
     "symbol": "SAURASHCEM",
@@ -755,16 +743,16 @@
    "nse_sector": "Commodities",
    "cls_industry": "Cement & Cement Products",
    "nse_industry": "Cement & Cement Products",
-   "ttm_net_profit": 377.48,
+   "ttm_net_profit": 239.4,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 13.34,
-   "pe_stored_vs_ttm_pct": 57.7,
-   "pe_stored_differs": true,
+   "pe_ttm": 21.04,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.7,
    "basic_industry": "Cement & Cement Products"
   },
@@ -1083,16 +1071,16 @@
    "nse_sector": "Commodities",
    "cls_industry": "Cement & Cement Products",
    "nse_industry": "Cement & Cement Products",
-   "ttm_net_profit": 92.56,
+   "ttm_net_profit": 116.67,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 8.17,
-   "pe_stored_vs_ttm_pct": -20.7,
-   "pe_stored_differs": true,
+   "pe_ttm": 6.48,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.1,
    "basic_industry": "Cement & Cement Products"
   },
@@ -3466,8 +3454,8 @@
     73
    ],
    "revenue_cagr_4y_pct": 4.0,
-   "ttm_net_profit": 377.48,
-   "pe_ttm": 13.34
+   "ttm_net_profit": 239.4,
+   "pe_ttm": 21.04
   },
   {
    "symbol": "HEIDELBERG",
@@ -4370,8 +4358,8 @@
     95
    ],
    "revenue_cagr_4y_pct": -3.4,
-   "ttm_net_profit": 92.56,
-   "pe_ttm": 8.17
+   "ttm_net_profit": 116.67,
+   "pe_ttm": 6.48
   },
   {
    "symbol": "DECCANCE",
