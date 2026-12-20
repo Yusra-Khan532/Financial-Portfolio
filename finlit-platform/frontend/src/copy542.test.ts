@@ -53,9 +53,9 @@ describe("task #542 item 31: a tab's count is a pill after a space", () => {
     const v = src("./components/discover/v715/Names.tsx");
     expect(v).toContain('Portfolio {inGroup(port.total)}');
     expect(v).toContain('Watchlist {inGroup(watch.total)}');
-    // task #727: the News & filings pack's chips, day pills and desks put a space before their count pill
-    for (const f of ["./newsFilings/Feed.tsx", "./newsFilings/DeskBar.tsx"]) expect(src(f), f).not.toMatch(/\{(g|p)?\.?l\}<span className="fn-c/);
-    expect(src("./newsFilings/Feed.tsx")).toContain('{g.l}{g.n != null && <>{" "}<span className="fn-c fn-num">');
+    // task #727: the News & filings pack's chips put a space before their count pill; task #752 (the new pack): its chips draw the count in its own
+    // box (.cnt / .ct), never glued to the name
+    expect(src("./newsFilings/NewsFilingsPage.tsx")).not.toMatch(/\{(l|g\[1\]|x\.l)\}<(b|span) className="(cnt|ct)/);
     expect(src("./pages/NewsJournal.tsx")).not.toMatch(/(All|\{r\})<span>\{nf/);
     expect(src("./discovery/discover.css")).toMatch(/\.dsc-seg \.n \{ display: inline-block;[^}]*border-radius: var\(--ui-r-pill\);/);
   });
