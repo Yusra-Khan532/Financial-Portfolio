@@ -86,7 +86,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Item | Status |
 |---|---|
 | About, Contact, FAQ, Terms, Privacy, Research disclosures | Done (live) |
-| Editorial policy, corrections policy, data sources page | **S11 (new)** |
+| Editorial policy, corrections policy, data sources page | **S11** (task #679): built 18 Dec 2026, pull request open; done after the live check |
 | Team page with named people and their finance background; author and reviewer lines on articles with `Person` data | Founder facts, then S8 |
 | Company identity (legal name, CIN, address) on Contact and in `Organization` | Founder facts (L-checklist item 3) |
 | Privacy notice with today's facts (hosting, processors) | L3 (lawyer's read) |

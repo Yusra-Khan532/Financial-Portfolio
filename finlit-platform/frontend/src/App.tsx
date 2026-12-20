@@ -13,6 +13,9 @@ const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) =>
 const AllToolsPage = lazy(() => import("./pages/AllTools").then((m) => ({ default: m.AllToolsPage })));
 const CalculatorsHubPage = lazy(() => import("./pages/Hubs").then((m) => ({ default: m.CalculatorsHubPage })));   // task #665: the /calculators hub
 const MethodologyHubPage = lazy(() => import("./pages/Hubs").then((m) => ({ default: m.MethodologyHubPage })));   // task #665: the /methodology hub
+const EditorialPolicyPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.EditorialPolicyPage })));   // task #679 (S11): the trust pages
+const CorrectionsPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.CorrectionsPage })));
+const DataSourcesPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.DataSourcesPage })));
 const Research = lazy(() => import("./pages/Research").then((m) => ({ default: m.Research })));
 const PlansPage = lazy(() => import("./pages/Plans").then((m) => ({ default: m.PlansPage })));   // task #295: the landing page no longer holds the plans band, so /plans loads on its own
 const Services = lazy(() => import("./pages/Services").then((m) => ({ default: m.Services })));
@@ -150,6 +153,9 @@ export default function App() {
             <Route path="tools" element={<AllToolsPage />} />
             <Route path="calculators" element={<CalculatorsHubPage />} />
             <Route path="methodology" element={<MethodologyHubPage />} />
+            <Route path="editorial-policy" element={<EditorialPolicyPage />} />{/* task #679 (S11): how FinLit makes and checks what it publishes */}
+            <Route path="corrections" element={<CorrectionsPage />} />
+            <Route path="data-sources" element={<DataSourcesPage />} />
             <Route path="screener" element={<Screener />} />
             <Route path="query-builder" element={<QueryBuilder />} />
             <Route path="baskets" element={<Navigate to="/query-builder?view=baskets" replace />} />{/* founder, 25 Nov 2026: My baskets is on the Query builder page */}

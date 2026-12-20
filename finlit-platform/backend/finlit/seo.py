@@ -116,6 +116,11 @@ PUBLIC: Dict[str, Page] = {
                         "Calculators", "Every FinLit calculator, with the method each one writes out on its page.", "Calculators"),
     "methodology": Page("Methodology: How FinLit Works Things Out | FinLit", "The pages where FinLit explains how it works things out: the Mutual Fund Score, the stock labels, Sector Pulse, the Global Desk and the calculators.",
                         "Methodology", "The pages where FinLit explains how it works something out, each open to every visitor.", "Methodology"),
+    # task #679 (S11): the trust pages of a money site, which answered 404 on 12 Dec 2026 (frontend/src/pages/Trust.tsx). Their description, heading and
+    # opening line are the page's own, read from finlit/trust_pages.json (a copy of frontend/src/content/trust.json); seo_pages.TEXT gives their parts.
+    **{k: Page(t, seo_pages.TRUST["pages"][k]["description"], seo_pages.TRUST["pages"][k]["h1"], seo_pages.TRUST["pages"][k]["lead"], seo_pages.TRUST["pages"][k]["title"])
+       for k, t in (("editorial-policy", "Editorial Policy: How FinLit Checks Its Figures | FinLit"), ("corrections", "Corrections Policy: Report an Error on FinLit | FinLit"),
+                    ("data-sources", "Data Sources: Where FinLit's Figures Come From | FinLit"))},
     "status": Page("Is FinLit Up? Live Status of the Website and Data | FinLit", "Whether FinLit's website and its main data pages are answering right now, checked every minute, with each check's recent record of good answers.", "FinLit status", "Live checks of the website and its main data pages, run every minute.", "Status"),
     # task #665: Listen and Transcript left the page in task #339; it offers the investor presentation and, for paid members, an AI summary
     "concalls": Page("Concall Monitor: Earnings Calls and Presentations | FinLit", "Indian companies' earnings calls from their own exchange filings: the date and time, the investor presentation and, for paid members, an AI summary of the call.", "Concall Monitor", "Earnings calls from the companies' own filings, with their investor presentations and, for paid members, AI summaries.", "Concall Monitor"),
@@ -337,6 +342,8 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
                            "sameAs": list(PROFILES),
                            "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
+    # task #679 (S11): the editorial policy and the corrections policy (schema.org: publishingPrinciples and correctionsPolicy, both on Organization)
+    org["publishingPrinciples"], org["correctionsPolicy"] = base + "/editorial-policy", base + "/corrections"
     if (today or date.today()) >= FOUNDED:
         org["foundingDate"] = FOUNDED.strftime("%Y-%m")
     return [org, {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/"}]
@@ -389,6 +396,7 @@ POPULAR = [("Reliance Industries", "RELIANCE"), ("Tata Consultancy Services", "T
 GUIDE_TERMS = ("price-to-earnings-ratio-p-e", "return-on-equity-roe", "return-on-capital-employed-roce", "earnings-per-share-eps", "debt-to-equity-ratio-d-e", "market-capitalisation-market-cap", "dividend-yield", "free-cash-flow-fcf", "operating-margin-opm", "book-value")
 
 
+TRUST_PAGES = ("data-sources", "editorial-policy", "corrections")   # task #679 (S11): listed with the sources in the shared block, not with the tools
 SOURCES = [("Securities and Exchange Board of India (SEBI)", "https://www.sebi.gov.in/"), ("National Stock Exchange of India (NSE)", "https://www.nseindia.com/"),
            ("BSE Limited", "https://www.bseindia.com/"), ("Reserve Bank of India (RBI)", "https://www.rbi.org.in/"), ("Ministry of Statistics and Programme Implementation (MoSPI)", "https://www.mospi.gov.in/")]
 
@@ -410,13 +418,14 @@ def _explore(current: str, taken: set) -> str:
         return f'<li><a href="{_e(href)}"{rel}>{_e(text)}</a></li>'
 
     out = ["<h2>What you can do on FinLit</h2><p>FinLit turns company filings and prices into plain-English readings of financial health.</p><ul>"]
-    out += [li(pg.h1, "/" + k) for k, pg in PUBLIC.items() if k and k != current and pg.index and not k.startswith("legal/")]
+    out += [li(pg.h1, "/" + k) for k, pg in PUBLIC.items() if k and k != current and pg.index and not k.startswith("legal/") and k not in TRUST_PAGES]
     out.append("</ul><h2>Well-known companies</h2><ul>")
     out += [li(f"{n} ({sym})", f"/stocks/{sym}") for n, sym in POPULAR]
     out.append("</ul><h2>Learn the terms</h2><ul>")
     out += [li(TERMS[tid]["term"], f"/glossary/{tid}") for tid in GUIDE_TERMS if tid in TERMS]
     out.append("</ul><h2>Where the data comes from</h2><ul>")
     out += [li(n, u, ext=True) for n, u in SOURCES]
+    out += [li(pg.crumb, "/" + k) for k, pg in PUBLIC.items() if k in TRUST_PAGES and k != current]   # task #679: by their short names, so the block stays short
     out.append("</ul><h2>Share FinLit</h2><ul>")
     url = quote(f"{_SITE_ROOT}/{current}".rstrip("/"), safe="")
     out += [li("Share on WhatsApp", f"https://wa.me/?text={url}", ext=True), li("Share on LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={url}", ext=True),

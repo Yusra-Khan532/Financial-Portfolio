@@ -284,6 +284,7 @@ NOT_READ: Dict[str, str] = {
     "login|forgot-password|reset-password|verify-email|unsubscribe|account|account/:tab|admin|admin/login|admin/feedback|console": "the member's account or the team's console",
     "plans|faq|services|about|contact|feedback|why-we-exist|mcp|browser-extension|legal/:doc|status|leadership-label|tools|premium|my-investments|research|calculators|methodology":
         "the site's own information and menu pages (Research is the menu of research tools; Calculators and Methodology, task #665, list the calculators and the method pages), no market data of their own",
+    "editorial-policy|corrections|data-sources": "the trust pages (task #679): how FinLit makes, checks and corrects what it publishes and where its figures come from, fixed text with no market data of their own",
     "eps-calculator|sip-calculator|xirr-calculator|sharpe-ratio-calculator|sortino-ratio-calculator": "calculators: FinLit AI works the same sums from the member's figures",
     "learn/sector-rotation|learn/sector-signals|learn/fno-academy|learn/fno-academy/:slug|glossary|glossary/:id|blog|blog/:slug": "learning pages: lookup_glossary and get_insights_and_blogs read them",
     "forum/*": "members' forum posts: their own words, not FinLit's data",
