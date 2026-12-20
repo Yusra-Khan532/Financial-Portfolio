@@ -299,6 +299,10 @@ def _sunday(d: date) -> bool:
     return d.weekday() == 6
 
 
+def _first_sunday_of_month(d: date) -> bool:
+    return d.weekday() == 6 and d.day <= 7
+
+
 def _first_sunday_of_quarter(d: date) -> bool:
     return d.weekday() == 6 and d.day <= 7 and d.month % 3 == 1
 
@@ -412,6 +416,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "mf-flags": "database: one transaction over tables already held, in memory; the 5-year back-test reads the same month-end NAVs again",
     "fund-checks": "fixed: AMFI's NAV file once, then one transaction over tables already held (task #656 F); every live scheme and ETF once",
     "backtest-leadership": "database: quarterly, stored weekly prices only",
+    "ai-coverage": "database: four small grouped queries (job runs, Learn sections, What changed lines, Postgres's own row estimates); measured under a second",
     "rebuild-metrics": "database: only the companies still missing their screener values (--only-missing)",
     "universe": "fixed: one provider list, Sundays only",
     "indices": "fixed: one membership list per index; measured about 6 s",
@@ -713,6 +718,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "meaning and its checked article made, and one line per company and quarter written in its industry's Learn \"What changed\" with "
                  "FinLit's own figures for that quarter; outside market hours and the sector job's hours; the time of each step kept per filing "
                  "(/api/jobs/filing-day)"),
+        # FinLit AI plan A8 (task #823): every data family FinLit holds, checked three ways (FinLit AI reads it, a document carries it, it is fresh), stored
+        # once a month so the change is visible; the AI scorecard shows the same table live. Database only, under a second.
+        Job("ai-coverage", ("ai-coverage",), cls="light", priority=72, max_runtime_min=5, weight_mb=120, stall_min=4,
+            daily_at=(13, 40), day_rule=_first_sunday_of_month, sla=Sla("hours", 24 * 38), catchup=True, max_attempts=3,
+            what="FinLit AI's coverage table (plan A8, ask/coverage.py): every data family checked three ways, whether FinLit AI can read it, whether "
+                 "a Learn document carries it and whether its jobs ran recently; one row a month in ai_coverage_runs (Console > AI scorecard)"),
         # task #773 (FinLit AI plan C0, FinEdge ends 20 Dec 2026): the day's announcements counted from FinEdge, the data platform and FinLit's
         # store, every evening hour, so the switch of the Announcements dataset is decided on measured numbers; two small requests a run
         # Task #773 (the coordinator's decision of 18 Dec 2026): FinEdge ends on 20 Dec and the verdict needs evenings both sources answered, but
