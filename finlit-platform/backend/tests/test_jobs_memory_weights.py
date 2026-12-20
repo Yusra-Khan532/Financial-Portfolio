@@ -192,6 +192,31 @@ async def test_a_job_that_always_runs_alone_starts_at_once_when_the_container_is
 
 
 @pytest.mark.asyncio
+async def test_a_light_job_that_runs_alone_starts_at_once_when_the_free_memory_is_back_at_its_idle_most():
+    """18 Dec 2026: the gate counts the server's free memory, so the jobs container had about 120 MB free with nothing running and even quotes
+    (190 MB) ran alone, each after ten idle minutes, restarted by every move of the jobs container. With nothing running and the free memory already
+    near the most it has been, waiting cannot free more: it starts at once."""
+    sup, clock = make([light("quotes", 4, weight_mb=190, interval_min=1)], free=115)
+    sup.resources.capacity_mb = lambda: 800
+    sup._idle_free.append((NOON.timestamp() - 600, 120))
+    await sup.step()
+    assert sup.runner.started == ["quotes"]                                   # 115 free, within ALONE_NEAR_MB of 120: no ten idle minutes
+
+
+@pytest.mark.asyncio
+async def test_a_job_that_runs_alone_still_waits_while_memory_may_come_back():
+    """Far below the most it has had free with nothing running, the job that runs alone still gives the memory ALONE_SETTLE_S to come back."""
+    sup, clock = make([light("quotes", 4, weight_mb=190, interval_min=1)], free=40)
+    sup.resources.capacity_mb = lambda: 800
+    sup._idle_free.append((NOON.timestamp() - 600, 150))
+    await sup.step()
+    assert sup.runner.started == [] and "starts in" in (await sup.state.load_all())["quotes"].state_reason
+    clock.advance(seconds=ALONE_SETTLE_S + 61)
+    await sup.step()
+    assert sup.runner.started == ["quotes"]                                   # never skipped: it starts after the settle
+
+
+@pytest.mark.asyncio
 async def test_a_job_that_fits_when_the_container_is_idle_still_just_waits_for_memory():
     """Only a job bigger than the idle container runs alone; one that fits once the others finish waits for memory as before."""
     sup, clock = make([bulk("big", 10, weight_mb=450)], free=300)
