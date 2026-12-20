@@ -1,0 +1,529 @@
+{
+ "doc_id": "A-I-construction--construction",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "meil",
+   "name": "Megha Engineering and Infrastructures Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "An engineering and construction company in Hyderabad that builds irrigation, water supply, hydrocarbon, transport, power and road projects.",
+   "aliases": [
+    "MEIL",
+    "Megha Engineering"
+   ],
+   "site": null
+  },
+  {
+   "key": "tpl",
+   "name": "Tata Projects Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons (73.25%)",
+   "what": "A Tata group engineering, procurement and construction company working in energy, industrial and urban infrastructure.",
+   "aliases": [
+    "Tata Projects"
+   ],
+   "site": "tataprojects.com"
+  },
+  {
+   "key": "spcpl",
+   "name": "Shapoorji Pallonji and Company Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Shapoorji Pallonji group",
+   "what": "The construction company of the Shapoorji Pallonji group, which also holds the group's investments.",
+   "aliases": [
+    "Shapoorji Pallonji",
+    "SPCPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "necl",
+   "name": "Navayuga Engineering Company Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Navayuga group, Hyderabad",
+   "what": "A Hyderabad engineering and construction company that builds roads, tunnels, irrigation and other civil works on contract (EPC).",
+   "aliases": [
+    "Navayuga Engineering",
+    "NECL"
+   ],
+   "site": null
+  },
+  {
+   "key": "gcl",
+   "name": "Gawar Construction Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A civil construction company that builds mainly roads, bridges and government buildings.",
+   "aliases": [
+    "Gawar Construction",
+    "GCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "draipl",
+   "name": "Dineshchandra R. Agrawal Infracon Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A construction company that builds roads, railways, power transmission lines, high-speed rail and urban works, and owns road projects under the hybrid annuity model.",
+   "aliases": [
+    "Dineshchandra R. Agrawal Infracon",
+    "DRAIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "mcl",
+   "name": "Montecarlo Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Kanubhai M. Patel family",
+   "what": "A construction company that builds roads, railways and metros, irrigation and water works, mining overburden removal and power transmission works.",
+   "aliases": [
+    "Montecarlo"
+   ],
+   "site": null
+  },
+  {
+   "key": "brcl",
+   "name": "Bridge & Roof Company (India) Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (Department of Heavy Industry)",
+   "what": "A government-owned engineering construction company that carries out civil and mechanical construction and turnkey projects.",
+   "aliases": [
+    "Bridge & Roof",
+    "BRCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "wapcos",
+   "name": "WAPCOS Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (Ministry of Jal Shakti), 100%",
+   "what": "A government-owned consultancy and construction (EPC) company working in water, power and infrastructure in India and abroad.",
+   "aliases": [
+    "WAPCOS"
+   ],
+   "site": null
+  },
+  {
+   "key": "urc",
+   "name": "URC Construction Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Civil Construction",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A construction company that builds industrial, building, metro and railway projects for private and government clients.",
+   "aliases": [
+    "URC Construction"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "meil",
+   "measure": "revenue",
+   "label": "Operating income (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 32579.68,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/29769-RR-20260129.pdf",
+   "page": 6,
+   "quote": "Operating Income Rs. Cr. 32579.68 31904.29"
+  },
+  {
+   "company": "meil",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2682.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/29769-RR-20260129.pdf",
+   "page": 6,
+   "quote": "PAT Rs. Cr. 2682.70 2600.09"
+  },
+  {
+   "company": "tpl",
+   "measure": "revenue",
+   "label": "Revenue from operations (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 16539.95,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://tataprojects.com/annual-report/25-26/pdf/Board%E2%80%99s%20Report.pdf",
+   "page": 1,
+   "quote": "On a consolidated basis, the revenue from operations for the Financial Year 2025-26 stood at ₹ 16,539.95 Crore as compared to ₹ 16,930.50 Crore in the Financial Year 2024-25."
+  },
+  {
+   "company": "tpl",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -890.94,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://tataprojects.com/annual-report/25-26/pdf/Board%E2%80%99s%20Report.pdf",
+   "page": 1,
+   "quote": "Profit / (Loss) After Tax (863.46) (750.66) (890.94) (696.57)"
+  },
+  {
+   "company": "spcpl",
+   "measure": "revenue",
+   "label": "Total operating income (provisional)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8033,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610121033_Shapoorji_Pallonji_And_Company_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 6,995 8,033"
+  },
+  {
+   "company": "spcpl",
+   "measure": "net_profit",
+   "label": "Profit after tax (provisional)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 117,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610121033_Shapoorji_Pallonji_And_Company_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Profit after tax (PAT) 249 117"
+  },
+  {
+   "company": "spcpl",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 25009,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610121033_Shapoorji_Pallonji_And_Company_Private_Limited.pdf",
+   "page": 3,
+   "quote": "SPCPL had a robust order book of ₹25,009 crore as on March 31, 2026"
+  },
+  {
+   "company": "necl",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7647,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151026_Navayuga_Engineering_Company_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 7,564 7,647 1,541"
+  },
+  {
+   "company": "necl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 498,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151026_Navayuga_Engineering_Company_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 223 498 NA"
+  },
+  {
+   "company": "necl",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 17570,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151026_Navayuga_Engineering_Company_Limited.pdf",
+   "page": 2,
+   "quote": "(₹17,570 crore as on December 31, 2025)"
+  },
+  {
+   "company": "gcl",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7354,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Gawar_Construction_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 7,287 7,354 2,664"
+  },
+  {
+   "company": "gcl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1821,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Gawar_Construction_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 784 1,821 NA"
+  },
+  {
+   "company": "gcl",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 15557,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Gawar_Construction_Limited.pdf",
+   "page": 2,
+   "quote": "GCL had an outstanding order book of ₹15,557 crore as on September 30, 2025"
+  },
+  {
+   "company": "draipl",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7116,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604140407_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 6,382 7,116 5,303"
+  },
+  {
+   "company": "draipl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 408,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604140407_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+   "page": 5,
+   "quote": "Profit after tax (PAT) 311 408 297"
+  },
+  {
+   "company": "draipl",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 36285,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604140407_Dineshchandra_R._Agrawal_Infracon_Private_Limited.pdf",
+   "page": 4,
+   "quote": "DRAIPL has total order book of ₹36,285 crore as on December 31, 2025"
+  },
+  {
+   "company": "mcl",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4504,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130140_Montecarlo_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 4,830 4,504 2,620"
+  },
+  {
+   "company": "mcl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 231,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130140_Montecarlo_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 259 231 205"
+  },
+  {
+   "company": "mcl",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "30 Jun 2025",
+   "period_end": "2025-06-30",
+   "value": 12004,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130140_Montecarlo_Limited.pdf",
+   "page": 2,
+   "quote": "MCL has a strong order book of ₹12,004 crore as on June 30, 2025"
+  },
+  {
+   "company": "brcl",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4516.91,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120920_Bridge_%26_Roof_Company_(India)_Limited.pdf",
+   "page": 1,
+   "quote": "Total operating income 4004.57 4516.91"
+  },
+  {
+   "company": "brcl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 102.37,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202609120920_Bridge_%26_Roof_Company_(India)_Limited.pdf",
+   "page": 1,
+   "quote": "Profit after tax (PAT) 74.92 102.37"
+  },
+  {
+   "company": "wapcos",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1612.04,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202605140525_WAPCOS_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,536.64 1,612.04"
+  },
+  {
+   "company": "wapcos",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 15.83,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202605140525_WAPCOS_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 58.41 15.83"
+  },
+  {
+   "company": "wapcos",
+   "measure": "revenue_mgmt",
+   "label": "Total operating income as stated by the management",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1200,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202605140525_WAPCOS_Limited.pdf",
+   "page": 1,
+   "quote": "total operating income (TOI) by 26% to ₹1,200 crore in FY26 from ₹1,612 crore in FY25"
+  },
+  {
+   "company": "wapcos",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 15219,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202605140525_WAPCOS_Limited.pdf",
+   "page": 2,
+   "quote": "WAPCOS has a robust order book of ₹15,219 crore as on March 31, 2025"
+  },
+  {
+   "company": "urc",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2326.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130343_URC_Construction_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,917.62 2,326.30 2,054.99"
+  },
+  {
+   "company": "urc",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 64.64,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130343_URC_Construction_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 45.03 64.64 47.12"
+  },
+  {
+   "company": "urc",
+   "measure": "order_book",
+   "label": "Order book",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 7437.56,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130343_URC_Construction_Private_Limited.pdf",
+   "page": 2,
+   "quote": "URC’s order book remained robust at ₹7,437.56 crore as on December 31, 2025"
+  }
+ ],
+ "totals": []
+}
