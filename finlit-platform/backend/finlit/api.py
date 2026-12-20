@@ -661,6 +661,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from . import milestones as _ms
     app.include_router(_ms.router)   # /api/stocks/{symbol}/milestones: the company history timeline (task #496), before the generic section route too
     app.include_router(_ms.admin)   # /api/admin/milestones/*
+    from . import whatsapp as _wa
+    app.include_router(_wa.router)   # /api/whatsapp/hook (WAHA's webhook) and /api/me/whatsapp*: WhatsApp alerts for paid members (docs/WHATSAPP.md)
+    app.include_router(_wa.admin)    # /api/admin/whatsapp*: Console > WhatsApp
     from . import newsjournal as _nj
     app.include_router(_nj.router)   # /api/news-journal: the FinLit News Journal, world and market news written by the team (task #535)
     app.include_router(_nj.admin)   # /api/admin/news-journal*
