@@ -21,6 +21,7 @@ from . import risk as R   # task #563: index and USD/INR series, portfolio risk
 from . import passages as DP     # task #615: every kept company document searched by keywords and meaning (search_documents)
 from . import site_pages as SP   # task #614: every other FinLit page, read as the member (read_finlit_page)
 from . import world as W         # Global Desk Part 20 (task #649): the desk's tools, offered only while the desk is open to the member
+from . import briefs as BR       # task #883 (A8 gap): the company brief, the About section, with its sources
 from . import myexposure as MX   # task #769 (plan D1): the member's holdings joined with results, disclosed exposures and filings
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
@@ -144,7 +145,6 @@ SECTIONS = {   # name -> (route, what it is)
     "dividends_and_actions": ("/api/stocks/{s}/events", "dividends by year, dividend yield, splits, bonuses and other corporate actions, announcements"),
     "segments": ("/api/stocks/{s}/segments", "revenue and profit by business segment"),
     "ownership_insights": ("/api/stocks/{s}/ownership-insights", "what changed in promoter, FII, DII and public holdings, and pledges"),
-    "company_brief": ("/api/stocks/{s}/brief", "FinLit's written brief of the company"),
     "prism_history": ("/api/prism/history?symbol={s}", "how the FinLit Prism score and its parts have moved over time (Gold)"),
     "forecast": ("/api/outlook/{s}", "FinLit's profit and revenue forecasting for the company (Platinum)"),
     "macro_outlook": ("/api/stocks/{s}/macro-outlook", "how the economy's signals bear on the company's sector"),
@@ -174,6 +174,7 @@ PAGE = [
          "Also called the Prism score, Prism rating or the advanced model. Gold plan; other plans get a message saying so.", SYM, get_finlit_prism, ["symbol"]),
     Tool("get_company_section", "Company page section", "One section of a company's FinLit page: " + "; ".join(f"{k}: {v}" for k, v in SECTIONS.items()) + ".",
          {**SYM, "section": {"type": "string", "enum": list(SECTIONS), "description": "Which section"}}, get_company_section, ["symbol", "section"]),
+    BR.tool(),       # task #883: the brief has its own tool (it was the company_brief section, which the A8 coverage check could not see)
 ]
 
 MINE = [
@@ -197,7 +198,7 @@ DOING = {"search_documents": "Searching the company documents", "search_stocks":
          "search_funds": "Finding the fund", "get_fund_details": "Reading the fund details", "list_etfs": "Reading the ETF list", "get_etf": "Reading the ETF",
          "get_data_freshness": "Checking how fresh the data is", "get_my_portfolio": "Reading your portfolio", "get_my_funds": "Reading your mutual funds",
          "get_my_watchlists": "Reading your watchlists", "get_my_exposure": "Joining your holdings with FinLit's data", "get_company_card": "Reading the company page", "get_finlit_prism": "Reading FinLit Prism",
-         "get_company_section": "Reading the company page", **P.DOING, **S.DOING, **H.DOING, **R.DOING,
+         "get_company_section": "Reading the company page", "get_company_brief": "Reading the company brief", **P.DOING, **S.DOING, **H.DOING, **R.DOING,
          "search_company_filings": "Reading the filing history", **W.DOING}   # task #560; Part 20: the Global Desk's tools
 
 

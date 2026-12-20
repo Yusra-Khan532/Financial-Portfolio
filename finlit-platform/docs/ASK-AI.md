@@ -60,7 +60,8 @@ Now:
   parts and technical views, key ratios, returns, strengths and watch-outs, rank against NSE peers, F&O and margin trading), read from the
   page's own routes as the member, so each part follows the plan (Prism: Gold, and the showcase company for every member).
 - `get_finlit_prism`, and `get_company_section` for every other section (peers, rank vs peers, dividends and corporate actions, segments, ownership
-  insights, company brief, Prism history, forecast, macro outlook, trading facts).
+  insights, Prism history, forecast, macro outlook, trading facts); the company brief, the About section, has its own tool, `get_company_brief`
+  (task #883: the published brief only, each line with its sources; docs/COMPANY-BRIEF.md).
 - **Cards first:** the company of the page the member is on, and up to two companies the question names (`ask/companies.py`: whole names, short
   names and plurals such as "jsw steels", symbols written in capitals; loose matches need a distinctive word, so "indian banks" or "life insurance
   companies" name no company), are read before the model starts. Any wording about a company is answered from what its page shows, in one round.
