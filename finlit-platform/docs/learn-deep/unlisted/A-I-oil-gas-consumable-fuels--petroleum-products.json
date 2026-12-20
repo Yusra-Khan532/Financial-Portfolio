@@ -1,0 +1,706 @@
+{
+ "doc_id": "A-I-oil-gas-consumable-fuels--petroleum-products",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "nayara",
+   "name": "Nayara Energy Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs the Vadinar refinery in Gujarat and a chain of fuel retail outlets; Rosneft Singapore and the Kesani consortium hold 49.20% each.",
+   "aliases": [
+    "Nayara Energy",
+    "Nayara",
+    "Essar Oil"
+   ],
+   "site": null
+  },
+  {
+   "key": "hmel",
+   "name": "HPCL-Mittal Energy Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": null,
+   "what": "Runs the Guru Gobind Singh refinery and a petrochemical cracker at Bathinda, Punjab; HPCL and Mittal Energy Investment hold 48.99% each.",
+   "aliases": [
+    "HPCL-Mittal Energy",
+    "HMEL"
+   ],
+   "site": null
+  },
+  {
+   "key": "nrl",
+   "name": "Numaligarh Refinery Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Oil India Limited (listed); its results are inside Oil India's consolidated results",
+   "what": "Runs the Numaligarh refinery in Assam; a subsidiary of Oil India.",
+   "aliases": [
+    "Numaligarh Refinery",
+    "NRL"
+   ],
+   "site": null
+  },
+  {
+   "key": "hrrl",
+   "name": "HPCL Rajasthan Refinery Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "government"
+   ],
+   "parent": "Hindustan Petroleum Corporation Limited (listed), its joint venture",
+   "what": "Builds and runs the refinery at Pachpadra, Rajasthan, a joint venture of HPCL.",
+   "aliases": [
+    "HPCL Rajasthan Refinery",
+    "HRRL"
+   ],
+   "site": null
+  },
+  {
+   "key": "rbml",
+   "name": "Reliance BP Mobility Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "Reliance Industries Limited (listed) holds 51% and BP 49%; its results are inside Reliance Industries' consolidated results",
+   "what": "Runs the Jio-bp fuel retail outlets that took over Reliance Industries' fuel retailing; it buys almost all its fuel from Reliance's refineries.",
+   "aliases": [
+    "Reliance BP Mobility",
+    "RBML",
+    "Jio-bp"
+   ],
+   "site": null
+  },
+  {
+   "key": "shell",
+   "name": "Shell (fuel retail in India)",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": null,
+   "what": "Shell's fuel retail outlets in India, counted as SHELL in PPAC's marketing infrastructure table.",
+   "aliases": [
+    "Shell"
+   ],
+   "site": null
+  },
+  {
+   "key": "vcpl",
+   "name": "Valvoline Cummins Private Limited",
+   "cin": null,
+   "basic_industry": "Lubricants",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "A 50:50 joint venture of Valvoline International (an Aramco company) and Cummins India Limited (listed, in another industry)",
+   "what": "Makes and sells Valvoline automotive and industrial lubricants, greases and coolants in India, from a plant at Ambernath, Maharashtra.",
+   "aliases": [
+    "Valvoline Cummins",
+    "VCPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "nayara",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹1,28,876 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 128876,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141016_Nayara_Energy_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 132,652 128,876 31,357"
+  },
+  {
+   "company": "nayara",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹6,061 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 6061,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141016_Nayara_Energy_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 12,085 6,061 2,325"
+  },
+  {
+   "company": "nayara",
+   "measure": "retail_outlets",
+   "label": "Operational fuel retail outlets, 30 Jun 2025 (6,700+)",
+   "period": "30 Jun 2025",
+   "period_end": "2025-06-30",
+   "value": 6700,
+   "unit": "outlets",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141016_Nayara_Energy_Limited.pdf",
+   "page": 2,
+   "quote": "with 6,700+ operational retail outlets as on June 30, 2025"
+  },
+  {
+   "company": "nayara",
+   "measure": "refining_capacity",
+   "label": "Refining capacity, 1 Apr 2026 (20,000 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 20000,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "NAYARA ENERGY LIMITED NEL, Vadinar GUJARAT 20000"
+  },
+  {
+   "company": "hmel",
+   "measure": "revenue",
+   "label": "Operating income, FY2025 (₹81,474.8 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 81474.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+   "page": 4,
+   "quote": "Operating income 74,173.6 81,474.8 53,012.9"
+  },
+  {
+   "company": "hmel",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY2025 (a loss of ₹602.0 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -602.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+   "page": 4,
+   "quote": "PAT 1,843.5 -602.0 -18.4"
+  },
+  {
+   "company": "hmel",
+   "measure": "revenue_9m",
+   "label": "Operating income, Apr-Dec 2025 (₹53,012.9 crore)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 53012.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+   "page": 4,
+   "quote": "Operating income 74,173.6 81,474.8 53,012.9"
+  },
+  {
+   "company": "hmel",
+   "measure": "throughput",
+   "label": "Crude throughput, FY2026 (about 11.7 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 11.7,
+   "unit": "million tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+   "page": 2,
+   "quote": "The throughput was ~11.7 MMTPA in FY2026, indicating healthy capacity utilisation."
+  },
+  {
+   "company": "hmel",
+   "measure": "refining_capacity",
+   "label": "Refining capacity, 1 Apr 2026 (11,300 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 11300,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "HPCL–MITTAL ENERGY LIMITED HMEL, GGSR PUNJAB 11300"
+  },
+  {
+   "company": "nrl",
+   "measure": "revenue",
+   "label": "Revenue from operations, FY26, standalone (₹26,392.75 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 26392.75,
+   "unit": "rupees crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/nrl_11052026144322_Financials-NRL-signed.pdf",
+   "page": 2,
+   "quote": "Revenue from Operations 7,142.02 6,526.70 6,927.34 26,392.75 25,146.68"
+  },
+  {
+   "company": "nrl",
+   "measure": "net_profit",
+   "label": "Net profit, FY26, standalone (₹3,057.19 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3057.19,
+   "unit": "rupees crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/nrl_11052026144322_Financials-NRL-signed.pdf",
+   "page": 2,
+   "quote": "Net Profit / (Loss) for the period ( VII -VIII ) 977.47 866.65 616.89 3,057.19 1,607.78"
+  },
+  {
+   "company": "nrl",
+   "measure": "grm",
+   "label": "Average gross refining margin, FY26 ($13.43 a barrel)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 13.43,
+   "unit": "US dollars a barrel",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/nrl_11052026144322_Financials-NRL-signed.pdf",
+   "page": 7,
+   "quote": "13.43 per barrel (FY2024-25: $ 5.14 per barrel)"
+  },
+  {
+   "company": "nrl",
+   "measure": "refining_capacity",
+   "label": "Refining capacity, 1 Apr 2026 (3,000 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 3000,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "NUMALIGARH REFINERY LIMITED NRL, Numaligarh ASSAM 3000"
+  },
+  {
+   "company": "hrrl",
+   "measure": "refining_capacity",
+   "label": "Refining capacity, 1 Apr 2026 (9,000 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 9000,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "HPCL RAJASTHAN REFINERY LIMITED HRRL, Pachpadra RAJASTHAN 9000"
+  },
+  {
+   "company": "nayara",
+   "measure": "crude_processed",
+   "label": "Crude oil processed, FY26 (18.9 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 18.9,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "24 NEL-Vadinar (2006) 20.0 20.5 18.9 1.5 1.3 1.7 11.0 8.0 9.3"
+  },
+  {
+   "company": "nayara",
+   "measure": "crude_processed_apr_oct",
+   "label": "Crude oil processed, Apr-Oct 2026 (9.3 million tonnes, provisional)",
+   "period": "Apr-Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 9.3,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "24 NEL-Vadinar (2006) 20.0 20.5 18.9 1.5 1.3 1.7 11.0 8.0 9.3"
+  },
+  {
+   "company": "nayara",
+   "measure": "retail_outlets_2026",
+   "label": "Retail outlets, 1 Nov 2026 (7,109, provisional)",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 7109,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140"
+  },
+  {
+   "company": "hmel",
+   "measure": "crude_processed_apr_oct",
+   "label": "Crude oil processed, Apr-Oct 2026 (7.9 million tonnes, provisional)",
+   "period": "Apr-Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 7.9,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "20 HMEL-Bathinda (2012) 11.3 13.0 11.7 1.1 1.0 1.1 7.3 6.6 7.9"
+  },
+  {
+   "company": "nrl",
+   "measure": "crude_processed",
+   "label": "Crude oil processed, FY26 (3.1 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3.1,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 15,
+   "quote": "15 Numaligarh (1999) 3.0 3.1 3.1 0.2 0.3 0.3 1.7 1.8 1.9"
+  },
+  {
+   "company": "hrrl",
+   "measure": "crude_processed_apr_oct",
+   "label": "Crude oil processed, Apr-Oct 2026 (1.0 million tonnes, provisional; first year)",
+   "period": "Apr-Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 1.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "21 HRRL-Pachpadra (2026)* 9.0 0.0 - 0.4 0.0 - 1.0"
+  },
+  {
+   "company": "rbml",
+   "measure": "revenue",
+   "label": "Total operating income, FY24 (₹37,655 crore)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 37655,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130152_Reliance_BP_Mobility_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 14,834 37,655"
+  },
+  {
+   "company": "rbml",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24 (₹1,004 crore)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1004,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130152_Reliance_BP_Mobility_Limited.pdf",
+   "page": 3,
+   "quote": "PAT -915 1,004"
+  },
+  {
+   "company": "rbml",
+   "measure": "retail_outlets_2026",
+   "label": "Retail outlets of RIL, RBML and RSIL together, 1 Nov 2026 (2,305, provisional)",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 2305,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140"
+  },
+  {
+   "company": "shell",
+   "measure": "retail_outlets_2026",
+   "label": "Retail outlets, 1 Nov 2026 (338, provisional)",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 338,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140"
+  },
+  {
+   "company": "vcpl",
+   "measure": "revenue",
+   "label": "Operating income, FY2025 (₹2,354.4 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2354.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+   "page": 3,
+   "quote": "Operating income 2,256.6 2,354.4 2,088.9"
+  },
+  {
+   "company": "vcpl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY2025 (₹200.8 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 200.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+   "page": 3,
+   "quote": "PAT 185.0 200.8 132.1"
+  },
+  {
+   "company": "vcpl",
+   "measure": "revenue_9m",
+   "label": "Operating income, Apr-Dec 2025 (₹2,088.9 crore, provisional)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 2088.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+   "page": 3,
+   "quote": "Operating income 2,256.6 2,354.4 2,088.9"
+  },
+  {
+   "company": "vcpl",
+   "measure": "net_profit_9m",
+   "label": "Profit after tax, Apr-Dec 2025 (₹132.1 crore, provisional)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 132.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+   "page": 3,
+   "quote": "PAT 185.0 200.8 132.1"
+  },
+  {
+   "company": "vcpl",
+   "measure": "operating_margin",
+   "label": "Operating profit (OPBDIT) over operating income, FY2025 (12.0%)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 12.0,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+   "page": 3,
+   "quote": "OPBDIT/OI 11.6% 12.0% 9.0%"
+  },
+  {
+   "company": "vcpl",
+   "measure": "distributors",
+   "label": "Distributors (around 450)",
+   "period": "Apr 2026",
+   "period_end": "2026-04-28",
+   "value": 450,
+   "unit": "distributors",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+   "page": 2,
+   "quote": "with around 450 distributors and 55,000-60,000 retailers across the country"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "refining_capacity",
+   "label": "All-India installed refining capacity, 1 Apr 2026 (2,67,116 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "value": 267116,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "ALL INDIA TOTAL 267116"
+  },
+  {
+   "measure": "crude_processed",
+   "label": "All-India crude oil processed, FY26 (272.0 million tonnes)",
+   "period": "FY26",
+   "value": 272.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "All India (MMT) 267.1 268.6 272.0 22.5 22.2 24.1 156.6 155.3 160.0"
+  },
+  {
+   "measure": "crude_processed_apr_oct",
+   "label": "All-India crude oil processed, Apr-Oct 2026 (160.0 million tonnes, provisional)",
+   "period": "Apr-Oct 2026",
+   "value": 160.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "All India (MMT) 267.1 268.6 272.0 22.5 22.2 24.1 156.6 155.3 160.0"
+  },
+  {
+   "measure": "retail_outlets",
+   "label": "All-India fuel retail outlets, 1 Nov 2026 (1,04,140, provisional)",
+   "period": "1 Nov 2026",
+   "value": 104140,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140"
+  },
+  {
+   "measure": "retail_outlets_ioc",
+   "label": "Indian Oil's retail outlets, 1 Nov 2026 (43,242, provisional; listed)",
+   "period": "1 Nov 2026",
+   "value": 43242,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140",
+   "symbol": "IOC"
+  },
+  {
+   "measure": "retail_outlets_bpcl",
+   "label": "BPCL's retail outlets, 1 Nov 2026 (25,589, provisional; listed)",
+   "period": "1 Nov 2026",
+   "value": 25589,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140",
+   "symbol": "BPCL"
+  },
+  {
+   "measure": "retail_outlets_hpcl",
+   "label": "HPCL's retail outlets, 1 Nov 2026 (25,265, provisional; listed)",
+   "period": "1 Nov 2026",
+   "value": 25265,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140",
+   "symbol": "HINDPETRO"
+  },
+  {
+   "measure": "crude_processed_ioc",
+   "label": "Indian Oil's refineries, crude processed FY26 (75.5 million tonnes; capacity 70.3 million tonnes a year; listed)",
+   "period": "FY26",
+   "value": 75.5,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 15,
+   "quote": "IOCL-TOTAL 70.3 71.6 75.5 6.3 6.6 6.6 42.6 45.2 43.8",
+   "symbol": "IOC"
+  },
+  {
+   "measure": "crude_processed_bpcl",
+   "label": "BPCL's refineries, crude processed FY26 (41.0 million tonnes; capacity 35.3; listed)",
+   "period": "FY26",
+   "value": 41.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 15,
+   "quote": "BPCL-TOTAL 35.3 40.4 41.0 3.4 2.7 3.4 23.7 23.2 24.0",
+   "symbol": "BPCL"
+  },
+  {
+   "measure": "crude_processed_hpcl",
+   "label": "HPCL's refineries, crude processed FY26 (26.0 million tonnes; capacity 24.5; listed)",
+   "period": "FY26",
+   "value": 26.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "HPCL- TOTAL 24.5 25.3 26.0 2.1 2.3 2.1 15.3 15.6 14.9",
+   "symbol": "HINDPETRO"
+  },
+  {
+   "measure": "crude_processed_cpcl",
+   "label": "CPCL's refineries, crude processed FY26 (11.7 million tonnes; capacity 10.5; listed)",
+   "period": "FY26",
+   "value": 11.7,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 15,
+   "quote": "CPCL-TOTAL 10.5 10.5 11.7 0.8 1.0 0.7 6.8 6.1 6.1",
+   "symbol": "CHENNPETRO"
+  },
+  {
+   "measure": "crude_processed_mrpl",
+   "label": "MRPL's refinery, crude processed FY26 (16.8 million tonnes; capacity 15.00; listed)",
+   "period": "FY26",
+   "value": 16.8,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "17 MRPL-Mangalore (1996) 15.00 18.0 16.8 1.5 1.5 1.5 9.4 10.0 9.9",
+   "symbol": "MRPL"
+  },
+  {
+   "measure": "crude_processed_ril_dta",
+   "label": "Reliance's Jamnagar (DTA) refinery, crude processed FY26 (33.6 million tonnes; capacity 33.0; listed)",
+   "period": "FY26",
+   "value": 33.6,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "22 RIL-Jamnagar (DTA) (1999) 33.0 35.0 33.6 3.0 3.0 3.1 19.2 19.2 18.9",
+   "symbol": "RELIANCE"
+  },
+  {
+   "measure": "crude_processed_ril_sez",
+   "label": "Reliance's Jamnagar (SEZ) refinery, crude processed FY26 (33.7 million tonnes; capacity 35.2; listed)",
+   "period": "FY26",
+   "value": 33.7,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "23 RIL-Jamnagar (SEZ) (2008) 35.2 31.2 33.7 2.6 2.6 3.3 19.6 19.6 22.3",
+   "symbol": "RELIANCE"
+  },
+  {
+   "measure": "lubes_consumption",
+   "label": "All-India lubricant consumption, FY26 (5.0 million tonnes; production 1.5)",
+   "period": "FY26",
+   "value": 5.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 21,
+   "quote": "LUBES 1.3 4.6 1.5 5.0 0.1 0.4 0.1 0.4 0.8 2.8 1.0 2.5"
+  },
+  {
+   "measure": "lubes_greases_consumption_apr_oct",
+   "label": "All-India lubes and greases consumption, Apr-Oct 2026 (2,504 thousand tonnes, -10.5%, provisional)",
+   "period": "Apr-Oct 2026",
+   "value": 2504,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 23,
+   "quote": "Lubes+Greases 415 410 2.0 -1.1 2797 2504 -10.5 1.9"
+  }
+ ]
+}
