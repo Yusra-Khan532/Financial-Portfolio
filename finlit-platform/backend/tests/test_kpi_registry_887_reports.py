@@ -95,7 +95,7 @@ def test_the_wide_table_has_a_row_a_bank_a_column_a_kpi_and_each_blank_says_why(
 
 def test_the_trend_table_has_five_quarters_of_one_kpi():
     k = REP.fact_block(_body(), "s")
-    cap, head, rows = REP.trend_table(k, "crar")
+    cap, head, rows = REP.trend_table(k, "car")
     assert cap.startswith("Capital adequacy ratio (CRAR) by company") and head == ["Company", "Q2 FY27", "Q1 FY27", "Q4 FY26", "Q3 FY26", "Q2 FY26"]
     abc = rows[0]
     assert ">19.68%<" in abc[1] and ">19.33%<" in abc[2] and "–" in abc[3] and ">19.83%<" in abc[5]
