@@ -53,7 +53,8 @@ describe("answer cards for visitors and the Free plan", () => {
       await ask("Explain the growth drivers of dairy products");
       expect(ai.carded).toEqual(["Explain the growth drivers of dairy products"]);
       expect(ai.sent).toEqual([]);
-      expect(screen.getByText(/Profit after tax divided by average shareholders' equity/)).toBeTruthy();
+      // the card's own text (main's "Words in this answer" box, task #819, may also hold the Glossary meaning once its chunk has loaded)
+      expect([...document.querySelectorAll(".aif-a-one")].some((e) => /Profit after tax divided by average shareholders' equity/.test(e.textContent ?? ""))).toBe(true);
       expect(screen.getByText(/FinLit Glossary: Return on equity \(ROE\)/)).toBeTruthy();                 // the source chip
       expect(screen.getByRole("link", { name: /Glossary: Return on equity/ }).getAttribute("href")).toBe("/glossary#return-on-equity-roe");
       expect(screen.getByText("2 of 3 answer cards left today.")).toBeTruthy();

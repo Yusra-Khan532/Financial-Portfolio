@@ -28,6 +28,8 @@ export type AskEvent =
        *  note on a Free member's answer from FinLit's data, and whether the facts were added under a withdrawn answer */
       fallback?: string; reason?: string; upgrade?: boolean; facts?: boolean }
   | { type: "error"; code: string; text: string }
+  /** task #779 (D17): charts drawn from the figures the answer's own tools returned (lib/askCharts.ts safeCharts) */
+  | { type: "charts"; charts?: unknown }
   /** task #775 (D16): an action the member confirms with a button (lib/askActions.ts safeAction), and a clarifying question (safeClarify) */
   | ({ type: "action" } & Record<string, unknown>)
   | ({ type: "clarify" } & Record<string, unknown>);
