@@ -46,14 +46,14 @@
     "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
    }
   ],
-  "companies": 575,
-  "companies_100cr_plus": 372,
-  "total_value_cr": 4093788,
-  "total_value_text": "40,93,788",
+  "companies": 574,
+  "companies_100cr_plus": 371,
+  "total_value_cr": 4090146,
+  "total_value_text": "40,90,146",
   "top5_share_pct": 34.5,
   "top10_share_pct": 51.3,
-  "total_value_cr_with_overlap": 4563389,
-  "total_value_text_with_overlap": "45,63,389",
+  "total_value_cr_with_overlap": 4559746,
+  "total_value_text_with_overlap": "45,59,746",
   "overlap": [
    {
     "leave_out": "GRASIM",
@@ -81,23 +81,23 @@
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
-  "median_pe": 20.5,
+  "median_pe": 20.4,
   "median_pb": 2.0,
-  "median_roe": 10.0,
+  "median_roe": 9.9,
   "median_roce": 13.0,
   "median_operating_margin": 9.2,
-  "median_sales_cagr": 11.6,
+  "median_sales_cagr": 11.8,
   "median_profit_cagr": 8.2,
-  "median_return_1y": -9.7,
+  "median_return_1y": -9.8,
   "median_dividend_yield": 0.2,
   "median_debt_to_equity": 0.3,
   "median_pe_ttm": 23.0,
-  "with_pe_ttm": 97,
-  "rose_1y": 133,
+  "with_pe_ttm": 96,
+  "rose_1y": 132,
   "fell_1y": 202,
-  "with_return_1y": 335,
+  "with_return_1y": 334,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 335,
+  "with_pe": 334,
   "pe_stored_differs": [
    {
     "symbol": "ADANIENT",
@@ -246,7 +246,7 @@
   ],
   "split": {
    "by": "NSE's sector (FinLit's classification table)",
-   "total": 575,
+   "total": 574,
    "rows": [
     {
      "label": "Metals & Mining",
@@ -367,12 +367,12 @@
     },
     {
      "label": "Chemicals",
-     "companies": 338,
-     "value_cr": 1435655,
-     "value_text": "14,35,655",
-     "share_of_value_pct": 35.1,
-     "median_pe_ttm": 23.3,
-     "with_pe_ttm": 46,
+     "companies": 337,
+     "value_cr": 1432013,
+     "value_text": "14,32,013",
+     "share_of_value_pct": 35.0,
+     "median_pe_ttm": 23.5,
+     "with_pe_ttm": 45,
      "symbols": [
       "SOLARINDS",
       "PIDILITIND",
@@ -435,7 +435,6 @@
       "DHANUKA",
       "ELLEN",
       "CRYSTALCP",
-      "MANGCHEFER",
       "VISHNU",
       "RALLIS",
       "GRAUWEIL",
@@ -720,7 +719,7 @@
      "companies": 71,
      "value_cr": 689216,
      "value_text": "6,89,216",
-     "share_of_value_pct": 16.8,
+     "share_of_value_pct": 16.9,
      "median_pe_ttm": 26.4,
      "with_pe_ttm": 28,
      "symbols": [
@@ -954,7 +953,16 @@
   },
   "quarter_profit_grew": 16,
   "quarter_profit_fell": 6,
-  "quarter_in_loss": 0
+  "quarter_in_loss": 0,
+  "no_longer_listed": [
+   {
+    "symbol": "MANGCHEFER",
+    "into": "PARADEEP",
+    "why": "Mangalore Chemicals & Fertilizers has not traded since 30 Oct 2025, its last close in FinLit's prices (its stored results end Apr-Jun 2025); the filings on its amalgamation with Paradeep Phosphates sit on the exchange archive, which breaks off automated reads, so the amalgamation itself is not quoted here.",
+    "source": "FinLit's own price store: /api/stocks/MANGCHEFER, dataQuality.priceAsOf 2025-10-30 (read 20 Dec 2026): https://finlitventures.com/api/stocks/MANGCHEFER; found by A3 batch 7 (task #855)"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
  },
  "companies": [
   {
@@ -1221,7 +1229,7 @@
    "pe_ttm": 17.46,
    "pe_stored_vs_ttm_pct": -1.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.9
+   "share_of_value_pct": 5.0
   },
   {
    "symbol": "SOLARINDS",
@@ -4873,44 +4881,6 @@
    "ttm_quarters": null,
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
-  },
-  {
-   "symbol": "MANGCHEFER",
-   "isin": null,
-   "name": "Mangalore Chemicals & Fertilizers Ltd",
-   "market_cap": 3642.56,
-   "pe": 22.64,
-   "pb": 3.43,
-   "roe": 15.16,
-   "roce": 20.12,
-   "dividend_yield": 0.49,
-   "debt_to_equity": 0.7,
-   "sales_cagr": 4.21,
-   "profit_cagr": 17.36,
-   "operating_margin": 8.46,
-   "return_1y": 129.7,
-   "ret_3m": -12.41,
-   "ret_6m": 37.4,
-   "pct_from_high": 15.32,
-   "sector": "Chemicals",
-   "market_cap_text": "3,643",
-   "cls_macro": "Commodities",
-   "cls_sector": "Chemicals",
-   "nse_sector": "Commodities",
-   "cls_industry": "Fertilizers & Agrochemicals",
-   "nse_industry": "Fertilizers & Agrochemicals",
-   "basic_industry": "Fertilizers",
-   "ttm_net_profit": 161.43,
-   "ttm_quarters": [
-    "Sep 2024",
-    "Dec 2024",
-    "Mar 2025",
-    "Jun 2025"
-   ],
-   "pe_ttm": 22.56,
-   "pe_stored_vs_ttm_pct": 0.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
