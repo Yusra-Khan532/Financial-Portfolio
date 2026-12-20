@@ -224,7 +224,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     now_rows = {}
     for r in near:
         k = cls.get(r["symbol"]) or {}
-        if groups.member(g, k):
+        if groups.member(g, k) and not r.get("not_trading"):      # task #789: a listing that no longer trades is not a company of the group
             now_rows[r["symbol"]] = dict(r, basic_industry=k.get("basic_industry"))
     as_of = uni.get("as_of")
     if prices_from:        # task #766: the results and measures of today over the prices of the fact file the report was written from
@@ -258,7 +258,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     fin = fetch_financials(base, list(dict.fromkeys([c["symbol"] for c in companies[:top]] + big_syms)), [c["symbol"] for c in companies[:top]])
     for c in companies:
         per, qr = q_rows(fin.get(c["symbol"]) or {})
-        c["ttm_net_profit"] = figures.ttm_rows(qr) if per else None          # continuing operations where material (task #770)
+        ends = (((fin.get(c["symbol"]) or {}).get("quarterly") or {}).get("pl") or {}).get("periodEnds")
+        c["ttm_net_profit"] = figures.ttm_rows(qr, ends) if per else None     # continuing operations where material (task #770); four quarters in a row only (task #789)
         c["ttm_quarters"] = per[-4:] if c["ttm_net_profit"] is not None else None
         c["pe_ttm"] = figures.pe_ttm(c)
         # the stored P/E (the screener's, often the data provider's own on its own date: task #770) beside the report's basis

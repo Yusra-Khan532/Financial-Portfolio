@@ -1,0 +1,36 @@
+/* Task #779 (FinLit AI plan D17): the charts under a FinLit AI answer (components/AskChart.tsx). Scoped achart- classes. Series colours are the
+   site's chart hues (the --ui-achart-* tokens in ui-tokens.css) in a colour-blind-safe order, each set checked with
+   the data-viz palette validator in light and dark (the values and results are with the tokens). Text uses the text tokens; the grid is recessive. */
+.achart { --achart-1: var(--ui-achart-1); --achart-2: var(--ui-achart-2); --achart-3: var(--ui-achart-3);
+  margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); max-width: 100%; box-sizing: border-box; }
+.achart-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 6px; font: 600 var(--fs-13) var(--sans); color: var(--text); }
+.achart-unit { font-weight: 500; font-size: var(--fs-12); color: var(--muted); }
+.achart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 6px; padding: 0; list-style: none; font: 500 var(--fs-12) var(--sans); color: var(--muted); }
+.achart-legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.achart-sw { display: inline-block; width: 10px; height: 10px; border-radius: var(--ui-r-mark); background: var(--achart-1); flex: none; }
+.achart-sw-line { height: 2px; width: 14px; }
+.achart-sw.achart-c2 { background: var(--achart-2); } .achart-sw.achart-c3 { background: var(--achart-3); }
+.achart-box { position: relative; width: 100%; overflow: hidden; }
+.achart-box svg { display: block; touch-action: pan-y; }
+.achart-grid { stroke: var(--border); stroke-width: 1; }
+.achart-base { stroke: var(--border-strong); stroke-width: 1; }
+.achart-tick { fill: var(--muted); font: 500 var(--fs-12) var(--sans); }
+.achart-bar { fill: var(--achart-1); } .achart-bar.achart-c2 { fill: var(--achart-2); } .achart-bar.achart-c3 { fill: var(--achart-3); }
+.achart-dim { opacity: .45; }
+.achart-line { fill: none; stroke: var(--achart-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.achart-line.achart-c2 { stroke: var(--achart-2); } .achart-line.achart-c3 { stroke: var(--achart-3); }
+.achart-dot { fill: var(--achart-1); stroke: var(--s1); stroke-width: 2; } .achart-dot.achart-c2 { fill: var(--achart-2); } .achart-dot.achart-c3 { fill: var(--achart-3); }
+.achart-cross { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.achart-hit { fill: transparent; cursor: crosshair; }
+.achart-tip { position: absolute; top: 4px; transform: translateX(-50%); display: grid; gap: 2px; padding: 6px 8px; border: 1px solid var(--border-strong);
+  border-radius: var(--r-ctl); background: var(--s3); color: var(--text); font: 500 var(--fs-12) var(--sans); white-space: nowrap; pointer-events: none; }
+.achart-tip span { display: inline-flex; align-items: center; gap: 6px; }
+.achart-table { margin: 6px 0 0; font-size: var(--fs-12); color: var(--text); }
+.achart-table summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.achart-table summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.achart-scroll { max-width: 100%; overflow-x: auto; margin-top: 6px; }
+.achart-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.achart-table th, .achart-table td { padding: 3px 10px 3px 0; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.achart-table th[scope="row"], .achart-table thead th:first-child { text-align: left; }
+.achart-src { margin: 6px 0 0; font-size: var(--fs-12); color: var(--muted); overflow-wrap: anywhere; }
+.achart-src a { color: var(--text); font-weight: 600; }
