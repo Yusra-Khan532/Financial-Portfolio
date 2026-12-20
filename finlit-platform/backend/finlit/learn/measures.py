@@ -223,6 +223,12 @@ GONE: List[Dict[str, str]] = [
      "source": "J.B. Chemicals' disclosure to BSE and NSE, 8 Jul 2026, page 2 ('the Scheme has become effective today i.e., 8th July, 2026 ... JB "
                "Chemicals stands amalgamated into and with Torrent Pharma and dissolved without being wound up'): "
                "https://jbpharma.com/download/disclosure-of-material-event-effective-date-of-amalgamation-08-07-2026/"},
+    {"symbol": "MANGCHEFER", "into": "PARADEEP",
+     "why": "Mangalore Chemicals & Fertilizers has not traded since 30 Oct 2025, its last close in FinLit's prices (its stored results end "
+            "Apr-Jun 2025); the filings on its amalgamation with Paradeep Phosphates sit on the exchange archive, which breaks off automated "
+            "reads, so the amalgamation itself is not quoted here.",
+     "source": "FinLit's own price store: /api/stocks/MANGCHEFER, dataQuality.priceAsOf 2025-10-30 (read 20 Dec 2026): "
+               "https://finlitventures.com/api/stocks/MANGCHEFER; found by A3 batch 7 (task #855)"},
 ]
 
 
