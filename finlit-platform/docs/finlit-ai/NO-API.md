@@ -178,7 +178,15 @@ Limits of the free routes, and how the plan holds up if one closes:
      (only "the facts do not..."). Kept or dropped with the reason (table `own_answers`).
   6. **Score and gate**: the drill scores the kept answers with the bank's own code checks against outside mode's newest answers
      (`own_writer_scores`); nothing is shown to a member until 14 days in a row at least equal (`ownwriter.live_ready`). Serving the kept
-     answers as a ladder rung is the next step, behind that gate.
+     answers as a ladder rung: built (task #814 part 2, below), behind that gate.
+
+  **Built (task #814 part 2, 20 Dec 2026): the rung.** `ladder.no_model` serves our own writer's kept answer as rung `own` (after the B3
+  cards, before the figures list; `ownwriter.answer_for`), only once the gate is open, only for the answer's own question (word for word once
+  case, spaces and punctuation are set aside: a small model's answer about another company or period never reads as this one's), only an
+  answer kept within 36 hours, and only when it passes the advice check again; `done.engine` is `finlit-own`. The gate and the answers are
+  read at most every 10 minutes per process; any failure falls through to the data rung. No migration, no new storage. Until the gate opens
+  nothing changes for any member. Next: the rung before the outside model when its mode is outside (now it answers when the engine is off,
+  has no key or fails), once the first live weeks show the kept share. Tests: `backend/tests/test_own_writer_rung_814.py`.
 
   **Measured, 18 Dec 2026** (this container: 4 cores, like GitHub's public runners; the test store, which holds one company's full data and
   FinLit Learn): the runner build 2 min 9 s the first night (the pip cache keeps it after); model download 1.83 GB in 24 s; **12 to 16 tokens

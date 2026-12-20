@@ -335,7 +335,9 @@ asked for again on the task when a measurement shows it is needed.
   route) from packs of FinLit's own data read as the Free plan sees it; each answer checked on the runner and again on the server (figures
   traced, advice, judgement, direction, grounding, subject) and kept or dropped; scored by the drill against outside mode; nothing shown until
   14 days at least equal. Measured: about 7 s an answer on 4 cores; 2 of 30 test packs kept, both correct (NO-API.md F6). Open: the first live
-  night (needs `OFFLOAD_SECRET` and `OFFLOAD_GH_TOKEN`, already used by the world tasks), its kept share on the live store, then the ladder rung
+  night (needs `OFFLOAD_SECRET` and `OFFLOAD_GH_TOKEN`, already used by the world tasks), its kept share on the live store. The ladder rung:
+  built (task #814 part 2): rung `own` serves a kept answer to that very question only after the 14-day gate (`ownwriter.answer_for`); next,
+  before the outside model
 - [ ] B8 the head-to-head again: built (task #799): the 11 Dec run passed 10 of the 13 Iris prompts in the file (Iris: 12 of all 26); Q7 (JLR read no
   company: now TMPV), T2 and N3 (the code check misread a table header's period and dates as no figure) fixed at their cause; the set grown to 100
   with 87 question-bank prompts (totals apart), run in the quiet hours. Open: the other 13 Iris prompts (the team's file is not in the

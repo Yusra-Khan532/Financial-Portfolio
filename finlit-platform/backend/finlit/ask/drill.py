@@ -93,7 +93,7 @@ async def outside_scores(pool: Any, ids: List[str]) -> Tuple[Dict[str, float], O
         rows = await conn.fetch(
             "SELECT DISTINCT ON (a.qid) a.qid, (a.checks->'fixed'->>'score')::float AS score, a.run_id FROM ask_check_answers a "
             "JOIN ask_check_runs r ON r.id = a.run_id WHERE r.qset = 'bank' AND a.qid = ANY($1::text[]) AND a.checks->'fixed'->>'score' IS NOT NULL "
-            "AND coalesce(a.checks->>'engine', '') NOT IN ('finlit-data', 'guard', 'refusal') ORDER BY a.qid, a.run_id DESC", ids)
+            "AND coalesce(a.checks->>'engine', '') NOT IN ('finlit-data', 'finlit-own', 'guard', 'refusal') ORDER BY a.qid, a.run_id DESC", ids)
     return {r["qid"]: float(r["score"]) for r in rows}, (max(int(r["run_id"]) for r in rows) if rows else None)
 
 
