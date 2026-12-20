@@ -12,6 +12,9 @@ a measure FinLit does not record yet says so and why, never a guess:
   6. coverage   coverage: deep documents (Learn deep reports today; company documents are step A4) and the Learn pieces' companies
   7. cost       cost: rupees per fresh answer (ask_cost_log, at the FBIL reference rate) and the share of answers served without a model
   8. speed      speed: seconds to the first words of a fresh answer (ask_cost_log.first_seconds, since this task) and to the whole answer
+  9. unanswered task #771 (plan B7, never a dead end): questions that ended with no answer (target 0), and every failure and fallback by reason
+                and by the rung that answered instead (Redis ask:failed:<day>, ask/ladder.py), with the newest daily drill (ask:drill:last,
+                ask/drill.py: the question bank with every outside engine off)
 
 One measure that cannot be read never hides the others: each is worked out on its own and a fault is said plainly on its row.
 """
@@ -34,8 +37,8 @@ admin = APIRouter(prefix="/api/admin/ai-scorecard", tags=["admin"])
 WINDOW_DAYS = 7                  # cost, speed, figures and served counts: the last 7 days (India time)
 FRESH_DAYS = 30                  # freshness: filings that reached FinLit in the last 30 days
 SERVED_KEY = "ask:served:{day}"  # ask/api.py served(): how each answer was served, and the figure lines of fresh answers
-SERVED_PATHS = ("fresh", "cached", "computed", "guard", "refusal")
-NO_MODEL = ("cached", "computed", "guard", "refusal")   # served without asking a model: no model cost
+SERVED_PATHS = ("fresh", "cached", "computed", "guard", "refusal", "fallback")
+NO_MODEL = ("cached", "computed", "guard", "refusal", "fallback")   # served without asking a model: no model cost (task #771: the ladder's no-model rungs)
 TARGETS = {
     "untraced": "0 figures without a source",
     "correct": "above 95% correct (FinLit set)",
@@ -46,10 +49,11 @@ TARGETS = {
     "cost": "most answers at no model cost",
     "speed": "first words under 2 s for answer cards",
     "feed": "every announcement of every listed company, counted daily, after FinEdge ends (20 Dec 2026)",
+    "unanswered": "0 questions without an answer",
 }
 NAMES = {"untraced": "Figures without a source", "correct": "Correct figures", "pagehit": "Right page in the first 6", "h2h": "Head-to-head",
          "fresh": "Freshness", "coverage": "Coverage", "cost": "Cost", "speed": "Speed",
-         "feed": "Filing feed"}
+         "feed": "Filing feed", "unanswered": "Unanswered"}
 STATUS = ("met", "short", "partial", "not_measured", "error")   # met the target / measured, below it / part measured / not recorded yet / not read
 
 
@@ -177,14 +181,21 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any]) -> Dict[str
     if not pub or not pub.get("run"):
         return row("h2h", "not_measured", "No head-to-head run yet", [f"The other AI on {baseline.get('date')}: {other.get('pass')} passes of {total}."], None, src)
     now = (pub.get("totals") or {}).get("now") or {}
-    asked = int(pub["run"].get("asked") or 0)
+    bank = (pub.get("totals") or {}).get("bank") or {}
+    # B8 (task #799): the run also asks the question bank's prompts; the head-to-head counts only the Iris prompts
+    asked = max(0, int(pub["run"].get("asked") or 0) - int(bank.get("n") or 0))
     in_set = int((pub.get("set") or {}).get("prompts") or 0)
     lines = [f"FinLit now: {now.get('pass', 0)} pass, {now.get('partial', 0)} partial, {now.get('fail', 0)} fail of the {asked} prompts asked "
              f"(run {pub['run']['id']}, {str(pub['run'].get('finishedAt') or '')[:10]}).",
              f"The other AI on {baseline.get('date')}: {other.get('pass')} pass, {other.get('partial')} partial, {other.get('fail')} fail of {total}.",
              f"FinLit on {baseline.get('date')}: {(baseline.get('finlit') or {}).get('pass')} pass of {total}."]
     if in_set < total:
-        lines.append(f"{total - in_set} of the {total} prompts are not in FinLit's set yet, so the whole comparison is not measured.")
+        lines.append(f"{total - in_set} of the {total} prompts are not in FinLit's set yet (the team's file is not in the repository), so the whole "
+                     "comparison is not measured.")
+    if bank.get("n"):
+        bn = bank.get("now") or {}
+        lines.append(f"With them, {bank['n']} question-bank prompts (no Iris answer; same pass rule): {bn.get('pass', 0)} pass, "
+                     f"{bn.get('partial', 0)} partial, {bn.get('fail', 0)} fail.")
     passes = int(now.get("pass") or 0)
     if in_set >= total and asked >= total:
         status = "met" if passes > int(other.get("pass") or 0) else "short"
@@ -286,7 +297,8 @@ def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_d
         nums.update(served=total, noModel=free, noModelPct=share)
         lines.append(f"Served without a model: {free} of {total} ({share}%): " +
                      ", ".join(f"{served.get(p, 0)} {w}" for p, w in (("cached", "repeats"), ("computed", "worked out from FinLit's data"),
-                                                                     ("guard", "guard replies"), ("refusal", "advice declined"))) + ".")
+                                                                     ("guard", "guard replies"), ("refusal", "advice declined"),
+                                                                     ("fallback", "from FinLit's data when no model could answer"))) + ".")
         if served.get("card"):       # task #767 (plan B3): answer cards, counted inside "computed"
             nums.update(cards=served["card"], cardPct=pct(served["card"], total))
             lines.append(f"Answer cards (step B3): {served['card']} of the {served.get('computed', 0)} worked out from FinLit's data, "
@@ -334,6 +346,48 @@ def speed_row(first: Sequence[float], whole: Sequence[float], cards: int = 0, ca
     nums.update(cn)
     lines.append("The 2 s target is set for answer cards (step B3); here it is read on every fresh answer too.")
     return row("speed", "met" if med is not None and med <= 2 else "short", f"First words: half within {med} s", lines, None, src, nums)
+
+
+RUNG_WORDS = {"standin": "the stand-in engine", "retry": "the same engine asked again", "engine": "the engine (allowance settled later)",
+              "data": "FinLit's own data, no model", "have": "what FinLit has on this", "none": "no answer"}
+
+
+def unanswered_row(failed: Dict[str, int], failed_days: int, drill: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Measure 9 (task #771): questions left without an answer (rung "none", target 0), every failure and fallback by reason and rung over the
+    window, and the newest drill (the question bank with every outside engine off). Pure: tested."""
+    from .ladder import REASONS
+    src = "Every failure and fallback of FinLit AI, counted by reason and rung (Redis ask:failed:<day>), and the daily drill (ask:drill:last)"
+    lines: List[str] = []
+    total, dead = int(failed.get("total", 0)), int(failed.get("rung:none", 0))
+    nums: Dict[str, Any] = {"failures": total, "deadEnds": dead, "days": failed_days,
+                            "byRung": {k[5:]: int(v) for k, v in failed.items() if k.startswith("rung:")},
+                            "byReason": {k[7:]: int(v) for k, v in failed.items() if k.startswith("reason:")}}
+    if total:
+        lines.append(f"{total} questions in the last {WINDOW_DAYS} days did not come from the first engine as asked; {dead} ended without an answer.")
+        lines.append("Answered instead by: " + ", ".join(f"{RUNG_WORDS.get(k, k)} {v}" for k, v in sorted(nums["byRung"].items(), key=lambda x: -x[1])) + ".")
+        lines.append("Why: " + "; ".join(f"{REASONS.get(k, k)} {v}" for k, v in sorted(nums["byReason"].items(), key=lambda x: -x[1])) + ".")
+    elif failed_days:
+        lines.append(f"No failure in the last {WINDOW_DAYS} days: every question was answered by the first engine.")
+    else:
+        lines.append("Failures are counted from this release on (none counted yet).")
+    as_of = None
+    if isinstance(drill, dict) and drill.get("asked"):
+        nums["drill"] = {k: drill.get(k) for k in ("day", "asked", "useful", "usefulPct", "byRung", "seconds", "peakMb")}
+        as_of = drill.get("day")
+        lines.append(f"Drill of {drill.get('day')} (every outside engine off, no API cost): {drill.get('useful')} of {drill.get('asked')} questions "
+                     f"({drill.get('usefulPct')}%) still got an answer from FinLit's data: " +
+                     ", ".join(f"{RUNG_WORDS.get(k, k)} {v}" for k, v in (drill.get("byRung") or {}).items()) + ".")
+    else:
+        lines.append("The daily drill (job ai-never-dead-end) has not run yet.")
+    drill_dead = int((drill or {}).get("byRung", {}).get("none", 0)) if isinstance(drill, dict) else 0
+    if dead or drill_dead:
+        status = "short"
+    elif total or failed_days or nums.get("drill"):
+        status = "met" if nums.get("drill") else "partial"
+    else:
+        status = "not_measured"
+    value = f"{dead} without an answer" + (f" of {total} failures" if total else "") + (f"; drill {drill.get('usefulPct')}% answered" if nums.get("drill") else "")
+    return row("unanswered", status, value, lines, as_of, src, nums)
 
 
 # ------------------------------------------------------------------------------------------------------------------ reading the stores
@@ -489,8 +543,13 @@ async def build(app) -> Dict[str, Any]:
         async with store.pool.acquire() as conn:
             return feed_row(await filingfeed.summary(conn, today))
 
+    async def m_unanswered() -> Dict[str, Any]:
+        from . import drill, ladder
+        failed, days = await ladder.totals(store.redis, days_back(today, WINDOW_DAYS))
+        return unanswered_row(failed, days, await drill.last(store.redis))
+
     for key, make in (("untraced", m_untraced), ("correct", m_correct), ("pagehit", m_pagehit), ("h2h", m_h2h), ("fresh", m_fresh),
-                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed)):
+                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed), ("unanswered", m_unanswered)):
         await safe(key, make)
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS}
     return {"rows": rows, "counts": counts, "today": today.isoformat(), "windowDays": WINDOW_DAYS, "freshDays": FRESH_DAYS,

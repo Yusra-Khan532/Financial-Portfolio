@@ -72,5 +72,6 @@ async def test_with_no_model_key_the_summary_is_written_from_the_card(app, monke
     assert r.status_code == 200 and text == P.summary(CARD) and done["engine"] == "local" and done["label"] == P.LABEL and done["counted"] is False
     assert done["pages"] == [{"to": "/prism/TCS", "label": "FinLit Prism report: TCS"}]
     assert (await m.get("/api/ask/quota")).json()["summary"]["used"] == 0, "not taken from the month's summaries"
-    r = await m.post("/api/ask", json={"kind": "summary", "symbol": "INFY"})
-    assert r.status_code == 503 and r.json()["detail"]["status"] == "not_enabled"
+    r = await m.post("/api/ask", json={"kind": "summary", "symbol": "INFY"})      # no card: task #771, never a dead end (it was a 503)
+    done = next(d for e, d in events_of(r.text) if e == "done")
+    assert r.status_code == 200 and done["engine"] == "finlit-data" and done["reason"] == "no_key"
