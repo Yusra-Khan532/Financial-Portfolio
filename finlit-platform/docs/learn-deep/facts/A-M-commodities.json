@@ -48,10 +48,10 @@
   ],
   "companies": 575,
   "companies_100cr_plus": 372,
-  "total_value_cr": 4321428,
-  "total_value_text": "43,21,428",
-  "top5_share_pct": 33.2,
-  "top10_share_pct": 51.8,
+  "total_value_cr": 4093788,
+  "total_value_text": "40,93,788",
+  "top5_share_pct": 34.5,
+  "top10_share_pct": 51.3,
   "total_value_cr_with_overlap": 4563389,
   "total_value_text_with_overlap": "45,63,389",
   "overlap": [
@@ -72,6 +72,12 @@
     "inside": "AMBUJACEM",
     "why": "ACC is a subsidiary of Ambuja Cements, being merged into it: Ambuja's consolidated results include ACC's.",
     "source": "FinLit pack v44, cement ('being merged into Ambuja'); Ambuja Cements' consolidated results"
+   },
+   {
+    "leave_out": "HINDZINC",
+    "inside": "VEDL",
+    "why": "Hindustan Zinc is a subsidiary of Vedanta (Vedanta Limited, its promoter, holds 60.71%): Vedanta's consolidated results and its market value include Hindustan Zinc's.",
+    "source": "FinLit shareholding data (promoter 60.71%, Sep 2026); Hindustan Zinc's shareholding pattern at 30 Sep 2025 names VEDANTA LIMITED as its promoter (2,61,28,48,419 shares): https://www.hzlindia.com/uploads/Shareholding_Pattern_september_2025_7694b280c2.pdf (read 20 Dec 2026); asked for by the A3 even session (A12b), checked by the odd session"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
@@ -245,9 +251,9 @@
     {
      "label": "Metals & Mining",
      "companies": 103,
-     "value_cr": 2171776,
-     "value_text": "21,71,776",
-     "share_of_value_pct": 50.3,
+     "value_cr": 1944137,
+     "value_text": "19,44,137",
+     "share_of_value_pct": 47.5,
      "median_pe_ttm": 17.0,
      "with_pe_ttm": 23,
      "symbols": [
@@ -355,14 +361,16 @@
       "513309",
       "537119"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "HINDZINC"
+     ]
     },
     {
      "label": "Chemicals",
      "companies": 338,
      "value_cr": 1435655,
      "value_text": "14,35,655",
-     "share_of_value_pct": 33.2,
+     "share_of_value_pct": 35.1,
      "median_pe_ttm": 23.3,
      "with_pe_ttm": 46,
      "symbols": [
@@ -712,7 +720,7 @@
      "companies": 71,
      "value_cr": 689216,
      "value_text": "6,89,216",
-     "share_of_value_pct": 15.9,
+     "share_of_value_pct": 16.8,
      "median_pe_ttm": 26.4,
      "with_pe_ttm": 28,
      "symbols": [
@@ -881,48 +889,49 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 23,
+   "companies": 22,
    "revenue": [
-    359884.7,
-    356952.5,
-    408395.5,
-    402697.7,
-    436115.8
+    351335.7,
+    345972.5,
+    394851.5,
+    388950.7,
+    421022.8
    ],
    "net_profit": [
-    28619.4,
-    32533.8,
-    49888.8,
-    39606.1,
-    40893.6
+    25970.4,
+    28617.8,
+    44855.8,
+    34137.1,
+    34481.6
    ],
    "revenue_text": [
-    "3,59,885",
-    "3,56,952",
-    "4,08,396",
-    "4,02,698",
-    "4,36,116"
+    "3,51,336",
+    "3,45,972",
+    "3,94,852",
+    "3,88,951",
+    "4,21,023"
    ],
    "net_profit_text": [
-    "28,619",
-    "32,534",
-    "49,889",
-    "39,606",
-    "40,894"
+    "25,970",
+    "28,618",
+    "44,856",
+    "34,137",
+    "34,482"
    ],
-   "revenue_yoy_pct": 21.2,
-   "revenue_qoq_pct": 8.3,
-   "net_profit_yoy_pct": 42.9,
-   "net_profit_qoq_pct": 3.3,
+   "revenue_yoy_pct": 19.8,
+   "revenue_qoq_pct": 8.2,
+   "net_profit_yoy_pct": 32.8,
+   "net_profit_qoq_pct": 1.0,
    "op_margin_pct": [
-    18.1,
-    17.1,
-    18.7,
-    20.7,
-    19.1
+    17.3,
+    15.8,
+    17.4,
+    19.4,
+    17.6
    ],
    "left_out": [
-    "GRASIM"
+    "GRASIM",
+    "HINDZINC"
    ],
    "with_overlap": {
     "companies": 24,
@@ -943,7 +952,7 @@
     "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
    }
   },
-  "quarter_profit_grew": 17,
+  "quarter_profit_grew": 16,
   "quarter_profit_fell": 6,
   "quarter_in_loss": 0
  },
@@ -984,7 +993,7 @@
    "pe_ttm": 40.14,
    "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.2
+   "share_of_value_pct": 8.6
   },
   {
    "symbol": "ADANIENT",
@@ -1022,7 +1031,7 @@
    "pe_ttm": 56.81,
    "pe_stored_vs_ttm_pct": -3.0,
    "pe_stored_differs": true,
-   "share_of_value_pct": 7.5
+   "share_of_value_pct": 8.0
   },
   {
    "symbol": "JSWSTEEL",
@@ -1060,7 +1069,7 @@
    "pe_ttm": 11.31,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 7.4
+   "share_of_value_pct": 7.9
   },
   {
    "symbol": "HINDZINC",
@@ -1098,7 +1107,7 @@
    "pe_ttm": 10.93,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 5.3
+   "share_of_value_pct": null
   },
   {
    "symbol": "GRASIM",
@@ -1174,7 +1183,7 @@
    "pe_ttm": 10.86,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.8
+   "share_of_value_pct": 5.1
   },
   {
    "symbol": "TATASTEEL",
@@ -1212,7 +1221,7 @@
    "pe_ttm": 17.46,
    "pe_stored_vs_ttm_pct": -1.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.7
+   "share_of_value_pct": 4.9
   },
   {
    "symbol": "SOLARINDS",
@@ -1250,7 +1259,7 @@
    "pe_ttm": 79.4,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.2
+   "share_of_value_pct": 4.4
   },
   {
    "symbol": "PIDILITIND",
@@ -1288,7 +1297,7 @@
    "pe_ttm": 61.16,
    "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.8
+   "share_of_value_pct": 4.0
   },
   {
    "symbol": "VAML",
@@ -1321,7 +1330,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.3
+   "share_of_value_pct": 3.5
   },
   {
    "symbol": "JINDALSTEL",
@@ -1359,7 +1368,7 @@
    "pe_ttm": 39.52,
    "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.6
+   "share_of_value_pct": 2.8
   },
   {
    "symbol": "LLOYDSME",
@@ -1397,7 +1406,7 @@
    "pe_ttm": 17.11,
    "pe_stored_vs_ttm_pct": -1.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.1
+   "share_of_value_pct": 2.2
   },
   {
    "symbol": "VEDL",
@@ -1435,7 +1444,7 @@
    "pe_ttm": 4.1,
    "pe_stored_vs_ttm_pct": 122.9,
    "pe_stored_differs": true,
-   "share_of_value_pct": 2.0
+   "share_of_value_pct": 2.2
   },
   {
    "symbol": "AMBUJACEM",
@@ -1473,7 +1482,7 @@
    "pe_ttm": 30.27,
    "pe_stored_vs_ttm_pct": 0.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.0
+   "share_of_value_pct": 2.1
   },
   {
    "symbol": "SHREECEM",
@@ -1511,7 +1520,7 @@
    "pe_ttm": 52.88,
    "pe_stored_vs_ttm_pct": 2.9,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.9
+   "share_of_value_pct": 2.0
   },
   {
    "symbol": "SRF",
@@ -1549,7 +1558,7 @@
    "pe_ttm": 34.21,
    "pe_stored_vs_ttm_pct": 2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.8
+   "share_of_value_pct": 1.9
   },
   {
    "symbol": "SAIL",
@@ -1587,7 +1596,7 @@
    "pe_ttm": 11.47,
    "pe_stored_vs_ttm_pct": 0.8,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.5
+   "share_of_value_pct": 1.6
   },
   {
    "symbol": "FLUOROCHEM",
@@ -1625,7 +1634,7 @@
    "pe_ttm": 90.53,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.4
+   "share_of_value_pct": 1.5
   },
   {
    "symbol": "NAVINFLUOR",
@@ -1663,7 +1672,7 @@
    "pe_ttm": 67.34,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.4
+   "share_of_value_pct": 1.5
   },
   {
    "symbol": "COROMANDEL",
@@ -1701,7 +1710,7 @@
    "pe_ttm": 38.58,
    "pe_stored_vs_ttm_pct": 2.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.4
+   "share_of_value_pct": 1.5
   },
   {
    "symbol": "NMDC",
@@ -1739,7 +1748,7 @@
    "pe_ttm": 7.8,
    "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.3
+   "share_of_value_pct": 1.4
   },
   {
    "symbol": "JSL",
@@ -1777,7 +1786,7 @@
    "pe_ttm": 16.97,
    "pe_stored_vs_ttm_pct": 0.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.3
+   "share_of_value_pct": 1.4
   },
   {
    "symbol": "NATIONALUM",
@@ -1853,7 +1862,7 @@
    "pe_ttm": 107.15,
    "pe_stored_vs_ttm_pct": 3.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.2
+   "share_of_value_pct": 1.3
   },
   {
    "symbol": "FACT",
@@ -1891,7 +1900,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.2
+   "share_of_value_pct": 1.3
   },
   {
    "symbol": "UPL",
@@ -1929,7 +1938,7 @@
    "pe_ttm": 22.87,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.0
+   "share_of_value_pct": 1.1
   },
   {
    "symbol": "JKCEMENT",
@@ -2798,7 +2807,7 @@
    "pe_ttm": 19.06,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.4
   },
   {
    "symbol": "GMDCLTD",
@@ -3049,7 +3058,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.3
   },
   {
    "symbol": "SGMART",
@@ -3087,7 +3096,7 @@
    "pe_ttm": 69.04,
    "pe_stored_vs_ttm_pct": -1.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.3
   },
   {
    "symbol": "GRAVITA",
@@ -3120,7 +3129,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.3
   },
   {
    "symbol": "NSLNISP",
@@ -3153,7 +3162,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.3
   },
   {
    "symbol": "JAINREC",
@@ -3868,7 +3877,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "GNFC",
@@ -3906,7 +3915,7 @@
    "pe_ttm": 6.03,
    "pe_stored_vs_ttm_pct": 1.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "JKPAPER",
@@ -3939,7 +3948,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "BIRLACORPN",
@@ -3977,7 +3986,7 @@
    "pe_ttm": 12.53,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "STARCEMENT",
@@ -4015,7 +4024,7 @@
    "pe_ttm": 18.5,
    "pe_stored_vs_ttm_pct": 0.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "KIRLFER",
@@ -5824,7 +5833,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": 0.1
   },
   {
    "symbol": "UDAICEMENT",
