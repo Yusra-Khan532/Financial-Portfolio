@@ -1236,6 +1236,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_dh.add_argument("symbols", nargs="*", help="only these companies")
     p_hh = sub.add_parser("run-h2h-check", help="daily: FinLit AI's head-to-head set (task #566; finlit/ask/irisjob.py), asked and scored only when due (the set changed, or the last run is 7 days old)")
     p_hh.add_argument("--force", action="store_true", help="run the set even when it is not due")
+    p_cd = sub.add_parser("company-docs", help="nightly: one document per listed company (task #807, FinLit AI A4; finlit/company_docs.py), built by code from FinLit's public data, every figure traced, no outside model")
+    p_cd.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
+    p_cd.add_argument("--limit", type=int, default=400, help="companies built in this run")
     p_cm = sub.add_parser("connection-map", help="nightly: the connection map (task #811, FinLit AI D4; finlit/connections.py): company, industry, raw material, customer, policy and indicator links from the classification and the filings, by rules, no model")
     p_cm.add_argument("--max-minutes", type=float, default=20.0, help="stop reading passages after this many minutes; the companies finished are kept")
     p_nd = sub.add_parser("ai-never-dead-end", help="daily: FinLit AI's drill (task #771; finlit/ask/drill.py): 40 questions of the bank asked with every outside engine off in-process (no API cost), recording the share still answered from FinLit's own data, by rung")
@@ -2482,6 +2485,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0 if res.get("status") != "failed" else 1
+        if args.cmd == "company-docs":
+            from . import company_docs
+            from .mf import record_run
+            try:
+                res = await company_docs.run(settings, store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "connection-map":
             from . import connections
             from .mf import record_run
@@ -2725,8 +2739,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0
         if args.cmd == "shadow-compare":   # Part 13: no FinEdge call at all (the stored answers against the platform)
             from . import data_source
-            res = await data_source.run_night(store, settings, max_minutes=args.max_minutes)
             from .mf import record_run
+            try:
+                res = await data_source.run_night(store, settings, max_minutes=args.max_minutes)
+            except Exception as e:
+                # task #899 (21 Dec 2026): data-shadow failed three times on 18 Dec and left no reason anywhere public, so Console > Data source
+                # showed Announcements at "0 compared" with no cause. The failure is now recorded (secrets taken out) so /api/mf/status and the
+                # Console show why; the run still fails, so its retries and alerts are as before.
+                from .dataplatform import redact_secrets
+                await record_run(store, args.cmd, {"status": "failed", "error": redact_secrets(f"{type(e).__name__}: {str(e)[:300]}",
+                                                                                               settings.finedge_api_key, getattr(settings, "data_platform_api_key", ""))})
+                raise
             await record_run(store, args.cmd, {"status": "ok", "summary": f"night {res['night']}: {res['compared']} compared, {res['mismatched']} differ, "
                                                                           f"{res['missing']} not on the platform ({res['status']})"})
             print(json.dumps(res, default=str)[:2000])

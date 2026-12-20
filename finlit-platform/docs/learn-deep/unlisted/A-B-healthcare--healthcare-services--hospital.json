@@ -1,0 +1,488 @@
+{
+ "doc_id": "A-B-healthcare--healthcare-services--hospital",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "yashoda",
+   "name": "Yashoda Healthcare Services",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A family-run hospital group that operates three multispecialty hospitals in Hyderabad under the Yashoda brand, focused on tertiary and quaternary care.",
+   "aliases": [
+    "Yashoda Healthcare Services Private Limited",
+    "Yashoda Hospitals"
+   ],
+   "site": null
+  },
+  {
+   "key": "cloudnine",
+   "name": "Kids Clinic India",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs mother-and-baby hospitals under the Cloudnine brand, with 46 centres across Indian cities as of July 2026 (ICRA).",
+   "aliases": [
+    "Kids Clinic India Limited",
+    "Kids Clinic India Ltd",
+    "Cloudnine"
+   ],
+   "site": null
+  },
+  {
+   "key": "khml",
+   "name": "KIMS Healthcare Management",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Quality Care India (merging into Aster DM Healthcare)",
+   "what": "Runs the KIMSHEALTH hospitals in Kerala and Nagercoil, led by its Trivandrum flagship; ICRA names Quality Care India, which was merging into Aster DM Healthcare, as its parent. A different company from the listed Krishna Institute of Medical Sciences.",
+   "aliases": [
+    "KIMS Healthcare Management Limited",
+    "KIMSHEALTH",
+    "KHML"
+   ],
+   "site": null
+  },
+  {
+   "key": "rhea",
+   "name": "RHEA Healthcare",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs women's and children's hospitals under the Motherhood brand and fertility clinics under Nova IVF; acquired in 2016 by AHH, which CareEdge says is backed by TPG Growth.",
+   "aliases": [
+    "RHEA Healthcare Private Limited",
+    "Rhea Healthcare",
+    "Motherhood"
+   ],
+   "site": null
+  },
+  {
+   "key": "asg",
+   "name": "ASG Hospital",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "An eye-care chain running 176 eye-care centres across 23 states (31 Dec 2025, CareEdge), with private equity investors General Atlantic and Kedaara Capital; its consolidated table shows a loss after tax in FY24 and FY25.",
+   "aliases": [
+    "ASG Hospital Private Limited",
+    "ASG Eye Hospitals"
+   ],
+   "site": null
+  },
+  {
+   "key": "sahyadri",
+   "name": "Sahyadri Hospitals",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": "Ontario Teachers' Pension Plan",
+   "what": "A Pune-based multi-specialty hospital chain owned by Ontario Teachers' Pension Plan, which agreed in July 2025 to sell its majority stake to Manipal Hospitals (CareEdge, 18 Jul 2025).",
+   "aliases": [
+    "Sahyadri Hospitals Private Limited",
+    "Sahyadri"
+   ],
+   "site": null
+  },
+  {
+   "key": "sparsh",
+   "name": "Shiva & Shiva Orthopaedic Hospital",
+   "cin": null,
+   "basic_industry": "Hospital",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs the SPARSH hospitals in Bengaluru, founded by orthopaedic surgeon Dr Sharan S Patil and grown into a multi-specialty chain.",
+   "aliases": [
+    "Shiva & Shiva Orthopaedic Hospital Private limited",
+    "SPARSH"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "yashoda",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (CareEdge rationale on its then subsidiary Graviti Pharmaceuticals, 22 Dec 2023)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 1674,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202312141233_Graviti_Pharmaceuticals_Private_Limited.pdf",
+   "page": 2,
+   "quote": "For FY23, at consolidated level, the company reported total operating income (TOI) of ₹1,674 crore with PBILDT margin of about 29%."
+  },
+  {
+   "company": "cloudnine",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA, audited)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 1877.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 4,
+   "quote": "Key financial indicators (audited) … KCIL (consolidated) … FY2026 … Operating income … 1,877.7"
+  },
+  {
+   "company": "cloudnine",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA, audited)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1485.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 4,
+   "quote": "Key financial indicators (audited) … KCIL (consolidated) FY2025 … Operating income 1,485.6"
+  },
+  {
+   "company": "cloudnine",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA, audited)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": -44.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 4,
+   "quote": "Key financial indicators (audited) … KCIL (consolidated) … FY2026 … PAT … -44.4"
+  },
+  {
+   "company": "cloudnine",
+   "measure": "op_margin",
+   "label": "Operating margin, OPBDITA/OI (ICRA)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 13.6,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 1,
+   "quote": "KCIL’s operating profit margin (OPM) expanded to 13.6% in FY2026 from 13.0% in FY2025"
+  },
+  {
+   "company": "cloudnine",
+   "measure": "revenue_growth",
+   "label": "Revenue growth, year on year (ICRA)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 26,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 1,
+   "quote": "KCIL's revenues grew by 26% in FY2026"
+  },
+  {
+   "company": "cloudnine",
+   "measure": "centres",
+   "label": "Centres (ICRA)",
+   "period": "July 2026",
+   "period_end": "2026-07-31",
+   "value": 46,
+   "unit": "centres",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146057",
+   "page": 1,
+   "quote": "with 46 centres (as of July 2026) across multiple cities in India"
+  },
+  {
+   "company": "khml",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (ICRA, audited)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1264.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140314",
+   "page": 4,
+   "quote": "Key financial indicators (audited) … KHML Consolidated … FY2025 … Operating income … 1,264.8"
+  },
+  {
+   "company": "khml",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (ICRA, audited)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 217.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140314",
+   "page": 4,
+   "quote": "Key financial indicators (audited) … KHML Consolidated … FY2025 … PAT … 217.3"
+  },
+  {
+   "company": "khml",
+   "measure": "op_margin",
+   "label": "Operating margin, OPBDIT/OI (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 26.5,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140314",
+   "page": 4,
+   "quote": "Key financial indicators (audited) … KHML Consolidated … FY2025 … OPBDIT/OI … 26.5%"
+  },
+  {
+   "company": "khml",
+   "measure": "beds",
+   "label": "Bed capacity, five operational hospitals (ICRA)",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 1560,
+   "unit": "beds",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140314",
+   "page": 3,
+   "quote": "As on December 31, 2025, the company had five operational hospitals, spread across Trivandrum, Kottayam, Kollam, Perinthalmanna in Kerala and Nagercoil in Tamil Nadu, with a total capacity of 1,560"
+  },
+  {
+   "company": "rhea",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (CareEdge, audited)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1205.91,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130102_RHEA_Healthcare_Private_Limited.pdf",
+   "page": 2,
+   "quote": "Brief Financials – Consolidated (₹ crore) … March 31, 2024 (A) … Total operating income … 1205.91"
+  },
+  {
+   "company": "rhea",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (CareEdge, audited)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 33.16,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130102_RHEA_Healthcare_Private_Limited.pdf",
+   "page": 2,
+   "quote": "Brief Financials – Consolidated (₹ crore) … March 31, 2024 (A) … PAT … 33.16"
+  },
+  {
+   "company": "rhea",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (CareEdge, unaudited)",
+   "period": "Apr–Sep 2024 (H1 FY2025)",
+   "period_end": "2024-09-30",
+   "value": 692.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130102_RHEA_Healthcare_Private_Limited.pdf",
+   "page": 2,
+   "quote": "Brief Financials – Consolidated (₹ crore) … September 30, 2024 (UA) … Total operating income … 692.9"
+  },
+  {
+   "company": "asg",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (CareEdge, audited)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1114,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore) – Consolidated … FY25 (A) … Total operating income … 1,114"
+  },
+  {
+   "company": "asg",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (CareEdge, unaudited)",
+   "period": "Apr–Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 641,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore) – Consolidated … H1FY26 (UA) … Total operating income … 641"
+  },
+  {
+   "company": "asg",
+   "measure": "operating_profit",
+   "label": "PBILDT, consolidated (CareEdge, audited)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 252,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore) – Consolidated … FY25 (A) … PBILDT … 252"
+  },
+  {
+   "company": "asg",
+   "measure": "centres",
+   "label": "Eye-care centres (CareEdge)",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 176,
+   "unit": "centres",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+   "page": 2,
+   "quote": "operates 176 eye-care centres across 23 states as of December 31, 2025"
+  },
+  {
+   "company": "sahyadri",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated (CareEdge, audited)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 813.64,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore) (Consolidated) … March 31, 2024 (A) … Total operating income … 813.64"
+  },
+  {
+   "company": "sahyadri",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (CareEdge, audited)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 86.81,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore) (Consolidated) … March 31, 2024 (A) … PAT … 86.81"
+  },
+  {
+   "company": "sahyadri",
+   "measure": "beds",
+   "label": "Operational beds, nine hospitals (CareEdge)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 970,
+   "unit": "beds",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+   "page": 2,
+   "quote": "As on March 31, 2024, SHPL operated nine hospitals in Pune, Nashik, and Karad, with 970 operational beds"
+  },
+  {
+   "company": "sparsh",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge, unaudited)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 759.17,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120937_Shiva_&_Shiva_Orthopaedic_Hospital_Private_limited.pdf",
+   "page": 3,
+   "quote": "Brief Financials (₹ crore) … March 31, 2026 (UA) … Total operating income … 759.17"
+  },
+  {
+   "company": "sparsh",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge, unaudited)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": -49.86,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120937_Shiva_&_Shiva_Orthopaedic_Hospital_Private_limited.pdf",
+   "page": 3,
+   "quote": "Brief Financials (₹ crore) … March 31, 2026 (UA) … Profit after tax (PAT) … -49.86"
+  },
+  {
+   "company": "sparsh",
+   "measure": "revenue_growth",
+   "label": "Total operating income growth, year on year (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 36,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120937_Shiva_&_Shiva_Orthopaedic_Hospital_Private_limited.pdf",
+   "page": 1,
+   "quote": "Total operating income (TOI) increased by 36% in FY26"
+  },
+  {
+   "company": "sparsh",
+   "measure": "beds",
+   "label": "Beds in Bengaluru (CareEdge)",
+   "period": "25 Sep 2026",
+   "period_end": "2026-09-25",
+   "value": 1075,
+   "unit": "beds",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120937_Shiva_&_Shiva_Orthopaedic_Hospital_Private_limited.pdf",
+   "page": 1,
+   "quote": "SPARSH operates 1,075 beds across a geographically dispersed network in Bengaluru"
+  },
+  {
+   "company": "asg",
+   "measure": "cashless_share",
+   "label": "Share of revenue received cashless (insurers' administrators, government schemes, corporate clients), standalone (CareEdge)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 59,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130109_ASG_Hospital_Private_Limited.pdf",
+   "page": 2,
+   "quote": "In FY25, AHPL (on a standalone basis) earned ~59% revenue via cashless mode (from TPAs, Government schemes and corporate clients) and remaining ~41% from private patients"
+  },
+  {
+   "company": "sahyadri",
+   "measure": "operating_profit",
+   "label": "PBILDT, consolidated (CareEdge, audited)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 150.45,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore) (Consolidated) … March 31, 2023 (A) … PBILDT … 150.45"
+  },
+  {
+   "company": "sahyadri",
+   "measure": "operating_profit",
+   "label": "PBILDT, consolidated (CareEdge, audited)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 144.34,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507140710_Sahyadri_Hospitals_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Brief Financials (₹ crore) (Consolidated) … March 31, 2024 (A) … PBILDT … 144.34"
+  }
+ ]
+}

@@ -454,3 +454,26 @@ async def test_the_console_page_is_for_administrators_only_and_switches_compares
     assert (await admin.post("/api/admin/data-source/compare", json={"symbol": "<script>"})).status_code == 422
     dp.PLATFORM_INNER.clear()
     dp.reset()
+
+
+
+@pytest.mark.integration
+async def test_a_failed_shadow_compare_records_why(clean, monkeypatch):
+    # task #899 (21 Dec 2026): data-shadow failed three times on 18 Dec and left no public reason; the failure is now recorded, secrets taken out
+    from finlit import worker
+    from test_integration import make_settings
+    s = make_settings()
+
+    async def boom(store, settings, max_minutes=45.0):
+        raise RuntimeError(f"platform answered oddly for token={s.finedge_api_key}")
+    monkeypatch.setattr(dsrc, "run_night", boom)
+    async with clean.pool.acquire() as conn:
+        await conn.execute("DELETE FROM mf_meta WHERE key = 'run:shadow-compare'")     # no earlier run's record answers for this one
+    with pytest.raises(RuntimeError):
+        await worker.main(["shadow-compare", "--max-minutes", "1"], settings=s)
+    async with clean.pool.acquire() as conn:
+        raw = await conn.fetchval("SELECT value FROM mf_meta WHERE key = 'run:shadow-compare'")
+    got = json.loads(raw) if isinstance(raw, str) else raw
+    assert got["status"] == "failed" and got["error"].startswith("RuntimeError: platform answered oddly")
+    if s.finedge_api_key:
+        assert s.finedge_api_key not in got["error"]

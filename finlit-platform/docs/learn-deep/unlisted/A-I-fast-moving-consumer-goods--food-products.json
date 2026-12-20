@@ -1,0 +1,279 @@
+{
+ "doc_id": "A-I-fast-moving-consumer-goods--food-products",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "gcmmf",
+   "name": "Gujarat Co-operative Milk Marketing Federation",
+   "cin": null,
+   "basic_industry": "Dairy Products",
+   "ownership": [
+    "cooperative"
+   ],
+   "parent": null,
+   "what": "The apex marketing federation of Gujarat's district milk unions, which sells their milk and dairy products under the Amul and Sagar brands.",
+   "aliases": [
+    "Gujarat Co-Operative Milk Marketing Federation Limited",
+    "GCMMF",
+    "Amul"
+   ],
+   "site": null
+  },
+  {
+   "key": "kmf",
+   "name": "Karnataka Co-operative Milk Producers' Federation",
+   "cin": null,
+   "basic_industry": "Dairy Products",
+   "ownership": [
+    "cooperative"
+   ],
+   "parent": null,
+   "what": "Karnataka's state dairy federation of 16 district milk unions, which sells milk and milk products and makes cattle feed.",
+   "aliases": [
+    "Karnataka Co-Operative Milk Producers' Federation Limited",
+    "KMF"
+   ],
+   "site": null
+  },
+  {
+   "key": "mother_dairy",
+   "name": "Mother Dairy Fruit and Vegetable",
+   "cin": null,
+   "basic_industry": "Dairy Products",
+   "ownership": [
+    "government"
+   ],
+   "parent": "National Dairy Development Board",
+   "what": "A Delhi-NCR dairy and foods company wholly owned by the National Dairy Development Board (NDDB), selling milk and dairy products as Mother Dairy, edible oils as Dhara and fruit and vegetables as Safal.",
+   "aliases": [
+    "Mother Dairy Fruit And Vegetable Private Limited",
+    "Mother Dairy"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "gcmmf",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 59286,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 55,111 59,286"
+  },
+  {
+   "company": "gcmmf",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 55111,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 55,111 59,286"
+  },
+  {
+   "company": "gcmmf",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 123,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 83 123"
+  },
+  {
+   "company": "gcmmf",
+   "measure": "member_farmers",
+   "label": "Member farmers (CareEdge)",
+   "period": "as of 27 May 2025",
+   "period_end": "2025-05-27",
+   "value": 36.48,
+   "unit": "lakh farmers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+   "page": 2,
+   "quote": "This federation has built a strong milk procurement network of over 36.48 lakh farmers across 18,164 VCS ensuring a stable milk supply."
+  },
+  {
+   "company": "gcmmf",
+   "measure": "member_unions",
+   "label": "District milk unions (CareEdge)",
+   "period": "as of 27 May 2025",
+   "period_end": "2025-05-27",
+   "value": 18,
+   "unit": "unions",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+   "page": 4,
+   "quote": "Currently there are 18 DCMPUs affiliated to GCMMF which procures milk supplied by over 36.40 lakh farmer members via 18,164 VCS."
+  },
+  {
+   "company": "gcmmf",
+   "measure": "capacity",
+   "label": "Standalone processing capacity (CareEdge)",
+   "period": "as of 27 May 2025",
+   "period_end": "2025-05-27",
+   "value": 50,
+   "unit": "lakh litres a day",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+   "page": 4,
+   "quote": "GCMMF also operates a manufacturing facility with a capacity of 50 LLPD, at Gandhinagar, Gujarat in which it processes surplus milk collected by its DCMPUs."
+  },
+  {
+   "company": "gcmmf",
+   "measure": "capex",
+   "label": "Planned capex: a 20 LLPD milk plant at Rajkot and a polyfilm plant at Gandhinagar, FY24-FY27 (CareEdge)",
+   "period": "FY24-FY27 plan, as of 27 May 2025",
+   "period_end": "2025-05-27",
+   "value": 1450,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+   "page": 3,
+   "quote": "GCMMF has capex plans of over ~₹1,450 crore towards setting up a milk processing facility (20 LLPD) at Rajkot, Gujarat and a polyfilm plant at Gandhinagar, Gujarat over FY24-FY27"
+  },
+  {
+   "company": "gcmmf",
+   "measure": "debt",
+   "label": "Debt including loans it guarantees (CareEdge)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 3706,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120527_Gujarat_Co-operative_Milk_Marketing_Federation_Limited.pdf",
+   "page": 2,
+   "quote": "Total debt including corporate guarantees stood at ~₹3,706 crore crore as on March 31, 2024."
+  },
+  {
+   "company": "kmf",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 7615.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138342",
+   "page": 4,
+   "quote": "Operating income 5949.1 7615.5"
+  },
+  {
+   "company": "kmf",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 5949.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138342",
+   "page": 4,
+   "quote": "Operating income 5949.1 7615.5"
+  },
+  {
+   "company": "kmf",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 184.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138342",
+   "page": 4,
+   "quote": "PAT 36.2 184.1"
+  },
+  {
+   "company": "kmf",
+   "measure": "op_margin",
+   "label": "Operating margin (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 4.1,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138342",
+   "page": 1,
+   "quote": "KMF’s operating margin improved to 4.1% in FY2025 from 2.0% in FY2024"
+  },
+  {
+   "company": "kmf",
+   "measure": "member_producers",
+   "label": "Milk producer members (ICRA)",
+   "period": "as of 14 Oct 2025",
+   "period_end": "2025-10-14",
+   "value": 27.0,
+   "unit": "lakh members",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138342",
+   "page": 2,
+   "quote": "more than 27.0 lakh milk producer members across Karnataka"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2026 (provisional)",
+   "period_end": "2026-03-31",
+   "value": 20253.09,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 17,353.34 20,253.09"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2026 (provisional)",
+   "period_end": "2026-03-31",
+   "value": 94.81,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 296.59 94.81"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 17353.34,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 17,353.34 20,253.09"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 296.59,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 296.59 94.81"
+  }
+ ],
+ "totals": []
+}
