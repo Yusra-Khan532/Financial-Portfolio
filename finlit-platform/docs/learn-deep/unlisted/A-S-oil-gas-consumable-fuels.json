@@ -92,7 +92,7 @@
    "key": "shell_india",
    "name": "Shell Energy India Private Limited",
    "cin": null,
-   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
    "ownership": [
     "foreign_owned"
    ],
@@ -109,7 +109,7 @@
    "key": "konkan_lng",
    "name": "Konkan LNG Limited",
    "cin": null,
-   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
    "ownership": [
     "government",
     "subsidiary_of_listed_group"
@@ -125,7 +125,7 @@
    "key": "adani_total_pvt",
    "name": "Adani Total Private Limited",
    "cin": null,
-   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
    "ownership": [
     "private"
    ],
@@ -140,7 +140,7 @@
    "key": "ioc_lng",
    "name": "Indian Oil LNG Private Limited",
    "cin": null,
-   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
    "ownership": [
     "subsidiary_of_listed_group"
    ],
@@ -155,7 +155,7 @@
    "key": "gspc_lng",
    "name": "GSPC LNG Limited",
    "cin": null,
-   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
    "ownership": [
     "government"
    ],
@@ -170,7 +170,7 @@
    "key": "hpcl_lng",
    "name": "HPCL LNG Limited",
    "cin": null,
-   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
    "ownership": [
     "subsidiary_of_listed_group"
    ],

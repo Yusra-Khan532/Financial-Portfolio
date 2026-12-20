@@ -3,7 +3,7 @@
  "industry": "Oil, Gas & Consumable Fuels",
  "path": null,
  "as_of": "2026-12-20",
- "fetched_at": "2026-12-20T07:17:03+00:00",
+ "fetched_at": "2026-12-20T11:49:45+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,7 +23,7 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "not at the sector level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
@@ -122,7 +122,7 @@
     "key": "shell_india",
     "name": "Shell Energy India Private Limited",
     "cin": null,
-    "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
     "ownership": [
      "foreign_owned"
     ],
@@ -139,7 +139,7 @@
     "key": "konkan_lng",
     "name": "Konkan LNG Limited",
     "cin": null,
-    "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
     "ownership": [
      "government",
      "subsidiary_of_listed_group"
@@ -155,7 +155,7 @@
     "key": "adani_total_pvt",
     "name": "Adani Total Private Limited",
     "cin": null,
-    "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
     "ownership": [
      "private"
     ],
@@ -170,7 +170,7 @@
     "key": "ioc_lng",
     "name": "Indian Oil LNG Private Limited",
     "cin": null,
-    "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
     "ownership": [
      "subsidiary_of_listed_group"
     ],
@@ -185,7 +185,7 @@
     "key": "gspc_lng",
     "name": "GSPC LNG Limited",
     "cin": null,
-    "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
     "ownership": [
      "government"
     ],
@@ -200,7 +200,7 @@
     "key": "hpcl_lng",
     "name": "HPCL LNG Limited",
     "cin": null,
-    "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
     "ownership": [
      "subsidiary_of_listed_group"
     ],
@@ -788,10 +788,10 @@
   "listed_twice": [],
   "companies": 67,
   "companies_100cr_plus": 50,
-  "total_value_cr": 3174090,
-  "total_value_text": "31,74,090",
-  "top5_share_pct": 79.7,
-  "top10_share_pct": 91.8,
+  "total_value_cr": 3046513,
+  "total_value_text": "30,46,513",
+  "top5_share_pct": 83.0,
+  "top10_share_pct": 94.5,
   "no_longer_listed": [
    {
     "symbol": "GSPL",
@@ -809,6 +809,24 @@
     "inside": "COALINDIA",
     "why": "Bharat Coking Coal is a subsidiary of Coal India: Coal India's consolidated results and its market value include Bharat Coking Coal's.",
     "source": "Ministry of Coal, coal statistics (coal.gov.in): Bharat Coking Coal listed under Coal India; found by A3 batch 1 (task #778)"
+   },
+   {
+    "leave_out": "HINDPETRO",
+    "inside": "ONGC",
+    "why": "Hindustan Petroleum is a subsidiary of ONGC (54.90%): ONGC's consolidated results and its market value include HPCL's.",
+    "source": "ICRA's rationale on ONGC of 19 Mar 2026 ('a 54.90% stake in Hindustan Petroleum Corporation Limited (HPCL)'): https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699 (read 20 Dec 2026); FinLit shareholding data (promoter 54.90%, Sep 2026)"
+   },
+   {
+    "leave_out": "MRPL",
+    "inside": "ONGC",
+    "why": "Mangalore Refinery and Petrochemicals is a subsidiary of ONGC (80.94%): ONGC's consolidated results and its market value include MRPL's.",
+    "source": "ICRA's rationale on ONGC of 19 Mar 2026 ('an 80.94% equity stake in Mangalore Refinery and Petrochemicals Limited (MRPL)'): https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699 (read 20 Dec 2026); FinLit shareholding data (promoter group 88.58%, Sep 2026)"
+   },
+   {
+    "leave_out": "CHENNPETRO",
+    "inside": "IOC",
+    "why": "Chennai Petroleum is a subsidiary of Indian Oil (51.89%): Indian Oil's consolidated results and its market value include CPCL's.",
+    "source": "Indian Oil's Integrated Annual Report 2025-26, 'Our group business portfolio' ('CHENNAI PETROLEUM CORPORATION LTD. (CPCL) Subsidiary (51.89% Holding)'): https://iocl.com/uploads/Integrated-Annual-Report-2025-26/corporate-overview/our-group-business-portfolio.html (read 20 Dec 2026)"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
@@ -822,8 +840,8 @@
   "median_return_1y": 1.7,
   "median_dividend_yield": 0.4,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 13.9,
-  "with_pe_ttm": 34,
+  "median_pe_ttm": 14.6,
+  "with_pe_ttm": 31,
   "rose_1y": 23,
   "fell_1y": 20,
   "with_return_1y": 43,
@@ -847,12 +865,6 @@
     "pe_stored": 44.16,
     "pe_ttm": 53.38,
     "differs_pct": -17.3
-   },
-   {
-    "symbol": "PRABHA",
-    "pe_stored": 1704.5,
-    "pe_ttm": 1542.18,
-    "differs_pct": 10.5
    }
   ],
   "split": {
@@ -862,9 +874,9 @@
     {
      "label": "Petroleum Products",
      "companies": 24,
-     "value_cr": 2181016,
-     "value_text": "21,81,016",
-     "share_of_value_pct": 68.7,
+     "value_cr": 2053439,
+     "value_text": "20,53,439",
+     "share_of_value_pct": 67.4,
      "median_pe_ttm": 8.9,
      "with_pe_ttm": 10,
      "symbols": [
@@ -893,16 +905,20 @@
       "543400",
       "KOTYARK"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "HINDPETRO",
+      "MRPL",
+      "CHENNPETRO"
+     ]
     },
     {
      "label": "Oil",
      "companies": 23,
      "value_cr": 407302,
      "value_text": "4,07,302",
-     "share_of_value_pct": 12.8,
+     "share_of_value_pct": 13.4,
      "median_pe_ttm": 18.0,
-     "with_pe_ttm": 12,
+     "with_pe_ttm": 10,
      "symbols": [
       "ONGC",
       "OIL",
@@ -935,9 +951,9 @@
      "companies": 12,
      "value_cr": 339962,
      "value_text": "3,39,962",
-     "share_of_value_pct": 10.7,
-     "median_pe_ttm": 11.0,
-     "with_pe_ttm": 9,
+     "share_of_value_pct": 11.2,
+     "median_pe_ttm": 13.9,
+     "with_pe_ttm": 8,
      "symbols": [
       "GAIL",
       "ATGL",
@@ -959,7 +975,7 @@
      "companies": 8,
      "value_cr": 245810,
      "value_text": "2,45,810",
-     "share_of_value_pct": 7.7,
+     "share_of_value_pct": 8.1,
      "median_pe_ttm": 53.4,
      "with_pe_ttm": 3,
      "symbols": [
@@ -988,49 +1004,72 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 22,
+   "companies": 19,
    "revenue": [
-    1005762.9,
-    1092128.3,
-    1140132.3,
-    1307537.3,
-    1292472.0
+    849379.4,
+    918387.2,
+    967490.6,
+    1091344.4,
+    1095712.6
    ],
    "net_profit": [
-    58437.4,
-    67996.4,
-    73119.3,
-    40345.2,
-    92896.2
+    53231.5,
+    61532.5,
+    65515.2,
+    50632.9,
+    85123.2
    ],
    "revenue_text": [
-    "10,05,763",
-    "10,92,128",
-    "11,40,132",
-    "13,07,537",
-    "12,92,472"
+    "8,49,379",
+    "9,18,387",
+    "9,67,491",
+    "10,91,344",
+    "10,95,713"
    ],
    "net_profit_text": [
-    "58,437",
-    "67,996",
-    "73,119",
-    "40,345",
-    "92,896"
+    "53,232",
+    "61,532",
+    "65,515",
+    "50,633",
+    "85,123"
    ],
-   "revenue_yoy_pct": 28.5,
-   "revenue_qoq_pct": -1.2,
-   "net_profit_yoy_pct": 59.0,
-   "net_profit_qoq_pct": 130.3,
+   "revenue_yoy_pct": 29.0,
+   "revenue_qoq_pct": 0.4,
+   "net_profit_yoy_pct": 59.9,
+   "net_profit_qoq_pct": 68.1,
    "op_margin_pct": [
-    12.3,
-    12.4,
-    12.3,
-    6.2,
-    13.6
-   ]
+    13.5,
+    13.5,
+    13.1,
+    8.6,
+    14.7
+   ],
+   "left_out": [
+    "CHENNPETRO",
+    "HINDPETRO",
+    "MRPL"
+   ],
+   "with_overlap": {
+    "companies": 22,
+    "revenue_text": [
+     "10,05,763",
+     "10,92,128",
+     "11,40,132",
+     "13,07,537",
+     "12,92,472"
+    ],
+    "net_profit_text": [
+     "58,437",
+     "67,996",
+     "73,119",
+     "40,345",
+     "92,896"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
   },
-  "quarter_profit_grew": 16,
-  "quarter_profit_fell": 6,
+  "quarter_profit_grew": 14,
+  "quarter_profit_fell": 5,
   "quarter_in_loss": 1
  },
  "companies": [
@@ -1070,7 +1109,7 @@
    "pe_ttm": 20.53,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 53.1
+   "share_of_value_pct": 55.3
   },
   {
    "symbol": "ONGC",
@@ -1108,7 +1147,7 @@
    "pe_ttm": 5.53,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.6
+   "share_of_value_pct": 9.0
   },
   {
    "symbol": "COALINDIA",
@@ -1146,7 +1185,7 @@
    "pe_ttm": 7.15,
    "pe_stored_vs_ttm_pct": -1.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 7.5
+   "share_of_value_pct": 7.8
   },
   {
    "symbol": "IOC",
@@ -1184,7 +1223,7 @@
    "pe_ttm": 4.27,
    "pe_stored_vs_ttm_pct": 2.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 6.4
+   "share_of_value_pct": 6.6
   },
   {
    "symbol": "BPCL",
@@ -1222,7 +1261,7 @@
    "pe_ttm": 8.16,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.1
+   "share_of_value_pct": 4.2
   },
   {
    "symbol": "GAIL",
@@ -1260,7 +1299,7 @@
    "pe_ttm": 9.69,
    "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.9
+   "share_of_value_pct": 4.0
   },
   {
    "symbol": "HINDPETRO",
@@ -1298,7 +1337,7 @@
    "pe_ttm": 58.18,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.6
+   "share_of_value_pct": null
   },
   {
    "symbol": "OIL",
@@ -1336,7 +1375,7 @@
    "pe_ttm": 7.57,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.2
+   "share_of_value_pct": 2.3
   },
   {
    "symbol": "ATGL",
@@ -1374,7 +1413,7 @@
    "pe_ttm": 88.06,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.8
+   "share_of_value_pct": 1.9
   },
   {
    "symbol": "AEGISLOG",
@@ -1412,7 +1451,7 @@
    "pe_ttm": 38.8,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.6
+   "share_of_value_pct": 1.7
   },
   {
    "symbol": "PETRONET",
@@ -1450,7 +1489,7 @@
    "pe_ttm": 10.88,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.6
+   "share_of_value_pct": 1.7
   },
   {
    "symbol": "AEGISVOPAK",
@@ -1526,7 +1565,7 @@
    "pe_ttm": 6.05,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.8
+   "share_of_value_pct": null
   },
   {
    "symbol": "GUJENERGY",
@@ -1602,7 +1641,7 @@
    "pe_ttm": 20.43,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.6
+   "share_of_value_pct": 0.7
   },
   {
    "symbol": "CASTROLIND",
@@ -1678,7 +1717,7 @@
    "pe_ttm": 3.02,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.5
+   "share_of_value_pct": null
   },
   {
    "symbol": "BHARATCOAL",
@@ -1754,7 +1793,7 @@
    "pe_ttm": 16.76,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.4
   },
   {
    "symbol": "VOGL",
@@ -2142,16 +2181,11 @@
    "cls_industry": "Oil",
    "nse_industry": "Oil",
    "basic_industry": "Oil Exploration & Production",
-   "ttm_net_profit": 1.62,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 1542.18,
-   "pe_stored_vs_ttm_pct": 10.5,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
   {
@@ -2284,15 +2318,10 @@
    "cls_industry": "Gas",
    "nse_industry": "Gas",
    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
-   "ttm_net_profit": 182.61,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 10.59,
-   "pe_stored_vs_ttm_pct": -0.3,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2436,15 +2465,10 @@
    "cls_industry": "Oil",
    "nse_industry": "Oil",
    "basic_industry": "Oil Storage & Transportation",
-   "ttm_net_profit": 63.93,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 9.75,
-   "pe_stored_vs_ttm_pct": 0.0,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
