@@ -10,7 +10,7 @@ import { safeUrl } from "./safe";   // security: only http(s) when a notificatio
 import { LIMITS, METRICS, TIER_LABEL, describe, fmtValue, isEvent, tierLocked, type Op } from "./alertCatalog";
 import type { Row } from "./screener";
 
-export type Channel = "app" | "email" | "browser";
+export type Channel = "app" | "email" | "browser" | "whatsapp";
 export type AlertRow = {
   id: string; symbol: string; metric: string; label: string; unit: string; op: Op; value: number | null; keyword: string | null; channels: Channel[];
   repeat: "once" | "every"; status: "active" | "paused" | "done"; note: string | null; lastValue: number | null; met: boolean | null;
