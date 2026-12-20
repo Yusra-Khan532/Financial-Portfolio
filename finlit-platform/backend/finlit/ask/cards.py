@@ -802,6 +802,10 @@ async def document_card(conn: Any, question: str, levels: Sequence[str]) -> Opti
 
 async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
     """A card from the Learn docs: a documented question (faq) or one topic of one doc (section)."""
+    from .ownreports import sums_card      # task #868: an industry's combined figure, from its Full report's Key highlights
+    own = await sums_card(conn, question, levels)
+    if own is not None:
+        return passes_guard(own)
     lib = await library(conn)
     p = faq_match(question, lib, levels)
     if p is not None:
