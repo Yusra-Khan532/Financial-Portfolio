@@ -505,6 +505,10 @@ class Supervisor:
         starved = {n: w for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n not in yields
                    and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites)
                    for w in [self.starved_h(j, states.get(n), now)] if w is not None}
+        # a light job whose priority is raised for now (Job.raised: filing-feed-check until 21 Dec 2026, task #773) keeps the first turn while the
+        # raise lasts: it counts as starved with the longest wait, so no starved job outranks it
+        starved.update({n: float("inf") for n, j in self.jobs.items() if j.cls == "light" and verdicts[n].due and n not in self.running
+                        and j.priority_at(now) != j.priority})
         plan.starved = sorted(starved, key=lambda n: -starved[n])
         for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),

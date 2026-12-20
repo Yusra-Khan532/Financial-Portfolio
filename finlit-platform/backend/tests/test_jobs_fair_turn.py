@@ -107,3 +107,20 @@ async def test_nothing_is_skipped_every_starved_job_and_the_world_job_run_in_tur
     for n in ("doc-kpis", "learning-loop", "learn-tell-me"):
         assert n in started, f"{n} never ran: {started}"
     assert all(started.count(n) >= 2 for n in worlds), {n: started.count(n) for n in worlds}   # the world jobs still run, just not every turn
+
+
+async def test_a_raised_light_job_keeps_the_first_turn_over_a_starved_job_while_its_raise_lasts():
+    """The C2 session's guard (#1877, task #773): filing-feed-check's raise (priority 20 until 21 Dec 2026) must not lose its turn to a starved job."""
+    feed = light("filing-feed-check", 57, weight_mb=200, sla=Sla("none"), raised=(20, (NOON + timedelta(days=1)).isoformat()))
+    sup, clock = make([world(), feed, bulk("own-embed", 62, weight_mb=350)], free=FREE)
+    await _late_world(sup)
+    await sup.state.save(JobState(job="own-embed", first_seen_at=NOON - timedelta(days=3)))
+    await sup.state.save(JobState(job="filing-feed-check", first_seen_at=NOON - timedelta(hours=1)))
+    plan = await sup.plan()
+    assert plan.starved[0] == "filing-feed-check" and plan.alone == "filing-feed-check"
+    sup2, _ = make([world(), light("filing-feed-check", 57, weight_mb=200, sla=Sla("none"), raised=(20, (NOON - timedelta(hours=1)).isoformat())),
+                    bulk("own-embed", 62, weight_mb=350)], free=FREE)
+    await _late_world(sup2)
+    await sup2.state.save(JobState(job="own-embed", first_seen_at=NOON - timedelta(days=3)))
+    await sup2.state.save(JobState(job="filing-feed-check", first_seen_at=NOON - timedelta(hours=1)))
+    assert (await sup2.plan()).starved == ["own-embed"]                         # the raise has ended: back to the normal order
