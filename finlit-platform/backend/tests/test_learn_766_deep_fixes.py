@@ -307,3 +307,18 @@ def test_the_fact_builder_never_guesses_kpis_and_the_audit_warns_where_the_stand
     assert not any("₹10,000 Cr" in w for w in audit.depth_warnings(doc, f))
     assert any("₹10,000 Cr" in w for w in audit.depth_warnings(bare, f))
     assert not any("KPI table" in w for w in audit.depth_warnings(doc, dict(f, kpis={"status": "not available"})))
+
+
+def test_a_listing_that_no_longer_trades_is_not_a_company_of_its_group():
+    """A3 (18 Dec 2026): a listing left after a merger (ICICI Securities, Inox Wind Energy, J.B. Chemicals, Piramal Enterprises, ...) carries a
+    stale value and P/E: measures.GONE leaves it out of the group altogether, counts, medians and sums, in the nightly figures too."""
+    from finlit.learn import figures
+    gone = {e["symbol"] for e in measures.GONE}
+    assert {"ISEC", "IWEL", "JBCHEPHARM", "PEL"} <= gone and all(e["why"] and "http" in e["source"] for e in measures.GONE)
+    assert not gone & {e["leave_out"] for e in measures.OVERLAP}            # one rule per symbol
+    rows = [{"symbol": "ANGELONE", "market_cap": 20000, "pe": 20.0, "ttm_net_profit": 1000},
+            {"symbol": "ISEC", "market_cap": 30000, "pe": 15.0, "ttm_net_profit": 2000},
+            {"symbol": "CDSL", "market_cap": 30000, "pe": 60.0, "ttm_net_profit": 500}]
+    g = figures.group_of(rows)
+    assert g["companies"] == 2 and g["total_value_cr"] == 50000 and g["median_pe_ttm"] == 40.0
+    assert "ISEC" not in figures.companies_of(measures.once(rows))

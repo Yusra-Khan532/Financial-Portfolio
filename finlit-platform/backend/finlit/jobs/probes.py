@@ -172,6 +172,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import filingfeed   # task #773: today's announcement count is more than an hour old
         return await filingfeed.has_work(store)
 
+    async def doc_articles_local() -> Optional[bool]:
+        from ..ask import articles_local   # plan F3: a kept document without its local article (or by older rules)
+        return await articles_local.has_work(store)
+
     async def filing_lines() -> Optional[bool]:
         from .. import filing_lines as fl   # task #793: a stored filing has no line yet (or one by older rules)
         return await fl.has_work(store)
@@ -186,4 +190,4 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..config import get_settings
         return await kpis.has_work(store, getattr(get_settings(), "anthropic_api_key", ""))
 
-    return {"breadth": breadth, "rotation-sets": rotation_sets, "learn-docs": learn_docs, "doc-articles": doc_articles, "filing-lines": filing_lines, "filing-feed": filing_feed, "filing-day": filing_day, "doc-kpis": doc_kpis, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows, "report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "ai-h2h-check": ai_h2h_check, "doc-index": doc_index, "own-embed": own_embed, "ask-cards": ask_cards, "promise-tracker": promise_tracker, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes, "ai-never-dead-end": ai_never_dead_end, "connection-map": connection_map}
+    return {"breadth": breadth, "rotation-sets": rotation_sets, "learn-docs": learn_docs, "doc-articles": doc_articles, "doc-articles-local": doc_articles_local, "filing-lines": filing_lines, "filing-feed": filing_feed, "filing-day": filing_day, "doc-kpis": doc_kpis, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows, "report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "ai-h2h-check": ai_h2h_check, "doc-index": doc_index, "own-embed": own_embed, "ask-cards": ask_cards, "promise-tracker": promise_tracker, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes, "ai-never-dead-end": ai_never_dead_end, "connection-map": connection_map}
