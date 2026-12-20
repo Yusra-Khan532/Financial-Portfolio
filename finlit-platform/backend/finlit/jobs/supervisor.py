@@ -104,6 +104,7 @@ class Plan:
     yield_for: Optional[str] = None        # the job a no-promise job pauses for (one that runs alone, or a late one waiting for memory)
     draining: bool = False                 # the move drains: a resumable job with no time promise yields (deploy_gate.yields_to_move)
     alone: Optional[str] = None            # a job too big to share the container: nothing else starts this tick (ALONE_SETTLE_S)
+    between: List[str] = field(default_factory=list)   # light jobs let in while `alone` waits for memory (Supervisor._between_ok)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
 
 
@@ -151,6 +152,10 @@ class Supervisor:
         self._weights_mono = -1e18
         self._idle_free: List[tuple] = []           # (time, free MB) read while no job of ours was running: the most this container can give
         self._alone_since: Dict[str, float] = {}
+        # 18 Dec 2026 (the owner, through the coordinator: light jobs starved for hours behind run-alone jobs counting down for memory): each job's
+        # recent good run time (resources.runtime_s, read with the weights), and the light jobs started in such a wait (_between_ok)
+        self.runtimes: Dict[str, Optional[float]] = {}
+        self._between: set = set()
         self._alone_claim: Optional[str] = None     # the job waiting to run alone: it is looked at first, so frequent jobs cannot keep it out
         self._draining = False                      # the last deploy flag read was a draining (or deploying) one
 
@@ -289,7 +294,10 @@ class Supervisor:
             # about 550 MB) was waiting for, and sectors waited for its whole run. A late job with a promise gets the memory first.
             return f"waiting: {late} is late and needs the memory first (this job has no time promise; it starts once {late} has started)"
         if plan.alone and plan.alone != job.name:
-            return f"waiting: {plan.alone} needs the memory to itself (about {self.weight_mb(self.jobs[plan.alone])} MB) and runs alone first"
+            why = self._between_ok(job, plan, free_mb, reserved, now)
+            if why:
+                return f"waiting: {plan.alone} needs the memory to itself (about {self.weight_mb(self.jobs[plan.alone])} MB) and runs alone first{why}"
+            plan.between.append(job.name)       # a light job that fits now and is done before the wait would end: it goes in the gap
         need = self.weight_mb(job) + (self.cfg.reserve_mb if job.cls == "bulk" else 0)
         avail = free_mb - reserved["mb"]
         if avail < need:
@@ -301,9 +309,15 @@ class Supervisor:
             plan.alone = job.name
             busy = [r.job.name for r in self.running.values()] + [j.name for j in plan.start]
             head = f"waiting for memory: {int(avail)} MB free, needs about {need} MB, more than this container has free with no job running ({most} MB): it runs alone"
-            if busy:
+            between = [n for n in busy if n in self._between or n in plan.between]
+            if busy and len(between) < len(busy):
                 self._alone_since.pop(job.name, None)
                 return f"{head}; {', '.join(busy)} first finish, nothing new starts beside it"
+            if between:
+                # light jobs let in during this wait do not start it again: they end before it would (_between_ok), so this job waits at most
+                # until they finish, one cycle more at the very worst
+                self._alone_since.setdefault(job.name, now.timestamp())
+                return f"{head}; {', '.join(between)} (let in while it waits) first finish"
             since = self._alone_since.setdefault(job.name, now.timestamp())
             left = ALONE_SETTLE_S - (now.timestamp() - since)
             cap = self.capacity_mb()
@@ -454,7 +468,7 @@ class Supervisor:
         yields = {p for n, j in self.jobs.items() if verdicts[n].due for p in j.prerequisites
                   if p in self.jobs and verdicts[p].due and not self._waits_for_due(j, p, plan, now)}
         claim = self._alone_claim if (self._alone_claim in verdicts and verdicts[self._alone_claim].due and self._alone_claim not in self.running) else None
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in late_light, last[j.name], j.name in yields, j.priority,
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
                 continue
@@ -465,7 +479,28 @@ class Supervisor:
                 plan.start.append(job)
                 reserved["mb"] += self.weight_mb(job)
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
+        self._between = {n for n in self._between if n in self.running} | set(plan.between)
         return plan
+
+    def _between_ok(self, job: Job, plan: Plan, free_mb: float, reserved: Dict[str, float], now: datetime) -> str:
+        """"" when a light job may start while plan.alone waits for memory, else the reason it may not (added to the waiting line). It may when:
+        it is light; the run-alone job's wait has begun; the job's measured run time (resources.runtime_s: the p95 of its recent good runs plus
+        10%, never a guess) ends before that wait would end; and its weight fits in the memory free now. It never shortens the run-alone job's wait
+        or its memory, and nothing it would not do anyway is skipped."""
+        if job.cls != "light":
+            return " (only light jobs go in the gap)"
+        since = self._alone_since.get(plan.alone or "")
+        if since is None:
+            return " (its wait has not begun)"
+        left = ALONE_SETTLE_S - (now.timestamp() - since)
+        rt = self.runtimes.get(job.name)
+        if rt is None:
+            return " (this job's run time is not measured yet)"
+        if rt >= left:
+            return f" (this job takes about {int(rt)} s, the wait ends in {max(0, int(left))} s)"
+        if self.weight_mb(job) > free_mb - reserved["mb"]:
+            return f" (this job needs about {self.weight_mb(job)} MB, {max(0, int(free_mb - reserved['mb']))} MB free)"
+        return ""
 
     def outstanding_mb(self) -> int:
         """Memory the running jobs are still expected to take: for each, its effective weight minus the peak it has reached so far (never below 0)."""
@@ -508,6 +543,13 @@ class Supervisor:
             return
         cap = self.capacity_mb()
         self.weights = calibrate({n: j.weight_mb for n, j in self.jobs.items()}, peaks, cap)
+        fetch_d = getattr(self.state, "recent_durations", None)
+        if fetch_d is not None:
+            try:
+                from .resources import runtime_s
+                self.runtimes = {n: runtime_s(v) for n, v in (await fetch_d(WEIGHT_DAYS, WEIGHT_RUNS)).items()}
+            except Exception as exc:
+                log.warning("job run times not read (%s); no light job goes between run-alone jobs until they are", type(exc).__name__)
         self.weights_at = now
         raised = {n: (w.declared_mb, w.mb) for n, w in self.weights.items() if w.source == "measured"}
         if raised:

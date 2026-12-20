@@ -34,6 +34,8 @@ Describes; never advises: no buy, sell, hold, target, "best" or direction call. 
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import hashlib
 import logging
 import re
@@ -597,6 +599,7 @@ async def write(conn: Any, story: Mapping[str, Any], event: Mapping[str, Any], e
 Ask = Callable[[str, Prompt, validators.Spec], Awaitable[Any]]
 
 
+@_ai_feature("world_impact")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def make_card(conn: Any, story: Mapping[str, Any], event: Mapping[str, Any], drivers: Sequence[str], library: Mapping[str, Any],
                     ask: Ask, spend: Any, cache: Dict[Any, Any]) -> Tuple[str, str]:
     """One gated story's card: (status, why). "no_rule" when no channel rule reaches the story's drivers (no card is written); "waiting" when

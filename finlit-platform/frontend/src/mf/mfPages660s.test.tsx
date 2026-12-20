@@ -153,6 +153,14 @@ describe("ETFs (rows 32-*)", () => {
   it("32-if1: a glossary i shows once per term in the header (Price return was twice: 1 year and 5 years)", () => {
     expect(list).toContain("c.term && !shown.slice(0, n).some((x) => x.term === c.term) && <GlossInfo");
   });
+  it("SW-6: the phone sort buttons' tap area is 44 px or more and sits whole inside the heading row (live 18 Dec: 41-43 px, cut by the scroll box)", () => {
+    const ph = phone(m);
+    const rows = [...ph.matchAll(/thead tr:last-child > th \{ height: (\d+)px; \}/g)].map((x) => +x[1]);
+    const insets = [...ph.matchAll(/\.etf-sort::after \{[^}]*inset: -(\d+)px -4px;/g)].map((x) => +x[1]);
+    const row = rows[rows.length - 1], inset = insets[insets.length - 1], btn = 14;
+    expect(btn + 2 * inset).toBeGreaterThanOrEqual(46);   // 44 with a pixel to spare each way for sub-pixel offsets
+    expect(row).toBeGreaterThanOrEqual(btn + 2 * inset + 2);
+  });
   it("32-g1: the pager is centred and its count takes its own line, clear of the Tools button", () => {
     expect(m).toMatch(/\.etf-pager[^{]*\{[^}]*justify-content: center/);
   });

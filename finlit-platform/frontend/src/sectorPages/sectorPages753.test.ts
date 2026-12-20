@@ -103,6 +103,10 @@ describe.each([["pulse"], ["rot"]] as [PageKey][])("the %s page", (page) => {
 
 // Send-back of 18 Dec 2026 (Pranjal Jain, CHECKLIST section H): each point with the data the live server sends.
 const SECTOR_TOP = (page: PageKey) => (page === "pulse" ? "#s-p5" : "#s-r6");
+// "Inside a sector" alone: the 5th section of Sector Pulse, the 6th of Sector Rotation. It is the only section that reads the picked sector
+// (engine.js: only p5 reads S.pickSec), so stepping through the sectors with it alone checks the same as with every section drawn (sec=all),
+// where each pick re-rendered the whole page: about 0.1 s a sector, 2 to 5 s a test, past vitest's 5 s on a busy CI runner (seen 18 Dec 2026).
+const INSIDE = (page: PageKey) => `sec=${page === "pulse" ? 5 : 6}`;
 function eachSector(page: PageKey, root: HTMLElement, fn: (sec: HTMLElement, name: string) => void) {
   const pick = () => root.querySelector<HTMLSelectElement>(SECTOR_TOP(page) + " #pickSec")!;
   const n = pick().options.length;
@@ -118,7 +122,7 @@ function eachSector(page: PageKey, root: HTMLElement, fn: (sec: HTMLElement, nam
 
 describe.each([["pulse"], ["rot"]] as [PageKey][])("send-back of 18 Dec on the %s page", (page) => {
   it("H-1: Inside a sector names every size, Micro included, and its Size filter has a Micro chip that filters", () => {
-    const { root } = draw(page, "?show=sectors&sec=all", { pf: true, live: true });
+    const { root } = draw(page, `?show=sectors&${INSIDE(page)}`, { pf: true, live: true });
     let micro = 0, sectors = 0;
     eachSector(page, root, (sec, name) => {
       sectors++;
@@ -152,7 +156,7 @@ describe.each([["pulse"], ["rot"]] as [PageKey][])("send-back of 18 Dec on the %
   it("H-4: no list hides a single row behind a button: every 'Show all N' / 'Show the other N' leaves two or more rows hidden", () => {
     for (const show of ["sectors", "industries"]) {
       const { root } = draw(page, `?show=${show}&sec=all`, { pf: true, live: true });
-      const check = () => {
+      const check = (root: HTMLElement) => {
         for (const b of root.querySelectorAll<HTMLElement>(".morebtn:not([hidden])")) {
           const t = b.textContent!.trim();
           const m = t.match(/^Show all (\d+)/) || t.match(/^Show the other (\d+)/) || t.match(/^Show every/);
@@ -162,8 +166,11 @@ describe.each([["pulse"], ["rot"]] as [PageKey][])("send-back of 18 Dec on the %
         }
         expect(root.textContent).not.toMatch(/\b1 more industr(y|ies)\b|Show the other 1 /);
       };
-      check();
-      if (page === "pulse") eachSector(page, root, () => check());
+      check(root);
+      if (page === "pulse") {        // every sector's own lists: "Inside a sector" alone (the only section a picked sector changes)
+        const one = draw(page, `?show=${show}&${INSIDE(page)}`, { pf: true, live: true }).root;
+        eachSector(page, one, () => check(one));
+      }
     }
   }, 60000);
   it("H-4: a sector with 7 stocks shows all 7 in Inside a sector, with no 'Show all 7' button", () => {
