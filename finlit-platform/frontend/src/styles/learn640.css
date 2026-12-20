@@ -348,6 +348,6 @@ a.lk-etile:hover { border-color: var(--text); }
 .lk-alt-t { overflow-x: auto; margin: 0 0 8px; }
 .lk-alt-t table { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
 .lk-alt-t th, .lk-alt-t td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-.lk-alt-t thead th { font-weight: 600; color: var(--muted); font-size: var(--fs-13); }
+.lk-alt-t thead th { font-weight: 600; color: var(--muted); font-size: var(--fs-12); }
 .lk-alt-t tbody th { font-weight: 500; white-space: normal; min-width: 160px; }
 .lk-alt-t .r { text-align: right; font-variant-numeric: tabular-nums; }
