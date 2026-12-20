@@ -8,6 +8,8 @@ export type Trading = {
   surveillance?: { stage: string | null } | null;   // present only when the file flags the share Y (under ASM/GSM)
   fno?: { lotSize: number | null } | null;
   mtf?: { leverage: number } | null;               // already rounded down to one decimal by the server, and always above 1
+  // task #789: the listing no longer trades (missing from the exchanges' whole-market list for weeks): since its last close, and why
+  notTrading?: { since: string | null; missingSince: string; source: string } | null;
 };
 
 export const useTrading = (symbol: string, enabled = true) => useQuery<Trading, ApiError>({
