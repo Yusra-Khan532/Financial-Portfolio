@@ -353,7 +353,7 @@ asked for again on the task when a measurement shows it is needed.
   stops both. Search over past chats in Chat History: the kept questions, their subjects and the answers' key lines on the server
   (`GET /api/ask/history?q=`), with the line that matched; this browser's list by its questions and the conversations kept here. Open: the live
   check signed in (the team)
-- [ ] A3 all industry reports (65 of 227: the pilot, batch 1 (task #778: Financial Services, Consumer Discretionary, Industrials,
+- [ ] A3 all industry reports (55 of 227: the pilot, batch 1 (task #778: Financial Services, Consumer Discretionary, Industrials,
   Commodities, Energy, Information Technology and Telecommunication macro sectors, Healthcare and Automobile and Auto Components sectors,
   Telecom - Services) and batch 2 (task #803: Telecom Cellular & Fixed line, FMCG, Petroleum Products, Refineries & Marketing, Consumer
   Services, Public Sector Bank, Power, NBFC, Consumer Durables, Auto Components) and batch 3 (task #810: Chemicals, Construction Materials
@@ -361,9 +361,7 @@ asked for again on the task when a measurement shows it is needed.
   Platform, Civil Construction and Power Generation) and batch 4 (task #817: Diversified FMCG, Ferrous Metals, Realty, Iron & Steel,
   Hospital, Industrial Manufacturing, Transport Infrastructure, Food Products, Port & Port services, Asset Management Company) and batch 5 (task #824: Transport Services, Packaged Foods, Stockbroking &
   Allied, Oil, Financial Institution, Speciality Retail, Personal Products, Metals & Minerals Trading, Paints, Agricultural, Commercial &
-  Construction Vehicles) and batch 6 (task #846: Textiles sector, Consumable Fuels industry, Other Electrical Equipment, Household
-  Appliances, IT Enabled Services, Commercial Vehicles, Breweries & Distilleries, Compressors, Pumps & Diesel Engines, Airline, Other Textile
-  Products); each with every aspect (A11) and its unlisted players
+  Construction Vehicles); each with every aspect (A11) and its unlisted players
   (A12a), audited). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
   sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
