@@ -91,6 +91,26 @@ includes #1770, #1744 and C2.
   entries, each proven by a filing (`/filing/<id>/<page>` or the company's own consolidated results), and merge its branch up their
   stacks.
 
+## 20 Dec 2026 night (19:20 UTC, 00:50 IST 21 Dec): FinEdge ended, offload keys in, date tests
+- **FinEdge stopped at 20 Dec 23:59 IST** with every dataset still on FinEdge (Console > Data source: 0 of 18 ready). Task **#899**
+  (urgent, C2). What holds: the safety net in `dataplatform.py` (key refused twice → platform → `finedge_raw`), widened by C2's
+  #1916 to 401/402/403/410. Visitors get figures, no error pages (C2, 18:50 UTC). The owner switched **Announcements → FinLit Data**
+  at 00:43 IST (switch log, Undo). The other 17 stay in Shadow. C2 is checking why the Data source nightly comparison stopped after 17 Dec,
+  adding a confirmation for a not-ready dataset switch, and verifying platform-served announcements in Monday market hours.
+- **Offload keys (`BROWSER-OFFLOAD.md`):** the fine-grained token `finlit-offload-dispatch` (this repo, Actions read/write, expires
+  21 Dec 2027) and a fresh 64-character OFFLOAD_SECRET are set in GitHub Actions and in `/opt/finlit/.env.aws` (backup
+  `.env.aws.bak-20261221`, checksum matched; checked by name and length only). **21 Dec 21:30-23:00 IST, one step at a time:**
+  add `FINEDGE_ROUTE=platform`, then `deploy.sh restart app` (no visitor gap; site-api is in the app container), then once
+  `/api/jobs/status` shows no long job, `deploy.sh jobs force`. Then check Console > Data health > Offloaded work shows both keys set.
+  Then copy the FinEdge export off the server with a sha256 manifest (C2's steps 4-5 on #899). Browser prompts: `BROWSER-OFFLOAD.md`,
+  `BROWSER-CUTOVER.md`.
+- **Main red at 00:00 IST:** test_fpi_sectors (date-driven) → #1915 merged by hand (232aa20). Every older main run was cancelled.
+  Module-load date flakes (test_seo_next_results663, test_ask_whatsnew) → B7's #1917. The other 11 date constants were audited as safe.
+  A PR that failed only on these needs main merged in, not a re-run.
+- **universe** is Sunday-only (it ran 18:18 UTC after its countdown; measured peak 55 MB against 150 MB declared). Light jobs behind
+  run-alone turns are D16 (#861). Weights come down to measured p95+10% (C2, #898 route 2).
+- **Migrations:** 325 C2 #885, 326 C2 #898 (feed_items.bse_link). Next free: 327.
+
 ## 20 Dec 2026 evening (15:10 UTC): the upgrade plan, C0 done, merges flowing
 - **The owner's Multibagg member run (M1-M8)** is recorded in `runs/MULTIBAGG-2026-12-20.md`, routed in `runs/MULTIBAGG-2026-12-20-ACTIONS.md`
   (tasks #866-#880), and turned into the standing plan **`UPGRADE-PLAN.md`** (the owner: "100x better", work to it without stopping):
