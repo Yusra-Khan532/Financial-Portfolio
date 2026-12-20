@@ -142,8 +142,8 @@ def bind(text: str, slot: Dict[str, Any]) -> Tuple[str, List[str]]:
                 mine = [h for h in cands if _subject(h["id"]) in named] or \
                        ([h for h in cands if not _subject(h["id"])] if not named or GROUP_WORDS.search(sent) else [])
                 cands = mine if mine else cands
-            if len(cands) > 1 and all(h["id"].startswith("p.") for h in cands) and len({h["text"] for h in cands}) == 1:
-                cands = cands[:1]                  # the same figure of the team's pack in two places: either handle writes the same text
+            if len(cands) > 1 and all(h["id"].startswith("p.") for h in cands):
+                cands = cands[:1]                  # the same figure of the team's pack in two places (a label, no live mark): either is the pack's
             if len({(h["id"]) for h in cands}) != 1:
                 if cands:
                     problems.append(f"{m.group(0).strip()!r} could be any of {', '.join(h['id'] for h in cands[:3])}: name whose it is or use the handle")
