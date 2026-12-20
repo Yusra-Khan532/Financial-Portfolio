@@ -12,7 +12,7 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from finlit import etf, seo, siteproxy
+from finlit import etf, ipoapi, seo, siteproxy
 from finlit import superinvestors as si
 from finlit.web import mount_frontend
 
@@ -150,6 +150,10 @@ def site(tmp_path, monkeypatch):
             return None
 
         async def fetch(self, q, *a):
+            if q is ipoapi.ROWS_SQL:            # task #757: every IPO's record at once, for the crawler pages
+                return [dict(IPO_ROW)]
+            if q is ipoapi.MORE_ALL_SQL:
+                return [{"ig_id": 1913, "people": None, "objects": None, "company": None, "documents": None}]
             if "ipo_gmp" in q:
                 return [{"ig_id": 1913, "day": date(2026, 12, 24)}]
             if "FROM companies c WHERE EXISTS" in q:
@@ -184,6 +188,7 @@ def site(tmp_path, monkeypatch):
     app.state.settings, app.state.store = S(), type("St", (), {"pool": Pool(), "redis": Redis()})()
     assert mount_frontend(app, tmp_path)
     seo._cache.clear()
+    ipoapi._records.update(t=0.0, rows=None, more=None, task=None, lock=None)
     return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
 
 
@@ -257,7 +262,10 @@ async def test_the_sitemap_lists_the_indexed_kinds_and_none_of_the_kept_out_ones
     locs = set(re.findall(r"<loc>(.*?)</loc>", xml))
     for p in ("/etfs/EXAMPLEBEES", "/etfs/EXAMPLEGOLD", "/ipo/1913", "/learn/fno-academy/delta", "/learn/fno-academy/payoff-diagram", f"/superinvestors/{seo.tracked_keys()[0]}"):
         assert BASE + p in locs, p
-    assert not [x for x in locs if re.search(r"/(sectors|prism|timeline|superinvestors/name)/", x)]
+    # the kept-out kinds are the site's own /sectors/, /prism/, /timeline/ and /superinvestors/name/ addresses, matched from the site's root: a
+    # FinLit Learn document (/learn/sectors/..., task #640) is indexed and listed, and once a test has loaded Learn (test_research_804 does)
+    # an unanchored "/sectors/" misread those as kept-out pages
+    assert not [x for x in locs if re.match(re.escape(BASE) + r"/(sectors|prism|timeline|superinvestors/name)/", x)]
     assert f"<loc>{BASE}/ipo/1913</loc><lastmod>2026-12-24</lastmod>" in xml and f"<loc>{BASE}/etfs/EXAMPLEBEES</loc><lastmod>2026-12-11</lastmod>" in xml
     assert len(locs) == xml.count("<loc>")      # each address once
 
