@@ -1205,6 +1205,15 @@ not get a card (advice, why, outlook, another country, a filing period, a questi
 bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
 questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
 
+## The Answer check and the correctness test without a grader model (task #833, FinLit AI plan F3, rows 13-14 of docs/finlit-ai/NO-API.md)
+
+When no grader model can be asked (no key at all), the Answer check's graded part is given by code (`finlit/ask/graders_local.py`), never left
+out: direct (the first line carries the question's words or a figure), specific (figure lines with a source mark and a date), clear (no
+paragraph-long lead or point, a length in reason), and for the question bank its rules grade from its own code checks. Each such grade says
+`grader: "code"`, so a run graded by code is never mistaken for one graded by a model. The correctness test (task #617) judges a written right
+answer (IndFin-Bench) by its figures, read with Indian units, within the test's own tolerances: all found correct, some partial, none wrong; a
+right answer with no figure stays unjudged.
+
 ## FinLit's own reports and KPI facts first (task #868, B3, 20 Dec 2026)
 
 Seen in the owner's member run of 20 Dec 2026 (M6, `docs/finlit-ai/runs/MULTIBAGG-2026-12-20.md`): asked for the combined profit of India's banks,
