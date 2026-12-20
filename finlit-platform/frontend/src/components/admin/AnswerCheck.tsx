@@ -15,7 +15,7 @@ import { dateFormat } from "../../lib/format";
 import { afterDot } from "../../lib/dots";
 
 export type Engine = "claude" | "openai" | "perplexity";   // the owner, 7 Dec 2026: Perplexity too, checked on the same questions
-export type QSet = "fixed" | "bank" | "iris" | "facts" | "indfin";   // task #617: the correctness sets
+export type QSet = "fixed" | "bank" | "iris" | "facts" | "indfin" | "members";   // task #617: the correctness sets; #821 (D9): what members missed
 export type CheckRun = { id: number; style: "v1" | "v2"; engine?: Engine; model?: string | null; qset?: QSet; started_at: string; finished_at: string | null; started_by: string | null; questions: number; done: number;
   score: number | string | null; status: "running" | "done" | "failed" | "stopped"; note: string | null };
 type Fixed = { score: number; notes: string[]; advice: boolean; problems: string[] };
@@ -37,7 +37,7 @@ type Tally616 = { n: number; correctPct: number | null; partialPct: number | nul
 export type FactSummary = { overall: Tally616; byKind: Record<string, Tally616> };
 type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown; iris?: Iris; facts?: FactSummary };
 type Fact = { score?: number; verdict?: string; why?: string; gold?: string };
-const SET_NAME: Record<QSet, string> = { fixed: "", bank: "question bank", iris: "Iris head-to-head", facts: "correctness: FinLit's own figures", indfin: "correctness: IndFin-Bench" };
+const SET_NAME: Record<QSet, string> = { fixed: "", bank: "question bank", iris: "Iris head-to-head", facts: "correctness: FinLit's own figures", indfin: "correctness: IndFin-Bench", members: "what members missed" };
 const VERDICT616: Record<string, string> = { correct: "Right", partial: "Partly right", wrong: "Wrong", missing: "No answer", unjudged: "Not judged" };
 /** Task #617: a correctness run in words: the share right and partly right, overall (pure: tested). */
 export function factLine(f: FactSummary | undefined): string {
@@ -128,6 +128,7 @@ export function AnswerCheck() {
   const ri = useRun(lastIris?.id, false), iris = ri.data?.iris;
   const lastSet = (q: QSet) => runs.find((r) => setOf(r) === q && engOf(r) === eng && finished(r));
   const rFacts = useRun(lastSet("facts")?.id, false), rIndfin = useRun(lastSet("indfin")?.id, false);   // task #617
+  const rMembers = useRun(lastSet("members")?.id, false), bkm = (rMembers.data as { breakdown?: Breakdown } | undefined)?.breakdown;   // task #821 (D9)
   const start = useMutation({
     mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng, ...(qset !== "fixed" ? { qset } : {}) }),
     onSuccess: (d) => { qc.invalidateQueries({ queryKey: ["ask-checks"] }); toast(`Started: ${d.questions} questions, about ${Math.ceil(d.minutes)} minutes.`); },
@@ -162,7 +163,8 @@ export function AnswerCheck() {
           <option value="bank">Question bank test set ({sets?.bank ?? "about 100"})</option>
           <option value="iris">Iris head-to-head, 6 Dec ({sets?.iris ?? "13"})</option>
           <option value="facts">Correctness: FinLit's own figures (about {sets?.facts ?? 120})</option>
-          <option value="indfin">Correctness: IndFin-Bench ({sets?.indfin ?? 100})</option></select></label>
+          <option value="indfin">Correctness: IndFin-Bench ({sets?.indfin ?? 100})</option>
+          <option value="members">What members missed: the nearest bank questions ({sets?.members ?? 0})</option></select></label>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v1")}>Check today's answers (v1)</button>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v2")}>Check the new shape (v2)</button>
         {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}{setOf(running) !== "fixed" ? `, ${SET_NAME[setOf(running)]}` : ""}): {rNow.data?.run.done ?? running.done} of {running.questions}
@@ -223,6 +225,10 @@ export function AnswerCheck() {
                 open === key && <tr key={key + "-x"} className="ack-x"><td colSpan={3}><p className="muted">{f.why}</p><pre>{a.answer || a.error || "(no answer)"}</pre></td></tr>]; })}</tbody>
           </table></div>
         </div>)}
+      {bkm && <div className="ack-bank ack-members">
+        <h3>What members missed (the learning loop, task #821): the bank questions nearest to their thumbs-downs and unanswered questions</h3>
+        <ul className="ack-bank-o"><li><b>{ENGINE[eng]}</b>: {bankLine(bkm.overall)}</li></ul>
+        <p className="muted">Counted by bank question only, never a member's words; the counts and the next documents: GET /api/admin/ai/learning.</p></div>}
       {iris && <div className="ack-bank ack-iris">
         <h3>Iris head-to-head (6 Dec 2026): {ENGINE[eng]}'s latest run, prompt by prompt</h3>
         <p className="muted">Each answer is scored like the question bank's (code checks and a grade by the other model) plus the prompt's own pass condition.
