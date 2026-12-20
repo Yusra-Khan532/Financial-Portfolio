@@ -31,15 +31,15 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 25 | odd | `A-S-fast-moving-consumer-goods` | Fast Moving Consumer Goods | sector | 431 | 27,10,844 |  |
 | 26 | even | `A-B-information-technology--it-software--computers-software-consulting` | Computers - Software & Consulting | sub | 105 | 26,69,796 | deep |
 | 27 | odd | `A-I-oil-gas-consumable-fuels--petroleum-products` | Petroleum Products | industry | 24 | 21,82,665 |  |
-| 28 | even | `A-S-metals-mining` | Metals & Mining | sector | 103 | 21,71,776 |  |
+| 28 | even | `A-S-metals-mining` | Metals & Mining | sector | 103 | 21,71,776 | deep |
 | 29 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing` | Refineries & Marketing | sub | 14 | 21,46,453 |  |
 | 30 | even | `A-I-automobile-and-auto-components--automobiles` | Automobiles | industry | 28 | 20,78,242 | deep |
 | 31 | odd | `A-S-consumer-services` | Consumer Services | sector | 272 | 20,55,112 |  |
 | 32 | even | `A-I-financial-services--capital-markets` | Capital Markets | industry | 75 | 20,05,308 | deep |
 | 33 | odd | `A-B-financial-services--banks--public-sector-bank` | Public Sector Bank | sub | 12 | 19,77,374 |  |
-| 34 | even | `A-M-utilities` | Utilities | macro | 73 | 19,05,690 |  |
+| 34 | even | `A-M-utilities` | Utilities | macro | 73 | 19,05,690 | deep |
 | 35 | odd | `A-I-power--power` | Power | industry | 44 | 18,68,140 |  |
-| 36 | even | `A-S-power` | Power | sector | 44 | 18,68,140 |  |
+| 36 | even | `A-S-power` | Power | sector | 44 | 18,68,140 | deep |
 | 37 | odd | `A-B-financial-services--finance--non-banking-financial-company` | Non Banking Financial Company (NBFC) | sub | 292 | 18,62,970 |  |
 | 38 | even | `A-I-consumer-durables--consumer-durables` | Consumer Durables | industry | 307 | 16,45,552 | deep |
 | 39 | odd | `A-S-consumer-durables` | Consumer Durables | sector | 307 | 16,45,552 |  |
@@ -47,9 +47,9 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 41 | odd | `A-I-automobile-and-auto-components--auto-components` | Auto Components | industry | 184 | 15,35,302 |  |
 | 42 | even | `A-I-consumer-services--retailing` | Retailing | industry | 87 | 15,03,662 | deep |
 | 43 | odd | `A-S-chemicals` | Chemicals | sector | 340 | 14,43,087 |  |
-| 44 | even | `A-B-automobile-and-auto-components--auto-components--auto-components-equipments` | Auto Components & Equipments | sub | 157 | 13,64,085 |  |
+| 44 | even | `A-B-automobile-and-auto-components--auto-components--auto-components-equipments` | Auto Components & Equipments | sub | 157 | 13,64,085 | deep |
 | 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 |  |
-| 46 | even | `A-M-services` | Services | macro | 601 | 13,11,787 |  |
+| 46 | even | `A-M-services` | Services | macro | 601 | 13,11,787 | deep |
 | 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 |  |
 | 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 |  |
 | 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 |  |
