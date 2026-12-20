@@ -38,6 +38,7 @@ from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
 from . import bankcheck, irischeck, qbank, shape
 from .service import ADVICE
+from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.check")
 admin = APIRouter(prefix="/api/admin/ask-check")
@@ -150,7 +151,7 @@ Reply with only JSON: {{"direct": n, "specific": n, "clear": n, "why": "one shor
 
 async def grade(client: anthropic.AsyncAnthropic, model: str, question: str, answer: str) -> Optional[Dict[str, Any]]:
     try:
-        msg = await asyncio.wait_for(client.messages.create(model=model, max_tokens=400, output_config={"effort": "low"},
+        msg = await asyncio.wait_for(ledger.anthropic(client, "answer-check", route="ask:check", model=model, max_tokens=400, output_config={"effort": "low"},
                                                             messages=[{"role": "user", "content": GRADE_PROMPT.format(q=question, a=answer[:4000])}]), 40)
         if msg.stop_reason == "refusal":
             return None
