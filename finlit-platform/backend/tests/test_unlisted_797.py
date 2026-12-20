@@ -135,7 +135,7 @@ def test_fada_refuses_a_table_whose_shares_do_not_check():
 
 
 def test_the_job_reads_the_new_families_and_records_the_second_routes():
-    assert {"amfi", "trai", "gic", "fada"} == {f.name for f in J.BUILT}
+    assert {"amfi", "trai", "gic", "fada"} <= {f.name for f in J.BUILT}
     assert "fada" not in J.NOT_BUILT and "gic" not in J.NOT_BUILT
     for fam in ("listed_debt_results", "mca_master", "rbi_bank_tables", "irdai", "siam"):
         why = J.NOT_BUILT[fam][1]

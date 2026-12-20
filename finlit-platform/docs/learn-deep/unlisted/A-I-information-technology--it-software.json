@@ -1,0 +1,108 @@
+{
+ "doc_id": "A-I-information-technology--it-software",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "ust",
+   "name": "US Technology International Private Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "UST Holdings Limited (Bermuda), the UST Global group",
+   "what": "UST group's main Indian company: offshore software development and support for UST Global's clients, rated together with four group companies as UST-India.",
+   "aliases": [
+    "UST-India",
+    "UST India",
+    "US Technology International"
+   ],
+   "site": null
+  },
+  {
+   "key": "sify",
+   "name": "Sify Digital Services Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Sify Technologies Limited (its shares trade on Nasdaq, US)",
+   "what": "Sify group's digital services arm: cloud and IT managed services, enterprise cloud infrastructure and related services.",
+   "aliases": [
+    "Sify Digital Services"
+   ],
+   "site": null
+  },
+  {
+   "key": "htl",
+   "name": "Hinduja Tech Limited",
+   "cin": null,
+   "basic_industry": "Computers - Software & Consulting",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Ashok Leyland Limited and Hinduja Automotive Limited (Hinduja Group)",
+   "what": "Automotive engineering and product development services: vehicle engineering, simulation, testing, propulsion and electronics.",
+   "aliases": [
+    "Hinduja Tech"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "ust",
+   "measure": "total_income",
+   "label": "Total income, UST-India (five group companies combined)",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 3866.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130459_US_Technology_International_Private_Limited.pdf",
+   "page": 2,
+   "quote": "The total income for UST-India remains stable at ₹3,866.3 crore in FY24 (refers to April 1 to March 31) compared to ₹3,875.60 crore in FY23."
+  },
+  {
+   "company": "sify",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 977,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601120118_Sify_Digital_Services_Limited.pdf",
+   "page": 2,
+   "quote": "Revenue remained flat at ₹977 crore in FY25 (FY24: ₹977 crore), and the segment reported operating losses in FY25 and H1FY26."
+  },
+  {
+   "company": "htl",
+   "measure": "total_operating_income",
+   "label": "Total operating income (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 858.38,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+   "page": 2,
+   "quote": "HTL’s consolidated TOI increased by ~25% to ₹858.38 crore in FY26 from ₹688.78 crore in FY25"
+  },
+  {
+   "company": "htl",
+   "measure": "promoter_holding",
+   "label": "Share of equity held by Ashok Leyland and Hinduja Automotive together (about)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 80,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+   "page": 2,
+   "quote": "As on March 31, 2026, Ashok Leyland and HAL collectively held ~80% of HTL’s equity"
+  }
+ ]
+}

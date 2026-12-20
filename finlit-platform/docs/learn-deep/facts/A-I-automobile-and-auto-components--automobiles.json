@@ -3333,5 +3333,328 @@
    ]
   }
  },
- "pack_source": "the team's pack (finlit/learn/pack.team_doc), never the deep report (task #777)"
+ "pack_source": "the team's pack (finlit/learn/pack.team_doc), never the deep report (task #777)",
+ "unlisted": {
+  "doc_id": "A-I-automobile-and-auto-components--automobiles",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "hmsi",
+    "name": "Honda Motorcycle and Scooter India Private Limited",
+    "cin": null,
+    "basic_industry": "2/3 Wheelers",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Honda Motor Co., Ltd. (Japan)",
+    "what": "Makes and sells Honda motorcycles and scooters in India.",
+    "aliases": [
+     "Honda Motorcycle and Scooter India",
+     "HMSI",
+     "Honda Motorcycle & Scooter India"
+    ],
+    "site": null
+   },
+   {
+    "key": "suzuki_mc",
+    "name": "Suzuki Motorcycle India Private Limited",
+    "cin": null,
+    "basic_industry": "2/3 Wheelers",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Suzuki Motor Corporation (Japan)",
+    "what": "Makes and sells Suzuki motorcycles and scooters in India.",
+    "aliases": [
+     "Suzuki Motorcycle India"
+    ],
+    "site": null
+   },
+   {
+    "key": "yamaha",
+    "name": "India Yamaha Motor Private Limited",
+    "cin": null,
+    "basic_industry": "2/3 Wheelers",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Yamaha Motor Co., Ltd. (Japan)",
+    "what": "Makes and sells Yamaha motorcycles and scooters in India.",
+    "aliases": [
+     "India Yamaha Motor"
+    ],
+    "site": null
+   },
+   {
+    "key": "kia",
+    "name": "Kia India Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Kia Corporation (South Korea)",
+    "what": "Makes and sells Kia cars and utility vehicles in India from its plant in Andhra Pradesh.",
+    "aliases": [
+     "Kia India"
+    ],
+    "site": null
+   },
+   {
+    "key": "tkm",
+    "name": "Toyota Kirloskar Motor Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Toyota Motor Corporation (Japan), with the Kirloskar group",
+    "what": "Makes and sells Toyota cars and utility vehicles in India from its plants near Bengaluru.",
+    "aliases": [
+     "Toyota Kirloskar Motor",
+     "Toyota Kirloskar"
+    ],
+    "site": null
+   },
+   {
+    "key": "savwipl",
+    "name": "Skoda Auto Volkswagen India Private Limited",
+    "cin": "U70102PN2007FTC133117",
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Volkswagen AG (Germany)",
+    "what": "Makes and sells Skoda and Volkswagen cars and utility vehicles in India; its commercial paper is listed on the NSE.",
+    "aliases": [
+     "Skoda Auto Volkswagen India",
+     "Skoda Auto Volkswagen",
+     "SAVWIPL"
+    ],
+    "site": "https://skoda-vw.co.in"
+   },
+   {
+    "key": "jswmg",
+    "name": "JSW MG Motor India Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "Jointly controlled by SAIC Motor (China) and the JSW Group",
+    "what": "Makes and sells MG cars and utility vehicles, many of them electric, in India.",
+    "aliases": [
+     "JSW MG Motor India",
+     "JSW MG Motor"
+    ],
+    "site": null
+   },
+   {
+    "key": "hcil",
+    "name": "Honda Cars India Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Honda Motor Co., Ltd. (Japan)",
+    "what": "Makes and sells Honda cars in India.",
+    "aliases": [
+     "Honda Cars India"
+    ],
+    "site": null
+   },
+   {
+    "key": "renault",
+    "name": "Renault India Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Renault Group (France)",
+    "what": "Sells Renault cars in India.",
+    "aliases": [
+     "Renault India"
+    ],
+    "site": null
+   },
+   {
+    "key": "nissan",
+    "name": "Nissan Motor India Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Nissan Motor Co., Ltd. (Japan)",
+    "what": "Sells Nissan cars in India.",
+    "aliases": [
+     "Nissan Motor India"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "hmsi",
+    "measure": "retail_registrations",
+    "label": "Two-wheelers registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 857634,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 8,
+    "quote": "HONDA MOTORCYCLE AND SCOOTER INDIA (P) LTD 8,57,634"
+   },
+   {
+    "company": "suzuki_mc",
+    "measure": "retail_registrations",
+    "label": "Two-wheelers registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 116159,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 8,
+    "quote": "SUZUKI MOTORCYCLE INDIA PVT LTD 1,16,159"
+   },
+   {
+    "company": "yamaha",
+    "measure": "retail_registrations",
+    "label": "Two-wheelers registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 90459,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 8,
+    "quote": "INDIA YAMAHA MOTOR PVT LTD 90,459"
+   },
+   {
+    "company": "kia",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 31600,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "KIA INDIA PRIVATE LIMITED 31,600"
+   },
+   {
+    "company": "tkm",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 25099,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "TOYOTA KIRLOSKAR MOTOR PVT LTD 25,099"
+   },
+   {
+    "company": "savwipl",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 9027,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "SKODA AUTO VOLKSWAGEN INDIA PVT LTD 9,027"
+   },
+   {
+    "company": "jswmg",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 6747,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "JSW MG MOTOR INDIA PVT LTD 6,747"
+   },
+   {
+    "company": "hcil",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 5433,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "HONDA CARS INDIA LTD 5,433"
+   },
+   {
+    "company": "renault",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 4289,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "RENAULT INDIA PVT LTD 4,289"
+   },
+   {
+    "company": "nissan",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 3511,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "NISSAN MOTOR INDIA PVT LTD 3,511"
+   },
+   {
+    "company": "savwipl",
+    "measure": "revenue",
+    "label": "Revenue from operations, quarter",
+    "period": "Jul-Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 49275.9,
+    "unit": "rupees million",
+    "source_kind": "listed_debt_results",
+    "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+    "page": 3,
+    "quote": "Revenue from operations 49,275.90"
+   },
+   {
+    "company": "savwipl",
+    "measure": "net_profit",
+    "label": "Net profit for the quarter (Profit/(Loss) for the period shown in brackets)",
+    "period": "Jul-Sep 2026",
+    "period_end": "2026-09-30",
+    "value": -217.34,
+    "unit": "rupees million",
+    "source_kind": "listed_debt_results",
+    "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+    "page": 3,
+    "quote": "Profit/(Loss) for the period (5-6) (217.34)"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ }
 }
