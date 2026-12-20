@@ -1326,6 +1326,11 @@ A chart under an answer is drawn only from the figures the answer's own tools re
   `OWN_QUERY_VECTORS=on` (in `/opt/finlit/.env.aws`, a quiet-hours restart) once the memory allows.
 - Measured weekly by the retrieval test's `own`, `own-funnel` and `own-reranked` modes beside Perplexity's; the question-vector mode goes local
   only at an equal page hit. Tests: `backend/tests/test_own_question_vector_808.py`.
+- **Task #809 (F4 part 3, NO-API.md row 5): our own passage vectors in place of Perplexity's.** With the passage-vector AI mode local (task #794),
+  the hourly job `doc-index` still cuts every new document into passages (the keyword search's step) but sends nothing to Perplexity; FinLit's own
+  vectors of the passages come from the night job `own-embed` (B1), and the search then also uses our own question vector (Perplexity's question
+  vector cannot search passages that only have ours). Perplexity's stored vectors are kept as they are (nothing deleted). Switched only when the
+  weekly retrieval test shows ours at least equal (the `own` modes against Perplexity's).
 
 ## Our own re-ranker (task #800, FinLit AI plan F4 = B5, 18 Dec 2026)
 
