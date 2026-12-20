@@ -45,7 +45,8 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
     first = q[0]["doc_id"]
     assert first not in {r["doc_id"] for r in queue.queue(published=[first])}
     assert queue.why_not("A-I-financial-services--banks") == "a session's deep report is on main"
-    assert queue.why_not("A-M-financial-services").startswith("rank 1 (odd) is held")
+    held = next(r for r in queue.ranking() if queue.session_holds(r) and r["status"] != "deep")
+    assert queue.why_not(held["doc_id"]).startswith(f"rank {held['rank']} ({held['queue']}) is held")
     assert queue.why_not(first) is None
 
 
@@ -100,16 +101,17 @@ async def test_versions_are_kept_held_with_reasons_and_publishing_waits_for_the_
 
 def test_a_published_report_is_laid_over_the_seed_but_never_over_a_sessions_report():
     before = content.content_hash()
+    free = queue.queue()[0]["doc_id"]                      # a doc with no session report on main
     try:
-        d = pack.set_overlay({"A-I-power--power": {"doc_id": "A-I-power--power", "sections": [], "eb": "Industry · Deep report"},
+        d = pack.set_overlay({free: {"doc_id": free, "sections": [], "eb": "Industry · Deep report"},
                               "A-I-financial-services--banks": {"doc_id": "x", "sections": []}})
-        assert d and pack.doc("A-I-power--power", "full")["eb"] == "Industry · Deep report"
-        assert "A-I-power--power" in pack.deep_ids() and pack.has("A-I-power--power", "full")
+        assert d and pack.doc(free, "full")["eb"] == "Industry · Deep report"
+        assert free in pack.deep_ids() and pack.has(free, "full")
         assert pack.doc("A-I-financial-services--banks", "full")["doc_id"] == "A-I-financial-services--banks"   # the session's file stays
         assert content.content_hash() != before                     # the next learn-docs run writes the new version
     finally:
         assert pack.set_overlay({}) == ""
-    assert content.content_hash() == before and "A-I-power--power" not in pack.deep_ids()
+    assert content.content_hash() == before and free not in pack.deep_ids()
 
 
 async def test_the_console_panel_route_is_for_administrators_only(app, anon):  # noqa: F811
