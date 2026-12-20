@@ -137,6 +137,14 @@ Every change to what the server keeps is written here: what changed, what was re
 | The image: `docs/learn-deep/unlisted/` copied to `/app/finlit/unlisted/files/` (Dockerfile) | one folder of small JSON files (now only its README) | the image | remove the Dockerfile line |
 | TRAI's release PDF (about 6 MB), and since task #797 GI Council's (450 KB) and FADA's (740 KB) | streamed to a temporary file while it is read (the first 6 pages), deleted when the read ends; never kept in Redis | the jobs container's temporary folder, for seconds | nothing to undo |
 
+**18 Dec 2026, task #821** (FinLit AI plan D9, the learning loop; migration 302):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ai_learning_gap`: counts of missed questions by bank id, kind of miss, reason and Learn document; never a member's words | new table; measured locally: 1,000 votes on 10 different questions made 46 rows (one per bank question, reason and document); a few thousand rows a year at most | the database | drop the table and remove migration 302 with the PR |
+| `ai_learning_mark`: how far the votes have been read | new table, 1 row | the database | as above |
+| `ask_check_runs` constraint: the question set "members" allowed | the check constraint recreated with one more value; no rows changed | the database | recreate it without 'members' |
+
 **18 Dec 2026, the server's RAM** (the server swapped every minute: 157 to 274 MB of RAM free, 1.6 GB of swap used, compressed swap `zram0` 950 of 953 MB full, the disk busy 85 to 99%, a page's first byte 13.2 s; measured with `/api/jobs/status` and the owner's read-only commands at 08:40 to 09:20 IST):
 
 | What | Done | Where it is now | Undo |

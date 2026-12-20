@@ -1365,6 +1365,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_wa.add_argument("--max-minutes", type=float, default=3.0, help="no new member after this long; the rest next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
+    sub.add_parser("learning-loop", help="nightly: the learning loop (FinLit AI D9, task #821): each new thumbs-down on a FinLit AI answer labelled by the question bank (bank id, bucket, intent) and matched to the Learn document FinLit's search finds, counted in ai_learning_gap (never the member's words); the Answer check's set 'members' and the next documents read it (finlit/ask/learning.py)")
     p_ul = sub.add_parser("refresh-unlisted", help="weekday nights: unlisted companies and their reported figures (FinLit AI A12b, task #791): the register and the per-industry files, the listed check, then each free official source family on its own rhythm (AMFI fund-house AUM, TRAI's operator tables, GI Council's insurer-wise premiums, FADA's maker-wise vehicle retail), rules only, each figure with its link, period and quote (finlit/unlisted/job.py; docs/finlit-ai/UNLISTED.md)")
     p_ul.add_argument("--max-minutes", type=float, default=5.0, help="no new source family is started after this long; the rest next run")
     p_ul.add_argument("--force", action="store_true", help="read every family now, whatever its rhythm (a one-off check)")
@@ -1921,6 +1922,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "learning-loop":
+            from .ask import learning as learning_loop
+            from .mf import record_run
+            try:
+                result = await learning_loop.run(store.pool)
+                while result.get("more") and result.get("read", 0) and result.get("runs", 1) < 20:      # a backlog: at most 20 batches of 500 a night
+                    nxt = await learning_loop.run(store.pool)
+                    result = {**nxt, "read": result["read"] + nxt["read"], "counted": result["counted"] + nxt["counted"],
+                              "skipped": result["skipped"] + nxt["skipped"], "runs": result.get("runs", 1) + 1}
+            except Exception as e:      # the database itself
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-unlisted":
             from .unlisted import job as unlisted_job
             from .mf import record_run
