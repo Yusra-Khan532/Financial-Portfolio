@@ -545,3 +545,6 @@ from . import analog_tasks as _an  # noqa: E402,F401
 # Task #814 (FinLit AI plan F6): our own writer (own-writer), dispatched by its own night job (own-writer: ask/ownwriter.run reads tonight's
 # packs first). Registered the same way as analog-stats.
 from . import writer_tasks as _ow  # noqa: E402,F401
+
+# Task #862 (FinLit AI plan A3-auto): the deep reports' prose (deep-writer), dispatched weekly by its own job (deep-auto, Saturday evening).
+from . import deep_writer_tasks as _dw  # noqa: E402,F401
