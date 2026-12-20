@@ -33,6 +33,22 @@
     "Häfele India"
    ],
    "site": null
+  },
+  {
+   "key": "daikin_india",
+   "name": "Daikin Airconditioning India Private Limited",
+   "cin": null,
+   "basic_industry": "Household Appliances",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Daikin Industries Ltd",
+   "what": "A wholly owned subsidiary of Daikin Industries that makes and sells room air conditioners, VRV systems, packaged ACs, chillers and commercial refrigeration under the Daikin brand.",
+   "aliases": [
+    "Daikin India",
+    "Daikin Airconditioning India"
+   ],
+   "site": null
   }
  ],
  "figures": [
@@ -139,6 +155,58 @@
    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143317",
    "page": 4,
    "quote": "OPBDIT/OI 9.0% 5.4%"
+  },
+  {
+   "company": "daikin_india",
+   "measure": "operating_income",
+   "label": "Operating income, FY2025 (consolidated, provisional; read 20 Dec 2026 18:45 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 10361.2,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "Operating income 8,190.0 10,361.2"
+  },
+  {
+   "company": "daikin_india",
+   "measure": "operating_income_prev",
+   "label": "Operating income, FY2024 (consolidated, audited; read 20 Dec 2026 18:45 IST)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 8190.0,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "Operating income 8,190.0 10,361.2"
+  },
+  {
+   "company": "daikin_india",
+   "measure": "pat",
+   "label": "Profit after tax, FY2025 (consolidated, provisional; read 20 Dec 2026 18:45 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 520.8,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "PAT 309.2 520.8"
+  },
+  {
+   "company": "daikin_india",
+   "measure": "opbdit_margin",
+   "label": "OPBDIT/OI, FY2025 (read 20 Dec 2026 18:45 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 10.6,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/137186",
+   "page": 4,
+   "quote": "OPBDIT/OI 9.1% 10.6%"
   }
  ],
  "totals": []
