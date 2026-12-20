@@ -53,8 +53,8 @@
   ],
   "companies": 1496,
   "companies_100cr_plus": 845,
-  "total_value_cr": 8610060,
-  "total_value_text": "86,10,060",
+  "total_value_cr": 8608747,
+  "total_value_text": "86,08,747",
   "top5_share_pct": 22.7,
   "top10_share_pct": 35.5,
   "median_pe": 23.8,
@@ -939,8 +939,8 @@
     {
      "label": "Consumer Durables",
      "companies": 307,
-     "value_cr": 1645529,
-     "value_text": "16,45,529",
+     "value_cr": 1644531,
+     "value_text": "16,44,531",
      "share_of_value_pct": 19.1,
      "median_pe_ttm": 40.4,
      "with_pe_ttm": 35,
@@ -1253,7 +1253,9 @@
       "ARHAM",
       "PARIN"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "BUTTERFLY"
+     ]
     },
     {
      "label": "Realty",
@@ -1467,8 +1469,8 @@
     {
      "label": "Textiles",
      "companies": 366,
-     "value_cr": 322107,
-     "value_text": "3,22,107",
+     "value_cr": 321792,
+     "value_text": "3,21,792",
      "share_of_value_pct": 3.7,
      "median_pe_ttm": 31.1,
      "with_pe_ttm": 18,
@@ -1840,7 +1842,9 @@
       "SWARAJ",
       "TCNSBRANDS"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "VARDHACRLC"
+     ]
     },
     {
      "label": "Media, Entertainment & Publication",
@@ -2051,7 +2055,24 @@
   },
   "quarter_profit_grew": 19,
   "quarter_profit_fell": 4,
-  "quarter_in_loss": 1
+  "quarter_in_loss": 1,
+  "total_value_cr_with_overlap": 8610060,
+  "total_value_text_with_overlap": "86,10,060",
+  "overlap": [
+   {
+    "leave_out": "BUTTERFLY",
+    "inside": "CROMPTON",
+    "why": "Butterfly Gandhimathi Appliances is a subsidiary of Crompton Greaves Consumer Electricals (75.00%): Crompton's consolidated results and its market value include it.",
+    "source": "Butterfly Gandhimathi Appliances' Annual Report 2025-26, notes 3.12.3-3.12.4 ('Crompton Greaves Consumer Electricals Limited (Holding Company) 1,34,09,663 ... 75.00%'): https://butterflyindia.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf; found by A3 batch 6 (task #846)"
+   },
+   {
+    "leave_out": "VARDHACRLC",
+    "inside": "VTL",
+    "why": "Vardhman Acrylics is a subsidiary of Vardhman Textiles (70.74%): Vardhman Textiles' consolidated results and its market value include it.",
+    "source": "Vardhman Acrylics' shareholding pattern at 30 Jun 2026, page 5 ('VARDHMAN TEXTILES LIMITED ... 56851144 ... 70.74'): https://vardhman.com/Document/Report/Compliances/Shareholding/Vardhman%20Acrylics%20Ltd/SHP_30.06.2026.pdf; found by A3 batch 6 (task #846)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total."
  },
  "companies": [
   {
@@ -15166,7 +15187,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": null
   },
   {
    "symbol": "PRADPME",
@@ -21423,7 +21444,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": null
   },
   {
    "symbol": "DCMNVL",
