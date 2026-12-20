@@ -10,6 +10,7 @@ import { Icon } from "../lib/icons";
 import { LiveBlock } from "./LiveBlock";
 import { PeerFilters } from "./PeerFilters";
 import { SinceLine } from "./TellMe";
+import { WhatChanged } from "./WhatChanged";
 import { HUB, PLAN_NAME, askAi, cleanHtml, follow, isGone, runs, sortTable, useLearnDoc, type DocPayload, type DocSection } from "./learnApi";
 import "../styles/learn640.css";
 import { LevelSwitch, SectionWords, useReaderLevel } from "../components/ReaderWords";
@@ -157,6 +158,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
       </div>
       <LevelSwitch level={level} onChange={setLevel} />
       <SinceLine since={doc.since} jump={jump} />
+      <WhatChanged changed={doc.changed} jump={jump} />
       <TermsPanel terms={terms} />
       <p className="lk-legend"><span className="lk-acc lk-acc-free">Free</span> for everyone <span className="lk-acc lk-acc-gold">Gold</span> detail on Gold and up
         <span className="lk-acc lk-acc-plat">Platinum</span> Sector Pulse and Rotation detail <span className="lk-viewas">Viewing as: <b>{PLAN_NAME[doc.plan]}</b></span></p>
