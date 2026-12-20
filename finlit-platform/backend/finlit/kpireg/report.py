@@ -33,7 +33,8 @@ def _slim(c: Dict[str, Any], newest: bool) -> Dict[str, Any]:
         return out
     d = c.get("document") or {}
     return {"quarter": c["quarter"], "value": c["value"], "unit": c["unit"], "asPrinted": _printed(c), "basis": c.get("basis"),
-            "reader": c.get("source"), "document": {k: d.get(k) for k in ("kind", "filed", "page", "link")}, "quote": (c.get("quote") or "")[:160]}
+            "reader": c.get("source"), "document": {k: d.get(k) for k in ("kind", "filed", "page", "link")}, "quote": (c.get("quote") or "")[:160],
+            **({"src": c["src"]} if c.get("src") else {})}
 
 
 def fact_block(body: Dict[str, Any], source: str, symbols: Optional[Sequence[str]] = None) -> Dict[str, Any]:
@@ -49,7 +50,8 @@ def fact_block(body: Dict[str, Any], source: str, symbols: Optional[Sequence[str
                 d = v.get("document") or {}
                 vals[kid] = {"measure": kid, "label": labels.get(kid, kid), "value": v["value"], "unit": v["unit"], "asPrinted": _printed(v),
                              "period": v["quarter"], "basis": v.get("basis"), "source": "filing", "reader": v.get("source"),
-                             "document": {"kind": d.get("kind"), "filed": d.get("filed"), "page": d.get("page"), "link": d.get("link")}}
+                             "document": {"kind": d.get("kind"), "filed": d.get("filed"), "page": d.get("page"), "link": d.get("link")},
+                             **({"src": v["src"]} if v.get("src") else {})}
         if vals:
             compat.append({"symbol": c["symbol"], "values": vals})
         table.append({"symbol": c["symbol"], "name": c.get("name"), "basicIndustry": c.get("basicIndustry"),

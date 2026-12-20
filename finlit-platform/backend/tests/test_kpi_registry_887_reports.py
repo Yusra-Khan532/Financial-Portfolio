@@ -100,3 +100,13 @@ def test_the_trend_table_has_five_quarters_of_one_kpi():
     abc = rows[0]
     assert ">19.68%<" in abc[1] and ">19.33%<" in abc[2] and "–" in abc[3] and ">19.83%<" in abc[5]
     assert REP.trend_table(k, "nope") is None and REP.wide_table({"table": []}) is None
+
+
+def test_a_cells_source_passes_into_the_fact_file():
+    body = _body()
+    src = {"doc": "ABC Bank, results for Jul–Sep 2026", "url": "https://nsearchives.nseindia.com/corporate/ABC_Q2.pdf", "page": 1,
+           "date": "2026-10-18", "kind": "results"}
+    body["companies"][0]["kpis"]["gnpa"][0]["src"] = src                     # as the registry cells carry it (A14's contract, #1913)
+    k = REP.fact_block(body, "s")
+    assert k["companies"][0]["values"]["gnpa"]["src"] == src and k["table"][0]["kpis"]["gnpa"][0]["src"] == src
+    assert "src" not in k["table"][0]["kpis"]["car"][0]
