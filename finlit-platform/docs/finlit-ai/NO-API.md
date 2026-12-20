@@ -46,8 +46,8 @@ only new prose needs a writer, and that writer becomes our own model.
 | 13 | Answer check grading | `ask/check.py`, `ask/bankcheck.py` (admin) | ChatGPT or Claude | code checks only | code checks and numeric tolerance (F3) | easy |
 | 14 | Correctness judge | `ask/factcheck.py` (admin) | Haiku | "unjudged" | numeric tolerance against FinLit's figures (F3) | easy |
 | 15 | Head-to-head re-run | `ask/irisjob.py`, job ai-h2h-check | through row 1, graded by row 13 | **fails** (status failed, the worker exits 1) without a Claude or OpenAI key: against the rule that jobs never fail | "skipped" with the reason, and the set asked of the no-model answers too (F2) | easy |
-| 16 | Global Desk story one-liners | `world/cluster.py` summarise (6 a run) | router (`ai/router.py`, table `ai_providers`) | facts-only line | lead headline line, cleaned (F3) | easy |
-| 17 | Wire one-liners | `world/wire.py` | router | none | headline line (F3) | easy |
+| 16 | Global Desk story one-liners | `world/cluster.py` summarise (6 a run) | router (`ai/router.py`, table `ai_providers`) | facts-only line | lead headline line, cleaned (F3; built in shadow, task #852: `world/local_lines.py`) | easy |
+| 17 | Wire one-liners | `world/wire.py` | router | none | headline line (F3; built in shadow, task #852: `world/local_lines.py`) | easy |
 | 18 | Story classification | `world/classify.py` (40 a day) | router | the rules' reading kept, retried later | a small linear model on our bge vectors trained on the recorded answers (`gold_classify.json`), the way `gate_model.json` is made (F3) | medium |
 | 19 | Impact cards | `world/impact_v2.py` (60 a day) | router | "insufficient evidence" | exposure tables + template (F3) | medium |
 | 20 | Exposure extraction | `world/exposure_extract.py` | router (spare calls only) | waits, never fails | table parsing of the pages it already picks without a model, each figure with its exact quote (F3) | hard |
