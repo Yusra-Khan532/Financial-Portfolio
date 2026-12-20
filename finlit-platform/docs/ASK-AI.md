@@ -1180,6 +1180,23 @@ chat, never a test question, never again once answered (`clarified`):
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
 
+## Our own re-ranker (task #800, FinLit AI plan F4 = B5, 18 Dec 2026)
+
+- `backend/finlit/ask/ownrank.py`: a small open cross-encoder, **cross-encoder/ms-marco-MiniLM-L6-v2** (22M parameters, Apache-2.0), made int8
+  ONNX at image build (`scripts/export_rerank_model.py`, pinned revision `233902d2`, about 23 MB; the Dockerfile's model stage, fail-soft like
+  bge-small; no download at run time). It reads the question with each candidate page's excerpt and orders the pool by its score (every page
+  kept); no outside call, no cost.
+- **When it reads**: when the re-ranker's AI mode is local or off, or outside AI is off (task #794, Console > Data health > FinLit AI modes); and
+  in the weekly retrieval test, as two new modes measured beside the outside reader: `local-reranked` (the funnel, then ours) and
+  `own-local-reranked` (our vectors, then ours: no outside call at all). The outside reader (Haiku) stays the default until ours is at least
+  equal on that test (the plan's rule); no key and outside mode keep today's fused order.
+- **Measured 18 Dec 2026** (development machine, one thread): loading adds 57 MB to the process (onnxruntime and tokenizers already loaded by
+  bge-small elsewhere); 30 excerpts of about 200 tokens scored in 1.24 s (the outside reader: up to 10 s and about $0.001 a search). On a check
+  pool ("HDFC Bank net interest margin in Q2 FY27"), it put the HDFC page first, a page on another bank's margin second, and a contents page last.
+  The live process's figure is read with hostwatch after the deploy, before any mode is switched to local.
+- Tests: `backend/tests/test_ownrank_800.py`.
+
+
 ## Memory and history (task #781, FinLit AI plan D18, 18 Dec 2026)
 
 **What FinLit AI remembers about you** (`ask/facts.py`, table `ai_member_facts`, migration 276): facts the member gives FinLit AI, in their own
