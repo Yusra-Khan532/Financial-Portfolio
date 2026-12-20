@@ -1,0 +1,220 @@
+{
+ "doc_id": "A-S-fast-moving-consumer-goods",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "mother_dairy",
+   "name": "Mother Dairy Fruit and Vegetable",
+   "cin": null,
+   "basic_industry": "Dairy Products",
+   "ownership": [
+    "government"
+   ],
+   "parent": "National Dairy Development Board",
+   "what": "A Delhi-NCR dairy and foods company wholly owned by the National Dairy Development Board (NDDB), selling milk and dairy products as Mother Dairy, edible oils as Dhara and fruit and vegetables as Safal.",
+   "aliases": [
+    "Mother Dairy Fruit And Vegetable Private Limited",
+    "Mother Dairy"
+   ],
+   "site": null
+  },
+  {
+   "key": "hccb",
+   "name": "Hindustan Coca-Cola Beverages",
+   "cin": null,
+   "basic_industry": "Other Beverages",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "The Coca-Cola Company group",
+   "what": "The largest Indian Coca-Cola bottler, with bottling rights in some states of west and south India; a wholly owned subsidiary of Hindustan Coca-Cola Holdings, in which Jubilant Beverages bought a 40% stake from The Coca-Cola Company group.",
+   "aliases": [
+    "Hindustan Coca-Cola Beverages Private Limited",
+    "Hindustan Coca-Cola Beverages Pvt Ltd",
+    "HCCB"
+   ],
+   "site": "hindustancoca-cola.com"
+  },
+  {
+   "key": "parle_agro",
+   "name": "Parle Agro",
+   "cin": "U15130MH1985PTC038459",
+   "basic_industry": "Other Beverages",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A family-owned maker of ready-to-serve drinks such as Frooti, Appy and Appy Fizz, and of packaged drinking water.",
+   "aliases": [
+    "Parle Agro Private Limited"
+   ],
+   "site": "parleagro.com"
+  },
+  {
+   "key": "rspl",
+   "name": "RSPL",
+   "cin": "U15111UP1988PLC009771",
+   "basic_industry": "Household Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The maker of Ghadi detergent powder and cake, with other brands such as Uniwash and Venus, and a soda ash plant in Gujarat.",
+   "aliases": [
+    "RSPL Limited",
+    "Ghadi"
+   ],
+   "site": "rsplgroup.com"
+  },
+  {
+   "key": "gtppl",
+   "name": "Gujarat Tea Processors and Packers",
+   "cin": "U01132GJ1980PLC003946",
+   "basic_industry": "Tea & Coffee",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The Wagh Bakri tea company of Ahmedabad's Desai family, the third-largest player in India's organised packet tea market.",
+   "aliases": [
+    "Gujarat Tea Processors and Packers Limited",
+    "Wagh Bakri"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "mother_dairy",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2026 (provisional)",
+   "period_end": "2026-03-31",
+   "value": 20253.09,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 17,353.34 20,253.09"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2026 (provisional)",
+   "period_end": "2026-03-31",
+   "value": 94.81,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 296.59 94.81"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 17353.34,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 17,353.34 20,253.09"
+  },
+  {
+   "company": "mother_dairy",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 296.59,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605120509_Mother_Dairy_Fruit_And_Vegetable_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 296.59 94.81"
+  },
+  {
+   "company": "hccb",
+   "measure": "revenue",
+   "label": "Revenue from operations, restated consolidated, of its parent Hindustan Coca-Cola Holdings, whose business is HCCB (draft red herring prospectus, ₹ million: ₹12,751.29 Cr)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 127512.93,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://media.hindustancoca-cola.com/Hindustan_Coca_Cola_Holdings_Limited_DRHP_763c4d7243.pdf",
+   "page": 75,
+   "quote": "Revenue from operations 43,101.70 36,882.62 115,485.79 127,512.93 140,215.45"
+  },
+  {
+   "company": "hccb",
+   "measure": "revenue",
+   "label": "Revenue from operations, restated consolidated, of its parent Hindustan Coca-Cola Holdings, whose business is HCCB (draft red herring prospectus, ₹ million: ₹14,021.55 Cr)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 140215.45,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://media.hindustancoca-cola.com/Hindustan_Coca_Cola_Holdings_Limited_DRHP_763c4d7243.pdf",
+   "page": 75,
+   "quote": "Revenue from operations 43,101.70 36,882.62 115,485.79 127,512.93 140,215.45"
+  },
+  {
+   "company": "parle_agro",
+   "measure": "revenue",
+   "label": "Turnover, year (as defined in the Companies Act, 2013; form MGT-7 for FY24, filed with the MCA and posted on its own site; the form's TOT_TURNOVER field, in rupees: ₹3,087.93 Cr)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 30879254000,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.parleagro.com/Annual%20Return%202023-24-2.pdf",
+   "page": null,
+   "quote": "TOT_TURNOVER 30879254000.00000000"
+  },
+  {
+   "company": "rspl",
+   "measure": "revenue",
+   "label": "Turnover, year (as defined in the Companies Act, 2013; form MGT-7 for FY25, filed with the MCA and posted on its own site, in rupees: ₹4,218.51 Cr)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 42185108000,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.rsplgroup.com/pdf/Annual_Return_2025.pdf",
+   "page": 9,
+   "quote": "Turnover 42185108000"
+  },
+  {
+   "company": "gtppl",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 2465,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,295 2,465 637"
+  },
+  {
+   "company": "gtppl",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 178,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 151 178 NA"
+  }
+ ],
+ "totals": []
+}
