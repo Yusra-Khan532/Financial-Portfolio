@@ -44,12 +44,12 @@ A small open model on a free machine's CPU writes fluent sentences but can drift
 | b | The runner task: the writer fills the slots of 10 docs on the offload contract of F6 (#1818: GitHub Actions first, Kaggle second), measured: slots passing, words, time, peak memory | free machine | next |
 | c | The server side: the queue, the checks again on the server, held sections, versioned storage over the repo seed, Learn pieces (B2) and own vectors (B1) on publish, the Console panel, the switch (off) | FinLit server, light | after b |
 | d | Shadow run on the 65 session-written reports, numbers beside them | free machine + server | after c |
-| e | Switch on for the not-started ranks (odd 145+, even 48+), flipped in Console by the team or the coordinator, recorded on #862 | Console | after d's numbers pass |
+| e | Switch on for the not-started ranks (odd 145+, even 58+), flipped in Console by the team or the coordinator, recorded on #862 | Console | after d's numbers pass |
 | f | The coverage loop, weekly in the quiet hours: questions as the test, the public comparison, gaps turned into aspects, facts or rewrites | server, light | after c |
 
 ### 1. The queue
 Docs not yet deep, in `A3-RANKING.md` order, then rewrites flagged by C1 (a doc whose figures moved) and C2 (a filing-day line). Never a doc a
-session is writing: on 20 Dec the A3 sessions hold odd ranks to 143 and even ranks to 46, and any rank with an open pull request or a branch from
+session is writing: on 20 Dec (13:10 UTC) the A3 sessions hold odd ranks to 143 and even ranks to 56 (`queue.SESSION_RANKS`), and any rank with an open pull request or a branch from
 the last day. The queue reads `A3-RANKING.md`, the deep files on main and the open A3 branches named on #796 before it takes a doc.
 
 ### 2. Facts on the server
@@ -111,6 +111,23 @@ Weekly, in the quiet hours:
   through the same writer and audit.
 - A per-doc "questions answered" score on the panel and on the scorecard's coverage row; the weekly change posted on task #862. When the
   standard changes, the A3 sessions are told through the coordinator, so their reports gain the new aspects too.
+
+## When it runs: the Sunday pass (the owner, 20 Dec 2026, 12:40 UTC)
+"Server jobs can build for Sunday. On Sunday our market is closed, so other things are closed too. Not much use of the services, the server is
+fairly free. So the job can be done there to update the documents, deep reports."
+- **Saturday night, off the server:** the offload runner (GitHub Actions first, Kaggle second) writes the queued docs' prose, so the sections are
+  back for the Sunday pass.
+- **Sunday, on the server, one weekly job (IST):** the facts of the queued docs (C1's `doc_facts`, #1790, once it is live), the second check
+  and the audit of the returned sections, held or published versions in `deep_auto_doc`, then the `learn-docs` run lays the published reports
+  over the seed, cuts them into Learn pieces (B2) and the `own-embed` job gives them our vectors (B1); then step f's weekly coverage loop.
+- **Weekday nights stay light:** A5's live prices and C2's filing-day lines only.
+- **Turns:** the job has a rhythm (weekly) and a weight, so the supervisor's starved rule of task #861 (PR #1883: a due job waiting longer than
+  its rhythm plus 3 hours goes first) applies to it; it yields to the memory gate like every job and never starves or slows another.
+- **Heavy first runs** (the first embedding of many docs, a backfill) run only on a Sunday between 21:30 and 23:00 IST with no long job
+  running, in batches that resume.
+- **Measured before it ships:** `/api/jobs/status` (memoryGate, jobs, supervisor) is read across Sunday 21 Dec 2026: the jobs container's free
+  memory hour by hour and which other jobs run on Sundays (the weekly ones, the backups). The job's weight and batch size are set from those
+  numbers, recorded here and on task #862. Not measured yet (this PR adds no job).
 
 ## What step a built (this pull request)
 - `backend/finlit/learn/autowrite/handles.py`: the handle registry (every handle traced to the fact file; a test checks each), the prose check, the renderer with the live marks and the ranking-sentence rule.
