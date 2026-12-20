@@ -91,6 +91,25 @@ includes #1770, #1744 and C2.
   entries, each proven by a filing (`/filing/<id>/<page>` or the company's own consolidated results), and merge its branch up their
   stacks.
 
+## 20 Dec 2026, 21:45 UTC (03:15 IST 21 Dec): live 232aa20, checksum chain, document base
+- **Live:** web and jobs on 232aa20 (web about 20:55 UTC; the jobs container moved by itself at 20:55:19 through the deploy gate, no
+  owner step). It carries #1891 (job backlog fix), #1908 (charts, live-checked by A14 in 4 views), #1898 (own reports first, live-checked
+  by B3), #1915. Its last CI job waited about an hour for a runner; 12 stale or superseded runs were cancelled to free one.
+- **Merged since 19:48 UTC:** #1909, #1850, #1894, #1917, #1896 (KPI registry Banks), #1913 (filing links), #1829 (A6 schemes), #1900,
+  #1916, #1914, #1911 (audit rules), #1820, #1856 (A3 batch 4: 45 deep reports on main), #1918 (data-shadow records why).
+- **Tool checksum chain (keep main green):** PRs that change TOOLS_SHA256 / SYSTEM_SHA256 / OPEN_SHA256 merge one at a time, each with
+  main merged in and the hashes recomputed: #1899 > #1844 > B3's #883 PR (not open yet) > #1902 > #1901 > #1904 > #1810 > #892 > #884.
+  Holds are in the coordinator's holds.txt; every new PR that adds a tool or a rule line joins the end.
+- **Job backlog (#881) on the new code, 21:27 UTC:** 52 waiting / 15 late / 11 overdue / 18 never succeeded (20:53 old code 50/17/12/20;
+  18:13 66/19/15/19; 14:46 58/19/17/18). Never-run jobs that got turns: doc-kpis, insider-trades. Still queued: learning-loop, alt-data,
+  learn-tell-me, data-shadow; the run-alone queue (connection-map, company-brief) is the remaining wait. C2 measures again at 21:56.
+- **Document base (UPGRADE-PLAN.md 5c, the owner's question):** target 600 documents live and fresh by 31 Jan 2027, about 2,500 with every
+  listed company. A4 #1802 (one document per listed company) is first in B7's queue, in CI at 2b31243; A7 #1831 waits for #1920 (offload
+  task order fix, C2).
+- **In CI or next:** A14 #1919 then #1923 (all five #890 steps built); A13 #1910, #1921, then #1897; A3-odd #1857, #1924 and batches 6-8;
+  data-even #1912, #1817; C2 #1920, #1925 (confirm before a not-ready dataset switch); B7 #1802, #1922, #1809; A12b #1892, #1810 (chain),
+  #892 (MF holdings behind MF_HOLDINGS_SERVE, off until the first quiet-gap run is checked by hand).
+
 ## 20 Dec 2026 night (19:20 UTC, 00:50 IST 21 Dec): FinEdge ended, offload keys in, date tests
 - **FinEdge stopped at 20 Dec 23:59 IST** with every dataset still on FinEdge (Console > Data source: 0 of 18 ready). Task **#899**
   (urgent, C2). What holds: the safety net in `dataplatform.py` (key refused twice → platform → `finedge_raw`), widened by C2's
