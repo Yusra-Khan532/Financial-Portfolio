@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { canon } from "../lib/aliases";
 import { BARS_MOVED, modeFor } from "../lib/stuckBars";   // task #660: on a phone or an upright tablet the stuck bars slide away on the way down
 import { visits } from "../lib/recentVisits";
@@ -49,6 +49,8 @@ import { PhoneFold, foldAnchor, revealFold } from "../components/PhoneFold";
 import { activeSection } from "../lib/scrollSpy";
 import "../styles/task532b.css";   // task #532 (dev pack 44c): the top area in two layouts, under .co-report (after every sheet it adjusts)
 import { PreparingReport, type PreparingMode } from "./PreparingReport";
+import { ServerCopy } from "./ServerCopy";
+import { serverPage } from "../lib/serverPage";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
 import "../styles/task725a.css";   // task #725 part A (company report pack of 14 Dec 2026): page-wide rules and sections 01 to 10, after every sheet it adjusts
@@ -122,7 +124,10 @@ export function StockPage() {
   const pReality = useProfitReality(symbol, !!s?.dataQuality.isBank);
   const found = useMemo(() => (s ? findingsOf(s, fin, !!s.dataQuality.isBank, checkItems(earningsIntel(pReality, s.profile.sector, s.profile.industry))) : null), [s, fin, pReality]);   // the red / orange dots on the tabs
   const dotOf = (id: string): "f" | "w" | null => { if (!found) return null; const only = (x: { to: string }[]) => x.filter((i) => i.to === id).length; if (id === "notes") return found.flags.length ? "f" : found.watch.length ? "w" : null; return only(found.flags) ? "f" : only(found.watch) ? "w" : null; };
-  useDocTitle(s ? `${s.profile.name} research` : `${symbol} research`, s ? `FinLit research report for ${s.profile.name}: financials, ratios, ownership and peers.` : undefined);
+  // task #758: before the report is here the title names the company (the server's title for this page, else the company list), never the bare code
+  const kept = serverPage(useLocation().pathname);
+  const listed = names.data?.rows.find((r) => r[0] === symbol)?.[1];
+  useDocTitle(s ? `${s.profile.name} research` : kept ? kept.title : `${listed ?? symbol} research`, s ? `FinLit research report for ${s.profile.name}: financials, ratios, ownership and peers.` : undefined);
 
   const [active, setActive] = useState<string | null>(null);
   const [stuck, setStuck] = useState(false);
@@ -206,12 +211,16 @@ export function StockPage() {
     : null;
   if (mode) {
     const known = names.data?.rows.find((r) => r[0] === symbol);
-    return <PreparingReport symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
+    const prep = <PreparingReport symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
+    // task #758: the server's text for this company under the waiting card (after 4 s while a report opens, so a quick load does not flash it)
+    return kept ? <>{prep}<ServerCopy page={kept} after={mode === "loading" ? 4000 : 0} /></> : prep;
   }
   if (sum.isError || !s) {
     const st = (sum.error as ApiError | null)?.status;
     const demo = (sum.error as ApiError | null)?.body?.status === "demo";
     if (demo) return <div className="wrap state"><h2>This demo includes the RELIANCE report</h2><p>The live site opens every listed stock. Try RELIANCE to see the full report.</p><Link className="btn primary" to="/stocks/RELIANCE">Open the RELIANCE report</Link></div>;
+    // task #758: a call that failed (not a company we do not know) keeps the server's text for it instead of an empty "unavailable" page
+    if (kept && st !== 404) return <><div className="wrap state server-note"><p>The live report could not load just now. Below is what we hold on this company.</p><button className="btn" onClick={() => sum.refetch()}>Try again</button></div><ServerCopy page={kept} /></>;
     return <div className="wrap state"><h2>{st === 404 ? `We couldn't find “${symbol}”` : "This report is unavailable right now"}</h2><p>{st === 404 ? "Check the ticker, or search by company name." : "Please try again in a moment."}</p><Link className="btn primary" to="/research">Browse research</Link></div>;
   }
   // task #310 part E (05-phone.md, fix 6): on a phone every section below the header card and the Prism card is a closed row (its name and one line);

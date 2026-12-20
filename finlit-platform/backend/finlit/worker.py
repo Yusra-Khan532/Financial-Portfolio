@@ -1249,6 +1249,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
+    p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
+    p_la.add_argument("--max-minutes", type=float, default=15.0, help="start no new document after this many minutes")
+    p_la.add_argument("--limit", type=int, default=400, help="documents written in this run")
     p_fl = sub.add_parser("filing-lines", help="a line for every filing (task #793, FinLit AI plan C5; finlit/filing_lines.py): kind and one-line summary by rules, newest first")
     p_fl.add_argument("--max-minutes", type=float, default=6.0, help="stop after this many minutes; the next run continues")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
@@ -1372,10 +1375,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
     sub.add_parser("learning-loop", help="nightly: the learning loop (FinLit AI D9, task #821): each new thumbs-down on a FinLit AI answer labelled by the question bank (bank id, bucket, intent) and matched to the Learn document FinLit's search finds, counted in ai_learning_gap (never the member's words); the Answer check's set 'members' and the next documents read it (finlit/ask/learning.py)")
-    p_ul = sub.add_parser("refresh-unlisted", help="weekday nights: unlisted companies and their reported figures (FinLit AI A12b, task #791): the register and the per-industry files, the listed check, then each free official source family on its own rhythm (AMFI fund-house AUM, TRAI's operator tables, GI Council's insurer-wise premiums, FADA's maker-wise vehicle retail), rules only, each figure with its link, period and quote (finlit/unlisted/job.py; docs/finlit-ai/UNLISTED.md)")
+    p_ul = sub.add_parser("refresh-unlisted", help="weekday nights: unlisted companies and their reported figures (FinLit AI A12b, task #791): the register and the per-industry files, the listed check, then each free official source family on its own rhythm (AMFI fund-house AUM, TRAI's operator tables, GI Council's insurer-wise premiums, FADA's maker-wise vehicle retail, SEBI's draft offer documents), rules only, each figure with its link, period and quote (finlit/unlisted/job.py; docs/finlit-ai/UNLISTED.md)")
     p_ul.add_argument("--max-minutes", type=float, default=5.0, help="no new source family is started after this long; the rest next run")
     p_ul.add_argument("--force", action="store_true", help="read every family now, whatever its rhythm (a one-off check)")
-    p_ul.add_argument("--family", action="append", help="only this family (amfi, trai, gic, fada); may be given more than once")
+    p_ul.add_argument("--family", action="append", help="only this family (amfi, trai, gic, fada, sebi); may be given more than once")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
     p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
     p_ac = sub.add_parser("run-ai-canary", help="daily: the AI router's canary, a small fixed set through each enabled provider, one batched call each; a provider whose score drops is demoted (ai/canary.py; docs/WORLD.md Part 23)")
@@ -1475,7 +1478,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ad.add_argument("--only", nargs="+", metavar="FEATURE", help="check only these feature groups: stocks screeners funds etfs indices commodities macro flows news logos dhan jobs keys")
     p_ad.add_argument("--quick", action="store_true", help="smaller samples and no heavy checks (about half the time)")
     p_ad.add_argument("--json", default="/tmp/audit-data.json", help="where to write the same findings as JSON (default /tmp/audit-data.json)")  # nosec B108 - the founder asked for exactly this report path; the file holds findings only
-    sub.add_parser("canary", help="re-fetch a few reference companies from the provider and compare them with what we hold (recorded at /api/jobs/status)")
+    sub.add_parser("canary", help="compare a few reference companies' stored price, close and market value with the exchange's own close (daily_candles), no provider call; one FinEdge probe while it has a key (task #837; recorded at /api/jobs/status)")
     p_drain = sub.add_parser("drain-queue")
     p_drain.add_argument("--loop", action="store_true")
     return parser
@@ -1613,6 +1616,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             if args.kind != "daily":
                 sent += await check_alerts(store.pool, mailer, settings.public_site_url)
             print(sent, "alerts sent")
+            # task #854 (FinLit AI plan D15): web push for the notices flagged for the browser, and on the evening run the reminders before a
+            # holding's results or call. It never stops the alerts: a fault is printed in its counts.
+            from .push import dispatch as push_dispatch
+            print({"push": await push_dispatch.run(store, reminders=args.kind == "daily")})
             return 0
         if args.cmd == "refresh-facts":
             from .disclosure import refresh as refresh_facts
@@ -2502,6 +2509,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
             await record_run(store, args.cmd, {k: v for k, v in res.items() if k != "summary"} | {"verdict": res["summary"]["verdict"].get("state")})
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "write-local-articles":
+            from .ask import articles_local
+            from .mf import record_run
+            try:
+                res = await articles_local.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
         if args.cmd == "filing-lines":

@@ -50,7 +50,10 @@ export function useDiscoverFor(symbol: string) {
     queryKey: ["discovery", "company", symbol], staleTime: 10 * 60_000, retry: (n, e) => !(e instanceof ApiError && e.status === 404) && n < 1,
     queryFn: async () => { try { return await apiGet<DiscoverCompany>(`/api/discovery/company?symbol=${encodeURIComponent(symbol)}`); } catch (e) { if (e instanceof ApiError && e.status === 404) return null; throw e; } },
   });
-  const b = useBoard(), u = useUniverse();
+  // S6 (task #666): the board (157 KB) and the screener's figures (643 KB) are read only for a company Discover has placed; a company it has not
+  // placed (the 404, as /stocks/TCS on 18 Dec 2026) shows one line that needs neither, and the page made those two large calls for nothing
+  const placed = !!co.data;
+  const b = useBoard(placed), u = useUniverse(placed);
   const settled = !b.isLoading && !u.isLoading;      // draw once the board and the prices are in (or failed), never a half row that fills in later
   return useMemo(() => {
     const board = b.data, rows: DRow[] = board ? joinRows(board, u.data?.rows, undefined, undefined, undefined) : [];
