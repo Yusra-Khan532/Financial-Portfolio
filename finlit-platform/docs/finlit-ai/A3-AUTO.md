@@ -140,6 +140,24 @@ fairly free. So the job can be done there to update the documents, deep reports.
   memory hour by hour and which other jobs run on Sundays (the weekly ones, the backups). The job's weight and batch size are set from those
   numbers, recorded here and on task #862. Not measured yet (this PR adds no job).
 
+## c2: the weekly offload task (task #862, built 20 Dec 2026)
+- `world/offload/deep_writer_tasks.py`: the offload task `deep-writer` (export, validate, write, summary). The export names the week's docs
+  (`plan`: rewrites due first, then the queue, then up to 3 shadow docs; at most 12). The runner (`deep_writer.run`, the client's compute)
+  builds each fact file from FinLit's public routes exactly as the A3 sessions do (`scripts/deep_report_facts.py`), fills the code part, writes
+  the prose and posts back the fact file and the prose. **Why the fact file is built on the runner:** C1's `doc_facts` (#1790) holds the
+  companies, results and sums, not the pack text, other income, margins, five years or measures a report needs; building it on the runner reads
+  the same public routes the sessions read and puts no compute on the 2 GB server. On the server, each fact file is cross-checked with
+  `doc_facts` (the company count, the latest quarter's combined revenue within 1%); one that disagrees is kept held with the reason.
+- Job `deep-auto` (light, weight 150 MB, Saturday night 23:00 to 01:00 IST, `SATURDAY_NIGHT`; the offload dispatcher sends only in the NIGHT
+  window): one GitHub call. Its rhythm (weekly) and SLA (8 days) put it under #1883's starved rule. The results are checked when they arrive
+  (0.3 s and 75 MB a report).
+- `offload-deep-writer.yml` (Actions, the fallback; 355 minutes, under the 6-hour limit) and the model pin in `deep_writer.MODEL` (Qwen3 4B,
+  Q4_K_M, revision bc640142, SHA-256 7485fe6f…fdf5); on Kaggle's GPU `OFFLOAD_GPU_LAYERS=-1` puts every layer on the GPU (the Kaggle notebook
+  of F6 runs `client deep-writer --runner kaggle`; the team sets it up once, as for F6).
+- Hooks for the upgrade layers (UPGRADE-PLAN.md, the coordinator 15:08 UTC): each aspect is its own slot or code block, so a new aspect
+  (#871, #872) or a per-company KPI table (#887) arrives as a new section block, not a rewrite; charts, Key highlights and filing-page links
+  (#890) attach to the code-filled blocks, and figures carry document and page wherever the fact file gives them (the KPI table already does).
+
 ## What step a built (this pull request)
 - `backend/finlit/learn/autowrite/handles.py`: the handle registry (every handle traced to the fact file; a test checks each), the prose check, the renderer with the live marks and the ranking-sentence rule.
 - `backend/finlit/learn/autowrite/sections.py`: the 17 sections as code-filled blocks and prose slots, by level (macro sector, sector, industry,
