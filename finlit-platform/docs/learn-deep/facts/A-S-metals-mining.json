@@ -3,7 +3,7 @@
  "industry": "Metals & Mining",
  "path": null,
  "as_of": "2026-12-20",
- "fetched_at": "2026-12-20T07:37:59+00:00",
+ "fetched_at": "2026-12-20T11:49:54+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,7 +23,7 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "not at the sector level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
@@ -316,10 +316,21 @@
   "listed_twice": [],
   "companies": 103,
   "companies_100cr_plus": 71,
-  "total_value_cr": 2167024,
-  "total_value_text": "21,67,024",
-  "top5_share_pct": 59.3,
-  "top10_share_pct": 82.0,
+  "total_value_cr": 1939385,
+  "total_value_text": "19,39,385",
+  "top5_share_pct": 61.6,
+  "top10_share_pct": 82.9,
+  "total_value_cr_with_overlap": 2167024,
+  "total_value_text_with_overlap": "21,67,024",
+  "overlap": [
+   {
+    "leave_out": "HINDZINC",
+    "inside": "VEDL",
+    "why": "Hindustan Zinc is a subsidiary of Vedanta (Vedanta Limited, its promoter, holds 60.71%): Vedanta's consolidated results and its market value include Hindustan Zinc's.",
+    "source": "FinLit shareholding data (promoter 60.71%, Sep 2026); Hindustan Zinc's shareholding pattern at 30 Sep 2025 names VEDANTA LIMITED as its promoter (2,61,28,48,419 shares): https://www.hzlindia.com/uploads/Shareholding_Pattern_september_2025_7694b280c2.pdf (read 20 Dec 2026); asked for by the A3 even session (A12b), checked by the odd session"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
   "median_pe": 17.4,
   "median_pb": 2.1,
   "median_roe": 10.4,
@@ -331,7 +342,7 @@
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.3,
   "median_pe_ttm": 16.9,
-  "with_pe_ttm": 52,
+  "with_pe_ttm": 48,
   "rose_1y": 26,
   "fell_1y": 35,
   "with_return_1y": 61,
@@ -343,12 +354,6 @@
     "pe_stored": 54.33,
     "pe_ttm": 56.3,
     "differs_pct": -3.5
-   },
-   {
-    "symbol": "VEDL",
-    "pe_stored": 9.21,
-    "pe_ttm": 4.14,
-    "differs_pct": 122.5
    },
    {
     "symbol": "HINDCOPPER",
@@ -414,9 +419,9 @@
      "companies": 36,
      "value_cr": 850886,
      "value_text": "8,50,886",
-     "share_of_value_pct": 39.3,
-     "median_pe_ttm": 15.6,
-     "with_pe_ttm": 19,
+     "share_of_value_pct": 43.9,
+     "median_pe_ttm": 15.1,
+     "with_pe_ttm": 18,
      "symbols": [
       "JSWSTEEL",
       "TATASTEEL",
@@ -460,9 +465,9 @@
     {
      "label": "Non - Ferrous Metals",
      "companies": 33,
-     "value_cr": 682559,
-     "value_text": "6,82,559",
-     "share_of_value_pct": 31.5,
+     "value_cr": 454920,
+     "value_text": "4,54,920",
+     "share_of_value_pct": 23.5,
      "median_pe_ttm": 16.6,
      "with_pe_ttm": 10,
      "symbols": [
@@ -500,14 +505,16 @@
       "513309",
       "537119"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "HINDZINC"
+     ]
     },
     {
      "label": "Metals & Minerals Trading",
      "companies": 14,
      "value_cr": 347550,
      "value_text": "3,47,550",
-     "share_of_value_pct": 16.0,
+     "share_of_value_pct": 17.9,
      "median_pe_ttm": 67.8,
      "with_pe_ttm": 9,
      "symbols": [
@@ -533,9 +540,9 @@
      "companies": 15,
      "value_cr": 183000,
      "value_text": "1,83,000",
-     "share_of_value_pct": 8.4,
-     "median_pe_ttm": 13.7,
-     "with_pe_ttm": 10,
+     "share_of_value_pct": 9.4,
+     "median_pe_ttm": 16.1,
+     "with_pe_ttm": 7,
      "symbols": [
       "LLOYDSME",
       "NMDC",
@@ -560,7 +567,7 @@
      "companies": 5,
      "value_cr": 103029,
      "value_text": "1,03,029",
-     "share_of_value_pct": 4.8,
+     "share_of_value_pct": 5.3,
      "median_pe_ttm": 16.7,
      "with_pe_ttm": 4,
      "symbols": [
@@ -584,48 +591,69 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 22,
+   "companies": 21,
    "revenue": [
-    315967.5,
-    309653.3,
-    359574.2,
-    351034.5,
-    385576.2
+    307418.5,
+    298673.3,
+    346030.2,
+    337287.5,
+    370483.2
    ],
    "net_profit": [
-    23900.7,
-    28519.1,
-    44011.0,
-    34244.4,
-    37581.8
+    21251.7,
+    24603.1,
+    38978.0,
+    28775.4,
+    31169.8
    ],
    "revenue_text": [
-    "3,15,968",
-    "3,09,653",
-    "3,59,574",
-    "3,51,034",
-    "3,85,576"
+    "3,07,418",
+    "2,98,673",
+    "3,46,030",
+    "3,37,288",
+    "3,70,483"
    ],
    "net_profit_text": [
-    "23,901",
-    "28,519",
-    "44,011",
-    "34,244",
-    "37,582"
+    "21,252",
+    "24,603",
+    "38,978",
+    "28,775",
+    "31,170"
    ],
-   "revenue_yoy_pct": 22.0,
+   "revenue_yoy_pct": 20.5,
    "revenue_qoq_pct": 9.8,
-   "net_profit_yoy_pct": 57.2,
-   "net_profit_qoq_pct": 9.7,
+   "net_profit_yoy_pct": 46.7,
+   "net_profit_qoq_pct": 8.3,
    "op_margin_pct": [
-    17.9,
-    16.8,
-    18.5,
-    20.7,
-    19.5
-   ]
+    17.0,
+    15.4,
+    17.0,
+    19.2,
+    17.8
+   ],
+   "left_out": [
+    "HINDZINC"
+   ],
+   "with_overlap": {
+    "companies": 22,
+    "revenue_text": [
+     "3,15,968",
+     "3,09,653",
+     "3,59,574",
+     "3,51,034",
+     "3,85,576"
+    ],
+    "net_profit_text": [
+     "23,901",
+     "28,519",
+     "44,011",
+     "34,244",
+     "37,582"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
   },
-  "quarter_profit_grew": 14,
+  "quarter_profit_grew": 13,
   "quarter_profit_fell": 6,
   "quarter_in_loss": 0
  },
@@ -666,7 +694,7 @@
    "pe_ttm": 11.39,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 15.0
+   "share_of_value_pct": 16.7
   },
   {
    "symbol": "ADANIENT",
@@ -704,7 +732,7 @@
    "pe_ttm": 56.3,
    "pe_stored_vs_ttm_pct": -3.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 14.9
+   "share_of_value_pct": 16.7
   },
   {
    "symbol": "HINDZINC",
@@ -742,7 +770,7 @@
    "pe_ttm": 10.93,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 10.5
+   "share_of_value_pct": null
   },
   {
    "symbol": "HINDALCO",
@@ -780,7 +808,7 @@
    "pe_ttm": 10.84,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 9.6
+   "share_of_value_pct": 10.7
   },
   {
    "symbol": "TATASTEEL",
@@ -818,7 +846,7 @@
    "pe_ttm": 17.46,
    "pe_stored_vs_ttm_pct": -1.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 9.3
+   "share_of_value_pct": 10.4
   },
   {
    "symbol": "VAML",
@@ -851,7 +879,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 6.3
+   "share_of_value_pct": 7.1
   },
   {
    "symbol": "JINDALSTEL",
@@ -889,7 +917,7 @@
    "pe_ttm": 39.5,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 5.2
+   "share_of_value_pct": 5.8
   },
   {
    "symbol": "VEDL",
@@ -917,17 +945,17 @@
    "cls_industry": "Diversified Metals",
    "nse_industry": "Diversified Metals",
    "basic_industry": "Diversified Metals",
-   "ttm_net_profit": 21531.0,
+   "ttm_net_profit": 9670.0,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 4.14,
-   "pe_stored_vs_ttm_pct": 122.5,
-   "pe_stored_differs": true,
-   "share_of_value_pct": 4.1
+   "pe_ttm": 9.21,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.6
   },
   {
    "symbol": "LLOYDSME",
@@ -965,7 +993,7 @@
    "pe_ttm": 16.78,
    "pe_stored_vs_ttm_pct": -0.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 4.1
+   "share_of_value_pct": 4.5
   },
   {
    "symbol": "SAIL",
@@ -1003,7 +1031,7 @@
    "pe_ttm": 11.59,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.0
+   "share_of_value_pct": 3.4
   },
   {
    "symbol": "JSL",
@@ -1041,7 +1069,7 @@
    "pe_ttm": 17.43,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.7
+   "share_of_value_pct": 3.0
   },
   {
    "symbol": "NMDC",
@@ -1079,7 +1107,7 @@
    "pe_ttm": 7.8,
    "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.7
+   "share_of_value_pct": 3.0
   },
   {
    "symbol": "NATIONALUM",
@@ -1117,7 +1145,7 @@
    "pe_ttm": 7.68,
    "pe_stored_vs_ttm_pct": -0.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.5
+   "share_of_value_pct": 2.8
   },
   {
    "symbol": "HINDCOPPER",
@@ -1155,7 +1183,7 @@
    "pe_ttm": 25.22,
    "pe_stored_vs_ttm_pct": 2.4,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.7
+   "share_of_value_pct": 1.9
   },
   {
    "symbol": "KIOCL",
@@ -1193,7 +1221,7 @@
    "pe_ttm": 310.54,
    "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 1.0
   },
   {
    "symbol": "SARDAEN",
@@ -1231,7 +1259,7 @@
    "pe_ttm": 14.58,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.7
+   "share_of_value_pct": 0.8
   },
   {
    "symbol": "GMDCLTD",
@@ -1269,7 +1297,7 @@
    "pe_ttm": 20.79,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.6
+   "share_of_value_pct": 0.7
   },
   {
    "symbol": "SGMART",
@@ -1421,7 +1449,7 @@
    "pe_ttm": 27.39,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.5
   },
   {
    "symbol": "VISL",
@@ -1454,7 +1482,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.4
+   "share_of_value_pct": 0.5
   },
   {
    "symbol": "LLOYDSENT",
@@ -1525,7 +1553,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.4
   },
   {
    "symbol": "SANDUMA",
@@ -1563,7 +1591,7 @@
    "pe_ttm": 8.94,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.4
   },
   {
    "symbol": "KIRLFER",
@@ -1629,15 +1657,10 @@
    "cls_industry": "Ferrous Metals",
    "nse_industry": "Ferrous Metals",
    "basic_industry": "Iron & Steel",
-   "ttm_net_profit": 195.37,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 30.23,
-   "pe_stored_vs_ttm_pct": 0.1,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -1677,7 +1700,7 @@
    "pe_ttm": 8.97,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": 0.3
   },
   {
    "symbol": "MOIL",
@@ -1791,7 +1814,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
+   "share_of_value_pct": 0.2
   },
   {
    "symbol": "514446",
@@ -1971,15 +1994,10 @@
    "cls_industry": "Minerals & Mining",
    "nse_industry": "Minerals & Mining",
    "basic_industry": "Industrial Minerals",
-   "ttm_net_profit": 3.32,
-   "ttm_quarters": [
-    "Sep 2025",
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026"
-   ],
-   "pe_ttm": 598.45,
-   "pe_stored_vs_ttm_pct": -0.3,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2582,15 +2600,10 @@
    "cls_industry": "Minerals & Mining",
    "nse_industry": "Minerals & Mining",
    "basic_industry": "Industrial Minerals",
-   "ttm_net_profit": 39.5,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 8.63,
-   "pe_stored_vs_ttm_pct": 0.0,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -3089,15 +3102,10 @@
    "cls_industry": "Minerals & Mining",
    "nse_industry": "Minerals & Mining",
    "basic_industry": "Industrial Minerals",
-   "ttm_net_profit": 26.61,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 7.01,
-   "pe_stored_vs_ttm_pct": 0.1,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5229,8 +5237,8 @@
     29.6
    ],
    "revenue_cagr_4y_pct": -12.3,
-   "ttm_net_profit": 21531.0,
-   "pe_ttm": 4.14
+   "ttm_net_profit": 9670.0,
+   "pe_ttm": 9.21
   },
   {
    "symbol": "LLOYDSME",
