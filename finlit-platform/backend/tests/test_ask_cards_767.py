@@ -364,3 +364,14 @@ async def test_the_free_plan_gets_the_card_before_the_data_answer(app, monkeypat
     r, ev = await ask(m, "Why did TCS fall today?")
     done = next(d for e, d in ev if e == "done")
     assert r.status_code == 200 and done["engine"] == "finlit-data" and done.get("upgrade") is True
+
+
+def test_a_worked_example_reads_as_numbered_steps_not_a_list():
+    # The Glossary keeps a Worked example as 3 to 5 steps (glossary_parts.py); the card printed the Python list ("['Net profit: ...', ...]").
+    c = cards.glossary_card("What is basic EPS?")
+    line = next(x for x in c["text"].splitlines() if x.startswith("- Example: "))
+    assert line.startswith("- Example: Net profit: ₹500 Cr. Preference dividends: ₹20 Cr. Weighted average ordinary shares: 40 Cr.") and "**₹12**" in line
+    assert "['" not in c["text"] and "']" not in c["text"]
+    for t in cards.glossary_index().values():                                         # every kept example reads the same way
+        if t.get("example"):
+            assert "['" not in cards.define_card(t)["text"], t["id"]

@@ -80,6 +80,9 @@ export function StressLabPage() {
   };
   const logos = useLogoMap(), logoRef = useRef(logos); logoRef.current = logos;   // company logos from the site's shared list; a company without one shows its initials
   const host = useRef<HTMLDivElement>(null);
+  // task #851: the lab is drawn afresh when the second company's status or the logos arrive, soon after the page opens; what the member had
+  // typed in a search box (and where the cursor was) is kept across that redraw for the same company, never carried to another one or past a pick
+  const typed = useRef<{ key: string; find: Record<string, string>; focus: string | null } | null>(null);
   const data = q.data, peerData = peerQ.data;
   const [drawFailed, setDrawFailed] = useState(false);
   // Gold asked for Compare two and there is no second company yet: why, in words the page shows next to its "Compare with" box (a failed /peer is the same as no peer)
@@ -114,6 +117,14 @@ export function StressLabPage() {
         assume: assumeOn,
         onUpgrade: () => upgradeRef.current(PLAN_FOR_STRESS_LAB, "Stress Lab's other scenarios, your own shocks and Compare two are part of Platinum."), upgradeUrl: "/plans",
       });
+      const kept = typed.current; typed.current = null;
+      if (kept && kept.key === `${sym}|${picked ?? ""}`) {
+        for (const [box, v] of Object.entries(kept.find)) {
+          const i = root.querySelector<HTMLInputElement>(`[data-find="${box}"] .find input`);
+          if (i && !i.value) { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); }
+        }
+        if (kept.focus) root.querySelector<HTMLInputElement>(`[data-find="${kept.focus}"] .find input`)?.focus();
+      }
     } catch (e) {   // the data arrived but the page could not be drawn from it: say so in words (never "being prepared", never a blank body) and log it
       console.error(`Stress Lab could not be drawn for ${sym}`, e);
       reportError(e, "render");
@@ -121,7 +132,17 @@ export function StressLabPage() {
       setDrawFailed(true);
       return;
     }
-    return () => { h?.destroy(); root.innerHTML = ""; };
+    return () => {
+      const find: Record<string, string> = {}; let focus: string | null = null;
+      root.querySelectorAll<HTMLInputElement>("[data-find] .find input").forEach((i) => {
+        const box = i.closest("[data-find]")?.getAttribute("data-find");
+        if (!box) return;
+        if (i.value) find[box] = i.value;
+        if (root.activeElement === i) focus = box;
+      });
+      typed.current = Object.keys(find).length || focus ? { key: `${sym}|${picked ?? ""}`, find, focus } : null;
+      h?.destroy(); root.innerHTML = "";
+    };
   }, [data, peerData, wantPeer, picked, gold, sym, nav, !!logos, peerStatus, peerReason, peerSym, assumeOn]);
 
   // What the reader sees comes only from the status and fixed words: a not-covered company says why in the server's own plain words; every other server fault is "being prepared"
