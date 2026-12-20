@@ -131,7 +131,7 @@ describe("task #411: the tour", () => {
     r = landing();
     const v = r.container.querySelector("video.lp-tour") as HTMLVideoElement;
     expect(v.getAttribute("src")).toBe("/landing/finlit-tour-light-720p.mp4");
-    expect(v.getAttribute("poster")).toBe("/landing/golive/tour-poster.jpg");
+    expect(v.getAttribute("poster")).toBe("/landing/finlit-tour-light-poster.webp");   // S6 (task #666): the same frame as golive/tour-poster.jpg, half the bytes
     r.stop();
   });
   it("the phone's tour button points at a poster that exists (it was a broken relative address)", () => {

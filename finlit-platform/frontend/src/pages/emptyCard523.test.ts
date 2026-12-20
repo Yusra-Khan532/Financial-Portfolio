@@ -26,6 +26,7 @@ describe("task #523: an empty state that is a card keeps the card's padding", ()
       .filter((f) => /className="card dw-empty/.test(readFileSync(join(SRC, "pages", f), "utf8")));
     // task #716: the IPO page is the team's IPO dashboard pack now (ipoDashboard/), with its own empty states (.ipd-card .ipd-empty), not .dw-empty
     // task #727: News & filings is the team's pack now (newsFilings/), with its own empty states (.fn-card .fn-empty)
-    expect(pages.sort()).toEqual(["Alerts.tsx", "Documents.tsx", "Holdings.tsx"]);
+    // task #831 (FinLit AI D10): the morning brief's "Sign in" and "No brief yet" boxes are card empty states too
+    expect(pages.sort()).toEqual(["Alerts.tsx", "Brief.tsx", "Documents.tsx", "Holdings.tsx"]);
   });
 });
