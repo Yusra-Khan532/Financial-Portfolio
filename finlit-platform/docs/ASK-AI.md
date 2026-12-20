@@ -1153,6 +1153,58 @@ screens a whole index, through one public route that reads what FinLit already s
   `ai_feedback.reason` (migration 202) and shown in the administrators' list.
 - Tests: `frontend/src/components/AskUi628.test.tsx`, `aiFeedback628.test.tsx`, `backend/tests/test_ask_628.py`, `test_ai_feedback_366.py`.
 
+## Answer cards without a model (task #767, FinLit AI plan B3, 18 Dec 2026)
+
+A first question that FinLit's own documents or data answer outright gets a card at once, before the model is asked: no model call, no question of
+the month used (`finlit/ask/cards.py`, called from `POST /api/ask` after the guard, the SWOT answer, the advice reply and "what's new for me", and
+before "since you last asked"). The plan's words: "questions the documents answer (what, how much, explain, compare, define) get a structured card
+from pieces and live data, with source chips". The card is the answer's text in the house shape (a lead line, points, or a table), each line
+ending with its source in square brackets (the panel's source chip) and the date, and `done` carries `engine: "card"`, `card` (its shape),
+`label` ("Answer card: FinLit's documents and data, no AI model", shown as the answer's tag), `level: "brief"` (so "Go deeper" asks the model for
+a written answer) and `counted: false`.
+
+| Shape | Asked as | Built from |
+|---|---|---|
+| define | "What is ROE?", "what does EBITDA mean", "define CAGR" | the Glossary entry whose name or alias is exactly the term (meaning, why it matters, how to read it, formula, example); for a term the India economy page measures (repo rate, CPI, WPI, ...) a "Now:" line with today's figure; asked on a company's page, that company's own figure for a ratio |
+| terms | "difference between P/E and P/B", "direct plan vs regular plan" | two Glossary entries side by side in a table (one entry that explains both, like CPI and WPI, is one definition) |
+| economy | "What is the current repo rate?", "India's CPI inflation", "USD INR" | the India economy page's own cards (`/api/macro`): the figure, its period and publisher, the reading before and a year earlier |
+| figures | "What is TCS's P/E?", "Infosys market cap", "HDFC Bank ROCE and P/E" | the company report's ratios and quote, read as the member (their plan's view), each with its period and the date it was updated or priced, plus what the measure means (Glossary) |
+| compare | "compare TCS and Infosys", "HDFC Bank vs ICICI Bank P/E" | the same, side by side in a table, same measures and periods; from FinLit's standard set (market cap, P/E, P/B, ROE, ROCE, net margin, 5-year sales and profit CAGR, debt/equity) a measure one company has no figure for (a bank's ROCE) is left out and named under the table |
+| faq | "How concentrated is the cement industry?" | the answer under that very question in the doc's "Questions people ask" (`<details><summary>` of the section's HTML, about 1,900 pairs) |
+| section | "What are the key risks for the cement industry?", "How does the cement industry make money?" | that doc's section of the topic (risks, growth drivers, how it makes money, policy, what changed, demand, dates ahead, indicators, terms, companies): its one-line answer and its table or sub-headings, the Full report where the plan opens it, else the Quick view |
+
+**When there is no card** (the written answer runs exactly as before): any word of the question the shape does not account for ("why", "should",
+"outlook", a period or filing, another country, a second topic), a follow-up (history), "Go deeper" (depth deep), the Answer check's test
+questions, a measure the member named that FinLit has no figure for, a doc question about now ("today", "current"), a section the member's plan
+does not open (a Free member never gets a card built from paid text), two docs answering the same question alike, or a card that would read like
+advice (`service.reads_like_advice`). The lookup has 6 s; a card not ready in time is left to the written answer. `ASK_CARDS=off` in
+`/opt/finlit/.env.aws` switches cards off. With no model key at all (`docs/finlit-ai/NO-API.md`: "an answer: card (B3) -> ... never an error"), a first
+question is still answered by its card (and by the replies that never needed a model); anything else answers 503 "not_enabled", as before.
+
+**Shared cache.** Only Glossary and document cards are kept, in Redis `ask:card:c1:<tier>:<hash>`, by the Learn access tier (`free` or `paid`) and
+the question's words, so the same card is never served across tiers; live figures (economy, company) are read on every ask, and the "Now:" and
+company lines are added after the kept card is read, never kept. The nightly job `ask-cards` (docs/JOBS.md) builds the cards of the 500 questions
+asked most in 90 days (the question memory and the Learn question log, by their words; topped up from the question bank when fewer were asked) for
+both tiers, kept 36 hours.
+
+**Counted.** Each card is a "computed" answer in `ask:served:<day>` and also `card`, with `card_ms` (milliseconds to the card); the scorecard's cost
+row shows the share of answers given as cards, its speed row the cards' seconds (target under 2 s).
+
+**Measured (18 Dec 2026, `backend/scripts/ask_cards_eval.py` on a copy of the full Learn library and the live site's public routes):**
+
+| Set | Questions | Cards | Every figure traced to its source |
+|---|---|---|---|
+| The team's question bank (`qbank.json`) | 596 | 6 (1.0%): 2 definitions, 2 side-by-side terms, 1 economy figure, 1 company figures | 6 of 6 |
+| Investor questions on the deep reports (`learn_piece_questions.json`, task #760) | 36 | 0 (paraphrases, not the docs' own questions: left to the written answer, which reads the pieces) | - |
+| Everyday questions with the expected outcome (`ask_cards_questions.json`, written before measuring) | 51 | 37 on Gold/Platinum, 32 on the Free Learn tier | 37 of 37; the outcome as expected for 51 of 51 (Gold) and 46 of 51 (Free: the 5 section questions read paid sections, so the Free tier correctly gets the written answer) |
+| Company lookups and comparisons in fixed wordings, 16 large companies (live public routes) | 48 | 47 | 47 of 47 (the 48th asked for a measure a bank has no figure for: the written answer) |
+
+How correctness was checked: (1) every figure on every card is looked for in what the card was built from (the Glossary entry, the section's own
+text and table, the India economy page's JSON, the company routes' values in the house format), all found; (2) the 14 everyday questions that must
+not get a card (advice, why, outlook, another country, a filing period, a question the docs do not answer as asked) got none; (3) each card of the
+bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
+questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
+
 ## The FinLit AI scorecard (task #761, 18 Dec 2026)
 
 Console > FinLit AI opens with the scorecard: the eight measures of `docs/finlit-ai/PLAN.md` ("every claim of better is one of these numbers"),
@@ -1170,7 +1222,7 @@ is said on its own row only.
 | Freshness | minutes from a filing reaching FinLit (`feed_items.created_at`) to its pages being searchable (`document_pages.passages_at`), filings read in 30 days |
 | Coverage | the deep reports (5 industries), companies with a deep document (0: step A4), companies named in the Learn pieces |
 | Cost | rupees per fresh answer (`ask_cost_log`, at FBIL's reference rate from the world data) and the share of answers served without a model (`ask:served:<day>`, new) |
-| Speed | seconds to the first words (`ask_cost_log.first_seconds`, new) and to the whole answer |
+| Speed | seconds to the first words (`ask_cost_log.first_seconds`, new) and to the whole answer; the answer cards' seconds (task #767, `card_ms`) |
 
 New records written for it (docs/STORAGE.md, 18 Dec 2026): every answer counted by how it was served (fresh, cached, worked out from FinLit's
 data, the guard's reply, advice declined; test questions not counted) and the figure lines of fresh answers, one Redis hash a day kept 120 days;
@@ -1209,6 +1261,27 @@ chat, never a test question, never again once answered (`clarified`):
 - *Which period*: a figure question with "this year" / "last year" (financial year April to March, calendar year, or the last 12 months) or
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
+
+## Charts in answers (task #779, FinLit AI plan D17, 18 Dec 2026)
+
+A chart under an answer is drawn only from the figures the answer's own tools returned, never from the model's words (`ask/charts.py`):
+
+| Tool the answer read | Chart |
+|---|---|
+| `get_financials` | revenue and net profit by quarter or year, bars, in the statement's unit (₹ Cr), with the statement basis |
+| `get_price_history` | the closing price, a line; a long span keeps every n-th close and always the last, and says so |
+| `get_ratios` | the ratios the question names (ROE, ROCE, operating or net margin), else ROE and ROCE, by year, lines (%) |
+| `get_shareholding` | promoters, foreign and domestic institutions by quarter, lines (% of shares) |
+
+- At most two charts, the kind the question is about first ("why did the price fall" shows the price first). A series needs three figures; a
+  missing figure stays a gap (null), never an invented point. An answer withdrawn as advice or withheld gets none.
+- Each chart carries its source (the tool's own), its date (the tool's as-of) and the company page; the panel (`components/AskChart.tsx`) shows
+  a legend for two or more series, a hover or tap tooltip, "See the figures" (the same numbers as a table) and "Source: ..., as of ... Drawn from
+  the figures FinLit read for this answer." Plain SVG sized to its box (a phone gets a narrower chart, never smaller text).
+- Colours: `--ui-achart-1..3` in `styles/ui-tokens.css`, checked with the data-viz palette validator (lightness band, chroma, colour-blind
+  separation, normal-vision floor, contrast) on the light and dark surfaces.
+- Event `charts {charts: [...]}` before `done`; kept with a repeated answer in the answer cache (`ask:answer:*`, 30 minutes) and replayed with it.
+  Nothing new is stored on the server.
 
 ## The connection map (task #811, FinLit AI plan D4, 18 Dec 2026)
 
