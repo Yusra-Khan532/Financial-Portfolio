@@ -182,18 +182,18 @@ def test_new_items_compares_days_in_india_time():
 # ------------------------------------------------------------------------------------------------------------------ 6. said_before
 
 @pg
-async def test_said_before_only_on_a_strong_match(app):
+async def test_another_question_on_the_same_subject_gets_no_since_block(app):
+    """Task #867 (the owner's member run of 20 Dec 2026): a since block about another question on the same company opened answers it had nothing
+    to do with. An earlier price question gives no since block, no since event and no note to a FinLit Prism question on the same company."""
     await store_prism(app)
     client = FakeClient([{"text": ["One."]}])
     enable(app, client)
     m = await signed_in(app, "since-6@example.com", plan="gold")
     await earlier(app, await uid_of(m), topic="company:RELIANCE:price", question="Reliance share price")
     _, ev = await ask_q(m)                                                                        # prism: the same company, another intent
-    s = since_of(ev)
-    assert s["match"] == "weak" and s["said"] == [] and s["question"] == "Reliance share price"
+    assert not any(e == "since" for e, _ in ev)
     text = sent(client)
-    assert "<since_last_asked" in text and "<said_before>" not in text and "Do not repeat" not in text
-    assert "asked another question on this subject before" in text
+    assert "<since_last_asked" not in text and "Since you last asked" not in text and "<said_before>" not in text
 
 
 def test_match_rules_without_a_database():
