@@ -66,7 +66,8 @@ def job_row(job: Job, st: JobState, now: datetime, env: Mapping[str, str], pause
     if job.external:
         state, reason = "idle", "always-on process kept alive by deploy/scheduler.sh"
     return {
-        "name": job.name, "class": job.cls, "description": job.what, "priority": job.priority,
+        "name": job.name, "class": job.cls, "description": job.what, "priority": job.priority_at(now),
+        **({"basePriority": job.priority, "raisedUntil": job.raised[1]} if job.raised else {}),      # task #773: a priority raised for a while
         "state": state, "reason": short(reason),
         "lastSuccessAt": _iso(st.last_success_at), "ageHours": round(sla.age_hours, 2) if sla.age_hours is not None else None,
         "slaHours": job.sla.hours or None, "slaKind": job.sla.kind, "slaDeadline": _iso(sla.deadline), "late": sla.breached and not off, "overdue": sla.overdue and not off and not job.external,

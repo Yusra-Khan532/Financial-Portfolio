@@ -291,7 +291,7 @@ async def run(store: Any, max_minutes: float = 10.0) -> Dict[str, Any]:
                         for c in parse_all(text, r["filed"]):
                             v = verdict(c, qs)
                             out.append((sym, r["link"], r["filed"], int(pt.get("page") or 0) or None, text[:600], str(pt.get("quote") or "")[:400], sec,
-                                        c.metric, c.low, c.high, c.period, v["verdict"], v.get("actual"), v.get("actualPeriod"), v["detail"][:400]))
+                                        c.metric, c.low, c.high, c.period, v["verdict"], v.get("actual"), v.get("actualPeriod"), v["detail"][:400], RULES))
                             counts["claims"] += 1
                             counts[{"in line": "inLine", "above": "above", "below": "below", "not reported yet": "notYet"}.get(v["verdict"], "notMeasured")] += 1
             async with conn.transaction():
@@ -299,7 +299,7 @@ async def run(store: Any, max_minutes: float = 10.0) -> Dict[str, Any]:
                 if out:
                     await conn.executemany(
                         "INSERT INTO promise_claims (symbol, link, filed, page, point, quote, section, metric, low, high, period, verdict, actual, actual_period, "
-                        "detail, rules) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, '" + RULES + "') ON CONFLICT DO NOTHING", out)
+                        "detail, rules) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) ON CONFLICT DO NOTHING", out)
     counts.update(status="ok", seconds=round(time.monotonic() - started, 1), companies=len(by_sym), at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     try:
         await store.redis.set(LAST_KEY, json.dumps(counts), ex=8 * 86400)
