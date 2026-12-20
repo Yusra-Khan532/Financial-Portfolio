@@ -178,6 +178,10 @@ services:
     oom_score_adj: -300
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
+    # 20 Dec 2026: 83 zombie processes, all children of redis-server (PID 1 here, exec'd by the command above). The health check below runs a
+    # shell every 5 s; under swap pressure it hits its 5 s timeout, Docker kills the shell, and its redis-cli/grep children are handed to PID 1,
+    # which never reaps processes it did not start. A tiny init as PID 1 (as app, jobs and app-b have) reaps them.
+    init: true
     logging: *logging
     healthcheck:
       test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]

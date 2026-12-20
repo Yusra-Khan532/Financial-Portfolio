@@ -1,0 +1,16 @@
+/* Task #890 (FinLit AI A14, step d): the "What changed since the last version" panel of a deep report (learn/WhatChanged.tsx). Scoped lkw- classes;
+   the site's tokens, so it follows light and dark. */
+.lkw { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-14); }
+.lkw summary { cursor: pointer; font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.lkw summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lkw-n { font-weight: 500; font-size: var(--fs-12); color: var(--muted); }
+.lkw-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.lkw-list li { margin: 0; padding: 0 0 10px; border-bottom: 1px solid var(--border); }
+.lkw-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.lkw-go { padding: 0; border: 0; background: none; color: var(--text); font: 600 var(--fs-14) var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.lkw-go:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lkw .lkw-when { display: block; font-size: var(--fs-12); color: var(--muted); }
+.lkw .lkw-f { margin: 4px 0 0; font-size: var(--fs-13); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.lkw .lkw-sm { margin: 10px 0 0; font-size: var(--fs-12); color: var(--muted); }
+.lkw-moved { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--border-strong); background: color-mix(in srgb, var(--s2) 60%, transparent); font-size: var(--fs-13); }
+.lkw .lkw-moved p { margin: 0; } .lkw-moved ul { margin: 6px 0 0; padding-left: 18px; }
