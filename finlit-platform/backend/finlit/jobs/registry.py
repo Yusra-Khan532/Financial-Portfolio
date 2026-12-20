@@ -357,6 +357,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 LIMIT_POLICY: Dict[str, str] = {
     "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
+    "ask-cards": "deadline: builds no new card after --max-minutes 20 (limit 30) and records what it built; 500 questions, each read against the Glossary and the Learn library in memory and at most two small database reads; measured 4 s for 500 questions on a copy of the full library",
     "connection-map": "deadline: stops reading passages at --max-minutes (20, limit 30); the companies it finished are kept and the rest stay as they were until the next night",
     "ai-never-dead-end": "measured: 40 questions at five a minute, each a no-model answer of a few seconds (its reads capped at 12 s, a question cut at 45 s): 8 min 16 s measured on 18 Dec 2026 against a 25-minute limit; a run cut short records nothing, so the probe starts tonight's drill again",
     "ai-h2h-check": "fixed: ends in a second when the set is not due; when due (only in the quiet hours, 21:30 to 08:30 IST, since B8 grew the set to 100 prompts), one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 145 minutes for all 100 and about 60 at the usual 35 s an answer (limit 150); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
@@ -403,6 +404,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "lab-scanner": "deadline: no new batch of stocks after --max-minutes 12 (limit 16); what it checked is stored with a 'stopped early after N of M stocks' note; stored candles only; measured 26 s and 229 MB at its peak for 2,300 stocks on one core",
     "alerts-flag": "fixed: one flag in Redis; measured about 4 s",
     "alerts-daily": "fixed: members' own alerts only; measured about 4 s",
+    "whatsapp-send": "fixed: opted-in paid members only, one message each a run with a random 3 to 8 s gap, at most WHATSAPP_MEMBER_DAILY a member and WHATSAPP_DAILY_CAP in all a day; one WAHA call a member",
     "screens": "fixed: members' saved screens only; measured about 2 s",
     "digest": "fixed: members who switched the digest on; measured about 6 s",
     "scores-live": "deadline: stops itself at --max-minutes; at most RT_PRISM_PER_RUN companies a run, what is left stays queued",
@@ -513,6 +515,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             windows=(W("MORNING", 4), W("AFTER_CLOSE", 4), W("NIGHT", 4)), what="refreshes the 'any member alert exists' flag"),
         Job("alerts-daily", ("check-alerts", "--kind", "daily"), priority=9, max_runtime_min=10, weight_mb=80, honours_pause=False, stall_min=10,
             daily_at=(19, 10), day_rule=_weekdays, sla=Sla("hours", 80), catchup=False, what="daily member alerts, weekdays after the close"),
+        Job("whatsapp-send", ("send-whatsapp",), priority=6, max_runtime_min=10, weight_mb=60, honours_pause=False, stall_min=10,
+            interval_min=5, active_hours=(7, 23), sla=Sla("none"), catchup=False, gate=Gate("WAHA_URL", "WhatsApp is not set up (WAHA_URL empty; docs/WHATSAPP.md)", kind="set"),
+            what="forwards members' fresh alerts to WhatsApp (opted-in paid members; batched, paced and capped)"),
         Job("screens", ("check-screens",), priority=9, max_runtime_min=15, weight_mb=80, windows=(W("MORNING", 20),), day_rule=_weekdays,
             sla=Sla("hours", 80), catchup=False, what="emails members when a company newly matches a saved screen"),
         Job("digest", ("send-digest",), priority=9, max_runtime_min=15, weight_mb=80, daily_at=(19, 10), day_rule=_sunday, sla=Sla("hours", 192),
@@ -704,6 +709,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "headings, at most half of a run while passages wait) and every kept filing passage embedded on our own server by the small open "
                  "model already in the image (bge-small-en-v1.5, int8), the retrieval test's pages first; night shift "
                  "only, stops when the server's free memory is low; the weekly retrieval test compares them with Perplexity's"),
+        # task #767 (FinLit AI plan B3): the answer cards of the 500 questions asked most, built from the Glossary and the Learn docs for both Learn
+        # tiers and kept in Redis until after the next night, so they answer at once. Light: database reads and Redis writes only, no model, no
+        # provider (measured 18 Dec 2026 on a copy of the full library, 383 docs: 161 MB peak, the same as the job process doing nothing, so the
+        # cards add nothing measurable; 4 s for 500 questions)
+        Job("ask-cards", ("build-ask-cards", "--max-minutes", "20", "--limit", "500"), cls="light", priority=73, max_runtime_min=30, weight_mb=200,
+            stall_min=15, windows=(W("NIGHT", 20),), sla=Sla("hours", 48), catchup=True, max_attempts=3, probe="ask-cards", min_gap_min=60,
+            what="FinLit AI's answer cards (task #767, docs/finlit-ai/PLAN.md B3): the 500 questions asked most in the last 90 days (the question "
+                 "memory and the Learn question log, counted by their words, topped up from the team's question bank), each given its card from the "
+                 "Glossary and the Learn docs for the Free and the paid Learn tier, kept in Redis (ask:card:*) for 36 hours; no model, no outside "
+                 "service; the share answered and the cards by kind at /api/mf/status (run:build-ask-cards)"),
         Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=250,
             stall_min=20, daily_at=(13, 10), day_rule=_sunday, sla=Sla("hours", 192), catchup=True, max_attempts=3,
             what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "

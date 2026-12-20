@@ -97,6 +97,14 @@ Every change to what the server keeps is written here: what changed, what was re
 | `ask_cost_log.first_seconds` (migration `251_ask_first_words.sql`): seconds to the first words of each fresh answer, beside `seconds` | new column, empty for older rows; one real (4 bytes) per fresh answer | the database, in the cost table | `ALTER TABLE ask_cost_log DROP COLUMN first_seconds` (nothing reads it but the scorecard) |
 | `ask:served:YYYY-MM-DD` (`finlit/ask/api.py` `served()`): one hash a day (India time) counting answers by how they were served (fresh, cached, computed, guard, refusal) and the figure lines of fresh answers (figures, cited); no question, member or answer text | new keys; each expires 120 days after its last write, like `ask:usage:*`; a few hundred bytes a day | Redis | the keys expire on their own; `DEL` removes one at once |
 
+**18 Dec 2026, task #767** (FinLit AI plan B3, answer cards; new Redis keys and new fields in an existing hash, nothing removed or moved, no database change; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ask:card:c1:<tier>:<hash>` (`finlit/ask/cards.py`): an answer card built from the Glossary or the Learn docs, by the Learn access tier (`free` or `paid`) and a hash of the question's words; the card's text, links and kind only, never the question, the member or their plan beyond the tier | new keys, written by the nightly `ask-cards` job (kept 36 hours) and when a member's question is answered by such a card (kept 6 hours); measured 984 to 1,624 bytes a key in Redis (18 Dec 2026, local copy of the full library); at most about 1,000 keys from the job (500 questions, 2 tiers), so about 1.6 MB at most, plus the asked ones | Redis (a cache: an empty Redis builds them again) | they expire on their own; `redis-cli --scan --pattern 'ask:card:*' \| xargs redis-cli del` removes them at once |
+| `ask:cards:last`: the nightly job's last summary (counts by tier and kind, the share answered, where the questions came from; no question text) | one key, kept 8 days, a few hundred bytes | Redis | expires on its own |
+| `ask:served:YYYY-MM-DD` gains two fields, `card` (answers given as a card, also counted in `computed`) and `card_ms` (their milliseconds from the question to the card, added up) | two more numbers in the existing daily hash | Redis | expires with the hash (120 days) |
+
 **18 Dec 2026, tasks #759 and #760** (FinLit AI plan B1 and B2: two new database tables, nothing removed or moved; created at the first deploy of these changes, `worker migrate`; the live database was 6.4 GB and the disk 68.4% used on 17 Dec 2026, `/api/jobs/status`):
 
 | What | Done | Where it is now | Undo |
@@ -202,6 +210,7 @@ Every change to what the server keeps is written here: what changed, what was re
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `insider_trade` (migration `301_insider_trades.sql`): one row per trade read from an insider-trading (Form C) or SAST (Regulation 29) filing already in `feed_items`, kept only when the form's own sum agrees; the person's name and category as filed, never a PAN, address or telephone number | new table; about 200 bytes a row with its indexes; some 100,000 rows a year (estimate: 150 to 300 such filings a day, 1 to 3 rows each; not measured on the live feed), about 40 MB a year | the database | `DROP TABLE insider_trade` and revert the PR; nothing else reads it but `/api/insider*` |
+| `world_local_lines` (migration `287_world_local_lines.sql`, task #852, FinLit AI plan F3): one row per Global Desk story (its newest version) and per official wire item: the one-liner made with no model, the model's line of the same item when it has one, and how the two compare | new table; about 400 bytes a row with its index; a few hundred rows a day (estimate, not measured: the desk is not open yet), some 50 MB a year; a story's row is replaced when its version moves; nothing is removed | the database | `DROP TABLE world_local_lines` and revert the PR; only `/api/admin/world-local` reads it (the desk never does) |
 | `insider_read` (same migration): one row per filing tried (ok, none, not a form, no text, failed with its retry date), so a file is never fetched twice | new table; one short row per filing | the database | `DROP TABLE insider_read` |
 
 **18 Dec 2026, task #845** (FinLit AI plan C4, "Since you last read" and "tell me when": three new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
@@ -238,6 +247,12 @@ Where that server is (measured 13 Dec 2026, task #700): the FinData server, like
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `init: true` on the `redis` service | Redis is PID 1 in its container and its health check runs a shell every 5 s; under swap pressure the check hits its 5 s timeout, Docker kills the shell and its `redis-cli`/`grep` children are handed to Redis, which never reaps them. A tiny init (as `app`, `jobs` and `app-b` have) reaps them | `deploy/aws/docker-compose.aws.yml`; the next deploy recreates Redis with it (`up -d ... redis`), emptying the cache once (it rebuilds itself) | remove the line; the next deploy recreates Redis without it |
+
+**20 Dec 2026, WhatsApp alerts** (a new Docker volume, only once the owner sets `COMPOSE_PROFILES=...whatsapp`; nothing removed or moved):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The linked WhatsApp session of FinLit's own number (WAHA's login keys for that one number; a few MB). Members' data is not in it: their opt-ins and the message log are in Postgres (`whatsapp_links`, `whatsapp_log`, migration 309; the log is pruned after 30 days by the `whatsapp-send` job). | The `waha` container keeps the session here so a restart or deploy does not need a new QR scan. Losing it only means scanning the QR again in Console > WhatsApp. | named volume `finlit_waha_sessions`, mounted at `/app/.sessions` in `waha` only | Console > WhatsApp > Log out; remove `whatsapp` from `COMPOSE_PROFILES`; `docker compose ... stop waha`; then, after a copy (`docker run --rm -v finlit_waha_sessions:/s -v /opt/finlit/backups:/b alpine tar czf /b/waha_sessions.tgz -C /s .` and its checksum), `docker volume rm finlit_waha_sessions` |
 
 **13 Dec 2026, task #682** (a new Docker volume; nothing removed or moved; created at the first deploy of this change):
 

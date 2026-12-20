@@ -307,6 +307,10 @@ def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_d
                      ", ".join(f"{served.get(p, 0)} {w}" for p, w in (("cached", "repeats"), ("computed", "worked out from FinLit's data"),
                                                                      ("guard", "guard replies"), ("refusal", "advice declined"),
                                                                      ("fallback", "from FinLit's data when no model could answer"))) + ".")
+        if served.get("card"):       # task #767 (plan B3): answer cards, counted inside "computed"
+            nums.update(cards=served["card"], cardPct=pct(served["card"], total))
+            lines.append(f"Answer cards (step B3): {served['card']} of the {served.get('computed', 0)} worked out from FinLit's data, "
+                         f"{nums['cardPct']}% of all answers served.")
         lines.append("The listed questions answer in the browser and are not counted here.")
         status = "met" if free * 2 > total else "short"
     else:
@@ -317,8 +321,17 @@ def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_d
     return row("cost", status, value, lines, None, src, nums)
 
 
-def speed_row(first: Sequence[float], whole: Sequence[float]) -> Dict[str, Any]:
-    """Measure 8: seconds to the first words and to the whole answer, fresh answers of the window. Pure: tested."""
+def card_line(cards: int, card_ms: int) -> Tuple[str, Dict[str, Any]]:
+    """Task #767: the answer cards of the window and their average seconds from the question to the card (the whole card is sent at once)."""
+    if not cards:
+        return "Answer cards (step B3) are timed from their release on (none yet); their target is first words under 2 s.", {}
+    avg = round(card_ms / cards / 1000.0, 2)
+    return (f"Answer cards (step B3): {cards} in the last {WINDOW_DAYS} days, {avg} s on average from the question to the whole card "
+            f"(target: under 2 s)."), {"cards": cards, "cardSeconds": avg}
+
+
+def speed_row(first: Sequence[float], whole: Sequence[float], cards: int = 0, card_ms: int = 0) -> Dict[str, Any]:
+    """Measure 8: seconds to the first words and to the whole answer, fresh answers of the window; and the answer cards' time. Pure: tested."""
     src = "One row per fresh answer (the cost table): seconds to the first words (since this task) and to the end"
     lines: List[str] = []
     nums: Dict[str, Any] = {}
@@ -327,14 +340,19 @@ def speed_row(first: Sequence[float], whole: Sequence[float]) -> Dict[str, Any]:
         lines.append(f"Whole answer: half within {nums['wholeMedian']} s, 9 in 10 within {nums['wholeP90']} s ({len(whole)} answers, last {WINDOW_DAYS} days).")
     if not first:
         lines.append("The first words are timed from this release on (none timed yet).")
-        lines.append("Answer cards (step B3) are not built yet; their target is first words under 2 s.")
+        cl, cn = card_line(cards, card_ms)
+        lines.append(cl)
+        nums.update(cn)
         return row("speed", "not_measured" if not whole else "partial", f"Whole answer: half within {nums['wholeMedian']} s" if whole else "Not timed yet",
                    lines, None, src, nums)
     med, p90 = quantile(first, 0.5), quantile(first, 0.9)
     under = sum(1 for s in first if s <= 2)
     nums.update(firstMedian=med, firstP90=p90, firstN=len(first), firstUnder2Pct=pct(under, len(first)))
     lines.insert(0, f"First words: half within {med} s, 9 in 10 within {p90} s; {nums['firstUnder2Pct']}% under 2 s ({len(first)} answers).")
-    lines.append("The 2 s target is set for answer cards (step B3, not built yet); here it is read on every fresh answer.")
+    cl, cn = card_line(cards, card_ms)
+    lines.append(cl)
+    nums.update(cn)
+    lines.append("The 2 s target is set for answer cards (step B3); here it is read on every fresh answer too.")
     return row("speed", "met" if med is not None and med <= 2 else "short", f"First words: half within {med} s", lines, None, src, nums)
 
 
@@ -550,7 +568,7 @@ async def build(app) -> Dict[str, Any]:
             async with store.pool.acquire() as conn:
                 _, _, first, whole = await _costs(conn, today)
             costs.update(first=first, whole=whole)
-        return speed_row(costs["first"], costs["whole"])
+        return speed_row(costs["first"], costs["whole"], served.get("card", 0), served.get("card_ms", 0))
 
     async def m_feed() -> Dict[str, Any]:
         from .. import filingfeed

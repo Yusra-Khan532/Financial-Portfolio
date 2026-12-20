@@ -1139,6 +1139,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_probe.add_argument("symbol", nargs="?", default="RELIANCE")
     p_alerts = sub.add_parser("check-alerts", help="evaluate members' alerts and watchlist targets; notify in the app and by email")
     p_alerts.add_argument("--kind", choices=["live", "daily", "all"], default="all", help="live: price metrics (market hours); daily: the rest (evenings)")
+    sub.add_parser("send-whatsapp", help="send members' fresh alerts on WhatsApp (opted-in paid members only; needs WAHA_URL)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
     p_q = sub.add_parser("refresh-quotes")
@@ -1240,6 +1241,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ov = sub.add_parser("own-embed", help="FinLit's own vectors (task #759; finlit/ask/ownvec.py): every Learn piece (task #760) and every filing passage embedded on our own server by the image's bge-small model")
     p_ov.add_argument("--max-minutes", type=float, default=40.0, help="stop after this many minutes; the next run continues")
     p_ov.add_argument("--limit", type=int, default=4000, help="texts embedded in this run")
+    p_ac = sub.add_parser("build-ask-cards", help="FinLit AI's answer cards (task #767; finlit/ask/cards.py): the most-asked questions' cards from the Glossary and the Learn docs, kept for both Learn tiers")
+    p_ac.add_argument("--limit", type=int, default=500, help="questions given their cards in this run")
+    p_ac.add_argument("--max-minutes", type=float, default=20.0, help="build no new card after this many minutes")
     p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
@@ -1590,6 +1594,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             else:
                 from .digest import send_digests
                 print(await send_digests(store.pool, mailer, settings.public_site_url), "digests sent")
+            return 0
+        if args.cmd == "send-whatsapp":
+            from . import whatsapp as wa
+            if not wa.enabled():
+                print({"status": "not_configured", "detail": "WAHA_URL / WAHA_API_KEY are not set"})
+                return 0
+            out = await wa.send_pending(store.pool, settings.public_site_url)
+            out["pruned"] = await wa.prune(store.pool)
+            print(out)
             return 0
         if args.cmd == "check-alerts":
             from .alerts import check_alerts
@@ -2442,6 +2455,18 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await ownvec.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            from .jobs.reasons import PARTIAL_EXIT
+            return PARTIAL_EXIT if res.get("status") == "partial" else 0
+        if args.cmd == "build-ask-cards":
+            from .ask import cards
+            from .mf import record_run
+            try:
+                res = await cards.precompute(store, n=args.limit, max_minutes=args.max_minutes)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
