@@ -51,6 +51,15 @@ institutions only as a total: the data provider's shareholding payload has no mu
 Indian, Foreign, InstitutionsForeign, InstitutionsDomestic, NonInstitutions, Goverments, SharesHeldByNonPromoterNonPublicShareholders). The figure
 now comes from the companies' own filings.
 
+**The switch `MF_HOLDINGS_SERVE` (off unless set; `backend/finlit/mfholdings/switch.py`).** The nightly `mf-holdings` job stores the series from
+its first run whatever the switch says. While the switch is off, nothing reaches members: `GET /api/ownership/mutual-funds/{symbol}` returns no
+quarters, `serving: false` and `missing` saying the figures are not yet checked against the filings; the shareholding screen does not apply a
+condition on `mf` and says why; FinLit AI's `get_shareholding` says the same first and shows DII as today, under its own name. The reader has
+never seen a real filing (BSE's robots.txt and a company site refused from the build container on 20 Dec 2026; NSE's archive refuses FinLit per
+filing-text), so the switch is turned on (`MF_HOLDINGS_SERVE=on` in the server's `.env.aws`) only after the first quiet-gap run's figures are
+compared by hand with the filings they link to. If the exchanges refuse the server too, the job records `refused` with the reason and asks again
+on a later night; a refusal is never worked around.
+
 - **What is stored**: the Mutual Funds line of each company's quarterly shareholding pattern (SEBI LODR Regulation 31, Table III "shareholding
   pattern of the Public shareholder", (B)(1) Institutions (Domestic) > (a) Mutual Funds; before SEBI's 2022 format "(a) Mutual Funds/ UTI" under
   (B)(1) Institutions), as the % of (A+B+C2) the filing gives (column VIII). Kept in `alt_point` (migration 308, no new table): series

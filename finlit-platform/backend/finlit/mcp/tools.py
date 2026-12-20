@@ -206,7 +206,7 @@ def _mutual_funds(sym: str, m: Optional[Dict[str, Any]]) -> Tuple[Dict[str, Any]
                  "also counted inside dii. For a question about mutual funds answer with mutualFunds and name its quarter; name dii only as DII."])
     why = (m or {}).get("missing") or f"FinLit has no mutual fund figure for {sym} yet."
     return ({"label": "Mutual funds", "quarters": [], "missing": why},
-            [f"No mutual fund figure is stored for {sym}: {why} If the question is about mutual funds, say this first and plainly; DII may be shown "
+            [f"No mutual fund figure is shown for {sym}: {why} If the question is about mutual funds, say this first and plainly; DII may be shown "
              "only under its own name (domestic institutions together: mutual funds, insurers, banks, pension funds), never as mutual funds."])
 
 

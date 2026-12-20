@@ -34,6 +34,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import jsonx
 from fastapi import APIRouter, Query, Request, Response
 
+from .mfholdings import switch as mf_switch
 from .screener.catalog import INDEX_LISTS
 
 log = logging.getLogger("finlit.holdings_screen")
@@ -63,6 +64,9 @@ ALIASES = {"promoters": "promoter", "fpi": "fii", "fiis": "fii", "foreign": "fii
 MF_WHY = ("FinLit has not yet read the Mutual Funds line of the shareholding pattern for both quarters of any company in this screen, so this "
           "condition was not applied. The domestic institutions (DII) total, which holds mutual funds, insurers, banks and pension funds "
           "together, is shown instead, under its own name; it is not a mutual fund figure.")
+MF_OFF_WHY = ("FinLit reads each company's mutual fund line from its shareholding patterns, but those figures are not yet checked against "
+              "the filings, so this condition was not applied. The domestic institutions (DII) total, which holds mutual funds, insurers, banks "
+              "and pension funds together, is shown instead, under its own name; it is not a mutual fund figure.")
 MF_NOTE = ("Mutual funds: each company's own Mutual Funds line of its quarterly shareholding pattern (Table III, Institutions (Domestic) > Mutual "
            "Funds), read from the filing; mutual funds stay counted inside DII. A company whose mutual fund figures FinLit has not read for both "
            "quarters is listed under noData with the reason, never as 0.")
@@ -286,11 +290,12 @@ def _median(xs: List[float]) -> Optional[float]:
 
 def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict], structs: Dict[str, Tuple[Optional[dict], Optional[str]]],
            conditions: List[Dict[str, Any]], a: Tuple[int, int], b: Tuple[int, int], *, show: Sequence[str] = (), limit: int = 50,
-           mfs: Optional[Dict[str, dict]] = None) -> Dict[str, Any]:
+           mfs: Optional[Dict[str, dict]] = None, mf_off: bool = False) -> Dict[str, Any]:
     """The screen itself (pure): every company of `universe` against every applied condition, between quarter a (older) and b (newer).
-    `mfs`: the mutual fund series by symbol (task #892); with no company having both quarters, a condition on mf is not applied."""
-    mfs = mfs or {}
-    mf_ready = any(mf_pair(mfs.get(s), a, b)[0] is not None for s in universe)
+    `mfs`: the mutual fund series by symbol (task #892); with no company having both quarters, a condition on mf is not applied.
+    `mf_off`: the switch MF_HOLDINGS_SERVE is off (finlit/mfholdings/switch.py): mf is not applied and the reason says not yet checked."""
+    mfs = {} if mf_off else (mfs or {})
+    mf_ready = not mf_off and any(mf_pair(mfs.get(s), a, b)[0] is not None for s in universe)
     usable = lambda h: bool(HOLDERS[h][1][0]) and (h != "mf" or mf_ready)   # noqa: E731
     applied = [c for c in conditions if usable(c["holder"])]
     skipped = [c for c in conditions if not usable(c["holder"])]
@@ -340,7 +345,7 @@ def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict]
     return {
         "quarters": {"from": quarter_label(a), "to": quarter_label(b), "compared": f"{quarter_label(a)} to {quarter_label(b)}"},
         "conditions": [words(c) for c in applied] or ["none: every company with figures is listed, the largest move first"],
-        "notApplied": [{"condition": words(c), "why": MF_WHY} for c in skipped],
+        "notApplied": [{"condition": words(c), "why": MF_OFF_WHY if mf_off else MF_WHY} for c in skipped],
         "columns": {h: HOLDERS[h][0] for h in shown},
         "columnFormat": "[older quarter %, newer quarter %, change in percentage points]",
         "universe": len(universe), "checked": checked, "matched": len(matches), "notMatched": missed,
@@ -385,7 +390,8 @@ async def load(pool, code: str) -> Tuple[List[str], Dict[str, str], Dict[str, di
         mfs: Dict[str, dict] = {}
         try:       # task #892: the mutual fund series read from the filings (optional: every other holder still screens)
             from .mfholdings import job as mf_job
-            mfs = await mf_job.series_for(conn, syms)
+            if mf_switch.serving():      # off: the stored figures are not yet checked, so none is read for the screen
+                mfs = await mf_job.series_for(conn, syms)
         except Exception as exc:
             log.warning("mutual fund series not read: %s", type(exc).__name__)
         listed = None
@@ -435,7 +441,8 @@ async def ownership_screen(request: Request, index: str = Query(..., max_length=
         a = previous_quarter(b)
     if a >= b:
         return _reply(request, {"detail": f"The first quarter ({quarter_label(a)}) must be before the second ({quarter_label(b)})."}, started, 400)
-    out = screen(syms, names, owns, structs, conds, a, b, show=extra, limit=limit, mfs=mfs)
+    out = screen(syms, names, owns, structs, conds, a, b, show=extra, limit=limit, mfs=mfs,
+                 mf_off=not mf_switch.serving())
     notes = [f"Index members: the {label} as NSE Indices lists it today" + (f" (list refreshed {listed})" if listed else "")
              + "; FinLit keeps today's list only, so a company that joined or left the index since the quarter end is screened by today's list.",
              ZERO_NOTE, DESCRIBE_NOTE]

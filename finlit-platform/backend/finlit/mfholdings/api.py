@@ -20,7 +20,7 @@ from typing import Any, Dict, Optional
 from fastapi import APIRouter, Request, Response
 
 from .. import jsonx
-from . import job
+from . import job, switch
 
 router = APIRouter()
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
@@ -76,17 +76,19 @@ def change_of(pts) -> Optional[Dict[str, Any]]:
 
 
 async def payload(conn, symbol: str, quarters: int = 12) -> Dict[str, Any]:
-    pts = await job.points(conn, symbol, quarters)
+    on = switch.serving()
+    pts = await job.points(conn, symbol, quarters) if on else []
     state = await job.source_state(conn)
     dii = await dii_series(conn, symbol)
     out: Dict[str, Any] = {"symbol": symbol, "unit": job.UNIT, "label": LABEL, "quarters": pts, "latest": pts[0] if pts else None,
-                           "change": change_of(pts), "countedIn": COUNTED_IN, "dii": dii, "reader": state, "source": SOURCE}
+                           "change": change_of(pts), "countedIn": COUNTED_IN, "dii": dii, "reader": state, "source": SOURCE,
+                           "serving": on}
     notes = []
     if pts:
         out["asOf"] = f"shareholding pattern for the quarter ended {pts[0]['periodEnd']}, read by FinLit on {pts[0]['readAt'][:10]}"
     else:
         out["asOf"] = None
-        out["missing"] = missing_why(symbol, state)
+        out["missing"] = missing_why(symbol, state) if on else switch.NOT_CHECKED
         notes.append(out["missing"])
         if dii:
             notes.append("The DII figure beside it is domestic institutions together (mutual funds, insurers, banks, pension funds); it is not a "

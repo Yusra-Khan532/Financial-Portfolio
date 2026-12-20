@@ -424,7 +424,8 @@ async def _seed_company(conn, sym, dii=(13.0, 13.4)):
 
 
 @pytest.mark.integration
-async def test_the_route_serves_mutual_funds_apart_from_dii_and_says_when_they_are_missing(site_app, store):  # noqa: F811
+async def test_the_route_serves_mutual_funds_apart_from_dii_and_says_when_they_are_missing(site_app, store, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("MF_HOLDINGS_SERVE", "on")
     async with store.pool.acquire() as conn:
         await _clean(conn)
         await _seed_company(conn, "EXAMPLECO")
@@ -456,7 +457,8 @@ async def test_the_route_serves_mutual_funds_apart_from_dii_and_says_when_they_a
 
 
 @pytest.mark.integration
-async def test_finlit_ai_answers_the_mutual_fund_question_or_says_plainly_it_cannot(site_app, store):  # noqa: F811
+async def test_finlit_ai_answers_the_mutual_fund_question_or_says_plainly_it_cannot(site_app, store, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("MF_HOLDINGS_SERVE", "on")
     async with store.pool.acquire() as conn:
         await _clean(conn)
         await _seed_company(conn, "EXAMPLECO")
@@ -475,14 +477,15 @@ async def test_finlit_ai_answers_the_mutual_fund_question_or_says_plainly_it_can
     assert "/api/ownership/mutual-funds/EXAMPLECO" in env["routes"]
     env = json.loads(none["text"])
     assert env["data"]["mutualFunds"]["quarters"] == [] and env["data"]["mutualFunds"]["missing"].startswith("FinLit has not read a mutual fund figure")
-    note = next(n for n in env["notes"] if n.startswith("No mutual fund figure is stored for NOMFCO"))
+    note = next(n for n in env["notes"] if n.startswith("No mutual fund figure is shown for NOMFCO"))
     assert "say this first and plainly" in note and "never as mutual funds" in note
     async with store.pool.acquire() as conn:
         await _clean(conn)
 
 
 @pytest.mark.integration
-async def test_the_screen_route_reads_the_stored_mutual_fund_series(site_app, store):  # noqa: F811
+async def test_the_screen_route_reads_the_stored_mutual_fund_series(site_app, store, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("MF_HOLDINGS_SERVE", "on")
     async with store.pool.acquire() as conn:
         await _clean(conn)
         await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTYIT'")
@@ -497,6 +500,47 @@ async def test_the_screen_route_reads_the_stored_mutual_fund_series(site_app, st
     assert d["notApplied"] == [] and [m["symbol"] for m in d["matches"]] == ["SAMPLECO"] and d["matches"][0]["mf"] == [6.0, 7.5, 1.5]
     assert d["noData"] == [{"reason": "no mutual fund figure read from this company's shareholding patterns yet", "count": 1, "symbols": ["NOMFCO"]}]
     assert any(n.startswith("Mutual funds: each company's own Mutual Funds line") for n in d["notes"])
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTYIT'")
+        await _clean(conn)
+
+
+@pytest.mark.integration
+async def test_with_the_switch_off_the_stored_figures_are_not_yet_checked_and_dii_stays_as_today(site_app, store, monkeypatch):  # noqa: F811
+    """The coordinator's rule for #892: the job stores the series from its first run, but nothing reaches members until the first quiet-gap
+    run's figures are compared by hand with the filings (env MF_HOLDINGS_SERVE, off unless set)."""
+    from finlit.mfholdings import switch
+    monkeypatch.delenv("MF_HOLDINGS_SERVE", raising=False)
+    assert switch.serving() is False
+    for v, want in (("on", True), ("1", True), ("TRUE", True), ("off", False), ("", False), ("no", False)):
+        monkeypatch.setenv("MF_HOLDINGS_SERVE", v)
+        assert switch.serving() is want, v
+    monkeypatch.delenv("MF_HOLDINGS_SERVE", raising=False)
+    async with store.pool.acquire() as conn:
+        await _clean(conn)
+        await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTYIT'")
+        for s in ("EXAMPLECO", "SAMPLECO"):
+            await _seed_company(conn, s)
+            await conn.execute("INSERT INTO index_members (index_code, symbol) VALUES ('NIFTYIT', $1) ON CONFLICT DO NOTHING", s)
+            await job.put(conn, s, date(2026, 6, 30), 6.0, LINKS.get(s, "x") + "?jun", None, "c")
+            await job.put(conn, s, date(2026, 9, 30), 7.5, LINKS.get(s, "x"), None, "c")
+        assert len(await job.points(conn, "EXAMPLECO")) == 2          # stored, whatever the switch says
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=site_app), base_url="http://test") as c:
+        d = (await c.get("/api/ownership/mutual-funds/EXAMPLECO")).json()
+        sc = (await c.get("/api/ownership/screen", params={"index": "Nifty IT", "from": "Jun 2026", "to": "Sep 2026", "where": "mf>1"})).json()
+    assert d["serving"] is False and d["quarters"] == [] and d["latest"] is None and d["change"] is None and d["asOf"] is None
+    assert d["missing"] == switch.NOT_CHECKED and "not yet checked" in d["missing"]
+    assert d["dii"]["values"] == [13.0, 13.4] and d["dii"]["label"].startswith("Domestic institutions (DII")
+    assert len(sc["notApplied"]) == 1 and "not yet checked" in sc["notApplied"][0]["why"]
+    assert sc["matches"] and all("mf" not in m and m["dii"][:2] == [13.0, 13.4] for m in sc["matches"])   # DII shown as today, never as mf
+    gw = Gateway(site_app, "test", "127.0.0.1")
+    try:
+        env = json.loads((await T.run(gw, "get_shareholding", {"symbol": "EXAMPLECO"}))["text"])
+    finally:
+        await gw.aclose()
+    assert env["data"]["mutualFunds"]["quarters"] == [] and "not yet checked" in env["data"]["mutualFunds"]["missing"]
+    assert env["data"]["series"]["dii"] == [13.0, 13.4]
+    assert any(n.startswith("No mutual fund figure is shown for EXAMPLECO") and "never as mutual funds" in n for n in env["notes"])
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTYIT'")
         await _clean(conn)
