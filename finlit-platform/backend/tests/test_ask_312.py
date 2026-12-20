@@ -11,12 +11,14 @@ from finlit.auth.service import Ctx
 
 
 @pg
-async def test_a_summary_with_no_text_is_an_error_and_is_given_back(app):
+async def test_a_summary_with_no_text_is_answered_from_finlits_data_and_is_given_back(app):
     await store_prism(app)
     enable(app, FakeClient([{"text": [""]}]))
     m = await signed_in(app, "e312@example.com", plan="gold")
     _, ev = await summary(m)
-    assert [e for e, _ in ev][-1] == "error" and ev[-1][1]["code"] == "empty" and "done" not in [e for e, _ in ev]
+    # task #771: never an empty panel or an error: the card's figures from FinLit's own data, without a model, not counted
+    assert ev[-1][0] == "done" and ev[-1][1]["reason"] == "empty" and ev[-1][1]["counted"] is False and "error" not in [e for e, _ in ev]
+    assert [d["text"] for e, d in ev if e == "replace"][-1].strip()
     assert (await m.get("/api/ask/quota")).json()["summary"]["used"] == 0
 
 
