@@ -471,6 +471,15 @@ money sits where. Describe only: where the money is and what the companies repor
 - Tests: `backend/tests/test_ask_769.py` (the pure parts, and with real Postgres and Redis: the profit and US questions, mentions, two members
   apart, the plan's gate and the empty lists).
 
+## Watchlist companies by name, never by code (task #867, point 3, 20 Dec 2026)
+
+The owner's member run of 20 Dec 2026 saw FinLit AI suggest the member's watchlist companies with one shown as "532124 (a BSE code)": the watchlist
+tool (`get_my_watchlists`) gave the model the bare codes the member saved. Each list now also carries `companies`: every saved code with its
+company's symbol and name from FinLit's company list (`/api/stocks/search-index`, rows `[symbol, name, bse, ready]`, read once an hour through
+`companies.load`; a symbol or a BSE code alike, `companies.codes_from`), and the tool's note says to name each company by its name. A code the list
+does not know is said to be a saved code FinLit could not match. What the member saved (`symbols`) is unchanged. Tests:
+`backend/tests/test_ask_watchlist_names_867.py`.
+
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
 "Anything new in my holdings?", "what changed in my portfolio this week", "kya naya hai mere stocks mein", "what's new for me?" (and the panel's
