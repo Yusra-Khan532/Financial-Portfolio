@@ -672,7 +672,8 @@ def _meth(f, reg, c, w, owed: Dict[str, Tuple[str, str]]) -> Tuple[List[Block], 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the report
 LEADS = {
-    "key": "Lead: the one finding a reader most needs, with its figure and period, in one sentence of at most 45 words.",
+    "key": "One sentence of at most 45 words: the one finding a reader of this report most needs, with its figure and period. Start with the "
+           "subject, never with 'This report'.",
 }
 LEAD_FALLBACK = {
     "key": "The {{g.word}} counts {{g.companies}} listed companies worth {{g.total_value}} on {{g.date}}.",
@@ -758,8 +759,9 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
     built["meth"], _ = _meth(facts, reg, c, w, owed)
     sections = []
     for no, (key, t, short, access, mw) in enumerate(SECTIONS, 1):
-        lead = Slot(f"{key}.lead", LEADS.get(key, f"Lead of '{t.format(w=w)}': the section's main finding with its figure, one sentence of at most "
-                                                  f"45 words."), (8, 45), ("g.", "q.", "c.", "r.", "p.", "s."), fallback=LEAD_FALLBACK.get(key, "").replace("REVWORD", "interest earned" if reg.lender else "revenue"))
+        lead = Slot(f"{key}.lead", LEADS.get(key, f"One sentence of at most 45 words for the top of the section '{t.format(w=w)}': its single "
+                                                  f"most important fact, with its figure and period. Start with the subject (a company, the "
+                                                  f"{w}, the quarter), never with 'This section'."), (8, 45), ("g.", "q.", "c.", "r.", "p.", "s."), fallback=LEAD_FALLBACK.get(key, "").replace("REVWORD", "interest earned" if reg.lender else "revenue"))
         sections.append(Section(key, no, t.format(w=w), short, access, mw, lead, built.get(key, [])))
     asp: Dict[str, Dict[str, str]] = {}
     for a_, sec in covered.items():
@@ -804,9 +806,11 @@ def render_slot(reg: Registry, slot: Slot, text: str) -> str:
     return reg.render(text)
 
 
-def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None) -> Tuple[Dict[str, Any], Dict[str, List[str]]]:
+def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
+             check: Optional[Any] = None) -> Tuple[Dict[str, Any], Dict[str, List[str]]]:
     """The deep report in the pack's shape (pack.py; the files in data/deep/). `prose` maps slot ids to the writer's text; a slot whose text is
-    missing or fails the check keeps its facts-only text and is listed in `held` with the reasons."""
+    missing or fails the check keeps its facts-only text and is listed in `held` with the reasons. `check(slot id, text) -> [reasons]` adds the
+    brief's own checks (brief.server_check: only the slot's handles, each company's figure in a sentence about it, the direction words)."""
     prose = prose or {}
     held: Dict[str, List[str]] = {}
 
@@ -815,7 +819,7 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None)
         if text is None:
             held[slot.id] = ["not written yet"]
         else:
-            why = reg.check(text)
+            why = reg.check(text) + (check(slot.id, text) if check else [])
             if not why:
                 return render_slot(reg, slot, text)
             held[slot.id] = why
