@@ -1165,6 +1165,12 @@ read against their question. Not done, on purpose: the "explain" questions and t
 re-ranker, #1793; F5 measured relevance 6 in 10, the bar is 9 in 10); questions about data FinLit does not hold (other countries' markets,
 analyst estimates, NPAs, fund flows) stay written answers.
 
+**Coverage, task #843 (20 Dec 2026).** 12 Glossary entries the bank asked for and the Glossary lacked (time value of money, the 50/30/20
+budgeting rule, contango, backwardation, fiscal, revenue and primary deficit, NRE and NRO accounts, REIT, InvIT, value at risk), and one
+more shape, "What are A and B?", when both are entries (a single entry of that name is still tried first, as a definition). 5 more bank
+questions answered by a card; local run of the script without the Learn library: 21 -> 26 bank cards, 0 untraced. A Glossary worked
+example (3 to 5 steps) now reads as its steps on one line (it printed the stored list).
+
 **Shared cache.** Only Glossary, document and calculation cards (the same for everyone) are kept, in Redis `ask:card:c1:<tier>:<hash>`, by the Learn access tier (`free` or `paid`) and
 the question's words, so the same card is never served across tiers; live figures (economy, company) are read on every ask, and the "Now:" and
 company lines are added after the kept card is read, never kept. The nightly job `ask-cards` (docs/JOBS.md) builds the cards of the 500 questions

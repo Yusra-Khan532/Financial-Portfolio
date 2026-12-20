@@ -345,7 +345,13 @@ asked for again on the task when a measurement shows it is needed.
   wording, more India economy wording. Measured: question bank 6 -> 27 of 596 (1.0% -> 4.5%), every card traced or re-worked; the 36 paraphrases
   0 -> 0; everyday 51 of 51 as expected; lookups 47 of 48. Open, blocked on the re-ranker (#1793): the 168 "explain" questions and the 36
   paraphrases (a passage has to be chosen; F5 reached relevance 6 in 10, the bar is 9); not FinLit data (global markets, estimates, NPAs,
-  flows): stay written answers; Glossary entries missing for bank terms (fiscal policy, PPF, EPF, NPS, NRE/NRO, REIT, InvIT, contango, ...)
+  flows): stay written answers; Glossary entries missing for bank terms (fiscal policy, PPF, EPF, NPS, NRE/NRO, REIT, InvIT, contango, ...).
+  20 Dec (session taking over B3): 12 Glossary entries the bank asked for (time value of money, the 50/30/20 rule, contango, backwardation,
+  fiscal, revenue and primary deficit, NRE and NRO accounts, REIT, InvIT, value at risk) and the shape "What are A and B?" (both entries):
+  5 more bank questions answered (EDU-06, PFT-05, FIS-04, PFT-21, CMD-22; DEF 5 -> 9, CMP 6 -> 7 in the local run without the Learn library,
+  21 -> 26 cards, 0 untraced; with the library and the live routes, 27 -> 32 of 596 expected, 5.4%). Still open: PPF, EPF, NPS and fiscal
+  policy (their bank questions ask live rates or a comparison on return, lock-in and tax: written answers); compound questions ("..., and
+  what are its limits?") get no card on purpose.
 - [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
   Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
   customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the
