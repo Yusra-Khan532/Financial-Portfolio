@@ -51,7 +51,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 |  |
 | 46 | even | `A-M-services` | Services | macro | 601 | 13,11,787 |  |
 | 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 |  |
-| 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 |  |
+| 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 | deep |
 | 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 |  |
 | 50 | even | `A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles` | Passenger Cars & Utility Vehicles | sub | 8 | 11,44,326 |  |
 | 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 |  |

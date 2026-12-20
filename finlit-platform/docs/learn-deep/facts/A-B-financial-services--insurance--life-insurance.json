@@ -1,0 +1,1108 @@
+{
+ "doc_id": "A-B-financial-services--insurance--life-insurance",
+ "industry": "Insurance",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T13:12:05+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Life Insurance",
+  "column": "basic_industry",
+  "value": "Life Insurance",
+  "industry": "Insurance",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-financial-services--insurance--life-insurance.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 6,
+  "companies_100cr_plus": 6,
+  "total_value_cr": 964023,
+  "total_value_text": "9,64,023",
+  "top5_share_pct": 98.8,
+  "top10_share_pct": 100.0,
+  "median_pe": 65.7,
+  "median_pb": 7.0,
+  "median_roe": 11.3,
+  "median_roce": 0.5,
+  "median_operating_margin": 0.8,
+  "median_sales_cagr": 8.8,
+  "median_profit_cagr": 12.8,
+  "median_return_1y": -12.3,
+  "median_dividend_yield": 0.3,
+  "median_debt_to_equity": 0.5,
+  "median_pe_ttm": 65.8,
+  "with_pe_ttm": 6,
+  "rose_1y": 1,
+  "fell_1y": 5,
+  "with_return_1y": 6,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 6,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    308924.2,
+    351888.3,
+    320613.4,
+    367511.6,
+    339233.1
+   ],
+   "net_profit": [
+    11385.6,
+    14387.9,
+    25386.4,
+    15430.2,
+    13682.7
+   ],
+   "revenue_text": [
+    "3,08,924",
+    "3,51,888",
+    "3,20,613",
+    "3,67,512",
+    "3,39,233"
+   ],
+   "net_profit_text": [
+    "11,386",
+    "14,388",
+    "25,386",
+    "15,430",
+    "13,683"
+   ],
+   "revenue_yoy_pct": 9.8,
+   "revenue_qoq_pct": -7.7,
+   "net_profit_yoy_pct": 20.2,
+   "net_profit_qoq_pct": -11.3,
+   "op_margin_pct": [
+    0.2,
+    0.5,
+    -0.1,
+    1.1,
+    1.2
+   ]
+  },
+  "quarter_profit_grew": 6,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "LICI",
+   "isin": "INE0J1Y01017",
+   "name": "Life Insurance Corporation Of India",
+   "market_cap": 524468.82,
+   "pe": 8.45,
+   "pb": 2.76,
+   "roe": 32.68,
+   "roce": 1.02,
+   "dividend_yield": 2.41,
+   "debt_to_equity": 0.18,
+   "sales_cagr": 10.05,
+   "profit_cagr": 18.9,
+   "operating_margin": null,
+   "return_1y": -2.15,
+   "ret_3m": 1.69,
+   "ret_6m": -3.58,
+   "pct_from_high": 8.72,
+   "sector": "Life Insurance",
+   "market_cap_text": "5,24,469",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 62096.65,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.45,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 54.4
+  },
+  {
+   "symbol": "SBILIFE",
+   "isin": "INE123W01016",
+   "name": "SBI Life Insurance Company Ltd",
+   "market_cap": 181561.13,
+   "pe": 68.36,
+   "pb": 8.84,
+   "roe": 12.93,
+   "roce": 0.52,
+   "dividend_yield": 0.15,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 11.45,
+   "profit_cagr": 12.81,
+   "operating_margin": null,
+   "return_1y": -10.16,
+   "ret_3m": 4.55,
+   "ret_6m": 0.12,
+   "pct_from_high": 15.16,
+   "sector": "Life Insurance",
+   "market_cap_text": "1,81,561",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 2655.54,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 68.37,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 18.8
+  },
+  {
+   "symbol": "HDFCLIFE",
+   "isin": "INE795G01014",
+   "name": "HDFC Life Insurance Company Ltd",
+   "market_cap": 129714.42,
+   "pe": 63.11,
+   "pb": 6.62,
+   "roe": 10.52,
+   "roce": 0.52,
+   "dividend_yield": 0.35,
+   "debt_to_equity": 0.71,
+   "sales_cagr": 2.69,
+   "profit_cagr": 5.61,
+   "operating_margin": null,
+   "return_1y": -21.18,
+   "ret_3m": 8.3,
+   "ret_6m": 0.91,
+   "pct_from_high": 23.45,
+   "sector": "Life Insurance",
+   "market_cap_text": "1,29,714",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 2048.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 63.32,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.5
+  },
+  {
+   "symbol": "ICICILIFE",
+   "isin": "INE726G01019",
+   "name": "ICICI Life Insurance Ltd",
+   "market_cap": 66589.73,
+   "pe": 37.45,
+   "pb": 4.5,
+   "roe": 12.02,
+   "roce": 0.62,
+   "dividend_yield": 0.36,
+   "debt_to_equity": 0.57,
+   "sales_cagr": -0.06,
+   "profit_cagr": 20.7,
+   "operating_margin": null,
+   "return_1y": -28.93,
+   "ret_3m": -6.74,
+   "ret_6m": -12.11,
+   "pct_from_high": 7.84,
+   "sector": "Life Insurance",
+   "market_cap_text": "66,590",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 1759.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 37.85,
+   "pe_stored_vs_ttm_pct": -1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.9
+  },
+  {
+   "symbol": "MFSL",
+   "isin": "INE180A01020",
+   "name": "Max Financial Services Ltd",
+   "market_cap": 49827.67,
+   "pe": 254.84,
+   "pb": 8.64,
+   "roe": 3.39,
+   "roce": 0.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 8.8,
+   "profit_cagr": -27.71,
+   "operating_margin": 0.77,
+   "return_1y": -14.4,
+   "ret_3m": -7.39,
+   "ret_6m": -14.48,
+   "pct_from_high": 23.66,
+   "sector": "Financial Services",
+   "market_cap_text": "49,828",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Finance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 193.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 257.0,
+   "pe_stored_vs_ttm_pct": -0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.2
+  },
+  {
+   "symbol": "CANHLIFE",
+   "isin": "INE01TY01017",
+   "name": "Canara HSBC Life Insurance Company Ltd",
+   "market_cap": 11861.7,
+   "pe": 90.6,
+   "pb": 7.41,
+   "roe": 8.15,
+   "roce": 0.3,
+   "dividend_yield": 0.32,
+   "debt_to_equity": 0.86,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": 3.2,
+   "ret_3m": -16.59,
+   "ret_6m": -7.87,
+   "pct_from_high": 25.01,
+   "sector": "Financial Services",
+   "market_cap_text": "11,862",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 133.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 88.81,
+   "pe_stored_vs_ttm_pct": 2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "LICI",
+   "name": "Life Insurance Corporation Of India",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    241536.4,
+    236094.3,
+    279197.8,
+    240167.8,
+    264861.4
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    10098.5,
+    12930.4,
+    23467.2,
+    13584.2,
+    12114.8
+   ],
+   "other_income": [],
+   "total_income": [
+    241536.4,
+    236094.3,
+    279197.8,
+    240167.8,
+    264861.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.7,
+   "revenue_qoq_pct": 10.3,
+   "net_profit_yoy_pct": 20.0,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "2,41,536",
+    "2,36,094",
+    "2,79,198",
+    "2,40,168",
+    "2,64,861"
+   ],
+   "net_profit_text": [
+    "10,098",
+    "12,930",
+    "23,467",
+    "13,584",
+    "12,115"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "2,41,536",
+    "2,36,094",
+    "2,79,198",
+    "2,40,168",
+    "2,64,861"
+   ],
+   "total_income_yoy_pct": 9.7,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    892146,
+    981779
+   ],
+   "net_profit_yearly": [
+    48320,
+    57453
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": 62096.65,
+   "pe_ttm": 8.45
+  },
+  {
+   "symbol": "SBILIFE",
+   "name": "SBI Life Insurance Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    22809.2,
+    45803.0,
+    5657.8,
+    46090.7,
+    24291.7
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    494.6,
+    576.7,
+    804.6,
+    724.9,
+    549.2
+   ],
+   "other_income": [],
+   "total_income": [
+    22809.2,
+    45803.0,
+    5657.8,
+    46090.7,
+    24291.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.5,
+   "revenue_qoq_pct": -47.3,
+   "net_profit_yoy_pct": 11.0,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "22,809",
+    "45,803",
+    "5,658",
+    "46,091",
+    "24,292"
+   ],
+   "net_profit_text": [
+    "495",
+    "577",
+    "805",
+    "725",
+    "549"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "22,809",
+    "45,803",
+    "5,658",
+    "46,091",
+    "24,292"
+   ],
+   "total_income_yoy_pct": 6.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    81598,
+    132631,
+    117119,
+    112966
+   ],
+   "net_profit_yearly": [
+    1721,
+    1894,
+    2413,
+    2470
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": 2655.54,
+   "pe_ttm": 68.37
+  },
+  {
+   "symbol": "HDFCLIFE",
+   "name": "HDFC Life Insurance Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    20422.1,
+    29157.6,
+    19905.8,
+    33541.7,
+    24225.3
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    448.3,
+    418.2,
+    497.5,
+    611.2,
+    521.6
+   ],
+   "other_income": [],
+   "total_income": [
+    20422.1,
+    29157.6,
+    19905.8,
+    33541.7,
+    24225.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.6,
+   "revenue_qoq_pct": -27.8,
+   "net_profit_yoy_pct": 16.4,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "20,422",
+    "29,158",
+    "19,906",
+    "33,542",
+    "24,225"
+   ],
+   "net_profit_text": [
+    "448",
+    "418",
+    "497",
+    "611",
+    "522"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "20,422",
+    "29,158",
+    "19,906",
+    "33,542",
+    "24,225"
+   ],
+   "total_income_yoy_pct": 18.6,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    96184,
+    98770
+   ],
+   "net_profit_yearly": [
+    1811,
+    1912
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": 2048.47,
+   "pe_ttm": 63.32
+  },
+  {
+   "symbol": "ICICILIFE",
+   "name": "ICICI Life Insurance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12015.6,
+    22302.0,
+    3782.6,
+    28394.9,
+    11742.6
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    299.3,
+    390.2,
+    608.8,
+    386.2,
+    374.2
+   ],
+   "other_income": [],
+   "total_income": [
+    12015.6,
+    22302.0,
+    3782.6,
+    28394.9,
+    11742.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.3,
+   "revenue_qoq_pct": -58.6,
+   "net_profit_yoy_pct": 25.0,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "12,016",
+    "22,302",
+    "3,783",
+    "28,395",
+    "11,743"
+   ],
+   "net_profit_text": [
+    "299",
+    "390",
+    "609",
+    "386",
+    "374"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "12,016",
+    "22,302",
+    "3,783",
+    "28,395",
+    "11,743"
+   ],
+   "total_income_yoy_pct": -2.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    63565,
+    50478,
+    90317,
+    70620,
+    63420
+   ],
+   "net_profit_yearly": [
+    754,
+    811,
+    852,
+    1189,
+    1600
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "revenue_cagr_4y_pct": -0.1,
+   "ttm_net_profit": 1759.41,
+   "pe_ttm": 37.85
+  },
+  {
+   "symbol": "MFSL",
+   "name": "Max Financial Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9791.6,
+    14258.9,
+    10801.9,
+    14969.5,
+    11601.1
+   ],
+   "operating_profit": [
+    21.0,
+    78.0,
+    -6.0,
+    166.8,
+    135.4
+   ],
+   "net_profit": [
+    4.1,
+    44.8,
+    -26.4,
+    95.6,
+    79.9
+   ],
+   "other_income": [
+    7.0,
+    8.5,
+    3.5,
+    7.1,
+    4.1
+   ],
+   "total_income": [
+    9798.6,
+    14267.4,
+    10805.5,
+    14976.6,
+    11605.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.5,
+   "revenue_qoq_pct": -22.5,
+   "net_profit_yoy_pct": 1839.8,
+   "op_margin_pct": [
+    0.2,
+    0.5,
+    -0.1,
+    1.1,
+    1.2
+   ],
+   "revenue_text": [
+    "9,792",
+    "14,259",
+    "10,802",
+    "14,970",
+    "11,601"
+   ],
+   "net_profit_text": [
+    "4",
+    "45",
+    "−26",
+    "96",
+    "80"
+   ],
+   "other_income_text": [
+    "7",
+    "8",
+    "4",
+    "7",
+    "4"
+   ],
+   "total_income_text": [
+    "9,799",
+    "14,267",
+    "10,805",
+    "14,977",
+    "11,605"
+   ],
+   "total_income_yoy_pct": 18.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    31181,
+    31413,
+    46576,
+    46469,
+    47674
+   ],
+   "net_profit_yearly": [
+    253,
+    378,
+    340,
+    327,
+    84
+   ],
+   "operating_profit_yearly": [
+    412,
+    551,
+    420,
+    472,
+    212
+   ],
+   "op_margin_yearly_pct": [
+    1.3,
+    1.8,
+    0.9,
+    1.0,
+    0.4
+   ],
+   "revenue_cagr_4y_pct": 11.2,
+   "ttm_net_profit": 193.88,
+   "pe_ttm": 257.0
+  },
+  {
+   "symbol": "CANHLIFE",
+   "name": "Canara HSBC Life Insurance Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2349.3,
+    4272.5,
+    1267.5,
+    4347.0,
+    2511.0
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    40.8,
+    27.6,
+    34.7,
+    28.1,
+    43.0
+   ],
+   "other_income": [],
+   "total_income": [
+    2349.3,
+    4272.5,
+    1267.5,
+    4347.0,
+    2511.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.9,
+   "revenue_qoq_pct": -42.2,
+   "net_profit_yoy_pct": 5.5,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "2,349",
+    "4,273",
+    "1,268",
+    "4,347",
+    "2,511"
+   ],
+   "net_profit_text": [
+    "41",
+    "28",
+    "35",
+    "28",
+    "43"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "2,349",
+    "4,273",
+    "1,268",
+    "4,347",
+    "2,511"
+   ],
+   "total_income_yoy_pct": 6.9,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11515
+   ],
+   "net_profit_yearly": [
+    127
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": 133.57,
+   "pe_ttm": 88.81
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "6 listed companies, worth ₹8.86 lakh Cr. Revenue rose 10% in Jul–Sep 2026 and profit +19.6%; the median stock trades at 49.4× earnings and is down 17% in a year.",
+     "text": "Companies 6 4 with full data Total market value ₹8.86 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +19.6% 4 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 49.4× Companies with a profit Median 1-year move −16.9% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "New business value grew faster than sales at every large insurer, and LIC's margin rose most.",
+     "text": "5 Nov LIC : VNB i ₹6,846 Cr in Apr–Sep (+34%); VNB margin 22.3% against 17.6%; 58.77% of the industry's first-year premium i ; Jul–Sep profit +20%. Nov Life insurers' new business premium rose 26.2% to ₹42,914 Cr in October; individual policies grew 7.9%. IRDAI data 27 Oct SBI Life : VNB +19% in Apr–Sep; half-year profit ₹1,270 Cr (+17%). 15 Oct HDFC Life : APE i ₹8,245 Cr in Apr–Sep (+11%); VNB ₹2,037 Cr (+12.1%); margin 24.7% against 24.5%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that sell life insurance: protection, savings and pension policies, through agents, banks and online.",
+     "text": "LIC is state-owned and still writes more than half of all new premium. The large private insurers are bank-backed (SBI Life, HDFC Life, ICICI Life) and sell mainly through their parent banks. Profit is measured by VNB i , not by quarterly accounting profit, because a policy earns over many years. Who does what Company What it does Life Insurance Corporation Of India Largest life insurer; state-owned SBI Life Insurance Company Life insurer (SBI group) HDFC Life Insurance Company Life insurer (HDFC Bank group) ICICI Life Insurance Life insurer (ICICI group; formerly ICICI Prudential Life)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By owner Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth LIC Life Insurance Corporation Of India ₹5.12 lakh Cr +9.7% ₹12,115 Cr +20.0% Bank-backed private insurers SBI Life Insurance Company , HDFC Life Insurance Company , ICICI Life Insurance ₹3.74 lakh Cr +9.1% ₹1,445 Cr +16.3% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Insurer by insurer Insurer New sales Value of new business Profit Reported LIC 58.77% of first-year premium (Apr–Sep) ₹6,846 Cr (+34%); margin 22.3% (17.6%) Jul–Sep ₹12,115 Cr, +20% 5 Nov SBI Life Revenue +6.5% (FinLit) +19% in Apr–Sep Apr–Sep ₹1,270 Cr, +17% 27 Oct HDFC Life APE ₹8,245 Cr, +11% (Apr–Sep) ₹2,037 Cr (+12.1%); margin 24.7% (24.5%) Apr–Sep ₹1,119 Cr 15 Oct ICICI Life Revenue −2.3% (FinLit) – Jul–Sep +25.1% (FinLit) Oct Sources: company results and presentations, Jul–Sep 2026, on NSE ; FinLit where marked. ICICI Life is the renamed ICICI Prudential Life."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "New business premium rose 26.2% in October 2026, mostly group policies; individual policies grew 7.9%.",
+     "text": "Measure Latest Period What it tells you New business premium ₹42,914 Cr (+26.2%) Oct 2026 Group policies strong Individual new premium +7.9% Oct 2026 Retail sales slower LIC share of first-year premium 58.77% Apr–Sep 2026 59.41% a year earlier HDFC Life market share 16.2% Jul–Sep 2026 As HDFC Life reports it Sources: IRDAI and Life Insurance Council data; LIC (5 Nov 2026) and HDFC Life (15 Oct 2026) citing that data."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "A life insurer earns the margin built into each policy over its life, plus returns on the money it holds.",
+     "text": "VNB i . The value of new policies; protection and guaranteed savings policies carry higher margins than unit-linked ones. APE i growth. New sales, driven by bank branches and agents. Investment returns. On the policyholders' and shareholders' funds; bond yields matter. GST. Individual policies have been GST-free since 22 Sep 2025, but insurers lost tax credits on their costs, trimming margins."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a life insurer",
+     "lead": "Read VNB and its margin, then APE growth; quarterly accounting profit says little.",
+     "text": "Check What it tells you VNB margin i Profitability of new sales APE i New sales Product mix Protection and savings carry higher margins Persistency How many customers keep paying Embedded value Value of the whole book Median P/E here is 49.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "4 of 4 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 13.4% below its high and moved +4.0% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 4 of 4 11 Dec 2026 Within 10% of 52-week high 1 of 4 11 Dec 2026 Median from 52-week high −13.4% Latest price Median 3-month move +4.0% Weekly closes Value-weighted 3 months +3.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can value keep growing faster than sales? LIC's VNB rose 34% against slower premium growth.",
+     "text": "Supporting Pressuring Margins up at LIC and HDFC Life Individual sales only +7.9% in October Protection and non-par savings Lost GST credits Group business strong Bond yields after the rate rise What would answer it: VNB margins and APE in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 4 companies that reported, revenue rose 9.6% and net profit rose 19.6%. Profit grew at 4 of 4; the median company's sales grew 8.1%.",
+     "text": "Companies reported 4 of 4 Jul–Sep 2026 Revenue +9.6% ₹3,25,121 Cr combined Net profit +19.6% ₹13,560 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Life Insurance Corporation Of India ₹2,64,861 Cr +9.7% – – ₹12,115 Cr +20.0% SBI Life Insurance Company ₹24,292 Cr +6.5% – – ₹549 Cr +11.1% HDFC Life Insurance Company ₹24,225 Cr +18.6% – – ₹522 Cr +16.4% ICICI Life Insurance ₹11,743 Cr −2.3% – – ₹374 Cr +25.1% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Life Insurance Corporation Of India is the largest at ₹5.12 lakh Cr, 58% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Life Insurance Corporation Of India Largest life insurer 5,12,135 8.3× 32.7% +9.7% −6.0% SBI Life Insurance Company Life insurer (SBI group) 1,80,071 69.1× 12.9% +6.5% −9.4% HDFC Life Insurance Company Life insurer (HDFC Bank group) 1,27,270 60.8× 10.5% +18.6% −24.4% ICICI Life Insurance Life insurer (ICICI group 66,582 37.9× 12.0% −2.3% −25.8% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 8.5% (−0.57 pts in a year) and domestic institutions 11.4% (+4.07 pts); promoters hold 76.1%.",
+     "text": "Foreign institutions 8.5% −0.57 pts in a year Domestic institutions 11.4% +4.07 pts in a year Promoters 76.1% −3.59 pts in a year Over the year, foreign investors added most at Life Insurance Corporation Of India (+1.43 pts); cut most at HDFC Life Insurance Company (−6.06 pts); domestic institutions added most at HDFC Life Insurance Company (+5.94 pts). Company Promoter Change Foreign Change Domestic Change Life Insurance Corporation Of India 90.00% −6.50 pts 1.55% +1.43 pts 6.17% +4.81 pts SBI Life Insurance Company 55.31% −0.05 pts 20.68% −1.17 pts 20.07% +1.38 pts HDFC Life Insurance Company 50.53% +0.28 pts 18.75% −6.06 pts 20.54% +5.94 pts ICICI Life Insurance 74.71% +1.78 pts 9.26% −3.90 pts 10.76% +2.11 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 4 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "IRDAI regulates products and costs; the GST exemption from September 2025 changed pricing.",
+     "text": "Rule What it does Source GST on individual policies Exempt from 22 Sep 2025; insurers lost input tax credits. GST Council Expense limits Caps on management expenses and commissions. IRDAI Surrender values Minimum payouts for customers who stop paying. IRDAI Foreign ownership Up to 100% allowed since the Sabka Bima Sabki Raksha Act (Dec 2025; notified Feb 2026). DPIIT"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower individual sales, falling persistency and bond-yield swings would show first.",
+     "text": "Risk The number that would show it early Individual sales Monthly IRDAI data Persistency 13-month persistency Bond yields Embedded value Product rules IRDAI circulars"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 6 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why is LIC's margin rising? It sells more non-participating savings policies, which carry higher margins: VNB margin 22.3% against 17.6%. What share of the market does LIC have? 58.77% of first-year premium in Apr–Sep 2026. What changed with GST? Individual life policies became GST-free from 22 Sep 2025; insurers lost credits on their costs."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "IRDAI : monthly new business premium, October 2026 GST Council Company results for Jul–Sep 2026: LIC, SBI Life, HDFC Life, ICICI Life FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +9.6%, profit +19.6%. Source: FinLit. LIC margin. 22.3% against 17.6%. Source: LIC. Value. HDFC Life VNB +12.1%. Source: HDFC Life. Sales. New premium +26.2% in October. Source: IRDAI. Valuation. Median P/E 49.4×; median one-year return −16.9%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +9.6%, net profit +19.6% on a year earlier, across 4 companies.",
+     "text": "Revenue ₹3,25,121 Cr +9.6% YoY Net profit ₹13,560 Cr +19.6% YoY Profit grew at 4 of 4 Year on year In a loss 0 of 4 Jul–Sep 2026 FinLit quarterly results data. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 10.5% to 32.7%, median 12.5%; median P/B 5.46×.",
+     "text": "Company Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year Life Insurance Corporation Of India 5,12,135 8.3× 2.72× 32.7% 2.47% – −6.0% SBI Life Insurance Company 1,80,071 69.1× 8.93× 12.9% 0.15% – −9.4% HDFC Life Insurance Company 1,27,270 60.8× 6.37× 10.5% 0.36% – −24.4% ICICI Life Insurance 66,582 37.9× 4.56× 12.0% 0.36% – −25.8% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹12.57 lakh Cr of annual revenue. Life Insurance Corporation Of India sells the most (78%).",
+     "text": "LIC writes more than half of new premium; SBI Life, HDFC Life and ICICI Life lead private insurers through their parent banks. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr Life Insurance Corporation Of India 9,81,779 78.1% 57,453 5.9% 32.7% – SBI Life Insurance Company 1,12,966 9.0% 2,470 2.2% 12.9% – HDFC Life Insurance Company 98,770 7.9% 1,912 1.9% 10.5% – ICICI Life Insurance 63,420 5.0% 1,600 2.5% 12.0% – FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "New premium rose 26.2% in October: group business, protection and bank distribution drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Group business Large group policies LIC group share 70% Non-par savings Higher margins LIC margin 22.3% Bank branches Distribution HDFC Life individual sales +11%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "LIC's margin rose 4.7 points; HDFC Life's individual sales beat private insurers'.",
+     "text": "Company What management said When LIC VNB ₹6,846 Cr in Apr–Sep (+34%); margin 22.3%; individual policies sold fell 2.25% to 70.97 lakh. Results, 5 Nov 2026 HDFC Life Individual sales +11% against 10% for private insurers; Jul–Sep VNB +14.8%; lost GST credits cost about 40 basis points of margin. Results, 15 Oct 2026 SBI Life Apr–Sep profit ₹1,270 Cr (+17%); VNB +19%. Results, 27 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 5.46×, median P/E 49.4×. Lowest P/B: Life Insurance Corporation Of India (2.72×).",
+     "text": "Company P/B ROE P/E Dividend yield Life Insurance Corporation Of India 2.72× 32.7% 8.3× 2.47% SBI Life Insurance Company 8.93× 12.9% 69.1× 0.15% HDFC Life Insurance Company 6.37× 10.5% 60.8× 0.36% ICICI Life Insurance 4.56× 12.0% 37.9× 0.36% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 8.5% (−0.57 pts in a year) and domestic institutions 11.4% (+4.07 pts); promoters hold 76.1%.",
+     "text": "Over the year, foreign investors added most at Life Insurance Corporation Of India (+1.43 pts); cut most at HDFC Life Insurance Company (−6.06 pts); domestic institutions added most at HDFC Life Insurance Company (+5.94 pts). Company Promoter Change Foreign Change Domestic Change Life Insurance Corporation Of India 90.00% −6.50 pts 1.55% +1.43 pts 6.17% +4.81 pts SBI Life Insurance Company 55.31% −0.05 pts 20.68% −1.17 pts 20.07% +1.38 pts HDFC Life Insurance Company 50.53% +0.28 pts 18.75% −6.06 pts 20.54% +5.94 pts ICICI Life Insurance 74.71% +1.78 pts 9.26% −3.90 pts 10.76% +2.11 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Life Insurance Corporation Of India holds 58% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Life Insurance Corporation Of India 5,12,135 57.8% ₹9,81,779 Cr SBI Life Insurance Company 1,80,071 20.3% ₹1,12,966 Cr HDFC Life Insurance Company 1,27,270 14.4% ₹98,770 Cr ICICI Life Insurance 66,582 7.5% ₹63,420 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +4.0%; over a year −16.9%, against −10.8% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Life Insurance Corporation Of India +3.8% −0.6% −6.0% −10.9% SBI Life Insurance Company +4.0% +7.9% −9.4% −15.9% HDFC Life Insurance Company +2.0% +12.2% −24.4% −25.1% ICICI Life Insurance +5.5% 0.0% −25.8% −7.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Life Insurance Corporation Of India ₹5,12,135 Cr Largest life insurer; state-owned Jul–Sep 2026: revenue ₹2,64,861 Cr ( +9.7% ), net profit ₹12,115 Cr ( +20.0% ). P/E 8.3×, ROE 32.7%, debt/equity 0.18, 1 year −6.0% . Open the company report SBI Life Insurance Company ₹1,80,071 Cr Life insurer (SBI group) Jul–Sep 2026: revenue ₹24,292 Cr ( +6.5% ), net profit ₹549 Cr ( +11.1% ). P/E 69.1×, ROE 12.9%, debt/equity 0.36, 1 year −9.4% . Open the company report HDFC Life Insurance Company ₹1,27,270 Cr Life insurer (HDFC Bank group) Jul–Sep 2026: revenue ₹24,225 Cr ( +18.6% ), net profit ₹522 Cr ( +16.4% ). P/E 60.8×, ROE 10.5%, debt/equity 0.71, 1 year −24.4% . Open the company report ICICI Life Insurance ₹66,582 Cr Life insurer (ICICI group; formerly ICICI Prudential Life) Jul–Sep 2026: revenue ₹11,743 Cr ( −2.3% ), net profit ₹374 Cr ( +25.1% ). P/E 37.9×, ROE 12.0%, debt/equity 0.57, 1 year −25.8% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Slower individual sales, falling persistency and bond-yield swings would show first.",
+     "text": "Risk Most exposed Why Individual sales Companies here Monthly IRDAI data Persistency Companies here 13-month persistency Bond yields Companies here Embedded value Product rules Companies here IRDAI circulars"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Protection and non-par savings look strongest; unit-linked sales depend on markets.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Protection Low cover in India Pricing competition Protection APE Non-par savings Higher bond yields Rate swings VNB margin Unit-linked Equity markets Market falls ULIP share of APE Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: IRDAI monthly premium data; Oct–Dec results by 14 Feb 2027.",
+     "text": "Mid-Dec 2026 IRDAI November premium data · IRDAI New sales. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why is LIC's margin rising? It sells more non-participating savings policies, which carry higher margins: VNB margin 22.3% against 17.6%. What share of the market does LIC have? 58.77% of first-year premium in Apr–Sep 2026. What changed with GST? Individual life policies became GST-free from 22 Sep 2025; insurers lost credits on their costs."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "VNB Value of new business: the profit a life insurer expects over the life of the policies it sold in a period. VNB margin is VNB divided by APE. First-year premium Premium from policies sold in the period, before renewals. IRDAI publishes each insurer's share monthly. APE Annualised premium equivalent: new regular premiums plus a tenth of single premiums. The standard measure of new sales."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources IRDAI : monthly new business premium, October 2026 GST Council Company results for Jul–Sep 2026: LIC, SBI Life, HDFC Life, ICICI Life FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

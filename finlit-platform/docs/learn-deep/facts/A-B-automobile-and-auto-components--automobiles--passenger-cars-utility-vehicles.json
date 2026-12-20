@@ -1,0 +1,1647 @@
+{
+ "doc_id": "A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles",
+ "industry": "Automobiles",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T13:12:01+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Passenger Cars & Utility Vehicles",
+  "column": "basic_industry",
+  "value": "Passenger Cars & Utility Vehicles",
+  "industry": "Automobiles",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "not available: /api/kpis/industry/autos answered 401 (task #763 not live, or the route needs a sign-in)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 8,
+  "companies_100cr_plus": 8,
+  "total_value_cr": 1147396,
+  "total_value_text": "11,47,396",
+  "top5_share_pct": 99.3,
+  "top10_share_pct": 100.0,
+  "median_pe": 32.6,
+  "median_pb": 5.2,
+  "median_roe": 13.1,
+  "median_roce": 16.1,
+  "median_operating_margin": 10.3,
+  "median_sales_cagr": 28.6,
+  "median_profit_cagr": 44.3,
+  "median_return_1y": -16.9,
+  "median_dividend_yield": 0.6,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 32.6,
+  "with_pe_ttm": 6,
+  "rose_1y": 1,
+  "fell_1y": 6,
+  "with_return_1y": 7,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 6,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 8,
+   "revenue": [
+    181032.6,
+    192904.1,
+    235027.3,
+    225840.8,
+    232167.4
+   ],
+   "net_profit": [
+    85166.6,
+    6755.9,
+    15695.2,
+    10809.3,
+    3067.8
+   ],
+   "revenue_text": [
+    "1,81,033",
+    "1,92,904",
+    "2,35,027",
+    "2,25,841",
+    "2,32,167"
+   ],
+   "net_profit_text": [
+    "85,167",
+    "6,756",
+    "15,695",
+    "10,809",
+    "3,068"
+   ],
+   "revenue_yoy_pct": 28.2,
+   "revenue_qoq_pct": 2.8,
+   "net_profit_yoy_pct": -96.4,
+   "net_profit_qoq_pct": -71.6,
+   "op_margin_pct": [
+    8.6,
+    9.9,
+    12.6,
+    10.2,
+    9.6
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 5,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "M&M",
+   "isin": "INE101A01026",
+   "name": "Mahindra & Mahindra Ltd",
+   "market_cap": 430540.77,
+   "pe": 22.21,
+   "pb": 4.4,
+   "roe": 19.8,
+   "roce": 16.93,
+   "dividend_yield": 0.95,
+   "debt_to_equity": 1.53,
+   "sales_cagr": 21.74,
+   "profit_cagr": 56.65,
+   "operating_margin": 16.29,
+   "return_1y": -3.47,
+   "ret_3m": 13.43,
+   "ret_6m": 10.38,
+   "pct_from_high": 9.84,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "4,30,541",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ttm_net_profit": 19384.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.21,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 37.5
+  },
+  {
+   "symbol": "MARUTI",
+   "isin": "INE585B01010",
+   "name": "Maruti Suzuki India Ltd",
+   "market_cap": 426839.23,
+   "pe": 31.73,
+   "pb": 3.92,
+   "roe": 12.34,
+   "roce": 15.21,
+   "dividend_yield": 1.03,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 21.1,
+   "profit_cagr": 27.31,
+   "operating_margin": 8.21,
+   "return_1y": -16.86,
+   "ret_3m": 12.17,
+   "ret_6m": 0.68,
+   "pct_from_high": 21.85,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "4,26,839",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ttm_net_profit": 13451.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.73,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 37.2
+  },
+  {
+   "symbol": "HYUNDAI",
+   "isin": "INE0V6F01027",
+   "name": "Hyundai Motor India Ltd",
+   "market_cap": 153330.57,
+   "pe": 33.52,
+   "pb": 7.53,
+   "roe": 22.45,
+   "roce": 27.16,
+   "dividend_yield": 1.11,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 4.82,
+   "profit_cagr": 4.87,
+   "operating_margin": 8.28,
+   "return_1y": -17.57,
+   "ret_3m": -14.57,
+   "ret_6m": -4.53,
+   "pct_from_high": 20.31,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "1,53,331",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ttm_net_profit": 4574.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 33.52,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.4
+  },
+  {
+   "symbol": "TMPV",
+   "isin": "INE155A01022",
+   "name": "Tata Motors Passenger Vehicles Ltd",
+   "market_cap": 94689.73,
+   "pe": null,
+   "pb": 0.9,
+   "roe": -1.46,
+   "roce": 0.21,
+   "dividend_yield": 1.17,
+   "debt_to_equity": 0.76,
+   "sales_cagr": 6.08,
+   "profit_cagr": null,
+   "operating_margin": 2.35,
+   "return_1y": -25.65,
+   "ret_3m": -15.37,
+   "ret_6m": -29.49,
+   "pct_from_high": 37.02,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "94,690",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ttm_net_profit": -2459.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.3
+  },
+  {
+   "symbol": "FORCEMOT",
+   "isin": "INE451A01017",
+   "name": "Force Motors LTD",
+   "market_cap": 33399.19,
+   "pe": 27.95,
+   "pb": 7.2,
+   "roe": 25.77,
+   "roce": 32.38,
+   "dividend_yield": 0.2,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 35.43,
+   "profit_cagr": null,
+   "operating_margin": 13.63,
+   "return_1y": 46.49,
+   "ret_3m": 44.95,
+   "ret_6m": 35.83,
+   "pct_from_high": 4.3,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "33,399",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ttm_net_profit": 1195.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.95,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.9
+  },
+  {
+   "symbol": "OLECTRA",
+   "isin": "INE260D01016",
+   "name": "Olectra Greentech Ltd",
+   "market_cap": 7748.42,
+   "pe": 42.79,
+   "pb": 5.95,
+   "roe": 13.91,
+   "roce": 21.41,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.21,
+   "sales_cagr": 52.39,
+   "profit_cagr": 85.53,
+   "operating_margin": 12.38,
+   "return_1y": -16.75,
+   "ret_3m": -21.25,
+   "ret_6m": -34.74,
+   "pct_from_high": 39.33,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "7,748",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ttm_net_profit": 181.09,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 42.79,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "MERCURYEV",
+   "isin": "INE763M01028",
+   "name": "Mercury Ev-Tech Ltd",
+   "market_cap": 582.65,
+   "pe": 134.26,
+   "pb": 2.09,
+   "roe": 1.56,
+   "roce": 2.81,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 85.08,
+   "profit_cagr": 44.34,
+   "operating_margin": 7.48,
+   "return_1y": null,
+   "ret_3m": -24.27,
+   "ret_6m": -3.34,
+   "pct_from_high": 31.84,
+   "sector": "Automobile and Auto Components",
+   "market_cap_text": "583",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ttm_net_profit": 4.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 132.42,
+   "pe_stored_vs_ttm_pct": 1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "HINDMOTORS",
+   "isin": "INE253A01025",
+   "name": "Hindustan Motors Ltd",
+   "market_cap": 265.42,
+   "pe": null,
+   "pb": 7.86,
+   "roe": -11.55,
+   "roce": -11.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 59.98,
+   "profit_cagr": null,
+   "operating_margin": 56.24,
+   "return_1y": -27.33,
+   "ret_3m": -8.34,
+   "ret_6m": -27.8,
+   "pct_from_high": 41.92,
+   "sector": "Passenger Cars & Utility Vehicles",
+   "market_cap_text": "265",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ttm_net_profit": -3.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "M&M",
+   "name": "Mahindra & Mahindra Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    46105.7,
+    52099.8,
+    54981.9,
+    58187.6,
+    57553.1
+   ],
+   "operating_profit": [
+    8929.1,
+    10106.5,
+    9716.4,
+    10565.0,
+    10221.5
+   ],
+   "net_profit": [
+    3673.3,
+    4674.6,
+    4667.6,
+    5454.5,
+    4587.9
+   ],
+   "other_income": [
+    675.5,
+    858.5,
+    994.8,
+    1016.0,
+    1187.0
+   ],
+   "total_income": [
+    46781.2,
+    52958.3,
+    55976.8,
+    59203.6,
+    58740.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.8,
+   "revenue_qoq_pct": -1.1,
+   "net_profit_yoy_pct": 24.9,
+   "op_margin_pct": [
+    19.4,
+    19.4,
+    17.7,
+    18.2,
+    17.8
+   ],
+   "revenue_text": [
+    "46,106",
+    "52,100",
+    "54,982",
+    "58,188",
+    "57,553"
+   ],
+   "net_profit_text": [
+    "3,673",
+    "4,675",
+    "4,668",
+    "5,455",
+    "4,588"
+   ],
+   "other_income_text": [
+    "676",
+    "859",
+    "995",
+    "1,016",
+    "1,187"
+   ],
+   "total_income_text": [
+    "46,781",
+    "52,958",
+    "55,977",
+    "59,204",
+    "58,740"
+   ],
+   "total_income_yoy_pct": 25.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    90171,
+    121269,
+    139078,
+    159211,
+    198639
+   ],
+   "net_profit_yearly": [
+    6577,
+    10282,
+    11269,
+    12929,
+    17099
+   ],
+   "operating_profit_yearly": [
+    14683,
+    20285,
+    24892,
+    30518,
+    36980
+   ],
+   "op_margin_yearly_pct": [
+    16.3,
+    16.7,
+    17.9,
+    19.2,
+    18.6
+   ],
+   "revenue_cagr_4y_pct": 21.8,
+   "ttm_net_profit": 19384.63,
+   "pe_ttm": 22.21
+  },
+  {
+   "symbol": "MARUTI",
+   "name": "Maruti Suzuki India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    42344.2,
+    49904.1,
+    52462.5,
+    52469.8,
+    53355.5
+   ],
+   "operating_profit": [
+    5086.0,
+    5573.1,
+    6158.3,
+    4313.3,
+    4764.1
+   ],
+   "net_profit": [
+    3349.0,
+    3879.1,
+    3659.0,
+    3446.9,
+    2466.1
+   ],
+   "other_income": [
+    946.2,
+    1055.1,
+    483.9,
+    1874.0,
+    413.6
+   ],
+   "total_income": [
+    43290.4,
+    50959.2,
+    52946.4,
+    54343.8,
+    53769.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.0,
+   "revenue_qoq_pct": 1.7,
+   "net_profit_yoy_pct": -26.4,
+   "op_margin_pct": [
+    12.0,
+    11.2,
+    11.7,
+    8.2,
+    8.9
+   ],
+   "revenue_text": [
+    "42,344",
+    "49,904",
+    "52,462",
+    "52,470",
+    "53,356"
+   ],
+   "net_profit_text": [
+    "3,349",
+    "3,879",
+    "3,659",
+    "3,447",
+    "2,466"
+   ],
+   "other_income_text": [
+    "946",
+    "1,055",
+    "484",
+    "1,874",
+    "414"
+   ],
+   "total_income_text": [
+    "43,290",
+    "50,959",
+    "52,946",
+    "54,344",
+    "53,769"
+   ],
+   "total_income_yoy_pct": 24.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    88330,
+    117571,
+    141858,
+    152913,
+    183316
+   ],
+   "net_profit_yearly": [
+    3880,
+    8211,
+    13488,
+    14500,
+    14680
+   ],
+   "operating_profit_yearly": [
+    5706,
+    11018,
+    18526,
+    20156,
+    21456
+   ],
+   "op_margin_yearly_pct": [
+    6.5,
+    9.4,
+    13.1,
+    13.2,
+    11.7
+   ],
+   "revenue_cagr_4y_pct": 20.0,
+   "ttm_net_profit": 13451.1,
+   "pe_ttm": 31.73
+  },
+  {
+   "symbol": "HYUNDAI",
+   "name": "Hyundai Motor India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    17460.8,
+    17973.5,
+    18916.2,
+    16334.6,
+    20696.1
+   ],
+   "operating_profit": [
+    2428.9,
+    2018.3,
+    1966.0,
+    1511.7,
+    1974.5
+   ],
+   "net_profit": [
+    1572.3,
+    1234.4,
+    1255.6,
+    888.6,
+    1196.2
+   ],
+   "other_income": [
+    231.2,
+    243.7,
+    259.4,
+    274.4,
+    224.0
+   ],
+   "total_income": [
+    17692.0,
+    18217.1,
+    19175.5,
+    16609.0,
+    20920.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.5,
+   "revenue_qoq_pct": 26.7,
+   "net_profit_yoy_pct": -23.9,
+   "op_margin_pct": [
+    13.9,
+    11.2,
+    10.4,
+    9.3,
+    9.5
+   ],
+   "revenue_text": [
+    "17,461",
+    "17,973",
+    "18,916",
+    "16,335",
+    "20,696"
+   ],
+   "net_profit_text": [
+    "1,572",
+    "1,234",
+    "1,256",
+    "889",
+    "1,196"
+   ],
+   "other_income_text": [
+    "231",
+    "244",
+    "259",
+    "274",
+    "224"
+   ],
+   "total_income_text": [
+    "17,692",
+    "18,217",
+    "19,176",
+    "16,609",
+    "20,920"
+   ],
+   "total_income_yoy_pct": 18.2,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    61437,
+    71302,
+    69193,
+    70763
+   ],
+   "net_profit_yearly": [
+    4709,
+    6060,
+    5640,
+    5432
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    8954,
+    8598
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    12.9,
+    12.2
+   ],
+   "ttm_net_profit": 4574.81,
+   "pe_ttm": 33.52
+  },
+  {
+   "symbol": "TMPV",
+   "name": "Tata Motors Passenger Vehicles Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    72349.0,
+    70108.0,
+    105447.0,
+    95799.0,
+    96920.0
+   ],
+   "operating_profit": [
+    -1404.0,
+    879.0,
+    11259.0,
+    6176.0,
+    4866.0
+   ],
+   "net_profit": [
+    76170.0,
+    -3486.0,
+    5783.0,
+    775.0,
+    -5531.0
+   ],
+   "other_income": [
+    1461.0,
+    1467.0,
+    1633.0,
+    1129.0,
+    1281.0
+   ],
+   "total_income": [
+    73810.0,
+    71575.0,
+    107080.0,
+    96928.0,
+    98201.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.0,
+   "revenue_qoq_pct": 1.2,
+   "net_profit_yoy_pct": -107.3,
+   "op_margin_pct": [
+    -1.9,
+    1.3,
+    10.7,
+    6.4,
+    5.0
+   ],
+   "revenue_text": [
+    "72,349",
+    "70,108",
+    "1,05,447",
+    "95,799",
+    "96,920"
+   ],
+   "net_profit_text": [
+    "76,170",
+    "−3,486",
+    "5,783",
+    "775",
+    "−5,531"
+   ],
+   "other_income_text": [
+    "1,461",
+    "1,467",
+    "1,633",
+    "1,129",
+    "1,281"
+   ],
+   "total_income_text": [
+    "73,810",
+    "71,575",
+    "1,07,080",
+    "96,928",
+    "98,201"
+   ],
+   "total_income_yoy_pct": 33.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    278454,
+    345967,
+    437928,
+    439695,
+    335582
+   ],
+   "net_profit_yearly": [
+    -11441,
+    2414,
+    31399,
+    27830,
+    82390
+   ],
+   "operating_profit_yearly": [
+    24720,
+    31920,
+    59538,
+    56138,
+    18897
+   ],
+   "op_margin_yearly_pct": [
+    8.9,
+    9.2,
+    13.6,
+    12.8,
+    5.6
+   ],
+   "revenue_cagr_4y_pct": 4.8,
+   "ttm_net_profit": -2459.0,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "FORCEMOT",
+   "name": "Force Motors LTD",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2081.4,
+    2128.6,
+    2549.8,
+    2440.0,
+    2924.7
+   ],
+   "operating_profit": [
+    362.8,
+    374.0,
+    414.3,
+    327.8,
+    433.6
+   ],
+   "net_profit": [
+    350.7,
+    406.1,
+    278.5,
+    216.6,
+    293.9
+   ],
+   "other_income": [
+    24.5,
+    27.1,
+    33.9,
+    38.1,
+    42.8
+   ],
+   "total_income": [
+    2105.9,
+    2155.6,
+    2583.7,
+    2478.1,
+    2967.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 40.5,
+   "revenue_qoq_pct": 19.9,
+   "net_profit_yoy_pct": -16.2,
+   "op_margin_pct": [
+    17.4,
+    17.6,
+    16.2,
+    13.4,
+    14.8
+   ],
+   "revenue_text": [
+    "2,081",
+    "2,129",
+    "2,550",
+    "2,440",
+    "2,925"
+   ],
+   "net_profit_text": [
+    "351",
+    "406",
+    "279",
+    "217",
+    "294"
+   ],
+   "other_income_text": [
+    "24",
+    "27",
+    "34",
+    "38",
+    "43"
+   ],
+   "total_income_text": [
+    "2,106",
+    "2,156",
+    "2,584",
+    "2,478",
+    "2,967"
+   ],
+   "total_income_yoy_pct": 40.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3240,
+    5029,
+    6992,
+    8072,
+    9057
+   ],
+   "net_profit_yearly": [
+    -91,
+    134,
+    388,
+    801,
+    1212
+   ],
+   "operating_profit_yearly": [
+    67,
+    330,
+    909,
+    1093,
+    1483
+   ],
+   "op_margin_yearly_pct": [
+    2.1,
+    6.6,
+    13.0,
+    13.5,
+    16.4
+   ],
+   "revenue_cagr_4y_pct": 29.3,
+   "ttm_net_profit": 1195.07,
+   "pe_ttm": 27.95
+  },
+  {
+   "symbol": "OLECTRA",
+   "name": "Olectra Greentech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    656.6,
+    663.6,
+    644.7,
+    575.5,
+    687.0
+   ],
+   "operating_profit": [
+    89.2,
+    93.2,
+    99.6,
+    68.2,
+    91.8
+   ],
+   "net_profit": [
+    49.5,
+    46.7,
+    55.5,
+    25.9,
+    52.9
+   ],
+   "other_income": [
+    4.3,
+    3.5,
+    1.2,
+    2.1,
+    15.0
+   ],
+   "total_income": [
+    661.0,
+    667.1,
+    645.9,
+    577.6,
+    702.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.6,
+   "revenue_qoq_pct": 19.4,
+   "net_profit_yoy_pct": 6.8,
+   "op_margin_pct": [
+    13.6,
+    14.0,
+    15.5,
+    11.9,
+    13.4
+   ],
+   "revenue_text": [
+    "657",
+    "664",
+    "645",
+    "576",
+    "687"
+   ],
+   "net_profit_text": [
+    "50",
+    "47",
+    "56",
+    "26",
+    "53"
+   ],
+   "other_income_text": [
+    "4",
+    "4",
+    "1",
+    "2",
+    "15"
+   ],
+   "total_income_text": [
+    "661",
+    "667",
+    "646",
+    "578",
+    "702"
+   ],
+   "total_income_yoy_pct": 6.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    593,
+    1091,
+    1154,
+    1802,
+    2312
+   ],
+   "net_profit_yearly": [
+    35,
+    66,
+    77,
+    139,
+    177
+   ],
+   "operating_profit_yearly": [
+    85,
+    141,
+    166,
+    261,
+    330
+   ],
+   "op_margin_yearly_pct": [
+    14.3,
+    13.0,
+    14.4,
+    14.5,
+    14.3
+   ],
+   "revenue_cagr_4y_pct": 40.5,
+   "ttm_net_profit": 181.09,
+   "pe_ttm": 42.79
+  },
+  {
+   "symbol": "MERCURYEV",
+   "name": "Mercury Ev-Tech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    34.0,
+    25.3,
+    20.2,
+    33.4,
+    30.1
+   ],
+   "operating_profit": [
+    3.0,
+    2.4,
+    -2.3,
+    3.3,
+    6.4
+   ],
+   "net_profit": [
+    1.8,
+    0.9,
+    0.3,
+    1.6,
+    1.6
+   ],
+   "other_income": [
+    0.6,
+    0.0,
+    4.7,
+    0.4,
+    0.2
+   ],
+   "total_income": [
+    34.6,
+    25.3,
+    24.9,
+    33.7,
+    30.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -11.5,
+   "revenue_qoq_pct": -9.9,
+   "net_profit_yoy_pct": -15.2,
+   "op_margin_pct": [
+    8.9,
+    9.5,
+    -11.6,
+    9.8,
+    21.2
+   ],
+   "revenue_text": [
+    "34",
+    "25",
+    "20",
+    "33",
+    "30"
+   ],
+   "net_profit_text": [
+    "2",
+    "1",
+    "0",
+    "2",
+    "2"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "5",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "35",
+    "25",
+    "25",
+    "34",
+    "30"
+   ],
+   "total_income_yoy_pct": -12.6,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16,
+    22,
+    90,
+    102
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    7,
+    4
+   ],
+   "operating_profit_yearly": [
+    2,
+    3,
+    8,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    10.2,
+    13.2,
+    9.0,
+    5.1
+   ],
+   "ttm_net_profit": 4.4,
+   "pe_ttm": 132.42
+  },
+  {
+   "symbol": "HINDMOTORS",
+   "name": "Hindustan Motors Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.9,
+    1.2,
+    5.0,
+    0.9,
+    0.9
+   ],
+   "operating_profit": [
+    -0.8,
+    -1.1,
+    -1.1,
+    -0.7,
+    -0.6
+   ],
+   "net_profit": [
+    0.0,
+    0.1,
+    -4.3,
+    0.2,
+    0.2
+   ],
+   "other_income": [
+    0.9,
+    1.2,
+    5.0,
+    0.9,
+    0.9
+   ],
+   "total_income": [
+    0.9,
+    1.2,
+    5.0,
+    0.9,
+    0.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.0,
+   "revenue_qoq_pct": 1.1,
+   "net_profit_yoy_pct": 450.0,
+   "op_margin_pct": [
+    -81.1,
+    -94.0,
+    -22.2,
+    -71.3,
+    -67.4
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "5",
+    "1",
+    "1"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "−4",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "5",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "5",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": 0.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15,
+    4,
+    3,
+    2,
+    12
+   ],
+   "net_profit_yearly": [
+    19,
+    0,
+    25,
+    16,
+    0
+   ],
+   "operating_profit_yearly": [
+    -7,
+    -5,
+    -1,
+    -3,
+    -4
+   ],
+   "op_margin_yearly_pct": [
+    -45.5,
+    -135.9,
+    -36.0,
+    -139.1,
+    -31.8
+   ],
+   "revenue_cagr_4y_pct": -4.2,
+   "ttm_net_profit": -3.78,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "8 listed companies, worth ₹11.51 lakh Cr. Revenue rose 25% in Jul–Sep 2026 and profit −4.5%; the median stock trades at 29.0× earnings and is down 15% in a year.",
+     "text": "Companies 8 5 with full data Total market value ₹11.51 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −4.5% 4 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 29.0× Companies with a profit Median 1-year move −14.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Car sales rose 10.5% in November, but every large maker's margin fell in Jul–Sep on commodity costs.",
+     "text": "8 Dec November registrations i : cars and SUVs 4,73,673 (+10.7%); Maruti's retail share rose to 40.2%. FADA 1 Dec November dispatches i : Maruti 1,89,123 (+10.6%), Tata Motors PV 60,358 (+5%; electric cars doubled to 15,892), Mahindra 56,424 (flat), Hyundai 51,850 (+3%). 5 Nov Mahindra : SUVs 1.83 lakh in Jul–Sep (+26%); SUV revenue market share i 24.3%; standalone auto margin 7.7%, down 1.2 points. 27–28 Oct Maruti profit −26% and Hyundai −24%, both on commodity costs; Hyundai's operating margin 9.5% against 13.9%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make and sell cars and utility vehicles (SUVs and vans) in India, plus some exports.",
+     "text": "Maruti Suzuki sells about two in five cars in India. Mahindra sells only SUVs and pickups and leads by revenue share i ; Hyundai and Tata Motors follow. Tata Motors Passenger Vehicles also owns Jaguar Land Rover, so its results move with the UK luxury business. Force Motors makes vans and SUVs. Kia and Toyota are big sellers but not listed in India. Who does what Company What it does Maruti Suzuki India Largest carmaker (Suzuki group) Mahindra & Mahindra SUVs, pickups, tractors Hyundai Motor India Cars and SUVs (Hyundai Korea) Tata Motors Passenger Vehicles Cars, EVs and Jaguar Land Rover Force Motors LTD Vans and SUVs"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By maker Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Maruti Suzuki Maruti Suzuki India ₹4.32 lakh Cr +26.0% ₹2,466 Cr −26.4% SUV-led makers Mahindra & Mahindra , Force Motors LTD ₹4.63 lakh Cr +25.5% ₹4,882 Cr +21.3% Hyundai Hyundai Motor India ₹1.58 lakh Cr +18.5% ₹1,196 Cr −23.9% Tata Motors PV (with JLR) Tata Motors Passenger Vehicles ₹0.98 lakh Cr – Loss ₹5,531 Cr Loss Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Maker by maker Maker November 2026 dispatches Change Jul–Sep 2026 Reported Maruti Suzuki 1,89,123 (domestic) +10.6% Revenue +26%; profit −26% on commodity costs 27 Oct Tata Motors PV 60,358 (domestic) +5% Loss ₹5,531 Cr after JLR charges 13 Nov Mahindra 56,424 SUVs +0.2% SUVs +26%; group profit +25% 5 Nov Hyundai 51,850 (domestic); 18,700 exported +3%; exports +13% Profit −24%; margin 9.5% (13.9%) 28 Oct Sources: company monthly sales releases, 1 Dec 2026; Jul–Sep 2026 results on NSE . Dispatches are factory-to-dealer."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Car and SUV registrations rose 10.7% in November 2026 to 4.74 lakh; factory dispatches rose about 10.5%.",
+     "text": "Measure Latest Period What it tells you Registrations i 4,73,673 (+10.7%) Nov 2026 What buyers bought Maruti retail share 40.2% Nov 2026 Up from 38.5% Dispatches i , October 5.19 lakh (+12.4%) Oct 2026 Record month Tata electric cars 15,892 Nov 2026 About one in four Tata cars Sources: FADA (8 Dec 2026); SIAM (13 Nov 2026); company releases (1 Dec 2026)."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Carmakers earn on volume, model mix and pricing, minus steel, aluminium and other materials. Operating margin was 12.9% against 15.6%.",
+     "text": "Volume. Small cars got cheaper after the September 2025 GST cut; SUVs keep growing. Mix. SUVs earn more per vehicle, which is why Mahindra leads by revenue share i . Materials. Steel, aluminium, copper and rubber rose with the West Asia conflict; margins fell at every large maker. Rules. CAFE i fuel-economy targets push makers to sell electric and hybrid cars."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a carmaker",
+     "lead": "Read registrations against dispatches, then margins; dispatches running ahead of registrations fill dealer lots.",
+     "text": "Check What it tells you Registrations i Real demand Dispatches i Factory output Dealer stock days i Too much stock Operating margin Pricing against material costs EV share Readiness for CAFE rules Median P/E here is 29.0×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "3 of 5 stocks are above their 50-day average and 2 trade within 10% of their 52-week high; the median stock is 17.7% below its high and moved +8.6% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 3 of 5 11 Dec 2026 Within 10% of 52-week high 2 of 5 11 Dec 2026 Median from 52-week high −17.7% Latest price Median 3-month move +8.6% Weekly closes Value-weighted 3 months +4.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will price rises restore margins? Revenue rose 24.6% but profit fell 4.5% (without Tata Motors PV) as materials cost more.",
+     "text": "Supporting Pressuring Registrations +10.7% in November Materials linked to the West Asia conflict Price rises (Tata's third of 2026 from 1 Dec) Mahindra flat in November SUV mix JLR losses at Tata Motors PV What would answer it: margins in the Oct–Dec results and December registrations."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 4 companies that reported, revenue rose 24.6% and net profit fell 4.5%. Profit grew at 1 of 4; the median company's sales grew 25.4%.",
+     "text": "Companies reported 4 of 5 Jul–Sep 2026 Revenue +24.6% ₹1,34,529 Cr combined Operating profit +3.5% Margin 12.9% (was 15.6%) Net profit −4.5% ₹8,544 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Maruti Suzuki India ₹53,356 Cr +26.0% −6.3% 8.9% ₹2,466 Cr −26.4% Mahindra & Mahindra ₹57,553 Cr +24.8% +14.5% 17.8% ₹4,588 Cr +24.9% Hyundai Motor India ₹20,696 Cr +18.5% −18.7% 9.5% ₹1,196 Cr −23.9% Tata Motors Passenger Vehicles ₹96,920 Cr +34.0% +446.6% 5.0% ₹−5,531 Cr −107.3% Force Motors LTD ₹2,925 Cr +40.5% +19.5% 14.8% ₹294 Cr −16.2% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 5 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. Also left out, because one quarter's profit was larger than half the company's market value (a one-off or a data error): Tata Motors Passenger Vehicles Ltd. Tata Motors Passenger Vehicles is left out of the profit totals: a year earlier it booked a one-off ₹76,170 Cr gain from the demerger, and this quarter ₹6,738 Cr of charges at JLR."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Maruti Suzuki India is the largest at ₹4.32 lakh Cr, 38% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Maruti Suzuki India Largest carmaker (Suzuki group) 4,31,989 31.6× 12.3% +26.0% −14.6% Mahindra & Mahindra SUVs, pickups, tractors 4,30,671 21.6× 19.8% +24.8% −5.7% Hyundai Motor India Cars and SUVs (Hyundai Korea) 1,58,324 34.4× 22.4% +18.5% −14.7% Tata Motors Passenger Vehicles Cars, EVs and Jaguar Land Rover 98,060 – -1.5% +34.0% −26.3% Force Motors LTD Vans and SUVs 32,157 26.3× 25.8% +40.5% +40.7% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 5 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 19.1% (−3.83 pts in a year) and domestic institutions 25.6% (+3.30 pts); promoters hold 45.6%.",
+     "text": "Foreign institutions 19.1% −3.83 pts in a year Domestic institutions 25.6% +3.30 pts in a year Promoters 45.6% +0.14 pts in a year Over the year, cut most at Mahindra & Mahindra (−4.69 pts); domestic institutions added most at Mahindra & Mahindra (+4.28 pts). Company Promoter Change Foreign Change Domestic Change Maruti Suzuki India 58.72% +0.44 pts 12.42% −3.36 pts 25.41% +2.78 pts Mahindra & Mahindra 18.39% −0.04 pts 33.35% −4.69 pts 34.24% +4.28 pts Hyundai Motor India 82.50% 0.00 pts 3.19% −4.16 pts 11.90% +4.16 pts Tata Motors Passenger Vehicles 42.50% −0.07 pts 15.32% −1.81 pts 17.92% +0.64 pts Force Motors LTD 61.63% 0.00 pts 7.09% −3.18 pts 2.49% +1.01 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 5 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "GST rates and fuel-economy rules shape what sells; EVs get support.",
+     "text": "Rule What it does Source GST on cars Cut for small cars from 22 Sep 2025. GST Council CAFE III i Tighter fuel-economy targets from April 2027 (notified 29 Sep 2026). Ministry of Power EV support Incentives and lower GST on electric cars. Ministry of Heavy Industries"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Material costs, a demand slowdown after the festive season and JLR would show first.",
+     "text": "Risk The number that would show it early Material costs Operating margin Post-festive slowdown December and January registrations Dealer overstocking FADA stock days JLR Tata Motors PV margin guidance (2–3%)"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 8 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "4 short answers, each taken from a section above.",
+     "text": "Who sells the most cars? Maruti Suzuki: 40.2% of registrations in November 2026. Why did profits fall when sales rose? Steel, aluminium and other materials cost more; Maruti and Hyundai both cited commodity costs. Why is Tata Motors PV left out of totals? Its year-ago profit held a one-off demerger gain, and this quarter it booked JLR charges. How fast are electric cars growing? Tata's electric car dispatches doubled to 15,892 in November."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "FADA : November 2026 retail data (8 Dec 2026) SIAM : October 2026 data Ministry of Power : CAFE III (29 Sep 2026) Company monthly sales (1 Dec 2026) and Jul–Sep 2026 results: Maruti Suzuki, Mahindra, Hyundai, Tata Motors PV FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +24.6%, profit −4.5%. Source: FinLit. November. Registrations +10.7%. Source: FADA. Margins. Hyundai 9.5% against 13.9%. Source: Hyundai. Electric. Tata EVs 15,892 in November. Source: Tata Motors. Valuation. Median P/E 29.0×; median one-year return −14.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +24.6%, operating profit +3.5%, net profit −4.5% on a year earlier, across 4 companies; operating margin 12.9% against 15.6%.",
+     "text": "Revenue ₹1,34,529 Cr +24.6% YoY Operating profit ₹17,394 Cr +3.5% YoY Operating margin 12.9% was 15.6% Net profit ₹8,544 Cr −4.5% YoY Profit grew at 1 of 4 Year on year In a loss 0 of 4 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +3.9% and operating profit +4.0%. FinLit quarterly results data. Figures cover 5 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 5 companies side by side. ROE runs from -1.5% to 25.8%, median 19.8%; median P/E 29.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Maruti Suzuki India 4,31,989 31.6× 3.90× 17.5× 12.3% 15.2% 0.00 11.7% 21.1% −14.6% Mahindra & Mahindra 4,30,671 21.6× 4.27× 12.5× 19.8% 16.9% 1.53 18.6% 21.7% −5.7% Hyundai Motor India 1,58,324 34.4× 7.72× 17.8× 22.4% 27.2% 0.03 12.2% – −14.7% Tata Motors Passenger Vehicles 98,060 – 0.91× 7.1× -1.5% 0.2% 0.76 5.6% 6.1% −26.3% Force Motors LTD 32,157 26.3× 6.78× 16.5× 25.8% 32.4% 0.00 16.4% 35.4% +40.7% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 5 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹7.97 lakh Cr of annual revenue. Tata Motors Passenger Vehicles sells the most (42%).",
+     "text": "Maruti leads by units; Mahindra leads SUVs by revenue share (24.3%); Tata Motors and Hyundai compete for second place by units. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Tata Motors Passenger Vehicles 3,35,582 42.1% −1,632 -0.5% 0.2% 6.1% Mahindra & Mahindra 1,98,639 24.9% 17,099 8.6% 16.9% 21.7% Maruti Suzuki India 1,83,316 23.0% 14,680 8.0% 15.2% 21.1% Hyundai Motor India 70,763 8.9% 5,432 7.7% 27.2% – Force Motors LTD 9,057 1.1% 1,212 13.4% 32.4% 35.4% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 5 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 5 companies with a figure hold more cash than debt; median debt is 0.03× equity. Most stretched: Mahindra & Mahindra, with net debt 3.4× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Maruti Suzuki India 0.00× 0.0× 15.2% 12.3% Mahindra & Mahindra 1.53× 3.4× 16.9% 19.8% Hyundai Motor India 0.03× Net cash 27.2% 22.4% Tata Motors Passenger Vehicles 0.76× 2.5× 0.2% -1.5% Force Motors LTD 0.00× Net cash 32.4% 25.8% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 5 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Registrations rose 10.7% in November: SUVs, the GST cut and electric cars drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far SUVs Higher value per vehicle Mahindra SUVs +26% GST cut on small cars Cheaper entry cars Maruti +10.6% in November Electric cars New demand; CAFE Tata EVs doubled Exports Extra volume Hyundai exports +13%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Hyundai and Maruti blamed commodity costs; Mahindra kept SUVs growing.",
+     "text": "Company What management said When Maruti Suzuki Revenue ₹53,355 Cr (+26%) on record sales of 6.97 lakh vehicles (+26.5%); profit ₹2,466 Cr (−26%), on commodity costs it linked to the West Asia conflict and losses on its investments. Results, 27 Oct 2026 Hyundai Motor India Record revenue ₹20,696 Cr (+18.5%); profit ₹1,196 Cr (−24%); operating margin 9.5% against 13.9% on commodity costs. Results, 28 Oct 2026 Mahindra Auto volumes 3.31 lakh (+26%) including SUVs 1.83 lakh; SUV revenue share 24.3%; electric SUV revenue share 30.1%; standalone auto margin 7.7%. Results, 5 Nov 2026 Tata Motors Passenger Vehicles Revenue ₹96,920 Cr (+34%); loss ₹5,531 Cr after ₹6,738 Cr of exceptional charges (JLR job cuts and write-downs). A year earlier, profit of ₹76,170 Cr included a one-off gain from the demerger. JLR cut its FY27 margin guidance to 2–3%. Results, 13 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 29.0×, median P/B 4.27×, median EV/EBITDA 16.5×. Lowest P/B: Tata Motors Passenger Vehicles (0.91×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Maruti Suzuki India 31.6× 3.90× 17.5× 1.02% Mahindra & Mahindra 21.6× 4.27× 12.5× 0.95% Hyundai Motor India 34.4× 7.72× 17.8× 1.07% Tata Motors Passenger Vehicles – 0.91× 7.1× 1.12% Force Motors LTD 26.3× 6.78× 16.5× 0.21% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 19.1% (−3.83 pts in a year) and domestic institutions 25.6% (+3.30 pts); promoters hold 45.6%.",
+     "text": "Over the year, cut most at Mahindra & Mahindra (−4.69 pts); domestic institutions added most at Mahindra & Mahindra (+4.28 pts). Company Promoter Change Foreign Change Domestic Change Maruti Suzuki India 58.72% +0.44 pts 12.42% −3.36 pts 25.41% +2.78 pts Mahindra & Mahindra 18.39% −0.04 pts 33.35% −4.69 pts 34.24% +4.28 pts Hyundai Motor India 82.50% 0.00 pts 3.19% −4.16 pts 11.90% +4.16 pts Tata Motors Passenger Vehicles 42.50% −0.07 pts 15.32% −1.81 pts 17.92% +0.64 pts Force Motors LTD 61.63% 0.00 pts 7.09% −3.18 pts 2.49% +1.01 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "5 companies; Maruti Suzuki India holds 38% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Maruti Suzuki India 4,31,989 37.5% ₹1,83,316 Cr Mahindra & Mahindra 4,30,671 37.4% ₹1,98,639 Cr Hyundai Motor India 1,58,324 13.8% ₹70,763 Cr Tata Motors Passenger Vehicles 98,060 8.5% ₹3,35,582 Cr Force Motors LTD 32,157 2.8% ₹9,057 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 5 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +8.6%; over a year −14.6%, against −10.7% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Maruti Suzuki India +5.8% +8.6% −14.6% −20.9% Mahindra & Mahindra +4.0% +9.6% −5.7% −9.8% Hyundai Motor India −9.2% −12.6% −14.7% −17.7% Tata Motors Passenger Vehicles −10.7% −15.1% −26.3% −34.8% Force Motors LTD +27.8% +38.7% +40.7% −7.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 5 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Maruti Suzuki India ₹4,31,989 Cr Largest carmaker (Suzuki group) Jul–Sep 2026: revenue ₹53,356 Cr ( +26.0% ), operating profit ₹4,764 Cr ( −6.3% ), net profit ₹2,466 Cr ( −26.4% ). P/E 31.6×, ROE 12.3%, debt/equity 0.00, 1 year −14.6% . Open the company report Mahindra & Mahindra ₹4,30,671 Cr SUVs, pickups, tractors Jul–Sep 2026: revenue ₹57,553 Cr ( +24.8% ), operating profit ₹10,221 Cr ( +14.5% ), net profit ₹4,588 Cr ( +24.9% ). P/E 21.6×, ROE 19.8%, debt/equity 1.53, 1 year −5.7% . Open the company report Hyundai Motor India ₹1,58,324 Cr Cars and SUVs (Hyundai Korea) Jul–Sep 2026: revenue ₹20,696 Cr ( +18.5% ), operating profit ₹1,974 Cr ( −18.7% ), net profit ₹1,196 Cr ( −23.9% ). P/E 34.4×, ROE 22.4%, debt/equity 0.03, 1 year −14.7% . Open the company report Tata Motors Passenger Vehicles ₹98,060 Cr Cars, EVs and Jaguar Land Rover Jul–Sep 2026: revenue ₹96,920 Cr ( +34.0% ), operating profit ₹4,866 Cr ( +446.6% ), net profit ₹−5,531 Cr ( −107.3% ). P/E –, ROE -1.5%, debt/equity 0.76, 1 year −26.3% . Open the company report Force Motors LTD ₹32,157 Cr Vans and SUVs Jul–Sep 2026: revenue ₹2,925 Cr ( +40.5% ), operating profit ₹434 Cr ( +19.5% ), net profit ₹294 Cr ( −16.2% ). P/E 26.3×, ROE 25.8%, debt/equity 0.00, 1 year +40.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Material costs, a demand slowdown after the festive season and JLR would show first.",
+     "text": "Risk Most exposed Why Material costs Companies here Operating margin Post-festive slowdown Companies here December and January registrations Dealer overstocking Companies here FADA stock days JLR Companies here Tata Motors PV margin guidance (2–3%)"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "SUV-led makers look strongest; margins depend on material costs.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Small cars GST cut Competition Maruti volumes SUVs Mix and demand Material costs Mahindra margin Electric CAFE rules Battery costs EV share JLR Luxury demand Charges JLR margin Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: December sales on 1 Jan 2027; Oct–Dec results by 14 Feb 2027.",
+     "text": "1 Jan 2027 Makers' December sales · Companies Post-festive demand. Early Jan 2027 December registrations · FADA Retail demand. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "4 short answers, each taken from this page.",
+     "text": "Who sells the most cars? Maruti Suzuki: 40.2% of registrations in November 2026. Why did profits fall when sales rose? Steel, aluminium and other materials cost more; Maruti and Hyundai both cited commodity costs. Why is Tata Motors PV left out of totals? Its year-ago profit held a one-off demerger gain, and this quarter it booked JLR charges. How fast are electric cars growing? Tata's electric car dispatches doubled to 15,892 in November."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Registrations Vehicles registered with transport offices in a month, published by the dealers' body FADA. The closest monthly measure of what buyers actually bought. Dispatches Vehicles sent from factories to dealers, published by the makers' body SIAM. Can run ahead of buyers' demand when dealers stock up. Revenue market share A maker's share of the money spent on vehicles, not of units; it rises when a maker sells pricier models. CAFE norms Corporate Average Fuel Economy: a cap on the average fuel use (and CO₂) across all the cars a maker sells in a year. EVs and hybrids pull the average down. Dealer stock days How many days of sales dealers hold in stock. FADA treats about 21 days as healthy for cars; much more means makers have pushed too many cars to dealers."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 5 companies of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources FADA : November 2026 retail data (8 Dec 2026) SIAM : October 2026 data Ministry of Power : CAFE III (29 Sep 2026) Company monthly sales (1 Dec 2026) and Jul–Sep 2026 results: Maruti Suzuki, Mahindra, Hyundai, Tata Motors PV FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
