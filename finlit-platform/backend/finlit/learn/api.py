@@ -355,7 +355,7 @@ def breadcrumb(d: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
-async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool = True) -> Optional[Dict[str, Any]]:
+async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool = True, app: Any = None) -> Optional[Dict[str, Any]]:
     doc = await stored_doc(conn, d["doc_id"], view)
     if not doc:
         return None
@@ -380,11 +380,20 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     # task #845 (plan C4): "Since you last read": the sections rewritten or added and the What changed lines published since this member's last read
     from . import tellme
     since = await tellme.since(conn, ctx.user_id, d["doc_id"], view, {x["key"]: x["title"] for x in out["sections"]})
+    from . import highlights        # task #890 (A14, step b): the Key highlights box, built by code from the night's figures and facts
+    out["highlights"] = await highlights.for_doc(conn, d)
     if record and ctx.user_id:
         await conn.execute("""INSERT INTO doc_visit (member_id, doc_id, last_seen) VALUES ($1, $2, now())
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
         await tellme.record_read(conn, ctx.user_id, d["doc_id"], view)
     following = bool(ctx.user_id and await conn.fetchval("SELECT 1 FROM doc_follow WHERE member_id = $1 AND doc_id = $2", ctx.user_id, d["doc_id"]))
+    if view == "full":      # task #890 (A14, step a): a deep report's charts, from the figures FinLit keeps for it, on the sections open to this reader
+        from . import charts
+        try:
+            charts.attach(out["sections"], await charts.for_doc(conn, app, d))
+        except Exception:   # the report is served without its charts rather than not at all
+            import logging
+            logging.getLogger(__name__).exception("report charts: %s not built", d["doc_id"])
     out.update({
         "view": view, "to": _published(d), "slug": d["slug"], "level": d["level"], "family": d["family"], "has_full": bool(d.get("full_report")),
         # rework point 5: one data date, the hub's and every sector-family doc's; an economy, index or tool-guide doc's figures are the pack's, dated by
@@ -410,7 +419,7 @@ async def get_doc(request: Request, path: str = "", view: str = "quick"):
         return _json({"redirect": d["canonical"]})
     view = "full" if view == "full" and d.get("full_report") else "quick"
     async with request.app.state.store.pool.acquire() as conn:
-        out = await doc_payload(conn, d, view, ctx)
+        out = await doc_payload(conn, d, view, ctx, app=request.app)
     if out is None:
         raise fail(404, "not_found", "There is no doc at this address yet.")
     return _json(out)
