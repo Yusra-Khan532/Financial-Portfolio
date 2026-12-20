@@ -341,7 +341,7 @@ async def _serving(pool: Any, now: Optional[float] = None) -> Tuple[bool, Dict[s
 
 async def answer_for(pool: Any, question: str) -> Optional[Dict[str, Any]]:
     """The kept own-writer answer to exactly this question, as a member sees it ({"text", "key", "asOf"}), or None (gate closed, no answer to this
-    very question, or it reads like advice). Never raises."""
+    very question, it reads like advice, or it is only a working note: task #866). Never raises."""
     if pool is None or not norm_question(question):
         return None
     ready, answers = await _serving(pool)
@@ -349,8 +349,14 @@ async def answer_for(pool: Any, question: str) -> Optional[Dict[str, Any]]:
     if not got:
         return None
     from ..world.offload.writer_tasks import shown
+    from . import notes
     from .service import reads_like_advice
-    text = shown(got["text"], got["sources"])
+    # task #866 holds here too: a small model's planning line ("Let me check the filing...") is cut, and an answer that is only such a note
+    # is not served (the data rung answers instead)
+    said, _ = notes.cut(got["text"])                   # the model's own words, before its sources are added
+    if not said.strip() or notes.only_note(got["text"]):
+        return None
+    text = shown(said, got["sources"])
     if reads_like_advice(text):
         return None
     return {"text": text, "key": got["key"], "asOf": got["asOf"]}

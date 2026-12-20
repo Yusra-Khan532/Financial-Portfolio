@@ -122,6 +122,21 @@ async def test_an_old_a_dropped_a_facts_only_or_an_advice_reading_answer_is_not_
 
 
 @pg
+async def test_a_kept_answer_never_ends_on_a_working_note_and_a_note_alone_is_not_served(store):  # noqa: F811
+    # task #866 on this rung too: the small model's planning line is cut; an answer that is only a note falls to the data rung
+    await _clean(store)
+    await _open_gate(store)
+    await _keep(store, text=GOOD + " Let me check the latest quarterly filing for more detail.")
+    got = await _rung(store)
+    assert got["rung"] == "own" and got["text"].startswith(GOOD.strip()) and "Let me check" not in got["text"] and FACTS[3] in got["text"]
+    await _clean(store)
+    await _open_gate(store)
+    await _keep(store, text="Let me search the filings for Infosys's margin.")
+    assert (await _rung(store))["rung"] != "own"
+    await _clean(store)
+
+
+@pg
 async def test_the_answer_cards_still_come_first(store, monkeypatch):  # noqa: F811
     await _clean(store)
     await _open_gate(store)
