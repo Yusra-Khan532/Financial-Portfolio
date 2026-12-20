@@ -1358,6 +1358,18 @@ chat, never a test question, never again once answered (`clarified`):
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
 
+## The time machine (task #813, FinLit AI plan D6, 18 Dec 2026)
+
+- "What did the Banks report say a year ago, and what changed": `backend/finlit/learn/timemachine.py` reads back the section versions task #764
+  (A5) keeps (the current one, the newest five, the newest of every quarter, every version of the last 30 days, with a verified archive of the
+  rest). No migration (297 was reserved and is unused).
+- `GET /api/learn/versions?path=&view=` (each section's versions and the dates to go back to), `GET /api/learn/as-of?path=&view=&date=` (the
+  document as it read that day: each section's newest version of that day or before, plain text with its date), `GET /api/learn/changes?path=
+  &view=&since=` (per section, the sentences added and taken out since that day, and the word counts).
+- As the member reads the document today (`learn/access.py`): a section a plan cannot open shows its title and which plan opens it, never its
+  text, for any date. Tests: `backend/tests/test_learn_timemachine_813.py`. Open: the page's "as it read on" and "what changed" view, and FinLit
+  AI reading it for "what changed since" questions.
+
 ## Research on demand (task #804, FinLit AI plan D5, 18 Dec 2026)
 
 - `backend/finlit/research.py`, page `/research-reports` (`frontend/src/pages/ResearchReports.tsx`; private, never indexed): a sourced report for
