@@ -458,6 +458,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from .sector_api import pages_keeper
             pages_keep = asyncio.create_task(pages_keeper(app))
         yield
+        try:      # task #780 (plan F0): the outside calls of the last seconds, written before the website stops
+            from .ai import ledger as _ledger
+            await _ledger.flush()
+        except Exception:   # nosec B110 - never blocks a shutdown
+            pass
         if pages_keep:
             pages_keep.cancel()
         if db_warm:
