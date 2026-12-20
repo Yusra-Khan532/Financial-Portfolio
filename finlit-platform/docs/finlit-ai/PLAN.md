@@ -373,7 +373,10 @@ asked for again on the task when a measurement shows it is needed.
   houses, 80 figures a quarter; TRAI's top-five broadband tables: Jio, BSNL and ACT, 8 figures a month), the per-industry files of A12a loaded
   through the same rules, the light weekday-night job `unlisted` (157 MB, 35 to 42 s measured) and the reasons for the 11 families not built yet
   (`docs/finlit-ai/UNLISTED.md`). Open: A12a's files; more readers (IRDAI, FADA, RBI, listed-debt results, rating rationales); FinLit AI's search
-  and entity names, the Learn search, A8's coverage and the scorecard (A12b parts 2 and 3); the fact builder reading `figures_for_doc`
+  and entity names, the Learn search, A8's coverage and the scorecard (A12b parts 2 and 3); the fact builder reading `figures_for_doc`.
+  A12b part 2 built (task #797): the General Insurance Council's monthly flash report (29 unlisted non-life insurers, 87 figures a month; IRDAI's
+  robots.txt keeps automated readers off) and FADA's monthly vehicle retail release (34 unlisted makers, 70 figures a month; SIAM is sold),
+  each checked on 3 and 2 months of real releases; RBI answered 418 (not read); a second free route recorded for every family not read
 - [ ] A12a unlisted companies in the deep documents (the owner, 18 Dec): built (task #792): `finlit/learn/unlisted.py` (the checked, source-cited
   file per doc, `docs/learn-deep/unlisted/<doc_id>.json`, in the A12b pipeline's seed shape plus optional `site` and `totals`), the fact builder's
   `unlisted`, the audit's `unlisted_rules` (every figure with value, unit, period, link on an allowed host and the exact quote; never a price
@@ -381,8 +384,15 @@ asked for again on the task when a measurement shows it is needed.
   A11's aspect `unlisted`. The 5 pilots: Banks 5 unlisted banks and the RBI's counts, Cement 4, IT - Software 8, Pharma 7, Automobiles 10, all from
   free official sources, own annual reports and rating rationales. Open: the live check; A3 batch 1's 10 reports; A12b's tables and readers
 - [ ] B8 the head-to-head again
-- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
+- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; D15 push and reminders; D17 charts in answers
+- [ ] A10 insider and SAST trades: first route built (task #820): the nightly job `insider-trades` reads the Insider Trading / SAST filings already in the feed from their PDFs by rules (SEBI Form C and the Regulation 29(1)/(2) table), keeps a row only when the form's own sum agrees, and serves them at `/api/insider/{symbol}` (migration 301, docs/finlit-ai/INSIDER.md). Checked on 9 real filings: 30 rows from 7, the 2 that do not add up refused with the reason. Open: the exchanges' own insider and SAST lists as the second source (the server's fetch is asked on task #820), the ownership page's section and the FinLit AI tool (after #1810 merges, which changes the same tool-list hashes)
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
-- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, D12, B6, D11
+- [ ] D12 from reader to analyst: built (task #795): on every Learn doc, read from the doc itself in the browser (`learn/analyst.ts`,
+  `learn/Analyst.tsx`; no model, nothing stored, migration 266 not used): "The terms in this report" at the top (every term its terms section
+  defines); "Explain this table" on every table of every open section (what it shows, how many rows, what each column measures in the doc's own
+  words, the highest and lowest row of each figure as printed, never a total row, never across a column of mixed units; "Ask FinLit AI about
+  this table" where the plan has FinLit AI); "Check what you read": 3 to 5 questions from the doc's own tables and terms, answered in place with
+  the reason and the section to read, the best score kept on this device. Open: the live check (the team)
+- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, B6, D11
