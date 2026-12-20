@@ -7,7 +7,10 @@ import { capFirst } from "./dots";
 
 export type FeedItem = { id: number; kind: "news" | "result" | "document"; title: string; symbol: string | null; company: string | null; source: string | null; link: string | null; date: string; category: string | null; period: string | null; summary: string | null; auto: boolean; topic?: FeedTopic;
   /** task #365: the sentiment of its wording (-1 .. +1 and its band), null while not scored yet */ sentiment?: Sentiment | null;
-  /** task #736: why it has no score (lib/notScored.ts), null when it has one */ notScored?: NotScored | null };
+  /** task #736: why it has no score (lib/notScored.ts), null when it has one */ notScored?: NotScored | null;
+  /** task #793 (FinLit AI plan C5): the filing's one-line summary, made by rules from its own text on the server (finlit/filing_lines.py); exchange
+   *  filings only */ line?: string | null;
+  /** task #793: the filing's kind in plain words (Results, Investor presentation, Order win, ...) */ lineKind?: string | null };
 /** FinLit's own topics above the exchange's category, in the order the News & filings page shows them (backend: finlit/feed.py TOPICS). */
 export const FEED_TOPICS = [["results", "Results"], ["orders", "Orders & contracts"], ["people", "Management & board"], ["deals", "Deals & tie-ups"],
   ["capital", "Shares & fund raising"], ["rating", "Credit rating"], ["legal", "Regulatory & legal"], ["meetings", "Meetings & votes"],
@@ -75,7 +78,9 @@ export const todayIST = (now = new Date()) => now.toLocaleDateString("en-CA", { 
 export const isoMinus = (iso: string, days: number) => new Date(Date.parse(iso + "T00:00:00Z") - days * 86_400_000).toISOString().slice(0, 10);
 /** The headline as the company filed it, without the repeated parts: a leading "Category:" and "X Limited has informed the Exchange about/that".
  *  Shared by the News & filings page and the Company timeline (task #470). */
-export function headline(e: Pick<FeedItem, "title" | "category">): string {
+export function headline(e: Pick<FeedItem, "title" | "category"> & { line?: string | null }): string {
+  // task #793: the server's line for the filing (the same line FinLit AI reads), when it has made one
+  if (e.line && e.line.trim()) return e.line.trim();
   let t = String(e.title || "").trim();
   if (e.category && t.toLowerCase().startsWith(e.category.toLowerCase() + ":")) t = t.slice(e.category.length + 1).trim();
   const m = t.match(/^(.{2,120}?)\s+(?:Limited|Ltd\.?|LIMITED)\s+has\s+(?:informed|submitted to)\s+the\s+Exchange\s*(?:,\s*)?(?:regarding|about|that|of)?\s*/i);

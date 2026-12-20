@@ -4,7 +4,7 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AiScorecard, day, summary, type Scorecard } from "./AiScorecard";
+import { AiScorecard, CoverageTable, day, summary, type Scorecard } from "./AiScorecard";
 
 const asked: string[] = [];
 const row = (key: string, name: string, status: Scorecard["rows"][number]["status"], value: string, lines: string[] = [], asOf: string | null = null) =>
@@ -54,5 +54,22 @@ describe("the scorecard card", () => {
     expect(within(rows[4]).getByText("Not read just now")).toBeTruthy();
     expect(rows[2].className).toContain("asc-met");
     expect(screen.getByText("1 target met, 2 short of the target, 2 part measured, 2 not measured yet, 1 not read just now")).toBeTruthy();
+  });
+});
+
+describe("the coverage table (plan A8, task #823)", () => {
+  it("shows each family's three checks and says every gap in words", () => {
+    render(<CoverageTable families={[
+      { key: "deals", name: "Bulk, block and short-selling deals", read: "yes", inDoc: "no", fresh: "yes", lastRun: "2026-12-18T01:00:00+00:00",
+        freshWindow: "36 h", docs: 0, rows: 120500, gaps: ["No Learn document carries it."], note: "", covered: false },
+      { key: "member", name: "The member's own data", read: "yes", inDoc: "n/a", fresh: "n/a", lastRun: null, freshWindow: "36 h", docs: null, rows: null,
+        gaps: [], note: "Private: never in a shared document.", covered: true }]} />);
+    const deals = screen.getByText("Bulk, block and short-selling deals").closest("tr")!;
+    expect(within(deals).getByText("No").className).toContain("asc-cov-no");
+    expect(within(deals).getByText(/No Learn document carries it/)).toBeTruthy();
+    expect(deals.textContent).toContain("1,20,500 rows");
+    const member = screen.getByText("The member's own data").closest("tr")!;
+    expect(within(member).getAllByText("Not applicable")).toHaveLength(2);
+    expect(member.textContent).toContain("None");
   });
 });
