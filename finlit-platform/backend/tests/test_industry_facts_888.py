@@ -100,3 +100,43 @@ def test_the_fact_builder_weights_by_its_own_market_values_and_says_why_when_not
         raise OSError("offline")
     monkeypatch.setattr(facts, "get", refused)
     assert facts.ownership_of("https://x", "industry", "Banks", [], None)["status"].startswith("not available")
+
+
+# ---------------------------------------------------------------------------------------------------- step b: NSDL FPI flows by sector
+def _fn(start, end, label, rows, status="ok"):
+    return {"start": start, "end": end, "label": label, "status": status, "url": f"https://nsdl/{end}.html",
+            "sectors": [{"sector": s, "equityNetCr": n, "equityHoldingsCr": h} for s, n, h in rows]}
+
+
+NSDL = {"source": {"url": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx"},
+        "dii": {"reason": "Domestic institutions (DIIs) are not reported by sector by any official source."},
+        "fortnights": [
+            {"start": "2026-12-01", "end": "2026-12-15", "label": "1–15 Dec 2026", "status": "missing", "reason": "not posted yet"},
+            _fn("2026-11-16", "2026-11-30", "16–30 Nov 2026", [("Financial Services", 2500.0, 1500000.0), ("Healthcare", -100.0, 300000.0)]),
+            _fn("2026-11-01", "2026-11-15", "1–15 Nov 2026", [("Financial Services", -1000.0, 1480000.0)]),
+            _fn("2026-10-16", "2026-10-31", "16–31 Oct 2026", [("Financial Services", 400.0, 1450000.0)]),
+        ]}
+
+
+def test_the_fpi_block_is_the_sectors_and_never_called_the_industrys_own():
+    facts = _facts()
+    b = facts.fpi_summary(NSDL, ["Financial Services"], "industry", "Banks", fortnights=3)
+    fs = b["sectors"]["Financial Services"]
+    assert fs["netCrSum"] == 1900.0 and fs["netCrSumText"] == "1,900" and fs["boughtIn"] == 2 and fs["soldIn"] == 1
+    assert fs["period"] == "16–31 Oct 2026 to 16–30 Nov 2026" and fs["holdingsChangeCr"] == 50000.0
+    assert "of which Banks is a part" in b["scope"] and "never quote them as Banks's own" in b["scope"]
+    assert b["missing"] == [{"label": "1–15 Dec 2026", "reason": "not posted yet"}] and "DIIs" in b["dii"]
+    assert "price moves" in b["rule"]
+    none = facts.fpi_summary(NSDL, ["Textiles"], "sector", "Textiles", fortnights=3)
+    assert "no sector" in none["sectors"]["Textiles"]["why"]
+
+
+def test_the_fact_builder_reads_the_companies_sector(monkeypatch):
+    facts = _facts()
+    monkeypatch.setattr(facts, "get", lambda base, path, tries=3: NSDL)
+    cos = [{"symbol": "A", "cls_sector": "Financial Services"}, {"symbol": "B", "cls_sector": "Financial Services"}, {"symbol": "C", "cls_sector": "Healthcare"}]
+    b = facts.fpi_flows_of("https://x", "sub", "Private Sector Bank", cos)
+    assert b["status"] == "ok" and list(b["sectors"]) == ["Financial Services"]
+    m = facts.fpi_flows_of("https://x", "macro", "Financial Services", cos)
+    assert sorted(m["sectors"]) == ["Financial Services", "Healthcare"]
+    assert facts.fpi_flows_of("https://x", "industry", "Banks", [{"symbol": "A"}])["status"].startswith("no NSE sector")
