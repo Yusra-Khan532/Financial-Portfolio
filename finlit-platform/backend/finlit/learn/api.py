@@ -139,12 +139,15 @@ async def _last_visit(conn, user_id: Optional[str], doc_id: str) -> Optional[dat
 
 
 async def _changes(conn, doc_ids: List[str], last: Optional[datetime], limit: int = 40) -> List[Dict[str, Any]]:
-    rows = await conn.fetch("""SELECT c.doc_id, c.happened_on, c.text_html, c.kind, c.importance, d.name, d.slug, d.canonical_slug, d.family
+    rows = await conn.fetch("""SELECT c.doc_id, c.happened_on, c.text_html, c.text_hi, c.kind, c.importance, d.name, d.slug, d.canonical_slug, d.family
                                FROM doc_change c JOIN doc d USING (doc_id)
                                WHERE c.doc_id = ANY($1::text[]) AND NOT c.held ORDER BY c.happened_on DESC, c.change_id LIMIT $2""", doc_ids, limit)
     since = last.date() if last else None
+    # plan D8 part 2: the line's Hindi (written by code from the same facts, figures checked) only while the switch `hindi` is on
+    hindi_on = bool(rows) and any(r["text_hi"] for r in rows) and bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = 'hindi'"))
     return [{"doc_id": r["doc_id"], "doc": r["name"], "to": r["canonical_slug"] or r["slug"], "family": r["family"], "date": r["happened_on"].isoformat(),
-             "html": r["text_html"], "importance": r["importance"], "new": bool(since and r["happened_on"] > since)} for r in rows]
+             "html": r["text_html"], "importance": r["importance"], "new": bool(since and r["happened_on"] > since),
+             **({"htmlHi": r["text_hi"]} if hindi_on and r["text_hi"] else {})} for r in rows]
 
 
 # ------------------------------------------------------------------------------------------------------------------------ live blocks
