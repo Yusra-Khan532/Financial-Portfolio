@@ -350,6 +350,13 @@ def personal(body: str, name: Optional[str]) -> str:
     return body.replace("{name}", first_name(name)).strip() if "{name}" in body else body.strip()
 
 
+def unsubscribe_headers(unsub_url: str) -> Dict[str, str]:
+    """The one-click unsubscribe headers (RFC 8058) of every mail that is not an account mail: the signed link and a mailto. Task #668: the
+    member mails sent through auth/mailer.py (finlit/member_mail.py) carry the same two."""
+    return {"List-Unsubscribe": f"<{unsub_url}>, <mailto:{FROM_ADDRESS}?subject={quote('unsubscribe')}>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
+
+
 def build_message(subject: str, body: str, why: str, to: str, name: Optional[str], unsub_url: str,
                   button_text: Optional[str] = None, button_url: Optional[str] = None, fmt: str = "html",
                   from_name: Optional[str] = None, from_address: Optional[str] = None) -> EmailMessage:
@@ -375,8 +382,8 @@ def build_message(subject: str, body: str, why: str, to: str, name: Optional[str
         m.set_content(f"{text}\n\n{PERSONAL_FOOT}\n" if PERSONAL_FOOT else f"{text}\n")
         return m
     foot = f"{why.strip()}\nUnsubscribe: {unsub_url}\n{DISCLAIMER}\nFinLit Ventures · {FROM_ADDRESS} · https://finlitventures.com"
-    m["List-Unsubscribe"] = f"<{unsub_url}>, <mailto:{FROM_ADDRESS}?subject={quote('unsubscribe')}>"
-    m["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
+    for k, v in unsubscribe_headers(unsub_url).items():
+        m[k] = v
     m.set_content(f"{text}\n\n--\n{foot}\n")
     if fmt == "plain":
         return m
