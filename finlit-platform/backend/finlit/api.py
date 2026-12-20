@@ -446,6 +446,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if store is None:   # task #542 rework (18 Dec 2026): the server's memory, swap, CPU and disk waits once a minute, for /api/admin/monitoring ("host")
             from . import hostwatch
             if hostwatch.enabled():
+                hostwatch.webmem.watch_root("app.state", app.state)   # what the website holds outside its modules (finlit/webmem.py)
                 host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
         db_warm = asyncio.create_task(keep_warm(app.state.store.pool)) if store is None and warm_db else None   # sign-in never waits for a new connection
         from . import ai_modes   # task #794 (F2): the AI modes read once a minute; local mode never reaches an outside AI host
