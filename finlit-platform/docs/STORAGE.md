@@ -222,6 +222,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `learn_tell_state` (same migration): the learn-tell-me job's cursor and each doc's section-version signature | new table; one row per doc | the database | `DROP TABLE learn_tell_state` (the next run takes its bearings again and tells nothing old) |
 | `notifications` rows of kind `learn` | one a member a night when something they follow changed | the existing bell table | the member clears them |
 
+**20 Dec 2026, task #862** (FinLit AI plan A3-auto, step c, `docs/finlit-ai/A3-AUTO.md`: one new table and one switch, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `deep_auto_doc` (migration `322_deep_auto.sql`): one row per version of a deep report the pipeline wrote: its fact file, the writer's prose, the assembled report, the held slots with their reasons, the audit, the shadow scores, a SHA-256 of the report | new table, empty until the writer runs (steps b-d); about 250-400 KB a row; 227 docs with 5 versions each about 450 MB at most; nothing is removed (a newer published version marks the older one `superseded`) | the database | `DROP TABLE deep_auto_doc` (nothing reads it while nothing is published) |
+| feature flag `deep_auto_publish` (same migration) | new row, **off**: nothing the pipeline writes is published (laid over the repo seed by the `learn-docs` run) until it is switched on after the shadow numbers pass | `feature_flags` | switch it off in Console > Features: the next `learn-docs` run writes the repo seed again |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.

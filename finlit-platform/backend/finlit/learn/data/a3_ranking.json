@@ -1,0 +1,1594 @@
+{
+"source": "docs/learn-deep/A3-RANKING.md (rank, queue, doc, name, level); tests/test_a3auto_862_server.py keeps them the same",
+"rows": [
+[
+1,
+"odd",
+"A-M-financial-services",
+"Financial Services",
+"macro"
+],
+[
+2,
+"even",
+"A-S-financial-services",
+"Financial Services",
+"sector"
+],
+[
+3,
+"odd",
+"A-M-consumer-discretionary",
+"Consumer Discretionary",
+"macro"
+],
+[
+4,
+"even",
+"A-I-financial-services--banks",
+"Banks",
+"industry"
+],
+[
+5,
+"odd",
+"A-M-industrials",
+"Industrials",
+"macro"
+],
+[
+6,
+"even",
+"A-S-capital-goods",
+"Capital Goods",
+"sector"
+],
+[
+7,
+"odd",
+"A-M-commodities",
+"Commodities",
+"macro"
+],
+[
+8,
+"even",
+"A-M-healthcare",
+"Healthcare",
+"macro"
+],
+[
+9,
+"odd",
+"A-S-healthcare",
+"Healthcare",
+"sector"
+],
+[
+10,
+"even",
+"A-B-financial-services--banks--private-sector-bank",
+"Private Sector Bank",
+"sub"
+],
+[
+11,
+"odd",
+"A-S-automobile-and-auto-components",
+"Automobile and Auto Components",
+"sector"
+],
+[
+12,
+"even",
+"A-I-financial-services--finance",
+"Finance",
+"industry"
+],
+[
+13,
+"odd",
+"A-I-healthcare--pharmaceuticals-biotechnology",
+"Pharmaceuticals & Biotechnology",
+"industry"
+],
+[
+14,
+"even",
+"A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals",
+"Pharmaceuticals",
+"sub"
+],
+[
+15,
+"odd",
+"A-M-energy",
+"Energy",
+"macro"
+],
+[
+16,
+"even",
+"A-S-oil-gas-consumable-fuels",
+"Oil, Gas & Consumable Fuels",
+"sector"
+],
+[
+17,
+"odd",
+"A-M-information-technology",
+"Information Technology",
+"macro"
+],
+[
+18,
+"even",
+"A-S-information-technology",
+"Information Technology",
+"sector"
+],
+[
+19,
+"odd",
+"A-M-telecommunication",
+"Telecommunication",
+"macro"
+],
+[
+20,
+"even",
+"A-S-telecommunication",
+"Telecommunication",
+"sector"
+],
+[
+21,
+"odd",
+"A-I-telecommunication--telecom-services",
+"Telecom - Services",
+"industry"
+],
+[
+22,
+"even",
+"A-I-information-technology--it-software",
+"IT - Software",
+"industry"
+],
+[
+23,
+"odd",
+"A-B-telecommunication--telecom-services--telecom-cellular-fixed-line-services",
+"Telecom - Cellular & Fixed line services",
+"sub"
+],
+[
+24,
+"even",
+"A-M-fast-moving-consumer-goods",
+"Fast Moving Consumer Goods",
+"macro"
+],
+[
+25,
+"odd",
+"A-S-fast-moving-consumer-goods",
+"Fast Moving Consumer Goods",
+"sector"
+],
+[
+26,
+"even",
+"A-B-information-technology--it-software--computers-software-consulting",
+"Computers - Software & Consulting",
+"sub"
+],
+[
+27,
+"odd",
+"A-I-oil-gas-consumable-fuels--petroleum-products",
+"Petroleum Products",
+"industry"
+],
+[
+28,
+"even",
+"A-S-metals-mining",
+"Metals & Mining",
+"sector"
+],
+[
+29,
+"odd",
+"A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing",
+"Refineries & Marketing",
+"sub"
+],
+[
+30,
+"even",
+"A-I-automobile-and-auto-components--automobiles",
+"Automobiles",
+"industry"
+],
+[
+31,
+"odd",
+"A-S-consumer-services",
+"Consumer Services",
+"sector"
+],
+[
+32,
+"even",
+"A-I-financial-services--capital-markets",
+"Capital Markets",
+"industry"
+],
+[
+33,
+"odd",
+"A-B-financial-services--banks--public-sector-bank",
+"Public Sector Bank",
+"sub"
+],
+[
+34,
+"even",
+"A-M-utilities",
+"Utilities",
+"macro"
+],
+[
+35,
+"odd",
+"A-I-power--power",
+"Power",
+"industry"
+],
+[
+36,
+"even",
+"A-S-power",
+"Power",
+"sector"
+],
+[
+37,
+"odd",
+"A-B-financial-services--finance--non-banking-financial-company",
+"Non Banking Financial Company (NBFC)",
+"sub"
+],
+[
+38,
+"even",
+"A-I-consumer-durables--consumer-durables",
+"Consumer Durables",
+"industry"
+],
+[
+39,
+"odd",
+"A-S-consumer-durables",
+"Consumer Durables",
+"sector"
+],
+[
+40,
+"even",
+"A-I-capital-goods--electrical-equipment",
+"Electrical Equipment",
+"industry"
+],
+[
+41,
+"odd",
+"A-I-automobile-and-auto-components--auto-components",
+"Auto Components",
+"industry"
+],
+[
+42,
+"even",
+"A-I-consumer-services--retailing",
+"Retailing",
+"industry"
+],
+[
+43,
+"odd",
+"A-S-chemicals",
+"Chemicals",
+"sector"
+],
+[
+44,
+"even",
+"A-B-automobile-and-auto-components--auto-components--auto-components-equipments",
+"Auto Components & Equipments",
+"sub"
+],
+[
+45,
+"odd",
+"A-I-capital-goods--industrial-products",
+"Industrial Products",
+"industry"
+],
+[
+46,
+"even",
+"A-M-services",
+"Services",
+"macro"
+],
+[
+47,
+"odd",
+"A-S-services",
+"Services",
+"sector"
+],
+[
+48,
+"even",
+"A-B-capital-goods--electrical-equipment--heavy-electrical-equipment",
+"Heavy Electrical Equipment",
+"sub"
+],
+[
+49,
+"odd",
+"A-I-financial-services--insurance",
+"Insurance",
+"industry"
+],
+[
+50,
+"even",
+"A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles",
+"Passenger Cars & Utility Vehicles",
+"sub"
+],
+[
+51,
+"odd",
+"A-I-chemicals--chemicals-petrochemicals",
+"Chemicals & Petrochemicals",
+"industry"
+],
+[
+52,
+"even",
+"A-B-financial-services--insurance--life-insurance",
+"Life Insurance",
+"sub"
+],
+[
+53,
+"odd",
+"A-B-financial-services--capital-markets--exchange-and-data-platform",
+"Exchange and Data Platform",
+"sub"
+],
+[
+54,
+"even",
+"A-I-capital-goods--aerospace-defense",
+"Aerospace & Defense",
+"industry"
+],
+[
+55,
+"odd",
+"A-S-construction-materials",
+"Construction Materials",
+"sector"
+],
+[
+56,
+"even",
+"A-B-automobile-and-auto-components--automobiles--2-3-wheelers",
+"2/3 Wheelers",
+"sub"
+],
+[
+57,
+"odd",
+"A-I-construction--construction",
+"Construction",
+"industry"
+],
+[
+58,
+"even",
+"A-S-construction",
+"Construction",
+"sector"
+],
+[
+59,
+"odd",
+"A-I-construction-materials--cement-cement-products",
+"Cement & Cement Products",
+"industry"
+],
+[
+60,
+"even",
+"A-B-construction-materials--cement-cement-products--cement-cement-products",
+"Cement & Cement Products",
+"sub"
+],
+[
+61,
+"odd",
+"A-B-construction--construction--civil-construction",
+"Civil Construction",
+"sub"
+],
+[
+62,
+"even",
+"A-B-capital-goods--aerospace-defense--aerospace-defense",
+"Aerospace & Defense",
+"sub"
+],
+[
+63,
+"odd",
+"A-B-power--power--power-generation",
+"Power Generation",
+"sub"
+],
+[
+64,
+"even",
+"A-I-fast-moving-consumer-goods--diversified-fmcg",
+"Diversified FMCG",
+"industry"
+],
+[
+65,
+"odd",
+"A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg",
+"Diversified FMCG",
+"sub"
+],
+[
+66,
+"even",
+"A-I-healthcare--healthcare-services",
+"Healthcare Services",
+"industry"
+],
+[
+67,
+"odd",
+"A-I-metals-mining--ferrous-metals",
+"Ferrous Metals",
+"industry"
+],
+[
+68,
+"even",
+"A-I-realty--realty",
+"Realty",
+"industry"
+],
+[
+69,
+"odd",
+"A-S-realty",
+"Realty",
+"sector"
+],
+[
+70,
+"even",
+"A-B-realty--realty--residential-commercial-projects",
+"Residential, Commercial Projects",
+"sub"
+],
+[
+71,
+"odd",
+"A-B-metals-mining--ferrous-metals--iron-steel",
+"Iron & Steel",
+"sub"
+],
+[
+72,
+"even",
+"A-B-consumer-services--retailing--e-retail-e-commerce",
+"E-Retail/ E- Commerce",
+"sub"
+],
+[
+73,
+"odd",
+"A-B-healthcare--healthcare-services--hospital",
+"Hospital",
+"sub"
+],
+[
+74,
+"even",
+"A-I-metals-mining--non-ferrous-metals",
+"Non - Ferrous Metals",
+"industry"
+],
+[
+75,
+"odd",
+"A-I-capital-goods--industrial-manufacturing",
+"Industrial Manufacturing",
+"industry"
+],
+[
+76,
+"even",
+"A-B-consumer-durables--consumer-durables--gems-jewellery-and-watches",
+"Gems, Jewellery And Watches",
+"sub"
+],
+[
+77,
+"odd",
+"A-I-services--transport-infrastructure",
+"Transport Infrastructure",
+"industry"
+],
+[
+78,
+"even",
+"A-B-chemicals--chemicals-petrochemicals--specialty-chemicals",
+"Specialty Chemicals",
+"sub"
+],
+[
+79,
+"odd",
+"A-I-fast-moving-consumer-goods--food-products",
+"Food Products",
+"industry"
+],
+[
+80,
+"even",
+"A-B-power--power--integrated-power-utilities",
+"Integrated Power Utilities",
+"sub"
+],
+[
+81,
+"odd",
+"A-B-services--transport-infrastructure--port-port-services",
+"Port & Port services",
+"sub"
+],
+[
+82,
+"even",
+"A-I-consumer-services--leisure-services",
+"Leisure Services",
+"industry"
+],
+[
+83,
+"odd",
+"A-B-financial-services--capital-markets--asset-management-company",
+"Asset Management Company",
+"sub"
+],
+[
+84,
+"even",
+"A-B-financial-services--finance--holding-company",
+"Holding Company",
+"sub"
+],
+[
+85,
+"odd",
+"A-I-services--transport-services",
+"Transport Services",
+"industry"
+],
+[
+86,
+"even",
+"A-I-fast-moving-consumer-goods--agricultural-food-other-products",
+"Agricultural Food & other Products",
+"industry"
+],
+[
+87,
+"odd",
+"A-B-fast-moving-consumer-goods--food-products--packaged-foods",
+"Packaged Foods",
+"sub"
+],
+[
+88,
+"even",
+"A-B-financial-services--finance--investment-company",
+"Investment Company",
+"sub"
+],
+[
+89,
+"odd",
+"A-B-financial-services--capital-markets--stockbroking-allied",
+"Stockbroking & Allied",
+"sub"
+],
+[
+90,
+"even",
+"A-B-metals-mining--non-ferrous-metals--aluminium",
+"Aluminium",
+"sub"
+],
+[
+91,
+"odd",
+"A-I-oil-gas-consumable-fuels--oil",
+"Oil",
+"industry"
+],
+[
+92,
+"even",
+"A-I-fast-moving-consumer-goods--beverages",
+"Beverages",
+"industry"
+],
+[
+93,
+"odd",
+"A-B-financial-services--finance--financial-institution",
+"Financial Institution",
+"sub"
+],
+[
+94,
+"even",
+"A-B-oil-gas-consumable-fuels--oil--oil-exploration-production",
+"Oil Exploration & Production",
+"sub"
+],
+[
+95,
+"odd",
+"A-B-consumer-services--retailing--speciality-retail",
+"Speciality Retail",
+"sub"
+],
+[
+96,
+"even",
+"A-B-fast-moving-consumer-goods--personal-products--personal-care",
+"Personal Care",
+"sub"
+],
+[
+97,
+"odd",
+"A-I-fast-moving-consumer-goods--personal-products",
+"Personal Products",
+"industry"
+],
+[
+98,
+"even",
+"A-I-oil-gas-consumable-fuels--gas",
+"Gas",
+"industry"
+],
+[
+99,
+"odd",
+"A-I-metals-mining--metals-minerals-trading",
+"Metals & Minerals Trading",
+"industry"
+],
+[
+100,
+"even",
+"A-B-capital-goods--industrial-products--iron-steel-products",
+"Iron & Steel Products",
+"sub"
+],
+[
+101,
+"odd",
+"A-B-consumer-durables--consumer-durables--paints",
+"Paints",
+"sub"
+],
+[
+102,
+"even",
+"A-B-metals-mining--metals-minerals-trading--trading-minerals",
+"Trading - Minerals",
+"sub"
+],
+[
+103,
+"odd",
+"A-I-capital-goods--agricultural-commercial-construction-vehicles",
+"Agricultural, Commercial & Construction Vehicles",
+"industry"
+],
+[
+104,
+"even",
+"A-I-textiles--textiles-apparels",
+"Textiles & Apparels",
+"industry"
+],
+[
+105,
+"odd",
+"A-S-textiles",
+"Textiles",
+"sector"
+],
+[
+106,
+"even",
+"A-I-chemicals--fertilizers-agrochemicals",
+"Fertilizers & Agrochemicals",
+"industry"
+],
+[
+107,
+"odd",
+"A-B-capital-goods--electrical-equipment--other-electrical-equipment",
+"Other Electrical Equipment",
+"sub"
+],
+[
+108,
+"even",
+"A-B-consumer-services--leisure-services--hotels-resorts",
+"Hotels & Resorts",
+"sub"
+],
+[
+109,
+"odd",
+"A-B-consumer-durables--consumer-durables--household-appliances",
+"Household Appliances",
+"sub"
+],
+[
+110,
+"even",
+"A-I-information-technology--it-services",
+"IT - Services",
+"industry"
+],
+[
+111,
+"odd",
+"A-B-information-technology--it-services--it-enabled-services",
+"IT Enabled Services",
+"sub"
+],
+[
+112,
+"even",
+"A-B-consumer-services--retailing--diversified-retail",
+"Diversified Retail",
+"sub"
+],
+[
+113,
+"odd",
+"A-I-oil-gas-consumable-fuels--consumable-fuels",
+"Consumable Fuels",
+"industry"
+],
+[
+114,
+"even",
+"A-I-services--commercial-services-supplies",
+"Commercial Services & Supplies",
+"industry"
+],
+[
+115,
+"odd",
+"A-B-capital-goods--agricultural-commercial-construction-vehicles--commercial-vehicles",
+"Commercial Vehicles",
+"sub"
+],
+[
+116,
+"even",
+"A-B-power--power--power-transmission",
+"Power - Transmission",
+"sub"
+],
+[
+117,
+"odd",
+"A-B-fast-moving-consumer-goods--beverages--breweries-distilleries",
+"Breweries & Distilleries",
+"sub"
+],
+[
+118,
+"even",
+"A-B-financial-services--insurance--general-insurance",
+"General Insurance",
+"sub"
+],
+[
+119,
+"odd",
+"A-B-capital-goods--industrial-products--compressors-pumps-diesel-engines",
+"Compressors, Pumps & Diesel Engines",
+"sub"
+],
+[
+120,
+"even",
+"A-B-metals-mining--non-ferrous-metals--zinc",
+"Zinc",
+"sub"
+],
+[
+121,
+"odd",
+"A-B-services--transport-services--airline",
+"Airline",
+"sub"
+],
+[
+122,
+"even",
+"A-I-financial-services--financial-technology",
+"Financial Technology (Fintech)",
+"industry"
+],
+[
+123,
+"odd",
+"A-B-textiles--textiles-apparels--other-textile-products",
+"Other Textile Products",
+"sub"
+],
+[
+124,
+"even",
+"A-B-financial-services--financial-technology--financial-technology",
+"Financial Technology (Fintech)",
+"sub"
+],
+[
+125,
+"odd",
+"A-B-financial-services--finance--housing-finance-company",
+"Housing Finance Company",
+"sub"
+],
+[
+126,
+"even",
+"A-B-capital-goods--industrial-products--cables-electricals",
+"Cables - Electricals",
+"sub"
+],
+[
+127,
+"odd",
+"A-B-fast-moving-consumer-goods--agricultural-food-other-products--edible-oil",
+"Edible Oil",
+"sub"
+],
+[
+128,
+"even",
+"A-B-chemicals--chemicals-petrochemicals--explosives",
+"Explosives",
+"sub"
+],
+[
+129,
+"odd",
+"A-B-metals-mining--minerals-mining--industrial-minerals",
+"Industrial Minerals",
+"sub"
+],
+[
+130,
+"even",
+"A-I-metals-mining--minerals-mining",
+"Minerals & Mining",
+"industry"
+],
+[
+131,
+"odd",
+"A-B-chemicals--fertilizers-agrochemicals--fertilizers",
+"Fertilizers",
+"sub"
+],
+[
+132,
+"even",
+"A-B-consumer-durables--consumer-durables--consumer-electronics",
+"Consumer Electronics",
+"sub"
+],
+[
+133,
+"odd",
+"A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier",
+"LPG/CNG/PNG/LN G Supplier",
+"sub"
+],
+[
+134,
+"even",
+"A-B-chemicals--chemicals-petrochemicals--commodity-chemicals",
+"Commodity Chemicals",
+"sub"
+],
+[
+135,
+"odd",
+"A-B-automobile-and-auto-components--auto-components--tyres-rubber-products",
+"Tyres & Rubber Products",
+"sub"
+],
+[
+136,
+"even",
+"A-B-power--power--power-distribution",
+"Power Distribution",
+"sub"
+],
+[
+137,
+"odd",
+"A-B-services--transport-services--logistics-solution-provider",
+"Logistics Solution Provider",
+"sub"
+],
+[
+138,
+"even",
+"A-B-fast-moving-consumer-goods--beverages--other-beverages",
+"Other Beverages",
+"sub"
+],
+[
+139,
+"odd",
+"A-S-media-entertainment-publication",
+"Media, Entertainment & Publication",
+"sector"
+],
+[
+140,
+"even",
+"A-B-oil-gas-consumable-fuels--gas--gas-transmission-marketing",
+"Gas Transmission/Marketing",
+"sub"
+],
+[
+141,
+"odd",
+"A-B-telecommunication--telecom-services--telecom-infrastructure",
+"Telecom - Infrastructure",
+"sub"
+],
+[
+142,
+"even",
+"A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee",
+"Tea & Coffee",
+"sub"
+],
+[
+143,
+"odd",
+"A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals",
+"Pesticides & Agrochemicals",
+"sub"
+],
+[
+144,
+"even",
+"A-B-capital-goods--industrial-products--plastic-products-industrial",
+"Plastic Products - Industrial",
+"sub"
+],
+[
+145,
+"odd",
+"A-B-capital-goods--industrial-products--other-industrial-products",
+"Other Industrial Products",
+"sub"
+],
+[
+146,
+"even",
+"A-I-media-entertainment-publication--entertainment",
+"Entertainment",
+"industry"
+],
+[
+147,
+"odd",
+"A-B-services--commercial-services-supplies--diversified-commercial-services",
+"Diversified Commercial Services",
+"sub"
+],
+[
+148,
+"even",
+"A-B-capital-goods--industrial-manufacturing--ship-building-allied-services",
+"Ship Building & Allied Services",
+"sub"
+],
+[
+149,
+"odd",
+"A-B-information-technology--it-software--software-products",
+"Software Products",
+"sub"
+],
+[
+150,
+"even",
+"A-B-financial-services--banks--other-bank",
+"Other Bank",
+"sub"
+],
+[
+151,
+"odd",
+"A-B-textiles--textiles-apparels--garments-apparels",
+"Garments & Apparels",
+"sub"
+],
+[
+152,
+"even",
+"A-B-metals-mining--diversified-metals--diversified-metals",
+"Diversified Metals",
+"sub"
+],
+[
+153,
+"odd",
+"A-I-metals-mining--diversified-metals",
+"Diversified Metals",
+"industry"
+],
+[
+154,
+"even",
+"A-B-consumer-services--retailing--internet-catalogue-retail",
+"Internet & Catalogue Retail",
+"sub"
+],
+[
+155,
+"odd",
+"A-B-services--transport-infrastructure--airport-airport-services",
+"Airport & Airport services",
+"sub"
+],
+[
+156,
+"even",
+"A-I-diversified--diversified",
+"Diversified",
+"industry"
+],
+[
+157,
+"odd",
+"A-M-diversified",
+"Diversified",
+"macro"
+],
+[
+158,
+"even",
+"A-S-diversified",
+"Diversified",
+"sector"
+],
+[
+159,
+"odd",
+"A-B-consumer-services--leisure-services--tour-travel-related-services",
+"Tour, Travel Related Services",
+"sub"
+],
+[
+160,
+"even",
+"A-B-diversified--diversified--diversified",
+"Diversified",
+"sub"
+],
+[
+161,
+"odd",
+"A-B-healthcare--healthcare-services--healthcare-service-provider",
+"Healthcare Service Provider",
+"sub"
+],
+[
+162,
+"even",
+"A-B-consumer-services--leisure-services--restaurants",
+"Restaurants",
+"sub"
+],
+[
+163,
+"odd",
+"A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries",
+"Depositories, Clearing Houses and Other Intermediaries",
+"sub"
+],
+[
+164,
+"even",
+"A-B-fast-moving-consumer-goods--food-products--dairy-products",
+"Dairy Products",
+"sub"
+],
+[
+165,
+"odd",
+"A-B-capital-goods--industrial-products--abrasives-bearings",
+"Abrasives & Bearings",
+"sub"
+],
+[
+166,
+"even",
+"A-B-telecommunication--telecom-equipment-accessories--telecom-equipment-accessories",
+"Telecom - Equipment & Accessories",
+"sub"
+],
+[
+167,
+"odd",
+"A-I-telecommunication--telecom-equipment-accessories",
+"Telecom - Equipment & Accessories",
+"industry"
+],
+[
+168,
+"even",
+"A-B-financial-services--finance--other-financial-services",
+"Other Financial Services",
+"sub"
+],
+[
+169,
+"odd",
+"A-B-capital-goods--industrial-products--castings-forgings",
+"Castings & Forgings",
+"sub"
+],
+[
+170,
+"even",
+"A-B-chemicals--chemicals-petrochemicals--industrial-gases",
+"Industrial Gases",
+"sub"
+],
+[
+171,
+"odd",
+"A-B-healthcare--pharmaceuticals-biotechnology--biotechnology",
+"Biotechnology",
+"sub"
+],
+[
+172,
+"even",
+"A-I-consumer-services--other-consumer-services",
+"Other Consumer Services",
+"industry"
+],
+[
+173,
+"odd",
+"A-B-services--commercial-services-supplies--trading-distributors",
+"Trading & Distributors",
+"sub"
+],
+[
+174,
+"even",
+"A-B-capital-goods--industrial-products--electrodes-refractories",
+"Electrodes & Refractories",
+"sub"
+],
+[
+175,
+"odd",
+"A-B-fast-moving-consumer-goods--agricultural-food-other-products--other-agricultural-products",
+"Other Agricultural Products",
+"sub"
+],
+[
+176,
+"even",
+"A-I-healthcare--healthcare-equipment-supplies",
+"Healthcare Equipment & Supplies",
+"industry"
+],
+[
+177,
+"odd",
+"A-B-financial-services--capital-markets--financial-products-distributor",
+"Financial Products Distributor",
+"sub"
+],
+[
+178,
+"even",
+"A-B-healthcare--healthcare-equipment-supplies--medical-equipment-supplies",
+"Medical Equipment & Supplies",
+"sub"
+],
+[
+179,
+"odd",
+"A-B-services--transport-services--shipping",
+"Shipping",
+"sub"
+],
+[
+180,
+"even",
+"A-B-consumer-durables--consumer-durables--footwear",
+"Footwear",
+"sub"
+],
+[
+181,
+"odd",
+"A-B-oil-gas-consumable-fuels--gas--trading-gas",
+"Trading - Gas",
+"sub"
+],
+[
+182,
+"even",
+"A-B-fast-moving-consumer-goods--agricultural-food-other-products--sugar",
+"Sugar",
+"sub"
+],
+[
+183,
+"odd",
+"A-B-services--commercial-services-supplies--business-process-outsourcing-knowledge-process-outsourcing",
+"Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+"sub"
+],
+[
+184,
+"even",
+"A-B-media-entertainment-publication--entertainment--media-entertainment",
+"Media & Entertainment",
+"sub"
+],
+[
+185,
+"odd",
+"A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles",
+"Construction Vehicles",
+"sub"
+],
+[
+186,
+"even",
+"A-B-healthcare--healthcare-services--healthcare-research-analytics-technology",
+"Healthcare Research, Analytics & Technology",
+"sub"
+],
+[
+187,
+"odd",
+"A-B-consumer-services--other-consumer-services--e-learning",
+"E-Learning",
+"sub"
+],
+[
+188,
+"even",
+"A-B-chemicals--chemicals-petrochemicals--carbon-black",
+"Carbon Black",
+"sub"
+],
+[
+189,
+"odd",
+"A-B-fast-moving-consumer-goods--food-products--other-food-products",
+"Other Food Products",
+"sub"
+],
+[
+190,
+"even",
+"A-B-metals-mining--non-ferrous-metals--copper",
+"Copper",
+"sub"
+],
+[
+191,
+"odd",
+"A-I-utilities--other-utilities",
+"Other Utilities",
+"industry"
+],
+[
+192,
+"even",
+"A-S-utilities",
+"Utilities",
+"sector"
+],
+[
+193,
+"odd",
+"A-B-oil-gas-consumable-fuels--petroleum-products--lubricants",
+"Lubricants",
+"sub"
+],
+[
+194,
+"even",
+"A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production",
+"TV Broadcasting & Software Production",
+"sub"
+],
+[
+195,
+"odd",
+"A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation",
+"Oil Storage & Transportation",
+"sub"
+],
+[
+196,
+"even",
+"A-I-fast-moving-consumer-goods--household-products",
+"Household Products",
+"industry"
+],
+[
+197,
+"odd",
+"A-B-chemicals--chemicals-petrochemicals--petrochemicals",
+"Petrochemicals",
+"sub"
+],
+[
+198,
+"even",
+"A-B-consumer-durables--consumer-durables--plywood-boards-laminates",
+"Plywood Boards/ Laminates",
+"sub"
+],
+[
+199,
+"odd",
+"A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors",
+"Tractors",
+"sub"
+],
+[
+200,
+"even",
+"A-B-fast-moving-consumer-goods--cigarettes-tobacco-products--cigarettes-tobacco-products",
+"Cigarettes & Tobacco Products",
+"sub"
+],
+[
+201,
+"odd",
+"A-I-fast-moving-consumer-goods--cigarettes-tobacco-products",
+"Cigarettes & Tobacco Products",
+"industry"
+],
+[
+202,
+"even",
+"A-B-consumer-durables--consumer-durables--ceramics",
+"Ceramics",
+"sub"
+],
+[
+203,
+"odd",
+"A-I-forest-materials--paper-forest-jute-products",
+"Paper, Forest & Jute Products",
+"industry"
+],
+[
+204,
+"even",
+"A-S-forest-materials",
+"Forest Materials",
+"sector"
+],
+[
+205,
+"odd",
+"A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition",
+"Film Production, Distribution & Exhibition",
+"sub"
+],
+[
+206,
+"even",
+"A-B-financial-services--finance--microfinance-institutions",
+"Microfinance Institutions",
+"sub"
+],
+[
+207,
+"odd",
+"A-B-fast-moving-consumer-goods--food-products--animal-feed",
+"Animal Feed",
+"sub"
+],
+[
+208,
+"even",
+"A-B-forest-materials--paper-forest-jute-products--paper-paper-products",
+"Paper & Paper Products",
+"sub"
+],
+[
+209,
+"odd",
+"A-I-information-technology--it-hardware",
+"IT - Hardware",
+"industry"
+],
+[
+210,
+"even",
+"A-B-information-technology--it-hardware--computers-hardware-equipments",
+"Computers Hardware & Equipments",
+"sub"
+],
+[
+211,
+"odd",
+"A-B-metals-mining--ferrous-metals--sponge-iron",
+"Sponge Iron",
+"sub"
+],
+[
+212,
+"even",
+"A-B-consumer-durables--consumer-durables--furniture-home-furnishing",
+"Furniture, Home Furnishing",
+"sub"
+],
+[
+213,
+"odd",
+"A-B-consumer-durables--consumer-durables--houseware",
+"Houseware",
+"sub"
+],
+[
+214,
+"even",
+"A-B-fast-moving-consumer-goods--household-products--stationary",
+"Stationary",
+"sub"
+],
+[
+215,
+"odd",
+"A-B-consumer-durables--consumer-durables--plastic-products-consumer",
+"Plastic Products - Consumer",
+"sub"
+],
+[
+216,
+"even",
+"A-B-media-entertainment-publication--entertainment--digital-entertainment",
+"Digital Entertainment",
+"sub"
+],
+[
+217,
+"odd",
+"A-I-construction-materials--other-construction-materials",
+"Other Construction Materials",
+"industry"
+],
+[
+218,
+"even",
+"A-I-media-entertainment-publication--media",
+"Media",
+"industry"
+],
+[
+219,
+"odd",
+"A-B-construction-materials--other-construction-materials--other-construction-materials",
+"Other Construction Materials",
+"sub"
+],
+[
+220,
+"even",
+"A-B-telecommunication--telecom-services--other-telecom-services",
+"Other Telecom Services",
+"sub"
+],
+[
+221,
+"odd",
+"A-B-metals-mining--ferrous-metals--ferro-silica-manganese",
+"Ferro & Silica Manganese",
+"sub"
+],
+[
+222,
+"even",
+"A-B-consumer-services--leisure-services--amusement-parks-other-recreation",
+"Amusement Parks/ Other Recreation",
+"sub"
+],
+[
+223,
+"odd",
+"A-B-consumer-durables--consumer-durables--sanitary-ware",
+"Sanitary Ware",
+"sub"
+],
+[
+224,
+"even",
+"A-B-consumer-durables--consumer-durables--granites-marbles",
+"Granites & Marbles",
+"sub"
+],
+[
+225,
+"odd",
+"A-B-fast-moving-consumer-goods--food-products--meat-products-including-poultry",
+"Meat Products including Poultry",
+"sub"
+],
+[
+226,
+"even",
+"A-I-media-entertainment-publication--printing-publication",
+"Printing & Publication",
+"industry"
+],
+[
+227,
+"odd",
+"A-B-media-entertainment-publication--printing-publication--printing-publication",
+"Printing & Publication",
+"sub"
+]
+]
+}

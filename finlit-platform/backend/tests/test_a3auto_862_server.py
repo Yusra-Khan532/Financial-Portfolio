@@ -1,0 +1,124 @@
+"""Task #862 (FinLit AI plan A3-auto), step c: the server side of the pipeline (docs/finlit-ai/A3-AUTO.md).
+
+The queue (never a rank an A3 session holds, never a doc with a session's report on main), the second check and the whole audit on the server,
+the versions kept in deep_auto_doc (migration 322) with 'held' for anything that fails, publishing only when every check passes, the mode is not
+shadow and the switch deep_auto_publish is on (off by default), the published report laid over the repo seed by the nightly run, and the Console
+panel's route (administrators only).
+"""
+
+import json
+import re
+import time
+from pathlib import Path
+
+import pytest
+
+from finlit.learn import content, pack
+from finlit.learn.autowrite import queue
+from finlit.learn.autowrite import store as auto
+from test_auth import anon, make_admin, new_client  # noqa: F401
+from test_auth import app  # noqa: F401  (fixture)
+from test_integration import ingested, store  # noqa: F401
+
+ROOT = Path(__file__).resolve().parents[2]
+FACTS = ROOT / "docs" / "learn-deep" / "facts"
+AUTOS = "A-I-automobile-and-auto-components--automobiles"
+
+
+def _facts(doc_id=AUTOS):
+    return json.loads((FACTS / f"{doc_id}.json").read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ the queue
+def test_the_packaged_ranking_is_a3_rankings_order():
+    md = (ROOT / "docs" / "learn-deep" / "A3-RANKING.md").read_text(encoding="utf-8")
+    rows = [(int(m.group(1)), m.group(2), m.group(3)) for m in re.finditer(r"^\|\s*(\d+)\s*\|\s*(odd|even)\s*\|\s*`([^`]+)`", md, re.M)]
+    assert len(rows) == 227 and [(r["rank"], r["queue"], r["doc_id"]) for r in queue.ranking()] == rows
+
+
+def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
+    q = queue.queue()
+    assert q and all(not queue.session_holds(r) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
+    assert [r["rank"] for r in q] == sorted(r["rank"] for r in q)
+    assert all((r["queue"] == "odd" and r["rank"] > 143) or (r["queue"] == "even" and r["rank"] > 46) for r in q)
+    first = q[0]["doc_id"]
+    assert first not in {r["doc_id"] for r in queue.queue(published=[first])}
+    assert queue.why_not("A-I-financial-services--banks") == "a session's deep report is on main"
+    assert queue.why_not("A-M-financial-services").startswith("rank 1 (odd) is held")
+    assert queue.why_not(first) is None
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ build
+def test_a_report_without_its_prose_is_held_and_its_code_filled_part_is_audited_clean():
+    got = auto.build(AUTOS, _facts(), {})
+    assert got["status"] == "held" and len(got["held"]) == got["stats"]["slots"]
+    assert got["stats"]["untraced"] == 0
+    assert not [e for e in got["errors"] if "not in the fact file" in e or "live figure" in e or "P/E" in e]
+    assert got["report"]["path"] == "/learn/sectors/automobile-and-auto-components/automobiles" and got["report"]["title"] == "Automobiles"
+
+
+def test_prose_that_puts_one_companys_figure_on_another_is_held_on_the_server():
+    f = _facts()
+    bad = {"peer.read": "Bajaj Auto earns a return on equity of {{c.M&M.roe}}, the most of the leaders. " + "The leaders differ. " * 60}
+    got = auto.build(AUTOS, f, bad)
+    assert "peer.read" in got["held"] and any("Mahindra & Mahindra's figure" in w for w in got["held"]["peer.read"])
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ the database
+async def _clean(conn):
+    await conn.execute("DELETE FROM deep_auto_doc")
+    await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = 'deep_auto_publish'")
+
+
+async def test_versions_are_kept_held_with_reasons_and_publishing_waits_for_the_switch(store, monkeypatch):  # noqa: F811
+    async with store.pool.acquire() as conn:
+        await _clean(conn)
+        assert await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = 'deep_auto_publish'") is False   # off by default
+        r1 = await auto.receive(conn, AUTOS, _facts(), {}, "new", model="m", prompt_version="p", run_id="r1")
+        assert r1["status"] == "held" and r1["version"] == 1
+        # a report whose every check passes: written, never published while the switch is off
+        monkeypatch.setattr(auto, "build", lambda doc_id, facts, prose: {"report": {"doc_id": doc_id, "sections": []}, "held": {}, "errors": [],
+                                                                         "warns": [], "status": "written",
+                                                                         "stats": {"untraced": 0, "slots": 56, "held": 0}})
+        r2 = await auto.receive(conn, AUTOS, _facts(), {"x": "y"}, "new")
+        assert (r2["status"], r2["version"]) == ("written", 2)
+        assert await auto.published(conn) == {}
+        await conn.execute("UPDATE feature_flags SET enabled = true WHERE name = 'deep_auto_publish'")
+        assert (await auto.receive(conn, AUTOS, _facts(), {"x": "y"}, "shadow"))["status"] == "written"      # shadow never publishes
+        r4 = await auto.receive(conn, AUTOS, _facts(), {"x": "y"}, "new")
+        r5 = await auto.receive(conn, AUTOS, _facts(), {"x": "y"}, "rewrite")
+        assert r4["status"] == r5["status"] == "published"
+        rows = await conn.fetch("SELECT version, status, sha256 FROM deep_auto_doc WHERE doc_id = $1 ORDER BY version", AUTOS)
+        assert [r["status"] for r in rows] == ["held", "written", "written", "superseded", "published"]
+        assert all(len(r["sha256"]) == 64 for r in rows)
+        assert list(await auto.published(conn)) == [AUTOS]
+        held = json.loads(await conn.fetchval("SELECT held FROM deep_auto_doc WHERE doc_id = $1 AND version = 1", AUTOS))
+        assert held["overview.intro"] == ["not written yet"]
+        await _clean(conn)
+
+
+def test_a_published_report_is_laid_over_the_seed_but_never_over_a_sessions_report():
+    before = content.content_hash()
+    try:
+        d = pack.set_overlay({"A-I-power--power": {"doc_id": "A-I-power--power", "sections": [], "eb": "Industry · Deep report"},
+                              "A-I-financial-services--banks": {"doc_id": "x", "sections": []}})
+        assert d and pack.doc("A-I-power--power", "full")["eb"] == "Industry · Deep report"
+        assert "A-I-power--power" in pack.deep_ids() and pack.has("A-I-power--power", "full")
+        assert pack.doc("A-I-financial-services--banks", "full")["doc_id"] == "A-I-financial-services--banks"   # the session's file stays
+        assert content.content_hash() != before                     # the next learn-docs run writes the new version
+    finally:
+        assert pack.set_overlay({}) == ""
+    assert content.content_hash() == before and "A-I-power--power" not in pack.deep_ids()
+
+
+async def test_the_console_panel_route_is_for_administrators_only(app, anon):  # noqa: F811
+    from finlit.auth import crypto
+    assert (await anon.get("/api/admin/learn/deep-auto")).status_code in (401, 403)
+    a = await make_admin(app, "deepauto862@example.com")
+    secret = (await a.post("/api/me/mfa/setup")).json()["secret"]
+    assert (await a.post("/api/me/mfa/enable", json={"code": crypto.totp_code(secret, int(time.time()) // 30)})).status_code == 200
+    r = await a.get("/api/admin/learn/deep-auto")
+    assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
+    body = r.json()
+    assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 46}
+    assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
