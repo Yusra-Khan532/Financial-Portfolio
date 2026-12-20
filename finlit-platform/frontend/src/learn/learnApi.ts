@@ -3,6 +3,7 @@
 // and the entry points read these routes of backend/finlit/learn/api.py. The server decides what each plan receives (spec 9): a locked section
 // arrives as a stub (title, one-line answer, the plan that opens it), so nothing here hides paid text; it never had it.
 import type { Since } from "./TellMe";
+import type { Highlights } from "./Highlights";
 import type { Changed } from "./WhatChanged";
 import type { ReportChart } from "./ReportCharts";
 import { useQuery } from "@tanstack/react-query";
@@ -27,6 +28,7 @@ export type DocPayload = {
   has_full: boolean; as_of: string | null; refresh: string | null; reading: { minutes: number; answers_minutes: number; sections: number; table_rows: number };
   questions: string[]; related: Related[]; breadcrumb: Crumb[]; signed_in: boolean; following: boolean; disclaimer: string;
   /** task #845 (plan C4): what changed since this member last read the doc; null on a first read or signed out */ since?: Since | null;
+  /** task #890 (A14, step b): a deep report's Key highlights box, built by the server's code; null for other docs */ highlights?: Highlights | null;
   /** task #890 (A14, step d): what changed since the report's last version, for every reader; null when nothing has */ changed?: Changed | null;
 };
 export type DocAnswer = DocPayload | { redirect: string };

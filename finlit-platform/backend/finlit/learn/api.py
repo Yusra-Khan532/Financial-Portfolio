@@ -383,6 +383,8 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     # task #845 (plan C4): "Since you last read": the sections rewritten or added and the What changed lines published since this member's last read
     from . import tellme
     since = await tellme.since(conn, ctx.user_id, d["doc_id"], view, {x["key"]: x["title"] for x in out["sections"]})
+    from . import highlights        # task #890 (A14, step b): the Key highlights box, built by code from the night's figures and facts
+    out["highlights"] = await highlights.for_doc(conn, d)
     if record and ctx.user_id:
         await conn.execute("""INSERT INTO doc_visit (member_id, doc_id, last_seen) VALUES ($1, $2, now())
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
@@ -941,6 +943,55 @@ async def admin_facts(request: Request, ctx: Ctx = Depends(admin_ctx)):
             "madeAt": r["made_at"].isoformat(), "movedAt": r["moved_at"].isoformat() if r["moved_at"] else None,
             "moved": jsonx.loads(r["moved"]) if isinstance(r["moved"], (str, bytes)) else r["moved"]} for r in rows]
     return _json({"docs": len(out), "moved": sum(1 for x in out if x["movedAt"]), "items": out}, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #838 (plan C3)
+class RewriteIn(BaseModel):
+    doc_id: str = Field(pattern=r"^A-[ISBM]-[a-z0-9\-]{3,160}$")
+    view: str = Field(default="full", pattern=r"^(quick|full)$")
+    section_key: str = Field(pattern=r"^[a-z0-9_\-]{1,40}$")
+    lead: str = Field(default="", max_length=600)
+    body_html: str = Field(min_length=1, max_length=60000)
+    written_by: str = Field(min_length=1, max_length=120)
+    facts_digest: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+
+@admin.get("/rewrites/queue")
+async def admin_rewrite_queue(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """The Full reports flagged by the nightly facts and the sections still to rewrite (plan C3)."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        items = await rewrites.queue(conn)
+    return _json({"docs": len(items), "sections": sum(len(x["sections"]) for x in items), "items": items}, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites/brief/{doc_id}")
+async def admin_rewrite_brief(request: Request, doc_id: str, ctx: Ctx = Depends(admin_ctx)):
+    """What a writer needs to rewrite one doc's flagged sections: what moved, tonight's facts, the sections' text and the rules."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        b = await rewrites.brief(conn, doc_id)
+    if not b:
+        raise fail(404, "not_found", "No Full report with nightly facts by that id.")
+    return _json(b, headers={"Cache-Control": "no-store"})
+
+
+@admin.post("/rewrites")
+async def admin_rewrite_submit(request: Request, body: RewriteIn, ctx: Ctx = Depends(admin_ctx)):
+    """One rewritten section: audited, then published (laid over at the next learn-docs run) or held with its reasons, never shown."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        out = await rewrites.submit(conn, body.doc_id, body.section_key, body.lead, body.body_html, body.written_by, body.view, body.facts_digest)
+    return _json(out, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites")
+async def admin_rewrites(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Every rewrite kept, newest first: published, held (with its reasons) and superseded."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await rewrites.listing(conn)
+    return _json({"items": rows, "held": sum(1 for r in rows if r["status"] == "held")}, headers={"Cache-Control": "no-store"})
 
 
 # ------------------------------------------------------------------------------------------------------------------------ task #845 (plan C4)
