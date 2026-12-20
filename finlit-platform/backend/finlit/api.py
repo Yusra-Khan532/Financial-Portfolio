@@ -32,6 +32,7 @@ from . import alertapi, commodities, feedback, indices, intraday, leadership_api
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
+from . import section_batch   # S6 (task #666): several stored sections of one company in one call
 from . import peer_scores   # task #502: the peers section carries its figures and Prism scores
 from . import isin as isin_mod
 from . import company_names   # task #657: the full names of companies the provider cut at 35 characters
@@ -656,6 +657,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.seasonality", fromlist=["router"]).router)   # /api/markets/seasonality, /cycles (task #621, pack 03)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
+    app.include_router(section_batch.router)   # S6 (task #666): /api/batch/stocks/{symbol}/sections, the company page's sections in one call
     app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
     app.include_router(__import__("finlit.holdings_screen", fromlist=["router"]).router)   # /api/ownership/screen: an index screened by shareholding change (task #561)
     app.include_router(__import__("finlit.p2_traits", fromlist=["router"]).router)   # /api/superinvestors/{slug}/traits: Phase 2 pack 03, before the /api/superinvestors/{key} route
@@ -1048,6 +1050,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if name.startswith("price-"):
             await rebuild_if_old(symbol, statement, hit[0])
         return await serve_hit(request, symbol, statement, name, hit, started)
+
+    async def section_if_stored(request: Request, symbol: str, statement: str, name: str) -> Optional[Response]:
+        """S6 (task #666): one stored section answered as its own address answers it, or None when it is not stored (finlit/section_batch.py)."""
+        hit = await app.state.store.get_section(symbol, statement, name)
+        return None if hit is None else await serve_hit(request, symbol, statement, name, hit, time.perf_counter())
+    app.state.section_if_stored = section_if_stored
 
     async def rebuild_if_old(symbol: str, statement: str, body) -> None:
         """A chart opened from a screener reads only the price section, so a report built by older code (for example before weekly candles and the 9 and 20-day lines)
