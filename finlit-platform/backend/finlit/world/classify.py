@@ -25,6 +25,8 @@ stops AI calls (fail closed) and the job carries on by rules alone. Describes; n
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import hashlib
 import logging
 import math
@@ -644,6 +646,7 @@ def _router_ask(store: Any) -> Tuple[Any, Ask]:
     return r, ask
 
 
+@_ai_feature("world_classify")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(store: Any, max_minutes: float = 4.0, now: Optional[datetime] = None, ask: Optional[Ask] = None, limit: int = CD.PER_RUN,
               dictionary: Any = None, env: Optional[Mapping[str, str]] = None) -> Dict[str, Any]:
     """The world-classify job: classify new and changed stories, apply the gate, write the cards that are due. Never fails for want of the AI

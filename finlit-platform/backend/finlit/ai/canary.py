@@ -14,6 +14,8 @@ fails for want of a key.
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import logging
 import time
 from datetime import datetime, timezone
@@ -124,6 +126,7 @@ async def _record(pool, provider_id: Optional[str], result: Optional[Dict[str, A
                            jsonx.dumps((result or {}).get("detail") or []).decode())
 
 
+@_ai_feature("router_canary")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(store: Any, max_minutes: float = 4.0, http: Any = None, env: Optional[Mapping[str, str]] = None,
               now: Optional[datetime] = None) -> Dict[str, Any]:
     """One canary run over every enabled provider. Always completes: {"status": "ok" | "partial", ...}."""
