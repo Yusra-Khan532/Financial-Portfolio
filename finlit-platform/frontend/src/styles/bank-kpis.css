@@ -1,7 +1,9 @@
 /* Task #887 (UPGRADE-PLAN.md L1a, Banks part 3): the "Bank KPIs from its filings" card (stock/BankKpis.tsx). Scoped to .bkk; no new global class. */
 .bkk { margin-top: 16px; }
 .bkk .bkk-sub { margin: 4px 0 10px; font-size: var(--fs-13, 13px); line-height: 1.5; }
-.bkk .bkk-t th[scope="row"] { text-align: left; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; font-size: var(--fs-14); white-space: nowrap; }
+.bkk .bkk-t th[scope="row"] { text-align: left; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; font-size: var(--fs-14); white-space: nowrap; background: transparent; border-bottom: 1px solid var(--border); }
+.bkk .bkk-t thead th:first-child { text-align: left; }
+.bkk .bkk-t thead th:not(:first-child), .bkk .bkk-t td { text-align: right; }
 .bkk .bkk-t td { font-variant-numeric: tabular-nums; }
 .bkk .bkk-t td a { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 .bkk .bkk-t td a:hover, .bkk .bkk-t td a:focus-visible { color: var(--accent, var(--text)); text-decoration-style: solid; }
