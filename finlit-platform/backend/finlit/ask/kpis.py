@@ -41,6 +41,7 @@ from fastapi.responses import Response
 from .. import jsonx
 from ..auth.routes import NO_STORE, Ctx, admin_ctx, fail, user_ctx
 from . import articles as A
+from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.kpis")
 
@@ -486,7 +487,7 @@ async def read_one(client: Any, model: str, doc: Dict[str, Any]) -> Tuple[str, L
     if not any(str(p or "").strip() for p in pages):
         return "empty", [], {"reason": "no readable page"}, 0
     prompt = build_prompt(doc["symbol"], doc["industry"], doc["kind"], doc.get("filed"), doc.get("title") or "", pages)
-    msg = await client.messages.create(model=model, max_tokens=MAX_TOKENS, messages=[{"role": "user", "content": prompt}])
+    msg = await ledger.anthropic(client, "doc-kpis", route="job:doc-kpis", model=model, max_tokens=MAX_TOKENS, messages=[{"role": "user", "content": prompt}])
     u = getattr(msg, "usage", None)
     usage = {"input": getattr(u, "input_tokens", 0) or 0, "output": getattr(u, "output_tokens", 0) or 0,
              "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0, "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0}

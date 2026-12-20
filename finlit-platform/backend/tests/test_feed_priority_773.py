@@ -70,14 +70,16 @@ async def test_a_raised_job_that_does_not_fit_takes_the_run_alone_turn():
     def jobs():
         return [light("world-cluster", 26, interval_min=10, sla=Sla("hours", 1), catchup=False, weight_mb=450),
                 light("filing-feed-check", 57, raised=(20, until), interval_min=60, sla=Sla("none"), weight_mb=150)]
-    async def plan_at(at):
+    async def plan_at(at, ran=None):
         sup, _ = make(jobs(), now=at, free=0)
         sup._idle_free = [(at.timestamp(), 192)]                                 # the most the container has had free with no job running
         await sup.state.save(JobState(job="world-cluster", first_seen_at=at - timedelta(days=5), last_success_at=at - timedelta(hours=3)))
-        await sup.state.save(JobState(job="filing-feed-check", first_seen_at=at - timedelta(days=5)))
+        await sup.state.save(JobState(job="filing-feed-check", first_seen_at=at - timedelta(days=5), last_attempt_at=ran, last_success_at=ran))
         return sup, await sup.plan()
     sup, plan = await plan_at(NOON)
     assert plan.alone == "filing-feed-check" and sup._alone_claim == "filing-feed-check"     # it holds the turn: looked at first, nothing new beside it
     assert "filing-feed-check needs the memory to itself" in plan.blocked["world-cluster"]
-    _, plan = await plan_at(NOON + timedelta(hours=7))                        # the raise has ended: the late world job takes the turn again, as before
+    # the raise has ended: the late world job takes the turn again, as before. Since the fair turn (#1883) a job that never ran counts as starved and
+    # would go first, so here filing-feed-check last ran 90 minutes ago: due (its rhythm is 60 minutes) but not starved (rhythm plus STARVE_GRACE_H)
+    _, plan = await plan_at(NOON + timedelta(hours=7), ran=NOON + timedelta(hours=7) - timedelta(minutes=90))
     assert plan.alone == "world-cluster" and "world-cluster needs the memory to itself" in plan.blocked["filing-feed-check"]
