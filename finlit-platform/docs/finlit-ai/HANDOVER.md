@@ -22,6 +22,45 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## Coordinator change (20 Dec 2026, 03:55 UTC)
+The coordinator is now session `session_01BUFeL6xBz8c1EHHE7fuFQb`, in a different Claude account from the sessions below. Its hourly
+check-in is `trig_017F6WiJV8DdhnK7VA1zzcyH` (cron `48 * * * *`, into its own session). The old check-in
+`trig_01WiVAgHkpQPDPDLDgRho2yx` is not visible from this account.
+
+**Merged on 20 Dec** (owner-approved by number, every check green, no conflict): #1756 (385cd78), #1793 (de6b839), #1861 (0be9342),
+#1865 (24264b4), #1830 (67fa428).
+
+**Approved, still open:**
+- conflict with `main` after #1756 merged: #1781, #1803, #1807, #1809, #1823, #1860
+- failing checks: #1800 and #1802 (CodeQL), #1805 (backend shards 1 and 3)
+- stacked and failing: #1818 (conflict, backend shard 0) and #1820 (backend shard 0)
+
+**The old parallel sessions can't be reached.** From the new coordinator's account, `get_session` and `send_message` answer
+"not found" for all 8 sessions in the 18 Dec table below and for the old coordinator. None of their branches has been pushed since
+18 Dec 16:25 UTC. On 20 Dec the owner told the coordinator to start new sessions in this account. Each one takes over a queue,
+including the old branches and PRs: it merges main in, with no rebase and no force-push. The 18 Dec table is now history.
+
+**The parallel sessions (20 Dec 2026, 03:50 UTC).** Each is tagged `finlit-ai` and `parallel` and reports to the coordinator. None of
+them merges: the coordinator merges a PR only once the owner approves its number.
+
+| Session | Queue |
+| --- | --- |
+| `session_01BUFeL8dmWuGNW2wjyHCPVu` | B7 own AI: the approved fixes #1781, #1803, #1807, #1809, #1823, #1860, #1800, #1802, #1805, #1818, #1820; then F6 |
+| `session_01BUFeL6PGaj5CSgbuqJgtPv` | C2 filings and Track F; C0 first (the first run of `filing-feed-check` on 20 Dec); the #1789, #1796, #1831 and #1853 stacks; #1826, #1829, #1842 |
+| `session_01BUFeL6eLC5yukCJksSJiMF` | data, even ranks (#766 and #789): #1841, #1839, #1790, #1817, #1835; re-source queue |
+| `session_01BUFeL74ENgvGU1jjAqaCnb` | A3 odd ranks, A11 and A12a: #1764, #1776, #1804, #1814, #1821, #1856, #1857; then batch 6 |
+| `session_01BUFeL7AoWZNwNG6eWRhPtD` | data, A12b plus D9, D10, D11, C3 and C4: #1822, #1832, #1837, #1815, #1855, #1850, #1867; the #1794 and #1810 chain |
+| `session_01BUFeL6vLcKH7oNV4Su8yyi` | B3: #1748 (the base), then #1833, #1834, #1836, #1844, #1848, #1852; then #843 |
+| `session_01BUFeL7eTQVWnX562MZdBVW` | D12 and D16-D18: #1755; StressLab A4.7, F3-world (287), D15 (319); the #769 live check |
+
+**Green and clean on 20 Dec, waiting for the owner's approval by number:** #1753, #1766 (after #1753), #1775, #1779, #1783, #1808,
+#1816, #1827, #1840, #1845, #1846, #1851, #1863, #1866, #1868. On 20 Dec the owner wrote "all every kind of permission is given",
+while also asking that merges be approved per PR number. So the coordinator still merges only numbers the owner has approved.
+
+**C0 is urgent.** `filing-feed-check` had still not run at 20 Dec 09:14 IST. Its window opens at 16:00 IST, and FinEdge ends at 23:59 IST.
+Its fixes, #1861 and #1865, are merged and wait for main's CI and the deploy. At that time the live version was b54eb60, which already
+includes #1770, #1744 and C2.
+
 ## Final state when the old coordinator ended (18 Dec 2026, 13:25 UTC)
 The old coordinator session has ended. Its merge watchers and live-checks ran inside it and have stopped with it. Its hourly check-in
 (`trig_01WiVAgHkpQPDPDLDgRho2yx`) is disabled. Nothing waits on the old session.
@@ -194,7 +233,7 @@ re-run per PR is fine: `gh api -X POST repos/Yusra-Khan532/Financial-Portfolio/a
 
 ## The parallel sessions (18 Dec 2026, 13:05 UTC)
 All are tagged `finlit-ai` and `parallel`, in the owner's account, created from repo `Yusra-Khan532/Financial-Portfolio`. Only the
-coordinator hands out migration numbers. **The next free number is 321.** The numbers handed out so far:
+coordinator hands out migration numbers. **The next free number is 322.** The numbers handed out so far:
 
 | No. | Use | No. | Use | No. | Use |
 |---|---|---|---|---|---|
@@ -211,6 +250,7 @@ coordinator hands out migration numbers. **The next free number is 321.** The nu
 | 295 | A12b reserve | 306 | C4 (#1863) | 318 | B3 coverage reserve |
 | | | 307 | A7 | 319 | D15 |
 | | | | | 320 | F7 (#1859) |
+| | | | | 321 | C5 part 2 `filing_feed_bse` switch (#1791) |
 
 | Session | Open PRs (newest work) | Doing now, then |
 |---|---|---|
@@ -284,3 +324,4 @@ coordinator creates its own (cron `48 * * * *`, into its own session) and disabl
 - 18 Dec 2026, 11:15 UTC: refreshed (sessions, migration register, approvals, CI capacity rule).
 - 18 Dec 2026, 13:05 UTC: full refresh before the coordinator session ends (approved PRs, decisions on sources, ICRA, F5, storage,
   jobs starvation, the register to 320, every session's queue).
+- 20 Dec 2026, 03:55 UTC: coordinator changed to `session_01BUFeL6xBz8c1EHHE7fuFQb`; 5 approved PRs merged; parallel sessions not reachable.

@@ -318,6 +318,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         # worker thread; only the database and Redis reads stay on the event loop. The bytes are the same as before.
         isins = await isin_mod.symbol_isins(app)       # task #183: every row carries the company's share ISIN; task #789: one row per ISIN
         scored, as_of, rows, listed = await asyncio.to_thread(_universe_head, rows, light, isins)
+        # task #789: a listing that no longer trades stays for code look-ups, marked `not_trading` (since when) and off the company count; a
+        # rights entitlement is not a company
+        from .screener import trading
+        rows, off = trading.mark(rows, await trading.not_trading(app.state.store.pool))
+        listed -= off
         showcase = set(settings.showcase_symbols)
         prism_read = True
         try:    # FinLit Prism: one small query (rating columns and the card, never the report); a plan below Gold only reads the showcase companies
@@ -443,6 +448,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             if hostwatch.enabled():
                 host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
         db_warm = asyncio.create_task(keep_warm(app.state.store.pool)) if store is None and warm_db else None   # sign-in never waits for a new connection
+        from . import ai_modes   # task #794 (F2): the AI modes read once a minute; local mode never reaches an outside AI host
+        ai_modes.install()
+        ai_modes_keep = asyncio.create_task(ai_modes.keep_fresh(app.state.store.pool)) if store is None else None
         pages_keep = None
         if store is None and os.environ.get("SECTOR_PAGES_KEEP", "1") == "1":   # task #753 send-back (18 Dec 2026): Sector Pulse / Rotation's model kept ready
             from .sector_api import pages_keeper
@@ -452,6 +460,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             pages_keep.cancel()
         if db_warm:
             db_warm.cancel()
+        if ai_modes_keep:
+            ai_modes_keep.cancel()
         if host_watch:
             host_watch.cancel()
         if loop_watch:
@@ -628,11 +638,15 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ipogmp", fromlist=["router"]).router)   # /api/ipos/gmp-record: GMP against the actual listing (IPO calendar)
     app.include_router(__import__("finlit.ipoapi", fromlist=["router"]).router)   # /api/ipos/history and /api/ipos/record/{id}: all IPOs and the IPO report
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
+    app.include_router(__import__("finlit.altdata.api", fromlist=["router"]).router)   # /api/alt-data*: official alternate data by month (task #826, A9)
     app.include_router(__import__("finlit.insider.api", fromlist=["router"]).router)   # /api/insider*: insider (Form C) and SAST trades as filed (task #820, A10)
     app.include_router(__import__("finlit.filings_desk", fromlist=["router"]).router)   # /api/filings/desk and /items: the News & filings page's one list of facets (task #752)
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
     app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
+    app.include_router(__import__("finlit.screener.trading_api", fromlist=["admin"]).admin)   # /api/admin/screener/not-trading (task #789)
     app.include_router(__import__("finlit.learn.api", fromlist=["admin"]).admin)   # /api/admin/learn/versions: section versions and deep-report figures (task #764)
+    app.include_router(__import__("finlit.brokerlink", fromlist=["router"]).router)   # /api/me/broker/*: broker import, read-only (task #816, FinLit AI D14; switch broker_link)
+    app.include_router(__import__("finlit.ask.learning", fromlist=["admin"]).admin)   # /api/admin/ai/learning: the learning loop's counts (task #821, FinLit AI D9)
     _kpis = __import__("finlit.ask.kpis", fromlist=["router"])
     app.include_router(_kpis.router)   # /api/kpis/company/{symbol}, /api/kpis/industry/{key}: industry KPIs from filings (task #763, FinLit AI A2)
     app.include_router(_kpis.admin)    # /api/admin/kpis/coverage: what the doc-kpis job has read (Console)
@@ -654,6 +668,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from . import milestones as _ms
     app.include_router(_ms.router)   # /api/stocks/{symbol}/milestones: the company history timeline (task #496), before the generic section route too
     app.include_router(_ms.admin)   # /api/admin/milestones/*
+    from . import whatsapp as _wa
+    app.include_router(_wa.router)   # /api/whatsapp/hook (WAHA's webhook) and /api/me/whatsapp*: WhatsApp alerts for paid members (docs/WHATSAPP.md)
+    app.include_router(_wa.admin)    # /api/admin/whatsapp*: Console > WhatsApp
     from . import newsjournal as _nj
     app.include_router(_nj.router)   # /api/news-journal: the FinLit News Journal, world and market news written by the team (task #535)
     app.include_router(_nj.admin)   # /api/admin/news-journal*
@@ -956,7 +973,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             body = None
         if body is None:
             from .dhan import instrument_rows, trading_facts
-            body = jsonx.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
+            from .screener import trading as listing_trading
+            facts = {"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))}
+            gone = await listing_trading.status(app.state.store.pool, symbol)
+            if gone:    # task #789: a listing that no longer trades says so on its page, with since when and why (absent for one that trades)
+                facts["notTrading"] = gone
+            body = jsonx.dumps(facts)
             try:
                 await redis.set(key, body, ex=1800)
             except Exception:
@@ -1267,11 +1289,16 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.swot.api", fromlist=["router"]).router)   # /api/me/portfolio-summary: the AI portfolio summary (SWOT), task #551
     app.include_router(__import__("finlit.etfportfolio.api", fromlist=["router"]).router)   # /api/me/etf-portfolio: ETF portfolio, task #136 (before the site-backend catch-all)
     app.include_router(__import__("finlit.calendar_feed", fromlist=["router"]).router)   # /api/me/calendar and /api/calendar/<token>.ics: task #297, Google Calendar
+    app.include_router(__import__("finlit.push.api", fromlist=["router"]).router)   # /api/push/*: web push on the installable app (task #854, FinLit AI plan D15)
     app.include_router(__import__("finlit.portfolio_overview", fromlist=["router"]).router)   # POST /api/portfolio/overview: Equity portfolio page, before the site-backend catch-all
     app.include_router(__import__("finlit.portfolio_page.api", fromlist=["router"]).router)
     app.include_router(__import__("finlit.ask.check", fromlist=["admin"]).admin)   # /api/admin/ask-check: the Answer check (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.engine", fromlist=["admin"]).admin)   # /api/admin/ask-engine: Claude, ChatGPT or both (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.scorecard", fromlist=["admin"]).admin)   # /api/admin/ai-scorecard: the FinLit AI plan's eight measures (task #761)
+    app.include_router(__import__("finlit.research", fromlist=["router"]).router)   # /api/research: research on demand, no outside model (task #804, D5)
+    app.include_router(__import__("finlit.world.local_lines", fromlist=["admin"]).admin)   # /api/admin/world-local: plan F3's world one-liners measure (task #852)
+    app.include_router(__import__("finlit.connections", fromlist=["router"]).router)   # /api/connections: the connection map (task #811, D4)
+    app.include_router(__import__("finlit.ai_modes", fromlist=["admin"]).admin)   # /api/admin/ai-modes: outside / local / off per AI feature (task #794, F2)
     app.include_router(__import__("finlit.ai.costlog", fromlist=["router"]).router)   # /api/admin/ai-costs: what the background AI features cost (12 Dec 2026)
     app.include_router(__import__("finlit.ask.api", fromlist=["router"]).router)   # /api/ask: Ask FinLit AI, answered from FinLit's data (before the site-backend catch-all)   # POST /api/portfolio/page: the new Equity portfolio page figures (names only)
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)

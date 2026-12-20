@@ -24,12 +24,13 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
+from pydantic import BaseModel, Field
 
 from .. import jsonx
 from .. import macro as macro_mod
 from .. import flows as flows_mod
 from .. import p2a_flags
-from ..auth.routes import Ctx, admin_ctx, fail, secure_ctx
+from ..auth.routes import Ctx, admin_ctx, fail, secure_ctx, user_ctx
 from ..auth.service import current
 from . import access, chunker, content, figures, live, loader, pack, tree
 from . import search as piece_search
@@ -376,9 +377,13 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
             s["lead"] = access.signin_lead(doc) if (kind == "for_you" and not ctx.user_id) else live.lead_for(kind, data, d)
         if kind not in ("changes", "hub_feed", "calendar"):         # event days, not data dates
             dates += live.as_of_dates({"x": data} if data else {})
+    # task #845 (plan C4): "Since you last read": the sections rewritten or added and the What changed lines published since this member's last read
+    from . import tellme
+    since = await tellme.since(conn, ctx.user_id, d["doc_id"], view, {x["key"]: x["title"] for x in out["sections"]})
     if record and ctx.user_id:
         await conn.execute("""INSERT INTO doc_visit (member_id, doc_id, last_seen) VALUES ($1, $2, now())
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
+        await tellme.record_read(conn, ctx.user_id, d["doc_id"], view)
     following = bool(ctx.user_id and await conn.fetchval("SELECT 1 FROM doc_follow WHERE member_id = $1 AND doc_id = $2", ctx.user_id, d["doc_id"]))
     out.update({
         "view": view, "to": _published(d), "slug": d["slug"], "level": d["level"], "family": d["family"], "has_full": bool(d.get("full_report")),
@@ -388,7 +393,7 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
         "refresh": d.get("refresh") or ("Nightly (Sector Pulse); text reviewed twice a year" if d["family"] == "A" else None),
         "group": content.GROUP_OF.get(d["doc_id"]) or d.get("group"),
         "reading": reading(out["sections"]), "questions": questions(doc, d) if out["ai_on"] else [], "related": related(d),
-        "breadcrumb": breadcrumb(d), "signed_in": bool(ctx.user_id), "following": following, "disclaimer": DISCLAIMER,
+        "breadcrumb": breadcrumb(d), "signed_in": bool(ctx.user_id), "following": following, "disclaimer": DISCLAIMER, "since": since,
     })
     return out
 
@@ -913,3 +918,51 @@ async def admin_held(request: Request, ctx: Ctx = Depends(admin_ctx)):
     async with request.app.state.store.pool.acquire() as conn:
         out = await held_sections(conn)
     return _json(out, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #802 (plan C1)
+@admin.get("/facts")
+async def admin_facts(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Every doc's nightly facts as kept: when they were worked out, and the docs whose written figures moved (what moved, and since when), the
+    newest first: the list the rewrite step (C3) starts from."""
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT doc_id, level, grp, as_of, digest, moved, moved_at, made_at FROM doc_facts ORDER BY moved_at DESC NULLS LAST, doc_id")
+    out = [{"docId": r["doc_id"], "level": r["level"], "group": r["grp"], "asOf": r["as_of"].isoformat() if r["as_of"] else None,
+            "madeAt": r["made_at"].isoformat(), "movedAt": r["moved_at"].isoformat() if r["moved_at"] else None,
+            "moved": jsonx.loads(r["moved"]) if isinstance(r["moved"], (str, bytes)) else r["moved"]} for r in rows]
+    return _json({"docs": len(out), "moved": sum(1 for x in out if x["movedAt"]), "items": out}, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #845 (plan C4)
+class WatchIn(BaseModel):
+    kind: str = Field(pattern=r"^(company|topic)$")
+    value: str = Field(min_length=1, max_length=60)
+
+
+@router.get("/watch")
+async def my_watches(request: Request, ctx: Ctx = Depends(user_ctx)):
+    """The member's "tell me when": the documents they follow, and the companies and topics they watch in Learn's updates."""
+    from . import tellme
+    async with request.app.state.store.pool.acquire() as conn:
+        items = await tellme.watches(conn, ctx.user_id)
+        docs = [{"docId": r["doc_id"], "name": r["name"], "to": r["canonical_slug"] or r["slug"]} for r in await conn.fetch(
+            "SELECT f.doc_id, d.name, d.slug, d.canonical_slug FROM doc_follow f JOIN doc d USING (doc_id) WHERE f.member_id = $1 ORDER BY f.created_at",
+            ctx.user_id)]
+    return _json({"watches": items, "docs": docs, "max": tellme.MAX_WATCHES}, headers={"Cache-Control": "no-store"})
+
+
+@router.put("/watch")
+async def add_watch(request: Request, body: WatchIn, ctx: Ctx = Depends(secure_ctx)):
+    from . import tellme
+    async with request.app.state.store.pool.acquire() as conn:
+        w, why = await tellme.add_watch(conn, ctx.user_id, body.kind, body.value)
+    if not w:
+        raise fail(400, "watch_refused", why or "That could not be added.")
+    return _json({"watch": w}, headers={"Cache-Control": "no-store"})
+
+
+@router.delete("/watch/{watch_id}")
+async def remove_watch(request: Request, watch_id: int, ctx: Ctx = Depends(secure_ctx)):
+    async with request.app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM learn_watch WHERE id = $1 AND member_id = $2", watch_id, ctx.user_id)
+    return _json({"removed": True}, headers={"Cache-Control": "no-store"})
