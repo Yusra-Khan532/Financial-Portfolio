@@ -133,7 +133,7 @@ def test_the_tool_list_has_the_desk_tools_only_while_the_desk_is_open():
     assert hashlib.sha256(json.dumps(opened, ensure_ascii=False, sort_keys=True).encode()).hexdigest() == OPEN_SHA256
 
 
-OPEN_SHA256 = "743073d6423d6c4347c95b942cfaed240119bf4d56cfc6fd7b489d7f587c2536"   # task #769 (18 Dec 2026): get_my_exposure after get_my_watchlists (was 6194d8ce…); task #760 (18 Dec 2026): read_finlit_page says the Learn docs answer a query with their parts too (was f1047d58…); before that, the owner (15 Dec 2026): the forecast tool says "(Platinum)", not "(Gold)" (was a7af4c40…); before that, task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
+OPEN_SHA256 = "31583804ed3f7c031602827c470918c26ea6914e28c1f8a7089a275037a862ef"   # task #885 (20 Dec 2026): get_order_wins after search_company_filings (was 743073d6…; without it the list hashes to that, checked); task #769 (18 Dec 2026): get_my_exposure after get_my_watchlists (was 6194d8ce…); task #760 (18 Dec 2026): read_finlit_page says the Learn docs answer a query with their parts too (was f1047d58…); before that, the owner (15 Dec 2026): the forecast tool says "(Platinum)", not "(Gold)" (was a7af4c40…); before that, task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
 
 
 # ------------------------------------------------------------------------------------------------ the tools, on planted routes

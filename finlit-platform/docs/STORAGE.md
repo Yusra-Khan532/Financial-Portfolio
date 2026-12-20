@@ -253,6 +253,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `learn_tell_state` (same migration): the learn-tell-me job's cursor and each doc's section-version signature | new table; one row per doc | the database | `DROP TABLE learn_tell_state` (the next run takes its bearings again and tells nothing old) |
 | `notifications` rows of kind `learn` | one a member a night when something they follow changed | the existing bell table | the member clears them |
 
+**20 Dec 2026, task #885** (FinLit AI plan A8, order books and order wins: one new table and one partial index, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `order_win` (migration `325_order_wins.sql`): one row per exchange filing kinded "Order win" (`feed_id` unique), read by rules from its stored category, subject and opening text: the order's value, currency and unit, counterparty, scope, execution period and order book only where the filing states them, each with its quote, each blank with its reason; derived from `feed_items`, nothing fetched | new table; about 1 KB a row with its quotes and indexes; a few dozen order-win filings a day, about 10,000 rows a year, about 10 MB a year (estimate, not measured on the live feed); never pruned; a filing removed from the feed by hand leaves its row (`feed_id` set to NULL) | the database | `DROP TABLE order_win` and revert the PR; nothing else reads it but `/api/orders*` and FinLit AI's `get_order_wins` (the rows can be made again from `feed_items` by the `order-wins` job) |
+| `feed_items_order_win_idx` (same migration): a partial index of the order-win filings, newest first, for the job's queue | new index; a few dozen entries a day, well under 1 MB a year | the database | `DROP INDEX feed_items_order_win_idx` |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.

@@ -1093,6 +1093,10 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
                 from ..learn.api import piece_chips
                 for c in piece_chips(args.get("query"))[:1]:
                     add(c["to"], c["label"])
+        elif name == "get_order_wins":     # task #885: the order wins are filings on News & filings
+            if sym:
+                add(f"/stocks/{sym}", f"{sym} company report")
+            add("/news", "News & filings")
         elif name == "read_finlit_page":     # task #614: any FinLit page, linked by its own address
             from .site_pages import BY_KEY, link_of
             pg = BY_KEY.get(str(args.get("page") or ""))
