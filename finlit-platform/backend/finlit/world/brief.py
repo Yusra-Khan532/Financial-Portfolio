@@ -20,6 +20,8 @@ Weekends and NSE holidays get an edition too, marked as such (D91). Describes; n
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import logging
 import re
 import statistics
@@ -713,6 +715,7 @@ async def ai_ready(store, env: Optional[Mapping[str, str]] = None) -> bool:
     return any(providers.readiness(r, env)[0] == "ready" for r in providers.order(rows, "brief"))
 
 
+@_ai_feature("world_brief")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def prose(store, heads: Sequence[Mapping[str, Any]], edition: str, router: Any = None, deadline_s: float = 60.0) -> Tuple[Optional[Dict[str, Any]], str, Dict[str, Any]]:
     """(the AI text with its label, or None; the note saying what happened; the attempt for the run record). The template is the floor: any
     failure leaves the brief complete without prose."""

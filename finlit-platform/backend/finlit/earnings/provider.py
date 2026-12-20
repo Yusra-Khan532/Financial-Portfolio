@@ -5,6 +5,8 @@ GEMINI_API_KEY the FinLit AI chat uses. Tests use a fake provider. Nothing here 
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import asyncio
 import logging
 import re
@@ -88,6 +90,7 @@ class GeminiProvider:
     def configured(self) -> bool:
         return bool(self.api_key)
 
+    @_ai_feature("earnings_calls")   # task #794 (F2): its outside AI calls follow this feature's mode
     async def generate(self, system: str, user: str) -> str:
         if not self.api_key:
             raise NotConfigured("GEMINI_API_KEY is empty")
