@@ -230,7 +230,9 @@ def terms_card(*ts: Dict[str, Any]) -> Dict[str, Any]:
             "subject": {"kind": "concept", "id": str(ts[0].get("id") or "")[:80]}}
 
 
-_MANY = re.compile(r"^(?:(?:what(?:'s|\s+is|\s+are)\s+|explain\s+)?(?:the\s+)?differences?\s+between|compare)\s+(?P<l>[^?]{5,160}?)\s*[?.]?$", re.I)
+# The question is matched after its whitespace is collapsed to single spaces, so the patterns use one literal space (no \s* round a lazy group:
+# CodeQL's polynomial-backtracking check, PR #1864).
+_MANY = re.compile(r"^(?:(?:what(?:'s| is| are) |explain )?(?:the )?differences? between|compare) (?P<l>[^?]{5,160}?) ?[?.]?$", re.I)
 
 
 def many_terms(question: str) -> Optional[List[Dict[str, Any]]]:
@@ -239,7 +241,7 @@ def many_terms(question: str) -> Optional[List[Dict[str, Any]]]:
     m = _MANY.match(" ".join((question or "").split()))
     if not m:
         return None
-    parts = [p.strip() for p in re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+", m.group("l")) if p.strip()]
+    parts = [p.strip() for p in re.split(r" ?, ?(?:and )?| and ", m.group("l")) if p.strip()]
     if not 3 <= len(parts) <= 4:
         return None
     out: List[Dict[str, Any]] = []
