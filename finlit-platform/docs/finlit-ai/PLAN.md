@@ -321,6 +321,9 @@ asked for again on the task when a measurement shows it is needed.
   nightly drill `ai-never-dead-end` (every engine off in-process, no API cost; 40 of 40 answered, peak 185 MB). Open: the live check and the first
   week's counts; plugging the B3 answer cards into `ladder.card_hook` when B3 lands
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
+- [ ] D4 the connection map: built (task #811): company, industry, raw material, customer group, policy and indicator links from the classification
+  and each company's own filing pages by a fixed lexicon (two pages, with sentences and pages), nightly, no model (`/api/connections`, migration
+  296). Open: a FinLit AI tool over it for second-order and holdings questions; more terms
 - [ ] B1b our question vector live (F4 part 2): built (task #808): the document search uses our own bge-small question vector when there is no
   Perplexity key or the question-vector mode is local, under the memory switch OWN_QUERY_VECTORS (82 MB a worker, 3.8 ms a question, measured).
   Open: the switch on once the memory allows (one shared process after the bigger server); the mode to local at an equal weekly page hit
@@ -365,7 +368,12 @@ asked for again on the task when a measurement shows it is needed.
   sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
 - [ ] B7 never a dead end (task #771)
-- [ ] A11 every aspect at every level (the team's suggestion)
+- [ ] A11 every aspect at every level (the team's suggestion of 18 Dec): built (task #777): `finlit/learn/aspects.py`, 42 aspects in 9 groups,
+  3 level-only aspects (macro, sector, sub-industry) and the industry's own measures, the 57 industries in 30 families (each with its KPIs and
+  the aspects that do not apply, with the reason); each deep report carries `aspects`, the audit refuses one left out and the method lists
+  every one not covered with its reason (B7: never a dead end); coverage per document on the scorecard. The 5 pilots re-checked and filled:
+  Banks 60.5%, Pharma 67.4%, IT - Software 75.6%, Cement 76.2%, Automobiles 79.1% covered, the rest "no data yet" with the reason (cash flow,
+  capex, BRSR, insider trades A10, KPIs A2). Open: the live check; raising coverage as A2, A6, A9 and A10 bring their data
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec): A12b part 1 built (task #791, part of #790):
   migration 292 (`unlisted_company`, `unlisted_figure`, `unlisted_flag`, `unlisted_industry_total`, `unlisted_source`; a figure without link on its family's hosts, exact
   quote, period, value and unit is refused, and so is any price-based measure; a stored figure is never changed in place; a new newest period or
