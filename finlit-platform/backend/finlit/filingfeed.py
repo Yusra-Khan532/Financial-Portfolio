@@ -267,7 +267,7 @@ async def fill(store: Any, days: Sequence[date], fetcher: Any = None) -> Dict[st
 
 
 # ------------------------------------------------------------------------------------------------ BSE-only companies (switch filing_feed_bse)
-BSE_FLAG = "filing_feed_bse"       # feature_flags (migration 278): BSE's own list for the companies listed only on BSE, off until the team turns it on
+BSE_FLAG = "filing_feed_bse"       # feature_flags (migration 321): BSE's own list for the companies listed only on BSE, off until the team turns it on
 BSE_PAGES = 30                     # pages of BSE's day list a run at most (50 rows a page: about 1,500 announcements)
 SAME_FILING_MIN = 10               # one company's filings this close in time with the same words count as the same filing (NSE and BSE copies)
 

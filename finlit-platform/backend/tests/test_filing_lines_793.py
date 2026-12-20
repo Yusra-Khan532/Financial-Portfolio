@@ -156,7 +156,7 @@ async def test_bse_only_filings_are_added_once_and_only_while_the_switch_is_on(s
         await conn.execute("DELETE FROM feed_items WHERE symbol LIKE 'ZZBSE%'")
         await conn.execute("INSERT INTO companies (symbol, name, bse_code, nse_code) VALUES ('ZZBSE1', 'Zz Bse One', '590001', NULL), "
                            "('ZZBSE2', 'Zz Both', '590002', 'ZZBSE2') ON CONFLICT (symbol) DO UPDATE SET bse_code = EXCLUDED.bse_code, nse_code = EXCLUDED.nse_code")
-        assert await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FF.BSE_FLAG) is False      # migration 278: off
+        assert await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FF.BSE_FLAG) is False      # migration 321: off
     try:
         assert (await FF.bse_fill(store, [day], bse))["state"] == "off" and bse.asked == []
         async with store.pool.acquire() as conn:
