@@ -33,6 +33,7 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
+from ..normalize.common import consecutive_quarters
 from . import groups, measures
 from ..screener import trading
 
@@ -139,21 +140,24 @@ WHERE {where}
 # /api/stocks/<symbol>/financials serves, consolidated first: the one deep_report_facts.py reads)
 TTM_SQL = """
 SELECT DISTINCT ON (symbol) symbol,
-       COALESCE(body::jsonb #> '{quarterly,pl,rows,net_profit_continuing}', body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit
+       COALESCE(body::jsonb #> '{quarterly,pl,rows,net_profit_continuing}', body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit,
+       (body::jsonb #> '{quarterly,pl,periodEnds}') AS ends
 FROM snapshots WHERE section = 'financials' AND symbol = ANY($1::text[])
 ORDER BY symbol, (statement = 'consolidated') DESC
 """
 
 
-def ttm_rows(rows: Dict[str, Any]) -> Optional[float]:
-    """The last four quarters' profit of a results table's rows: continuing operations where the table carries them (task #770)."""
-    return ttm_of((rows or {}).get("net_profit_continuing") or (rows or {}).get("net_profit"))
+def ttm_rows(rows: Dict[str, Any], ends: Any = None) -> Optional[float]:
+    """The last four quarters' profit of a results table's rows: continuing operations where the table carries them (task #770), and only
+    when the four quarters follow one another (task #789)."""
+    return ttm_of((rows or {}).get("net_profit_continuing") or (rows or {}).get("net_profit"), ends)
 
 
-def ttm_of(net_profit: Any) -> Optional[float]:
-    """The sum of the last four quarters' net profit, or None without four figures."""
+def ttm_of(net_profit: Any, ends: Any = None) -> Optional[float]:
+    """The sum of the last four quarters' net profit, or None without four figures or when the four do not follow one another (task #789)."""
     q = jsonx.loads(net_profit) if isinstance(net_profit, (str, bytes)) else net_profit
-    if not isinstance(q, list) or len(q) < 4:
+    e = jsonx.loads(ends) if isinstance(ends, (str, bytes)) else ends
+    if not isinstance(q, list) or len(q) < 4 or not consecutive_quarters(e):
         return None
     last = [_num(x) for x in q[-4:]]
     return round(sum(last), 2) if all(x is not None for x in last) else None
@@ -170,7 +174,7 @@ async def compute(conn, industry: str, group: Optional[Dict[str, Any]] = None) -
     try:
         async with conn.transaction():      # a savepoint: a failed read leaves the rest of the night's work untouched
             missing = [r["symbol"] for r in rows if r.get("ttm_scored") is None]       # only those the scores do not hold (task #770)
-            ttm = {r["symbol"]: ttm_of(r["net_profit"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
+            ttm = {r["symbol"]: ttm_of(r["net_profit"], r["ends"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
     except Exception:       # the P/E on its own basis is left out; every other figure stays
         log.exception("learn figures: %s last four quarters' profit not read", groups.key(g))
         ttm = {}
