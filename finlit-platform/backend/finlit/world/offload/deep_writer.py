@@ -249,6 +249,73 @@ def superlatives(text: str, slot: Dict[str, Any]) -> List[str]:
     return out
 
 
+MORE = re.compile(r"\b(higher|greater|more|larger|bigger|faster|stronger|above|ahead of|exceeds?|exceeded|outpac\w*|wider|better)\b", re.I)
+LESS = re.compile(r"\b(lower|less|smaller|slower|weaker|below|behind|trails?|trailed|narrower|worse)\b", re.I)
+RISE = re.compile(r"\b(rose|risen|rises|grew|increased|climbed|jumped|widened|improved|expanded|up)\b", re.I)
+FALL = re.compile(r"\b(fell|fallen|falls|declined|decreased|dropped|slipped|narrowed|shrank|contracted|down)\b", re.I)
+
+
+def _unit(text: str) -> str:
+    return "%" if "%" in text else "x" if "×" in text else "cr" if "Cr" in text else ""
+
+
+def comparisons(text: str, slot: Dict[str, Any]) -> List[str]:
+    """A clause that compares two figures must agree with them (the coordinator, 20 Dec 2026; 1.7B wrote "a higher return on equity of 12.3%"
+    beside 19.8%): "X of {{a}}, higher than Y's {{b}}" holds the slot unless a > b (lower, less, slower ... unless a < b); "from {{a}} to {{b}}"
+    after rose, grew, widened ... unless b > a (fell, narrowed ... unless b < a). Only two figures of the same unit in one clause are compared."""
+    byid = {h["id"]: h for h in slot.get("handles") or []}
+    out: List[str] = []
+    sentences = re.findall(r"(?:[^.!?]|[.!?](?=\d)|[.](?=[A-Za-z0-9_&-]+[.|}]))+(?:[.!?]+|$)", text or "")
+    def field(hid: str) -> str:
+        p = hid.split(".")
+        return ".".join(p[2:]) if p[0] in ("c", "r") and len(p) >= 3 else ""
+
+    for sent in sentences:
+        seen: List[Dict[str, Any]] = []                  # figures of the earlier clauses of this sentence
+        for clause in re.split(r";|\bwhile\b|\bwhereas\b|\bbut\b|\bfollowed by\b", sent):
+            hs = [(m, byid.get(m.group(1))) for m in HANDLE.finditer(clause) if m.group(1) in byid and not m.group(2)]
+            if not re.search(r"\bthan\b", clause):
+                # "A earns 19.8% while B has a higher return on equity of 12.3% and a lower P/E of 31.6x": each figure with a comparing word
+                # right before it is compared with the same figure of another company earlier in the sentence
+                last = 0
+                for m, h in hs:
+                    lead = HANDLE.sub(" ", clause[last:m.start()])
+                    last = m.end()
+                    if not h or _value(h) is None or not field(h["id"]):
+                        continue
+                    prev = [x for x in seen if field(x["id"]) == field(h["id"]) and x["id"].split(".")[1] != h["id"].split(".")[1]]
+                    if not prev:
+                        continue
+                    a, b = _value(h), _value(prev[-1])
+                    if MORE.search(lead) and not LESS.search(lead) and not a > b:
+                        out.append(f"calls {h['text']} higher than {prev[-1]['text']}")
+                    elif LESS.search(lead) and not MORE.search(lead) and not a < b:
+                        out.append(f"calls {h['text']} lower than {prev[-1]['text']}")
+            seen += [h for m, h in hs if h and _value(h) is not None]
+            hs = [(m, h) for m, h in hs if _value(h) is not None and not h["id"].endswith(".name")]
+            if len(hs) != 2 or _unit(hs[0][1]["text"]) != _unit(hs[1][1]["text"]):
+                continue
+            (m1, h1), (m2, h2) = hs
+            a, b = _value(h1), _value(h2)
+            between = HANDLE.sub(" ", clause[m1.end():m2.start()])
+            before = HANDLE.sub(" ", clause[:m1.start()])
+            fromto = re.search(r"\bfrom\s*$", before) and re.fullmatch(r"\s*(?:a year earlier\s*|the quarter before\s*|,\s*)?to\s*", between)
+            if fromto:
+                if RISE.search(before) and not b > a:
+                    out.append(f"says it rose from {h1['text']} to {h2['text']}")
+                elif FALL.search(before) and not b < a:
+                    out.append(f"says it fell from {h1['text']} to {h2['text']}")
+                continue
+            if not re.search(r"\bthan\b|\bagainst\b|\bcompared with\b|\bversus\b|\bvs\b", between + " " + before, re.I):
+                continue
+            words_ = between + " " + before
+            if MORE.search(words_) and not LESS.search(words_) and not a > b:
+                out.append(f"calls {h1['text']} higher than {h2['text']}")
+            elif LESS.search(words_) and not MORE.search(words_) and not a < b:
+                out.append(f"calls {h1['text']} lower than {h2['text']}")
+    return out
+
+
 def capitalise(text: str) -> str:
     """Sentences start with a capital (the 4B model wrote all in lower case)."""
     return re.sub(r"(^|[.!?]\s+|\n\s*)([a-z])", lambda m: m.group(1) + m.group(2).upper(), text or "")
@@ -365,7 +432,7 @@ def compute(export: Dict[str, Any], writer: Optional[Writer] = None,
                     continue
                 gen_s, toks, res["tokens"] = gen_s + (clock() - t1), toks + n, res["tokens"] + n
                 text, bad = bind(capitalise(clean(raw)), slot)
-                why = bad + check(text, slot) + attribution(text, slot) + superlatives(text, slot)
+                why = bad + check(text, slot) + attribution(text, slot) + superlatives(text, slot) + comparisons(text, slot)
                 if not why:
                     res["slots"][slot["id"]] = text
                     res["first_try" if attempt == 0 else "retried"] += 1

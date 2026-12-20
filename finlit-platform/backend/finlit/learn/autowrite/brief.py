@@ -154,6 +154,6 @@ def server_check(briefs: Dict[str, Dict[str, Any]]):
         allowed = {h["id"] for h in b["handles"]}
         stray = sorted({m.group(1) for m in deep_writer.HANDLE.finditer(text or "")} - allowed)
         return ([f"{{{{{h}}}}} was not offered to this slot" for h in stray] + deep_writer.attribution(text, b)
-                + deep_writer.superlatives(text, b))
+                + deep_writer.superlatives(text, b) + deep_writer.comparisons(text, b))
     return check
 

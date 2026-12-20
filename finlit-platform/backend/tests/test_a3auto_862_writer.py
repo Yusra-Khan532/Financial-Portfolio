@@ -188,3 +188,17 @@ def test_a_false_highest_or_lowest_is_held_and_a_true_one_passes():
     assert deep_writer.superlatives("Mahindra & Mahindra leads at {{c.M&M.value}}, followed by Maruti Suzuki India at {{c.MARUTI.value}}.", s) == []
     assert deep_writer.superlatives("Mahindra & Mahindra is the largest, and Maruti Suzuki India is the second largest at {{c.MARUTI.value}}.", s) == []
     assert deep_writer.capitalise("the median is high. it rose.") == "The median is high. It rose."
+
+
+def test_a_comparison_must_agree_with_the_two_figures_it_sits_between():
+    f, reg, rep, b = _doc()
+    s = next(x for x in b["slots"] if x["id"] == "peer.read")
+    # 1.7B's error of 20 Dec 2026: Maruti's 12.3% called higher than Mahindra & Mahindra's 19.8%
+    assert deep_writer.comparisons("Maruti Suzuki India earns {{c.MARUTI.roe}}, higher than the {{c.M&M.roe}} of Mahindra & Mahindra.", s)
+    assert deep_writer.comparisons("Mahindra & Mahindra earns {{c.M&M.roe}}, higher than Maruti Suzuki India's {{c.MARUTI.roe}}.", s) == []
+    assert deep_writer.comparisons("Maruti Suzuki India's {{c.MARUTI.roe}} is lower than the {{c.M&M.roe}} of Mahindra & Mahindra.", s) == []
+    assert deep_writer.comparisons("Mahindra & Mahindra has a return on equity of {{c.M&M.roe}}, while Maruti Suzuki India has a higher return "
+                                   "on equity of {{c.MARUTI.roe}}.", s)                       # the 1.7B sentence of 20 Dec 2026
+    q = next(x for x in b["slots"] if x["id"] == "quarter.read")
+    assert deep_writer.comparisons("The combined margin widened from {{q.op_margin_yago}} to {{q.op_margin}}.", q) == []   # 10.4% to 11.1%
+    assert deep_writer.comparisons("The combined margin narrowed from {{q.op_margin_yago}} to {{q.op_margin}}.", q)
