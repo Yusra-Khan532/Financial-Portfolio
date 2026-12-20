@@ -843,8 +843,9 @@ section, as-of date and access in each piece; the Learn docs join the same searc
   plan sees), never its heading.
 - **Our vectors of the pieces**: the `own-embed` job (B1) embeds the pieces with the context line "FinLit Learn: doc › section › heading", at
   most half of each run while filing passages wait. The website makes a question vector only with `OWN_QUERY_VECTORS=on` (off: the model would
-  add about 80 MB to each website process on the 2 GB server; the owner is moving to a bigger server). Until then the website searches the
-  pieces by keywords and companies, and the measurement below shows both.
+  add about 80 MB to each website process on the 2 GB server). The route that fits the current server is one shared int8 model loaded once
+  for all workers (task #898; see task #808 below). Until then the website searches the pieces by keywords and companies, and the measurement
+  below shows both.
 - **Measured** (`backend/scripts/learn_piece_eval.py`, 169 questions: 36 in an investor's own words about the five deep reports, written so
   they do not repeat the headings, and one about each company profile of the deep reports and 60 of the other Full reports; a question counts
   when ten words from inside its answer's piece are in what FinLit AI reads):
