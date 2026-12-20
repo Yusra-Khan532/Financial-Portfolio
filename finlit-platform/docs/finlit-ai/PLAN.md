@@ -351,6 +351,9 @@ asked for again on the task when a measurement shows it is needed.
   (`scripts/ask_cards_eval.py`): question bank 6 of 596 (1.0%), everyday set 37 of 51 with 51 of 51 outcomes as expected, company lookups 47 of
   48, every figure traced to its source. Open: the live share from the logs (the job's first night and the scorecard's counters); widening to
   more shapes (fund and ETF figures, results of a quarter) where the logs show demand
+  Own reports first (task #868, 20 Dec): an industry's combined figure is a card from its deep report's Key highlights (the report's own
+  sentence, with section and date; banks ₹1,22,534 Cr, Jul-Sep 2026); a question asking an industry's sums, peer tables or KPIs reads that
+  industry's Learn doc (Full report parts + KPI table) before the model, the web last (ask/ownreports.py). Next: KPI-row cards from #887.
 - [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
   Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
   customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the
@@ -390,6 +393,12 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A3 all industry reports (5 of 227: the pilot). The 227 are every Full-report doc (12 macro sectors, 22 sectors, 57 industries, 136
   sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
+  A3 batch 3 (task #810, PR #1821): Chemicals, Construction Materials and Services sectors, Industrial Products, Insurance, Chemicals &
+  Petrochemicals and Construction industries, Exchange and Data Platform, Civil Construction and Power Generation; each with every aspect (A11)
+  and its unlisted players (A12a), audited. 35 of 227 (A3-odd's count).
+  A3-extra (task #862, PR #1903): the 63 NSE groups with a Quick view only, 55 of them ranked 228-282 for the pipeline (A3-RANKING.md), 8 with
+  no listed company named; 37 of them have reports in the public comparison.
+  A14 step a (task #890, PR #1908): deep report charts from the nightly facts, figures and NSE index valuation.
 - [ ] B7 never a dead end (task #771)
 - [ ] A11 every aspect at every level (the team's suggestion of 18 Dec): built (task #777): `finlit/learn/aspects.py`, 42 aspects in 9 groups,
   3 level-only aspects (macro, sector, sub-industry) and the industry's own measures, the 57 industries in 30 families (each with its KPIs and
@@ -417,6 +426,12 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] A9 official alternate data: built (task #826): the nightly job `alt-data` stores GST collections (the GST Network's monthly release), vehicle registrations (FADA's monthly retail data, compiled from VAHAN) and mutual fund flows (AMFI, FinLit's copy) by month with each official link and date, each release checked by its own sums (migration 308, `/api/alt-data*`, docs/finlit-ai/ALT-DATA.md); each series linked to the Learn industries it describes. Each GST release is found by itself in the GST portal's news list (links.json only a fallback, flagged when stale). UPI is recorded as refused: NPCI's robots.txt keeps automated readers off, PIB answered 403, the Department of Financial Services did not answer, RBI answered "Unauthorised Access". Open: UPI (the team can ask NPCI, PIB or RBI for access), the economy documents' section and the FinLit AI tool (after #1810, which changes the same tool-list hashes)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)
+- [ ] F6 our own writer: groundwork built (task #814, migration 297): the offloaded task `own-writer` writes short answers to the most-asked
+  questions and the head-to-head set with Qwen3 1.7B (Apache-2.0, pinned, SHA-256 checked) on GitHub Actions' free CPU (Kaggle as the second
+  route) from packs of FinLit's own data read as the Free plan sees it; each answer checked on the runner and again on the server (figures
+  traced, advice, judgement, direction, grounding, subject) and kept or dropped; scored by the drill against outside mode; nothing shown until
+  14 days at least equal. Measured: about 7 s an answer on 4 cores; 2 of 30 test packs kept, both correct (NO-API.md F6). Open: the first live
+  night (the offload keys were set on the server on 21 Dec 2026, 01:00 IST), its kept share on the live store, then the ladder rung
 - [ ] F3 world, part 1 (task #852, migration 287): the Global Desk's story and wire one-liners with no model (`world/local_lines.py`): the
   story's first headline that reads as a report, cleaned; the wire item's headline with its publisher; each through the model line's own check
   (schema, figures only from the headlines, the desk wording check). Shadow only: kept beside the model's line in `world_local_lines` with how
@@ -428,5 +443,6 @@ asked for again on the task when a measurement shows it is needed.
   words, the highest and lowest row of each figure as printed, never a total row, never across a column of mixed units; "Ask FinLit AI about
   this table" where the plan has FinLit AI); "Check what you read": 3 to 5 questions from the doc's own tables and terms, answered in place with
   the reason and the section to read, the best score kept on this device. Open: the live check (the team)
-- [ ] D2, D3, D5, A4, C3, D6, D7, D10, B6, D11
+- [ ] D2, D3, D5, A4, C3, D6, D7, B6, D11
+- [ ] D10 the AI comes to you: built (task #831): the weekday-morning job `member-brief` gives each member a brief of what was filed and published about the companies they hold and follow (filings, results with FinLit's figures, insider and SAST trades once A10 merges, the day's Indian policy releases), each line with its figure and source link, one bell item linking to the new page `/brief` (switch: `prefs.morningBrief`), and a trend alert when a holding's margin or growth leaves its own range of the previous 8 quarters (migration 310, docs/finlit-ai/BRIEF.md). Measured: 1,000 members in 2 s, 106 MB. Open: "reports outside what it said it would" needs C1's guidance facts (#1790, not merged; added once it is), A6 schemes once built, D15 push
 - [ ] C4 "Since you last read" and "tell me when": built (task #845, migration 306, docs/finlit-ai/TELL-ME.md): every Learn doc tells a signed-in member which sections were rewritten or added since they last read it (by section version, `doc_read`) and how many What changed lines came since, each section a jump; "tell me when" a doc they follow changes, or a company or a topic is named in a Learn update (`learn_watch`, the hub's For you card), told once a night in one bell item by the `learn-tell-me` job after each learn-docs run. Measured: 1,000 members against 2,000 lines in 3.4 s, 113 MB

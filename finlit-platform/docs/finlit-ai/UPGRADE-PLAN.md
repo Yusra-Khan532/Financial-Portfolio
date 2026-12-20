@@ -113,8 +113,8 @@ What moves these dates: CI runner capacity, the owner's server steps (offload ke
 - [ ] L1 ownership and flows per industry; alternate data in industry reports; guidance vs actual (#888)
 - [ ] L2 new aspects (#871)
 - [ ] L3 one handle per aspect (#862 step c/f)
-- [ ] L4 charts, highlights, filing links, what-changed (#890)
+- [ ] L4 charts, highlights, filing links, what-changed (#890): step a charts merged (PR #1908, 20 Dec); b (#1909), c filing links (#1913) in CI; d, e next
 - [ ] L5 audit checks (#872)
-- [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889)
+- [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889). #868 own reports first merged (PR #1898); #867 point 1 merged (PR #1893)
 - [ ] Every "after the bigger server" item has a current-server route, measured (#898)
 - [ ] Targets table re-measured on 4 Jan 2027
