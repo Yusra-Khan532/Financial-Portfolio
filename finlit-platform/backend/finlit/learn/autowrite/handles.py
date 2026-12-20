@@ -359,8 +359,10 @@ class Registry:
             elif flt == "signed" and h.kind != "change":
                 out.append(f"|signed on {hid}, which is not a change")
         bare = HANDLE.sub(" ", prose or "")
-        for m in re.finditer(r"\S*\d\S*", bare):
-            out.append(f"a figure typed by the writer, not a handle: {m.group(0)!r}")
+        from ...world.offload.deep_writer import bare_figures       # one rule on the runner and here: names with a digit, the labels' years
+        labels = [h.text for h in self.handles.values() if h.kind == "label"]
+        for tok in bare_figures(prose or "", labels):
+            out.append(f"a figure typed by the writer, not a handle: {tok!r}")
         if "{{" in bare or "}}" in bare:
             out.append("a broken handle (unmatched braces)")
         if re.search(r"<[a-zA-Z/][^>]*>", bare):
