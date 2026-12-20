@@ -66,6 +66,13 @@ slot is about, the pack sections it draws on; a macro sector's full catalogue ru
 peak on the Actions runner). Step b measures whether it is good enough; if not, it measures a bigger Apache-2.0 or MIT model that fits the
 runner's 16 GB and the workflow's time limit, pinned the same way, and records the choice and the numbers in the step's pull request.
 
+**Measured (step b, 20 Dec 2026, PR #1889):** F6's Qwen3 1.7B passed 32-44% of slots and misread comparisons; Qwen3 4B (Apache-2.0, the
+official GGUF at Q4_K_M, pinned by revision bc640142 and SHA-256 7485fe6f…fdf5) passed 62%, about 2 hours a report on 4 CPU cores (an upper
+bound), 5.8 GB peak. **The writer is Qwen3 4B; Kaggle's free GPU is the main writing route and GitHub Actions the fallback** (2 reports a run on
+CPU against the 6-hour limit; F6's order, Actions first, is reversed for this task because of the report length). Until step d's shadow numbers
+reach the sessions', the pipeline stays facts-plus-held: the code-filled tables and figures, prose sections held. The earlier estimate below was
+made before the measurement.
+
 A report has about 5,000 to 6,000 words of prose: at 12-16 tokens a second that is roughly 8 to 12 minutes of generation per report on one
 runner, so one workflow run (200 minutes) writes about 10 to 15 reports. The 132 not-started ranks are about 10 to 13 nights.
 
