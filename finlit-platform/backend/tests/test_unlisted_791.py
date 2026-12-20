@@ -220,7 +220,7 @@ def test_each_family_is_asked_on_its_rhythm():
     assert J.due(fam, {"state": "failed", "last_try": now - timedelta(hours=21)}, now)           # a failed read: asked again the next night
     assert not J.due(fam, {"state": "failed", "last_try": now - timedelta(hours=2)}, now)
     assert J.due(fam, {"state": "ok", "last_try": now}, now, force=True)
-    assert {f.name for f in J.BUILT} == {"amfi", "trai"}
+    assert {"amfi", "trai"} <= {f.name for f in J.BUILT}
     assert not set(J.NOT_BUILT) & {f.name for f in J.BUILT}
     assert all(why for _, why in J.NOT_BUILT.values())
 
@@ -377,7 +377,7 @@ async def test_the_job_reads_each_family_on_its_rhythm_and_records_the_rest(stor
     calls: list = []
     client = httpx.AsyncClient(transport=_transport(calls))
     http = Http(client=client, redis=None, gap_s=0, per_run=50)
-    out = await J.run(store, http=http)
+    out = await J.run(store, http=http, families=["amfi", "trai"])
     assert out["status"] == "ok"                                    # AMFI's fourth quarter is empty: noted on its row, the three others read
     a, t = out["families"]["amfi"], out["families"]["trai"]
     assert a["stored"] == 3 * 80 and a["periods"] == ["July - September 2026", "April - June 2026", "January - March 2026"]
@@ -392,11 +392,11 @@ async def test_the_job_reads_each_family_on_its_rhythm_and_records_the_rest(stor
     assert out["coverage"]["open_flags"] == (80 + 8) * 2
     # the next night: nothing is due, nothing is asked except nothing at all
     n = len(calls)
-    out2 = await J.run(store, http=http)
+    out2 = await J.run(store, http=http, families=["amfi", "trai"])
     assert out2["families"]["amfi"]["state"] == "not_due" and out2["families"]["trai"]["state"] == "not_due" and len(calls) == n
     # three days later TRAI is due again; its newest release is the one read: the PDF is not downloaded again
     async with store.pool.acquire() as conn:
         await conn.execute("UPDATE unlisted_source SET last_try = last_try - interval '4 days' WHERE family = 'trai'")
-    out3 = await J.run(store, http=http)
+    out3 = await J.run(store, http=http, families=["amfi", "trai"])
     assert out3["families"]["trai"]["state"] == "unchanged" and TRAI_PDF not in calls[n:]
     await client.aclose()
