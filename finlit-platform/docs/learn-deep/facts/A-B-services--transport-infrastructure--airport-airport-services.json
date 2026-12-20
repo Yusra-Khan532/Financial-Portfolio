@@ -1,0 +1,1816 @@
+{
+ "doc_id": "A-B-services--transport-infrastructure--airport-airport-services",
+ "industry": "Transport Infrastructure",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T14:44:38+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Airport & Airport services",
+  "column": "basic_industry",
+  "value": "Airport & Airport services",
+  "industry": "Transport Infrastructure",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-services--transport-infrastructure--airport-airport-services",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "aai",
+    "name": "Airports Authority of India",
+    "cin": null,
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (constituted by an Act of Parliament)",
+    "what": "The government organisation that creates, upgrades, maintains and manages civil aviation infrastructure on the ground and in the airspace, owning and maintaining most of India's airports and providing air traffic management over Indian airspace.",
+    "aliases": [
+     "AAI"
+    ],
+    "site": null
+   },
+   {
+    "key": "aahl",
+    "name": "Adani Airport Holdings Limited",
+    "cin": "U62100GJ2019PLC109395",
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Adani Enterprises Ltd (listed; outside this sub-industry)",
+    "what": "The Adani group's airport company, which runs seven airports (Mumbai, Ahmedabad, Lucknow, Guwahati, Jaipur, Thiruvananthapuram and Mangaluru) through its subsidiaries.",
+    "aliases": [
+     "AAHL",
+     "Adani Airports"
+    ],
+    "site": "adaniairports.com"
+   },
+   {
+    "key": "mial",
+    "name": "Mumbai International Airport Limited",
+    "cin": null,
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Adani group (74%, directly and indirectly) and Airports Authority of India (26%)",
+    "what": "Runs Chhatrapati Shivaji Maharaj International Airport in Mumbai under an agreement with AAI, and holds 74% of the company that runs Navi Mumbai International Airport; its results are inside Adani Airport Holdings' consolidated results.",
+    "aliases": [
+     "MIAL"
+    ],
+    "site": null
+   },
+   {
+    "key": "bial",
+    "name": "Bangalore International Airport Limited",
+    "cin": null,
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": "Fairfax companies (74%), Airports Authority of India (13%) and KSIIDC (13%)",
+    "what": "Runs Kempegowda International Airport in Bengaluru, built on a build-operate-transfer basis at Devanahalli, which began operations in May 2008.",
+    "aliases": [
+     "BIAL"
+    ],
+    "site": null
+   },
+   {
+    "key": "cial",
+    "name": "Cochin International Airport Limited",
+    "cin": null,
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "government",
+     "private"
+    ],
+    "parent": "Government of Kerala (33.38%), with the rest held by other shareholders",
+    "what": "Owns and runs Cochin International Airport at Kochi in Kerala; the Government of Kerala is its largest shareholder.",
+    "aliases": [
+     "CIAL",
+     "Kochi airport"
+    ],
+    "site": "cial.aero"
+   },
+   {
+    "key": "dial",
+    "name": "Delhi International Airport Limited",
+    "cin": null,
+    "basic_industry": "Airport & Airport services",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "GMR Airports Ltd (74%, listed, in this sub-industry) and Airports Authority of India (26%)",
+    "what": "Runs Indira Gandhi International Airport in Delhi under a concession from AAI; its results are inside GMR Airports' consolidated results, so it is never added to the listed figures.",
+    "aliases": [
+     "DIAL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "aai",
+    "measure": "operating_income",
+    "label": "Operating income (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 19473,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139794",
+    "page": 4,
+    "quote": "Operating income 14,963 19,473"
+   },
+   {
+    "company": "aai",
+    "measure": "operating_income",
+    "label": "Operating income (standalone), the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 14963,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139794",
+    "page": 4,
+    "quote": "Operating income 14,963 19,473"
+   },
+   {
+    "company": "aai",
+    "measure": "pat",
+    "label": "Profit after tax (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 7233,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139794",
+    "page": 4,
+    "quote": "PAT 4,651 7,233"
+   },
+   {
+    "company": "aai",
+    "measure": "operating_margin",
+    "label": "Operating margin (OPBDIT/OI)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 58.8,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139794",
+    "page": 4,
+    "quote": "OPBDIT/OI 52.7% 58.8%"
+   },
+   {
+    "company": "aai",
+    "measure": "one_time_income",
+    "label": "One-time income from PPP airports (under-recovery up to COD)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2232,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139794",
+    "page": 2,
+    "quote": "aided by one-time income of Rs. 2,232 crore from PPP airports (under-"
+   },
+   {
+    "company": "aai",
+    "measure": "debt_to_opbdit",
+    "label": "Total debt/OPBDIT",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 0.2,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139794",
+    "page": 4,
+    "quote": "Total debt/OPBDIT (times) 0.3 0.2"
+   },
+   {
+    "company": "aai",
+    "measure": "airports",
+    "label": "Airports owned and maintained",
+    "period": "Dec 2025",
+    "period_end": "2025-12-22",
+    "value": 133,
+    "unit": "airports",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139794",
+    "page": 3,
+    "quote": "AAI owns and maintains 133 airports in the country"
+   },
+   {
+    "company": "aai",
+    "measure": "capex_plan",
+    "label": "Capital spending planned for FY2026-FY2027 (lower end of Rs. 9,000-10,000 crore)",
+    "period": "FY2026-FY2027",
+    "period_end": "2027-03-31",
+    "value": 9000,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139794",
+    "page": 2,
+    "quote": "significant capex plans of Rs. 9,000-10,000 crore during FY2026-FY2027 for developing greenfield airports"
+   },
+   {
+    "company": "aai",
+    "measure": "cash",
+    "label": "Free cash balances (more than)",
+    "period": "30 Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 7700,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139794",
+    "page": 2,
+    "quote": "free cash balances of more than Rs. 7,700 crore and undrawn working capital limits as on November 30, 2025"
+   },
+   {
+    "company": "aahl",
+    "measure": "revenue",
+    "label": "Revenue from operations (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 7726.65,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Revenue from Operations 30 7,726.65 6,328.65"
+   },
+   {
+    "company": "aahl",
+    "measure": "revenue",
+    "label": "Revenue from operations (consolidated), the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 6328.65,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Revenue from Operations 30 7,726.65 6,328.65"
+   },
+   {
+    "company": "aahl",
+    "measure": "total_income",
+    "label": "Total income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 9276.42,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Total Income 9,276.42 7,393.87"
+   },
+   {
+    "company": "aahl",
+    "measure": "other_income",
+    "label": "Other income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1549.77,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Other Income 31 1,549.77 1,065.22"
+   },
+   {
+    "company": "aahl",
+    "measure": "net_profit",
+    "label": "Profit for the year (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 772.22,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Profit/(Loss) for the year (A) 772.22 (226.86)"
+   },
+   {
+    "company": "aahl",
+    "measure": "net_profit",
+    "label": "Profit for the year (consolidated), the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": -226.86,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Profit/(Loss) for the year (A) 772.22 (226.86)"
+   },
+   {
+    "company": "aahl",
+    "measure": "net_profit_attributable",
+    "label": "Net profit attributable to equity holders of the parent",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 803.78,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Equity holders of the parent 803.78 (29.91)"
+   },
+   {
+    "company": "aahl",
+    "measure": "ebitda",
+    "label": "EBITDA as the company states it (includes interest and other income, excludes exceptional items)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 4315.55,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 215,
+    "quote": "` 4,315.55 Crores compared to ` 3,389 Crores in the"
+   },
+   {
+    "company": "aahl",
+    "measure": "annual_fees",
+    "label": "Annual fees (consolidated expense)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1726.79,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Annual Fees 1,726.79 1,546.04"
+   },
+   {
+    "company": "aahl",
+    "measure": "employee_cost",
+    "label": "Employee benefits expense (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 494.6,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Employee Benefits Expense 34 494.60 338.99"
+   },
+   {
+    "company": "aahl",
+    "measure": "operating_expenses",
+    "label": "Operating expenses (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 688.34,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Operating Expenses 33 688.34 516.74"
+   },
+   {
+    "company": "aahl",
+    "measure": "finance_costs",
+    "label": "Finance costs (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2351.99,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 469,
+    "quote": "Finance Costs 35 2,351.99 2,162.24"
+   },
+   {
+    "company": "aahl",
+    "measure": "passengers",
+    "label": "Passengers at its seven airports",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 94.44,
+    "unit": "million passengers",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 253,
+    "quote": "Total 88.56 94.44"
+   },
+   {
+    "company": "aahl",
+    "measure": "passengers",
+    "label": "Passengers at its seven airports, the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 88.56,
+    "unit": "million passengers",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 253,
+    "quote": "Total 88.56 94.44"
+   },
+   {
+    "company": "aahl",
+    "measure": "passengers_ahmedabad",
+    "label": "Passengers at Ahmedabad airport",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 13.43,
+    "unit": "million passengers",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 253,
+    "quote": "Ahmedabad 11.70 13.43"
+   },
+   {
+    "company": "aahl",
+    "measure": "cargo",
+    "label": "Cargo at its seven airports",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1088668,
+    "unit": "tonnes",
+    "source_kind": "annual_report",
+    "link": "https://www.adaniairports.com/-/media/Project/AAHL/investor/Corporate-Governance/AAHL_Annual-Report_2024-25.pdf",
+    "page": 253,
+    "quote": "Total 1,009,703 1,088,668"
+   },
+   {
+    "company": "mial",
+    "measure": "operating_income",
+    "label": "Total operating income",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 4517,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 4,021 4,517"
+   },
+   {
+    "company": "mial",
+    "measure": "pat",
+    "label": "Profit after tax",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": -37,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) -608 -37"
+   },
+   {
+    "company": "mial",
+    "measure": "pbildt",
+    "label": "PBILDT (profit before interest, lease rentals, depreciation and tax)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1703,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 1,599 1,703"
+   },
+   {
+    "company": "mial",
+    "measure": "gearing",
+    "label": "Overall gearing",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 14.42,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 4,
+    "quote": "Overall gearing (x) 15.08 14.42"
+   },
+   {
+    "company": "mial",
+    "measure": "passengers",
+    "label": "Passengers handled",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 55.1,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "MIAL has handled 55.1 million passengers in FY25 (52.8 million in FY24) with y-o-y growth of 4.3%"
+   },
+   {
+    "company": "mial",
+    "measure": "passengers_growth",
+    "label": "Growth in passengers handled",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 4.3,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "MIAL has handled 55.1 million passengers in FY25 (52.8 million in FY24) with y-o-y growth of 4.3%"
+   },
+   {
+    "company": "mial",
+    "measure": "passengers_9m",
+    "label": "Passengers handled in the first nine months",
+    "period": "Apr-Dec 2025 (9MFY26)",
+    "period_end": "2025-12-31",
+    "value": 41.3,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "9MFY26, MIAL handled 41.3 million passengers (9MFY25: 40.90 million)"
+   },
+   {
+    "company": "mial",
+    "measure": "capacity",
+    "label": "Passenger capacity a year",
+    "period": "Feb 2026",
+    "period_end": "2026-02-19",
+    "value": 55,
+    "unit": "million passengers a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "MIAL has a capacity to handle 55 million passengers annually"
+   },
+   {
+    "company": "mial",
+    "measure": "non_aero_revenue",
+    "label": "Non-aeronautical revenue",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2820,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "non-aero revenue of ₹2,820 crore for FY25 compared to ₹2,437 crore in FY24"
+   },
+   {
+    "company": "mial",
+    "measure": "non_aero_growth",
+    "label": "Growth in non-aeronautical revenue",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 15.7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "MIAL registered y-o-y growth of 15.7% in non-aero revenue"
+   },
+   {
+    "company": "mial",
+    "measure": "non_aero_share",
+    "label": "Share of non-aeronautical revenue in total revenue (about)",
+    "period": "FY2022-FY2025",
+    "period_end": "2025-03-31",
+    "value": 60,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "The share of non-aero revenue has remained ~60% over the last four years"
+   },
+   {
+    "company": "mial",
+    "measure": "yield_per_passenger",
+    "label": "Yield per passenger allowed by AERA, FY26 (after the CP-4 order)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 329,
+    "unit": "rupees per passenger",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "the YPP has increased from ₹284 in FY25 to ₹329"
+   },
+   {
+    "company": "mial",
+    "measure": "yield_per_passenger",
+    "label": "Yield per passenger, FY25 (CP-3 charges)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 284,
+    "unit": "rupees per passenger",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "the YPP has increased from ₹284 in FY25 to ₹329"
+   },
+   {
+    "company": "mial",
+    "measure": "approved_capex",
+    "label": "Capital spending approved by AERA for the fourth control period",
+    "period": "CP-4 (FY2025-FY2029)",
+    "period_end": "2029-03-31",
+    "value": 6263,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "With approved capex of ₹6,263 crore for the CP-4"
+   },
+   {
+    "company": "mial",
+    "measure": "rights_issue",
+    "label": "Rights issue completed in June 2025",
+    "period": "Jun 2025",
+    "period_end": "2025-06-30",
+    "value": 3240,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 1,
+    "quote": "The rating notes completion of the Rights Issue of ₹3,240 crore in June 2025"
+   },
+   {
+    "company": "mial",
+    "measure": "usd_debt",
+    "label": "Outstanding US dollar debt",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 800,
+    "unit": "million US dollars",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 4,
+    "quote": "As on September 30, 2025, the company has an outstanding debt of USD 800 million"
+   },
+   {
+    "company": "mial",
+    "measure": "nmial_capacity",
+    "label": "Navi Mumbai International Airport (74% held by MIAL), phase-I capacity",
+    "period": "Dec 2025",
+    "period_end": "2025-12-25",
+    "value": 20,
+    "unit": "million passengers a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 3,
+    "quote": "NMIAL’s phase-I capacity is 20 million, and the airport"
+   },
+   {
+    "company": "mial",
+    "measure": "cash",
+    "label": "Cash and liquid investments",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 1534,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+    "page": 4,
+    "quote": "cash and cash equivalent including liquid mutual fund investments of ₹1,534 crore as on September 30, 2025"
+   },
+   {
+    "company": "bial",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 3994.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 5,
+    "quote": "Operating income 2,749.3 3,994.5"
+   },
+   {
+    "company": "bial",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 584.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 5,
+    "quote": "PAT -56.8 584.0"
+   },
+   {
+    "company": "bial",
+    "measure": "operating_margin",
+    "label": "Operating margin (OPBDIT/OI)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 68.1,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 5,
+    "quote": "OPBDIT/OI 63.6% 68.1%"
+   },
+   {
+    "company": "bial",
+    "measure": "debt_to_opbdit",
+    "label": "Total debt/OPBDIT",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 4.1,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 5,
+    "quote": "Total debt/OPBDIT (times) 6.6 4.1"
+   },
+   {
+    "company": "bial",
+    "measure": "scale_fy26",
+    "label": "Scale of operations (about), FY2026",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 4239,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 2,
+    "quote": "healthy improvement in scale of operations to around Rs. 4,239 crore in"
+   },
+   {
+    "company": "bial",
+    "measure": "passengers",
+    "label": "Passengers handled",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 44.5,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 2,
+    "quote": "The passenger traffic at BIAL increased by 6.2% to 44.5 million"
+   },
+   {
+    "company": "bial",
+    "measure": "passengers",
+    "label": "Passengers handled, the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 41.9,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 2,
+    "quote": "in FY2026 compared to 41.9 million in FY2025"
+   },
+   {
+    "company": "bial",
+    "measure": "passengers_growth",
+    "label": "Growth in passengers handled",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 6.2,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 2,
+    "quote": "The passenger traffic at BIAL increased by 6.2% to 44.5 million"
+   },
+   {
+    "company": "bial",
+    "measure": "international_growth",
+    "label": "Growth in international passengers",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 23.9,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 2,
+    "quote": "with strong growth in international traffic (by 23.9% YoY)"
+   },
+   {
+    "company": "bial",
+    "measure": "domestic_growth",
+    "label": "Growth in domestic passengers",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 3.3,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 2,
+    "quote": "offset by moderate domestic growth (3.3%) impacted by supply-side constraints"
+   },
+   {
+    "company": "bial",
+    "measure": "non_aero_growth",
+    "label": "Growth in non-aeronautical revenue",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 20,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 3,
+    "quote": "Further, the non-aero revenues grew by 20% in FY2026"
+   },
+   {
+    "company": "bial",
+    "measure": "capacity",
+    "label": "Passenger capacity a year",
+    "period": "May 2026",
+    "period_end": "2026-05-28",
+    "value": 51.5,
+    "unit": "million passengers a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 2,
+    "quote": "with a passenger handling capacity of 51.5 million passengers per annum (mppa)"
+   },
+   {
+    "company": "bial",
+    "measure": "capacity_before",
+    "label": "Passenger capacity a year before Terminal-2 (Phase-2)",
+    "period": "May 2026",
+    "period_end": "2026-05-28",
+    "value": 26.5,
+    "unit": "million passengers a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/143328",
+    "page": 2,
+    "quote": "which has increased its passenger handling capacity to 51.5 mppa from 26.5 mppa"
+   },
+   {
+    "company": "cial",
+    "measure": "total_income",
+    "label": "Total income (standalone, as stated in the Directors' Report)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1142.17,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://cial.aero/ckeditor/upload/CIAL-Annual-Report-2024-25.pdf",
+    "page": 23,
+    "quote": "Total Income 1,142.17 1,014.00"
+   },
+   {
+    "company": "cial",
+    "measure": "operating_profit",
+    "label": "Profit before interest, depreciation and tax (operating profit)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 822.07,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://cial.aero/ckeditor/upload/CIAL-Annual-Report-2024-25.pdf",
+    "page": 23,
+    "quote": "Profit before Interest, Depreciation & Tax (Operating Profit) 822.07 727.92"
+   },
+   {
+    "company": "cial",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 489.85,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://cial.aero/ckeditor/upload/CIAL-Annual-Report-2024-25.pdf",
+    "page": 23,
+    "quote": "Profit / (Loss) after Tax 489.85 412.58"
+   },
+   {
+    "company": "cial",
+    "measure": "passengers",
+    "label": "Passengers at Cochin airport",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 11195965,
+    "unit": "passengers",
+    "source_kind": "annual_report",
+    "link": "https://cial.aero/ckeditor/upload/CIAL-Annual-Report-2024-25.pdf",
+    "page": 24,
+    "quote": "2024 - 25 52,69,721 59,26,244 1,11,95,965"
+   },
+   {
+    "company": "cial",
+    "measure": "passengers_growth",
+    "label": "Growth in passengers",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 6.33,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://cial.aero/ckeditor/upload/CIAL-Annual-Report-2024-25.pdf",
+    "page": 24,
+    "quote": "Increase / (Decrease) in % 6.87 5.85 6.33"
+   },
+   {
+    "company": "cial",
+    "measure": "govt_kerala_holding",
+    "label": "Government of Kerala's shareholding",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 33.38,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://cial.aero/ckeditor/upload/CIAL-Annual-Report-2024-25.pdf",
+    "page": 89,
+    "quote": "Government of Kerala 15,96,48,207 33.38% 0.00% 15,96,48,207 33.38% 0.96%"
+   },
+   {
+    "company": "dial",
+    "measure": "operating_income",
+    "label": "Operating income (Ind AS)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 7568.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 5,
+    "quote": "Operating income (OI) 4,805.1 5,432.8 7,568.0"
+   },
+   {
+    "company": "dial",
+    "measure": "pat",
+    "label": "Profit after tax (Ind AS)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 476.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 5,
+    "quote": "PAT -180.6 -976.2 476.9"
+   },
+   {
+    "company": "dial",
+    "measure": "pat",
+    "label": "Profit after tax (Ind AS), the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": -976.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 5,
+    "quote": "PAT -180.6 -976.2 476.9"
+   },
+   {
+    "company": "dial",
+    "measure": "operating_margin",
+    "label": "Operating margin (OPBDIT/OI)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 37.0,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 5,
+    "quote": "OPBDIT/OI 26.4% 26.7% 37.0%"
+   },
+   {
+    "company": "dial",
+    "measure": "debt_to_opbdit",
+    "label": "Total debt/OPBDIT",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 5.8,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 5,
+    "quote": "Total debt/OPBDIT (times) 11.9 10.7 5.8"
+   },
+   {
+    "company": "dial",
+    "measure": "aero_revenue",
+    "label": "Aeronautical revenue (CP4 tariffs effective from 16 Apr 2025)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 3011,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 3,
+    "quote": "from April 16, 2025, led to a substantial step-up in aeronautical revenues, which stood at Rs. 3,011 crore in FY2026 compared"
+   },
+   {
+    "company": "dial",
+    "measure": "aero_revenue",
+    "label": "Aeronautical revenue, the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1153,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 1,
+    "quote": "translated into a considerable step-up in aeronautical revenues to Rs. 3,011 crore in FY2026 compared to Rs. 1,153 crore in FY2025"
+   },
+   {
+    "company": "dial",
+    "measure": "non_aero_revenue",
+    "label": "Non-aeronautical revenue",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 3607,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 1,
+    "quote": "Non-aeronautical revenues remained healthy at Rs. 3,607 crore in FY2026 (FY2025: Rs. 3,301 crore)"
+   },
+   {
+    "company": "dial",
+    "measure": "non_aero_revenue",
+    "label": "Non-aeronautical revenue, the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 3301,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 1,
+    "quote": "Non-aeronautical revenues remained healthy at Rs. 3,607 crore in FY2026 (FY2025: Rs. 3,301 crore)"
+   },
+   {
+    "company": "dial",
+    "measure": "passengers",
+    "label": "Passengers handled",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 78.7,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 3,
+    "quote": "Passenger traffic at DIAL declined marginally by 0.8% to 78.7 million in FY2026 (FY2025: 79.3 million)"
+   },
+   {
+    "company": "dial",
+    "measure": "passengers",
+    "label": "Passengers handled, the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 79.3,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 3,
+    "quote": "Passenger traffic at DIAL declined marginally by 0.8% to 78.7 million in FY2026 (FY2025: 79.3 million)"
+   },
+   {
+    "company": "dial",
+    "measure": "passengers_4m",
+    "label": "Passengers handled in the first four months",
+    "period": "Apr-Jul 2026 (4M FY2027)",
+    "period_end": "2026-07-31",
+    "value": 26.4,
+    "unit": "million passengers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 3,
+    "quote": "traffic increasing by 6.1% to 26.4 million passengers from 24.9 million passengers in 4M FY2026"
+   },
+   {
+    "company": "dial",
+    "measure": "passengers_4m_growth",
+    "label": "Growth in passengers, first four months",
+    "period": "Apr-Jul 2026 (4M FY2027)",
+    "period_end": "2026-07-31",
+    "value": 6.1,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 3,
+    "quote": "traffic increasing by 6.1% to 26.4 million passengers from 24.9 million passengers in 4M FY2026"
+   },
+   {
+    "company": "dial",
+    "measure": "capacity",
+    "label": "Passenger capacity a year (after Phase 3A)",
+    "period": "Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 100,
+    "unit": "million passengers a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 5,
+    "quote": "to increase the airport capacity to 100 million passengers per annum from 66 million passengers per annum in March 2024"
+   },
+   {
+    "company": "dial",
+    "measure": "cp4_capex",
+    "label": "Capital spending approved for the fourth control period (about)",
+    "period": "CP4 (Apr 2024-Mar 2029)",
+    "period_end": "2029-03-31",
+    "value": 4200,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 1,
+    "quote": "approval for capex of around Rs. 4,200 crore"
+   },
+   {
+    "company": "dial",
+    "measure": "usd_bond_oct26",
+    "label": "US dollar bonds due October 2026",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 522.6,
+    "unit": "million US dollars",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 2,
+    "quote": "USD 522.6 million (approximately Rs. 3,500 crore, fully hedged at Rs. 66.85 per USD) due in October 2026"
+   },
+   {
+    "company": "dial",
+    "measure": "usd_bond_2029",
+    "label": "US dollar bonds due June 2029",
+    "period": "Jun 2029",
+    "period_end": "2029-06-30",
+    "value": 500,
+    "unit": "million US dollars",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 2,
+    "quote": "500 million (approximately Rs. 3,500 crore, fully hedged at Rs. 69.25 per USD for $350 million bonds"
+   },
+   {
+    "company": "dial",
+    "measure": "nia_capacity",
+    "label": "Noida International Airport (a separate airport about 72 km from Delhi's), initial capacity",
+    "period": "Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 12,
+    "unit": "million passengers a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 4,
+    "quote": "has commenced operations from June 2026, with an initial capacity of 12 million passengers"
+   },
+   {
+    "company": "dial",
+    "measure": "adp_stake",
+    "label": "Groupe ADP's equity share in GMR Airports Limited",
+    "period": "Sep 2026",
+    "period_end": "2026-09-18",
+    "value": 28.9,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145648",
+    "page": 3,
+    "quote": "the presence of Groupe ADP (28.9% equity shareholder in DIAL’s holding company – GMR Airports Limited)"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 2,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 100517,
+  "total_value_text": "1,00,517",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 200.0,
+  "median_pb": 1.1,
+  "median_roe": -15.8,
+  "median_roce": -4.1,
+  "median_operating_margin": -0.2,
+  "median_sales_cagr": 6.9,
+  "median_profit_cagr": -45.8,
+  "median_return_1y": -27.2,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 200.3,
+  "with_pe_ttm": 1,
+  "rose_1y": 0,
+  "fell_1y": 2,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    3875.5,
+    4047.5,
+    3990.8,
+    4003.0,
+    4126.5
+   ],
+   "net_profit": [
+    -25.9,
+    113.9,
+    288.5,
+    77.3,
+    -25.4
+   ],
+   "revenue_text": [
+    "3,876",
+    "4,048",
+    "3,991",
+    "4,003",
+    "4,126"
+   ],
+   "net_profit_text": [
+    "−26",
+    "114",
+    "288",
+    "77",
+    "−25"
+   ],
+   "revenue_yoy_pct": 6.5,
+   "revenue_qoq_pct": 3.1,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": -132.9,
+   "op_margin_pct": [
+    37.6,
+    41.7,
+    35.7,
+    35.6,
+    35.5
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "GMRAIRPORT",
+   "isin": "INE776C01039",
+   "name": "GMR Airports Ltd",
+   "market_cap": 100213.17,
+   "pe": 200.0,
+   "pb": null,
+   "roe": null,
+   "roce": 9.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 18.91,
+   "profit_cagr": null,
+   "operating_margin": 28.11,
+   "return_1y": -6.65,
+   "ret_3m": -5.44,
+   "ret_6m": -15.06,
+   "pct_from_high": 18.69,
+   "sector": "Airport & Airport services",
+   "market_cap_text": "1,00,213",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Airport & Airport services",
+   "ttm_net_profit": 500.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 200.31,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 99.7
+  },
+  {
+   "symbol": "DREAMFOLKS",
+   "isin": "INE0JS101016",
+   "name": "Dreamfolks Services Ltd",
+   "market_cap": 303.37,
+   "pe": null,
+   "pb": 1.05,
+   "roe": -15.83,
+   "roce": -17.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -5.12,
+   "profit_cagr": -45.78,
+   "operating_margin": -28.61,
+   "return_1y": -47.77,
+   "ret_3m": -12.08,
+   "ret_6m": -20.72,
+   "pct_from_high": 50.8,
+   "sector": "Airport & Airport services",
+   "market_cap_text": "303",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Infrastructure",
+   "nse_industry": "Transport Infrastructure",
+   "basic_industry": "Airport & Airport services",
+   "ttm_net_profit": -45.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "GMRAIRPORT",
+   "name": "GMR Airports Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3670.0,
+    3994.0,
+    3938.2,
+    3964.0,
+    4095.4
+   ],
+   "operating_profit": [
+    1447.0,
+    1700.5,
+    1444.7,
+    1447.1,
+    1475.5
+   ],
+   "net_profit": [
+    -37.1,
+    121.8,
+    302.4,
+    91.0,
+    -14.9
+   ],
+   "other_income": [
+    84.4,
+    88.7,
+    104.7,
+    120.5,
+    93.0
+   ],
+   "total_income": [
+    3754.4,
+    4082.8,
+    4042.9,
+    4084.5,
+    4188.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.6,
+   "revenue_qoq_pct": 3.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    39.4,
+    42.6,
+    36.7,
+    36.5,
+    36.0
+   ],
+   "revenue_text": [
+    "3,670",
+    "3,994",
+    "3,938",
+    "3,964",
+    "4,095"
+   ],
+   "net_profit_text": [
+    "−37",
+    "122",
+    "302",
+    "91",
+    "−15"
+   ],
+   "other_income_text": [
+    "84",
+    "89",
+    "105",
+    "121",
+    "93"
+   ],
+   "total_income_text": [
+    "3,754",
+    "4,083",
+    "4,043",
+    "4,085",
+    "4,188"
+   ],
+   "total_income_yoy_pct": 11.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4601,
+    6693,
+    8755,
+    10414,
+    14807
+   ],
+   "net_profit_yearly": [
+    -1023,
+    -179,
+    -559,
+    -393,
+    175
+   ],
+   "operating_profit_yearly": [
+    2103,
+    1724,
+    2966,
+    3766,
+    5757
+   ],
+   "op_margin_yearly_pct": [
+    45.7,
+    25.8,
+    33.9,
+    36.2,
+    38.9
+   ],
+   "revenue_cagr_4y_pct": 33.9,
+   "ttm_net_profit": 500.3,
+   "pe_ttm": 200.31
+  },
+  {
+   "symbol": "DREAMFOLKS",
+   "name": "Dreamfolks Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    205.5,
+    53.5,
+    52.6,
+    39.0,
+    31.1
+   ],
+   "operating_profit": [
+    12.0,
+    -14.1,
+    -21.9,
+    -20.8,
+    -12.2
+   ],
+   "net_profit": [
+    11.2,
+    -7.9,
+    -13.9,
+    -13.7,
+    -10.5
+   ],
+   "other_income": [
+    4.1,
+    5.7,
+    6.8,
+    3.7,
+    2.8
+   ],
+   "total_income": [
+    209.6,
+    59.1,
+    59.4,
+    42.7,
+    33.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -84.9,
+   "revenue_qoq_pct": -20.4,
+   "net_profit_yoy_pct": -193.7,
+   "op_margin_pct": [
+    5.8,
+    -26.5,
+    -41.6,
+    -53.3,
+    -39.2
+   ],
+   "revenue_text": [
+    "206",
+    "53",
+    "53",
+    "39",
+    "31"
+   ],
+   "net_profit_text": [
+    "11",
+    "−8",
+    "−14",
+    "−14",
+    "−11"
+   ],
+   "other_income_text": [
+    "4",
+    "6",
+    "7",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "210",
+    "59",
+    "59",
+    "43",
+    "34"
+   ],
+   "total_income_yoy_pct": -83.9,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    773,
+    1135,
+    1292,
+    661
+   ],
+   "net_profit_yearly": [
+    73,
+    69,
+    65,
+    12
+   ],
+   "operating_profit_yearly": [
+    99,
+    94,
+    89,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    12.8,
+    8.3,
+    6.9,
+    0.4
+   ],
+   "ttm_net_profit": -45.93,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "2 listed companies; FinLit covers 1, worth ₹1.02 lakh Cr. GMR Airports' revenue rose 12% in Jul–Sep 2026 on traffic up under 1%; it reported a ₹65 Cr profit. The median stock trades at 207.7× earnings and is down 1% in a year.",
+     "text": "Companies 2 1 with full data Total market value ₹1.02 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 – 0 companies, on a year earlier Median P/E i 207.7× Companies with a profit Median 1-year move −1.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 11.6% while passengers grew 0.6%: higher tariffs and non-aero income did the work, but EBITDA was flat.",
+     "text": "1 Sep New aeronautical i tariffs took effect at Hyderabad for 2026–31 under AERA's order. AERA 20 Sep TDSAT ruled in Delhi Airport's favour on its appeal against AERA's 2024–29 tariff order, GMR told the exchanges. TDSAT 28 Oct GMR Airports : revenue ₹4,095 Cr (+11.6%); EBITDA about ₹1,569 Cr, flat; profit ₹65 Cr against ₹35 Cr; 28.0 million passengers (+0.6%). 30 Nov Domestic air passengers were 132.96 lakh in October, 5.2% fewer than a year earlier. DGCA"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that build and run airports and earn from airlines, passengers, shops and land around them.",
+     "text": "GMR Airports runs Delhi, Hyderabad and Goa (Mopa) airports in India, plus the new Bhogapuram airport at Visakhapatnam and stakes abroad. It earns aeronautical revenue i , which AERA regulates, and non-aero revenue i from duty-free, retail, food, car parks and property. Adani Airports runs Mumbai, Navi Mumbai and six other airports but is not separately listed. Who does what Company What it does GMR Airports Delhi, Hyderabad, Goa and Bhogapuram airports"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "GMR Airports is the only company here with FinLit data, so the table below sets out its figures for Jul–Sep 2026.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Airport operators GMR Airports ₹1.02 lakh Cr +11.6% Loss ₹15 Cr Loss Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. GMR Airports, Jul–Sep 2026 Measure Jul–Sep 2026 A year earlier Change Reported Revenue ₹4,095 Cr ₹3,670 Cr +11.6% 28 Oct EBITDA About ₹1,569 Cr About ₹1,566 Cr Flat 28 Oct Profit (consolidated) ₹65 Cr ₹35 Cr +86% 28 Oct Passengers at GMR airports 28.0 million 27.8 million +0.6% 28 Oct Share of India's passengers 29% – Delhi alone 20% 28 Oct Source: GMR Airports results and presentation, 28 Oct 2026, on NSE ."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Domestic air passengers fell 5.2% in October 2026, and GMR's airports grew traffic only 0.6% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Domestic air passengers 132.96 lakh (−5.2%) Oct 2026 Airline capacity and demand GMR airport passengers 28.0 million (+0.6%) Jul–Sep 2026 Traffic at its airports GMR share of India's passengers 29% Jul–Sep 2026 Delhi alone 20% Hyderabad yield per passenger (AERA) ₹426 2026–31 Regulated charges GMR FY27 traffic guidance +3% to 4% FY27 Company estimate Sources: DGCA , October 2026; AERA Hyderabad tariff order; GMR Airports, 28 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Airports earn regulated charges per passenger plus unregulated income from shops, duty-free and land; non-aero is now about half of GMR's income. Operating margin was 36.0% against 39.4%.",
+     "text": "Aeronautical i . AERA sets landing, parking and passenger charges for five years. Non-aero i . Duty-free, retail, food and parking grow with spending per passenger. Property. Land around Delhi and Hyderabad airports is leased for hotels and offices. Debt. Building terminals is financed with borrowing, so interest takes a large share of profit."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an airport company",
+     "lead": "Read passengers, yield per passenger and debt first; traffic drives both kinds of income.",
+     "text": "Check What it tells you Passenger growth Demand Aero yield per passenger i Tariff outcome Non-aero income per passenger i Spending at the airport Net debt to EBITDA Leverage Tariff orders and appeals Regulatory risk Median P/E here is 207.7×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 17.0% below its high and moved +0.3% in three months.",
+     "text": "Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −17.0% Latest price Median 3-month move +0.3% Weekly closes Value-weighted 3 months +0.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can income keep growing when traffic stalls? GMR's revenue rose 11.6% on 0.6% more passengers in Jul–Sep 2026.",
+     "text": "Supporting Pressuring New Hyderabad tariff from 1 Sep Domestic passengers −5.2% in October TDSAT ruling for Delhi Losses at new airports Non-aero growth High debt and interest What would answer it: traffic and EBITDA in Oct–Dec, the first full quarter of new Hyderabad tariffs."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 11.6%. Profit grew at 0 of 1; the median company's sales grew 11.6%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +11.6% ₹4,095 Cr combined Operating profit +2.0% Margin 36.0% (was 39.4%) Net profit – ₹0 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY GMR Airports ₹4,095 Cr +11.6% +2.0% 36.0% ₹−15 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit shows GMR Airports with a loss of ₹15 Cr for Jul–Sep 2026; the company reported consolidated profit of ₹65 Cr (₹35 Cr a year earlier). This page quotes the company's figure."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "GMR Airports is the largest at ₹1.02 lakh Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year GMR Airports Delhi, Hyderabad, Goa and Bhogapuram airports 1,02,313 207.7× – +11.6% −1.4% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 22.9% (+5.86 pts in a year) and domestic institutions 4.8% (−0.01 pts); promoters hold 67.5%.",
+     "text": "Foreign institutions 22.9% +5.86 pts in a year Domestic institutions 4.8% −0.01 pts in a year Promoters 67.5% +1.24 pts in a year Company Promoter Change Foreign Change Domestic Change GMR Airports 67.48% +1.24 pts 22.94% +5.86 pts 4.80% −0.01 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "AERA sets airport charges; the civil aviation ministry awards airports and sets policy.",
+     "text": "Rule What it does Source Tariffs i Five-year tariff orders for major airports. AERA Appeals Airports and airlines can appeal tariff orders. TDSAT Airport policy Concessions, new airports and privatisation. Ministry of Civil Aviation Traffic data Monthly airline traffic. DGCA"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak traffic, tariff decisions and debt would show first.",
+     "text": "Risk The number that would show it early Airline capacity Passengers Tariff orders Aero revenue New-airport losses Profit Interest costs Earnings"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 2 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did GMR Airports do in Jul–Sep 2026? Revenue +11.6% to ₹4,095 Cr; EBITDA flat; profit ₹65 Cr against ₹35 Cr; traffic +0.6%. Why does FinLit show a loss? FinLit shows a loss of ₹15 Cr; the company reported consolidated profit of ₹65 Cr. This page quotes the company. Who sets airport charges? AERA, for five years at a time; Hyderabad's new tariffs started on 1 Sep 2026."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "DGCA : domestic traffic, October 2026 AERA : Hyderabad tariff order, 2026–31 TDSAT GMR Airports, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "GMR Airports. Revenue +11.6%; traffic +0.6%. Source: GMR Airports. Traffic. Domestic passengers −5.2% in October. Source: DGCA. Tariffs. Hyderabad yield ₹426 per passenger. Source: AERA. Valuation. Median P/E 207.7×; median one-year return −1.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +11.6%, operating profit +2.0% on a year earlier, across 1 companies; operating margin 36.0% against 39.4%.",
+     "text": "Revenue ₹4,095 Cr +11.6% YoY Operating profit ₹1,476 Cr +2.0% YoY Operating margin 36.0% was 39.4% Net profit ₹0 Cr Profit grew at 0 of 1 Year on year In a loss 1 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +3.3% and operating profit +2.0%. FinLit quarterly results data. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 207.7×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year GMR Airports 1,02,313 207.7× – 22.9× – 9.3% – 38.9% 18.9% −1.4% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹14,807 Cr of annual revenue. GMR Airports sells the most (100%).",
+     "text": "GMR Airports and Adani Airports (unlisted, part of Adani Enterprises) run most of India's busiest private airports; the Airports Authority of India runs most others. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr GMR Airports 14,807 100.0% 175 1.2% 9.3% 18.9% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 11.6%: traffic, tariffs, non-aero income and new airports drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Traffic Airline capacity +0.6% at GMR Tariffs i AERA orders Hyderabad from 1 Sep Non-aero i Duty-free, retail About half of income New airports Bhogapuram Early losses"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "GMR expects FY27 traffic growth of 3–4%, with Oct–Mar about 10% above Apr–Sep.",
+     "text": "Company What management said When GMR Airports FY27 traffic growth of 3–4%; Oct–Mar traffic about 10% above Apr–Sep. Results call, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 207.7×, median EV/EBITDA 22.9×.",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield GMR Airports 207.7× – 22.9× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 22.9% (+5.86 pts in a year) and domestic institutions 4.8% (−0.01 pts); promoters hold 67.5%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change GMR Airports 67.48% +1.24 pts 22.94% +5.86 pts 4.80% −0.01 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; GMR Airports holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year GMR Airports 1,02,313 100.0% ₹14,807 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +0.3%; over a year −1.4%, against −1.4% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high GMR Airports −0.6% +0.3% −1.4% −17.0% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "GMR Airports ₹1,02,313 Cr Delhi, Hyderabad, Goa and Bhogapuram airports Jul–Sep 2026: revenue ₹4,095 Cr ( +11.6% ), operating profit ₹1,476 Cr ( +2.0% ), net profit ₹−15 Cr. P/E 207.7×, ROE –, debt/equity –, 1 year −1.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Weak traffic, tariff decisions and debt would show first.",
+     "text": "Risk Most exposed Why Airline capacity Companies here Passengers Tariff orders Companies here Aero revenue New-airport losses Companies here Profit Interest costs Companies here Earnings"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Traffic is the swing factor; new tariffs lift income per passenger from 1 Sep 2026.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Delhi Tariff ruling Airline capacity Traffic and yield Hyderabad New tariffs Traffic EBITDA New airports Bhogapuram, Goa Start-up losses Losses narrowing Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: DGCA's November traffic data in late December; Oct–Dec results by 14 Feb 2027.",
+     "text": "Late Dec 2026 November air traffic · DGCA Passengers. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did GMR Airports do in Jul–Sep 2026? Revenue +11.6% to ₹4,095 Cr; EBITDA flat; profit ₹65 Cr against ₹35 Cr; traffic +0.6%. Why does FinLit show a loss? FinLit shows a loss of ₹15 Cr; the company reported consolidated profit of ₹65 Cr. This page quotes the company. Who sets airport charges? AERA, for five years at a time; Hyderabad's new tariffs started on 1 Sep 2026."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Aeronautical revenue Charges to airlines and passengers for landing, parking and using the terminal; the regulator AERA sets them for five years at a time. Non-aero revenue Money from shops, duty-free, food, parking, advertising and land; airports set these prices themselves."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources DGCA : domestic traffic, October 2026 AERA : Hyderabad tariff order, 2026–31 TDSAT GMR Airports, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
