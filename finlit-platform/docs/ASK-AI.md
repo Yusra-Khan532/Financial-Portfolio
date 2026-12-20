@@ -1215,6 +1215,22 @@ chat, never a test question, never again once answered (`clarified`):
 - Measured 18 Dec 2026 on the test data: a RELIANCE company report, 49 of 49 figures traced, 0.05 s.
 - Tests: `backend/tests/test_research_804.py`, `frontend/src/pages/ResearchReports.test.tsx`.
 
+## The connection map (task #811, FinLit AI plan D4, 18 Dec 2026)
+
+- `backend/finlit/connections.py`, job `connection-map` (nightly, light), table `connections` (migration 296): which companies and industries are
+  linked to which **raw materials** (18: crude oil, coal, steel, copper, lithium, APIs ...), **customer groups** (8: Indian Railways, defence,
+  power utilities, US customers, OEMs ...), **policies** (8: repo rate, GST, PLI, import and anti-dumping duties, MSP, US tariffs ...) and
+  **indicators** (8: the rupee, monsoon, inflation, freight, power demand ...), for second-order questions.
+- By rules, no model: company -> industry from FinLit's classification; company -> each term from the company's own filing pages by a fixed
+  lexicon (`connections.TERMS`, whole words), kept when at least two pages name it, with two exact sentences and their document, date and page;
+  industry -> each term when at least two of its companies' filings name it.
+- `GET /api/connections/company/{symbol}`, `GET /api/connections/term/{kind}/{term}` ("which companies' filings name crude oil"),
+  `GET /api/connections/terms` (public: filings and FinLit's classification, the same for everyone). A link says the filings name it, never how
+  much a company depends on it.
+- Measured 18 Dec 2026: about 0.3 ms a filing page (300,000 pages in about 1.4 minutes), the worker process peaking at 157 MB.
+- Open: a FinLit AI tool reading it for "which of my holdings depend on ..." (D1) and second-order answers; more terms from the team.
+- Tests: `backend/tests/test_connections_811.py`.
+
 ## Our own question vector in the document search (task #808, FinLit AI B1b = F4 part 2, 18 Dec 2026)
 
 - The company-document search (`ask/passages.py` `search`, the tool `search_documents`) now makes the question's vector with our own model
