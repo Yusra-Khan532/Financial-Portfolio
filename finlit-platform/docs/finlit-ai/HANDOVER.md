@@ -91,6 +91,19 @@ includes #1770, #1744 and C2.
   entries, each proven by a filing (`/filing/<id>/<page>` or the company's own consolidated results), and merge its branch up their
   stacks.
 
+## 20 Dec 2026 evening (15:10 UTC): the upgrade plan, C0 done, merges flowing
+- **The owner's Multibagg member run (M1-M8)** is recorded in `runs/MULTIBAGG-2026-12-20.md`, routed in `runs/MULTIBAGG-2026-12-20-ACTIONS.md`
+  (tasks #866-#880), and turned into the standing plan **`UPGRADE-PLAN.md`** (the owner: "100x better", work to it without stopping):
+  five report layers (L1 facts with the Industry KPI registry #887, #888, #889; L2 aspects #871; L3 writing #862; L4 presentation with
+  charts and filing links #890; L5 checks #872), the AI reading order (#866, #867, #868), measured targets, order of work. Two new
+  sessions: A13 (registry and facts; #870 moved into #887) and A14 (presentation). Migrations: 323 to A12b (#884) if needed, 324 to A13.
+- **C0 done:** filing-feed-check ran 14:48 UTC (20:18 IST), platform complete (19 of 19 on 20 Dec, 218 for 208 on 19 Dec); #773 done.
+  The server's 2 GB leaves jobs about 0-50 MB even idle, so every job runs alone after a settle; C2's #1891 (task #881) shortens the
+  settle when nothing runs and memory is steady. Server size is on #881 for the team (#542).
+- **Merges flowing since 14:55 UTC** (watcher gate lifted): 1776 1790 1791 1794 1796 1800 1804 1805 1814 1815 1834 1839 1840 1860 1876
+  1878 1879 1880 and more; conflicted PRs handed back to their sessions to merge main in. Intermediate main CI runs cancelled (kept the
+  newest two and #1886's).
+
 ## 20 Dec 2026 afternoon (12:45 UTC): what changed
 - **C0:** #1877 (filing-feed-check gets its turn: it had no time promise, so the supervisor never counted it late) merged as 48e2612 at
   12:29 UTC. The superseded main run for 1860df3 was cancelled. The merge watcher holds all other merges until `/api/jobs/status` shows

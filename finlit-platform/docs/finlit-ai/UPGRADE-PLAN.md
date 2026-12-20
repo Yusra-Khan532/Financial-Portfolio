@@ -1,0 +1,96 @@
+# FinLit AI upgrade plan after the 20 Dec 2026 member run ("100x better than Multibagg")
+
+The owner, 20 Dec 2026: analyse the Multibagg FINAL REPORTs deeply, decide how the pipeline must change, write the plan where it is
+remembered for a long time, then work to it without stopping. This file is that plan. Every FinLit AI session reads it after `PLAN.md`
+and follows it. The evidence is in `runs/MULTIBAGG-2026-12-20.md`; the first routing is in `runs/MULTIBAGG-2026-12-20-ACTIONS.md`.
+Nothing from Multibagg is copied: FinLit's figures come only from its own data, filings and official sources, and the wording describes,
+never advises.
+
+## 1. What the run proved (the short analysis)
+- **FinLit already wins on trust and freshness.** Sources on 27 of 30 answers (Iris 8); every report current (theirs: 52 of 257 past
+  90 days, data period mislabelled); sector sums, medians and basis stated (theirs: none); 5 of 5 top-company revenues match BSE.
+- **FinLit loses on depth per company, not depth per report.** Their reports are shorter (27-31 min vs our 44-47) but carry
+  per-company industry KPI tables (16 banks x CASA/NIM/GNPA/NNPA/PCR/credit cost/CRAR/RoA/RoE; IT deal wins and geography; pharma
+  therapy and CDMO; autos EV share, capacity, exports). We have system figures and the leader only.
+- **FinLit loses on topic breadth per industry.** Value chain, product split, seasonality, pricing power, ESG operating metrics, schemes
+  (PLI), regulatory transition per company: present in theirs, missing as headings in ours.
+- **FinLit AI loses by not reaching its own data.** It said "no combined figure exists" while our Banks report had it; it ended answers
+  as working notes; it was slower (about 21 s vs 11 s) and noisier ("Since you last asked", tool names, codes).
+- **FinLit loses on reach.** WhatsApp, morning brief, phone push, broker sync, memory and past-chat search: tasks exist (#859, #831,
+  #854, #816, #781), most are green and merging.
+- **Neither site has:** charts, figure-to-filing-page links in reports, guidance-vs-actual tracking, ownership and fund flows per
+  industry, official alternate data inside the industry reports, a versioned "what changed since last month". These are where FinLit
+  becomes not just better but different.
+
+## 2. The structural changes to the pipeline (what changes and why)
+The deep report pipeline becomes five layers, each owned, each measured. A report is built from layers, never written as one blob.
+
+| Layer | What it is | Change | Owner |
+|---|---|---|---|
+| L1 Facts | the fact file per industry (deep_report_facts.py), from FinLit's database, filings and official series | add the **Industry KPI registry** (L1a), per-company KPI rows with document, page and date; ownership and flows per industry; official alternate-data series linked to industries; guidance vs actual from filings and calls | A13 session (new): tasks #887 (registry), #888 (facts for new aspects) |
+| L2 Aspects | the STANDARD (42 aspects, 17 sections) | the aspect list becomes data: aspect id, levels and industries it applies to, the facts it needs, the questions it answers, its audit rule. New aspects from the run (#871) | A3-odd (A11) |
+| L3 Writing | A3-auto: code fills every number, the model writes prose only around handles | one handle per aspect, so a new aspect is a new section, never a rewrite; prose held when weak, tables still publish | A3-auto (#862) |
+| L4 Presentation | how a member reads it | **charts from the fact tables** (every chart with its data table and source), a **Key highlights** box built from facts, **every figure linked to its filing page**, a "What changed since the last version" panel, quick (10 min) and full views from one source | A14 session (new): task #890 |
+| L5 Checks | the audit, on the runner and the server | every fault seen on either site becomes a check (#872); a report fails closed (held) on a missing number, two values for one measure, basis missing, period mislabelled, a 0.00 KPI that is filed, parts that do not add up, a competitor as source, advice words | A3-odd (#872), A3-auto runs it |
+
+### L1a. The Industry KPI registry (the biggest gap)
+- One registry file: for each NSE industry, the KPIs that industry is judged by, each with name, definition, unit, where it is filed
+  (results, presentation, call), how it is read, and the reason shown when a company does not file it.
+- First industries (by members' questions and the run): Banks (all four bank industries), IT services and software, Pharma, Cement,
+  Automobiles and two-wheelers, Insurance (life and general), NBFC and housing finance, Power, Telecom, Metals, FMCG, Chemicals,
+  Realty, Capital goods, Airlines, Hotels, Retail.
+- Every listed company in the industry gets a row per quarter (five quarters), not only the top 15. A missing value shows its reason,
+  never 0.00.
+- The same rows feed: the report's KPI table, the company page KPI block (bank page: NIM, CASA, GNPA...), FinLit AI's answer cards (B3)
+  and the alerts (a KPI breaking its own trend, D10).
+
+## 3. FinLit AI answer layer (what changes)
+1. **Order of reading, always:** FinLit's KPI rows and facts, then the deep report sections, then filing pages, then the web. A sum,
+   peer or KPI question never goes to the web first (#868).
+2. **Never a dead end** (#866): a self-note, plan or timeout is a failure and falls to the next rung.
+3. **Clean answers** (#867): no unrelated preamble, no tool names, names not codes, never a competitor as source, both bases given.
+4. **Speed:** figure questions answered by a card from the KPI rows without a model; target p50 under 10 s for those (Iris about 11 s).
+5. **Data FinLit lacked in the run:** mutual fund scheme holdings stored on their own (AMFI monthly portfolios), so "which stocks did MFs
+   add" is answered as asked (M5 T2); market shares by maker from official registrations (M6 Q16); company geography and vertical mix
+   from filings (M6 Q11).
+6. **Memory and past chats:** the member's own past-chat search as an AI tool (#867 point 7).
+
+## 4. The targets (measured, not claimed)
+| Measure | Multibagg on 20 Dec | FinLit target | When measured |
+|---|---|---|---|
+| Aspects covered per top-industry report (42) | 19 (Banks) to 30 (Cement) | 40 or more, every top-30 industry | the audit, nightly |
+| Figures with a source link | 0 | every figure in reports and answers | the audit |
+| Reports past 90 days | 52 of 257 | 0; none older than 45 days after a results season closes | Sunday job |
+| Per-company KPI tables | about 5 industries, top 16 | every registry industry, every listed company, 5 quarters | registry coverage row |
+| Companies covered per industry | 12-18 named | every listed company in a table, 15+ snapshots | the audit |
+| Charts per report | 0 | 5 or more, each with its data and source | the audit |
+| Head-to-head pass (13 + 30 + 100 prompts) | about 30% (Iris) | 90% or more, beating Iris on every family | nightly drill (B8) |
+| Figure answer speed p50 | about 11 s | under 10 s | scorecard |
+| Wrong or mixed-basis figures | 2 of 15 checked; P/E basis missing | 0 | audit plus monthly member run |
+
+## 5. Order of work (keeps one task per PR, the repo rules)
+1. Live faults first: #869 (data-even), #866, #867, #868.
+2. Checks before more writing: #872 audit checks, so every later report is guarded.
+3. L1a registry with Banks as the pilot (#870, now part of A13, task #887), then the other industries in the order above.
+4. L2 aspects (#871) and L3 handles (A3-auto step c and f) take the registry and the new aspects.
+5. L4 presentation: charts, highlights, filing links, what-changed (A14, task #890).
+6. Data gaps: MF scheme holdings, market shares, geography mix (A13, task #889, after #888); trade policy (#884), concalls tool (#882),
+   order books (#885), company briefs (#883).
+7. Reach: merge and live-check #859, #831, #854, #816, #1837.
+8. Every month (first Monday): the member run again with `BROWSER-MULTIBAGG.md`; the targets table above re-measured and recorded.
+
+## 6. How sessions work to this plan
+- Each step is a workspace task, claimed before work, one branch and one PR, tests first, the live check after deploy, the done note.
+- A session finishing a step updates the targets table row it moves (with the measured number and date) in the same PR.
+- The coordinator keeps this file current; a change to the plan is a PR to this file with the reason.
+
+## Progress (updated by the PR that moves each row)
+- [ ] L1a registry: Banks pilot (#887, was #870)
+- [ ] L1a registry: the other 16 industries (#887)
+- [ ] L1 ownership and flows per industry; alternate data in industry reports; guidance vs actual (#888)
+- [ ] L2 new aspects (#871)
+- [ ] L3 one handle per aspect (#862 step c/f)
+- [ ] L4 charts, highlights, filing links, what-changed (#890)
+- [ ] L5 audit checks (#872)
+- [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889)
+- [ ] Targets table re-measured on 4 Jan 2027
