@@ -14,6 +14,7 @@ import { DEMO } from "../lib/demo";
 import { useUniverse } from "../lib/screener";
 import { AlertComposer, focusSheet, type Preset } from "../components/AlertComposer";
 import { Info } from "../components/Info";
+import { WhatsAppAlerts } from "../components/WhatsAppAlerts";
 import { RetryButton, Waiting } from "../components/LoadState";
 import { demoCheck, demoNudge, demoReset, noticeLabels, timeAgo, useAlertLists, useAlerts, useNotices, type AlertRow, type Channel } from "../lib/alerts";
 import { LIVE_NOTE, METRICS, TIER_LABEL, closeness, describe, fixedTarget, fmtValue, isEvent, tierLocked } from "../lib/alertCatalog";
@@ -48,7 +49,7 @@ const QUICK_FIRST = 6;   // the two new ones and the first four of the twelve
 const METRIC_ICON: Record<string, string> = { discover_filing: "medal", price: "rupee", move_abs: "activity", volume_x: "bars", rsi14: "gauge", from_high52: "growth", overall: "quality", prism_final: "quality", pe: "percent", result_soon: "calendar", news_keyword: "notes", promoter_chg: "users", q_net_profit: "coins" };
 /** The channels an alert really uses: never email, which is off (the owner, 19 Nov 2026), even on an alert saved with it before. */
 const shown = (chs: Channel[]) => chs.filter((c) => c !== "email");
-const CH: Record<Channel, [string, string]> = { app: ["bell", "In-app"], email: ["mail", "Email"], browser: ["activity", "Browser"] };
+const CH: Record<Channel, [string, string]> = { app: ["bell", "In-app"], email: ["mail", "Email"], browser: ["activity", "Browser"], whatsapp: ["chat", "WhatsApp"] };
 const STATE = { active: ["Active", "ok"], paused: ["Paused", "mute"], done: ["Triggered", "gold"] } as const;
 type Tab = "mine" | "fired";
 type Filter = "all" | "active" | "paused" | "done";
@@ -178,6 +179,8 @@ export function AlertsPage() {
         <div className="card"><span className="alx-ki"><Icon name="activity" /></span><div><b>{n(nKnown, week)}</b><span>Triggered this week</span></div></div>
         <div className="card"><span className="alx-ki"><Icon name="mail" /></span><div><b className={unread ? "gold" : ""}>{n(nKnown, unread)}</b><span>Unread</span></div></div>
       </div>
+
+      <WhatsAppAlerts />
 
       <div className="alx-main">
           <section className="card alx-list">
