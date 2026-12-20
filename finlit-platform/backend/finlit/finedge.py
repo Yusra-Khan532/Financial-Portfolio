@@ -303,7 +303,7 @@ class FinEdgeClient:
             try:
                 return await self._get_finedge(path, params, timeout, retries, low, max_wait)
             except FinEdgeError as exc:
-                if exc.status in (401, 403) and dp.dataset_of(path) and await dp.confirm_refused(self, path, exc.status):
+                if exc.status in dp.PLAN_ENDED and dp.dataset_of(path) and await dp.confirm_refused(self, path, exc.status):
                     return await self._fallback(path, params, exc)
                 raise
         if mode == "shadow" and not refused:
@@ -313,7 +313,7 @@ class FinEdgeClient:
             try:
                 return await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=lambda body: lane.offer(path, params, body))
             except FinEdgeError as exc:
-                if exc.status in (401, 403) and await dp.confirm_refused(self, path, exc.status):
+                if exc.status in dp.PLAN_ENDED and await dp.confirm_refused(self, path, exc.status):
                     return await self._fallback(path, params, exc)
                 raise
         if mode == "frozen":
