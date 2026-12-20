@@ -172,7 +172,7 @@ export function WorldSourcesPage() {
               </section>
               <section className="card wd-box" aria-labelledby="wd-rp-h">
                 <h2 id="wd-rp-h">Report a problem</h2>
-                <p>If a source, a credit line or a story on the Global Desk is wrong, or a publisher wants its items shown differently or removed, write to us. We reply within two working days.</p>
+                <p>If a source, a credit line or a story on the Global Desk is wrong, or a publisher wants its items shown differently or removed, write to us. A person reads every message; we usually reply within one working day.</p>
                 <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Global Desk: report a problem")}`}>{COMPANY.email}</a>
               </section>
               <p className="wd-disc">{withFixed(q.data?.disclaimer)}</p>

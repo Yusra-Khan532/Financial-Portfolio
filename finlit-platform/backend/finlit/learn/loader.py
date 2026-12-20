@@ -291,5 +291,11 @@ async def nightly(store) -> Dict[str, Any]:
         return {"status": "failed", "error": "the docs could not be written; the stored docs stay as they were", "data_date": data_date}
     from . import versions                       # task #764 (plan A5): old section versions measured, and taken out (copied first) while switched on
     kept = await versions.nightly(store.pool)
-    return {"status": "ok", "data_date": data_date, **counts,
+    from . import nightfacts                     # task #802 (plan C1): every Full report's facts from the database; a doc whose written figures moved is flagged
+    try:
+        facts = await nightfacts.run(store.pool)
+    except Exception:                            # never stops the docs' own run
+        log.exception("nightly facts not worked out")
+        facts = {"error": "not worked out"}
+    return {"status": "ok", "data_date": data_date, **counts, "facts": facts,
             "versions": {k: kept.get(k) for k in ("switch", "rows", "older", "old_rows", "table_bytes", "trimmed", "error") if k in kept}}

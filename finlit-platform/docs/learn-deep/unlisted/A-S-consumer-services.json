@@ -1,0 +1,217 @@
+{
+ "doc_id": "A-S-consumer-services",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "rrvl",
+   "name": "Reliance Retail Ventures Limited",
+   "cin": null,
+   "basic_industry": "Diversified Retail",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Reliance Industries Limited",
+   "what": "Holds the Reliance group's retail businesses (groceries, consumer electronics, fashion and online shopping); its debt is listed on the NSE.",
+   "aliases": [
+    "Reliance Retail Ventures",
+    "Reliance Retail",
+    "RRVL"
+   ],
+   "site": null
+  },
+  {
+   "key": "infiniti",
+   "name": "Infiniti Retail Limited",
+   "cin": null,
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons Private Limited (through Tata Digital)",
+   "what": "Runs the Croma chain of consumer electronics stores.",
+   "aliases": [
+    "Infiniti Retail",
+    "Croma"
+   ],
+   "site": null
+  },
+  {
+   "key": "oravel",
+   "name": "Oravel Stays Limited",
+   "cin": "U63090GJ2012PLC107088",
+   "basic_industry": "Hotels & Resorts",
+   "ownership": [
+    "ipo_candidate",
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs the OYO hospitality platform, connecting hotel and home owners with guests seeking short stays, in India and abroad.",
+   "aliases": [
+    "Oravel Stays",
+    "OYO"
+   ],
+   "site": null
+  },
+  {
+   "key": "bharat_hotels",
+   "name": "Bharat Hotels Limited",
+   "cin": null,
+   "basic_industry": "Hotels & Resorts",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs five-star hotels in India under the brand The LaLiT.",
+   "aliases": [
+    "Bharat Hotels",
+    "The LaLiT"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "rrvl",
+   "measure": "revenue",
+   "label": "Revenue from operations, consolidated, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 327143,
+   "unit": "rupees crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
+   "page": 17,
+   "quote": "Revenue from operations 3,27,143"
+  },
+  {
+   "company": "rrvl",
+   "measure": "net_profit",
+   "label": "Net profit attributable to owners, consolidated, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 13732,
+   "unit": "rupees crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
+   "page": 17,
+   "quote": "(a) Owners of the Company 13,732"
+  },
+  {
+   "company": "infiniti",
+   "measure": "revenue",
+   "label": "Total operating income, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 21629,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 19,165 21,629 6,703"
+  },
+  {
+   "company": "infiniti",
+   "measure": "net_profit",
+   "label": "Profit after tax, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -614,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) -1,091 -614 -77"
+  },
+  {
+   "company": "oravel",
+   "measure": "revenue",
+   "label": "Revenue from operations, restated, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 93579.84,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Oravel%20Stays%20Limited%20-%20Abridged%20Prospectus_p.pdf",
+   "page": 9,
+   "quote": "Revenue from operations(2) 28,138.88 20,784.63 93,579.84 62,528.31 53,887.89"
+  },
+  {
+   "company": "oravel",
+   "measure": "net_profit",
+   "label": "Restated profit for the year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 9941.84,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Oravel%20Stays%20Limited%20-%20Abridged%20Prospectus_p.pdf",
+   "page": 9,
+   "quote": "Restated profit/(loss) for the period/year(3) 3,530.18 3,011.09 9,941.84 2,448.22 2,295.79"
+  },
+  {
+   "company": "oravel",
+   "measure": "revenue",
+   "label": "Revenue from operations, restated, quarter",
+   "period": "Apr-Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 28138.88,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Oravel%20Stays%20Limited%20-%20Abridged%20Prospectus_p.pdf",
+   "page": 9,
+   "quote": "Revenue from operations(2) 28,138.88 20,784.63 93,579.84 62,528.31 53,887.89"
+  },
+  {
+   "company": "oravel",
+   "measure": "storefronts",
+   "label": "Storefronts on the platform, globally",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 314789,
+   "unit": "storefronts",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Oravel%20Stays%20Limited%20-%20Abridged%20Prospectus_p.pdf",
+   "page": 3,
+   "quote": "As at June 30, 2026, we had 314,789 storefronts globally-25,935 hotels, 144,130 homes and 144,724 listings-across more than 35 countries."
+  },
+  {
+   "company": "bharat_hotels",
+   "measure": "revenue",
+   "label": "Total operating income, year",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 862.51,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120319_Bharat_Hotels_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 800.05 862.51 652.78"
+  },
+  {
+   "company": "bharat_hotels",
+   "measure": "net_profit",
+   "label": "Profit after tax, year",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 84.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120319_Bharat_Hotels_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 49.57 84.80 NA"
+  },
+  {
+   "company": "bharat_hotels",
+   "measure": "rooms",
+   "label": "Hotel rooms (12 hotels)",
+   "period": "31 Dec 2024",
+   "period_end": "2024-12-31",
+   "value": 2261,
+   "unit": "rooms",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120319_Bharat_Hotels_Limited.pdf",
+   "page": 4,
+   "quote": "BHL operates 12 5-star hotels under brand name, LaLit, with total inventory of 2,261 rooms as on December 31, 2024"
+  }
+ ]
+}
