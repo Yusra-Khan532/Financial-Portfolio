@@ -1,0 +1,2760 @@
+{
+ "doc_id": "A-B-metals-mining--ferrous-metals--iron-steel",
+ "industry": "Ferrous Metals",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T10:04:49+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Iron & Steel",
+  "column": "basic_industry",
+  "value": "Iron & Steel",
+  "industry": "Ferrous Metals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-metals-mining--ferrous-metals--iron-steel",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "amns",
+    "name": "ArcelorMittal Nippon Steel India Limited",
+    "cin": null,
+    "basic_industry": "Iron & Steel",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "ArcelorMittal and Nippon Steel (joint venture)",
+    "what": "A flat steelmaker with its integrated plant at Hazira in Gujarat, owned jointly by ArcelorMittal and Nippon Steel; it was formed from the steel assets bought from the Essar group's former promoters.",
+    "aliases": [
+     "AM/NS India",
+     "AMNS India",
+     "ArcelorMittal Nippon Steel India"
+    ],
+    "site": null
+   },
+   {
+    "key": "rinl",
+    "name": "Rashtriya Ispat Nigam Limited",
+    "cin": null,
+    "basic_industry": "Iron & Steel",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Ministry of Steel)",
+    "what": "The government-owned steelmaker that runs the integrated Visakhapatnam Steel Plant in Andhra Pradesh, making long steel products such as wire rods, bars and structurals.",
+    "aliases": [
+     "RINL",
+     "Visakhapatnam Steel Plant",
+     "Vizag Steel"
+    ],
+    "site": null
+   },
+   {
+    "key": "ninl",
+    "name": "Neelachal Ispat Nigam Limited",
+    "cin": null,
+    "basic_industry": "Iron & Steel",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Tata Steel Limited (100%)",
+    "what": "A steel plant in Odisha, next to Tata Steel's Kalinganagar works, wholly owned by the listed Tata Steel since July 2022; its results are inside Tata Steel's consolidated results.",
+    "aliases": [
+     "NINL",
+     "Neelachal Ispat"
+    ],
+    "site": null
+   },
+   {
+    "key": "evonith",
+    "name": "Evonith Value Steel Limited",
+    "cin": null,
+    "basic_industry": "Iron & Steel",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A flat steelmaker at Wardha in Maharashtra, formerly Uttam Value Steel and before that Lloyds Steel Industries, making hot-rolled coil through the electric arc furnace route with cold-rolled and galvanised lines.",
+    "aliases": [
+     "Evonith",
+     "Uttam Value Steel"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "amns",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated (Brief Financials table, column 'FY2024 (Prov.)')",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 54604.86,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+    "page": 5,
+    "quote": "54,604.86"
+   },
+   {
+    "company": "amns",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (Brief Financials table, row 'PAT', column 'FY2024 (Prov.)')",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 7324.54,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+    "page": 5,
+    "quote": "7,324.54"
+   },
+   {
+    "company": "amns",
+    "measure": "sales_volume",
+    "label": "Sales volume",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 7.34,
+    "unit": "million tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+    "page": 1,
+    "quote": "Sales volume for FY24 (refers to the period April 01 to March 31) improved to 7.34 million tonne (MT)"
+   },
+   {
+    "company": "amns",
+    "measure": "ebitda_per_tonne",
+    "label": "Consolidated PBILDT (operating profit) per tonne",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 14174,
+    "unit": "rupees per tonne",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+    "page": 1,
+    "quote": "consolidated PBILDT (Profit before interest, lease, depreciation and tax) has increased from Rs. 12,302/tonne in FY23 to Rs. 14,174/tonne in FY24"
+   },
+   {
+    "company": "amns",
+    "measure": "capacity",
+    "label": "Finished steel capacity",
+    "period": "as of 15 Oct 2024",
+    "period_end": "2024-10-15",
+    "value": 8.6,
+    "unit": "million tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+    "page": 5,
+    "quote": "flat carbon steel manufacturer with 8.6 MTPA finished steel capacity"
+   },
+   {
+    "company": "amns",
+    "measure": "capacity_planned",
+    "label": "Finished steel capacity after the expansion under way, by FY27",
+    "period": "as of 15 Oct 2024",
+    "period_end": "2024-10-15",
+    "value": 15,
+    "unit": "million tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+    "page": 1,
+    "quote": "capacity expansion from 8.6 MTPA to 15 MTPA (million tonnes per annum) of finished steel by FY27"
+   },
+   {
+    "company": "rinl",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (key financial indicators table, column 'H1 FY2026')",
+    "period": "H1 FY26 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 10209.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+    "page": 4,
+    "quote": "10,209.4"
+   },
+   {
+    "company": "rinl",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (key financial indicators table, row 'PAT', column 'H1 FY2026')",
+    "period": "H1 FY26 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": -1024.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+    "page": 4,
+    "quote": "-1,024.9"
+   },
+   {
+    "company": "rinl",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (key financial indicators table, column 'FY2025')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 18449.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+    "page": 4,
+    "quote": "18,449.4"
+   },
+   {
+    "company": "rinl",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (key financial indicators table, row 'PAT', column 'FY2025')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -1423.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+    "page": 4,
+    "quote": "-1,423.8"
+   },
+   {
+    "company": "rinl",
+    "measure": "capacity",
+    "label": "Crude (liquid) steel capacity",
+    "period": "as of 18 Dec 2025",
+    "period_end": "2025-12-18",
+    "value": 7.3,
+    "unit": "million tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139711",
+    "page": 2,
+    "quote": "with a crude steel capacity of 7.3 MTPA"
+   },
+   {
+    "company": "ninl",
+    "measure": "revenue",
+    "label": "Total operating income (Brief Financials table, column 'FY2025 (A)')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5701,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+    "page": 4,
+    "quote": "5,701"
+   },
+   {
+    "company": "ninl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Financials table, row 'PAT', column 'FY2025 (A)')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 329,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+    "page": 4,
+    "quote": "329"
+   },
+   {
+    "company": "ninl",
+    "measure": "capacity",
+    "label": "Steelmaking capacity",
+    "period": "as of Sep 2025",
+    "period_end": "2025-09-14",
+    "value": 1.1,
+    "unit": "million tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+    "page": 1,
+    "quote": "from existing 1.1 MTPA to 10 MTPA"
+   },
+   {
+    "company": "evonith",
+    "measure": "revenue",
+    "label": "Total operating income, standalone (Brief Standalone Financials table, column 'March 31, 2025 (A)')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3960.77,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131253_Evonith_Value_Steel_Limited.pdf",
+    "page": 4,
+    "quote": "3,960.77"
+   },
+   {
+    "company": "evonith",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (Brief Standalone Financials table, row 'PAT', column 'March 31, 2025 (A)')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -209.64,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131253_Evonith_Value_Steel_Limited.pdf",
+    "page": 4,
+    "quote": "-209.64"
+   },
+   {
+    "company": "evonith",
+    "measure": "revenue_group",
+    "label": "Total operating income of the Evonith group, combined (Brief Combined Financials table, column 'March 31, 2025 (UA)')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4963,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131253_Evonith_Value_Steel_Limited.pdf",
+    "page": 2,
+    "quote": "the group’s TOI moderated to ₹4,963 crore in FY25 from ₹5,125 crore in FY24"
+   },
+   {
+    "company": "evonith",
+    "measure": "capacity",
+    "label": "Steel melting shop capacity (electric arc furnace route)",
+    "period": "as of 30 Dec 2025",
+    "period_end": "2025-12-30",
+    "value": 1.08,
+    "unit": "million tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131253_Evonith_Value_Steel_Limited.pdf",
+    "page": 4,
+    "quote": "steel melting shop (SMS) to produce 1.08 million MTPA of steel through electric arc furnace (EAF) route"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "crude_steel_capacity",
+    "label": "India's annual crude steel capacity, all producers (Ministry of Steel, producer-wise table 1b)",
+    "period": "Apr-Oct 2026",
+    "value": 223.4,
+    "unit": "million tonnes per annum",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "TOTAL 223.4 99.2 56.8 95.7"
+   },
+   {
+    "measure": "crude_steel_capacity_seven_large",
+    "label": "Annual crude steel capacity of the seven large producers (SAIL, RINL, NSL, TSL Group, AM/NS, JSL(JSPL), JSW Group)",
+    "period": "Apr-Oct 2026",
+    "value": 117.5,
+    "unit": "million tonnes per annum",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Seven Large Producers 117.5 55.6 52.6 51.7"
+   },
+   {
+    "measure": "crude_steel_capacity_remaining",
+    "label": "Annual crude steel capacity of the remaining producers",
+    "period": "Apr-Oct 2026",
+    "value": 105.9,
+    "unit": "million tonnes per annum",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "The Remaining producers 105.9 43.6 4.2 44.0"
+   },
+   {
+    "measure": "crude_steel_production",
+    "label": "Crude steel production, all producers",
+    "period": "Apr-Oct 2026",
+    "value": 99.2,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "TOTAL 223.4 99.2 56.8 95.7"
+   },
+   {
+    "measure": "crude_steel_production_seven_large",
+    "label": "Crude steel production of the seven large producers",
+    "period": "Apr-Oct 2026",
+    "value": 55.6,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Seven Large Producers 117.5 55.6 52.6 51.7"
+   },
+   {
+    "measure": "crude_steel_production_remaining",
+    "label": "Crude steel production of the remaining producers",
+    "period": "Apr-Oct 2026",
+    "value": 43.6,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "The Remaining producers 105.9 43.6 4.2 44.0"
+   },
+   {
+    "measure": "public_sector_share_capacity",
+    "label": "Public sector share of crude steel capacity",
+    "period": "Apr-Oct 2026",
+    "value": 13.8,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Public Sector Share (%) 13.8 15.5 29.2 13.5"
+   },
+   {
+    "measure": "public_sector_share_production",
+    "label": "Public sector share of crude steel production",
+    "period": "Apr-Oct 2026",
+    "value": 15.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Public Sector Share (%) 13.8 15.5 29.2 13.5"
+   },
+   {
+    "measure": "hot_metal_production",
+    "label": "Hot metal (blast furnace iron) production, all producers",
+    "period": "Apr-Oct 2026",
+    "value": 56.8,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "TOTAL 223.4 99.2 56.8 95.7"
+   },
+   {
+    "measure": "stainless_imports",
+    "label": "Stainless steel imports",
+    "period": "Apr-Oct 2026",
+    "value": 1005.3,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Import 199.6 37.0 439.8% 1005.3 413.2 143.3%"
+   },
+   {
+    "measure": "stainless_production",
+    "label": "Stainless steel production",
+    "period": "Apr-Oct 2026",
+    "value": 2457.5,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Production 326.8 372.1 -12.2% 2457.5 2576.8 -4.6%"
+   },
+   {
+    "measure": "finished_steel_imports_value",
+    "label": "Finished steel imports, value",
+    "period": "Apr-Oct 2026",
+    "value": 52493.7,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Rs Crore 8803.6 4027.4 118.6% 52493.7 35232.8 49.0%"
+   },
+   {
+    "measure": "cr_coil_price",
+    "label": "CR coil (0.63 mm) price, four-metro average with GST",
+    "period": "Nov 2026",
+    "value": 86890,
+    "unit": "rupees per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "CR Coil (0.63 mm) ₹ 84,972 ₹ 87,010 ₹ 86,890 -0.1% 36.9%"
+   },
+   {
+    "measure": "crude_steel_capacity_fy26",
+    "label": "India's crude steel capacity",
+    "period": "2025-26",
+    "value": 220.4,
+    "unit": "million tonnes per annum",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 1,
+    "quote": "India’s crude steel capacity was 220.4 mt in 2025-26."
+   },
+   {
+    "measure": "crude_steel_production_fy26",
+    "label": "Crude steel production",
+    "period": "2025-26",
+    "value": 170.15,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 2,
+    "quote": "Crude steel production 120.29 127.20 144.30 152.18 170.15 56.33"
+   },
+   {
+    "measure": "crude_steel_production_fy22",
+    "label": "Crude steel production",
+    "period": "2021-22",
+    "value": 120.29,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 2,
+    "quote": "Crude steel production 120.29 127.20 144.30 152.18 170.15 56.33"
+   },
+   {
+    "measure": "finished_steel_consumption_fy26",
+    "label": "Finished steel consumption",
+    "period": "2025-26",
+    "value": 164.36,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 2,
+    "quote": "Finished Steel Consumption 105.75 119.89 136.29 152.13 164.36 55.95"
+   },
+   {
+    "measure": "finished_steel_consumption_fy22",
+    "label": "Finished steel consumption",
+    "period": "2021-22",
+    "value": 105.75,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 2,
+    "quote": "Finished Steel Consumption 105.75 119.89 136.29 152.13 164.36 55.95"
+   },
+   {
+    "measure": "finished_steel_imports_fy26",
+    "label": "Finished steel imports",
+    "period": "2025-26",
+    "value": 6524,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 4,
+    "quote": "Imports 4752 4669 6021 8320 9551 6524 2766"
+   },
+   {
+    "measure": "finished_steel_exports_fy26",
+    "label": "Finished steel exports",
+    "period": "2025-26",
+    "value": 6601,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 4,
+    "quote": "Export 10784 13494 6716 7487 4858 6601 2292"
+   },
+   {
+    "measure": "finished_steel_imports_fy25",
+    "label": "Finished steel imports",
+    "period": "2024-25",
+    "value": 9551,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 4,
+    "quote": "Imports 4752 4669 6021 8320 9551 6524 2766"
+   },
+   {
+    "measure": "finished_steel_exports_fy25",
+    "label": "Finished steel exports",
+    "period": "2024-25",
+    "value": 4858,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 4,
+    "quote": "Export 10784 13494 6716 7487 4858 6601 2292"
+   },
+   {
+    "measure": "sponge_iron_production_fy26",
+    "label": "Sponge iron production",
+    "period": "2025-26",
+    "value": 60.49,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 1,
+    "quote": "Sponge Iron 39.20 43.62 51.56 55.76 60.49 15.22**"
+   },
+   {
+    "measure": "crude_steel_production_prev",
+    "label": "Crude steel production, a year earlier (production overview table 1a)",
+    "period": "Apr-Oct 2025",
+    "value": 96.6,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Crude Steel 14.5 14.0 3.6 99.2 96.6 2.6 Hot Metal 8.3 8.1 2.5 56.8 55.3 2.7 Finished Steel 13.8 13.1 5.2 95.7 91.9 4.1"
+   },
+   {
+    "measure": "finished_steel_production",
+    "label": "Finished steel production (production overview table 1a)",
+    "period": "Apr-Oct 2026",
+    "value": 95.7,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Crude Steel 14.5 14.0 3.6 99.2 96.6 2.6 Hot Metal 8.3 8.1 2.5 56.8 55.3 2.7 Finished Steel 13.8 13.1 5.2 95.7 91.9 4.1"
+   },
+   {
+    "measure": "finished_steel_consumption_prev",
+    "label": "Finished steel consumption, a year earlier (demand table 2)",
+    "period": "Apr-Oct 2025",
+    "value": 92.4,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Finished Steel Consumption 14.4 13.4 7.5% 99.4 92.4 7.5%"
+   },
+   {
+    "measure": "finished_steel_imports_prev",
+    "label": "Finished steel imports, a year earlier (trade table 3a)",
+    "period": "Apr-Oct 2025",
+    "value": 3.8,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Imports Mt 0.76 0.46 65.8% 4.90 3.80 28.9%"
+   },
+   {
+    "measure": "finished_steel_exports_prev",
+    "label": "Finished steel exports, a year earlier (trade table 3a)",
+    "period": "Apr-Oct 2025",
+    "value": 3.45,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Exports Mt 0.44 0.64 -32.0% 3.98 3.45 15.5%"
+   },
+   {
+    "measure": "alloy_steel_consumption",
+    "label": "Alloy steel consumption (table 1d)",
+    "period": "Apr-Oct 2026",
+    "value": 7502.0,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Consumption 1166.4 854.6 36.5% 7502.0 5762.6 30.2%"
+   },
+   {
+    "measure": "stainless_consumption",
+    "label": "Stainless steel consumption (table 1e)",
+    "period": "Apr-Oct 2026",
+    "value": 3185.7,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "Consumption 566.0 360.1 57.2% 3185.7 2606.1 22.2%"
+   },
+   {
+    "measure": "export_share_uae",
+    "label": "Share of finished steel exports going to the UAE, the largest buyer (table 3b; then Vietnam 12.7, Italy 9.0, Belgium 8.4)",
+    "period": "Apr-Oct 2026",
+    "value": 13.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "1 China 1.55 31.6 1 UAE 0.55 13.9 2 Korea 1.52 31.1 2 Vietnam 0.51 12.7 3 Japan 0.63 12.9 3 Italy 0.36 9.0 4 Indonesia 0.38 7.7 4 Belgium 0.34 8.4"
+   },
+   {
+    "measure": "import_share_hr_coil",
+    "label": "Share of finished steel imports that was HR coil or strip (table 3c)",
+    "period": "Apr-Oct 2026",
+    "value": 35.3,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "1 HR Coil/Strip 1.73 35.3 1 HR Coil/Strip 1.54 38.6"
+   },
+   {
+    "measure": "world_steel_use_per_capita",
+    "label": "World finished steel consumption per person, 2025 (World Steel Association, as quoted by the Ministry of Steel)",
+    "period": "2025",
+    "value": 209,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 1,
+    "quote": "Per capita finished steel consumption in 2025 was 209 kg for world"
+   },
+   {
+    "measure": "green_steel_producers",
+    "label": "Steel producers issued Green Steel Certificates (Ministry of Steel)",
+    "period": "till Oct 2026",
+    "value": 112,
+    "unit": "producers",
+    "source_kind": "regulator_table",
+    "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2341960",
+    "page": null,
+    "quote": "112 distinct steel producers have been issued Green Steel Certificates"
+   },
+   {
+    "measure": "india_crude_steel_2025",
+    "label": "India's crude steel production, calendar 2025 (World Steel Association, as quoted by the Ministry of Steel)",
+    "period": "2025",
+    "value": 164.9,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-08/Overview%20of%20Steel%20Sector%2C%20July%2C%202026.pdf",
+    "page": 1,
+    "quote": "followed by India (164.9 MT)"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 14,
+  "companies_100cr_plus": 12,
+  "total_value_cr": 802442,
+  "total_value_text": "8,02,442",
+  "top5_share_pct": 94.4,
+  "top10_share_pct": 99.8,
+  "median_pe": 14.2,
+  "median_pb": 2.0,
+  "median_roe": 9.0,
+  "median_roce": 11.8,
+  "median_operating_margin": 10.2,
+  "median_sales_cagr": 15.7,
+  "median_profit_cagr": 8.5,
+  "median_return_1y": -8.4,
+  "median_dividend_yield": 0.3,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 17.0,
+  "with_pe_ttm": 9,
+  "rose_1y": 4,
+  "fell_1y": 6,
+  "with_return_1y": 10,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 11,
+  "pe_stored_differs": [
+   {
+    "symbol": "JAIBALAJI",
+    "pe_stored": 27.01,
+    "pe_ttm": 32.86,
+    "differs_pct": -17.8
+   },
+   {
+    "symbol": "SCANSTL",
+    "pe_stored": 6.23,
+    "pe_ttm": 7.01,
+    "differs_pct": -11.1
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 9,
+   "revenue": [
+    159528.2,
+    159712.8,
+    179978.2,
+    168374.8,
+    188511.8
+   ],
+   "net_profit": [
+    6823.7,
+    6182.4,
+    23598.7,
+    10834.6,
+    12823.9
+   ],
+   "revenue_text": [
+    "1,59,528",
+    "1,59,713",
+    "1,79,978",
+    "1,68,375",
+    "1,88,512"
+   ],
+   "net_profit_text": [
+    "6,824",
+    "6,182",
+    "23,599",
+    "10,835",
+    "12,824"
+   ],
+   "revenue_yoy_pct": 18.2,
+   "revenue_qoq_pct": 12.0,
+   "net_profit_yoy_pct": 87.9,
+   "net_profit_qoq_pct": 18.4,
+   "op_margin_pct": [
+    14.3,
+    12.8,
+    15.9,
+    16.7,
+    15.9
+   ]
+  },
+  "quarter_profit_grew": 7,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "JSWSTEEL",
+   "isin": "INE019A01038",
+   "name": "JSW Steel Ltd",
+   "market_cap": 321601.61,
+   "pe": 11.27,
+   "pb": 2.83,
+   "roe": 25.1,
+   "roce": 24.35,
+   "dividend_yield": 0.54,
+   "debt_to_equity": 0.58,
+   "sales_cagr": 18.36,
+   "profit_cagr": 23.05,
+   "operating_margin": 13.73,
+   "return_1y": 21.24,
+   "ret_3m": 5.09,
+   "ret_6m": 3.0,
+   "pct_from_high": 3.93,
+   "sector": "Iron & Steel",
+   "market_cap_text": "3,21,602",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": 28439.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.31,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 40.1
+  },
+  {
+   "symbol": "TATASTEEL",
+   "isin": "INE081A01020",
+   "name": "Tata Steel Ltd",
+   "market_cap": 202532.8,
+   "pe": 17.28,
+   "pb": 1.93,
+   "roe": 11.18,
+   "roce": 11.52,
+   "dividend_yield": 2.46,
+   "debt_to_equity": 0.99,
+   "sales_cagr": 8.23,
+   "profit_cagr": 7.58,
+   "operating_margin": 10.22,
+   "return_1y": -4.73,
+   "ret_3m": -11.58,
+   "ret_6m": -17.45,
+   "pct_from_high": 27.7,
+   "sector": "Iron & Steel",
+   "market_cap_text": "2,02,533",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": 11599.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.46,
+   "pe_stored_vs_ttm_pct": -1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 25.2
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "isin": "INE749A01030",
+   "name": "Jindal Steel Ltd",
+   "market_cap": 112811.53,
+   "pe": 39.45,
+   "pb": 2.15,
+   "roe": 5.45,
+   "roce": 7.01,
+   "dividend_yield": 0.18,
+   "debt_to_equity": 0.42,
+   "sales_cagr": 6.42,
+   "profit_cagr": -1.51,
+   "operating_margin": 10.61,
+   "return_1y": 8.88,
+   "ret_3m": -0.18,
+   "ret_6m": -3.4,
+   "pct_from_high": 15.32,
+   "sector": "Iron & Steel",
+   "market_cap_text": "1,12,812",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": 2854.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 39.52,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.1
+  },
+  {
+   "symbol": "SAIL",
+   "isin": "INE114A01011",
+   "name": "Steel Authority Of India Ltd",
+   "market_cap": 64266.85,
+   "pe": 11.56,
+   "pb": 1.04,
+   "roe": 8.96,
+   "roce": 9.94,
+   "dividend_yield": 1.51,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 9.9,
+   "profit_cagr": -4.05,
+   "operating_margin": 8.33,
+   "return_1y": 21.12,
+   "ret_3m": -12.35,
+   "ret_6m": -13.49,
+   "pct_from_high": 25.8,
+   "sector": "Iron & Steel",
+   "market_cap_text": "64,267",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": 5604.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.47,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.0
+  },
+  {
+   "symbol": "JSL",
+   "isin": "INE220G01021",
+   "name": "Jindal Stainless Ltd",
+   "market_cap": 56612.84,
+   "pe": 17.07,
+   "pb": 2.68,
+   "roe": 15.7,
+   "roce": 18.06,
+   "dividend_yield": 0.58,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 28.65,
+   "profit_cagr": 50.09,
+   "operating_margin": 10.73,
+   "return_1y": -13.69,
+   "ret_3m": -5.51,
+   "ret_6m": -2.71,
+   "pct_from_high": 22.25,
+   "sector": "Iron & Steel",
+   "market_cap_text": "56,613",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": 3336.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.97,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.1
+  },
+  {
+   "symbol": "SARDAEN",
+   "isin": "INE385C01021",
+   "name": "Sarda Energy & Minerals Ltd",
+   "market_cap": 15876.56,
+   "pe": 14.19,
+   "pb": 1.96,
+   "roe": 13.78,
+   "roce": 15.38,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.3,
+   "sales_cagr": 20.95,
+   "profit_cagr": 24.15,
+   "operating_margin": 29.42,
+   "return_1y": -13.56,
+   "ret_3m": -10.26,
+   "ret_6m": -14.0,
+   "pct_from_high": 27.8,
+   "sector": "Iron & Steel",
+   "market_cap_text": "15,877",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": 1112.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.27,
+   "pe_stored_vs_ttm_pct": -0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "NSLNISP",
+   "isin": "INE0NNS01018",
+   "name": "NMDC Steel Ltd",
+   "market_cap": 10227.81,
+   "pe": 39.33,
+   "pb": 0.77,
+   "roe": 1.95,
+   "roce": 5.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 111.52,
+   "profit_cagr": null,
+   "operating_margin": 6.14,
+   "return_1y": -12.05,
+   "ret_3m": -18.08,
+   "ret_6m": -25.92,
+   "pct_from_high": 35.02,
+   "sector": "Iron & Steel",
+   "market_cap_text": "10,228",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": 259.48,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 39.42,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "VISL",
+   "isin": "INE1CLE01013",
+   "name": "Vedanta Iron & Steel Ltd",
+   "market_cap": 8751.45,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 40.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -30.08,
+   "ret_6m": -4.14,
+   "pct_from_high": 50.01,
+   "sector": "Metals & Mining",
+   "market_cap_text": "8,751",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "JAIBALAJI",
+   "isin": "INE091G01026",
+   "name": "Jai Balaji Industries Ltd",
+   "market_cap": 6420.4,
+   "pe": 27.01,
+   "pb": 2.18,
+   "roe": 8.07,
+   "roce": 12.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 15.74,
+   "profit_cagr": null,
+   "operating_margin": 5.15,
+   "return_1y": -15.26,
+   "ret_3m": -8.93,
+   "ret_6m": -17.14,
+   "pct_from_high": 20.5,
+   "sector": "Iron & Steel",
+   "market_cap_text": "6,420",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": 195.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.86,
+   "pe_stored_vs_ttm_pct": -17.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "PRAKASH",
+   "isin": "INE603A01013",
+   "name": "Prakash Industries Ltd",
+   "market_cap": 1822.08,
+   "pe": 5.82,
+   "pb": 0.5,
+   "roe": 8.59,
+   "roce": 10.05,
+   "dividend_yield": 1.77,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 1.58,
+   "profit_cagr": 28.43,
+   "operating_margin": 11.35,
+   "return_1y": -23.22,
+   "ret_3m": -15.99,
+   "ret_6m": -26.79,
+   "pct_from_high": 36.01,
+   "sector": "Iron & Steel",
+   "market_cap_text": "1,822",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "MANAKSTEEL",
+   "isin": "INE824Q01011",
+   "name": "Manaksia Steels Ltd",
+   "market_cap": 1122.62,
+   "pe": 13.56,
+   "pb": 2.71,
+   "roe": 19.98,
+   "roce": 29.83,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 17.54,
+   "profit_cagr": 8.5,
+   "operating_margin": 8.36,
+   "return_1y": 173.26,
+   "ret_3m": 33.37,
+   "ret_6m": 137.73,
+   "pct_from_high": 0.41,
+   "sector": "Iron & Steel",
+   "market_cap_text": "1,123",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "SCANSTL",
+   "isin": "INE099G01011",
+   "name": "Scan Steels Ltd",
+   "market_cap": 276.94,
+   "pe": 6.23,
+   "pb": 0.5,
+   "roe": 8.28,
+   "roce": 11.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.23,
+   "sales_cagr": -6.82,
+   "profit_cagr": 2.25,
+   "operating_margin": 6.48,
+   "return_1y": null,
+   "ret_3m": -25.81,
+   "ret_6m": 11.44,
+   "pct_from_high": 32.7,
+   "sector": "Metals & Mining",
+   "market_cap_text": "277",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": 39.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.01,
+   "pe_stored_vs_ttm_pct": -11.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "513693",
+   "isin": "INE434C01027",
+   "name": "Kic Metaliks Ltd",
+   "market_cap": 95.75,
+   "pe": 26.77,
+   "pb": 0.53,
+   "roe": 1.98,
+   "roce": 6.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.67,
+   "sales_cagr": 7.29,
+   "profit_cagr": -36.85,
+   "operating_margin": 1.54,
+   "return_1y": -2.57,
+   "ret_3m": -18.92,
+   "ret_6m": -28.58,
+   "pct_from_high": 35.45,
+   "sector": "Metals & Mining",
+   "market_cap_text": "96",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ANKITMETAL",
+   "isin": "INE106I01010",
+   "name": "Ankit Metal & Power Ltd",
+   "market_cap": 22.29,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 25.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 35.38,
+   "profit_cagr": -11.44,
+   "operating_margin": -31.11,
+   "return_1y": -4.65,
+   "ret_3m": 0.0,
+   "ret_6m": 3.14,
+   "pct_from_high": 41.91,
+   "sector": "Iron & Steel",
+   "market_cap_text": "22",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Ferrous Metals",
+   "nse_industry": "Ferrous Metals",
+   "basic_industry": "Iron & Steel",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "JSWSTEEL",
+   "name": "JSW Steel Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    45152.0,
+    45991.0,
+    51180.0,
+    47364.0,
+    54486.0
+   ],
+   "operating_profit": [
+    7115.0,
+    6496.0,
+    8634.0,
+    9383.0,
+    10120.0
+   ],
+   "net_profit": [
+    1623.0,
+    2139.0,
+    16370.0,
+    4651.0,
+    5279.0
+   ],
+   "other_income": [
+    284.0,
+    273.0,
+    341.0,
+    724.0,
+    441.0
+   ],
+   "total_income": [
+    45436.0,
+    46264.0,
+    51521.0,
+    48088.0,
+    54927.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.7,
+   "revenue_qoq_pct": 15.0,
+   "net_profit_yoy_pct": 225.3,
+   "op_margin_pct": [
+    15.8,
+    14.1,
+    16.9,
+    19.8,
+    18.6
+   ],
+   "revenue_text": [
+    "45,152",
+    "45,991",
+    "51,180",
+    "47,364",
+    "54,486"
+   ],
+   "net_profit_text": [
+    "1,623",
+    "2,139",
+    "16,370",
+    "4,651",
+    "5,279"
+   ],
+   "other_income_text": [
+    "284",
+    "273",
+    "341",
+    "724",
+    "441"
+   ],
+   "total_income_text": [
+    "45,436",
+    "46,264",
+    "51,521",
+    "48,088",
+    "54,927"
+   ],
+   "total_income_yoy_pct": 20.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    146371,
+    165960,
+    175006,
+    168824,
+    185470
+   ],
+   "net_profit_yearly": [
+    20665,
+    4144,
+    8812,
+    3504,
+    22316
+   ],
+   "operating_profit_yearly": [
+    39007,
+    18547,
+    28236,
+    22904,
+    29821
+   ],
+   "op_margin_yearly_pct": [
+    26.6,
+    11.2,
+    16.1,
+    13.6,
+    16.1
+   ],
+   "revenue_cagr_4y_pct": 6.1,
+   "ttm_net_profit": 28439.0,
+   "pe_ttm": 11.31
+  },
+  {
+   "symbol": "TATASTEEL",
+   "name": "Tata Steel Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    58689.3,
+    57002.4,
+    63270.1,
+    60794.3,
+    65436.2
+   ],
+   "operating_profit": [
+    8896.5,
+    8199.7,
+    9828.7,
+    9264.3,
+    10533.1
+   ],
+   "net_profit": [
+    3101.8,
+    2688.7,
+    2925.7,
+    2318.3,
+    3666.4
+   ],
+   "other_income": [
+    363.6,
+    501.1,
+    248.5,
+    232.7,
+    248.3
+   ],
+   "total_income": [
+    59052.8,
+    57503.5,
+    63518.6,
+    61027.0,
+    65684.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.5,
+   "revenue_qoq_pct": 7.6,
+   "net_profit_yoy_pct": 18.2,
+   "op_margin_pct": [
+    15.2,
+    14.4,
+    15.5,
+    15.2,
+    16.1
+   ],
+   "revenue_text": [
+    "58,689",
+    "57,002",
+    "63,270",
+    "60,794",
+    "65,436"
+   ],
+   "net_profit_text": [
+    "3,102",
+    "2,689",
+    "2,926",
+    "2,318",
+    "3,666"
+   ],
+   "other_income_text": [
+    "364",
+    "501",
+    "248",
+    "233",
+    "248"
+   ],
+   "total_income_text": [
+    "59,053",
+    "57,503",
+    "63,519",
+    "61,027",
+    "65,685"
+   ],
+   "total_income_yoy_pct": 11.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    243959,
+    243353,
+    229171,
+    218543,
+    232140
+   ],
+   "net_profit_yearly": [
+    40154,
+    8760,
+    -4437,
+    3421,
+    10794
+   ],
+   "operating_profit_yearly": [
+    63490,
+    32300,
+    22306,
+    25298,
+    34352
+   ],
+   "op_margin_yearly_pct": [
+    26.0,
+    13.3,
+    9.7,
+    11.6,
+    14.8
+   ],
+   "revenue_cagr_4y_pct": -1.2,
+   "ttm_net_profit": 11599.2,
+   "pe_ttm": 17.46
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "name": "Jindal Steel Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    11685.9,
+    13026.6,
+    16217.9,
+    15482.1,
+    16678.5
+   ],
+   "operating_profit": [
+    2081.1,
+    1633.7,
+    2939.1,
+    2660.4,
+    2572.3
+   ],
+   "net_profit": [
+    638.2,
+    190.4,
+    1044.8,
+    844.8,
+    774.4
+   ],
+   "other_income": [
+    21.9,
+    9.5,
+    266.4,
+    19.2,
+    25.0
+   ],
+   "total_income": [
+    11707.8,
+    13036.2,
+    16484.3,
+    15501.3,
+    16703.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 42.7,
+   "revenue_qoq_pct": 7.7,
+   "net_profit_yoy_pct": 21.3,
+   "op_margin_pct": [
+    17.8,
+    12.5,
+    18.1,
+    17.2,
+    15.4
+   ],
+   "revenue_text": [
+    "11,686",
+    "13,027",
+    "16,218",
+    "15,482",
+    "16,679"
+   ],
+   "net_profit_text": [
+    "638",
+    "190",
+    "1,045",
+    "845",
+    "774"
+   ],
+   "other_income_text": [
+    "22",
+    "10",
+    "266",
+    "19",
+    "25"
+   ],
+   "total_income_text": [
+    "11,708",
+    "13,036",
+    "16,484",
+    "15,501",
+    "16,704"
+   ],
+   "total_income_yoy_pct": 42.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    51086,
+    52711,
+    50027,
+    49765,
+    53225
+   ],
+   "net_profit_yearly": [
+    5753,
+    3174,
+    5938,
+    2812,
+    3367
+   ],
+   "operating_profit_yearly": [
+    15513,
+    9935,
+    10201,
+    9494,
+    9660
+   ],
+   "op_margin_yearly_pct": [
+    30.4,
+    18.8,
+    20.4,
+    19.1,
+    18.1
+   ],
+   "revenue_cagr_4y_pct": 1.0,
+   "ttm_net_profit": 2854.4,
+   "pe_ttm": 39.52
+  },
+  {
+   "symbol": "SAIL",
+   "name": "Steel Authority Of India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    26704.2,
+    27371.4,
+    30813.5,
+    26245.7,
+    31997.5
+   ],
+   "operating_profit": [
+    2528.3,
+    2294.3,
+    4408.7,
+    4152.7,
+    4216.5
+   ],
+   "net_profit": [
+    418.7,
+    374.0,
+    1835.5,
+    1644.0,
+    1750.5
+   ],
+   "other_income": [
+    205.9,
+    174.5,
+    351.7,
+    205.5,
+    232.3
+   ],
+   "total_income": [
+    26910.0,
+    27545.9,
+    31165.2,
+    26451.2,
+    32229.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.8,
+   "revenue_qoq_pct": 21.9,
+   "net_profit_yoy_pct": 318.1,
+   "op_margin_pct": [
+    9.5,
+    8.4,
+    14.3,
+    15.8,
+    13.2
+   ],
+   "revenue_text": [
+    "26,704",
+    "27,371",
+    "30,813",
+    "26,246",
+    "31,998"
+   ],
+   "net_profit_text": [
+    "419",
+    "374",
+    "1,835",
+    "1,644",
+    "1,750"
+   ],
+   "other_income_text": [
+    "206",
+    "175",
+    "352",
+    "206",
+    "232"
+   ],
+   "total_income_text": [
+    "26,910",
+    "27,546",
+    "31,165",
+    "26,451",
+    "32,230"
+   ],
+   "total_income_yoy_pct": 19.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    103477,
+    104448,
+    105378,
+    102479,
+    110811
+   ],
+   "net_profit_yearly": [
+    12243,
+    2177,
+    3067,
+    2372,
+    3373
+   ],
+   "operating_profit_yearly": [
+    21342,
+    8039,
+    11149,
+    10646,
+    12000
+   ],
+   "op_margin_yearly_pct": [
+    20.6,
+    7.7,
+    10.6,
+    10.4,
+    10.8
+   ],
+   "revenue_cagr_4y_pct": 1.7,
+   "ttm_net_profit": 5604.02,
+   "pe_ttm": 11.47
+  },
+  {
+   "symbol": "JSL",
+   "name": "Jindal Stainless Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    10892.8,
+    10517.5,
+    11337.2,
+    11278.5,
+    12873.9
+   ],
+   "operating_profit": [
+    1374.1,
+    1413.2,
+    1493.8,
+    1363.8,
+    1414.8
+   ],
+   "net_profit": [
+    806.9,
+    828.8,
+    843.6,
+    769.4,
+    894.6
+   ],
+   "other_income": [
+    89.7,
+    102.2,
+    90.7,
+    118.4,
+    133.7
+   ],
+   "total_income": [
+    10982.5,
+    10619.8,
+    11427.9,
+    11396.9,
+    13007.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.2,
+   "revenue_qoq_pct": 14.1,
+   "net_profit_yoy_pct": 10.9,
+   "op_margin_pct": [
+    12.6,
+    13.4,
+    13.2,
+    12.1,
+    11.0
+   ],
+   "revenue_text": [
+    "10,893",
+    "10,518",
+    "11,337",
+    "11,279",
+    "12,874"
+   ],
+   "net_profit_text": [
+    "807",
+    "829",
+    "844",
+    "769",
+    "895"
+   ],
+   "other_income_text": [
+    "90",
+    "102",
+    "91",
+    "118",
+    "134"
+   ],
+   "total_income_text": [
+    "10,982",
+    "10,620",
+    "11,428",
+    "11,397",
+    "13,008"
+   ],
+   "total_income_yoy_pct": 18.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    32733,
+    35697,
+    38562,
+    39312,
+    42955
+   ],
+   "net_profit_yearly": [
+    3079,
+    2114,
+    2713,
+    2505,
+    3193
+   ],
+   "operating_profit_yearly": [
+    5090,
+    3696,
+    4757,
+    4623,
+    5577
+   ],
+   "op_margin_yearly_pct": [
+    15.6,
+    10.4,
+    12.3,
+    11.8,
+    13.0
+   ],
+   "revenue_cagr_4y_pct": 7.0,
+   "ttm_net_profit": 3336.29,
+   "pe_ttm": 16.97
+  },
+  {
+   "symbol": "SARDAEN",
+   "name": "Sarda Energy & Minerals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1527.8,
+    1276.0,
+    1253.6,
+    1608.0,
+    1452.8
+   ],
+   "operating_profit": [
+    511.9,
+    310.8,
+    347.6,
+    653.4,
+    512.6
+   ],
+   "net_profit": [
+    323.2,
+    190.4,
+    158.0,
+    458.2,
+    305.9
+   ],
+   "other_income": [
+    68.3,
+    84.5,
+    4.8,
+    108.5,
+    51.7
+   ],
+   "total_income": [
+    1596.1,
+    1360.5,
+    1258.3,
+    1716.5,
+    1504.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -4.9,
+   "revenue_qoq_pct": -9.7,
+   "net_profit_yoy_pct": -5.3,
+   "op_margin_pct": [
+    33.5,
+    24.4,
+    27.7,
+    40.6,
+    35.3
+   ],
+   "revenue_text": [
+    "1,528",
+    "1,276",
+    "1,254",
+    "1,608",
+    "1,453"
+   ],
+   "net_profit_text": [
+    "323",
+    "190",
+    "158",
+    "458",
+    "306"
+   ],
+   "other_income_text": [
+    "68",
+    "84",
+    "5",
+    "108",
+    "52"
+   ],
+   "total_income_text": [
+    "1,596",
+    "1,360",
+    "1,258",
+    "1,717",
+    "1,505"
+   ],
+   "total_income_yoy_pct": -5.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3914,
+    4212,
+    3868,
+    4643,
+    5690
+   ],
+   "net_profit_yearly": [
+    804,
+    602,
+    523,
+    700,
+    1106
+   ],
+   "operating_profit_yearly": [
+    1355,
+    1060,
+    798,
+    1237,
+    1787
+   ],
+   "op_margin_yearly_pct": [
+    34.6,
+    25.2,
+    20.6,
+    26.7,
+    31.4
+   ],
+   "revenue_cagr_4y_pct": 9.8,
+   "ttm_net_profit": 1112.5,
+   "pe_ttm": 14.27
+  },
+  {
+   "symbol": "NSLNISP",
+   "name": "NMDC Steel Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3389.9,
+    3007.7,
+    3879.0,
+    3661.8,
+    3764.4
+   ],
+   "operating_profit": [
+    207.3,
+    97.5,
+    805.8,
+    399.6,
+    462.7
+   ],
+   "net_profit": [
+    -114.8,
+    -244.0,
+    391.9,
+    50.5,
+    61.0
+   ],
+   "other_income": [
+    21.1,
+    18.7,
+    26.1,
+    42.9,
+    28.5
+   ],
+   "total_income": [
+    3411.0,
+    3026.4,
+    3905.1,
+    3704.7,
+    3792.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.0,
+   "revenue_qoq_pct": 2.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    6.1,
+    3.2,
+    20.8,
+    10.9,
+    12.3
+   ],
+   "revenue_text": [
+    "3,390",
+    "3,008",
+    "3,879",
+    "3,662",
+    "3,764"
+   ],
+   "net_profit_text": [
+    "−115",
+    "−244",
+    "392",
+    "51",
+    "61"
+   ],
+   "other_income_text": [
+    "21",
+    "19",
+    "26",
+    "43",
+    "29"
+   ],
+   "total_income_text": [
+    "3,411",
+    "3,026",
+    "3,905",
+    "3,705",
+    "3,793"
+   ],
+   "total_income_yoy_pct": 11.2,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    3049,
+    8503,
+    13642
+   ],
+   "net_profit_yearly": [
+    0,
+    -1560,
+    -2374,
+    59
+   ],
+   "operating_profit_yearly": [
+    null,
+    -1437,
+    -1788,
+    1518
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    -47.1,
+    -21.0,
+    11.1
+   ],
+   "ttm_net_profit": 259.48,
+   "pe_ttm": 39.42
+  },
+  {
+   "symbol": "VISL",
+   "name": "Vedanta Iron & Steel Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    null,
+    1512.0,
+    1069.0
+   ],
+   "operating_profit": [
+    -0.0,
+    281.0,
+    100.0
+   ],
+   "net_profit": [
+    -0.0,
+    185.0,
+    -3.0
+   ],
+   "other_income": [
+    0.0,
+    104.0,
+    65.0
+   ],
+   "total_income": [
+    0.0,
+    1616.0,
+    1134.0
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [],
+   "net_profit_yearly": [
+    0
+   ],
+   "operating_profit_yearly": [
+    0
+   ],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "JAIBALAJI",
+   "name": "Jai Balaji Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1353.3,
+    1328.6,
+    1745.2,
+    1682.6,
+    1652.1
+   ],
+   "operating_profit": [
+    71.9,
+    54.4,
+    92.2,
+    151.4,
+    132.3
+   ],
+   "net_profit": [
+    26.5,
+    11.6,
+    21.4,
+    85.2,
+    77.2
+   ],
+   "other_income": [
+    13.5,
+    7.8,
+    3.2,
+    3.4,
+    14.0
+   ],
+   "total_income": [
+    1366.8,
+    1336.3,
+    1748.3,
+    1686.0,
+    1666.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.1,
+   "revenue_qoq_pct": -1.8,
+   "net_profit_yoy_pct": 191.6,
+   "op_margin_pct": [
+    5.3,
+    4.1,
+    5.3,
+    9.0,
+    8.0
+   ],
+   "revenue_text": [
+    "1,353",
+    "1,329",
+    "1,745",
+    "1,683",
+    "1,652"
+   ],
+   "net_profit_text": [
+    "26",
+    "12",
+    "21",
+    "85",
+    "77"
+   ],
+   "other_income_text": [
+    "13",
+    "8",
+    "3",
+    "3",
+    "14"
+   ],
+   "total_income_text": [
+    "1,367",
+    "1,336",
+    "1,748",
+    "1,686",
+    "1,666"
+   ],
+   "total_income_yoy_pct": 21.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4644,
+    6125,
+    6414,
+    6351,
+    5784
+   ],
+   "net_profit_yearly": [
+    48,
+    58,
+    880,
+    558,
+    130
+   ],
+   "operating_profit_yearly": [
+    208,
+    256,
+    906,
+    867,
+    350
+   ],
+   "op_margin_yearly_pct": [
+    4.5,
+    4.2,
+    14.1,
+    13.6,
+    6.0
+   ],
+   "revenue_cagr_4y_pct": 5.6,
+   "ttm_net_profit": 195.37,
+   "pe_ttm": 32.86
+  },
+  {
+   "symbol": "PRAKASH",
+   "name": "Prakash Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MANAKSTEEL",
+   "name": "Manaksia Steels Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SCANSTL",
+   "name": "Scan Steels Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    133.0,
+    191.6,
+    281.7,
+    257.8,
+    170.4
+   ],
+   "operating_profit": [
+    5.7,
+    10.4,
+    13.7,
+    23.4,
+    13.8
+   ],
+   "net_profit": [
+    0.2,
+    3.5,
+    7.8,
+    13.2,
+    14.9
+   ],
+   "other_income": [
+    0.1,
+    -0.0,
+    1.5,
+    0.3,
+    11.9
+   ],
+   "total_income": [
+    133.0,
+    191.6,
+    283.2,
+    258.1,
+    182.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.2,
+   "revenue_qoq_pct": -33.9,
+   "net_profit_yoy_pct": 7752.6,
+   "op_margin_pct": [
+    4.3,
+    5.4,
+    4.9,
+    9.1,
+    8.1
+   ],
+   "revenue_text": [
+    "133",
+    "192",
+    "282",
+    "258",
+    "170"
+   ],
+   "net_profit_text": [
+    "0",
+    "3",
+    "8",
+    "13",
+    "15"
+   ],
+   "other_income_text": [
+    "0",
+    "−0",
+    "2",
+    "0",
+    "12"
+   ],
+   "total_income_text": [
+    "133",
+    "192",
+    "283",
+    "258",
+    "182"
+   ],
+   "total_income_yoy_pct": 37.1,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    965,
+    789,
+    838
+   ],
+   "net_profit_yearly": [
+    21,
+    22,
+    22
+   ],
+   "operating_profit_yearly": [
+    48,
+    45,
+    49
+   ],
+   "op_margin_yearly_pct": [
+    4.9,
+    5.7,
+    5.9
+   ],
+   "ttm_net_profit": 39.5,
+   "pe_ttm": 7.01
+  },
+  {
+   "symbol": "513693",
+   "name": "Kic Metaliks Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ANKITMETAL",
+   "name": "Ankit Metal & Power Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Fourteen listed companies make iron and steel here, worth ₹7.96 lakh Cr together. India used 7.5% more steel in Apr–Oct 2026 while making 2.6% more, yet the stocks are losing steam: Sector Pulse reads \"Losing steam\" as of 9 Dec.",
+     "text": "Companies 14 Listed, in FinLit's Iron & Steel group Total market value ₹7.96 lakh Cr Largest 5 hold 94% · 11 Dec Steel used in India +7.5% Apr–Oct 2026, 99.4 Mt · JPC Sector Pulse i Losing steam 14% of stocks above 50-day average · 9 Dec Sector Rotation i Behind and slowing Rank 36 of 37 · 9 Dec Median P/E i 15.8× 12 companies with a profit · 10 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profits jumped in Jul–Sep, but since then imports have surged and prices have gone flat, and the stocks have slipped to 36th of 37 industries on Sector Rotation.",
+     "text": "9 Dec Sector Pulse reads Losing steam : 2 of 14 stocks are above their 50-day average i . On Sector Rotation the group is Behind and slowing , 36th of 37 industries. Open Sector Pulse 26 Nov Ministry of Steel figures for Apr–Oct 2026: steel use up 7.5% to 99.4 Mt, crude steel output up 2.6% to 99.2 Mt, finished steel imports up 28.9% to 4.90 Mt (October alone: +65.8%). India stayed a net importer. Ministry of Steel release 26 Nov HRC i averaged ₹77,703 a tonne in November (four metros, with GST): flat on October (+0.1%) but 36.4% above a year earlier. TMT bars i slipped 0.9% on the month to ₹66,020. Same release 7 Nov Tata Steel reported Jul–Sep results: India deliveries up 16% on the quarter to 5.98 Mt; the Netherlands back to an operating profit after a plant restart; the UK still at an operating loss. 27 Oct SAIL reported a standalone profit of ₹1,774 Cr for Jul–Sep against ₹427 Cr a year earlier, on sales of 5.16 Mt. 23 Oct JSW Steel reported record output (7.27 Mt) and sales (7.46 Mt) for Jul–Sep; profit rose to ₹5,279 Cr from ₹1,623 Cr, and it kept its full-year volume targets."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "These companies turn iron ore, coal and scrap into steel and sell it by the tonne, mostly to construction, infrastructure, cars and machinery. Four large integrated makers hold nearly nine-tenths of the group's market value.",
+     "text": "Steel is made two ways in India. Integrated plants i melt iron ore with Coking coal i in a blast furnace; they are huge, cost tens of thousands of crores and take years to build. The Secondary route i uses Sponge iron (DRI) i and scrap in electric furnaces, in many smaller plants. In Apr–Oct 2026 the seven largest producers made 55.6 Mt of crude steel, 56% of India's total, and everyone else made 43.6 Mt ( Ministry of Steel ). What comes out is flat or long steel i . Flat steel ( HRC i , cold-rolled and coated sheet, plates) goes into cars, appliances, pipes and ships; long steel ( TMT bars i , rods, rails, sections) goes mostly into buildings and infrastructure. Flat steel commands higher prices and is where most imports compete. Who makes what Company Type What it makes JSW Steel Integrated Mostly flat steel; main plants at Vijayanagar (Karnataka) and Dolvi (Maharashtra), plus Salem and a US plant in Ohio Tata Steel Integrated Flat and long steel at Jamshedpur, Kalinganagar and Meramandali; plants in the Netherlands and the UK Jindal Steel Integrated Rails, plates, structurals and flat steel at Angul (Odisha) and Raigarh (Chhattisgarh) SAIL Integrated Government-owned; five integrated plants (Bhilai, Bokaro, Rourkela, Durgapur, Burnpur) and its own iron ore mines Jindal Stainless Stainless Stainless steel flat products at Jajpur (Odisha) and Hisar (Haryana) Sarda Energy & Minerals Secondary Sponge iron, billets, wire rods and ferro alloys in Chhattisgarh, with its own iron ore, coal and power NMDC Steel Integrated Government-controlled; one 3 Mt-a-year plant at Nagarnar (Chhattisgarh) making hot-rolled coil and plates Vedanta Iron & Steel Ore and steel Iron ore in Goa, Karnataka and Odisha, coke, and the ESL steel plant at Bokaro; listed 15 Jun 2026 after Vedanta split up Jai Balaji Industries Secondary Sponge iron, pig iron, ductile iron pipes, ferro chrome and TMT bars; West Bengal and Chhattisgarh Prakash Industries Secondary Sponge iron, billets, TMT bars and ferro alloys in Chhattisgarh, with its own iron ore and coal mines Manaksia Steels Finishing Cold-rolled, galvanised and colour-coated sheets and coils, from Kolkata Scan Steels Secondary Billets and TMT bars made from sponge iron and scrap, in Odisha KIC Metaliks Pig iron Pig iron and blast-furnace slag for cement makers; West Bengal Ankit Metal & Power Secondary Sponge iron, billets, TMT bars and wire rods in West Bengal Ferro alloys and sponge iron makers whose main product is not steel sit in their own sub-industries under Ferrous Metals."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Profit is the gap between the steel price and the cost of ore, coal and power, times the tonnes sold. Steel makers compare that gap as EBITDA per tonne: Tata Steel's India business made ₹17,790 a tonne in Jul–Sep 2026.",
+     "text": "The spread. Steel prices are set by the market, here and abroad; costs are iron ore, Coking coal i (mostly imported, priced in dollars), power and conversion. When steel prices rise faster than coal, margins widen; when imports push prices down, they shrink. Results are compared as EBITDA per tonne i . Volume. A blast furnace has high fixed costs, so running it full matters. More tonnes from the same plant lift profit faster than revenue; a shutdown for repairs or expansion does the reverse, as at JSW Steel's Vijayanagar furnace in Apr–Jun 2026. Own raw materials. Makers with their own iron ore mines (SAIL, Tata Steel in India, and several secondary makers) pay less than those that buy ore, and are hit less when ore prices rise. Product mix. Coated, cold-rolled, automotive and special steels sell above plain HRC and TMT. Makers report the share of these value-added products. Debt. Plants are built with borrowed money. Interest is a fixed cost, so a debt-heavy maker's profit swings more in a downturn. Watch Net debt to EBITDA i rather than profit alone. Overseas plants change the picture for two companies: Tata Steel's Netherlands and UK units and JSW Steel's US plant earn in euros, pounds and dollars and face European and US prices, which can move differently from India's."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Steel use is up 7.5% this year to October, but imports are up 28.9% and the HRC price was flat in November at ₹77,703 a tonne.",
+     "text": "Indicator Latest Period What it means here Doc Finished steel used ( JPC i ) 99.4 Mt +7.5% Apr–Oct 2026 Demand at home. Read it with output: use is growing faster. Core industries Crude steel output 99.2 Mt +2.6% Apr–Oct 2026 Supply from Indian plants IIP Finished steel imports 4.90 Mt +28.9% Apr–Oct 2026 October alone +65.8%. Rising imports cap Indian prices. Trade Finished steel exports 3.98 Mt +15.5% Apr–Oct 2026 October −32%. Two of the top five buyers are in the EU (CBAM). Trade HRC i price ₹77,703/t Nov 2026 +0.1% on Oct, +36.4% on a year. Flat steel's benchmark. WPI TMT i price ₹66,020/t Nov 2026 −0.9% on Oct, +25.1% on a year. Construction steel's benchmark. WPI Iron ore (NMDC lump, 65.5%) ₹5,400/t Nov 2026 Unchanged on October. The main input for most makers. Gold and metals Steel scrap (HMS II) ₹41,670/t Nov 2026 −1.4% on October. The secondary route's input. Gold and metals Manufacturing PMI 54.7 Oct 2026 Above 50 means factories expanded; steel buyers include most of them. PMI Prices are averages of Kolkata, Delhi, Mumbai and Chennai, including GST. Source for every row: Ministry of Steel, 26 Nov 2026 (PMI as quoted there, from S&P Global)."
+    },
+    {
+     "key": "read",
+     "title": "How to read a steel company",
+     "lead": "Look at profit per tonne, debt and where the company is in its building cycle before P/E. Steel P/Es tend to be lowest at the top of the cycle, when profits are highest.",
+     "text": "Check What it tells you Range across this group EBITDA per tonne i Earning power per tonne, comparable across sizes Company releases each quarter Capacity utilisation i How full the plants run; new capacity lowers it for a while Industry about 76% (Apr–Oct 2026) Net debt to EBITDA i Whether debt is safe if prices fall Debt/equity 0.16–0.99 EV/EBITDA i Value including debt, against operating profit 4.1×–14.8× P/B i Value against the plants and equity on the books 0.51×–2.84× ROE i Return on shareholders' money over the last year 1.9%–25.1% Operating margin Spread after all running costs 5.2%–29.4% Ranges: FinLit data for the 11 companies with a Jul–Sep 2026 result, trailing year, as of 10 Dec 2026. Utilisation: FinLit calculation, Apr–Oct crude output against seven-twelfths of 223.4 Mt annual capacity (Ministry of Steel). Why P/E misleads here. Steel makers are cyclical stocks i : when prices are high, profit is high and P/E looks low, just before prices turn. One-off gains distort it too. JSW Steel booked a ₹17,888 Cr exceptional gain in Jan–Mar 2026, so its trailing P/E (11.3×) and ROE (25.1%) look better than its running business alone would. Where the company is in its building cycle. During a big expansion, debt and depreciation rise before the new tonnes arrive. Read capital spending, debt and the start date of new capacity together."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "Only 2 of the 14 stocks are above their 50-day average, the group is 18.6% below its 52-week high, and it ranks 36th of 37 industries on Sector Rotation (9 Dec).",
+     "text": "Above 50-day average i 2 of 14 14.3% · 9 Dec Above 20-day average 3 of 14 21.4% From 52-week high −18.6% Group index · 9 Dec Median 3-month move −11.7% 13 stocks · to 10 Dec The last broad bounce, when most of the group rose together, was on 5 Nov. The group then made a fresh 60-day low on 4 Dec. On Sector Rotation i it has been behind the average industry and losing ground at every weekly reading since 30 Oct. The largest stocks have held up better than the rest: weighted by market value, the group fell 4.2% over three months against a median fall of 11.7%. Source: FinLit Sector Pulse and Sector Rotation, from NSE closing prices, 9 Dec 2026; returns to the 10 Dec close."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can Indian steel prices hold now that imports are climbing again? HRC is 36% above a year ago, but October imports were 66% higher and the safeguard duty has stepped down to 11.5%.",
+     "text": "The Safeguard duty i on flat steel ( HRC i , cold-rolled, coated sheet and plates) started at 12% in April 2025 and fell to 11.5% on 21 Apr 2026; it falls to 11% on 21 Apr 2027 and ends on 20 Apr 2028 (Ministry of Finance notification 02/2025-Customs (SG), 30 Dec 2025). Imports fell while it was new. They are rising again: Apr–Oct finished steel imports were up 28.9%, and in October alone up 65.8% to 0.76 Mt. China (31.6%) and Korea (31.1%) sent most of it ( Ministry of Steel ). The two sides of it Holding prices up Pushing prices down Steel use is growing faster than output: +7.5% against +2.6% in Apr–Oct Imports rising again, 65.8% higher in October Imports are still only about 5% of what India uses Stainless i imports up 143% in Apr–Oct; stainless is outside the safeguard duty The duty stays at 11.5% until 20 Apr 2027 New furnaces starting: JSW Steel's Vijayanagar expansion, SAIL's plan to grow from about 20 Mt to 35 Mt What would answer it: the monthly import figure in the Ministry of Steel release (next for November, around the end of December), the November–December HRC price, and EBITDA per tonne in the Oct–Dec results, due by 14 Feb 2027."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: combined profit of the 11 companies that reported rose 87% to ₹12,914 Cr, and operating margin widened to 15.9% from 14.3%. Profit grew at 10 of the 11.",
+     "text": "Companies reported 11 of 14 Jul–Sep 2026 Revenue +18.3% ₹1,89,828 Cr combined Operating profit +31.6% Margin 15.9% (was 14.3%) Net profit +87.4% ₹12,914 Cr combined Two big jumps came from low bases: JSW Steel (₹1,623 Cr a year earlier) and SAIL (₹419 Cr). Without them, combined profit rose 21%. The margin was lower than in Apr–Jun (16.6%): from that quarter, revenue rose 11.8% but operating profit only 6.8%. Sarda Energy was the one company whose profit fell. Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY JSW Steel ₹54,486 Cr +20.7% +42.2% 18.6% ₹5,279 Cr +225.3% Tata Steel ₹65,436 Cr +11.5% +18.4% 16.1% ₹3,666 Cr +18.2% Jindal Steel ₹16,679 Cr +42.7% +23.6% 15.4% ₹774 Cr +21.3% SAIL ₹31,998 Cr +19.8% +66.8% 13.2% ₹1,750 Cr +318.1% Jindal Stainless ₹12,874 Cr +18.2% +3.0% 11.0% ₹895 Cr +10.9% Sarda Energy & Minerals ₹1,453 Cr −4.9% +0.1% 35.3% ₹306 Cr −5.3% NMDC Steel ₹3,764 Cr +11.0% +123.2% 12.3% ₹61 Cr From a loss Jai Balaji Industries ₹1,652 Cr +22.1% +83.9% 8.0% ₹77 Cr +191.6% Prakash Industries ₹896 Cr +23.9% +30.8% 15.8% ₹65 Cr +6.2% Manaksia Steels ₹420 Cr +59.7% +204.5% 9.0% ₹24 Cr +437.8% Scan Steels ₹170 Cr +28.2% +142.8% 8.1% ₹15 Cr +7752.6% FinLit quarterly results data, Jul–Sep 2026 against Jul–Sep 2025, consolidated where the company reports it. Vedanta Iron & Steel, KIC Metaliks and Ankit Metal & Power have no comparable quarter in FinLit's data."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "JSW Steel is the largest at ₹3.18 lakh Cr, 40% of the group's value; with Tata Steel, Jindal Steel, SAIL and Jindal Stainless the top five hold 94%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue Q2 YoY 1 year JSW Steel Integrated · JSWSTEEL 3,17,836 11.3× 25.1% +20.7% +19.9% Tata Steel Integrated · TATASTEEL 1,99,911 17.5× 11.2% +11.5% +1.4% Jindal Steel Integrated · JINDALSTEL 1,11,944 39.6× 5.5% +42.7% +14.8% SAIL Integrated · SAIL 64,391 11.9× 9.0% +19.8% +21.1% Jindal Stainless Stainless · JSL 57,635 17.5× 15.7% +18.2% −6.9% Sarda Energy & Minerals Secondary · SARDAEN 15,766 14.2× 13.8% −4.9% −8.0% NMDC Steel Integrated · NSLNISP 10,644 41.0× 1.9% +11.0% −10.7% Vedanta Iron & Steel Ore and steel · VISL 9,322 – – – – Jai Balaji Industries Secondary · JAIBALAJI 5,300 28.0× 8.1% +22.1% −5.0% Prakash Industries Secondary · PRAKASH 1,904 6.1× 8.6% +23.9% −18.2% Manaksia Steels Finishing · MANAKSTEEL 990 13.9× 20.0% +59.7% +172.6% Scan Steels Secondary · SCANSTL 251 6.3× 8.3% +28.2% – KIC Metaliks Pig iron · 513693 96 27.8× 2.0% – −3.5% Ankit Metal & Power Secondary · ANKITMETAL 25 – – – −1.2% Market value 11 Dec 2026; P/E 10 Dec; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; price move to the 10 Dec close. Vedanta Iron & Steel listed on 15 Jun 2026 and its FinLit report is still being prepared."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Institutions added a little over the year to September 2026: foreign investors +0.46 points to 18.9%, domestic +0.37 to 16.6%, weighted by value. SAIL saw the biggest foreign buying, +3.55 points.",
+     "text": "Foreign institutions 18.9% +0.46 pts in a year Domestic institutions 16.6% +0.37 pts in a year Promoters 47.9% −0.34 pts in a year Company Foreign Change Domestic Change Promoter Change JSW Steel 26.23% +0.68 pts 11.34% +0.47 pts 44.30% −1.02 pts Tata Steel 18.19% +0.41 pts 27.52% +0.43 pts 32.94% −0.25 pts Jindal Steel 8.75% −0.68 pts 19.70% +0.96 pts 62.69% +0.32 pts SAIL 7.31% +3.55 pts 16.49% −1.60 pts 65.00% 0.00 pts Jindal Stainless 20.07% −1.35 pts 7.74% +0.66 pts 62.56% +1.33 pts Sarda Energy & Minerals 3.62% −0.51 pts 3.47% +0.59 pts 73.16% 0.00 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, from FinLit's shareholding data. Group figures are weighted by market value across the 9 companies with data. Two moves stand out: at SAIL, foreign investors added 3.55 points while domestic institutions sold 1.60; at Jindal Stainless the promoters added 1.33 points while foreign investors cut 1.35. JSW Steel's promoter share fell 1.02 points."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The safeguard duty on flat steel (11.5% until 20 Apr 2027) matters most now; the EU carbon charge on steel imports, live since 1 Jan 2026, matters most for exporters.",
+     "text": "Rule In force What it does Source Safeguard duty i 21 Apr 2025 – 20 Apr 2028 12%, then 11.5% from 21 Apr 2026, then 11% from 21 Apr 2027, on HRC, cold-rolled, coated sheet and plates. Stainless and electrical steel are outside it. Ministry of Finance, notification 02/2025-Customs (SG), 30 Dec 2025 Quality control orders Since 2020, revised 151 Indian Standards for steel are mandatory, so imports must be certified. 55 were suspended on 20 Nov 2025 (42 for three years, 13 special steel standards for one). Ministry of Steel Steel import monitoring (SIMS) Since 2019 Importers register each shipment in advance. A lighter version for small and duty-free shipments started on 21 Nov 2025. Ministry of Steel Special steel incentive (PLI) Since 29 Jul 2021 ₹6,322 Cr scheme for special and alloy steel; the third round has 81 agreements with 56 companies, ₹11,887 Cr committed investment. Ministry of Steel CBAM i Payments on imports from 1 Jan 2026 EU buyers pay for the carbon in Indian steel. The first yearly declaration, for 2026, is due by 30 Sep 2027. European Commission National Steel Policy 2017 Targets for 2030-31 300 Mt of capacity, 255 Mt of output, 158 kg of steel used per person (115.7 kg in 2025-26). Ministry of Steel"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Imports, coal costs and too much new capacity are the three risks that would show first in the numbers. Each comes with the figure that would show it early.",
+     "text": "Risk The number that would show it early Imports undercut Indian prices Monthly finished steel imports (Ministry of Steel) and the HRC price; October imports were up 65.8% Coal costs jump Coking coal cost per tonne in each company's results; margins narrowed from Apr–Jun to Jul–Sep Too much capacity at once Utilisation: crude output against capacity, about 76% in Apr–Oct 2026 Building on borrowed money Net debt and net debt to EBITDA in each half-year result Safeguard duty ends The duty steps down on 21 Apr 2027 and ends on 20 Apr 2028; watch import volumes around both dates Europe Tata Steel's UK and Netherlands results, and EU-bound exports under CBAM Construction slows TMT price and the steel line in the core industries index"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 14 Iron & Steel companies you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "Seven short answers, each taken from a section above.",
+     "text": "Why are steel stocks falling when profits jumped? Results cover July to September. Since then, October imports rose 65.8% and the November HRC price was flat on October. By 9 Dec only 2 of the 14 stocks were above their 50-day average. What is the safeguard duty and when does it end? An import duty on flat steel: 11.5% until 20 Apr 2027, then 11% until it ends on 20 Apr 2028. Stainless and electrical steel are not covered. Is India a net importer of steel? Yes, for Apr–Oct 2026: finished steel imports were 4.90 Mt and exports 3.98 Mt. Why is P/E a poor guide for steel companies? Steel profits swing with prices, so P/E looks lowest near the top. One-off gains distort it too: JSW Steel's trailing figures include a ₹17,888 Cr gain from Jan–Mar 2026. Profit per tonne, debt and EV/EBITDA say more. What is EBITDA per tonne? Operating profit divided by tonnes sold, the standard way to compare steel makers. Tata Steel's India business made ₹17,790 a tonne in Jul–Sep 2026. How much steel can India make? 223.4 Mt of crude steel a year, as of 2026. The National Steel Policy aims for 300 Mt by 2030-31. Which company here makes stainless steel? Jindal Stainless. Stainless imports rose 143% in Apr–Oct 2026, and stainless is outside the safeguard duty."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official figures to November 2026, company results for Jul–Sep 2026, and FinLit market data to 11 Dec.",
+     "text": "Ministry of Steel, via PIB, Domestic steel demand remains strong during Apr–Oct 2026 , 26 Nov 2026: output, use, trade, prices, raw materials Ministry of Steel, Overview of the steel sector, July 2026 : capacity, yearly figures, policy measures, targets Ministry of Finance, notification 02/2025-Customs (SG), 30 Dec 2025: the safeguard duty on flat steel European Commission, Carbon Border Adjustment Mechanism : rules and dates Company results for Jul–Sep 2026: JSW Steel (23 Oct), SAIL (27 Oct), Tata Steel (7 Nov), as filed on NSE FinLit company data: market values 11 Dec 2026; P/E, P/B and ratios 10 Dec; quarterly results to Jul–Sep 2026; shareholding at 30 Sep 2026; returns to the 10 Dec close FinLit Sector Pulse and Sector Rotation, 9 Dec 2026, from NSE closing prices Company list: FinLit's classification records, Iron & Steel sub-industry, 14 companies"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "Six things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Profit rose 87% across the 11 companies that reported. Combined net profit was ₹12,914 Cr in Jul–Sep 2026 against ₹6,890 Cr. JSW Steel and SAIL grew from low bases; without them the rise was about 21%. Source: FinLit results data. Margins widened on the year but slipped on the quarter. Operating margin was 15.9%, up from 14.3% a year earlier but down from 16.6% in Apr–Jun 2026. Source: FinLit results data. Imports are rising again under a lower duty. Finished steel imports were up 28.9% in Apr–Oct and 65.8% in October; the safeguard duty fell to 11.5% on 21 Apr 2026. Source: Ministry of Steel, 26 Nov 2026. Prices went flat after a big year. HRC averaged ₹77,703 a tonne in November, +0.1% on October and +36.4% on a year. Source: Ministry of Steel. The stocks have turned down since the results. Sector Pulse reads \"Losing steam\" and the group ranks 36th of 37 on Sector Rotation, 18.6% below its 52-week high. Source: FinLit, 9 Dec 2026. Big expansions are under way. JSW Steel plans ₹22,000–24,000 Cr of capital spending in FY27; SAIL plans to grow from about 20 Mt to 35 Mt over four years. Source: company statements, Oct 2026."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +18.3%, operating profit +31.6% and net profit +87.4% on a year earlier, across 11 companies; margin 15.9%.",
+     "text": "Revenue ₹1,89,828 Cr +18.3% YoY Operating profit ₹30,157 Cr +31.6% YoY Operating margin 15.9% was 14.3% Net profit ₹12,914 Cr +87.4% YoY Profit grew at 10 of 11 Year on year Revenue grew at 10 of 11 Year on year Five quarters, the same 11 companies Quarter Revenue ₹ Cr Operating profit ₹ Cr Margin Net profit ₹ Cr Jul–Sep 2025 1,60,514 22,912 14.3% 6,890 Oct–Dec 2025 1,60,829 20,650 12.8% 6,279 Jan–Mar 2026 1,81,231 28,744 15.9% 23,711 Apr–Jun 2026 1,69,734 28,233 16.6% 10,929 Jul–Sep 2026 1,89,828 30,157 15.9% 12,914 Jan–Mar 2026 net profit includes JSW Steel's ₹17,888 Cr exceptional gain. Source: FinLit quarterly results data."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 14 companies side by side. ROE runs from 1.9% (NMDC Steel) to 25.1% (JSW Steel); debt to equity from 0.16 to 0.99.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year JSW Steel 3,17,836 11.3× 2.84× 7.0× 25.1% 24.4% 0.58 13.7% 18.4% +19.9% Tata Steel 1,99,911 17.5× 1.95× 7.5× 11.2% 11.5% 0.99 10.2% 8.2% +1.4% Jindal Steel 1,11,944 39.6× 2.16× 14.8× 5.5% 7.0% 0.42 10.6% 6.4% +14.8% SAIL 64,391 11.9× 1.07× 6.2× 9.0% 9.9% 0.33 8.3% 9.9% +21.1% Jindal Stainless 57,635 17.5× 2.74× 10.7× 15.7% 18.1% 0.33 10.7% 28.6% −6.9% Sarda Energy & Minerals 15,766 14.2× 1.95× 8.8× 13.8% 15.4% 0.30 29.4% 20.9% −8.0% NMDC Steel 10,644 41.0× 0.81× 8.1× 1.9% 5.6% 0.36 6.1% 111.5% −10.7% Vedanta Iron & Steel 9,322 – – – – – – – – – Jai Balaji Industries 5,300 28.0× 2.26× 12.9× 8.1% 12.2% 0.20 5.2% 15.7% −5.0% Prakash Industries 1,904 6.1× 0.52× 4.1× 8.6% 10.1% 0.16 11.3% 1.6% −18.2% Manaksia Steels 990 13.9× 2.77× 9.5× 20.0% 29.8% 0.35 8.4% 17.5% +172.6% Scan Steels 251 6.3× 0.51× 4.2× 8.3% 11.2% 0.23 6.5% -6.8% – KIC Metaliks 96 27.8× 0.55× 6.8× 2.0% 6.1% 0.67 1.5% 7.3% −3.5% Ankit Metal & Power 25 – – – – 25.2% – -31.1% 35.4% −1.2% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years. A dash means FinLit has no figure. Ankit Metal & Power's ratios rest on results to Oct–Dec 2023, the latest in FinLit's data."
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "The three largest makers kept their full-year targets in October and November, and two of them are spending heavily on new capacity.",
+     "text": "Company What management said When JSW Steel Kept its FY27 targets of 29.75 Mt output and 28.6 Mt sales; Indian plants ran at 88% in Jul–Sep; the expanded Vijayanagar blast furnace is ramping up; capital spending of ₹22,000–24,000 Cr in FY27. Results, 23 Oct 2026 Tata Steel India deliveries rose 16% on the quarter to 5.98 Mt; India operating profit of ₹17,790 a tonne at a 25% margin; the Netherlands returned to an operating profit (€72 million) after the Direct Sheet Plant restarted in August; the UK lost £56 million at the operating level. Results, 7 Nov 2026 SAIL Kept its FY27 sales target of 21 Mt; crude output 4.85 Mt (+4%); plans to grow capacity from about 20 Mt to 35 Mt across Burnpur (IISCO), Bokaro, Bhilai and likely Rourkela over four years; about ₹15,000 Cr of capital spending in FY27. Results and call, 27 Oct 2026 Statements as reported in each company's results release and call, filed on NSE . FinLit reports them and makes no forecast of its own."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 15.8× and median EV/EBITDA 7.8×. SAIL (1.07×) and Prakash Industries (0.52×) trade near or below book value.",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield JSW Steel 11.3× 2.84× 7.0× 0.54% Tata Steel 17.5× 1.95× 7.5× 2.41% Jindal Steel 39.6× 2.16× 14.8× 0.17% SAIL 11.9× 1.07× 6.2× 1.51% Jindal Stainless 17.5× 2.74× 10.7× 0.56% Sarda Energy & Minerals 14.2× 1.95× 8.8× 0.45% NMDC Steel 41.0× 0.81× 8.1× 0.00% Jai Balaji Industries 28.0× 2.26× 12.9× 0.00% Prakash Industries 6.1× 0.52× 4.1× 1.68% Manaksia Steels 13.9× 2.77× 9.5× 0.00% Scan Steels 6.3× 0.51× 4.2× 0.00% KIC Metaliks 27.8× 0.55× 6.8× 0.00% FinLit data as of 10 Dec 2026, trailing year. Two things to keep in mind. JSW Steel's trailing P/E includes a one-off gain from Jan–Mar 2026, so it looks lower than its running business. And NMDC Steel (41.0×) and Jindal Steel (39.6×) have high P/Es because their profits are small against new plants still ramping up; their EV/EBITDA (8.1× and 14.8×) tells a different story."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 18.9% (+0.46 points in a year) and domestic institutions 16.6% (+0.37).",
+     "text": "Company Promoter Change Foreign Change Domestic Change Public JSW Steel 44.30% −1.02 pts 26.23% +0.68 pts 11.34% +0.47 pts 17.49% Tata Steel 32.94% −0.25 pts 18.19% +0.41 pts 27.52% +0.43 pts 21.33% Jindal Steel 62.69% +0.32 pts 8.75% −0.68 pts 19.70% +0.96 pts 8.65% SAIL 65.00% 0.00 pts 7.31% +3.55 pts 16.49% −1.60 pts 11.20% Jindal Stainless 62.56% +1.33 pts 20.07% −1.35 pts 7.74% +0.66 pts 9.61% Sarda Energy & Minerals 73.16% 0.00 pts 3.62% −0.51 pts 3.47% +0.59 pts 19.76% Jai Balaji Industries 64.84% 0.00 pts 2.77% −0.71 pts 0.11% −0.01 pts 32.28% Prakash Industries 44.38% 0.00 pts 3.79% −0.58 pts 0.02% +0.01 pts 51.81% Manaksia Steels 74.75% 0.00 pts 0.66% +0.66 pts 1.04% +1.04 pts 22.92% Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data. SAIL's promoter is the Government of India."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 94% of the group's ₹7.96 lakh Cr; JSW Steel alone holds 40%. The other nine together are worth ₹44,298 Cr.",
+     "text": "Company Value ₹ Cr Share of group Revenue FY26 JSW Steel 3,17,836 39.9% ₹1,85,470 Cr Tata Steel 1,99,911 25.1% ₹2,32,140 Cr Jindal Steel 1,11,944 14.1% ₹53,225 Cr SAIL 64,391 8.1% ₹1,10,811 Cr Jindal Stainless 57,635 7.2% ₹42,955 Cr Sarda Energy & Minerals 15,766 2.0% ₹5,690 Cr NMDC Steel 10,644 1.3% ₹13,642 Cr Vedanta Iron & Steel 9,322 1.2% – Jai Balaji Industries 5,300 0.7% ₹5,784 Cr Prakash Industries 1,904 0.2% ₹3,479 Cr Manaksia Steels 990 0.1% ₹1,131 Cr Scan Steels 251 0.0% ₹838 Cr KIC Metaliks 96 0.0% – Ankit Metal & Power 25 0.0% ₹854 Cr Market value 11 Dec 2026; revenue for the year to March 2026. FinLit data."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock fell 11.7%; over a year the median fell 2.3% while the value-weighted group rose 11.6%, carried by JSW Steel, SAIL and Jindal Steel.",
+     "text": "Company 1 month 3 months 1 year 3 years JSW Steel −2.4% +0.8% +19.9% +56.7% Tata Steel −12.8% −10.0% +1.4% +28.3% Jindal Steel −0.9% +0.7% +14.8% +66.8% SAIL −8.2% −15.3% +21.1% +58.7% Jindal Stainless +1.3% −3.4% −6.9% +32.1% Sarda Energy & Minerals +0.6% −14.6% −8.0% +74.6% NMDC Steel −10.8% −16.8% −10.7% −23.2% Vedanta Iron & Steel – – – – Jai Balaji Industries −11.7% −11.7% −5.0% −49.0% Prakash Industries −7.6% −13.3% −18.2% −31.5% Manaksia Steels +27.6% +46.0% +172.6% +261.4% Scan Steels −20.3% −29.0% – – KIC Metaliks −9.4% −17.1% −3.5% −47.9% Ankit Metal & Power −11.0% +6.9% −1.2% −58.5% Price change to the 10 Dec 2026 close, without dividends. FinLit data."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One short card per company: what it makes, its Jul–Sep 2026 result and what to watch.",
+     "text": "JSW Steel ₹3,17,836 Cr · Integrated Mostly flat steel; main plants at Vijayanagar (Karnataka) and Dolvi (Maharashtra), plus Salem and a US plant in Ohio. Jul–Sep 2026: revenue ₹54,486 Cr ( +20.7% ), operating profit ₹10,120 Cr ( +42.2% ), net profit ₹5,279 Cr ( +225.3% ). P/E 11.3×, ROE 25.1%, debt/equity 0.58, 1 year +19.9% . Trailing P/E and ROE include a ₹17,888 Cr exceptional gain in Jan–Mar 2026. Watch: the Vijayanagar furnace ramp-up and the FY27 target of 28.6 Mt sales. Open the company report Tata Steel ₹1,99,911 Cr · Integrated Flat and long steel at Jamshedpur, Kalinganagar and Meramandali; plants in the Netherlands and the UK. Jul–Sep 2026: revenue ₹65,436 Cr ( +11.5% ), operating profit ₹10,533 Cr ( +18.4% ), net profit ₹3,666 Cr ( +18.2% ). P/E 17.5×, ROE 11.2%, debt/equity 0.99, 1 year +1.4% . Watch: India operating profit per tonne, and whether the UK loss narrows. Open the company report Jindal Steel ₹1,11,944 Cr · Integrated Rails, plates, structurals and flat steel at Angul (Odisha) and Raigarh (Chhattisgarh). Jul–Sep 2026: revenue ₹16,679 Cr ( +42.7% ), operating profit ₹2,572 Cr ( +23.6% ), net profit ₹774 Cr ( +21.3% ). P/E 39.6×, ROE 5.5%, debt/equity 0.42, 1 year +14.8% . Revenue grew fastest among the large makers (+42.7%) but its margin fell to 15.4% from 17.8% as new capacity ramps up. Open the company report SAIL ₹64,391 Cr · Integrated Government-owned; five integrated plants (Bhilai, Bokaro, Rourkela, Durgapur, Burnpur) and its own iron ore mines. Jul–Sep 2026: revenue ₹31,998 Cr ( +19.8% ), operating profit ₹4,216 Cr ( +66.8% ), net profit ₹1,750 Cr ( +318.1% ). P/E 11.9×, ROE 9.0%, debt/equity 0.33, 1 year +21.1% . Profit grew from a low base a year earlier. Watch: the 21 Mt sales target and the start of the IISCO Burnpur expansion. Open the company report Jindal Stainless ₹57,635 Cr · Stainless Stainless steel flat products at Jajpur (Odisha) and Hisar (Haryana). Jul–Sep 2026: revenue ₹12,874 Cr ( +18.2% ), operating profit ₹1,415 Cr ( +3.0% ), net profit ₹895 Cr ( +10.9% ). P/E 17.5×, ROE 15.7%, debt/equity 0.33, 1 year −6.9% . Margin slipped to 11.0% from 12.6%. Stainless imports, outside the safeguard duty, are the number to watch. Open the company report Sarda Energy & Minerals ₹15,766 Cr · Secondary Sponge iron, billets, wire rods and ferro alloys in Chhattisgarh, with its own iron ore, coal and power. Jul–Sep 2026: revenue ₹1,453 Cr ( −4.9% ), operating profit ₹513 Cr ( +0.1% ), net profit ₹306 Cr ( −5.3% ). P/E 14.2×, ROE 13.8%, debt/equity 0.30, 1 year −8.0% . The only reporting company whose profit fell. Its margin is the group's highest because it also sells power and mines ore and coal. Open the company report NMDC Steel ₹10,644 Cr · Integrated Government-controlled; one 3 Mt-a-year plant at Nagarnar (Chhattisgarh) making hot-rolled coil and plates. Jul–Sep 2026: revenue ₹3,764 Cr ( +11.0% ), operating profit ₹463 Cr ( +123.2% ), net profit ₹61 Cr (a loss a year earlier). P/E 41.0×, ROE 1.9%, debt/equity 0.36, 1 year −10.7% . Back to a profit after a loss a year earlier. FinLit's company profile for it describes NMDC Ltd's mines; NMDC Steel runs only the Nagarnar plant. Open the company report Vedanta Iron & Steel ₹9,322 Cr · Ore and steel Iron ore in Goa, Karnataka and Odisha, coke, and the ESL steel plant at Bokaro; listed 15 Jun 2026 after Vedanta split up. Listed on 15 Jun 2026 after Vedanta split into separate companies. Its FinLit report is still being prepared, so no ratios are shown yet. Open the company report Jai Balaji Industries ₹5,300 Cr · Secondary Sponge iron, pig iron, ductile iron pipes, ferro chrome and TMT bars; West Bengal and Chhattisgarh. Jul–Sep 2026: revenue ₹1,652 Cr ( +22.1% ), operating profit ₹132 Cr ( +83.9% ), net profit ₹77 Cr ( +191.6% ). P/E 28.0×, ROE 8.1%, debt/equity 0.20, 1 year −5.0% . Profit nearly tripled from a low base. Open the company report Prakash Industries ₹1,904 Cr · Secondary Sponge iron, billets, TMT bars and ferro alloys in Chhattisgarh, with its own iron ore and coal mines. Jul–Sep 2026: revenue ₹896 Cr ( +23.9% ), operating profit ₹142 Cr ( +30.8% ), net profit ₹65 Cr ( +6.2% ). P/E 6.1×, ROE 8.6%, debt/equity 0.16, 1 year −18.2% . Trades at about half its book value (P/B 0.52×). Open the company report Manaksia Steels ₹990 Cr · Finishing Cold-rolled, galvanised and colour-coated sheets and coils, from Kolkata. Jul–Sep 2026: revenue ₹420 Cr ( +59.7% ), operating profit ₹38 Cr ( +204.5% ), net profit ₹24 Cr ( +437.8% ). P/E 13.9×, ROE 20.0%, debt/equity 0.35, 1 year +172.6% . The group's biggest mover: up 172.6% in a year. Open the company report Scan Steels ₹251 Cr · Secondary Billets and TMT bars made from sponge iron and scrap, in Odisha. Jul–Sep 2026: revenue ₹170 Cr ( +28.2% ), operating profit ₹14 Cr ( +142.8% ), net profit ₹15 Cr ( +7752.6% ). P/E 6.3×, ROE 8.3%, debt/equity 0.23, 1 year –. Down 29.0% over three months. Open the company report KIC Metaliks ₹96 Cr · Pig iron Pig iron and blast-furnace slag for cement makers; West Bengal. P/E 27.8×, ROE 2.0%, debt/equity 0.67, 1 year −3.5% . No comparable quarter in FinLit's data. Open the company report Ankit Metal & Power ₹25 Cr · Secondary Sponge iron, billets, TMT bars and wire rods in West Bengal. FinLit's latest results for it are for Oct–Dec 2023, a loss. Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Imports hit flat-steel and stainless makers most; coal costs hit makers without their own ore and coal; Europe matters only to Tata Steel.",
+     "text": "Risk Most exposed Why Flat steel imports JSW Steel, Tata Steel, NMDC Steel, Manaksia Steels Mostly flat products, where imports compete; NMDC Steel sells only HRC and plates Stainless imports Jindal Stainless Stainless is outside the safeguard duty; imports rose 143% in Apr–Oct Coking coal costs JSW Steel, Jindal Steel, NMDC Steel Blast furnaces that buy most of their coal or ore Debt-funded expansion Tata Steel (debt/equity 0.99), JSW Steel (0.58) Highest borrowing in the group; both are building Europe Tata Steel UK and Netherlands plants; the UK still lost money in Jul–Sep EU carbon charge (CBAM) Exporters to the EU, chiefly the large integrated makers Italy and Belgium took 17.4% of India's Apr–Oct exports Construction slowdown Secondary makers: Sarda, Jai Balaji, Prakash, Scan Steels TMT bars and billets go mostly into buildings"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: November steel figures around the end of December, then Oct–Dec results by 14 Feb 2027 and the duty step-down on 21 Apr 2027.",
+     "text": "Late Dec 2026 Steel figures for November · Ministry of Steel Imports and prices; the October figures came on 26 Nov. Mon 1 Feb 2027 Union Budget 2027-28 · Ministry of Finance Customs duties on steel, coal and ferro alloys; infrastructure spending. By 14 Feb 2027 Oct–Dec 2026 results · Companies; each board sets its date Listed companies must report within 45 days of the quarter end. Wed 21 Apr 2027 Safeguard duty falls to 11% · Ministry of Finance notification Lower protection on flat steel. Thu 30 Sep 2027 First yearly CBAM declaration · European Commission EU importers settle the carbon on 2026 shipments. Thu 20 Apr 2028 Safeguard duty ends · Ministry of Finance notification Unless extended after a review."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the steel terms on this page.",
+     "text": "50-day average The average closing price of the last 50 trading days. A stock above it has been rising over the past two to three months. HRC Hot-rolled coil: flat steel rolled hot into coils. The benchmark flat product; car, pipe and appliance makers buy it, and its price leads the rest of the flat market. TMT bar Thermo-mechanically treated bar: the ribbed steel bar used to reinforce concrete. The benchmark long product. Integrated steel plant A plant that makes steel from iron ore and coking coal in a blast furnace, then converts and rolls it. Large and costly to build, but cheapest per tonne once running full. Coking coal The coal used in blast furnaces. India imports most of it, so its dollar price and the rupee move steel makers' costs. Secondary route Making steel from sponge iron (DRI) and scrap in electric induction or arc furnaces, usually in smaller plants. About two-fifths of India's steel is made this way. Sponge iron (DRI) Direct reduced iron: iron ore turned into metallic iron with coal or gas, without melting it. The main raw material for the secondary route. Flat and long steel Flat steel (coils, sheets, plates) goes into cars, appliances, pipes and ships. Long steel (bars, rods, rails, sections) goes mostly into construction. EBITDA per tonne Operating profit (before interest, tax, depreciation and amortisation) divided by tonnes sold. The standard way to compare steel makers of different sizes. Net debt to EBITDA Borrowings minus cash, divided by a year's operating profit. Roughly how many years of operating profit would repay the debt. JPC Joint Plant Committee: the body under the Ministry of Steel that collects India's steel production, consumption and trade figures each month. Capacity utilisation Output as a share of what the plants could make in the same time. High utilisation spreads fixed costs; new capacity lowers it until demand catches up. EV/EBITDA Enterprise value (market value plus net debt) divided by operating profit. Used for steel because it counts the debt that funds the plants. Cyclical stock A stock whose profits rise and fall with prices and demand across a cycle. Its P/E often looks lowest when profits are at a peak. Safeguard duty A temporary import duty allowed under WTO rules when imports jump suddenly and hurt domestic makers. India's on flat steel runs from 21 Apr 2025 to 20 Apr 2028. Stainless steel Steel with chromium (and often nickel) that resists rust. Priced and traded separately from carbon steel and not covered by the flat-steel safeguard duty. CBAM The EU's Carbon Border Adjustment Mechanism: importers of steel and some other goods into the EU pay for the carbon emitted in making them. Payments apply to imports from 1 Jan 2026."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; industry figures from the Ministry of Steel to November 2026; statements from company filings.",
+     "text": "Coverage: the 14 listed companies in FinLit's Iron & Steel sub-industry. Group results use the 11 that reported a comparable Jul–Sep 2026 quarter. Group totals add each company's reported figure, consolidated where reported. Medians count each company once. Weighted figures use market value on 11 Dec 2026. Utilisation is a FinLit calculation: Apr–Oct 2026 crude output (99.2 Mt) against seven-twelfths of annual capacity (223.4 Mt). Management statements are reported as the company made them. FinLit makes no forecast and no recommendation. Sources Ministry of Steel, via PIB, Domestic steel demand remains strong during Apr–Oct 2026 , 26 Nov 2026: output, use, trade, prices, raw materials Ministry of Steel, Overview of the steel sector, July 2026 : capacity, yearly figures, policy measures, targets Ministry of Finance, notification 02/2025-Customs (SG), 30 Dec 2025: the safeguard duty on flat steel European Commission, Carbon Border Adjustment Mechanism : rules and dates Company results for Jul–Sep 2026: JSW Steel (23 Oct), SAIL (27 Oct), Tata Steel (7 Nov), as filed on NSE FinLit company data: market values 11 Dec 2026; P/E, P/B and ratios 10 Dec; quarterly results to Jul–Sep 2026; shareholding at 30 Sep 2026; returns to the 10 Dec close FinLit Sector Pulse and Sector Rotation, 9 Dec 2026, from NSE closing prices Company list: FinLit's classification records, Iron & Steel sub-industry, 14 companies"
+    }
+   ]
+  }
+ }
+}

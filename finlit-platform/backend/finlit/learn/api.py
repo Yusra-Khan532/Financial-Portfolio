@@ -382,6 +382,9 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     last = await _last_visit(conn, ctx.user_id, d["doc_id"])
     out = access.payload(doc, plan, last.date().isoformat() if last else None, ai=access.ai_on(ctx), admin=access.is_admin(ctx))
     src = Sources(conn)
+    if d["doc_id"] in pack.deep_ids():      # task #890 (A14, step d): what changed since the report's last version, from the section versions
+        from . import whatchanged
+        out["changed"] = await whatchanged.for_doc(conn, d["doc_id"], view, out["sections"])
     dates: List[str] = []
     for s in out["sections"]:
         kind = s.pop("live", None)

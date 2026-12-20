@@ -1,0 +1,15 @@
+/* Task #887 (UPGRADE-PLAN.md L1a, Banks part 3): the "Bank KPIs from its filings" card (stock/BankKpis.tsx). Scoped to .bkk; no new global class.
+   Cells keep the site's own alignment (every table cell is centred, :where(.shell, .lp, body) :is(th, td)); only the row names' weight and border are set here. */
+.bkk { margin-top: 16px; }
+.bkk .bkk-sub { margin: 4px 0 10px; font-size: var(--fs-13, 13px); line-height: 1.5; }
+.bkk .bkk-t th[scope="row"] { font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; font-size: var(--fs-14); white-space: nowrap; background: transparent; border-bottom: 1px solid var(--border); }
+.bkk .bkk-t td { font-variant-numeric: tabular-nums; }
+.bkk .bkk-t td a { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.bkk .bkk-t td a:hover, .bkk .bkk-t td a:focus-visible { color: var(--accent, var(--text)); text-decoration-style: solid; }
+.bkk .bkk-na { color: var(--faint); }
+.bkk .bkk-na span { cursor: help; }
+.bkk .bkk-why { margin-top: 10px; font-size: var(--fs-13, 13px); }
+.bkk .bkk-why summary { cursor: pointer; color: var(--muted); }
+.bkk .bkk-why ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.5; }
+.bkk .bkk-why li { margin: 3px 0; overflow-wrap: anywhere; }
+.bkk .bkk-foot { margin: 10px 0 0; font-size: var(--fs-12); line-height: 1.5; }

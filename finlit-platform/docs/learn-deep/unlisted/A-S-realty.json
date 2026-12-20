@@ -1,0 +1,386 @@
+{
+ "doc_id": "A-S-realty",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "dccdl",
+   "name": "DLF Cyber City Developers Limited",
+   "cin": null,
+   "basic_industry": "Residential, Commercial Projects",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "DLF Ltd (66.66%); GIC, Singapore (33.34%)",
+   "what": "Owns and leases offices and malls, mainly in Gurugram, Chennai and Hyderabad: the DLF group's rental arm.",
+   "aliases": [
+    "DCCDL",
+    "DLF Cyber City"
+   ],
+   "site": null
+  },
+  {
+   "key": "experion",
+   "name": "Experion Developers Private Limited",
+   "cin": null,
+   "basic_industry": "Residential, Commercial Projects",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "AT Holdings Pte Ltd, Singapore",
+   "what": "Builds and sells homes and commercial space in the National Capital Region.",
+   "aliases": [
+    "Experion Developers"
+   ],
+   "site": null
+  },
+  {
+   "key": "tril",
+   "name": "Tata Realty and Infrastructure Limited",
+   "cin": null,
+   "basic_industry": "Residential, Commercial Projects",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons Private Limited",
+   "what": "The Tata group's commercial property and infrastructure investor: offices, a mall and road projects.",
+   "aliases": [
+    "Tata Realty"
+   ],
+   "site": null
+  },
+  {
+   "key": "bharti_realty",
+   "name": "Bharti Realty Limited",
+   "cin": null,
+   "basic_industry": "Residential, Commercial Projects",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Bharti Group",
+   "what": "Develops and leases offices and other commercial space, mostly at Delhi's airport land under DIAL.",
+   "aliases": [
+    "Bharti Realty"
+   ],
+   "site": null
+  },
+  {
+   "key": "mrpl",
+   "name": "Millennia Realtors Private Limited",
+   "cin": null,
+   "basic_industry": "Residential, Commercial Projects",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The holding company of the RMZ Group, which develops and leases offices through companies co-owned with investors such as CPPIB.",
+   "aliases": [
+    "Millennia Realtors"
+   ],
+   "site": null
+  },
+  {
+   "key": "sattva",
+   "name": "Sattva Developers Private Limited",
+   "cin": null,
+   "basic_industry": "Residential, Commercial Projects",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The lead company of the Sattva group (Bengaluru), which builds homes and offices and sponsored the Knowledge Realty Trust REIT.",
+   "aliases": [
+    "Sattva Developers"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "dccdl",
+   "measure": "operating_income",
+   "label": "Operating income, consolidated",
+   "period": "FY2026 (limited result)",
+   "period_end": "2026-03-31",
+   "value": 7309.1,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143537",
+   "page": 4,
+   "quote": "DCCDL Consolidated FY2025 FY2026* Operating income 6,345.7 7,309.1"
+  },
+  {
+   "company": "dccdl",
+   "measure": "pat",
+   "label": "Profit after tax, consolidated",
+   "period": "FY2026 (limited result)",
+   "period_end": "2026-03-31",
+   "value": 2721.7,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143537",
+   "page": 4,
+   "quote": "Operating income 6,345.7 7,309.1 PAT 2,461.0 2,721.7"
+  },
+  {
+   "company": "dccdl",
+   "measure": "leasable_area",
+   "label": "Leasing portfolio",
+   "period": "Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 44.4,
+   "unit": "million sq ft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143537",
+   "page": 3,
+   "quote": "operates one of the largest commercial real estate portfolios in the country, spread across 44.4 msf of area at the consolidated level (along with its subsidiaries), with an occupancy of 95% as of March 2026."
+  },
+  {
+   "company": "dccdl",
+   "measure": "occupancy",
+   "label": "Occupancy of the leasing portfolio",
+   "period": "Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 95,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143537",
+   "page": 3,
+   "quote": "with an occupancy of 95% as of March 2026."
+  },
+  {
+   "company": "dccdl",
+   "measure": "stake_listed_parent",
+   "label": "Stake held by DLF Ltd",
+   "period": "Jun 2026",
+   "period_end": "2026-06-10",
+   "value": 66.66,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143537",
+   "page": 1,
+   "quote": "ICRA notes DCCDL’s strong parentage, with a 66.66% stake held by DLF Limited (DLF) and 33.34% by the Government of Singapore Investment Corporation (GIC)."
+  },
+  {
+   "company": "experion",
+   "measure": "operating_income",
+   "label": "Operating income, consolidated",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 686.8,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146947",
+   "page": 4,
+   "quote": "EDPL – Consolidated FY2025 FY2026 Operating income 1,119.7 686.8"
+  },
+  {
+   "company": "experion",
+   "measure": "pat",
+   "label": "Profit after tax, consolidated",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 85.6,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146947",
+   "page": 4,
+   "quote": "Operating income 1,119.7 686.8 PAT 281.5 85.6"
+  },
+  {
+   "company": "experion",
+   "measure": "sales_prev_year",
+   "label": "Sales (bookings), the year before FY2026",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 2176,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146947",
+   "page": 1,
+   "quote": "EDPL’s sales improved by 46%, on YoY basis, in FY2026 (PY: Rs. 2,176 crore)"
+  },
+  {
+   "company": "experion",
+   "measure": "sales_growth",
+   "label": "Sales (bookings) growth",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 46,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146947",
+   "page": 1,
+   "quote": "EDPL’s sales improved by 46%, on YoY basis, in FY2026 (PY: Rs. 2,176 crore)"
+  },
+  {
+   "company": "tril",
+   "measure": "leasable_area",
+   "label": "Commercial office space in the portfolio",
+   "period": "Sep 2026",
+   "period_end": "2026-09-11",
+   "value": 20.6,
+   "unit": "million sq ft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145548",
+   "page": 2,
+   "quote": "TRIL has a diversified investment portfolio comprising commercial office space (~20.6 msf1), retail mall space (0.1 msf)"
+  },
+  {
+   "company": "tril",
+   "measure": "operating_income",
+   "label": "Operating income, standalone",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 131.9,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145548",
+   "page": 3,
+   "quote": "TRIL (Standalone) FY2025 FY2026 Operating income (OI) 172.4 131.9"
+  },
+  {
+   "company": "tril",
+   "measure": "pat",
+   "label": "Profit after tax, standalone",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": -96.6,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145548",
+   "page": 3,
+   "quote": "Operating income (OI) 172.4 131.9 PAT -191.8 -96.6"
+  },
+  {
+   "company": "bharti_realty",
+   "measure": "operating_income",
+   "label": "Operating income, consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 118.7,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142738",
+   "page": 3,
+   "quote": "Consolidated FY2024 FY2025 Operating income 98.1 118.7"
+  },
+  {
+   "company": "bharti_realty",
+   "measure": "pat",
+   "label": "Profit after tax, consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 196.3,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142738",
+   "page": 3,
+   "quote": "Operating income 98.1 118.7 PAT 46.2 196.3"
+  },
+  {
+   "company": "bharti_realty",
+   "measure": "leasable_area",
+   "label": "Total leasable area of the DIAL project",
+   "period": "Apr 2026",
+   "period_end": "2026-04-28",
+   "value": 10.3,
+   "unit": "million sq ft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142738",
+   "page": 1,
+   "quote": "under Delhi International Airport Limited (DIAL) project comprising of total leasable area of 10.3 msf."
+  },
+  {
+   "company": "bharti_realty",
+   "measure": "area_completed",
+   "label": "Leasable area completed in FY2026",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 2.9,
+   "unit": "million sq ft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142738",
+   "page": 1,
+   "quote": "BRL has recently completed construction for 2.9 msf of leasable area in FY2026 (in two SPVs)"
+  },
+  {
+   "company": "mrpl",
+   "measure": "leasable_area",
+   "label": "Operational office leasing portfolio (six investee companies)",
+   "period": "Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 10.7,
+   "unit": "million sq ft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141944",
+   "page": 2,
+   "quote": "has an operational commercial office leasing portfolio of around 10.7 msf (across six investee companies)"
+  },
+  {
+   "company": "mrpl",
+   "measure": "area_under_construction",
+   "label": "Office portfolio under construction (six investee companies)",
+   "period": "Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 8.7,
+   "unit": "million sq ft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141944",
+   "page": 1,
+   "quote": "the low funding risk of the under-construction office portfolio of around 8.7 msf (across six investee companies)"
+  },
+  {
+   "company": "mrpl",
+   "measure": "operating_income",
+   "label": "Operating income, standalone",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 100.2,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141944",
+   "page": 3,
+   "quote": "MRPL Standalone FY2024 FY2025 Operating income 71.8 100.2"
+  },
+  {
+   "company": "sattva",
+   "measure": "operating_income",
+   "label": "Operating income, standalone",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 508.3,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136197",
+   "page": 4,
+   "quote": "Standalone FY2023 FY2024 Operating income 214.7 508.3"
+  },
+  {
+   "company": "sattva",
+   "measure": "pat",
+   "label": "Profit after tax, standalone",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 148.7,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136197",
+   "page": 4,
+   "quote": "Operating income 214.7 508.3 PAT 61.3 148.7"
+  },
+  {
+   "company": "sattva",
+   "measure": "area_delivered",
+   "label": "Completed saleable area executed (group)",
+   "period": "Jul 2025",
+   "period_end": "2025-07-04",
+   "value": 74,
+   "unit": "million sq ft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136197",
+   "page": 2,
+   "quote": "It has executed over ~74 msf of completed"
+  }
+ ],
+ "totals": []
+}
