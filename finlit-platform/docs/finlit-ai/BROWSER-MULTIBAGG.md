@@ -348,4 +348,12 @@ E. Log
 ## Runs
 | Part | Date | Who ran it | Result recorded |
 |---|---|---|---|
-| | | | |
+| M1 plan, menus, page kinds | 20 Dec 2026, 17:59-18:10 IST | the owner (Max on Multibagg, Platinum on FinLit) | `runs/MULTIBAGG-2026-12-20.md`; actions in `runs/MULTIBAGG-2026-12-20-ACTIONS.md` |
+| M2 sector reports | 20 Dec 2026, 18:11-18:20 IST | the owner | same; tasks #871, #872 |
+| M3 five industries side by side | 20 Dec 2026, 18:21-18:35 IST | the owner | same; tasks #869, #870, #871 |
+| M4 company pages, documents, concalls, filing feed | 20 Dec 2026, 18:31-18:46 IST (stopped early: a Cloudflare check on Multibagg; the 10 delay checks not done) | the owner | same; notes on #773 |
+| M5 13 head-to-head prompts | 20 Dec 2026, 18:47-19:12 IST | the owner | FinLit 10/3/0, Iris 4/7/2; task #873 |
+| M6 30 industry prompts | 20 Dec 2026, 19:08-19:42 IST | the owner | FinLit sourced 27 of 30, Iris 8; tasks #866, #867, #868, #873 |
+| M7 alerts, portfolio, chat actions, memory, apps, plans | 20 Dec 2026, 19:43-19:55 IST | the owner | notes on #859, #831, #816, #854, #781; tasks #875, #876, #878 |
+| M8 only on Multibagg, faults, speed | 20 Dec 2026, 19:56-20:04 IST | the owner | tasks #872, #874, #877, #879, #880 |
+| Not yet done | | | M4's 10 filing-delay checks: next run (4 Jan 2027) |
