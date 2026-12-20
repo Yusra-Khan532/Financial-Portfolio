@@ -1223,6 +1223,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_it = sub.add_parser("insider-trades", help="nightly: the insider-trading (Form C) and SAST (Regulation 29) filings in the feed, read from their PDFs by rules and checked by their own sums (task #820; finlit/insider/)")
     p_it.add_argument("--limit", type=int, default=150, help="PDFs read in this run")
     p_it.add_argument("--max-minutes", type=float, default=10.0, help="start no new PDF after this many minutes; the next run continues")
+    p_mh = sub.add_parser("refresh-mf-holdings", help="nightly, in the quiet gap: the Mutual Funds line of each company's quarterly shareholding pattern (Table III), mutual funds apart from DII (task #892; finlit/mfholdings/)")
+    p_mh.add_argument("--limit", type=int, default=60, help="filings read in this run")
+    p_mh.add_argument("--max-minutes", type=float, default=8.0, help="start no new filing after this many minutes; the next run continues")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -2422,6 +2425,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             if res.get("status") == "partial":     # the exchange refused every file it was asked for: degraded with the reason, the files are tried again
                 from .jobs.reasons import PARTIAL_EXIT
                 log.warning("insider-trades: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
+        if args.cmd == "refresh-mf-holdings":
+            from .mfholdings import job as mf_holdings_job
+            from .mf import record_run
+            res = await mf_holdings_job.run(store, limit=args.limit, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # the exchanges refused or nothing could be read: degraded with the reason, the filings stay pending
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("refresh-mf-holdings: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
         if args.cmd == "refresh-discovery":
