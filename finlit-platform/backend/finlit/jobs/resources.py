@@ -213,6 +213,33 @@ PEAKS_SQL = (
     "OR (counts->>'cause' IS NULL AND reason LIKE 'killed by SIGKILL%out of memory%'))))) t WHERE rn <= $2 ORDER BY job, rn")
 
 
+# 18 Dec 2026 (light jobs between run-alone jobs): how long each job's good runs take, so a light job may start while a run-alone job waits
+# for memory only when it will have finished before that wait would end (supervisor._between_ok)
+DURATIONS_SQL = (
+    "SELECT job, duration_s FROM (SELECT job, duration_s, row_number() OVER (PARTITION BY job ORDER BY id DESC) AS rn FROM job_runs "
+    "WHERE duration_s IS NOT NULL AND duration_s > 0 AND status IN ('ok', 'partial') AND started_at > now() - make_interval(days => $1)) t "
+    "WHERE rn <= $2 ORDER BY job, rn")
+
+
+def runtime_s(durations: Sequence[float], q: float = WEIGHT_PERCENTILE, headroom: float = WEIGHT_HEADROOM) -> Optional[float]:
+    """The 95th percentile of a job's recent good run times, plus 10%; None without at least 3 runs (no guess). Pure: tested."""
+    xs = sorted(float(d) for d in durations if d and d > 0)
+    if len(xs) < 3:
+        return None
+    i = min(len(xs) - 1, max(0, int(round(q * (len(xs) - 1)))))
+    return xs[i] * headroom
+
+
+async def recent_durations(pool: Any, days: int = WEIGHT_DAYS, runs: int = WEIGHT_RUNS) -> Dict[str, list]:
+    """{job: [seconds, newest first]} of its recent good runs, from job_runs."""
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(DURATIONS_SQL, days, runs)
+    out: Dict[str, list] = {}
+    for r in rows:
+        out.setdefault(r["job"], []).append(float(r["duration_s"]))
+    return out
+
+
 async def recent_peaks(pool: Any, days: int = WEIGHT_DAYS, runs: int = WEIGHT_RUNS) -> Dict[str, list]:
     """{job: [peak MB, newest first]} from job_runs."""
     async with pool.acquire() as conn:
