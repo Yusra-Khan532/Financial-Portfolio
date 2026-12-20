@@ -302,7 +302,13 @@ class Supervisor:
         avail = free_mb - reserved["mb"]
         if avail < need:
             most = self.idle_max_mb()
-            if most is None or need <= most:
+            # 20 Dec 2026 (task #773): filing-feed-check (150 MB, raised) is lighter than the most the container has had free (192 MB), so it never
+            # ran alone: it waited for 150 MB to be free at the moment it was looked at, while each late world job (450 MB and the like) took the
+            # run-alone turn ahead of it, and the free memory read near 0 between them. While its raise lasts, a raised light job that does not fit
+            # takes the run-alone turn itself, so it is looked at first and starts as soon as the memory frees (or its wait ends). Only the order
+            # changes; no job is skipped or weakened, and from the raise's end it falls back by itself (priority_at).
+            raised = job.cls == "light" and job.priority_at(now) != job.priority
+            if (most is None or need <= most) and not raised:
                 self._alone_since.pop(job.name, None)
                 return f"waiting for memory: {int(avail)} MB free, needs about {need} MB"
             # more than this container has had free with no job running: it can never fit beside another job, so it runs alone (never skipped)
