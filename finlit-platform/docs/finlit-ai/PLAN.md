@@ -315,10 +315,18 @@ asked for again on the task when a measurement shows it is needed.
   copy (`doc_section_archive`) once the switch `learn_version_trim` is on. Open: the live check after the first night; the team reads the
   counts and switches the trim on
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
+- [ ] B8 the head-to-head again: built (task #799): the 11 Dec run passed 10 of the 13 Iris prompts in the file (Iris: 12 of all 26); Q7 (JLR read no
+  company: now TMPV), T2 and N3 (the code check misread a table header's period and dates as no figure) fixed at their cause; the set grown to 100
+  with 87 question-bank prompts (totals apart), run in the quiet hours. Open: the other 13 Iris prompts (the team's file is not in the
+  repository); the first run on the 100 (tonight, once merged) and each prompt still not passed turned into its fix
 - [ ] C1 nightly facts
-- [ ] C2 filing-day updates
+- [ ] C2 filing-day updates: built (task #768): the evening job `filing-day` (outside market hours and the sector job's hours) reads each new results filing, presentation and transcript of the 500 largest companies as FinLit stores it (pages and keyword passages at once), gets its meaning and checked article, and writes one "What changed" line per company and quarter in its industry's and sub-industry's Learn doc with FinLit's own figures for that quarter; each step's time per filing at `/api/jobs/filing-day`. Measured on 30 real filings of 12 companies: stored to searchable median 44 s (at most 95 s), all What changed lines in 96 s, peak memory 264-275 MB. Open: the live minutes from the exchange's stamp (first results-season evening); the per-company document waits for A4; FinLit's own vectors stay at night (own-embed); filings in market hours wait until 15:30
 - [ ] B3 answer cards
-- [ ] D1 portfolio exposure answers
+- [ ] D1 portfolio exposure answers: built (task #769): the tool `get_my_exposure` (`ask/myexposure.py`, docs/ASK-AI.md) joins the member's
+  Equity portfolio with each company's latest quarter (profit, sales), its disclosed exposures (regions and the US, exports, imports, foreign debt,
+  customers, US FDA, pricing, hedging; then filing KPIs, then the labelled industry default) and its own filings' mentions, in rupees and % of the
+  valued portfolio, each figure with its quarter or report and page, or said to have none; no model, no job, no table, nothing cached. Open: the
+  live check signed in; funds and ETFs looked through (mine.py's disclosure files) as a next step
 - [ ] D16 actions from chat: built (task #775, migration 274): "add TCS and Infosys to my IT watchlist", "remove Wipro from my watchlist", "alert me
   when TCS falls below 3,500" (price, day move, P/E, P/B, RSI, dividend yield, market cap, ROE, ROCE, debt to equity, FinLit Prism, results due,
   new filing) are read by rules (`ask/actions.py`, no model, not counted) and proposed as a card with a button; an answer that ran a screen offers
@@ -328,9 +336,15 @@ asked for again on the task when a measurement shows it is needed.
   results": the group's largest companies as choices) and a period that reads two ways ("this year", "last year", "recently"), answered in one
   tap, only on a first question and never again once answered. Open: the live check signed in (the team); a scorecard row for actions and
   clarifications (counted daily in `ask:served` as "action" and "clarify")
+- [ ] D18 memory and history: built (task #781, migration 276): the facts FinLit AI keeps about the member (`ask/facts.py`, `ai_member_facts`),
+  kept only when the member says "remember ..." in the chat or adds one in Account > FinLit AI ("What FinLit AI remembers about you": edit,
+  delete, add, delete all); "forget ..." and "what do you remember about me?" in the chat; never a secret; at most 30; used in the member's own
+  written answers in the note after the cached prefix (describe, never advise), and such an answer is never cached; remembering switched off
+  stops both. Search over past chats in Chat History: the kept questions, their subjects and the answers' key lines on the server
+  (`GET /api/ask/history?q=`), with the line that matched; this browser's list by its questions and the conversations kept here. Open: the live
+  check signed in (the team)
 - [ ] A3 all industry reports (0 of 227 beyond the pilot)
 - [ ] B7 never a dead end (task #771)
-- [ ] C0 the filing feed after FinEdge (urgent)
 - [ ] A11 every aspect at every level (the team's suggestion)
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec): A12b part 1 built (task #791, part of #790):
   migration 292 (`unlisted_company`, `unlisted_figure`, `unlisted_flag`, `unlisted_industry_total`, `unlisted_source`; a figure without link on its family's hosts, exact
@@ -347,7 +361,7 @@ asked for again on the task when a measurement shows it is needed.
   A12b part 3 built (task #801): offer documents, the SEBI-prescribed restated summary of each draft abridged prospectus (Razorpay, MSEDCL,
   NLC India Renewables read; Navi and South Eastern Coalfields refused with the reason), CINs from their first pages (MCA's free route)
 - [ ] B8 the head-to-head again
-- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D16 actions from chat; D17 charts in answers; D18 memory and history
+- [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; A10 insider and SAST trades; D15 push and reminders; D17 charts in answers
 - [ ] A8 everything covered; A6 government schemes and policy; A7 world updates inside the knowledge; A9 official alternate data; D13 team suggestions; D14 broker import (read-only)
 - [ ] F0 measure every outside call; F1 keep the training pairs (urgent); F2 one switch and the no-model drill; F3 local modes by feature family;
   F4 our own finding; F5 answers from quoted sentences; F6 our own writer; F7 our own trained model; F8 switch off (task #780 holds the plan, `NO-API.md`)

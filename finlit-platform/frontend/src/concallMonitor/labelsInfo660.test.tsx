@@ -33,6 +33,12 @@ describe("26-i: the call card's labels have a tap-open i", () => {
     fireEvent.pointerDown(screen.getByText("outside"));
     expect(pop.hasAttribute("hidden")).toBe(true);
   });
+  it("SW-n10: on a phone a day row wraps instead of running past the column, and its count stays on one line (live 18 Dec: 375 px in 347)", () => {
+    const css = readFileSync(join(__dirname, "deckwall.css"), "utf8");
+    const phone = [...css.matchAll(/@media \(max-width: 720px\) \{([\s\S]*?)\n\}/g)].map((m) => m[1]).join("\n");
+    expect(phone).toMatch(/\.cdw \.cdw-day \{ flex-wrap: wrap;/);
+    expect(phone).toMatch(/\.cdw \.cdw-day > \.cdw-num \{ white-space: nowrap; \}/);
+  });
   it("the i is placed in line with the labels and the labels leave room for it", () => {
     const css = readFileSync(join(__dirname, "deckwall.css"), "utf8");
     expect(css).toMatch(/\.cdw \.cdw-dkinfo \{ position: absolute; right: 18px; bottom: 21px;/);
