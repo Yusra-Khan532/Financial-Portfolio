@@ -1,0 +1,41 @@
+/* Task #787: FinLit's data stories (datastory/DataStory.tsx). Every class starts with dst- so nothing else changes; colours, corners and sizes
+   come from the shared tokens, so light and dark follow the site's theme. One reading column; tables scroll inside their own box on a phone. */
+.dst { padding-bottom: 32px; --ui-fs-h2: var(--fs-20); --dst-bar: var(--gain); }   /* the site's green, light and dark */
+.dst-crumbs { display: flex; gap: 8px; align-items: center; margin: 16px 0 12px; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.dst-crumbs a { color: var(--muted); }
+.dst-art, .dst-empty { max-width: 860px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.dst-art h2 { margin: 12px 0 4px; }
+.dst-art section > p + p { margin-top: 10px; }
+.dst-art section > h2 + p, .dst-art section > h2 + .dst-kpis, .dst-art section > h2 + .dst-scroll { margin-top: 8px; }
+.dst-art p { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); color: var(--text); overflow-wrap: anywhere; }
+.dst-kicker { display: block; font: var(--ui-fw-semibold) var(--fs-12)/var(--lh-12) var(--font-sans, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.dst-h1 { margin: 0; }
+.dst-art .dst-lede { font-size: var(--fs-18); line-height: var(--lh-18); color: var(--muted); }
+.dst-art .dst-by { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.dst-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 6px; }
+.dst-kpi { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.dst-kpi span { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.dst-kpi b { font: var(--ui-fw-semibold) var(--fs-24)/var(--lh-24) var(--font-serif, "Source Serif 4", Georgia, serif); color: var(--text); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .dst-kpis { grid-template-columns: minmax(0, 1fr); } .dst-art, .dst-empty { padding: 16px; } }
+.dst-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.dst-table { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: var(--lh-14); }
+.dst .dst-table th, .dst .dst-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; white-space: nowrap; }   /* cells centred: the site's table style (finlit-premium.css) */
+.dst-table thead th { font-weight: var(--ui-fw-semibold); color: var(--muted); font-size: var(--fs-12); line-height: var(--lh-12); }
+.dst-table tbody th, .dst-table tfoot th { font-weight: var(--ui-fw-semibold); color: var(--text); white-space: normal; min-width: 150px; }
+.dst-table tfoot th, .dst-table tfoot td { border-bottom: 0; border-top: 2px solid var(--border); }
+.dst .dst-table .dst-n { font-variant-numeric: tabular-nums; }
+.dst-cap { caption-side: top; text-align: left; padding: 0 0 8px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.dst-small { display: block; font-weight: 400; color: var(--muted); font-size: var(--fs-12); }
+.dst-muted th, .dst-muted td { color: var(--muted); }
+.dst-share { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.dst-bar { display: inline-block; width: 96px; height: 8px; border-radius: var(--ui-r-mark); background: color-mix(in srgb, var(--border) 70%, transparent); overflow: hidden; }
+.dst-bar span { display: block; height: 100%; background: var(--dst-bar); border-radius: var(--ui-r-mark); }
+.dst-src { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: var(--fs-14); line-height: var(--lh-14); }
+.dst-links { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.dst-art .dst-disc, .dst-disc { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.dst-note { color: var(--muted); }
+.dst-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.dst-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); color: var(--text); text-decoration: none; }
+.dst-card:hover { border-color: color-mix(in srgb, var(--gold) 50%, var(--border)); }
+.dst-card b { font: var(--ui-fw-semibold) var(--fs-20)/var(--lh-20) var(--font-serif, "Source Serif 4", Georgia, serif); }
+.dst-card span:not(.dst-kicker), .dst-card small { color: var(--muted); font-size: var(--fs-14); line-height: var(--lh-14); }

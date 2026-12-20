@@ -165,3 +165,32 @@ def test_a_missing_adjustment_before_a_split_uses_the_inferred_factor_and_an_unk
 def test_no_split_after_any_dividend_leaves_every_figure_as_it_was():
     payload = {"dividend": [{"date": "05-Jun-2026", "amount": 5.5, "adj_amount": 5.5, "subject": "Final Dividend"}, {"date": "14-Aug-2025", "amount": 10, "adj_amount": 5, "subject": "Dividend"}]}
     assert [x["adjustedAmount"] for x in events.corporate_actions(payload, [{"date": "01-Jan-2020", "subject": "Stock split", "ratio": "2:1"}]) if x["type"].endswith("dividend")] == [5.5, 5]
+
+
+def test_bonus_and_split_factors_task_836():
+    """Task #836 (found by the L9 data checks, task #675): a 1:1 bonus doubles the share count (factor 2); it was read like a split, as 1, so a dividend
+    before it with FinEdge's adjustment missing kept its full amount. A bonus 'a:b' whose two readings differ (FinEdge writes them either way round)
+    is not decided from the ratio alone. Made-up actions only."""
+    f = events._ratio_factor
+    assert [f("1:1", "bonus"), f("2:2", "bonus")] == [2.0, 2.0]
+    assert [f("2:1", "bonus"), f("1:2", "bonus"), f("3:2", "bonus")] == [None, None, None]          # 3 or 1.5, 1.5 or 3, 2.5 or 1.67: not known
+    assert [f("2:1"), f("1:2"), f("3:2"), f("10:2"), f("2-for-1", "split")] == [2.0, 2.0, 1.5, 5.0, 2.0]
+    assert [f(None, "bonus"), f("nil", "bonus"), f("0:1", "bonus")] == [None, None, None]
+
+
+def test_a_missing_adjustment_before_a_bonus_task_836():
+    one = {"dividend": [{"date": "06-Nov-2025", "amount": 4.0, "adj_amount": 0, "subject": "Interim Dividend"}]}
+    a = {x["date"]: x for x in events.corporate_actions(one, [{"date": "24-Aug-2026", "subject": "Bonus issue", "ratio": "1:1"}])}
+    assert a["2025-11-06"]["adjustedAmount"] == 2.0                    # 4.0 / 2 (it was 4.0: the bonus read as factor 1)
+    # an ambiguous bonus ratio takes FinEdge's own adjustment of an earlier dividend (3 here: 9.0 -> 3.0), so the missing one is 6.0 / 3
+    two = {"dividend": [{"date": "06-Nov-2025", "amount": 6.0, "adj_amount": 0, "subject": "Interim Dividend"},
+                        {"date": "05-Aug-2025", "amount": 9.0, "adj_amount": 3.0, "subject": "Final Dividend"}]}
+    b = {x["date"]: x for x in events.corporate_actions(two, [{"date": "24-Aug-2026", "subject": "Bonus issue", "ratio": "2:1"}])}
+    assert b["2025-11-06"]["adjustedAmount"] == 2.0 and b["2025-08-05"]["adjustedAmount"] == 3.0
+    # ambiguous and nothing to learn from: left alone, never guessed
+    c = {x["date"]: x for x in events.corporate_actions(one, [{"date": "24-Aug-2026", "subject": "Bonus issue", "ratio": "1:2"}])}
+    assert c["2025-11-06"]["adjustedAmount"] == 0
+    # a bonus and a split after the dividend: the product (2 x 5)
+    d = {x["date"]: x for x in events.corporate_actions(one, [{"date": "24-Aug-2026", "subject": "Bonus issue", "ratio": "1:1"},
+                                                              {"date": "01-Mar-2026", "subject": "Stock split", "ratio": "10:2"}])}
+    assert d["2025-11-06"]["adjustedAmount"] == 0.4
