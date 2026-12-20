@@ -1215,6 +1215,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
+    p_mb = sub.add_parser("member-brief", help="weekday mornings: each member's brief of what was filed and published about the companies they hold and follow, and trend alerts on holdings (task #831; finlit/brief/)")
+    p_mb.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
     p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows; UPI recorded as refused (task #826; finlit/altdata/)")
     p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi"), help="only this family (repeatable)")
     sub.add_parser("learn-tell-me", help="nightly, after learn-docs: tells each member, once, what changed in the Learn docs, companies and topics they follow (task #845, plan C4; finlit/learn/tellme.py)")
@@ -2371,6 +2373,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 from .jobs.reasons import PARTIAL_EXIT
                 log.warning("read-filings: %s", res.get("why"))
                 return PARTIAL_EXIT
+            return 0
+        if args.cmd == "member-brief":
+            from .brief import job as brief_job
+            from .mf import record_run
+            res = await brief_job.run(store, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
             return 0
         if args.cmd == "alt-data":
             from .altdata import job as alt_job
