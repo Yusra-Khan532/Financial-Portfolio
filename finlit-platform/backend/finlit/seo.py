@@ -1210,7 +1210,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article"), body, "index", title)
 
 
-def render_term(base: str, term_id: str) -> Optional[Rendered]:
+def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = None) -> Optional[Rendered]:
+    """`examples`: the term's "Example from listed companies" (task #786, finlit/glossary_examples.for_term), or None when it has none."""
     t = TERMS.get(term_id)
     if not t:
         return None
@@ -1225,6 +1226,9 @@ def render_term(base: str, term_id: str) -> Optional[Rendered]:
     paras = [meaning] + ([f"Why it matters: {t['why']}"] if t.get("why") else []) + ([f"How to use it: {t['how']}"] if t.get("how") else []) + ([f"Formula: {t['formula']}"] if t.get("formula") else [])
     paras += [f"How FinLit measures it: {t['finlit']}"] if t.get("finlit") else []     # task #665: the parts the term's card shows people, for crawlers too
     lead, used = _term_parts(t)
+    shown, co_links = term_examples(examples)
+    lead += shown
+    used = used + co_links
     if lead:   # the note still ends the term's own text (task #687)
         lead += f"<p>{_e(TERM_NOTE)}</p>"
     return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"),
@@ -1252,6 +1256,26 @@ def _term_parts(t: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
         out += ("<h2>Worked example</h2><ol>" + "".join(f"<li>{_e(x.replace('**', ''))}</li>" for x in t["example"]) + "</ol>"
                 f"<p>{_e(TERM_EXAMPLE_NOTE)}</p>")
     return out, tuple(used)
+
+
+def term_examples(answer: Optional[Dict[str, Any]]) -> Tuple[str, Tuple[str, ...]]:
+    """Task #786: a term's "Example from listed companies" as crawler text, in the words the React term page shows (GlossExamples.tsx draws the
+    same answer from GET /api/glossary/{term}/examples). Nothing when the term has no example (a figure missing means no example, never a guess)."""
+    exs = (answer or {}).get("examples") or []
+    if not exs:
+        return "", ()
+    day = say_day(_day(answer.get("asOf"))) if answer.get("asOf") else ""   # type: ignore[union-attr]
+    out = f"<h2>{_e(answer['title'])}</h2>" + f"<p>{_e(f'Worked out on {day} from figures FinLit stores. ' if day else 'Worked out from figures FinLit stores. ')}{_e(answer['rule'])}</p>"  # type: ignore[index]
+    links = []
+    for x in exs:
+        href = f"/stocks/{x['symbol']}"
+        out += (f"<h3>{_e(x['name'])} ({_e(x['symbol'])}), {_e(x['sector'])}</h3><ul>"
+                + "".join(f"<li>{_e(i['label'])}: {_e(i['value'])}</li>" for i in x["inputs"]) + "</ul>"
+                + f"<p>Working: {_e(x['working'])}</p><p>{_e(x['sentence'])} Source: {_e(x['source'])} "
+                + f'<a href="{_e(href)}">{_e(x["name"])} share price, financials and results</a></p>')
+        links.append(href)
+    out += f"<p>{_e(answer['note'])}</p>"   # type: ignore[index]
+    return out, tuple(links)
 
 
 JOURNAL_DISCLAIMER = ("Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. "

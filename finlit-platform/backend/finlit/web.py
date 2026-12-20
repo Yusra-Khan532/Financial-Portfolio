@@ -234,7 +234,9 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         head, _, value = p.rpartition("/")
         if head in seo.LOOKUP_PREFIXES:  # task #662: an ETF, an IPO, a sector, an investor, a timeline, FinLit Prism, a posted article
             return await looked_up(request, base, head, value)
-        return seo.render_term(base, p.split("/", 1)[1]) or seo.not_found(base)
+        tid = p.split("/", 1)[1]
+        from . import glossary_examples   # task #786: a ratio term's worked example on two listed companies' stored figures (None: no example)
+        return seo.render_term(base, tid, await glossary_examples.for_term(request.app, tid) if tid in seo.TERMS else None) or seo.not_found(base)
 
     async def rendered(request: Request, path: str) -> Optional[seo.Rendered]:
         """This address's head and content; the 404 version for an address that does not exist; None when a lookup failed (the plain shell is served).
