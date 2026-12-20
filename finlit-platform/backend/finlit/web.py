@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import mimetypes
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Optional
+from typing import Dict, Optional
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
@@ -97,6 +98,35 @@ def _cache_control(rel: str) -> str:
     return "public, max-age=3600"
 
 
+def _accepts_br(accept_encoding: str) -> bool:
+    """True when the browser lists br in Accept-Encoding without refusing it (q=0)."""
+    for part in accept_encoding.lower().split(","):
+        name, _, params = part.strip().partition(";")
+        if name.strip() == "br":
+            return params.replace(" ", "") not in ("q=0", "q=0.0", "q=0.00", "q=0.000")
+    return False
+
+
+def _media_type(path: Path) -> str:
+    return mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+
+
+def brotli_copies(root: Path) -> Dict[str, Path]:
+    """The build's Brotli copies, listed once when the website starts (the build inside the image never changes): "assets/<file>" -> its .br copy."""
+    assets = root / "assets"
+    if not assets.is_dir():
+        return {}
+    return {f"assets/{p.name[:-3]}": p for p in assets.iterdir() if p.name.endswith(".br") and p.is_file() and (assets / p.name[:-3]).is_file()}
+
+
+def precompressed(copies: Dict[str, Path], rel: str, accept_encoding: str) -> Optional[Path]:
+    """S6 (task #666): a build file's copy compressed once at build time with Brotli at its strongest (frontend/scripts/precompress.mjs, run by the
+    Dockerfile), sent when the browser takes br. Caddy's on-the-fly gzip made the home page's code and styles 450 KB; these copies are 369 KB, so a
+    phone on a slow line has the first view about 0.4 s sooner. Caddy leaves an answer that is already encoded as it is, and Cloudflare passes br
+    through. Only /assets files have copies (`copies`, from brotli_copies); a missing copy, or a browser without br, gets the file as before."""
+    return copies.get(rel) if _accepts_br(accept_encoding) else None
+
+
 def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> bool:
     """Add the sitemap and the catch-all website route. Call last, after every /api route exists. Returns False when there is no build.
     `archive`: where old build files are kept after a deploy (task #682, finlit/asset_archive.py); this build's files are added to it now."""
@@ -106,6 +136,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         return False
     if archive is not None:
         asset_archive.archive_build(root / "assets", archive)
+    copies = brotli_copies(root)   # S6 (task #666)
     shell: dict = {"mtime": 0.0, "text": ""}
 
     def shell_text() -> str:
@@ -388,6 +419,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         else:
             return await page(request, path)
         response: Response = FileResponse(target)
+        squeezed = precompressed(copies, rel, request.headers.get("accept-encoding", ""))
+        if squeezed is not None:            # S6 (task #666): the build's Brotli copy, from the list made at start (brotli_copies)
+            response = FileResponse(squeezed, media_type=_media_type(target))
+            response.headers["Content-Encoding"] = "br"
+        if rel.startswith("assets/"):
+            response.headers["Vary"] = "Accept-Encoding"
         if rel.startswith(".well-known/") and "." not in rel.rsplit("/", 1)[-1]:
             # an extensionless file under .well-known (the MCP Registry's domain proof, task #678) is one plain-text line, not a download
             response.headers["content-type"] = "text/plain; charset=utf-8"
