@@ -36,7 +36,7 @@
     "key": "ippb",
     "name": "India Post Payments Bank Limited",
     "cin": "U74999DL2016GOI304561",
-    "basic_industry": "Payments Bank",
+    "basic_industry": "Public Sector Bank",
     "ownership": [
      "government"
     ],
@@ -52,7 +52,7 @@
     "key": "kagb",
     "name": "Karnataka Grameena Bank",
     "cin": null,
-    "basic_industry": "Regional Rural Bank",
+    "basic_industry": "Public Sector Bank",
     "ownership": [
      "government"
     ],
@@ -68,7 +68,7 @@
     "key": "tngb",
     "name": "Tamil Nadu Grama Bank",
     "cin": null,
-    "basic_industry": "Regional Rural Bank",
+    "basic_industry": "Public Sector Bank",
     "ownership": [
      "government"
     ],
