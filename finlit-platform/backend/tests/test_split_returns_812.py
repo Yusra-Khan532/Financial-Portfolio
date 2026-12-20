@@ -47,3 +47,19 @@ def test_a_bonus_factor_counts_the_new_shares():
 def test_an_ordinary_series_is_unchanged():
     h = _series(366, 100.0, 120.0, 200)
     assert _r(returns.trailing_returns(h, []), "1Y")["price"] == 20.0 and returns.breaks([date(2026, 1, 1)], [1.0], []) == []
+
+
+def test_a_run_of_daily_lower_limit_falls_is_a_real_fall_not_a_split():
+    """Task #789 (Indo Thai Securities, 18 Dec 2026): its -93.6% was a real fall, day after day at the lower price limit, not a split. No single
+    day halves the price, so there is no break to explain: the return is shown as it is, with no "Not shown" reason and no split factor applied."""
+    start = date(2025, 12, 17)
+    days = 366
+    fall_from, falls = 300, 26                               # 26 sessions in a row at a 10% lower limit: 0.9 ** 26 = 0.0646, about -93.5%
+    c = [1000.0 * (0.9 ** min(max(i - fall_from, 0), falls)) for i in range(days)]
+    h = {"t": [(start + timedelta(days=i)).isoformat() for i in range(days)], "c": c}
+    d = [start + timedelta(days=i) for i in range(days)]
+    assert returns.breaks(d, c, []) == []                    # every day's fall is 10%, far from the half that marks a break
+    assert returns.breaks(d, c, [{"date": d[310].isoformat(), "type": "split", "ratio": "10:1"}]) == []   # a split on record changes nothing
+    one = _r(returns.trailing_returns(h, []), "1Y")
+    assert one["price"] == round((0.9 ** falls - 1) * 100, 2) and not one.get("why")
+    assert -94 < one["price"] < -93
