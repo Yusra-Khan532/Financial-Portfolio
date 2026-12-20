@@ -193,24 +193,6 @@ is shown; 12 of the 26 Iris prompts were not passed on 6 Dec (7 pass, 9 partial,
   ago, and what changed".
 - **D7. Proof you can open**: every figure opens the filing page with the line highlighted; every answer can be replayed on the same data.
 - **D8. Hindi and reader levels**, charts drawn from data in answers, voice later.
-  *Reader levels, built (task #819, 18 Dec 2026)*: Simple, Standard and Detailed on every Learn document and under every FinLit AI answer, made by
-  code from the same text with FinLit's own Glossary (1,261 terms), no model and no new data. Simple shows each section's one-line answer and the
-  plain meaning of every term it uses, with the full section one tap away. Standard is the page as written. Detailed adds each term's formula
-  and why it matters. Under an answer, "Words in this answer" lists the Glossary terms it uses: folded at Standard, open at Simple and Detailed.
-  The terms are found as the analysts marked them (kd-term), then by the Glossary's names, the name without its bracket and its acronym (ROCE,
-  P/E); single everyday words ("low", "price", "debt") are never explained. The reader's choice is kept in their own browser. No migration.
-  *Hindi, planned, not built (no outside model; it starts once F6's free runner route has passed its first live weeks)*:
-  1. *Model*: an open translation model run on the free runners through the offload contract, never on our server and never an outside API.
-     First choice: IndicTrans2 English to Hindi (AI4Bharat; licence to be confirmed on the model card as MIT before use), on CPU like F6.
-  2. *What*: only checked English text: each Learn document's sections, the own writer's kept answers, the Glossary's meanings and the site's own
-     labels (the labels and B3's answer-card templates written once by hand in both languages, not by a model). Never a member's data.
-  3. *Figures by code*: every number, amount, percentage, date, company name and ticker is replaced by a placeholder before translation and
-     put back after; a check like B4 holds any Hindi text whose figures differ from the English. Terms stay in English with their Hindi meaning
-     beside them, as Indian finance writing does.
-  4. *Quality*: back-translation overlap on every text, and the team's reviewers on a sample of each document family; a family is shown in
-     Hindi only after its sample passes. Until then the Hindi switch shows the English page with a note.
-  5. *Storage*: a table of Hindi texts by document, section and English text hash (migration 299, kept for it), so a section is translated again
-     only when its English changes.
 - **D10. The AI comes to you**: a morning brief per member (new filings, results and policy moves touching their holdings and follows, each with
   its figure and source) and alerts when a holding's measure breaks its own trend or a company reports outside what it said it would; describe only.
 - **D11. Questions without a meter**: once most answers cost nothing (B3, B6), every plan can ask far more than Multibagg's plan limits allow.
@@ -339,10 +321,9 @@ asked for again on the task when a measurement shows it is needed.
   nightly drill `ai-never-dead-end` (every engine off in-process, no API cost; 40 of 40 answered, peak 185 MB). Open: the live check and the first
   week's counts; plugging the B3 answer cards into `ladder.card_hook` when B3 lands
 - [ ] C0 the filing feed after FinEdge: built (task #773): the job `filing-feed-check` counts each day's announcements from FinEdge, the FinLit Data platform and FinLit's store, filing by filing, every evening hour (`/api/jobs/filing-feed`, the scorecard's Filing feed row), with the verdict on switching Announcements. Open: the first live counts (evening of 18 Dec); the team's switch in Console > Data source when the verdict says complete; the gap fill from the exchanges' archives if it says short
-- [ ] D8 reader levels: built (task #819): Simple / Standard / Detailed on every Learn document and under every FinLit AI answer, by code from
-  the same text with FinLit's Glossary (no model, no migration; the reader's choice kept in their browser). Hindi planned under D8 (an open
-  translation model on the free runners after F6, figures protected by code, reviewers' sample per family, migration 299 kept for it). Open: the
-  live check in all four views; Hindi after F6's first live weeks
+- [ ] D4 the connection map: built (task #811): company, industry, raw material, customer group, policy and indicator links from the classification
+  and each company's own filing pages by a fixed lexicon (two pages, with sentences and pages), nightly, no model (`/api/connections`, migration
+  296). Open: a FinLit AI tool over it for second-order and holdings questions; more terms
 - [ ] B1b our question vector live (F4 part 2): built (task #808): the document search uses our own bge-small question vector when there is no
   Perplexity key or the question-vector mode is local, under the memory switch OWN_QUERY_VECTORS (82 MB a worker, 3.8 ms a question, measured).
   Open: the switch on once the memory allows (one shared process after the bigger server); the mode to local at an equal weekly page hit
@@ -387,7 +368,12 @@ asked for again on the task when a measurement shows it is needed.
   sub-industries), ranked by value in `docs/learn-deep/A3-RANKING.md` (odd ranks one session, even the other). Task #776: the fact builder,
   the nightly live figures and the audit work at every level (`finlit/learn/groups.py`; a sub-industry no longer reads its parent's figures)
 - [ ] B7 never a dead end (task #771)
-- [ ] A11 every aspect at every level (the team's suggestion)
+- [ ] A11 every aspect at every level (the team's suggestion of 18 Dec): built (task #777): `finlit/learn/aspects.py`, 42 aspects in 9 groups,
+  3 level-only aspects (macro, sector, sub-industry) and the industry's own measures, the 57 industries in 30 families (each with its KPIs and
+  the aspects that do not apply, with the reason); each deep report carries `aspects`, the audit refuses one left out and the method lists
+  every one not covered with its reason (B7: never a dead end); coverage per document on the scorecard. The 5 pilots re-checked and filled:
+  Banks 60.5%, Pharma 67.4%, IT - Software 75.6%, Cement 76.2%, Automobiles 79.1% covered, the rest "no data yet" with the reason (cash flow,
+  capex, BRSR, insider trades A10, KPIs A2). Open: the live check; raising coverage as A2, A6, A9 and A10 bring their data
 - [ ] A12 unlisted companies in every deep document, FinLit AI and the search (the owner, 18 Dec): A12b part 1 built (task #791, part of #790):
   migration 292 (`unlisted_company`, `unlisted_figure`, `unlisted_flag`, `unlisted_industry_total`, `unlisted_source`; a figure without link on its family's hosts, exact
   quote, period, value and unit is refused, and so is any price-based measure; a stored figure is never changed in place; a new newest period or
@@ -412,4 +398,5 @@ asked for again on the task when a measurement shows it is needed.
   words, the highest and lowest row of each figure as printed, never a total row, never across a column of mixed units; "Ask FinLit AI about
   this table" where the plan has FinLit AI); "Check what you read": 3 to 5 questions from the doc's own tables and terms, answered in place with
   the reason and the section to read, the best score kept on this device. Open: the live check (the team)
-- [ ] D2, D3, D5, A4, C3, C4, B5, D4, D6, D7, D8, D10, B6, D11
+- [ ] D2, D3, D5, A4, C3, B5, D4, D6, D7, D8, D10, B6, D11
+- [ ] C4 "Since you last read" and "tell me when": built (task #845, migration 306, docs/finlit-ai/TELL-ME.md): every Learn doc tells a signed-in member which sections were rewritten or added since they last read it (by section version, `doc_read`) and how many What changed lines came since, each section a jump; "tell me when" a doc they follow changes, or a company or a topic is named in a Learn update (`learn_watch`, the hub's For you card), told once a night in one bell item by the `learn-tell-me` job after each learn-docs run. Measured: 1,000 members against 2,000 lines in 3.4 s, 113 MB

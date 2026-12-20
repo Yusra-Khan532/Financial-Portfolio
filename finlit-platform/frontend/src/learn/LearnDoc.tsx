@@ -9,6 +9,7 @@ import { useDocTitle } from "../lib/title";
 import { Icon } from "../lib/icons";
 import { LiveBlock } from "./LiveBlock";
 import { PeerFilters } from "./PeerFilters";
+import { SinceLine } from "./TellMe";
 import { HUB, PLAN_NAME, askAi, cleanHtml, follow, isGone, runs, sortTable, useLearnDoc, type DocPayload, type DocSection } from "./learnApi";
 import "../styles/learn640.css";
 import { LevelSwitch, SectionWords, useReaderLevel } from "../components/ReaderWords";
@@ -149,12 +150,13 @@ export function DocView({ doc }: { doc: DocPayload }) {
         <span>{doc.reading.minutes} min read · {doc.reading.sections} sections</span>
         <span className="lk-acts">
           <button type="button" className="lk-btn lk-btn-2" aria-pressed={skim} onClick={() => setSkim((x) => !x)} title="Show only the one-line answer that opens each section">Answers only · {doc.reading.answers_minutes} min</button>
-          <button type="button" className="lk-btn lk-btn-2" aria-pressed={following} disabled={busy} onClick={toggleFollow}><Icon name="bell" size={16} />{following ? "Following" : "Follow"}</button>
+          <button type="button" className="lk-btn lk-btn-2" aria-pressed={following} disabled={busy} onClick={toggleFollow} title="Tell me when this doc changes (one bell item a night)"><Icon name="bell" size={16} />{following ? "Following" : "Follow"}</button>
           {doc.ai_on ? <button type="button" className="lk-btn" onClick={() => askAi()}><Icon name="sparkle" size={16} />Ask FinLit AI</button>
             : <Link className="lk-btn lk-btn-2" to="/plans" title="FinLit AI comes with paid plans">FinLit AI comes with paid plans</Link>}
         </span>
       </div>
       <LevelSwitch level={level} onChange={setLevel} />
+      <SinceLine since={doc.since} jump={jump} />
       <TermsPanel terms={terms} />
       <p className="lk-legend"><span className="lk-acc lk-acc-free">Free</span> for everyone <span className="lk-acc lk-acc-gold">Gold</span> detail on Gold and up
         <span className="lk-acc lk-acc-plat">Platinum</span> Sector Pulse and Rotation detail <span className="lk-viewas">Viewing as: <b>{PLAN_NAME[doc.plan]}</b></span></p>
