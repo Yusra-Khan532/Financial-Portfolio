@@ -146,7 +146,7 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
 | Rung | What answers | When |
 |---|---|---|
 | 1 `engine` | the engine the Console's switch chose | always first |
-| 2 `standin` / `retry` | the next engine of the fallback order (`ask/engine.py` `answer()`); with no stand-in, a passing fault (busy, connection, timeout, 5xx) is asked once more on the same engine after 1.5 s | a provider error, a refusal with no text, an empty answer, a deadline with no text, and a failure **after the first words** (the half answer is cleared with `replace ""` and the stand-in writes it whole). Nothing new starts after 50 s (`STANDIN_BY`) |
+| 2 `standin` / `retry` | the next engine of the fallback order (`ask/engine.py` `answer()`); with no stand-in, a passing fault (busy, connection, timeout, 5xx) is asked once more on the same engine after 1.5 s | a provider error, a refusal with no text, an empty answer, a deadline with no text, a reply that is **only a working note, a plan or a timeout message** (task #866, reason `working_note`), and a failure **after the first words** (the half answer is cleared with `replace ""` and the stand-in writes it whole). Nothing new starts after 50 s (`STANDIN_BY`) |
 | 3 `data` | an answer **without any model** from FinLit's own data: the B3 answer cards when they are in (`ladder.card_hook`), else the figures this answer already read (company cards: name, sector, price, 52-week range, key figures with their periods, returns, FinLit Prism on a plan that has it; FinLit Learn pieces with their cite and link), else quick reads made now (the companies named, Learn's pieces on the question's words; no outside API), all within 12 s | every engine failed, or rung 2 had no time |
 | 3 `own` | **our own writer's kept answer** (task #814 part 2, FinLit AI plan F6): the answer the free runner's model wrote last night to this very question (word for word once case, spaces and punctuation are set aside; never a near question), every figure traced to FinLit's data read as the Free plan sees it, checked for advice again when served; it ends with `engine: "finlit-own"`, `fallback: "own"` and the label "Written by FinLit's own model from FinLit's data · every figure checked" | after the B3 cards, before the figures; **only once its gate is open** (14 straight days scored by the drill at least equal to outside mode on at least 20 questions, `ownwriter.live_ready`) and for an answer kept within 36 hours; the gate and the answers are read at most every 10 minutes |
 | 4 `have` | "what FinLit has on this": FinLit holds no figure that answers it, why that can be, nothing guessed, and the FinLit pages with the nearest figures (the companies named, the pages the question's words point to, Learn) | rung 3 found nothing to show |
@@ -179,6 +179,29 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
   "Ask again"; an answer from FinLit's data carries the line "From FinLit's data · no written answer". The Prism card summary shows a fallback as its
   card's own summary with the reason (never "Written by FinLit AI").
 - Tests: `backend/tests/test_ask_771.py` (every gap), `frontend/src/components/AssistantNeverDeadEnd771.test.tsx`.
+
+### Never a working note or planning text (task #866, 20 Dec 2026)
+
+Seen in the owner's Multibagg and FinLit member run of 20 Dec 2026 (M6): Q5 and Q6 ended with only a note the model wrote to itself ("SBI's
+presentation search timed out"), and Q3 kept planning text in the answer ("One last web search ..."). `backend/finlit/ask/notes.py` (pure, no
+model) sorts each sentence into a **note** (a plan of a retrieval step: "Let me search ...", "I'll now check ...", "One last web search ...",
+"Searching the filings..."; or a tool's timeout or failure: "... search timed out", "the PDF link returned nothing"), **narration** (the model
+telling its own past steps: "I found ...", "I couldn't find ...") or substance. Answer framing such as "Let's look at three ratios" or "Let me
+explain" is kept, and so is a market fact ("NSE's website timed out on 24 Feb 2021"); table rows, "Sources:" lines and FinLit's own markers are
+never touched.
+
+- **Only a note** (`only_note`: a note or narration, and fewer than 12 words of substance, or fewer than 25 with no figure): `engine.no_answer`
+  returns `working_note`, so the reply is a dead end and falls down the ladder like an empty answer: the stand-in engine, then FinLit's own data
+  (the B3 cards, the figures read), then "what FinLit has on this". Its words are cleared from the panel. A growth or not-disclosed rewrite that
+  is only a note keeps the first answer.
+- **A plan in a whole answer** (`cut`): the note sentences are cut, the rest of each line kept in order, and the answer replaced (`replace`).
+  Counted apart in `ask:failed:<day>` as `notes_cut` (sentences) and `notes_cut_answers`, without raising `total` (not a failure).
+- **The drill** counts drill answers that still hold a note (`workingNotes`, target 0; one that is only a note is rung `none`). The **Answer
+  check** takes 50 points off an answer that holds one ("holds a working note or planning text").
+- **The scorecard's Unanswered row** shows "Working notes (target 0 shown)": replies that fell to the next rung, sentences cut, and the drill's
+  count (`numbers.workingNotes`); a drill answer that still held a note makes the row `short`.
+- Tests: `backend/tests/test_working_notes_866.py` (the M6 replies, real answers never taken for notes, the stand-in and FinLit's data
+  answering through `POST /api/ask`, the cut and its count, the drill, the Answer check, the scorecard).
 
 ## AI modes: outside, local or off (task #794, FinLit AI plan F2, docs/finlit-ai/NO-API.md "The switch")
 
@@ -315,11 +338,12 @@ important information in the market." The model is unchanged (the founder's choi
 - **Matching** (`memory.match`, no model). Only for a signed-in Silver or Gold member who remembers (`prefs.aiMemory`) and has a question kept
   between 1 hour and 30 days ago: one cheap read (`memory.has_recent`) decides; anyone else is answered exactly as before. Then the subject is
   worked out once (`api.subject_of`, the same steps as before, reused for the answer) and `memory.topic_of` gives the topic. **Strong:** the same
-  topic key, asked 1 hour to 30 days ago. **Weak:** the same subject (a company, fund, ETF or sector; not "all funds" or "the market") with another
-  intent: the figures block, no "said before". **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
+  topic key, asked 1 hour to 30 days ago. **Another question on the subject** (the same company, fund, ETF or sector with another intent: asked
+  about the price, now about FinLit Prism or EPS) gets **no** since block since task #867 (the owner's member run of 20 Dec 2026: such a line opened
+  answers it had nothing to do with); it is counted as `weak_other_question`. **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
   administrator's "view as", or when the newest question on the subject is under an hour old (the member has just read it). Every miss and hit is
-  counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`) and
-  `ask:memory:hit:<day>` (`strong`, `weak`), kept 120 days.
+  counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`,
+  `weak_other_question`) and `ask:memory:hit:<day>` (`strong`; `weak` before task #867), kept 120 days.
 - **What changed** (`memory.diff`, deterministic): the price before and after (₹ and % change, both dates; a price older than the one compared is
   never a change); FinLit Prism when it moved 1 point or more, a new label, each part that moved 1 point or more, and "FinLit updated the Prism
   formula on …" when both model versions are known and differ (the company card does not carry the version, so this shows only when a tool
@@ -447,6 +471,15 @@ money sits where. Describe only: where the money is and what the companies repor
   the two quarter lenses).
 - Tests: `backend/tests/test_ask_769.py` (the pure parts, and with real Postgres and Redis: the profit and US questions, mentions, two members
   apart, the plan's gate and the empty lists).
+
+## Watchlist companies by name, never by code (task #867, point 3, 20 Dec 2026)
+
+The owner's member run of 20 Dec 2026 saw FinLit AI suggest the member's watchlist companies with one shown as "532124 (a BSE code)": the watchlist
+tool (`get_my_watchlists`) gave the model the bare codes the member saved. Each list now also carries `companies`: every saved code with its
+company's symbol and name from FinLit's company list (`/api/stocks/search-index`, rows `[symbol, name, bse, ready]`, read once an hour through
+`companies.load`; a symbol or a BSE code alike, `companies.codes_from`), and the tool's note says to name each company by its name. A code the list
+does not know is said to be a saved code FinLit could not match. What the member saved (`symbols`) is unchanged. Tests:
+`backend/tests/test_ask_watchlist_names_867.py`.
 
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
@@ -1205,6 +1238,58 @@ not get a card (advice, why, outlook, another country, a filing period, a questi
 bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
 questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
 
+## Answer cards for visitors and the Free plan (task #827, FinLit AI plan E1, 18 Dec 2026)
+
+The B3 cards above, opened to visitors (not signed in) and to the plans without written answers (Free, Mutual Fund + ETF, Equity Portfolio),
+behind a Console switch: **Console > Features, "FinLit AI: answer cards (no model) for visitors ... and the Free plan"** (`ai_cards_open`,
+migration 314, **off** until the team switches it on; administrators can always try it). While it is off, nothing changes: visitors and Free keep
+the listed questions, and written answers stay on the paid plans of 27 Nov either way: this path never calls a model.
+
+- `GET /api/ask/card/open` -> `{"open"}` (the switch; true for administrators; a minute in the browser). The panel asks only when it is open.
+- `POST /api/ask/card` `{question, symbol?}` (`finlit/ask/opencards.py`): the same `cards.card_for` as `/api/ask`, with the visitor's Learn tier
+  (free pieces) or the member's, and company figures read as that visitor or member. Only from FinLit's own pages (Origin); a signed-in member's
+  CSRF token is checked; at most 10 a minute.
+- Limits (the plan's recommended ones): **3 cards a day for a visitor**, counted by a keyed hash of the address, browser and day (`ask:open:v:<day>:<hash>`,
+  kept 2 days; the address itself is never stored); **30 a month for a Free member**, by account (`ask:open:m:<month>:<user id>`, kept 40 days); a
+  member with written answers is not limited here (their cards come through `/api/ask`). Only a card given is counted.
+- No card (the documents and data do not answer it outright), or the limit used: never a dead end. The reply says that written answers are part of
+  the paid plans, gives up to 3 FinLit Learn sections closest to the question (links) and the panel adds the closest listed questions; if the route
+  cannot be reached at all, the panel answers from its listed questions as before.
+- Counted as "computed" and "card" in `ask:served:<day>`, plus `open_card` for the cards given here.
+- The panel (`components/Assistant.tsx`): a visitor's or Free member's own question that no listed answer covers goes to the card first (switch
+  open); the card is drawn like a written answer, with its source chips, its links, the "Answer card" tag and the line of cards left.
+
+## The Answer check and the correctness test without a grader model (task #833, FinLit AI plan F3, rows 13-14 of docs/finlit-ai/NO-API.md)
+
+When no grader model can be asked (no key at all), the Answer check's graded part is given by code (`finlit/ask/graders_local.py`), never left
+out: direct (the first line carries the question's words or a figure), specific (figure lines with a source mark and a date), clear (no
+paragraph-long lead or point, a length in reason), and for the question bank its rules grade from its own code checks. Each such grade says
+`grader: "code"`, so a run graded by code is never mistaken for one graded by a model. The correctness test (task #617) judges a written right
+answer (IndFin-Bench) by its figures, read with Indian units, within the test's own tolerances: all found correct, some partial, none wrong; a
+right answer with no figure stays unjudged.
+
+## FinLit's own reports and KPI facts first (task #868, B3, 20 Dec 2026)
+
+Seen in the owner's member run of 20 Dec 2026 (M6, `docs/finlit-ai/runs/MULTIBAGG-2026-12-20.md`): asked for the combined profit of India's banks,
+FinLit AI said no combined figure exists while FinLit's own Banks report states ₹1,22,534 Cr for the 24 largest (Jul-Sep 2026); CASA, PSU bank
+NPAs, TCS and HCLTech geography and auto market shares ended without figures. The figures were on FinLit; the answer did not reach them first.
+`finlit/ask/ownreports.py`, no model and no outside service:
+
+- **The card of an industry's combined figure** (kind `sums`, from `cards.library_card`, before the doc FAQ and section cards): a question naming
+  one of the five industries with a deep Full report (banks, IT software, automobiles, cement, pharma; by the words people use: "PSU banks",
+  "IT services companies", "carmakers", "drugmakers" ...), a combined-figure word ("combined", "total", "together", "aggregate", "industry-wide")
+  and a measure the Key highlights state (profit, revenue or income, market value, loans and deposits, NPAs) gets that section's one-line answer
+  and the first bullet that states the measure with a rupee figure (NPAs a percentage), the report's own sentences, each with
+  "FinLit Learn: <industry> › Key highlights · <date>" and the link to the Full report. A question naming one company ("Ltd") gets none.
+- **The report read before the model** (`ask/api.py` prepare): a question about one of those industries that asks a combined figure, a peer table
+  ("which", "top", "compare", "fastest", "market share" ...) or one of its KPIs (CASA, GNPA, NNPA, NIM, credit cost, CRAR, attrition, deal wins,
+  geography, BFSI, EBITDA per tonne, volumes, EV share, US generics ...) reads the industry's Learn doc first (`read_finlit_page`, page
+  `learn_docs`: the sections this plan opens, the parts of the Full report that answer it and the KPI table from the companies' filings,
+  `ask/kpis.py`), shown as "Reading FinLit's own industry report", with a note to take sums, peer tables and KPI rows from it, cite the doc,
+  section and date, say which companies a sum covers, and search the web only for what it does not hold. A question naming companies but no
+  industry ("TCS and HCLTech's revenue by geography") counts when it asks a KPI and every company it names is in the same report (the companies
+  each packaged report links to); companies of two industries read no report.
+
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
 With no model key at all, `POST /api/ask` kind "summary" writes the FinLit Prism summary from the card by rules (`finlit/ask/prism_local.py`):
@@ -1288,6 +1373,19 @@ chat, never a test question, never again once answered (`clarified`):
   most 30 a day per member (Redis, fails open). `POST /api/research`, `GET /api/research`, `GET /api/research/{id}`.
 - Measured 18 Dec 2026 on the test data: a RELIANCE company report, 49 of 49 figures traced, 0.05 s.
 - Tests: `backend/tests/test_research_804.py`, `frontend/src/pages/ResearchReports.test.tsx`.
+
+## One document per listed company (task #807, FinLit AI plan A4, 18 Dec 2026)
+
+- `backend/finlit/company_docs.py`, job `company-docs` (docs/JOBS.md): every company with a company page gets its own document, the D5 company
+  report built by code from FinLit's public data **as a visitor** (the site's own routes in the job's process: the same for everyone, so it may be
+  shared and cached), every figure traced (B4), every line through the advice check, **no outside model**. Never-built companies first, then the
+  oldest past 20 hours; resumable.
+- Stored in `company_docs` (migration 271, one row per company, replaced by each rebuild); `GET /api/company-docs/<symbol>` (public, cached an
+  hour; a company without one says so) and `GET /api/company-docs` (how many, the newest, figures traced). The scorecard's coverage row now counts
+  them ("company documents").
+- Measured 18 Dec 2026 (the worker command as its own process, test data): one company, 49 of 49 figures traced, 1.1 s, peak 174 MB.
+- Tests: `backend/tests/test_company_docs_807.py`.
+
 
 ## Charts in answers (task #779, FinLit AI plan D17, 18 Dec 2026)
 
@@ -1380,3 +1478,19 @@ Nothing is ever inferred from questions.
 the member's own kept questions, their subjects and the key lines of the answers (case-insensitive; % and _ are plain characters), says how many
 match and shows the key line that matched under each question. This browser's own list is searched by its questions and by the conversations
 kept here (`lib/askChats`), answers included.
+
+## What an answer names as its source (task #867, points 2 and 4, 20 Dec 2026)
+
+The owner's member run of 20 Dec 2026 saw an answer name its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal name of the
+tool it called. Every answer now goes through `shape.tool_names` with the other mends (after `clean_links` and `plain_words`, whichever engine wrote
+it): each tool's internal name, with or without code marks, becomes the tool's own title (`TOOL_TITLES` in `ask/api.py`, from `tools.BY_NAME`:
+"Portfolio risk", "Company card"). Only snake_case tool names are replaced, so an everyday word is never touched. Tests:
+`backend/tests/test_ask_tool_names_867.py`.
+
+Point 4: the same run saw a source written "UltraTech presentation, via Multibagg". FinLit never takes a text, a table or a figure from a competitor,
+and never cites one. The web search never reads a competitor's site (`tools.COMPETITOR_DOMAINS` as the web search's `blocked_domains`, one fixed
+list, so the tool list stays one cache entry); the answer rules say to cite the company's own filing, an exchange, a regulator or an official source;
+and `shape.competitors` takes a competitor's credit ("via Multibagg", "(Multibagg)", "According to Multibagg, ...") or link out of every answer,
+keeping the source the competitor named ("UltraTech presentation"). To keep another competitor out, add its domain to `COMPETITOR_DOMAINS` and its
+name to `shape.COMPETITOR_NAMES`. Tests: `backend/tests/test_ask_sources_867.py`.
+

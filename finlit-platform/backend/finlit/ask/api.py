@@ -53,7 +53,10 @@ from . import memory   # task #349 PR 2: question memory (stores what was asked;
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
+from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
+from ..learn import tree as learn_tree
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
+from . import notes     # task #866 (FinLit AI B7): never a working note or planning text as an answer
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import cards                # task #767 (plan B3): answer cards without a model
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
@@ -68,6 +71,7 @@ from . import charts as answer_charts   # task #779 (D17): charts from the figur
 from . import facts as member_facts   # task #781 (D18): the facts FinLit AI keeps about the member, in their own words
 from . import actions, clarify     # task #775 (D16): actions from chat (confirmed by the member) and a clarifying question when ambiguous
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
+TOOL_TITLES = {n: t.title for n, t in tools.BY_NAME.items() if getattr(t, "title", None)}   # task #867: written instead of a tool's internal name
 from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
@@ -625,7 +629,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             log.exception("ask: the growth rewrite failed; the checked figure is added under the first answer")
             r2 = {"text": "", "stop": "failed"}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
-        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+        if r2.get("stop") != "end_turn" or engines.no_answer(r2):     # task #866: a rewrite that is only a working note keeps the first answer
             fixed = text + growth.correction(wrong)
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage}
@@ -677,7 +681,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             r2 = {"text": "", "stop": "failed"}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
         extra = [("read_company_document", {"symbol": sym, "document": k}) for k in sorted(kinds_hit)]
-        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+        if r2.get("stop") != "end_turn" or engines.no_answer(r2):     # task #866: a rewrite that is only a working note keeps the first answer
             fixed = text + disclosed.pointer(hits)
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage, "calls": list(result.get("calls") or []) + extra}
@@ -792,6 +796,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             for wn_, wa_ in wreads:
                 asked.append((wn_, wa_))
                 await emit("status", {"text": tools.label(wn_, wa_)})
+            # Task #868: a question about one industry with a deep report that asks its combined figures, a peer table or a KPI reads that industry's
+            # Learn doc first (its Full report's parts and its KPI table), with a note to use it before the web.
+            own = ownreports.preread(question, ownreports.slugs_of(learn_tree.by_slug()), want) if kind == "question" and wn is None else None
+            if own and not (here and here[0] == "learn_docs"):
+                asked.append(own[0])
+                await emit("status", {"text": "Reading FinLit's own industry report"})
             res = await within([tools.run(gw, n, a) for n, a in asked], until) if asked else []
             reads = [(r, x) for r, x in zip(asked, res) if x is not None]          # a read not finished in time is left out
             if len(reads) < len(asked):
@@ -799,6 +809,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             note = routing.note(kinds) + ("\n" + service.stance_note(question) if kind == "question" and service.stance_note(question) else "")   # task #270
             if pnote:                         # task #614: the page the member is on, and the FinLit pages the question points to
                 note = (note + "\n" if note else "") + pnote
+            if own:                           # task #868: FinLit's own report first
+                note = (note + "\n" if note else "") + own[1]
             wnote = world_ai.note(question, body.page) if world_open else ""
             if wnote:                         # Part 20: the desk's tools, its citations and its wording, after the cached prefix
                 note = (note + "\n" if note else "") + wnote
@@ -919,7 +931,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 why = engines.no_answer(result) or "empty"
                 log.warning("ask: %s for %s ended with no text (stop=%s, output tokens=%s)", kind, body.symbol, result.get("stop"),
                             (result.get("usage") or {}).get("output"))
-        if err is not None or why in ("unfit", "declined", "slow", "empty"):
+            elif engines.no_answer(result) == "working_note":
+                # Task #866: every engine's reply was only a working note, a plan or a timeout message: a dead end, so FinLit's own data answers
+                why = "working_note"
+                log.warning("ask: %s for %s ended as a working note only (stop=%s, %s words)", kind, body.symbol, result.get("stop"),
+                            len((result.get("text") or "").split()))
+        if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note"):
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
             try:
@@ -960,9 +977,18 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         level = done_.get("level")
         if result["text"]:                   # task #610: web sources as tidy links (no brackets around them, no tracking parameters), for every answer
             linked = shape.plain_words(shape.clean_links(result["text"]))     # task #628: no "supplied excerpts", one "Sources:" line
+            linked = shape.tool_names(linked, TOOL_TITLES)                     # task #867: a tool's title, never its internal name
+            linked = shape.competitors(linked)                                 # task #867: never a competitor as a source
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
+        if result["text"]:                   # task #866: a plan or a timeout note left in a full answer is cut ("One last web search ...")
+            cleaned, cut_n = notes.cut(result["text"])
+            if cut_n and cleaned:
+                log.info("ask: %d planning or working-note sentences cut from an answer", cut_n)
+                result["text"] = cleaned
+                yield sse("replace", {"text": cleaned})
+                await ladder.count_cut(store.redis, cut_n, checking=checking)
         # Global Desk Part 20 (D121): an answer that read the desk passes the desk's wording checker (profile "desk") or is withheld; one that
         # passes carries D5's fixed label "AI-assisted · not reviewed" (the done event's `label`).
         world_read = world_open and world_ai.used(result["tools"])
