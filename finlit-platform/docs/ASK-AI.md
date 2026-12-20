@@ -169,6 +169,25 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
   card's own summary with the reason (never "Written by FinLit AI").
 - Tests: `backend/tests/test_ask_771.py` (every gap), `frontend/src/components/AssistantNeverDeadEnd771.test.tsx`.
 
+## AI modes: outside, local or off (task #794, FinLit AI plan F2, docs/finlit-ai/NO-API.md "The switch")
+
+- Every feature that can call an outside AI model (the 21 rows of NO-API.md's audit, `finlit/ai_modes.py` `FEATURES`) runs **outside** (today's
+  model, the default), **local** (no outside model) or **off**; one global switch `ai_outside` (feature_flags) forces every feature to local. Set
+  in Console > Data health > FinLit AI modes (`GET/PUT /api/admin/ai-modes`, `PUT /api/admin/ai-modes/outside`); table `ai_feature_modes`
+  (migration 286); read at most once a minute by the web process and by every job.
+- **Local never reaches an outside AI host**, by the network, not by trust: `ai_modes.install()` wraps the transports of both HTTP stacks in the
+  process (`httpx`, FinLit's own clients, and `httpx2`, which the Anthropic and OpenAI SDKs use), and a request to an AI host (Anthropic,
+  OpenAI, Perplexity, Gemini, Groq, SambaNova, OpenRouter, Workers AI ...) is refused before a connection is made unless its feature
+  (`@_ai_feature("<key>")` at the feature's entry, or the ask route) is in outside mode. The refusal is that stack's ConnectError, so every
+  caller handles it as "could not be reached"; refusals are counted per feature (shown in the Console row).
+- FinLit AI (`ask`, `prism_summary`) in local or off mode answers like "no key": B7's rung 3/4 from FinLit's own data, `done.reason` `local_mode`.
+  The re-ranker and the question vector do not even try (fused order, keywords and our vectors).
+- The nightly drill (`ai-never-dead-end`) runs with outside AI off in its process, counts any refused outside call (target 0) and scores each
+  no-model answer with the question bank's own code checks (`bankcheck.fixed`, no model) against the newest outside-mode answers of the same
+  questions from the Answer check (`ask_check_answers`, bank runs): "correctness within 5 points" before a feature switches (scorecard,
+  Unanswered row).
+- Tests: `backend/tests/test_ai_modes_794.py` (the real SDKs refused before connecting), `frontend/src/components/admin/AiModes.test.tsx`.
+
 ## Never an empty or silent answer (task #349)
 
 1. **Out of room.** A request that ends at `max_tokens` before any answer text (the thinking took the room) or in the middle of a tool call is
@@ -1242,6 +1261,35 @@ chat, never a test question, never again once answered (`clarified`):
 - *Which period*: a figure question with "this year" / "last year" (financial year April to March, calendar year, or the last 12 months) or
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
+
+## The connection map (task #811, FinLit AI plan D4, 18 Dec 2026)
+
+- `backend/finlit/connections.py`, job `connection-map` (nightly, light), table `connections` (migration 296): which companies and industries are
+  linked to which **raw materials** (18: crude oil, coal, steel, copper, lithium, APIs ...), **customer groups** (8: Indian Railways, defence,
+  power utilities, US customers, OEMs ...), **policies** (8: repo rate, GST, PLI, import and anti-dumping duties, MSP, US tariffs ...) and
+  **indicators** (8: the rupee, monsoon, inflation, freight, power demand ...), for second-order questions.
+- By rules, no model: company -> industry from FinLit's classification; company -> each term from the company's own filing pages by a fixed
+  lexicon (`connections.TERMS`, whole words), kept when at least two pages name it, with two exact sentences and their document, date and page;
+  industry -> each term when at least two of its companies' filings name it.
+- `GET /api/connections/company/{symbol}`, `GET /api/connections/term/{kind}/{term}` ("which companies' filings name crude oil"),
+  `GET /api/connections/terms` (public: filings and FinLit's classification, the same for everyone). A link says the filings name it, never how
+  much a company depends on it.
+- Measured 18 Dec 2026: about 0.3 ms a filing page (300,000 pages in about 1.4 minutes), the worker process peaking at 157 MB.
+- Open: a FinLit AI tool reading it for "which of my holdings depend on ..." (D1) and second-order answers; more terms from the team.
+- Tests: `backend/tests/test_connections_811.py`.
+
+## Our own question vector in the document search (task #808, FinLit AI B1b = F4 part 2, 18 Dec 2026)
+
+- The company-document search (`ask/passages.py` `search`, the tool `search_documents`) now makes the question's vector with our own model
+  (bge-small, int8, in the image; `learn/search.query_vector`) in place of Perplexity's when there is **no Perplexity key** or the question-vector
+  AI mode is **local** (task #794's switch; before it is deployed, Perplexity stays whenever its key is set), and reads FinLit's own passage
+  vectors (job `own-embed`). Perplexity is then never asked.
+- It follows the server's memory switch `OWN_QUERY_VECTORS` (off by default, as for the Learn search): each website worker that loads the model
+  grows by **82 MB** (measured 18 Dec 2026; a question takes 3.8 ms). With the switch off, the search stays on keywords, as today without a key.
+  One shared process for all workers (about 80 MB once) needs a compose change and waits for the bigger server; the owner switches
+  `OWN_QUERY_VECTORS=on` (in `/opt/finlit/.env.aws`, a quiet-hours restart) once the memory allows.
+- Measured weekly by the retrieval test's `own`, `own-funnel` and `own-reranked` modes beside Perplexity's; the question-vector mode goes local
+  only at an equal page hit. Tests: `backend/tests/test_own_question_vector_808.py`.
 
 ## Our own re-ranker (task #800, FinLit AI plan F4 = B5, 18 Dec 2026)
 

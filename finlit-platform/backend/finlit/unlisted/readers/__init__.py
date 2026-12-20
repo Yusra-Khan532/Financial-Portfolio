@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from ..store import Figure
 
@@ -18,6 +18,7 @@ class Reading:
     figures: List[Figure] = field(default_factory=list)
     unmatched: List[str] = field(default_factory=list)
     listed: List[str] = field(default_factory=list)          # names the source gave for companies FinLit holds as listed (not stored here)
+    totals: List[Tuple[str, Figure]] = field(default_factory=list)   # (industry document, official total) pairs (unlisted_industry_total)
     note: str = ""
     partial: bool = False                                      # part of the source was refused by the reader's checks (the note says what)
     unchanged: bool = False                                    # the source's newest document is the one read last time: nothing new to read
