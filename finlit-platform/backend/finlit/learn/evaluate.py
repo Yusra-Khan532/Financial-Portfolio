@@ -6,7 +6,8 @@ Questions (no model writes them):
   topic         scripts/learn_piece_questions.json: 36 questions in an investor's own words about the five deep reports, each with its answer pieces;
   company-deep  one per company snapshot of the deep reports, and company: 60 company profiles of the other Full reports ("How did X do in its
                 latest quarter?"), chosen by a fixed hash;
-  item          one for each of ITEM_SAMPLE rows of the risk and driver tables, chosen by a fixed hash ("What is the risk from imports for Metals &
+  item          one for each of ITEM_SAMPLE risks and drivers (a row of a pack page's table, or a deep report's <h3> and its text, task #844),
+                chosen by a fixed hash ("What is the risk from imports for Metals &
                 Mining, and who is most exposed?"); its answer is the row itself, every cell of it, so it scores the same whether the row is a
                 piece of its own (since #844) or a row of a whole-table piece (before).
 A question is answered when its answer's own words are inside the pieces returned (the best LIMIT); also counted: the answer in the FIRST piece,
@@ -38,7 +39,8 @@ def key_phrase(text: str) -> str:
 
 
 def item_questions() -> List[Dict[str, Any]]:
-    """One question for each of ITEM_SAMPLE rows of the risk and driver tables, from the docs as published (the same before and after #844)."""
+    """One question for each of ITEM_SAMPLE risks and drivers, from the docs as published: a table row (its cells are the answer) or a deep report's
+    headed item (its paragraphs are the answer)."""
     from . import chunker, content, tree
     rows = []
     for d in tree.phase1():
@@ -50,13 +52,19 @@ def item_questions() -> List[Dict[str, Any]]:
         for sec in doc["sections"]:
             if sec["key"] not in chunker.ITEM_SECTIONS or sec.get("held") or sec.get("writing"):
                 continue
-            for _, html in chunker.parts_of(sec.get("body_html") or ""):
+            parts = chunker.parts_of(sec.get("body_html") or "")
+            for heading, html in parts:
                 got = chunker.item_rows(html)
-                if not got:
-                    continue
-                for name, tr in got[2]:
-                    cells = [chunker._plain(c) for c in re.findall(r"<td[^>]*>([\s\S]*?)</td>", tr, re.I)]
-                    rows.append({"doc": d["doc_id"], "title": doc["title"], "key": sec["key"], "name": name, "cells": [c for c in cells if c]})
+                if got:
+                    for name, tr in got[2]:
+                        cells = [chunker._plain(c) for c in re.findall(r"<td[^>]*>([\s\S]*?)</td>", tr, re.I)]
+                        rows.append({"doc": d["doc_id"], "title": doc["title"], "key": sec["key"], "name": name, "cells": [c for c in cells if c]})
+                elif heading and sum(1 for h, _ in parts if h) >= 2:
+                    # a deep report's risk or driver: an <h3> and its text (one piece per heading, chunker.pieces); its answer is that text,
+                    # paragraph by paragraph, as a row's answer is its cells
+                    paras = [chunker._plain(x) for x in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", html, re.I)]
+                    rows.append({"doc": d["doc_id"], "title": doc["title"], "key": sec["key"], "name": chunker._plain(heading),
+                                 "cells": [x for x in paras if x]})
     rows.sort(key=lambda r: hashlib.md5(f"{r['doc']}|{r['key']}|{r['name']}".encode(), usedforsecurity=False).hexdigest())
     out = []
     for r in rows[:ITEM_SAMPLE]:

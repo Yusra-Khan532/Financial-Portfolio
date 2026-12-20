@@ -659,6 +659,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     _kpis = __import__("finlit.ask.kpis", fromlist=["router"])
     app.include_router(_kpis.router)   # /api/kpis/company/{symbol}, /api/kpis/industry/{key}: industry KPIs from filings (task #763, FinLit AI A2)
     app.include_router(_kpis.admin)    # /api/admin/kpis/coverage: what the doc-kpis job has read (Console)
+    _kpireg = __import__("finlit.kpireg.service", fromlist=["router"])
+    app.include_router(_kpireg.router)  # /api/kpi-registry: the Industry KPI registry and its per-company tables (task #887, public)
     app.include_router(__import__("finlit.glossary_examples", fromlist=["router"]).router)   # /api/glossary/{term}/examples: task #786, the term page's company examples
     app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
     app.include_router(__import__("finlit.seasonality", fromlist=["router"]).router)   # /api/markets/seasonality, /cycles (task #621, pack 03)
@@ -1274,6 +1276,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.finedge_capture_api", fromlist=["router"]).router)   # /api/admin/finedge-capture and /api/jobs/finedge-capture: the FinEdge capture's progress
     app.include_router(__import__("finlit.data_source_api", fromlist=["router"]).router)   # /api/admin/data-source: Console > Data source (Part 13)
     app.include_router(__import__("finlit.dochistory", fromlist=["router"]).router)   # GET /api/jobs/doc-history: FinLit AI's filing history, counts (task #560)
+    app.include_router(__import__("finlit.schemes", fromlist=["router"]).router)   # GET /api/schemes: government schemes from official releases (task #825, plan A6)
     app.include_router(__import__("finlit.filingday", fromlist=["router"]).router)   # GET /api/jobs/filing-day: filing-day updates, measured minutes (task #768)
     app.include_router(__import__("finlit.filingfeed", fromlist=["router"]).router)   # GET /api/jobs/filing-feed: the filing feed after FinEdge (task #773)
     app.include_router(__import__("finlit.ask.irisjob", fromlist=["router"]).router)   # GET /api/jobs/ai-h2h-check: the head-to-head set's verdicts (task #566)

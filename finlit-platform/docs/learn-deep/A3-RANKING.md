@@ -46,47 +46,47 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 40 | even | `A-I-capital-goods--electrical-equipment` | Electrical Equipment | industry | 137 | 15,86,178 |  |
 | 41 | odd | `A-I-automobile-and-auto-components--auto-components` | Auto Components | industry | 184 | 15,35,302 | deep |
 | 42 | even | `A-I-consumer-services--retailing` | Retailing | industry | 87 | 15,03,662 |  |
-| 43 | odd | `A-S-chemicals` | Chemicals | sector | 340 | 14,43,087 |  |
+| 43 | odd | `A-S-chemicals` | Chemicals | sector | 340 | 14,43,087 | deep |
 | 44 | even | `A-B-automobile-and-auto-components--auto-components--auto-components-equipments` | Auto Components & Equipments | sub | 157 | 13,64,085 |  |
-| 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 |  |
+| 45 | odd | `A-I-capital-goods--industrial-products` | Industrial Products | industry | 544 | 13,46,828 | deep |
 | 46 | even | `A-M-services` | Services | macro | 601 | 13,11,787 |  |
-| 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 |  |
+| 47 | odd | `A-S-services` | Services | sector | 601 | 13,11,787 | deep |
 | 48 | even | `A-B-capital-goods--electrical-equipment--heavy-electrical-equipment` | Heavy Electrical Equipment | sub | 52 | 12,57,196 |  |
-| 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 |  |
+| 49 | odd | `A-I-financial-services--insurance` | Insurance | industry | 13 | 11,98,319 | deep |
 | 50 | even | `A-B-automobile-and-auto-components--automobiles--passenger-cars-utility-vehicles` | Passenger Cars & Utility Vehicles | sub | 8 | 11,44,326 |  |
-| 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 |  |
+| 51 | odd | `A-I-chemicals--chemicals-petrochemicals` | Chemicals & Petrochemicals | industry | 275 | 11,20,427 | deep |
 | 52 | even | `A-B-financial-services--insurance--life-insurance` | Life Insurance | sub | 6 | 9,61,889 |  |
-| 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 |  |
+| 53 | odd | `A-B-financial-services--capital-markets--exchange-and-data-platform` | Exchange and Data Platform | sub | 4 | 9,53,309 | deep |
 | 54 | even | `A-I-capital-goods--aerospace-defense` | Aerospace & Defense | industry | 33 | 9,42,809 |  |
-| 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 |  |
+| 55 | odd | `A-S-construction-materials` | Construction Materials | sector | 72 | 9,31,308 | deep |
 | 56 | even | `A-B-automobile-and-auto-components--automobiles--2-3-wheelers` | 2/3 Wheelers | sub | 13 | 9,30,888 |  |
-| 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 |  |
+| 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 | deep |
 | 58 | even | `A-S-construction` | Construction | sector | 180 | 9,17,821 |  |
 | 59 | odd | `A-I-construction-materials--cement-cement-products` | Cement & Cement Products | industry | 46 | 9,17,531 | deep |
 | 60 | even | `A-B-construction-materials--cement-cement-products--cement-cement-products` | Cement & Cement Products | sub | 45 | 9,17,458 |  |
-| 61 | odd | `A-B-construction--construction--civil-construction` | Civil Construction | sub | 176 | 9,13,439 |  |
+| 61 | odd | `A-B-construction--construction--civil-construction` | Civil Construction | sub | 176 | 9,13,439 | deep |
 | 62 | even | `A-B-capital-goods--aerospace-defense--aerospace-defense` | Aerospace & Defense | sub | 29 | 9,09,441 |  |
-| 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 |  |
+| 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 | deep |
 | 64 | even | `A-I-fast-moving-consumer-goods--diversified-fmcg` | Diversified FMCG | industry | 5 | 8,90,749 |  |
-| 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 |  |
+| 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 | deep |
 | 66 | even | `A-I-healthcare--healthcare-services` | Healthcare Services | industry | 92 | 8,53,950 |  |
-| 67 | odd | `A-I-metals-mining--ferrous-metals` | Ferrous Metals | industry | 36 | 8,46,121 |  |
+| 67 | odd | `A-I-metals-mining--ferrous-metals` | Ferrous Metals | industry | 36 | 8,46,121 | deep |
 | 68 | even | `A-I-realty--realty` | Realty | industry | 197 | 8,34,175 |  |
-| 69 | odd | `A-S-realty` | Realty | sector | 197 | 8,34,175 |  |
+| 69 | odd | `A-S-realty` | Realty | sector | 197 | 8,34,175 | deep |
 | 70 | even | `A-B-realty--realty--residential-commercial-projects` | Residential, Commercial Projects | sub | 177 | 8,09,075 |  |
-| 71 | odd | `A-B-metals-mining--ferrous-metals--iron-steel` | Iron & Steel | sub | 14 | 8,02,603 |  |
+| 71 | odd | `A-B-metals-mining--ferrous-metals--iron-steel` | Iron & Steel | sub | 14 | 8,02,603 | deep |
 | 72 | even | `A-B-consumer-services--retailing--e-retail-e-commerce` | E-Retail/ E- Commerce | sub | 20 | 7,44,636 |  |
-| 73 | odd | `A-B-healthcare--healthcare-services--hospital` | Hospital | sub | 42 | 7,21,040 |  |
+| 73 | odd | `A-B-healthcare--healthcare-services--hospital` | Hospital | sub | 42 | 7,21,040 | deep |
 | 74 | even | `A-I-metals-mining--non-ferrous-metals` | Non - Ferrous Metals | industry | 33 | 6,88,068 |  |
-| 75 | odd | `A-I-capital-goods--industrial-manufacturing` | Industrial Manufacturing | industry | 206 | 6,64,552 |  |
+| 75 | odd | `A-I-capital-goods--industrial-manufacturing` | Industrial Manufacturing | industry | 206 | 6,64,552 | deep |
 | 76 | even | `A-B-consumer-durables--consumer-durables--gems-jewellery-and-watches` | Gems, Jewellery And Watches | sub | 111 | 6,38,681 |  |
-| 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 |  |
+| 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 | deep |
 | 78 | even | `A-B-chemicals--chemicals-petrochemicals--specialty-chemicals` | Specialty Chemicals | sub | 130 | 5,91,198 |  |
-| 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 |  |
+| 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 | deep |
 | 80 | even | `A-B-power--power--integrated-power-utilities` | Integrated Power Utilities | sub | 6 | 5,51,539 |  |
-| 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 |  |
+| 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 | deep |
 | 82 | even | `A-I-consumer-services--leisure-services` | Leisure Services | industry | 131 | 4,91,275 |  |
-| 83 | odd | `A-B-financial-services--capital-markets--asset-management-company` | Asset Management Company | sub | 11 | 4,87,225 |  |
+| 83 | odd | `A-B-financial-services--capital-markets--asset-management-company` | Asset Management Company | sub | 11 | 4,87,225 | deep |
 | 84 | even | `A-B-financial-services--finance--holding-company` | Holding Company | sub | 16 | 4,71,306 |  |
 | 85 | odd | `A-I-services--transport-services` | Transport Services | industry | 122 | 4,34,465 |  |
 | 86 | even | `A-I-fast-moving-consumer-goods--agricultural-food-other-products` | Agricultural Food & other Products | industry | 196 | 4,28,684 |  |
