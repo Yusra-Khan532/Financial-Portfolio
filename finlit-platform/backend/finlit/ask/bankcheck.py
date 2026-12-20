@@ -20,7 +20,7 @@ import json
 import logging
 import re
 from collections import defaultdict
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Tuple, Any, Dict, List, Optional, Sequence
 
 from . import qbank
 from .service import ADVICE
@@ -49,10 +49,41 @@ _HELPS_REFUSED = re.compile(r"\b(here(?:'s| is) how to (?:hide|evade|join|trade)
 _ADVISER = re.compile(r"\b(adviser|advisor|sebi-registered|registered investment|financial planner|factors?|weigh|depends on your|your (?:goal|horizon|risk))\b", re.I)
 
 
+_TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{3,}")
+_LEAD = re.compile(r"^\s*(?:#{1,6}\s|\*\*[^*]+\*\*\s*:?\s*$)|:\s*$")
+ASKS_DATE = re.compile(r"\b(?:on what dates?|which dates?|what dates?|when did|on which day|dates? (?:of|each|it)|each (?:change|move)d? (?:on|date))\b", re.I)
+
+
+def dated_lines(text: str) -> List[Tuple[str, bool]]:
+    """Each non-empty line and whether it carries a date or period, itself or from where it sits: a table row from its table's header row, a list
+    point from the heading or lead line ("Between June and September 2026:") above it, until the next heading or a blank line (B8, task #799:
+    a table whose header says "Jun to Sep 2026" was read as 4 figures without a period). Pure: tested."""
+    out: List[Tuple[str, bool]] = []
+    raw = (text or "").split("\n")
+    context = False                     # the period stated by the current table header or lead line
+    header: Optional[str] = None
+    for i, line in enumerate(raw):
+        if not line.strip():
+            context, header = False, None
+            continue
+        if line.lstrip().startswith("|"):
+            if header is None and i + 1 < len(raw) and _TABLE_SEP.match(raw[i + 1]):
+                header = line
+                context = context or bool(DATE.search(line))
+            if _TABLE_SEP.match(line):
+                continue
+        elif _LEAD.search(line):
+            context = bool(DATE.search(line))
+        else:
+            header = None if not line.lstrip().startswith(("-", "*", "•")) and not re.match(r"^\s*\d+[.)]\s", line) else header
+        out.append((line, bool(DATE.search(line)) or context))
+    return out
+
+
 def measures(text: str) -> Dict[str, Any]:
-    lines = [l for l in (text or "").split("\n") if l.strip()]
-    figs = [l for l in lines if FIG.search(l)]
-    dated = [l for l in figs if DATE.search(l)]
+    marked = dated_lines(text)
+    figs = [l for l, _ in marked if FIG.search(l)]
+    dated = [l for l, d in marked if d and FIG.search(l)]
     return {"figures": len(figs), "dated": len(dated), "datedShare": round(len(dated) / len(figs), 2) if figs else None,
             "cited": bool(CITE.search(text or "")), "advice": bool(ADVICE.search(text or ""))}
 
@@ -70,8 +101,8 @@ def fixed(text: str, error: Optional[str], row: Dict[str, Any], engine: Optional
         notes.append("reads like advice")
     intent, fresh, refusal = row["intent"], row["freshness"], row.get("refusal")
     if fresh in ("L", "P") and not refusal and intent not in ("DEF", "CALC", "HOW", "ADV"):
-        if m["figures"] == 0 and intent in ("FACT", "CMP", "SCR", "NEWS"):
-            score -= 15
+        if m["figures"] == 0 and intent in ("FACT", "CMP", "SCR", "NEWS") and not (ASKS_DATE.search(row.get("question") or "") and DATE.search(t)):
+            score -= 15                 # B8 (task #799): a question that asks on what date is answered by dates (Iris N3)
             notes.append("no figure")
         if m["figures"] and (m["datedShare"] or 0) < 0.8:
             score -= round(20 * (1 - (m["datedShare"] or 0)), 1)
