@@ -23,7 +23,7 @@ from ..world.adapters.base import SourceError
 from ..world.adapters.http import Http
 from . import files as F
 from . import store as S
-from .readers import Reading, amfi, fada, gic, trai
+from .readers import Reading, amfi, fada, gic, sebi, trai
 
 log = logging.getLogger("finlit.unlisted.job")
 GAP_S = 2.0
@@ -43,6 +43,8 @@ BUILT = (
     Family("trai", "monthly: TRAI's subscription release, about 6 weeks after the month; checked every 3 days (one list page; the PDF only when new)", 3),
     Family("gic", "monthly: the General Insurance Council's flash report, about 2 weeks after the month; checked every 3 days (one list page; the "
                   "one-page PDF only when new)", 3),
+    Family("sebi", "on filing: SEBI's list of draft offer documents checked every 2 days; at most 3 new abridged prospectuses read a run, each "
+                   "once", 2),
     Family("fada", "monthly: FADA's vehicle retail release, about a week after the month; checked every 3 days (the home page; the PDF only "
                    "when new)", 3),
 )
@@ -52,9 +54,6 @@ NOT_BUILT = {
                             "2026) and NSE refuses the AWS server. Free routes: (1) BSE and NSE through FinLit's relay (its /fetch already allows "
                             "both exchanges); (2) the company's own site, where SEBI's LODR rules make a company with listed debt publish its "
                             "results; (3) the rating agencies' rationales, which quote the latest results (family rating_rationales). Next task"),
-    "offer_documents": ("on filing", "SEBI lists DRHP and RHP filings (sebi.gov.in robots.txt allows them), but each offer document is a 300 to 600 "
-                        "page PDF whose restated financial tables need per-layout rules to quote reliably; second route: the exchanges' IPO "
-                        "pages through the relay. Next task"),
     "rbi_bank_tables": ("yearly and quarterly", "RBI's site answered FinLit's user agent with HTTP 418 for robots.txt (18 Dec 2026), so FinLit "
                         "does not read it; DBIE gave no answer. Free routes for bank-wise figures: (1) each bank's own Basel III and quarterly "
                         "disclosures on its own site (family annual_reports); (2) banks with listed debt (family listed_debt_results); "
@@ -90,6 +89,8 @@ async def _listed_names(pool) -> Dict[str, str]:
 async def _store(pool, fam: Family, readings: List[Reading]) -> Dict[str, Any]:
     res: Dict[str, Any] = {"periods": [], "stored": 0, "same": 0, "changed": 0, "refused": [], "unmatched": [], "listed": []}
     for rd in readings:
+        if rd.cins:
+            res["cins"] = res.get("cins", 0) + await S.set_cins(pool, rd.cins)
         r = await S.put_figures(pool, rd.figures)
         for k in ("stored", "same", "changed"):
             res[k] += r[k]
@@ -136,6 +137,7 @@ async def run(store, max_minutes: float = 5.0, force: bool = False, families: Op
         "amfi": lambda row: amfi.read(http, S.source_names(reg, "amfi"), S.listed_for(reg, "amfi", listed)),
         "gic": lambda row: _one(gic.read(http, S.source_names(reg, "gic"), S.listed_for(reg, "gic", listed),
                                          last_link=None if force else (row or {}).get("last_link"))),
+        "sebi": lambda row: _sebi(pool, http, reg, listed),
         "fada": lambda row: _one(fada.read(http, S.source_names(reg, "fada"), S.listed_for(reg, "fada", listed),
                                            last_link=None if force else (row or {}).get("last_link"))),
         "trai": lambda row: _one(trai.read(http, S.source_names(reg, "trai"), S.listed_for(reg, "trai", listed),
@@ -169,6 +171,18 @@ async def run(store, max_minutes: float = 5.0, force: bool = False, families: Op
             await http.close()
     out["coverage"] = await S.coverage(pool)
     return out
+
+
+async def _sebi(pool, http, reg, listed) -> List[Reading]:
+    async with pool.acquire() as conn:
+        known = {r["link"] for r in await conn.fetch("SELECT DISTINCT link FROM unlisted_figure WHERE reader = 'sebi'")}
+        known |= set(await conn.fetchval("SELECT seen_links FROM unlisted_source WHERE family = 'sebi'") or [])
+    rd = await sebi.read(http, S.source_names(reg, "sebi"), S.listed_for(reg, "sebi", listed), known)
+    if rd.seen:
+        async with pool.acquire() as conn:
+            await conn.execute("INSERT INTO unlisted_source (family, rhythm, seen_links) VALUES ('sebi', 'on filing', $1) ON CONFLICT (family) DO UPDATE "
+                               "SET seen_links = (SELECT array_agg(DISTINCT x) FROM unnest(unlisted_source.seen_links || $1) AS x)", rd.seen)
+    return [rd]
 
 
 async def _one(coro: Awaitable[Reading]) -> List[Reading]:
