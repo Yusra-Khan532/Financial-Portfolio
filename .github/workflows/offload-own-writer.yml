@@ -1,0 +1,49 @@
+name: Offload own writer
+# FinLit AI plan F6 (task #814, finlit-platform/docs/finlit-ai/NO-API.md): FinLit's own writer on GitHub's free machines. A small open model
+# (Qwen3 1.7B, Apache-2.0, the Qwen team's own GGUF at a pinned revision, checked against its SHA-256) writes short answers on this machine's CPU
+# to the night's most-asked questions and the head-to-head set, from FinLit's own data packs only (read by the site as the Free plan sees it:
+# never a member's data). The server's own-writer job starts this in the NIGHT window (workflow_dispatch, with the run id it recorded); the
+# schedule below is only a backup and stops at once when the server already holds tonight's results. The runner reads the packs from a signed,
+# short-lived export address, writes, and posts the answers to the site's authenticated, idempotent results route, where every answer is
+# checked again (every figure traced, advice, judgement and direction checks) and kept or dropped. Logs are public: the client prints counts
+# and timings only, the writer prints nothing, and the first step fails this workflow if any offload workflow could print rows.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The run id the server recorded (empty for a run started by hand)
+        required: false
+        default: ""
+  schedule: [{cron: "26 20 * * *"}]     # 01:56 IST, backup only: the server dispatches from 23:00 IST, after it reads tonight's packs
+permissions:
+  contents: read
+concurrency: {group: offload-own-writer, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    defaults:
+      run:
+        working-directory: finlit-platform/backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            finlit-platform/backend/finlit/world/offload
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: finlit-platform/backend/finlit/world/offload/runners/writer-requirements.txt
+      - name: Lint the offload workflows (counts only in public logs)
+        run: python -m finlit.world.offload.lint
+      - name: Install the model runner (llama-cpp-python, MIT)
+        run: python -m pip install -q -r finlit/world/offload/runners/writer-requirements.txt
+      - name: Write the answers and send them
+        env:
+          OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}
+          OFFLOAD_BASE_URL: ${{ vars.FINLIT_SITE_URL }}
+          OFFLOAD_RUN_ID: ${{ github.event.inputs.run_id }}
+        run: python -m finlit.world.offload.client own-writer --runner github --skip-if-fresh-hours 20

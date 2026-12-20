@@ -127,11 +127,18 @@ def audit_numbers(doc: Dict[str, Any], facts: Any) -> List[str]:
     return bad
 
 
-def site_checks(doc: Dict[str, Any]) -> List[str]:
+def site_checks(doc: Dict[str, Any], facts: Any = None) -> List[str]:
+    """The site's pre-publish checks. Task #810: a link to an unlisted company's own site (its annual report, `site` in the unlisted file)
+    is its source by the rules of task #792, not a warning."""
+    from finlit.learn import unlisted as _u
+    own = {_u._host(c.get("site") or "") for c in ((facts or {}).get("unlisted") or {}).get("companies") or [] if c.get("site")}
     out = []
     for s in doc["sections"]:
         sec = dict(s, body_html=sanitize.clean(s.get("body_html") or ""), lead=sanitize.clean(s.get("lead") or ""))
         for i in checks.run_section(doc["doc_id"], sec):
+            m = re.search(r"official source: ([A-Za-z0-9.-]+)", i.what) if i.rule == "official_source" else None
+            if m and _u._on(m.group(1).lower().removeprefix("www."), tuple(h for h in own if h)):     # its own site or a part of it
+                continue
             out.append(f"{i.level}: {i.where}: {i.what} [{i.rule}]")
     return out
 
@@ -449,7 +456,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     facts_path = facts_path or (Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts" / f"{doc['doc_id']}.json")
     facts = json.loads(facts_path.read_text(encoding="utf-8"))
     errors, warns = [], []
-    for line in site_checks(doc):
+    for line in site_checks(doc, facts):
         (errors if line.startswith("error") else warns).append(line)
     errors += depth(doc)
     errors += circular(doc, facts)
