@@ -55,11 +55,12 @@ describe("written answers that do not finish (task #349)", () => {
     expect(screen.getByRole("button", { name: "Ask again" })).toBeTruthy();
   });
 
-  it("a plain refusal from the server (busy) has no Ask again button: it says when to try", async () => {
+  it("task #771 (gap 8): every error from the server (busy too) says when to try and offers Ask again", async () => {
     ai.runs = [[{ type: "error", code: "busy", text: "FinLit AI is answering many questions right now. Please try again in a minute." }]];
     open();
     await typeAndSend(Q);
-    expect(screen.queryByRole("button", { name: "Ask again" })).toBeNull();
+    expect(screen.getByText(/try again in a minute/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Ask again" })).toBeTruthy();
   });
 
   it("Stop shows while the answer streams and ends it: the request is aborted and the bubble says it was stopped", async () => {

@@ -28,6 +28,8 @@ Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import asyncio
 import hashlib
 import json
@@ -566,6 +568,7 @@ async def extract_report(pool, router: ExtractRouter, rep: Mapping[str, Any], ru
 
 
 # ------------------------------------------------------------------------------------------------ the job
+@_ai_feature("world_exposure")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(store, max_minutes: float = 10.0, limit: int = PER_RUN, now: Optional[datetime] = None, router: Optional[ExtractRouter] = None,
               sleep: Callable[[float], Awaitable[Any]] = asyncio.sleep, only: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     """The exposure-extract job (weekday nights, docs/JOBS.md). Reads reports from the queue until max_minutes, the limit, or the free calls are
