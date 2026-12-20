@@ -23,11 +23,14 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .normalize.glossary import TERMS
 from .report_format import day_text
-from . import seo_pages
+from . import datastory, seo_pages
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
 SITE_NAME = "FinLit Ventures"
+# Task #755 (P5-B brand report, 17 Dec 2026): Google turns the one-word query "finlitventures" into another company's name, so the
+# one-word spelling of the address is named as well
+ALT_NAMES = [SITE_NAME, "finlitventures"]
 # The share picture and the publisher logo are the 6 Dec 2026 logo pack's (task #553), since search pipeline stage S1 (task #661, 13 Dec 2026): the share
 # picture is made from the pack's lockup by frontend/scripts/make-share-images.py under a new name (the 28 Nov one was og-finlit-1200x630.png), and the
 # publisher logo is the pack's own lockup PNG, 1212 x 367, the same file the e-mails use.
@@ -56,9 +59,10 @@ FOUNDED = date(2026, 12, 1)     # the owner, 27 Nov 2026: founded December 2026.
 CONTACT_EMAIL = "contact@finlitventures.com"   # the owner, 27 Nov 2026: FinLit's address (frontend content/site.ts COMPANY.email says the same)
 # FinLit's own profiles, as the Organization's sameAs and llms.txt's "Who FinLit is" give them. A profile is added only once its link is confirmed:
 # LinkedIn (27 Nov 2026), Instagram (task #549, 6 Dec), X, Crunchbase and the YouTube channel made that morning (the founder's P5 reports of 13 Dec,
-# task #690). Facebook when a Page exists.
+# task #690), Wellfound's company profile (live from the P5-E report of 18 Dec, task #765). Facebook when a Page exists; Tracxn once its profile is up.
 PROFILES = ("https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/",
-            "https://x.com/FinLitVentures", "https://www.youtube.com/@FinlitVentures", "https://www.crunchbase.com/organization/finlit-ventures")
+            "https://x.com/FinLitVentures", "https://www.youtube.com/@FinlitVentures", "https://www.crunchbase.com/organization/finlit-ventures",
+            "https://wellfound.com/company/finlit-ventures")
 
 
 @dataclass(frozen=True)
@@ -72,7 +76,7 @@ class Page:
 
 
 PUBLIC: Dict[str, Page] = {
-    "": Page("Indian Stock Analysis and Scores for Every Company | FinLit", "Financial statements, ratios, peers, ownership and filings for every listed Indian company, with a 0 to 100 FinLit Prism score that shows its working.",
+    "": Page("Indian Stock Analysis and Scores for Every Company | FinLit", "FinLit Ventures: financial statements, ratios, peers, ownership and filings for every listed Indian company, with a 0 to 100 score that shows its working.",
              "Every listed Indian stock, scored and explained", "FinLit reads company filings and prices and describes each listed Indian company's financial health with a 0 to 100 score that shows its working. Free to start; information only, not investment advice."),
     "companies": Page("All Listed Indian Companies, A to Z | FinLit", "Browse every listed Indian company from A to Z with its sector, and open its financial statements, ratios, peers and ownership. Free to start.",
                       "Listed Indian companies, A to Z", "Every listed Indian company in one alphabetical directory. Pick a letter, then open a company to see its statements, ratios, growth, peers and ownership.", "Companies"),
@@ -112,6 +116,11 @@ PUBLIC: Dict[str, Page] = {
                         "Calculators", "Every FinLit calculator, with the method each one writes out on its page.", "Calculators"),
     "methodology": Page("Methodology: How FinLit Works Things Out | FinLit", "The pages where FinLit explains how it works things out: the Mutual Fund Score, the stock labels, Sector Pulse, the Global Desk and the calculators.",
                         "Methodology", "The pages where FinLit explains how it works something out, each open to every visitor.", "Methodology"),
+    # task #679 (S11): the trust pages of a money site, which answered 404 on 12 Dec 2026 (frontend/src/pages/Trust.tsx). Their description, heading and
+    # opening line are the page's own, read from finlit/trust_pages.json (a copy of frontend/src/content/trust.json); seo_pages.TEXT gives their parts.
+    **{k: Page(t, seo_pages.TRUST["pages"][k]["description"], seo_pages.TRUST["pages"][k]["h1"], seo_pages.TRUST["pages"][k]["lead"], seo_pages.TRUST["pages"][k]["title"])
+       for k, t in (("editorial-policy", "Editorial Policy: How FinLit Checks Its Figures | FinLit"), ("corrections", "Corrections Policy: Report an Error on FinLit | FinLit"),
+                    ("data-sources", "Data Sources: Where FinLit's Figures Come From | FinLit"))},
     "status": Page("Is FinLit Up? Live Status of the Website and Data | FinLit", "Whether FinLit's website and its main data pages are answering right now, checked every minute, with each check's recent record of good answers.", "FinLit status", "Live checks of the website and its main data pages, run every minute.", "Status"),
     # task #665: Listen and Transcript left the page in task #339; it offers the investor presentation and, for paid members, an AI summary
     "concalls": Page("Concall Monitor: Earnings Calls and Presentations | FinLit", "Indian companies' earnings calls from their own exchange filings: the date and time, the investor presentation and, for paid members, an AI summary of the call.", "Concall Monitor", "Earnings calls from the companies' own filings, with their investor presentations and, for paid members, AI summaries.", "Concall Monitor"),
@@ -181,12 +190,13 @@ PUBLIC: Dict[str, Page] = {
 # Pages a visitor reaches only after signing in, or that have no content of their own: kept out of search results.
 PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", "unsubscribe", "forgot-password", "reset-password", "watchlist", "holdings", "mf-portfolio", "etf-portfolio", "my-investments", "alerts", "baskets",
            "query-builder", "premium", "portfolio", "feedback", "forum", "graphs", "advanced-score-screener", "outlook", "results/quarter", "funds/screener", "funds/compare",
-           "funds/insights", "etfs/compare", "etfs/compare-index-funds", "sectors/rotation", "sectors/capital-goods", "research/stress-lab", "reverse-valuation",
+           "funds/insights", "etfs/compare", "etfs/compare-index-funds", "sectors/rotation", "sectors/capital-goods", "research/stress-lab", "research-reports", "reverse-valuation",
            "discovery",      # task #260: the old address of Discover, now a redirect to /discover
            "world/drivers",  # Global Desk driver library (task #580): behind the world_desk switch until the desk opens (Part 6), never indexed before
            "world/calendar",  # Global Desk calendar (task #582): behind the world_desk switch until the desk opens (Part 6), never indexed before
            "world/story",     # Global Desk story pages (task #591, Part 6): behind the world_desk switch, never indexed before the desk opens
            "world/brief",     # Global Desk India pre-open brief and evening wrap (task #641, Part 11): members only, behind the world_desk switch
+           "brief",           # FinLit AI D10 (task #831): the member's own morning brief, built from their holdings and watchlists; members only, never indexed
            "world/sectors",   # Global Desk sector heat and analog explorer (task #642, Part 17): behind the world_desk switch and the Gold tier, never indexed
            "world/alerts",    # Global Desk saved feeds, alerts and preferences (task #648, Part 19): members only, behind world_desk and world_alerts
            "world/digest",    # Global Desk exposure digest (task #648, Part 19): a member's own digest, never indexed
@@ -202,6 +212,9 @@ JOURNAL_POST = re.compile(r"^news/journal/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #640: a FinLit Learn doc (/learn/sectors/<sector>[/<industry>[/<sub-industry>]], /learn/sectors/map/<macro>, /learn/economy/<slug>; task #723:
 # /learn/indices/<slug> and /learn/tools/<slug>); a real page only while the doc is published (web.py asks finlit.learn).
 LEARN_DOC = re.compile(r"^learn/(?:sectors|economy|indices|tools)/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$")
+# Task #787: FinLit's monthly data stories (/research/data, /research/data/<slug>); only the slugs in finlit/datastory.py are pages.
+DATA_STORIES = "research/data"
+DATA_STORY = re.compile(r"^research/data/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #662 (search pipeline S2): a value under these is answered only once web.py has looked it up the way its page does (an unknown value is a 404).
 LOOKUP_PREFIXES = ("etfs", "ipo", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
 SYMBOL_VALUE = re.compile(r"^[A-Za-z0-9&_.\-]{1,24}$")       # an ETF or company symbol in any case (the pages upper-case it), or an ETF's ISIN
@@ -295,6 +308,8 @@ def is_known(path: str) -> Optional[bool]:
         return None
     if LEARN_DOC.match(p):              # task #640: one Learn doc; answered only when it is published (web.py looks it up)
         return None
+    if p == DATA_STORIES or DATA_STORY.match(p):   # task #787: the data stories and one story; their figures come from the database (web.py)
+        return None if p == DATA_STORIES or p.rsplit("/", 1)[1] in datastory.BY_SLUG else False
     if p.startswith("companies/"):
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
     if p.startswith("discover/") and 1 <= p.count("/") <= 3:     # task #260: /discover/themes/<slug>, /discover/sectors/<macro>/<sector> ...
@@ -321,16 +336,18 @@ def _crumbs(base: str, trail: List[Tuple[str, str]]) -> Dict[str, Any]:
 
 def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]]:
     """Organization and WebSite JSON-LD for the home page (search growth M1: one clear identity, the same everywhere)."""
-    org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": SITE_NAME, "url": base + "/", "logo": base + "/icon-512.png",
+    org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/", "logo": base + "/icon-512.png",
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
                            "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
                            "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},
                            "sameAs": list(PROFILES),
                            "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
+    # task #679 (S11): the editorial policy and the corrections policy (schema.org: publishingPrinciples and correctionsPolicy, both on Organization)
+    org["publishingPrinciples"], org["correctionsPolicy"] = base + "/editorial-policy", base + "/corrections"
     if (today or date.today()) >= FOUNDED:
         org["foundingDate"] = FOUNDED.strftime("%Y-%m")
-    return [org, {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": SITE_NAME, "url": base + "/"}]
+    return [org, {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/"}]
 
 
 @dataclass
@@ -380,6 +397,7 @@ POPULAR = [("Reliance Industries", "RELIANCE"), ("Tata Consultancy Services", "T
 GUIDE_TERMS = ("price-to-earnings-ratio-p-e", "return-on-equity-roe", "return-on-capital-employed-roce", "earnings-per-share-eps", "debt-to-equity-ratio-d-e", "market-capitalisation-market-cap", "dividend-yield", "free-cash-flow-fcf", "operating-margin-opm", "book-value")
 
 
+TRUST_PAGES = ("data-sources", "editorial-policy", "corrections")   # task #679 (S11): listed with the sources in the shared block, not with the tools
 SOURCES = [("Securities and Exchange Board of India (SEBI)", "https://www.sebi.gov.in/"), ("National Stock Exchange of India (NSE)", "https://www.nseindia.com/"),
            ("BSE Limited", "https://www.bseindia.com/"), ("Reserve Bank of India (RBI)", "https://www.rbi.org.in/"), ("Ministry of Statistics and Programme Implementation (MoSPI)", "https://www.mospi.gov.in/")]
 
@@ -401,13 +419,14 @@ def _explore(current: str, taken: set) -> str:
         return f'<li><a href="{_e(href)}"{rel}>{_e(text)}</a></li>'
 
     out = ["<h2>What you can do on FinLit</h2><p>FinLit turns company filings and prices into plain-English readings of financial health.</p><ul>"]
-    out += [li(pg.h1, "/" + k) for k, pg in PUBLIC.items() if k and k != current and pg.index and not k.startswith("legal/")]
+    out += [li(pg.h1, "/" + k) for k, pg in PUBLIC.items() if k and k != current and pg.index and not k.startswith("legal/") and k not in TRUST_PAGES]
     out.append("</ul><h2>Well-known companies</h2><ul>")
     out += [li(f"{n} ({sym})", f"/stocks/{sym}") for n, sym in POPULAR]
     out.append("</ul><h2>Learn the terms</h2><ul>")
     out += [li(TERMS[tid]["term"], f"/glossary/{tid}") for tid in GUIDE_TERMS if tid in TERMS]
     out.append("</ul><h2>Where the data comes from</h2><ul>")
     out += [li(n, u, ext=True) for n, u in SOURCES]
+    out += [li(pg.crumb, "/" + k) for k, pg in PUBLIC.items() if k in TRUST_PAGES and k != current]   # task #679: by their short names, so the block stays short
     out.append("</ul><h2>Share FinLit</h2><ul>")
     url = quote(f"{_SITE_ROOT}/{current}".rstrip("/"), safe="")
     out += [li("Share on WhatsApp", f"https://wa.me/?text={url}", ext=True), li("Share on LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={url}", ext=True),
@@ -1158,7 +1177,9 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
         title = f"{short[:40].rsplit(' ', 1)[0]} Share Price | {BRAND}"
     ind = f.get("basic") or f.get("industry") or sector
     where = f" in the {ind} industry" if ind else ""
-    codes = ", ".join(x for x in (f"NSE: {f['nse']}" if f.get("nse") else f"NSE: {sym}", f"BSE: {f['bse']}" if f.get("bse") else "") if x)
+    # task #758: a company listed only on BSE has a numeric code (539149), so its address code is a BSE code, never "NSE: 539149"
+    own = f"NSE: {f['nse']}" if f.get("nse") else f"BSE: {sym}" if sym.isdigit() else f"NSE: {sym}"
+    codes = ", ".join(dict.fromkeys(x for x in (own, f"BSE: {f['bse']}" if f.get("bse") else "") if x))
     nums = []
     if "market_cap" in m:
         nums.append(f"market cap ₹{inr(m['market_cap']['v'])} crore")
@@ -1171,7 +1192,7 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     if "debt_to_equity" in m and not f.get("isBank"):
         nums.append(f"debt to equity {m['debt_to_equity']['v']:.2f}")
     if nums:
-        nse = f"NSE: {f.get('nse') or sym}"
+        nse = own
         desc = f"{short} ({nse}): " + ", ".join(nums) + (f" ({say_day(price_day)})" if price_day else "") + ". Results, five-year growth, owners and peers, described from filings."
         while len(desc) > DESC_MAX_COMPANY and len(nums) > 1:   # the last figure goes first
             nums.pop()
@@ -1204,7 +1225,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article"), body, "index", title)
 
 
-def render_term(base: str, term_id: str) -> Optional[Rendered]:
+def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = None) -> Optional[Rendered]:
+    """`examples`: the term's "Example from listed companies" (task #786, finlit/glossary_examples.for_term), or None when it has none."""
     t = TERMS.get(term_id)
     if not t:
         return None
@@ -1219,6 +1241,9 @@ def render_term(base: str, term_id: str) -> Optional[Rendered]:
     paras = [meaning] + ([f"Why it matters: {t['why']}"] if t.get("why") else []) + ([f"How to use it: {t['how']}"] if t.get("how") else []) + ([f"Formula: {t['formula']}"] if t.get("formula") else [])
     paras += [f"How FinLit measures it: {t['finlit']}"] if t.get("finlit") else []     # task #665: the parts the term's card shows people, for crawlers too
     lead, used = _term_parts(t)
+    shown, co_links = term_examples(examples)
+    lead += shown
+    used = used + co_links
     if lead:   # the note still ends the term's own text (task #687)
         lead += f"<p>{_e(TERM_NOTE)}</p>"
     return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"),
@@ -1246,6 +1271,26 @@ def _term_parts(t: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
         out += ("<h2>Worked example</h2><ol>" + "".join(f"<li>{_e(x.replace('**', ''))}</li>" for x in t["example"]) + "</ol>"
                 f"<p>{_e(TERM_EXAMPLE_NOTE)}</p>")
     return out, tuple(used)
+
+
+def term_examples(answer: Optional[Dict[str, Any]]) -> Tuple[str, Tuple[str, ...]]:
+    """Task #786: a term's "Example from listed companies" as crawler text, in the words the React term page shows (GlossExamples.tsx draws the
+    same answer from GET /api/glossary/{term}/examples). Nothing when the term has no example (a figure missing means no example, never a guess)."""
+    exs = (answer or {}).get("examples") or []
+    if not exs:
+        return "", ()
+    day = say_day(_day(answer.get("asOf"))) if answer.get("asOf") else ""   # type: ignore[union-attr]
+    out = f"<h2>{_e(answer['title'])}</h2>" + f"<p>{_e(f'Worked out on {day} from figures FinLit stores. ' if day else 'Worked out from figures FinLit stores. ')}{_e(answer['rule'])}</p>"  # type: ignore[index]
+    links = []
+    for x in exs:
+        href = f"/stocks/{x['symbol']}"
+        out += (f"<h3>{_e(x['name'])} ({_e(x['symbol'])}), {_e(x['sector'])}</h3><ul>"
+                + "".join(f"<li>{_e(i['label'])}: {_e(i['value'])}</li>" for i in x["inputs"]) + "</ul>"
+                + f"<p>Working: {_e(x['working'])}</p><p>{_e(x['sentence'])} Source: {_e(x['source'])} "
+                + f'<a href="{_e(href)}">{_e(x["name"])} share price, financials and results</a></p>')
+        links.append(href)
+    out += f"<p>{_e(answer['note'])}</p>"   # type: ignore[index]
+    return out, tuple(links)
 
 
 JOURNAL_DISCLAIMER = ("Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. "
@@ -1392,6 +1437,73 @@ def render_blog_article(base: str, a: Dict[str, Any]) -> Rendered:
     byline = f"FinLit research team · {say_day(_day(a['date']))} · {a['cat']}"
     body = _body(a["title"], [a["dek"], byline], NAV[:5], path, lead=lead, lead_links=("/blog", "more from the finlit blog"))
     return Rendered(200, _head(base, path, title, a["description"], True, ld, "article", image=image, extra=extra), body, "index", title)
+
+
+# ---------------------------------------------------------------------------------------------------------------- data stories (task #787)
+
+DATA_TERMS = (("debt-to-equity-ratio-d-e", "Debt-to-equity ratio (D/E)"), ("borrowings-total-debt", "Borrowings (total debt)"),
+              ("market-capitalisation-market-cap", "Market capitalisation"))
+
+
+def _story_table(head: Tuple[str, ...], rows: List[Tuple[str, ...]]) -> str:
+    return ("<table><thead><tr>" + "".join(f'<th scope="col">{_e(h)}</th>' for h in head) + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(f"<td>{_e(c)}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>")
+
+
+def render_data_story(base: str, story: Any, fig: Dict[str, Any], read_on: date) -> Rendered:
+    """/research/data/<slug>: a monthly data story (finlit/datastory.py) with its own head, Article data (the author is the organisation), the
+    answer-first figures, the sector and size tables, the method, the sources, the CSV and the disclaimer; the same words the page shows."""
+    path, url = story.path, f"{base}/{story.path}"
+    title = f"{story.seo_title} | {BRAND}"
+    t = datastory.texts(story, fig, read_on)
+    when = read_on.isoformat()
+    org = {"@type": "Organization", "name": SITE_NAME, "url": base + "/"}
+    art: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Article", "headline": story.title[:110], "description": story.description,
+                           "url": url, "mainEntityOfPage": url, "datePublished": when, "dateModified": when, "author": org,
+                           "publisher": {**org, "logo": {"@type": "ImageObject", "url": base + PUBLISHER_LOGO}}, "image": base + OG_IMAGE,
+                           "inLanguage": "en-IN", "isAccessibleForFree": True, "articleSection": "Data stories",
+                           "about": "Borrowings of listed Indian companies by sector", "citation": [x["url"] for x in t["sources"]],
+                           "associatedMedia": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{base}/api/data-stories/{story.slug}.csv"}}
+    ld = [_crumbs(base, [("Research", "/research"), ("Data stories", "/" + DATA_STORIES), (story.title, "/" + path)]), art]
+    extra = f'<meta property="article:published_time" content="{when}"><meta property="article:section" content="Data stories">'
+    lead = "<h2>The figures</h2>" + "".join(f"<p>{_e(x)}</p>" for x in t["lead"])
+    lead += "<h2>By sector</h2>" + _story_table(("Sector", "Companies counted", "Debt-free", "Share debt-free"),
+                                               [(r["sector"] + (" (fewer than %d companies)" % datastory.SMALL_GROUP if r["small"] else ""), f"{r['companies']:,}",
+                                                 f"{r['debtFree']:,}", datastory._pct(r["share"])) for r in fig["sectors"]]
+                                               + [("All sectors", f"{fig['counted']:,}", f"{fig['debtFree']:,}", datastory._pct(fig["share"]))])
+    lead += "<h2>By company size</h2>" + _story_table(("Size", "Market value", "Companies counted", "Debt-free", "Share debt-free"),
+                                                     [(r["size"], r["range"], f"{r['companies']:,}", f"{r['debtFree']:,}", datastory._pct(r["share"])) for r in fig["sizes"]])
+    lead += "<h2>Method</h2>" + "".join(f"<p>{_e(x)}</p>" for x in t["method"])
+    lead += "<h2>Sources</h2><ol>" + "".join(f'<li><a href="{_e(x["url"])}" rel="noopener" target="_blank">{_e(x["title"])}</a></li>' for x in t["sources"]) + "</ol>"
+    lead += ("<h2>Download and reuse</h2>"
+             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
+             f'<a href="/{DATA_STORIES}">All FinLit data stories</a></p>'
+             "<p>Free to quote with a link to this page, citing FinLit Ventures and the date the figures were read.</p>"
+             "<p>Terms used: " + ", ".join(f'<a href="/glossary/{tid}">{_e(name)}</a>' for tid, name in DATA_TERMS) + ".</p>"
+             f"<p>{_e(t['disclaimer'])}</p>")
+    byline = f"By {SITE_NAME} · Figures read on {datastory.day_text(read_on)} · {story.month_text}"
+    body = _body(story.title, [story.dek, byline], NAV[:5], path, lead=lead,
+                 lead_links=("/" + DATA_STORIES, "all finlit data stories") + tuple(f"/glossary/{tid}" for tid, _ in DATA_TERMS))
+    return Rendered(200, _head(base, path, title, story.description, True, ld, "article", extra=extra), body, "index", title)
+
+
+def render_data_stories(base: str, days: Dict[str, date]) -> Rendered:
+    """/research/data: the list of data stories, newest first."""
+    path = DATA_STORIES
+    title = f"Data Stories: Indian Listed Companies in Numbers | {BRAND}"
+    desc = ("FinLit's monthly data stories: original figures on listed Indian companies from FinLit's own stored filings, each with its method, "
+            "sources and a CSV table.")
+    items = sorted(datastory.STORIES, key=lambda s: s.month, reverse=True)
+    ld = [_crumbs(base, [("Research", "/research"), ("Data stories", "/" + path)]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": "FinLit data stories", "url": f"{base}/{path}", "description": desc,
+           "hasPart": [{"@type": "Article", "headline": s.title, "url": f"{base}/{s.path}"} for s in items]}]
+    lead = "<h2>The stories</h2><ul>" + "".join(
+        f'<li><a href="/{_e(s.path)}">{_e(s.title)}</a>: {_e(s.dek)}' + (f" Figures read on {_e(datastory.day_text(days[s.slug]))}." if s.slug in days else "") + "</li>"
+        for s in items) + "</ul>" + f"<p>{_e(datastory.DISCLAIMER)}</p>"
+    body = _body("FinLit data stories", ["Original figures on listed Indian companies, worked out from FinLit's own stored filings once a month. Each story "
+                                         "gives its method, its sources and its table as a CSV file. They describe; they never advise."],
+                 NAV[:5], path, lead=lead, lead_links=tuple("/" + s.path for s in items))
+    return Rendered(200, _head(base, path, title, desc, True, ld), body, "index", title)
 
 
 # ---------------------------------------------------------------------------------------------------------------- pages with a value (search pipeline S2, task #662)
@@ -2020,7 +2132,7 @@ SITEMAP_KEY = "seo:sitemap:v2"
 
 def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = (),
                 journal: Tuple[Tuple[str, Optional[date]], ...] = (), learn: Tuple[str, ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
-                ipos: Tuple[Tuple[int, Optional[date]], ...] = ()) -> str:
+                ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None) -> str:
     seen = set()
     rows: List[str] = []
 
@@ -2040,6 +2152,10 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
     for slug in learn:                                # task #640: each published Learn doc (its own address; a single-child sub-industry's is its industry's)
         if LEARN_DOC.match(clean(slug)):
             add(clean(slug), today, "weekly", "0.7")
+    if stories is not None:                           # task #787: the data stories, each dated by the day its figures were read
+        add(DATA_STORIES, max(stories.values(), default=None), "monthly", "0.6")
+        for st in datastory.STORIES:
+            add(st.path, stories.get(st.slug), "monthly", "0.7")
     from .blog_articles import ARTICLES as BLOG
     for a in sorted(BLOG, key=lambda x: x["date"], reverse=True):   # task #594: the blog's articles, dated by their publishing day
         add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")

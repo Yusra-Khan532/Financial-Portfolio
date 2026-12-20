@@ -5,6 +5,10 @@ from pathlib import Path
 
 import pytest
 
+# Task #767: answer cards (finlit/ask/cards.py) answer a plain first question ("What is P/E?") without the model. The older FinLit AI tests use such
+# questions to drive the written answer through a fake model, so the suite runs with cards off; tests/test_ask_cards_767.py switches them on.
+os.environ.setdefault("ASK_CARDS", "off")
+
 FIXTURES = Path(__file__).parent / "fixtures" / "finedge"
 
 # fixture file -> bundle key used by finlit.snapshot.build

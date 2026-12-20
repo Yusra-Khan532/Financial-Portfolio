@@ -50,10 +50,11 @@ TARGETS = {
     "speed": "first words under 2 s for answer cards",
     "feed": "every announcement of every listed company, counted daily, after FinEdge ends (20 Dec 2026)",
     "unanswered": "0 questions without an answer",
+    "families": "every data family FinLit holds: FinLit AI reads it, a document carries it, it is fresh",
 }
 NAMES = {"untraced": "Figures without a source", "correct": "Correct figures", "pagehit": "Right page in the first 6", "h2h": "Head-to-head",
          "fresh": "Freshness", "coverage": "Coverage", "cost": "Cost", "speed": "Speed",
-         "feed": "Filing feed", "unanswered": "Unanswered"}
+         "feed": "Filing feed", "unanswered": "Unanswered", "families": "Everything covered"}
 STATUS = ("met", "short", "partial", "not_measured", "error")   # met the target / measured, below it / part measured / not recorded yet / not read
 
 
@@ -306,6 +307,10 @@ def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_d
                      ", ".join(f"{served.get(p, 0)} {w}" for p, w in (("cached", "repeats"), ("computed", "worked out from FinLit's data"),
                                                                      ("guard", "guard replies"), ("refusal", "advice declined"),
                                                                      ("fallback", "from FinLit's data when no model could answer"))) + ".")
+        if served.get("card"):       # task #767 (plan B3): answer cards, counted inside "computed"
+            nums.update(cards=served["card"], cardPct=pct(served["card"], total))
+            lines.append(f"Answer cards (step B3): {served['card']} of the {served.get('computed', 0)} worked out from FinLit's data, "
+                         f"{nums['cardPct']}% of all answers served.")
         lines.append("The listed questions answer in the browser and are not counted here.")
         status = "met" if free * 2 > total else "short"
     else:
@@ -316,8 +321,17 @@ def cost_row(answers: int, cost_usd: float, inr_per_usd: Optional[float], rate_d
     return row("cost", status, value, lines, None, src, nums)
 
 
-def speed_row(first: Sequence[float], whole: Sequence[float]) -> Dict[str, Any]:
-    """Measure 8: seconds to the first words and to the whole answer, fresh answers of the window. Pure: tested."""
+def card_line(cards: int, card_ms: int) -> Tuple[str, Dict[str, Any]]:
+    """Task #767: the answer cards of the window and their average seconds from the question to the card (the whole card is sent at once)."""
+    if not cards:
+        return "Answer cards (step B3) are timed from their release on (none yet); their target is first words under 2 s.", {}
+    avg = round(card_ms / cards / 1000.0, 2)
+    return (f"Answer cards (step B3): {cards} in the last {WINDOW_DAYS} days, {avg} s on average from the question to the whole card "
+            f"(target: under 2 s)."), {"cards": cards, "cardSeconds": avg}
+
+
+def speed_row(first: Sequence[float], whole: Sequence[float], cards: int = 0, card_ms: int = 0) -> Dict[str, Any]:
+    """Measure 8: seconds to the first words and to the whole answer, fresh answers of the window; and the answer cards' time. Pure: tested."""
     src = "One row per fresh answer (the cost table): seconds to the first words (since this task) and to the end"
     lines: List[str] = []
     nums: Dict[str, Any] = {}
@@ -326,14 +340,19 @@ def speed_row(first: Sequence[float], whole: Sequence[float]) -> Dict[str, Any]:
         lines.append(f"Whole answer: half within {nums['wholeMedian']} s, 9 in 10 within {nums['wholeP90']} s ({len(whole)} answers, last {WINDOW_DAYS} days).")
     if not first:
         lines.append("The first words are timed from this release on (none timed yet).")
-        lines.append("Answer cards (step B3) are not built yet; their target is first words under 2 s.")
+        cl, cn = card_line(cards, card_ms)
+        lines.append(cl)
+        nums.update(cn)
         return row("speed", "not_measured" if not whole else "partial", f"Whole answer: half within {nums['wholeMedian']} s" if whole else "Not timed yet",
                    lines, None, src, nums)
     med, p90 = quantile(first, 0.5), quantile(first, 0.9)
     under = sum(1 for s in first if s <= 2)
     nums.update(firstMedian=med, firstP90=p90, firstN=len(first), firstUnder2Pct=pct(under, len(first)))
     lines.insert(0, f"First words: half within {med} s, 9 in 10 within {p90} s; {nums['firstUnder2Pct']}% under 2 s ({len(first)} answers).")
-    lines.append("The 2 s target is set for answer cards (step B3, not built yet); here it is read on every fresh answer.")
+    cl, cn = card_line(cards, card_ms)
+    lines.append(cl)
+    nums.update(cn)
+    lines.append("The 2 s target is set for answer cards (step B3); here it is read on every fresh answer too.")
     return row("speed", "met" if med is not None and med <= 2 else "short", f"First words: half within {med} s", lines, None, src, nums)
 
 
@@ -361,7 +380,7 @@ def unanswered_row(failed: Dict[str, int], failed_days: int, drill: Optional[Dic
         lines.append("Failures are counted from this release on (none counted yet).")
     as_of = None
     if isinstance(drill, dict) and drill.get("asked"):
-        nums["drill"] = {k: drill.get(k) for k in ("day", "asked", "useful", "usefulPct", "byRung", "seconds", "peakMb")}
+        nums["drill"] = {k: drill.get(k) for k in ("day", "asked", "useful", "usefulPct", "byRung", "workingNotes", "seconds", "peakMb")}
         as_of = drill.get("day")
         lines.append(f"Drill of {drill.get('day')} (every outside engine off, no API cost): {drill.get('useful')} of {drill.get('asked')} questions "
                      f"({drill.get('usefulPct')}%) still got an answer from FinLit's data: " +
@@ -378,8 +397,18 @@ def unanswered_row(failed: Dict[str, int], failed_days: int, drill: Optional[Dic
             lines.append(f"{drill['outsideCallsRefused']} outside AI calls were refused during the drill (target 0: a no-model rung tried an outside host).")
     else:
         lines.append("The daily drill (job ai-never-dead-end) has not run yet.")
+    # Task #866: never a working note or planning text as an answer (target 0 shown). A reply that was only a note fell to the next rung
+    # (reason working_note above); planning sentences cut from a whole answer are counted apart (not failures).
+    notes_fell = int(failed.get("reason:working_note", 0))
+    cut_n, cut_answers = int(failed.get("notes_cut", 0)), int(failed.get("notes_cut_answers", 0))
+    drill_notes = int(drill.get("workingNotes") or 0) if isinstance(drill, dict) and drill.get("asked") else 0
+    nums["workingNotes"] = {"fellToNextRung": notes_fell, "sentencesCut": cut_n, "answersCut": cut_answers, "drillShown": drill_notes}
+    if notes_fell or cut_n or drill_notes or failed_days:
+        lines.append(f"Working notes (target 0 shown): {notes_fell} replies were only a working note, a plan or a timeout message and fell to the "
+                     f"next rung; {cut_n} planning sentences were cut from {cut_answers} answers"
+                     + (f"; {drill_notes} drill answers still held one." if isinstance(drill, dict) and drill.get("asked") else "."))
     drill_dead = int((drill or {}).get("byRung", {}).get("none", 0)) if isinstance(drill, dict) else 0
-    if dead or drill_dead:
+    if dead or drill_dead or drill_notes:
         status = "short"
     elif total or failed_days or nums.get("drill"):
         status = "met" if nums.get("drill") else "partial"
@@ -466,7 +495,10 @@ async def _coverage(conn) -> Tuple[int, int, int, Optional[int], Optional[int]]:
     pieces = None
     if await conn.fetchval("SELECT to_regclass('ai_piece') IS NOT NULL"):
         pieces = await conn.fetchval("SELECT count(DISTINCT s) FROM ai_piece, unnest(symbols) AS s")
-    return deep, int(full), 0, (int(companies) if companies is not None else None), (int(pieces) if pieces is not None else None)
+    docs = 0
+    if await conn.fetchval("SELECT to_regclass('company_docs') IS NOT NULL"):     # task #807 (A4): one document per listed company
+        docs = int(await conn.fetchval("SELECT count(*) FROM company_docs") or 0)
+    return deep, int(full), docs, (int(companies) if companies is not None else None), (int(pieces) if pieces is not None else None)
 
 
 async def _costs(conn, today: date) -> Tuple[int, float, List[float], List[float]]:
@@ -488,7 +520,7 @@ async def _inr(app) -> Tuple[Optional[float], Optional[str]]:
 
 
 async def build(app) -> Dict[str, Any]:
-    """The eight rows, in the plan's order, then the filing feed's daily count (task #773). Each is read on its own; a fault says so on its row."""
+    """The eight rows, in the plan's order, then the filing feed's daily count (task #773) and the data families covered (plan A8, task #823). Each is read on its own; a fault says so on its row."""
     store = app.state.store
     today = ist_today()
     rows: List[Dict[str, Any]] = []
@@ -549,7 +581,7 @@ async def build(app) -> Dict[str, Any]:
             async with store.pool.acquire() as conn:
                 _, _, first, whole = await _costs(conn, today)
             costs.update(first=first, whole=whole)
-        return speed_row(costs["first"], costs["whole"])
+        return speed_row(costs["first"], costs["whole"], served.get("card", 0), served.get("card_ms", 0))
 
     async def m_feed() -> Dict[str, Any]:
         from .. import filingfeed
@@ -561,8 +593,18 @@ async def build(app) -> Dict[str, Any]:
         failed, days = await ladder.totals(store.redis, days_back(today, WINDOW_DAYS))
         return unanswered_row(failed, days, await drill.last(store.redis))
 
+    async def m_families() -> Dict[str, Any]:
+        from . import coverage
+        async with store.pool.acquire() as conn:
+            r = coverage.scorecard_row(await coverage.build(conn))
+            try:
+                r["numbers"]["lastMonthly"] = await coverage.previous(conn)
+            except Exception:       # before migration 303 the monthly store is not there yet; the live table still shows
+                r["numbers"]["lastMonthly"] = None
+        return r
+
     for key, make in (("untraced", m_untraced), ("correct", m_correct), ("pagehit", m_pagehit), ("h2h", m_h2h), ("fresh", m_fresh),
-                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed), ("unanswered", m_unanswered)):
+                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed), ("unanswered", m_unanswered), ("families", m_families)):
         await safe(key, make)
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS}
     return {"rows": rows, "counts": counts, "today": today.isoformat(), "windowDays": WINDOW_DAYS, "freshDays": FRESH_DAYS,

@@ -14,3 +14,8 @@
 @media (max-width: 760px) {
   .p1-root .p1-gl { display: inline-block; padding: 12px 0; margin: -12px 0; }   /* a 44 px tap row on a phone, without spreading the lines */
 }
+/* Task #786: Example from listed companies (GlossExamples.tsx), on a term's own page: each company a block with its figures, the working and the source. */
+.p1-root .p1-gx .p1-gxc { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); min-width: 0; }
+.p1-root .p1-gx .p1-gxh { margin: 0; font: 700 var(--fs-14)/1.4 var(--sans); color: var(--text); overflow-wrap: anywhere; }
+.p1-root .p1-gx .p1-gxw, .p1-root .p1-gx .p1-gxs { margin: 6px 0 0; font-size: var(--fs-14); line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+.p1-root .p1-gx .p1-gl { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }   /* a long company name wraps instead of pushing the page sideways on a phone */
