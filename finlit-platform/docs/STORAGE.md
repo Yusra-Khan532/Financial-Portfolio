@@ -175,6 +175,12 @@ Every change to what the server keeps is written here: what changed, what was re
 | `flows_meta` key `filing-feed:last` | the last run's summary | the database | delete the row |
 | `feature_flags` row `filing_feed_fill` (off) and, once on, the filings NSE lists that FinLit had not stored, added to `feed_items` as exchange filings | one row; then the missing filings only (de-duplicated by link) | the database | switch it off; the added rows are ordinary filings (source "Exchange filing") |
 
+**18 Dec 2026, FinLit AI plan F3, local filing articles** (one new database table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `doc_articles_local` (migration 288): each kept document's article written from its own sentences (no model), its check report and its comparison with the model's article | new table; one row per kept document (about 7,000 today), a few KB each (estimate); never pruned | the database | drop the table and the job |
+
 **18 Dec 2026, task #793** (FinLit AI plan C5, a line for every filing: five new nullable columns on `feed_items` and one partial index, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
