@@ -24,6 +24,7 @@ from typing import Tuple, Any, Dict, List, Optional, Sequence
 
 from . import qbank
 from .service import ADVICE
+from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.bankcheck")
 
@@ -202,7 +203,7 @@ async def grade(st, grader: str, openai_model: str, row: Dict[str, Any], answer:
         else:
             import anthropic
             client = anthropic.AsyncAnthropic(api_key=st.anthropic_api_key)
-            msg = await asyncio.wait_for(client.messages.create(model=st.ask_model, max_tokens=400, output_config={"effort": "low"},
+            msg = await asyncio.wait_for(ledger.anthropic(client, "bank-check", route="ask:bankcheck", model=st.ask_model, max_tokens=400, output_config={"effort": "low"},
                                                                 messages=[{"role": "user", "content": prompt}]), 40)
             g = None if msg.stop_reason == "refusal" else _parse("".join(b.text for b in msg.content if getattr(b, "type", "") == "text"))
             model = st.ask_model
