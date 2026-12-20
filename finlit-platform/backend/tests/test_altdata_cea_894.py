@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -219,7 +220,7 @@ def test_each_power_series_describes_power_documents_that_exist():
     trans = {s.key for s in series.for_doc("A-B-power--power--power-transmission")}   # the all India totals reach every power sub-industry
     assert {"cea_gen_total", "cea_cap_total", "cea_peak_demand"} <= trans and "cea_cap_coal" not in trans
     assert {s.key for s in series.for_doc(series.UTILITIES)} == {s.key for s in cea_series}
-    assert series.for_doc("A-S-power") and series.FAMILIES["cea"]["home"].startswith("https://cea.nic.in")
+    assert series.for_doc("A-S-power") and urlsplit(series.FAMILIES["cea"]["home"])[:2] == ("https", "cea.nic.in")
     assert "cea" in job.FAMILY_ORDER
 
 
