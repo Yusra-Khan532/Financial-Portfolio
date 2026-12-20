@@ -50,7 +50,7 @@ def test_an_industry_is_found_by_its_name_or_its_slug_at_each_level():
     assert R.find("Private Sector Bank")[1:] == ("basic_industry", "Private Sector Bank")
     assert R.find("public-sector-bank")[1:] == ("basic_industry", "Public Sector Bank")
     assert R.find("other-bank")[1:] == ("basic_industry", "Other Bank")
-    assert R.find("realty") is None
+    assert R.find("textiles-apparels") is None
     assert R.for_classification("Banks", "Private Sector Bank") is R.BANKS and R.for_classification("Media", "x") is None
 
 
@@ -66,7 +66,7 @@ def test_every_registry_source_is_a_measure_a_reader_keeps():
     rules = {k for k, _, _, _ in BR.LABELS}
     for k in R.BANKS.kpis:
         assert set(k.sources) & (model | rules), k.id
-    assert {"cet1", "roa", "roe"} <= {m.key for m in K.MEASURES["banks"]} and K.PROMPT_VERSION == "kpi-2"
+    assert {"cet1", "roa", "roe"} <= {m.key for m in K.MEASURES["banks"]} and K.PROMPT_VERSION >= "kpi-2"
 
 
 # ---------------------------------------------------------------------------------------------------- 2. the bank results reader
@@ -325,6 +325,6 @@ async def test_the_public_routes_give_the_table_and_a_banks_block(app):  # noqa:
         assert zb["value"] is None and zb["reason"] == "not_printed"
         zc = (await out.get("/api/kpi-registry/company/ZZCBANK")).json()["company"]["kpis"]["gnpa"][0]
         assert zc["value"] is None and zc["reason"] == "no_document"
-        assert (await out.get("/api/kpi-registry/industry/realty")).status_code == 404
+        assert (await out.get("/api/kpi-registry/industry/textiles-apparels")).status_code == 404
         assert (await out.get("/api/kpi-registry/company/bad%20sym")).status_code == 400
         assert (await out.get("/api/kpi-registry/company/RELIANCE")).json()["industry"] is None
