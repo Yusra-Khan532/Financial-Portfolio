@@ -89,6 +89,19 @@ own, but the work should not be compromised in any case." The server is upgraded
 - Each route is measured before and after (memory, speed, quality) and switched on only at equal quality; jobs still run and complete daily.
 - Charts are drawn in the browser or at build time, never by a server image job.
 
+## 5b. Timeline at continuous running (estimated 20 Dec 2026, 18:10 UTC; re-checked at each hourly check-in)
+Measured basis: 86 PRs merged on 20 Dec; a PR's CI takes 45-90 minutes; about 4-5 PRs merge an hour at most (the shared runners are the
+limit); one A3 session writes about 10 deep reports in 2-3 hours.
+| By | What is done |
+|---|---|
+| 21 Dec | Main deployed (nightly facts fix, Redis init), the job backlog fix (#1891) live; AI answer fixes #866-#868 merged |
+| 23 Dec | The PRs in flight merged (about 70 more deep reports, about 95 of 227); charts, Key highlights, filing links (A14 a-c); bank KPI registry and card live |
+| 27 Dec | All 227 deep reports written and merged (A3 sessions plus A3-auto); KPI registry for all 17 industries (rule readers, then #1798 local rules); #888 ownership, flows, insider, alternate data; #889 |
+| 31 Dec | Live checks of the PLAN.md items read; the current-server routes (#898) measured, once the owner has set the offload keys |
+| 4 Jan 2027 | Targets table re-measured with the next member run; each gap becomes a task |
+| Jan 2027 | Track F to the end (F5-F8, our own writer and model), Hindi after F6's first live weeks |
+What moves these dates: CI runner capacity, the owner's server steps (offload keys), the team's signed-in checks.
+
 ## 6. How sessions work to this plan
 - Each step is a workspace task, claimed before work, one branch and one PR, tests first, the live check after deploy, the done note.
 - A session finishing a step updates the targets table row it moves (with the measured number and date) in the same PR.
