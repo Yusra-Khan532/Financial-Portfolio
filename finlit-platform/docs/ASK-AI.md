@@ -93,6 +93,16 @@ from the tools the answer used), cached answers too; the panel shows them as "Re
 Meet/Con. Call Updates", which the Documents page used to count (8 of Reliance's 9; 195 of the newest 200 filings site-wide, 55 real). The same rule
 is in `frontend/src/lib/feed.ts docType` and `pages.doc_type`.
 
+## The learning loop (task #821, FinLit AI plan D9, 18 Dec 2026)
+
+"Every thumbs-down and every unanswered question goes into the test sets and decides the next documents." The night job `learning-loop`
+(`finlit/ask/learning.py`) reads each new thumbs-down once, labels its question with the question bank (bank id, bucket, intent; rules only) and
+the Learn document FinLit's keyword search finds, and counts it in `ai_learning_gap` by bank id: the member's words stay only in `ai_feedback`,
+for administrators. Console > FinLit AI > Answer check has the question set "What members missed": the bank questions nearest to what members
+missed, the most missed first, graded like the bank's test set. `GET /api/admin/ai/learning` gives the counts, the next documents (the Learn
+documents most missed questions should have answered) and how many missed questions no document answers. The answer ladder (task #771) counts its
+unanswered questions with `learning.note_unanswered` once it lands.
+
 ## Speed
 
 - Instant listed answers first; the model is used only for the rest.
@@ -1270,6 +1280,27 @@ chat, never a test question, never again once answered (`clarified`):
 - *Which period*: a figure question with "this year" / "last year" (financial year April to March, calendar year, or the last 12 months) or
   "recently" (the latest quarter, the last 12 months, the last 3 years), and no exact period beside it.
 - "Answer without choosing" sends the question as it was. Events: `clarify {question, kind, options: [{label, ask}], skip}`.
+
+## Charts in answers (task #779, FinLit AI plan D17, 18 Dec 2026)
+
+A chart under an answer is drawn only from the figures the answer's own tools returned, never from the model's words (`ask/charts.py`):
+
+| Tool the answer read | Chart |
+|---|---|
+| `get_financials` | revenue and net profit by quarter or year, bars, in the statement's unit (₹ Cr), with the statement basis |
+| `get_price_history` | the closing price, a line; a long span keeps every n-th close and always the last, and says so |
+| `get_ratios` | the ratios the question names (ROE, ROCE, operating or net margin), else ROE and ROCE, by year, lines (%) |
+| `get_shareholding` | promoters, foreign and domestic institutions by quarter, lines (% of shares) |
+
+- At most two charts, the kind the question is about first ("why did the price fall" shows the price first). A series needs three figures; a
+  missing figure stays a gap (null), never an invented point. An answer withdrawn as advice or withheld gets none.
+- Each chart carries its source (the tool's own), its date (the tool's as-of) and the company page; the panel (`components/AskChart.tsx`) shows
+  a legend for two or more series, a hover or tap tooltip, "See the figures" (the same numbers as a table) and "Source: ..., as of ... Drawn from
+  the figures FinLit read for this answer." Plain SVG sized to its box (a phone gets a narrower chart, never smaller text).
+- Colours: `--ui-achart-1..3` in `styles/ui-tokens.css`, checked with the data-viz palette validator (lightness band, chroma, colour-blind
+  separation, normal-vision floor, contrast) on the light and dark surfaces.
+- Event `charts {charts: [...]}` before `done`; kept with a repeated answer in the answer cache (`ask:answer:*`, 30 minutes) and replayed with it.
+  Nothing new is stored on the server.
 
 ## The connection map (task #811, FinLit AI plan D4, 18 Dec 2026)
 
