@@ -1,6 +1,6 @@
 import { AdminViewStrip } from "./AdminViewSwitch";
 import { ExtensionBanner } from "./ExtensionBanner";
-import { Suspense, useEffect, useState } from "react";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
+import { Suspense, lazy, useEffect, useState } from "react";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
 import { initDepth } from "../lib/depth";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Link, Outlet, useLocation } from "react-router";
@@ -11,7 +11,9 @@ import { SearchPalette } from "./SearchPalette";
 import { useWarmMyCompanies } from "../lib/mycompanies";
 import { AccountNotice, AlertToasts } from "./Notifications";
 import { AssistantLauncher } from "./AssistantLauncher";
-import { PageFaqs } from "./PageFaqs";
+// S6 (task #666): "Questions about this page" sits at the foot of every page, so its code and the site's question sets (about 24 KB compressed) load
+// after the first view instead of in it; the box draws the moment they arrive, below the page.
+const PageFaqs = lazy(() => import("./PageFaqs").then((m) => ({ default: m.PageFaqs })));
 import { PageLoading } from "./LogoLoader";
 import { PageDisclaimer } from "./PageDisclaimer";   // tasks #593 / #627: the Disclaimer drop-down under every feature page
 import { LogoCredit } from "./CoLogo";
@@ -76,7 +78,7 @@ function SlimFooter() {
         <PhoneFootLinks />
         <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
-        <div className="ffine"><span>{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span><span>© {new Date().getFullYear()} {COMPANY.name}</span></div>
+        <div className="ffine"><span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span><span>© {new Date().getFullYear()} {COMPANY.name}</span></div>
       </div>
     </footer>
   );
@@ -101,14 +103,14 @@ function Footer() {
         <div className="fcols fx-fcols fx-f6">
           {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
           <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/mcp">Connect AI</Link><Link to="/contact">Contact</Link>{!user && <Link to="/login">Sign in</Link>}</div>
-          <div><b>Help and legal</b><Link to="/calculators">Calculators</Link><Link to="/glossary">Glossary</Link><Link to="/methodology">Methodology</Link><Link to="/faq">FAQs</Link>
+          <div><b>Help and legal</b><Link to="/calculators">Calculators</Link><Link to="/glossary">Glossary</Link><Link to="/methodology">Methodology</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/faq">FAQs</Link>
             <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link></div>
         </div>
         <PhoneFootLinks />
         <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine">
-          <span>{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
+          <span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
           <span>© {new Date().getFullYear()} {COMPANY.name}<br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link>{analyticsActive() && <> · <CookieSettingsLink /></>} · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
         </div>
       </div>
@@ -163,7 +165,7 @@ export function Layout() {
         <SiteHeader onSearch={() => openSearch("all")} />
         {!bare && <ExtensionBanner />}
         <AdminViewStrip />
-        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Suspense fallback={<PageLoading label="Loading the page" route />}><Outlet /></Suspense></ErrorBoundary><PageDisclaimer /><PageFaqs /></main>
+        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Suspense fallback={<PageLoading label="Loading the page" route />}><Outlet /></Suspense></ErrorBoundary><PageDisclaimer /><Suspense fallback={null}><PageFaqs /></Suspense></main>
         {!bare && <Footer />}
         <SearchPalette open={search} onClose={() => setSearch(false)} tab={searchTab.tab} req={searchTab.n} />
         <AlertToasts />
