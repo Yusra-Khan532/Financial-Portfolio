@@ -65,6 +65,17 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `company_kpis` (migration 253): industry KPIs by company, period and measure; from filings (with document, page and quote) and from the yearly statements (cash flow, capex, net debt of every company) | new table; measured on a local copy filled to full coverage (510 companies of the five industries with six years of quarters and 12 measures each, plus 5,000 companies with 8 years of the three statement measures: 266,880 rows): 82 MB with its indexes. The statement rows are written afresh once a day (about 120,000 rows replaced; autovacuum reclaims the old ones) | the database | `DROP TABLE company_kpis` (the filing values are read again by the job, at its daily cap; the statement rows are made again the same day) |
 | `doc_kpi_reads` (migration 253): one row a document read for its KPIs (status, why values were dropped, cost) | new table, a few hundred bytes a document (at most the kept documents of the five industries) | the database | `DROP TABLE doc_kpi_reads` (every document would be read again) |
+**18 Dec 2026, task #771** (FinLit AI plan B7, never a dead end: new Redis keys only, no table, no migration, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Redis `ask:failed:<day>` (`finlit/ask/ladder.py` `count()`): one hash a day (India time): `total`, `reason:<code>`, `rung:<rung>` of every FinLit AI failure and the rung that answered instead | new keys, a few hundred bytes a day, kept 120 days | Redis (counts only: no member, no question, no answer text) | the keys expire on their own; `DEL` removes one |
+| Redis `ask:served:<day>` gains the field `fallback` (answers from FinLit's data without a model) | one more number in an existing hash | Redis | none needed |
+| Redis `ask:quota:owed:<kind>:<month>:<user>`: questions answered while Postgres did not answer, settled into `ai_usage` / `ai_summary_usage` by the member's next question | exists only during a Postgres outage; one small number per member, kept 40 days | Redis | settled and removed (`GETDEL`) by the next question; `DEL` drops it (in the member's favour) |
+| Redis `ask:alert:key:<engine>`: a refused API key alerted within the last 6 hours | one tiny key per engine, expires after 6 hours | Redis | expires on its own |
+| Redis `ask:drill:last` and `ask:drill:<day>` (job `ai-never-dead-end`, `finlit/ask/drill.py`): the drill's counts by rung, seconds and peak memory | one small JSON a day (kept 120 days) plus the newest | Redis (counts only) | `DEL` the keys; the scorecard then says the drill has not run |
+| `admin_alerts` key `ask:key_refused:<engine>` and its bell notification (existing tables, `jobs/alerts.Notifier`) | a row when an engine's key is refused | the database | resolved as any alert |
+
 **18 Dec 2026, task #762** (FinLit AI plan B4: one switch row and one Redis key a day, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
@@ -104,6 +115,18 @@ Every change to what the server keeps is written here: what changed, what was re
 | `doc_section_archive` (migration 254): the copies of old Learn section versions taken out of `doc_section` | new table, empty until the switch is on; each batch of up to 500 versions is gzip-compressed NDJSON of every column as stored, with its SHA-256 and row count | the database | `finlit.learn.versions.restore(conn, id)` writes a batch back (it refuses a batch whose SHA-256 does not match) |
 | Old Learn section versions (`doc_section`, not current) | measured every night (flows_meta `learn:versions`, `GET /api/admin/learn/versions`); **removed only while `learn_version_trim` is on** (off at deploy), at most 10,000 a night, each batch only after its copy in `doc_section_archive` is read back and its SHA-256 and count match, in the same transaction. Kept always: the current version, the newest 5 of each section, the newest of each calendar quarter, and every version of the last 30 days | the copies in `doc_section_archive`; also the nightly backups (14 days on the FinData server) | switch `learn_version_trim` off (Console > Data health > Features); restore any batch as above |
 | The 5 deep reports (`finlit/learn/data/deep/*.json`) | their price-moved figures wrapped in marks (`<span class="lv" data-lv="…">`); the text is unchanged except 2 wordings ("rose 53.9%", "15 of the 40"), and 39 of the 46 ranking sentences kept as written now say "(prices of 17 Dec 2026)" (the other 7 already named their date); the next `learn-docs` run writes one new version of each changed section | the repository and the database | revert the PR; the next run writes the old text back |
+
+**18 Dec 2026, task #791** (FinLit AI plan A12b: five new database tables; nothing removed; created at the first deploy, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `unlisted_company` (migration 292): the unlisted companies (the editor's register, `finlit/unlisted/register.json`, 43 rows; the per-industry files of `docs/learn-deep/unlisted/` replace rows they hold) | new table; about 50 rows, a few KB | the database | drop the five tables and remove migration 292 with the PR |
+| `unlisted_figure` (migration 292): every reported figure with its link, page, quote, period and source SHA-256; a figure is never changed in place (a new value supersedes the old row, both kept) | new table; measured locally on the live sources of 18 Dec 2026: 248 rows on the first run (AMFI's last three quarters for 40 fund houses, TRAI's October 2026 tables), about 80 + 8 more a month; under 1 MB a year | the database | as above |
+| `unlisted_flag` (migration 292): a document to rebuild because a newest-period or changed unlisted figure arrived | new table; measured locally: 176 rows on the first run, about 180 a month; cleared (never removed) by the builder | the database | as above |
+| `unlisted_industry_total` (migration 292): an industry's official counts and totals from A12a's per-industry files ("totals"), the base of a listed-and-unlisted count or a market share; official hosts only, never changed in place | new table; a few rows per document (empty until A12a's files land) | the database | as above |
+| `unlisted_source` (migration 292): one row per source family (13), its last read, period, link, SHA-256, counts and unmatched names | new table; 13 rows | the database | as above |
+| The image: `docs/learn-deep/unlisted/` copied to `/app/finlit/unlisted/files/` (Dockerfile) | one folder of small JSON files (now only its README) | the image | remove the Dockerfile line |
+| TRAI's release PDF (about 6 MB) | streamed to a temporary file while it is read (the first 6 pages), deleted when the read ends; never kept in Redis | the jobs container's temporary folder, for seconds | nothing to undo |
 
 **18 Dec 2026, the server's RAM** (the server swapped every minute: 157 to 274 MB of RAM free, 1.6 GB of swap used, compressed swap `zram0` 950 of 953 MB full, the disk busy 85 to 99%, a page's first byte 13.2 s; measured with `/api/jobs/status` and the owner's read-only commands at 08:40 to 09:20 IST):
 
