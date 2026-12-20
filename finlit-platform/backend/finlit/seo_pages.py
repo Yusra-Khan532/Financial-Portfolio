@@ -298,15 +298,6 @@ TEXT: Dict[str, PageText] = {
             ("No annual reports or presentations yet", ("When nothing matches, the page says Filings appear as companies are loaded, with a button to show all filings.",)),
         ),
         (("News", "/news"), ("Results", "/results"), ("Research", "/research"),)),
-    "timeline": PageText(
-        "News sentiments on FinLit is a day-by-day stream of what listed Indian companies announce to the exchanges, with their news and investor presentations, latest first. Each item carries a sentiment chip read from its wording, its type and a link to the PDF, and filters narrow the list by company, date range, sentiment and announcement type.",
-        (
-            ("News sentiments", ("The filter panel repeats the page name and describes the list as company announcements and updates, latest first.", "It has a Company search, Category (every listed company, My watchlist, My portfolio), Duration (Today to Last 90 days), Sentiment (Positive, Neutral, Negative, Routine or not read yet), Announcement type and Subtype.",)),
-            ("The feed", ("Items are grouped by day, each with the company, the headline linked to the filing, a sentiment chip, its type, the exchange's category, a PDF link and a Report link; Load older items fetches more.",)),
-            ("One company", ("Choosing a company opens its own timeline with its filings by type, the sentiment of its newest presentation, transcript and results filing, and its Annual reports & presentations.",)),
-            ("Sentiment note", ("The sentiment is read from the wording by a financial-news language model; it describes the words, not the share. Information only, not investment advice.",)),
-        ),
-        (("News", "/news"), ("Annual reports & presentations", "/documents"), ("Concall Monitor", "/concalls"),)),
     "browser-extension": PageText(
         "The FinLit browser extension is a free add-on for desktop Chrome, Edge and other Chromium browsers. Highlight a finance word or the name of a listed company on any website and a compact card opens with the term's meaning and formula, or the company's key figures and, on Gold, its FinLit Prism score. This page covers setup and privacy.",
         (
@@ -360,12 +351,12 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Sector Pulse", "/sectors"), ("SIP calculator", "/sip-calculator"), ("Mutual funds", "/funds"),)),
     "news": PageText(
-        "News & filings on FinLit turns the week's exchange filings of listed Indian companies, results filings included, into plain topics, with routine paperwork tucked away. It has two desks: Filings and Market news (the FinLit News Journal); NSE's bulk and block deals are on their own Markets page.",
+        "News & filings on FinLit lists every exchange filing of the listed Indian companies it covers for the last 7, 30 or 90 days, newest first. Each filing has a plain headline, a topic, how much a filing of that type usually matters (High, Medium or Low impact) and how its wording leans; routine paperwork is tucked away.",
         (
-            ("News & filings", ("The lead reads \"Every exchange filing from the companies FinLit covers, sorted into plain topics, with routine paperwork tucked away.\"", "A ticker of the latest filings worth a look runs under the desk switch; Catch me up walks through five of them.",)),
-            ("This week in filings", ("Four numbers: the week's filings, the busiest day, results filings and the bulk and block deals.", "The Filing pulse is a grid of six topic groups by day, such as Results & meetings, Orders, deals & business and Board & people; a square opens that day and topic.",)),
-            ("The feed", ("Search a company or filing, Newest or Important first, topic chips with counts, Hide routine, Only worth a look, Group by company and My names only.", "Each row gives a plain headline, the company, the topic, the exchange's own category and a Neutral, Neutral–positive or Neutral–negative tone; the details show the exchange's own headline and the original filing.",)),
-            ("How the feed is sorted", ("Worth a look and Routine are a sorting aid from the filing type, not advice.", "A closing line reads \"Filings as the companies filed them with the exchange; the topic, plain headline and sorting are FinLit's. Deals as NSE published them. Information only, not investment advice.\"",)),
+            ("News & filings", ("The lead reads \"Every exchange filing, read for you: how its wording leans, and how much it usually matters.\"", "Play digest walks through the newest filings worth a look, one company at a time; Saved and Alerts for My names sit beside the title.",)),
+            ("Filters", ("Search a company or filing, the period (7D, 30D, 90D), Newest or Important first, Impact (High, Medium, Low) and Tone of the wording (Neutral–negative, Neutral, Neutral–positive, Not scored), each with its count.", "Topic chips with counts, quick views, a day picker, Hide routine and My names only; a company can be picked to see only its filings, with its own filings, presentations and annual reports below.",)),
+            ("The feed and the reader", ("Filings come by day, each row with its tone, the company, the plain headline and topic, the impact and a link to the exchange's PDF.", "Selecting a row opens the reader: the tone and why, In brief (written from a fixed template, not by AI), the filing in plain words with the exchange's own headline, and more from the same company.",)),
+            ("Explore", ("The Filing pulse is a grid of six topic groups by the latest seven days; Decode the filing is a short quiz on what filing types mean; My names lists the filings of the companies in a member's watchlists and portfolio.", "A closing line reads \"Filings as the companies filed them with the exchange; the topic, plain headline and sorting are FinLit's. Information only, not investment advice.\"",)),
         ),
         (("News Journal", "/news/journal"), ("Block and Bulk Deals", "/markets/block-bulk-deals"), ("Results", "/results"),)),
     "news/journal": PageText(

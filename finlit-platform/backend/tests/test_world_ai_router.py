@@ -560,3 +560,27 @@ async def test_the_console_quota_panel_and_editor(app, anon):  # noqa: F811
     c = await admin.post("/api/admin/ai-router/canary")
     assert c.status_code == 200 and c.json()["result"]["note"] == "no provider configured"
     assert c.json()["canary"]["runs"]
+
+
+@pytest.mark.asyncio
+async def test_a_request_turned_down_unread_gives_its_call_back_and_others_stay_counted():
+    """Task #798: a retired model id (HTTP 404) spent gemini-card's whole day (20 of 20) without one answer. A 400/401/403/404 that is not a
+    quota error gives the call back to the day and the minute; a 5xx or a timeout stays counted (the provider may have run it)."""
+    store = FakeStore()
+    one = [row("gemini-card", "gemini", reset_clock="pacific-midnight", daily_cap=5, minute_cap=3, priorities={"card": 1})]   # 1 of 5 held for the brief
+    retired = (404, {"error": {"message": "This model models/gemini-2.5-flash is no longer available to new users."}})
+    for _ in range(7):          # more refusals than the day's cap: none of them spends it
+        r = R(one, store=store, http=http({HOST["gemini"]: retired}, []), now=lambda: MORNING)
+        res = await r.call("card", PROMPT, spec())
+        assert res.facts_only and [t["outcome"] for t in res.tried] == ["error"]
+    st = await Quota(store.redis).usage(one[0], MORNING, None)
+    assert st["used"] == 0 and st["left"] == 5 and st["minuteUsed"] == 0 and st["outcomes"]["error"] == 7
+    r = R(one, store=store, http=http({HOST["gemini"]: 500}, []), now=lambda: MORNING)
+    await r.call("card", PROMPT, spec())
+    r = R(one, store=store, http=http({HOST["gemini"]: lambda req: (_ for _ in ()).throw(httpx.ReadTimeout("slow"))}, []), now=lambda: MORNING)
+    await r.call("card", PROMPT, spec())
+    st = await Quota(store.redis).usage(one[0], MORNING, None)
+    assert st["used"] == 2 and st["left"] == 3
+    r = R(one, store=store, http=http({HOST["gemini"]: GOOD}, []), now=lambda: MORNING)
+    assert (await r.call("card", PROMPT, spec())).ok
+    assert (await Quota(store.redis).usage(one[0], MORNING, None))["used"] == 3
