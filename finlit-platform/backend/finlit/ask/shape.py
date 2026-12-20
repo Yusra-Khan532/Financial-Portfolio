@@ -108,6 +108,17 @@ def plain_words(text: str) -> str:
     return "\n".join(out)
 
 
+# Task #867 (the owner's member run of 20 Dec 2026): an answer named its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal
+# name of the tool it called. tool_names() writes each tool's own title instead ("Portfolio risk"), with or without code marks around it, wherever
+# the model wrote the name; a word that is not a tool's name is never touched. Every answer goes through it, whichever engine wrote it.
+def tool_names(text: str, titles: Dict[str, str]) -> str:
+    names = sorted((n for n in titles if "_" in n), key=len, reverse=True)       # only snake_case names: never an everyday word
+    if not text or not names:
+        return text or ""
+    pat = re.compile(r"`?\b(" + "|".join(re.escape(n) for n in names) + r")\b`?")
+    return pat.sub(lambda m: titles[m.group(1)], text)
+
+
 def measure(text: str) -> Dict[str, Any]:
     """Task #601: a comparison table counts as one block ("tables", its rows in "tableRows"); its cells are not counted as words, points or
     paragraphs, so a comparison answer is measured on the lead line and the points around the table."""

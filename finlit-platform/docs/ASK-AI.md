@@ -1347,3 +1347,12 @@ Nothing is ever inferred from questions.
 the member's own kept questions, their subjects and the key lines of the answers (case-insensitive; % and _ are plain characters), says how many
 match and shows the key line that matched under each question. This browser's own list is searched by its questions and by the conversations
 kept here (`lib/askChats`), answers included.
+
+## No internal tool names in answers (task #867, point 2, 20 Dec 2026)
+
+The owner's member run of 20 Dec 2026 saw an answer name its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal name of the
+tool it called. Every answer now goes through `shape.tool_names` with the other mends (after `clean_links` and `plain_words`, whichever engine wrote
+it): each tool's internal name, with or without code marks, becomes the tool's own title (`TOOL_TITLES` in `ask/api.py`, from `tools.BY_NAME`:
+"Portfolio risk", "Company card"). Only snake_case tool names are replaced, so an everyday word is never touched. Tests:
+`backend/tests/test_ask_tool_names_867.py`.
+
