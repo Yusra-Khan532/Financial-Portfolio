@@ -231,6 +231,12 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `ask_actions` (migration `274_ask_actions.sql`): one row per action FinLit AI proposes (add to or take off a watchlist, set an alert, save a screen) and what the member did with it (proposed, done, cancelled, failed with the route's code, undone); the action itself runs through the site's own routes and is stored where it always was (`user_state.watchlist`, `alerts`, `user_state.screens`) | new table; a row is about 300 bytes (the details shown, capped at 4,000 characters); a member's rows older than 180 days are deleted on their next proposal; deleted with the account (`ON DELETE CASCADE`). Size on the live database not measured yet (empty at deploy) | the database | `DROP TABLE ask_actions` (only the record of proposals goes; every watchlist, alert and screen stays) |
 
+**18 Dec 2026, task #838** (FinLit AI plan C3, rewrites on results season: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `doc_rewrite` (migration `312_doc_rewrite.sql`): each rewritten section of a flagged Full report, published (laid over the pack by the learn-docs run), held with its reasons (never shown) or superseded | new table; a few hundred sections a results season, a few KB each: well under 10 MB a year (estimate) | the database | `DROP TABLE doc_rewrite` and revert the PR: the pack's own text is shown again at the next learn-docs run |
+
 **18 Dec 2026, task #781** (FinLit AI plan D18, memory and history: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |

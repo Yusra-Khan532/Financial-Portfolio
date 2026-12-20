@@ -942,6 +942,55 @@ async def admin_facts(request: Request, ctx: Ctx = Depends(admin_ctx)):
     return _json({"docs": len(out), "moved": sum(1 for x in out if x["movedAt"]), "items": out}, headers={"Cache-Control": "no-store"})
 
 
+# ------------------------------------------------------------------------------------------------------------------------ task #838 (plan C3)
+class RewriteIn(BaseModel):
+    doc_id: str = Field(pattern=r"^A-[ISBM]-[a-z0-9\-]{3,160}$")
+    view: str = Field(default="full", pattern=r"^(quick|full)$")
+    section_key: str = Field(pattern=r"^[a-z0-9_\-]{1,40}$")
+    lead: str = Field(default="", max_length=600)
+    body_html: str = Field(min_length=1, max_length=60000)
+    written_by: str = Field(min_length=1, max_length=120)
+    facts_digest: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+
+@admin.get("/rewrites/queue")
+async def admin_rewrite_queue(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """The Full reports flagged by the nightly facts and the sections still to rewrite (plan C3)."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        items = await rewrites.queue(conn)
+    return _json({"docs": len(items), "sections": sum(len(x["sections"]) for x in items), "items": items}, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites/brief/{doc_id}")
+async def admin_rewrite_brief(request: Request, doc_id: str, ctx: Ctx = Depends(admin_ctx)):
+    """What a writer needs to rewrite one doc's flagged sections: what moved, tonight's facts, the sections' text and the rules."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        b = await rewrites.brief(conn, doc_id)
+    if not b:
+        raise fail(404, "not_found", "No Full report with nightly facts by that id.")
+    return _json(b, headers={"Cache-Control": "no-store"})
+
+
+@admin.post("/rewrites")
+async def admin_rewrite_submit(request: Request, body: RewriteIn, ctx: Ctx = Depends(admin_ctx)):
+    """One rewritten section: audited, then published (laid over at the next learn-docs run) or held with its reasons, never shown."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        out = await rewrites.submit(conn, body.doc_id, body.section_key, body.lead, body.body_html, body.written_by, body.view, body.facts_digest)
+    return _json(out, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites")
+async def admin_rewrites(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Every rewrite kept, newest first: published, held (with its reasons) and superseded."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await rewrites.listing(conn)
+    return _json({"items": rows, "held": sum(1 for r in rows if r["status"] == "held")}, headers={"Cache-Control": "no-store"})
+
+
 # ------------------------------------------------------------------------------------------------------------------------ task #845 (plan C4)
 class WatchIn(BaseModel):
     kind: str = Field(pattern=r"^(company|topic)$")
