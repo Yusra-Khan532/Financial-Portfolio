@@ -384,7 +384,9 @@ async def alert_one(conn, t: Table, b: Any, day: date, res: Dict[str, Any], mail
     prefs = json.loads(prefs) if isinstance(prefs, str) else (prefs or {})
     if mailpolicy.ALERT_EMAILS and a["where_to"] == "bell_email" and mailer is not None and prefs.get("alerts") is not False:
         try:
-            await mailer.send(b["email"], f"FinLit alert: {title}", f"{title}\n\n{body}\n\nOpen it: {site_url}/query-builder#qb-baskets\n\nFinLit Ventures")
+            from .. import member_mail      # task #668: unsubscribe link and headers; never to an address that unsubscribed
+            await member_mail.send(conn, mailer, b["email"], f"FinLit alert: {title}", f"{title}\n\n{body}\n\nOpen it: {site_url}/query-builder#qb-baskets\n\nFinLit Ventures",
+                                   "You get this because you set an alert on a basket on FinLit with email on.")
         except Exception:   # mail trouble never stops the other members' alerts
             log.exception("basket alert e-mail failed")
     return 1

@@ -311,7 +311,7 @@ re-run per PR is fine: `gh api -X POST repos/Yusra-Khan532/Financial-Portfolio/a
 
 ## The parallel sessions (18 Dec 2026, 13:05 UTC)
 All are tagged `finlit-ai` and `parallel`, in the owner's account, created from repo `Yusra-Khan532/Financial-Portfolio`. Only the
-coordinator hands out migration numbers. **The next free number is 321.** The numbers handed out so far:
+coordinator hands out migration numbers. **The next free number is 322.** The numbers handed out so far:
 
 | No. | Use | No. | Use | No. | Use |
 |---|---|---|---|---|---|
@@ -328,6 +328,7 @@ coordinator hands out migration numbers. **The next free number is 321.** The nu
 | 295 | A12b reserve | 306 | C4 (#1863) | 318 | B3 coverage reserve |
 | | | 307 | A7 | 319 | D15 |
 | | | | | 320 | F7 (#1859) |
+| | | | | 321 | C5 part 2 `filing_feed_bse` switch (#1791) |
 
 | Session | Open PRs (newest work) | Doing now, then |
 |---|---|---|

@@ -9,6 +9,8 @@ import { useUI } from "../lib/ui";
 import type { SearchRow } from "../lib/api";
 import { FilterNote, SearchFilters, useIndexFilter } from "./SearchFilters";
 import { useUniverse } from "../lib/screener";
+import { useWhatsApp, waBlocked } from "../lib/whatsapp";
+import "../styles/whatsapp.css";
 import { askBrowserPermission, browserPermission, useAlertLists, useAlerts, useCurrentValue, type Channel, type Created } from "../lib/alerts";
 import { DEFAULT_FILING_KINDS, FILING_KINDS, GROUPS, LIVE_NOTE, METRICS, OP_LABEL, TIER_LABEL, describe, fixedTarget, fmtValue, isEvent, tierLocked, type Op } from "../lib/alertCatalog";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
@@ -113,9 +115,12 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
     else setVal(String(m.sample * (metric === "rsi14" && op === "above" ? 70 / 30 : 1)));
   }, [metric, op, current, touched]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const { wa } = useWhatsApp();
+  const waNo = waBlocked(wa);
   const toggle = async (c: Channel) => {
     if (c === "app") return;
     if (ch.includes(c)) { setCh(ch.filter((x) => x !== c)); return; }
+    if (c === "whatsapp" && waNo) { toast(waNo + "."); return; }
     if (c === "browser") {
       const p = browserPermission();
       if (p === "unsupported") { toast("This browser cannot show notifications. In-app alerts still work."); return; }
@@ -220,6 +225,8 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
         <legend>Notify via</legend>
         <label className="alx-ck is-on is-fixed"><input type="checkbox" checked readOnly disabled /><span><Icon name="bell" />In-app</span></label>
         <label className={"alx-ck" + (ch.includes("browser") ? " is-on" : "")}><input type="checkbox" checked={ch.includes("browser")} onChange={() => toggle("browser")} /><span><Icon name="activity" />Browser</span></label>
+        {wa?.available && <label className={"alx-ck" + (ch.includes("whatsapp") ? " is-on" : "") + (waNo ? " is-soon" : "")} title={waNo ?? "Also send this alert to your WhatsApp"}>
+          <input type="checkbox" checked={ch.includes("whatsapp")} disabled={!!waNo} onChange={() => toggle("whatsapp")} /><span><Icon name="chat" />WhatsApp{waNo && <em className="alx-why">{waNo}</em>}</span></label>}
         <label className="alx-ck is-soon" title="Coming with the FinLit app"><input type="checkbox" disabled /><span><Icon name="panel" />Mobile app<em>Soon</em></span></label>
       </fieldset>
 
