@@ -357,10 +357,10 @@
   "listed_twice": [],
   "companies": 28,
   "companies_100cr_plus": 20,
-  "total_value_cr": 2847118,
-  "total_value_text": "28,47,118",
-  "top5_share_pct": 98.0,
-  "top10_share_pct": 99.7,
+  "total_value_cr": 2749387,
+  "total_value_text": "27,49,387",
+  "top5_share_pct": 98.9,
+  "top10_share_pct": 99.8,
   "total_value_cr_with_overlap": 2921663,
   "total_value_text_with_overlap": "29,21,663",
   "overlap": [
@@ -369,6 +369,12 @@
     "inside": "BHARTIARTL",
     "why": "Bharti Hexacom is Bharti Airtel's mobile business in Rajasthan and the North East, a subsidiary: Airtel's consolidated results and its market value include Bharti Hexacom's.",
     "source": "FinLit pack v44, telecom ('Airtel's mobile business in Rajasthan and the North East'); Bharti Airtel's consolidated results; found by A3 batch 2 (task #803)"
+   },
+   {
+    "leave_out": "INDUSTOWER",
+    "inside": "BHARTIARTL",
+    "why": "Indus Towers is a subsidiary of Bharti Airtel (its promoter holds 51.26%): Airtel's consolidated results and its market value include Indus Towers'.",
+    "source": "Bharti Airtel's Board's Report 2025-26 ('Indus Towers Limited (Subsidiary)'): https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Boards-Report.pdf (read 20 Dec 2026); FinLit shareholding data (promoter 51.26%, Sep 2026)"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
@@ -424,7 +430,7 @@
      "companies": 10,
      "value_cr": 2700620,
      "value_text": "27,00,620",
-     "share_of_value_pct": 94.9,
+     "share_of_value_pct": 98.2,
      "median_pe_ttm": 37.9,
      "with_pe_ttm": 5,
      "symbols": [
@@ -446,9 +452,9 @@
     {
      "label": "Telecom - Infrastructure",
      "companies": 9,
-     "value_cr": 133942,
-     "value_text": "1,33,942",
-     "share_of_value_pct": 4.7,
+     "value_cr": 36211,
+     "value_text": "36,211",
+     "share_of_value_pct": 1.3,
      "median_pe_ttm": 11.8,
      "with_pe_ttm": 6,
      "symbols": [
@@ -462,14 +468,16 @@
       "RTL",
       "KDL"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "INDUSTOWER"
+     ]
     },
     {
      "label": "Other Telecom Services",
      "companies": 9,
      "value_cr": 12556,
      "value_text": "12,556",
-     "share_of_value_pct": 0.4,
+     "share_of_value_pct": 0.5,
      "median_pe_ttm": 7.7,
      "with_pe_ttm": 3,
      "symbols": [
@@ -497,48 +505,49 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 16,
+   "companies": 15,
    "revenue": [
-    82589.2,
-    84918.1,
-    88536.9,
-    91034.6,
-    95055.9
+    74401.0,
+    76771.8,
+    80435.9,
+    82603.5,
+    86540.3
    ],
    "net_profit": [
-    -757.6,
-    30.7,
-    60823.8,
-    5375.5,
-    2182.5
+    -2596.9,
+    -1745.2,
+    59030.9,
+    3629.7,
+    389.7
    ],
    "revenue_text": [
-    "82,589",
-    "84,918",
-    "88,537",
-    "91,035",
-    "95,056"
+    "74,401",
+    "76,772",
+    "80,436",
+    "82,604",
+    "86,540"
    ],
    "net_profit_text": [
-    "−758",
-    "31",
-    "60,824",
-    "5,376",
-    "2,182"
+    "−2,597",
+    "−1,745",
+    "59,031",
+    "3,630",
+    "390"
    ],
-   "revenue_yoy_pct": 15.1,
-   "revenue_qoq_pct": 4.4,
+   "revenue_yoy_pct": 16.3,
+   "revenue_qoq_pct": 4.8,
    "net_profit_yoy_pct": null,
-   "net_profit_qoq_pct": -59.4,
+   "net_profit_qoq_pct": -89.3,
    "op_margin_pct": [
-    49.4,
-    49.8,
-    48.8,
-    49.7,
-    49.9
+    48.5,
+    49.1,
+    48.1,
+    49.2,
+    49.4
    ],
    "left_out": [
-    "BHARTIHEXA"
+    "BHARTIHEXA",
+    "INDUSTOWER"
    ],
    "with_overlap": {
     "companies": 17,
@@ -560,7 +569,7 @@
    }
   },
   "quarter_profit_grew": 4,
-  "quarter_profit_fell": 3,
+  "quarter_profit_fell": 2,
   "quarter_in_loss": 5
  },
  "companies": [
@@ -600,7 +609,7 @@
    "pe_ttm": 40.8,
    "pe_stored_vs_ttm_pct": -2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 44.4
+   "share_of_value_pct": 46.0
   },
   {
    "symbol": "JPL",
@@ -633,7 +642,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 44.1
+   "share_of_value_pct": 45.7
   },
   {
    "symbol": "IDEA",
@@ -671,7 +680,7 @@
    "pe_ttm": 3.26,
    "pe_stored_vs_ttm_pct": 3.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 4.2
+   "share_of_value_pct": 4.4
   },
   {
    "symbol": "INDUSTOWER",
@@ -709,7 +718,7 @@
    "pe_ttm": 13.75,
    "pe_stored_vs_ttm_pct": 2.9,
    "pe_stored_differs": true,
-   "share_of_value_pct": 3.4
+   "share_of_value_pct": null
   },
   {
    "symbol": "BHARTIHEXA",
@@ -785,7 +794,7 @@
    "pe_ttm": 46.54,
    "pe_stored_vs_ttm_pct": 4.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.8
+   "share_of_value_pct": 1.9
   },
   {
    "symbol": "HFCL",
