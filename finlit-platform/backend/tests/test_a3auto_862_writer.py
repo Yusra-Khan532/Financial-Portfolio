@@ -175,3 +175,16 @@ def test_names_with_a_digit_and_the_labels_years_are_not_figures_but_other_years
     reg = handles.Registry(json.loads((FACTS / "A-I-automobile-and-auto-components--automobiles.json").read_text(encoding="utf-8")))
     assert reg.check("Two-wheeler and 2/3-wheelers makers reported in 2026 near their 52-week highs.") == []
     assert any("2019" in e for e in reg.check("They have grown since 2019."))
+
+
+def test_a_false_highest_or_lowest_is_held_and_a_true_one_passes():
+    f, reg, rep, b = _doc()
+    s = next(x for x in b["slots"] if x["id"] == "peer.read")
+    bad = "Maruti Suzuki India has the highest P/E at {{c.MARUTI.pe}}. Maruti Suzuki India showed the highest return, {{c.MARUTI.ret_1y}}."
+    why = deep_writer.superlatives(bad, s)
+    assert len(why) == 2 and "TVS Motor Company's is higher" in why[0]
+    assert deep_writer.superlatives("TVS Motor Company has the highest P/E at {{c.TVSMOTOR.pe}}.", s) == []
+    assert deep_writer.superlatives("Hero MotoCorp has the lowest P/E, {{c.HEROMOTOCO.pe}}.", s) == []
+    assert deep_writer.superlatives("Mahindra & Mahindra leads at {{c.M&M.value}}, followed by Maruti Suzuki India at {{c.MARUTI.value}}.", s) == []
+    assert deep_writer.superlatives("Mahindra & Mahindra is the largest, and Maruti Suzuki India is the second largest at {{c.MARUTI.value}}.", s) == []
+    assert deep_writer.capitalise("the median is high. it rose.") == "The median is high. It rose."
