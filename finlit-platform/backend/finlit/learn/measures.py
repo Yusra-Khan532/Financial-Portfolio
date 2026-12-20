@@ -156,6 +156,49 @@ OVERLAP: List[Dict[str, str]] = [
      "source": "Vardhman Acrylics' shareholding pattern at 30 Jun 2026, page 5 ('VARDHMAN TEXTILES LIMITED ... 56851144 ... 70.74'): "
                "https://vardhman.com/Document/Report/Compliances/Shareholding/Vardhman%20Acrylics%20Ltd/SHP_30.06.2026.pdf; found by A3 batch 6 "
                "(task #846)"},
+    {"leave_out": "HINDZINC", "inside": "VEDL",
+     "why": "Hindustan Zinc is a subsidiary of Vedanta (Vedanta Limited, its promoter, holds 60.71%): Vedanta's consolidated results and its "
+            "market value include Hindustan Zinc's.",
+     "source": "FinLit shareholding data (promoter 60.71%, Sep 2026); Hindustan Zinc's shareholding pattern at 30 Sep 2025 names VEDANTA "
+               "LIMITED as its promoter (2,61,28,48,419 shares): https://www.hzlindia.com/uploads/Shareholding_Pattern_september_2025_7694b280c2.pdf "
+               "(read 20 Dec 2026); asked for by the A3 even session (A12b), checked by the odd session"},
+    {"leave_out": "HINDPETRO", "inside": "ONGC",
+     "why": "Hindustan Petroleum is a subsidiary of ONGC (54.90%): ONGC's consolidated results and its market value include HPCL's.",
+     "source": "ICRA's rationale on ONGC of 19 Mar 2026 ('a 54.90% stake in Hindustan Petroleum Corporation Limited (HPCL)'): "
+               "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699 (read 20 Dec 2026); FinLit shareholding data (promoter 54.90%, Sep 2026)"},
+    {"leave_out": "MRPL", "inside": "ONGC",
+     "why": "Mangalore Refinery and Petrochemicals is a subsidiary of ONGC (80.94%): ONGC's consolidated results and its market value include "
+            "MRPL's.",
+     "source": "ICRA's rationale on ONGC of 19 Mar 2026 ('an 80.94% equity stake in Mangalore Refinery and Petrochemicals Limited (MRPL)'): "
+               "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141699 (read 20 Dec 2026); FinLit shareholding data (promoter group 88.58%, Sep 2026)"},
+    {"leave_out": "CHENNPETRO", "inside": "IOC",
+     "why": "Chennai Petroleum is a subsidiary of Indian Oil (51.89%): Indian Oil's consolidated results and its market value include CPCL's.",
+     "source": "Indian Oil's Integrated Annual Report 2025-26, 'Our group business portfolio' ('CHENNAI PETROLEUM CORPORATION LTD. (CPCL) "
+               "Subsidiary (51.89% Holding)'): https://iocl.com/uploads/Integrated-Annual-Report-2025-26/corporate-overview/our-group-business-portfolio.html "
+               "(read 20 Dec 2026)"},
+    {"leave_out": "INDUSTOWER", "inside": "BHARTIARTL",
+     "why": "Indus Towers is a subsidiary of Bharti Airtel (its promoter holds 51.26%): Airtel's consolidated results and its market value "
+            "include Indus Towers'.",
+     "source": "Bharti Airtel's Board's Report 2025-26 ('Indus Towers Limited (Subsidiary)'): "
+               "https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Boards-Report.pdf (read 20 Dec 2026); FinLit shareholding data "
+               "(promoter 51.26%, Sep 2026)"},
+    {"leave_out": "HMVL", "inside": "HTMEDIA",
+     "why": "Hindustan Media Ventures is a subsidiary of HT Media (74.40%, fully consolidated): HT Media's consolidated results and its "
+            "market value include HMVL's.",
+     "source": "ICRA's rationale on Hindustan Media Ventures of 27 Oct 2026 ('HMVL is a 74.4% subsidiary of HTML'; Annexure II: 'Hindustan "
+               "Media Ventures Limited (HMVL) 74.40% Full consolidation'): https://www.icra.in/Rating/GetRationalReportFilePdf?id=146551 "
+               "(read 20 Dec 2026); found by A3 batch 7 (task #855)"},
+    {"leave_out": "NEXTMEDIA", "inside": "HTMEDIA",
+     "why": "Next Mediaworks is a subsidiary of HT Media (51.00%, fully consolidated): HT Media's consolidated results and its market value "
+            "include Next Mediaworks'.",
+     "source": "ICRA's rationale on Hindustan Media Ventures of 27 Oct 2026, Annexure II ('Next Mediaworks Limited (NMW) 51.00% Full "
+               "consolidation'): https://www.icra.in/Rating/GetRationalReportFilePdf?id=146551 (read 20 Dec 2026); found by A3 batch 7 (task #855)"},
+    {"leave_out": "RADIOCITY", "inside": "JAGRAN",
+     "why": "Music Broadcast (Radio City) is a subsidiary of Jagran Prakashan (its promoter holds 74.05%): Jagran's consolidated results and "
+            "its market value include Music Broadcast's.",
+     "source": "CRISIL's rationale on Music Broadcast of 3 Jul 2025 ('linkages with the parent, Jagran Prakashan Ltd'): "
+               "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/MusicBroadcastLimited_July%2003_%202025_RR_371462.html "
+               "(read 20 Dec 2026); FinLit shareholding data (promoter 74.05%, Sep 2026); found by A3 batch 7 (task #855)"},
 ]
 # Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
@@ -197,6 +240,12 @@ GONE: List[Dict[str, str]] = [
      "source": "J.B. Chemicals' disclosure to BSE and NSE, 8 Jul 2026, page 2 ('the Scheme has become effective today i.e., 8th July, 2026 ... JB "
                "Chemicals stands amalgamated into and with Torrent Pharma and dissolved without being wound up'): "
                "https://jbpharma.com/download/disclosure-of-material-event-effective-date-of-amalgamation-08-07-2026/"},
+    {"symbol": "MANGCHEFER", "into": "PARADEEP",
+     "why": "Mangalore Chemicals & Fertilizers has not traded since 30 Oct 2025, its last close in FinLit's prices (its stored results end "
+            "Apr-Jun 2025); the filings on its amalgamation with Paradeep Phosphates sit on the exchange archive, which breaks off automated "
+            "reads, so the amalgamation itself is not quoted here.",
+     "source": "FinLit's own price store: /api/stocks/MANGCHEFER, dataQuality.priceAsOf 2025-10-30 (read 20 Dec 2026): "
+               "https://finlitventures.com/api/stocks/MANGCHEFER; found by A3 batch 7 (task #855)"},
 ]
 
 

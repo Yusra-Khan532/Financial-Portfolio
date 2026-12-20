@@ -53,8 +53,8 @@
   ],
   "companies": 1496,
   "companies_100cr_plus": 845,
-  "total_value_cr": 8608747,
-  "total_value_text": "86,08,747",
+  "total_value_cr": 8607779,
+  "total_value_text": "86,07,779",
   "top5_share_pct": 22.7,
   "top10_share_pct": 35.5,
   "median_pe": 23.8,
@@ -1849,8 +1849,8 @@
     {
      "label": "Media, Entertainment & Publication",
      "companies": 142,
-     "value_cr": 139454,
-     "value_text": "1,39,454",
+     "value_cr": 138485,
+     "value_text": "1,38,485",
      "share_of_value_pct": 1.6,
      "median_pe_ttm": 34.8,
      "with_pe_ttm": 7,
@@ -1998,7 +1998,11 @@
       "535142",
       "540084"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "HMVL",
+      "RADIOCITY",
+      "NEXTMEDIA"
+     ]
     }
    ],
    "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
@@ -2070,6 +2074,24 @@
     "inside": "VTL",
     "why": "Vardhman Acrylics is a subsidiary of Vardhman Textiles (70.74%): Vardhman Textiles' consolidated results and its market value include it.",
     "source": "Vardhman Acrylics' shareholding pattern at 30 Jun 2026, page 5 ('VARDHMAN TEXTILES LIMITED ... 56851144 ... 70.74'): https://vardhman.com/Document/Report/Compliances/Shareholding/Vardhman%20Acrylics%20Ltd/SHP_30.06.2026.pdf; found by A3 batch 6 (task #846)"
+   },
+   {
+    "leave_out": "HMVL",
+    "inside": "HTMEDIA",
+    "why": "Hindustan Media Ventures is a subsidiary of HT Media (74.40%, fully consolidated): HT Media's consolidated results and its market value include HMVL's.",
+    "source": "ICRA's rationale on Hindustan Media Ventures of 27 Oct 2026 ('HMVL is a 74.4% subsidiary of HTML'; Annexure II: 'Hindustan Media Ventures Limited (HMVL) 74.40% Full consolidation'): https://www.icra.in/Rating/GetRationalReportFilePdf?id=146551 (read 20 Dec 2026); found by A3 batch 7 (task #855)"
+   },
+   {
+    "leave_out": "NEXTMEDIA",
+    "inside": "HTMEDIA",
+    "why": "Next Mediaworks is a subsidiary of HT Media (51.00%, fully consolidated): HT Media's consolidated results and its market value include Next Mediaworks'.",
+    "source": "ICRA's rationale on Hindustan Media Ventures of 27 Oct 2026, Annexure II ('Next Mediaworks Limited (NMW) 51.00% Full consolidation'): https://www.icra.in/Rating/GetRationalReportFilePdf?id=146551 (read 20 Dec 2026); found by A3 batch 7 (task #855)"
+   },
+   {
+    "leave_out": "RADIOCITY",
+    "inside": "JAGRAN",
+    "why": "Music Broadcast (Radio City) is a subsidiary of Jagran Prakashan (its promoter holds 74.05%): Jagran's consolidated results and its market value include Music Broadcast's.",
+    "source": "CRISIL's rationale on Music Broadcast of 3 Jul 2025 ('linkages with the parent, Jagran Prakashan Ltd'): https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/MusicBroadcastLimited_July%2003_%202025_RR_371462.html (read 20 Dec 2026); FinLit shareholding data (promoter 74.05%, Sep 2026); found by A3 batch 7 (task #855)"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total."
@@ -16507,7 +16529,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": null
   },
   {
    "symbol": "GJL",
@@ -24825,7 +24847,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": null
   },
   {
    "symbol": "BTTL",
@@ -43744,7 +43766,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.0
+   "share_of_value_pct": null
   },
   {
    "symbol": "STLSTRINF",
