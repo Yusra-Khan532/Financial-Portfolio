@@ -5,7 +5,7 @@
 // marks it with data-own-disc and the layout's copy hides itself (styles/pagedisc593.css), so a page never shows two.
 // The wording only describes: what the page is (information), who FinLit is (not registered with SEBI or AMFI) and the limits of the data. No advice.
 import { COMPANY } from "../content/site";
-import { AMFI_RISK_LINE } from "./mf";
+import { AMFI_RISK_LINE } from "./amfiRisk";
 
 export type PageDisc = { id: string; lead: string; points: string[] };
 
