@@ -33,7 +33,8 @@ NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,200}$")
 
 
 def servable(name: str) -> bool:
-    return bool(NAME.match(name)) and ".." not in name and not name.endswith(".map")
+    # .br: the build's Brotli copies (S6, task #666; finlit/web.py precompressed) are not archived: an old page's file is sent from its plain copy
+    return bool(NAME.match(name)) and ".." not in name and not name.endswith((".map", ".br"))
 
 
 def archive_build(assets: Path, archive: Path, now: Optional[float] = None,
