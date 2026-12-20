@@ -876,8 +876,9 @@ section, as-of date and access in each piece; the Learn docs join the same searc
   plan sees), never its heading.
 - **Our vectors of the pieces**: the `own-embed` job (B1) embeds the pieces with the context line "FinLit Learn: doc › section › heading", at
   most half of each run while filing passages wait. The website makes a question vector only with `OWN_QUERY_VECTORS=on` (off: the model would
-  add about 80 MB to each website process on the 2 GB server; the owner is moving to a bigger server). Until then the website searches the
-  pieces by keywords and companies, and the measurement below shows both.
+  add about 80 MB to each website process on the 2 GB server). The route that fits the current server is one shared int8 model loaded once
+  for all workers (task #898; see task #808 below). Until then the website searches the pieces by keywords and companies, and the measurement
+  below shows both.
 - **Measured** (`backend/scripts/learn_piece_eval.py`, 169 questions: 36 in an investor's own words about the five deep reports, written so
   they do not repeat the headings, and one about each company profile of the deep reports and 60 of the other Full reports; a question counts
   when ten words from inside its answer's piece are in what FinLit AI reads):
@@ -1237,6 +1238,27 @@ not get a card (advice, why, outlook, another country, a filing period, a questi
 bank and the everyday set and 20 of the lookups were read against their question by hand, all answer what was asked. The share on the live
 questions is read from the nightly job (`ask:cards:last`, its `sharePaid`) and from the served counters on the scorecard.
 
+## Answer cards for visitors and the Free plan (task #827, FinLit AI plan E1, 18 Dec 2026)
+
+The B3 cards above, opened to visitors (not signed in) and to the plans without written answers (Free, Mutual Fund + ETF, Equity Portfolio),
+behind a Console switch: **Console > Features, "FinLit AI: answer cards (no model) for visitors ... and the Free plan"** (`ai_cards_open`,
+migration 314, **off** until the team switches it on; administrators can always try it). While it is off, nothing changes: visitors and Free keep
+the listed questions, and written answers stay on the paid plans of 27 Nov either way: this path never calls a model.
+
+- `GET /api/ask/card/open` -> `{"open"}` (the switch; true for administrators; a minute in the browser). The panel asks only when it is open.
+- `POST /api/ask/card` `{question, symbol?}` (`finlit/ask/opencards.py`): the same `cards.card_for` as `/api/ask`, with the visitor's Learn tier
+  (free pieces) or the member's, and company figures read as that visitor or member. Only from FinLit's own pages (Origin); a signed-in member's
+  CSRF token is checked; at most 10 a minute.
+- Limits (the plan's recommended ones): **3 cards a day for a visitor**, counted by a keyed hash of the address, browser and day (`ask:open:v:<day>:<hash>`,
+  kept 2 days; the address itself is never stored); **30 a month for a Free member**, by account (`ask:open:m:<month>:<user id>`, kept 40 days); a
+  member with written answers is not limited here (their cards come through `/api/ask`). Only a card given is counted.
+- No card (the documents and data do not answer it outright), or the limit used: never a dead end. The reply says that written answers are part of
+  the paid plans, gives up to 3 FinLit Learn sections closest to the question (links) and the panel adds the closest listed questions; if the route
+  cannot be reached at all, the panel answers from its listed questions as before.
+- Counted as "computed" and "card" in `ask:served:<day>`, plus `open_card` for the cards given here.
+- The panel (`components/Assistant.tsx`): a visitor's or Free member's own question that no listed answer covers goes to the card first (switch
+  open); the card is drawn like a written answer, with its source chips, its links, the "Answer card" tag and the line of cards left.
+
 ## The Answer check and the correctness test without a grader model (task #833, FinLit AI plan F3, rows 13-14 of docs/finlit-ai/NO-API.md)
 
 When no grader model can be asked (no key at all), the Answer check's graded part is given by code (`finlit/ask/graders_local.py`), never left
@@ -1352,6 +1374,19 @@ chat, never a test question, never again once answered (`clarified`):
 - Measured 18 Dec 2026 on the test data: a RELIANCE company report, 49 of 49 figures traced, 0.05 s.
 - Tests: `backend/tests/test_research_804.py`, `frontend/src/pages/ResearchReports.test.tsx`.
 
+## One document per listed company (task #807, FinLit AI plan A4, 18 Dec 2026)
+
+- `backend/finlit/company_docs.py`, job `company-docs` (docs/JOBS.md): every company with a company page gets its own document, the D5 company
+  report built by code from FinLit's public data **as a visitor** (the site's own routes in the job's process: the same for everyone, so it may be
+  shared and cached), every figure traced (B4), every line through the advice check, **no outside model**. Never-built companies first, then the
+  oldest past 20 hours; resumable.
+- Stored in `company_docs` (migration 271, one row per company, replaced by each rebuild); `GET /api/company-docs/<symbol>` (public, cached an
+  hour; a company without one says so) and `GET /api/company-docs` (how many, the newest, figures traced). The scorecard's coverage row now counts
+  them ("company documents").
+- Measured 18 Dec 2026 (the worker command as its own process, test data): one company, 49 of 49 figures traced, 1.1 s, peak 174 MB.
+- Tests: `backend/tests/test_company_docs_807.py`.
+
+
 ## Charts in answers (task #779, FinLit AI plan D17, 18 Dec 2026)
 
 A chart under an answer is drawn only from the figures the answer's own tools returned, never from the model's words (`ask/charts.py`):
@@ -1397,8 +1432,11 @@ A chart under an answer is drawn only from the figures the answer's own tools re
   vectors (job `own-embed`). Perplexity is then never asked.
 - It follows the server's memory switch `OWN_QUERY_VECTORS` (off by default, as for the Learn search): each website worker that loads the model
   grows by **82 MB** (measured 18 Dec 2026; a question takes 3.8 ms). With the switch off, the search stays on keywords, as today without a key.
-  One shared process for all workers (about 80 MB once) needs a compose change and waits for the bigger server; the owner switches
-  `OWN_QUERY_VECTORS=on` (in `/opt/finlit/.env.aws`, a quiet-hours restart) once the memory allows.
+  **Route on the current 2 GB server (the owner, 20 Dec 2026: no bigger server for now, nothing compromised):** one shared int8 model loaded
+  once for all website workers (about 80 MB in all, in place of 82 MB in each worker), the workers asking it for the question's vector. It
+  needs a compose change, so it is routed to task #898 (C2, the server-wide routes), which measures the server's memory and the search's page
+  hit before and after; the owner switches `OWN_QUERY_VECTORS=on` (in `/opt/finlit/.env.aws`, a restart in the quiet gap 21:30 to 23:00 IST)
+  once #898 shows it fits. Until then the search stays on keywords when there is no Perplexity key, as today.
 - Measured weekly by the retrieval test's `own`, `own-funnel` and `own-reranked` modes beside Perplexity's; the question-vector mode goes local
   only at an equal page hit. Tests: `backend/tests/test_own_question_vector_808.py`.
 - **Task #809 (F4 part 3, NO-API.md row 5): our own passage vectors in place of Perplexity's.** With the passage-vector AI mode local (task #794),
@@ -1443,3 +1481,19 @@ Nothing is ever inferred from questions.
 the member's own kept questions, their subjects and the key lines of the answers (case-insensitive; % and _ are plain characters), says how many
 match and shows the key line that matched under each question. This browser's own list is searched by its questions and by the conversations
 kept here (`lib/askChats`), answers included.
+
+## What an answer names as its source (task #867, points 2 and 4, 20 Dec 2026)
+
+The owner's member run of 20 Dec 2026 saw an answer name its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal name of the
+tool it called. Every answer now goes through `shape.tool_names` with the other mends (after `clean_links` and `plain_words`, whichever engine wrote
+it): each tool's internal name, with or without code marks, becomes the tool's own title (`TOOL_TITLES` in `ask/api.py`, from `tools.BY_NAME`:
+"Portfolio risk", "Company card"). Only snake_case tool names are replaced, so an everyday word is never touched. Tests:
+`backend/tests/test_ask_tool_names_867.py`.
+
+Point 4: the same run saw a source written "UltraTech presentation, via Multibagg". FinLit never takes a text, a table or a figure from a competitor,
+and never cites one. The web search never reads a competitor's site (`tools.COMPETITOR_DOMAINS` as the web search's `blocked_domains`, one fixed
+list, so the tool list stays one cache entry); the answer rules say to cite the company's own filing, an exchange, a regulator or an official source;
+and `shape.competitors` takes a competitor's credit ("via Multibagg", "(Multibagg)", "According to Multibagg, ...") or link out of every answer,
+keeping the source the competitor named ("UltraTech presentation"). To keep another competitor out, add its domain to `COMPETITOR_DOMAINS` and its
+name to `shape.COMPETITOR_NAMES`. Tests: `backend/tests/test_ask_sources_867.py`.
+
