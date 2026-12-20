@@ -120,3 +120,16 @@ def sum_present(*values: Any) -> Optional[float]:
     numbers = [to_number(v) for v in values]
     numbers = [n for n in numbers if n is not None]
     return sum(numbers) if numbers else None
+
+
+def consecutive_quarters(ends: Any, n: int = 4) -> bool:
+    """Task #789 (found by the odd A3 session, 18 Dec 2026: Allcargo's quarters skip Dec 2025, yet its last four were added into a year): do the
+    last `n` quarter ends follow one another, about three months apart (80 to 100 days)? Without the ends (older stored tables) the answer is
+    True, so nothing changes where FinLit cannot tell."""
+    if not isinstance(ends, (list, tuple)) or not ends:
+        return True
+    last = [parse_date(e) for e in list(ends)[-n:]]
+    if len(last) < n or any(d is None for d in last):
+        return len(last) >= n and all(d is None for d in last)
+    return all(80 <= (b - a).days <= 100 for a, b in zip(last, last[1:]))
+

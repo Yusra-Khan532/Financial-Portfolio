@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-I-capital-goods--agricultural-commercial-construction-vehicles",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "vecv",
@@ -384,6 +384,32 @@
     "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
     "page": 11,
     "quote": "CATERPILLAR INDIA PRIVATE LIMITED 128 1.89% 125 2.13%"
+   },
+   {
+    "company": "tafe",
+    "measure": "revenue",
+    "label": "Net sales",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12632,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Net sales Rs crore 12632 12285"
+   },
+   {
+    "company": "tafe",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1655,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 1655 1827"
    }
   ],
   "totals": [
