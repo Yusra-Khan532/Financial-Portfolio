@@ -102,6 +102,25 @@ limit); one A3 session writes about 10 deep reports in 2-3 hours.
 | Jan 2027 | Track F to the end (F5-F8, our own writer and model), Hindi after F6's first live weeks |
 What moves these dates: CI runner capacity, the owner's server steps (offload keys), the team's signed-in checks.
 
+## 5c. The document base against Multibagg's (the owner, 20 Dec 2026, 20:00 UTC)
+The owner: Multibagg shows about 300 documents openly and keeps more in its database, and that is what its AI answers from; can FinLit's
+smaller base beat it, and what is being missed? Measured answer:
+- **Today, on document count, no.** Live: 35 audited deep industry reports on `main` (100 written, of 227), the 383 older Learn docs (shallow,
+  being rebuilt), and filing pages plus articles for the 500 largest companies (filing-day, #768; articles #620). Multibagg showed 257 fixed
+  sector reports in the run (52 past 90 days) plus per-company and per-filing material we cannot count from outside.
+- **What wins answers is coverage of the question, not the count.** The run lost on per-company KPIs, topic breadth per industry and the AI
+  not reading its own data, never on how many files either side had. FinLit also holds a database no document base has: every listed
+  company's results, ratios, shareholding, deals and prices, read by 44 tools.
+- **The planned base is about 2,500 documents, all built by code from that data and refreshed by jobs**, not hand-written: 227 industry
+  reports (A3), 41 economy, 7 index and 45 tool docs, about 2,000 company documents (A4, #807), scheme documents (A6, #825), the daily world
+  document and world lines (A7, #828, #829), scenarios and events (A4), plus a sourced report on demand for any company or comparison (D5).
+- **What was being missed (stuck, not unplanned), now first in the queues:** A4's PR #1802 (built 18 Dec, waiting on a merge conflict;
+  `/api/company-docs/<symbol>` is 404 live), A6's #1829 and A7's #1831 (open since 18 Dec with a failing check), concall summaries as an AI
+  tool (#882), company geography and vertical mix (#889), mutual fund scheme holdings (#892), maker shares (#893).
+- **Measured target, added to section 4:** documents live and fresh (each within its refresh rule): 600 by 31 Jan 2027 (227 industry + top
+  500 company documents would already pass it), about 2,500 when A4 covers every listed company with data. Counted by the scorecard's
+  coverage row (A8), not claimed.
+
 ## 6. How sessions work to this plan
 - Each step is a workspace task, claimed before work, one branch and one PR, tests first, the live check after deploy, the done note.
 - A session finishing a step updates the targets table row it moves (with the measured number and date) in the same PR.
