@@ -73,7 +73,10 @@ async def test_both_views_carry_one_text_and_one_date_and_paid_text_stays_paid(a
         f = await learn_api.doc_payload(conn, d, "full", gold, record=False)
         out = await learn_api.doc_payload(conn, d, "quick", Ctx(), record=False)
     assert q["as_of"] == f["as_of"]                                                  # one data date
-    assert q.get("changed") == f.get("changed")                                      # step d's panel: the Full report's revisions in both views
+    # step d's panel lists the Full report's revisions in both views: the same sections and days (the Quick view names a section it leaves to the
+    # Full report without its figures)
+    pick = lambda c: [(x["key"], x["on"], x["kind"]) for x in (c or {}).get("sections", [])]                     # noqa: E731
+    assert pick(q.get("changed")) == pick(f.get("changed")) and (q.get("changed") or {}).get("latest") == (f.get("changed") or {}).get("latest")
     qk, fk = {s["key"]: s for s in q["sections"]}, {s["key"]: s for s in f["sections"]}
     assert qk["key"]["body_html"] == fk["key"]["body_html"]                          # the same words and the same filled figures
     assert qk["quarter"]["lead"] == fk["quarter"]["lead"]
