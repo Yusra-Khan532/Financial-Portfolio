@@ -271,6 +271,31 @@ async def test_a_refused_finedge_key_falls_through_to_the_platform_then_the_stor
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize("status", [402, 410])
+async def test_a_plan_that_ended_with_402_or_410_also_falls_through(clean, status):
+    # task #773 (FinEdge ended on 20 Dec 2026 at 23:59 IST): a provider may say "your plan has ended" with 402 Payment Required or 410 Gone,
+    # not only 401/403. Confirmed by a second, different request answering the same way, the safety net moves to the platform
+    fe = Provider(default=(status, {"message": "subscription expired"}))
+    pf = Provider(default=(200, {"data": [{"date": "2026-03-31", "value": 9}]}))
+    dp.PLATFORM_INNER["transport"] = pf.transport
+    async with FinEdgeClient(_settings(), transport=fe.transport) as c:
+        assert await c.get("/company-profile/RELIANCE", retries=0) == {"data": [{"date": "2026-03-31", "value": 9}]}
+    assert [r.url.path for r in fe.seen][:2] == ["/api/v1/company-profile/RELIANCE", "/api/v1/company-profile/TCS"]   # confirmed by a second request
+    assert json.loads(await clean.redis.get(dp.REDIS_KEY))["refused"]["status"] == status and dp.snapshot()["refused"]
+
+
+@pytest.mark.integration
+async def test_a_402_on_one_endpoint_only_is_not_a_refused_key(clean):
+    fe = Provider({"/segment-revenue/TCS": (402, {"message": "not in your plan"})})
+    pf = Provider()
+    dp.PLATFORM_INNER["transport"] = pf.transport
+    async with FinEdgeClient(_settings(), transport=fe.transport) as c:
+        with pytest.raises(FinEdgeError) as e:
+            await c.get("/segment-revenue/TCS", retries=0)
+    assert e.value.status == 402 and pf.seen == [] and not dp.snapshot()["refused"]
+
+
+@pytest.mark.integration
 async def test_one_endpoint_the_plan_lacks_is_not_a_refused_key(clean):
     fe = Provider({"/segment-revenue/TCS": (403, {"message": "not in your plan"})})
     pf = Provider()
