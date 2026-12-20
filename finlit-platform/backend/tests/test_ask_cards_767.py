@@ -339,13 +339,39 @@ def test_the_scorecard_counts_cards_within_computed_and_times_them():
 
 
 @pg
-async def test_with_no_model_key_a_card_still_answers_and_anything_else_is_not_switched_on(app, monkeypatch):  # noqa: F811
+async def test_with_no_model_key_a_card_still_answers_and_anything_else_is_answered_from_finlits_data(app, monkeypatch):  # noqa: F811
+    # Task #771 (on main) ended the 503 "not switched on" without a key: anything a card does not answer is answered from FinLit's own data.
     monkeypatch.setenv("ASK_CARDS", "on")
     app.state.settings = dataclasses.replace(app.state.settings, anthropic_api_key="", openai_api_key="", perplexity_api_key="")
     m = await signed_in(app, "nokey767@example.com", plan="gold")
     r, ev = await ask(m, "What is ROE?")
     assert r.status_code == 200 and next(d for e, d in ev if e == "done")["engine"] == "card", "docs/finlit-ai/NO-API.md: the card needs no key"
-    r, _ = await ask(m, "Why did TCS fall today?")
-    assert r.status_code == 503 and r.json()["detail"]["status"] == "not_enabled"
-    r, _ = await ask(m, "What is ROE?", history=[{"role": "user", "content": "hi"}, {"role": "assistant", "content": "Hello."}])
-    assert r.status_code == 503
+    r, ev = await ask(m, "Why did TCS fall today?")
+    done = next(d for e, d in ev if e == "done")
+    assert r.status_code == 200 and done["engine"] == "finlit-data" and done["reason"] == "no_key"
+    r, ev = await ask(m, "What is ROE?", history=[{"role": "user", "content": "hi"}, {"role": "assistant", "content": "Hello."}])
+    done = next(d for e, d in ev if e == "done")
+    assert r.status_code == 200 and done["engine"] == "finlit-data", "a follow-up never gets a card"
+
+
+@pg
+async def test_the_free_plan_gets_the_card_before_the_data_answer(app, monkeypatch):  # noqa: F811
+    # The B3 and #771 orders met here: card_lookup comes before the cap <= 0 data answer, or Free members would never get a card.
+    monkeypatch.setenv("ASK_CARDS", "on")
+    m = await signed_in(app, "free767@example.com")                                 # Free: no written answers this month
+    r, ev = await ask(m, "What is ROE?")
+    assert r.status_code == 200 and next(d for e, d in ev if e == "done")["engine"] == "card"
+    r, ev = await ask(m, "Why did TCS fall today?")
+    done = next(d for e, d in ev if e == "done")
+    assert r.status_code == 200 and done["engine"] == "finlit-data" and done.get("upgrade") is True
+
+
+def test_a_worked_example_reads_as_numbered_steps_not_a_list():
+    # The Glossary keeps a Worked example as 3 to 5 steps (glossary_parts.py); the card printed the Python list ("['Net profit: ...', ...]").
+    c = cards.glossary_card("What is basic EPS?")
+    line = next(x for x in c["text"].splitlines() if x.startswith("- Example: "))
+    assert line.startswith("- Example: Net profit: ₹500 Cr. Preference dividends: ₹20 Cr. Weighted average ordinary shares: 40 Cr.") and "**₹12**" in line
+    assert "['" not in c["text"] and "']" not in c["text"]
+    for t in cards.glossary_index().values():                                         # every kept example reads the same way
+        if t.get("example"):
+            assert "['" not in cards.define_card(t)["text"], t["id"]

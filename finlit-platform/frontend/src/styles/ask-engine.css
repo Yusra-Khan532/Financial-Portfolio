@@ -64,3 +64,10 @@
 .asc-lines { margin: 4px 0 0; padding-left: 18px; font-size: var(--fs-13); }
 .asc-lines li { margin: 2px 0; overflow-wrap: anywhere; }
 @media (max-width: 720px) { .asc-list { grid-template-columns: minmax(0, 1fr); } }
+/* Task #794 (F2): Console > Data health > FinLit AI modes (components/admin/AiModes.tsx). Scoped aimd- classes, tokens only. */
+.aimd-all { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 12px; }
+.aimd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.aimd-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); }
+.aimd-name { display: grid; gap: 2px; min-width: 0; flex: 1 1 260px; }
+.aimd-name .muted { overflow-wrap: anywhere; font-size: var(--fs-13); }
+.aimd-seg { flex: 0 0 auto; }
