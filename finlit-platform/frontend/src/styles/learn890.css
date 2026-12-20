@@ -1,0 +1,19 @@
+/* Task #890 (FinLit AI A14, step a): the charts of a deep report (learn/ReportCharts.tsx). Scoped lkc- classes. Bars and lines wear FinLit AI's
+   chart hues (--ui-achart-*, checked for colour blindness and contrast in light and dark, ui-tokens.css); text wears the text tokens. */
+.lkc-set { display: grid; gap: 12px; margin: 0 0 16px; }
+.lkc-ask .achart { margin: 0; }
+.lkc { margin: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); max-width: 100%; box-sizing: border-box; }
+.lkc-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 8px; font: 600 var(--fs-13) var(--sans); color: var(--text); }
+.lkc-unit { font-weight: 500; font-size: var(--fs-12); color: var(--muted); }
+.lkc-bars { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lkc-bars li { display: grid; grid-template-columns: minmax(96px, 34%) 1fr 56px; align-items: center; gap: 8px; margin: 0; font: 500 var(--fs-12) var(--sans); color: var(--text); }
+.lkc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lkc-track { display: block; height: 12px; border-radius: var(--ui-r-mark); background: color-mix(in srgb, var(--border) 55%, transparent); overflow: hidden; }
+.lkc-fill { display: block; height: 100%; border-radius: var(--ui-r-mark); background: var(--ui-achart-1); }
+.lkc-bars li.is-other .lkc-fill { background: var(--muted); opacity: .55; }
+.lkc-bars li.is-other .lkc-name { color: var(--muted); }
+.lkc-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+.lkc-why { margin: 0; padding: 8px 10px; border-left: 3px solid var(--border-strong); font-size: var(--fs-12); color: var(--muted); background: var(--s1); border-radius: 0 var(--r-ctl) var(--r-ctl) 0; }
+@media (max-width: 560px) {
+  .lkc-bars li { grid-template-columns: minmax(84px, 40%) 1fr 48px; gap: 6px; }
+}

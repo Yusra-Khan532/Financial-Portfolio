@@ -274,9 +274,12 @@ STANDIN_BY = 50.0    # task #771: a stand-in engine (or a retry) starts only whi
 
 
 def no_answer(result: Dict[str, Any]) -> Optional[str]:
-    """Task #771: why a finished result is no answer for the member (the ladder's reason code), or None when it has text."""
-    if (result.get("text") or "").strip():
-        return None
+    """Task #771: why a finished result is no answer for the member (the ladder's reason code), or None when it has text. Task #866: a reply
+    that is only a working note, a plan or a timeout message ("SBI's presentation search timed out") is no answer either ("working_note")."""
+    from . import notes
+    text = (result.get("text") or "").strip()
+    if text:
+        return "working_note" if notes.only_note(text) else None
     stop = result.get("stop")
     return "declined" if stop == "refusal" else "slow" if stop == "deadline" else "empty"
 

@@ -458,6 +458,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from .sector_api import pages_keeper
             pages_keep = asyncio.create_task(pages_keeper(app))
         yield
+        try:      # task #780 (plan F0): the outside calls of the last seconds, written before the website stops
+            from .ai import ledger as _ledger
+            await _ledger.flush()
+        except Exception:   # nosec B110 - never blocks a shutdown
+            pass
         if pages_keep:
             pages_keep.cancel()
         if db_warm:
@@ -640,6 +645,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ipogmp", fromlist=["router"]).router)   # /api/ipos/gmp-record: GMP against the actual listing (IPO calendar)
     app.include_router(__import__("finlit.ipoapi", fromlist=["router"]).router)   # /api/ipos/history and /api/ipos/record/{id}: all IPOs and the IPO report
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
+    app.include_router(__import__("finlit.brief.api", fromlist=["router"]).router)   # /api/me/brief: the member's own morning briefs (task #831, D10)
     app.include_router(__import__("finlit.altdata.api", fromlist=["router"]).router)   # /api/alt-data*: official alternate data by month (task #826, A9)
     app.include_router(__import__("finlit.insider.api", fromlist=["router"]).router)   # /api/insider*: insider (Form C) and SAST trades as filed (task #820, A10)
     app.include_router(__import__("finlit.filings_desk", fromlist=["router"]).router)   # /api/filings/desk and /items: the News & filings page's one list of facets (task #752)
@@ -1269,6 +1275,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.finedge_capture_api", fromlist=["router"]).router)   # /api/admin/finedge-capture and /api/jobs/finedge-capture: the FinEdge capture's progress
     app.include_router(__import__("finlit.data_source_api", fromlist=["router"]).router)   # /api/admin/data-source: Console > Data source (Part 13)
     app.include_router(__import__("finlit.dochistory", fromlist=["router"]).router)   # GET /api/jobs/doc-history: FinLit AI's filing history, counts (task #560)
+    app.include_router(__import__("finlit.schemes", fromlist=["router"]).router)   # GET /api/schemes: government schemes from official releases (task #825, plan A6)
     app.include_router(__import__("finlit.filingday", fromlist=["router"]).router)   # GET /api/jobs/filing-day: filing-day updates, measured minutes (task #768)
     app.include_router(__import__("finlit.filingfeed", fromlist=["router"]).router)   # GET /api/jobs/filing-feed: the filing feed after FinEdge (task #773)
     app.include_router(__import__("finlit.ask.irisjob", fromlist=["router"]).router)   # GET /api/jobs/ai-h2h-check: the head-to-head set's verdicts (task #566)
@@ -1309,11 +1316,14 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ask.check", fromlist=["admin"]).admin)   # /api/admin/ask-check: the Answer check (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.engine", fromlist=["admin"]).admin)   # /api/admin/ask-engine: Claude, ChatGPT or both (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.scorecard", fromlist=["admin"]).admin)   # /api/admin/ai-scorecard: the FinLit AI plan's eight measures (task #761)
+    app.include_router(__import__("finlit.research", fromlist=["router"]).router)
+    app.include_router(__import__("finlit.company_docs", fromlist=["router"]).router)   # /api/company-docs: one document per listed company (task #807, A4)   # /api/research: research on demand, no outside model (task #804, D5)
     app.include_router(__import__("finlit.research", fromlist=["router"]).router)   # /api/research: research on demand, no outside model (task #804, D5)
     app.include_router(__import__("finlit.world.local_lines", fromlist=["admin"]).admin)   # /api/admin/world-local: plan F3's world one-liners measure (task #852)
     app.include_router(__import__("finlit.connections", fromlist=["router"]).router)   # /api/connections: the connection map (task #811, D4)
     app.include_router(__import__("finlit.ai_modes", fromlist=["admin"]).admin)   # /api/admin/ai-modes: outside / local / off per AI feature (task #794, F2)
     app.include_router(__import__("finlit.ai.costlog", fromlist=["router"]).router)   # /api/admin/ai-costs: what the background AI features cost (12 Dec 2026)
+    app.include_router(__import__("finlit.ask.opencards", fromlist=["router"]).router)   # task #827 (FinLit AI E1): POST /api/ask/card, answer cards for visitors and the Free plan
     app.include_router(__import__("finlit.ask.api", fromlist=["router"]).router)   # /api/ask: Ask FinLit AI, answered from FinLit's data (before the site-backend catch-all)   # POST /api/portfolio/page: the new Equity portfolio page figures (names only)
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)
     app.include_router(__import__("finlit.mailer", fromlist=["router"]).router)   # /api/admin/mail and /api/mail/unsubscribe: mail from contact@ through SES (task #387), before the site-backend catch-all

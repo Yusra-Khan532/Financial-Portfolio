@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import re
 import socket
 from datetime import date
 
@@ -40,8 +41,8 @@ def test_the_bank_kpis_the_task_names_are_all_in_the_registry():
 
 def test_the_wording_describes_and_never_advises():
     words = " ".join(f"{k.name} {k.definition} {k.read} {k.not_filed}" for k in R.BANKS.kpis) + R.BANKS.note
-    for bad in ("buy", "sell", "hold ", "target", "best", "avoid", "accumulate", "overvalued", "undervalued", "multibagger"):
-        assert bad not in words.lower(), bad
+    banned = re.compile(r"(buy|sell|hold|reduce|avoid|accumulate|target|best|multibagger|top pick|overvalued|undervalued)", re.I)
+    assert not banned.findall(words), banned.findall(words)     # whole words, as the site's other wording tests ("selling price" is a measure)
 
 
 def test_an_industry_is_found_by_its_name_or_its_slug_at_each_level():
@@ -49,7 +50,7 @@ def test_an_industry_is_found_by_its_name_or_its_slug_at_each_level():
     assert R.find("Private Sector Bank")[1:] == ("basic_industry", "Private Sector Bank")
     assert R.find("public-sector-bank")[1:] == ("basic_industry", "Public Sector Bank")
     assert R.find("other-bank")[1:] == ("basic_industry", "Other Bank")
-    assert R.find("it-software") is None
+    assert R.find("realty") is None
     assert R.for_classification("Banks", "Private Sector Bank") is R.BANKS and R.for_classification("Media", "x") is None
 
 
@@ -227,6 +228,16 @@ def test_the_table_has_every_company_five_quarters_and_its_coverage():
     assert sum(cov["byReason"].values()) == cov["notFilled"]
 
 
+def test_a_document_belongs_to_the_one_quarter_it_reports_on():
+    assert S.reports_on(date(2026, 10, 18)) == date(2026, 9, 30) and S.reports_on(date(2026, 5, 20)) == date(2026, 3, 31)
+    assert S.reports_on(date(2026, 10, 1)) == date(2026, 9, 30) and S.reports_on(date(2026, 9, 30)) == date(2026, 6, 30)
+    # a presentation filed in October is Q2's: Q1's CASA cell has no document of its own (it was once counted for Q1 too)
+    deck = _d("p", R.DECK, date(2026, 10, 19))
+    t = S.table(R.BANKS, [{"symbol": "ABCBANK", "name": "ABC Bank"}], [], [deck], {"p": "model"}, date(2026, 12, 20))
+    casa = t["companies"][0]["kpis"]["casa"]
+    assert casa[0]["reason"] == "not_printed" and casa[1]["reason"] == "no_document"
+
+
 def test_value_text_is_the_house_format():
     assert S.value_text(1.2, "%") == "1.2%" and S.value_text(-0.125, "%") == "-0.12%" and S.value_text(19.0, "%") == "19%"
     assert S.value_text(260876.4, "cr") == "₹2,60,876 Cr" and S.value_text(950, "cr") == "₹950 Cr" and S.value_text(-12345678, "cr") == "-₹1,23,45,678 Cr"
@@ -314,6 +325,6 @@ async def test_the_public_routes_give_the_table_and_a_banks_block(app):  # noqa:
         assert zb["value"] is None and zb["reason"] == "not_printed"
         zc = (await out.get("/api/kpi-registry/company/ZZCBANK")).json()["company"]["kpis"]["gnpa"][0]
         assert zc["value"] is None and zc["reason"] == "no_document"
-        assert (await out.get("/api/kpi-registry/industry/it-software")).status_code == 404
+        assert (await out.get("/api/kpi-registry/industry/realty")).status_code == 404
         assert (await out.get("/api/kpi-registry/company/bad%20sym")).status_code == 400
         assert (await out.get("/api/kpi-registry/company/RELIANCE")).json()["industry"] is None

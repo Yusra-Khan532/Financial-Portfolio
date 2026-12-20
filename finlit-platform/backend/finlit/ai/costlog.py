@@ -26,6 +26,16 @@ FEATURES: Dict[str, str] = {
     "doc-query": "Document search: questions embedded",
     "doc-search-test": "Document search: weekly test questions",
     "mf-swot": "Mutual fund page: AI summary (SWOT)",
+    # task #780 (plan F0): every other outside call, measured through ai/ledger.py
+    "doc-articles": "Filing articles",
+    "doc-kpis": "KPIs read from filings",
+    "answer-check": "FinLit AI: answer check",
+    "bank-check": "FinLit AI: bank figures check",
+    "fact-check": "FinLit AI: fact check",
+    "rerank": "Document search: re-ranker",
+    "earnings-call": "Earnings calls (Gemini)",
+    "company-brief": "Company briefs (Gemini)",
+    "router": "AI router (Global Desk tasks)",
 }
 # $ per million input tokens for embedding models (the chat price lists are in ask/engine.py): Perplexity's published price
 EMBED_PRICES: Dict[str, float] = {"pplx-embed-v2-context-0.6b": 0.02}
@@ -124,6 +134,16 @@ def _router() -> APIRouter:
     @r.get("")
     async def get_costs(request: Request, days: int = Query(30, ge=1, le=366), ctx: Ctx = Depends(admin_ctx)) -> Response:
         return Response(content=jsonx.dumps(await costs(request.app.state.store.pool, days)), media_type="application/json", headers=NO_STORE)
+
+    @r.get("/by-feature")
+    async def get_by_feature(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
+        """Task #780 (plan F0): outside AI by feature, today, 7 and 30 days, from the daily rollup (ai_cost_daily)."""
+        from . import ledger
+        try:
+            body = await ledger.by_feature(request.app.state.store.pool)
+        except Exception as e:      # before migration 284: said plainly
+            body = {"features": [], "error": f"not read just now ({type(e).__name__})"}
+        return Response(content=jsonx.dumps(body), media_type="application/json", headers=NO_STORE)
 
     return r
 
