@@ -52,6 +52,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | The 6 sample docs of pack v1 (`backend/finlit/learn/data/samples/*.stored.json`, 319,013 bytes) | removed from the tree: v44 replaces them in full | git history, commit a0b894a15 (`git show a0b894a15:finlit-platform/backend/finlit/learn/data/samples/ad.stored.json`) | `git checkout a0b894a15 -- finlit-platform/backend/finlit/learn/data/samples` |
 | Rows of `doc`, `doc_section`, `doc_change` and the FinLit AI doc chunks | rewritten by the next `learn-docs` run (383 docs, 590 views) because the content hash changed; how many rows is not measured on the live database | the database | revert the PR; the next run writes the old docs back |
 
+**18 Dec 2026, task #844** (FinLit AI plan B2: no new table, nothing removed or moved; the Learn loader rewrites `ai_piece` at the next nightly refresh as it always does):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ai_piece`: the risk and driver sections that are one table are cut into one piece per row | about 2,110 more rows (12,931 -> 15,041), a few hundred bytes each; their own vectors (`own_vectors`, src learn) are made by the own-embed job for the changed pieces only (measured: 25 s for 2,898 pieces) | the database | revert the code; the next refresh writes the pieces as before and own-embed drops the vectors of pieces that are gone |
+| `mf_meta` `doc-search-history` and each doc-search-test run gain `learn` (the Learn measure) | a few numbers a week | the database | none needed |
+
 **18 Dec 2026, task #763** (FinLit AI plan A2: two new database tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`; filled by the new `doc-kpis` job):
 
 | What | Done | Where it is now | Undo |
