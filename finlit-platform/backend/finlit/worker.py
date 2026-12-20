@@ -1356,6 +1356,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_wa.add_argument("--max-minutes", type=float, default=3.0, help="no new member after this long; the rest next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
+    p_ul = sub.add_parser("refresh-unlisted", help="weekday nights: unlisted companies and their reported figures (FinLit AI A12b, task #791): the register and the per-industry files, the listed check, then each free official source family on its own rhythm (AMFI fund-house AUM, TRAI's operator tables), rules only, each figure with its link, period and quote (finlit/unlisted/job.py; docs/finlit-ai/UNLISTED.md)")
+    p_ul.add_argument("--max-minutes", type=float, default=5.0, help="no new source family is started after this long; the rest next run")
+    p_ul.add_argument("--force", action="store_true", help="read every family now, whatever its rhythm (a one-off check)")
+    p_ul.add_argument("--family", action="append", help="only this family (amfi, trai); may be given more than once")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
     p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
     p_ac = sub.add_parser("run-ai-canary", help="daily: the AI router's canary, a small fixed set through each enabled provider, one batched call each; a provider whose score drops is demoted (ai/canary.py; docs/WORLD.md Part 23)")
@@ -1906,6 +1910,19 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             except Exception as e:      # the database itself: an outside source failing is recorded on its source row, never a failed run
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-unlisted":
+            from .unlisted import job as unlisted_job
+            from .mf import record_run
+            try:
+                result = await asyncio.wait_for(unlisted_job.run(store, max_minutes=args.max_minutes, force=args.force, families=args.family),
+                                                timeout=(args.max_minutes + 5) * 60)
+            except asyncio.TimeoutError:
+                result = {"status": "failed", "error": f"not finished within {args.max_minutes + 5:g} minutes"}
+            except Exception as e:      # the database itself: a source failing is recorded on its unlisted_source row, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, {k: v for k, v in result.items() if k != "coverage"})
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "offload-dispatch":

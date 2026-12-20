@@ -126,11 +126,16 @@ def client_for(key: str) -> Any:
 
 @_ai_feature("rerank")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def rerank(question: str, items: Sequence[Dict[str, Any]], k: int, key: str, client: Any = None,
-                 env: Optional[Dict[str, str]] = None, redis: Any = None) -> Tuple[Optional[List[int]], Dict[str, Any]]:
-    """The new order of `items` (positions; every item kept) and what happened. None when the fused order stands; `info` says why."""
+                 env: Optional[Dict[str, str]] = None, redis: Any = None, local: bool = False) -> Tuple[Optional[List[int]], Dict[str, Any]]:
+    """The new order of `items` (positions; every item kept) and what happened. None when the fused order stands; `info` says why.
+    Task #800 (F4 = B5): `local` (the re-ranker's AI mode is local, or the retrieval test asks) reads them with our own cross-encoder
+    (ask/ownrank.py), never an outside model."""
     s = settings_of(env)
     if not s["on"]:
         return None, {"used": False, "why": "switched off (DOC_RERANK=off)"}
+    if local:
+        from . import ownrank
+        return await ownrank.rank(question, items)
     if not key and client is None:
         return None, {"used": False, "why": "no Anthropic key"}
     from .. import ai_modes
