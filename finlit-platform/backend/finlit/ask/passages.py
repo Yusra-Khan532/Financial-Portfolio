@@ -18,6 +18,8 @@ question. This module gives FinLit AI the same:
 Nothing here ever stops an answer or a job: a fault is logged and the search answers with what it has."""
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 from ..lazymod import lazy
 
 import base64
@@ -246,9 +248,13 @@ async def embed_pending(store: Any, key: str, max_minutes: float = 20.0, max_doc
 _QCACHE: "OrderedDict[str, np.ndarray]" = OrderedDict()
 
 
+@_ai_feature("query_vector")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def embed_query(key: str, text: str, client: Optional[httpx.AsyncClient] = None) -> Optional[np.ndarray]:
     """The question's meaning (a query embedding), unit length; None when it cannot be had (no key, a fault): keywords answer alone."""
     if not key or not text.strip():
+        return None
+    from .. import ai_modes
+    if not ai_modes.outside("query_vector"):        # task #794 (F2): local mode: keywords and FinLit's own vectors answer
         return None
     q = text.strip()[:2000]
     if q in _QCACHE:
@@ -468,6 +474,7 @@ async def has_work(store: Any, key: str) -> bool:
     return await embedding_due(store, key)
 
 
+@_ai_feature("passage_vectors")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 400) -> Dict[str, Any]:
     """The doc-index job: passages for documents without them, then the meaning of passages without it; resumable (each run continues)."""
     started = time.monotonic()
@@ -664,7 +671,7 @@ async def frozen_questions(store: Any, client: Any, model: str, n: int, deadline
                 [x["link"] for x in saved], [int(x["page"]) for x in saved])}
     keep = [x for x in saved if (x["link"], int(x["page"])) in live][:n]
     made = 0
-    if len(keep) < n:
+    if len(keep) < n and client is not None:      # task #794 (F2): with no writer (no key, local mode) only the frozen questions are asked
         async with store.pool.acquire() as conn:
             dense = bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM doc_passages WHERE emb IS NOT NULL)"))
             rows = [dict(r) for r in await conn.fetch(
@@ -687,6 +694,7 @@ async def frozen_questions(store: Any, client: Any, model: str, n: int, deadline
     return keep, made
 
 
+@_ai_feature("retrieval_test")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int = 60, model: str = "claude-haiku-5-5", k: int = 6,
                    max_minutes: Optional[float] = None, client: Any = None) -> Dict[str, Any]:
     """The retrieval test: for each frozen question (written for one page), the search in each mode; how often that page comes back first and
@@ -696,7 +704,10 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
     from ..mf import _meta, _set_meta
     started = time.monotonic()
     deadline = started + max_minutes * 60 if max_minutes else None
-    if client is None:
+    from .. import ai_modes
+    if not ai_modes.outside("retrieval_test"):   # task #794 (F2, NO-API.md row 6): local mode: the frozen set, no writer, no outside reader
+        anthropic_key, perplexity_key, client = "", "", None
+    elif client is None and anthropic_key:
         import anthropic
         client = anthropic.AsyncAnthropic(api_key=anthropic_key, max_retries=2, timeout=60.0)
     items, made = await frozen_questions(store, client, model, n, deadline)
@@ -721,6 +732,8 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
                 from . import ownrank
                 if not ownrank.available():
                     continue
+            elif mode.endswith("reranked") and not anthropic_key:     # task #794: no reader, so no re-ranked mode (never the funnel under its name)
+                continue
             try:
                 if mode == "own":
                     got = await search(store, p["question"], symbols=[p["symbol"]], k=k, own_qv=ov, own_model=enc.version)
