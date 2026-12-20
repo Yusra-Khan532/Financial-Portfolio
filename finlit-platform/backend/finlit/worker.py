@@ -1214,6 +1214,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
+    sub.add_parser("learn-tell-me", help="nightly, after learn-docs: tells each member, once, what changed in the Learn docs, companies and topics they follow (task #845, plan C4; finlit/learn/tellme.py)")
     p_it = sub.add_parser("insider-trades", help="nightly: the insider-trading (Form C) and SAST (Regulation 29) filings in the feed, read from their PDFs by rules and checked by their own sums (task #820; finlit/insider/)")
     p_it.add_argument("--limit", type=int, default=150, help="PDFs read in this run")
     p_it.add_argument("--max-minutes", type=float, default=10.0, help="start no new PDF after this many minutes; the next run continues")
@@ -1227,6 +1228,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_dh.add_argument("symbols", nargs="*", help="only these companies")
     p_hh = sub.add_parser("run-h2h-check", help="daily: FinLit AI's head-to-head set (task #566; finlit/ask/irisjob.py), asked and scored only when due (the set changed, or the last run is 7 days old)")
     p_hh.add_argument("--force", action="store_true", help="run the set even when it is not due")
+    p_cm = sub.add_parser("connection-map", help="nightly: the connection map (task #811, FinLit AI D4; finlit/connections.py): company, industry, raw material, customer, policy and indicator links from the classification and the filings, by rules, no model")
+    p_cm.add_argument("--max-minutes", type=float, default=20.0, help="stop reading passages after this many minutes; the companies finished are kept")
     p_nd = sub.add_parser("ai-never-dead-end", help="daily: FinLit AI's drill (task #771; finlit/ask/drill.py): 40 questions of the bank asked with every outside engine off in-process (no API cost), recording the share still answered from FinLit's own data, by rung")
     p_nd.add_argument("--sample", type=int, default=40, help="questions asked in this drill")
     p_di = sub.add_parser("index-documents", help="FinLit AI's document search (task #615; finlit/ask/passages.py): passages of every kept document, then their meaning (Perplexity embeddings)")
@@ -2326,6 +2329,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 log.warning("read-filings: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
+        if args.cmd == "learn-tell-me":
+            from .learn import tellme
+            from .mf import record_run
+            res = await tellme.run(store.pool)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:2000])
+            return 0
         if args.cmd == "insider-trades":
             from .insider import job as insider_job
             from .mf import record_run
@@ -2362,6 +2372,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0 if res.get("status") != "failed" else 1
+        if args.cmd == "connection-map":
+            from . import connections
+            from .mf import record_run
+            try:
+                res = await connections.run(store, max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "ai-never-dead-end":
             from .ask import drill
             from .mf import record_run
