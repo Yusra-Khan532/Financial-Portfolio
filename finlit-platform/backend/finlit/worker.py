@@ -2712,8 +2712,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0
         if args.cmd == "shadow-compare":   # Part 13: no FinEdge call at all (the stored answers against the platform)
             from . import data_source
-            res = await data_source.run_night(store, settings, max_minutes=args.max_minutes)
             from .mf import record_run
+            try:
+                res = await data_source.run_night(store, settings, max_minutes=args.max_minutes)
+            except Exception as e:
+                # task #899 (21 Dec 2026): data-shadow failed three times on 18 Dec and left no reason anywhere public, so Console > Data source
+                # showed Announcements at "0 compared" with no cause. The failure is now recorded (secrets taken out) so /api/mf/status and the
+                # Console show why; the run still fails, so its retries and alerts are as before.
+                from .dataplatform import redact_secrets
+                await record_run(store, args.cmd, {"status": "failed", "error": redact_secrets(f"{type(e).__name__}: {str(e)[:300]}",
+                                                                                               settings.finedge_api_key, getattr(settings, "data_platform_api_key", ""))})
+                raise
             await record_run(store, args.cmd, {"status": "ok", "summary": f"night {res['night']}: {res['compared']} compared, {res['mismatched']} differ, "
                                                                           f"{res['missing']} not on the platform ({res['status']})"})
             print(json.dumps(res, default=str)[:2000])
