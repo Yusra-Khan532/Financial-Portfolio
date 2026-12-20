@@ -89,7 +89,7 @@ def test_the_refusal_comes_before_the_question_is_counted():
     at = src.index("rule = advice.advice_intent(question)")
     assert src.index("if kind == \"question\" and guard.find(question):") < at < src.index("n = await quota.take(")
     block = src[at:src.index("return StreamingResponse(refused()")]
-    assert "quota.used(" in block and "quota.take(" not in block and "memory.keep" not in block and "redis" not in block
+    assert "used_safe(" in block and "quota.take(" not in block     # task #771: used_safe reads quota.used, 0 when Postgres does not answer and "memory.keep" not in block and "redis" not in block
 
 
 def test_no_rule_runs_long_on_any_input():

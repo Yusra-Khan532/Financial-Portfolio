@@ -438,13 +438,15 @@ class Fetcher:
             raise FetchFailed("not a PDF")
         return r.content
 
-    async def nse_announcements(self, symbol: str, since: date, until: date) -> List[dict]:
-        """NSE's announcements for one company between two dates. UNVERIFIED offline."""
+    async def nse_announcements(self, symbol: Optional[str], since: date, until: date) -> List[dict]:
+        """NSE's announcements for one company between two dates, or for every company when `symbol` is None (task #773, the filing feed's gap
+        fill). UNVERIFIED offline."""
         hdr = {"Accept": "application/json, text/plain, */*", "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-announcements"}
         if not self._nse_cookie:
             await self._get(NSE_HOME, NSE_BROWSER_UA, hdr)       # sets the session cookie (the page itself may be refused: the cookie is still set)
             self._nse_cookie = True
-        url = f"{NSE_ANNOUNCEMENTS}?index=equities&symbol={symbol}&from_date={since.strftime('%d-%m-%Y')}&to_date={until.strftime('%d-%m-%Y')}"
+        who = f"&symbol={symbol}" if symbol else ""
+        url = f"{NSE_ANNOUNCEMENTS}?index=equities{who}&from_date={since.strftime('%d-%m-%Y')}&to_date={until.strftime('%d-%m-%Y')}"
         r = await self._get(url, NSE_BROWSER_UA, hdr)
         if r.status_code != 200:
             raise FetchFailed(f"HTTP {r.status_code}")

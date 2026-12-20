@@ -22,7 +22,10 @@ export type AskEvent =
       /** task #613: the answering level it was written at (brief, standard, deep) */ level?: string;
       /** task #621 (pack 07): an advice question answered with the fixed reply, before the model; not counted in the member's answers */
       refusal?: boolean; note?: string; fixed?: string; counted?: boolean;
-      /** Global Desk Part 20 (task #649): "AI-assisted · not reviewed" on an answer that read the Global Desk */ label?: string }
+      /** Global Desk Part 20 (task #649): "AI-assisted · not reviewed" on an answer that read the Global Desk */ label?: string;
+      /** task #771 (never a dead end): the rung that answered when the first engine did not ("standin", "retry", "data", "have"), why, the plans
+       *  note on a Free member's answer from FinLit's data, and whether the facts were added under a withdrawn answer */
+      fallback?: string; reason?: string; upgrade?: boolean; facts?: boolean }
   | { type: "error"; code: string; text: string }
   /** task #775 (D16): an action the member confirms with a button (lib/askActions.ts safeAction), and a clarifying question (safeClarify) */
   | ({ type: "action" } & Record<string, unknown>)
@@ -158,6 +161,14 @@ export const DEPTHS: { id: AnswerDepth; label: string; hint: string }[] = [
  *  Only a plain site path of at most 200 characters is sent. Pure: tested. */
 export const pageOf = (p?: string): string | undefined => (p && p.length <= 200 && /^\/[A-Za-z0-9/_&.%-]*$/.test(p) ? p : undefined);
 export const isDepth = (v: unknown): v is AnswerDepth => v === "auto" || v === "brief" || v === "standard" || v === "deep";
+/** Task #771 (FinLit AI B7, never a dead end): every error the panel shows can be asked again, except a plan the member does not have (that one
+ *  links the plans). Pure: tested. */
+export const canRetry = (code?: string): boolean => code !== "plan_required";
+/** Task #771: a "done" that brought no words is never a blank bubble. */
+export const EMPTY_ANSWER = "FinLit AI could not write this answer just now. Ask again, or ask about one company, one figure or one period.";
+/** Task #771: the line under an answer from FinLit's own data, without a model (ask/ladder.py rungs 3 and 4). Pure: tested. */
+export const fallbackLabel = (f: unknown): string | undefined =>
+  f === "data" ? "From FinLit's data · no written answer" : f === "have" ? "What FinLit has on this · no written answer" : undefined;
 /** The codes of the error events the browser makes itself (task #349): the stream ended with no "done" or "error", or the answer took too long. */
 export const INTERRUPTED = "interrupted", TIMED_OUT = "timeout";
 

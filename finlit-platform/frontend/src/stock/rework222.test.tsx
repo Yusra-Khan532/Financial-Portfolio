@@ -24,14 +24,14 @@ describe("18 News and filings (S1)", () => {
   it("task #470: the report keeps the head and #announcements, with what is held and a button to the Company timeline of the same company", () => {
     const { container: c } = render(<MemoryRouter><NewsSection e={EV} name="TD Power Systems Ltd" symbol="TDPOWERSYS" /></MemoryRouter>);
     expect(c.querySelector("#news h2")!.textContent).toBe("Exchange filings and news");   // developer file 48: the heading says what it shows
-    expect(c.querySelector("#news .sh-desc")!.textContent).toBe("Now on the News sentiments page, under Results, IPO & news.");   // task #709: the page moved to the News group of the menu
+    expect(c.querySelector("#news .sh-desc")!.textContent).toBe("Now on the News & filings page, under Results, IPO & news.");   // task #709: the page moved to the News group of the menu; task #752: merged into News & filings
     expect(c.querySelector("#announcements")).not.toBeNull();                 // old links still land on the card
     expect(c.querySelector("#announcements h3")!.textContent).toBe("TD Power Systems: filings, news & sentiment");
     // task #725 (change 57): the count line is a grey dot at the end of the section description
     fireEvent.click(c.querySelector(".sh-desc .dn-dot")!);
     expect(document.querySelector(".dn-pop")!.textContent).toContain("25 filings with NSE in the feed (1 routine), the newest on 16 Nov 2026.");
     const go = screen.getByRole("link", { name: /^Open filings, news & sentiment/ });
-    expect(go.getAttribute("href")).toBe("/timeline/TDPOWERSYS"); expect(go.className).toContain("ui-btn--primary");
+    expect(go.getAttribute("href")).toBe("/news?co=TDPOWERSYS&range=90");   // task #752: the company's filings on News & filings expect(go.className).toContain("ui-btn--primary");
     expect(c.querySelector(".nf-r, .nf-f, #filing-scores")).toBeNull();      // the list, its chips and the Sentiment analysis are not on the report any more
   });
   it("the simple words, 4 tiles that open their PDF in a new tab, the chips with counts and 6 rows first (CompanyFilings, on the Company timeline)", () => {
