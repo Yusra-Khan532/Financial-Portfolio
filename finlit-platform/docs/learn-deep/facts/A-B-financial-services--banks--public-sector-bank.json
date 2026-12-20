@@ -1,0 +1,3004 @@
+{
+ "doc_id": "A-B-financial-services--banks--public-sector-bank",
+ "industry": "Banks",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T09:00:31+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Public Sector Bank",
+  "column": "basic_industry",
+  "value": "Public Sector Bank",
+  "industry": "Banks",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "interest earned (a bank's results list it first); fees, commissions and treasury income are in other income, not in it",
+  "other_income": "fees, commissions, treasury gains and the income of insurance, asset-management and other arms",
+  "total_income": "interest earned plus other income",
+  "operating_profit": "total income less interest paid and operating costs, before provisions and tax (pre-provision operating profit)",
+  "op_margin": "operating profit as a share of total income",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "not available: /api/kpis/industry/banks answered 401 (task #763 not live, or the route needs a sign-in)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-financial-services--banks--public-sector-bank",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "ippb",
+    "name": "India Post Payments Bank Limited",
+    "cin": "U74999DL2016GOI304561",
+    "basic_industry": "Public Sector Bank",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Department of Posts)",
+    "what": "A payments bank wholly owned by the Government of India that offers savings accounts and payments through the post office network; it may take deposits but not lend.",
+    "aliases": [
+     "India Post Payments Bank",
+     "IPPB"
+    ],
+    "site": "ippbonline.bank.in"
+   },
+   {
+    "key": "kagb",
+    "name": "Karnataka Grameena Bank",
+    "cin": null,
+    "basic_industry": "Public Sector Bank",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Sponsor bank: Canara Bank (listed); a regional rural bank under the Regional Rural Banks Act, 1976",
+    "what": "The regional rural bank for Karnataka, headquartered at Ballari, formed on 1 May 2025 by amalgamating Karnataka Gramin Bank and Karnataka Vikas Grameena Bank; it lends mainly to farmers and small rural borrowers.",
+    "aliases": [
+     "Karnataka Grameena Bank",
+     "KaGB"
+    ],
+    "site": "karnatakagb.bank.in"
+   },
+   {
+    "key": "tngb",
+    "name": "Tamil Nadu Grama Bank",
+    "cin": null,
+    "basic_industry": "Public Sector Bank",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Sponsor bank: Indian Bank (listed); a regional rural bank under the Regional Rural Banks Act, 1976",
+    "what": "The regional rural bank for Tamil Nadu, headquartered at Salem and owned by the government, that lends mainly to priority sectors such as farming and self-help groups.",
+    "aliases": [
+     "Tamil Nadu Grama Bank",
+     "TNGB"
+    ],
+    "site": "tngb.bank.in"
+   }
+  ],
+  "figures": [
+   {
+    "company": "ippb",
+    "measure": "deposits",
+    "label": "Total deposits, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 29104.13,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://ippbonline.bank.in/documents/d/ippb/annual-report-english-25-26-12th-nov-2026-",
+    "page": 48,
+    "quote": "Total Deposits 29,104.13 19,345.23"
+   },
+   {
+    "company": "ippb",
+    "measure": "total_income",
+    "label": "Total income, FY26",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2865.52,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://ippbonline.bank.in/documents/d/ippb/annual-report-english-25-26-12th-nov-2026-",
+    "page": 48,
+    "quote": "Total Income 2,865.52 2,148.12"
+   },
+   {
+    "company": "ippb",
+    "measure": "net_profit",
+    "label": "Net profit for the year, FY26",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 578.25,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://ippbonline.bank.in/documents/d/ippb/annual-report-english-25-26-12th-nov-2026-",
+    "page": 48,
+    "quote": "Net Profit/Net Loss for the year 578.25 133.85"
+   },
+   {
+    "company": "ippb",
+    "measure": "customers",
+    "label": "Customers served, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 13.25,
+    "unit": "crore customers",
+    "source_kind": "annual_report",
+    "link": "https://ippbonline.bank.in/documents/d/ippb/annual-report-english-25-26-12th-nov-2026-",
+    "page": 6,
+    "quote": "As of 31 March 2026, IPPB serves 13.25 crore customers, with 77% of its customers coming from rural India and 49% of account holders being women. The Bank has mobilized deposits of over ₹29,104 crore and facilitated digital financial transactions worth more than ₹21.61 lakh crore during the year."
+   },
+   {
+    "company": "kagb",
+    "measure": "deposits",
+    "label": "Total deposits, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 60055,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://karnatakagb.bank.in/public/financial_files/KGB%20ANNUAL%20REPORT%20FY%202025%2026.pdf",
+    "page": 3,
+    "quote": "Total Deposits ₹ 60055 Crore Up by 7.11%."
+   },
+   {
+    "company": "kagb",
+    "measure": "advances",
+    "label": "Gross advances, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 50918,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://karnatakagb.bank.in/public/financial_files/KGB%20ANNUAL%20REPORT%20FY%202025%2026.pdf",
+    "page": 3,
+    "quote": "Gross Advances ₹ 50918 Crore Up by 4.82%."
+   },
+   {
+    "company": "kagb",
+    "measure": "casa_deposits",
+    "label": "Current and savings (CASA) deposits, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 26898,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://karnatakagb.bank.in/public/financial_files/KGB%20ANNUAL%20REPORT%20FY%202025%2026.pdf",
+    "page": 3,
+    "quote": "CASA ₹ 26898 Crore Up by 6.64%"
+   },
+   {
+    "company": "kagb",
+    "measure": "operating_profit",
+    "label": "Operating profit, FY26",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 916,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://karnatakagb.bank.in/public/financial_files/KGB%20ANNUAL%20REPORT%20FY%202025%2026.pdf",
+    "page": 3,
+    "quote": "Operating Profit ₹ 916 Crore"
+   },
+   {
+    "company": "kagb",
+    "measure": "profit_before_tax",
+    "label": "Net profit before tax, FY26",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 109,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://karnatakagb.bank.in/public/financial_files/KGB%20ANNUAL%20REPORT%20FY%202025%2026.pdf",
+    "page": 3,
+    "quote": "Net profit stood at ₹ 109 Crore before Tax"
+   },
+   {
+    "company": "kagb",
+    "measure": "net_npa",
+    "label": "Net NPA ratio, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 7.72,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://karnatakagb.bank.in/public/financial_files/KGB%20ANNUAL%20REPORT%20FY%202025%2026.pdf",
+    "page": 3,
+    "quote": "Net NPA - reduced from 9.01 % to 7.72%"
+   },
+   {
+    "company": "kagb",
+    "measure": "customers",
+    "label": "Clientele base, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1.93,
+    "unit": "crore customers",
+    "source_kind": "annual_report",
+    "link": "https://karnatakagb.bank.in/public/financial_files/KGB%20ANNUAL%20REPORT%20FY%202025%2026.pdf",
+    "page": 3,
+    "quote": "Clientele base 1.93 Crores"
+   },
+   {
+    "company": "kagb",
+    "measure": "branches",
+    "label": "Branches, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1750,
+    "unit": "branches",
+    "source_kind": "annual_report",
+    "link": "https://karnatakagb.bank.in/public/financial_files/KGB%20ANNUAL%20REPORT%20FY%202025%2026.pdf",
+    "page": 3,
+    "quote": "Total Branches 1750, ATM's 211"
+   },
+   {
+    "company": "tngb",
+    "measure": "deposits",
+    "label": "Deposits, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 26231.52,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://tngb.bank.in/public/annual-reports/Annual-Report-2025-26.pdf",
+    "page": 10,
+    "quote": "Bank's Total Business has reached the level Rs. 57,966.14 Crore. Deposits level stood at Rs. 26,231.52 Crore and Gross Advances at Rs. 31,734.62 Crore (including IBPC of Rs. 4,000.00 Crore)."
+   },
+   {
+    "company": "tngb",
+    "measure": "advances",
+    "label": "Gross advances (including IBPC of ₹4,000 crore), as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 31734.62,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://tngb.bank.in/public/annual-reports/Annual-Report-2025-26.pdf",
+    "page": 10,
+    "quote": "Bank's Total Business has reached the level Rs. 57,966.14 Crore. Deposits level stood at Rs. 26,231.52 Crore and Gross Advances at Rs. 31,734.62 Crore (including IBPC of Rs. 4,000.00 Crore)."
+   },
+   {
+    "company": "tngb",
+    "measure": "operating_profit",
+    "label": "Operating profit, FY26",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1052.74,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://tngb.bank.in/public/annual-reports/Annual-Report-2025-26.pdf",
+    "page": 10,
+    "quote": "Operating Profit has increased to Rs. 1052.74 Crore from Rs. 730.93 Crore of previous year (up by 44.03%)."
+   },
+   {
+    "company": "tngb",
+    "measure": "net_profit",
+    "label": "Net profit, FY26",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 622.79,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://tngb.bank.in/public/annual-reports/Annual-Report-2025-26.pdf",
+    "page": 10,
+    "quote": "Net Profit has increased to Rs. 622.79 Crore from Rs. 367.39 Crore of previous year (up by 69.52%)."
+   },
+   {
+    "company": "tngb",
+    "measure": "nim",
+    "label": "Net interest margin, FY26",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 3.04,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://tngb.bank.in/public/annual-reports/Annual-Report-2025-26.pdf",
+    "page": 10,
+    "quote": "Net Interest Margin is 3.04% compared to previous year's 2.62%."
+   },
+   {
+    "company": "tngb",
+    "measure": "crar",
+    "label": "Capital to risk-weighted assets ratio (CRAR), as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 13.34,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://tngb.bank.in/public/annual-reports/Annual-Report-2025-26.pdf",
+    "page": 10,
+    "quote": "CRAR of the Bank is 13.34% compared to previous year's 13.70%."
+   },
+   {
+    "company": "tngb",
+    "measure": "gross_npa",
+    "label": "Gross NPA ratio, as at 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 0.59,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://tngb.bank.in/public/annual-reports/Annual-Report-2025-26.pdf",
+    "page": 10,
+    "quote": "Gross NPA of the Bank is Rs. 186.26 Crore constituting 0.59% of Gross Advances, down from Rs. 216.44 Crore."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "public_sector_banks",
+    "label": "Public sector banks",
+    "period": "end-March 2025",
+    "value": 12,
+    "unit": "banks",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "At end-March 2025, India's commercial banking sector consisted of 12 public sector banks (PSBs), 21 private sector banks (PVBs), 44 foreign banks (FBs), 11 small finance banks (SFBs), six payments banks (PBs), 43 regional rural banks (RRBs), and two local area banks (LABs)."
+   },
+   {
+    "measure": "regional_rural_banks",
+    "label": "Regional rural banks",
+    "period": "end-March 2025",
+    "value": 43,
+    "unit": "banks",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "At end-March 2025, India's commercial banking sector consisted of 12 public sector banks (PSBs), 21 private sector banks (PVBs), 44 foreign banks (FBs), 11 small finance banks (SFBs), six payments banks (PBs), 43 regional rural banks (RRBs), and two local area banks (LABs)."
+   },
+   {
+    "measure": "rrbs_sponsors_branches",
+    "label": "Branches of the 43 regional rural banks (sponsored by 12 scheduled commercial banks)",
+    "period": "end-March 2025",
+    "value": 22158,
+    "unit": "branches",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "At end-March 2025, there were 43 RRBs sponsored by 12 SCBs operating through 22,158 branches in 26 states and three union territories (Puducherry, Jammu & Kashmir, and Ladakh)."
+   },
+   {
+    "measure": "rrbs_after_amalgamation",
+    "label": "Regional rural banks after the Phase-IV amalgamation",
+    "period": "from 1 May 2025",
+    "value": 28,
+    "unit": "banks",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Guided by the principle of 'One State-One RRB', the Government of India notified the Phase-IV amalgamation of RRBs on April 5, 2025. 28 Accordingly, the total number of RRBs was reduced from 43 to 28 with effect from May 1, 2025."
+   },
+   {
+    "measure": "psb_share_balance_sheet",
+    "label": "PSBs' share of the consolidated balance sheet of scheduled commercial banks (excluding RRBs)",
+    "period": "end-March 2025",
+    "value": 54.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "The share of PSBs in the consolidated balance sheet of SCBs declined to 54.9 per cent at end-March 2025 from 55.2 per cent at end-March 2024. The share of PVBs also moderated marginally to 37.1 per cent from 37.5 per cent over the same period. In contrast, the share of FBs, SFBs and PBs increased during 2024-25. Further, the share of PSBs in total advances of SCBs increased to 56.2 per cent, while their share in total deposits decreased to 58.8 per cent."
+   },
+   {
+    "measure": "psb_share_advances",
+    "label": "PSBs' share of scheduled commercial banks' total advances",
+    "period": "end-March 2025",
+    "value": 56.2,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "The share of PSBs in the consolidated balance sheet of SCBs declined to 54.9 per cent at end-March 2025 from 55.2 per cent at end-March 2024. The share of PVBs also moderated marginally to 37.1 per cent from 37.5 per cent over the same period. In contrast, the share of FBs, SFBs and PBs increased during 2024-25. Further, the share of PSBs in total advances of SCBs increased to 56.2 per cent, while their share in total deposits decreased to 58.8 per cent."
+   },
+   {
+    "measure": "psb_share_deposits",
+    "label": "PSBs' share of scheduled commercial banks' total deposits",
+    "period": "end-March 2025",
+    "value": 58.8,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "The share of PSBs in the consolidated balance sheet of SCBs declined to 54.9 per cent at end-March 2025 from 55.2 per cent at end-March 2024. The share of PVBs also moderated marginally to 37.1 per cent from 37.5 per cent over the same period. In contrast, the share of FBs, SFBs and PBs increased during 2024-25. Further, the share of PSBs in total advances of SCBs increased to 56.2 per cent, while their share in total deposits decreased to 58.8 per cent."
+   },
+   {
+    "measure": "psb_deposits",
+    "label": "Deposits of public sector banks (₹ crore)",
+    "period": "end-March 2025",
+    "value": 14196270,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "3. Deposits 1,29,04,944 1,41,96,270 75,61,434 85,02,193"
+   },
+   {
+    "measure": "psb_savings_deposits",
+    "label": "Savings bank deposits of public sector banks (₹ crore)",
+    "period": "end-March 2025",
+    "value": 4318072,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "3.2. Savings Bank Deposits 41,83,455 43,18,072 20,23,907"
+   },
+   {
+    "measure": "psb_total_assets",
+    "label": "Total assets of public sector banks (₹ crore)",
+    "period": "end-March 2025",
+    "value": 17141751,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Total Liabilities/Assets 1,54,93,234 1,71,41,751"
+   },
+   {
+    "measure": "psb_interest_income",
+    "label": "Interest income of public sector banks (₹ crore)",
+    "period": "2024-25",
+    "value": 1189294,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "i) Interest Income 10,66,243 11,89,294"
+   },
+   {
+    "measure": "psb_other_income",
+    "label": "Other income of public sector banks (₹ crore)",
+    "period": "2024-25",
+    "value": 175951,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "ii) Other Income 1,46,422 1,75,951"
+   },
+   {
+    "measure": "psb_operating_profit",
+    "label": "Operating profit of public sector banks (₹ crore)",
+    "period": "2024-25",
+    "value": 301979,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "C. Operating Profit 2,58,964 3,01,979"
+   },
+   {
+    "measure": "psb_net_profit",
+    "label": "Net profit of public sector banks (₹ crore)",
+    "period": "2024-25",
+    "value": 178364,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "D. Net Profit 1,41,202 1,78,364"
+   },
+   {
+    "measure": "psb_nim",
+    "label": "Net interest margin of public sector banks (NII as % of average assets)",
+    "period": "2024-25",
+    "value": 2.6,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "F. Net Interest Margin (NIM) 2.8 2.6 3.9"
+   },
+   {
+    "measure": "psb_cost_of_deposits",
+    "label": "Cost of deposits of public sector banks",
+    "period": "2024-25",
+    "value": 5.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Bank Group Year Cost of Deposits Cost of Borrowings Cost of Funds Return on Advances Return on Investments Return on Funds Spread (columns 8-5) 1 2 3 4 5 6 7 8 9 PSBs 2023-24 4.8 7.3 5.0 8.5 6.7 8.0 3.0 2024-25 5.0 7.3 5.2 8.5 6.8 8.0 2.8"
+   },
+   {
+    "measure": "psb_spread",
+    "label": "Spread (return on funds less cost of funds) of public sector banks",
+    "period": "2024-25",
+    "value": 2.8,
+    "unit": "percentage points",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Bank Group Year Cost of Deposits Cost of Borrowings Cost of Funds Return on Advances Return on Investments Return on Funds Spread (columns 8-5) 1 2 3 4 5 6 7 8 9 PSBs 2023-24 4.8 7.3 5.0 8.5 6.7 8.0 3.0 2024-25 5.0 7.3 5.2 8.5 6.8 8.0 2.8"
+   },
+   {
+    "measure": "psb_crar",
+    "label": "Capital to risk-weighted assets ratio (CRAR) of public sector banks",
+    "period": "end-March 2025",
+    "value": 16.1,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "3. CRAR (1 as % of 2) 15.5 16.1 17.8 18.3 19.1 18.8 21.6 21.5 16.9 17.4"
+   },
+   {
+    "measure": "psb_gnpa_ratio",
+    "label": "Gross NPA ratio of public sector banks",
+    "period": "end-March 2025",
+    "value": 2.6,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Gross NPAs as per cent of Gross Advances* 2023-24 3.5 1.9 1.2 2.4 2.7 2024-25 2.6 1.8 0.9 3.6 2.2 Net NPAs 2023-24 72,544 31,594 812 1,796 1,06,745 2024-25 55,634 35,069 776 3,910 95,388 Net NPAs as per cent of Net Advances 2023-24 0.8 0.5 0.1 0.8 0.6 2024-25 0.5 0.5 0.1 1.4 0.5"
+   },
+   {
+    "measure": "psb_nnpa_ratio",
+    "label": "Net NPA ratio of public sector banks",
+    "period": "end-March 2025",
+    "value": 0.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Gross NPAs as per cent of Gross Advances* 2023-24 3.5 1.9 1.2 2.4 2.7 2024-25 2.6 1.8 0.9 3.6 2.2 Net NPAs 2023-24 72,544 31,594 812 1,796 1,06,745 2024-25 55,634 35,069 776 3,910 95,388 Net NPAs as per cent of Net Advances 2023-24 0.8 0.5 0.1 0.8 0.6 2024-25 0.5 0.5 0.1 1.4 0.5"
+   },
+   {
+    "measure": "psb_gnpa_amount",
+    "label": "Gross NPAs of public sector banks (₹ crore)",
+    "period": "end-March 2025",
+    "value": 283650,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Closing Balance for 2024-25 2,83,650 1,32,674 5,321 9,989 4,31,634"
+   },
+   {
+    "measure": "psb_gnpa_amount_fy24",
+    "label": "Gross NPAs of public sector banks (₹ crore)",
+    "period": "end-March 2024",
+    "value": 339541,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Gross NPAs Closing Balance for 2023-24 3,39,541"
+   },
+   {
+    "measure": "psb_written_off",
+    "label": "Gross NPAs of public sector banks written off (₹ crore)",
+    "period": "2024-25",
+    "value": 91176,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "iii. Written-off 91,176 58,544 2,357 5,486"
+   },
+   {
+    "measure": "psb_pcr",
+    "label": "Provision coverage ratio of public sector banks (not adjusted for write-offs)",
+    "period": "end-March 2025",
+    "value": 78.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "During 2024-25, the PCR of PSBs increased to 78.5 per cent, while for PVBs it moderated to 72.6 per cent."
+   },
+   {
+    "measure": "psb_capital_raised",
+    "label": "Resources raised by PSBs through private placements, QIPs and preferential allotments (₹ crore)",
+    "period": "2024-25",
+    "value": 133000,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "PSBs 27 70,260 26 97,380 28 1,33,000 6 40,719"
+   },
+   {
+    "measure": "psb_atms",
+    "label": "ATMs of public sector banks",
+    "period": "end-March 2025",
+    "value": 133544,
+    "unit": "ATMs",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Public Sector Banks 77,033 79,865 57,661 53,679 1,34,694 1,33,544"
+   },
+   {
+    "measure": "psb_lcr",
+    "label": "Liquidity coverage ratio of public sector banks",
+    "period": "end-March 2025",
+    "value": 132.1,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "PSBs 6.0 6.3 6.2 129.3 132.1 133.7"
+   },
+   {
+    "measure": "psb_fraud_share",
+    "label": "PSBs' share of the amount involved in frauds reported",
+    "period": "2024-25",
+    "value": 70.7,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "IV.38 In 2024-25, PVBs accounted for 59.3 per cent of the total number of frauds reported, while PSBs accounted for 70.7 per cent of the amount involved"
+   },
+   {
+    "measure": "rrb_deposits",
+    "label": "Deposits of regional rural banks (₹ crore)",
+    "period": "end-March 2025",
+    "value": 713800,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "3. Deposits 6,59,815 7,13,800 8.4 8.2"
+   },
+   {
+    "measure": "rrb_advances",
+    "label": "Loans and advances of regional rural banks (₹ crore)",
+    "period": "end-March 2025",
+    "value": 502434,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "5. Loans and Advances 4,45,286 5,02,434 15.1 12.8"
+   },
+   {
+    "measure": "rrb_net_profit",
+    "label": "Net profit of regional rural banks (₹ crore)",
+    "period": "2024-25",
+    "value": 6820,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "ii. Net Profit 7,571 6,820 52.2 -9.9"
+   },
+   {
+    "measure": "rrb_gnpa_ratio",
+    "label": "Gross NPA ratio of regional rural banks",
+    "period": "end-March 2025",
+    "value": 5.4,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Gross NPA Ratio 6.2 5.4"
+   },
+   {
+    "measure": "rrb_casa_share",
+    "label": "CASA share of regional rural banks' deposits",
+    "period": "end-March 2025",
+    "value": 53.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23639",
+    "page": null,
+    "quote": "Low-cost CASA deposits had a share of 53.5 per cent in RRBs' total deposits at end-March 2025, the highest amongst all categories of SCBs, except payments banks."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 12,
+  "companies_100cr_plus": 12,
+  "total_value_cr": 1977374,
+  "total_value_text": "19,77,374",
+  "top5_share_pct": 80.2,
+  "top10_share_pct": 97.8,
+  "median_pe": 8.4,
+  "median_pb": 1.0,
+  "median_roe": 13.8,
+  "median_roce": null,
+  "median_operating_margin": 22.8,
+  "median_sales_cagr": 12.1,
+  "median_profit_cagr": 44.0,
+  "median_return_1y": 6.1,
+  "median_dividend_yield": 2.2,
+  "median_debt_to_equity": null,
+  "median_pe_ttm": 8.1,
+  "with_pe_ttm": 12,
+  "rose_1y": 7,
+  "fell_1y": 5,
+  "with_return_1y": 12,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 12,
+  "pe_stored_differs": [
+   {
+    "symbol": "INDIANB",
+    "pe_stored": 9.46,
+    "pe_ttm": 9.2,
+    "differs_pct": 2.8
+   },
+   {
+    "symbol": "BANKINDIA",
+    "pe_stored": 5.96,
+    "pe_ttm": 6.11,
+    "differs_pct": -2.5
+   },
+   {
+    "symbol": "IOB",
+    "pe_stored": 9.02,
+    "pe_ttm": 8.45,
+    "differs_pct": 6.7
+   },
+   {
+    "symbol": "UCOBANK",
+    "pe_stored": 9.95,
+    "pe_ttm": 9.72,
+    "differs_pct": 2.4
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 12,
+   "revenue": [
+    321050.0,
+    325270.0,
+    329596.3,
+    340268.0,
+    356302.0
+   ],
+   "net_profit": [
+    51430.3,
+    54167.9,
+    52790.9,
+    55242.9,
+    62791.8
+   ],
+   "revenue_text": [
+    "3,21,050",
+    "3,25,270",
+    "3,29,596",
+    "3,40,268",
+    "3,56,302"
+   ],
+   "net_profit_text": [
+    "51,430",
+    "54,168",
+    "52,791",
+    "55,243",
+    "62,792"
+   ],
+   "revenue_yoy_pct": 11.0,
+   "revenue_qoq_pct": 4.7,
+   "net_profit_yoy_pct": 22.1,
+   "net_profit_qoq_pct": 13.7,
+   "op_margin_pct": [
+    20.1,
+    21.4,
+    19.9,
+    22.9,
+    21.0
+   ],
+   "other_income": [
+    82474.2,
+    84671.4,
+    80831.2,
+    78073.7,
+    81770.8
+   ],
+   "total_income": [
+    403524.1,
+    409941.5,
+    410427.5,
+    418341.6,
+    438072.9
+   ],
+   "total_income_text": [
+    "4,03,524",
+    "4,09,942",
+    "4,10,428",
+    "4,18,342",
+    "4,38,073"
+   ],
+   "other_income_text": [
+    "82,474",
+    "84,671",
+    "80,831",
+    "78,074",
+    "81,771"
+   ],
+   "total_income_yoy_pct": 8.6
+  },
+  "quarter_profit_grew": 12,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "SBIN",
+   "isin": "INE062A01020",
+   "name": "State Bank Of India",
+   "market_cap": 995445.84,
+   "pe": 11.06,
+   "pb": 1.44,
+   "roe": 13.05,
+   "roce": null,
+   "dividend_yield": 1.61,
+   "debt_to_equity": null,
+   "sales_cagr": 13.11,
+   "profit_cagr": 30.03,
+   "operating_margin": 18.46,
+   "return_1y": 10.96,
+   "ret_3m": 9.52,
+   "ret_6m": 5.48,
+   "pct_from_high": 12.67,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "9,95,446",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 90434.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.01,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 50.3
+  },
+  {
+   "symbol": "PNB",
+   "isin": "INE160A01022",
+   "name": "Punjab National Bank",
+   "market_cap": 165302.97,
+   "pe": 7.3,
+   "pb": 1.04,
+   "roe": 14.2,
+   "roce": null,
+   "dividend_yield": 2.08,
+   "debt_to_equity": null,
+   "sales_cagr": 9.82,
+   "profit_cagr": 48.32,
+   "operating_margin": 20.01,
+   "return_1y": 22.24,
+   "ret_3m": 26.55,
+   "ret_6m": 34.45,
+   "pct_from_high": 8.07,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,65,303",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 22860.62,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.23,
+   "pe_stored_vs_ttm_pct": 1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.4
+  },
+  {
+   "symbol": "UNIONBANK",
+   "isin": "INE692A01016",
+   "name": "Union Bank Of India",
+   "market_cap": 154389.67,
+   "pe": 6.92,
+   "pb": 1.06,
+   "roe": 15.26,
+   "roce": null,
+   "dividend_yield": 2.47,
+   "debt_to_equity": null,
+   "sales_cagr": 9.03,
+   "profit_cagr": 46.66,
+   "operating_margin": 23.8,
+   "return_1y": 29.99,
+   "ret_3m": 11.71,
+   "ret_6m": 14.5,
+   "pct_from_high": 8.28,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,54,390",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 21998.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.02,
+   "pe_stored_vs_ttm_pct": -1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.8
+  },
+  {
+   "symbol": "BANKBARODA",
+   "isin": "INE028A01039",
+   "name": "Bank Of Baroda",
+   "market_cap": 149995.37,
+   "pe": 7.7,
+   "pb": 0.86,
+   "roe": 11.22,
+   "roce": null,
+   "dividend_yield": 2.93,
+   "debt_to_equity": null,
+   "sales_cagr": 12.56,
+   "profit_cagr": 65.95,
+   "operating_margin": 25.39,
+   "return_1y": 1.23,
+   "ret_3m": 25.33,
+   "ret_6m": 3.3,
+   "pct_from_high": 10.9,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,49,995",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 19611.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.65,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.6
+  },
+  {
+   "symbol": "INDIANB",
+   "isin": "INE562A01011",
+   "name": "Indian Bank",
+   "market_cap": 121603.86,
+   "pe": 9.46,
+   "pb": 1.44,
+   "roe": 15.22,
+   "roce": null,
+   "dividend_yield": 2.02,
+   "debt_to_equity": null,
+   "sales_cagr": 11.54,
+   "profit_cagr": 30.03,
+   "operating_margin": 27.26,
+   "return_1y": 18.62,
+   "ret_3m": 8.77,
+   "ret_6m": 12.44,
+   "pct_from_high": 9.72,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,21,604",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 13217.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.2,
+   "pe_stored_vs_ttm_pct": 2.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 6.1
+  },
+  {
+   "symbol": "CANBK",
+   "isin": "INE476A01022",
+   "name": "Canara Bank",
+   "market_cap": 113655.26,
+   "pe": 5.62,
+   "pb": 0.89,
+   "roe": 15.93,
+   "roce": null,
+   "dividend_yield": 3.35,
+   "debt_to_equity": null,
+   "sales_cagr": 12.47,
+   "profit_cagr": 43.96,
+   "operating_margin": 21.86,
+   "return_1y": -16.12,
+   "ret_3m": 1.69,
+   "ret_6m": -6.83,
+   "pct_from_high": 23.08,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "1,13,655",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 20390.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.57,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.7
+  },
+  {
+   "symbol": "BANKINDIA",
+   "isin": "INE084A01016",
+   "name": "Bank Of India",
+   "market_cap": 76475.73,
+   "pe": 5.96,
+   "pb": 0.79,
+   "roe": 13.3,
+   "roce": null,
+   "dividend_yield": 2.77,
+   "debt_to_equity": null,
+   "sales_cagr": 13.1,
+   "profit_cagr": 37.69,
+   "operating_margin": 21.53,
+   "return_1y": 16.86,
+   "ret_3m": 20.07,
+   "ret_6m": 12.75,
+   "pct_from_high": 8.71,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "76,476",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 12511.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.11,
+   "pe_stored_vs_ttm_pct": -2.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 3.9
+  },
+  {
+   "symbol": "MAHABANK",
+   "isin": "INE457A01014",
+   "name": "Bank Of Maharashtra",
+   "market_cap": 71669.93,
+   "pe": 9.11,
+   "pb": 1.95,
+   "roe": 21.43,
+   "roce": null,
+   "dividend_yield": 2.36,
+   "debt_to_equity": null,
+   "sales_cagr": 19.8,
+   "profit_cagr": 65.13,
+   "operating_margin": 34.02,
+   "return_1y": 67.82,
+   "ret_3m": 18.25,
+   "ret_6m": 7.55,
+   "pct_from_high": 14.51,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "71,670",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 8003.67,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.95,
+   "pe_stored_vs_ttm_pct": 1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.6
+  },
+  {
+   "symbol": "IOB",
+   "isin": "INE565A01014",
+   "name": "Indian Overseas Bank",
+   "market_cap": 56267.75,
+   "pe": 9.02,
+   "pb": 1.49,
+   "roe": 16.52,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 17.5,
+   "profit_cagr": 33.43,
+   "operating_margin": 26.89,
+   "return_1y": -15.89,
+   "ret_3m": -5.9,
+   "ret_6m": -4.01,
+   "pct_from_high": 23.11,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "56,268",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 6662.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.45,
+   "pe_stored_vs_ttm_pct": 6.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.8
+  },
+  {
+   "symbol": "CENTRALBK",
+   "isin": "INE483A01010",
+   "name": "Central Bank Of India",
+   "market_cap": 29245.07,
+   "pe": 6.16,
+   "pb": 0.71,
+   "roe": 11.57,
+   "roce": null,
+   "dividend_yield": 2.47,
+   "debt_to_equity": null,
+   "sales_cagr": 9.64,
+   "profit_cagr": null,
+   "operating_margin": 20.04,
+   "return_1y": -9.65,
+   "ret_3m": 6.84,
+   "ret_6m": -4.1,
+   "pct_from_high": 21.02,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "29,245",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 4819.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.07,
+   "pe_stored_vs_ttm_pct": 1.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "UCOBANK",
+   "isin": "INE691A01018",
+   "name": "UCO Bank",
+   "market_cap": 29003.98,
+   "pe": 9.95,
+   "pb": 0.86,
+   "roe": 8.63,
+   "roce": null,
+   "dividend_yield": 1.9,
+   "debt_to_equity": null,
+   "sales_cagr": 11.67,
+   "profit_cagr": null,
+   "operating_margin": 25.0,
+   "return_1y": -18.89,
+   "ret_3m": -0.42,
+   "ret_6m": -9.78,
+   "pct_from_high": 26.03,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "29,004",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 2982.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.72,
+   "pe_stored_vs_ttm_pct": 2.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "PSB",
+   "isin": "INE608A01012",
+   "name": "Punjab & Sind Bank",
+   "market_cap": 14318.89,
+   "pe": 9.64,
+   "pb": 1.0,
+   "roe": 10.33,
+   "roce": null,
+   "dividend_yield": 1.93,
+   "debt_to_equity": null,
+   "sales_cagr": 11.43,
+   "profit_cagr": null,
+   "operating_margin": 16.08,
+   "return_1y": -24.89,
+   "ret_3m": -7.64,
+   "ret_6m": -20.76,
+   "pct_from_high": 32.46,
+   "sector": "Public Sector Bank",
+   "market_cap_text": "14,319",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Banks",
+   "nse_industry": "Banks",
+   "basic_industry": "Public Sector Bank",
+   "ttm_net_profit": 1501.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.53,
+   "pe_stored_vs_ttm_pct": 1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SBIN",
+   "name": "State Bank Of India",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    128040.5,
+    130589.7,
+    131080.1,
+    136240.5,
+    141073.3
+   ],
+   "operating_profit": [
+    32117.0,
+    35615.2,
+    29736.9,
+    38631.7,
+    31591.8
+   ],
+   "net_profit": [
+    21137.3,
+    21317.1,
+    19642.9,
+    24113.0,
+    25361.2
+   ],
+   "other_income": [
+    47857.3,
+    55058.6,
+    49998.9,
+    43821.4,
+    46682.8
+   ],
+   "total_income": [
+    175897.8,
+    185648.3,
+    181079.0,
+    180061.9,
+    187756.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.2,
+   "revenue_qoq_pct": 3.5,
+   "net_profit_yoy_pct": 20.0,
+   "op_margin_pct": [
+    18.3,
+    19.2,
+    16.4,
+    21.5,
+    16.8
+   ],
+   "revenue_text": [
+    "1,28,040",
+    "1,30,590",
+    "1,31,080",
+    "1,36,240",
+    "1,41,073"
+   ],
+   "net_profit_text": [
+    "21,137",
+    "21,317",
+    "19,643",
+    "24,113",
+    "25,361"
+   ],
+   "other_income_text": [
+    "47,857",
+    "55,059",
+    "49,999",
+    "43,821",
+    "46,683"
+   ],
+   "total_income_text": [
+    "1,75,898",
+    "1,85,648",
+    "1,81,079",
+    "1,80,062",
+    "1,87,756"
+   ],
+   "total_income_yoy_pct": 6.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    289973,
+    350845,
+    439189,
+    490938,
+    514933
+   ],
+   "net_profit_yearly": [
+    35374,
+    55648,
+    67085,
+    77561,
+    83299
+   ],
+   "operating_profit_yearly": [
+    83834,
+    93583,
+    106045,
+    125826,
+    131962
+   ],
+   "op_margin_yearly_pct": [
+    20.6,
+    19.8,
+    17.8,
+    19.0,
+    18.6
+   ],
+   "revenue_cagr_4y_pct": 15.4,
+   "ttm_net_profit": 90434.14,
+   "pe_ttm": 11.01
+  },
+  {
+   "symbol": "PNB",
+   "name": "Punjab National Bank",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    32512.8,
+    32889.2,
+    32797.8,
+    33589.2,
+    35267.2
+   ],
+   "operating_profit": [
+    7154.9,
+    7570.3,
+    7521.2,
+    7662.8,
+    7563.6
+   ],
+   "net_profit": [
+    5125.3,
+    5555.9,
+    5591.6,
+    5814.7,
+    5898.4
+   ],
+   "other_income": [
+    4171.0,
+    5013.4,
+    4080.2,
+    4364.6,
+    3523.9
+   ],
+   "total_income": [
+    36683.8,
+    37902.7,
+    36878.0,
+    37953.8,
+    38791.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.5,
+   "revenue_qoq_pct": 5.0,
+   "net_profit_yoy_pct": 15.1,
+   "op_margin_pct": [
+    19.5,
+    20.0,
+    20.4,
+    20.2,
+    19.5
+   ],
+   "revenue_text": [
+    "32,513",
+    "32,889",
+    "32,798",
+    "33,589",
+    "35,267"
+   ],
+   "net_profit_text": [
+    "5,125",
+    "5,556",
+    "5,592",
+    "5,815",
+    "5,898"
+   ],
+   "other_income_text": [
+    "4,171",
+    "5,013",
+    "4,080",
+    "4,365",
+    "3,524"
+   ],
+   "total_income_text": [
+    "36,684",
+    "37,903",
+    "36,878",
+    "37,954",
+    "38,791"
+   ],
+   "total_income_yoy_pct": 5.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    76242,
+    86845,
+    109065,
+    124010,
+    130772
+   ],
+   "net_profit_yearly": [
+    3861,
+    3348,
+    9107,
+    18480,
+    18393
+   ],
+   "operating_profit_yearly": [
+    21026,
+    22932,
+    25051,
+    27203,
+    29565
+   ],
+   "op_margin_yearly_pct": [
+    23.8,
+    23.1,
+    20.5,
+    19.4,
+    19.8
+   ],
+   "revenue_cagr_4y_pct": 14.4,
+   "ttm_net_profit": 22860.62,
+   "pe_ttm": 7.23
+  },
+  {
+   "symbol": "UNIONBANK",
+   "name": "Union Bank Of India",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    26664.8,
+    26819.2,
+    26676.0,
+    27427.1,
+    28377.7
+   ],
+   "operating_profit": [
+    6844.8,
+    6959.9,
+    7975.9,
+    8040.2,
+    8151.0
+   ],
+   "net_profit": [
+    4425.9,
+    5072.7,
+    5503.6,
+    5641.5,
+    5781.0
+   ],
+   "other_income": [
+    5550.3,
+    5182.7,
+    5998.6,
+    5233.1,
+    5093.6
+   ],
+   "total_income": [
+    32215.1,
+    32001.9,
+    32674.5,
+    32660.2,
+    33471.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.4,
+   "revenue_qoq_pct": 3.5,
+   "net_profit_yoy_pct": 30.6,
+   "op_margin_pct": [
+    21.2,
+    21.7,
+    24.4,
+    24.6,
+    24.4
+   ],
+   "revenue_text": [
+    "26,665",
+    "26,819",
+    "26,676",
+    "27,427",
+    "28,378"
+   ],
+   "net_profit_text": [
+    "4,426",
+    "5,073",
+    "5,504",
+    "5,642",
+    "5,781"
+   ],
+   "other_income_text": [
+    "5,550",
+    "5,183",
+    "5,999",
+    "5,233",
+    "5,094"
+   ],
+   "total_income_text": [
+    "32,215",
+    "32,002",
+    "32,675",
+    "32,660",
+    "33,471"
+   ],
+   "total_income_yoy_pct": 3.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    68230,
+    81163,
+    100376,
+    108417,
+    106799
+   ],
+   "net_profit_yearly": [
+    5265,
+    8512,
+    13797,
+    18027,
+    19430
+   ],
+   "operating_profit_yearly": [
+    21873,
+    25558,
+    28319,
+    31202,
+    28716
+   ],
+   "op_margin_yearly_pct": [
+    26.8,
+    26.3,
+    24.0,
+    24.0,
+    22.4
+   ],
+   "revenue_cagr_4y_pct": 11.9,
+   "ttm_net_profit": 21998.82,
+   "pe_ttm": 7.02
+  },
+  {
+   "symbol": "BANKBARODA",
+   "name": "Bank Of Baroda",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    33318.2,
+    33599.8,
+    34513.7,
+    35114.5,
+    37020.6
+   ],
+   "operating_profit": [
+    8492.8,
+    9651.6,
+    9518.0,
+    10583.9,
+    12674.2
+   ],
+   "net_profit": [
+    5133.6,
+    5442.9,
+    5648.0,
+    1783.3,
+    6737.3
+   ],
+   "other_income": [
+    5115.9,
+    6399.2,
+    5474.4,
+    6202.2,
+    8763.1
+   ],
+   "total_income": [
+    38434.1,
+    39999.0,
+    39988.2,
+    41316.7,
+    45783.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.1,
+   "revenue_qoq_pct": 5.4,
+   "net_profit_yoy_pct": 31.2,
+   "op_margin_pct": [
+    22.1,
+    24.1,
+    23.8,
+    25.6,
+    27.7
+   ],
+   "revenue_text": [
+    "33,318",
+    "33,600",
+    "34,514",
+    "35,115",
+    "37,021"
+   ],
+   "net_profit_text": [
+    "5,134",
+    "5,443",
+    "5,648",
+    "1,783",
+    "6,737"
+   ],
+   "other_income_text": [
+    "5,116",
+    "6,399",
+    "5,474",
+    "6,202",
+    "8,763"
+   ],
+   "total_income_text": [
+    "38,434",
+    "39,999",
+    "39,988",
+    "41,317",
+    "45,784"
+   ],
+   "total_income_yoy_pct": 19.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    73385,
+    94139,
+    118379,
+    127945,
+    134298
+   ],
+   "net_profit_yearly": [
+    7850,
+    14905,
+    18767,
+    20716,
+    19477
+   ],
+   "operating_profit_yearly": [
+    24126,
+    30191,
+    37543,
+    37898,
+    36248
+   ],
+   "op_margin_yearly_pct": [
+    27.5,
+    27.3,
+    26.5,
+    24.8,
+    23.1
+   ],
+   "revenue_cagr_4y_pct": 16.3,
+   "ttm_net_profit": 19611.45,
+   "pe_ttm": 7.65
+  },
+  {
+   "symbol": "INDIANB",
+   "name": "Indian Bank",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    16628.3,
+    17102.2,
+    17488.5,
+    18095.1,
+    19149.0
+   ],
+   "operating_profit": [
+    4861.5,
+    5056.5,
+    5305.8,
+    5588.1,
+    7079.6
+   ],
+   "net_profit": [
+    3108.0,
+    3146.9,
+    3173.1,
+    3356.6,
+    3540.7
+   ],
+   "other_income": [
+    2642.8,
+    2792.6,
+    2772.7,
+    2902.2,
+    4187.0
+   ],
+   "total_income": [
+    19271.1,
+    19894.8,
+    20261.2,
+    20997.4,
+    23336.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.2,
+   "revenue_qoq_pct": 5.8,
+   "net_profit_yoy_pct": 13.9,
+   "op_margin_pct": [
+    25.2,
+    25.4,
+    26.2,
+    26.6,
+    30.3
+   ],
+   "revenue_text": [
+    "16,628",
+    "17,102",
+    "17,488",
+    "18,095",
+    "19,149"
+   ],
+   "net_profit_text": [
+    "3,108",
+    "3,147",
+    "3,173",
+    "3,357",
+    "3,541"
+   ],
+   "other_income_text": [
+    "2,643",
+    "2,793",
+    "2,773",
+    "2,902",
+    "4,187"
+   ],
+   "total_income_text": [
+    "19,271",
+    "19,895",
+    "20,261",
+    "20,997",
+    "23,336"
+   ],
+   "total_income_yoy_pct": 21.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    38862,
+    44985,
+    55650,
+    62039,
+    67504
+   ],
+   "net_profit_yearly": [
+    4142,
+    5572,
+    8419,
+    11261,
+    11704
+   ],
+   "operating_profit_yearly": [
+    12785,
+    15348,
+    16938,
+    19101,
+    20016
+   ],
+   "op_margin_yearly_pct": [
+    27.6,
+    29.1,
+    26.4,
+    26.5,
+    25.6
+   ],
+   "revenue_cagr_4y_pct": 14.8,
+   "ttm_net_profit": 13217.27,
+   "pe_ttm": 9.2
+  },
+  {
+   "symbol": "CANBK",
+   "name": "Canara Bank",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    32072.0,
+    30937.7,
+    31838.5,
+    32957.2,
+    35162.0
+   ],
+   "operating_profit": [
+    8704.6,
+    8796.1,
+    6635.9,
+    8646.9,
+    8767.6
+   ],
+   "net_profit": [
+    4850.0,
+    5253.7,
+    4574.2,
+    5180.7,
+    5381.6
+   ],
+   "other_income": [
+    9941.8,
+    2151.7,
+    4700.1,
+    6738.6,
+    5776.8
+   ],
+   "total_income": [
+    42013.7,
+    33089.4,
+    36538.6,
+    39695.7,
+    40938.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.6,
+   "revenue_qoq_pct": 6.7,
+   "net_profit_yoy_pct": 11.0,
+   "op_margin_pct": [
+    20.7,
+    26.6,
+    18.2,
+    21.8,
+    21.4
+   ],
+   "revenue_text": [
+    "32,072",
+    "30,938",
+    "31,839",
+    "32,957",
+    "35,162"
+   ],
+   "net_profit_text": [
+    "4,850",
+    "5,254",
+    "4,574",
+    "5,181",
+    "5,382"
+   ],
+   "other_income_text": [
+    "9,942",
+    "2,152",
+    "4,700",
+    "6,739",
+    "5,777"
+   ],
+   "total_income_text": [
+    "42,014",
+    "33,089",
+    "36,539",
+    "39,696",
+    "40,939"
+   ],
+   "total_income_yoy_pct": -2.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    70614,
+    85885,
+    110519,
+    121601,
+    126371
+   ],
+   "net_profit_yearly": [
+    6125,
+    11255,
+    15279,
+    17540,
+    17873
+   ],
+   "operating_profit_yearly": [
+    23298,
+    27974,
+    29710,
+    31789,
+    32804
+   ],
+   "op_margin_yearly_pct": [
+    24.7,
+    25.2,
+    21.3,
+    20.8,
+    21.4
+   ],
+   "revenue_cagr_4y_pct": 15.7,
+   "ttm_net_profit": 20390.2,
+   "pe_ttm": 5.57
+  },
+  {
+   "symbol": "BANKINDIA",
+   "name": "Bank Of India",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    18521.5,
+    19051.8,
+    19573.4,
+    20096.9,
+    21369.9
+   ],
+   "operating_profit": [
+    3852.5,
+    4255.6,
+    5081.5,
+    5138.0,
+    5131.9
+   ],
+   "net_profit": [
+    2576.7,
+    2812.3,
+    3087.8,
+    3302.6,
+    3308.8
+   ],
+   "other_income": [
+    2218.4,
+    2327.4,
+    3279.5,
+    2615.4,
+    2767.3
+   ],
+   "total_income": [
+    20739.9,
+    21379.2,
+    22852.9,
+    22712.3,
+    24137.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.4,
+   "revenue_qoq_pct": 6.3,
+   "net_profit_yoy_pct": 28.4,
+   "op_margin_pct": [
+    18.6,
+    19.9,
+    22.2,
+    22.6,
+    21.3
+   ],
+   "revenue_text": [
+    "18,521",
+    "19,052",
+    "19,573",
+    "20,097",
+    "21,370"
+   ],
+   "net_profit_text": [
+    "2,577",
+    "2,812",
+    "3,088",
+    "3,303",
+    "3,309"
+   ],
+   "other_income_text": [
+    "2,218",
+    "2,327",
+    "3,280",
+    "2,615",
+    "2,767"
+   ],
+   "total_income_text": [
+    "20,740",
+    "21,379",
+    "22,853",
+    "22,712",
+    "24,137"
+   ],
+   "total_income_yoy_pct": 16.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    38281,
+    47932,
+    61073,
+    71308,
+    75613
+   ],
+   "net_profit_yearly": [
+    3493,
+    3838,
+    6564,
+    9548,
+    10306
+   ],
+   "operating_profit_yearly": [
+    10038,
+    13329,
+    14243,
+    16608,
+    17260
+   ],
+   "op_margin_yearly_pct": [
+    21.7,
+    24.2,
+    21.2,
+    20.7,
+    20.2
+   ],
+   "revenue_cagr_4y_pct": 18.6,
+   "ttm_net_profit": 12511.45,
+   "pe_ttm": 6.11
+  },
+  {
+   "symbol": "MAHABANK",
+   "name": "Bank Of Maharashtra",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7128.4,
+    7344.2,
+    7755.2,
+    8034.6,
+    8606.4
+   ],
+   "operating_profit": [
+    2574.7,
+    2735.9,
+    2946.6,
+    3117.6,
+    3369.2
+   ],
+   "net_profit": [
+    1668.6,
+    1799.0,
+    2044.9,
+    2023.3,
+    2136.5
+   ],
+   "other_income": [
+    845.5,
+    933.0,
+    938.3,
+    1028.9,
+    1129.3
+   ],
+   "total_income": [
+    7973.9,
+    8277.2,
+    8693.5,
+    9063.5,
+    9735.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.7,
+   "revenue_qoq_pct": 7.1,
+   "net_profit_yoy_pct": 28.0,
+   "op_margin_pct": [
+    32.3,
+    33.1,
+    33.9,
+    34.4,
+    34.6
+   ],
+   "revenue_text": [
+    "7,128",
+    "7,344",
+    "7,755",
+    "8,035",
+    "8,606"
+   ],
+   "net_profit_text": [
+    "1,669",
+    "1,799",
+    "2,045",
+    "2,023",
+    "2,136"
+   ],
+   "other_income_text": [
+    "846",
+    "933",
+    "938",
+    "1,029",
+    "1,129"
+   ],
+   "total_income_text": [
+    "7,974",
+    "8,277",
+    "8,693",
+    "9,064",
+    "9,736"
+   ],
+   "total_income_yoy_pct": 22.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13019,
+    15899,
+    20495,
+    24948,
+    29282
+   ],
+   "net_profit_yearly": [
+    1153,
+    2603,
+    4072,
+    5542,
+    7017
+   ],
+   "operating_profit_yearly": [
+    4848,
+    6100,
+    8006,
+    9321,
+    10828
+   ],
+   "op_margin_yearly_pct": [
+    30.9,
+    33.6,
+    34.1,
+    32.8,
+    33.0
+   ],
+   "revenue_cagr_4y_pct": 22.5,
+   "ttm_net_profit": 8003.67,
+   "pe_ttm": 8.95
+  },
+  {
+   "symbol": "IOB",
+   "name": "Indian Overseas Bank",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7850.9,
+    8172.4,
+    8489.0,
+    8777.6,
+    9201.2
+   ],
+   "operating_profit": [
+    2401.5,
+    2603.1,
+    2665.1,
+    2693.1,
+    3016.5
+   ],
+   "net_profit": [
+    1258.8,
+    1427.2,
+    1556.2,
+    1716.3,
+    1962.7
+   ],
+   "other_income": [
+    1365.4,
+    1499.2,
+    1290.9,
+    2160.2,
+    1226.7
+   ],
+   "total_income": [
+    9216.3,
+    9671.6,
+    9779.9,
+    10937.8,
+    10427.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.2,
+   "revenue_qoq_pct": 4.8,
+   "net_profit_yoy_pct": 55.9,
+   "op_margin_pct": [
+    26.1,
+    26.9,
+    27.3,
+    24.6,
+    28.9
+   ],
+   "revenue_text": [
+    "7,851",
+    "8,172",
+    "8,489",
+    "8,778",
+    "9,201"
+   ],
+   "net_profit_text": [
+    "1,259",
+    "1,427",
+    "1,556",
+    "1,716",
+    "1,963"
+   ],
+   "other_income_text": [
+    "1,365",
+    "1,499",
+    "1,291",
+    "2,160",
+    "1,227"
+   ],
+   "total_income_text": [
+    "9,216",
+    "9,672",
+    "9,780",
+    "10,938",
+    "10,428"
+   ],
+   "total_income_yoy_pct": 13.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16736,
+    19407,
+    24066,
+    28144,
+    31896
+   ],
+   "net_profit_yearly": [
+    1709,
+    2104,
+    2666,
+    3396,
+    5418
+   ],
+   "operating_profit_yearly": [
+    5763,
+    5947,
+    6774,
+    8750,
+    10026
+   ],
+   "op_margin_yearly_pct": [
+    26.6,
+    25.3,
+    22.8,
+    25.9,
+    26.7
+   ],
+   "revenue_cagr_4y_pct": 17.5,
+   "ttm_net_profit": 6662.27,
+   "pe_ttm": 8.45
+  },
+  {
+   "symbol": "CENTRALBK",
+   "name": "Central Bank Of India",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    8776.5,
+    9070.0,
+    9697.8,
+    9725.9,
+    10393.9
+   ],
+   "operating_profit": [
+    1795.4,
+    2296.9,
+    2114.4,
+    2196.2,
+    2279.3
+   ],
+   "net_profit": [
+    1231.8,
+    1264.3,
+    745.7,
+    1323.1,
+    1486.0
+   ],
+   "other_income": [
+    1507.2,
+    1937.0,
+    1161.3,
+    988.5,
+    1380.5
+   ],
+   "total_income": [
+    10283.7,
+    11006.9,
+    10859.1,
+    10714.4,
+    11774.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.4,
+   "revenue_qoq_pct": 6.9,
+   "net_profit_yoy_pct": 20.6,
+   "op_margin_pct": [
+    17.5,
+    20.9,
+    19.5,
+    20.5,
+    19.4
+   ],
+   "revenue_text": [
+    "8,777",
+    "9,070",
+    "9,698",
+    "9,726",
+    "10,394"
+   ],
+   "net_profit_text": [
+    "1,232",
+    "1,264",
+    "746",
+    "1,323",
+    "1,486"
+   ],
+   "other_income_text": [
+    "1,507",
+    "1,937",
+    "1,161",
+    "988",
+    "1,380"
+   ],
+   "total_income_text": [
+    "10,284",
+    "11,007",
+    "10,859",
+    "10,714",
+    "11,774"
+   ],
+   "total_income_yoy_pct": 14.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    22903,
+    25657,
+    30849,
+    33797,
+    36168
+   ],
+   "net_profit_yearly": [
+    1076,
+    1679,
+    2668,
+    3934,
+    4524
+   ],
+   "operating_profit_yearly": [
+    5777,
+    6926,
+    7405,
+    8175,
+    8522
+   ],
+   "op_margin_yearly_pct": [
+    22.3,
+    23.3,
+    20.8,
+    20.6,
+    20.1
+   ],
+   "revenue_cagr_4y_pct": 12.1,
+   "ttm_net_profit": 4819.13,
+   "pe_ttm": 6.07
+  },
+  {
+   "symbol": "UCOBANK",
+   "name": "UCO Bank",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6537.2,
+    6651.8,
+    6656.3,
+    6996.0,
+    7286.3
+   ],
+   "operating_profit": [
+    1613.2,
+    1680.2,
+    1573.2,
+    2809.5,
+    1872.4
+   ],
+   "net_profit": [
+    619.8,
+    739.5,
+    801.1,
+    656.3,
+    785.6
+   ],
+   "other_income": [
+    884.2,
+    869.3,
+    708.9,
+    1686.2,
+    887.8
+   ],
+   "total_income": [
+    7421.4,
+    7521.2,
+    7365.2,
+    8682.2,
+    8174.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.5,
+   "revenue_qoq_pct": 4.1,
+   "net_profit_yoy_pct": 26.8,
+   "op_margin_pct": [
+    21.7,
+    22.3,
+    21.4,
+    32.4,
+    22.9
+   ],
+   "revenue_text": [
+    "6,537",
+    "6,652",
+    "6,656",
+    "6,996",
+    "7,286"
+   ],
+   "net_profit_text": [
+    "620",
+    "740",
+    "801",
+    "656",
+    "786"
+   ],
+   "other_income_text": [
+    "884",
+    "869",
+    "709",
+    "1,686",
+    "888"
+   ],
+   "total_income_text": [
+    "7,421",
+    "7,521",
+    "7,365",
+    "8,682",
+    "8,174"
+   ],
+   "total_income_yoy_pct": 10.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14981,
+    17651,
+    21854,
+    25067,
+    26281
+   ],
+   "net_profit_yearly": [
+    930,
+    1862,
+    1654,
+    2445,
+    2768
+   ],
+   "operating_profit_yearly": [
+    4797,
+    4341,
+    4576,
+    6037,
+    6429
+   ],
+   "op_margin_yearly_pct": [
+    26.5,
+    21.5,
+    18.2,
+    20.5,
+    21.6
+   ],
+   "revenue_cagr_4y_pct": 15.1,
+   "ttm_net_profit": 2982.63,
+   "pe_ttm": 9.72
+  },
+  {
+   "symbol": "PSB",
+   "name": "Punjab & Sind Bank",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2998.9,
+    3042.0,
+    3030.0,
+    3213.4,
+    3394.5
+   ],
+   "operating_profit": [
+    505.1,
+    594.3,
+    542.3,
+    545.5,
+    617.5
+   ],
+   "net_profit": [
+    294.5,
+    336.4,
+    421.8,
+    331.5,
+    412.0
+   ],
+   "other_income": [
+    374.4,
+    507.3,
+    427.4,
+    332.4,
+    352.0
+   ],
+   "total_income": [
+    3373.3,
+    3549.3,
+    3457.4,
+    3545.7,
+    3746.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.2,
+   "revenue_qoq_pct": 5.6,
+   "net_profit_yoy_pct": 39.9,
+   "op_margin_pct": [
+    15.0,
+    16.7,
+    15.7,
+    15.4,
+    16.5
+   ],
+   "revenue_text": [
+    "2,999",
+    "3,042",
+    "3,030",
+    "3,213",
+    "3,394"
+   ],
+   "net_profit_text": [
+    "295",
+    "336",
+    "422",
+    "332",
+    "412"
+   ],
+   "other_income_text": [
+    "374",
+    "507",
+    "427",
+    "332",
+    "352"
+   ],
+   "total_income_text": [
+    "3,373",
+    "3,549",
+    "3,457",
+    "3,546",
+    "3,747"
+   ],
+   "total_income_yoy_pct": 11.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7096,
+    7993,
+    10851,
+    11481,
+    11982
+   ],
+   "net_profit_yearly": [
+    1039,
+    1313,
+    595,
+    1016,
+    1322
+   ],
+   "operating_profit_yearly": [
+    1330,
+    1450,
+    1131,
+    2075,
+    2182
+   ],
+   "op_margin_yearly_pct": [
+    16.5,
+    16.2,
+    10.4,
+    15.9,
+    15.9
+   ],
+   "revenue_cagr_4y_pct": 14.0,
+   "ttm_net_profit": 1501.73,
+   "pe_ttm": 9.53
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "The 12 listed public sector banks are worth ₹20.78 lakh Cr; SBI is half of that. They earned a record ₹1,09,540 Cr in Apr–Sep 2026 (+16.9%) with gross bad loans at 1.69%.",
+     "text": "Companies 12 12 with full data Total market value ₹20.78 lakh Cr Largest 5 hold 80% · 11 Dec 2026 Net profit, Jul–Sep 2026 +22.1% 12 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 8.5× Companies with a profit Median 1-year move +9.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Record half-year profit and the lowest bad loans in years, then a rate rise on 4 Dec that helps loan yields first.",
+     "text": "4 Dec RBI raised the repo rate by 0.5 points to 6.00% . Loans linked to the repo reprice quickly; deposits reprice more slowly. RBI 30 Nov Bank credit grew 19.3% in the year to October. RBI 18 Nov Ministry of Finance: public sector banks earned ₹1,09,540 Cr in Apr–Sep 2026, up 16.9%; gross NPA i 1.69%, net NPA 0.33%; every bank's provision coverage above 90%. Department of Financial Services Oct–Nov All 12 reported Jul–Sep profits; combined profit up +22.1%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Banks majority-owned by the Government of India that take deposits and lend to companies, small businesses, farmers and households across the country.",
+     "text": "Public sector banks hold a large share of India's deposits and lend to every part of the economy, including government-priority sectors such as farming and small business. The government owns most of the shares and appoints the top management; the RBI regulates them like any other bank. Who does what Company What it does State Bank Of India India's largest bank Punjab National Bank Punjab National Bank Union Bank Of India Union Bank of India Bank Of Baroda Bank of Baroda Indian Bank Indian Bank Canara Bank Canara Bank Bank Of India Bank of India Bank Of Maharashtra Bank of Maharashtra Indian Overseas Bank Indian Overseas Bank Central Bank Of India Central Bank of India UCO Bank UCO Bank Punjab & Sind Bank Punjab & Sind Bank"
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "A bank earns the gap between what it charges on loans and pays on deposits, plus fees, minus losses on bad loans; for these banks, falling bad loans have done most of the work.",
+     "text": "Interest margin. Net interest margin i is the core. Repo-linked loans reprice within weeks of a rate change; fixed deposits reprice only as they mature. Loan growth. Bank credit grew 19.3% in the year to October 2026. Bad loans. Gross NPA ratio i fell to 1.69% in September 2026, so less profit goes to provisions. Treasury. Large holdings of government bonds gain or lose value as yields move. Fees. From loans, cards, insurance and mutual-fund distribution."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Credit grew 19.3% in the year to October, the repo rate is 6% from 4 Dec, and gross bad loans at state banks were 1.69% in September.",
+     "text": "Indicator Latest Period What it means here Doc Bank credit growth 19.3% October 2026 Loan demand across the system. Bank credit RBI repo rate 6.00% From 4 Dec 2026 Up 0.5 points; lifts loan yields first. RBI policy PSB gross NPA i 1.69% 30 Sep 2026 Lowest in years; net NPA 0.33%. – CPI inflation 6.09% Oct 2026 Keeps rates higher for longer. CPI Sources: RBI ; RBI policy, 4 Dec 2026; Ministry of Finance , 18 Nov 2026; MoSPI."
+    },
+    {
+     "key": "read",
+     "title": "How to read a bank",
+     "lead": "Read margin, loan growth, bad loans and provisions before profit; price-to-book is the usual yardstick for banks.",
+     "text": "Check What it tells you Net interest margin i Earning power on loans Gross NPA ratio i Loans gone bad Provision coverage i How well covered those bad loans are Return on assets i Profit on all assets: PSBs reached 1.11% in Apr–Sep 2026 CASA ratio Share of cheap current and savings deposits Capital adequacy Room to grow loans Median P/B here is 1.09× and median P/E 8.5×, low next to private banks, reflecting government ownership and past bad-loan cycles."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "11 of 12 stocks are above their 50-day average and 7 trade within 10% of their 52-week high; the median stock is 8.8% below its high and moved +13.3% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 11 of 12 11 Dec 2026 Within 10% of 52-week high 7 of 12 11 Dec 2026 Median from 52-week high −8.8% Latest price Median 3-month move +13.3% Weekly closes Value-weighted 3 months +14.8% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Whether profits keep rising as the cycle turns: bad loans are already very low, rates went up on 4 Dec, and expected-loss rules start on 1 April 2027.",
+     "text": "Supporting profits Pressuring profits Credit growth 19.3% in the year to October Expected-loss provisioning i from 1 Apr 2027 raises provisions Rate rise lifts loan yields before deposit costs Bad loans can only fall so far from 1.69% Every bank's provision coverage above 90% Deposit costs rise as fixed deposits renew What would answer it: margins and slippages in the Oct–Dec results (by 14 Feb 2027) and each bank's estimate of its expected-loss impact."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 12 companies that reported, revenue rose 11.0% and net profit rose 22.1%. Profit grew at 12 of 12; the median company's sales grew 12.3%.",
+     "text": "Companies reported 12 of 12 Jul–Sep 2026 Revenue +11.0% ₹3,56,302 Cr combined Net profit +22.1% ₹62,792 Cr combined Company Revenue Revenue YoY Net profit Profit YoY State Bank Of India ₹1,41,073 Cr +10.2% ₹25,361 Cr +20.0% Punjab National Bank ₹35,267 Cr +8.5% ₹5,898 Cr +15.1% Union Bank Of India ₹28,378 Cr +6.4% ₹5,781 Cr +30.6% Bank Of Baroda ₹37,021 Cr +11.1% ₹6,737 Cr +31.2% Indian Bank ₹19,149 Cr +15.2% ₹3,541 Cr +13.9% Canara Bank ₹35,162 Cr +9.6% ₹5,382 Cr +11.0% Bank Of India ₹21,370 Cr +15.4% ₹3,309 Cr +28.4% Bank Of Maharashtra ₹8,606 Cr +20.7% ₹2,136 Cr +28.0% Indian Overseas Bank ₹9,201 Cr +17.2% ₹1,963 Cr +55.9% Central Bank Of India ₹10,394 Cr +18.4% ₹1,486 Cr +20.6% UCO Bank ₹7,286 Cr +11.5% ₹786 Cr +26.8% Punjab & Sind Bank ₹3,394 Cr +13.2% ₹412 Cr +39.9% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 12 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "State Bank Of India is the largest at ₹10.47 lakh Cr, 50% of the group's value; the top five hold 80%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year State Bank Of India India's largest bank 10,47,415 11.5× 13.1% +10.2% +16.6% Punjab National Bank Punjab National Bank 1,71,774 7.6× 14.2% +8.5% +29.0% Union Bank Of India Union Bank of India 1,60,924 7.4× 15.3% +6.4% +39.6% Bank Of Baroda Bank of Baroda 1,52,245 7.8× 11.2% +11.1% +2.2% Indian Bank Indian Bank 1,24,163 9.5× 15.2% +15.2% +16.7% Canara Bank Canara Bank 1,21,819 6.0× 15.9% +9.6% −8.8% Bank Of India Bank of India 80,946 6.5× 13.3% +15.4% +26.0% Bank Of Maharashtra Bank of Maharashtra 80,508 10.1× 21.4% +20.7% +78.8% Indian Overseas Bank Indian Overseas Bank 59,869 9.2× 16.5% +17.2% −13.0% Central Bank Of India Central Bank of India 32,304 6.7× 11.6% +18.4% −4.4% UCO Bank UCO Bank 30,296 10.3× 8.6% +11.5% −18.0% Punjab & Sind Bank Punjab & Sind Bank 15,561 10.6× 10.3% +13.2% −21.0% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 12 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.3% (+1.53 pts in a year) and domestic institutions 20.0% (−0.72 pts); promoters hold 64.0%.",
+     "text": "Foreign institutions 9.3% +1.53 pts in a year Domestic institutions 20.0% −0.72 pts in a year Promoters 64.0% −0.38 pts in a year Over the year, foreign investors added most at Bank Of Maharashtra (+4.17 pts); domestic institutions added most at Central Bank Of India (+5.75 pts). Company Promoter Change Foreign Change Domestic Change State Bank Of India 55.45% −0.05 pts 11.07% +1.50 pts 26.34% −1.44 pts Punjab National Bank 70.08% 0.00 pts 6.66% +0.99 pts 16.13% +0.59 pts Union Bank Of India 74.76% 0.00 pts 9.40% +1.54 pts 11.64% −0.07 pts Bank Of Baroda 63.97% 0.00 pts 10.30% +1.59 pts 17.92% −1.09 pts Indian Bank 73.84% 0.00 pts 6.86% +2.18 pts 16.77% −1.85 pts Canara Bank 62.93% 0.00 pts 12.27% +0.37 pts 12.38% +0.14 pts Bank Of India 73.38% 0.00 pts 7.58% +3.34 pts 13.39% −2.24 pts Bank Of Maharashtra 73.60% −6.00 pts 6.51% +4.17 pts 13.77% +3.72 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 12 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The RBI's rate decisions and the expected-loss rules from 1 April 2027 matter most; the government, as owner, decides capital and leadership.",
+     "text": "Rule What it does Source Repo rate 6.00% from 4 Dec 2026, up 0.5 points. RBI Expected credit loss i Provisions for expected, not just actual, losses from 1 Apr 2027. RBI Government ownership The Centre holds most shares, appoints leadership and can merge banks. Department of Financial Services Priority-sector lending 40% of loans must go to farming, small business and other priority areas. RBI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Bad loans rising from very low levels, deposit costs and the new loss rules are the risks to watch.",
+     "text": "Risk The number that would show it early Bad loans rise again Slippages and gross NPA each quarter Deposit costs rise Cost of deposits; CASA ratio Expected-loss rules from 1 Apr 2027 Provisions guided by each bank Bond losses if yields rise Treasury income Government decisions Share sales, mergers, directed lending"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 12 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "5 short answers, each taken from a section above.",
+     "text": "How much did public sector banks earn in Apr–Sep 2026? ₹1,09,540 Cr together, up 16.9% and a record, the Ministry of Finance said on 18 Nov 2026. How low are their bad loans? Gross NPA 1.69% and net NPA 0.33% on 30 Sep 2026. Does the 4 Dec rate rise help or hurt banks? It lifts yields on repo-linked loans quickly; deposit costs follow more slowly, so margins can widen first. Why do PSB shares trade near book value? Median P/B here is 1.09×; investors weigh government ownership and past bad-loan cycles. What changes on 1 April 2027? Banks must provide for expected credit losses, not only loans that have already gone bad."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Finance (Department of Financial Services), PSB results for Apr–Sep 2026, 18 Nov 2026 ( DFS ) RBI, Sectoral deployment of bank credit, October 2026 RBI monetary policy, 4 Dec 2026; MoSPI CPI, October 2026 FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Record profits. ₹1,09,540 Cr in Apr–Sep 2026, +16.9%. Source: Ministry of Finance, 18 Nov 2026. Bad loans at lows. Gross NPA 1.69%, net NPA 0.33%. Source: same. Jul–Sep profit growth. Combined net profit +22.1% across 12 banks. Source: FinLit results data. Rates up. Repo 6.00% from 4 Dec 2026. Source: RBI. Foreign investors added. Weighted foreign holding +1.53 pts in a year. Source: FinLit shareholding data."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +11.0%, net profit +22.1% on a year earlier, across 12 companies.",
+     "text": "Revenue ₹3,56,302 Cr +11.0% YoY Net profit ₹62,792 Cr +22.1% YoY Profit grew at 12 of 12 Year on year In a loss 0 of 12 Jul–Sep 2026 FinLit quarterly results data. Figures cover 12 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 12 banks side by side. ROE runs from 8.6% to 21.4%, median 13.8%; median P/B 1.09×.",
+     "text": "Bank Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year State Bank Of India 10,47,415 11.5× 1.51× 13.1% 1.52% 13.1% +16.6% Punjab National Bank 1,71,774 7.6× 1.08× 14.2% 2.01% 9.8% +29.0% Union Bank Of India 1,60,924 7.4× 1.13× 15.3% 2.37% 9.0% +39.6% Bank Of Baroda 1,52,245 7.8× 0.87× 11.2% 2.89% 12.6% +2.2% Indian Bank 1,24,163 9.5× 1.44× 15.2% 1.98% 11.5% +16.7% Canara Bank 1,21,819 6.0× 0.96× 15.9% 3.13% 12.5% −8.8% Bank Of India 80,946 6.5× 0.87× 13.3% 2.61% 13.1% +26.0% Bank Of Maharashtra 80,508 10.1× 2.17× 21.4% 2.10% 19.8% +78.8% Indian Overseas Bank 59,869 9.2× 1.52× 16.5% 0.00% – −13.0% Central Bank Of India 32,304 6.7× 0.78× 11.6% 2.24% 9.6% −4.4% UCO Bank 30,296 10.3× 0.89× 8.6% 1.82% 11.7% −18.0% Punjab & Sind Bank 15,561 10.6× 1.10× 10.3% 1.78% 11.4% −21.0% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 12 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 78% of the group's ₹12.92 lakh Cr of annual revenue, against 80% of its market value. State Bank Of India sells the most (40%).",
+     "text": "Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr State Bank Of India 5,14,933 39.9% 83,299 16.2% 13.1% 13.1% Bank Of Baroda 1,34,298 10.4% 19,477 14.5% 11.2% 12.6% Punjab National Bank 1,30,772 10.1% 18,393 14.1% 14.2% 9.8% Canara Bank 1,26,371 9.8% 17,873 14.1% 15.9% 12.5% Union Bank Of India 1,06,799 8.3% 19,430 18.2% 15.3% 9.0% Bank Of India 75,613 5.9% 10,306 13.6% 13.3% 13.1% Indian Bank 67,504 5.2% 11,704 17.3% 15.2% 11.5% Central Bank Of India 36,168 2.8% 4,524 12.5% 11.6% 9.6% Indian Overseas Bank 31,896 2.5% 5,418 17.0% 16.5% – Bank Of Maharashtra 29,282 2.3% 7,017 24.0% 21.4% 19.8% UCO Bank 26,281 2.0% 2,768 10.5% 8.6% 11.7% Punjab & Sind Bank 11,982 0.9% 1,322 11.0% 10.3% 11.4% FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 12 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "The Ministry pointed to five straight years of rising profit; banks will report expected-loss impacts as April 2027 nears.",
+     "text": "Company What management said When All 12 public sector banks (Ministry of Finance) Profit ₹1,09,540 Cr in Apr–Sep 2026 (+16.9%); operating profit ₹1.81 lakh Cr (+13.9%); business crossed ₹300 lakh Cr; return on assets 1.11%. Release, 18 Nov 2026 State Bank of India Jul–Sep net profit ₹25,361 Cr, +20.0% on a year earlier. Results, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 1.09×, median P/E 8.5×. Lowest P/B: Central Bank Of India (0.78×).",
+     "text": "Bank P/B ROE P/E Dividend yield State Bank Of India 1.51× 13.1% 11.5× 1.52% Punjab National Bank 1.08× 14.2% 7.6× 2.01% Union Bank Of India 1.13× 15.3% 7.4× 2.37% Bank Of Baroda 0.87× 11.2% 7.8× 2.89% Indian Bank 1.44× 15.2% 9.5× 1.98% Canara Bank 0.96× 15.9% 6.0× 3.13% Bank Of India 0.87× 13.3% 6.5× 2.61% Bank Of Maharashtra 2.17× 21.4% 10.1× 2.10% Indian Overseas Bank 1.52× 16.5% 9.2× 0.00% Central Bank Of India 0.78× 11.6% 6.7× 2.24% UCO Bank 0.89× 8.6% 10.3× 1.82% Punjab & Sind Bank 1.10× 10.3% 10.6× 1.78% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.3% (+1.53 pts in a year) and domestic institutions 20.0% (−0.72 pts); promoters hold 64.0%.",
+     "text": "Over the year, foreign investors added most at Bank Of Maharashtra (+4.17 pts); domestic institutions added most at Central Bank Of India (+5.75 pts). Company Promoter Change Foreign Change Domestic Change State Bank Of India 55.45% −0.05 pts 11.07% +1.50 pts 26.34% −1.44 pts Punjab National Bank 70.08% 0.00 pts 6.66% +0.99 pts 16.13% +0.59 pts Union Bank Of India 74.76% 0.00 pts 9.40% +1.54 pts 11.64% −0.07 pts Bank Of Baroda 63.97% 0.00 pts 10.30% +1.59 pts 17.92% −1.09 pts Indian Bank 73.84% 0.00 pts 6.86% +2.18 pts 16.77% −1.85 pts Canara Bank 62.93% 0.00 pts 12.27% +0.37 pts 12.38% +0.14 pts Bank Of India 73.38% 0.00 pts 7.58% +3.34 pts 13.39% −2.24 pts Bank Of Maharashtra 73.60% −6.00 pts 6.51% +4.17 pts 13.77% +3.72 pts Indian Overseas Bank 92.44% 0.00 pts 0.48% +0.13 pts 4.29% +0.04 pts Central Bank Of India 81.19% −8.08 pts 1.29% +0.42 pts 10.62% +5.75 pts UCO Bank 90.95% 0.00 pts 0.06% −0.07 pts 4.14% −0.39 pts Punjab & Sind Bank 93.85% 0.00 pts 0.12% −0.04 pts 3.79% −0.25 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 80% of the group's ₹20.78 lakh Cr; State Bank Of India alone holds 50%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year State Bank Of India 10,47,415 50.4% ₹5,14,933 Cr Punjab National Bank 1,71,774 8.3% ₹1,30,772 Cr Union Bank Of India 1,60,924 7.7% ₹1,06,799 Cr Bank Of Baroda 1,52,245 7.3% ₹1,34,298 Cr Indian Bank 1,24,163 6.0% ₹67,504 Cr Canara Bank 1,21,819 5.9% ₹1,26,371 Cr Bank Of India 80,946 3.9% ₹75,613 Cr Bank Of Maharashtra 80,508 3.9% ₹29,282 Cr Indian Overseas Bank 59,869 2.9% ₹31,896 Cr Central Bank Of India 32,304 1.6% ₹36,168 Cr UCO Bank 30,296 1.5% ₹26,281 Cr Punjab & Sind Bank 15,561 0.7% ₹11,982 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 12 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +13.3%; over a year +9.4%, against +17.7% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high State Bank Of India +5.9% +12.8% +16.6% −8.1% Punjab National Bank +14.4% +29.4% +29.0% −4.5% Union Bank Of India +3.9% +18.0% +39.6% −4.4% Bank Of Baroda +5.9% +22.3% +2.2% −9.6% Indian Bank −2.4% +7.0% +16.7% −7.8% Canara Bank +1.2% +7.9% −8.8% −17.6% Bank Of India +17.8% +26.7% +26.0% −3.4% Bank Of Maharashtra +13.9% +22.0% +78.8% −2.3% Indian Overseas Bank +2.4% −3.0% −13.0% −18.2% Central Bank Of India +9.1% +13.7% −4.4% −12.8% UCO Bank −3.7% −0.9% −18.0% −22.7% Punjab & Sind Bank +1.1% −4.0% −21.0% −26.6% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 12 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "State Bank Of India ₹10,47,415 Cr India's largest bank Jul–Sep 2026: revenue ₹1,41,073 Cr ( +10.2% ), net profit ₹25,361 Cr ( +20.0% ). P/E 11.5×, ROE 13.1%, debt/equity –, 1 year +16.6% . Open the company report Punjab National Bank ₹1,71,774 Cr Punjab National Bank Jul–Sep 2026: revenue ₹35,267 Cr ( +8.5% ), net profit ₹5,898 Cr ( +15.1% ). P/E 7.6×, ROE 14.2%, debt/equity –, 1 year +29.0% . Open the company report Union Bank Of India ₹1,60,924 Cr Union Bank of India Jul–Sep 2026: revenue ₹28,378 Cr ( +6.4% ), net profit ₹5,781 Cr ( +30.6% ). P/E 7.4×, ROE 15.3%, debt/equity –, 1 year +39.6% . Open the company report Bank Of Baroda ₹1,52,245 Cr Bank of Baroda Jul–Sep 2026: revenue ₹37,021 Cr ( +11.1% ), net profit ₹6,737 Cr ( +31.2% ). P/E 7.8×, ROE 11.2%, debt/equity –, 1 year +2.2% . Open the company report Indian Bank ₹1,24,163 Cr Indian Bank Jul–Sep 2026: revenue ₹19,149 Cr ( +15.2% ), net profit ₹3,541 Cr ( +13.9% ). P/E 9.5×, ROE 15.2%, debt/equity –, 1 year +16.7% . Open the company report Canara Bank ₹1,21,819 Cr Canara Bank Jul–Sep 2026: revenue ₹35,162 Cr ( +9.6% ), net profit ₹5,382 Cr ( +11.0% ). P/E 6.0×, ROE 15.9%, debt/equity –, 1 year −8.8% . Open the company report Bank Of India ₹80,946 Cr Bank of India Jul–Sep 2026: revenue ₹21,370 Cr ( +15.4% ), net profit ₹3,309 Cr ( +28.4% ). P/E 6.5×, ROE 13.3%, debt/equity –, 1 year +26.0% . Open the company report Bank Of Maharashtra ₹80,508 Cr Bank of Maharashtra Jul–Sep 2026: revenue ₹8,606 Cr ( +20.7% ), net profit ₹2,136 Cr ( +28.0% ). P/E 10.1×, ROE 21.4%, debt/equity –, 1 year +78.8% . Open the company report Indian Overseas Bank ₹59,869 Cr Indian Overseas Bank Jul–Sep 2026: revenue ₹9,201 Cr ( +17.2% ), net profit ₹1,963 Cr ( +55.9% ). P/E 9.2×, ROE 16.5%, debt/equity –, 1 year −13.0% . Open the company report Central Bank Of India ₹32,304 Cr Central Bank of India Jul–Sep 2026: revenue ₹10,394 Cr ( +18.4% ), net profit ₹1,486 Cr ( +20.6% ). P/E 6.7×, ROE 11.6%, debt/equity –, 1 year −4.4% . Open the company report UCO Bank ₹30,296 Cr UCO Bank Jul–Sep 2026: revenue ₹7,286 Cr ( +11.5% ), net profit ₹786 Cr ( +26.8% ). P/E 10.3×, ROE 8.6%, debt/equity –, 1 year −18.0% . Open the company report Punjab & Sind Bank ₹15,561 Cr Punjab & Sind Bank Jul–Sep 2026: revenue ₹3,394 Cr ( +13.2% ), net profit ₹412 Cr ( +39.9% ). P/E 10.6×, ROE 10.3%, debt/equity –, 1 year −21.0% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Smaller banks with thinner capital and lower provisions are most exposed to new bad loans and expected-loss rules.",
+     "text": "Risk Most exposed Why Expected-loss rules Banks with large unsecured or older loan books Higher provisions from April 2027 Deposit competition Smaller PSBs (UCO, Central, Punjab & Sind) Fewer cheap deposits Bond yields Banks with large bond holdings Treasury losses if yields rise"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027 and RBI policy in February.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Banks Margins after the rate rise. Feb 2027 RBI monetary policy · RBI Rates. 1 Apr 2027 Expected-credit-loss rules begin · RBI Higher provisions."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "5 short answers, each taken from this page.",
+     "text": "How much did public sector banks earn in Apr–Sep 2026? ₹1,09,540 Cr together, up 16.9% and a record, the Ministry of Finance said on 18 Nov 2026. How low are their bad loans? Gross NPA 1.69% and net NPA 0.33% on 30 Sep 2026. Does the 4 Dec rate rise help or hurt banks? It lifts yields on repo-linked loans quickly; deposit costs follow more slowly, so margins can widen first. Why do PSB shares trade near book value? Median P/B here is 1.09×; investors weigh government ownership and past bad-loan cycles. What changes on 1 April 2027? Banks must provide for expected credit losses, not only loans that have already gone bad."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Gross NPA ratio Loans in default (unpaid for 90 days or more) as a share of all loans, before provisions. Net interest margin Interest earned minus interest paid, as a share of the loans and investments that earn interest. Provision coverage How much of its bad loans a bank has already set money aside for. Return on assets Net profit as a share of total assets. About 1% is considered healthy for a bank. Expected credit loss A rule that makes banks set money aside for loans likely to go bad, not only those that already have. Applies to Indian banks from 1 April 2027."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 12 companies: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. Bank revenue is interest and other income; operating margin is not comparable with non-financial companies. FinLit makes no forecast and no recommendation. Sources Ministry of Finance (Department of Financial Services), PSB results for Apr–Sep 2026, 18 Nov 2026 ( DFS ) RBI, Sectoral deployment of bank credit, October 2026 RBI monetary policy, 4 Dec 2026; MoSPI CPI, October 2026 FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

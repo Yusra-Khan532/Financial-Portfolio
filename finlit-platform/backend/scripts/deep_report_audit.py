@@ -406,6 +406,29 @@ def circular(doc: Dict[str, Any], facts: Any) -> List[str]:
     return []
 
 
+def unlisted_rules(doc: Dict[str, Any], facts: Any) -> List[str]:
+    """Task #792 (plan A12a): the unlisted file is valid (every figure with its value, unit, period, link on an allowed host and exact quote);
+    an unlisted company is never linked to a stock page and never carries a live (price) figure; the 'unlisted' aspect is covered only when the
+    fact file holds unlisted players."""
+    from finlit.learn import unlisted
+    u = facts.get("unlisted") or {}
+    out = [f"facts: {e}" for e in unlisted.validate(u)] if u.get("figures") else []
+    for s in doc["sections"]:
+        h = s.get("body_html") or ""
+        for block in re.split(r"(?=<h3)", h):
+            head = re.match(r"<h3[^>]*>([\s\S]*?)</h3>", block)
+            if not head:
+                continue
+            title = text_of(head.group(1))
+            for n in unlisted.names(u):
+                if n in title and (re.search(r'href="/stocks/', block) or re.search(r'data-lv="c:', block)):
+                    out.append(f"{s['key']}: the unlisted company {n!r} is linked to a stock page or carries a live price figure; link its source")
+    a = (doc.get("aspects") or {}).get("unlisted") or {}
+    if a.get("status") == "covered" and not u.get("figures"):
+        out.append("aspects: unlisted is covered but the fact file holds no unlisted players (docs/learn-deep/unlisted/<doc_id>.json)")
+    return out
+
+
 def nested(doc: Dict[str, Any]) -> List[str]:
     """A live figure mark inside another (the converter run twice over a marked report) fills wrongly: an error."""
     return [f"{s['key']}: a live figure mark inside another mark (run scripts/deep_report_live.py with --fresh)"
@@ -428,7 +451,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     errors += audit_numbers(doc, facts)
     live_errors, marks = live_marks(doc, facts)
     errors += live_errors
-    errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc)
+    errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc) + unlisted_rules(doc, facts)
     warns += depth_warnings(doc, facts)
     from finlit.learn import aspects        # task #777 (plan A11): every applicable aspect accounted for, with its evidence or its reason
     a_errors, cov = aspects.of_doc(doc)

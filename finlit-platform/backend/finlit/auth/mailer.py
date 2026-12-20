@@ -4,7 +4,7 @@ production sends through Resend. Messages are plain text with a link or two: not
 from __future__ import annotations
 
 import logging
-from typing import Optional, Protocol
+from typing import Dict, Optional, Protocol
 
 import httpx
 
@@ -12,17 +12,18 @@ log = logging.getLogger("finlit.mail")
 
 
 class Mailer(Protocol):
-    async def send(self, to: str, subject: str, body: str) -> None: ...
+    # headers: extra mail headers; task #668: a member mail that is not an account mail carries the one-click unsubscribe pair (finlit/member_mail.py)
+    async def send(self, to: str, subject: str, body: str, headers: Optional[Dict[str, str]] = None) -> None: ...
 
 
 class ConsoleMailer:
     def __init__(self, pool):
         self.pool = pool
 
-    async def send(self, to: str, subject: str, body: str) -> None:
+    async def send(self, to: str, subject: str, body: str, headers: Optional[Dict[str, str]] = None) -> None:
         async with self.pool.acquire() as conn:
             await conn.execute("INSERT INTO outbox (to_email, subject, body) VALUES ($1, $2, $3)", to, subject, body)
-        log.info("mail (console) to=%s subject=%s", to, subject)
+        log.info("mail (console) to=%s subject=%s headers=%s", to, subject, sorted(headers or {}))
 
 
 class ResendMailer:
@@ -30,11 +31,13 @@ class ResendMailer:
         self.api_key, self.sender = api_key, sender
         self.client: Optional[httpx.AsyncClient] = None
 
-    async def send(self, to: str, subject: str, body: str) -> None:
+    async def send(self, to: str, subject: str, body: str, headers: Optional[Dict[str, str]] = None) -> None:
         if self.client is None:
             self.client = httpx.AsyncClient(timeout=10)
-        r = await self.client.post("https://api.resend.com/emails", headers={"Authorization": f"Bearer {self.api_key}"},
-                                   json={"from": self.sender, "to": [to], "subject": subject, "text": body})
+        payload = {"from": self.sender, "to": [to], "subject": subject, "text": body}
+        if headers:     # Resend's "headers": custom headers on the mail (task #668: List-Unsubscribe and List-Unsubscribe-Post)
+            payload["headers"] = dict(headers)
+        r = await self.client.post("https://api.resend.com/emails", headers={"Authorization": f"Bearer {self.api_key}"}, json=payload)
         if r.status_code >= 300:  # never log the body or the address
             log.error("resend failed status=%s", r.status_code)
             raise RuntimeError("mail provider rejected the message")

@@ -162,8 +162,9 @@ async def fire_alerts(conn, week: date, keys: Iterable[str]) -> List[Dict[str, A
     return mails
 
 
-async def send_mails(mails: Sequence[Dict[str, Any]], mailer, site_url: str) -> int:
-    from .. import mailpolicy
+async def send_mails(mails: Sequence[Dict[str, Any]], mailer, site_url: str, pool: Any = None) -> int:
+    """`pool`: the database, for the mail list's unsubscribe (task #668); a mail is never sent without it."""
+    from .. import mailpolicy, member_mail
     if not mailpolicy.ALERT_EMAILS:   # alert emails are off (mailpolicy.py): the alert is in the bell only
         return 0
     sent = 0
@@ -171,8 +172,11 @@ async def send_mails(mails: Sequence[Dict[str, Any]], mailer, site_url: str) -> 
         subject = f"FinLit alert: {m['title']}"
         text = f"{m['title']}\n\n{m['body']}\n\nOpen it: {site_url}{m['link']}\n\nThis is a notification about a rule you set, not investment advice. Manage or switch off alerts at {site_url}/alerts.\n\nFinLit Ventures"
         try:
-            await mailer.send(m["to"], subject, text)
-            sent += 1
+            if pool is None:
+                log.warning("score alert email not sent: no database for the unsubscribe check")
+                continue
+            if await member_mail.send(pool, mailer, m["to"], subject, text, "You get this because you set a Mutual Fund Score alert on FinLit with email on.") == "sent":
+                sent += 1
         except Exception:   # mail trouble must not stop the other members' alerts
             log.exception("score alert email failed")
     return sent
