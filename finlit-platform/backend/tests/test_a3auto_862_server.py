@@ -32,15 +32,16 @@ def _facts(doc_id=AUTOS):
 # ------------------------------------------------------------------------------------------------------------------------------ the queue
 def test_the_packaged_ranking_is_a3_rankings_order():
     md = (ROOT / "docs" / "learn-deep" / "A3-RANKING.md").read_text(encoding="utf-8")
-    rows = [(int(m.group(1)), m.group(2), m.group(3)) for m in re.finditer(r"^\|\s*(\d+)\s*\|\s*(odd|even)\s*\|\s*`([^`]+)`", md, re.M)]
-    assert len(rows) == 227 and [(r["rank"], r["queue"], r["doc_id"]) for r in queue.ranking()] == rows
+    rows = [(int(m.group(1)), m.group(2), m.group(3)) for m in re.finditer(r"^\|\s*(\d+)\s*\|\s*(odd|even|auto)\s*\|\s*`([^`]+)`", md, re.M)]
+    assert len([r for r in rows if r[1] != "auto"]) == 227 and len(rows) > 227 and [(r["rank"], r["queue"], r["doc_id"]) for r in queue.ranking()] == rows
 
 
 def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
     q = queue.queue()
     assert q and all(not queue.session_holds(r) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
     assert [r["rank"] for r in q] == sorted(r["rank"] for r in q)
-    assert all((r["queue"] == "odd" and r["rank"] > 143) or (r["queue"] == "even" and r["rank"] > 56) for r in q)
+    assert all((r["queue"] == "odd" and r["rank"] > 143) or (r["queue"] == "even" and r["rank"] > 56) or r["queue"] == "auto" for r in q)
+    assert [r for r in q if r["queue"] == "auto"] and all(r["rank"] >= 228 for r in q if r["queue"] == "auto")    # A3-extra, after the 227
     first = q[0]["doc_id"]
     assert first not in {r["doc_id"] for r in queue.queue(published=[first])}
     assert queue.why_not("A-I-financial-services--banks") == "a session's deep report is on main"

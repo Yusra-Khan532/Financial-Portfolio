@@ -1,5 +1,5 @@
 {
-"source": "docs/learn-deep/A3-RANKING.md (rank, queue, doc, name, level); tests/test_a3auto_862_server.py keeps them the same",
+"source": "docs/learn-deep/A3-RANKING.md (rank, queue, doc, name, level; queue auto = A3-extra, the pipeline's); tests/test_a3auto_862_server.py keeps them the same",
 "rows": [
 [
 1,
@@ -1588,6 +1588,391 @@
 "odd",
 "A-B-media-entertainment-publication--printing-publication--printing-publication",
 "Printing & Publication",
+"sub"
+],
+[
+228,
+"auto",
+"A-B-capital-goods--industrial-manufacturing--industrial-products",
+"Industrial Products",
+"sub"
+],
+[
+229,
+"auto",
+"A-B-oil-gas-consumable-fuels--consumable-fuels--coal",
+"Coal",
+"sub"
+],
+[
+230,
+"auto",
+"A-B-capital-goods--industrial-products--packaging",
+"Packaging",
+"sub"
+],
+[
+231,
+"auto",
+"A-B-capital-goods--industrial-products--aluminium-copper-zinc-products",
+"Aluminium, Copper & Zinc Products",
+"sub"
+],
+[
+232,
+"auto",
+"A-B-utilities--other-utilities--water-supply-management",
+"Water Supply & Management",
+"sub"
+],
+[
+233,
+"auto",
+"A-B-metals-mining--metals-minerals-trading--trading-metals",
+"Trading - Metals",
+"sub"
+],
+[
+234,
+"auto",
+"A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments",
+"Dyes And Pigments",
+"sub"
+],
+[
+235,
+"auto",
+"A-B-capital-goods--industrial-manufacturing--railway-wagons",
+"Railway Wagons",
+"sub"
+],
+[
+236,
+"auto",
+"A-B-consumer-services--retailing--pharmacy-retail",
+"Pharmacy Retail",
+"sub"
+],
+[
+237,
+"auto",
+"A-B-services--transport-services--transport-related-services",
+"Transport Related Services",
+"sub"
+],
+[
+238,
+"auto",
+"A-B-consumer-services--other-consumer-services--education",
+"Education",
+"sub"
+],
+[
+239,
+"auto",
+"A-B-utilities--other-utilities--waste-management",
+"Waste Management",
+"sub"
+],
+[
+240,
+"auto",
+"A-B-services--engineering-services--dredging",
+"Dredging",
+"sub"
+],
+[
+241,
+"auto",
+"A-I-services--engineering-services",
+"Engineering Services",
+"industry"
+],
+[
+242,
+"auto",
+"A-B-fast-moving-consumer-goods--household-products--household-products",
+"Household Products",
+"sub"
+],
+[
+243,
+"auto",
+"A-B-metals-mining--non-ferrous-metals--precious-metals",
+"Precious Metals",
+"sub"
+],
+[
+244,
+"auto",
+"A-B-capital-goods--industrial-products--rubber",
+"Rubber",
+"sub"
+],
+[
+245,
+"auto",
+"A-B-financial-services--capital-markets--ratings",
+"Ratings",
+"sub"
+],
+[
+246,
+"auto",
+"A-B-capital-goods--industrial-products--glass-industrial",
+"Glass - Industrial",
+"sub"
+],
+[
+247,
+"auto",
+"A-B-textiles--textiles-apparels--trading-textile-products",
+"Trading - Textile Products",
+"sub"
+],
+[
+248,
+"auto",
+"A-B-consumer-services--other-consumer-services--other-consumer-services",
+"Other Consumer Services",
+"sub"
+],
+[
+249,
+"auto",
+"A-B-consumer-durables--consumer-durables--leather-and-leather-products",
+"Leather And Leather Products",
+"sub"
+],
+[
+250,
+"auto",
+"A-B-oil-gas-consumable-fuels--oil--oil-equipment-services",
+"Oil Equipment & Services",
+"sub"
+],
+[
+251,
+"auto",
+"A-B-metals-mining--ferrous-metals--pig-iron",
+"Pig Iron",
+"sub"
+],
+[
+252,
+"auto",
+"A-B-media-entertainment-publication--media--print-media",
+"Print Media",
+"sub"
+],
+[
+253,
+"auto",
+"A-B-services--commercial-services-supplies--consulting-services",
+"Consulting Services",
+"sub"
+],
+[
+254,
+"auto",
+"A-B-media-entertainment-publication--media--advertising-media-agencies",
+"Advertising & Media Agencies",
+"sub"
+],
+[
+255,
+"auto",
+"A-B-power--power--power-trading",
+"Power Trading",
+"sub"
+],
+[
+256,
+"auto",
+"A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling",
+"Offshore Support Solution Drilling",
+"sub"
+],
+[
+257,
+"auto",
+"A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity",
+"Road Assets–Toll, Annuity, Hybrid- Annuity",
+"sub"
+],
+[
+258,
+"auto",
+"A-B-chemicals--chemicals-petrochemicals--trading-chemicals",
+"Trading - Chemicals",
+"sub"
+],
+[
+259,
+"auto",
+"A-B-automobile-and-auto-components--automobiles--auto-dealer",
+"Auto Dealer",
+"sub"
+],
+[
+260,
+"auto",
+"A-B-financial-services--capital-markets--other-capital-market-related-services",
+"Other Capital Market related Services",
+"sub"
+],
+[
+261,
+"auto",
+"A-B-fast-moving-consumer-goods--food-products--seafood",
+"Seafood",
+"sub"
+],
+[
+262,
+"auto",
+"A-B-consumer-durables--consumer-durables--diversified-consumer-products",
+"Diversified consumer products",
+"sub"
+],
+[
+263,
+"auto",
+"A-B-financial-services--insurance--insurance-distributors",
+"Insurance Distributors",
+"sub"
+],
+[
+264,
+"auto",
+"A-B-forest-materials--paper-forest-jute-products--jute-jute-products",
+"Jute & Jute Products",
+"sub"
+],
+[
+265,
+"auto",
+"A-B-services--transport-services--road-transport",
+"Road Transport",
+"sub"
+],
+[
+266,
+"auto",
+"A-B-consumer-durables--consumer-durables--glass-consumer",
+"Glass - Consumer",
+"sub"
+],
+[
+267,
+"auto",
+"A-B-automobile-and-auto-components--auto-components--trading-auto-components",
+"Trading - Auto Components",
+"sub"
+],
+[
+268,
+"auto",
+"A-B-media-entertainment-publication--media--web-based-media-and-service",
+"Web based media and service",
+"sub"
+],
+[
+269,
+"auto",
+"A-B-utilities--other-utilities--multi-utilities",
+"Multi Utilities",
+"sub"
+],
+[
+270,
+"auto",
+"A-B-media-entertainment-publication--media--electronic-media",
+"Electronic Media",
+"sub"
+],
+[
+271,
+"auto",
+"A-B-realty--realty--real-estate-related-services",
+"Real Estate related services",
+"sub"
+],
+[
+272,
+"auto",
+"A-B-consumer-services--retailing--distributors",
+"Distributors",
+"sub"
+],
+[
+273,
+"auto",
+"A-B-consumer-services--leisure-services--wellness",
+"Wellness",
+"sub"
+],
+[
+274,
+"auto",
+"A-B-consumer-durables--consumer-durables--leisure-products",
+"Leisure Products",
+"sub"
+],
+[
+275,
+"auto",
+"A-B-capital-goods--agricultural-commercial-construction-vehicles--dealers-commercial-vehicles-tractors-construction-vehicles",
+"Dealers– Commercial Vehicles, Tractors, Construction Vehicles",
+"sub"
+],
+[
+276,
+"auto",
+"A-B-chemicals--chemicals-petrochemicals--printing-inks",
+"Printing Inks",
+"sub"
+],
+[
+277,
+"auto",
+"A-B-services--commercial-services-supplies--data-processing-services",
+"Data Processing Services",
+"sub"
+],
+[
+278,
+"auto",
+"A-B-forest-materials--paper-forest-jute-products--forest-products",
+"Forest Products",
+"sub"
+],
+[
+279,
+"auto",
+"A-B-oil-gas-consumable-fuels--consumable-fuels--trading-coal",
+"Trading - Coal",
+"sub"
+],
+[
+280,
+"auto",
+"A-B-utilities--other-utilities--other-utilities",
+"Other Utilities",
+"sub"
+],
+[
+281,
+"auto",
+"A-B-consumer-durables--consumer-durables--cycles",
+"Cycles",
+"sub"
+],
+[
+282,
+"auto",
+"A-B-consumer-services--other-consumer-services--food-storage-facilities",
+"Food Storage Facilities",
 "sub"
 ]
 ]
