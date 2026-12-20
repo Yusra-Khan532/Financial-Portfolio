@@ -87,7 +87,11 @@ ALIASES = {"reliance": "RELIANCE", "ril": "RELIANCE", "tvs": "TVSMOTOR", "tvs mo
            "sun pharma": "SUNPHARMA", "dr reddy": "DRREDDY", "dr reddys": "DRREDDY", "adani ports": "ADANIPORTS", "adani green": "ADANIGREEN",
            # task #279 (20 Nov 2026, "why is icici low on last quarter" asked on HCLTECH's page): the one word the market uses for the bank of a
            # group of listed companies; a longer name in the question ("icici prudential", "hdfc life") still wins
-           "icici": "ICICIBANK", "hdfc": "HDFCBANK", "pnb": "PNB", "lic": "LICI", "idfc first": "IDFCFIRSTB"}
+           "icici": "ICICIBANK", "hdfc": "HDFCBANK", "pnb": "PNB", "lic": "LICI", "idfc first": "IDFCFIRSTB",
+           # B8 (task #799, the Iris head-to-head Q7 "Compare Jaguar Land Rover's guidance with its actual results ..." was answered with no
+           # company read): Jaguar Land Rover is not listed itself; since the Tata Motors demerger it is a subsidiary of Tata Motors Passenger
+           # Vehicles (NSE: TMPV), whose results and calls report it
+           "jaguar land rover": "TMPV", "land rover": "TMPV", "jlr": "TMPV"}
 
 
 def norm(text: str) -> str:
