@@ -1201,6 +1201,19 @@ A chart under an answer is drawn only from the figures the answer's own tools re
 - Event `charts {charts: [...]}` before `done`; kept with a repeated answer in the answer cache (`ask:answer:*`, 30 minutes) and replayed with it.
   Nothing new is stored on the server.
 
+## Our own question vector in the document search (task #808, FinLit AI B1b = F4 part 2, 18 Dec 2026)
+
+- The company-document search (`ask/passages.py` `search`, the tool `search_documents`) now makes the question's vector with our own model
+  (bge-small, int8, in the image; `learn/search.query_vector`) in place of Perplexity's when there is **no Perplexity key** or the question-vector
+  AI mode is **local** (task #794's switch; before it is deployed, Perplexity stays whenever its key is set), and reads FinLit's own passage
+  vectors (job `own-embed`). Perplexity is then never asked.
+- It follows the server's memory switch `OWN_QUERY_VECTORS` (off by default, as for the Learn search): each website worker that loads the model
+  grows by **82 MB** (measured 18 Dec 2026; a question takes 3.8 ms). With the switch off, the search stays on keywords, as today without a key.
+  One shared process for all workers (about 80 MB once) needs a compose change and waits for the bigger server; the owner switches
+  `OWN_QUERY_VECTORS=on` (in `/opt/finlit/.env.aws`, a quiet-hours restart) once the memory allows.
+- Measured weekly by the retrieval test's `own`, `own-funnel` and `own-reranked` modes beside Perplexity's; the question-vector mode goes local
+  only at an equal page hit. Tests: `backend/tests/test_own_question_vector_808.py`.
+
 ## Our own re-ranker (task #800, FinLit AI plan F4 = B5, 18 Dec 2026)
 
 - `backend/finlit/ask/ownrank.py`: a small open cross-encoder, **cross-encoder/ms-marco-MiniLM-L6-v2** (22M parameters, Apache-2.0), made int8
