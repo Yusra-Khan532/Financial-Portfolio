@@ -67,6 +67,7 @@ The deep report pipeline becomes five layers, each owned, each measured. A repor
 | Head-to-head pass (13 + 30 + 100 prompts) | about 30% (Iris) | 90% or more, beating Iris on every family | nightly drill (B8) |
 | Figure answer speed p50 | about 11 s | under 10 s | scorecard |
 | Wrong or mixed-basis figures | 2 of 15 checked; P/E basis missing | 0 | audit plus monthly member run |
+| Documents live and fresh (5c) | about 300 shown openly, 257 sector reports | 600 by 31 Jan 2027; about 2,500 with every listed company | scorecard coverage row (A8) |
 
 ## 5. Order of work (keeps one task per PR, the repo rules)
 1. Live faults first: #869 (data-even), #866, #867, #868.
