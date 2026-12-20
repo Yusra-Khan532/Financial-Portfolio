@@ -241,7 +241,9 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
             "SELECT p.piece_id FROM ai_piece p WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) "
             "AND p.symbols && $3::text[] ORDER BY cardinality(p.symbols), p.view DESC, p.piece_id LIMIT $4",
             *args, [s.upper() for s in named], CANDIDATES)
-        lists.append([r["piece_id"] for r in rows])
+        # first in the fusion, so a piece about the company the question names wins a tie with an equally ranked word match (with the A3
+        # batches' reports, a "latest quarter" piece of another doc tied with the INFY piece and came first)
+        lists.insert(0, [r["piece_id"] for r in rows])
     if qv is not None and model:
         from ..ask import ownvec
         allowed = [r["piece_id"] for r in await conn.fetch(
