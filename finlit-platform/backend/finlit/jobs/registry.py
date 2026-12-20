@@ -299,6 +299,10 @@ def _sunday(d: date) -> bool:
     return d.weekday() == 6
 
 
+def _first_sunday_of_month(d: date) -> bool:
+    return d.weekday() == 6 and d.day <= 7
+
+
 def _first_sunday_of_quarter(d: date) -> bool:
     return d.weekday() == 6 and d.day <= 7 and d.month % 3 == 1
 
@@ -338,6 +342,7 @@ class JobsConfig:
 SECTORS_WEIGHT_MB = 450         # measured on a synthetic folder of the real size (docs/SECTORS.md, section 8): the staged job's largest moment was 364 MB (job process + the stage working), 450 leaves a margin for real NSE files having more securities
 BREADTH_WEIGHT_MB = 400        # the sector job's prepare stage (panel memory-mapped + the universe: 268 MB measured, docs/SECTORS.md section 8) plus the counted stocks' prices for two years
 ROTATION_SETS_WEIGHT_MB = 600   # measured on big_fixture.py's real-size folder (2,820 stocks): 459 MB at its peak and 98 s on a busy machine (the industry rotation as the sector job builds it, the four size groups, then 300 one-stock groups at a time); 600 leaves a margin
+LEARNING_WEIGHT_MB = 200       # task #821: the learning loop's measured peak (docs/JOBS.md row "learning-loop")
 UNLISTED_WEIGHT_MB = 200       # task #791: the unlisted job's measured peak (docs/JOBS.md row "unlisted")
 FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: set FUND_LOADS_ENABLED=1 in /opt/finlit/.env.aws and restart", wants="1", default="1", forced=True)
 
@@ -352,6 +357,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 LIMIT_POLICY: Dict[str, str] = {
     "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
+    "ask-cards": "deadline: builds no new card after --max-minutes 20 (limit 30) and records what it built; 500 questions, each read against the Glossary and the Learn library in memory and at most two small database reads; measured 4 s for 500 questions on a copy of the full library",
     "connection-map": "deadline: stops reading passages at --max-minutes (20, limit 30); the companies it finished are kept and the rest stay as they were until the next night",
     "ai-never-dead-end": "measured: 40 questions at five a minute, each a no-model answer of a few seconds (its reads capped at 12 s, a question cut at 45 s): 8 min 16 s measured on 18 Dec 2026 against a 25-minute limit; a run cut short records nothing, so the probe starts tonight's drill again",
     "ai-h2h-check": "fixed: ends in a second when the set is not due; when due (only in the quiet hours, 21:30 to 08:30 IST, since B8 grew the set to 100 prompts), one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 145 minutes for all 100 and about 60 at the usual 35 s an answer (limit 150); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
@@ -366,7 +372,8 @@ LIMIT_POLICY: Dict[str, str] = {
     "quotes": "deadline: no new slice after --max-minutes 7 (each slice followed up inside it), Dhan phase 90 s, a company 30 s (limit 10)",
     "alerts-live": "fixed: members' own alerts only; measured about 3 s",
     "market-mood": "fixed: eight Google News topics, about 100 new headlines scored by the sentiment model; measured about 30 s",
-    "unlisted": "deadline: no new source family is started after --max-minutes 5 (limit 12); each request has 15 s, at least 2 s apart to a host, at most 10 to a host a run; AMFI: 4 small JSON answers (about 10 KB each), weekly; TRAI: one list page (about 420 KB) every 3 days and its release PDF (about 6 MB, streamed to a temporary file, the first 6 pages read) only when a new month is out; GI Council (a list page and a 450 KB PDF) and FADA (its home page and a 740 KB PDF) the same way, every 3 days; then a few hundred rows at most",
+    "learning-loop": "database: the votes not read yet, at most 20 batches of 500 a night, each labelled by the question bank's classifier (pure, well under a millisecond) and one Learn keyword search; no outside call",
+    "unlisted": "deadline: no new source family is started after --max-minutes 5 (limit 12); each request has 15 s, at least 2 s apart to a host, at most 10 to a host a run; AMFI: 4 small JSON answers (about 10 KB each), weekly; TRAI: one list page (about 420 KB) every 3 days and its release PDF (about 6 MB, streamed to a temporary file, the first 6 pages read) only when a new month is out; GI Council (a list page and a 450 KB PDF) and FADA (its home page and a 740 KB PDF) the same way, every 3 days; SEBI's list of draft offer documents every 2 days and at most 3 new abridged prospectuses (under 1 MB each) a run; then a few hundred rows at most",
     "world-entities": "deadline: no new Wikidata batch and no GDELT step after --max-minutes 12 (limit 18); each request has 15 s, at least 5 s apart to a host, at most 300 to a host a run; NSE's two rename files through the relay, the dictionary rebuilt from FinLit's own tables (seconds), Wikidata in batches of 100 codes and 80 items (the first nights about 140 queries each until every entity was tried, continuing where the last run stopped; then only entities not read in 30 days; a 429 ends the Wikidata step for that run), one GDELT file of about 2 MB",
     "world-gdelt": "deadline: no new file and no DOC API call after --max-minutes 5 (limit 10); each request has 15 s, one at a time to a host, at least 1 s apart; per lane (English, translingual) one manifest and at most 4 files a run, newest first, only files from the last 12 hours not counted yet and never one newer than GDELT's manifest names (about 2.5 MB and 4 to 8 MB zipped, streamed to a temporary file and read line by line; measured 0.2 s and 0.3 s of counting a file on 7 Dec 2026); then at most 2 drivers' DOC API timelines (2 calls each, 7 s apart, one 30 s pause after a 429, then the rest wait for the next run); with each new file, the media lane's GDELT articles picked in the same pass (at most 60 English and 30 translingual a file) written as media items (Part 4)",
     "world-gold": "deadline: --max-minutes 2 (limit 5); 300 headlines through the dictionary and the rules held in memory (measured on 10 Dec 2026 with the offline dictionary: 0.1 s to score, plus loading the dictionary), one insert; no outside request at all; then the desk's housekeeping (Part 16, world/retention.py): six tables, at most 4 deletes of 5,000 rows each a table, every statement under 30 s (an empty night: six small index reads)",
@@ -397,6 +404,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "lab-scanner": "deadline: no new batch of stocks after --max-minutes 12 (limit 16); what it checked is stored with a 'stopped early after N of M stocks' note; stored candles only; measured 26 s and 229 MB at its peak for 2,300 stocks on one core",
     "alerts-flag": "fixed: one flag in Redis; measured about 4 s",
     "alerts-daily": "fixed: members' own alerts only; measured about 4 s",
+    "whatsapp-send": "fixed: opted-in paid members only, one message each a run with a random 3 to 8 s gap, at most WHATSAPP_MEMBER_DAILY a member and WHATSAPP_DAILY_CAP in all a day; one WAHA call a member",
     "screens": "fixed: members' saved screens only; measured about 2 s",
     "digest": "fixed: members who switched the digest on; measured about 6 s",
     "scores-live": "deadline: stops itself at --max-minutes; at most RT_PRISM_PER_RUN companies a run, what is left stays queued",
@@ -412,6 +420,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "mf-flags": "database: one transaction over tables already held, in memory; the 5-year back-test reads the same month-end NAVs again",
     "fund-checks": "fixed: AMFI's NAV file once, then one transaction over tables already held (task #656 F); every live scheme and ETF once",
     "backtest-leadership": "database: quarterly, stored weekly prices only",
+    "ai-coverage": "database: four small grouped queries (job runs, Learn sections, What changed lines, Postgres's own row estimates); measured under a second",
     "rebuild-metrics": "database: only the companies still missing their screener values (--only-missing)",
     "universe": "fixed: one provider list, Sundays only",
     "indices": "fixed: one membership list per index; measured about 6 s",
@@ -506,6 +515,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             windows=(W("MORNING", 4), W("AFTER_CLOSE", 4), W("NIGHT", 4)), what="refreshes the 'any member alert exists' flag"),
         Job("alerts-daily", ("check-alerts", "--kind", "daily"), priority=9, max_runtime_min=10, weight_mb=80, honours_pause=False, stall_min=10,
             daily_at=(19, 10), day_rule=_weekdays, sla=Sla("hours", 80), catchup=False, what="daily member alerts, weekdays after the close"),
+        Job("whatsapp-send", ("send-whatsapp",), priority=6, max_runtime_min=10, weight_mb=60, honours_pause=False, stall_min=10,
+            interval_min=5, active_hours=(7, 23), sla=Sla("none"), catchup=False, gate=Gate("WAHA_URL", "WhatsApp is not set up (WAHA_URL empty; docs/WHATSAPP.md)", kind="set"),
+            what="forwards members' fresh alerts to WhatsApp (opted-in paid members; batched, paced and capped)"),
         Job("screens", ("check-screens",), priority=9, max_runtime_min=15, weight_mb=80, windows=(W("MORNING", 20),), day_rule=_weekdays,
             sla=Sla("hours", 80), catchup=False, what="emails members when a company newly matches a saved screen"),
         Job("digest", ("send-digest",), priority=9, max_runtime_min=15, weight_mb=80, daily_at=(19, 10), day_rule=_sunday, sla=Sla("hours", 192),
@@ -697,6 +709,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "headings, at most half of a run while passages wait) and every kept filing passage embedded on our own server by the small open "
                  "model already in the image (bge-small-en-v1.5, int8), the retrieval test's pages first; night shift "
                  "only, stops when the server's free memory is low; the weekly retrieval test compares them with Perplexity's"),
+        # task #767 (FinLit AI plan B3): the answer cards of the 500 questions asked most, built from the Glossary and the Learn docs for both Learn
+        # tiers and kept in Redis until after the next night, so they answer at once. Light: database reads and Redis writes only, no model, no
+        # provider (measured 18 Dec 2026 on a copy of the full library, 383 docs: 161 MB peak, the same as the job process doing nothing, so the
+        # cards add nothing measurable; 4 s for 500 questions)
+        Job("ask-cards", ("build-ask-cards", "--max-minutes", "20", "--limit", "500"), cls="light", priority=73, max_runtime_min=30, weight_mb=200,
+            stall_min=15, windows=(W("NIGHT", 20),), sla=Sla("hours", 48), catchup=True, max_attempts=3, probe="ask-cards", min_gap_min=60,
+            what="FinLit AI's answer cards (task #767, docs/finlit-ai/PLAN.md B3): the 500 questions asked most in the last 90 days (the question "
+                 "memory and the Learn question log, counted by their words, topped up from the team's question bank), each given its card from the "
+                 "Glossary and the Learn docs for the Free and the paid Learn tier, kept in Redis (ask:card:*) for 36 hours; no model, no outside "
+                 "service; the share answered and the cards by kind at /api/mf/status (run:build-ask-cards)"),
         Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=250,
             stall_min=20, daily_at=(13, 10), day_rule=_sunday, sla=Sla("hours", 192), catchup=True, max_attempts=3,
             what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
@@ -713,6 +735,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "meaning and its checked article made, and one line per company and quarter written in its industry's Learn \"What changed\" with "
                  "FinLit's own figures for that quarter; outside market hours and the sector job's hours; the time of each step kept per filing "
                  "(/api/jobs/filing-day)"),
+        # FinLit AI plan A8 (task #823): every data family FinLit holds, checked three ways (FinLit AI reads it, a document carries it, it is fresh), stored
+        # once a month so the change is visible; the AI scorecard shows the same table live. Database only, under a second.
+        Job("ai-coverage", ("ai-coverage",), cls="light", priority=72, max_runtime_min=5, weight_mb=120, stall_min=4,
+            daily_at=(13, 40), day_rule=_first_sunday_of_month, sla=Sla("hours", 24 * 38), catchup=True, max_attempts=3,
+            what="FinLit AI's coverage table (plan A8, ask/coverage.py): every data family checked three ways, whether FinLit AI can read it, whether "
+                 "a Learn document carries it and whether its jobs ran recently; one row a month in ai_coverage_runs (Console > AI scorecard)"),
         # task #773 (FinLit AI plan C0, FinEdge ends 20 Dec 2026): the day's announcements counted from FinEdge, the data platform and FinLit's
         # store, every evening hour, so the switch of the Announcements dataset is decided on measured numbers; two small requests a run
         # Task #773 (the coordinator's decision of 18 Dec 2026): FinEdge ends on 20 Dec and the verdict needs evenings both sources answered, but
@@ -726,6 +754,21 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "source with when it was first seen; counts, companies and delay from the exchange's time per day and source, what one source "
                  "has that the other has not, and the verdict on switching Announcements (the team switches it in Console > Data source); "
                  "every hour 16:00 to 02:00 IST and at 08:00 (/api/jobs/filing-feed)"),
+        # FinLit AI plan F3 (local modes): each kept document's article from its own sentences by rules, no outside model, compared with the
+        # model's article of the same document; database and regular expressions only; at most 40 documents a run in market hours
+        Job("doc-articles-local", ("write-local-articles", "--max-minutes", "15", "--limit", "400"), cls="light", priority=63, max_runtime_min=25,
+            weight_mb=200, stall_min=15, interval_min=60, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5, probe="doc-articles-local",
+            min_gap_min=30,
+            what="Filing articles without an outside model (docs/finlit-ai/PLAN.md F3): each kept document's article written from its own "
+                 "sentences by section cues and checked like the model's (quote on its page, figures printed there), compared with the model's "
+                 "article of the same document; FinLit AI reads it only where no model article exists"),
+        # task #793 (FinLit AI plan C5): a line for every filing, by rules alone (no model); database and regular expressions only, every 15
+        # minutes so a new filing has its line within the hour; in market hours at most filing_lines.MARKET_LIMIT lines a run
+        Job("filing-lines", ("filing-lines", "--max-minutes", "6"), cls="light", priority=56, max_runtime_min=12, weight_mb=150, stall_min=10,
+            interval_min=15, sla=Sla("hours", 2), resumable=True, catchup=True, max_attempts=5, probe="filing-lines", min_gap_min=10,
+            what="A line for every filing (task #793, docs/finlit-ai/PLAN.md C5): each exchange announcement FinLit stores gets its kind and a "
+                 "one-line summary made by rules from its own category, subject and opening text (no model; every figure in a line printed in the "
+                 "filing), newest first; sent by /api/feed as line and lineKind for the filings timeline and FinLit AI"),
         Job("doc-articles", ("write-doc-articles", "--max-minutes", "20", "--limit", "60"), cls="light", priority=61, max_runtime_min=30, weight_mb=150,
             stall_min=15, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="doc-articles", min_gap_min=30,
             what="FinLit AI's document articles (task #620, Multibagg's articles from long documents): a page-cited article for each kept document "
@@ -757,6 +800,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "of their PDFs on the exchange's archive (letterhead, addresses and signatures taken out), for the sentiment score; newest first, 300 a run, "
                  "none started after 20 min, one request at a time with a pause, robots.txt obeyed; routine filings are not fetched; a file that fails is "
                  "tried again after 3, 9 and 27 days, a scan with no text is not asked for again (finlit/filing_text.py)"),
+        # task #826 (FinLit AI A9): official alternate data. Light and short: a live run (GST, FADA, AMFI's copy, UPI's check) took 30 s at 127 MB peak.
+        Job("alt-data", ("alt-data",), priority=46, max_runtime_min=10, weight_mb=200, stall_min=8,
+            windows=(W("NIGHT", 20),), interval_min=720, sla=Sla("hours", 50), resumable=True, catchup=True, max_attempts=3,
+            what="Official alternate data (task #826, FinLit AI A9): GST collections from the GST Network's monthly release, vehicle registrations "
+                 "from FADA's monthly retail data (compiled from VAHAN), mutual fund flows from FinLit's copy of AMFI's monthly report; each release "
+                 "checked by its own sums and stored by month with its link (alt_point, a revised value supersedes the old); UPI recorded as refused "
+                 "(NPCI's robots.txt; PIB, DFS and RBI refused or did not answer); robots.txt asked first, at most 3 files a family a run, a release read once (finlit/altdata/)"),
         # task #820 (FinLit AI A10): insider and SAST trades from the filings already in the feed. Light like filing-text (one small PDF at a time;
         # 165 MB peak measured for the whole worker process reading 40 real filings in 15.5 s, Dabur's 35-page batch the largest), its own lane, resumable.
         Job("insider-trades", ("insider-trades", "--max-minutes", "10", "--limit", "150"), priority=45, max_runtime_min=15, weight_mb=200, stall_min=12,
@@ -1022,6 +1072,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "500 largest companies), chooses pages by keyword and table cues for segment and geographic revenue, exports, imports, FX and "
                  "hedging, customer concentration, US FDA sites, foreign-currency borrowings and pricing, asks the AI router for figures with "
                  "exact quotes and keeps only quote-checked figures as waiting rows for review (world/exposure_extract.py)"),
+        # FinLit AI plan D9 (task #821): the learning loop. Database only and rules only (the question bank's classifier and the Learn keyword
+        # search), so it runs in the night window beside the other light jobs; at most 20 batches of 500 votes a night.
+        Job("learning-loop", ("learning-loop",), priority=63, max_runtime_min=10, weight_mb=LEARNING_WEIGHT_MB, windows=(W("NIGHT", 20),),
+            sla=Sla("hours", 30),
+            what="The learning loop (FinLit AI D9): each new thumbs-down on a FinLit AI answer labelled by the question bank and matched to the Learn "
+                 "document FinLit's search finds, counted by bank id (never the member's words); feeds the Answer check's set 'members' and the "
+                 "next documents (finlit/ask/learning.py)"),
         # FinLit AI plan A12b (task #791, part of #790): unlisted companies and their reported figures. Weekday nights, once a night (interval 20 h),
         # light: the register, the per-industry files, the listed check, then each source family only when due on its own publication rhythm
         # (AMFI's quarter weekly, TRAI's monthly release every 3 days). Rules only, no outside AI model; free official sources; each request 15 s,
@@ -1029,7 +1086,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("unlisted", ("refresh-unlisted", "--max-minutes", "5"), priority=29, max_runtime_min=12, weight_mb=UNLISTED_WEIGHT_MB, interval_min=20 * 60,
             time_rule=WEEKDAY_NIGHTS, sla=Sla("hours", 96), catchup=False, deploy_hold_exempt=True,
             what="Unlisted companies (FinLit AI A12b): the editor's register and the checked per-industry files, the listed check against FinLit's "
-                 "universe, then AMFI's fund-house average AUM, TRAI's operator-wise broadband tables, GI Council's insurer-wise premiums and FADA's maker-wise vehicle retail when each is due; every figure with its link, "
+                 "universe, then AMFI's fund-house average AUM, TRAI's operator-wise broadband tables, GI Council's insurer-wise premiums, FADA's maker-wise vehicle retail and the restated figures in SEBI's draft offer documents when each is due; every figure with its link, "
                  "period and exact quote, never estimated; a new or changed figure flags its documents (finlit/unlisted/job.py)"),
         Job("macro-outlook", ("refresh-macro-outlook",), priority=22, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 8, (19, 40)), W("MORNING", 8)),
             interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
