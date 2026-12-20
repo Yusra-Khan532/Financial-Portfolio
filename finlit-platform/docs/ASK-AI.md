@@ -876,8 +876,9 @@ section, as-of date and access in each piece; the Learn docs join the same searc
   plan sees), never its heading.
 - **Our vectors of the pieces**: the `own-embed` job (B1) embeds the pieces with the context line "FinLit Learn: doc › section › heading", at
   most half of each run while filing passages wait. The website makes a question vector only with `OWN_QUERY_VECTORS=on` (off: the model would
-  add about 80 MB to each website process on the 2 GB server; the owner is moving to a bigger server). Until then the website searches the
-  pieces by keywords and companies, and the measurement below shows both.
+  add about 80 MB to each website process on the 2 GB server). The route that fits the current server is one shared int8 model loaded once
+  for all workers (task #898; see task #808 below). Until then the website searches the pieces by keywords and companies, and the measurement
+  below shows both.
 - **Measured** (`backend/scripts/learn_piece_eval.py`, 169 questions: 36 in an investor's own words about the five deep reports, written so
   they do not repeat the headings, and one about each company profile of the deep reports and 60 of the other Full reports; a question counts
   when ten words from inside its answer's piece are in what FinLit AI reads):
@@ -1431,8 +1432,11 @@ A chart under an answer is drawn only from the figures the answer's own tools re
   vectors (job `own-embed`). Perplexity is then never asked.
 - It follows the server's memory switch `OWN_QUERY_VECTORS` (off by default, as for the Learn search): each website worker that loads the model
   grows by **82 MB** (measured 18 Dec 2026; a question takes 3.8 ms). With the switch off, the search stays on keywords, as today without a key.
-  One shared process for all workers (about 80 MB once) needs a compose change and waits for the bigger server; the owner switches
-  `OWN_QUERY_VECTORS=on` (in `/opt/finlit/.env.aws`, a quiet-hours restart) once the memory allows.
+  **Route on the current 2 GB server (the owner, 20 Dec 2026: no bigger server for now, nothing compromised):** one shared int8 model loaded
+  once for all website workers (about 80 MB in all, in place of 82 MB in each worker), the workers asking it for the question's vector. It
+  needs a compose change, so it is routed to task #898 (C2, the server-wide routes), which measures the server's memory and the search's page
+  hit before and after; the owner switches `OWN_QUERY_VECTORS=on` (in `/opt/finlit/.env.aws`, a restart in the quiet gap 21:30 to 23:00 IST)
+  once #898 shows it fits. Until then the search stays on keywords when there is no Perplexity key, as today.
 - Measured weekly by the retrieval test's `own`, `own-funnel` and `own-reranked` modes beside Perplexity's; the question-vector mode goes local
   only at an equal page hit. Tests: `backend/tests/test_own_question_vector_808.py`.
 - **Task #809 (F4 part 3, NO-API.md row 5): our own passage vectors in place of Perplexity's.** With the passage-vector AI mode local (task #794),
