@@ -342,6 +342,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 LIMIT_POLICY: Dict[str, str] = {
     "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
+    "ai-never-dead-end": "measured: 40 questions at five a minute, each a no-model answer of a few seconds (its reads capped at 12 s, a question cut at 45 s): 8 min 16 s measured on 18 Dec 2026 against a 25-minute limit; a run cut short records nothing, so the probe starts tonight's drill again",
     "ai-h2h-check": "fixed: ends in a second when the set is not due; when due (only in the quiet hours, 21:30 to 08:30 IST, since B8 grew the set to 100 prompts), one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 145 minutes for all 100 and about 60 at the usual 35 s an answer (limit 150); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
     "eod-candles": "fixed: two downloads and two inserts, done in a minute; a run stopped at its limit stored nothing half-way (each exchange's file is one statement) and the probe asks again 10 minutes later",
@@ -649,6 +650,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's head-to-head set (task #566): its prompts asked through the site's own question path with the Answer check on (no "
                  "allowance used, nothing cached or remembered) and scored, only when the set changed or the last run is 7 days old (then at any hour, 30 min after the last try, while no other check is asking); each prompt's "
                  "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check"),
+        # task #771 (FinLit AI B7, never a dead end): the daily drill (finlit/ask/drill.py). Light: no model, no outside API; 40 questions at five a
+        # minute (about 8 minutes), night shift only
+        Job("ai-never-dead-end", ("ai-never-dead-end", "--sample", "40"), cls="light", priority=73, max_runtime_min=25, weight_mb=300, stall_min=12,
+            windows=(W("NIGHT", 40),), sla=Sla("hours", 30), catchup=True, max_attempts=3, probe="ai-never-dead-end", min_gap_min=30,
+            what="FinLit AI's never-a-dead-end drill (task #771): 40 questions of the team's bank (a different 40 each night) asked through the site's own "
+                 "question path with every outside engine switched off in that process (no API call, no cost, no real outage), proving each still "
+                 "gets an answer from FinLit's own data; the share answered by rung on the scorecard's Unanswered row (Redis ask:drill:last)"),
         # task #615: FinLit AI's document search (finlit/ask/passages.py). Light: database work and short calls to Perplexity's embeddings; runs
         # round the clock in short runs, so a document kept by FinLit AI, the Concall Monitor, Discovery or doc-history is searchable by meaning soon
         Job("doc-index", ("index-documents", "--max-minutes", "20", "--limit", "400"), cls="light", priority=60, max_runtime_min=30, weight_mb=200,
