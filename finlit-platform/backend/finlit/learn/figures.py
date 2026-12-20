@@ -127,8 +127,8 @@ JOIN LATERAL (SELECT market_cap, pe, pb, dividend_yield, return_1y, metrics, upd
               WHERE symbol = k.symbol AND model = 'v1' ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true
 LEFT JOIN listing_quotes l ON l.symbol = k.symbol AND l.market_cap > 0
 WHERE k.industry = $1
-  AND NOT EXISTS (SELECT 1 FROM listing_seen n WHERE n.symbol = k.symbol AND n.missing_since <= current_date - %d)
-""" % trading.GRACE_DAYS     # task #789: a listing that no longer trades is not a company of the group (screener/trading.py)
+  AND NOT EXISTS (SELECT 1 FROM listing_seen n WHERE n.symbol = k.symbol AND n.missing_since <= current_date - $2::int)
+"""     # task #789: a listing that no longer trades is not a company of the group; $2 is trading.GRACE_DAYS (screener/trading.py)
 
 
 # Task #766 (point 4): the last four quarters' profit attributable to shareholders, from the stored financials (the section
@@ -151,7 +151,7 @@ def ttm_of(net_profit: Any) -> Optional[float]:
 
 async def compute(conn, industry: str) -> Optional[Dict[str, Any]]:
     """One industry's figures from the stored scores, or None when FinLit holds no company of it."""
-    rows = [dict(r) for r in await conn.fetch(ROWS_SQL, industry)]
+    rows = [dict(r) for r in await conn.fetch(ROWS_SQL, industry, trading.GRACE_DAYS)]
     if not rows:
         return None
     try:
