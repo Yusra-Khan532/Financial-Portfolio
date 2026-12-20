@@ -50,6 +50,55 @@
     "HEMPL"
    ],
    "site": null
+  },
+  {
+   "key": "hmsi",
+   "name": "Honda Motorcycle and Scooter India Private Limited",
+   "cin": null,
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Two-wheeler maker; its registrations are from FADA's maker-wise table; no financial statements from an allowed source.",
+   "aliases": [
+    "Honda Motorcycle and Scooter India",
+    "Honda Motorcycle & Scooter India",
+    "HMSI"
+   ],
+   "site": null
+  },
+  {
+   "key": "smipl",
+   "name": "Suzuki Motorcycle India Private Limited",
+   "cin": null,
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Two-wheeler maker; its registrations are from FADA's maker-wise table; no financial statements from an allowed source.",
+   "aliases": [
+    "Suzuki Motorcycle India",
+    "SMIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "iym",
+   "name": "India Yamaha Motor Private Limited",
+   "cin": null,
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Two-wheeler maker; its registrations are from FADA's maker-wise table; no financial statements from an allowed source.",
+   "aliases": [
+    "India Yamaha Motor",
+    "IYM"
+   ],
+   "site": null
   }
  ],
  "figures": [
@@ -403,7 +452,312 @@
    "link": "https://www.careratings.com/upload/CompanyFiles/PR/05012023060311_Hop_Electric_Mobility_Private_Limited.pdf",
    "page": 1,
    "quote": "assembly up to 1.2 Lakh units of electric vehicles per annum at its manufacturing unit (assembly unit) named Hop Megaplex in"
+  },
+  {
+   "company": "hmsi",
+   "measure": "retail_registrations",
+   "label": "two-wheelers registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 857634,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "HONDA MOTORCYCLE AND SCOOTER INDIA (P) LTD 8,57,634 25.33% 6,39,634 24.19%"
+  },
+  {
+   "company": "hmsi",
+   "measure": "market_share",
+   "label": "Share of all two-wheelers registered in the month (FADA's total of 33,85,408) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 25.33,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "HONDA MOTORCYCLE AND SCOOTER INDIA (P) LTD 8,57,634 25.33% 6,39,634 24.19%"
+  },
+  {
+   "company": "hmsi",
+   "measure": "retail_registrations_prev",
+   "label": "two-wheelers registered (retail), month, FADA's maker-wise table, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 639634,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "HONDA MOTORCYCLE AND SCOOTER INDIA (P) LTD 8,57,634 25.33% 6,39,634 24.19%"
+  },
+  {
+   "company": "hmsi",
+   "measure": "market_share_prev",
+   "label": "Share of all two-wheelers registered in the month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 24.19,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "HONDA MOTORCYCLE AND SCOOTER INDIA (P) LTD 8,57,634 25.33% 6,39,634 24.19%"
+  },
+  {
+   "company": "smipl",
+   "measure": "retail_registrations",
+   "label": "two-wheelers registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 116159,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "SUZUKI MOTORCYCLE INDIA PVT LTD 1,16,159 3.43% 1,11,195 4.21%"
+  },
+  {
+   "company": "smipl",
+   "measure": "market_share",
+   "label": "Share of all two-wheelers registered in the month (FADA's total of 33,85,408) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 3.43,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "SUZUKI MOTORCYCLE INDIA PVT LTD 1,16,159 3.43% 1,11,195 4.21%"
+  },
+  {
+   "company": "smipl",
+   "measure": "retail_registrations_prev",
+   "label": "two-wheelers registered (retail), month, FADA's maker-wise table, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 111195,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "SUZUKI MOTORCYCLE INDIA PVT LTD 1,16,159 3.43% 1,11,195 4.21%"
+  },
+  {
+   "company": "smipl",
+   "measure": "market_share_prev",
+   "label": "Share of all two-wheelers registered in the month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 4.21,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "SUZUKI MOTORCYCLE INDIA PVT LTD 1,16,159 3.43% 1,11,195 4.21%"
+  },
+  {
+   "company": "iym",
+   "measure": "retail_registrations",
+   "label": "two-wheelers registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 90459,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "INDIA YAMAHA MOTOR PVT LTD 90,459 2.67% 73,323 2.77%"
+  },
+  {
+   "company": "iym",
+   "measure": "market_share",
+   "label": "Share of all two-wheelers registered in the month (FADA's total of 33,85,408) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 2.67,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "INDIA YAMAHA MOTOR PVT LTD 90,459 2.67% 73,323 2.77%"
+  },
+  {
+   "company": "iym",
+   "measure": "retail_registrations_prev",
+   "label": "two-wheelers registered (retail), month, FADA's maker-wise table, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 73323,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "INDIA YAMAHA MOTOR PVT LTD 90,459 2.67% 73,323 2.77%"
+  },
+  {
+   "company": "iym",
+   "measure": "market_share_prev",
+   "label": "Share of all two-wheelers registered in the month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 2.77,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "INDIA YAMAHA MOTOR PVT LTD 90,459 2.67% 73,323 2.77%"
+  },
+  {
+   "company": "pvpl",
+   "measure": "two_wheeler_retail_registrations",
+   "label": "two-wheelers registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 4415,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "PIAGGIO VEHICLES PVT LTD 4,415 0.13% 3,571 0.14%"
+  },
+  {
+   "company": "pvpl",
+   "measure": "two_wheeler_market_share",
+   "label": "Share of all two-wheelers registered in the month (FADA's total of 33,85,408) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 0.13,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "PIAGGIO VEHICLES PVT LTD 4,415 0.13% 3,571 0.14%"
+  },
+  {
+   "company": "pvpl",
+   "measure": "two_wheeler_retail_registrations_prev",
+   "label": "two-wheelers registered (retail), month, FADA's maker-wise table, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 3571,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "PIAGGIO VEHICLES PVT LTD 4,415 0.13% 3,571 0.14%"
+  },
+  {
+   "company": "pvpl",
+   "measure": "two_wheeler_market_share_prev",
+   "label": "Share of all two-wheelers registered in the month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 0.14,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "PIAGGIO VEHICLES PVT LTD 4,415 0.13% 3,571 0.14%"
+  },
+  {
+   "company": "pvpl",
+   "measure": "three_wheeler_retail_registrations",
+   "label": "three-wheelers registered (retail), month, FADA's maker-wise table (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 8811,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "PIAGGIO VEHICLES PVT LTD 8,811 6.86% 9,536 6.93%"
+  },
+  {
+   "company": "pvpl",
+   "measure": "three_wheeler_market_share",
+   "label": "Share of all three-wheelers registered in the month (FADA's total of 1,28,376) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 6.86,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "PIAGGIO VEHICLES PVT LTD 8,811 6.86% 9,536 6.93%"
+  },
+  {
+   "company": "pvpl",
+   "measure": "three_wheeler_retail_registrations_prev",
+   "label": "three-wheelers registered (retail), month, FADA's maker-wise table, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 9536,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "PIAGGIO VEHICLES PVT LTD 8,811 6.86% 9,536 6.93%"
+  },
+  {
+   "company": "pvpl",
+   "measure": "three_wheeler_market_share_prev",
+   "label": "Share of all three-wheelers registered in the month, a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "period_end": "2025-11-30",
+   "value": 6.93,
+   "unit": "per cent",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "PIAGGIO VEHICLES PVT LTD 8,811 6.86% 9,536 6.93%"
   }
  ],
- "totals": []
+ "totals": [
+  {
+   "measure": "two_wheeler_retail",
+   "label": "All two-wheelers registered (retail), India, month (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 3385408,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "Total 33,85,408 100% 26,44,230 100%"
+  },
+  {
+   "measure": "two_wheeler_retail_prev",
+   "label": "All two-wheelers registered (retail), India, month a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "value": 2644230,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "Total 33,85,408 100% 26,44,230 100%"
+  },
+  {
+   "measure": "three_wheeler_retail",
+   "label": "All three-wheelers registered (retail), India, month (Telangana not available) (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2026",
+   "value": 128376,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "Total 1,28,376 100% 1,37,669 100%"
+  },
+  {
+   "measure": "three_wheeler_retail_prev",
+   "label": "All three-wheelers registered (retail), India, month a year earlier (read 20 Dec 2026 19:16 IST)",
+   "period": "Nov 2025",
+   "value": 137669,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 9,
+   "quote": "Total 1,28,376 100% 1,37,669 100%"
+  }
+ ]
 }
