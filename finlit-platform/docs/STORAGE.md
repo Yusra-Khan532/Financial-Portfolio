@@ -171,6 +171,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `flows_meta` key `filing-feed:last` | the last run's summary | the database | delete the row |
 | `feature_flags` row `filing_feed_fill` (off) and, once on, the filings NSE lists that FinLit had not stored, added to `feed_items` as exchange filings | one row; then the missing filings only (de-duplicated by link) | the database | switch it off; the added rows are ordinary filings (source "Exchange filing") |
 
+**18 Dec 2026, task #793** (FinLit AI plan C5, a line for every filing: five new nullable columns on `feed_items` and one partial index, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `feed_items.line`, `line_kind`, `line_rules`, `line_from_lead`, `line_at` (migration 278): each exchange filing's one-line summary and kind, made by rules | new nullable columns (adding them rewrites no row); then about 120 bytes a filing as the job fills them (estimate; the table's size is read in Console > Storage) | the database | drop the columns |
+| `feed_items_line_todo_idx`: the filings still without a line | a partial index, built at the migration like migration 237's `feed_kind_newest_idx` (writes to `feed_items` wait while it builds; the deploy runs in its window); it shrinks to nothing once the backlog is done | the database | drop the index |
+
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):
 
 | What | Done | Where it is now | Undo |
