@@ -171,6 +171,8 @@ describe("the section on the page", () => {
   it("§9 Moved most today has 4 cards with S and L; Compact leaves it out; §10 the four links", () => {
     const { container } = draw("all");
     expect(container.querySelectorAll(".fd-mvk")).toHaveLength(4);
+    // task #660 01-ph4: the code · industry line keeps its cut, so it carries its full words (live 18 Dec: "SUNPHARMA · Pharmaceuticals & Biotechnology" had none)
+    for (const k of container.querySelectorAll(".fd-mvk .fd-ki")) expect(k.getAttribute("title")).toBe(k.textContent);
     expect([...container.querySelectorAll(".fd-links a")].map((a) => a.getAttribute("href"))).toEqual(["/my-investments", "/holdings", "/mf-portfolio", "/etf-portfolio"]);
     cleanup();
     draw("all", { compact: true });
