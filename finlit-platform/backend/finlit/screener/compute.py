@@ -287,6 +287,10 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     out["ttm_revenue"] = sum(qrev[-4:]) if year and len(qrev) >= 4 and None not in qrev[-4:] else None  # type: ignore[arg-type]
     out["ttm_net_profit"] = sum(qnp[-4:]) if year and len(qnp) >= 4 and None not in qnp[-4:] else None  # type: ignore[arg-type]
     out["ttm_eps"] = sum(qeps[-4:]) if year and len(qeps) >= 4 and None not in qeps[-4:] else None  # type: ignore[arg-type]
+    # task #770: the same four quarters from continuing operations, where a quarter's discontinued profit is material (the rule for every ratio
+    # that judges the business; Hindustan Unilever's Oct-Dec 2025 demerger gain of Rs 4,485 Cr). The deep reports' P/E reads it every night.
+    qnc = _row(qpl, "net_profit_continuing")
+    out["ttm_net_profit_continuing"] = sum(qnc[-4:]) if year and len(qnc) >= 4 and None not in qnc[-4:] else None  # type: ignore[arg-type]
     if len(qrev) >= 8:
         out["q_sales_up"] = float(sum(1 for i in range(1, 5) if qrev[-i] is not None and qrev[-i - 4] is not None and qrev[-i] > qrev[-i - 4]))
     if len(qnp) >= 8:
