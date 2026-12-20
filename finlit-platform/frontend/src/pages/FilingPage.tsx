@@ -39,7 +39,7 @@ export function FilingPage() {
   return (
     <main className="fp840" aria-labelledby="fp840-h">
       <p className="fp840-crumb"><Link to="/documents">Annual reports &amp; presentations</Link>{d ? <> › <Link to={`/stocks/${d.symbol}`}>{d.symbol}</Link></> : null}</p>
-      <h1 id="fp840-h">{d ? `${d.document}${d.filed ? `, ${fmtDate(d.filed, { year: true })}` : ""}: page ${d.page} of ${d.pages}` : "Filing page"}</h1>
+      <h1 id="fp840-h" className="ui-title">{d ? `${d.document}${d.filed ? `, ${fmtDate(d.filed, { year: true })}` : ""}: page ${d.page} of ${d.pages}` : "Filing page"}</h1>
       {q.isLoading && <p className="fp840-note">Reading the page…</p>}
       {q.isError && <p className="fp840-note" role="status">FinLit no longer keeps this filing, or the page does not exist. Filings are kept for about 8 quarters.</p>}
       {d && <>
