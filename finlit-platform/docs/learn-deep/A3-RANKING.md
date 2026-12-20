@@ -19,17 +19,17 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 13 | odd | `A-I-healthcare--pharmaceuticals-biotechnology` | Pharmaceuticals & Biotechnology | industry | 233 | 32,89,356 | deep |
 | 14 | even | `A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals` | Pharmaceuticals | sub | 222 | 32,27,171 | deep |
 | 15 | odd | `A-M-energy` | Energy | macro | 68 | 32,00,794 |  |
-| 16 | even | `A-S-oil-gas-consumable-fuels` | Oil, Gas & Consumable Fuels | sector | 68 | 32,00,794 |  |
+| 16 | even | `A-S-oil-gas-consumable-fuels` | Oil, Gas & Consumable Fuels | sector | 68 | 32,00,794 | deep |
 | 17 | odd | `A-M-information-technology` | Information Technology | macro | 308 | 31,03,702 |  |
-| 18 | even | `A-S-information-technology` | Information Technology | sector | 308 | 31,03,702 |  |
+| 18 | even | `A-S-information-technology` | Information Technology | sector | 308 | 31,03,702 | deep |
 | 19 | odd | `A-M-telecommunication` | Telecommunication | macro | 46 | 29,99,321 |  |
-| 20 | even | `A-S-telecommunication` | Telecommunication | sector | 46 | 29,99,321 |  |
+| 20 | even | `A-S-telecommunication` | Telecommunication | sector | 46 | 29,99,321 | deep |
 | 21 | odd | `A-I-telecommunication--telecom-services` | Telecom - Services | industry | 29 | 29,25,045 |  |
 | 22 | even | `A-I-information-technology--it-software` | IT - Software | industry | 162 | 27,82,955 | deep |
 | 23 | odd | `A-B-telecommunication--telecom-services--telecom-cellular-fixed-line-services` | Telecom - Cellular & Fixed line services | sub | 10 | 27,75,228 |  |
-| 24 | even | `A-M-fast-moving-consumer-goods` | Fast Moving Consumer Goods | macro | 431 | 27,10,844 |  |
+| 24 | even | `A-M-fast-moving-consumer-goods` | Fast Moving Consumer Goods | macro | 431 | 27,10,844 | deep |
 | 25 | odd | `A-S-fast-moving-consumer-goods` | Fast Moving Consumer Goods | sector | 431 | 27,10,844 |  |
-| 26 | even | `A-B-information-technology--it-software--computers-software-consulting` | Computers - Software & Consulting | sub | 105 | 26,69,796 |  |
+| 26 | even | `A-B-information-technology--it-software--computers-software-consulting` | Computers - Software & Consulting | sub | 105 | 26,69,796 | deep |
 | 27 | odd | `A-I-oil-gas-consumable-fuels--petroleum-products` | Petroleum Products | industry | 24 | 21,82,665 |  |
 | 28 | even | `A-S-metals-mining` | Metals & Mining | sector | 103 | 21,71,776 |  |
 | 29 | odd | `A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing` | Refineries & Marketing | sub | 14 | 21,46,453 |  |

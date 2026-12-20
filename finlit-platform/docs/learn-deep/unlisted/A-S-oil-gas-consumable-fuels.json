@@ -1,0 +1,754 @@
+{
+ "doc_id": "A-S-oil-gas-consumable-fuels",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "nayara",
+   "name": "Nayara Energy Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs the Vadinar refinery in Gujarat and a chain of fuel stations; a private refiner and fuel retailer not listed on the exchanges.",
+   "aliases": [
+    "Nayara Energy",
+    "Nayara",
+    "NEL"
+   ],
+   "site": null
+  },
+  {
+   "key": "hmel",
+   "name": "HPCL-Mittal Energy Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "private"
+   ],
+   "parent": "Hindustan Petroleum Corporation (a joint venture with Mittal Energy Investments)",
+   "what": "Runs the Guru Gobind Singh refinery at Bathinda in Punjab and its petrochemical plants; a joint venture of Hindustan Petroleum and Mittal Energy Investments.",
+   "aliases": [
+    "HPCL-Mittal Energy",
+    "HMEL"
+   ],
+   "site": "hmel.in"
+  },
+  {
+   "key": "nrl",
+   "name": "Numaligarh Refinery Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Oil India Limited",
+   "what": "Runs the Numaligarh refinery in Assam; a government-owned refiner in the Oil India group.",
+   "aliases": [
+    "Numaligarh Refinery",
+    "NRL"
+   ],
+   "site": "nrl.co.in"
+  },
+  {
+   "key": "hrrl",
+   "name": "HPCL Rajasthan Refinery Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Hindustan Petroleum Corporation (a joint venture with the Government of Rajasthan)",
+   "what": "Runs the new refinery at Pachpadra in Rajasthan, commissioned in FY27; a joint venture of Hindustan Petroleum and the Government of Rajasthan.",
+   "aliases": [
+    "HPCL Rajasthan Refinery",
+    "HRRL"
+   ],
+   "site": null
+  },
+  {
+   "key": "rbml",
+   "name": "Reliance BP Mobility Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Reliance Industries Limited (a joint venture with bp)",
+   "what": "Sells fuels through the Jio-bp fuel stations; a joint venture of Reliance Industries and bp.",
+   "aliases": [
+    "Reliance BP Mobility",
+    "RBML",
+    "Jio-bp"
+   ],
+   "site": null
+  },
+  {
+   "key": "shell_india",
+   "name": "Shell Energy India Private Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Shell plc (United Kingdom)",
+   "what": "Runs the Hazira LNG import terminal in Gujarat; Shell's Indian gas company.",
+   "aliases": [
+    "Shell Energy India",
+    "Shell India",
+    "Shell"
+   ],
+   "site": null
+  },
+  {
+   "key": "konkan_lng",
+   "name": "Konkan LNG Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "GAIL (India) Limited",
+   "what": "Runs the Dabhol LNG import terminal in Maharashtra; in the GAIL group.",
+   "aliases": [
+    "Konkan LNG"
+   ],
+   "site": null
+  },
+  {
+   "key": "adani_total_pvt",
+   "name": "Adani Total Private Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "ownership": [
+    "private"
+   ],
+   "parent": "the Adani group and TotalEnergies",
+   "what": "Runs the Dhamra LNG import terminal in Odisha; a venture of the Adani group and TotalEnergies.",
+   "aliases": [
+    "Adani Total Private"
+   ],
+   "site": null
+  },
+  {
+   "key": "ioc_lng",
+   "name": "Indian Oil LNG Private Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Indian Oil Corporation (a joint venture)",
+   "what": "Runs the Ennore LNG import terminal in Tamil Nadu; a joint venture led by Indian Oil.",
+   "aliases": [
+    "Indian Oil LNG"
+   ],
+   "site": null
+  },
+  {
+   "key": "gspc_lng",
+   "name": "GSPC LNG Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Gujarat State Petroleum Corporation",
+   "what": "Runs the Mundra LNG import terminal in Gujarat; in the Gujarat government's GSPC group.",
+   "aliases": [
+    "GSPC LNG"
+   ],
+   "site": null
+  },
+  {
+   "key": "hpcl_lng",
+   "name": "HPCL LNG Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LNG Supplier",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Hindustan Petroleum Corporation",
+   "what": "Runs the Chhara LNG import terminal in Gujarat; Hindustan Petroleum's LNG company.",
+   "aliases": [
+    "HPCL LNG"
+   ],
+   "site": null
+  },
+  {
+   "key": "ovl",
+   "name": "ONGC Videsh Limited",
+   "cin": null,
+   "basic_industry": "Oil Exploration & Production",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Oil and Natural Gas Corporation",
+   "what": "Holds and runs ONGC's oil and gas fields outside India; a wholly owned ONGC company.",
+   "aliases": [
+    "ONGC Videsh",
+    "OVL"
+   ],
+   "site": null
+  },
+  {
+   "key": "sccl",
+   "name": "The Singareni Collieries Company Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government"
+   ],
+   "parent": "the Government of Telangana and the Government of India",
+   "what": "Mines coal in Telangana and is the main source of coal for southern India; owned by the Telangana government and the Government of India.",
+   "aliases": [
+    "Singareni Collieries",
+    "SCCL",
+    "Singareni"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "nayara",
+   "measure": "refining_capacity",
+   "label": "Installed refining capacity at Vadinar, 1 Apr 2026 (PPAC, Installed Refinery Capacity), read 20 Dec 2026 11:25 IST",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 20000,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "NAYARA ENERGY LIMITED NEL, Vadinar GUJARAT 20000"
+  },
+  {
+   "company": "nayara",
+   "measure": "crude_processed",
+   "label": "Crude oil processed, FY26 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 18.9,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "24 NEL-Vadinar (2006) 20.0 20.5 18.9 1.5 1.3 1.7 11.0 8.0 9.3"
+  },
+  {
+   "company": "nayara",
+   "measure": "crude_processed_ytd",
+   "label": "Crude oil processed, Apr–Oct 2026 (provisional) (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 9.3,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "24 NEL-Vadinar (2006) 20.0 20.5 18.9 1.5 1.3 1.7 11.0 8.0 9.3"
+  },
+  {
+   "company": "nayara",
+   "measure": "retail_outlets",
+   "label": "Retail outlets (fuel stations), 1 Nov 2026 (provisional) (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 7109,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140"
+  },
+  {
+   "company": "hmel",
+   "measure": "refining_capacity",
+   "label": "Installed refining capacity at Bathinda, 1 Apr 2026 (PPAC, Installed Refinery Capacity), read 20 Dec 2026 11:25 IST",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 11300,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "HPCL–MITTAL ENERGY LIMITED HMEL, GGSR PUNJAB 11300"
+  },
+  {
+   "company": "hmel",
+   "measure": "crude_processed",
+   "label": "Crude oil processed, FY26 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 11.7,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "20 HMEL-Bathinda (2012) 11.3 13.0 11.7 1.1 1.0 1.1 7.3 6.6 7.9"
+  },
+  {
+   "company": "hmel",
+   "measure": "crude_processed_ytd",
+   "label": "Crude oil processed, Apr–Oct 2026 (provisional) (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 7.9,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "20 HMEL-Bathinda (2012) 11.3 13.0 11.7 1.1 1.0 1.1 7.3 6.6 7.9"
+  },
+  {
+   "company": "nrl",
+   "measure": "refining_capacity",
+   "label": "Installed refining capacity at Numaligarh, 1 Apr 2026 (PPAC, Installed Refinery Capacity), read 20 Dec 2026 11:25 IST",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 3000,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "NUMALIGARH REFINERY LIMITED NRL, Numaligarh ASSAM 3000"
+  },
+  {
+   "company": "nrl",
+   "measure": "crude_processed",
+   "label": "Crude oil processed, FY26 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3.1,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 15,
+   "quote": "15 Numaligarh (1999) 3.0 3.1 3.1 0.2 0.3 0.3 1.7 1.8 1.9"
+  },
+  {
+   "company": "nrl",
+   "measure": "crude_processed_ytd",
+   "label": "Crude oil processed, Apr–Oct 2026 (provisional) (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 1.9,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 15,
+   "quote": "15 Numaligarh (1999) 3.0 3.1 3.1 0.2 0.3 0.3 1.7 1.8 1.9"
+  },
+  {
+   "company": "nrl",
+   "measure": "capex",
+   "label": "Capital expenditure, FY26 (includes investment in joint ventures and subsidiaries) (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8317,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "Numaligarh Refinery Ltd (NRL) 8,585 9,038 8,317 7,500 3,825"
+  },
+  {
+   "company": "hrrl",
+   "measure": "refining_capacity",
+   "label": "Installed refining capacity at Pachpadra, 1 Apr 2026 (PPAC, Installed Refinery Capacity), read 20 Dec 2026 11:25 IST",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 9000,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "HPCL RAJASTHAN REFINERY LIMITED HRRL, Pachpadra RAJASTHAN 9000"
+  },
+  {
+   "company": "hrrl",
+   "measure": "crude_processed_ytd",
+   "label": "Crude oil processed, Apr–Oct 2026 (provisional; commissioned in FY27) (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 1.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "21 HRRL-Pachpadra (2026)* 9.0 0.0 - 0.4 0.0 - 1.0"
+  },
+  {
+   "company": "rbml",
+   "measure": "retail_outlets",
+   "label": "Retail outlets of RIL/RBML/RSIL (Jio-bp), 1 Nov 2026 (provisional) (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 2305,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140"
+  },
+  {
+   "company": "shell_india",
+   "measure": "lng_capacity",
+   "label": "Hazira LNG terminal capacity, 1 Nov 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 6,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Hazira Shell Energy India Pvt. Ltd. 6 43.8"
+  },
+  {
+   "company": "shell_india",
+   "measure": "lng_utilisation",
+   "label": "Hazira LNG terminal capacity utilisation, Apr–Oct 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 43.8,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Hazira Shell Energy India Pvt. Ltd. 6 43.8"
+  },
+  {
+   "company": "konkan_lng",
+   "measure": "lng_capacity",
+   "label": "Dabhol LNG terminal capacity, 1 Nov 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 5,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Dabhol Konkan LNG Limited 5 47.9"
+  },
+  {
+   "company": "konkan_lng",
+   "measure": "lng_utilisation",
+   "label": "Dabhol LNG terminal capacity utilisation, Apr–Oct 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 47.9,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Dabhol Konkan LNG Limited 5 47.9"
+  },
+  {
+   "company": "adani_total_pvt",
+   "measure": "lng_capacity",
+   "label": "Dhamra LNG terminal capacity, 1 Nov 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 5,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Dhamra Adani Total Private Limited 5 46.0"
+  },
+  {
+   "company": "adani_total_pvt",
+   "measure": "lng_utilisation",
+   "label": "Dhamra LNG terminal capacity utilisation, Apr–Oct 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 46.0,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Dhamra Adani Total Private Limited 5 46.0"
+  },
+  {
+   "company": "ioc_lng",
+   "measure": "lng_capacity",
+   "label": "Ennore LNG terminal capacity, 1 Nov 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 5,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Ennore Indian Oil LNG Pvt Ltd 5 26.2"
+  },
+  {
+   "company": "ioc_lng",
+   "measure": "lng_utilisation",
+   "label": "Ennore LNG terminal capacity utilisation, Apr–Oct 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 26.2,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Ennore Indian Oil LNG Pvt Ltd 5 26.2"
+  },
+  {
+   "company": "gspc_lng",
+   "measure": "lng_capacity",
+   "label": "Mundra LNG terminal capacity, 1 Nov 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 5,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Mundra GSPC LNG Limited 5 25.4"
+  },
+  {
+   "company": "gspc_lng",
+   "measure": "lng_utilisation",
+   "label": "Mundra LNG terminal capacity utilisation, Apr–Oct 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 25.4,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Mundra GSPC LNG Limited 5 25.4"
+  },
+  {
+   "company": "hpcl_lng",
+   "measure": "lng_capacity",
+   "label": "Chhara LNG terminal capacity, 1 Nov 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "period_end": "2026-11-01",
+   "value": 5,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Chhara HPCL LNG Limited 5 5.3"
+  },
+  {
+   "company": "hpcl_lng",
+   "measure": "lng_utilisation",
+   "label": "Chhara LNG terminal capacity utilisation, Apr–Oct 2026 (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 5.3,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Chhara HPCL LNG Limited 5 5.3"
+  },
+  {
+   "company": "ovl",
+   "measure": "capex",
+   "label": "Capital expenditure, FY26 (includes investment in joint ventures and subsidiaries) (PPAC, Snapshot of India's Oil & Gas data, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 5387,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "ONGC Videsh Ltd (OVL) 3,262 5,023 5,387 7,265 5,775"
+  },
+  {
+   "company": "sccl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (Ministry of Coal, Production and Supplies), read 20 Dec 2026 11:25 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 69.01,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/major-statistics/production-and-supplies",
+   "page": null,
+   "quote": "SCCL production of coal during 2024-25 was 69.01 MT with a positive growth of 2.8%"
+  },
+  {
+   "company": "sccl",
+   "measure": "coal_production_prev",
+   "label": "Coal production, FY24 (Ministry of Coal, Production and Supplies), read 20 Dec 2026 11:25 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 70.02,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/major-statistics/production-and-supplies",
+   "page": null,
+   "quote": "The company produced 70.02 million tonnes of coal during 2023-24 as against 67.14 MT during the same period of previous year."
+  }
+ ],
+ "totals": [
+  {
+   "measure": "refining_capacity_all_india",
+   "label": "All-India installed refining capacity, 1 Apr 2026 (PPAC, Installed Refinery Capacity), read 20 Dec 2026 11:25 IST",
+   "period": "1 Apr 2026",
+   "value": 267116,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "NAYARA ENERGY LIMITED NEL, Vadinar GUJARAT 20000 ALL INDIA TOTAL 267116"
+  },
+  {
+   "measure": "crude_processed_all_india",
+   "label": "Crude oil processed by all Indian refineries, FY26 (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "value": 272.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "All India (MMT) 267.1 268.6 272.0 22.5 22.2 24.1 156.6 155.3 160.0"
+  },
+  {
+   "measure": "crude_processed_all_india_ytd",
+   "label": "Crude oil processed by all Indian refineries, Apr–Oct 2026, provisional (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "value": 160.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "All India (MMT) 267.1 268.6 272.0 22.5 22.2 24.1 156.6 155.3 160.0"
+  },
+  {
+   "measure": "crude_processed_all_india_ytd_prev",
+   "label": "Crude oil processed by all Indian refineries, Apr–Oct 2025, provisional (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2025",
+   "value": 156.6,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 16,
+   "quote": "All India (MMT) 267.1 268.6 272.0 22.5 22.2 24.1 156.6 155.3 160.0"
+  },
+  {
+   "measure": "crude_production_india",
+   "label": "Indigenous crude oil and condensate production, FY26 (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "value": 28.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total Crude Oil & Condensate 28.7 28.0 2.3 2.3 16.5 15.9"
+  },
+  {
+   "measure": "crude_production_india_ytd",
+   "label": "Indigenous crude oil and condensate production, Apr–Oct 2026, provisional (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2026",
+   "value": 15.9,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total Crude Oil & Condensate 28.7 28.0 2.3 2.3 16.5 15.9"
+  },
+  {
+   "measure": "crude_production_india_ytd_prev",
+   "label": "Indigenous crude oil and condensate production, Apr–Oct 2025, provisional (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "Apr–Oct 2025",
+   "value": 16.5,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total Crude Oil & Condensate 28.7 28.0 2.3 2.3 16.5 15.9"
+  },
+  {
+   "measure": "overseas_production_indian_cos",
+   "label": "Overseas oil and gas production by Indian companies, FY26 (PPAC Snapshot, Nov 2026; source ONGC Videsh, GAIL, OIL, IOCL, HPCL and BPRL), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "value": 19.2,
+   "unit": "million tonnes of oil equivalent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Overseas production (MMTOE) 20.2 19.2 1.6 1.6 11.3 11.1"
+  },
+  {
+   "measure": "domestic_production_oil_gas",
+   "label": "Domestic oil and gas production, FY26 (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "value": 62.7,
+   "unit": "million tonnes of oil equivalent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total domestic production (MMTOE) 64.8 62.7 5.3 5.0 37.1 35.5"
+  },
+  {
+   "measure": "retail_outlets_all_india",
+   "label": "Retail outlets (fuel stations) of all companies, 1 Nov 2026, provisional (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "value": 104140,
+   "unit": "outlets",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 25,
+   "quote": "Retail Outlets (total) (Nos.),^ 43,242 25,589 25,265 2,305 7,109 338 292 1,04,140"
+  },
+  {
+   "measure": "lng_capacity_all_india",
+   "label": "LNG import terminal capacity, 1 Nov 2026 (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "1 Nov 2026",
+   "value": 58.5,
+   "unit": "million tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 33,
+   "quote": "Total Capacity 58.5"
+  },
+  {
+   "measure": "capex_psu_oil_companies",
+   "label": "Capital expenditure of PSU oil companies (ONGC, ONGC Videsh, Oil India, GAIL, IOCL, BPCL, HPCL, MRPL, CPCL, NRL, Balmer Lawrie, EIL), FY26, provisional, includes investment in joint ventures and subsidiaries (PPAC Snapshot, Nov 2026), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "value": 136721,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "Total 1,27,908 1,62,537 1,36,721 1,33,823 75,278"
+  },
+  {
+   "measure": "coal_production_all_india",
+   "label": "All-India coal production, FY25 (Ministry of Coal, Production and Supplies), read 20 Dec 2026 11:25 IST",
+   "period": "FY25",
+   "value": 1047.523,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/major-statistics/production-and-supplies",
+   "page": null,
+   "quote": "The all India Production of coal during 2024-25 was 1047.523 MT with a positive growth of 4.98%."
+  },
+  {
+   "measure": "coal_imports_all_india",
+   "label": "Total coal imports, FY26 (Ministry of Coal, Production and Supplies), read 20 Dec 2026 11:25 IST",
+   "period": "FY26",
+   "value": 246.37,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/major-statistics/production-and-supplies",
+   "page": null,
+   "quote": "Total Coal Import 208.93 237.67 264.53 243.63 246.37 122.38"
+  }
+ ]
+}
