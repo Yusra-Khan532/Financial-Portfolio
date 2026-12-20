@@ -48,6 +48,7 @@ REASONS = {
     "unfit": "the summary was not a short stance twice",
     "after_words": "the engine failed after its first words",
     "no_key": "no engine has an API key",
+    "local_mode": "outside AI is switched off for this feature (local mode)",
     "withdrawn": "the answer read like advice and was withdrawn",
     "withheld": "a Global Desk answer failed the desk's wording check",
     "allowance_used": "the month's questions were used up",

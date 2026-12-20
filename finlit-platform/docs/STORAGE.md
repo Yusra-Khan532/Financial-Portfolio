@@ -58,6 +58,14 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `company_kpis` (migration 253): industry KPIs by company, period and measure; from filings (with document, page and quote) and from the yearly statements (cash flow, capex, net debt of every company) | new table; measured on a local copy filled to full coverage (510 companies of the five industries with six years of quarters and 12 measures each, plus 5,000 companies with 8 years of the three statement measures: 266,880 rows): 82 MB with its indexes. The statement rows are written afresh once a day (about 120,000 rows replaced; autovacuum reclaims the old ones) | the database | `DROP TABLE company_kpis` (the filing values are read again by the job, at its daily cap; the statement rows are made again the same day) |
 | `doc_kpi_reads` (migration 253): one row a document read for its KPIs (status, why values were dropped, cost) | new table, a few hundred bytes a document (at most the kept documents of the five industries) | the database | `DROP TABLE doc_kpi_reads` (every document would be read again) |
+**18 Dec 2026, task #794** (FinLit AI plan F2: one new table and one switch row, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Table `ai_feature_modes` (migration `286_ai_feature_modes.sql`): one row per AI feature whose mode was set in the Console (outside / local / off) | new table, at most about 21 rows | the database | `DROP TABLE ai_feature_modes` (every feature then runs outside, as before) |
+| `feature_flags` row `ai_outside` (on) | new row; off forces every AI feature to local | the database | `DELETE FROM feature_flags WHERE name = 'ai_outside'` (read as on) |
+| `ask:drill:last` / `ask:drill:<day>` gain `correct` and `outsideCallsRefused` | a few more numbers in existing JSON | Redis | none needed |
+
 **18 Dec 2026, task #771** (FinLit AI plan B7, never a dead end: new Redis keys only, no table, no migration, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
