@@ -32,7 +32,6 @@ log = logging.getLogger("finlit.kpireg")
 QUARTERS = 5
 KINDS = (R.RESULTS, R.DECK, R.CALL, "Investor day")
 KIND_RANK = {R.RESULTS: 0, R.DECK: 1, "Investor day": 2, R.CALL: 3}
-WINDOW_DAYS = 120          # a quarter's documents: filed after its end and within this many days
 
 
 # ---------------------------------------------------------------------------------------------------- quarters (pure)
@@ -47,6 +46,12 @@ def quarter_end_on_or_before(d: date) -> date:
 def due_by(end: date) -> date:
     """The last day for a quarter's results: 45 days after a quarter, 60 after the year's last (31 March). Pure."""
     return end + timedelta(days=60 if end.month == 3 else 45)
+
+
+def reports_on(filed: date) -> date:
+    """The quarter a results filing, presentation or call of that day reports on: the last quarter ended before it (filed 18 Oct 2026 -> 30 Sep
+    2026; filed 20 May 2026 -> 31 Mar 2026). Each document belongs to one quarter only. Pure."""
+    return quarter_end_on_or_before(filed - timedelta(days=1))
 
 
 def quarter_label(end: date) -> str:
@@ -120,19 +125,36 @@ def pick(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[s
     return out
 
 
+def _indian(n: float, dec: int = 0) -> str:
+    """Indian grouping: 2,60,876; 1,23,45,678.5. Pure."""
+    neg = n < 0
+    whole, _, frac = f"{abs(n):.{dec}f}".partition(".")
+    head, tail = whole[:-3], whole[-3:]
+    while len(head) > 2:
+        tail = head[-2:] + "," + tail
+        head = head[:-2]
+    body = (head + "," + tail if head else tail) + ("." + frac.rstrip("0") if frac and frac.rstrip("0") else "")
+    return ("-" if neg else "") + body
+
+
 def value_text(value: float, unit: str) -> str:
-    """The figure in the house format, so a card never formats it again: "1.24%", "-0.12%", "2,60,876 Cr". Pure."""
+    """The figure in the house format, so a card never formats it again: "1.24%", "₹2,60,876 Cr", "US$ 1,520 mn", "3,42,000", "₹5,320/t". Pure."""
+    v = float(value)
     if unit == "%":
-        return f"{float(value):.2f}".rstrip("0").rstrip(".") + "%"
+        return f"{v:.2f}".rstrip("0").rstrip(".") + "%"
     if unit == "cr":
-        n = round(float(value))
-        s = str(abs(n))
-        head, tail = s[:-3], s[-3:]
-        while len(head) > 2:
-            tail = head[-2:] + "," + tail
-            head = head[:-2]
-        return ("-" if n < 0 else "") + "₹" + (head + "," + tail if head else tail) + " Cr"
-    return f"{float(value):g} {unit}".strip()
+        return ("-₹" if v < 0 else "₹") + _indian(abs(v)) + " Cr"
+    if unit == "usd_mn":
+        return f"US$ {_indian(v, 1)} mn"
+    if unit in ("count", "units"):
+        return _indian(v)
+    if unit in ("mt", "mtpa"):
+        return f"{v:.2f}".rstrip("0").rstrip(".") + (" MTPA" if unit == "mtpa" else " mn t")
+    if unit == "rs_t":
+        return f"₹{_indian(v)}/t"
+    if unit == "rs":
+        return f"₹{_indian(v)}"
+    return f"{v:g} {unit}".strip()
 
 
 def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "") -> Dict[str, Any]:
@@ -152,7 +174,7 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
     """The per-company KPI table and its coverage. Pure: tested."""
     titles = titles or {}
     chosen = pick(values)
-    seen = [v["period_end"] for v in values] + [quarter_end_on_or_before(d["filed"] - timedelta(days=1)) for d in docs if d.get("filed")]
+    seen = [v["period_end"] for v in values] + [reports_on(d["filed"]) for d in docs if d.get("filed")]
     qs = quarters(today, max(seen) if seen else None)
     by_doc: Dict[str, List[Dict[str, Any]]] = {}
     for d in docs:
@@ -173,7 +195,7 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                     per_kpi[k.id]["filled"] += 1
                     lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name)})
                     continue
-                window = [d for d in by_doc.get(sym, []) if d.get("filed") and end < d["filed"] <= end + timedelta(days=WINDOW_DAYS)]
+                window = [d for d in by_doc.get(sym, []) if d.get("filed") and reports_on(d["filed"]) == end]
                 r = reason(k, name, end, today, window, read)
                 by_reason[r["reason"]] = by_reason.get(r["reason"], 0) + 1
                 lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None, "status": "not_filed", **r})
@@ -244,7 +266,7 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
     ind = R.for_classification(c["industry"], c["basic_industry"]) if c else None
     if ind is None:
         return {"symbol": symbol, "industry": None,
-                "why": "FinLit's KPI registry does not cover this company's industry yet (banks first; the other industries follow, "
+                "why": "FinLit's KPI registry does not cover this company's industry yet (the industries follow one by one, "
                        "UPGRADE-PLAN.md L1a)."}
     level, nse = ind.levels[0]
     body = await industry_table(conn, ind, level, nse, today, symbols=[symbol])
