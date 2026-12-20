@@ -33,6 +33,7 @@ const ZOOM = [
   "components/academy/PayoffWidget.tsx",   // Learn > F&O Academy: the payoff diagram of each structure at expiry
   "components/academy/GreeksExplorer.tsx", // Learn > F&O Academy: the Greeks explorer (Black-Scholes, across prices and days left)
   "components/AskChart.tsx",   // FinLit AI: the charts under an answer, drawn from the figures it read (task #779)
+  "learn/ReportCharts.tsx",    // FinLit Learn: a deep report's charts (task #890); the share bars carry the arrow, the others are AskChart's
   // company page
   "charts/MiniBars.tsx", "charts/PriceChart.tsx", "charts/IntradayChart.tsx", "charts/FinChart.tsx", "charts/LineChart.tsx", "charts/RoeLines.tsx", "charts/Waterfall.tsx", "charts/Radar.tsx", "charts/ScenarioChart.tsx",
   "stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/MoreCharts.tsx", "stock/SegmentMix.tsx", "stock/ProfitReality.tsx", "stock/RevenueCash.tsx",
