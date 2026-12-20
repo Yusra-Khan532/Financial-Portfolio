@@ -420,6 +420,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "mf-flags": "database: one transaction over tables already held, in memory; the 5-year back-test reads the same month-end NAVs again",
     "fund-checks": "fixed: AMFI's NAV file once, then one transaction over tables already held (task #656 F); every live scheme and ETF once",
     "backtest-leadership": "database: quarterly, stored weekly prices only",
+    "ai-cost-rollup": "database: one grouped INSERT over 3 days of ai_cost_log (an index on day); measured under a second on the test database",
     "ai-coverage": "database: four small grouped queries (job runs, Learn sections, What changed lines, Postgres's own row estimates); measured under a second",
     "rebuild-metrics": "database: only the companies still missing their screener values (--only-missing)",
     "universe": "fixed: one provider list, Sundays only",
@@ -735,6 +736,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "meaning and its checked article made, and one line per company and quarter written in its industry's Learn \"What changed\" with "
                  "FinLit's own figures for that quarter; outside market hours and the sector job's hours; the time of each step kept per filing "
                  "(/api/jobs/filing-day)"),
+        # FinLit AI plan F0 (task #780): every outside AI call is a row of ai_cost_log (ai/ledger.py); this sums the last 3 days per feature into
+        # ai_cost_daily for Console > FinLit AI, "Outside AI by feature". One grouped INSERT, database only.
+        Job("ai-cost-rollup", ("ai-cost-rollup",), cls="light", priority=73, max_runtime_min=5, weight_mb=100, stall_min=4, interval_min=60,
+            sla=Sla("hours", 30), catchup=True, max_attempts=3,
+            what="Outside AI by feature (plan F0, ai/ledger.py): the last 3 days of ai_cost_log summed per day, feature, provider and model into "
+                 "ai_cost_daily (calls, failed calls, text sent and received, cost, seconds), read by Console > FinLit AI; hourly, one grouped query"),
         # FinLit AI plan A8 (task #823): every data family FinLit holds, checked three ways (FinLit AI reads it, a document carries it, it is fresh), stored
         # once a month so the change is visible; the AI scorecard shows the same table live. Database only, under a second.
         Job("ai-coverage", ("ai-coverage",), cls="light", priority=72, max_runtime_min=5, weight_mb=120, stall_min=4,
@@ -783,7 +790,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "per tonne; constant-currency growth, attrition; US revenue, R&D; volumes by segment, EV share), every value's quote checked on its "
                  "page and its figure found there; within a daily cap (DOC_KPIS_PER_DAY, DOC_KPIS_USD_PER_DAY); without the Anthropic key only "
                  "the statement rows; resumable"),
-        Job("kpi-registry", ("kpi-registry", "--max-minutes", "10", "--limit", "200"), cls="light", priority=63, max_runtime_min=15, weight_mb=120,
+        Job("kpi-registry", ("kpi-registry", "--max-minutes", "10", "--limit", "200"), cls="light", priority=63, max_runtime_min=15, weight_mb=180,
             stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="kpi-registry", min_gap_min=30,
             what="The Industry KPI registry's rule readers (task #887, docs/finlit-ai/UPGRADE-PLAN.md L1a): each kept results filing of a bank "
                  "read by rules, no model, for the analytical ratios SEBI's format makes every bank print (capital adequacy, CET1, gross and net "
