@@ -7,7 +7,7 @@ import { SECOND } from "../lib/questionBank";
 import { answerCompany, generalAnswer, matchQuestion, searchListed, type Match } from "../lib/askAnswers";
 import { apiGet, type SearchIndex } from "../lib/api";
 import type { Quotes } from "../lib/globalSearch";
-import { AskRefused, DEPTHS, INTERRUPTED, TIMED_OUT, aboutPinned, askAi, disclaimerFor, isDepth, type AnswerDepth, pagesFor, safeFigures, safePages, safeRelation, safeSince, safeSubject, useAskQuota, type AskRelationTag, type AskSinceData, type AskSubject, type AskTurn } from "../lib/askAi";
+import { AskRefused, DEPTHS, EMPTY_ANSWER, aboutPinned, askAi, canRetry, fallbackLabel, disclaimerFor, isDepth, type AnswerDepth, pagesFor, safeFigures, safePages, safeRelation, safeSince, safeSubject, useAskQuota, type AskRelationTag, type AskSinceData, type AskSubject, type AskTurn } from "../lib/askAi";
 import { AskSince } from "./AskSince";   // task #349 PR 3: "since you last asked"
 import { AskRelation } from "./AskRelation";   // task #349 PR 4: holdings-aware answers
 import { AskFigureCheck, safeFigureCheck, type FigureCheck } from "./AskFigureCheck";   // task #762: every figure checked
@@ -339,10 +339,10 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setBusy(true);
     const ctl = new AbortController();
     run.current = ctl; setStreaming(true);
-    let words = "", about: AskSubject | null = null, done = false;   // task #628: what was written, about what, to follow a refusal with key figures
+    let words = "", about: AskSubject | null = null, done = false, facts = false;   // task #628: what was written, about what, to follow a refusal with key figures
     try {
       await askAi(q, pairs, company, (e) => {
-        if (e.type === "text") words += e.text; else if (e.type === "replace") words = e.text; else if (e.type === "done") done = true;
+        if (e.type === "text") words += e.text; else if (e.type === "replace") words = e.text; else if (e.type === "done") { done = true; facts = e.facts === true; }
         if (e.type === "meta") { const s = safeSubject(e.subject); about = s; if (s) patch((m) => ({ ...m, subject: s })); }   // task #349 fix C
         else if (e.type === "status") patch((m) => ({ ...m, ai: { ...m.ai, status: e.text } }));
         // task #349 PR 3: what changed since the member last asked, shown above the words (it arrives before them)
@@ -353,22 +353,27 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
         // "" clears the words written before FinLit AI read more data (task #349): the bubble goes back to "Reading…"
         else if (e.type === "replace") patch((m) => ({ ...m, content: e.text, ai: { ...m.ai, status: e.text ? undefined : m.ai?.status || "Reading FinLit's data" } }));
         else if (e.type === "done") patch((m) => {
+          // task #771: a "done" with no words is never a blank bubble: it says so, and can be asked again
+          if (!m.content.trim()) return { ...m, content: EMPTY_ANSWER, ai: { error: true, retry: q } };
+          const fbLabel = fallbackLabel(e.fallback), upgrade = e.upgrade === true;
           const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), figureCheck = safeFigureCheck(e.figureCheck), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
-          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
+          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : fbLabel ? { label: fbLabel } : {}), ...(upgrade ? { plans: true } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
         else if (e.type === "action") { const a = safeAction(e); if (a) patch((m) => ({ ...m, action: a })); }      // task #775: a button, never done here
         else if (e.type === "clarify") { const c = safeClarify(e); if (c) patch((m) => ({ ...m, clarify: c })); }
-        else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
-          ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
+        else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text || EMPTY_ANSWER}` : e.text || EMPTY_ANSWER,
+          ai: { error: true, ...(canRetry(e.code) ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again; task #771: every error
       }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: pageForAsk(worldCtx, loc.pathname), clarified });   // task #614: the page asked from (Part 20: the world subject's page)
       const subj = about as AskSubject | null, sym = subj?.kind === "company" && subj.id ? subj.id : !subj ? company : null;
-      if (done && words.startsWith(WITHDRAWN_START) && sym) void keyFigures(sym, mine);
+      if (done && words.startsWith(WITHDRAWN_START) && sym && !facts) void keyFigures(sym, mine);   // task #771: not when the server added the facts
     } catch (err) {
       if (ctl.signal.aborted) patch((m) => ({ ...m, content: m.content ? `${m.content}\n\nYou stopped this answer.` : "You stopped this answer.", ai: { error: true, retry: q } }));
       else {
         const text = err instanceof AskRefused ? err.message : "FinLit AI could not be reached just now. Please try again.";
-        patch((m) => ({ ...m, content: text, ai: { error: true, plans: err instanceof AskRefused && err.code === "plan_required" } }));
+        const plans = err instanceof AskRefused && err.code === "plan_required";
+        // task #771 (gap 8): a refusal or a failed request can be asked again, except a plan the member does not have (that one links the plans)
+        patch((m) => ({ ...m, content: text || EMPTY_ANSWER, ai: { error: true, plans, ...(!plans && canRetry(err instanceof AskRefused ? err.code : undefined) ? { retry: q } : {}) } }));
       }
     } finally {
       if (run.current === ctl) { run.current = null; setStreaming(false); }

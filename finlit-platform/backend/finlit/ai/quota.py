@@ -13,8 +13,10 @@ back from every task but the brief until the morning brief has run inside the pr
 run by 09:00 IST, the window is over and the reserve is released for the rest of that provider day (D27 in docs/WORLD.md): holding it longer helps
 no brief and leaves calls unused.
 
-Counters are taken BEFORE the call (so two calls at once cannot both take the last one) and never given back once a request was sent: the provider
-counted it. If Redis cannot be reached the router still calls (the provider's own 429 then moves the call on) and says so in the log.
+Counters are taken BEFORE the call (so two calls at once cannot both take the last one) and are not given back once the provider ran the
+request (an answer, a timeout, a 5xx or a quota error: it may have counted it). One exception (task #798): a request the provider turned down
+before any model ran, HTTP 400, 401, 403 or 404 that is not a quota error (a retired model id, a bad key), gives its call back to the day and
+the minute (`give_back`), so a wrong setting cannot spend a provider's whole day without one answer (gemini-card, 18 Dec 2026: 20 of 20 on 404s). If Redis cannot be reached the router still calls (the provider's own 429 then moves the call on) and says so in the log.
 """
 from __future__ import annotations
 
@@ -212,6 +214,19 @@ class Quota:
         except Exception as e:      # Redis down: call anyway; the provider's own 429 moves the call on
             log.warning("ai quota: counters unavailable (%s); calling %s without them", type(e).__name__, row.get("id"))
             return True, "ok", "counters unavailable"
+
+    async def give_back(self, row: Mapping[str, Any], now: datetime) -> None:
+        """Return the call `take` counted, to the day and the minute: the provider turned the request down unread (see the module note)."""
+        try:
+            dk = self._day_key(row, now)
+            if int(_s(await self.redis.get(dk)) or 0) > 0:
+                await self.redis.decr(dk)
+            if int(row.get("minute_cap") or 0):
+                mk = self._min_key(row, now)
+                if int(_s(await self.redis.get(mk)) or 0) > 0:
+                    await self.redis.decr(mk)
+        except Exception:   # nosec B110 - a counter only; the provider's own limits still hold
+            pass
 
     # ------------------------------------------------------------------------------------------ after a call
     async def outcome(self, row: Mapping[str, Any], now: datetime, what: str) -> None:

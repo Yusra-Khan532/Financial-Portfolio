@@ -107,6 +107,9 @@ def stamp_of(data_date: Optional[str]) -> datetime:
         return datetime.now(timezone.utc)
 
 
+WRITE_LOCK = 7660640   # task #766: the advisory lock one docs writer holds at a time (pg_advisory_xact_lock)
+
+
 async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str, int]:
     now = stamp_of(data_date)
     docs = tree.doc_list()
@@ -137,9 +140,17 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
     from . import rewrites
     texts = await rewrites.overlay(conn)          # task #838 (plan C3): the published rewrites, laid over their sections below
     counts["rewritten"] = sum(len(v) for v in texts.values())
+    # task #766 (the team's comparison, point 7: the Banks Full report sent 15 of its 17 sections live): two processes writing the docs at once
+    # (a new website container at start and the nightly job, or two containers while a release rolls out) could each take a section's current
+    # row away, leaving it with none; and a section without a current row could never come back, since its next version was "1" again and that
+    # row already existed (ON CONFLICT DO NOTHING). Now one writer at a time (a lock held to the end of this transaction), and the next version
+    # is always past every version the section has ever had.
+    await conn.execute("SELECT pg_advisory_xact_lock($1)", WRITE_LOCK)
     for doc_id, view, doc, issues in await asyncio.to_thread(views, texts):
         current = {r["section_key"]: r for r in await conn.fetch(
             "SELECT * FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current", doc_id, view)}
+        latest = {r["section_key"]: r["v"] for r in await conn.fetch(
+            "SELECT section_key, max(version) AS v FROM doc_section WHERE doc_id = $1 AND view = $2 GROUP BY section_key", doc_id, view)}
         keys = []
         for no, s in enumerate(doc["sections"], 1):
             keys.append(s["key"])
@@ -148,7 +159,7 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
             row = current.get(s["key"])
             if row and _same(row, s, no):
                 continue
-            version = (row["version"] + 1) if row else 1
+            version = max(latest.get(s["key"]) or 0, row["version"] if row else 0) + 1
             if row:
                 await conn.execute("UPDATE doc_section SET is_current = false WHERE doc_id = $1 AND view = $2 AND section_key = $3 AND is_current", doc_id, view, s["key"])
             await conn.execute(
