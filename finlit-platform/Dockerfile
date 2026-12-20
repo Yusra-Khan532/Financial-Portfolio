@@ -25,6 +25,10 @@ RUN mkdir -p /models/sentiment && (python /tmp/export_sentiment_model.py /models
 # way and just as fail-soft: without it the world-cluster job uses its first two steps only (finlit/world/embed.py returns None).
 COPY backend/scripts/export_embed_model.py /tmp/export_embed_model.py
 RUN mkdir -p /models/embed && (python /tmp/export_embed_model.py /models/embed || (echo "embedding model export failed; shipping without it" && rm -f /models/embed/*))
+# Task #800 (FinLit AI F4 = B5): FinLit's own document re-ranker (cross-encoder/ms-marco-MiniLM-L6-v2, Apache-2.0, int8 ONNX, about 23 MB), made
+# the same way and just as fail-soft: without it the search keeps its fused order in local mode (finlit/ask/ownrank.py returns None).
+COPY backend/scripts/export_rerank_model.py /tmp/export_rerank_model.py
+RUN mkdir -p /models/rerank && (python /tmp/export_rerank_model.py /models/rerank || (echo "re-ranker model export failed; shipping without it" && rm -f /models/rerank/*))
 
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
@@ -44,6 +48,7 @@ COPY site-api/backend ./site-api/backend
 COPY --from=web /web/dist ./web
 COPY --from=sentiment /models/sentiment ./models/sentiment
 COPY --from=sentiment /models/embed ./models/embed
+COPY --from=sentiment /models/rerank ./models/rerank
 COPY deploy/start.sh deploy/scheduler.sh deploy/jobs.sh ./
 RUN chmod +x start.sh scheduler.sh jobs.sh && useradd --create-home finlit && chown -R finlit /app
 # task #326: the scores export folder; a new named volume mounted here takes this owner, so the job (user finlit) can write it

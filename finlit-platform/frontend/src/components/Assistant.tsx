@@ -7,10 +7,13 @@ import { SECOND } from "../lib/questionBank";
 import { answerCompany, generalAnswer, matchQuestion, searchListed, type Match } from "../lib/askAnswers";
 import { apiGet, type SearchIndex } from "../lib/api";
 import type { Quotes } from "../lib/globalSearch";
-import { AskRefused, DEPTHS, INTERRUPTED, TIMED_OUT, aboutPinned, askAi, disclaimerFor, isDepth, type AnswerDepth, pagesFor, safeFigures, safePages, safeRelation, safeSince, safeSubject, useAskQuota, type AskRelationTag, type AskSinceData, type AskSubject, type AskTurn } from "../lib/askAi";
+import { AnswerWords } from "./ReaderWords";
+import { AskRefused, DEPTHS, EMPTY_ANSWER, aboutPinned, askAi, canRetry, fallbackLabel, disclaimerFor, isDepth, type AnswerDepth, pagesFor, safeFigures, safePages, safeRelation, safeSince, safeSubject, useAskQuota, type AskRelationTag, type AskSinceData, type AskSubject, type AskTurn } from "../lib/askAi";
 import { AskSince } from "./AskSince";   // task #349 PR 3: "since you last asked"
 import { AskRelation } from "./AskRelation";   // task #349 PR 4: holdings-aware answers
 import { AskFigureCheck, safeFigureCheck, type FigureCheck } from "./AskFigureCheck";   // task #762: every figure checked
+import { AskChart } from "./AskChart";   // task #779 (D17): charts from the figures the answer read
+import { safeCharts, type AskChart as AnswerChart } from "../lib/askCharts";
 import { AskActionCard, AskClarifyChips } from "./AskActionCard";   // task #775 (D16): actions from chat and asking back
 import { isChatCommand, safeAction, safeClarify, type AskAction, type AskClarify } from "../lib/askActions";
 import { limitsFor } from "../lib/auth";
@@ -82,6 +85,8 @@ type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "no
   subject?: AskSubject;
   /** Global Desk Part 20: a pre-answered story question's label (the impact card's, where it quotes one) */
   tag?: string;
+  /** task #779 (D17): charts drawn from the figures this answer's own tools returned, with their source and date */
+  charts?: AnswerChart[];
   /** task #775 (D16): an action FinLit AI proposes, done only when the member presses its button; a clarifying question's one-tap choices */
   action?: AskAction; clarify?: AskClarify };
 type View = "home" | "segments" | "topic" | "company" | "chat" | "history" | "saved" | "funds" | "discovery";
@@ -339,10 +344,10 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setBusy(true);
     const ctl = new AbortController();
     run.current = ctl; setStreaming(true);
-    let words = "", about: AskSubject | null = null, done = false;   // task #628: what was written, about what, to follow a refusal with key figures
+    let words = "", about: AskSubject | null = null, done = false, facts = false;   // task #628: what was written, about what, to follow a refusal with key figures
     try {
       await askAi(q, pairs, company, (e) => {
-        if (e.type === "text") words += e.text; else if (e.type === "replace") words = e.text; else if (e.type === "done") done = true;
+        if (e.type === "text") words += e.text; else if (e.type === "replace") words = e.text; else if (e.type === "done") { done = true; facts = e.facts === true; }
         if (e.type === "meta") { const s = safeSubject(e.subject); about = s; if (s) patch((m) => ({ ...m, subject: s })); }   // task #349 fix C
         else if (e.type === "status") patch((m) => ({ ...m, ai: { ...m.ai, status: e.text } }));
         // task #349 PR 3: what changed since the member last asked, shown above the words (it arrives before them)
@@ -353,22 +358,28 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
         // "" clears the words written before FinLit AI read more data (task #349): the bubble goes back to "Reading…"
         else if (e.type === "replace") patch((m) => ({ ...m, content: e.text, ai: { ...m.ai, status: e.text ? undefined : m.ai?.status || "Reading FinLit's data" } }));
         else if (e.type === "done") patch((m) => {
+          // task #771: a "done" with no words is never a blank bubble: it says so, and can be asked again
+          if (!m.content.trim()) return { ...m, content: EMPTY_ANSWER, ai: { error: true, retry: q } };
+          const fbLabel = fallbackLabel(e.fallback), upgrade = e.upgrade === true;
           const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), figureCheck = safeFigureCheck(e.figureCheck), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
-          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
+          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : fbLabel ? { label: fbLabel } : {}), ...(upgrade ? { plans: true } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
+        else if (e.type === "charts") { const c = safeCharts(e); if (c.length) patch((m) => ({ ...m, charts: c })); }   // task #779
         else if (e.type === "action") { const a = safeAction(e); if (a) patch((m) => ({ ...m, action: a })); }      // task #775: a button, never done here
         else if (e.type === "clarify") { const c = safeClarify(e); if (c) patch((m) => ({ ...m, clarify: c })); }
-        else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
-          ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
+        else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text || EMPTY_ANSWER}` : e.text || EMPTY_ANSWER,
+          ai: { error: true, ...(canRetry(e.code) ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again; task #771: every error
       }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: pageForAsk(worldCtx, loc.pathname), clarified });   // task #614: the page asked from (Part 20: the world subject's page)
       const subj = about as AskSubject | null, sym = subj?.kind === "company" && subj.id ? subj.id : !subj ? company : null;
-      if (done && words.startsWith(WITHDRAWN_START) && sym) void keyFigures(sym, mine);
+      if (done && words.startsWith(WITHDRAWN_START) && sym && !facts) void keyFigures(sym, mine);   // task #771: not when the server added the facts
     } catch (err) {
       if (ctl.signal.aborted) patch((m) => ({ ...m, content: m.content ? `${m.content}\n\nYou stopped this answer.` : "You stopped this answer.", ai: { error: true, retry: q } }));
       else {
         const text = err instanceof AskRefused ? err.message : "FinLit AI could not be reached just now. Please try again.";
-        patch((m) => ({ ...m, content: text, ai: { error: true, plans: err instanceof AskRefused && err.code === "plan_required" } }));
+        const plans = err instanceof AskRefused && err.code === "plan_required";
+        // task #771 (gap 8): a refusal or a failed request can be asked again, except a plan the member does not have (that one links the plans)
+        patch((m) => ({ ...m, content: text || EMPTY_ANSWER, ai: { error: true, plans, ...(!plans && canRetry(err instanceof AskRefused ? err.code : undefined) ? { retry: q } : {}) } }));
       }
     } finally {
       if (run.current === ctl) { run.current = null; setStreaming(false); }
@@ -736,6 +747,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.role === "assistant" && m.ai && !m.ai.status && !m.ai.error && m.content && !(streaming && i === msgs.length - 1) && (() => {
                   const q = msgs.slice(0, i).reverse().find((x) => x.role === "user")?.content ?? "";   // task #366: copy and rate this answer
                   return <>{m.figureCheck && !m.ai.refusal && <AskFigureCheck check={m.figureCheck} onLeave={() => { if (!big) setOpen(false); }} />}
+                    {!m.ai.refusal && <AnswerWords text={m.content} />}{/* task #819 (D8): the words this answer uses, from FinLit's Glossary */}
                     {m.ai.level && m.ai.level !== "deep" && !m.ai.refusal && !busy && <p className="aif-deeper"><button type="button" onClick={() => goDeeper(q)}
                     title="Ask the same question again for a full analysis (uses one written answer)">Go deeper <Icon name="arrow" /></button></p>}
                     <AiFeedback surface="ask" refKey={askRef(company, q)} text={m.content} question={q} engine={m.ai.engine} reasons /></>; })()}
@@ -744,6 +756,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.ai?.retry && i === msgs.length - 1 && !busy && <p className="aif-retry"><Button size="sm" onClick={() => retry(i, m.ai!.retry!)}>Ask again</Button></p>}
                 {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}
+                {m.charts?.map((c) => <AskChart key={c.id} chart={c} onLeave={() => { if (!big) setOpen(false); }} />)}
                 {m.action && <AskActionCard action={m.action} synced={!!user && RANK[plan] >= RANK.silver} screensMax={limitsFor(plan)?.screens ?? 3} onLeave={() => { if (!big) setOpen(false); }} />}
                 {m.clarify && <AskClarifyChips clarify={m.clarify} busy={busy} onPick={pickClarify} />}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}

@@ -1214,6 +1214,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
+    p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows; UPI recorded as refused (task #826; finlit/altdata/)")
+    p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi"), help="only this family (repeatable)")
+    sub.add_parser("learn-tell-me", help="nightly, after learn-docs: tells each member, once, what changed in the Learn docs, companies and topics they follow (task #845, plan C4; finlit/learn/tellme.py)")
+    p_it = sub.add_parser("insider-trades", help="nightly: the insider-trading (Form C) and SAST (Regulation 29) filings in the feed, read from their PDFs by rules and checked by their own sums (task #820; finlit/insider/)")
+    p_it.add_argument("--limit", type=int, default=150, help="PDFs read in this run")
+    p_it.add_argument("--max-minutes", type=float, default=10.0, help="start no new PDF after this many minutes; the next run continues")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -1224,13 +1230,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_dh.add_argument("symbols", nargs="*", help="only these companies")
     p_hh = sub.add_parser("run-h2h-check", help="daily: FinLit AI's head-to-head set (task #566; finlit/ask/irisjob.py), asked and scored only when due (the set changed, or the last run is 7 days old)")
     p_hh.add_argument("--force", action="store_true", help="run the set even when it is not due")
+    p_cm = sub.add_parser("connection-map", help="nightly: the connection map (task #811, FinLit AI D4; finlit/connections.py): company, industry, raw material, customer, policy and indicator links from the classification and the filings, by rules, no model")
+    p_cm.add_argument("--max-minutes", type=float, default=20.0, help="stop reading passages after this many minutes; the companies finished are kept")
+    p_nd = sub.add_parser("ai-never-dead-end", help="daily: FinLit AI's drill (task #771; finlit/ask/drill.py): 40 questions of the bank asked with every outside engine off in-process (no API cost), recording the share still answered from FinLit's own data, by rung")
+    p_nd.add_argument("--sample", type=int, default=40, help="questions asked in this drill")
     p_di = sub.add_parser("index-documents", help="FinLit AI's document search (task #615; finlit/ask/passages.py): passages of every kept document, then their meaning (Perplexity embeddings)")
     p_di.add_argument("--limit", type=int, default=400, help="documents indexed and embedded in this run")
     p_di.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
     p_ov = sub.add_parser("own-embed", help="FinLit's own vectors (task #759; finlit/ask/ownvec.py): every Learn piece (task #760) and every filing passage embedded on our own server by the image's bge-small model")
     p_ov.add_argument("--max-minutes", type=float, default=40.0, help="stop after this many minutes; the next run continues")
     p_ov.add_argument("--limit", type=int, default=4000, help="texts embedded in this run")
+    p_ac = sub.add_parser("build-ask-cards", help="FinLit AI's answer cards (task #767; finlit/ask/cards.py): the most-asked questions' cards from the Glossary and the Learn docs, kept for both Learn tiers")
+    p_ac.add_argument("--limit", type=int, default=500, help="questions given their cards in this run")
+    p_ac.add_argument("--max-minutes", type=float, default=20.0, help="build no new card after this many minutes")
+    p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
+    p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
+    p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
+    sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
+    p_fl = sub.add_parser("filing-lines", help="a line for every filing (task #793, FinLit AI plan C5; finlit/filing_lines.py): kind and one-line summary by rules, newest first")
+    p_fl.add_argument("--max-minutes", type=float, default=6.0, help="stop after this many minutes; the next run continues")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
@@ -1351,6 +1370,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_wa.add_argument("--max-minutes", type=float, default=3.0, help="no new member after this long; the rest next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
+    sub.add_parser("learning-loop", help="nightly: the learning loop (FinLit AI D9, task #821): each new thumbs-down on a FinLit AI answer labelled by the question bank (bank id, bucket, intent) and matched to the Learn document FinLit's search finds, counted in ai_learning_gap (never the member's words); the Answer check's set 'members' and the next documents read it (finlit/ask/learning.py)")
     p_ul = sub.add_parser("refresh-unlisted", help="weekday nights: unlisted companies and their reported figures (FinLit AI A12b, task #791): the register and the per-industry files, the listed check, then each free official source family on its own rhythm (AMFI fund-house AUM, TRAI's operator tables, GI Council's insurer-wise premiums, FADA's maker-wise vehicle retail, SEBI's draft offer documents), rules only, each figure with its link, period and quote (finlit/unlisted/job.py; docs/finlit-ai/UNLISTED.md)")
     p_ul.add_argument("--max-minutes", type=float, default=5.0, help="no new source family is started after this long; the rest next run")
     p_ul.add_argument("--force", action="store_true", help="read every family now, whatever its rhythm (a one-off check)")
@@ -1525,6 +1545,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     # The two never-ending loops (waiting for the Redis flag; prices into Redis) start without a migration and without any query: the first thing they
     # need from Postgres, if anything, wakes it then. Every other command is a job: it connects, works, closes, and tells the wake budget (Redis) when.
     store = await Store.connect(settings, migrate=not looping)
+    from . import ai_modes        # task #794 (F2): every job follows the AI modes; local mode never reaches an outside AI host
+    ai_modes.install()
+    await ai_modes.load(store.pool)
+    _modes_keep = asyncio.create_task(ai_modes.keep_fresh(store.pool)) if not looping else None   # a long job sees a switch within a minute
     from . import dataplatform
     dataplatform.set_pool(store.pool)        # Part 13: the stored copy (frozen) and the shadow results use this process's pool
     if not looping:
@@ -1903,6 +1927,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "learning-loop":
+            from .ask import learning as learning_loop
+            from .mf import record_run
+            try:
+                result = await learning_loop.run(store.pool)
+                while result.get("more") and result.get("read", 0) and result.get("runs", 1) < 20:      # a backlog: at most 20 batches of 500 a night
+                    nxt = await learning_loop.run(store.pool)
+                    result = {**nxt, "read": result["read"] + nxt["read"], "counted": result["counted"] + nxt["counted"],
+                              "skipped": result["skipped"] + nxt["skipped"], "runs": result.get("runs", 1) + 1}
+            except Exception as e:      # the database itself
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-unlisted":
             from .unlisted import job as unlisted_job
             from .mf import record_run
@@ -2314,6 +2352,35 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 log.warning("read-filings: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
+        if args.cmd == "alt-data":
+            from .altdata import job as alt_job
+            from .mf import record_run
+            res = await alt_job.run(store, families=args.family)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # no family could be read: degraded with the reason, never a failure; the next run tries again
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("alt-data: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
+        if args.cmd == "learn-tell-me":
+            from .learn import tellme
+            from .mf import record_run
+            res = await tellme.run(store.pool)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:2000])
+            return 0
+        if args.cmd == "insider-trades":
+            from .insider import job as insider_job
+            from .mf import record_run
+            res = await insider_job.run(store, limit=args.limit, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # the exchange refused every file it was asked for: degraded with the reason, the files are tried again
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("insider-trades: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
         if args.cmd == "refresh-discovery":
             from .discovery import service as discovery_service
             from .mf import record_run
@@ -2333,6 +2400,28 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await irisjob.run(settings, store, force=args.force)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0 if res.get("status") != "failed" else 1
+        if args.cmd == "connection-map":
+            from . import connections
+            from .mf import record_run
+            try:
+                res = await connections.run(store, max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "ai-never-dead-end":
+            from .ask import drill
+            from .mf import record_run
+            try:
+                res = await drill.run(settings, store, n=max(1, min(200, args.sample)))
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
@@ -2363,6 +2452,37 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             print(json.dumps(res, default=str)[:3000])
             from .jobs.reasons import PARTIAL_EXIT
             return PARTIAL_EXIT if res.get("status") == "partial" else 0
+        if args.cmd == "build-ask-cards":
+            from .ask import cards
+            from .mf import record_run
+            try:
+                res = await cards.precompute(store, n=args.limit, max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            from .jobs.reasons import PARTIAL_EXIT
+            return PARTIAL_EXIT if res.get("status") == "partial" else 0
+        if args.cmd == "filing-day-updates":
+            from . import filingday
+            from .mf import record_run
+            try:
+                res = await filingday.run(store, limit=args.limit, max_minutes=args.max_minutes, anthropic_key=settings.anthropic_api_key or "",
+                                          perplexity_key=getattr(settings, "perplexity_api_key", "") or "")
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "ai-coverage":
+            from .ask import coverage
+            from .mf import record_run
+            res = await coverage.run(store)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str))
+            return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
             from .mf import record_run
@@ -2372,6 +2492,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
             await record_run(store, args.cmd, {k: v for k, v in res.items() if k != "summary"} | {"verdict": res["summary"]["verdict"].get("state")})
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "filing-lines":
+            from . import filing_lines
+            from .mf import record_run
+            try:
+                res = await filing_lines.run(store, max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
         if args.cmd == "write-doc-articles":
@@ -2410,15 +2541,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "eval-doc-search":
             from .ask import passages
             from .mf import record_run
-            if not settings.anthropic_api_key:      # the questions are written by the model: nothing to test without its key (not a fault)
-                res = {"status": "skipped", "reason": "ANTHROPIC_API_KEY is not set"}
-            else:
-                try:
-                    res = await passages.evaluate(store, settings.anthropic_api_key, getattr(settings, "perplexity_api_key", ""), n=args.sample,
-                                                  max_minutes=args.max_minutes)
-                except Exception as e:     # recorded so /api/mf/status shows why, then failed
-                    await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
-                    raise
+            # Task #794 (F2, NO-API.md row 6): without ANTHROPIC_API_KEY (or in local mode) the frozen questions are still asked, keywords and
+            # FinLit's own vectors against each other; only new questions (written by the model) and the outside re-ranker wait for a key
+            try:
+                res = await passages.evaluate(store, settings.anthropic_api_key or "", getattr(settings, "perplexity_api_key", ""), n=args.sample,
+                                              max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:6000])
             return 0
