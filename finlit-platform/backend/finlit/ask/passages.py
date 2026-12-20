@@ -451,14 +451,21 @@ async def stats(store: Any) -> Dict[str, Any]:
     return {k: int(v or 0) for k, v in dict(r).items()}
 
 
+async def embedding_due(store: Any, key: str) -> bool:
+    """True when (with the key) a passage waits for Perplexity's meaning. Never in the passage-vector local mode (task #809: our vectors come from
+    own-embed, nothing is sent to Perplexity). Database only, milliseconds."""
+    if own_passages_only() or not key:
+        return False
+    async with store.pool.acquire() as conn:
+        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 FROM doc_passages WHERE {PENDING})"))   # nosec B608 - a constant
+
+
 async def has_work(store: Any, key: str) -> bool:
     """True when a kept document has no passages, or (with the key) a passage waits for its meaning. Database only, milliseconds."""
     async with store.pool.acquire() as conn:
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM document_pages WHERE passages_at IS NULL)"):
             return True
-        if own_passages_only():              # task #809: no Perplexity embedding in local mode (our vectors come from own-embed)
-            return False
-        return bool(key) and bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 FROM doc_passages WHERE {PENDING})"))   # nosec B608 - a constant
+    return await embedding_due(store, key)
 
 
 async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 400) -> Dict[str, Any]:

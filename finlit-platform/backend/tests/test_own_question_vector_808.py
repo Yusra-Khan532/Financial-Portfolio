@@ -70,7 +70,16 @@ async def test_in_passage_local_mode_doc_index_sends_nothing_to_perplexity_and_t
         raise AssertionError("Perplexity must not embed passages in local mode")
     monkeypatch.setattr(DP, "embed_pending", no_embedding)
     assert DP.own_passages_only() and DP.own_query_first()
-    assert await DP.has_work(store, "pk-test") is False                       # passages all cut: nothing left for Perplexity to do
+    # nothing for Perplexity to do in local mode, although our passages have no Perplexity meaning (in outside mode they would be due). Asked of the
+    # Perplexity part itself: has_work is also True while any other kept document in the database waits to be cut, which other tests leave behind
+    assert await DP.embedding_due(store, "pk-test") is False
+    async with store.pool.acquire() as conn:
+        uncut = await conn.fetchval("SELECT EXISTS (SELECT 1 FROM document_pages WHERE passages_at IS NULL)")
+    assert await DP.has_work(store, "pk-test") is uncut                       # with every page cut, nothing left for the job
+    with monkeypatch.context() as m:
+        m.setattr(DP, "_local", lambda feature: False)                       # outside mode: the same passages wait for Perplexity's meaning
+        assert await DP.embedding_due(store, "pk-test") is True and await DP.has_work(store, "pk-test") is True
+        assert await DP.embedding_due(store, "") is False                    # and never without a key
     res = await DP.run(store, "pk-test", max_minutes=1)
     assert res["status"] == "ok" and "local" in res["embedded"]["skipped"]
     got = await DP.search(store, "capex guidance", symbols=["LT"], key="pk-test")   # our question vector over our passage vectors
