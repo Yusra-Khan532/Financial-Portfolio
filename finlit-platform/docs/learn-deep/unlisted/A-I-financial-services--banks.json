@@ -6,7 +6,7 @@
    "key": "hsbc_india",
    "name": "The Hongkong and Shanghai Banking Corporation Limited – India Branches",
    "cin": null,
-   "basic_industry": "Foreign Bank",
+   "basic_industry": "Other Bank",
    "ownership": [
     "foreign_owned"
    ],
@@ -23,7 +23,7 @@
    "key": "saraswat",
    "name": "Saraswat Co-operative Bank Limited",
    "cin": null,
-   "basic_industry": "Co-operative Bank",
+   "basic_industry": "Other Bank",
    "ownership": [
     "cooperative"
    ],
@@ -39,7 +39,7 @@
    "key": "ippb",
    "name": "India Post Payments Bank Limited",
    "cin": "U74999DL2016GOI304561",
-   "basic_industry": "Payments Bank",
+   "basic_industry": "Public Sector Bank",
    "ownership": [
     "government"
    ],

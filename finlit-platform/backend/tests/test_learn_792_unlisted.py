@@ -44,6 +44,20 @@ def test_a_rating_agency_sources_an_unlisted_figure_only_as_a_rationale():
     assert any("link host" in e for e in unlisted.validate(_file(link="https://unlistedzone.com/kia")))      # a dealer, never
 
 
+def test_a_company_is_placed_by_an_nse_basic_industry_the_a12b_loader_can_read():
+    """The A12b loader (unlisted/store.place) skips a whole file whose company names a basic industry outside NSE's list (the Banks pilot's
+    "Foreign Bank" stopped every per-industry file loading in the nightly job): refused where the file is written."""
+    good = _file()
+    assert unlisted.validate(good) == []
+    for bad in ("Foreign Bank", "Life Insurance (Insurance)", ""):
+        f = json.loads(json.dumps(good))
+        f["companies"][0]["basic_industry"] = bad
+        assert any("not an NSE basic industry" in e for e in unlisted.validate(f)), bad
+    f = json.loads(json.dumps(good))
+    f["companies"][0]["basic_industry"] = "Other Bank"
+    assert unlisted.validate(f) == []
+
+
 def test_an_unlisted_company_never_gets_a_price_figure():
     assert any("no share price" in e for e in unlisted.validate(_file(measure="market_cap", label="Market value")))
     assert any("no share price" in e for e in unlisted.validate(_file(measure="pe", label="P/E")))
