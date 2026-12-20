@@ -458,6 +458,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from .sector_api import pages_keeper
             pages_keep = asyncio.create_task(pages_keeper(app))
         yield
+        try:      # task #780 (plan F0): the outside calls of the last seconds, written before the website stops
+            from .ai import ledger as _ledger
+            await _ledger.flush()
+        except Exception:   # nosec B110 - never blocks a shutdown
+            pass
         if pages_keep:
             pages_keep.cancel()
         if db_warm:
@@ -640,6 +645,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ipogmp", fromlist=["router"]).router)   # /api/ipos/gmp-record: GMP against the actual listing (IPO calendar)
     app.include_router(__import__("finlit.ipoapi", fromlist=["router"]).router)   # /api/ipos/history and /api/ipos/record/{id}: all IPOs and the IPO report
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
+    app.include_router(__import__("finlit.brief.api", fromlist=["router"]).router)   # /api/me/brief: the member's own morning briefs (task #831, D10)
     app.include_router(__import__("finlit.altdata.api", fromlist=["router"]).router)   # /api/alt-data*: official alternate data by month (task #826, A9)
     app.include_router(__import__("finlit.insider.api", fromlist=["router"]).router)   # /api/insider*: insider (Form C) and SAST trades as filed (task #820, A10)
     app.include_router(__import__("finlit.filings_desk", fromlist=["router"]).router)   # /api/filings/desk and /items: the News & filings page's one list of facets (task #752)

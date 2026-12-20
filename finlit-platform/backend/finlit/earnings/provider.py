@@ -80,8 +80,9 @@ class GeminiProvider:
     BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
     def __init__(self, api_key: str, model: str, transport: Optional[httpx.AsyncBaseTransport] = None, timeout: float = 180.0, max_output_tokens: int = 8192,
-                 user_agent: str = "FinLit-earnings/1.0 (+https://finlitventures.com)", thinking: str = ""):
+                 user_agent: str = "FinLit-earnings/1.0 (+https://finlitventures.com)", thinking: str = "", feature: str = "earnings-call"):
         self.api_key, self.model, self.max_output_tokens = (api_key or "").strip(), model, max_output_tokens
+        self.feature = feature                                 # task #780 (plan F0): the row each call writes in ai_cost_log
         self.thinking = thinking_config(model, thinking)       # None: the model's default (the earnings-call summaries keep theirs)
         self.last: dict = {}                                   # the last reply's finishReason and token counts (task #328); never the text
         self._client = httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=15.0), transport=transport, headers={"User-Agent": user_agent})
@@ -94,6 +95,15 @@ class GeminiProvider:
     async def generate(self, system: str, user: str) -> str:
         if not self.api_key:
             raise NotConfigured("GEMINI_API_KEY is empty")
+        from ..ai import ledger
+        async with ledger.timed(self.feature, "gemini", self.model, route=f"job:{self.feature}") as rec:
+            try:
+                return await self._generate(system, user)
+            finally:
+                rec.usage = {"input": int(self.last.get("prompt_tokens") or 0),
+                             "output": int(self.last.get("out_tokens") or 0) + int(self.last.get("thought_tokens") or 0)}
+
+    async def _generate(self, system: str, user: str) -> str:
         gen = {"temperature": 0.0, "responseMimeType": "application/json", "maxOutputTokens": self.max_output_tokens}
         if self.thinking:
             gen["thinkingConfig"] = dict(self.thinking)

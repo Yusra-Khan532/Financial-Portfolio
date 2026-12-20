@@ -1215,6 +1215,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
     p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
     p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
+    p_mb = sub.add_parser("member-brief", help="weekday mornings: each member's brief of what was filed and published about the companies they hold and follow, and trend alerts on holdings (task #831; finlit/brief/)")
+    p_mb.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
     p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows; UPI recorded as refused (task #826; finlit/altdata/)")
     p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi"), help="only this family (repeatable)")
     sub.add_parser("learn-tell-me", help="nightly, after learn-docs: tells each member, once, what changed in the Learn docs, companies and topics they follow (task #845, plan C4; finlit/learn/tellme.py)")
@@ -1247,6 +1249,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
+    sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
@@ -1387,6 +1390,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_od.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_od.add_argument("--task", default=None, help="only this offloaded task")
     p_od.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the NIGHT window too), or run the reduced version on the server now")
+    p_ow = sub.add_parser("own-writer", help="every 30 minutes: FinLit AI's own writer (task #814, plan F6; ask/ownwriter.py): in the NIGHT window the night's data packs of the most-asked questions (FinLit's data as the Free plan sees it, no outside AI), then the own-writer task sent to GitHub Actions (a small open model writes; every answer checked here before it is kept); the facts-only version when the runner did not deliver")
+    p_ow.add_argument("--max-minutes", type=float, default=15.0, help="stop reading packs after this many minutes")
+    p_ow.add_argument("--force", choices=("packs", "dispatch", "fallback"), default=None, help="read the packs now, send now, or store the facts-only version now")
     p_is = sub.add_parser("impact-stats", help="every 30 minutes on weekday nights: Global Desk factor statistics (Part 14a) and analogs and event studies (Part 14b); sends the factor-betas and analog-stats tasks to GitHub Actions (workflow_dispatch), expires a run past its deadline and, when the runner did not deliver, computes the reduced version on the server (factor-betas: the 35 sectors and the 100 largest companies; analog-stats: the 35 sectors; world/offload/factors.py and analogs.py; docs/WORLD.md Part 14)")
     p_is.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_is.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the night too), or run the reduced version on the server now")
@@ -1549,6 +1555,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     # The two never-ending loops (waiting for the Redis flag; prices into Redis) start without a migration and without any query: the first thing they
     # need from Postgres, if anything, wakes it then. Every other command is a job: it connects, works, closes, and tells the wake budget (Redis) when.
     store = await Store.connect(settings, migrate=not looping)
+    from .ai import ledger as _ledger   # task #780 (plan F0): the outside calls this job makes are written to the job's own database
+    _ledger.use_pool(store.pool)
     from . import ai_modes        # task #794 (F2): every job follows the AI modes; local mode never reaches an outside AI host
     ai_modes.install()
     await ai_modes.load(store.pool)
@@ -1982,6 +1990,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
             return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
+        if args.cmd == "own-writer":
+            from .ask import ownwriter
+            from .mf import record_run
+            from .jobs.reasons import PARTIAL_EXIT
+            try:
+                result = await ownwriter.run(settings, store, max_minutes=args.max_minutes, force=args.force)
+            except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(json.dumps(result, default=str)[:3000])
+            return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
         if args.cmd == "impact-stats":
             from .world.offload import dispatch as offload_dispatch
             from .world.offload.factors import TASK as FACTOR_TASK
@@ -2369,6 +2388,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 log.warning("read-filings: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
+        if args.cmd == "member-brief":
+            from .brief import job as brief_job
+            from .mf import record_run
+            res = await brief_job.run(store, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "alt-data":
             from .altdata import job as alt_job
             from .mf import record_run
@@ -2492,6 +2518,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 raise
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "ai-cost-rollup":
+            from .ai import ledger
+            from .mf import record_run
+            await ledger.flush()
+            res = await ledger.rollup(store.pool)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res))
             return 0
         if args.cmd == "ai-coverage":
             from .ask import coverage
@@ -2900,6 +2934,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             beat.cancel()
         if not looping:
             await wake.mark_end(store.redis, args.cmd)
+        await _ledger.flush()                 # the calls this job made, written before the process ends
         await store.close()
     return 0
 

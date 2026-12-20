@@ -224,33 +224,43 @@ async def test_each_notice_is_pushed_once_to_the_devices_that_take_it(store):  #
             ids[key] = await conn.fetchval("INSERT INTO notifications (user_id, symbol, kind, title, body, link, push, created_at) VALUES "
                                            "($1, 'TCS', $2, 'TCS price above 4,000', 'Now 4,012.50', '/stocks/TCS', $3, $4) RETURNING id",
                                            uid, kind, push, at)
-    http = FakePush()
-    out = await D.push_pending(store, http, vkeys, now=now)
-    assert out == {"notices": 3, "sent": 1, "devices": 3, "noDevice": 0, "failed": 1, "gone": 1}
-    phone = [p for p in http.posts if p[0].endswith("u-phone")]
-    assert len(phone) == 1 and not any(p[0].endswith("u-laptop") for p in http.posts)              # the laptop takes reminders only
-    url, body, headers = phone[0]
-    assert headers["Content-Encoding"] == "aes128gcm" and headers["TTL"] == str(12 * 3600) and headers["Authorization"].startswith("vapid t=")
-    msg = json.loads(W.decrypt(body, k1, W.unb64u(auth)))
-    assert msg == {"title": "TCS price above 4,000", "body": "Now 4,012.50", "url": "/stocks/TCS", "tag": f"finlit-{ids['alert']}"}
+    # Task #854 follow-up: push_pending reads every pending push notice of the last 24 hours before `now`; notices other tests in the shard made at
+    # the real time (20 Dec) fell in that window and were counted. They are set aside for this test (push = false) and put back afterwards.
     async with store.pool.acquire() as conn:
-        st = {r["id"]: dict(r) for r in await conn.fetch("SELECT id, pushed_at, push_tries FROM notifications WHERE id = ANY($1::bigint[])", list(ids.values()))}
-        subs = {r["endpoint"].rsplit("-", 1)[1]: dict(r) for r in await conn.fetch("SELECT endpoint, gone_at, fails, last_ok_at FROM push_subscriptions "
-                                                                                     "WHERE endpoint LIKE $1", FCM + "%")}
-    assert st[ids["alert"]]["pushed_at"] and st[ids["gone"]]["pushed_at"]                          # pushed; or nowhere left to push it
-    assert st[ids["quiet"]]["pushed_at"] is None and st[ids["old"]]["pushed_at"] is None             # not flagged; too old: never pushed
-    assert st[ids["fail"]]["pushed_at"] is None and st[ids["fail"]]["push_tries"] == 1
-    assert subs["phone"]["last_ok_at"] and subs["gone"]["gone_at"] and subs["fail"]["fails"] == 1
-    # the next runs: nothing is pushed twice; the failure is tried until its third try, then left
-    http2 = FakePush()
-    out = await D.push_pending(store, http2, vkeys, now=now)
-    assert out["notices"] == 1 and [p[0] for p in http2.posts] == [FCM + "w-fail"]
-    await D.push_pending(store, FakePush(), vkeys, now=now)
-    assert (await D.push_pending(store, FakePush(), vkeys, now=now))["notices"] == 0
-    async with store.pool.acquire() as conn:
-        assert await conn.fetchval("SELECT push_tries FROM notifications WHERE id = $1", ids["fail"]) == 3
-        await conn.execute("DELETE FROM push_subscriptions WHERE endpoint LIKE $1", FCM + "%")
-        await conn.execute("DELETE FROM notifications WHERE user_id = ANY($1::uuid[])", [u, v, w])
+        others = [r["id"] for r in await conn.fetch(
+            "UPDATE notifications SET push = false WHERE push AND pushed_at IS NULL AND created_at >= $1 AND NOT (user_id = ANY($2::uuid[])) RETURNING id",
+            now - timedelta(hours=D.QUEUE_HOURS), [u, v, w])]
+    try:
+        http = FakePush()
+        out = await D.push_pending(store, http, vkeys, now=now)
+        assert out == {"notices": 3, "sent": 1, "devices": 3, "noDevice": 0, "failed": 1, "gone": 1}
+        phone = [p for p in http.posts if p[0].endswith("u-phone")]
+        assert len(phone) == 1 and not any(p[0].endswith("u-laptop") for p in http.posts)              # the laptop takes reminders only
+        url, body, headers = phone[0]
+        assert headers["Content-Encoding"] == "aes128gcm" and headers["TTL"] == str(12 * 3600) and headers["Authorization"].startswith("vapid t=")
+        msg = json.loads(W.decrypt(body, k1, W.unb64u(auth)))
+        assert msg == {"title": "TCS price above 4,000", "body": "Now 4,012.50", "url": "/stocks/TCS", "tag": f"finlit-{ids['alert']}"}
+        async with store.pool.acquire() as conn:
+            st = {r["id"]: dict(r) for r in await conn.fetch("SELECT id, pushed_at, push_tries FROM notifications WHERE id = ANY($1::bigint[])", list(ids.values()))}
+            subs = {r["endpoint"].rsplit("-", 1)[1]: dict(r) for r in await conn.fetch("SELECT endpoint, gone_at, fails, last_ok_at FROM push_subscriptions "
+                                                                                         "WHERE endpoint LIKE $1", FCM + "%")}
+        assert st[ids["alert"]]["pushed_at"] and st[ids["gone"]]["pushed_at"]                          # pushed; or nowhere left to push it
+        assert st[ids["quiet"]]["pushed_at"] is None and st[ids["old"]]["pushed_at"] is None             # not flagged; too old: never pushed
+        assert st[ids["fail"]]["pushed_at"] is None and st[ids["fail"]]["push_tries"] == 1
+        assert subs["phone"]["last_ok_at"] and subs["gone"]["gone_at"] and subs["fail"]["fails"] == 1
+        # the next runs: nothing is pushed twice; the failure is tried until its third try, then left
+        http2 = FakePush()
+        out = await D.push_pending(store, http2, vkeys, now=now)
+        assert out["notices"] == 1 and [p[0] for p in http2.posts] == [FCM + "w-fail"]
+        await D.push_pending(store, FakePush(), vkeys, now=now)
+        assert (await D.push_pending(store, FakePush(), vkeys, now=now))["notices"] == 0
+        async with store.pool.acquire() as conn:
+            assert await conn.fetchval("SELECT push_tries FROM notifications WHERE id = $1", ids["fail"]) == 3
+            await conn.execute("DELETE FROM push_subscriptions WHERE endpoint LIKE $1", FCM + "%")
+            await conn.execute("DELETE FROM notifications WHERE user_id = ANY($1::uuid[])", [u, v, w])
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("UPDATE notifications SET push = true WHERE id = ANY($1::bigint[])", others)
 
 
 @pytest.mark.asyncio
