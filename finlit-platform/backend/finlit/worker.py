@@ -1248,6 +1248,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
     sub.add_parser("world-lines", help="FinLit AI plan A7 (task #828; finlit/world_lines.py): the Global Desk's kept stories as What changed lines in the industry documents")
+    sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
@@ -1479,7 +1480,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ad.add_argument("--only", nargs="+", metavar="FEATURE", help="check only these feature groups: stocks screeners funds etfs indices commodities macro flows news logos dhan jobs keys")
     p_ad.add_argument("--quick", action="store_true", help="smaller samples and no heavy checks (about half the time)")
     p_ad.add_argument("--json", default="/tmp/audit-data.json", help="where to write the same findings as JSON (default /tmp/audit-data.json)")  # nosec B108 - the founder asked for exactly this report path; the file holds findings only
-    sub.add_parser("canary", help="re-fetch a few reference companies from the provider and compare them with what we hold (recorded at /api/jobs/status)")
+    sub.add_parser("canary", help="compare a few reference companies' stored price, close and market value with the exchange's own close (daily_candles), no provider call; one FinEdge probe while it has a key (task #837; recorded at /api/jobs/status)")
     p_drain = sub.add_parser("drain-queue")
     p_drain.add_argument("--loop", action="store_true")
     return parser
@@ -1550,6 +1551,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     # The two never-ending loops (waiting for the Redis flag; prices into Redis) start without a migration and without any query: the first thing they
     # need from Postgres, if anything, wakes it then. Every other command is a job: it connects, works, closes, and tells the wake budget (Redis) when.
     store = await Store.connect(settings, migrate=not looping)
+    from .ai import ledger as _ledger   # task #780 (plan F0): the outside calls this job makes are written to the job's own database
+    _ledger.use_pool(store.pool)
     from . import ai_modes        # task #794 (F2): every job follows the AI modes; local mode never reaches an outside AI host
     ai_modes.install()
     await ai_modes.load(store.pool)
@@ -2501,6 +2504,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str))
             return 0
+        if args.cmd == "ai-cost-rollup":
+            from .ai import ledger
+            from .mf import record_run
+            await ledger.flush()
+            res = await ledger.rollup(store.pool)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res))
+            return 0
         if args.cmd == "ai-coverage":
             from .ask import coverage
             from .mf import record_run
@@ -2908,6 +2919,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             beat.cancel()
         if not looping:
             await wake.mark_end(store.redis, args.cmd)
+        await _ledger.flush()                 # the calls this job made, written before the process ends
         await store.close()
     return 0
 
