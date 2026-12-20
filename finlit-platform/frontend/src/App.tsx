@@ -115,6 +115,7 @@ const WorldAlertsPage = lazy(() => import("./pages/WorldAlerts").then((m) => ({ 
 const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ default: m.WorldDigestPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
+const BriefPage = lazy(() => import("./pages/Brief").then((m) => ({ default: m.BriefPage })));   // task #831 (FinLit AI D10): the morning brief
 const MfPortfolioPage = lazy(() => import("./pages/MfPortfolio").then((m) => ({ default: m.MfPortfolioPage })));
 const EtfPortfolioPage = lazy(() => import("./pages/EtfPortfolio").then((m) => ({ default: m.EtfPortfolioPage })));
 const HoldingsPage = lazy(() => import("./pages/Holdings").then((m) => ({ default: m.HoldingsPage })));
@@ -219,6 +220,7 @@ export default function App() {
             <Route path="mf-portfolio" element={<MfPortfolioPage />} />
             <Route path="etf-portfolio" element={<EtfPortfolioPage />} />
             <Route path="alerts" element={<AlertsPage />} />
+            <Route path="brief" element={<BriefPage />} />
             <Route path="forum/*" element={<ForumPage />} />
             <Route path="ipo" element={<IpoPage />} />
             <Route path="ipo/all" element={<IpoAllRedirect />} />

@@ -314,11 +314,12 @@ important information in the market." The model is unchanged (the founder's choi
 - **Matching** (`memory.match`, no model). Only for a signed-in Silver or Gold member who remembers (`prefs.aiMemory`) and has a question kept
   between 1 hour and 30 days ago: one cheap read (`memory.has_recent`) decides; anyone else is answered exactly as before. Then the subject is
   worked out once (`api.subject_of`, the same steps as before, reused for the answer) and `memory.topic_of` gives the topic. **Strong:** the same
-  topic key, asked 1 hour to 30 days ago. **Weak:** the same subject (a company, fund, ETF or sector; not "all funds" or "the market") with another
-  intent: the figures block, no "said before". **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
+  topic key, asked 1 hour to 30 days ago. **Another question on the subject** (the same company, fund, ETF or sector with another intent: asked
+  about the price, now about FinLit Prism or EPS) gets **no** since block since task #867 (the owner's member run of 20 Dec 2026: such a line opened
+  answers it had nothing to do with); it is counted as `weak_other_question`. **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
   administrator's "view as", or when the newest question on the subject is under an hour old (the member has just read it). Every miss and hit is
-  counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`) and
-  `ask:memory:hit:<day>` (`strong`, `weak`), kept 120 days.
+  counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`,
+  `weak_other_question`) and `ask:memory:hit:<day>` (`strong`; `weak` before task #867), kept 120 days.
 - **What changed** (`memory.diff`, deterministic): the price before and after (₹ and % change, both dates; a price older than the one compared is
   never a change); FinLit Prism when it moved 1 point or more, a new label, each part that moved 1 point or more, and "FinLit updated the Prism
   formula on …" when both model versions are known and differ (the company card does not carry the version, so this shows only when a tool
@@ -1212,6 +1213,28 @@ pages, so a figure found in a filing carries its document, filing date and page 
 (`pages/FilingPage.tsx`) shows the page as FinLit read it from the company's file (`GET /api/filings/{id}/{page}`, `ask/filingpage.py`, public, kept
 an hour), the sentences holding the figure marked and the first scrolled into view, the next and previous pages, and the exchange's own file opened
 at that page. A figure from any other read links where it did before. Part 2, replaying an answer on the same data, is the next step.
+
+## FinLit's own reports and KPI facts first (task #868, B3, 20 Dec 2026)
+
+Seen in the owner's member run of 20 Dec 2026 (M6, `docs/finlit-ai/runs/MULTIBAGG-2026-12-20.md`): asked for the combined profit of India's banks,
+FinLit AI said no combined figure exists while FinLit's own Banks report states ₹1,22,534 Cr for the 24 largest (Jul-Sep 2026); CASA, PSU bank
+NPAs, TCS and HCLTech geography and auto market shares ended without figures. The figures were on FinLit; the answer did not reach them first.
+`finlit/ask/ownreports.py`, no model and no outside service:
+
+- **The card of an industry's combined figure** (kind `sums`, from `cards.library_card`, before the doc FAQ and section cards): a question naming
+  one of the five industries with a deep Full report (banks, IT software, automobiles, cement, pharma; by the words people use: "PSU banks",
+  "IT services companies", "carmakers", "drugmakers" ...), a combined-figure word ("combined", "total", "together", "aggregate", "industry-wide")
+  and a measure the Key highlights state (profit, revenue or income, market value, loans and deposits, NPAs) gets that section's one-line answer
+  and the first bullet that states the measure with a rupee figure (NPAs a percentage), the report's own sentences, each with
+  "FinLit Learn: <industry> › Key highlights · <date>" and the link to the Full report. A question naming one company ("Ltd") gets none.
+- **The report read before the model** (`ask/api.py` prepare): a question about one of those industries that asks a combined figure, a peer table
+  ("which", "top", "compare", "fastest", "market share" ...) or one of its KPIs (CASA, GNPA, NNPA, NIM, credit cost, CRAR, attrition, deal wins,
+  geography, BFSI, EBITDA per tonne, volumes, EV share, US generics ...) reads the industry's Learn doc first (`read_finlit_page`, page
+  `learn_docs`: the sections this plan opens, the parts of the Full report that answer it and the KPI table from the companies' filings,
+  `ask/kpis.py`), shown as "Reading FinLit's own industry report", with a note to take sums, peer tables and KPI rows from it, cite the doc,
+  section and date, say which companies a sum covers, and search the web only for what it does not hold. A question naming companies but no
+  industry ("TCS and HCLTech's revenue by geography") counts when it asks a KPI and every company it names is in the same report (the companies
+  each packaged report links to); companies of two industries read no report.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
