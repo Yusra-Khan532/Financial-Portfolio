@@ -320,6 +320,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     no_key = not any_key(st)      # task #771: no engine has a key: answered from FinLit's own data without a model (it used to be a 503)
     store = request.app.state.store
     kind = body.kind
+    # Task #794 (F2): the feature's AI mode. Local or off (or ai_outside off) answers like no key: FinLit's own data, no outside model; the
+    # network guard (finlit/ai_modes.py) refuses any outside AI host for it anyway.
+    from .. import ai_modes
+    await ai_modes.load(store.pool)
+    feature = "prism_summary" if kind == "summary" else "ask"
+    ai_modes.set_feature(feature)
+    local = not ai_modes.outside(feature)
     month, cap = quota.month_of(), quota.allowance(ctx, kind)
     question = service.summary_question(body.symbol or "") if kind == "summary" else body.question.strip()
     is_admin = sees_all(ctx) or getattr(ctx, "role", None) == "admin"
@@ -435,11 +442,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
                                "card": cd["kind"], "level": "brief", "counted": False})
         return StreamingResponse(card_answer(), media_type="text/event-stream", headers={**STREAM_HEADERS})
-    # Task #771: no engine key, or the Free plan: the answer from FinLit's own data, without a model, not counted (the guard and the advice reply
-    # above still come first). Task #767: after the answer card, so a question a card answers gets the card first, with no key or on the Free plan too.
-    if no_key or cap <= 0:
+    # Task #771: no engine key, local mode (#1818, ai_modes) or the Free plan: the answer from FinLit's own data, without a model, not counted (the
+    # guard and the advice reply above still come first). Task #767: after the answer card, so a question a card answers gets the card first, with no key or on the Free plan too.
+    if no_key or local or cap <= 0:
         n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
-        return data_answer(request, st, ctx, body, question, kind, cap, n_f, month, "no_key" if no_key else "free_plan",
+        return data_answer(request, st, ctx, body, question, kind, cap, n_f, month, "free_plan" if cap <= 0 else "local_mode" if local else "no_key",
                            ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0)
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
     since_on = bool(early and early.get("prev"))

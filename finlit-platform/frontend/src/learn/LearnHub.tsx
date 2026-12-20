@@ -2,6 +2,7 @@
 // Coming up), The economy now (8 tiles, the 41 economy docs by the question they answer), Industries (Map, Moving now on Platinum, A to Z, with the
 // Sector Pulse dot on every plan), Indices and tools (task #723: the 7 index docs and the 45 tool guides by area, each opening its doc), and one Ask row. Filters run in the browser over what this plan already received and last for
 // the visit only. Styles: styles/learn640.css (lk-, kh-).
+import { TellMeWhen } from "./TellMe";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useDocTitle } from "../lib/title";
@@ -109,6 +110,7 @@ function Today({ h }: { h: Hub }) {
                   <small>{d.holdings} held · {d.watchlist} watched</small></li>))}</ul>
                 <ShowAll n={h.for_you.docs.length} all={mineAll} set={setMineAll} /></>}
           {h.for_you.signed_in && <p className="lk-sm">Economy docs that move them: {h.for_you.economy.map((e, i) => <span key={e.name}>{i > 0 && " · "}{e.to ? <Link to={e.to}>{e.name}</Link> : e.name}</span>)}</p>}
+          {h.for_you.signed_in && <TellMeWhen />}
         </div>
         <div className="kh-card">
           <h3>What changed</h3>
