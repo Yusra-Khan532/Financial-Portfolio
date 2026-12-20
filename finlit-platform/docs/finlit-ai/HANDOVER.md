@@ -22,6 +22,27 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## Coordinator change (20 Dec 2026, 03:55 UTC)
+The coordinator is now session `session_01BUFeL6xBz8c1EHHE7fuFQb`, in a different Claude account from the sessions below. Its hourly
+check-in is `trig_017F6WiJV8DdhnK7VA1zzcyH` (cron `48 * * * *`, into its own session). The old check-in
+`trig_01WiVAgHkpQPDPDLDgRho2yx` is not visible from this account.
+
+**Merged on 20 Dec** (owner-approved by number, every check green, no conflict): #1756 (385cd78), #1793 (de6b839), #1861 (0be9342),
+#1865 (24264b4), #1830 (67fa428).
+
+**Approved, still open:**
+- conflict with `main` after #1756 merged: #1781, #1803, #1807, #1809, #1823, #1860
+- failing checks: #1800 and #1802 (CodeQL), #1805 (backend shards 1 and 3)
+- stacked and failing: #1818 (conflict, backend shard 0) and #1820 (backend shard 0)
+
+**The parallel sessions can't be reached.** From the new coordinator's account, `get_session` and `send_message` answer "not found"
+for all 8 sessions in the table below and for the old coordinator. None of their branches has been pushed since 18 Dec 16:25 UTC.
+The owner decides how their queues continue. Until then, nobody fixes their branches.
+
+**C0 is urgent.** `filing-feed-check` had still not run at 20 Dec 09:14 IST. Its window opens at 16:00 IST, and FinEdge ends at 23:59 IST.
+Its fixes, #1861 and #1865, are merged and wait for main's CI and the deploy. At that time the live version was b54eb60, which already
+includes #1770, #1744 and C2.
+
 ## Final state when the old coordinator ended (18 Dec 2026, 13:25 UTC)
 The old coordinator session has ended. Its merge watchers and live-checks ran inside it and have stopped with it. Its hourly check-in
 (`trig_01WiVAgHkpQPDPDLDgRho2yx`) is disabled. Nothing waits on the old session.
@@ -284,3 +305,4 @@ coordinator creates its own (cron `48 * * * *`, into its own session) and disabl
 - 18 Dec 2026, 11:15 UTC: refreshed (sessions, migration register, approvals, CI capacity rule).
 - 18 Dec 2026, 13:05 UTC: full refresh before the coordinator session ends (approved PRs, decisions on sources, ICRA, F5, storage,
   jobs starvation, the register to 320, every session's queue).
+- 20 Dec 2026, 03:55 UTC: coordinator changed to `session_01BUFeL6xBz8c1EHHE7fuFQb`; 5 approved PRs merged; parallel sessions not reachable.
