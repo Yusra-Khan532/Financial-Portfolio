@@ -57,7 +57,7 @@ def item_questions() -> List[Dict[str, Any]]:
                 for name, tr in got[2]:
                     cells = [chunker._plain(c) for c in re.findall(r"<td[^>]*>([\s\S]*?)</td>", tr, re.I)]
                     rows.append({"doc": d["doc_id"], "title": doc["title"], "key": sec["key"], "name": name, "cells": [c for c in cells if c]})
-    rows.sort(key=lambda r: hashlib.md5(f"{r['doc']}|{r['key']}|{r['name']}".encode()).hexdigest())
+    rows.sort(key=lambda r: hashlib.md5(f"{r['doc']}|{r['key']}|{r['name']}".encode(), usedforsecurity=False).hexdigest())
     out = []
     for r in rows[:ITEM_SAMPLE]:
         q = (f"What is the risk from {r['name'].lower()} for {r['title']}, and who is most exposed?" if r["key"] == "risk"
@@ -81,7 +81,7 @@ async def questions(conn: Any) -> List[Dict[str, Any]]:
     rows = await conn.fetch("SELECT piece_id, doc_id, section_key, heading, text, symbols FROM ai_piece WHERE view = 'full' AND section_key IN ('cos', 'prof') "
                             "AND cardinality(symbols) = 1 ORDER BY piece_id")
     deep = {s["doc"] for s in spec}
-    others = sorted((r for r in rows if r["doc_id"] not in deep), key=lambda r: hashlib.md5(r["piece_id"].encode()).hexdigest())
+    others = sorted((r for r in rows if r["doc_id"] not in deep), key=lambda r: hashlib.md5(r["piece_id"].encode(), usedforsecurity=False).hexdigest())
     picked, seen = [], set()
     for r in [r for r in rows if r["doc_id"] in deep] + others:
         sym = r["symbols"][0]
