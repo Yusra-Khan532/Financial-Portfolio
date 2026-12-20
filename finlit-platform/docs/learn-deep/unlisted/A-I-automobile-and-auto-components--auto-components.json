@@ -1,0 +1,352 @@
+{
+ "doc_id": "A-I-automobile-and-auto-components--auto-components",
+ "checked_on": "2026-12-18",
+ "note": "Tata AutoComp Systems, Brakes India, Yazaki India and Lucas-TVS rows are the same rows as the checked sector file A-S-automobile-and-auto-components.json (Tata AutoComp Systems from its FY2025-26 annual report, Brakes India from the audited FY26 statements in its NCLT creditors' meeting notice of Oct 2026, Lucas-TVS from its FY25 form MGT-7, all on the companies' own sites, re-sourced on 18 Dec 2026; Yazaki India from ICRA); the industry totals are ACMA's press releases of 7 Jul 2026 (FY26), 15 Dec 2026 (India-US trade) and 16 Dec 2026 (H1 FY27), read on 18 Dec 2026.",
+ "companies": [
+  {
+   "key": "taco",
+   "name": "Tata AutoComp Systems Limited",
+   "cin": null,
+   "basic_industry": "Auto Components & Equipments",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons Private Limited, its largest stakeholder",
+   "what": "Makes interiors, plastics, composites, batteries, suspensions and other auto components, in India and, through acquired businesses, abroad.",
+   "aliases": [
+    "Tata AutoComp Systems",
+    "Tata AutoComp",
+    "TACO"
+   ],
+   "site": "https://www.tataautocomp.com"
+  },
+  {
+   "key": "brakes_india",
+   "name": "Brakes India Private Limited",
+   "cin": null,
+   "basic_industry": "Auto Components & Equipments",
+   "ownership": [
+    "private"
+   ],
+   "parent": "TVS group",
+   "what": "Makes braking systems and castings for vehicle makers, the aftermarket and export.",
+   "aliases": [
+    "Brakes India"
+   ],
+   "site": "https://www.brakesindia.com"
+  },
+  {
+   "key": "yazaki",
+   "name": "Yazaki India Private Limited",
+   "cin": null,
+   "basic_industry": "Auto Components & Equipments",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Yazaki Corporation (Japan)",
+   "what": "Makes wiring harnesses for vehicle makers in India.",
+   "aliases": [
+    "Yazaki India"
+   ],
+   "site": null
+  },
+  {
+   "key": "lucas_tvs",
+   "name": "Lucas-TVS Limited",
+   "cin": null,
+   "basic_industry": "Auto Components & Equipments",
+   "ownership": [
+    "private"
+   ],
+   "parent": "TVS group",
+   "what": "Makes auto electrical products such as starters and alternators for vehicle makers, the aftermarket and export.",
+   "aliases": [
+    "Lucas-TVS",
+    "Lucas TVS"
+   ],
+   "site": "https://lucas-tvs.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "taco",
+   "measure": "revenue",
+   "label": "Revenue from contracts with customers, year (consolidated; Directors' Report table, Rs. in Crs)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 21921.29,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.tataautocomp.com/wp-content/uploads/2026/10/FY-2025-26-Annual-Report.pdf",
+   "page": 19,
+   "quote": "Revenue from contracts with customers 4,484.39 3,958.86 21,921.29 12,934.97"
+  },
+  {
+   "company": "taco",
+   "measure": "net_profit",
+   "label": "Profit attributable to owners of the company, year (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 906.4,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://www.tataautocomp.com/wp-content/uploads/2026/10/FY-2025-26-Annual-Report.pdf",
+   "page": 19,
+   "quote": "The consolidated income for FY2025-2026 is Rs. 22,266.05 Cr (FY 2024-2025 Rs. 13,095.25 Cr) with a profit attributable to owners of the Company is Rs. 906.40 Cr (FY 2024-2025 profit attributable to owners Rs. 592.25 Cr)."
+  },
+  {
+   "company": "brakes_india",
+   "measure": "revenue",
+   "label": "Revenue from operations, year (standalone audited statement of profit and loss, ₹ in lakhs: ₹7,895.23 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 789523,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.brakesindia.com/wp-content/uploads/2026/10/Brakes-Notice-to-unsecured-creditors.pdf",
+   "page": 175,
+   "quote": "Revenue from operations 22 789523 708070"
+  },
+  {
+   "company": "brakes_india",
+   "measure": "net_profit",
+   "label": "Profit for the year (standalone audited statement of profit and loss, ₹ in lakhs: ₹737.37 Cr)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 73737,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.brakesindia.com/wp-content/uploads/2026/10/Brakes-Notice-to-unsecured-creditors.pdf",
+   "page": 175,
+   "quote": "Profit for the year 73737 62674"
+  },
+  {
+   "company": "yazaki",
+   "measure": "revenue",
+   "label": "Revenue (operating income), year",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4496.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140173",
+   "page": 1,
+   "quote": "ICRA notes that YIPL’s revenues have increased over the last five years to Rs. 4,496.6 crore in FY2025"
+  },
+  {
+   "company": "yazaki",
+   "measure": "net_profit",
+   "label": "Profit after tax, year",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 61.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140173",
+   "page": 4,
+   "quote": "PAT 116.2 61.4"
+  },
+  {
+   "company": "lucas_tvs",
+   "measure": "revenue",
+   "label": "Turnover, year (as defined in the Companies Act, 2013; form MGT-7 filed with the MCA for FY25, in rupees: ₹3,460.86 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 34608609240,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://lucas-tvs.com/wp-content/uploads/2026/08/mgt-7_2025.pdf",
+   "page": 9,
+   "quote": "Turnover 34608609240"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "industry_turnover",
+   "label": "Auto component industry turnover, year (ACMA: members, non-members, captive and unorganised supplies)",
+   "period": "FY26",
+   "value": 759234,
+   "unit": "rupees crore",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/ACMA_PC_FY26.docx",
+   "page": 1,
+   "quote": "Industry turnover reached INR. 7,59,234 crore (USD 85.9 billion), up 12.7%."
+  },
+  {
+   "measure": "oem_supplies",
+   "label": "Supplies to vehicle makers (OEMs), year",
+   "period": "FY26",
+   "value": 662893,
+   "unit": "rupees crore",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/ACMA_PC_FY26.docx",
+   "page": 1,
+   "quote": "Supplies to OEMs grew 16.3% to INR. 6,62,893 crore (USD 75 billion), supported by significant growth in production of vehciles."
+  },
+  {
+   "measure": "aftermarket",
+   "label": "Aftermarket sales, year",
+   "period": "FY26",
+   "value": 108453,
+   "unit": "rupees crore",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/ACMA_PC_FY26.docx",
+   "page": 1,
+   "quote": "Aftermarket increased 9% to INR. 1,08,453 crore (USD 12.3 billion), aided by a growing vehicle parc and increasing formalisation of the repair ecosystem."
+  },
+  {
+   "measure": "exports",
+   "label": "Auto component exports, year",
+   "period": "FY26",
+   "value": 212176,
+   "unit": "rupees crore",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/ACMA_PC_FY26.docx",
+   "page": 1,
+   "quote": "Exports rose 5% to USD 24 billion (INR. 2,12,176 crore). Europe recorded the strongest growth, while engine components and drive transmission & steering continued to account for over half of exports."
+  },
+  {
+   "measure": "imports",
+   "label": "Auto component imports, year",
+   "period": "FY26",
+   "value": 224287,
+   "unit": "rupees crore",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/ACMA_PC_FY26.docx",
+   "page": 1,
+   "quote": "Imports grew 13% to USD 25.4 billion (INR. 2,24,287 crore), driven by higher demand for advanced technologies and specialised components. China, Japan and Germany remained the leading sourcing markets."
+  },
+  {
+   "measure": "ev_share_of_oem_supplies",
+   "label": "EV components as a share of domestic OEM supplies, excluding lithium-ion batteries",
+   "period": "FY26",
+   "value": 4.6,
+   "unit": "percent",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/ACMA_PC_FY26.docx",
+   "page": 1,
+   "quote": "EV component supplies accounted for 4.6% of domestic OEM supplies (excluding lithium-ion batteries)."
+  },
+  {
+   "measure": "turnover_cagr",
+   "label": "Turnover growth a year on average, five years",
+   "period": "FY21-FY26",
+   "value": 17,
+   "unit": "percent",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/ACMA_PC_FY26.docx",
+   "page": 1,
+   "quote": "Industry doubles in size in five years, recording a CAGR of 17% (FY21-FY26)"
+  },
+  {
+   "measure": "industry_turnover",
+   "label": "Auto component industry turnover, half year",
+   "period": "Apr-Sep 2026 (H1 FY27)",
+   "value": 443097,
+   "unit": "rupees crore",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/Press%20Release_%20ACMA%20H1FY27..docx",
+   "page": 1,
+   "quote": "The Indian auto component industry recorded a turnover of INR 4,43,097 crore (USD 46.6 billion), up 24.4% year-on-year, as vehicle production rose 19.5%."
+  },
+  {
+   "measure": "oem_supplies",
+   "label": "Supplies to vehicle makers (OEMs), half year",
+   "period": "Apr-Sep 2026 (H1 FY27)",
+   "value": 388967,
+   "unit": "rupees crore",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/Press%20Release_%20ACMA%20H1FY27..docx",
+   "page": 1,
+   "quote": "Supplies to original equipment manufacturers (OEMs) grew 27.7% to INR 3,88,967 crore, led by passenger vehicles, two-wheelers and light commercial vehicles."
+  },
+  {
+   "measure": "aftermarket",
+   "label": "Aftermarket sales, half year",
+   "period": "Apr-Sep 2026 (H1 FY27)",
+   "value": 57944,
+   "unit": "rupees crore",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/Press%20Release_%20ACMA%20H1FY27..docx",
+   "page": 1,
+   "quote": "The aftermarket grew 9% to INR 57,944 crore, supported by a growing vehicle parc and the increasing formalisation of repair and maintenance services."
+  },
+  {
+   "measure": "exports",
+   "label": "Standalone auto component exports, half year",
+   "period": "Apr-Sep 2026 (H1 FY27)",
+   "value": 12.7,
+   "unit": "US dollar billion",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/Press%20Release_%20ACMA%20H1FY27..docx",
+   "page": 1,
+   "quote": "Standalone auto component exports rose 4.6% to USD 12.7 billion, while imports rose 6.3% to USD 13.1 billion, leaving a trade deficit."
+  },
+  {
+   "measure": "imports",
+   "label": "Auto component imports, half year",
+   "period": "Apr-Sep 2026 (H1 FY27)",
+   "value": 13.1,
+   "unit": "US dollar billion",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/Press%20Release_%20ACMA%20H1FY27..docx",
+   "page": 1,
+   "quote": "Standalone auto component exports rose 4.6% to USD 12.7 billion, while imports rose 6.3% to USD 13.1 billion, leaving a trade deficit."
+  },
+  {
+   "measure": "components_in_exported_vehicles",
+   "label": "ACMA's estimate of Indian-made components inside exported vehicles, half year",
+   "period": "Apr-Sep 2026 (H1 FY27)",
+   "value": 6.4,
+   "unit": "US dollar billion",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/Press%20Release_%20ACMA%20H1FY27..docx",
+   "page": 1,
+   "quote": "ACMA estimates that vehicles exported from India carried a further USD 6.4 billion in domestically manufactured components."
+  },
+  {
+   "measure": "ev_share_of_oem_supplies",
+   "label": "EV components as a share of OEM supplies by value, excluding lithium-ion batteries, half year",
+   "period": "Apr-Sep 2026 (H1 FY27)",
+   "value": 7,
+   "unit": "percent",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/Press%20Release_%20ACMA%20H1FY27..docx",
+   "page": 1,
+   "quote": "Components for electric vehicles accounted for around 7% of OEM supplies by value, excluding lithium-ion batteries."
+  },
+  {
+   "measure": "acma_members",
+   "label": "Manufacturers in ACMA's membership (over this many)",
+   "period": "Dec 2026",
+   "value": 1100,
+   "unit": "companies",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/Press%20Release_%20ACMA%20H1FY27..docx",
+   "page": 1,
+   "quote": "Its membership of over 1,100 manufacturers contributes more than 90% of the organised sector’s turnover."
+  },
+  {
+   "measure": "exports_to_us",
+   "label": "Auto component exports from India to the US, year (USD million; FY21 to FY26 in the row)",
+   "period": "FY26",
+   "value": 6206,
+   "unit": "US dollar million",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/ACMA%20Press%20Statement%20_%20India-US%20Trade%20Agreement_%2015%20Dec%202026%20(1).pdf",
+   "page": 2,
+   "quote": "India’s 3561 5280 5648 5823 6225 6206"
+  },
+  {
+   "measure": "imports_from_us",
+   "label": "Auto component exports from the US to India, year (USD million; FY21 to FY26 in the row)",
+   "period": "FY26",
+   "value": 1538,
+   "unit": "US dollar million",
+   "source_kind": "industry_body",
+   "link": "https://www.acma.in/uploads/press-release/ACMA%20Press%20Statement%20_%20India-US%20Trade%20Agreement_%2015%20Dec%202026%20(1).pdf",
+   "page": 2,
+   "quote": "904 1218 1482 1483 1505 1538"
+  }
+ ]
+}

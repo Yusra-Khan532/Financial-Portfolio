@@ -257,7 +257,10 @@ async def test_the_sitemap_lists_the_indexed_kinds_and_none_of_the_kept_out_ones
     locs = set(re.findall(r"<loc>(.*?)</loc>", xml))
     for p in ("/etfs/EXAMPLEBEES", "/etfs/EXAMPLEGOLD", "/ipo/1913", "/learn/fno-academy/delta", "/learn/fno-academy/payoff-diagram", f"/superinvestors/{seo.tracked_keys()[0]}"):
         assert BASE + p in locs, p
-    assert not [x for x in locs if re.search(r"/(sectors|prism|timeline|superinvestors/name)/", x)]
+    # the kept-out kinds are the site's own /sectors/, /prism/, /timeline/ and /superinvestors/name/ addresses, matched from the site's root: a
+    # FinLit Learn document (/learn/sectors/..., task #640) is indexed and listed, and once a test has loaded Learn (test_research_804 does)
+    # an unanchored "/sectors/" misread those as kept-out pages
+    assert not [x for x in locs if re.match(re.escape(BASE) + r"/(sectors|prism|timeline|superinvestors/name)/", x)]
     assert f"<loc>{BASE}/ipo/1913</loc><lastmod>2026-12-24</lastmod>" in xml and f"<loc>{BASE}/etfs/EXAMPLEBEES</loc><lastmod>2026-12-11</lastmod>" in xml
     assert len(locs) == xml.count("<loc>")      # each address once
 
