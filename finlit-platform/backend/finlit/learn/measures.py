@@ -20,6 +20,9 @@ from typing import Any, Dict, Iterable, List
 # ---------------------------------------------------------------------------------------------------------------------------- 1. the measures
 BASIS_NET_PROFIT = "attributable to shareholders"
 BASIS_PE = "the last four quarters' profit attributable to shareholders"
+# task #770: a quarter whose discontinued-operations profit is material counts its continuing profit (the site's rule for the ratios that judge
+# the business, normalize/statements.with_continuing)
+BASIS_PE_NOTE = "from continuing operations where a quarter had a material gain or loss from discontinued operations"
 
 DEFAULT = {
     "revenue": "revenue from operations (sales); other income is not in it",
@@ -28,7 +31,7 @@ DEFAULT = {
     "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
     "op_margin": "operating profit as a share of revenue",
     "net_profit": f"consolidated net profit {BASIS_NET_PROFIT} (after minority interests; the basis EPS is quoted on)",
-    "pe": f"market value divided by {BASIS_PE}",
+    "pe": f"market value divided by {BASIS_PE} ({BASIS_PE_NOTE})",
 }
 LENDER = dict(DEFAULT, **{
     "revenue": "interest earned (a bank's results list it first); fees, commissions and treasury income are in other income, not in it",
@@ -148,7 +151,7 @@ OVERLAP: List[Dict[str, str]] = [
                "(Holding Company) 1,34,09,663 ... 75.00%'): https://butterflyindia.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf; "
                "found by A3 batch 6 (task #846)"},
 ]
-# Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
+# Not yet listed (their filings to be read first): Cholamandalam Financial Holdings (A3 batch 1), Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
 
 # ------------------------------------------------------------------------------------------------------ 3. listings that no longer trade

@@ -199,9 +199,11 @@ async def test_a_member_with_no_holdings_and_no_watchlist_gets_a_plain_answer_wi
 async def test_basic_is_refused_as_before(app):
     m, uid = await member(app, "wn-6@example.com", plan="basic")
     await put_state(app, uid, lists=[{"id": "a", "name": "IT", "symbols": ["TCS"]}])
-    enable(app, FakeClient([]))
+    client = FakeClient([])
+    enable(app, client)
     r, ev = await asked(m, "anything new in my holdings?")
-    assert r.status_code == 403 and ev == []
+    # task #771: Free gets FinLit's own data without a model (it was a 403); "what's new for me" stays a paid answer
+    assert r.status_code == 200 and ev[-1][1]["upgrade"] is True and ev[-1][1]["engine"] == "finlit-data" and client.calls == []
     assert await ask_api.whatsnew_lookup(app.state.store, Ctx(user_id=uid, plan="basic"), "anything new in my holdings?") is None
     view_as = Ctx(user_id=uid, plan="gold", extra={"view_as": "silver"})
     assert await ask_api.whatsnew_lookup(app.state.store, view_as, "anything new in my holdings?") is None

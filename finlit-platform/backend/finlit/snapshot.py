@@ -117,7 +117,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "ef": bundle.get("ratios_ef"), "basic": bundle.get("basic"), "gr": bundle.get("growth"),
     }
     fy_month = statements.fiscal_year_end_month(pl)   # March for most companies; December and others keep their own yearly ratio rows
-    first_pass = ratios.build_ratios(family_payloads, fy_month=fy_month)
+    year_labels = statements.year_label_map(pl)      # task #789: a company that moved its year end: ratio years named as its statements name them
+    first_pass = ratios.build_ratios(family_payloads, fy_month=fy_month, year_labels=year_labels)
     # ONE market cap for the whole page: FinEdge's live quote figure (price x shares, "Today") when it sends one, else the profile's. The profile
     # figure is a stale daily file (RELIANCE: 16.79 lakh Cr against 16.02 lakh Cr at the quote's price), and the company's own older site shows the
     # quote's figure too. Profile card, quote, ratio strip, score inputs and screener metrics all read this one number.
@@ -158,7 +159,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
                                        if computed["dividend_yield"] else "FinEdge lists no dividend paid in the last 12 months, so the yield is 0.")
     if computed.get("ev_ebitda") is not None:
         notes_for["ev_ebitda"] = "FinEdge sends no EV/EBITDA; worked out by FinLit as (market cap + borrowings - cash) divided by FinEdge's trailing-twelve-month EBITDA."
-    ratio_view = ratios.build_ratios(family_payloads, computed, {k: v for k, v in derived_periods.items() if v}, fy_month=fy_month,
+    ratio_view = ratios.build_ratios(family_payloads, computed, {k: v for k, v in derived_periods.items() if v}, fy_month=fy_month, year_labels=year_labels,
                                      provider={**provider_val, "market_cap": market_cap}, provider_periods=provider_periods, fallback_notes=notes_for)
     _fill_profitability(ratio_view, pl, bs, lender)
     _adjust_for_discontinued(ratio_view, pl, pl_q, bs, market_cap)
@@ -295,8 +296,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
 
 # Ratios that mean nothing for a lender (a bank or NBFC): its "debt" is its raw material, it has no gross margin or working capital,
-# and its operating cash flow moves with deposits and loans. They are neither shown nor scored for lenders.
-NOT_FOR_LENDERS = ("gross_margin", "ebitda_margin", "ebit_margin", "current_ratio", "quick_ratio", "asset_turnover", "debt_to_equity", "lt_debt_to_equity",
+# and its operating cash flow moves with deposits and loans. They are neither shown nor scored for lenders. Task #789: the provider's operating
+# margin is before interest for an NBFC (97% at Power Finance Corporation); a lender's operating margin is FinLit's own (opm, from its results,
+# after interest).
+NOT_FOR_LENDERS = ("operating_margin", "gross_margin", "ebitda_margin", "ebit_margin", "current_ratio", "quick_ratio", "asset_turnover", "debt_to_equity", "lt_debt_to_equity",
                    "debt_to_assets", "interest_coverage", "debt_to_fcf", "debtor_days", "inventory_days", "payable_days", "cash_conversion_cycle",
                    "cfo_to_pat", "fcf_to_pat", "ev_ebitda", "pfcf", "liabilities_to_assets")
 # With zero or negative equity these ratios flip sign or explode and say the opposite of the truth.

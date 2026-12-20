@@ -16,6 +16,8 @@ same run on its own:
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import asyncio
 import hashlib
 import json
@@ -82,7 +84,16 @@ async def has_work(store) -> bool:
     """The supervisor's probe: the set is due and nothing else is asking. The job then starts within the probe's gap, at any hour, so a changed set
     is asked again the same day (the clock alone gave it one try a night, and a try that found the Console busy counted as that night's run)."""
     ok, _ = await due(store.pool)
-    return ok and not await busy(store.pool)
+    # B8 (task #799): the set is 100 prompts (about an hour of answers through the site's own question path), so a run starts only in the quiet
+    # hours, 21:30 to 08:30 IST (the 2 GB rule: nothing heavy in market hours); a changed set waits for the evening, not for a week
+    return ok and quiet_hours() and not await busy(store.pool)
+
+
+def quiet_hours(now: Optional[datetime] = None) -> bool:
+    from .service import IST
+    t = (now or datetime.now(timezone.utc)).astimezone(IST)
+    m = t.hour * 60 + t.minute
+    return m >= 21 * 60 + 30 or m < 8 * 60 + 30
 
 
 async def admin_ctx(pool):
@@ -135,6 +146,7 @@ def _host(settings) -> str:
     return hosts[0] if hosts else "localhost"
 
 
+@_ai_feature("h2h")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(settings, store, force: bool = False, now: Optional[datetime] = None) -> Dict[str, Any]:
     """One job run: the set when it is due (or `force`), else nothing. Returns what /api/mf/status and the job's log keep."""
     from . import check
@@ -151,8 +163,15 @@ async def run(settings, store, force: bool = False, now: Optional[datetime] = No
         return {"status": "failed", "ran": False, "reason": "no active administrator account to ask as"}
     keys = engines.keys(settings)
     eng = "claude" if keys.get("claude") else "openai" if keys.get("openai") else None
+    # Task #794 (F2, NO-API.md row 15): no model key, or outside AI switched off for the head-to-head, is not a failure (jobs never fail for a
+    # switch): the run is skipped with its reason, and stays due, so it runs on the first night a key and the mode allow it
     if not eng:
-        return {"status": "failed", "ran": False, "reason": "FinLit AI has no model key on this server"}
+        return {"status": "skipped", "ran": False, "reason": "FinLit AI has no Claude or ChatGPT key on this server; the set waits for one"}
+    from .. import ai_modes
+    await ai_modes.load(pool)
+    if not ai_modes.outside("h2h"):
+        return {"status": "skipped", "ran": False, "reason": f"outside AI is {ai_modes.mode_of('h2h')} for the head-to-head (Console > AI modes); "
+                                                           "the no-model answers are drilled nightly by ai-never-dead-end"}
     style = "v2" if await answer_v2_on(pool) else "v1"
     model = engines.model_of(eng, settings, await engines.setting(pool))
     rows = irischeck.rows()
@@ -199,7 +218,7 @@ async def public(pool) -> Dict[str, Any]:
     out["prompts"] = [{k: p[k] for k in ("qid", "question", "group", "task", "wording", "baseline", "verdict", "score", "change", "notes")}
                       for p in b["prompts"]]
     out["totals"] = {"now": b["now"], "baselineSame": b["baselineSame"], "better": b["better"], "worse": b["worse"], "groups": b["groups"],
-                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}}
+                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"]}
     return out
 
 
