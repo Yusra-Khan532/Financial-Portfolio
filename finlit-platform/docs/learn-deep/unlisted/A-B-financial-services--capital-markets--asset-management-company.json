@@ -1,0 +1,1038 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--asset-management-company",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "kotak_amc",
+   "name": "Kotak Mahindra Asset Management Company Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Kotak Mahindra Bank Limited (listed)",
+   "what": "The fund house of the Kotak group, managing Kotak Mahindra Mutual Fund's schemes.",
+   "aliases": [
+    "Kotak Mahindra AMC",
+    "Kotak Mutual Fund",
+    "Kotak Mahindra Mutual Fund"
+   ],
+   "site": null
+  },
+  {
+   "key": "axis_amc",
+   "name": "Axis Asset Management Company Limited",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Axis Bank Limited (listed)",
+   "what": "The fund house of the Axis group, managing Axis Mutual Fund's schemes.",
+   "aliases": [
+    "Axis AMC",
+    "Axis Mutual Fund"
+   ],
+   "site": null
+  },
+  {
+   "key": "dsp_mf",
+   "name": "DSP Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI (as DSP MF), whose asset management company runs its schemes; it is not listed.",
+   "aliases": [
+    "DSP"
+   ],
+   "site": null
+  },
+  {
+   "key": "mirae_mf",
+   "name": "Mirae Asset Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+   "aliases": [
+    "Mirae Asset"
+   ],
+   "site": null
+  },
+  {
+   "key": "tata_mf",
+   "name": "Tata Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+   "aliases": [],
+   "site": null
+  },
+  {
+   "key": "bandhan_mf",
+   "name": "Bandhan Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+   "aliases": [],
+   "site": null
+  },
+  {
+   "key": "edelweiss_mf",
+   "name": "Edelweiss Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI (as Edelweiss MF), whose asset management company runs its schemes; it is not the listed Eaaa India Alternatives.",
+   "aliases": [],
+   "site": null
+  },
+  {
+   "key": "ppfas_mf",
+   "name": "PPFAS Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+   "aliases": [
+    "PPFAS"
+   ],
+   "site": null
+  },
+  {
+   "key": "invesco_mf",
+   "name": "Invesco Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+   "aliases": [],
+   "site": null
+  },
+  {
+   "key": "motilal_mf",
+   "name": "Motilal Oswal Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; the asset management company is not itself listed.",
+   "aliases": [],
+   "site": null
+  },
+  {
+   "key": "hsbc_mf",
+   "name": "HSBC Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI (as HSBC MF), whose asset management company runs its schemes; it is not listed.",
+   "aliases": [],
+   "site": null
+  },
+  {
+   "key": "franklin_mf",
+   "name": "Franklin Templeton Mutual Fund",
+   "cin": null,
+   "basic_industry": "Asset Management Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private-sector mutual fund registered with SEBI (as Franklin Templeton MF), whose asset management company runs its schemes; it is not listed.",
+   "aliases": [
+    "Franklin Templeton"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "kotak_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹6,14,116 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 61411571.36,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Kotak Mahindra Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 61411571.36"
+  },
+  {
+   "company": "axis_amc",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹3,82,966 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 38296601.46,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Axis Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 38296601.46"
+  },
+  {
+   "company": "dsp_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹2,44,022 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 24402214.6,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "DSP Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 24402214.60"
+  },
+  {
+   "company": "mirae_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹2,37,421 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 23742084.61,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Mirae Asset Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 23742084.61"
+  },
+  {
+   "company": "tata_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹2,36,199 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 23619887.9,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Tata Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 23619887.90"
+  },
+  {
+   "company": "bandhan_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹2,17,749 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 21774866.37,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Bandhan Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 21774866.37"
+  },
+  {
+   "company": "edelweiss_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,77,099 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 17709870.45,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Edelweiss Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 17709870.45"
+  },
+  {
+   "company": "ppfas_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,69,069 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 16906904.7,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "PPFAS Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 16906904.70"
+  },
+  {
+   "company": "invesco_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,64,687 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 16468657.27,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Invesco Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 16468657.27"
+  },
+  {
+   "company": "motilal_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,58,858 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 15885758.15,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Motilal Oswal Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 15885758.15"
+  },
+  {
+   "company": "hsbc_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,56,995 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 15699518.11,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "HSBC Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 15699518.11"
+  },
+  {
+   "company": "franklin_mf",
+   "measure": "average_aum",
+   "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,32,776 crore)",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 13277554.84,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Franklin Templeton Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 13277554.84"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "average_aum",
+   "label": "SBI Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹13,09,607 crore)",
+   "period": "Jul–Sep 2026",
+   "value": 130960740.57,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "SBI Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 130960740.57",
+   "symbol": "SBIFUNDS"
+  },
+  {
+   "measure": "average_aum",
+   "label": "ICICI Prudential Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹11,55,871 crore)",
+   "period": "Jul–Sep 2026",
+   "value": 115587056.25,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "ICICI Prudential Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 115587056.25",
+   "symbol": "ICICIAMC"
+  },
+  {
+   "measure": "average_aum",
+   "label": "HDFC Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹9,69,076 crore)",
+   "period": "Jul–Sep 2026",
+   "value": 96907595.42,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "HDFC Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 96907595.42",
+   "symbol": "HDFCAMC"
+  },
+  {
+   "measure": "average_aum",
+   "label": "Nippon India Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹7,87,053 crore)",
+   "period": "Jul–Sep 2026",
+   "value": 78705299.31,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Nippon India Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 78705299.31",
+   "symbol": "NAM-INDIA"
+  },
+  {
+   "measure": "average_aum",
+   "label": "Aditya Birla Sun Life Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹4,41,787 crore)",
+   "period": "Jul–Sep 2026",
+   "value": 44178697.09,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Aditya Birla Sun Life Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 44178697.09",
+   "symbol": "ABSLAMC"
+  },
+  {
+   "measure": "average_aum",
+   "label": "UTI Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹4,02,337 crore)",
+   "period": "Jul–Sep 2026",
+   "value": 40233695.53,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "UTI Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 40233695.53",
+   "symbol": "UTIAMC"
+  },
+  {
+   "measure": "average_aum",
+   "label": "Canara Robeco Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,24,404 crore)",
+   "period": "Jul–Sep 2026",
+   "value": 12440413.58,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Canara Robeco Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 12440413.58",
+   "symbol": "CRAMC"
+  },
+  {
+   "measure": "average_aum",
+   "label": "Shriram Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,171 crore)",
+   "period": "Jul–Sep 2026",
+   "value": 117090.61,
+   "unit": "rupees lakh",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+   "page": null,
+   "quote": "Shriram Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 117090.61",
+   "symbol": "531359"
+  },
+  {
+   "measure": "aum_industry",
+   "label": "Mutual fund industry net assets under management, 30 Nov 2026 (₹88,88,835 crore; ₹88.89 lakh crore)",
+   "period": "30 Nov 2026",
+   "value": 8888835.32,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+  },
+  {
+   "measure": "schemes",
+   "label": "Mutual fund schemes, 30 Nov 2026",
+   "period": "30 Nov 2026",
+   "value": 2028,
+   "unit": "schemes",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+  },
+  {
+   "measure": "folios",
+   "label": "Mutual fund folios, 30 Nov 2026 (28.96 crore)",
+   "period": "30 Nov 2026",
+   "value": 289598432,
+   "unit": "folios",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+  },
+  {
+   "measure": "net_flow_industry",
+   "label": "Net outflow from all mutual fund schemes, Nov 2026 (₹4,179 crore)",
+   "period": "Nov 2026",
+   "value": -4178.72,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+  },
+  {
+   "measure": "aaum_industry_month",
+   "label": "Average net assets under management, all schemes, Nov 2026 (₹88,82,514 crore)",
+   "period": "Nov 2026",
+   "value": 8882514.22,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+  },
+  {
+   "measure": "equity_aum",
+   "label": "Equity schemes' net assets, 30 Nov 2026 (₹40,95,414 crore; ₹40.95 lakh crore)",
+   "period": "30 Nov 2026",
+   "value": 4095413.8,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - II 586 19,26,66,188 56,085.26 49,156.00 6,929.26 40,95,413.80 39,74,571.64 - -"
+  },
+  {
+   "measure": "equity_net_inflow",
+   "label": "Equity schemes' net inflow, Nov 2026 (₹6,929 crore)",
+   "period": "Nov 2026",
+   "value": 6929.26,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - II 586 19,26,66,188 56,085.26 49,156.00 6,929.26 40,95,413.80 39,74,571.64 - -"
+  },
+  {
+   "measure": "equity_folios",
+   "label": "Equity scheme folios, 30 Nov 2026 (19.27 crore)",
+   "period": "30 Nov 2026",
+   "value": 192666188,
+   "unit": "folios",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - II 586 19,26,66,188 56,085.26 49,156.00 6,929.26 40,95,413.80 39,74,571.64 - -"
+  },
+  {
+   "measure": "debt_aum",
+   "label": "Debt schemes' net assets, 30 Nov 2026 (₹18,64,616 crore; ₹18.65 lakh crore)",
+   "period": "30 Nov 2026",
+   "value": 1864615.58,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - I 344 1,02,03,690 13,73,335.79 14,02,003.03 -28,667.24 18,64,615.58 19,44,896.73 7.00 -"
+  },
+  {
+   "measure": "debt_net_flow",
+   "label": "Debt schemes' net outflow, Nov 2026 (₹28,667 crore)",
+   "period": "Nov 2026",
+   "value": -28667.24,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - I 344 1,02,03,690 13,73,335.79 14,02,003.03 -28,667.24 18,64,615.58 19,44,896.73 7.00 -"
+  },
+  {
+   "measure": "hybrid_aum",
+   "label": "Hybrid schemes' net assets, 30 Nov 2026 (₹12,16,555 crore; ₹12.17 lakh crore)",
+   "period": "30 Nov 2026",
+   "value": 1216554.64,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - III 192 2,30,40,171 37,902.99 35,119.56 2,783.43 12,16,554.64 12,84,751.09 3.00 -"
+  },
+  {
+   "measure": "hybrid_net_inflow",
+   "label": "Hybrid schemes' net inflow, Nov 2026 (₹2,783 crore)",
+   "period": "Nov 2026",
+   "value": 2783.43,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - III 192 2,30,40,171 37,902.99 35,119.56 2,783.43 12,16,554.64 12,84,751.09 3.00 -"
+  },
+  {
+   "measure": "index_aum",
+   "label": "Index funds' net assets, 30 Nov 2026 (₹3,47,382 crore; ₹3.47 lakh crore)",
+   "period": "30 Nov 2026",
+   "value": 347382.28,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - VI 388 1,60,49,863 8,235.84 10,036.94 -1,801.11 3,47,382.28 3,40,560.44 - -"
+  },
+  {
+   "measure": "index_net_flow",
+   "label": "Index funds' net outflow, Nov 2026 (₹1,801 crore)",
+   "period": "Nov 2026",
+   "value": -1801.11,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - VI 388 1,60,49,863 8,235.84 10,036.94 -1,801.11 3,47,382.28 3,40,560.44 - -"
+  },
+  {
+   "measure": "etf_aum",
+   "label": "ETFs' net assets, 30 Nov 2026 (₹12,47,975 crore; ₹12.48 lakh crore)",
+   "period": "30 Nov 2026",
+   "value": 1247974.75,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - VII 374 4,10,65,984 39,500.89 23,014.64 16,486.25 12,47,974.75 12,21,202.99 - -"
+  },
+  {
+   "measure": "etf_net_inflow",
+   "label": "ETFs' net inflow, Nov 2026 (₹16,486 crore)",
+   "period": "Nov 2026",
+   "value": 16486.25,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - VII 374 4,10,65,984 39,500.89 23,014.64 16,486.25 12,47,974.75 12,21,202.99 - -"
+  },
+  {
+   "measure": "gold_etf_inflow",
+   "label": "Gold ETFs' net inflow, Nov 2026 (₹9,077 crore)",
+   "period": "Nov 2026",
+   "value": 9076.77,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "iv Gold ETF 26 1,33,37,265 10,679.73 1,602.96 9,076.77 1,69,192.53 1,75,140.05 - -"
+  },
+  {
+   "measure": "silver_etf_inflow",
+   "label": "Silver ETFs' net inflow, Nov 2026 (₹9,278 crore)",
+   "period": "Nov 2026",
+   "value": 9278.28,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "v Silver ETF 20 56,26,889 11,524.59 2,246.31 9,278.28 67,353.63 68,739.00 - -"
+  },
+  {
+   "measure": "liquid_aum",
+   "label": "Liquid funds' net assets, 30 Nov 2026 (₹7,27,980 crore)",
+   "period": "30 Nov 2026",
+   "value": 727980.1,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "ii Liquid Fund 44 45,22,059 5,02,139.95 4,78,195.09 23,944.85 7,27,980.10 7,60,456.41 - -"
+  },
+  {
+   "measure": "flexi_inflow",
+   "label": "Flexi cap funds' net inflow, Nov 2026 (₹3,122 crore)",
+   "period": "Nov 2026",
+   "value": 3122.01,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "vi Flexi Cap Fund 47 2,53,58,229 9,904.63 6,782.61 3,122.01 6,59,069.18 6,35,654.59 - -"
+  },
+  {
+   "measure": "smallcap_inflow",
+   "label": "Small cap funds' net inflow, Nov 2026 (₹5,258 crore)",
+   "period": "Nov 2026",
+   "value": 5258.29,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "page": 1,
+   "quote": "v Small Cap Fund 37 3,09,14,431 9,726.88 4,468.60 5,258.29 4,76,963.63 4,66,872.15 - -"
+  },
+  {
+   "measure": "aum_industry_prev",
+   "label": "Mutual fund industry net assets under management, 31 Oct 2026 (₹83,38,858 crore)",
+   "period": "31 Oct 2026",
+   "value": 8338858.06,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amoct2026repo.pdf",
+   "page": 1,
+   "quote": "Grand Total 2,015 28,78,11,511 15,68,132.38 13,94,303.39 1,73,828.98 83,38,858.06 85,17,504.70 10.00 -"
+  },
+  {
+   "measure": "net_flow_industry_prev",
+   "label": "Net inflow into all mutual fund schemes, Oct 2026 (₹1,73,829 crore)",
+   "period": "Oct 2026",
+   "value": 173828.98,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amoct2026repo.pdf",
+   "page": 1,
+   "quote": "Grand Total 2,015 28,78,11,511 15,68,132.38 13,94,303.39 1,73,828.98 83,38,858.06 85,17,504.70 10.00 -"
+  },
+  {
+   "measure": "equity_aum_prev",
+   "label": "Equity schemes' net assets, 31 Oct 2026 (₹37,14,550 crore)",
+   "period": "31 Oct 2026",
+   "value": 3714550.45,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amoct2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - II 584 19,19,37,225 65,581.36 32,587.72 32,993.64 37,14,550.45 37,27,920.82 - -"
+  },
+  {
+   "measure": "equity_net_inflow_prev",
+   "label": "Equity schemes' net inflow, Oct 2026 (₹32,994 crore)",
+   "period": "Oct 2026",
+   "value": 32993.64,
+   "unit": "₹ crore",
+   "source_kind": "industry_body",
+   "link": "https://portal.amfiindia.com/spages/amoct2026repo.pdf",
+   "page": 1,
+   "quote": "Sub Total - II 584 19,19,37,225 65,581.36 32,587.72 32,993.64 37,14,550.45 37,27,920.82 - -"
+  },
+  {
+   "measure": "amcs_registered",
+   "label": "Asset management companies (mutual funds) registered with SEBI, 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "value": 54,
+   "unit": "companies",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 112,
+   "quote": "the number of Asset Management Companies (AMCs) registered with SEBI increased to 54, an increase of eight from the previous year (Table 5.1). Out of these 54 entities, five belong to the public sector."
+  },
+  {
+   "measure": "amcs_private",
+   "label": "Private-sector mutual funds registered with SEBI, 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "value": 49,
+   "unit": "companies",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 112,
+   "quote": "Private Sector 41 49"
+  },
+  {
+   "measure": "amcs_registered_prev",
+   "label": "Mutual funds registered with SEBI, 31 Mar 2025",
+   "period": "31 Mar 2025",
+   "value": 46,
+   "unit": "companies",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 112,
+   "quote": "Total 46 54"
+  },
+  {
+   "measure": "aum_mar26",
+   "label": "Mutual fund AUM, March 2026 (₹73.7 lakh crore)",
+   "period": "31 Mar 2026",
+   "value": 73.7,
+   "unit": "₹ lakh crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 113,
+   "quote": "By the end of 2025-26, total AUM of mutual funds grew by 12.2 per cent to ₹73.7 lakh crore."
+  },
+  {
+   "measure": "aum_growth_fy26",
+   "label": "Mutual fund AUM growth, FY26",
+   "period": "FY26",
+   "value": 12.2,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 113,
+   "quote": "By the end of 2025-26, total AUM of mutual funds grew by 12.2 per cent to ₹73.7 lakh crore."
+  },
+  {
+   "measure": "aum_mar21",
+   "label": "Mutual fund AUM, March 2021 (₹31.43 lakh crore)",
+   "period": "31 Mar 2021",
+   "value": 31.43,
+   "unit": "₹ lakh crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 109,
+   "quote": "total mutual fund AUM more than doubled from ₹31.43 lakh crore in March 2021 to ₹73.7 lakh crore by March 2026."
+  },
+  {
+   "measure": "net_inflow_fy26",
+   "label": "Mutual fund net inflows, FY26 (₹7,36,021 crore)",
+   "period": "FY26",
+   "value": 736021,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 113,
+   "quote": "2025-26 6,37,601 -518 -42 6,37,041 1,01,048 -2,068 - 98,980 7,36,021"
+  },
+  {
+   "measure": "net_inflow_fy25",
+   "label": "Mutual fund net inflows, FY25 (₹8,15,115 crore)",
+   "period": "FY25",
+   "value": 815115,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 113,
+   "quote": "Net Inflows/Outflows 2024-25 7,21,188 -1,617 -444 7,19,127 96,891 -902 - 95,989 8,15,115"
+  },
+  {
+   "measure": "public_share_mobilisation",
+   "label": "Public sector's share of mutual fund resource mobilisation, FY26",
+   "period": "FY26",
+   "value": 22.9,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 112,
+   "quote": "In 2025-26, the public sector's share in mutual fund resource mobilization rose marginally to 22.9 per cent from 21.5 per cent the previous year."
+  },
+  {
+   "measure": "equity_net_inflow_fy26",
+   "label": "Growth/equity-oriented schemes' net inflow, FY26 (₹3,46,536 crore)",
+   "period": "FY26",
+   "value": 346536,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 114,
+   "quote": "568 18,27,31,153 7,81,385 4,34,849 3,46,536 31,97,698"
+  },
+  {
+   "measure": "passive_inflow_fy26",
+   "label": "Net inflows into passive schemes, FY26 (₹2.1 lakh crore)",
+   "period": "FY26",
+   "value": 2.1,
+   "unit": "₹ lakh crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 113,
+   "quote": "Overall net inflows into passive schemes (including index funds, ETFs, and overseas fund of funds) climbed to ₹2.1 lakh crore, from ₹1.4 lakh crore in 2024-25."
+  },
+  {
+   "measure": "unique_investors",
+   "label": "Unique mutual fund investors, FY26 (6.1 crore)",
+   "period": "FY26",
+   "value": 61405970,
+   "unit": "investors",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 116,
+   "quote": "2025-26 1,33,72,677 1,41,55,550 3,38,77,743 6,14,05,970"
+  },
+  {
+   "measure": "sip_accounts",
+   "label": "Contributing SIP accounts, FY26 (10.45 crore)",
+   "period": "FY26",
+   "value": 1045,
+   "unit": "lakh accounts",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 117,
+   "quote": "2025-26 1,045 15,10,943 3,49,589 1,96,957 16,413"
+  },
+  {
+   "measure": "sip_aum",
+   "label": "AUM through SIPs, FY26 (₹15,10,943 crore)",
+   "period": "FY26",
+   "value": 1510943,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 117,
+   "quote": "2025-26 1,045 15,10,943 3,49,589 1,96,957 16,413"
+  },
+  {
+   "measure": "sip_gross_fy26",
+   "label": "Gross inflows through SIPs, FY26 (₹3,49,589 crore)",
+   "period": "FY26",
+   "value": 349589,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 117,
+   "quote": "2025-26 1,045 15,10,943 3,49,589 1,96,957 16,413"
+  },
+  {
+   "measure": "sip_monthly_net",
+   "label": "Average net monthly SIP inflow, FY26 (₹16,413 crore)",
+   "period": "FY26",
+   "value": 16413,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 117,
+   "quote": "2025-26 1,045 15,10,943 3,49,589 1,96,957 16,413"
+  },
+  {
+   "measure": "sip_monthly_net_prev",
+   "label": "Average net monthly SIP inflow, FY25 (₹13,052 crore)",
+   "period": "FY25",
+   "value": 13052,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 117,
+   "quote": "2024-25 1,005 13,35,188 2,89,352 1,56,621 13,052"
+  },
+  {
+   "measure": "individual_aum_share",
+   "label": "Individuals' share of mutual fund net assets, 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "value": 58.3,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 116,
+   "quote": "2025-26 26,75,31,378 97.7 42,96,350 58.3"
+  },
+  {
+   "measure": "corporate_aum_share",
+   "label": "Corporates' and institutions' share of mutual fund net assets, 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "value": 37.8,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 116,
+   "quote": "2025-26 16,91,689 0.6 27,85,614 37.8"
+  },
+  {
+   "measure": "distributors",
+   "label": "Mutual fund distributors registered with AMFI, 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "value": 198873,
+   "unit": "distributors",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 118,
+   "quote": "The number of registered mutual fund distributors grew from 1,78,289 as of March 31, 2025, to 1,98,873 by March 31, 2026"
+  },
+  {
+   "measure": "exit_load_cap",
+   "label": "Maximum exit load after SEBI's change",
+   "period": "FY26",
+   "value": 3,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 109,
+   "quote": "The maximum permissible exit load that can be charged on mutual fund schemes has been reduced from 5 per cent to 3 per cent"
+  },
+  {
+   "measure": "aifs_registered",
+   "label": "Alternative investment funds registered, 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "value": 1829,
+   "unit": "funds",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 121,
+   "quote": "the total number of registered AIFs rose to 1,829, up from 1,526 the previous year"
+  },
+  {
+   "measure": "aif_investments",
+   "label": "AIFs' cumulative investments made, 31 Mar 2026 (₹6,76,365 crore)",
+   "period": "31 Mar 2026",
+   "value": 676365,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 121,
+   "quote": "the AIFs total AUM, representing cumulative net investments, reached ₹6,76,365 crore"
+  },
+  {
+   "measure": "aif_commitments",
+   "label": "AIFs' commitments raised, 31 Mar 2026 (₹16,94,262 crore)",
+   "period": "31 Mar 2026",
+   "value": 1694262,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 121,
+   "quote": "total commitments rose 25.6 per cent to ₹16,94,262 crore, up from ₹13,49,051 crore in the previous year"
+  },
+  {
+   "measure": "pms_registered",
+   "label": "Portfolio managers registered, 31 Mar 2026",
+   "period": "31 Mar 2026",
+   "value": 504,
+   "unit": "managers",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 123,
+   "quote": "the total number of registered portfolio managers from 472 in 2024-25 to 504 in 2025-26"
+  },
+  {
+   "measure": "pms_aum",
+   "label": "Portfolio managers' AUM, FY26 (₹41,41,718 crore; ₹41.4 lakh crore)",
+   "period": "FY26",
+   "value": 4141718,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 123,
+   "quote": "2025-26 2,06,124 7,375 984 1,229 2,15,712 30,09,935 5,00,299 3,19,639 3,05,562 6,283 41,41,718"
+  },
+  {
+   "measure": "gold_etf_inflow_fy26",
+   "label": "Net inflows into gold ETFs, FY26 (₹68,868 crore)",
+   "period": "FY26",
+   "value": 68868,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 113,
+   "quote": "Notably, net inflows into gold ETFs surged 4.6 times to ₹68,868 crore, driven by rising gold prices, inflation concerns, and heightened geopolitical risks."
+  },
+  {
+   "measure": "index_funds_registered",
+   "label": "Index funds registered, FY26",
+   "period": "FY26",
+   "value": 360,
+   "unit": "funds",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 113,
+   "quote": "number of registered index funds rose to 360 from 309 in the previous year, while gold and other ETFs increased to 328 from 252."
+  },
+  {
+   "measure": "etfs_registered",
+   "label": "Gold and other ETFs, FY26",
+   "period": "FY26",
+   "value": 328,
+   "unit": "funds",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 113,
+   "quote": "number of registered index funds rose to 360 from 309 in the previous year, while gold and other ETFs increased to 328 from 252."
+  },
+  {
+   "measure": "schemes_negative",
+   "label": "Mutual fund schemes with negative annual returns, FY26",
+   "period": "FY26",
+   "value": 731,
+   "unit": "schemes",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "page": 115,
+   "quote": "The number of schemes posting negative returns surged from 243 in 2024-25 to 731 in 2025-26"
+  }
+ ]
+}

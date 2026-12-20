@@ -68,25 +68,25 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 62 | even | `A-B-capital-goods--aerospace-defense--aerospace-defense` | Aerospace & Defense | sub | 29 | 9,09,441 |  |
 | 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 | deep |
 | 64 | even | `A-I-fast-moving-consumer-goods--diversified-fmcg` | Diversified FMCG | industry | 5 | 8,90,749 |  |
-| 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 |  |
+| 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 | deep |
 | 66 | even | `A-I-healthcare--healthcare-services` | Healthcare Services | industry | 92 | 8,53,950 |  |
-| 67 | odd | `A-I-metals-mining--ferrous-metals` | Ferrous Metals | industry | 36 | 8,46,121 |  |
+| 67 | odd | `A-I-metals-mining--ferrous-metals` | Ferrous Metals | industry | 36 | 8,46,121 | deep |
 | 68 | even | `A-I-realty--realty` | Realty | industry | 197 | 8,34,175 |  |
-| 69 | odd | `A-S-realty` | Realty | sector | 197 | 8,34,175 |  |
+| 69 | odd | `A-S-realty` | Realty | sector | 197 | 8,34,175 | deep |
 | 70 | even | `A-B-realty--realty--residential-commercial-projects` | Residential, Commercial Projects | sub | 177 | 8,09,075 |  |
-| 71 | odd | `A-B-metals-mining--ferrous-metals--iron-steel` | Iron & Steel | sub | 14 | 8,02,603 |  |
+| 71 | odd | `A-B-metals-mining--ferrous-metals--iron-steel` | Iron & Steel | sub | 14 | 8,02,603 | deep |
 | 72 | even | `A-B-consumer-services--retailing--e-retail-e-commerce` | E-Retail/ E- Commerce | sub | 20 | 7,44,636 |  |
-| 73 | odd | `A-B-healthcare--healthcare-services--hospital` | Hospital | sub | 42 | 7,21,040 |  |
+| 73 | odd | `A-B-healthcare--healthcare-services--hospital` | Hospital | sub | 42 | 7,21,040 | deep |
 | 74 | even | `A-I-metals-mining--non-ferrous-metals` | Non - Ferrous Metals | industry | 33 | 6,88,068 |  |
-| 75 | odd | `A-I-capital-goods--industrial-manufacturing` | Industrial Manufacturing | industry | 206 | 6,64,552 |  |
+| 75 | odd | `A-I-capital-goods--industrial-manufacturing` | Industrial Manufacturing | industry | 206 | 6,64,552 | deep |
 | 76 | even | `A-B-consumer-durables--consumer-durables--gems-jewellery-and-watches` | Gems, Jewellery And Watches | sub | 111 | 6,38,681 |  |
-| 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 |  |
+| 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 | deep |
 | 78 | even | `A-B-chemicals--chemicals-petrochemicals--specialty-chemicals` | Specialty Chemicals | sub | 130 | 5,91,198 |  |
-| 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 |  |
+| 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 | deep |
 | 80 | even | `A-B-power--power--integrated-power-utilities` | Integrated Power Utilities | sub | 6 | 5,51,539 |  |
-| 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 |  |
+| 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 | deep |
 | 82 | even | `A-I-consumer-services--leisure-services` | Leisure Services | industry | 131 | 4,91,275 |  |
-| 83 | odd | `A-B-financial-services--capital-markets--asset-management-company` | Asset Management Company | sub | 11 | 4,87,225 |  |
+| 83 | odd | `A-B-financial-services--capital-markets--asset-management-company` | Asset Management Company | sub | 11 | 4,87,225 | deep |
 | 84 | even | `A-B-financial-services--finance--holding-company` | Holding Company | sub | 16 | 4,71,306 |  |
 | 85 | odd | `A-I-services--transport-services` | Transport Services | industry | 122 | 4,34,465 |  |
 | 86 | even | `A-I-fast-moving-consumer-goods--agricultural-food-other-products` | Agricultural Food & other Products | industry | 196 | 4,28,684 |  |

@@ -102,9 +102,12 @@ def family_rows(family: str, payload: Any, fy_month: int = 3, year_labels: Optio
 
 # Our own figures replace FinEdge's for these keys, because they are a different measure or basis from anything FinEdge sends
 # (cash conversion; liabilities over assets; dividend declared for the year over EPS; sales growth measured on the statements table shown).
-# Valuation (market cap, P/E, P/B, P/S, P/FCF, EV/EBITDA, dividend yield) is NOT in this set: FinEdge's own figure wins whenever FinEdge sends it
+# Valuation (market cap, P/B, P/S, P/FCF, EV/EBITDA, dividend yield) is NOT in this set: FinEdge's own figure wins whenever FinEdge sends it
 # (passed in as `provider`), and our calculation is only a FALLBACK for a key FinEdge sent nothing for, with a plain-words note.
-DERIVED_WINS = {"cfo_to_pat", "fcf_to_pat", "liabilities_to_assets", "dividend_payout", "revenue_cagr_3y", "revenue_cagr_5y"}
+# P/E is in it since task #874 (the owner's run of 20 Dec 2026): FinLit's own P/E (market value over the last four quarters' net profit attributable
+# to shareholders, the basis of the deep reports and the screener) wins whenever FinLit holds four quarters; snapshot._fallback_valuation leaves
+# it out otherwise, and FinEdge's dated figure then stays, labelled as the provider's.
+DERIVED_WINS = {"cfo_to_pat", "fcf_to_pat", "liabilities_to_assets", "dividend_payout", "revenue_cagr_3y", "revenue_cagr_5y", "pe"}
 RULE_PROVIDER, RULE_FALLBACK, RULE_OVERRIDE = "finedge", "fallback", "override"   # which rule produced a shown figure
 # Pairs that are different measures and should never be identical in the same period.
 DISTINCT_PAIRS = [("roe", "roce")]
