@@ -206,10 +206,26 @@ def test_every_listed_company_is_in_the_table_and_filters_are_honest():
 
 
 async def test_nightly_listing_refresh_end_to_end(ingested):   # noqa: F811
+    # task #789: the refresh records in listing_seen who was in tonight's list; every company it did not hold is "missing" from then, so the table
+    # goes back as it was afterwards and no later test finds companies counted as no longer trading
+    async with ingested.pool.acquire() as conn:
+        kept = [tuple(r) for r in await conn.fetch("SELECT symbol, last_seen, missing_since, last_close, stopped_on FROM listing_seen")]
+    try:
+        await _listing_refresh_checks(ingested)
+    finally:
+        async with ingested.pool.acquire() as conn:
+            await conn.execute("DELETE FROM listing_seen")
+            if kept:
+                await conn.executemany("INSERT INTO listing_seen (symbol, last_seen, missing_since, last_close, stopped_on) VALUES ($1, $2, $3, $4, $5)", kept)
+
+
+async def _listing_refresh_checks(ingested):  # noqa: F811
     store = ingested
     async with store.pool.acquire() as conn:
         await conn.execute("TRUNCATE listing_quotes")
-        syms = [r["symbol"] for r in await conn.fetch("SELECT symbol FROM companies ORDER BY symbol LIMIT 3500")]
+        # RELIANCE (the one company with a full report) trades, so tonight's market-wide list holds it: a listed company missing from the list
+        # whose last stored close is old no longer trades and is left out (task #789, screener/trading.py)
+        syms = ["RELIANCE"] + [r["symbol"] for r in await conn.fetch("SELECT symbol FROM companies WHERE symbol <> 'RELIANCE' ORDER BY symbol LIMIT 3499")]
 
     class Fake:
         def __init__(self, quotes): self.quotes, self.calls = quotes, []
