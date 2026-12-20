@@ -289,7 +289,39 @@ services:
     restart: unless-stopped
     logging: *logging
 
+  # WhatsApp alerts (docs/WHATSAPP.md): the WAHA gateway, linked to FinLit's own WhatsApp number by scanning a QR in Console > WhatsApp. Off unless
+  # the env file has COMPOSE_PROFILES=...whatsapp (deploy.sh then starts it). Reached only inside Docker (no published port); every call needs
+  # WAHA_API_KEY. It is NOT given the app's env file: it sees only its own keys below. Pinned image (GOWS engine, no browser): measured idle at about
+  # 255 MB with the Node heap capped at 160 MB on 20 Dec 2026, inside its 300 MB limit. The linked session lives in the waha_sessions volume.
+  waha:
+    image: devlikeapro/waha:gows-2026.11.1
+    profiles: ["whatsapp"]
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=160"
+      WHATSAPP_DEFAULT_ENGINE: "GOWS"
+      WAHA_API_KEY: ${WAHA_API_KEY:-}
+      WAHA_DASHBOARD_ENABLED: "false"
+      WHATSAPP_SWAGGER_ENABLED: "false"
+      WAHA_LOG_LEVEL: "warn"
+      WHATSAPP_RESTART_ALL_SESSIONS: "True"
+      WAHA_PRINT_QR: "false"
+      # incoming messages (START / STOP) and session changes go to the app, signed with HMAC-SHA512; retried while the app restarts in a deploy
+      WHATSAPP_HOOK_URL: "http://app:8000/api/whatsapp/hook"
+      WHATSAPP_HOOK_EVENTS: "message,session.status"
+      WHATSAPP_HOOK_HMAC_KEY: ${WAHA_HOOK_KEY:-}
+      WHATSAPP_HOOK_RETRIES_POLICY: "exponential"
+      WHATSAPP_HOOK_RETRIES_DELAY_SECONDS: "5"
+      WHATSAPP_HOOK_RETRIES_ATTEMPTS: "6"
+    volumes:
+      - waha_sessions:/app/.sessions
+    expose: ["3000"]
+    mem_limit: 300m
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    logging: *logging
+
 volumes:
+  waha_sessions:
   asset_archive:
   gatus_data:
   uptime_kuma:
