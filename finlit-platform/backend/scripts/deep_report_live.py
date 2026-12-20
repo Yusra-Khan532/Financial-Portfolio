@@ -100,6 +100,7 @@ class Facts:
     def names_of(name: str) -> List[str]:
         n = re.sub(r"\s+(?:Ltd\.?|Limited)$", "", name or "", flags=re.I).strip()
         out = {n, n.replace(" Of ", " of "), n.replace(" And ", " and ")}
+        out |= {x.replace("&", "&amp;") for x in out if "&" in x}     # task #776: the text keeps entities as written ("Larsen &amp; Toubro")
         return [x for x in out if len(x) >= 4]
 
     def companies_in(self, text: str, h: str) -> List[str]:
@@ -382,7 +383,8 @@ def mark_date(h: str, as_of: Optional[str]) -> str:
     if not as_of:
         return h
     d = figures.day(as_of)
-    return re.sub(r"(?<![\w\">])" + re.escape(d) + r"(?![\w<])", f'<span class="lv" data-lv="d">{d}</span>', h)
+    # task #776: never inside "(prices of …)": that date says the day a sentence kept as written is of, and must not move with the night
+    return re.sub(r"(?<![\w\">])(?<!prices of )" + re.escape(d) + r"(?![\w<])", f'<span class="lv" data-lv="d">{d}</span>', h)
 
 
 def mark_table(h: str, where: str, facts: Facts, marker: Marker) -> str:
