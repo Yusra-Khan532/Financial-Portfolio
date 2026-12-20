@@ -44,9 +44,7 @@ MIN_SECTION_WORDS = {"overview": 300, "demand": 300, "money": 300, "quarter": 30
                      "val": 200, "risk": 300, "watch": 150, "cos": 1000}
 MIN_WORDS = 5000
 MIN_TABLES = 8
-# Multibagg's assistant "Iris" is never named. IRIS RegTech Solutions (formerly IRIS Business Services; NSE symbol IRIS) and Iris Clothings
-# (IRISDOREME) are listed companies and may be: by its names, its stock link (/IRIS) and its live marks (c:IRIS:...) (task #872, batch 8 software products)
-BANNED_NAMES = re.compile(r"multibagg|(?<![/:=])\biris\b(?!\s+(?:business|regtech|clothings))(?![:\"/])|research desk", re.I)
+BANNED_NAMES = re.compile(r"multibagg|\biris\b(?!\s+business)|research desk", re.I)   # IRIS Business Services is a listed company
 NUM = re.compile(r"(?<![\w.])[−\-+]?(?:₹\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|×|x\b|Cr\b|crore|lakh|bn|billion|mn|million|pp|points?|bps))?")
 LABEL = re.compile(r"^(?:19|20)\d\d$")
 
