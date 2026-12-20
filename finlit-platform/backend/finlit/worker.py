@@ -1587,6 +1587,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             if args.kind != "daily":
                 sent += await check_alerts(store.pool, mailer, settings.public_site_url)
             print(sent, "alerts sent")
+            # task #854 (FinLit AI plan D15): web push for the notices flagged for the browser, and on the evening run the reminders before a
+            # holding's results or call. It never stops the alerts: a fault is printed in its counts.
+            from .push import dispatch as push_dispatch
+            print({"push": await push_dispatch.run(store, reminders=args.kind == "daily")})
             return 0
         if args.cmd == "refresh-facts":
             from .disclosure import refresh as refresh_facts
