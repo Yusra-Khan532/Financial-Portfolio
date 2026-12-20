@@ -142,6 +142,8 @@ def bind(text: str, slot: Dict[str, Any]) -> Tuple[str, List[str]]:
                 mine = [h for h in cands if _subject(h["id"]) in named] or \
                        ([h for h in cands if not _subject(h["id"])] if not named or GROUP_WORDS.search(sent) else [])
                 cands = mine if mine else cands
+            if len(cands) > 1 and all(h["id"].startswith("p.") for h in cands):
+                cands = cands[:1]                  # the same figure of the team's pack in two places (a label, no live mark): either is the pack's
             if len({(h["id"]) for h in cands}) != 1:
                 if cands:
                     problems.append(f"{m.group(0).strip()!r} could be any of {', '.join(h['id'] for h in cands[:3])}: name whose it is or use the handle")
@@ -201,6 +203,25 @@ def words(text: str) -> int:
     return len(HANDLE.sub("x", text or "").split())
 
 
+# words with a digit that are names, not figures (STANDARD.md uses them): "2/3-wheelers", "52-week high"
+NAME_DIGITS = re.compile(r"\b2/3-wheelers?\b|\b52-week\b|\bFY\d\d\b", re.I)
+YEAR = re.compile(r"\b(?:19|20)\d\d\b")
+
+
+def bare_figures(text: str, label_texts: List[str]) -> List[str]:
+    """The tokens with a digit that are not inside a handle, not a name with a digit, and not a year (or FY label) one of the slot's handles
+    already writes: what the writer typed as a figure of its own. Shared with the server's check (autowrite/handles.Registry.check)."""
+    years = {y for t in label_texts for y in YEAR.findall(t)} | {f.upper() for t in label_texts for f in re.findall(r"\bFY\d\d\b", t, re.I)}
+    bare = NAME_DIGITS.sub(lambda m: m.group(0) if m.group(0).upper().startswith("FY") else " ", HANDLE.sub(" ", text or ""))
+    out = []
+    for tok in re.findall(r"\S*\d\S*", bare):
+        core = tok.strip(".,;:()'\"")
+        if YEAR.fullmatch(core) and core in years or core.upper() in years:
+            continue
+        out.append(tok)
+    return out
+
+
 def check(text: str, slot: Dict[str, Any]) -> List[str]:
     """The runner's own check of one slot (the server checks again, in full)."""
     allowed = {h["id"] for h in slot.get("handles") or []}
@@ -211,7 +232,7 @@ def check(text: str, slot: Dict[str, Any]) -> List[str]:
         if m.group(2) and m.group(2) not in FILTERS:
             out.append(f"|{m.group(2)} is not a filter")
     bare = HANDLE.sub(" ", text or "")
-    digits = re.findall(r"\S*\d\S*", bare)
+    digits = bare_figures(text, [h["text"] for h in slot.get("handles") or []])
     if digits:
         out.append(f"digits typed outside a handle: {', '.join(repr(d) for d in digits[:4])}")
     if "{{" in bare or "}}" in bare:
