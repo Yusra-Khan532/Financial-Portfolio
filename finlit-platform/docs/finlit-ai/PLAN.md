@@ -373,8 +373,6 @@ asked for again on the task when a measurement shows it is needed.
   A12b part 2 built (task #797): the General Insurance Council's monthly flash report (29 unlisted non-life insurers, 87 figures a month; IRDAI's
   robots.txt keeps automated readers off) and FADA's monthly vehicle retail release (34 unlisted makers, 70 figures a month; SIAM is sold),
   each checked on 3 and 2 months of real releases; RBI answered 418 (not read); a second free route recorded for every family not read
-  A12b part 3 built (task #801): offer documents, the SEBI-prescribed restated summary of each draft abridged prospectus (Razorpay, MSEDCL,
-  NLC India Renewables read; Navi and South Eastern Coalfields refused with the reason), CINs from their first pages (MCA's free route)
 - [ ] B8 the head-to-head again
 - [ ] E1 answer cards for visitors and the free plan; C5 a line for every filing; D15 push and reminders; D17 charts in answers
 - [ ] A10 insider and SAST trades: first route built (task #820): the nightly job `insider-trades` reads the Insider Trading / SAST filings already in the feed from their PDFs by rules (SEBI Form C and the Regulation 29(1)/(2) table), keeps a row only when the form's own sum agrees, and serves them at `/api/insider/{symbol}` (migration 301, docs/finlit-ai/INSIDER.md). Checked on 9 real filings: 30 rows from 7, the 2 that do not add up refused with the reason. Open: the exchanges' own insider and SAST lists as the second source (the server's fetch is asked on task #820), the ownership page's section and the FinLit AI tool (after #1810 merges, which changes the same tool-list hashes)
