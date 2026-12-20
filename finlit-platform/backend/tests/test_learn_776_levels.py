@@ -102,8 +102,13 @@ def test_the_ranking_is_by_value_then_doc_id_and_counts_each_group_once():
 
 def test_the_ranking_file_is_in_the_repository_and_names_every_doc_once():
     text = (Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "A3-RANKING.md").read_text(encoding="utf-8")
-    ids = [line.split("`")[1] for line in text.splitlines() if line.startswith("| ") and "`" in line]
+    rows = [line for line in text.splitlines() if line.startswith("| ") and "`" in line]
+    ids = [line.split("`")[1] for line in rows if line.split("|")[2].strip() in ("odd", "even")]
     assert len(ids) == 227 and set(ids) == {d["doc_id"] for d in _a3_docs()}
+    # task #862: A3-extra, the family-A docs with no Full report yet, ranked 228 and up for the pipeline (queue "auto"), each once
+    extra = [line.split("`")[1] for line in rows if line.split("|")[2].strip() == "auto"]
+    assert len(extra) == len(set(extra)) and not set(extra) & set(ids)
+    assert set(extra) <= {d["doc_id"] for d in tree.by_id().values() if d.get("family") == "A" and not d.get("full_report")}
 
 
 # ---------------------------------------------------------------------------------------------------------- 2. the night, by level
@@ -229,3 +234,10 @@ def test_a_label_that_shares_another_levels_name_is_a_real_part_of_the_split():
            {"symbol": "X", "market_cap": 10, "cls_sector": None, "cls_industry": None}]
     sp = deep_report_facts.split_of(cos, "Industrials", "sector")
     assert [(r["label"], r["companies"]) for r in sp["rows"]] == [("Construction", 1), ("Capital Goods", 1), ("Not classified", 1)]
+
+
+def test_a3_extra_ranks_the_groups_with_no_full_report_the_same_way():
+    """Task #862: rank(..., extra=True) is the same rule over the 63 family-A docs with a Quick view only."""
+    got = deep_report_rank.rank([{"symbol": "HDFCBANK", "market_cap": 1000}], {}, extra=True)
+    want = {d["doc_id"] for d in tree.by_id().values() if d.get("family") == "A" and not d.get("full_report")}
+    assert {x["doc_id"] for x in got} == want and len(got) == 63 and [x["rank"] for x in got] == list(range(1, 64))

@@ -132,6 +132,18 @@ def split_of(companies: List[Dict[str, Any]], industry: str, by: str = "basic_in
             "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included."}
 
 
+MONTHS = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def apart(a: str, b: str, months: int) -> bool:
+    """Are two quarter labels ("Sep 2025", "Sep 2026") exactly `months` apart? False when either cannot be read."""
+    try:
+        (ma, ya), (mb, yb) = (str(a).split()[:2]), (str(b).split()[:2])
+        return (int(yb) * 12 + MONTHS[mb[:3]]) - (int(ya) * 12 + MONTHS[ma[:3]]) == months
+    except Exception:   # noqa: BLE001
+        return False
+
+
 def classify(base: str, symbols: List[str]) -> Dict[str, Dict[str, Any]]:
     """Task #776: NSE's four levels of each company from FinLit's classification table (/api/taxonomy/companies, 200 a call), the table the
     nightly figures read, so the fact file and the night count the same companies."""
@@ -235,6 +247,11 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     else:
         rows = list(now_rows.values())
     twice = measures.listed_twice(rows)        # task #776: one company under its BSE code and its NSE symbol (same ISIN) counts once
+    if prices_from:     # task #817: the old file's companies are already counted once; its own record of the pairs carries over
+        have = {r["symbol"] for r in rows}
+        for e in (old.get("aggregate") or {}).get("listed_twice") or []:
+            if e.get("kept") in have and e.get("left_out") not in twice:
+                twice[e["left_out"]] = e["kept"]
     rows = [r for r in rows if r["symbol"] not in twice]
     no_longer = measures.gone(r["symbol"] for r in rows)       # A3 batch 1: a listing left after a merger is not a company of the group
     if prices_from:     # task #817: the old file's companies were already filtered; its record of the listings left out carries over
@@ -327,9 +344,14 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                 "net_profit": r1(npf), "other_income": r1(oth), "total_income": r1(tot)}
         if len(rev) == 5:
             item["latest_quarter"] = qp[-1]
-            item["revenue_yoy_pct"] = pct(rev[-1], rev[0])
-            item["revenue_qoq_pct"] = pct(rev[-1], rev[-2])
-            item["net_profit_yoy_pct"] = pct(npf[-1], npf[0]) if len(npf) == 5 else None
+            # task #810 (found by A3 batch 3: Timken's stored quarters skipped Sep 2025, so its "year on year" compared with Jan-Mar 2025):
+            # a growth rate only between quarters exactly a year (or a quarter) apart; otherwise None and the gap named
+            yoy_ok, qoq_ok = apart(qp[0], qp[-1], 12), apart(qp[-2], qp[-1], 3)
+            if not (yoy_ok and qoq_ok):
+                item["quarters_gap"] = "the stored quarters are not consecutive: " + ", ".join(qp)
+            item["revenue_yoy_pct"] = pct(rev[-1], rev[0]) if yoy_ok else None
+            item["revenue_qoq_pct"] = pct(rev[-1], rev[-2]) if qoq_ok else None
+            item["net_profit_yoy_pct"] = pct(npf[-1], npf[0]) if len(npf) == 5 and yoy_ok else None
             is_l = lender_of.get(c["symbol"])
             base_ = tot if (is_l and len(tot) == 5) else rev        # the margin's base is the measures': a bank's is its total income
             item["op_margin_pct"] = [round(100 * o / r, 1) if (o is not None and r) else None for o, r in zip(op, base_)] if len(op) == 5 else None
@@ -337,7 +359,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             item["net_profit_text"] = [inr(x) for x in npf]
             if len(tot) == 5 and all(x is not None for x in tot):
                 item["other_income_text"], item["total_income_text"] = [inr(x) for x in oth], [inr(x) for x in tot]
-                item["total_income_yoy_pct"] = pct(tot[-1], tot[0])
+                item["total_income_yoy_pct"] = pct(tot[-1], tot[0]) if yoy_ok else None
         yp = yper[-5:]
         yrev, ynp = last(yr, "revenue", 5), last(yr, "net_profit", 5)
         item["years"] = yp
