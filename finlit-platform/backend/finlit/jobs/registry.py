@@ -353,6 +353,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 LIMIT_POLICY: Dict[str, str] = {
     "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
+    "connection-map": "deadline: stops reading passages at --max-minutes (20, limit 30); the companies it finished are kept and the rest stay as they were until the next night",
     "ai-never-dead-end": "measured: 40 questions at five a minute, each a no-model answer of a few seconds (its reads capped at 12 s, a question cut at 45 s): 8 min 16 s measured on 18 Dec 2026 against a 25-minute limit; a run cut short records nothing, so the probe starts tonight's drill again",
     "ai-h2h-check": "fixed: ends in a second when the set is not due; when due (only in the quiet hours, 21:30 to 08:30 IST, since B8 grew the set to 100 prompts), one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 145 minutes for all 100 and about 60 at the usual 35 s an answer (limit 150); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
@@ -577,6 +578,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             probe="learn-docs", min_gap_min=30, windows=(W("MORNING", 20),), sla=Sla("hours", 30), catchup=True, max_attempts=5,
             what="FinLit Learn's docs written again after each Sector Pulse build (task #640): the pre-publish checks, FinLit AI's chunks and the "
                  "data date of every section that reads FinLit's data, so the hub and every doc show the same nightly data date (finlit/learn/loader.py)"),
+        # task #845 (FinLit AI C4): "tell me when", after each learn-docs run: database only, a cursor over doc_change, one bell item a member; measured below.
+        Job("learn-tell-me", ("learn-tell-me",), cls="light", priority=56, max_runtime_min=10, weight_mb=150, stall_min=8, prerequisites=("learn-docs",),
+            windows=(W("MORNING", 20),), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
+            what="Tell me when (task #845, FinLit AI C4): after each learn-docs run, each member is told once, in one bell item, of the new published "
+                 "What changed lines and rewritten sections of the Learn docs they follow, and the lines that name a company or a topic they watch; a "
+                 "cursor over doc_change and each doc's section versions, so nothing is told twice; database only (finlit/learn/tellme.py)"),
         # Phase 2 pack 02 (task #632): Company size and My stocks on the rotation map. The rotation engine run on four size groups and on every stock as a group
         # of one, against the Industries view's average group, right after each sector build (probe: the board holds a session the tables do not; prerequisite:
         # never beside a running sector build). A new job: no existing job's schedule, limit or retries changed.
@@ -662,6 +669,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's head-to-head set (task #566): its prompts asked through the site's own question path with the Answer check on (no "
                  "allowance used, nothing cached or remembered) and scored, only when the set changed or the last run is 7 days old (then at any hour, 30 min after the last try, while no other check is asking); each prompt's "
                  "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check"),
+        # task #811 (FinLit AI D4): the connection map (finlit/connections.py), rules over the classification and the filing passages, no model;
+        # light, the night shift, once a night
+        Job("connection-map", ("connection-map", "--max-minutes", "20"), cls="light", priority=75, max_runtime_min=30, weight_mb=250, stall_min=12,
+            windows=(W("NIGHT", 40),), sla=Sla("hours", 30), catchup=True, max_attempts=3, probe="connection-map", min_gap_min=60,
+            what="The connection map (task #811, FinLit AI D4): which companies and industries are linked to which raw materials, customer groups, "
+                 "policies and indicators, from FinLit's classification and each company's own filing pages by a fixed lexicon (a link kept when at "
+                 "least two pages name it, with two exact sentences and their pages), no model; served at /api/connections"),
         # task #771 (FinLit AI B7, never a dead end): the daily drill (finlit/ask/drill.py). Light: no model, no outside API; 40 questions at five a
         # minute (about 8 minutes), night shift only
         Job("ai-never-dead-end", ("ai-never-dead-end", "--sample", "40"), cls="light", priority=73, max_runtime_min=25, weight_mb=300, stall_min=12,
