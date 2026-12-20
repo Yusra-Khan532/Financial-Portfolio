@@ -214,6 +214,8 @@ def _tables(h: str) -> List[List[List[str]]]:
 def bases(doc: Dict[str, Any], facts: Any) -> List[str]:
     out: List[str] = []
     agg = facts.get("aggregate") or {}
+    same = {k: {float(v.replace(",", "")) for v in re.findall(rf'data-lv="a:{k}:[^"]*">([\d,.]+)<', every)} |
+               ({float(agg[k])} if isinstance(agg.get(k), (int, float)) else set()) for k in live}     # the live median as written, and the fact file's
     secs = doc["sections"]
     meth = text_of(next((s.get("body_html") or "" for s in secs if s["key"] == "meth"), ""))
 
@@ -311,6 +313,8 @@ def _pe_in_sentence(key, t, sent, named, current, pe_of, medians, allowed) -> Li
 def bases_rest(doc: Dict[str, Any], facts: Any) -> List[str]:
     out: List[str] = []
     agg = facts.get("aggregate") or {}
+    same = {k: {float(v.replace(",", "")) for v in re.findall(rf'data-lv="a:{k}:[^"]*">([\d,.]+)<', every)} |
+               ({float(agg[k])} if isinstance(agg.get(k), (int, float)) else set()) for k in live}     # the live median as written, and the fact file's
     secs = doc["sections"]
     meth = text_of(next((s.get("body_html") or "" for s in secs if s["key"] == "meth"), ""))
     cos = facts.get("companies") or []
@@ -394,6 +398,70 @@ def frozen_dates(doc: Dict[str, Any]) -> List[str]:
             for s in doc["sections"] if re.search(r'prices of <span class="lv"', (s.get("lead") or "") + (s.get("body_html") or ""))]
 
 
+# Task #869 (the owner's run of 20 Dec 2026: the Pharma report showed two median P/Es for the same 43 companies, 42.1x and 34.3x): a group median
+# that is live somewhere in a report (filled every night) must not also be written as a fixed figure of the same day elsewhere, or the night's fill
+# and the fixed copy disagree on the page. A sentence that keeps a ranking as written and also quotes the median must be split: the ranking stays
+# dated, the median is marked. A median of another source and another day, named with its date, is allowed.
+TWIN_MEASURES = {"median_pe_ttm": r"P/E", "median_pb": r"P/B", "median_dividend_yield": r"dividend yield", "median_return_1y": r"(?:one-year|1-year|year's) (?:return|move)"}
+_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+                                         "eighteen nineteen twenty".split())}
+_DAY = re.compile(r"\b(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* 20\d\d)\b")
+
+
+def frozen_twins(doc: Dict[str, Any], facts: Any) -> List[str]:
+    every = "".join((s.get("lead") or "") + (s.get("body_html") or "") for s in doc["sections"])
+    live = {k for k in TWIN_MEASURES if f'data-lv="a:{k}:' in every}
+    if not live:
+        return []
+    asof = str(facts.get("as_of") or "")[:10]
+    fact_day = None
+    if asof:
+        from datetime import date
+        d = date.fromisoformat(asof)
+        fact_day = f"{d.day} {d.strftime('%b')} {d.year}"
+    agg = facts.get("aggregate") or {}
+    same = {k: {float(v.replace(",", "")) for v in re.findall(rf'data-lv="a:{k}:[^"]*">([\d,.]+)<', every)} |
+               ({float(agg[k])} if isinstance(agg.get(k), (int, float)) else set()) for k in live}     # the live median as written, and the fact file's
+    groups = {agg.get(k) for k in ("with_pe_ttm", "with_pe", "companies_100cr_plus", "with_return_1y", "companies")} - {None}
+    out = []
+    for s in doc["sections"]:
+        for fld in ("lead", "body_html"):
+            h = re.sub(r"<table[\s\S]*?</table>", " ", s.get(fld) or "")                       # tables: their cells are checked by the live marks
+            fixed = text_of(re.sub(r'<span class="lv"[^>]*>[^<]*</span>', " # ", h))           # the text with every live figure taken out
+            for sent in re.split(r"(?<=[.;])\s+", fixed):
+                days = _DAY.findall(sent)
+                if days and fact_day and fact_day not in days:
+                    continue                                    # another day's figure, named with its date
+                counts = {int(c) if c.isdigit() else _WORDS[c.lower()] for c in
+                          re.findall(rf"\b(\d{{1,4}}|{'|'.join(_WORDS)})\s+(?:[\w&,'-]+\s+){{0,5}}?(?:companies|with|exchanges|banks|lenders|makers|insurers)\b", sent, re.I)}
+                if counts and groups and not counts & groups:
+                    continue                                    # the median of another group (a part of the industry), named with its count
+                for k in [x for x in TWIN_MEASURES if x in live]:
+                    m, num = TWIN_MEASURES[k], r"(\d[\d,]*(?:\.\d+)?)\s*(?:×|%|x\b)"
+                    hit = re.search(rf"\bmedian\s+(?:{m})\b[^.;\d#]{{0,25}}{num}", sent, re.I) or \
+                        re.search(rf"(?:{m})[^;#]{{0,80}}?\bmedian\b(?:\s+of)?\s+{num}", sent, re.I)
+                    if hit and any(abs(float(hit.group(1).replace(",", "")) - v) < 0.051 for v in same[k]):   # the same median, written again
+                        out.append(f"{s['key']}{'/lead' if fld == 'lead' else ''}: a fixed copy of the live {k} («{sent[:90]}»): mark it, or split the "
+                                   "sentence so the ranking stays dated and the median is live (task #869)")
+                        break
+    return out
+
+
+# Task #869 (the owner's run of 20 Dec 2026 read "RBI raised the repo rate by 0.5 points to . reprice first"): a figure missing from a sentence
+# shows as a word that needs a number followed by punctuation. Every section's text (as a reader sees it, tables included) is checked.
+_MISSING = re.compile(r"\b(?:to|by|of|at|from|was|were|is|are|rose|fell)\s+[.,;:)]", re.I)
+
+
+def missing_figures(doc: Dict[str, Any]) -> List[str]:
+    out = []
+    for s in doc["sections"]:
+        for fld in ("lead", "body_html"):
+            t = text_of(s.get(fld) or "")
+            for m in _MISSING.finditer(t):
+                out.append(f"{s['key']}{'/lead' if fld == 'lead' else ''}: a figure is missing: «{t[max(0, m.start() - 60):m.end() + 20]}» (task #869)")
+    return out
+
+
 DEEP_KEYS = {"overview", "demand", "money", "quarter", "peer", "profit", "bs", "drivers", "policy", "val", "risk", "watch", "cos", "meth"}
 
 
@@ -428,7 +496,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     errors += audit_numbers(doc, facts)
     live_errors, marks = live_marks(doc, facts)
     errors += live_errors
-    errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc)
+    errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc) + frozen_twins(doc, facts) + missing_figures(doc)
     warns += depth_warnings(doc, facts)
     from finlit.learn import aspects        # task #777 (plan A11): every applicable aspect accounted for, with its evidence or its reason
     a_errors, cov = aspects.of_doc(doc)
