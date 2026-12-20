@@ -318,6 +318,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         # worker thread; only the database and Redis reads stay on the event loop. The bytes are the same as before.
         isins = await isin_mod.symbol_isins(app)       # task #183: every row carries the company's share ISIN; task #789: one row per ISIN
         scored, as_of, rows, listed = await asyncio.to_thread(_universe_head, rows, light, isins)
+        # task #789: a listing that no longer trades stays for code look-ups, marked `not_trading` (since when) and off the company count; a
+        # rights entitlement is not a company
+        from .screener import trading
+        rows, off = trading.mark(rows, await trading.not_trading(app.state.store.pool))
+        listed -= off
         showcase = set(settings.showcase_symbols)
         prism_read = True
         try:    # FinLit Prism: one small query (rating columns and the card, never the report); a plan below Gold only reads the showcase companies
@@ -638,6 +643,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.filings_desk", fromlist=["router"]).router)   # /api/filings/desk and /items: the News & filings page's one list of facets (task #752)
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
     app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
+    app.include_router(__import__("finlit.screener.trading_api", fromlist=["admin"]).admin)   # /api/admin/screener/not-trading (task #789)
     app.include_router(__import__("finlit.learn.api", fromlist=["admin"]).admin)   # /api/admin/learn/versions: section versions and deep-report figures (task #764)
     app.include_router(__import__("finlit.brokerlink", fromlist=["router"]).router)   # /api/me/broker/*: broker import, read-only (task #816, FinLit AI D14; switch broker_link)
     app.include_router(__import__("finlit.ask.learning", fromlist=["admin"]).admin)   # /api/admin/ai/learning: the learning loop's counts (task #821, FinLit AI D9)
@@ -967,7 +973,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             body = None
         if body is None:
             from .dhan import instrument_rows, trading_facts
-            body = jsonx.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
+            from .screener import trading as listing_trading
+            facts = {"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))}
+            gone = await listing_trading.status(app.state.store.pool, symbol)
+            if gone:    # task #789: a listing that no longer trades says so on its page, with since when and why (absent for one that trades)
+                facts["notTrading"] = gone
+            body = jsonx.dumps(facts)
             try:
                 await redis.set(key, body, ex=1800)
             except Exception:

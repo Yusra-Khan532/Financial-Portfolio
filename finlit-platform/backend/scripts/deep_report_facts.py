@@ -224,7 +224,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     now_rows = {}
     for r in near:
         k = cls.get(r["symbol"]) or {}
-        if groups.member(g, k):
+        if groups.member(g, k) and not r.get("not_trading"):      # task #789: a listing that no longer trades is not a company of the group
             now_rows[r["symbol"]] = dict(r, basic_industry=k.get("basic_industry"))
     as_of = uni.get("as_of")
     if prices_from:        # task #766: the results and measures of today over the prices of the fact file the report was written from

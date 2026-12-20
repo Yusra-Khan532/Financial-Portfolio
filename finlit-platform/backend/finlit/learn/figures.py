@@ -34,6 +34,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
 from . import groups, measures
+from ..screener import trading
 
 log = logging.getLogger(__name__)
 
@@ -128,7 +129,8 @@ JOIN LATERAL (SELECT market_cap, pe, pb, dividend_yield, return_1y, metrics, upd
               WHERE symbol = k.symbol AND model = 'v1' ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true
 LEFT JOIN listing_quotes l ON l.symbol = k.symbol AND l.market_cap > 0
 WHERE {where}
-"""
+  AND NOT EXISTS (SELECT 1 FROM listing_seen n WHERE n.symbol = k.symbol AND n.missing_since <= current_date - $1::int)
+"""     # task #789: a listing that no longer trades is not a company of the group; $1 is trading.GRACE_DAYS (screener/trading.py)
 
 
 # Task #766 (point 4): the last four quarters' profit attributable to shareholders, from the stored financials (task #770: from continuing
@@ -161,8 +163,8 @@ async def compute(conn, industry: str, group: Optional[Dict[str, Any]] = None) -
     """One group's figures from the stored scores, or None when FinLit holds no company of it. `group` is learn/groups.of(doc) (task #776);
     without it, the industry named."""
     g = group or groups.of({"level": "industry", "industry": industry})
-    cond, args = groups.where(g)
-    rows = [dict(r) for r in await conn.fetch(ROWS_SQL.format(where=cond), *args)]
+    cond, args = groups.where(g, first=2)      # $1 is the not-trading grace (task #789)
+    rows = [dict(r) for r in await conn.fetch(ROWS_SQL.format(where=cond), trading.GRACE_DAYS, *args)]
     if not rows:
         return None
     try:
