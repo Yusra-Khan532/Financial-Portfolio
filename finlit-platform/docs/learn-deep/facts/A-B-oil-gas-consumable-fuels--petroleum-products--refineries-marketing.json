@@ -1103,9 +1103,9 @@
   "listed_twice": [],
   "companies": 14,
   "companies_100cr_plus": 9,
-  "total_value_cr": 2146453,
-  "total_value_text": "21,46,453",
-  "top5_share_pct": 99.2,
+  "total_value_cr": 2129376,
+  "total_value_text": "21,29,376",
+  "top5_share_pct": 100.0,
   "top10_share_pct": 100.0,
   "median_pe": 8.4,
   "median_pb": 1.6,
@@ -1146,50 +1146,82 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 7,
+   "companies": 6,
    "revenue": [
-    743379.5,
-    816148.0,
-    843171.1,
-    969508.0,
-    955526.5
+    723345.9,
+    796709.6,
+    822715.8,
+    940149.2,
+    933471.0
    ],
    "net_profit": [
-    37414.2,
-    45280.2,
-    44718.8,
-    7150.0,
-    59618.2
+    36695.0,
+    44278.6,
+    43297.0,
+    6118.7,
+    57371.2
    ],
    "revenue_text": [
-    "7,43,380",
-    "8,16,148",
-    "8,43,171",
-    "9,69,508",
-    "9,55,526"
+    "7,23,346",
+    "7,96,710",
+    "8,22,716",
+    "9,40,149",
+    "9,33,471"
    ],
    "net_profit_text": [
-    "37,414",
-    "45,280",
-    "44,719",
-    "7,150",
-    "59,618"
+    "36,695",
+    "44,279",
+    "43,297",
+    "6,119",
+    "57,371"
    ],
-   "revenue_yoy_pct": 28.5,
-   "revenue_qoq_pct": -1.4,
-   "net_profit_yoy_pct": 59.3,
-   "net_profit_qoq_pct": 733.8,
+   "revenue_yoy_pct": 29.0,
+   "revenue_qoq_pct": -0.7,
+   "net_profit_yoy_pct": 56.3,
+   "net_profit_qoq_pct": 837.6,
    "op_margin_pct": [
-    10.9,
-    11.2,
+    11.1,
+    11.3,
     10.9,
     3.5,
     12.0
-   ]
+   ],
+   "left_out": [
+    "CHENNPETRO"
+   ],
+   "with_overlap": {
+    "companies": 7,
+    "revenue_text": [
+     "7,43,380",
+     "8,16,148",
+     "8,43,171",
+     "9,69,508",
+     "9,55,526"
+    ],
+    "net_profit_text": [
+     "37,414",
+     "45,280",
+     "44,719",
+     "7,150",
+     "59,618"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
   },
-  "quarter_profit_grew": 4,
+  "quarter_profit_grew": 3,
   "quarter_profit_fell": 3,
-  "quarter_in_loss": 0
+  "quarter_in_loss": 0,
+  "total_value_cr_with_overlap": 2146453,
+  "total_value_text_with_overlap": "21,46,453",
+  "overlap": [
+   {
+    "leave_out": "CHENNPETRO",
+    "inside": "IOC",
+    "why": "Chennai Petroleum is a subsidiary of Indian Oil (51.89%): Indian Oil's consolidated results and its market value include CPCL's.",
+    "source": "Indian Oil's Integrated Annual Report 2025-26, 'Our group business portfolio' ('CHENNAI PETROLEUM CORPORATION LTD. (CPCL) Subsidiary (51.89% Holding)'): https://iocl.com/uploads/Integrated-Annual-Report-2025-26/corporate-overview/our-group-business-portfolio.html (read 20 Dec 2026)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total."
  },
  "companies": [
   {
@@ -1228,7 +1260,7 @@
    "pe_ttm": 20.58,
    "pe_stored_vs_ttm_pct": -0.4,
    "pe_stored_differs": false,
-   "share_of_value_pct": 78.7
+   "share_of_value_pct": 79.4
   },
   {
    "symbol": "IOC",
@@ -1266,7 +1298,7 @@
    "pe_ttm": 4.27,
    "pe_stored_vs_ttm_pct": 2.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 9.4
+   "share_of_value_pct": 9.5
   },
   {
    "symbol": "BPCL",
@@ -1304,7 +1336,7 @@
    "pe_ttm": 8.06,
    "pe_stored_vs_ttm_pct": 2.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 5.9
+   "share_of_value_pct": 6.0
   },
   {
    "symbol": "HINDPETRO",
@@ -1418,7 +1450,7 @@
    "pe_ttm": 3.0,
    "pe_stored_vs_ttm_pct": -2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.8
+   "share_of_value_pct": null
   },
   {
    "symbol": "526873",
