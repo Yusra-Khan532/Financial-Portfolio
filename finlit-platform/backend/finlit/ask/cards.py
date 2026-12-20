@@ -160,6 +160,8 @@ _TERMS = [re.compile(p, re.I) for p in (
     r"^(?P<a>[^?]{2,40}?)\s+(?:vs\.?|versus|v/s)\s+(?P<b>[^?]{2,40}?)\s*\??$",
     r"^what\s+(?:is|are)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,50}?)\s*,?\s*and\s+how\s+(?:is\s+it|are\s+they|does\s+it\s+differ|do\s+they\s+differ)"
     r"(?:\s+(?:different|differ))?\s+from\s+(?:an?\s+|the\s+)?(?P<b>[^?]{2,50}?)\s*\??$",
+    # task #843: "What are contango and backwardation?": two Glossary entries asked together (a single entry of that name is tried first, as a definition)
+    r"^what\s+(?:is|are)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,40}?)\s+and\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,40}?)\s*\??$",
 )]
 
 

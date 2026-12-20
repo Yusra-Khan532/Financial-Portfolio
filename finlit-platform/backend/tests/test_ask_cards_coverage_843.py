@@ -210,3 +210,50 @@ async def test_a_calculation_card_needs_no_model(app, monkeypatch):  # noqa: F81
     done = next(d for e, d in ev if e == "done")
     assert r.status_code == 200 and done["engine"] == "card" and done["card"] == "calc"
     assert text.startswith("The EMI on a loan of ₹50 lakh at 8.5% a year for 20 years is about ₹43,391 a month.")
+
+
+# ------------------------------------------------------------------------------------------------ 6. Glossary entries the bank asked for (20 Dec)
+# The bank asked for these terms and the Glossary lacked them, so the questions went to the written answer. Each entry now answers its question.
+@pytest.mark.parametrize("question,ids", [
+    ("What is the time value of money?", ["time-value-of-money"]),
+    ("What is the 50/30/20 budgeting rule?", ["50-30-20-budgeting-rule"]),
+    ("What are contango and backwardation?", ["contango", "backwardation"]),
+    ("What is the difference between NRE and NRO accounts?", ["nre-account", "nro-account"]),
+])
+def test_the_new_glossary_entries_answer_their_bank_questions(question, ids):
+    assert question in BANK
+    c = cards.glossary_card(question)
+    assert c is not None and [p["to"] for p in c["pages"]] == [f"/glossary#{i}" for i in ids], question
+    assert cards.passes_guard(c) is not None                                          # no advice wording on the card
+
+
+def test_three_deficits_side_by_side():
+    q = "What is the difference between fiscal deficit, revenue deficit and primary deficit?"
+    assert q in BANK
+    ts = cards.many_terms(q)
+    assert [t["id"] for t in ts] == ["fiscal-deficit", "revenue-deficit", "primary-deficit"]
+    text = cards.terms_card(*ts)["text"]
+    assert "Fiscal deficit = Total expenditure − (Revenue receipts + Non-debt capital receipts)" in text
+    assert "Primary deficit = Fiscal deficit − Interest payments" in text
+
+
+def test_the_worked_examples_are_kept_steps_with_their_result():
+    for q, result in (("What is the time value of money?", "**₹1,00,000**"), ("What is the 50/30/20 budgeting rule?", "**₹16,000**")):
+        line = next(x for x in cards.glossary_card(q)["text"].splitlines() if x.startswith("- Example: "))
+        assert result in line and "['" not in line
+
+
+def test_what_are_a_and_b_needs_two_glossary_entries_and_a_single_entry_wins():
+    assert cards.two_terms("What are contango and backwardation?") is not None
+    assert cards.two_terms("What are contango and the weather?") is None              # both must be Glossary entries
+    c = cards.glossary_card("What is CPI and WPI?")                                     # one entry of that name: its definition
+    assert c is not None and c["kind"] == "define"
+    assert cards.glossary_card("What are REITs and InvITs, and how do they pay investors?") is None   # a second question asked: no card
+    assert cards.glossary_card("What is value at risk, and what are its limits?") is None
+
+
+def test_a_reit_and_an_invit_say_what_they_distribute_and_var_its_limits():
+    reit, invit, var = (cards.glossary_card(q) for q in ("What is a REIT?", "What is an InvIT?", "What is VaR?"))
+    assert "at least 90% of its net distributable cash flows" in reit["text"] and "at least 90% of its net distributable cash flows" in invit["text"]
+    assert "says nothing about how large the loss can be" in var["text"]
+    assert cards.glossary_card("What is the time value?")["pages"][0]["to"] != "/glossary#time-value-of-money"   # an option's time value is another entry
