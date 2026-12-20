@@ -36,8 +36,8 @@ FORCE_MAX_ATTEMPTS = 2
 # ALONE_SETTLE_S with nothing running (memory a moment ago in use by the report lane or the page cache gets the chance to come back first). Never
 # skipped, never waiting for ever (11 Dec 2026).
 ALONE_SETTLE_S = 600.0
-# ... but a job that needs more than the whole container, with nothing running and the free memory already back near that most (within
-# ALONE_NEAR_MB), starts at once: waiting cannot free more.
+# ... but a job with nothing running and the free memory already back near that most (within ALONE_NEAR_MB) starts at once: waiting cannot free
+# more (until 18 Dec 2026 only a job bigger than the whole container did).
 # Measured on the server on 11 Dec 2026: prism (p95 692 MB) and presets (717 MB) can never have their weight plus the bulk reserve free in the 800 MB
 # container, so they always run alone; without this every one of their runs began with ten idle minutes.
 ALONE_NEAR_MB = 50
@@ -322,7 +322,12 @@ class Supervisor:
             left = ALONE_SETTLE_S - (now.timestamp() - since)
             cap = self.capacity_mb()
             never_fits = cap is not None and need > cap            # more than the whole container: waiting can only free memory up to `most`
-            if left > 0 and not (never_fits and avail >= most - ALONE_NEAR_MB):
+            # 18 Dec 2026: once the idle memory has been watched for at least ALONE_SETTLE_S, `most` is what waiting can give back, so a job already
+            # near it starts at once, whatever its size. Before, only a job bigger than the whole container did; since the gate also counts the
+            # server's free memory (resources.free_memory_mb), even quotes (190 MB) ran alone, each after ten idle minutes: on 18 Dec quotes did not
+            # run from 10:14 to past 17:40 IST. Right after a start (one reading only) the job still gives the memory the ten minutes, as before.
+            known = bool(self._idle_free) and self._idle_free[0][0] <= now.timestamp() - ALONE_SETTLE_S
+            if left > 0 and not ((never_fits or known) and avail >= most - ALONE_NEAR_MB):
                 return f"{head}; starts in {int(left // 60) + 1} min if memory does not free up first"
             log.warning("%s starts alone: needs about %s MB, %s MB free, at most %s MB with no job running", job.name, need, int(avail), most)
         self._alone_since.pop(job.name, None)
