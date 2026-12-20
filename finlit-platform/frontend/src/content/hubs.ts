@@ -31,6 +31,11 @@ export const METHOD_GROUPS: MethodGroup[] = [
     { to: "/world/sources", name: "Global Desk sources", line: "Where the desk reads the world, how a backup takes over when a source stops answering, and how FinLit uses AI." },
     { to: "/world/gauges", name: "FinLit gauges", line: "Each gauge's sum written out with that day's inputs, under How it is computed, with its sources and history." },
   ] },
+  { title: "How FinLit publishes", items: [
+    { to: "/editorial-policy", name: "Editorial policy", line: "How figures, scores and readings are made and checked, how AI-written text is checked, and why no one pays for placement." },
+    { to: "/corrections", name: "Corrections", line: "How to report an error from any page, what the team does with it, and how fixes are recorded and dated." },
+    { to: "/data-sources", name: "Data sources", line: "Every source behind FinLit's figures, with what each gives and how often it is read." },
+  ] },
   { title: "Calculators and words", items: [
     { to: "/calculators", name: "Calculators", line: "The formula each calculator uses, from P/E and DCF to SIP growth and the Sharpe and Sortino ratios." },
     { to: "/glossary", name: "Glossary", line: "Term cards with a How FinLit measures it line where FinLit works a figure out in its own way." },

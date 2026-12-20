@@ -8,6 +8,7 @@ html[data-theme="dark"] .ll { --ll-f1: #8EDDB2; --ll-f2: #4FAE7F; --ll-f3: #2B8A
 .ll-f1 { fill: var(--ll-f1); } .ll-f2 { fill: var(--ll-f2); } .ll-f3 { fill: var(--ll-f3); } .ll-gold { fill: var(--ll-gold); }
 .ll-stack { display: flex; flex-direction: column; align-items: center; }
 .ll-full { display: grid; place-items: center; min-height: 46vh; padding: 24px; }
+.ll-route { min-height: 100vh; }   /* S6 (task #666): a company report's loading screen holds a screen's height (components/LogoLoader.tsx PageLoading) */
 .ll-splash { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: var(--bg); }
 /* the opening animation: it covers the page until it has played to its end (lib/splash.tsx), then fades away; a session that has seen it goes straight in */
 /* task #542 (item 57): the logo fades first (.2 s) and only then the cover (.25 s, after the logo has gone), so the logo never sits over the headline while

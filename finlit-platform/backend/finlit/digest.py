@@ -12,7 +12,7 @@ import logging
 from datetime import date, timedelta
 from typing import List
 
-from . import mailpolicy
+from . import mailpolicy, member_mail
 from .auth.mailer import Mailer
 
 log = logging.getLogger("finlit.digest")
@@ -39,6 +39,9 @@ async def build(conn, user_id, symbols: List[str], today: date, site_url: str) -
     return "\n".join(out)
 
 
+WHY = "You get this because you switched on the weekly email on FinLit."   # the footer line above the unsubscribe link (task #668)
+
+
 async def send_digests(pool, mailer: Mailer, site_url: str, today: date | None = None) -> int:
     if not mailpolicy.ALERT_EMAILS:   # the weekly email is off (the owner, 19 Nov 2026; mailpolicy.py): the job runs and sends nothing
         log.info("weekly digest: off, nothing sent")
@@ -58,7 +61,9 @@ async def send_digests(pool, mailer: Mailer, site_url: str, today: date | None =
             if not body:
                 continue
             try:
-                await mailer.send(u["email"], "Your week ahead on FinLit", body)
+                # task #668: the footer's unsubscribe link and the one-click headers; never to an address that unsubscribed
+                if await member_mail.send(conn, mailer, u["email"], "Your week ahead on FinLit", body, WHY) != "sent":
+                    continue
             except Exception:
                 log.exception("digest mail failed")
                 continue

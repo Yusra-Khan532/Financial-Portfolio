@@ -48,18 +48,28 @@ def test_only_a_section_that_is_one_table_of_items_is_split():
 
 
 def test_the_library_gains_one_piece_per_risk_and_driver_row_and_loses_no_word():
-    before = after = 0
+    # Each risk or driver table becomes one piece per row, in every section where the split applies. Checked section by section, not as a
+    # fixed total: the total moves whenever a report is rewritten (measured 18 Dec 2026: 12,931 -> 15,041; 20 Dec: 14,117 -> 16,114, 692 tables).
+    from collections import Counter
+    keep = chunker.ITEM_SECTIONS
+    split = gain = 0
     for doc_id, view in content.every_view():
         d = loader.checked(content.stored(doc_id, view))[0]
-        after += len(chunker.pieces(d, "d"))
-    keep = chunker.ITEM_SECTIONS
-    try:
-        chunker.ITEM_SECTIONS = ()
-        for doc_id, view in content.every_view():
-            before += len(chunker.pieces(loader.checked(content.stored(doc_id, view))[0], "d"))
-    finally:
-        chunker.ITEM_SECTIONS = keep
-    assert after - before > 2000, (before, after)            # measured 18 Dec 2026: 12,931 -> 15,041 (732 risk and driver tables)
+        after = Counter(p["section_key"] for p in chunker.pieces(d, "d"))
+        try:
+            chunker.ITEM_SECTIONS = ()
+            before = Counter(p["section_key"] for p in chunker.pieces(d, "d"))
+        finally:
+            chunker.ITEM_SECTIONS = keep
+        assert sum(after.values()) - sum(before.values()) == sum(after[k] - before[k] for k in keep), (doc_id, view)   # no other section moves
+        for s in d["sections"]:
+            if s["key"] not in keep or after[s["key"]] == before[s["key"]]:
+                continue
+            got = chunker.item_rows(s.get("body_html") or "")
+            assert got and after[s["key"]] == len(got[2]), (doc_id, view, s["key"])                 # one piece per row, no more, no fewer
+            split += 1
+            gain += after[s["key"]] - before[s["key"]]
+    assert split >= 600 and gain > split, (split, gain)
 
 
 def test_a_sections_quick_view_and_full_report_count_as_one_in_the_spread():

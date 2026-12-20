@@ -31,6 +31,7 @@ import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
 import { KpiCoverage } from "../components/admin/KpiCoverage";   // task #763: industry KPIs from filings
 import { AiScorecard } from "../components/admin/AiScorecard";   // task #761: the FinLit AI plan's eight measures
+import { OutsideAiCard } from "../components/admin/OutsideAi";   // task #780 (plan F0): every outside AI call, by feature
 import { LabAccess } from "../components/admin/LabAccess";
 import { WorldSourcesAdmin } from "../components/admin/WorldSourcesAdmin";   // Global Desk Part 22
 import { WorldGateAdmin } from "../components/admin/WorldGateAdmin";   // task #646: Not market-moving (last 48 h)
@@ -142,7 +143,7 @@ export function Console() {
       {tab === "exposure" && <ExposureAdmin />}
       {tab === "whealth" && <WorldHealthAdmin />}
       {tab === "impact" && <ImpactReviewAdmin />}
-      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><AnswerCheck /><KpiCoverage /></>}
+      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><OutsideAiCard /><AnswerCheck /><KpiCoverage /></>}
       {tab === "aiq" && <AiQuotasAdmin />}
       {tab === "audit" && <Audit />}
     </div>
