@@ -394,6 +394,18 @@ def frozen_dates(doc: Dict[str, Any]) -> List[str]:
             for s in doc["sections"] if re.search(r'prices of <span class="lv"', (s.get("lead") or "") + (s.get("body_html") or ""))]
 
 
+DEEP_KEYS = {"overview", "demand", "money", "quarter", "peer", "profit", "bs", "drivers", "policy", "val", "risk", "watch", "cos", "meth"}
+
+
+def circular(doc: Dict[str, Any], facts: Any) -> List[str]:
+    """Task #777: a fact file whose pack text is a deep report (the fact builder once read the deep report in place of the team's Full report)
+    lets a report's figures trace to its own words: an error. Rebuild the fact file (`--prices-from` keeps the day's prices)."""
+    full = ((facts.get("pack") or {}).get("full") or {}).get("sections") or []
+    if DEEP_KEYS <= {s.get("key") for s in full}:
+        return ["facts: the fact file's pack text is a deep report, not the team's Full report; rebuild it with scripts/deep_report_facts.py"]
+    return []
+
+
 def nested(doc: Dict[str, Any]) -> List[str]:
     """A live figure mark inside another (the converter run twice over a marked report) fills wrongly: an error."""
     return [f"{s['key']}: a live figure mark inside another mark (run scripts/deep_report_live.py with --fresh)"
@@ -412,15 +424,20 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     for line in site_checks(doc):
         (errors if line.startswith("error") else warns).append(line)
     errors += depth(doc)
+    errors += circular(doc, facts)
     errors += audit_numbers(doc, facts)
     live_errors, marks = live_marks(doc, facts)
     errors += live_errors
     errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc)
     warns += depth_warnings(doc, facts)
+    from finlit.learn import aspects        # task #777 (plan A11): every applicable aspect accounted for, with its evidence or its reason
+    a_errors, cov = aspects.of_doc(doc)
+    errors += a_errors
     if not marks:
         warns.append("warn: no live figure marks: its prices and returns stay as written (scripts/deep_report_live.py marks them)")
     stats = {"sections": len(doc["sections"]), "live_marks": marks, "prose_words": sum(prose_words(s.get("body_html") or "") for s in doc["sections"]),
-             "tables": sum((s.get("body_html") or "").count("<table") for s in doc["sections"])}
+             "tables": sum((s.get("body_html") or "").count("<table") for s in doc["sections"]),
+             "aspects": f"{cov['covered']} of {cov['applicable']} covered ({cov['coverage_pct']}%), no data: {len(cov['no_data'])}"}
     return errors, warns, stats
 
 
