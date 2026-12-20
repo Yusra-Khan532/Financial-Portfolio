@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-M-industrials",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "meil",
@@ -153,6 +153,36 @@
     "what": "A defence public sector company formed in 2021 that makes ammunition hardware for the army, navy, air force and paramilitary forces.",
     "aliases": [
      "AWEIL"
+    ],
+    "site": null
+   },
+   {
+    "key": "seipl",
+    "name": "Schneider Electric India Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Other Electrical Equipment",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Schneider Electric SE (65%)",
+    "what": "Schneider Electric's largest Indian subsidiary, making low and medium voltage electrical products and automation systems, including the former L&T electrical business (Lauritz Knudsen).",
+    "aliases": [
+     "SEIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "tafe",
+    "name": "Tractors and Farm Equipment Ltd",
+    "cin": null,
+    "basic_industry": "Tractors",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Amalgamations group",
+    "what": "A Chennai tractor maker of the Amalgamations group, with plants in Madurai and Doddaballapur.",
+    "aliases": [
+     "TAFE"
     ],
     "site": null
    }
@@ -378,6 +408,58 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130523_Advanced_Weapons_and_Equipment_India_Limited.pdf",
     "page": 4,
     "quote": "Profit after tax (PAT) 20.29 89.39 136.28"
+   },
+   {
+    "company": "seipl",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 17507,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
+    "page": null,
+    "quote": "Operating income Rs crore 17,507 14,713"
+   },
+   {
+    "company": "seipl",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1252,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 1,252 935"
+   },
+   {
+    "company": "tafe",
+    "measure": "revenue",
+    "label": "Net sales",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12632,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Net sales Rs crore 12632 12285"
+   },
+   {
+    "company": "tafe",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1655,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 1655 1827"
    }
   ],
   "totals": [],

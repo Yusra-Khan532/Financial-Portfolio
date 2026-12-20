@@ -80,7 +80,7 @@ def notification_json(r: Any) -> Dict[str, Any]:
 def clean_channels(ch: List[str]) -> List[str]:
     bad = [c for c in ch if c not in eng.CHANNELS]
     if bad:
-        raise fail(422, "bad_channel", "Notify via in-app, email or browser. The mobile app is not available yet.")
+        raise fail(422, "bad_channel", "Notify via in-app, email, browser or WhatsApp. The mobile app is not available yet.")
     return ["app"] + [c for c in eng.CHANNELS[1:] if c in ch]  # in-app is always on: it is where every alert is kept
 
 

@@ -36,12 +36,17 @@ FORCE_MAX_ATTEMPTS = 2
 # ALONE_SETTLE_S with nothing running (memory a moment ago in use by the report lane or the page cache gets the chance to come back first). Never
 # skipped, never waiting for ever (11 Dec 2026).
 ALONE_SETTLE_S = 600.0
-# ... but a job that needs more than the whole container, with nothing running and the free memory already back near that most (within
-# ALONE_NEAR_MB), starts at once: waiting cannot free more.
+# ... but a job with nothing running and the free memory already back near that most (within ALONE_NEAR_MB) starts at once: waiting cannot free
+# more (until 18 Dec 2026 only a job bigger than the whole container did).
 # Measured on the server on 11 Dec 2026: prism (p95 692 MB) and presets (717 MB) can never have their weight plus the bulk reserve free in the 800 MB
 # container, so they always run alone; without this every one of their runs began with ten idle minutes.
 ALONE_NEAR_MB = 50
 IDLE_WINDOW_S = 6 * 3600.0
+# 20 Dec 2026 (the coordinator, from the live /api/jobs/status): on the 2 GB host nearly every job runs alone, and the world jobs, always past
+# their promise, took every run-alone turn: own-embed, doc-kpis, learning-loop, learn-tell-me and connection-map had never been attempted since
+# they merged, and quotes had not run since 18 Dec. A due job that has waited longer than its own rhythm plus STARVE_GRACE_H (since its last
+# attempt, or since it was first seen when it never ran) is starved, and gets the next turn before the late jobs, the longest wait first.
+STARVE_GRACE_H = 3.0
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
 
@@ -105,6 +110,7 @@ class Plan:
     draining: bool = False                 # the move drains: a resumable job with no time promise yields (deploy_gate.yields_to_move)
     alone: Optional[str] = None            # a job too big to share the container: nothing else starts this tick (ALONE_SETTLE_S)
     between: List[str] = field(default_factory=list)   # light jobs let in while `alone` waits for memory (Supervisor._between_ok)
+    starved: List[str] = field(default_factory=list)   # due jobs past their own rhythm plus STARVE_GRACE_H, longest wait first (a fair turn)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
 
 
@@ -302,7 +308,13 @@ class Supervisor:
         avail = free_mb - reserved["mb"]
         if avail < need:
             most = self.idle_max_mb()
-            if most is None or need <= most:
+            # 20 Dec 2026 (task #773): filing-feed-check (150 MB, raised) is lighter than the most the container has had free (192 MB), so it never
+            # ran alone: it waited for 150 MB to be free at the moment it was looked at, while each late world job (450 MB and the like) took the
+            # run-alone turn ahead of it, and the free memory read near 0 between them. While its raise lasts, a raised light job that does not fit
+            # takes the run-alone turn itself, so it is looked at first and starts as soon as the memory frees (or its wait ends). Only the order
+            # changes; no job is skipped or weakened, and from the raise's end it falls back by itself (priority_at).
+            raised = job.cls == "light" and job.priority_at(now) != job.priority
+            if (most is None or need <= most) and not raised:
                 self._alone_since.pop(job.name, None)
                 return f"waiting for memory: {int(avail)} MB free, needs about {need} MB"
             # more than this container has had free with no job running: it can never fit beside another job, so it runs alone (never skipped)
@@ -322,13 +334,37 @@ class Supervisor:
             left = ALONE_SETTLE_S - (now.timestamp() - since)
             cap = self.capacity_mb()
             never_fits = cap is not None and need > cap            # more than the whole container: waiting can only free memory up to `most`
-            if left > 0 and not (never_fits and avail >= most - ALONE_NEAR_MB):
+            # 18 Dec 2026: once the idle memory has been watched for at least ALONE_SETTLE_S, `most` is what waiting can give back, so a job already
+            # near it starts at once, whatever its size. Before, only a job bigger than the whole container did; since the gate also counts the
+            # server's free memory (resources.free_memory_mb), even quotes (190 MB) ran alone, each after ten idle minutes: on 18 Dec quotes did not
+            # run from 10:14 to past 17:40 IST. Right after a start (one reading only) the job still gives the memory the ten minutes, as before.
+            known = bool(self._idle_free) and self._idle_free[0][0] <= now.timestamp() - ALONE_SETTLE_S
+            if left > 0 and not ((never_fits or known) and avail >= most - ALONE_NEAR_MB):
                 return f"{head}; starts in {int(left // 60) + 1} min if memory does not free up first"
             log.warning("%s starts alone: needs about %s MB, %s MB free, at most %s MB with no job running", job.name, need, int(avail), most)
         self._alone_since.pop(job.name, None)
         if job.cls == "bulk" and (self.running or plan.start) and load > self.cfg.max_load_per_cpu:
             return f"waiting for the CPU: load {load:.1f} per core is above {self.cfg.max_load_per_cpu:g}"
         return None
+
+    @staticmethod
+    def period_min(job: Job) -> float:
+        """A job's own rhythm in minutes: its interval (the slower one when it has two), a probe job's least gap, else a day. Pure: tested."""
+        every = job.interval_idle_min or job.interval_min or (job.min_gap_min if job.probe else None)
+        return float(every) if every else 24 * 60.0
+
+    @classmethod
+    def starved_h(cls, job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
+        """Hours a due job has waited since it last ran (its last attempt or success; since it was first seen, when it never ran), when that is more than its own rhythm
+        plus STARVE_GRACE_H; None when it is not starved. The caller only asks this of due jobs. Pure: tested."""
+        if st is None:
+            return None
+        ran = [t for t in (st.last_attempt_at, st.last_success_at) if t is not None]
+        since = max(ran) if ran else st.first_seen_at
+        if since is None:
+            return None
+        waited = (now - since).total_seconds() / 3600
+        return waited if waited > cls.period_min(job) / 60 + STARVE_GRACE_H else None
 
     @staticmethod
     def _in_deadline_hours(job: Job, now: datetime) -> bool:
@@ -463,12 +499,31 @@ class Supervisor:
         # work waiting every 20 minutes, priority 4) and doc-articles, and each freed light slot went to the better priority, so ath took it again and
         # again. A light job past its promise now goes before the others; every other job keeps its place as before.
         late_light = {n for n, j in self.jobs.items() if j.cls == "light" and n in states and sla_status(j, states[n], now).breached}
+        # 20 Dec 2026 (task #773): filing-feed-check had its priority raised to 20 until 21 Dec (Job.raised) and still never started. On the starved
+        # 2 GB host every job runs alone and the world jobs are all past their promise, so they always went first as late light jobs; a job with no
+        # promise is never "late", so the raised priority only ordered it among the jobs nobody was waiting for. While its raise lasts, a raised
+        # light job is ordered with the late light jobs, by its raised priority (20: just above the world jobs, 21 and up). Only the order changes:
+        # no job is skipped or weakened, and from the raise's end it falls back by itself (priority_at).
+        late_light |= {n for n, j in self.jobs.items() if j.cls == "light" and j.priority_at(now) != j.priority}
         # A prerequisite that already delivered fresh input to a due dependent lets that dependent go first: prism repeats every 10 minutes and has the
         # better priority, so the night of 12 Nov 2026 it took every slot and presets (the screen lists and their history) never ran (task #64, D-1).
         yields = {p for n, j in self.jobs.items() if verdicts[n].due for p in j.prerequisites
                   if p in self.jobs and verdicts[p].due and not self._waits_for_due(j, p, plan, now)}
         claim = self._alone_claim if (self._alone_claim in verdicts and verdicts[self._alone_claim].due and self._alone_claim not in self.running) else None
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
+        # 20 Dec 2026: a fair turn. A starved job (see STARVE_GRACE_H) goes before the late jobs, the longest wait first; the job already counting down
+        # to run alone (claim) keeps its turn, so the turn never flips back and forth. Only the order changes: nothing is skipped, weakened or re-weighted.
+        # The dependency rules keep their say: a prerequisite its due dependent goes without (yields), and a job whose own prerequisite is due or
+        # running (it reads that job's output), are never moved up by it.
+        starved = {n: w for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n not in yields
+                   and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites)
+                   for w in [self.starved_h(j, states.get(n), now)] if w is not None}
+        # a light job whose priority is raised for now (Job.raised: filing-feed-check until 21 Dec 2026, task #773) keeps the first turn while the
+        # raise lasts: it counts as starved with the longest wait, so no starved job outranks it
+        starved.update({n: float("inf") for n, j in self.jobs.items() if j.cls == "light" and verdicts[n].due and n not in self.running
+                        and j.priority_at(now) != j.priority})
+        plan.starved = sorted(starved, key=lambda n: -starved[n])
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+                                                     j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
                 continue

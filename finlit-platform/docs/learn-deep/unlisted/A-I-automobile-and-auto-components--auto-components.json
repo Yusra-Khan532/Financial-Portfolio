@@ -1,6 +1,6 @@
 {
  "doc_id": "A-I-automobile-and-auto-components--auto-components",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "note": "Tata AutoComp Systems, Brakes India, Yazaki India and Lucas-TVS rows are the same rows as the checked sector file A-S-automobile-and-auto-components.json (Tata AutoComp Systems from its FY2025-26 annual report, Brakes India from the audited FY26 statements in its NCLT creditors' meeting notice of Oct 2026, Lucas-TVS from its FY25 form MGT-7, all on the companies' own sites, re-sourced on 18 Dec 2026; Yazaki India from ICRA); the industry totals are ACMA's press releases of 7 Jul 2026 (FY26), 15 Dec 2026 (India-US trade) and 16 Dec 2026 (H1 FY27), read on 18 Dec 2026.",
  "companies": [
   {
@@ -158,6 +158,32 @@
    "link": "https://lucas-tvs.com/wp-content/uploads/2026/08/mgt-7_2025.pdf",
    "page": 9,
    "quote": "Turnover 34608609240"
+  },
+  {
+   "company": "lucas_tvs",
+   "measure": "revenue_consolidated",
+   "label": "Consolidated revenue (Crisil Ratings combines Lucas-TVS with its subsidiaries, India Nippon Electricals among them)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5091,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Lucas_TVSLimited_October%2016_%202025_RR_380952.html",
+   "page": null,
+   "quote": "Lucas-TVS’ consolidated revenue grew by 11% from Rs 4,571 crore in fiscal 2024 to Rs 5,091 crore in fiscal 2025"
+  },
+  {
+   "company": "lucas_tvs",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil Ratings' combined basis)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 267,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Lucas_TVSLimited_October%2016_%202025_RR_380952.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 267 176"
   }
  ],
  "totals": [

@@ -1,6 +1,6 @@
 {
  "doc_id": "A-B-consumer-services--retailing--speciality-retail",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
   {
    "key": "infiniti",
@@ -62,6 +62,23 @@
    "aliases": [
     "Sangeetha Mobiles",
     "Sangeetha Gadgets"
+   ],
+   "site": null
+  },
+  {
+   "key": "lifestyle",
+   "name": "Lifestyle International Private Limited",
+   "cin": null,
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Landmark Group (UAE)",
+   "what": "Runs the Lifestyle department stores, Max and Easy Buy value-fashion stores, Home Centre furnishing stores and Babyshop children's stores; the Indian flagship of the UAE-based Landmark Group.",
+   "aliases": [
+    "Lifestyle International",
+    "Landmark Group India"
    ],
    "site": null
   }
@@ -261,6 +278,45 @@
    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202608120821_Sangeetha_Mobiles_Private_Limited.pdf",
    "page": 3,
    "quote": "As on March 31, 2026, Sangeetha operated a network of 787 stores across Karnataka, Telangana, Tamil Nadu, Andhra Pradesh, Goa and Gujarat."
+  },
+  {
+   "company": "lifestyle",
+   "measure": "revenue",
+   "label": "Revenue, year (Crisil Ratings-adjusted)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 11788,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
+   "page": null,
+   "quote": "Revenue | Rs crore | 11788 | 11,239"
+  },
+  {
+   "company": "lifestyle",
+   "measure": "net_profit",
+   "label": "Profit after tax, year (Crisil Ratings-adjusted)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 415,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) | Rs crore | 415 | 292"
+  },
+  {
+   "company": "lifestyle",
+   "measure": "stores",
+   "label": "Retail outlets in India (Crisil Ratings)",
+   "period": "January 2026",
+   "period_end": "2026-01-31",
+   "value": 874,
+   "unit": "outlets",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
+   "page": null,
+   "quote": "LIPL has a pan India presence with 874 retail outlets across the country as of January 2026"
   }
  ],
  "totals": []
