@@ -1,6 +1,7 @@
 """Task #723 follow-up: the docs' CPU work (sanitize and checks of 590 views, about 11 s) runs off the event loop, so the loop keeps answering."""
 import asyncio
 import inspect
+import re
 import time
 
 from finlit.learn import loader
@@ -8,7 +9,8 @@ from finlit.learn import loader
 
 def test_the_write_reads_the_views_in_a_worker_thread():
     src = inspect.getsource(loader._write)
-    assert "await asyncio.to_thread(views)" in src and "in views():" not in src
+    # task #838 (plan C3): the views are given the published rewrites (views(texts)); still built in the worker thread, never inline
+    assert re.search(r"await asyncio\.to_thread\(views(, \w+)?\)", src) and not re.search(r"in views\([^)]*\):", src)
 
 
 async def test_the_event_loop_keeps_running_while_the_views_are_built(monkeypatch):
