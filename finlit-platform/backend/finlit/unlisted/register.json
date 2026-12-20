@@ -787,6 +787,1072 @@
      "Trust Mutual Fund"
     ]
    }
+  },
+  {
+   "key": "acko-general-insurance",
+   "name": "Acko General Insurance Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Acko General Insurance Ltd"
+    ]
+   }
+  },
+  {
+   "key": "bajaj-general-insurance",
+   "name": "Bajaj General Insurance Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Bajaj Finserv Limited",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Bajaj General Insurance Limited"
+    ]
+   }
+  },
+  {
+   "key": "cholamandalam-ms-general-insurance",
+   "name": "Cholamandalam MS General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Cholamandalam Financial Holdings Limited and Mitsui Sumitomo Insurance",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Cholamandalam MS General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "generali-central-insurance",
+   "name": "Generali Central Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Generali Central Insurance Company Limited"
+    ]
+   }
+  },
+  {
+   "key": "hdfc-ergo-general-insurance",
+   "name": "HDFC ERGO General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "HDFC Bank Limited and ERGO",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "HDFC Ergo General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "iffco-tokio-general-insurance",
+   "name": "IFFCO-Tokio General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "cooperative"
+   ],
+   "parent": "Indian Farmers Fertiliser Cooperative and Tokio Marine",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "IFFCO-Tokio General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "indusind-general-insurance",
+   "name": "IndusInd General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "IndusInd General Insurance Company Limited"
+    ]
+   }
+  },
+  {
+   "key": "kshema-general-insurance",
+   "name": "Kshema General Insurance Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Kshema General insurance"
+    ]
+   }
+  },
+  {
+   "key": "liberty-general-insurance",
+   "name": "Liberty General Insurance Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Liberty General Insurance Co. Ltd"
+    ]
+   }
+  },
+  {
+   "key": "magma-general-insurance",
+   "name": "Magma General Insurance Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Magma General Insurance Limited"
+    ]
+   }
+  },
+  {
+   "key": "national-insurance",
+   "name": "National Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "National Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "navi-general-insurance",
+   "name": "Navi General Insurance Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Navi Technologies Limited",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Navi General Insurance Co. Ltd"
+    ]
+   }
+  },
+  {
+   "key": "raheja-qbe-general-insurance",
+   "name": "Raheja QBE General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Raheja QBE General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "royal-sundaram-general-insurance",
+   "name": "Royal Sundaram General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Sundaram Finance Limited",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Royal Sundaram General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "sbi-general-insurance",
+   "name": "SBI General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "State Bank of India",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "SBI General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "shriram-general-insurance",
+   "name": "Shriram General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Shriram General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "tata-aig-general-insurance",
+   "name": "Tata AIG General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons Private Limited and AIG",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Tata AIG General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "oriental-insurance",
+   "name": "The Oriental Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "The Oriental Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "united-india-insurance",
+   "name": "United India Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "United India Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "universal-sompo-general-insurance",
+   "name": "Universal Sompo General Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Universal Sompo General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "zuno-general-insurance",
+   "name": "Zuno General Insurance Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Zuno General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "zurich-kotak-general-insurance",
+   "name": "Zurich Kotak General Insurance Company (India) Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Zurich Insurance Group, with Kotak Mahindra Bank Limited",
+   "what": "Non-life insurer: motor, health, fire, marine and other general insurance.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Zurich Kotak Mahindra General Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "aditya-birla-health-insurance",
+   "name": "Aditya Birla Health Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Aditya Birla Capital Limited",
+   "what": "Stand-alone health insurer.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Aditya Birla Health Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "care-health-insurance",
+   "name": "Care Health Insurance Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Religare Enterprises Limited",
+   "what": "Stand-alone health insurer.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Care Health Insurance Ltd"
+    ]
+   }
+  },
+  {
+   "key": "galaxy-health-insurance",
+   "name": "Galaxy Health Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Stand-alone health insurer.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Galaxy Health Insurance Company Ltd"
+    ]
+   }
+  },
+  {
+   "key": "manipalcigna-health-insurance",
+   "name": "ManipalCigna Health Insurance Company Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Stand-alone health insurer.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "ManipalCigna Health Insurance Co Ltd"
+    ]
+   }
+  },
+  {
+   "key": "narayana-health-insurance",
+   "name": "Narayana Health Insurance Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Narayana Hrudayalaya Limited",
+   "what": "Stand-alone health insurer.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Narayana Health Insurance Ltd"
+    ]
+   }
+  },
+  {
+   "key": "agriculture-insurance-company-of-india",
+   "name": "Agriculture Insurance Company of India Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India and public sector insurers",
+   "what": "Crop and agriculture insurer.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "Agriculture Insurance Co Of India Ltd"
+    ]
+   }
+  },
+  {
+   "key": "ecgc",
+   "name": "ECGC Limited",
+   "basic_industry": "General Insurance",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India",
+   "what": "Export credit insurer.",
+   "aliases": [],
+   "source_names": {
+    "gic": [
+     "ECGC Ltd"
+    ]
+   }
+  },
+  {
+   "key": "kia-india",
+   "name": "Kia India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Kia Corporation",
+   "what": "Makes and sells Kia passenger cars and utility vehicles in India.",
+   "aliases": [
+    "Kia"
+   ],
+   "source_names": {
+    "fada": [
+     "KIA INDIA PRIVATE LIMITED"
+    ]
+   }
+  },
+  {
+   "key": "toyota-kirloskar-motor",
+   "name": "Toyota Kirloskar Motor Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Toyota Motor Corporation, with the Kirloskar group",
+   "what": "Makes and sells Toyota passenger vehicles in India.",
+   "aliases": [
+    "Toyota"
+   ],
+   "source_names": {
+    "fada": [
+     "TOYOTA KIRLOSKAR MOTOR PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "skoda-auto-volkswagen-india",
+   "name": "Skoda Auto Volkswagen India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Volkswagen AG",
+   "what": "Makes and sells Skoda and Volkswagen cars in India.",
+   "aliases": [
+    "Skoda",
+    "Volkswagen"
+   ],
+   "source_names": {
+    "fada": [
+     "SKODA AUTO VOLKSWAGEN INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "jsw-mg-motor-india",
+   "name": "JSW MG Motor India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": "JSW group and SAIC Motor",
+   "what": "Makes and sells MG passenger vehicles in India.",
+   "aliases": [
+    "MG Motor"
+   ],
+   "source_names": {
+    "fada": [
+     "JSW MG MOTOR INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "honda-cars-india",
+   "name": "Honda Cars India Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Honda Motor Co.",
+   "what": "Makes and sells Honda cars in India.",
+   "aliases": [
+    "Honda Cars"
+   ],
+   "source_names": {
+    "fada": [
+     "HONDA CARS INDIA LTD"
+    ]
+   }
+  },
+  {
+   "key": "renault-india",
+   "name": "Renault India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Renault Group",
+   "what": "Sells Renault cars in India.",
+   "aliases": [
+    "Renault"
+   ],
+   "source_names": {
+    "fada": [
+     "RENAULT INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "nissan-motor-india",
+   "name": "Nissan Motor India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Nissan Motor Co.",
+   "what": "Sells Nissan cars in India.",
+   "aliases": [
+    "Nissan"
+   ],
+   "source_names": {
+    "fada": [
+     "NISSAN MOTOR INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "vinfast-auto-india",
+   "name": "VinFast Auto India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "VinFast",
+   "what": "Makes and sells VinFast electric cars in India.",
+   "aliases": [
+    "VinFast"
+   ],
+   "source_names": {
+    "fada": [
+     "VINFAST AUTO INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "bmw-india",
+   "name": "BMW India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "BMW Group",
+   "what": "Sells BMW and MINI cars in India.",
+   "aliases": [
+    "BMW"
+   ],
+   "source_names": {
+    "fada": [
+     "BMW INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "mercedes-benz-india",
+   "name": "Mercedes-Benz India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Mercedes-Benz Group",
+   "what": "Makes and sells Mercedes-Benz cars in India.",
+   "aliases": [
+    "Mercedes-Benz"
+   ],
+   "source_names": {
+    "fada": [
+     "MERCEDES-BENZ INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "stellantis-automobiles-india",
+   "name": "Stellantis Automobiles India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Stellantis",
+   "what": "Sells Citroen and Jeep vehicles in India.",
+   "aliases": [
+    "Citroen"
+   ],
+   "source_names": {
+    "fada": [
+     "STELLANTIS AUTOMOBILES INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "byd-india",
+   "name": "BYD India Private Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "BYD",
+   "what": "Sells BYD electric cars in India.",
+   "aliases": [
+    "BYD"
+   ],
+   "source_names": {
+    "fada": [
+     "BYD INDIA PRIVATE LIMITED"
+    ]
+   }
+  },
+  {
+   "key": "jaguar-land-rover-india",
+   "name": "Jaguar Land Rover India Limited",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Tata Motors group",
+   "what": "Sells Jaguar and Land Rover vehicles in India.",
+   "aliases": [
+    "JLR India"
+   ],
+   "source_names": {
+    "fada": [
+     "JAGUAR LAND ROVER INDIA LIMITED"
+    ]
+   }
+  },
+  {
+   "key": "honda-motorcycle-and-scooter-india",
+   "name": "Honda Motorcycle and Scooter India Private Limited",
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Honda Motor Co.",
+   "what": "Makes and sells Honda two-wheelers in India.",
+   "aliases": [
+    "HMSI"
+   ],
+   "source_names": {
+    "fada": [
+     "HONDA MOTORCYCLE AND SCOOTER INDIA (P) LTD"
+    ]
+   }
+  },
+  {
+   "key": "suzuki-motorcycle-india",
+   "name": "Suzuki Motorcycle India Private Limited",
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Suzuki Motor Corporation",
+   "what": "Makes and sells Suzuki two-wheelers in India.",
+   "aliases": [],
+   "source_names": {
+    "fada": [
+     "SUZUKI MOTORCYCLE INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "india-yamaha-motor",
+   "name": "India Yamaha Motor Private Limited",
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Yamaha Motor Co.",
+   "what": "Makes and sells Yamaha two-wheelers in India.",
+   "aliases": [
+    "Yamaha"
+   ],
+   "source_names": {
+    "fada": [
+     "INDIA YAMAHA MOTOR PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "greaves-electric-mobility",
+   "name": "Greaves Electric Mobility Limited",
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Greaves Cotton Limited",
+   "what": "Makes Ampere electric two- and three-wheelers.",
+   "aliases": [
+    "Ampere"
+   ],
+   "source_names": {
+    "fada": [
+     "GREAVES ELECTRIC MOBILITY LTD"
+    ]
+   }
+  },
+  {
+   "key": "ola-electric-technologies",
+   "name": "Ola Electric Technologies Private Limited",
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Ola Electric Mobility Limited",
+   "what": "Ola Electric's two-wheeler company.",
+   "aliases": [],
+   "source_names": {
+    "fada": [
+     "OLA ELECTRIC TECHNOLOGIES PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "classic-legends",
+   "name": "Classic Legends Private Limited",
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": null,
+   "what": "Makes Jawa, Yezdi and BSA motorcycles.",
+   "aliases": [
+    "Jawa",
+    "Yezdi"
+   ],
+   "source_names": {
+    "fada": [
+     "CLASSIC LEGENDS PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "river-mobility",
+   "name": "River Mobility Private Limited",
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes River electric scooters.",
+   "aliases": [],
+   "source_names": {
+    "fada": [
+     "RIVER MOBILITY PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "piaggio-vehicles",
+   "name": "Piaggio Vehicles Private Limited",
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Piaggio group",
+   "what": "Makes Vespa and Aprilia scooters and Ape three-wheelers.",
+   "aliases": [
+    "Vespa",
+    "Ape"
+   ],
+   "source_names": {
+    "fada": [
+     "PIAGGIO VEHICLES PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "ve-commercial-vehicles",
+   "name": "VE Commercial Vehicles Limited",
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "Eicher Motors Limited and AB Volvo",
+   "what": "Makes Eicher trucks and buses and sells Volvo buses (a joint venture of Eicher Motors and AB Volvo).",
+   "aliases": [
+    "VECV",
+    "Eicher Trucks and Buses"
+   ],
+   "source_names": {
+    "fada": [
+     "VE COMMERCIAL VEHICLES LTD"
+    ]
+   }
+  },
+  {
+   "key": "daimler-india-commercial-vehicles",
+   "name": "Daimler India Commercial Vehicles Private Limited",
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Daimler Truck",
+   "what": "Makes BharatBenz trucks and buses.",
+   "aliases": [
+    "BharatBenz"
+   ],
+   "source_names": {
+    "fada": [
+     "DAIMLER INDIA COMMERCIAL VEHICLES PVT. LTD"
+    ]
+   }
+  },
+  {
+   "key": "switch-mobility-automotive",
+   "name": "Switch Mobility Automotive Limited",
+   "basic_industry": "Commercial Vehicles",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Ashok Leyland Limited",
+   "what": "Makes electric buses and light commercial vehicles.",
+   "aliases": [
+    "Switch"
+   ],
+   "source_names": {
+    "fada": [
+     "SWITCH MOBILITY AUTOMOTIVE LTD"
+    ]
+   }
+  },
+  {
+   "key": "jcb-india",
+   "name": "JCB India Limited",
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "JCB",
+   "what": "Makes construction equipment (backhoe loaders and others).",
+   "aliases": [
+    "JCB"
+   ],
+   "source_names": {
+    "fada": [
+     "JCB INDIA LIMITED"
+    ]
+   }
+  },
+  {
+   "key": "caterpillar-india",
+   "name": "Caterpillar India Private Limited",
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Caterpillar",
+   "what": "Sells and makes Caterpillar construction equipment in India.",
+   "aliases": [],
+   "source_names": {
+    "fada": [
+     "CATERPILLAR INDIA PRIVATE LIMITED"
+    ]
+   }
+  },
+  {
+   "key": "case-new-holland-construction-equipment-india",
+   "name": "Case New Holland Construction Equipment (India) Private Limited",
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "CNH",
+   "what": "Makes Case construction equipment in India.",
+   "aliases": [],
+   "source_names": {
+    "fada": [
+     "CASE NEW HOLLAND CONSTRUCTION EQUIPMENT(I) PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "doosan-bobcat-india",
+   "name": "Doosan Bobcat India Private Limited",
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Doosan Bobcat",
+   "what": "Makes Bobcat compact construction equipment in India.",
+   "aliases": [],
+   "source_names": {
+    "fada": [
+     "DOOSAN BOBCAT INDIA PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "schwing-stetter-india",
+   "name": "Schwing Stetter (India) Private Limited",
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Schwing",
+   "what": "Makes concrete machinery in India.",
+   "aliases": [],
+   "source_names": {
+    "fada": [
+     "M/S SCHWING STETTER (INDIA) PRIVATE LIMITED"
+    ]
+   }
+  },
+  {
+   "key": "tata-hitachi-construction-machinery",
+   "name": "Tata Hitachi Construction Machinery Company Private Limited",
+   "basic_industry": "Construction Vehicles",
+   "ownership": [
+    "not_checked"
+   ],
+   "parent": "Hitachi Construction Machinery and Tata Motors",
+   "what": "Makes excavators and backhoe loaders.",
+   "aliases": [],
+   "source_names": {
+    "fada": [
+     "TATA HITACHI CONSTRUCTION MACHINERY COMP. PVT LTD"
+    ]
+   }
+  },
+  {
+   "key": "international-tractors",
+   "name": "International Tractors Limited",
+   "basic_industry": "Tractors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes Sonalika tractors.",
+   "aliases": [
+    "Sonalika"
+   ],
+   "source_names": {
+    "fada": [
+     "INTERNATIONAL TRACTORS LIMITED"
+    ]
+   }
+  },
+  {
+   "key": "tafe",
+   "name": "Tractors and Farm Equipment Limited",
+   "basic_industry": "Tractors",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Amalgamations group",
+   "what": "Makes Massey Ferguson, Eicher and other tractors.",
+   "aliases": [
+    "TAFE"
+   ],
+   "source_names": {
+    "fada": [
+     "TAFE LIMITED"
+    ]
+   }
+  },
+  {
+   "key": "john-deere-india",
+   "name": "John Deere India Private Limited",
+   "basic_industry": "Tractors",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Deere & Company",
+   "what": "Makes John Deere tractors in India.",
+   "aliases": [
+    "John Deere"
+   ],
+   "source_names": {
+    "fada": [
+     "JOHN DEERE INDIA PVT LTD (TRACTOR DEVISION)"
+    ]
+   }
+  },
+  {
+   "key": "cnh-industrial-india",
+   "name": "CNH Industrial (India) Private Limited",
+   "basic_industry": "Tractors",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "CNH",
+   "what": "Makes New Holland tractors in India.",
+   "aliases": [
+    "New Holland"
+   ],
+   "source_names": {
+    "fada": [
+     "CNH INDUSTRIAL (INDIA) PVT LTD"
+    ]
+   }
   }
  ],
  "listed_names": {
@@ -798,6 +1864,22 @@
    "Aditya Birla Sun Life Mutual Fund": "Aditya Birla Sun Life AMC Limited",
    "Canara Robeco Mutual Fund": "Canara Robeco Asset Management Company Limited",
    "Shriram Mutual Fund": "Shriram Asset Management Company Limited"
+  },
+  "gic": {
+   "Go Digit General Insurance Ltd": "Go Digit General Insurance Limited",
+   "ICICI Lombard General Insurance Co Ltd": "ICICI Lombard General Insurance Company Limited",
+   "The New India Assurance Co Ltd": "The New India Assurance Company Limited",
+   "Niva bupa health insurance company limited": "Niva Bupa Health Insurance Company Limited",
+   "Star Health & Allied Insurance Co Ltd": "Star Health and Allied Insurance Company Limited"
+  },
+  "fada": {
+   "HYUNDAI MOTOR INDIA LTD": "Hyundai Motor India Limited",
+   "ATHER ENERGY LTD": "Ather Energy Limited",
+   "ROYAL-ENFIELD (UNIT OF EICHER LTD)": "Eicher Motors Limited",
+   "ESCORTS KUBOTA LIMITED (AGRI MACHINERY GROUP)": "Escorts Kubota Limited",
+   "ESCORTS KUBOTA LIMITED (CONSTRUCTION EQUIPMENT)": "Escorts Kubota Limited",
+   "MAHINDRA & MAHINDRA LIMITED (TRACTOR)": "Mahindra & Mahindra Limited",
+   "MAHINDRA & MAHINDRA LIMITED (SWARAJ DIVISION)": "Mahindra & Mahindra Limited"
   }
  }
 }
