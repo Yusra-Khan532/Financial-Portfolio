@@ -271,6 +271,31 @@ async def test_a_refused_finedge_key_falls_through_to_the_platform_then_the_stor
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize("status", [402, 410])
+async def test_a_plan_that_ended_with_402_or_410_also_falls_through(clean, status):
+    # task #773 (FinEdge ended on 20 Dec 2026 at 23:59 IST): a provider may say "your plan has ended" with 402 Payment Required or 410 Gone,
+    # not only 401/403. Confirmed by a second, different request answering the same way, the safety net moves to the platform
+    fe = Provider(default=(status, {"message": "subscription expired"}))
+    pf = Provider(default=(200, {"data": [{"date": "2026-03-31", "value": 9}]}))
+    dp.PLATFORM_INNER["transport"] = pf.transport
+    async with FinEdgeClient(_settings(), transport=fe.transport) as c:
+        assert await c.get("/company-profile/RELIANCE", retries=0) == {"data": [{"date": "2026-03-31", "value": 9}]}
+    assert [r.url.path for r in fe.seen][:2] == ["/api/v1/company-profile/RELIANCE", "/api/v1/company-profile/TCS"]   # confirmed by a second request
+    assert json.loads(await clean.redis.get(dp.REDIS_KEY))["refused"]["status"] == status and dp.snapshot()["refused"]
+
+
+@pytest.mark.integration
+async def test_a_402_on_one_endpoint_only_is_not_a_refused_key(clean):
+    fe = Provider({"/segment-revenue/TCS": (402, {"message": "not in your plan"})})
+    pf = Provider()
+    dp.PLATFORM_INNER["transport"] = pf.transport
+    async with FinEdgeClient(_settings(), transport=fe.transport) as c:
+        with pytest.raises(FinEdgeError) as e:
+            await c.get("/segment-revenue/TCS", retries=0)
+    assert e.value.status == 402 and pf.seen == [] and not dp.snapshot()["refused"]
+
+
+@pytest.mark.integration
 async def test_one_endpoint_the_plan_lacks_is_not_a_refused_key(clean):
     fe = Provider({"/segment-revenue/TCS": (403, {"message": "not in your plan"})})
     pf = Provider()
@@ -429,3 +454,26 @@ async def test_the_console_page_is_for_administrators_only_and_switches_compares
     assert (await admin.post("/api/admin/data-source/compare", json={"symbol": "<script>"})).status_code == 422
     dp.PLATFORM_INNER.clear()
     dp.reset()
+
+
+
+@pytest.mark.integration
+async def test_a_failed_shadow_compare_records_why(clean, monkeypatch):
+    # task #899 (21 Dec 2026): data-shadow failed three times on 18 Dec and left no public reason; the failure is now recorded, secrets taken out
+    from finlit import worker
+    from test_integration import make_settings
+    s = make_settings()
+
+    async def boom(store, settings, max_minutes=45.0):
+        raise RuntimeError(f"platform answered oddly for token={s.finedge_api_key}")
+    monkeypatch.setattr(dsrc, "run_night", boom)
+    async with clean.pool.acquire() as conn:
+        await conn.execute("DELETE FROM mf_meta WHERE key = 'run:shadow-compare'")     # no earlier run's record answers for this one
+    with pytest.raises(RuntimeError):
+        await worker.main(["shadow-compare", "--max-minutes", "1"], settings=s)
+    async with clean.pool.acquire() as conn:
+        raw = await conn.fetchval("SELECT value FROM mf_meta WHERE key = 'run:shadow-compare'")
+    got = json.loads(raw) if isinstance(raw, str) else raw
+    assert got["status"] == "failed" and got["error"].startswith("RuntimeError: platform answered oddly")
+    if s.finedge_api_key:
+        assert s.finedge_api_key not in got["error"]

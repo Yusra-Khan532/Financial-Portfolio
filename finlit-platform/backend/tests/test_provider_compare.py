@@ -26,7 +26,9 @@ def test_reliance_report_has_no_unexplained_mismatch(payloads, reliance_sections
     c = pc.compare_symbol("RELIANCE", "standalone", payloads, reliance_sections)
     r = rows_by_key(c)
     assert [x["key"] for x in c["rows"] if x["verdict"] == "MISMATCH"] == []
-    assert r["pe"]["verdict"] == "match" and r["pe"]["ours"]["value"] == r["pe"]["finedge"]["value"] == 41.36
+    # task #874: ours is FinLit's own P/E (market cap / last four quarters' profit = 40.85x), checked against its own inputs; FinEdge's 41.36x differs
+    assert r["pe"]["verdict"] == "explained" and r["pe"]["ours"]["value"] == 40.85 and r["pe"]["finedge"]["value"] == 41.36
+    assert "FinLit's own P/E" in r["pe"]["why"] and "(40.85x)" in r["pe"]["why"]
     assert r["pe"]["finedge"]["endpoint"] == "/daily-price-ratios/{symbol}" and "price_ratios[2026-09-28].pe" == r["pe"]["finedge"]["field"]
     assert r["mcap_quote"]["verdict"] == "match" and r["mcap_screener"]["verdict"] == "match"
     # the profile figure differs from the one market cap on the page: explained by the rule, never silent
@@ -42,6 +44,7 @@ def test_the_old_override_would_be_caught(payloads, reliance_sections):
     s = copy.deepcopy(reliance_sections)
     s["ratios"]["latest"]["pe"].update(value=40.86, period="Today", rule="override")   # what the old rule showed: FinEdge's 41.36 re-priced
     s["ratios"]["latest"]["pe"].pop("note", None)
+    s["ratios"]["latest"]["pe"].pop("basis", None)          # the old rule's stored figure carried no basis (task #874)
     c = pc.compare_symbol("RELIANCE", "standalone", payloads, s)
     pe = rows_by_key(c)["pe"]
     assert pe["verdict"] == "MISMATCH" and pe["diffPct"] == pytest.approx(-1.209, abs=0.01)
