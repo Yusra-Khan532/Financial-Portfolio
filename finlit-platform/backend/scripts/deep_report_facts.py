@@ -86,7 +86,7 @@ def pack_text(doc_id: str) -> Dict[str, Any]:
     from finlit.learn import pack
     out = {}
     for view in ("quick", "full"):
-        d = pack.doc(doc_id, view)
+        d = pack.team_doc(doc_id, view)       # task #777: the team's own text, never the deep report that replaced it
         if not d:
             continue
         out[view] = {"as_of": d.get("as_of"), "sections": [{"key": s["key"], "title": s["title"], "lead": plain(s.get("lead") or ""),
@@ -319,6 +319,12 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         item["years"] = yp
         item["revenue_yearly"] = [round(x) if x is not None else None for x in yrev]
         item["net_profit_yearly"] = [round(x) if x is not None else None for x in ynp]
+        # task #777 (A11 "margins over five years"): the yearly operating profit and its margin beside revenue (a bank's over total income)
+        yop, ytot = last(yr, "operating_profit", 5), last(yr, "total_income", 5)
+        ybase = ytot if (lender_of.get(c["symbol"]) and len(ytot) == len(yop)) else yrev
+        item["operating_profit_yearly"] = [round(x) if x is not None else None for x in yop]
+        item["op_margin_yearly_pct"] = ([round(100 * o / b, 1) if (o is not None and b) else None for o, b in zip(yop, ybase)]
+                                        if yop and len(yop) == len(ybase) else None)
         if len(yrev) == 5 and yrev[0] and yrev[-1] and yrev[0] > 0:
             item["revenue_cagr_4y_pct"] = round(((yrev[-1] / yrev[0]) ** (1 / 4) - 1) * 100, 1)
         item["ttm_net_profit"], item["pe_ttm"] = c["ttm_net_profit"], c["pe_ttm"]
