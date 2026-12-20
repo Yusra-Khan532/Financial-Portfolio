@@ -152,3 +152,38 @@ def test_for_doc_builds_each_chart_on_its_section():
 def test_for_doc_is_empty_for_a_doc_without_a_deep_report():
     got = asyncio.run(charts.for_doc(FakeConn({}, {}), None, {"doc_id": "A-I-something-else"}))
     assert got == {"by_section": {}, "notes": {}}
+
+
+# ------------------------------------------------------------------------------------------------ the real route (Postgres, as in CI)
+import uuid  # noqa: E402
+from datetime import date  # noqa: E402
+
+import pytest  # noqa: E402
+
+from finlit.auth.service import Ctx  # noqa: E402
+from finlit.learn import api as learn_api, figures, loader, tree  # noqa: E402
+from test_auth import app  # noqa: E402,F401  (fixture)
+from test_integration import ingested, store  # noqa: E402,F401
+
+BANKS = "A-I-financial-services--banks"
+
+
+@pytest.mark.integration
+async def test_the_full_report_carries_its_charts_only_to_a_reader_its_sections_open_to(app):  # noqa: F811
+    pool = app.state.store.pool
+    await loader.sync(pool, force=True)
+    raw = json.loads((FACTS / f"{BANKS}.json").read_text())
+    figs = {"as_of": raw["as_of"], "source": figures.SOURCE, "group": figures.group_of(raw["companies"]), "companies": figures.companies_of(raw["companies"])}
+    async with pool.acquire() as conn:      # the night's two rows, as the learn-docs run writes them
+        await conn.execute("INSERT INTO doc_figures (doc_id, industry, as_of, figures) VALUES ($1, 'Banks', $2, $3::jsonb) "
+                           "ON CONFLICT (doc_id) DO UPDATE SET figures = EXCLUDED.figures", BANKS, date.fromisoformat(raw["as_of"]), json.dumps(figs))
+        await conn.execute("INSERT INTO doc_facts (doc_id, level, grp, as_of, facts, fingerprint, digest) VALUES ($1, 'industry', 'Banks', $2, $3::jsonb, '{}', 'x') "
+                           "ON CONFLICT (doc_id) DO UPDATE SET facts = EXCLUDED.facts", BANKS, date.fromisoformat(raw["as_of"]), json.dumps(facts_of(BANKS)))
+        gold = await learn_api.doc_payload(conn, tree.by_id()[BANKS], "full", Ctx(user_id=str(uuid.uuid4()), plan="gold", plan_key="gold"), record=False)
+        out = await learn_api.doc_payload(conn, tree.by_id()[BANKS], "full", Ctx(), record=False)
+    by = {s["key"]: s for s in gold["sections"]}
+    assert [c["id"] for c in by["quarter"]["charts"]] == ["quarters"]
+    assert by["quarter"]["charts"][0]["series"][0]["name"] == "Interest earned"
+    assert [c["id"] for c in by["peer"]["charts"]] == ["shares"]
+    assert "total income" in by["profit"]["chart_notes"][0]
+    assert not any(s.get("charts") or s.get("chart_notes") for s in out["sections"])      # signed out: those sections are locked stubs
