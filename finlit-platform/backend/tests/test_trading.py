@@ -91,6 +91,19 @@ async def test_trading_endpoint_matches_like_the_quotes_and_is_cached(app):  # n
         await st.redis.delete("trading:RELIANCE")
         assert (await c.get("/api/stocks/RELIANCE/trading")).json()["surveillance"] == {"stage": None}
         assert (await c.get("/api/stocks/RELIANCE/ratios")).status_code == 200      # the section route still answers the rest
+        async with st.pool.acquire() as conn:          # task #789: a listing missing from the market-wide list for weeks says so, with why
+            await conn.execute("INSERT INTO companies (symbol, name) VALUES ('ZZGONE789', 'Zz Gone Ltd') ON CONFLICT (symbol) DO NOTHING")
+            await conn.execute("INSERT INTO listing_seen (symbol, missing_since, last_close) VALUES ('ZZGONE789', '2025-03-22', '2025-03-21') "
+                               "ON CONFLICT (symbol) DO UPDATE SET missing_since = EXCLUDED.missing_since, last_close = EXCLUDED.last_close")
+        try:
+            gone = (await c.get("/api/stocks/ZZGONE789/trading")).json()["notTrading"]
+            assert gone["since"] == "2025-03-21" and gone["missingSince"] == "2025-03-22" and "whole-market quote list" in gone["source"]
+        finally:                                       # the other tests' listings keep trading
+            async with st.pool.acquire() as conn:
+                await conn.execute("DELETE FROM listing_seen WHERE symbol = 'ZZGONE789'")
+                await conn.execute("DELETE FROM companies WHERE symbol = 'ZZGONE789'")
+            await st.redis.delete("trading:ZZGONE789")
+        assert "notTrading" not in (await c.get("/api/stocks/RELIANCE/trading")).json()     # a listing that trades carries no such record
 
 
 # ------------------------------------------------------------------ the screener filter
