@@ -195,4 +195,4 @@ The rows below supersede the "Odd-rank reports: dropped on 18 Dec 2026" tables a
 - Restored from plain ICRA reads, quotes checked: SIDBI and Hero FinCorp (Financial Services); Intas and Biological E (Pharmaceuticals, Healthcare); Sahrudaya (Healthcare); in #1817: Kotak Mahindra Prime, Citicorp Finance, Joyalukkas, Hafele, Lulu.
 - Still blocked: NABARD and DBS Bank India (their own sites refuse plain reads); Daikin (its ICRA rationale now answers 404).
 - Not yet tried (the data-even session takes them next): Schneider, TP Solar, JCB, TAFE, Tata Advanced Systems, Agilus.
-- Unity Small Finance Bank (the Banks pilot, odd session): its ICRA rationale (144052) was read with a browser user-agent on 18 Dec and dropped; icra.in answers plain reads again since 20 Dec, so it is the next row this session tries.
+- Unity Small Finance Bank (the Banks pilot, odd session): restored on 20 Dec 2026 from ICRA's rationale of 1 Jul 2026 (GetRationalReportFilePdf?id=144052, read plainly at 18:39 IST): net advances Rs 11,570 Cr at 31 Mar 2026, FY26 total operating income Rs 2,056 Cr, PAT Rs 159 Cr.
