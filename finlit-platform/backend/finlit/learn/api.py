@@ -384,7 +384,8 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     src = Sources(conn)
     if d["doc_id"] in pack.deep_ids():      # task #890 (A14, step d): what changed since the report's last version, from the section versions
         from . import whatchanged
-        out["changed"] = await whatchanged.for_doc(conn, d["doc_id"], view, out["sections"])
+        # step e: a deep report's Quick view carries the Full report's text (learn/quickview.py), so both views list the Full report's revisions
+        out["changed"] = await whatchanged.for_doc(conn, d["doc_id"], "full", out["sections"])
     dates: List[str] = []
     for s in out["sections"]:
         kind = s.pop("live", None)

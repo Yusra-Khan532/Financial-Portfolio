@@ -45,11 +45,21 @@ def test_compose_keeps_the_live_blocks_and_takes_every_written_section_from_the_
         assert by[k]["body_html"].startswith(first) or not quickview.words(first)
 
 
+def test_the_quick_views_what_changed_names_a_section_it_does_not_carry_without_a_lock():
+    from datetime import datetime, timezone
+    from finlit.learn import whatchanged as wc
+    t = lambda d: datetime.fromisoformat(d + "T05:00:00+00:00").astimezone(timezone.utc)        # noqa: E731
+    rows = [{"section_key": "cos", "title": "Company snapshots", "version": 2, "access": "paid", "as_of": t("2026-12-18"), "body_html": "<p>5.0%</p>",
+             "answer_line": "", "prev_version": 1, "prev_as_of": t("2026-12-11"), "prev_body": "<p>4.0%</p>", "prev_line": ""}]
+    s = wc.build(rows, {"key": True})["sections"][0]                    # the Quick view's sections: no "cos"
+    assert s["key"] == "cos" and "locked" not in s and "figures_new" not in s
+
+
 def test_every_deep_reports_quick_view_reads_in_about_ten_minutes():
     for doc_id in pack.deep_ids():
         full, quick = _sections(doc_id)
         m = learn_api.reading(quickview.compose(full, quick, "/x?view=full"))["minutes"]
-        assert 8 <= m <= 13, (doc_id, m)
+        assert 8 <= m <= 12, (doc_id, m)
 
 
 @pytest.mark.integration
@@ -63,6 +73,7 @@ async def test_both_views_carry_one_text_and_one_date_and_paid_text_stays_paid(a
         f = await learn_api.doc_payload(conn, d, "full", gold, record=False)
         out = await learn_api.doc_payload(conn, d, "quick", Ctx(), record=False)
     assert q["as_of"] == f["as_of"]                                                  # one data date
+    assert q.get("changed") == f.get("changed")                                      # step d's panel: the Full report's revisions in both views
     qk, fk = {s["key"]: s for s in q["sections"]}, {s["key"]: s for s in f["sections"]}
     assert qk["key"]["body_html"] == fk["key"]["body_html"]                          # the same words and the same filled figures
     assert qk["quarter"]["lead"] == fk["quarter"]["lead"]
