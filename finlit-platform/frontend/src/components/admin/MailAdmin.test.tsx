@@ -276,7 +276,7 @@ describe("/unsubscribe", () => {
     render(<MemoryRouter initialEntries={["/unsubscribe?t=5.abc"]}><Unsubscribe /></MemoryRouter>);
     expect(st.sent).toHaveLength(0);
     fireEvent.click(screen.getByRole("button", { name: "Unsubscribe" }));
-    expect(await screen.findByText(/You will not get FinLit Ventures mails/)).toBeTruthy();
+    expect(await screen.findByText(/You will not get FinLit Ventures alert, digest or news mails/)).toBeTruthy();   // task #668: says what stops
     expect(st.sent[0]).toEqual({ path: "/api/mail/unsubscribe", body: { t: "5.abc" } });
   });
 });
