@@ -41,6 +41,21 @@ def _ordered(rows: List[Row]) -> List[Row]:
     return [keyed[k] for k in sorted(keyed)]
 
 
+YEAR_GAP_DAYS = 548    # about 18 months: a moved year end (Siemens: six months; Gillette: nine) is not a gap; a missing year is
+
+
+def unbroken(ordered: List[Row]) -> List[Row]:
+    """Task #789 (found by the odd A3 session, 18 Dec 2026: SG Mart's years run FY19, then FY24 to FY26, the four years between missing): only the
+    latest unbroken run of years, so a table and every growth rate worked out from it (counted back by position: "five years back") never reach
+    across missing years. A run without a gap is unchanged."""
+    ends = [parse_date(r.get("period_end")) or (parse_date(f"{r.get('year')}-03-31") if r.get("year") else None) for r in ordered]
+    start = 0
+    for i in range(1, len(ends)):
+        if ends[i] and ends[i - 1] and (ends[i] - ends[i - 1]).days > YEAR_GAP_DAYS:
+            start = i
+    return ordered[start:]
+
+
 def unique_years(labels: List[Optional[str]], ends: List[Any]) -> List[Optional[str]]:
     """Task #789 (point 2): a year label names the April-March year the period ends in, so a company that moved its year end has two periods with
     one label (Siemens: the year to 30 Sep 2025 and the period to 31 Mar 2026 were both "FY26") and anything keyed by the label kept only one.
@@ -67,6 +82,8 @@ def year_label_map(table: dict) -> Dict[str, str]:
 
 def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optional[float]]], limit: int) -> dict:
     ordered = _ordered(rows)[-limit:]
+    if period != "quarterly":
+        ordered = unbroken(ordered)
     label = (lambda r: quarter_label(r.get("period_end"))) if period == "quarterly" else (lambda r: fiscal_year_label(r.get("period_end"), r.get("year")))
     labels = [label(r) for r in ordered]
     if period != "quarterly":

@@ -21,7 +21,7 @@ import logging
 import resource
 import time
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
 
@@ -72,6 +72,42 @@ def summarise(rungs: List[str], seconds: float, peak_mb: float, day: str) -> Dic
             "answered": asked - by.get("none", 0), "byRung": by, "seconds": round(seconds, 1), "peakMb": round(peak_mb, 1)}
 
 
+def local_scores(rows: List[Dict[str, Any]], texts: List[str]) -> Dict[str, float]:
+    """Task #794 (F2): each drill answer scored by the question bank's own code checks (ask/bankcheck.fixed: no model), by question id. Pure."""
+    from . import bankcheck
+    out: Dict[str, float] = {}
+    for r, t in zip(rows, texts):
+        try:
+            out[str(r["id"])] = float(bankcheck.fixed(t, None if t.strip() else "no answer", r)["score"])
+        except Exception:
+            log.warning("%s: %s could not be scored", JOB, r.get("id"), exc_info=True)
+    return out
+
+
+async def outside_scores(pool: Any, ids: List[str]) -> Tuple[Dict[str, float], Optional[int]]:
+    """The newest outside-mode answer of each question, as the Answer check scored it with the same code checks (ask_check_answers of bank runs:
+    checks.fixed.score), and the newest run it came from. Nothing is asked of a model here."""
+    if not ids:
+        return {}, None
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(
+            "SELECT DISTINCT ON (a.qid) a.qid, (a.checks->'fixed'->>'score')::float AS score, a.run_id FROM ask_check_answers a "
+            "JOIN ask_check_runs r ON r.id = a.run_id WHERE r.qset = 'bank' AND a.qid = ANY($1::text[]) AND a.checks->'fixed'->>'score' IS NOT NULL "
+            "AND coalesce(a.checks->>'engine', '') NOT IN ('finlit-data', 'guard', 'refusal') ORDER BY a.qid, a.run_id DESC", ids)
+    return {r["qid"]: float(r["score"]) for r in rows}, (max(int(r["run_id"]) for r in rows) if rows else None)
+
+
+def correctness(local: Dict[str, float], outside: Dict[str, float], run: Optional[int]) -> Dict[str, Any]:
+    """Local (no model) against outside mode on the questions both answered, by the same code checks; the plan's rule: within 5 points before a
+    feature switches (docs/finlit-ai/NO-API.md "Measures"). Pure: tested."""
+    both = [q for q in local if q in outside]
+    out: Dict[str, Any] = {"localAll": round(sum(local.values()) / len(local), 1) if local else None, "overlap": len(both), "outsideRun": run}
+    if both:
+        lo, ou = sum(local[q] for q in both) / len(both), sum(outside[q] for q in both) / len(both)
+        out.update(local=round(lo, 1), outside=round(ou, 1), gap=round(ou - lo, 1), within5=ou - lo <= 5.0)
+    return out
+
+
 def peak_mb() -> float:
     """This process's peak resident memory so far (Linux reports kilobytes)."""
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
@@ -115,6 +151,12 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
     if ctx is None:
         return {"status": "failed", "reason": "no active administrator account to ask as"}
     off = engines_off(settings)
+    from .. import ai_modes        # task #794 (F2): ai_outside off in this process too: the network guard refuses every outside AI host
+    ai_modes.install()
+    saved_modes = dict(ai_modes._state)
+    ai_modes.force_local()
+    refused_before = sum(ai_modes.blocked.values())
+    texts: List[str] = []
     app = irisjob.private_app(off, store, ctx)
     rows = sample(today.toordinal(), n)
     rungs: List[str] = []
@@ -141,11 +183,20 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
                     got = {"text": "", "done": None}
                 break
             rungs.append(rung_of(got))
+            texts.append(str(got.get("text") or "") if isinstance(got.get("done"), dict) else "")
             if (i + 1) % 10 == 0:
                 print(f"{JOB}: {i + 1} of {len(rows)} asked", flush=True)
             if i + 1 < len(rows):
                 await asyncio.sleep(max(0.0, gap - (time.monotonic() - t0)))
+    ai_modes._state.update(saved_modes)           # this process's modes as they were (the job's process ends here anyway)
     rec = summarise(rungs, time.monotonic() - started, peak_mb(), today.isoformat())
+    rec["outsideCallsRefused"] = sum(ai_modes.blocked.values()) - refused_before     # a no-model rung that tried an outside host (target 0)
+    try:
+        mine = local_scores(rows[:len(texts)], texts)
+        theirs, run_id = await outside_scores(store.pool, list(mine))
+        rec["correct"] = correctness(mine, theirs, run_id)
+    except Exception:
+        log.warning("%s: correctness could not be compared", JOB, exc_info=True)
     body = json.dumps(rec)
     try:
         async with store.redis.pipeline(transaction=False) as p:
