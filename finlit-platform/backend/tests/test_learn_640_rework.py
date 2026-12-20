@@ -20,7 +20,7 @@ import pytest
 
 from finlit import jsonx, sector_data
 from finlit.jobs import probes, registry
-from finlit.learn import access, chunker, content, live, loader, sanitize, tree
+from finlit.learn import access, chunker, content, live, loader, pack, sanitize, tree
 from finlit.learn import api as learn_api
 from test_auth import new_client, signed_in  # noqa: F401
 from test_auth import app  # noqa: F401  (fixture)
@@ -269,10 +269,13 @@ async def test_5_the_hub_and_every_doc_show_the_same_data_date(app, release):  #
     async with new_client(app) as c:
         hub = (await c.get("/api/learn/hub")).json()
         assert hub["as_of"] == SESSION
+        # task #766 (the team's comparison, point 2): a deep report's page carries the date of the figures it shows: the night's when they were
+        # filled, else the date it was written on (none are filled here); every other doc and view carries the session
+        deep = {d["path"]: d["as_of"] for d in (jsonx.loads(f.read_bytes()) for f in pack.DEEP.glob("*.json")) if d.get("view") == "full"}
         for path in (PSB_PATH, AD_PATH, MM_PATH):
             for view in ("quick", "full"):
                 out = (await c.get("/api/learn/doc", params={"path": path, "view": view})).json()
-                assert out["as_of"] == SESSION, (path, view)
+                assert out["as_of"] == (deep.get(path, SESSION) if view == "full" else SESSION), (path, view)
         # task #723: an economy, index or tool-guide doc's figures are the pack's text, so it carries the text's own date and its meta line
         for path in ("/learn/economy/cpi-inflation", "/learn/indices/nifty-50", "/learn/tools/stock-screener"):
             out = (await c.get("/api/learn/doc", params={"path": path})).json()
