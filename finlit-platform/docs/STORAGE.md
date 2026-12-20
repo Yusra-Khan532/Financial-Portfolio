@@ -67,6 +67,12 @@ Every change to what the server keeps is written here: what changed, what was re
 | Table `own_writer_scores`: the drill's daily score of the kept answers against outside mode | new table, one row a day | the database | `DROP TABLE own_writer_scores`; the live gate then reads "not ready" |
 | Redis `ask:bankhits:<day>`: how often each bank question was the nearest to a question asked (the bank id and a count only; never a member or their words) | one small hash a day, expires after 20 days | Redis | `DEL` the keys; the most-asked order then falls back to the bank's own order |
 
+**18 Dec 2026, task #811** (FinLit AI plan D4: one new table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Table `connections` (migration `296_connections.sql`): the connection map's links (company or industry to industry, raw material, customer group, policy, indicator), each with up to two sentences and their pages | new table; tens of thousands of small rows at most (a few MB) | the database | `DROP TABLE connections` (rebuilt by the next night's run; nothing in it is written by hand) |
+
 **18 Dec 2026, task #794** (FinLit AI plan F2: one new table and one switch row, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
@@ -183,6 +189,15 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `insider_trade` (migration `301_insider_trades.sql`): one row per trade read from an insider-trading (Form C) or SAST (Regulation 29) filing already in `feed_items`, kept only when the form's own sum agrees; the person's name and category as filed, never a PAN, address or telephone number | new table; about 200 bytes a row with its indexes; some 100,000 rows a year (estimate: 150 to 300 such filings a day, 1 to 3 rows each; not measured on the live feed), about 40 MB a year | the database | `DROP TABLE insider_trade` and revert the PR; nothing else reads it but `/api/insider*` |
 | `insider_read` (same migration): one row per filing tried (ok, none, not a form, no text, failed with its retry date), so a file is never fetched twice | new table; one short row per filing | the database | `DROP TABLE insider_read` |
+
+**18 Dec 2026, task #845** (FinLit AI plan C4, "Since you last read" and "tell me when": three new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `doc_read` (migration `306_learn_since_and_tell.sql`): per member, doc and view, the version of each section last read and when | new table; about 1 KB a row; for 1,000 members reading 50 docs each, about 50 MB (estimate) | the database | `DROP TABLE doc_read` and revert the PR; the page simply shows no "Since you last read" line |
+| `learn_watch` (same migration): the companies and topics a member asked to be told about (at most 30 each) | new table; a few short rows a member | the database | `DROP TABLE learn_watch` |
+| `learn_tell_state` (same migration): the learn-tell-me job's cursor and each doc's section-version signature | new table; one row per doc | the database | `DROP TABLE learn_tell_state` (the next run takes its bearings again and tells nothing old) |
+| `notifications` rows of kind `learn` | one a member a night when something they follow changed | the existing bell table | the member clears them |
 
 ## Console > Storage (live, administrators only)
 
