@@ -125,7 +125,49 @@ FinLit AI's summary has no scores.
 
 ## Allowance, failures and cost
 
-- A question is taken from the allowance when its answer starts; if nothing could be written (provider down, busy, too slow, declined), it is given back.
+- A question is taken from the allowance when its answer starts; if nothing could be written (provider down, busy, too slow, declined), it is given back
+  and, since task #771, the member is answered from FinLit's own data instead (below).
+
+## Never a dead end (task #771, FinLit AI plan B7, 18 Dec 2026)
+
+The owner: "I don't want any kind of ways that our model fails or our model didn't work, our model didn't answer." No question ends in an error, a
+blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; each rung is tried only when the one above gave the member nothing:
+
+| Rung | What answers | When |
+|---|---|---|
+| 1 `engine` | the engine the Console's switch chose | always first |
+| 2 `standin` / `retry` | the next engine of the fallback order (`ask/engine.py` `answer()`); with no stand-in, a passing fault (busy, connection, timeout, 5xx) is asked once more on the same engine after 1.5 s | a provider error, a refusal with no text, an empty answer, a deadline with no text, and a failure **after the first words** (the half answer is cleared with `replace ""` and the stand-in writes it whole). Nothing new starts after 50 s (`STANDIN_BY`) |
+| 3 `data` | an answer **without any model** from FinLit's own data: the B3 answer cards when they are in (`ladder.card_hook`), else the figures this answer already read (company cards: name, sector, price, 52-week range, key figures with their periods, returns, FinLit Prism on a plan that has it; FinLit Learn pieces with their cite and link), else quick reads made now (the companies named, Learn's pieces on the question's words; no outside API), all within 12 s | every engine failed, or rung 2 had no time |
+| 4 `have` | "what FinLit has on this": FinLit holds no figure that answers it, why that can be, nothing guessed, and the FinLit pages with the nearest figures (the companies named, the pages the question's words point to, Learn) | rung 3 found nothing to show |
+| `none` | a real dead end | the scorecard's target is 0 |
+
+- An answer from rung 3 or 4 ends with `done` carrying `engine: "finlit-data"`, `fallback` (`data` / `have`), `reason` and `counted: false`: it uses
+  no question, is not cached and not kept in the question memory. A stand-in's answer is a written answer and is counted as always.
+- **Every line is describe-only**: each passes the same advice check as a written answer (`service.reads_like_advice`); figures are FinLit's own,
+  with their period and source, never worked out.
+- **Time ran out** (`service.ran_out`): the figures FinLit read are added under it. **Withdrawn as advice** (or withheld by the Global Desk's check):
+  the withdrawn words are never shown; the facts this answer read are added under the notice for any subject (`done.facts: true`), so the panel no
+  longer fetches the company's key figures a second time.
+- **Without a written answer**: no engine key, the Free plan (after the guard and the advice reply, which come first), and the month's questions or
+  summaries used up are answered by rungs 3 and 4 with their note first (the plans on Free, `done.upgrade: true`; when they renew otherwise). They
+  were a 503, a 403 and a 429. Read as the member, so the plan shows exactly what the website shows them.
+- **Redis down**: the per-minute limit (`ask:min`) fails **open** for this limiter only (it failed closed: every question got 429). Safe because the
+  month's allowance in Postgres still caps each member's written answers, and the site-wide limits still apply; every other costly path still
+  closes. **Postgres down**: the allowance cannot be taken, so the question is answered and owed in Redis (`ask:quota:owed:<kind>:<month>:<user>`),
+  settled into `ai_usage` by the member's next question (never past the allowance); with both stores down the answer comes from rung 3 (no model,
+  nothing to count). The switches read from Postgres fall back safely (the advice reply on, the engine switch Claude only).
+- **Counted**: every failure and fallback, one hash a day `ask:failed:<day>` (`total`, `reason:<code>`, `rung:<rung>`; no member, question or
+  answer), and answers served from FinLit's data as `fallback` in `ask:served:<day>`. Shown as the **Unanswered** row of the scorecard (Console >
+  FinLit AI; target 0 questions without an answer), with the reasons, the rungs and the newest drill.
+- **A refused API key** raises a real alert in the team's bell (`jobs/alerts.Notifier`: every administrator, linking to /console; at most once every
+  6 hours per engine), as the member's message always said ("The team has been told").
+- **The daily drill** (job `ai-never-dead-end`, `ask/drill.py`, docs/JOBS.md): 40 questions of the bank each night, asked through the real
+  `POST /api/ask` of an in-process app with every outside key empty (no API call, no cost), recorded by rung in `ask:drill:last`. Measured 18 Dec
+  2026 on the test database: 40 of 40 answered (39 from FinLit's data, 1 advice reply), 8 min 16 s, peak 185 MB.
+- The panel (`Assistant.tsx`): every error offers "Ask again" (except a missing plan, which links the plans); a `done` with no words says so with
+  "Ask again"; an answer from FinLit's data carries the line "From FinLit's data · no written answer". The Prism card summary shows a fallback as its
+  card's own summary with the reason (never "Written by FinLit AI").
+- Tests: `backend/tests/test_ask_771.py` (every gap), `frontend/src/components/AssistantNeverDeadEnd771.test.tsx`.
 
 ## Never an empty or silent answer (task #349)
 
@@ -149,7 +191,7 @@ FinLit AI's summary has no scores.
 
 | Setting | Meaning |
 |---|---|
-| `ANTHROPIC_API_KEY` | The Claude API key. Empty = written answers are off; the panel keeps its listed questions and nobody is told to upgrade for them. |
+| `ANTHROPIC_API_KEY` | The Claude API key. Empty = written answers are off; the panel keeps its listed questions and nobody is told to upgrade for them. Since task #771 a question typed then is answered from FinLit's own data without a model (the ladder's rung 3). |
 | `ASK_MODEL` | Optional. Default `claude-sonnet-5-5` (was `claude-haiku-5-5` until 5 Dec 2026). Console > FinLit AI > Engine overrides it. |
 | `ASK_MAX_TOKENS` | Optional. The room for one request's output (thinking, tool calls and the answer), 2,000 to 16,000. Default 6,000. |
 | `OPENAI_API_KEY` | Optional. The OpenAI key for ChatGPT as a second engine (see "Two engines"). Empty = Claude only. |
@@ -1166,6 +1208,21 @@ chat, never a test question, never again once answered (`clarified`):
 - Measured 18 Dec 2026 (the worker command as its own process, test data): one company, 49 of 49 figures traced, 1.1 s, peak 174 MB.
 - Tests: `backend/tests/test_company_docs_807.py`.
 
+## Our own re-ranker (task #800, FinLit AI plan F4 = B5, 18 Dec 2026)
+
+- `backend/finlit/ask/ownrank.py`: a small open cross-encoder, **cross-encoder/ms-marco-MiniLM-L6-v2** (22M parameters, Apache-2.0), made int8
+  ONNX at image build (`scripts/export_rerank_model.py`, pinned revision `233902d2`, about 23 MB; the Dockerfile's model stage, fail-soft like
+  bge-small; no download at run time). It reads the question with each candidate page's excerpt and orders the pool by its score (every page
+  kept); no outside call, no cost.
+- **When it reads**: when the re-ranker's AI mode is local or off, or outside AI is off (task #794, Console > Data health > FinLit AI modes); and
+  in the weekly retrieval test, as two new modes measured beside the outside reader: `local-reranked` (the funnel, then ours) and
+  `own-local-reranked` (our vectors, then ours: no outside call at all). The outside reader (Haiku) stays the default until ours is at least
+  equal on that test (the plan's rule); no key and outside mode keep today's fused order.
+- **Measured 18 Dec 2026** (development machine, one thread): loading adds 57 MB to the process (onnxruntime and tokenizers already loaded by
+  bge-small elsewhere); 30 excerpts of about 200 tokens scored in 1.24 s (the outside reader: up to 10 s and about $0.001 a search). On a check
+  pool ("HDFC Bank net interest margin in Q2 FY27"), it put the HDFC page first, a page on another bank's margin second, and a contents page last.
+  The live process's figure is read with hostwatch after the deploy, before any mode is switched to local.
+- Tests: `backend/tests/test_ownrank_800.py`.
 
 
 ## Memory and history (task #781, FinLit AI plan D18, 18 Dec 2026)
