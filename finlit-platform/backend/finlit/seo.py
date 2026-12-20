@@ -1161,7 +1161,9 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
         title = f"{short[:40].rsplit(' ', 1)[0]} Share Price | {BRAND}"
     ind = f.get("basic") or f.get("industry") or sector
     where = f" in the {ind} industry" if ind else ""
-    codes = ", ".join(x for x in (f"NSE: {f['nse']}" if f.get("nse") else f"NSE: {sym}", f"BSE: {f['bse']}" if f.get("bse") else "") if x)
+    # task #758: a company listed only on BSE has a numeric code (539149), so its address code is a BSE code, never "NSE: 539149"
+    own = f"NSE: {f['nse']}" if f.get("nse") else f"BSE: {sym}" if sym.isdigit() else f"NSE: {sym}"
+    codes = ", ".join(dict.fromkeys(x for x in (own, f"BSE: {f['bse']}" if f.get("bse") else "") if x))
     nums = []
     if "market_cap" in m:
         nums.append(f"market cap ₹{inr(m['market_cap']['v'])} crore")
@@ -1174,7 +1176,7 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     if "debt_to_equity" in m and not f.get("isBank"):
         nums.append(f"debt to equity {m['debt_to_equity']['v']:.2f}")
     if nums:
-        nse = f"NSE: {f.get('nse') or sym}"
+        nse = own
         desc = f"{short} ({nse}): " + ", ".join(nums) + (f" ({say_day(price_day)})" if price_day else "") + ". Results, five-year growth, owners and peers, described from filings."
         while len(desc) > DESC_MAX_COMPANY and len(nums) > 1:   # the last figure goes first
             nums.pop()
