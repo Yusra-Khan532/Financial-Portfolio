@@ -120,8 +120,28 @@ def pick(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[s
     return out
 
 
-def cell(v: Dict[str, Any], titles: Dict[str, str]) -> Dict[str, Any]:
-    return {"value": v["value"], "unit": v["unit"], "period": v["period"], "basis": v.get("basis"), "source": v["source"],
+def value_text(value: float, unit: str) -> str:
+    """The figure in the house format, so a card never formats it again: "1.24%", "-0.12%", "2,60,876 Cr". Pure."""
+    if unit == "%":
+        return f"{float(value):.2f}".rstrip("0").rstrip(".") + "%"
+    if unit == "cr":
+        n = round(float(value))
+        s = str(abs(n))
+        head, tail = s[:-3], s[-3:]
+        while len(head) > 2:
+            tail = head[-2:] + "," + tail
+            head = head[:-2]
+        return ("-" if n < 0 else "") + "₹" + (head + "," + tail if head else tail) + " Cr"
+    return f"{float(value):g} {unit}".strip()
+
+
+def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "") -> Dict[str, Any]:
+    """One filled cell. Every value kept is checked (a rule value is the line copied from its page; a model value passed task #763's check:
+    its quote and figure are on the cited page), so `checked` is always true here; the fields B3's answer cards and A14's charts read."""
+    return {"id": f"{v['source']}:{v['id']}" if v.get("id") is not None else None, "kpi": v["kpi"], "label": label, "value": v["value"],
+            "valueText": value_text(v["value"], v["unit"]), "unit": v["unit"], "period": v["period"], "periodKind": "quarter",
+            "basis": v.get("basis"), "source": v["source"], "status": "filed", "checked": True,
+            "updatedAt": v["made_at"].isoformat() if hasattr(v.get("made_at"), "isoformat") else v.get("made_at"),
             "document": {"kind": v["kind"], "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"],
                          **({"title": titles[v["link"]]} if titles.get(v["link"]) else {})},
             "quote": v.get("quote")}
@@ -151,12 +171,12 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                 if v is not None:
                     filled += 1
                     per_kpi[k.id]["filled"] += 1
-                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles)})
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name)})
                     continue
                 window = [d for d in by_doc.get(sym, []) if d.get("filed") and end < d["filed"] <= end + timedelta(days=WINDOW_DAYS)]
                 r = reason(k, name, end, today, window, read)
                 by_reason[r["reason"]] = by_reason.get(r["reason"], 0) + 1
-                lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "value": None, **r})
+                lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None, "status": "not_filed", **r})
             cells[k.id] = lst
         rows.append({"symbol": sym, "name": name, "basicIndustry": c.get("basic_industry"),
                      "filled": sum(1 for lst in cells.values() for x in lst if x["value"] is not None), "kpis": cells})
@@ -179,10 +199,10 @@ async def _companies(conn: Any, level: str, nse: str, symbols: Optional[Sequence
 async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: date) -> List[Dict[str, Any]]:
     to_kpi = {s: k.id for k in ind.kpis for s in k.sources}
     out = [dict(r, source="rules") for r in await conn.fetch(
-        "SELECT symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote FROM kpi_rule_values "
+        "SELECT id, symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, made_at FROM kpi_rule_values "
         "WHERE symbol = ANY($1::text[]) AND period_end >= $2", list(symbols), since)]
     for r in await conn.fetch(
-            "SELECT symbol, measure, period, period_end, value_std AS value, unit_std AS unit, link, kind, filed, page, quote FROM company_kpis "
+            "SELECT id, symbol, measure, period, period_end, value_std AS value, unit_std AS unit, link, kind, filed, page, quote, made_at FROM company_kpis "
             "WHERE source = 'filing' AND symbol = ANY($1::text[]) AND measure = ANY($2::text[]) AND period_end >= $3 AND period ~ '^Q[1-4] FY[0-9]{2}$'",
             list(symbols), list(to_kpi), since):
         d = dict(r)

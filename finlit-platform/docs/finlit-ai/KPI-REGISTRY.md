@@ -22,11 +22,20 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | `not_read` | the document is kept but not read for its KPIs yet |
 | `not_printed` | read, and not printed (with the registry's reason); for a KPI the regulator's format requires, the blank is FinLit's (the line could not be read) |
 
-## Row format (for the report table, the company page, B3's answer cards and D10's alerts)
-`/api/kpi-registry/company/{symbol}` gives `company.kpis[<kpi id>]`, a list of five quarters, newest first; each item:
-`{quarter, periodEnd, value, unit, period, basis, source: rules|filing, document: {kind, filed, page, link, title}, quote}` or
-`{quarter, periodEnd, value: null, reason, why, document?}`. The industry table gives the same per company, plus `coverage`
-(cells, filled, notFilled, byReason, byKpi, companiesWithAValue).
+## Row format (for the report table, the company page, B3's answer cards, A14's charts and D10's alerts; agreed with B3 on 20 Dec)
+- **One vocabulary:** a KPI id is the measure key of `company_kpis` (`ask/kpis.py`: casa, nim, gnpa, nnpa, pcr, credit_cost, car, cet1, roa, roe);
+  the industry key is the one `kpis.INDUSTRY` uses (banks).
+- `/api/kpi-registry/company/{symbol}` gives `company.kpis[<kpi id>]`, five quarters, newest first. A filed cell:
+  `{id, kpi, label, quarter, periodEnd, period, periodKind: quarter, value, valueText ("1.24%"), unit (% | cr), basis (standalone | consolidated;
+  annualised | not annualised), source (rules | filing), status: filed, checked: true, updatedAt, document: {kind, filed, page, link, title}, quote}`.
+  A blank cell: `{kpi, label, quarter, periodEnd, value: null, status: not_filed, reason, why, document?}`.
+- `id` is `rules:<kpi_rule_values.id>` or `filing:<company_kpis.id>`, stable while the row stands.
+- Every value kept is checked: a rule value is the line copied from its page; a model value passed task #763's check (quote and figure on the
+  cited page).
+- `/api/kpi-registry/industry/{slug}` gives the same per company, plus `coverage` (cells, filled, notFilled, byReason, byKpi, companiesWithAValue)
+  and the registry's KPI definitions (`kpis`: id, name, definition, unit, filedIn, howRead, whenNotFiled, requiredByFormat).
+- Inside the backend, the same through `finlit.kpireg.service.industry_table(conn, ...)` and `company_table(conn, symbol)`. Rows are stored in
+  `kpi_rule_values` (migration 324) and `company_kpis` (migration 253).
 
 ## Industries
 Banks (pilot: Banks, Private Sector Bank, Public Sector Bank, Other Bank). Next, one pull request each with its coverage measured: IT, Pharma,
