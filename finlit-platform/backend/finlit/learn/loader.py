@@ -25,7 +25,7 @@ from datetime import date, datetime, time, timezone
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from .. import jsonx
-from . import checks, chunker, content, figures, pack, templates, tree
+from . import checks, chunker, content, figures, groups, pack, templates, tree
 
 log = logging.getLogger(__name__)
 
@@ -42,11 +42,12 @@ async def _figures_for(conn, doc_id: str) -> Optional[Dict[str, Any]]:
     """A deep report's figures for tonight: worked out from the stored scores and kept (doc_figures); when they cannot be worked out, the ones
     kept last (None: the written figures stay). Never raises."""
     d = tree.by_id().get(doc_id) or {}
+    g = groups.of(d)        # task #776: the doc's own group (a macro sector, sector, industry or basic industry), never its parent industry
     try:
         async with conn.transaction():          # a savepoint: a failed read never spoils the docs' own transaction
-            figs = await figures.compute(conn, d.get("industry") or d.get("name") or "")
+            figs = await figures.compute(conn, d.get("industry") or d.get("name") or "", g)
             if figs:
-                await figures.store(conn, doc_id, d.get("industry") or d.get("name") or "", figs)
+                await figures.store(conn, doc_id, groups.key(g), figs)
                 return figs
     except Exception:
         log.exception("learn figures: %s not worked out; the ones kept last stay", doc_id)
