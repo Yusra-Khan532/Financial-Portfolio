@@ -421,6 +421,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "mf-flags": "database: one transaction over tables already held, in memory; the 5-year back-test reads the same month-end NAVs again",
     "fund-checks": "fixed: AMFI's NAV file once, then one transaction over tables already held (task #656 F); every live scheme and ETF once",
     "backtest-leadership": "database: quarterly, stored weekly prices only",
+    "ai-cost-rollup": "database: one grouped INSERT over 3 days of ai_cost_log (an index on day); measured under a second on the test database",
     "ai-coverage": "database: four small grouped queries (job runs, Learn sections, What changed lines, Postgres's own row estimates); measured under a second",
     "rebuild-metrics": "database: only the companies still missing their screener values (--only-missing)",
     "universe": "fixed: one provider list, Sundays only",
@@ -736,6 +737,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "meaning and its checked article made, and one line per company and quarter written in its industry's Learn \"What changed\" with "
                  "FinLit's own figures for that quarter; outside market hours and the sector job's hours; the time of each step kept per filing "
                  "(/api/jobs/filing-day)"),
+        # FinLit AI plan F0 (task #780): every outside AI call is a row of ai_cost_log (ai/ledger.py); this sums the last 3 days per feature into
+        # ai_cost_daily for Console > FinLit AI, "Outside AI by feature". One grouped INSERT, database only.
+        Job("ai-cost-rollup", ("ai-cost-rollup",), cls="light", priority=73, max_runtime_min=5, weight_mb=100, stall_min=4, interval_min=60,
+            sla=Sla("hours", 30), catchup=True, max_attempts=3,
+            what="Outside AI by feature (plan F0, ai/ledger.py): the last 3 days of ai_cost_log summed per day, feature, provider and model into "
+                 "ai_cost_daily (calls, failed calls, text sent and received, cost, seconds), read by Console > FinLit AI; hourly, one grouped query"),
         # FinLit AI plan A8 (task #823): every data family FinLit holds, checked three ways (FinLit AI reads it, a document carries it, it is fresh), stored
         # once a month so the change is visible; the AI scorecard shows the same table live. Database only, under a second.
         Job("ai-coverage", ("ai-coverage",), cls="light", priority=72, max_runtime_min=5, weight_mb=120, stall_min=4,
@@ -801,6 +808,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "of their PDFs on the exchange's archive (letterhead, addresses and signatures taken out), for the sentiment score; newest first, 300 a run, "
                  "none started after 20 min, one request at a time with a pause, robots.txt obeyed; routine filings are not fetched; a file that fails is "
                  "tried again after 3, 9 and 27 days, a scan with no text is not asked for again (finlit/filing_text.py)"),
+        # task #831 (FinLit AI D10): the morning brief, built in the MORNING window (05:00 to 08:00 IST) on weekdays from tables already held. Measured on a
+        # local copy: 1,000 members (10 companies each, 400 filings, 200 companies' quarters) in 2 s, 106 MB peak for the whole worker process.
+        Job("member-brief", ("member-brief", "--max-minutes", "15"), priority=40, max_runtime_min=20, weight_mb=200, stall_min=15,
+            windows=(W("MORNING", 20),), day_rule=_weekdays, interval_min=1200, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3,
+            what="Morning brief (task #831, FinLit AI D10): for each member with the equity portfolio and watchlists, what was filed and published "
+                 "since their last brief about the companies they hold and follow (filings, results with their figures, insider and SAST trades), "
+                 "the day's Indian policy releases, and a holding's measure that left its own range of the previous 8 quarters; one brief and one bell "
+                 "item per member, each trend break its own bell item once; database only, by code; members who switched it off get none (finlit/brief/)"),
         # task #826 (FinLit AI A9): official alternate data. Light and short: a live run (GST, FADA, AMFI's copy, UPI's check) took 30 s at 127 MB peak.
         Job("alt-data", ("alt-data",), priority=46, max_runtime_min=10, weight_mb=200, stall_min=8,
             windows=(W("NIGHT", 20),), interval_min=720, sla=Sla("hours", 50), resumable=True, catchup=True, max_attempts=3,

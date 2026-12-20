@@ -43,7 +43,7 @@ export const useFeed = (by: { event?: string; theme?: string }, on: boolean) => 
   queryKey: ["discovery", "feed", by.event ?? null, by.theme ?? null], enabled: on, staleTime: 10 * 60_000, retry: 1,
   queryFn: () => apiGet<Feed>(`/api/discovery/feed?${by.event ? "event=" + encodeURIComponent(by.event) : "theme=" + encodeURIComponent(by.theme ?? "")}`),
 });
-export const useBoard = () => useQuery({ queryKey: ["discovery", "board"], queryFn: () => apiGet<Board>("/api/discovery/board"), staleTime: 10 * 60_000, retry: 1 });
+export const useBoard = (enabled = true) => useQuery({ queryKey: ["discovery", "board"], queryFn: () => apiGet<Board>("/api/discovery/board"), staleTime: 10 * 60_000, retry: 1, enabled });
 /** Task #660 (A1b): the board cut to these companies and the companies sharing their main themes (POST /api/discovery/board/mine), for the Equity
  *  portfolio's themes; the same shape as the board, with no filings lists. The list goes in the body, never the URL. */
 export const useBoardFor = (symbols: string[], enabled = true) => {
