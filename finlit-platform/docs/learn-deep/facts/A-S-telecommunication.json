@@ -3,7 +3,7 @@
  "industry": "Telecommunication",
  "path": null,
  "as_of": "2026-12-20",
- "fetched_at": "2026-12-20T07:26:51+00:00",
+ "fetched_at": "2026-12-20T11:47:47+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,7 +23,7 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "not at the sector level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
@@ -852,10 +852,10 @@
   ],
   "companies": 44,
   "companies_100cr_plus": 30,
-  "total_value_cr": 2931838,
-  "total_value_text": "29,31,838",
-  "top5_share_pct": 95.6,
-  "top10_share_pct": 98.7,
+  "total_value_cr": 2834490,
+  "total_value_text": "28,34,490",
+  "top5_share_pct": 96.4,
+  "top10_share_pct": 98.9,
   "total_value_cr_with_overlap": 3005873,
   "total_value_text_with_overlap": "30,05,873",
   "overlap": [
@@ -864,6 +864,12 @@
     "inside": "BHARTIARTL",
     "why": "Bharti Hexacom is Bharti Airtel's mobile business in Rajasthan and the North East, a subsidiary: Airtel's consolidated results and its market value include Bharti Hexacom's.",
     "source": "FinLit pack v44, telecom ('Airtel's mobile business in Rajasthan and the North East'); Bharti Airtel's consolidated results; found by A3 batch 2 (task #803)"
+   },
+   {
+    "leave_out": "INDUSTOWER",
+    "inside": "BHARTIARTL",
+    "why": "Indus Towers is a subsidiary of Bharti Airtel (its promoter holds 51.26%): Airtel's consolidated results and its market value include Indus Towers'.",
+    "source": "Bharti Airtel's Board's Report 2025-26 ('Indus Towers Limited (Subsidiary)'): https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Boards-Report.pdf (read 20 Dec 2026); FinLit shareholding data (promoter 51.26%, Sep 2026)"
    }
   ],
   "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
@@ -917,9 +923,9 @@
     {
      "label": "Telecom - Services",
      "companies": 28,
-     "value_cr": 2858261,
-     "value_text": "28,58,261",
-     "share_of_value_pct": 97.5,
+     "value_cr": 2760913,
+     "value_text": "27,60,913",
+     "share_of_value_pct": 97.4,
      "median_pe_ttm": 12.9,
      "with_pe_ttm": 14,
      "symbols": [
@@ -953,6 +959,7 @@
       "538674"
      ],
      "left_out_of_value": [
+      "INDUSTOWER",
       "BHARTIHEXA"
      ]
     },
@@ -961,7 +968,7 @@
      "companies": 16,
      "value_cr": 73577,
      "value_text": "73,577",
-     "share_of_value_pct": 2.5,
+     "share_of_value_pct": 2.6,
      "median_pe_ttm": 37.3,
      "with_pe_ttm": 7,
      "symbols": [
@@ -996,48 +1003,49 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 20,
+   "companies": 19,
    "revenue": [
-    84893.9,
-    87531.7,
-    91532.3,
-    94825.8,
-    99718.1
+    76705.7,
+    79385.4,
+    83431.3,
+    86394.7,
+    91202.5
    ],
    "net_profit": [
-    1669.2,
-    2588.0,
-    63636.0,
-    5890.0,
-    5372.6
+    -170.1,
+    812.1,
+    61843.1,
+    4144.2,
+    3579.8
    ],
    "revenue_text": [
-    "84,894",
-    "87,532",
-    "91,532",
-    "94,826",
-    "99,718"
+    "76,706",
+    "79,385",
+    "83,431",
+    "86,395",
+    "91,202"
    ],
    "net_profit_text": [
-    "1,669",
-    "2,588",
-    "63,636",
-    "5,890",
-    "5,373"
+    "−170",
+    "812",
+    "61,843",
+    "4,144",
+    "3,580"
    ],
-   "revenue_yoy_pct": 17.5,
-   "revenue_qoq_pct": 5.2,
-   "net_profit_yoy_pct": 221.9,
-   "net_profit_qoq_pct": -8.8,
+   "revenue_yoy_pct": 18.9,
+   "revenue_qoq_pct": 5.6,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": -13.6,
    "op_margin_pct": [
-    48.0,
-    48.4,
+    47.0,
+    47.6,
+    46.7,
     47.5,
-    48.1,
-    48.4
+    47.7
    ],
    "left_out": [
-    "BHARTIHEXA"
+    "BHARTIHEXA",
+    "INDUSTOWER"
    ],
    "with_overlap": {
     "companies": 21,
@@ -1059,7 +1067,7 @@
    }
   },
   "quarter_profit_grew": 9,
-  "quarter_profit_fell": 3,
+  "quarter_profit_fell": 2,
   "quarter_in_loss": 6
  },
  "companies": [
@@ -1094,7 +1102,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 43.5
+   "share_of_value_pct": 45.0
   },
   {
    "symbol": "BHARTIARTL",
@@ -1132,7 +1140,7 @@
    "pe_ttm": 40.56,
    "pe_stored_vs_ttm_pct": -0.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 42.9
+   "share_of_value_pct": 44.4
   },
   {
    "symbol": "IDEA",
@@ -1170,7 +1178,7 @@
    "pe_ttm": 3.26,
    "pe_stored_vs_ttm_pct": 3.7,
    "pe_stored_differs": true,
-   "share_of_value_pct": 4.1
+   "share_of_value_pct": 4.3
   },
   {
    "symbol": "INDUSTOWER",
@@ -1208,7 +1216,7 @@
    "pe_ttm": 13.7,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 3.3
+   "share_of_value_pct": null
   },
   {
    "symbol": "BHARTIHEXA",
@@ -1284,7 +1292,7 @@
    "pe_ttm": 45.69,
    "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.7
+   "share_of_value_pct": 1.8
   },
   {
    "symbol": "STLTECH",
@@ -1322,7 +1330,7 @@
    "pe_ttm": 36.74,
    "pe_stored_vs_ttm_pct": -2.4,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 1.0
   },
   {
    "symbol": "HFCL",
@@ -1360,7 +1368,7 @@
    "pe_ttm": 31.73,
    "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": 1.0
   },
   {
    "symbol": "ITI",
@@ -2062,14 +2070,14 @@
    "cls_industry": "Telecom - Services",
    "nse_industry": "Telecom - Services",
    "basic_industry": "Telecom - Cellular & Fixed line services",
-   "ttm_net_profit": -9712.0,
+   "ttm_net_profit": 44.0,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": null,
+   "pe_ttm": 4.53,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
@@ -2166,15 +2174,10 @@
    "cls_industry": "Telecom - Services",
    "nse_industry": "Telecom - Services",
    "basic_industry": "Other Telecom Services",
-   "ttm_net_profit": 1127.61,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 0.09,
-   "pe_stored_vs_ttm_pct": 0.0,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
