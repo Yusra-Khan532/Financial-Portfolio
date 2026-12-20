@@ -299,6 +299,19 @@ def fpi_summary(got: Dict[str, Any], sectors: List[str], level: str, name: str, 
     return out
 
 
+def insider_of(base: str, level: str, name: str, days: int = 90) -> Dict[str, Any]:
+    """Task #888 (UPGRADE-PLAN.md L1), step c: the group's insider (Form C) and SAST (Regulation 29) trades over the last `days`, counted by
+    /api/industry-facts/insider from the filings FinLit has read; when FinLit cannot give them, the reason is recorded."""
+    path = f"/api/industry-facts/insider?level={urllib.parse.quote(level)}&name={urllib.parse.quote(name)}&days={days}"
+    try:
+        got = get(base, path, tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": f"not available: {path} answered {exc.code}"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    return {"status": "ok" if got.get("trades") else "no insider or SAST trade read for these companies in the period", "source": base + path, **got}
+
+
 def unlisted_of(doc_id: str) -> Dict[str, Any]:
     """Task #792 (plan A12a): the industry's unlisted players from their checked, source-cited file (docs/learn-deep/unlisted/<doc_id>.json),
     each figure with its period, link, page and exact quote; never a price figure. Without a file, the reason, so the report says it."""
@@ -505,6 +518,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies]),
             "ownership": ownership_of(base, g["level"], g["value"], companies, as_of),
             "fpi_flows": fpi_flows_of(base, g["level"], g["value"], companies),
+            "insider": insider_of(base, g["level"], g["value"]),
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
