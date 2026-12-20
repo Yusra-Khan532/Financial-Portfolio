@@ -468,6 +468,12 @@ class Supervisor:
         # work waiting every 20 minutes, priority 4) and doc-articles, and each freed light slot went to the better priority, so ath took it again and
         # again. A light job past its promise now goes before the others; every other job keeps its place as before.
         late_light = {n for n, j in self.jobs.items() if j.cls == "light" and n in states and sla_status(j, states[n], now).breached}
+        # 20 Dec 2026 (task #773): filing-feed-check had its priority raised to 20 until 21 Dec (Job.raised) and still never started. On the starved
+        # 2 GB host every job runs alone and the world jobs are all past their promise, so they always went first as late light jobs; a job with no
+        # promise is never "late", so the raised priority only ordered it among the jobs nobody was waiting for. While its raise lasts, a raised
+        # light job is ordered with the late light jobs, by its raised priority (20: just above the world jobs, 21 and up). Only the order changes:
+        # no job is skipped or weakened, and from the raise's end it falls back by itself (priority_at).
+        late_light |= {n for n, j in self.jobs.items() if j.cls == "light" and j.priority_at(now) != j.priority}
         # A prerequisite that already delivered fresh input to a due dependent lets that dependent go first: prism repeats every 10 minutes and has the
         # better priority, so the night of 12 Nov 2026 it took every slot and presets (the screen lists and their history) never ran (task #64, D-1).
         yields = {p for n, j in self.jobs.items() if verdicts[n].due for p in j.prerequisites
