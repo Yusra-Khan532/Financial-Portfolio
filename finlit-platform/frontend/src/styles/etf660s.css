@@ -32,4 +32,8 @@
   :root .etf-list .etf-table thead tr:last-child > th { height: 44px; }
   .etf-list .etf-table thead .etf-sort { position: relative; }
   .etf-list .etf-table thead .etf-sort::after { content: ""; position: absolute; inset: -15px -4px; }
+  /* 18 Dec live check: a 14 px button plus 15 px each way is exactly the 44 px row, so the table's scroll box (above) and the row edge cut it at a
+     sub-pixel offset: 41-43 px of real tap on five of the six headings. The row is 48 px and the tap area 16 px each way (46 px), whole inside it. */
+  :root .etf-list .etf-table thead tr:last-child > th { height: 48px; }
+  .etf-list .etf-table thead .etf-sort::after { inset: -16px -4px; }
 }

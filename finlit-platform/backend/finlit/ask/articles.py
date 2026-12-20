@@ -16,6 +16,8 @@ per document when it arrives, a structured article from a long filing, every lin
 
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import json
 import logging
 import os
@@ -325,8 +327,11 @@ async def has_work(store: Any, key: str, env: Optional[Dict[str, str]] = None) -
         return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", MAX_TRIES, PROMPT_VERSION))   # nosec B608 - a constant fragment, every value bound
 
 
-async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, env: Optional[Dict[str, str]] = None, client: Any = None) -> Dict[str, Any]:
-    """The doc-articles job: the newest documents without a (current) article, within today's caps; resumable (each run continues)."""
+@_ai_feature("filing_articles")   # task #794 (F2): its outside AI calls follow this feature's mode
+async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, env: Optional[Dict[str, str]] = None, client: Any = None,
+              links: Optional[Sequence[str]] = None) -> Dict[str, Any]:
+    """The doc-articles job: the newest documents without a (current) article, within today's caps; resumable (each run continues). `links`
+    (task #768, the filing-day job): only these documents, so a filing kept this evening gets its article now, within the same caps."""
     started = time.monotonic()
     s = settings_of(env)
     res: Dict[str, Any] = {"model": s["model"], "written": 0, "empty": 0, "failed": 0, "costUsd": 0.0, "kept": 0, "dropped": 0}
@@ -336,8 +341,9 @@ async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, 
         import anthropic
         client = anthropic.AsyncAnthropic(api_key=key, max_retries=2, timeout=180.0)
     async with store.pool.acquire() as conn:
-        rows = await conn.fetch(f"SELECT d.link, d.symbol, d.kind, d.title, d.filed, d.pages, coalesce(a.tries, 0) AS tries {PENDING} "   # nosec B608 - a constant fragment, every value bound
-                                "ORDER BY d.filed DESC NULLS LAST, d.symbol LIMIT $3", MAX_TRIES, PROMPT_VERSION, limit)
+        only = " AND d.link = ANY($4::text[])" if links is not None else ""
+        rows = await conn.fetch(f"SELECT d.link, d.symbol, d.kind, d.title, d.filed, d.pages, coalesce(a.tries, 0) AS tries {PENDING}{only} "   # nosec B608 - constant fragments, every value bound
+                                "ORDER BY d.filed DESC NULLS LAST, d.symbol LIMIT $3", MAX_TRIES, PROMPT_VERSION, limit, *([list(links)] if links is not None else []))
     for r in rows:
         if time.monotonic() - started > max_minutes * 60:
             res["stopped"] = "time"

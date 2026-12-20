@@ -229,11 +229,16 @@ async def ask(c, q="What is P/E?", **kw):
 
 
 @pg
-async def test_without_a_key_it_says_not_switched_on(app, anon):  # noqa: F811
-    m = await signed_in(app, "k@example.com")
-    r, _ = await ask(m)
-    assert r.status_code == 503 and r.json()["detail"]["status"] == "not_enabled"
-    assert (await m.get("/api/ask/quota")).json()["enabled"] is False
+async def test_without_a_key_it_answers_from_finlits_own_data_never_a_503(app, anon):  # noqa: F811
+    """Task #771 (FinLit AI B7): no engine key is not a dead end: the answer comes from FinLit's own data without a model, not counted."""
+    m = await signed_in(app, "k@example.com", plan="gold")
+    r, ev = await ask(m)
+    assert r.status_code == 200 and ev[0][0] == "meta" and ev[-1][0] == "done"
+    done = ev[-1][1]
+    assert done["engine"] == "finlit-data" and done["fallback"] in ("data", "have") and done["counted"] is False and done["reason"] == "no_key"
+    assert "".join(d["text"] for e, d in ev if e == "text").strip() and "not investment advice" in done["disclaimer"]
+    q = (await m.get("/api/ask/quota")).json()
+    assert q["enabled"] is False and q["used"] == 0
 
 
 @pg
@@ -251,9 +256,11 @@ async def test_basic_has_no_written_answers_only_the_listed_questions(app):
     client = FakeClient([])
     enable(app, client)
     m = await signed_in(app, "b0@example.com")
-    r, _ = await ask(m)
-    d = r.json()["detail"]
-    assert r.status_code == 403 and d["status"] == "plan_required" and d["plan"] == "silver" and "60 a month on Combined, 100 on Gold and 300 on Platinum" in d["detail"]   # task #565: as the Plans page states them
+    r, ev = await ask(m)
+    # task #771: a typed question on Free is answered from FinLit's own data without a model, with the plans note (it was a 403)
+    assert r.status_code == 200 and ev[-1][0] == "done" and ev[-1][1]["upgrade"] is True and ev[-1][1]["counted"] is False
+    assert ev[-1][1]["engine"] == "finlit-data" and ev[-1][1]["reason"] == "free_plan"
+    assert "part of the paid plans" in "".join(d["text"] for e, d in ev if e == "text")
     assert client.calls == []                                                    # nothing reached the model
     q = (await m.get("/api/ask/quota")).json()
     assert q["enabled"] and (q["limit"], q["used"], q["left"]) == (0, 0, 0)
@@ -271,9 +278,11 @@ async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
         assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
         assert ev[0] == ("meta", {"limit": 50, "used": n, "left": 50 - n, "resets": ev[0][1]["resets"], "cached": False, "subject": {"kind": "general", "id": "all"}})
         assert ev[-1][0] == "done" and "not investment advice" in ev[-1][1]["disclaimer"]
-    r, _ = await ask(m, "One more?")
-    d = r.json()["detail"]
-    assert r.status_code == 429 and d["status"] == "quota_used" and "all 50" in d["detail"] and "Gold includes 100" in d["detail"] and d["left"] == 0
+    r, ev = await ask(m, "One more?")
+    # task #771: the month's questions used up is not a dead end: FinLit's own data, no model, no question used, and when they renew
+    text = "".join(d["text"] for e, d in ev if e == "text")
+    assert r.status_code == 200 and ev[0][1]["left"] == 0 and ev[-1][0] == "done" and ev[-1][1]["reason"] == "allowance_used"
+    assert "all 50" in text and "Gold includes 100" in text and "renew on" in text and ev[-1][1]["counted"] is False
     q = (await m.get("/api/ask/quota")).json()
     assert (q["limit"], q["used"], q["left"]) == (50, 50, 0)
 
@@ -321,9 +330,9 @@ async def test_ai_summaries_have_their_own_ten_a_month_apart_from_the_questions(
     async with app.state.store.pool.acquire() as conn:                                                     # 9 more used: all 10 are gone
         await conn.execute("UPDATE ai_summary_usage SET used = 10 WHERE user_id = $1", uid)
         await conn.execute("DELETE FROM ai_usage WHERE user_id = $1", uid)
-    r, _ = await summary(m, "TCS")
-    d = r.json()["detail"]
-    assert r.status_code == 429 and d["status"] == "quota_used" and "all 10 AI summaries" in d["detail"] and "counted separately" in d["detail"]
+    r, ev = await summary(m, "TCS")
+    text = "".join(d["text"] for e, d in ev if e == "text")       # task #771: FinLit's own data, no model, nothing used (it was a 429)
+    assert r.status_code == 200 and "all 10 AI summaries" in text and ev[-1][1]["reason"] == "allowance_used" and ev[-1][1]["counted"] is False
     _, ev = await ask(m, "What is ROE?")                                                                  # the questions are still there
     assert ev[0][0] == "meta" and ev[0][1]["left"] == 99
 
@@ -354,7 +363,8 @@ async def test_a_summary_that_could_not_be_written_is_given_back(app):
     enable(app, FakeClient([], fail=anthropic.APIConnectionError(request=req)))
     m = await signed_in(app, "sumgb@example.com", plan="gold")
     _, ev = await summary(m)
-    assert ev[-1][0] == "error" and (await m.get("/api/ask/quota")).json()["summary"]["used"] == 0
+    assert ev[-1][0] == "done" and ev[-1][1]["fallback"] in ("data", "have") and ev[-1][1]["counted"] is False   # task #771: never a dead end
+    assert (await m.get("/api/ask/quota")).json()["summary"]["used"] == 0
 
 
 @pg
@@ -363,7 +373,9 @@ async def test_a_question_that_could_not_be_answered_is_given_back(app):
     enable(app, FakeClient([], fail=anthropic.APIConnectionError(request=req)))
     m = await signed_in(app, "gb@example.com", plan="silver")
     r, ev = await ask(m)
-    assert ev[0][0] == "meta" and ev[-1] == ("error", {"code": "unavailable", "text": "FinLit AI could not be reached just now. Please try again."})
+    # task #771: every engine unreachable: the answer from FinLit's own data (or what FinLit has), never an error; the question is given back
+    assert ev[0][0] == "meta" and ev[-1][0] == "done" and ev[-1][1]["reason"] == "unreachable" and ev[-1][1]["fallback"] in ("data", "have")
+    assert [e for e, _ in ev if e == "error"] == [] and any(e == "replace" and d["text"] for e, d in ev)
     assert (await m.get("/api/ask/quota")).json()["used"] == 0
 
 
