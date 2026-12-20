@@ -1,0 +1,379 @@
+{
+ "doc_id": "A-M-consumer-discretionary",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "hmsi",
+   "name": "Honda Motorcycle and Scooter India Private Limited",
+   "cin": null,
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Honda Motor Co., Ltd. (Japan)",
+   "what": "Makes and sells Honda motorcycles and scooters in India.",
+   "aliases": [
+    "Honda Motorcycle and Scooter India",
+    "HMSI",
+    "Honda Motorcycle & Scooter India"
+   ],
+   "site": null
+  },
+  {
+   "key": "suzuki_mc",
+   "name": "Suzuki Motorcycle India Private Limited",
+   "cin": null,
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Suzuki Motor Corporation (Japan)",
+   "what": "Makes and sells Suzuki motorcycles and scooters in India.",
+   "aliases": [
+    "Suzuki Motorcycle India"
+   ],
+   "site": null
+  },
+  {
+   "key": "yamaha",
+   "name": "India Yamaha Motor Private Limited",
+   "cin": null,
+   "basic_industry": "2/3 Wheelers",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Yamaha Motor Co., Ltd. (Japan)",
+   "what": "Makes and sells Yamaha motorcycles and scooters in India.",
+   "aliases": [
+    "India Yamaha Motor"
+   ],
+   "site": null
+  },
+  {
+   "key": "kia",
+   "name": "Kia India Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Kia Corporation (South Korea)",
+   "what": "Makes and sells Kia cars and utility vehicles in India from its plant in Andhra Pradesh.",
+   "aliases": [
+    "Kia India"
+   ],
+   "site": null
+  },
+  {
+   "key": "tkm",
+   "name": "Toyota Kirloskar Motor Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Toyota Motor Corporation (Japan), with the Kirloskar group",
+   "what": "Makes and sells Toyota cars and utility vehicles in India from its plants near Bengaluru.",
+   "aliases": [
+    "Toyota Kirloskar Motor",
+    "Toyota Kirloskar"
+   ],
+   "site": null
+  },
+  {
+   "key": "savwipl",
+   "name": "Skoda Auto Volkswagen India Private Limited",
+   "cin": "U70102PN2007FTC133117",
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Volkswagen AG (Germany)",
+   "what": "Makes and sells Skoda and Volkswagen cars and utility vehicles in India; its commercial paper is listed on the NSE.",
+   "aliases": [
+    "Skoda Auto Volkswagen India",
+    "Skoda Auto Volkswagen",
+    "SAVWIPL"
+   ],
+   "site": "https://skoda-vw.co.in"
+  },
+  {
+   "key": "jswmg",
+   "name": "JSW MG Motor India Private Limited",
+   "cin": null,
+   "basic_industry": "Passenger Cars & Utility Vehicles",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Jointly controlled by SAIC Motor (China) and the JSW Group",
+   "what": "Makes and sells MG cars and utility vehicles, many of them electric, in India.",
+   "aliases": [
+    "JSW MG Motor India",
+    "JSW MG Motor"
+   ],
+   "site": null
+  },
+  {
+   "key": "rrvl",
+   "name": "Reliance Retail Ventures Limited",
+   "cin": null,
+   "basic_industry": "Diversified Retail",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Reliance Industries Limited",
+   "what": "Holds the Reliance group's retail businesses (groceries, consumer electronics, fashion and online shopping); its debt is listed on the NSE.",
+   "aliases": [
+    "Reliance Retail Ventures",
+    "Reliance Retail",
+    "RRVL"
+   ],
+   "site": null
+  },
+  {
+   "key": "infiniti",
+   "name": "Infiniti Retail Limited",
+   "cin": null,
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Tata Sons Private Limited (through Tata Digital)",
+   "what": "Runs the Croma chain of consumer electronics stores.",
+   "aliases": [
+    "Infiniti Retail",
+    "Croma"
+   ],
+   "site": null
+  },
+  {
+   "key": "jiostar",
+   "name": "JioStar India Private Limited",
+   "cin": null,
+   "basic_industry": "TV Broadcasting & Software Production",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "Reliance Industries Limited, with The Walt Disney Company as a shareholder",
+   "what": "Runs TV channels such as Star Plus, Star Sports and Colors and the JioHotstar streaming platform.",
+   "aliases": [
+    "JioStar India",
+    "JioStar",
+    "Star India"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "hmsi",
+   "measure": "retail_registrations",
+   "label": "Two-wheelers registered (retail), month",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 857634,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "HONDA MOTORCYCLE AND SCOOTER INDIA (P) LTD 8,57,634"
+  },
+  {
+   "company": "suzuki_mc",
+   "measure": "retail_registrations",
+   "label": "Two-wheelers registered (retail), month",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 116159,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "SUZUKI MOTORCYCLE INDIA PVT LTD 1,16,159"
+  },
+  {
+   "company": "yamaha",
+   "measure": "retail_registrations",
+   "label": "Two-wheelers registered (retail), month",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 90459,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 8,
+   "quote": "INDIA YAMAHA MOTOR PVT LTD 90,459"
+  },
+  {
+   "company": "kia",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 31600,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "KIA INDIA PRIVATE LIMITED 31,600"
+  },
+  {
+   "company": "tkm",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 25099,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "TOYOTA KIRLOSKAR MOTOR PVT LTD 25,099"
+  },
+  {
+   "company": "savwipl",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 9027,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "SKODA AUTO VOLKSWAGEN INDIA PVT LTD 9,027"
+  },
+  {
+   "company": "jswmg",
+   "measure": "retail_registrations",
+   "label": "Cars and utility vehicles registered (retail), month",
+   "period": "Nov 2026",
+   "period_end": "2026-11-30",
+   "value": 6747,
+   "unit": "units",
+   "source_kind": "industry_body",
+   "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+   "page": 12,
+   "quote": "JSW MG MOTOR INDIA PVT LTD 6,747"
+  },
+  {
+   "company": "savwipl",
+   "measure": "revenue",
+   "label": "Revenue from operations, quarter",
+   "period": "Jul-Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 49275.9,
+   "unit": "rupees million",
+   "source_kind": "listed_debt_results",
+   "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+   "page": 3,
+   "quote": "Revenue from operations 49,275.90"
+  },
+  {
+   "company": "savwipl",
+   "measure": "net_profit",
+   "label": "Net profit for the quarter (Profit/(Loss) for the period shown in brackets)",
+   "period": "Jul-Sep 2026",
+   "period_end": "2026-09-30",
+   "value": -217.34,
+   "unit": "rupees million",
+   "source_kind": "listed_debt_results",
+   "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+   "page": 3,
+   "quote": "Profit/(Loss) for the period (5-6) (217.34)"
+  },
+  {
+   "company": "rrvl",
+   "measure": "revenue",
+   "label": "Revenue from operations, consolidated, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 327143,
+   "unit": "rupees crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
+   "page": 17,
+   "quote": "Revenue from operations 3,27,143"
+  },
+  {
+   "company": "rrvl",
+   "measure": "net_profit",
+   "label": "Net profit attributable to owners, consolidated, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 13732,
+   "unit": "rupees crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/RRVL_123_24042026201231_RRVL_Standalone_and_Consolidated_Financial_Results.pdf",
+   "page": 17,
+   "quote": "(a) Owners of the Company 13,732"
+  },
+  {
+   "company": "infiniti",
+   "measure": "revenue",
+   "label": "Total operating income, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 21629,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 19,165 21,629 6,703"
+  },
+  {
+   "company": "infiniti",
+   "measure": "net_profit",
+   "label": "Profit after tax, year",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -614,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609140913_Infiniti_Retail_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) -1,091 -614 -77"
+  },
+  {
+   "company": "jiostar",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated, year",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 21256,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 20,142 21,256 15,780"
+  },
+  {
+   "company": "jiostar",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated, half year (provisional)",
+   "period": "Apr-Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 15780,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 20,142 21,256 15,780"
+  },
+  {
+   "company": "jiostar",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, half year (provisional)",
+   "period": "Apr-Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 1902,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130214_JioStar_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT # -12,718 462 1,902"
+  }
+ ]
+}
