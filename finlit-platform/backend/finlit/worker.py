@@ -1139,6 +1139,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_probe.add_argument("symbol", nargs="?", default="RELIANCE")
     p_alerts = sub.add_parser("check-alerts", help="evaluate members' alerts and watchlist targets; notify in the app and by email")
     p_alerts.add_argument("--kind", choices=["live", "daily", "all"], default="all", help="live: price metrics (market hours); daily: the rest (evenings)")
+    sub.add_parser("send-whatsapp", help="send members' fresh alerts on WhatsApp (opted-in paid members only; needs WAHA_URL)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
     p_q = sub.add_parser("refresh-quotes")
@@ -1590,6 +1591,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             else:
                 from .digest import send_digests
                 print(await send_digests(store.pool, mailer, settings.public_site_url), "digests sent")
+            return 0
+        if args.cmd == "send-whatsapp":
+            from . import whatsapp as wa
+            if not wa.enabled():
+                print({"status": "not_configured", "detail": "WAHA_URL / WAHA_API_KEY are not set"})
+                return 0
+            out = await wa.send_pending(store.pool, settings.public_site_url)
+            out["pruned"] = await wa.prune(store.pool)
+            print(out)
             return 0
         if args.cmd == "check-alerts":
             from .alerts import check_alerts
