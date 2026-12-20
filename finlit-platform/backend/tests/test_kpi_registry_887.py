@@ -28,12 +28,12 @@ def pg(f):
 # ---------------------------------------------------------------------------------------------------- 1. the registry
 def test_the_bank_kpis_the_task_names_are_all_in_the_registry():
     ids = R.BANKS.kpi_ids
-    assert {"casa", "nim", "gnpa", "nnpa", "pcr", "credit_cost", "crar", "cet1", "roa", "roe"} == set(ids)
+    assert {"casa", "nim", "gnpa", "nnpa", "pcr", "credit_cost", "car", "cet1", "roa", "roe"} == set(ids)
     for k in R.BANKS.kpis:
         assert k.name and k.definition and k.unit == "%" and k.filed and k.read and k.not_filed and k.sources
         assert set(k.filed) <= {R.RESULTS, R.DECK, R.CALL}
     required = {k.id for k in R.BANKS.kpis if k.required}
-    assert required == {"gnpa", "nnpa", "crar", "cet1", "roa"}                       # SEBI's results format for banks
+    assert required == {"gnpa", "nnpa", "car", "cet1", "roa"}                       # SEBI's results format for banks
     assert all(R.RESULTS in k.filed for k in R.BANKS.kpis if k.required)
     assert [n for _, n in R.BANKS.levels] == ["Banks", "Private Sector Bank", "Public Sector Bank", "Other Bank"]
 
@@ -51,6 +51,13 @@ def test_an_industry_is_found_by_its_name_or_its_slug_at_each_level():
     assert R.find("other-bank")[1:] == ("basic_industry", "Other Bank")
     assert R.find("it-software") is None
     assert R.for_classification("Banks", "Private Sector Bank") is R.BANKS and R.for_classification("Media", "x") is None
+
+
+def test_one_vocabulary_every_bank_kpi_id_is_a_company_kpis_measure_key():
+    # B3's answer cards (#868) and A3-odd's aspect (#871) read the rows by the measure keys of company_kpis (ask/kpis.py)
+    assert set(R.BANKS.kpi_ids) <= {m.key for m in K.MEASURES["banks"]}
+    assert all(k.sources[0] == k.id for k in R.BANKS.kpis)
+    assert R.BANKS.key in K.INDUSTRY.values()
 
 
 def test_every_registry_source_is_a_measure_a_reader_keeps():
@@ -93,7 +100,7 @@ def test_a_banks_results_table_gives_five_ratios_for_three_quarters():
     vals, checks = BR.read([HEAD_Q2 + RATIOS_Q2], date(2026, 10, 18))
     got = _by(vals)
     assert checks == {} and len(vals) == 15
-    assert got[("crar", "Q2 FY27")]["value"] == 19.68 and got[("crar", "Q1 FY27")]["value"] == 19.33 and got[("crar", "Q2 FY26")]["value"] == 19.83
+    assert got[("car", "Q2 FY27")]["value"] == 19.68 and got[("car", "Q1 FY27")]["value"] == 19.33 and got[("car", "Q2 FY26")]["value"] == 19.83
     assert got[("cet1", "Q2 FY27")]["value"] == 17.40                                  # not the additional tier 1 line
     assert got[("gnpa", "Q2 FY27")]["value"] == 1.24 and got[("nnpa", "Q1 FY27")]["value"] == 0.43   # the %, not the amounts in crore
     assert got[("roa", "Q2 FY27")]["value"] == 1.91 and got[("roa", "Q2 FY27")]["basis"] == "standalone; annualised"
@@ -127,7 +134,7 @@ def test_dates_that_do_not_make_the_shape_give_no_columns():
 def test_a_line_with_a_missing_column_is_never_guessed():
     page = HEAD_Q2 + "(ii) Capital Adequacy Ratio (Basel III) 19.68% 19.33% 19.68% 19.83% 19.55%\n"
     vals, checks = BR.read([page], date(2026, 10, 18))
-    assert vals == [] and checks == {"crar: 5 figures for 6 columns": 1}
+    assert vals == [] and checks == {"car: 5 figures for 6 columns": 1}
 
 
 def test_dashes_nil_and_brackets_keep_their_column():
@@ -145,7 +152,7 @@ def test_ranges_and_pairs_drop_what_cannot_be_a_ratio():
                       "(d) % of Net NPAs to Net Advances 0.42 0.43 0.41 0.42 0.41 0.43\n")
     vals, checks = BR.read([page], date(2026, 10, 18))
     got = _by(vals)
-    assert ("crar", "Q2 FY27") not in got and checks["crar: outside the plausible range"] == 1
+    assert ("car", "Q2 FY27") not in got and checks["car: outside the plausible range"] == 1
     assert ("gnpa", "Q2 FY27") not in got and ("nnpa", "Q2 FY27") not in got and checks["nnpa above gnpa"] == 1
     assert got[("gnpa", "Q1 FY27")]["value"] == 1.33
 
@@ -153,13 +160,13 @@ def test_ranges_and_pairs_drop_what_cannot_be_a_ratio():
 def test_a_standalone_value_is_kept_before_a_consolidated_one():
     cons = HEAD_Q2.replace("STANDALONE", "CONSOLIDATED") + RATIOS_Q2.replace("19.68%", "18.00%")
     vals, _ = BR.read([cons, HEAD_Q2 + RATIOS_Q2], date(2026, 10, 18))
-    v = _by(vals)[("crar", "Q2 FY27")]
+    v = _by(vals)[("car", "Q2 FY27")]
     assert v["value"] == 19.68 and v["basis"] == "standalone" and v["page"] == 2
 
 
 def test_a_column_after_the_filing_date_is_dropped():
     vals, checks = BR.read([HEAD_Q2 + RATIOS_Q2], date(2026, 9, 1))
-    assert all(v["period_end"] <= date(2026, 9, 1) for v in vals) and checks["crar: a period after the filing"] == 1
+    assert all(v["period_end"] <= date(2026, 9, 1) for v in vals) and checks["car: a period after the filing"] == 1
 
 
 # ---------------------------------------------------------------------------------------------------- 3. the reasons
@@ -205,8 +212,12 @@ def test_the_table_has_every_company_five_quarters_and_its_coverage():
     abc = t["companies"][0]["kpis"]
     g = abc["gnpa"][0]
     assert g["value"] == 1.24 and g["source"] == "rules" and g["document"]["page"] == 1 and g["document"]["title"] == "Q2 results"  # the results filing first
-    assert abc["crar"][1]["value"] == 19.33 and abc["crar"][4]["value"] == 19.83 and abc["crar"][2]["value"] is None
-    assert abc["crar"][2]["reason"] == "no_document"
+    assert g["label"] == "Gross NPA" and g["valueText"] == "1.24%" and g["periodKind"] == "quarter" and g["checked"] is True and g["status"] == "filed"
+    assert g["kpi"] == "gnpa" and g["period"] == "Q2 FY27"
+    blank_cell = abc["casa"][0]
+    assert blank_cell["status"] == "not_filed" and blank_cell["label"] == "CASA ratio" and blank_cell["kpi"] == "casa"
+    assert abc["car"][1]["value"] == 19.33 and abc["car"][4]["value"] == 19.83 and abc["car"][2]["value"] is None
+    assert abc["car"][2]["reason"] == "no_document"
     assert abc["casa"][0]["value"] is None and abc["casa"][0]["reason"] == "not_printed"
     xyz = t["companies"][1]["kpis"]
     assert all(c["value"] is None and c["why"] for lst in xyz.values() for c in lst)
@@ -214,6 +225,11 @@ def test_the_table_has_every_company_five_quarters_and_its_coverage():
     assert cov["cells"] == 2 * 10 * 5 and cov["filled"] == 15 and cov["filled"] + cov["notFilled"] == cov["cells"]
     assert cov["companiesWithAValue"] == 1 and cov["byKpi"]["gnpa"]["filled"] == 3 and cov["byKpi"]["casa"]["filled"] == 0
     assert sum(cov["byReason"].values()) == cov["notFilled"]
+
+
+def test_value_text_is_the_house_format():
+    assert S.value_text(1.2, "%") == "1.2%" and S.value_text(-0.125, "%") == "-0.12%" and S.value_text(19.0, "%") == "19%"
+    assert S.value_text(260876.4, "cr") == "₹2,60,876 Cr" and S.value_text(950, "cr") == "₹950 Cr" and S.value_text(-12345678, "cr") == "-₹1,23,45,678 Cr"
 
 
 def test_the_quarters_start_from_what_the_industry_has():
@@ -292,6 +308,7 @@ async def test_the_public_routes_give_the_table_and_a_banks_block(app):  # noqa:
         assert b["industry"] == "Banks" and b["company"]["name"] == "ZZ A Bank"
         g = b["company"]["kpis"]["gnpa"]
         assert g[0]["quarter"] == "Q2 FY27" and g[0]["value"] == 1.24 and g[0]["document"]["link"] == "https://x/zza-q2.pdf"
+        assert g[0]["id"].startswith("rules:") and g[0]["updatedAt"] and g[0]["checked"] is True
         assert b["company"]["kpis"]["casa"][0]["reason"] == "not_read"                         # the deck is kept, the model has not read it
         zb = (await out.get("/api/kpi-registry/company/ZZBBANK")).json()["company"]["kpis"]["gnpa"][0]
         assert zb["value"] is None and zb["reason"] == "not_printed"

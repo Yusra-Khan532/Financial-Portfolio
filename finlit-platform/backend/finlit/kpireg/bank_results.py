@@ -32,7 +32,7 @@ _NAME_DATE = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|
 # (kpi, label pattern, low, high): the label as banks print it in the analytical ratios, and the range a ratio in % can take
 LABELS: Tuple[Tuple[str, "re.Pattern[str]", float, float], ...] = (
     ("cet1", re.compile(r"(?:\bcet\s*-?\s*[1i]\b|common\s+equity\s+tier\s*-?\s*(?:1|i)\b)[^0-9%]{0,40}?(?:ratio)?(?:\s*\(%\))?", re.I), 3.0, 60.0),
-    ("crar", re.compile(r"capital\s+adequacy\s+ratio(?:\s*\(?\s*crar\s*\)?)?(?:\s*[-–(]*\s*basel\s*-?\s*iii\s*\)?)?(?:\s*\(%\))?", re.I), 5.0, 80.0),
+    ("car", re.compile(r"capital\s+adequacy\s+ratio(?:\s*\(?\s*crar\s*\)?)?(?:\s*[-–(]*\s*basel\s*-?\s*iii\s*\)?)?(?:\s*\(%\))?", re.I), 5.0, 80.0),
     ("gnpa", re.compile(r"(?:%|percentage)\s*of\s*gross\s*n\.?p\.?a\.?s?\.?\s*(?:to\s*gross\s*advances)?|gross\s*n\.?p\.?a\.?s?\s*\(\s*%\s*\)|"
                         r"gross\s*npa\s*ratio", re.I), 0.0, 40.0),
     ("nnpa", re.compile(r"(?:%|percentage)\s*of\s*net\s*n\.?p\.?a\.?s?\.?\s*(?:to\s*net\s*advances)?|net\s*n\.?p\.?a\.?s?\s*\(\s*%\s*\)|"
@@ -194,7 +194,7 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
         for ln in lines:
             for kpi, pat, lo, hi in LABELS:
                 m = pat.search(ln)
-                if not m or (kpi == "cet1" and _TIER.search(ln[:m.end() + 5])) or (kpi == "crar" and _TIER.search(ln)):
+                if not m or (kpi == "cet1" and _TIER.search(ln[:m.end() + 5])) or (kpi == "car" and _TIER.search(ln)):
                     continue
                 vals = tokens(ln[m.end():])
                 if len(vals) != len(cols):
@@ -219,7 +219,7 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                         got[(kpi, end)] = row
                 break
     # the pairs must agree: net NPA not above gross NPA, CET1 not above total capital adequacy
-    for small, big in (("nnpa", "gnpa"), ("cet1", "crar")):
+    for small, big in (("nnpa", "gnpa"), ("cet1", "car")):
         for (k, end) in list(got):
             if k != small or (big, end) not in got:
                 continue
