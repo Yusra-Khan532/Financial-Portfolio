@@ -1072,6 +1072,16 @@ class Store:
               "LEFT JOIN (SELECT DISTINCT symbol FROM index_members) ix ON ix.symbol = c.symbol "
               "LEFT JOIN LATERAL (SELECT market_cap AS mc FROM scores WHERE symbol = c.symbol AND market_cap IS NOT NULL ORDER BY updated_at DESC LIMIT 1) m ON true")
 
+    # A stored report the code says must be rebuilt whatever its age (s = its summary row, r = ranked): saved without a price (half-loaded), built by
+    # older code (SNAPSHOT_VERSION), or (task #789) a lender other than a bank built before its operating profit was struck after interest (#1845).
+    # pending_symbols selects these and, since 21 Dec 2026, takes them before the merely stale (the lender reports were still waiting days after
+    # #1954: the nightly budget went to the top-ranked companies first, every night).
+    REBUILD = ("((s.body::jsonb -> 'quote' ->> 'price') IS NULL "
+               f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION} "
+               "OR (coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "
+               f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderOp')::int, 0) < {LENDER_OP} "
+               "AND NOT EXISTS (SELECT 1 FROM company_classification c WHERE c.symbol = r.symbol AND c.industry = 'Banks')))")
+
     async def pending_symbols(self, statement: str = "consolidated", older_than_hours: int = 24, limit: Optional[int] = None) -> List[str]:
         """The companies to load or refresh, most important first: members of the NIFTY index lists (NIFTY 50 ... NIFTY 500, midcap and
         smallcap lists), then by market cap. `limit` is the size of that whole set (INGEST_LIMIT): only its companies are ever loaded by
@@ -1082,17 +1092,14 @@ class Store:
                 f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
                 "SELECT r.symbol FROM ranked r LEFT JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' "
                 "WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[])) AND (s.symbol IS NULL OR s.generated_at < now() - make_interval(hours => $2) "
-                "OR (s.body::jsonb -> 'quote' ->> 'price') IS NULL "   # a report saved without a price (half-loaded) is reloaded at once
                 "OR (jsonb_array_length(coalesce(s.body::jsonb -> 'dataQuality' -> 'missing', '[]'::jsonb)) > 0 AND s.generated_at < now() - interval '3 hours') "   # a part the provider failed to send: ask again
-                f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION} "   # built by older code: rebuild
-                # task #789: a lender other than a bank whose report was built before its operating profit was struck after interest (#1845)
-                "OR (coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "
-                f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderOp')::int, 0) < {LENDER_OP} "
-                "AND NOT EXISTS (SELECT 1 FROM company_classification c WHERE c.symbol = r.symbol AND c.industry = 'Banks'))) "
+                f"OR {self.REBUILD}) "
                 # refused by the accuracy checks within the refresh window: asked again once per window, not first in every run (14 Nov 2026: 105 rebuilds a day)
                 "AND NOT EXISTS (SELECT 1 FROM (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = r.symbol AND x.statement = $1 ORDER BY x.started_at DESC LIMIT 1) last "
                 "WHERE last.status = 'rejected' AND last.started_at > now() - make_interval(hours => $2)) "
-                "ORDER BY (s.symbol IS NOT NULL), r.rn", statement, older_than_hours, limit or 100000, pinned)
+                # task #789 follow-up: never-loaded first, then the reports the code says must be rebuilt (bounded sets, each once), then the merely
+                # stale by rank: the night's budget no longer goes to re-reading the top-ranked companies while a low-ranked lender waits for days
+                f"ORDER BY (s.symbol IS NOT NULL), (NOT {self.REBUILD}), r.rn", statement, older_than_hours, limit or 100000, pinned)
         return [r["symbol"] for r in rows]
 
     # ------------------------------------------------------------------ members' own companies (kept stored, kept fresh, opened instantly)
