@@ -1077,7 +1077,7 @@ class Store:
     # pending_symbols selects these and, since 21 Dec 2026, takes them before the merely stale (the lender reports were still waiting days after
     # #1954: the nightly budget went to the top-ranked companies first, every night), once: a rebuild already attempted since the report was built
     # waits its turn in the rotation.
-    REBUILD = ("((s.body::jsonb -> 'quote' ->> 'price') IS NULL "
+    REBUILD = ("((s.body::jsonb -> 'quote' ->> 'price') IS NULL "  # nosec B608 - fixed SQL (code constants only)
                f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION} "
                "OR (coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "
                f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderOp')::int, 0) < {LENDER_OP} "
