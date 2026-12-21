@@ -34,6 +34,7 @@ import os
 import re
 import time
 from datetime import date, datetime, timedelta, timezone
+from urllib.parse import urlsplit
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from fastapi import Request    # at module level: with "from __future__ import annotations" the route's annotation is looked up here (task #560 fix)
@@ -87,6 +88,11 @@ def env_int(name: str, default: int) -> int:
 INVESTOR_DAY = re.compile(r"investor(?:s)?[' ]*\s*day|analyst(?:s)?[' ]*\s*day|capital markets? day|strategy day|analysts?\s*(?:and|&)\s*investors?\s*(?:meet|day)"
                           r"|investors?\s*(?:and|&)\s*analysts?\s*(?:meet|day)|analysts?\s+meet\b|investor\s+meet\b|investor conference|\bagm presentation", re.I)
 ANNUAL_AVOID = re.compile(r"intimation|notice of (?:agm|annual general)|book closure|record date|newspaper|dispatch|web ?link|cut-?off", re.I)
+# Task #887 (A14): a notice is avoided, but a filing of the notice TOGETHER WITH the annual report holds the report ("Notice of AGM and Annual
+# Report 2025-26", "Notice along with the Annual Report"); dispatch, newspaper, web-link, intimation, record-date and cut-off filings never do.
+ANNUAL_NEVER = re.compile(r"intimation|book closure|record date|newspaper|dispatch|web ?link|cut-?off", re.I)
+ANNUAL_WITH = re.compile(r"(?:along|together)\s+with\s+(?:the\s+)?(?:\d+\w*\s+)?annual report|annual report\s+(?:along|together)\s+with|"
+                         r"notice\s+of\s+(?:the\s+)?(?:\d+\w*\s+)?(?:agm|annual general meeting)\s+(?:and|&)\s+(?:the\s+)?annual report", re.I)
 
 
 def kind_of(category: Optional[str], title: str, link: str, feed_kind: Optional[str] = None) -> Optional[str]:
@@ -107,7 +113,9 @@ def kind_of(category: Optional[str], title: str, link: str, feed_kind: Optional[
         return "Results filing" if ok else None
     dt = P.doc_type(category, title or "")
     if dt == "Annual report":
-        return None if ANNUAL_AVOID.search(text) else "Annual report"
+        if ANNUAL_NEVER.search(text) or (ANNUAL_AVOID.search(text) and not ANNUAL_WITH.search(text)):
+            return None
+        return "Annual report"
     if dt == "Call transcript":
         return "Call transcript" if T.is_transcript(text, link) else None
     if dt == "Investor presentation":
@@ -238,6 +246,19 @@ ON CONFLICT (link) DO NOTHING
 """
 
 
+BSE_ROWS_SQL = """
+SELECT f.kind, c.symbol AS nse, f.title, f.category, f.link, f.item_date FROM feed_items f JOIN companies c ON c.bse_code = f.symbol
+WHERE f.id > $1 AND f.id <= $2 AND f.symbol ~ '^[0-9]{5,6}$' AND f.kind IN ('document', 'result') AND c.symbol = ANY($3::text[])
+  AND f.link LIKE 'https://%' AND f.item_date >= current_date - $4::int
+ORDER BY f.id LIMIT 50000
+"""
+
+
+async def bse_rows(conn: Any, after: int, upto: int, symbols: List[str], days: int) -> List[Any]:
+    """The stored feed's filings kept under a BSE scrip code, for the NSE symbols asked (companies.bse_code). Database only. Tested."""
+    return await conn.fetch(BSE_ROWS_SQL, after, upto, symbols, days)
+
+
 async def universe(conn: Any, n: int) -> List[str]:
     """The n largest companies by market cap (the earnings-call job's own list)."""
     from .earnings.service import universe as top
@@ -281,11 +302,116 @@ async def registry_index(store: Any, extras: List[str], today: date) -> Dict[str
                                 "AND item_date >= current_date - $3::int ORDER BY id LIMIT $5", last, extras, REGISTRY_DAYS, top_id, FEED_BATCH)
         found = [c for r in rows if (c := candidate(r["symbol"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today,
                                                     feed_kind=r["kind"])) and registry_wanted(c, today)]
+        found += [c for r in await bse_rows(conn, last, top_id, extras, REGISTRY_DAYS)
+                  if (c := candidate(r["nse"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today, feed_kind=r["kind"]))
+                  and registry_wanted(c, today)]
         rep["feed"] = len(found)
         rep["added"] = await save_rows(conn, found)
         cur["feedId"] = rows[-1]["id"] if len(rows) >= FEED_BATCH else top_id
         await _set_meta(conn, META_REGISTRY_CURSOR, cur)
     return rep
+
+
+# Task #887 (A14, the coordinator's approval of 21 Dec 2026): the stored feed reaches back only to about September, so the annual reports the large
+# companies filed in July and August were never in it (43 kept for the 500 largest on 21 Dec). NSE's public annual-reports listing (the address
+# company_brief/discovery.py uses) names each company's report. Its shape is unverified, so every run first asks it for the largest company only
+# and records the answer's STRUCTURE (type, keys, row count; no address, no value) in /api/jobs/doc-history; reading it for the 500 largest
+# (NSE_AR_PER_RUN a run, largest first, each company again after NSE_AR_EVERY_DAYS) waits for the `doc_history_nse_ar` switch (feature_flags,
+# Console > Feature switches; off). The paced fetcher, NSE's own hosts only, and the first refusal stops it for the run.
+NSE_AR_FLAG = "doc_history_nse_ar"
+NSE_AR_PER_RUN = 25
+NSE_AR_EVERY_DAYS = 30
+META_NSE_AR = "doc-history:nse-ar"      # flows_meta: the last probe's structure, and when each company's listing was last read
+_NSE_HOST = re.compile(r"^(?:[a-z0-9-]+\.)*nseindia\.(?:com|in)$")
+
+
+def structure(payload: Any) -> Dict[str, Any]:
+    """The answer's shape only: its type, top keys, row count and first row's keys. No address, no value. Pure: tested."""
+    rows = payload.get("data") if isinstance(payload, dict) else payload
+    first = rows[0] if isinstance(rows, list) and rows else None
+    return {"type": type(payload).__name__, "topKeys": sorted(map(str, payload))[:20] if isinstance(payload, dict) else None,
+            "rows": len(rows) if isinstance(rows, list) else None, "firstRowKeys": sorted(map(str, first))[:30] if isinstance(first, dict) else None}
+
+
+async def nse_ar_listing(fetcher: Any, symbol: str) -> Any:
+    """NSE's annual-reports listing for one company, through the run's own paced fetcher (its budget, robots.txt and pauses). A fetcher that
+    has its own method (company_brief's) is used as it is."""
+    own = getattr(fetcher, "nse_annual_reports", None)
+    if callable(own):
+        return await own(symbol)
+    from urllib.parse import quote
+    from .company_brief.discovery import NSE_AR
+    from .earnings import transcripts as T
+    hdr = {"Accept": "application/json, text/plain, */*", "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-annual-reports"}
+    if not getattr(fetcher, "_nse_cookie", True):
+        await fetcher._get(T.NSE_HOME, T.NSE_BROWSER_UA, hdr)          # the session cookie, as nse_announcements sets it
+        fetcher._nse_cookie = True
+    r = await fetcher._get(NSE_AR.format(symbol=quote(symbol, safe="")), T.NSE_BROWSER_UA, hdr)
+    if r.status_code != 200:
+        raise T.FetchFailed(f"HTTP {r.status_code}")
+    try:
+        return r.json()
+    except ValueError:
+        raise T.FetchFailed("the listing was not JSON") from None
+
+
+async def nse_ar_on(conn: Any) -> bool:
+    try:
+        return bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", NSE_AR_FLAG))
+    except Exception:          # noqa: BLE001 - no table (a fresh test database): off
+        return False
+
+
+async def nse_annual(store: Any, fetcher: Any, uni: List[str], today: date, rep: Dict[str, Any]) -> None:
+    """The probe (always: the largest company, structure only), then, with the switch on, the listing of up to NSE_AR_PER_RUN companies,
+    largest first, each one's newest annual report kept as a history row. The first refusal stops it for the run (recorded)."""
+    from .company_brief.discovery import latest, parse_nse
+    from .earnings.transcripts import Blocked, BudgetSpent, FetchFailed
+    if not uni:
+        return
+    async with store.pool.acquire() as conn:
+        cur = await _meta(conn, META_NSE_AR)
+        on = await nse_ar_on(conn)
+    asked: Dict[str, str] = dict(cur.get("asked") or {})
+    out: Dict[str, Any] = {"switch": "on" if on else "off", "asked": 0, "found": 0, "added": 0}
+    first: Any = None
+    try:
+        first = await nse_ar_listing(fetcher, uni[0])
+        cur["probe"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "symbol": uni[0], **structure(first)}
+    except (Blocked, FetchFailed) as e:
+        cur["probe"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "symbol": uni[0], "refused": str(e)[:160]}
+        out["stopped"] = cur["probe"]["refused"]
+    except BudgetSpent:
+        out["stopped"] = "the run's request budget is spent"
+    if on and "stopped" not in out:
+        due = [s for s in uni if not asked.get(s) or (today - date.fromisoformat(asked[s])).days >= NSE_AR_EVERY_DAYS][:NSE_AR_PER_RUN]
+        rows: List[Dict[str, Any]] = []
+        for sym in due:
+            try:
+                payload = first if sym == uni[0] and first is not None else await nse_ar_listing(fetcher, sym)
+            except (Blocked, FetchFailed) as e:
+                out["stopped"] = str(e)[:160]
+                break
+            except BudgetSpent:
+                out["stopped"] = "the run's request budget is spent"
+                break
+            out["asked"] += 1
+            asked[sym] = today.isoformat()
+            best = latest([(y, u) for y, u in parse_nse(payload) if _NSE_HOST.match(urlsplit(u).hostname or "")])
+            if best:
+                out["found"] += 1
+                y, url = best
+                c = candidate(sym, "Annual Report", f"Annual Report {y - 1}-{y % 100:02d}", url, min(today, date(y, 9, 30)), "nse-annual-reports",
+                              today, feed_kind="document")
+                if c:
+                    rows.append(c)
+        async with store.pool.acquire() as conn:
+            out["added"] = await save_rows(conn, rows)
+    cur["asked"] = asked
+    async with store.pool.acquire() as conn:
+        await _set_meta(conn, META_NSE_AR, cur)
+    out["probe"] = cur.get("probe")
+    rep["nseAnnualReports"] = out
 
 
 async def save_rows(conn: Any, rows: List[Dict[str, Any]]) -> int:
@@ -322,6 +448,10 @@ async def index(store: Any, symbols: List[str], today: date, deadline: float) ->
                                 "AND kind IN ('document', 'result') AND symbol = ANY($2::text[]) AND link LIKE 'https://%' "
                                 "AND item_date >= current_date - $3::int ORDER BY id LIMIT $5", last_feed, symbols, HISTORY_DAYS, top_id, FEED_BATCH)
         found = [c for r in rows if (c := candidate(r["symbol"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today, feed_kind=r["kind"]))]
+        # task #887 (A14): the feed keeps a filing the exchange gave under its BSE scrip code ("540696") with that code as its symbol; it is the
+        # same company's filing, mapped to its NSE symbol through companies.bse_code (database only)
+        found += [c for r in await bse_rows(conn, last_feed, top_id, symbols, HISTORY_DAYS)
+                  if (c := candidate(r["nse"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today, feed_kind=r["kind"]))]
         rep["feed"] = len(found)
         rep["added"] += await save_rows(conn, found)
         cur["feedId"] = rows[-1]["id"] if len(rows) >= FEED_BATCH else top_id      # every filing up to the newest is read (other companies' too)
@@ -631,6 +761,11 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
             if stop:
                 rep["yielded"] = True
         if stop is None:
+            try:
+                await nse_annual(store, f, uni, today, rep)
+            except Exception as e:                  # noqa: BLE001 - the listing never stops the read of what is already found
+                log.warning("doc-history: NSE annual-report listing: %s", type(e).__name__)
+                rep["nseAnnualReports"] = {"error": type(e).__name__}
             async with store.pool.acquire() as conn:
                 todo = await todo_rows(conn, uni, extras, limit, today)
             rep["todo"] = len(todo)
@@ -788,13 +923,24 @@ async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
                                    "announcement list, asked a few companies a night" + (f" (last answer: refused, {nse.get('refused')})" if nse.get("refused") else "")
                                    + ". The history fills to 8 quarters as new filings are kept: nothing is removed before it is 8 quarters old.")},
         "lastRun": {k: last.get(k) for k in ("at", "minutes", "read", "kept", "letters", "scans", "failed", "todo", "requests", "stoppedBecause", "yielded",
-                                             "storeMb", "nseAsked", "nseRefused", "refused", "hostsLeft")} if last else None,
+                                             "storeMb", "nseAsked", "nseRefused", "refused", "hostsLeft", "registryCompanies", "registryRead",
+                                             "nseAnnualReports")} if last else None,
         "lastIndex": (last or {}).get("index"),
         "rules": {"hours": "starts only 21:30 to 08:30 IST, and at weekends", "lane": "the last bulk job; each run reads for at least "
                   f"{slice_min():g} minutes, then steps aside for any job waiting for it; at once for a deploy, or for a waiting job that is late, within "
                   f"{URGENT_WITHIN_MIN:g} minutes of its promise or in its deadline hours", "pace": "one request at a time with a pause, robots.txt obeyed", "diskStopPercent": DISK_STOP_PERCENT,
                   "storeCapMb": env_int("DOC_HISTORY_STORE_CAP_MB", STORE_CAP_MB)},
     }
+    try:                                        # task #887: NSE's annual-report listing, its probe (structure only) and its switch
+        async with store.pool.acquire() as conn:
+            ar = await _meta(conn, META_NSE_AR)
+            sw = await nse_ar_on(conn)
+        out["nseAnnualReports"] = {"switch": "on" if sw else "off", "probe": ar.get("probe"), "companiesAsked": len(ar.get("asked") or {}),
+                                   "rule": (f"every run asks NSE's annual-report listing for the largest company and records only its structure; with the "
+                                            f"`{NSE_AR_FLAG}` switch on, up to {NSE_AR_PER_RUN} companies a run, largest first, each again after "
+                                            f"{NSE_AR_EVERY_DAYS} days; NSE's own hosts only; the first refusal stops it for the run")}
+    except Exception:                           # noqa: BLE001 - the counts above stand
+        pass
     _status_cache["v"] = (time.monotonic(), out)
     return out
 
