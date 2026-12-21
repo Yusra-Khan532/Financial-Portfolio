@@ -3,7 +3,7 @@
  "industry": "Consumer Durables",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:46:10+00:00",
+ "fetched_at": "2026-12-21T14:08:01+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Footwear answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-consumer-durables--consumer-durables--footwear",
@@ -835,7 +838,7 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 8,
+   "companies": 9,
    "revenue": [
     2701.7,
     3361.0,
@@ -844,11 +847,11 @@
     2909.2
    ],
    "net_profit": [
-    100.8,
-    264.9,
-    204.8,
-    198.0,
-    128.7
+    100.6,
+    264.3,
+    205.2,
+    197.9,
+    128.6
    ],
    "revenue_text": [
     "2,702",
@@ -859,18 +862,18 @@
    ],
    "net_profit_text": [
     "101",
-    "265",
+    "264",
     "205",
     "198",
     "129"
    ],
    "revenue_yoy_pct": 7.7,
    "revenue_qoq_pct": -0.0,
-   "net_profit_yoy_pct": 27.7,
+   "net_profit_yoy_pct": 27.8,
    "net_profit_qoq_pct": -35.0,
    "op_margin_pct": [
     14.1,
-    17.7,
+    17.6,
     16.4,
     16.6,
     13.5
@@ -878,7 +881,7 @@
   },
   "quarter_profit_grew": 6,
   "quarter_profit_fell": 1,
-  "quarter_in_loss": 0
+  "quarter_in_loss": 1
  },
  "companies": [
   {
@@ -1409,8 +1412,13 @@
    "cls_industry": "Consumer Durables",
    "nse_industry": "Consumer Durables",
    "basic_industry": "Footwear",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1420,22 +1428,7 @@
  "results_top": [
   {
    "symbol": "METROBRAND",
-   "name": "Metro Brands Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "BATAINDIA",
@@ -2184,41 +2177,11 @@
   },
   {
    "symbol": "532829",
-   "name": "Lehar Footwears Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "BRANDMAN",
-   "name": "Brandman Retail Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "KHADIM",
@@ -2477,59 +2440,125 @@
   },
   {
    "symbol": "514412",
-   "name": "Sarup Industries Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "544437",
-   "name": "Marc Loire Fashions Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "513515",
    "name": "Srindustries Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "operating_profit": [
+    -0.2,
+    -0.5,
+    0.4,
+    -0.1,
+    -0.0
+   ],
+   "net_profit": [
+    -0.2,
+    -0.6,
+    0.4,
+    -0.1,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.0,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -950.0,
+    -1766.7,
+    4000.0,
+    null,
+    -200.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−1",
+    "0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": 0.0,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    -1,
+    -1
+   ],
+   "operating_profit_yearly": [
+    0,
+    -1,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -166.7,
+    -8500.0,
+    -5500.0
+   ],
+   "ttm_net_profit": -0.4,
    "pe_ttm": null
   }
  ],

@@ -3,7 +3,7 @@
  "industry": "Entertainment",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:51:09+00:00",
+ "fetched_at": "2026-12-21T14:13:55+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=TV%20Broadcasting%20%26%20Software%20Production answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-media-entertainment-publication--entertainment--tv-broadcasting-software-production",
@@ -863,8 +866,8 @@
   "median_return_1y": -28.4,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.0,
-  "median_pe_ttm": 22.9,
-  "with_pe_ttm": 5,
+  "median_pe_ttm": 23.1,
+  "with_pe_ttm": 6,
   "rose_1y": 1,
   "fell_1y": 9,
   "with_return_1y": 10,
@@ -892,50 +895,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 9,
+   "companies": 13,
    "revenue": [
-    3876.9,
-    3818.0,
-    3578.1,
-    3994.1,
-    3783.0
+    5842.4,
+    5826.6,
+    5448.7,
+    6031.2,
+    5967.1
    ],
    "net_profit": [
-    405.0,
-    439.6,
-    72.6,
-    666.8,
-    399.5
+    284.3,
+    248.9,
+    -261.5,
+    395.2,
+    87.5
    ],
    "revenue_text": [
-    "3,877",
-    "3,818",
-    "3,578",
-    "3,994",
-    "3,783"
+    "5,842",
+    "5,827",
+    "5,449",
+    "6,031",
+    "5,967"
    ],
    "net_profit_text": [
-    "405",
-    "440",
-    "73",
-    "667",
-    "400"
+    "284",
+    "249",
+    "−262",
+    "395",
+    "88"
    ],
-   "revenue_yoy_pct": -2.4,
-   "revenue_qoq_pct": -5.3,
-   "net_profit_yoy_pct": -1.4,
-   "net_profit_qoq_pct": -40.1,
+   "revenue_yoy_pct": 2.1,
+   "revenue_qoq_pct": -1.1,
+   "net_profit_yoy_pct": -69.2,
+   "net_profit_qoq_pct": -77.9,
    "op_margin_pct": [
-    23.5,
-    16.9,
-    2.2,
-    20.2,
-    13.7
+    19.6,
+    15.0,
+    2.9,
+    14.8,
+    10.3
    ]
   },
   "quarter_profit_grew": 4,
-  "quarter_profit_fell": 2,
-  "quarter_in_loss": 2
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 5
  },
  "companies": [
   {
@@ -1040,10 +1043,15 @@
    "cls_industry": "Entertainment",
    "nse_industry": "Entertainment",
    "basic_industry": "TV Broadcasting & Software Production",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 67.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.31,
+   "pe_stored_vs_ttm_pct": 0.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 4.5
   },
@@ -1149,8 +1157,13 @@
    "cls_industry": "Entertainment",
    "nse_industry": "Entertainment",
    "basic_industry": "TV Broadcasting & Software Production",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.62,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1220,8 +1233,13 @@
    "cls_industry": "Entertainment",
    "nse_industry": "Entertainment",
    "basic_industry": "TV Broadcasting & Software Production",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -11.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1253,8 +1271,13 @@
    "cls_industry": "Entertainment",
    "nse_industry": "Entertainment",
    "basic_industry": "TV Broadcasting & Software Production",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -1162.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1907,19 +1930,126 @@
    "name": "Hathway Cable & Datacom Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    536.7,
+    536.6,
+    545.9,
+    565.1,
+    567.5
+   ],
+   "operating_profit": [
+    80.9,
+    77.4,
+    76.0,
+    75.4,
+    58.7
+   ],
+   "net_profit": [
+    18.3,
+    21.7,
+    11.3,
+    24.5,
+    10.2
+   ],
+   "other_income": [
+    18.8,
+    21.1,
+    20.4,
+    32.3,
+    31.1
+   ],
+   "total_income": [
+    555.5,
+    557.6,
+    566.2,
+    597.4,
+    598.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.7,
+   "revenue_qoq_pct": 0.4,
+   "net_profit_yoy_pct": -44.1,
+   "op_margin_pct": [
+    15.1,
+    14.4,
+    13.9,
+    13.3,
+    10.4
+   ],
+   "revenue_text": [
+    "537",
+    "537",
+    "546",
+    "565",
+    "568"
+   ],
+   "net_profit_text": [
+    "18",
+    "22",
+    "11",
+    "24",
+    "10"
+   ],
+   "other_income_text": [
+    "19",
+    "21",
+    "20",
+    "32",
+    "31"
+   ],
+   "total_income_text": [
+    "555",
+    "558",
+    "566",
+    "597",
+    "599"
+   ],
+   "total_income_yoy_pct": 7.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1793,
+    1858,
+    1981,
+    2040,
+    2150
+   ],
+   "net_profit_yearly": [
+    130,
+    65,
+    99,
+    93,
+    82
+   ],
+   "operating_profit_yearly": [
+    393,
+    315,
+    322,
+    341,
+    322
+   ],
+   "op_margin_yearly_pct": [
+    21.9,
+    17.0,
+    16.3,
+    16.7,
+    15.0
+   ],
+   "revenue_cagr_4y_pct": 4.6,
+   "ttm_net_profit": 67.74,
+   "pe_ttm": 23.31
   },
   {
    "symbol": "DEN",
@@ -2178,18 +2308,125 @@
    "name": "GTPL Hathway Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    959.0,
+    932.6,
+    923.8,
+    1015.4,
+    1143.1
+   ],
+   "operating_profit": [
+    104.2,
+    113.4,
+    80.4,
+    104.7,
+    106.9
+   ],
+   "net_profit": [
+    9.2,
+    11.0,
+    -15.0,
+    2.3,
+    -0.9
+   ],
+   "other_income": [
+    5.9,
+    5.5,
+    10.6,
+    4.5,
+    3.4
+   ],
+   "total_income": [
+    964.9,
+    938.2,
+    934.4,
+    1019.9,
+    1146.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.2,
+   "revenue_qoq_pct": 12.6,
+   "net_profit_yoy_pct": -110.1,
+   "op_margin_pct": [
+    10.9,
+    12.2,
+    8.7,
+    10.3,
+    9.4
+   ],
+   "revenue_text": [
+    "959",
+    "933",
+    "924",
+    "1,015",
+    "1,143"
+   ],
+   "net_profit_text": [
+    "9",
+    "11",
+    "−15",
+    "2",
+    "−1"
+   ],
+   "other_income_text": [
+    "6",
+    "6",
+    "11",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "965",
+    "938",
+    "934",
+    "1,020",
+    "1,146"
+   ],
+   "total_income_yoy_pct": 18.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2414,
+    2664,
+    3212,
+    3477,
+    3719
+   ],
+   "net_profit_yearly": [
+    200,
+    114,
+    107,
+    48,
+    16
+   ],
+   "operating_profit_yearly": [
+    528,
+    466,
+    478,
+    432,
+    405
+   ],
+   "op_margin_yearly_pct": [
+    21.9,
+    17.5,
+    14.9,
+    12.4,
+    10.9
+   ],
+   "revenue_cagr_4y_pct": 11.4,
+   "ttm_net_profit": -2.62,
    "pe_ttm": null
   },
   {
@@ -2323,18 +2560,125 @@
    "name": "Zee Media Corporation Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    178.7,
+    240.3,
+    157.8,
+    190.8,
+    181.4
+   ],
+   "operating_profit": [
+    17.1,
+    78.2,
+    -9.3,
+    16.3,
+    4.5
+   ],
+   "net_profit": [
+    -15.5,
+    52.8,
+    -26.5,
+    -12.1,
+    -25.6
+   ],
+   "other_income": [
+    1.2,
+    1.0,
+    14.2,
+    1.7,
+    1.0
+   ],
+   "total_income": [
+    180.0,
+    241.3,
+    171.9,
+    192.5,
+    182.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 1.5,
+   "revenue_qoq_pct": -4.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    9.6,
+    32.5,
+    -5.9,
+    8.5,
+    2.5
+   ],
+   "revenue_text": [
+    "179",
+    "240",
+    "158",
+    "191",
+    "181"
+   ],
+   "net_profit_text": [
+    "−16",
+    "53",
+    "−27",
+    "−12",
+    "−26"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "14",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "180",
+    "241",
+    "172",
+    "193",
+    "182"
+   ],
+   "total_income_yoy_pct": 1.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    867,
+    721,
+    638,
+    622,
+    759
+   ],
+   "net_profit_yearly": [
+    -118,
+    -69,
+    -98,
+    -119,
+    2
+   ],
+   "operating_profit_yearly": [
+    254,
+    66,
+    -39,
+    -18,
+    106
+   ],
+   "op_margin_yearly_pct": [
+    29.3,
+    9.1,
+    -6.1,
+    -3.0,
+    13.9
+   ],
+   "revenue_cagr_4y_pct": -3.3,
+   "ttm_net_profit": -11.47,
    "pe_ttm": null
   },
   {
@@ -2342,18 +2686,125 @@
    "name": "Dish TV India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    291.1,
+    299.1,
+    243.1,
+    265.8,
+    292.1
+   ],
+   "operating_profit": [
+    31.9,
+    -41.5,
+    -70.0,
+    -108.7,
+    -72.9
+   ],
+   "net_profit": [
+    -132.7,
+    -276.2,
+    -303.9,
+    -286.3,
+    -295.7
+   ],
+   "other_income": [
+    8.2,
+    5.7,
+    10.8,
+    5.6,
+    2.8
+   ],
+   "total_income": [
+    299.3,
+    304.7,
+    253.9,
+    271.5,
+    294.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.3,
+   "revenue_qoq_pct": 9.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    10.9,
+    -13.9,
+    -28.8,
+    -40.9,
+    -25.0
+   ],
+   "revenue_text": [
+    "291",
+    "299",
+    "243",
+    "266",
+    "292"
+   ],
+   "net_profit_text": [
+    "−133",
+    "−276",
+    "−304",
+    "−286",
+    "−296"
+   ],
+   "other_income_text": [
+    "8",
+    "6",
+    "11",
+    "6",
+    "3"
+   ],
+   "total_income_text": [
+    "299",
+    "305",
+    "254",
+    "271",
+    "295"
+   ],
+   "total_income_yoy_pct": -1.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2802,
+    2262,
+    1857,
+    1568,
+    1163
+   ],
+   "net_profit_yearly": [
+    -1831,
+    -1684,
+    -1967,
+    -488,
+    -807
+   ],
+   "operating_profit_yearly": [
+    1644,
+    913,
+    754,
+    529,
+    -7
+   ],
+   "op_margin_yearly_pct": [
+    58.7,
+    40.4,
+    40.6,
+    33.8,
+    -0.6
+   ],
+   "revenue_cagr_4y_pct": -19.7,
+   "ttm_net_profit": -1162.24,
    "pe_ttm": null
   },
   {
@@ -2861,60 +3312,15 @@
   },
   {
    "symbol": "540821",
-   "name": "Crystal Business System Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "540023",
-   "name": "Colorchips New Media Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "521062",
-   "name": "Perfect-octave Media Projects Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "509073",
@@ -3044,60 +3450,15 @@
   },
   {
    "symbol": "TVVISION",
-   "name": "TV Vision Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "ORTEL",
-   "name": "Ortel Communications Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "533268",
-   "name": "Sea Tv Network Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   }
  ],
  "pack": {

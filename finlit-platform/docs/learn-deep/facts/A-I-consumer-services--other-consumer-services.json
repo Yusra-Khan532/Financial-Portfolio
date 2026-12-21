@@ -3,7 +3,7 @@
  "industry": "Other Consumer Services",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:45:02+00:00",
+ "fetched_at": "2026-12-21T14:06:47+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=industry&name=Other%20Consumer%20Services answered 404"
  },
  "unlisted": {
   "doc_id": "A-I-consumer-services--other-consumer-services",
@@ -449,14 +452,14 @@
   "median_operating_margin": 14.7,
   "median_sales_cagr": 20.7,
   "median_profit_cagr": 18.8,
-  "median_return_1y": -15.4,
+  "median_return_1y": -19.0,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.1,
   "median_pe_ttm": 19.0,
   "with_pe_ttm": 10,
   "rose_1y": 6,
-  "fell_1y": 14,
-  "with_return_1y": 20,
+  "fell_1y": 15,
+  "with_return_1y": 21,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
   "with_pe": 21,
   "pe_stored_differs": [
@@ -1400,7 +1403,7 @@
    "sales_cagr": null,
    "profit_cagr": null,
    "operating_margin": 56.05,
-   "return_1y": null,
+   "return_1y": -47.28,
    "ret_3m": -20.03,
    "ret_6m": -7.4,
    "pct_from_high": 55.48,
@@ -2748,22 +2751,7 @@
   },
   {
    "symbol": "SEIL",
-   "name": "Shanti Educational Initiatives Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "NIITMTS",
@@ -3332,22 +3320,7 @@
   },
   {
    "symbol": "543895",
-   "name": "Exhicon Events Media Solutions Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "APTECHT",
@@ -3480,38 +3453,55 @@
    "name": "Mach Travel Solutions Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
+   "quarters": [
+    "Jun 2026"
+   ],
+   "revenue": [
+    144.3
+   ],
+   "operating_profit": [
+    6.9
+   ],
+   "net_profit": [
+    6.1
+   ],
+   "other_income": [
+    2.0
+   ],
+   "total_income": [
+    146.4
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    239,
+    236,
+    230
+   ],
+   "net_profit_yearly": [
+    26,
+    14,
+    16
+   ],
+   "operating_profit_yearly": [
+    null,
+    19,
+    20
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    7.9,
+    8.5
+   ],
    "ttm_net_profit": null,
    "pe_ttm": null
   },
   {
    "symbol": "CPEDU",
-   "name": "Career Point Edutech Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "EFACTOR",
@@ -3879,41 +3869,11 @@
   },
   {
    "symbol": "544940",
-   "name": "Robokidz Eduventures Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "544856",
-   "name": "Fusion Klassroom Edutech Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "VERANDA",
@@ -4172,57 +4132,43 @@
    "name": "Flywings Simulator Training Centre Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
+   "quarters": [
+    "Jun 2025"
+   ],
+   "revenue": [
+    4.2
+   ],
    "operating_profit": [],
-   "net_profit": [],
+   "net_profit": [
+    1.4
+   ],
    "other_income": [],
    "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    25
+   ],
+   "net_profit_yearly": [
+    12
+   ],
+   "operating_profit_yearly": [
+    16
+   ],
+   "op_margin_yearly_pct": [
+    64.2
+   ],
    "ttm_net_profit": null,
    "pe_ttm": null
   },
   {
    "symbol": "PARTYCRUS",
-   "name": "Party Cruisers Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "544257",
-   "name": "Sodhani Academy Of Fintech Enablers Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "COMPUSOFT",
