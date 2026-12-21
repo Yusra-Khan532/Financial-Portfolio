@@ -77,8 +77,8 @@ def dates_in(text: str) -> List[Tuple[int, date]]:
     return sorted(out)
 
 
-_MONTH_YEAR = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*['’`-]?\s*(20\d{2}|\d{2})\b", re.I)
-_QLABEL = re.compile(r"\b(?:q([1-4])|([1-4])q|(h[12])|(9m))\s*-?\s*fy\s*'?(\d{2,4})\b|\bfy\s*'?(\d{2,4})(?:\s*[-/–]\s*(\d{2,4}))?\b", re.I)
+_MONTH_YEAR = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(?:['’`-]\s*)?(20\d{2}|\d{2})\b", re.I)
+_QLABEL = re.compile(r"\b(?:q([1-4])|([1-4])q|(h[12])|(9m))\s*(?:-\s*)?fy\s*'?(\d{2,4})\b|\bfy\s*'?(\d{2,4})(?:\s*[-/–]\s*(\d{2,4}))?\b", re.I)
 
 
 def header_dates(text: str) -> List[Tuple[int, date]]:
@@ -178,7 +178,14 @@ def tokens(text: str) -> List[Optional[float]]:
     return [v for v, _ in tokens_pct(text)]
 
 
-_FIGURES_ONLY = re.compile(r"^(?:\(?-?\d[\d,]*(?:\.\d+)?\)?\s*%?|N\.?A\.?|NIL|Nil|[-–—])(?:\s+(?:\(?-?\d[\d,]*(?:\.\d+)?\)?\s*%?|N\.?A\.?|NIL|Nil|[-–—]))*$")
+_FIGURE_TOKEN = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?%?|%|N\.?A\.?|NIL|Nil|[-–—]")
+
+
+def figures_only(line: str) -> bool:
+    """Whether a line holds figures only ("19.20%", "(0.12)", "1,234.5", "-", "NIL", "N.A.", a lone "%"): split on whitespace first, then each
+    piece is matched whole, so the check is linear in the line's length (no pattern can backtrack over the spaces between pieces). Pure: tested."""
+    parts = (line or "").split()
+    return bool(parts) and all(_FIGURE_TOKEN.fullmatch(p) for p in parts)
 
 
 def _lines(page: str, labels: Sequence[Tuple[str, "re.Pattern[str]", float, float]] = LABELS) -> List[str]:
@@ -192,11 +199,11 @@ def _lines(page: str, labels: Sequence[Tuple[str, "re.Pattern[str]", float, floa
     while i < len(raw):
         ln = raw[i]
         if any(p.search(ln) for _, p, _, _ in labels) and not re.search(r"\d[\d,]*\.\d", ln):
-            if i + 1 < len(raw) and not _FIGURES_ONLY.match(raw[i + 1]) and not any(p.search(raw[i + 1]) for _, p, _, _ in labels):
+            if i + 1 < len(raw) and not figures_only(raw[i + 1]) and not any(p.search(raw[i + 1]) for _, p, _, _ in labels):
                 ln = f"{ln} {raw[i + 1]}"
                 i += 1
             k = 0
-            while k < 4 and i + 1 < len(raw) and _FIGURES_ONLY.match(raw[i + 1]):
+            while k < 4 and i + 1 < len(raw) and figures_only(raw[i + 1]):
                 ln = f"{ln} {raw[i + 1]}"
                 i += 1
                 k += 1

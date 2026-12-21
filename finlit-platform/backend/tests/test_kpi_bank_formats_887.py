@@ -191,3 +191,23 @@ async def test_the_sample_route_shows_a_dropped_filings_page(app):  # noqa: F811
         async with app.state.store.pool.acquire() as c:
             await c.execute("DELETE FROM kpi_rule_reads WHERE symbol = 'ZZSMPL'")
             await c.execute("DELETE FROM document_pages WHERE symbol = 'ZZSMPL'")
+
+
+def test_the_figures_only_check_is_linear_on_hostile_lines():
+    import time
+    assert BR.figures_only("19.20% 19.55 (0.12) 1,234.5 - NIL N.A. %") is True
+    assert BR.figures_only("CET1 Ratio 17.10") is False and BR.figures_only("") is False
+    hostile = "-\t0" + "\t\t0" * 50000 + "x"                          # CodeQL's case for the old pattern (exponential backtracking)
+    t = time.monotonic()
+    assert BR.figures_only(hostile) is False
+    assert time.monotonic() - t < 0.5
+    t = time.monotonic()
+    BR.read(["Particulars\n30.06.2026 31.03.2026 30.06.2025 31.03.2026\nCET1 Ratio\n" + hostile + "\n"], date(2026, 7, 20))
+    assert time.monotonic() - t < 2.0
+
+
+def test_the_head_reader_is_fast_on_hostile_text():
+    import time
+    t = time.monotonic()
+    BR.header_dates("Sep" + " " * 20000 + "x" + " q2 " + "  - " * 5000 + "y")
+    assert time.monotonic() - t < 0.5
