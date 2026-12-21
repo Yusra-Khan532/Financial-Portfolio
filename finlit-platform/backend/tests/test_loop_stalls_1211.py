@@ -296,3 +296,51 @@ async def test_the_sector_history_is_built_off_the_loop_and_rendered_once(app, t
         await gold.aclose()
         sd.clear_cache()
         sector_api._history_memo.clear()
+
+
+class _Cyc:
+    pass
+
+
+def test_the_freeze_step_never_freezes_a_garbage_cycle_from_the_oldest_generation(monkeypatch):
+    """18 Dec 2026 (the server's RAM): the step collected the young generations only and then froze everything, so a reference cycle that had
+    reached the oldest generation and become garbage was frozen and kept until the next daily unfreeze (the website grew to about 870 MB a day).
+    Now what is not frozen is collected in full first."""
+    import weakref
+    monkeypatch.setenv("GC_FREEZE", "on")
+    noon_ist = calendar.timegm((2026, 12, 11, 6, 30, 0))
+    try:
+        held = []
+        for _ in range(200):
+            a, b = _Cyc(), _Cyc()
+            a.other, b.other = b, a                       # a reference cycle: only the collector can free it
+            held.append(a)
+        del a, b
+        gc.collect(1)
+        gc.collect(1)                                     # the cycles survive two young collections: they are in the oldest generation
+        alive = [weakref.ref(a) for a in held]
+        held.clear()                                      # garbage now
+        assert looplag.freeze_step(noon_ist) == "frozen"
+        assert sum(r() is not None for r in alive) == 0   # freed, not frozen
+    finally:
+        gc.unfreeze()
+
+
+def test_the_census_counts_frozen_objects_and_leaves_the_freeze_as_it_was():
+    from finlit import webmem
+
+    class Frozen:
+        pass
+
+    Frozen.__module__ = "finlit.fake"
+    keep = [Frozen() for _ in range(30000)]
+    try:
+        gc.freeze()
+        before = gc.get_freeze_count()
+        out = webmem.census(top=60)
+        names = {r["type"]: r["n"] for r in out["types"]}
+        assert any(k.endswith("Frozen") and v >= 30000 for k, v in names.items())   # frozen objects are listed too
+        assert out["frozen"] == before and gc.get_freeze_count() >= before and gc.isenabled()
+    finally:
+        gc.unfreeze()
+        del keep

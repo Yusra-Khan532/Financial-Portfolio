@@ -82,14 +82,23 @@ def corporate_actions(dividend_payload: Any, actions_payload: Any = None) -> Lis
     return out
 
 
-def _ratio_factor(ratio: Any) -> Optional[float]:
-    """'2:1' / '1:2' / '2-for-1' / '1:5' (old face value to new) -> how many shares one becomes (the larger side over the smaller), or None."""
+def _ratio_factor(ratio: Any, kind: str = "split") -> Optional[float]:
+    """How many shares one becomes, or None when the ratio cannot be read for certain.
+    A split '2:1' / '1:2' / '2-for-1' / '1:5' (old face value to new): the larger side over the smaller.
+    A bonus 'a:b' (a new shares for every b held) makes b shares a + b: factor (a + b) / b, so a 1:1 bonus doubles the shares (factor 2, task #836:
+    it was read as 1 here, like a split). FinEdge writes a bonus ratio either way round (compare_classify.bonus_factors), so 'a:b' may also mean
+    (a + b) / a; when the two readings differ (1:2 is 1.5 or 3) the factor is not known from the ratio alone and None is returned, so the caller
+    takes it from FinEdge's own adjustment of an earlier dividend, or leaves the dividend alone rather than guess."""
     import re
     if not ratio:
         return None
     nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", str(ratio))][:2]
     if len(nums) != 2 or min(nums) <= 0:
         return None
+    a, b = nums
+    if kind == "bonus":
+        readings = {round((a + b) / b, 6), round((a + b) / a, 6)}
+        return readings.pop() if len(readings) == 1 else None
     return max(nums) / min(nums)
 
 
@@ -106,7 +115,7 @@ def _fill_missing_adjustments(actions: List[dict]) -> None:
     later = 1.0                                                                 # the product of the factors of the changes newer than the one in hand
     factors: Dict[str, Optional[float]] = {}
     for ch in changes:
-        f = _ratio_factor(ch.get("ratio"))
+        f = _ratio_factor(ch.get("ratio"), ch["type"])
         if f is None:                                                           # FinEdge's factor on the newest dividend before this change, over the later changes'
             before = next((d for d in divs if d["date"] < ch["date"] and (d.get("amount") or 0) > 0 and (d.get("adjustedAmount") or 0) > 0), None)
             if before is not None:

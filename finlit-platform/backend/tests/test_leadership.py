@@ -211,6 +211,16 @@ from finlit.api import create_app
 from test_integration import make_settings, store  # noqa: F401
 
 
+@pytest.fixture(autouse=True)
+def _switch_read_fresh():
+    """The label's switch is read from the database at most every 20 seconds (leadership_api.public_now). Each test here starts with that read
+    cold, so it sees the switch as the database holds it: a test that ran just before (here or in another file, e.g. test_own_writer_814 in the
+    same process) and left the switch read as on can no longer make "hidden" read as "pending"."""
+    leadership_api._flag.update(on=False, at=0.0)
+    yield
+    leadership_api._flag.update(on=False, at=0.0)
+
+
 def _levels(growth, weeks=140):
     ds = [END - timedelta(days=7 * (weeks - 1 - i)) for i in range(weeks)]
     return {"rows": [{"quote_date": d.isoformat(), "close_price": 100.0 * (1 + growth) ** i} for i, d in enumerate(ds)]}
