@@ -1255,6 +1255,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd = sub.add_parser("filing-day-updates", help="the evening's filings (task #768, FinLit AI plan C2; finlit/filingday.py): each new results filing, presentation and transcript read, its article and meaning made, its industry's What changed line written")
     p_fd.add_argument("--limit", type=int, default=60, help="filings read in this run")
     p_fd.add_argument("--max-minutes", type=float, default=12.0, help="stop after this many minutes; the next run continues")
+    sub.add_parser("world-lines", help="FinLit AI plan A7 (task #828; finlit/world_lines.py): the Global Desk's kept stories as What changed lines in the industry documents")
     gs = sub.add_parser("gov-schemes", help="FinLit AI plan A6 (task #825; finlit/schemes.py): PIB releases linked to the central schemes they name")
     gs.add_argument("--limit", type=int, default=20000)
     sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
@@ -2563,6 +2564,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 raise
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "world-lines":
+            from . import world_lines
+            from .mf import record_run
+            res = await world_lines.run(store)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str))
             return 0
         if args.cmd == "gov-schemes":
             from . import schemes
