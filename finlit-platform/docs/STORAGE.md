@@ -78,6 +78,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `kpi_rule_values` (migration 324): KPI values read by rules from the tables an industry must file (first: the analytical ratios of each bank results filing: CRAR, CET1, % gross and net NPA, RoA), each with its document, page, line, column date and basis | new table; about 15 rows (a few hundred bytes each) per bank results filing, at most the kept results filings of the 41 listed banks (8 quarters each): under 5,000 rows | the database | `DROP TABLE kpi_rule_values` (the job reads the filings again) |
 | `kpi_rule_reads` (migration 324): one row a document read by a rule reader (status, what was dropped and why) | new table, a few hundred bytes a document | the database | `DROP TABLE kpi_rule_reads` (every filing would be read again) |
 
+**21 Dec 2026, task #889** (UPGRADE-PLAN.md section 3 point 5, a company's revenue by segment and geography from its results filings: two new database tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`; filled by the job `company-mix`, docs/finlit-ai/COMPANY-MIX.md)
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `company_segment_values` (migration 330, task #889): a company's revenue by segment and by geography read by rules from each results filing's segment table, one row a segment, period and document, with its share, page, line, column date and basis | new table; about 16 rows (a few hundred bytes each) per results filing of a company with segments: at most the kept results filings (about 10,000) x 16, under 200,000 rows (about 60 MB at most) | the database | `DROP TABLE company_segment_values` (the job reads the filings again) |
+| `company_segment_reads` (migration 330): one row a results filing read by the segment reader (status, blocks not read and why) | new table, a few hundred bytes a document | the database | `DROP TABLE company_segment_reads` (every filing would be read again) |
+
 **21 Dec 2026, task #907** (for #907: a period whose figures are exactly an earlier period's is served blank with its reason, `docs/DUPLICATE-PERIODS.md`; no table, no migration, nothing removed or moved, the provider's raw answers in `finedge_raw` left exactly as they are):
 
 | What | Done | Where it is now | Undo |
