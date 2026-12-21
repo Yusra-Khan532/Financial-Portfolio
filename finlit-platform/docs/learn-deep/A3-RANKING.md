@@ -205,7 +205,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 199 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors` | Tractors | sub | 4 | 30,431 |  |
 | 200 | even | `A-B-fast-moving-consumer-goods--cigarettes-tobacco-products--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | sub | 7 | 29,717 |  |
 | 201 | odd | `A-I-fast-moving-consumer-goods--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | industry | 7 | 29,717 |  |
-| 202 | even | `A-B-consumer-durables--consumer-durables--ceramics` | Ceramics | sub | 12 | 27,005 |  |
+| 202 | even | `A-B-consumer-durables--consumer-durables--ceramics` | Ceramics | sub | 12 | 27,005 | deep |
 | 203 | odd | `A-I-forest-materials--paper-forest-jute-products` | Paper, Forest & Jute Products | industry | 63 | 24,781 |  |
 | 204 | even | `A-S-forest-materials` | Forest Materials | sector | 63 | 24,781 |  |
 | 205 | odd | `A-B-media-entertainment-publication--entertainment--film-production-distribution-exhibition` | Film Production, Distribution & Exhibition | sub | 38 | 24,445 |  |
