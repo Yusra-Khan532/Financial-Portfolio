@@ -12,6 +12,7 @@ import pytest
 
 from finlit import finedge_capture as fc
 from finlit.finedge import FinEdgeClient, fixture_transport
+from finlit.flows import get_meta
 from finlit.jobs import probes
 from finlit.jobs.registry import by_name, limit_policy
 from test_integration import make_settings, store  # noqa: F401
@@ -228,6 +229,46 @@ async def test_a_refused_key_stops_at_once_and_marks_nothing_failed(store):  # n
     # the company list, then at most MAX_INFLIGHT requests already started when the first refusal came back; nothing new after it
     assert res["run"]["key_refused"] == 401 and "refused the key" in res["stop"] and failed == 0 and 2 <= calls["n"] <= 1 + fc.MAX_INFLIGHT
     assert await fc.has_work(store) is False                                  # quiet for 6 hours, then one more try (not one every few minutes)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("status", [401, 402, 403, 410])
+async def test_after_finedge_s_plan_ended_a_run_ends_in_seconds_as_a_completed_run_and_changes_nothing(store, status):  # noqa: F811
+    """Task #899: FinEdge's plan ended on 20 Dec 2026. The market-wide company list answers a plan-ended refusal: the run stops at once, marks
+    nothing failed, keeps finedge_raw and the last report as they are, and the job records a completed run that says so. The next run asks
+    that one list first and ends there, before any planning or the 1 GB report."""
+    await _reset(store)
+    handler, _ = _symbols_and_fixtures()
+    await _run(store, handler)                                                # a capture held from before the end
+    async with store.pool.acquire() as conn:
+        raw_before = await conn.fetchval("SELECT count(*) FROM finedge_raw")
+        report_before = ((await get_meta(conn, fc.META_LAST)) or {}).get("report")
+        await conn.execute("UPDATE flows_meta SET body = jsonb_set(body, '{at}', to_jsonb('2026-01-01T00:00:00+00:00'::text)) "
+                           "WHERE key = $1", fc.META_PLAN)                     # the weekly list refresh is due: the run asks it first
+    asked = []
+
+    def ended(request, path):
+        asked.append(path)
+        return httpx.Response(status, json={"message": "subscription ended"})
+    res = await _run(store, _symbols_and_fixtures(ended)[0])
+    async with store.pool.acquire() as conn:
+        failed = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'")
+        raw_after = await conn.fetchval("SELECT count(*) FROM finedge_raw")
+    assert res["run"]["key_refused"] == status and fc.PLAN_ENDED_NOTE in res["stop"] and "refused the key" in res["stop"]
+    assert asked == ["/stock-symbols"] and failed == 0 and raw_after == raw_before > 0
+    assert res["report"]["notRefreshed"] == fc.PLAN_ENDED_NOTE and {k: v for k, v in res["report"].items() if k != "notRefreshed"} == report_before
+    assert fc.plan_ended(res) == f"finedge capture: {res['stop']}"
+    assert await fc.has_work(store) is False                                  # quiet for KEY_QUIET, then one more try
+    asked.clear()
+    again = await _run(store, _symbols_and_fixtures(ended)[0])               # that one try: one request, nothing else
+    assert again["status"] == "plan-ended" and asked == ["/stock-symbols"] and again["run"]["calls"] == 1
+    assert fc.plan_ended(again) and fc.PLAN_ENDED_NOTE in again["stop"]
+
+
+def test_only_a_refused_run_counts_as_the_plan_ended():
+    assert fc.plan_ended({"status": "ok", "run": {"calls": 3}, "stop": "queue empty"}) is None
+    assert fc.plan_ended({"status": "plan-ended", "run": {}, "stop": "x"}) == "finedge capture: x"
+    assert fc.PLAN_ENDED_NOTE in fc.plan_ended({"run": {"key_refused": 401}})
 
 
 @pytest.mark.integration

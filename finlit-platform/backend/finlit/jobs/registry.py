@@ -746,6 +746,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "meaning and its checked article made, and one line per company and quarter written in its industry's Learn \"What changed\" with "
                  "FinLit's own figures for that quarter; outside market hours and the sector job's hours; the time of each step kept per filing "
                  "(/api/jobs/filing-day)"),
+        # FinLit AI plan A7 part 1 (task #828): each Global Desk story the gate kept, written as a dated, sourced "What changed" line in every
+        # Learn industry and sub-industry document its driver rules reach; only while the world_desk switch is on (closed: the lines are held).
+        Job("world-lines", ("world-lines",), cls="light", priority=59, max_runtime_min=8, weight_mb=120, stall_min=6,
+            time_rule=FILING_HOURS, sla=Sla("none"), resumable=True, catchup=True, max_attempts=3, probe="world-lines", min_gap_min=60,
+            what="World updates in the Learn documents (plan A7, finlit/world_lines.py): each story the Global Desk's gate kept in the last 7 days "
+                 "(a top-tier story only once its card is published), one line in each industry and sub-industry document the desk's active driver "
+                 "rules reach (headline, outlet, date, the channel and what the rule says it tends to do), at most 3 a document a day, checked like "
+                 "every Learn line; at most hourly, outside market hours and the sector job's hours; nothing while the world_desk switch is off"),
         # FinLit AI plan A6 (task #825): each new PIB release (the official wire's pib-rss items) linked to the central scheme it names, the outlay
         # and period only from a release that states them, a release announcing a scheme not yet listed kept for a person; database only.
         Job("gov-schemes", ("gov-schemes", "--limit", "20000"), cls="light", priority=71, max_runtime_min=10, weight_mb=120, stall_min=8,
@@ -842,7 +850,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("alt-data", ("alt-data",), priority=46, max_runtime_min=10, weight_mb=200, stall_min=8,
             windows=(W("NIGHT", 20),), interval_min=720, sla=Sla("hours", 50), resumable=True, catchup=True, max_attempts=3,
             what="Official alternate data (task #826, FinLit AI A9): GST collections from the GST Network's monthly release, vehicle registrations "
-                 "from FADA's monthly retail data (compiled from VAHAN), mutual fund flows from FinLit's copy of AMFI's monthly report; each release "
+                 "from FADA's monthly retail data (compiled from VAHAN), mutual fund flows from FinLit's copy of AMFI's monthly report, power generation, "
+                 "installed capacity and peak demand from the Central Electricity Authority's monthly reports (task #894; npp.gov.in, cea.nic.in); each release "
                  "checked by its own sums and stored by month with its link (alt_point, a revised value supersedes the old); UPI recorded as refused "
                  "(NPCI's robots.txt; PIB, DFS and RBI refused or did not answer); robots.txt asked first, at most 3 files a family a run, a release read once (finlit/altdata/)"),
         # task #820 (FinLit AI A10): insider and SAST trades from the filings already in the feed. Light like filing-text (one small PDF at a time;
