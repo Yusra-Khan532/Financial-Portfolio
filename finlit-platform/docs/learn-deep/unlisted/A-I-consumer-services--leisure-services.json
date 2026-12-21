@@ -1,0 +1,438 @@
+{
+ "doc_id": "A-I-consumer-services--leisure-services",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "bharat",
+   "name": "Bharat Hotels Limited",
+   "cin": null,
+   "basic_industry": "Hotels & Resorts",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Operates 12 five-star hotels in India under the brand 'The LaLiT', four owned, three leased and five licensed, and two office towers in Delhi (per CareEdge Ratings, 5 May 2026).",
+   "aliases": [
+    "Bharat Hotels",
+    "The LaLiT"
+   ],
+   "site": null
+  },
+  {
+   "key": "bestech",
+   "name": "Bestech Hospitalities Private Limited",
+   "cin": null,
+   "basic_industry": "Hotels & Resorts",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Bestech Group (Delhi)",
+   "what": "The flagship hospitality company of the Delhi-based Bestech Group, running Radisson-branded hotels in Indore, Nagpur, Mohali and Noida (per CareEdge Ratings).",
+   "aliases": [
+    "Bestech Hospitalities",
+    "BHPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "lakepalace",
+   "name": "The Lake Palace Hotels & Motels Private Limited",
+   "cin": null,
+   "basic_industry": "Hotels & Resorts",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Flagship company of the HRH Group of Hotels, Udaipur, which manages heritage properties and luxury hotels mainly in Rajasthan; its Lake Palace Hotel is leased to IHCL (per CareEdge Ratings).",
+   "aliases": [
+    "The Lake Palace Hotels & Motels",
+    "HRH Group of Hotels"
+   ],
+   "site": null
+  },
+  {
+   "key": "akbar",
+   "name": "Akbar Travels of India Private Limited",
+   "cin": null,
+   "basic_industry": "Tour, Travel Related Services",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "An IATA-approved travel agency with over 100 branches in India, earning mainly commission on airline tickets, plus visa, forex, insurance, hotel and tour services (per CareEdge Ratings).",
+   "aliases": [
+    "Akbar Travels"
+   ],
+   "site": null
+  },
+  {
+   "key": "sankalp",
+   "name": "Sankalp Recreation Private Limited",
+   "cin": null,
+   "basic_industry": "Hotels & Resorts",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Flagship company of the Ahmedabad-based Sankalp group, operating restaurants under the 'Sankalp' brand (owned and franchised), Ramada-branded hotels, catering for IRCTC and spice and frozen-food making (per CareEdge Ratings).",
+   "aliases": [
+    "Sankalp Recreation",
+    "Sankalp"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "bharat",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated, year (read 21 Dec 2026 14:01 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 901.31,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 862.51 901.31 703.53"
+  },
+  {
+   "company": "bharat",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated, ten months (unaudited) (read 21 Dec 2026 14:01 IST)",
+   "period": "Apr 2025-Jan 2026",
+   "period_end": "2026-01-31",
+   "value": 703.53,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 862.51 901.31 703.53"
+  },
+  {
+   "company": "bharat",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, year (read 21 Dec 2026 14:01 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 85.29,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 5,
+   "quote": "Profit after tax (PAT) 84.80 85.29 NA"
+  },
+  {
+   "company": "bharat",
+   "measure": "rooms",
+   "label": "Rooms in 12 five-star hotels (read 21 Dec 2026 14:01 IST)",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 2263,
+   "unit": "rooms",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 5,
+   "quote": "total inventory of 2,263 rooms as on December 31, 2025"
+  },
+  {
+   "company": "bharat",
+   "measure": "average_room_rate",
+   "label": "Average room rate (ARR) (read 21 Dec 2026 14:01 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 10032,
+   "unit": "rupees per room night",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 3,
+   "quote": "ARR from ₹9,857 in FY24 to ₹10,032 in FY25"
+  },
+  {
+   "company": "bharat",
+   "measure": "revpar",
+   "label": "Revenue per available room (RevPAR) (read 21 Dec 2026 14:01 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 5943,
+   "unit": "rupees",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 3,
+   "quote": "RevPAR) also improved from ₹5,767 in FY24 to ₹5,943 in FY25"
+  },
+  {
+   "company": "bharat",
+   "measure": "licence_fee_demand",
+   "label": "NDMC demand for arrears of licence fees on the New Delhi hotel land (over), upheld by the Delhi High Court on 22 Apr 2026 (read 21 Dec 2026 14:01 IST)",
+   "period": "22 Apr 2026",
+   "period_end": "2026-04-22",
+   "value": 1063,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 1,
+   "quote": "demand of over ₹1,063 crore towards arrears of licence fees"
+  },
+  {
+   "company": "bharat",
+   "measure": "occupancy",
+   "label": "Occupancy, New Delhi hotel (read 21 Dec 2026 14:01 IST)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 74,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 3,
+   "quote": "achieving 74% occupancy (PY: 70%)"
+  },
+  {
+   "company": "bharat",
+   "measure": "capex_plan",
+   "label": "Planned further spending over three years to complete its Ahmedabad hotel (read 21 Dec 2026 14:01 IST)",
+   "period": "5 May 2026",
+   "period_end": "2026-05-05",
+   "value": 200,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 2,
+   "quote": "BHL plans to invest additional ₹200 crore to complete the project, in addition to the ₹190 crore already incurred"
+  },
+  {
+   "company": "bharat",
+   "measure": "capex_spent",
+   "label": "Spent so far on the Ahmedabad hotel project (read 21 Dec 2026 14:01 IST)",
+   "period": "5 May 2026",
+   "period_end": "2026-05-05",
+   "value": 190,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202605130530_Bharat_Hotels_Limited.pdf",
+   "page": 2,
+   "quote": "BHL plans to invest additional ₹200 crore to complete the project, in addition to the ₹190 crore already incurred"
+  },
+  {
+   "company": "bestech",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated, year (read 21 Dec 2026 13:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 227.25,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130424_BESTECH_HOSPITALITIES_PRIVATE_LIMITED.pdf",
+   "page": 3,
+   "quote": "Total operating income 216.14 227.25"
+  },
+  {
+   "company": "bestech",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, year (read 21 Dec 2026 13:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 27.52,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130424_BESTECH_HOSPITALITIES_PRIVATE_LIMITED.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 18.61 27.52"
+  },
+  {
+   "company": "bestech",
+   "measure": "keys",
+   "label": "Hotel keys (five operational hotels) (read 21 Dec 2026 13:10 IST)",
+   "period": "7 Apr 2026",
+   "period_end": "2026-04-07",
+   "value": 771,
+   "unit": "keys",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130424_BESTECH_HOSPITALITIES_PRIVATE_LIMITED.pdf",
+   "page": 2,
+   "quote": "comprises five operational hotels with an aggregate inventory of around 771 keys"
+  },
+  {
+   "company": "lakepalace",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated, year (read 21 Dec 2026 13:10 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 138.29,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610131003_The_Lake_Palace_Hotels_&_Motels_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 122.48 138.29"
+  },
+  {
+   "company": "lakepalace",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, year (read 21 Dec 2026 13:10 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 36.23,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610131003_The_Lake_Palace_Hotels_&_Motels_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 24.36 36.23"
+  },
+  {
+   "company": "lakepalace",
+   "measure": "rooms",
+   "label": "Room keys of the group (read 21 Dec 2026 13:10 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 224,
+   "unit": "rooms",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610131003_The_Lake_Palace_Hotels_&_Motels_Private_Limited.pdf",
+   "page": 4,
+   "quote": "The group has a total room key of 224 rooms as on March 31,"
+  },
+  {
+   "company": "lakepalace",
+   "measure": "lease_revenue",
+   "label": "Group revenue under the lease of The Lake Palace Hotel to IHCL, year (read 21 Dec 2026 13:10 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 45.61,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610131003_The_Lake_Palace_Hotels_&_Motels_Private_Limited.pdf",
+   "page": 2,
+   "quote": "increased to ₹45.61 crore in FY26 (PY: ₹36.01 crore)"
+  },
+  {
+   "company": "lakepalace",
+   "measure": "lease_revenue",
+   "label": "Group revenue under the lease of The Lake Palace Hotel to IHCL, year (read 21 Dec 2026 13:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 36.01,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610131003_The_Lake_Palace_Hotels_&_Motels_Private_Limited.pdf",
+   "page": 2,
+   "quote": "increased to ₹45.61 crore in FY26 (PY: ₹36.01 crore)"
+  },
+  {
+   "company": "akbar",
+   "measure": "offices_uae",
+   "label": "Offices in the UAE (read 21 Dec 2026 13:10 IST)",
+   "period": "27 Mar 2026",
+   "period_end": "2026-03-27",
+   "value": 17,
+   "unit": "offices",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "currently has 17 offices in the UAE"
+  },
+  {
+   "company": "akbar",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated, year (read 21 Dec 2026 13:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 375.81,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 307.56 375.81 266.36"
+  },
+  {
+   "company": "akbar",
+   "measure": "revenue",
+   "label": "Total operating income, consolidated, nine months (unaudited) (read 21 Dec 2026 13:10 IST)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 266.36,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 307.56 375.81 266.36"
+  },
+  {
+   "company": "akbar",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, year (read 21 Dec 2026 13:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 38.65,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 28.94 38.65 34.75"
+  },
+  {
+   "company": "akbar",
+   "measure": "branches",
+   "label": "Branches in India (read 21 Dec 2026 13:10 IST)",
+   "period": "27 Mar 2026",
+   "period_end": "2026-03-27",
+   "value": 100,
+   "unit": "branches (over)",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "has a wide network of over 100 branches"
+  },
+  {
+   "company": "akbar",
+   "measure": "air_ticket_share",
+   "label": "Commission on air tickets, share of revenue (over) (read 21 Dec 2026 13:10 IST)",
+   "period": "27 Mar 2026",
+   "period_end": "2026-03-27",
+   "value": 80,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "contributing to over 80% overall revenue"
+  },
+  {
+   "company": "sankalp",
+   "measure": "revenue",
+   "label": "Total operating income, year (provisional) (read 21 Dec 2026 13:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 176.04,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120441_Sankalp_Recreation_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 99.57 127.81 176.04"
+  },
+  {
+   "company": "sankalp",
+   "measure": "net_profit",
+   "label": "Profit after tax, year (provisional) (read 21 Dec 2026 13:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 18.58,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120441_Sankalp_Recreation_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 13.65 13.10 18.58"
+  },
+  {
+   "company": "sankalp",
+   "measure": "restaurants",
+   "label": "Restaurants operated (14 owned, 199 franchised) (read 21 Dec 2026 13:10 IST)",
+   "period": "25 Mar 2025",
+   "period_end": "2025-03-25",
+   "value": 213,
+   "unit": "restaurants",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120441_Sankalp_Recreation_Private_Limited.pdf",
+   "page": 1,
+   "quote": "As on March 25, 2025, SRPL operated 213"
+  }
+ ]
+}

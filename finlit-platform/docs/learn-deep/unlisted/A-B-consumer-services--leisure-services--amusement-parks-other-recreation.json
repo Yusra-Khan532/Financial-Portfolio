@@ -1,0 +1,58 @@
+{
+  "doc_id": "A-B-consumer-services--leisure-services--amusement-parks-other-recreation",
+  "checked_on": "2026-12-21",
+  "companies": [
+    {
+      "key": "mpipl",
+      "name": "Malpani Parks Indore Private Limited",
+      "cin": null,
+      "basic_industry": "Amusement Parks/ Other Recreation",
+      "ownership": ["subsidiary_of_listed_group"],
+      "parent": "Imagicaaworld Entertainment Limited (listed)",
+      "what": "Runs the Aqua Imagicaa water park near Indore, Madhya Pradesh; a wholly owned subsidiary of the listed Imagicaaworld Entertainment since 25 Feb 2025 (per Imagicaaworld's Annual Report 2025-26, Form AOC-1).",
+      "aliases": ["Malpani Parks Indore", "MPIPL", "Aqua Imagicaa Indore"],
+      "site": "imagicaaworld.com"
+    }
+  ],
+  "figures": [
+    {
+      "company": "mpipl",
+      "measure": "revenue",
+      "label": "Turnover, year, from Form AOC-1 in Imagicaaworld Entertainment's Annual Report 2025-26, printed page 210 (read 21 Dec 2026 20:30 IST)",
+      "period": "FY26",
+      "period_end": "2026-03-31",
+      "value": 1484.68,
+      "unit": "rupees lakh",
+      "source_kind": "annual_report",
+      "link": "https://www.imagicaaworld.com/investor-relations",
+      "page": 115,
+      "quote": "10. Turnover - 1,484.68 -"
+    },
+    {
+      "company": "mpipl",
+      "measure": "net_profit",
+      "label": "Profit after taxation, year, from Form AOC-1 in Imagicaaworld Entertainment's Annual Report 2025-26, printed page 210 (read 21 Dec 2026 20:30 IST)",
+      "period": "FY26",
+      "period_end": "2026-03-31",
+      "value": -1937.96,
+      "unit": "rupees lakh",
+      "source_kind": "annual_report",
+      "link": "https://www.imagicaaworld.com/investor-relations",
+      "page": 115,
+      "quote": "13. Profit after taxation 0.18 (1,937.96) (0.08)"
+    },
+    {
+      "company": "mpipl",
+      "measure": "total_assets",
+      "label": "Total assets, 31 Mar 2026, from Form AOC-1 in Imagicaaworld Entertainment's Annual Report 2025-26, printed page 210 (read 21 Dec 2026 20:30 IST)",
+      "period": "FY26",
+      "period_end": "2026-03-31",
+      "value": 17663.37,
+      "unit": "rupees lakh",
+      "source_kind": "annual_report",
+      "link": "https://www.imagicaaworld.com/investor-relations",
+      "page": 115,
+      "quote": "7. Total assets 0.16 17,663.37 220.26"
+    }
+  ]
+}

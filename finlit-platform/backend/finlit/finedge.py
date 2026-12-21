@@ -198,8 +198,13 @@ class _NoLock:
 
 
 class FinEdgeClient:
-    def __init__(self, settings: Optional[Settings] = None, transport: Optional[httpx.AsyncBaseTransport] = None, routed: bool = True):
+    def __init__(self, settings: Optional[Settings] = None, transport: Optional[httpx.AsyncBaseTransport] = None, routed: bool = True,
+                 sleep: Any = None, clock: Any = time.monotonic):
+        """`sleep` and `clock` are what the pacing (_wait_turn) and the retry backoff wait with and read the time from. Without `sleep` they wait
+        with asyncio.sleep, looked up at each wait exactly as before, and the clock is time.monotonic: that is the server. A test passes a recording
+        sleep that moves its own clock, so it checks the same waits without sitting through them (CI speed, 21 Dec 2026)."""
         self.settings = settings or get_settings()
+        self._sleep = sleep
         if transport is None and self.settings.finedge_mode == "fixtures":
             transport = fixture_transport()
         if transport is None and not self.settings.finedge_api_key and not getattr(self.settings, "data_platform_api_key", ""):
@@ -229,7 +234,7 @@ class FinEdgeClient:
         self.pace_max = PACE_MAX        # a time-bounded job lowers this (results: PACE_MAX_BOUNDED) so a throttled provider cannot stretch one call past the run's budget
         self.throttled = 0              # how many 429/503 answers this client has seen
         self._next_at = 0.0             # loop time before which the next call must not start
-        self._clock = time.monotonic
+        self._clock = clock
         # Set on the clients of the bulk jobs (not on the visitor lane): an async callable that is true while a visitor waits on a report. Every provider
         # account has one request limit, so while it is true each bulk call holds back (at most YIELD_MAX_S, so no job is stopped or pushed past its own
         # time limit) and the visitor's calls get the provider's answers first instead of "too many requests".
@@ -266,6 +271,9 @@ class FinEdgeClient:
         if self.pace:
             self.pace = 0.0 if self.pace * PACE_DECAY < 0.1 else self.pace * PACE_DECAY
 
+    async def _wait(self, seconds: float) -> None:
+        await (self._sleep or asyncio.sleep)(seconds)
+
     async def _wait_turn(self) -> None:
         """Takes the next call slot: immediately when the provider has not asked us to slow down, else `pace` seconds after the previous slot."""
         if not self.pace and self._next_at <= self._clock():
@@ -274,7 +282,7 @@ class FinEdgeClient:
         slot = max(now, self._next_at)
         self._next_at = slot + self.pace
         if slot > now:
-            await asyncio.sleep(slot - now)
+            await self._wait(slot - now)
 
     async def __aenter__(self):
         return self
@@ -401,7 +409,7 @@ class FinEdgeClient:
                     from .dataplatform import redact_secrets
                     raise FinEdgeError(path, response.status_code, redact_secrets(response.text[:400], self.settings.finedge_api_key)[:200], retry_after)
             delay = backoff_delay(attempt, retry_after)
-            await asyncio.sleep(delay if max_wait is None else min(delay, max_wait))
+            await self._wait(delay if max_wait is None else min(delay, max_wait))
         raise FinEdgeError(path, None, "exhausted retries")  # pragma: no cover
 
     async def get_raw(self, path: str, params: Optional[Dict[str, Any]] = None, timeout: float = 30) -> Tuple[int, bytes]:

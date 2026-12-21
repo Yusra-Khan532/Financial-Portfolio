@@ -1,0 +1,3323 @@
+{
+ "doc_id": "A-B-information-technology--it-hardware--computers-hardware-equipments",
+ "industry": "IT - Hardware",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T18:18:54+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Computers Hardware & Equipments",
+  "column": "basic_industry",
+  "value": "Computers Hardware & Equipments",
+  "industry": "IT - Hardware",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Computers%20Hardware%20%26%20Equipments answered 404"
+ },
+ "results_not_stored": [
+  {
+   "symbol": "507833",
+   "name": "Computer Point Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "517246",
+   "name": "Bcc Fuba India Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "517356",
+   "name": "Aci Infocom Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "544101",
+   "name": "Brisk Technovision Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "CEREBRAINT",
+   "name": "Cerebra Integrated Technologies Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "EPWINDIA",
+   "name": "EPW India Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "ESCONET",
+   "name": "Esconet Technologies Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "MARUSHIKA",
+   "name": "Marushika Technology Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "NEWJAISA",
+   "name": "Newjaisa Technologies Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-information-technology--it-hardware--computers-hardware-equipments",
+  "checked_on": "2026-12-21",
+  "companies": [],
+  "figures": [],
+  "totals": [
+   {
+    "measure": "gst_monitors_new",
+    "label": "GST on monitors and projectors not incorporating television reception apparatus (heading 8528), from 22 Sep 2025 (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 00:02 IST)",
+    "period": "22 Sep 2025",
+    "value": 18,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "( 28% to 18%)"
+   },
+   {
+    "measure": "gst_monitors_old",
+    "label": "GST on monitors and projectors before 22 Sep 2025 (GST Council, 56th meeting) (read 22 Dec 2026 00:02 IST)",
+    "period": "22 Sep 2025",
+    "value": 28,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "( 28% to 18%)"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 27,
+  "companies_100cr_plus": 16,
+  "total_value_cr": 21508,
+  "total_value_text": "21,508",
+  "top5_share_pct": 71.3,
+  "top10_share_pct": 91.6,
+  "median_pe": 19.6,
+  "median_pb": 3.9,
+  "median_roe": 13.5,
+  "median_roce": 16.5,
+  "median_operating_margin": 7.9,
+  "median_sales_cagr": 18.7,
+  "median_profit_cagr": 22.3,
+  "median_return_1y": -0.7,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 17.7,
+  "with_pe_ttm": 7,
+  "rose_1y": 7,
+  "fell_1y": 8,
+  "with_return_1y": 15,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 12,
+  "pe_stored_differs": [
+   {
+    "symbol": "EBGNG",
+    "pe_stored": 30.14,
+    "pe_ttm": 29.32,
+    "differs_pct": 2.8
+   },
+   {
+    "symbol": "RPTECH",
+    "pe_stored": 10.87,
+    "pe_ttm": 10.62,
+    "differs_pct": 2.4
+   },
+   {
+    "symbol": "IVALUE",
+    "pe_stored": 16.02,
+    "pe_ttm": 17.71,
+    "differs_pct": -9.5
+   },
+   {
+    "symbol": "SMARTLINK",
+    "pe_stored": 10.32,
+    "pe_ttm": 10.56,
+    "differs_pct": -2.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 11,
+   "revenue": [
+    5839.4,
+    5668.5,
+    6458.1,
+    6638.9,
+    7997.9
+   ],
+   "net_profit": [
+    176.5,
+    155.9,
+    213.6,
+    164.6,
+    205.1
+   ],
+   "revenue_text": [
+    "5,839",
+    "5,668",
+    "6,458",
+    "6,639",
+    "7,998"
+   ],
+   "net_profit_text": [
+    "176",
+    "156",
+    "214",
+    "165",
+    "205"
+   ],
+   "revenue_yoy_pct": 37.0,
+   "revenue_qoq_pct": 20.5,
+   "net_profit_yoy_pct": 16.2,
+   "net_profit_qoq_pct": 24.6,
+   "op_margin_pct": [
+    4.5,
+    4.8,
+    5.1,
+    4.2,
+    4.9
+   ]
+  },
+  "quarter_profit_grew": 5,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 4
+ },
+ "companies": [
+  {
+   "symbol": "EBGNG",
+   "isin": "INE18JU01028",
+   "name": "GNG Electronics Ltd",
+   "market_cap": 4870.0,
+   "pe": 30.14,
+   "pb": 5.88,
+   "roe": 19.5,
+   "roce": 26.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": 41.83,
+   "profit_cagr": 59.67,
+   "operating_margin": 11.56,
+   "return_1y": 52.13,
+   "ret_3m": -37.51,
+   "ret_6m": -3.73,
+   "pct_from_high": 44.97,
+   "sector": "Information Technology",
+   "market_cap_text": "4,870",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": 166.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.32,
+   "pe_stored_vs_ttm_pct": 2.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 22.6
+  },
+  {
+   "symbol": "RPTECH",
+   "isin": "INE0J1F01024",
+   "name": "Rashi Peripherals Ltd",
+   "market_cap": 4100.88,
+   "pe": 10.87,
+   "pb": 1.86,
+   "roe": 17.16,
+   "roce": 23.67,
+   "dividend_yield": 0.32,
+   "debt_to_equity": 0.88,
+   "sales_cagr": 18.68,
+   "profit_cagr": 31.05,
+   "operating_margin": 3.3,
+   "return_1y": 83.66,
+   "ret_3m": -20.43,
+   "ret_6m": -13.01,
+   "pct_from_high": 38.49,
+   "sector": "Information Technology",
+   "market_cap_text": "4,101",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": 386.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.62,
+   "pe_stored_vs_ttm_pct": 2.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 19.1
+  },
+  {
+   "symbol": "MOSCHIP",
+   "isin": "INE935B01025",
+   "name": "Moschip Technologies Ltd",
+   "market_cap": 3071.41,
+   "pe": null,
+   "pb": 7.66,
+   "roe": -3.88,
+   "roce": -1.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 40.95,
+   "profit_cagr": null,
+   "operating_margin": -0.03,
+   "return_1y": -18.24,
+   "ret_3m": -23.65,
+   "ret_6m": -25.51,
+   "pct_from_high": 38.45,
+   "sector": "Information Technology",
+   "market_cap_text": "3,071",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": -15.66,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.3
+  },
+  {
+   "symbol": "IVALUE",
+   "isin": "INE056801025",
+   "name": "Ivalue Infosolutions Ltd",
+   "market_cap": 1728.67,
+   "pe": 16.02,
+   "pb": 2.57,
+   "roe": 16.08,
+   "roce": 21.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 9.42,
+   "profit_cagr": 17.91,
+   "operating_margin": 16.08,
+   "return_1y": 7.93,
+   "ret_3m": 30.88,
+   "ret_6m": 9.79,
+   "pct_from_high": 3.92,
+   "sector": "Information Technology",
+   "market_cap_text": "1,729",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": 97.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.71,
+   "pe_stored_vs_ttm_pct": -9.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 8.0
+  },
+  {
+   "symbol": "NELCO",
+   "isin": "INE045B01015",
+   "name": "NELCO Ltd",
+   "market_cap": 1571.96,
+   "pe": 396.67,
+   "pb": 12.01,
+   "roe": 3.03,
+   "roce": 3.67,
+   "dividend_yield": 0.14,
+   "debt_to_equity": 1.88,
+   "sales_cagr": 6.28,
+   "profit_cagr": -23.12,
+   "operating_margin": 4.7,
+   "return_1y": -3.73,
+   "ret_3m": -31.75,
+   "ret_6m": -20.79,
+   "pct_from_high": 38.52,
+   "sector": "Computers Hardware & Equipments",
+   "market_cap_text": "1,572",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": 3.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 395.96,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.3
+  },
+  {
+   "symbol": "DLINKINDIA",
+   "isin": "INE250K01012",
+   "name": "D-Link (India) Ltd",
+   "market_cap": 1424.1,
+   "pe": 13.06,
+   "pb": 3.1,
+   "roe": 23.73,
+   "roce": 31.62,
+   "dividend_yield": 6.86,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 16.6,
+   "profit_cagr": 27.12,
+   "operating_margin": 8.47,
+   "return_1y": -0.68,
+   "ret_3m": -5.49,
+   "ret_6m": -22.77,
+   "pct_from_high": 26.93,
+   "sector": "Computers Hardware & Equipments",
+   "market_cap_text": "1,424",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": 110.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.93,
+   "pe_stored_vs_ttm_pct": 1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.6
+  },
+  {
+   "symbol": "CONTROLPR",
+   "isin": "INE663B01015",
+   "name": "Control Print Ltd",
+   "market_cap": 959.41,
+   "pe": 28.47,
+   "pb": 2.06,
+   "roe": 7.23,
+   "roce": 14.82,
+   "dividend_yield": 1.67,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 18.8,
+   "profit_cagr": 9.07,
+   "operating_margin": 13.75,
+   "return_1y": -13.78,
+   "ret_3m": 0.8,
+   "ret_6m": -3.4,
+   "pct_from_high": 17.94,
+   "sector": "Computers Hardware & Equipments",
+   "market_cap_text": "959",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": 34.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.19,
+   "pe_stored_vs_ttm_pct": 1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.5
+  },
+  {
+   "symbol": "521238",
+   "isin": "INE893C01032",
+   "name": "Bharat Global Developers Ltd",
+   "market_cap": 743.25,
+   "pe": null,
+   "pb": 3.91,
+   "roe": -0.06,
+   "roce": -0.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.43,
+   "sales_cagr": 287.2,
+   "profit_cagr": null,
+   "operating_margin": -502.77,
+   "return_1y": -52.81,
+   "ret_3m": -51.1,
+   "ret_6m": -27.72,
+   "pct_from_high": 54.96,
+   "sector": "Information Technology",
+   "market_cap_text": "743",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": -2.63,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.5
+  },
+  {
+   "symbol": "TVSELECT",
+   "isin": "INE236G01019",
+   "name": "TVS Electronics Ltd",
+   "market_cap": 668.06,
+   "pe": null,
+   "pb": 7.56,
+   "roe": -5.4,
+   "roce": 0.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.62,
+   "sales_cagr": 15.18,
+   "profit_cagr": 10.35,
+   "operating_margin": 0.35,
+   "return_1y": -25.5,
+   "ret_3m": -10.7,
+   "ret_6m": -25.49,
+   "pct_from_high": 34.68,
+   "sector": "Computers Hardware & Equipments",
+   "market_cap_text": "668",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": -4.77,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.1
+  },
+  {
+   "symbol": "517246",
+   "isin": "INE788D01016",
+   "name": "Bcc Fuba India Ltd",
+   "market_cap": 554.91,
+   "pe": 59.16,
+   "pb": 7.97,
+   "roe": 13.47,
+   "roce": 18.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 53.59,
+   "profit_cagr": 55.61,
+   "operating_margin": 17.46,
+   "return_1y": 84.76,
+   "ret_3m": 13.24,
+   "ret_6m": 81.72,
+   "pct_from_high": 16.11,
+   "sector": "Information Technology",
+   "market_cap_text": "555",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.6
+  },
+  {
+   "symbol": "ESCONET",
+   "isin": "INE0RQZ01017",
+   "name": "Esconet Technologies Ltd",
+   "market_cap": 406.44,
+   "pe": 16.84,
+   "pb": 4.36,
+   "roe": 25.91,
+   "roce": 35.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 55.1,
+   "profit_cagr": 26.61,
+   "operating_margin": 6.28,
+   "return_1y": 98.0,
+   "ret_3m": 18.73,
+   "ret_6m": 148.08,
+   "pct_from_high": 24.32,
+   "sector": "Information Technology",
+   "market_cap_text": "406",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "HCL-INSYS",
+   "isin": "INE236A01020",
+   "name": "HCL Infosystems Ltd",
+   "market_cap": 332.83,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 11.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -42.79,
+   "profit_cagr": -30.07,
+   "operating_margin": -88.04,
+   "return_1y": -25.42,
+   "ret_3m": -2.48,
+   "ret_6m": -18.58,
+   "pct_from_high": 34.14,
+   "sector": "Computers Hardware & Equipments",
+   "market_cap_text": "333",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": -54.54,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "EPWINDIA",
+   "isin": "INE1KEC01023",
+   "name": "EPW India Ltd",
+   "market_cap": 212.37,
+   "pe": 18.93,
+   "pb": 4.94,
+   "roe": 24.01,
+   "roce": 37.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.24,
+   "sales_cagr": 101.46,
+   "profit_cagr": 142.59,
+   "operating_margin": 15.97,
+   "return_1y": null,
+   "ret_3m": -23.53,
+   "ret_6m": 30.04,
+   "pct_from_high": 34.41,
+   "sector": "Information Technology",
+   "market_cap_text": "212",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "SMARTLINK",
+   "isin": "INE178C01020",
+   "name": "Smartlink Holdings Ltd",
+   "market_cap": 198.28,
+   "pe": 10.32,
+   "pb": 0.89,
+   "roe": 8.62,
+   "roce": 11.49,
+   "dividend_yield": 1.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 30.83,
+   "profit_cagr": 4.85,
+   "operating_margin": 8.11,
+   "return_1y": 53.04,
+   "ret_3m": -11.98,
+   "ret_6m": 15.85,
+   "pct_from_high": 24.97,
+   "sector": "Computers Hardware & Equipments",
+   "market_cap_text": "198",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": 18.77,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.56,
+   "pe_stored_vs_ttm_pct": -2.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "544177",
+   "isin": "INE0SCB01016",
+   "name": "Aztec Fluids & Machinery Ltd",
+   "market_cap": 137.36,
+   "pe": 20.32,
+   "pb": 2.74,
+   "roe": 13.48,
+   "roce": 19.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 9.17,
+   "profit_cagr": -1.98,
+   "operating_margin": 10.16,
+   "return_1y": -11.29,
+   "ret_3m": 8.6,
+   "ret_6m": 7.7,
+   "pct_from_high": 15.83,
+   "sector": "Information Technology",
+   "market_cap_text": "137",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "RICHA",
+   "isin": "INE0J1P01015",
+   "name": "Richa Info Systems Ltd",
+   "market_cap": 117.65,
+   "pe": 62.58,
+   "pb": 0.85,
+   "roe": 2.67,
+   "roce": 5.37,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 11.84,
+   "profit_cagr": 42.75,
+   "operating_margin": 7.65,
+   "return_1y": 8.96,
+   "ret_3m": null,
+   "ret_6m": -16.48,
+   "pct_from_high": 20.0,
+   "sector": "Information Technology",
+   "market_cap_text": "118",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "MARUSHIKA",
+   "isin": "INE0X7G01013",
+   "name": "Marushika Technology Ltd",
+   "market_cap": 92.87,
+   "pe": 8.61,
+   "pb": 1.97,
+   "roe": 18.93,
+   "roce": 30.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 38.35,
+   "profit_cagr": 68.83,
+   "operating_margin": 12.82,
+   "return_1y": null,
+   "ret_3m": -7.56,
+   "ret_6m": 34.06,
+   "pct_from_high": 21.13,
+   "sector": "Information Technology",
+   "market_cap_text": "93",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "SLONE",
+   "isin": "INE0SMA01017",
+   "name": "Slone Infosystems Ltd",
+   "market_cap": 79.04,
+   "pe": 7.07,
+   "pb": 1.48,
+   "roe": 20.9,
+   "roce": 30.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 98.6,
+   "profit_cagr": 129.03,
+   "operating_margin": 4.91,
+   "return_1y": -42.31,
+   "ret_3m": -9.96,
+   "ret_6m": 29.2,
+   "pct_from_high": 47.07,
+   "sector": "Information Technology",
+   "market_cap_text": "79",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "NEWJAISA",
+   "isin": "INE0PW501021",
+   "name": "Newjaisa Technologies Ltd",
+   "market_cap": 63.5,
+   "pe": null,
+   "pb": 0.81,
+   "roe": -19.58,
+   "roce": -21.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.18,
+   "sales_cagr": -4.64,
+   "profit_cagr": null,
+   "operating_margin": -38.5,
+   "return_1y": -45.59,
+   "ret_3m": -4.51,
+   "ret_6m": -5.57,
+   "pct_from_high": 44.18,
+   "sector": "Information Technology",
+   "market_cap_text": "64",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "517393",
+   "isin": "INE043B01028",
+   "name": "Reganto Enterprises Ltd",
+   "market_cap": 50.18,
+   "pe": 13.73,
+   "pb": 0.54,
+   "roe": 3.91,
+   "roce": 6.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 69.39,
+   "profit_cagr": 22.27,
+   "operating_margin": 3.96,
+   "return_1y": -75.84,
+   "ret_3m": -7.81,
+   "ret_6m": -50.35,
+   "pct_from_high": 77.01,
+   "sector": "Information Technology",
+   "market_cap_text": "50",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": 3.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.35,
+   "pe_stored_vs_ttm_pct": 2.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "517356",
+   "isin": "INE167B01025",
+   "name": "Aci Infocom Ltd",
+   "market_cap": 42.46,
+   "pe": null,
+   "pb": 2.27,
+   "roe": -14.58,
+   "roce": -11.89,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 60.95,
+   "profit_cagr": null,
+   "operating_margin": -56.27,
+   "return_1y": 92.0,
+   "ret_3m": 8.68,
+   "ret_6m": 140.0,
+   "pct_from_high": 0.0,
+   "sector": "Information Technology",
+   "market_cap_text": "42",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "CEREBRAINT",
+   "isin": "INE345B01019",
+   "name": "Cerebra Integrated Technologies Ltd",
+   "market_cap": 20.36,
+   "pe": null,
+   "pb": 0.33,
+   "roe": -128.41,
+   "roce": -134.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.77,
+   "sales_cagr": -38.91,
+   "profit_cagr": null,
+   "operating_margin": -2588.95,
+   "return_1y": -75.04,
+   "ret_3m": -41.26,
+   "ret_6m": -54.84,
+   "pct_from_high": 76.34,
+   "sector": "Computers Hardware & Equipments",
+   "market_cap_text": "20",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "512175",
+   "isin": "INE685D01022",
+   "name": "Vama Industries Ltd",
+   "market_cap": 18.92,
+   "pe": null,
+   "pb": 1.28,
+   "roe": -16.86,
+   "roce": -11.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.14,
+   "sales_cagr": -12.95,
+   "profit_cagr": null,
+   "operating_margin": -14.54,
+   "return_1y": -21.74,
+   "ret_3m": 0.29,
+   "ret_6m": -11.4,
+   "pct_from_high": 31.95,
+   "sector": "Information Technology",
+   "market_cap_text": "19",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": -2.36,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544101",
+   "isin": "INE0Q6L01014",
+   "name": "Brisk Technovision Ltd",
+   "market_cap": 18.0,
+   "pe": 14.52,
+   "pb": 3.09,
+   "roe": 21.3,
+   "roce": 29.1,
+   "dividend_yield": 6.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 17.76,
+   "profit_cagr": -18.0,
+   "operating_margin": 5.14,
+   "return_1y": null,
+   "ret_3m": 43.44,
+   "ret_6m": 32.91,
+   "pct_from_high": 16.67,
+   "sector": "Information Technology",
+   "market_cap_text": "18",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "507833",
+   "isin": "INE607B01012",
+   "name": "Computer Point Ltd",
+   "market_cap": 9.12,
+   "pe": 33.22,
+   "pb": 0.27,
+   "roe": 0.85,
+   "roce": 0.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 166.33,
+   "profit_cagr": 20.94,
+   "operating_margin": 19.81,
+   "return_1y": -32.9,
+   "ret_3m": -6.38,
+   "ret_6m": -23.76,
+   "pct_from_high": 44.73,
+   "sector": "Information Technology",
+   "market_cap_text": "9",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "COMPINFO",
+   "isin": null,
+   "name": "Compuage Infocom Ltd",
+   "market_cap": 8.06,
+   "pe": 0.24,
+   "pb": 0.03,
+   "roe": 12.83,
+   "roce": 40.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.91,
+   "sales_cagr": 0.81,
+   "profit_cagr": 7.15,
+   "operating_margin": 2.68,
+   "return_1y": -55.66,
+   "ret_3m": -9.62,
+   "ret_6m": -32.37,
+   "pct_from_high": 48.35,
+   "sector": "Computers Hardware & Equipments",
+   "market_cap_text": "8",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "536672",
+   "isin": "INE962O01014",
+   "name": "Vcu Data Management Ltd",
+   "market_cap": 7.99,
+   "pe": null,
+   "pb": 0.26,
+   "roe": -0.2,
+   "roce": -0.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -32.24,
+   "profit_cagr": null,
+   "operating_margin": -5.64,
+   "return_1y": -9.37,
+   "ret_3m": -29.25,
+   "ret_6m": -38.81,
+   "pct_from_high": 43.47,
+   "sector": "Information Technology",
+   "market_cap_text": "8",
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Hardware",
+   "nse_industry": "IT - Hardware",
+   "basic_industry": "Computers Hardware & Equipments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "EBGNG",
+   "name": "GNG Electronics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    439.9,
+    487.2,
+    651.6,
+    412.5,
+    624.8
+   ],
+   "operating_profit": [
+    46.5,
+    54.0,
+    63.4,
+    49.4,
+    93.1
+   ],
+   "net_profit": [
+    32.7,
+    38.7,
+    42.1,
+    28.9,
+    56.4
+   ],
+   "other_income": [
+    0.2,
+    0.6,
+    0.6,
+    3.5,
+    0.8
+   ],
+   "total_income": [
+    440.2,
+    487.8,
+    652.3,
+    416.0,
+    625.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 42.0,
+   "revenue_qoq_pct": 51.5,
+   "net_profit_yoy_pct": 72.5,
+   "op_margin_pct": [
+    10.6,
+    11.1,
+    9.7,
+    12.0,
+    14.9
+   ],
+   "revenue_text": [
+    "440",
+    "487",
+    "652",
+    "412",
+    "625"
+   ],
+   "net_profit_text": [
+    "33",
+    "39",
+    "42",
+    "29",
+    "56"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "1",
+    "4",
+    "1"
+   ],
+   "total_income_text": [
+    "440",
+    "488",
+    "652",
+    "416",
+    "626"
+   ],
+   "total_income_yoy_pct": 42.1,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    663,
+    1144,
+    1420,
+    1891
+   ],
+   "net_profit_yearly": [
+    32,
+    52,
+    69,
+    132
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    196
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    10.4
+   ],
+   "ttm_net_profit": 166.12,
+   "pe_ttm": 29.32
+  },
+  {
+   "symbol": "RPTECH",
+   "name": "Rashi Peripherals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4155.4,
+    4030.4,
+    4489.4,
+    5101.9,
+    6185.1
+   ],
+   "operating_profit": [
+    103.7,
+    118.9,
+    132.6,
+    155.3,
+    220.1
+   ],
+   "net_profit": [
+    58.5,
+    73.5,
+    84.2,
+    102.8,
+    125.5
+   ],
+   "other_income": [
+    4.5,
+    12.1,
+    16.1,
+    17.4,
+    14.4
+   ],
+   "total_income": [
+    4159.9,
+    4042.5,
+    4505.4,
+    5119.2,
+    6199.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 48.8,
+   "revenue_qoq_pct": 21.2,
+   "net_profit_yoy_pct": 114.4,
+   "op_margin_pct": [
+    2.5,
+    3.0,
+    3.0,
+    3.0,
+    3.6
+   ],
+   "revenue_text": [
+    "4,155",
+    "4,030",
+    "4,489",
+    "5,102",
+    "6,185"
+   ],
+   "net_profit_text": [
+    "59",
+    "74",
+    "84",
+    "103",
+    "125"
+   ],
+   "other_income_text": [
+    "4",
+    "12",
+    "16",
+    "17",
+    "14"
+   ],
+   "total_income_text": [
+    "4,160",
+    "4,043",
+    "4,505",
+    "5,119",
+    "6,200"
+   ],
+   "total_income_yoy_pct": 49.0,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    9469,
+    11095,
+    13773,
+    15827
+   ],
+   "net_profit_yearly": [
+    123,
+    141,
+    208,
+    278
+   ],
+   "operating_profit_yearly": [
+    null,
+    293,
+    300,
+    459
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    2.6,
+    2.2,
+    2.9
+   ],
+   "ttm_net_profit": 386.0,
+   "pe_ttm": 10.62
+  },
+  {
+   "symbol": "MOSCHIP",
+   "name": "Moschip Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    146.9,
+    149.4,
+    153.2,
+    116.2,
+    119.1
+   ],
+   "operating_profit": [
+    16.8,
+    15.1,
+    11.1,
+    9.6,
+    -19.7
+   ],
+   "net_profit": [
+    12.2,
+    4.3,
+    8.0,
+    2.5,
+    -30.4
+   ],
+   "other_income": [
+    1.4,
+    1.3,
+    2.3,
+    2.2,
+    0.8
+   ],
+   "total_income": [
+    148.4,
+    150.7,
+    155.6,
+    118.5,
+    119.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -19.0,
+   "revenue_qoq_pct": 2.5,
+   "net_profit_yoy_pct": -350.2,
+   "op_margin_pct": [
+    11.4,
+    10.1,
+    7.3,
+    8.2,
+    -16.5
+   ],
+   "revenue_text": [
+    "147",
+    "149",
+    "153",
+    "116",
+    "119"
+   ],
+   "net_profit_text": [
+    "12",
+    "4",
+    "8",
+    "2",
+    "−30"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "148",
+    "151",
+    "156",
+    "118",
+    "120"
+   ],
+   "total_income_yoy_pct": -19.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    148,
+    198,
+    294,
+    467,
+    585
+   ],
+   "net_profit_yearly": [
+    6,
+    6,
+    10,
+    33,
+    35
+   ],
+   "operating_profit_yearly": [
+    23,
+    26,
+    34,
+    56,
+    60
+   ],
+   "op_margin_yearly_pct": [
+    15.6,
+    13.3,
+    11.7,
+    12.0,
+    10.2
+   ],
+   "revenue_cagr_4y_pct": 41.1,
+   "ttm_net_profit": -15.66,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "IVALUE",
+   "name": "Ivalue Infosolutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    329.4,
+    225.7,
+    272.6,
+    179.7,
+    192.0
+   ],
+   "operating_profit": [
+    41.1,
+    28.7,
+    54.5,
+    17.4,
+    27.9
+   ],
+   "net_profit": [
+    29.6,
+    15.7,
+    42.5,
+    15.8,
+    23.6
+   ],
+   "other_income": [
+    4.2,
+    2.0,
+    6.0,
+    6.6,
+    7.0
+   ],
+   "total_income": [
+    333.6,
+    227.7,
+    278.6,
+    186.3,
+    199.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -41.7,
+   "revenue_qoq_pct": 6.8,
+   "net_profit_yoy_pct": -20.4,
+   "op_margin_pct": [
+    12.5,
+    12.7,
+    20.0,
+    9.7,
+    14.5
+   ],
+   "revenue_text": [
+    "329",
+    "226",
+    "273",
+    "180",
+    "192"
+   ],
+   "net_profit_text": [
+    "30",
+    "16",
+    "43",
+    "16",
+    "24"
+   ],
+   "other_income_text": [
+    "4",
+    "2",
+    "6",
+    "7",
+    "7"
+   ],
+   "total_income_text": [
+    "334",
+    "228",
+    "279",
+    "186",
+    "199"
+   ],
+   "total_income_yoy_pct": -40.3,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    806,
+    795,
+    942,
+    1056
+   ],
+   "net_profit_yearly": [
+    60,
+    71,
+    85,
+    98
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    134
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    12.7
+   ],
+   "ttm_net_profit": 97.63,
+   "pe_ttm": 17.71
+  },
+  {
+   "symbol": "NELCO",
+   "name": "NELCO Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    74.3,
+    78.3,
+    79.2,
+    80.0,
+    78.1
+   ],
+   "operating_profit": [
+    7.5,
+    7.8,
+    5.5,
+    8.3,
+    9.1
+   ],
+   "net_profit": [
+    1.6,
+    -1.2,
+    1.1,
+    2.3,
+    1.7
+   ],
+   "other_income": [
+    1.3,
+    0.6,
+    1.9,
+    0.1,
+    2.5
+   ],
+   "total_income": [
+    75.6,
+    78.9,
+    81.1,
+    80.2,
+    80.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.1,
+   "revenue_qoq_pct": -2.4,
+   "net_profit_yoy_pct": 6.8,
+   "op_margin_pct": [
+    10.0,
+    10.0,
+    7.0,
+    10.4,
+    11.7
+   ],
+   "revenue_text": [
+    "74",
+    "78",
+    "79",
+    "80",
+    "78"
+   ],
+   "net_profit_text": [
+    "2",
+    "−1",
+    "1",
+    "2",
+    "2"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "0",
+    "3"
+   ],
+   "total_income_text": [
+    "76",
+    "79",
+    "81",
+    "80",
+    "81"
+   ],
+   "total_income_yoy_pct": 6.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    260,
+    313,
+    320,
+    305,
+    307
+   ],
+   "net_profit_yearly": [
+    16,
+    20,
+    24,
+    10,
+    3
+   ],
+   "operating_profit_yearly": [
+    51,
+    61,
+    59,
+    42,
+    29
+   ],
+   "op_margin_yearly_pct": [
+    19.4,
+    19.4,
+    18.5,
+    13.8,
+    9.3
+   ],
+   "revenue_cagr_4y_pct": 4.2,
+   "ttm_net_profit": 3.97,
+   "pe_ttm": 395.96
+  },
+  {
+   "symbol": "DLINKINDIA",
+   "name": "D-Link (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    376.6,
+    395.2,
+    443.7,
+    457.0,
+    452.4
+   ],
+   "operating_profit": [
+    33.0,
+    34.5,
+    35.0,
+    34.8,
+    37.0
+   ],
+   "net_profit": [
+    25.4,
+    26.7,
+    27.6,
+    27.6,
+    28.2
+   ],
+   "other_income": [
+    3.6,
+    3.6,
+    3.9,
+    4.7,
+    3.3
+   ],
+   "total_income": [
+    380.2,
+    398.9,
+    447.6,
+    461.7,
+    455.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.1,
+   "revenue_qoq_pct": -1.0,
+   "net_profit_yoy_pct": 11.3,
+   "op_margin_pct": [
+    8.8,
+    8.7,
+    7.9,
+    7.6,
+    8.2
+   ],
+   "revenue_text": [
+    "377",
+    "395",
+    "444",
+    "457",
+    "452"
+   ],
+   "net_profit_text": [
+    "25",
+    "27",
+    "28",
+    "28",
+    "28"
+   ],
+   "other_income_text": [
+    "4",
+    "4",
+    "4",
+    "5",
+    "3"
+   ],
+   "total_income_text": [
+    "380",
+    "399",
+    "448",
+    "462",
+    "456"
+   ],
+   "total_income_yoy_pct": 19.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    918,
+    1181,
+    1236,
+    1384,
+    1566
+   ],
+   "net_profit_yearly": [
+    42,
+    86,
+    93,
+    104,
+    104
+   ],
+   "operating_profit_yearly": [
+    56,
+    115,
+    117,
+    127,
+    132
+   ],
+   "op_margin_yearly_pct": [
+    6.1,
+    9.7,
+    9.5,
+    9.2,
+    8.4
+   ],
+   "revenue_cagr_4y_pct": 14.3,
+   "ttm_net_profit": 110.16,
+   "pe_ttm": 12.93
+  },
+  {
+   "symbol": "CONTROLPR",
+   "name": "Control Print Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    112.0,
+    118.8,
+    139.9,
+    115.6,
+    144.2
+   ],
+   "operating_profit": [
+    25.9,
+    17.8,
+    26.3,
+    15.3,
+    28.7
+   ],
+   "net_profit": [
+    18.7,
+    5.3,
+    11.7,
+    3.9,
+    13.1
+   ],
+   "other_income": [
+    1.0,
+    0.2,
+    0.8,
+    0.2,
+    1.7
+   ],
+   "total_income": [
+    113.0,
+    119.0,
+    140.6,
+    115.7,
+    145.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.8,
+   "revenue_qoq_pct": 24.8,
+   "net_profit_yoy_pct": -29.8,
+   "op_margin_pct": [
+    23.2,
+    15.0,
+    18.8,
+    13.2,
+    19.9
+   ],
+   "revenue_text": [
+    "112",
+    "119",
+    "140",
+    "116",
+    "144"
+   ],
+   "net_profit_text": [
+    "19",
+    "5",
+    "12",
+    "4",
+    "13"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "2"
+   ],
+   "total_income_text": [
+    "113",
+    "119",
+    "141",
+    "116",
+    "146"
+   ],
+   "total_income_yoy_pct": 29.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    256,
+    304,
+    359,
+    425,
+    482
+   ],
+   "net_profit_yearly": [
+    40,
+    53,
+    55,
+    101,
+    45
+   ],
+   "operating_profit_yearly": [
+    59,
+    76,
+    86,
+    80,
+    89
+   ],
+   "op_margin_yearly_pct": [
+    23.2,
+    25.0,
+    23.9,
+    18.8,
+    18.4
+   ],
+   "revenue_cagr_4y_pct": 17.1,
+   "ttm_net_profit": 34.03,
+   "pe_ttm": 28.19
+  },
+  {
+   "symbol": "521238",
+   "name": "Bharat Global Developers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    19.9,
+    6.2,
+    null,
+    0.6,
+    null
+   ],
+   "operating_profit": [
+    0.9,
+    0.3,
+    -0.4,
+    -1.8,
+    -1.1
+   ],
+   "net_profit": [
+    1.4,
+    0.2,
+    -0.4,
+    -1.3,
+    -1.1
+   ],
+   "other_income": [
+    1.1,
+    0.0,
+    0.0,
+    0.6,
+    0.0
+   ],
+   "total_income": [
+    21.0,
+    6.2,
+    0.0,
+    0.6,
+    0.0
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": -178.3,
+   "op_margin_pct": [
+    4.4,
+    4.2,
+    null,
+    -328.6,
+    null
+   ],
+   "revenue_text": [
+    "20",
+    "6",
+    null,
+    "1",
+    null
+   ],
+   "net_profit_text": [
+    "1",
+    "0",
+    "−0",
+    "−1",
+    "−1"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "21",
+    "6",
+    "0",
+    "1",
+    "0"
+   ],
+   "total_income_yoy_pct": -100.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    26,
+    669,
+    26
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    3,
+    16,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    5,
+    7,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -100.0,
+    -100.0,
+    18.1,
+    1.1,
+    -4.1
+   ],
+   "revenue_cagr_4y_pct": 405.5,
+   "ttm_net_profit": -2.63,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "TVSELECT",
+   "name": "TVS Electronics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    127.5,
+    113.6,
+    117.4,
+    106.0,
+    116.2
+   ],
+   "operating_profit": [
+    4.8,
+    6.5,
+    7.0,
+    -2.4,
+    3.4
+   ],
+   "net_profit": [
+    1.6,
+    0.4,
+    2.9,
+    -6.6,
+    -1.4
+   ],
+   "other_income": [
+    1.8,
+    0.2,
+    2.1,
+    0.6,
+    0.4
+   ],
+   "total_income": [
+    129.3,
+    113.8,
+    119.5,
+    106.6,
+    116.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -8.9,
+   "revenue_qoq_pct": 9.5,
+   "net_profit_yoy_pct": -191.0,
+   "op_margin_pct": [
+    3.7,
+    5.7,
+    6.0,
+    -2.3,
+    3.0
+   ],
+   "revenue_text": [
+    "128",
+    "114",
+    "117",
+    "106",
+    "116"
+   ],
+   "net_profit_text": [
+    "2",
+    "0",
+    "3",
+    "−7",
+    "−1"
+   ],
+   "other_income_text": [
+    "2",
+    "0",
+    "2",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "129",
+    "114",
+    "119",
+    "107",
+    "117"
+   ],
+   "total_income_yoy_pct": -9.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    308,
+    353,
+    366,
+    430,
+    455
+   ],
+   "net_profit_yearly": [
+    15,
+    10,
+    0,
+    -4,
+    1
+   ],
+   "operating_profit_yearly": [
+    26,
+    20,
+    10,
+    11,
+    20
+   ],
+   "op_margin_yearly_pct": [
+    8.6,
+    5.6,
+    2.6,
+    2.7,
+    4.3
+   ],
+   "revenue_cagr_4y_pct": 10.3,
+   "ttm_net_profit": -4.77,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "517246",
+   "name": "Bcc Fuba India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ESCONET",
+   "name": "Esconet Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "HCL-INSYS",
+   "name": "HCL Infosystems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5.1,
+    4.2,
+    5.3,
+    4.2,
+    4.1
+   ],
+   "operating_profit": [
+    -17.4,
+    -14.9,
+    -16.8,
+    -13.7,
+    -11.4
+   ],
+   "net_profit": [
+    -5.5,
+    -9.8,
+    -13.2,
+    -16.7,
+    -14.9
+   ],
+   "other_income": [
+    12.0,
+    7.4,
+    7.8,
+    3.7,
+    3.2
+   ],
+   "total_income": [
+    17.1,
+    11.6,
+    13.1,
+    7.9,
+    7.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -18.5,
+   "revenue_qoq_pct": -1.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -343.4,
+    -352.4,
+    -318.7,
+    -328.0,
+    -277.0
+   ],
+   "revenue_text": [
+    "5",
+    "4",
+    "5",
+    "4",
+    "4"
+   ],
+   "net_profit_text": [
+    "−6",
+    "−10",
+    "−13",
+    "−17",
+    "−15"
+   ],
+   "other_income_text": [
+    "12",
+    "7",
+    "8",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "17",
+    "12",
+    "13",
+    "8",
+    "7"
+   ],
+   "total_income_yoy_pct": -57.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    69,
+    31,
+    32,
+    25,
+    22
+   ],
+   "net_profit_yearly": [
+    25,
+    -39,
+    -16,
+    -21,
+    -33
+   ],
+   "operating_profit_yearly": [
+    -102,
+    -73,
+    -57,
+    -52,
+    -59
+   ],
+   "op_margin_yearly_pct": [
+    -147.1,
+    -233.9,
+    -176.2,
+    -210.4,
+    -274.0
+   ],
+   "revenue_cagr_4y_pct": -25.3,
+   "ttm_net_profit": -54.54,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "EPWINDIA",
+   "name": "EPW India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SMARTLINK",
+   "name": "Smartlink Holdings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    70.3,
+    62.7,
+    99.3,
+    65.3,
+    80.4
+   ],
+   "operating_profit": [
+    1.6,
+    1.1,
+    8.7,
+    4.6,
+    4.2
+   ],
+   "net_profit": [
+    1.9,
+    2.2,
+    6.9,
+    5.6,
+    4.0
+   ],
+   "other_income": [
+    2.3,
+    3.1,
+    1.9,
+    4.1,
+    2.5
+   ],
+   "total_income": [
+    72.6,
+    65.8,
+    101.2,
+    69.4,
+    82.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.4,
+   "revenue_qoq_pct": 23.1,
+   "net_profit_yoy_pct": 117.7,
+   "op_margin_pct": [
+    2.2,
+    1.8,
+    8.7,
+    7.1,
+    5.3
+   ],
+   "revenue_text": [
+    "70",
+    "63",
+    "99",
+    "65",
+    "80"
+   ],
+   "net_profit_text": [
+    "2",
+    "2",
+    "7",
+    "6",
+    "4"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "2",
+    "4",
+    "2"
+   ],
+   "total_income_text": [
+    "73",
+    "66",
+    "101",
+    "69",
+    "83"
+   ],
+   "total_income_yoy_pct": 14.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    80,
+    163,
+    209,
+    215,
+    269
+   ],
+   "net_profit_yearly": [
+    10,
+    19,
+    7,
+    7,
+    13
+   ],
+   "operating_profit_yearly": [
+    10,
+    5,
+    14,
+    -1,
+    12
+   ],
+   "op_margin_yearly_pct": [
+    12.0,
+    3.2,
+    6.5,
+    -0.6,
+    4.4
+   ],
+   "revenue_cagr_4y_pct": 35.7,
+   "ttm_net_profit": 18.77,
+   "pe_ttm": 10.56
+  },
+  {
+   "symbol": "544177",
+   "name": "Aztec Fluids & Machinery Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    88,
+    97
+   ],
+   "net_profit_yearly": [
+    8,
+    7
+   ],
+   "operating_profit_yearly": [
+    10,
+    13
+   ],
+   "op_margin_yearly_pct": [
+    11.2,
+    13.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RICHA",
+   "name": "Richa Info Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2021",
+    "Jun 2021",
+    "Dec 2021",
+    "Mar 2022"
+   ],
+   "revenue": [
+    16.5,
+    4.1,
+    9.2,
+    23.1
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    0.6,
+    0.2,
+    0.3,
+    0.8
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    128,
+    143
+   ],
+   "net_profit_yearly": [
+    5,
+    7
+   ],
+   "operating_profit_yearly": [
+    8,
+    11
+   ],
+   "op_margin_yearly_pct": [
+    6.3,
+    7.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MARUSHIKA",
+   "name": "Marushika Technology Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SLONE",
+   "name": "Slone Infosystems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    31,
+    61,
+    211,
+    241
+   ],
+   "net_profit_yearly": [
+    1,
+    4,
+    7,
+    9
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    12,
+    17
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    5.9,
+    6.9
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NEWJAISA",
+   "name": "Newjaisa Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "517393",
+   "name": "Reganto Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    null,
+    49.3,
+    95.9,
+    4.0,
+    15.1
+   ],
+   "operating_profit": [
+    -0.3,
+    4.0,
+    4.7,
+    -1.9,
+    -1.1
+   ],
+   "net_profit": [
+    -0.3,
+    2.6,
+    4.1,
+    -1.9,
+    -1.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.8,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    49.3,
+    96.7,
+    4.0,
+    15.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": 273.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    null,
+    8.1,
+    4.9,
+    -47.3,
+    -7.0
+   ],
+   "revenue_text": [
+    null,
+    "49",
+    "96",
+    "4",
+    "15"
+   ],
+   "net_profit_text": [
+    "−0",
+    "3",
+    "4",
+    "−2",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "49",
+    "97",
+    "4",
+    "15"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    17,
+    174,
+    610,
+    222
+   ],
+   "net_profit_yearly": [
+    -3,
+    -2,
+    17,
+    48,
+    11
+   ],
+   "operating_profit_yearly": [
+    -1,
+    0,
+    17,
+    48,
+    14
+   ],
+   "op_margin_yearly_pct": [
+    -10.3,
+    0.6,
+    9.6,
+    7.9,
+    6.4
+   ],
+   "revenue_cagr_4y_pct": 105.7,
+   "ttm_net_profit": 3.76,
+   "pe_ttm": 13.35
+  },
+  {
+   "symbol": "517356",
+   "name": "Aci Infocom Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CEREBRAINT",
+   "name": "Cerebra Integrated Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "512175",
+   "name": "Vama Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.0,
+    3.0,
+    6.5,
+    0.5,
+    1.5
+   ],
+   "operating_profit": [
+    -0.3,
+    0.2,
+    0.1,
+    -1.3,
+    -0.6
+   ],
+   "net_profit": [
+    -0.2,
+    0.1,
+    -0.2,
+    -1.5,
+    -0.7
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    2.0,
+    3.1,
+    6.7,
+    0.5,
+    1.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -24.2,
+   "revenue_qoq_pct": 233.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -14.1,
+    7.0,
+    1.1,
+    -293.3,
+    -39.3
+   ],
+   "revenue_text": [
+    "2",
+    "3",
+    "7",
+    "0",
+    "2"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "−0",
+    "−2",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "3",
+    "7",
+    "0",
+    "2"
+   ],
+   "total_income_yoy_pct": -23.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16,
+    13,
+    6,
+    64,
+    13
+   ],
+   "net_profit_yearly": [
+    0,
+    -1,
+    -4,
+    2,
+    -2
+   ],
+   "operating_profit_yearly": [
+    1,
+    -1,
+    -3,
+    2,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    7.6,
+    -10.1,
+    -59.0,
+    2.8,
+    -7.4
+   ],
+   "revenue_cagr_4y_pct": -5.5,
+   "ttm_net_profit": -2.36,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544101",
+   "name": "Brisk Technovision Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "507833",
+   "name": "Computer Point Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "27 listed companies, worth ₹0.20 lakh Cr. Revenue rose 37% in Jul–Sep 2026 and profit +50.0%; the median stock trades at 13.0× earnings and is down 10% in a year.",
+     "text": "Companies 27 10 with full data Total market value ₹19,550 Cr Largest 5 hold 82% · 11 Dec 2026 Net profit, Jul–Sep 2026 +50.0% 7 companies, on a year earlier Median P/E i 13.0× Companies with a profit Median 1-year move −9.8% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Distributors and refurbishers grew fast; chip designer MosChip's revenue fell.",
+     "text": "Jul–Sep Rashi Peripherals revenue +48.8%, profit +114.4%; GNG Electronics profit +72.5%; MosChip revenue −19.0% (FinLit)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that distribute computers and devices, refurbish laptops, design chips and provide satellite networks.",
+     "text": "Rashi Peripherals distributes IT products on thin margins i ; GNG Electronics refurbishes laptops; MosChip designs chips for clients; Nelco provides satellite communication (Tata group). Who does what Company What it does GNG Electronics Laptop refurbishing (GNG Electronics) Rashi Peripherals IT product distribution (Rashi Peripherals) Moschip Technologies Chip design services NELCO Satellite communication (Tata group) D-Link (India) Networking products Ivalue Infosolutions IT security distribution"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 82% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Distribution and refurbishing GNG Electronics , Rashi Peripherals , Ivalue Infosolutions ₹0.11 lakh Cr +42.2% ₹205 Cr +70.1% Chip design and networks Moschip Technologies , NELCO , Smartlink Holdings ₹0.05 lakh Cr −4.8% Loss ₹25 Cr +66.1% Others D-Link (India) , Control Print ₹0.02 lakh Cr +22.1% ₹41 Cr −6.1% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Revenue rose 37% in Jul–Sep 2026; distributors grew fastest.",
+     "text": "Measure Latest Period What it tells you Rashi Peripherals revenue +48.8% Jul–Sep 2026 Device demand IIP capital goods +22.5% Oct 2026 Equipment output Sources: FinLit; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Distributors earn thin margins on volume; chip designers earn on projects.",
+     "text": "Volumes. PCs and devices. Margins. Thin for distributors. Projects. Chip design services."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a company here",
+     "lead": "Read revenue and working capital for distributors, project wins for designers.",
+     "text": "Check What it tells you Revenue growth Demand Working capital Inventory Margins Pricing Median P/E here is 13.0×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 10 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 31.9% below its high and moved −9.3% in three months.",
+     "text": "Above 50-day average i 2 of 10 11 Dec 2026 Within 10% of 52-week high 0 of 10 11 Dec 2026 Median from 52-week high −31.9% Latest price Median 3-month move −9.3% Weekly closes Value-weighted 3 months −17.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can device demand stay strong? Distributors grew fast, but margins are thin.",
+     "text": "Supporting Pressuring Device upgrades Thin margins Refurbished laptops Imports Chip design Lumpy projects What would answer it: Oct–Dec growth."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 10 companies that reported, revenue rose 37.0% and net profit rose 50.0%. Profit grew at 5 of 10; the median company's sales grew 9.8%.",
+     "text": "Companies reported 10 of 10 Jul–Sep 2026 Revenue +37.0% ₹7,996 Cr combined Net profit +50.0% ₹253 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY GNG Electronics ₹625 Cr +42.0% – 14.9% ₹56 Cr +72.5% Rashi Peripherals ₹6,185 Cr +48.8% – 3.6% ₹125 Cr +114.4% Moschip Technologies ₹119 Cr −19.0% – -16.5% ₹−30 Cr Loss NELCO ₹78 Cr +5.1% – 11.7% ₹2 Cr +6.8% D-Link (India) ₹452 Cr +20.1% – 8.2% ₹28 Cr +11.3% Ivalue Infosolutions ₹192 Cr −41.7% – 14.5% ₹24 Cr −20.4% Control Print ₹144 Cr +28.8% – 19.9% ₹13 Cr −29.8% TVS Electronics ₹116 Cr −8.9% – 3.0% ₹−1 Cr Loss HCL Infosystems ₹4 Cr −18.5% – -277.0% ₹−15 Cr Loss Smartlink Holdings ₹80 Cr +14.4% – 5.3% ₹4 Cr +117.7% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 10 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "GNG Electronics is the largest at ₹5,404 Cr, 28% of the group's value; the top five hold 82%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year GNG Electronics Laptop refurbishing (GNG Electronics) 5,404 33.9× 19.5% +42.0% +71.3% Rashi Peripherals IT product distribution (Rashi Peripherals) 4,343 11.9× 17.2% +48.8% +112.4% Moschip Technologies Chip design services 3,161 – -3.9% −19.0% −18.5% NELCO Satellite communication (Tata group) 1,677 417.2× 3.0% +5.1% −4.3% D-Link (India) Networking products 1,448 13.0× 23.7% +20.1% −5.7% Ivalue Infosolutions IT security distribution 1,312 12.8× 16.1% −41.7% −23.2% Control Print CONTROLPR 974 28.6× 7.2% +28.8% −13.9% TVS Electronics TVSELECT 683 – -5.4% −8.9% −16.6% HCL Infosystems HCL-INSYS 351 – – −18.5% −20.4% Smartlink Holdings SMARTLINK 198 10.9× 8.6% +14.4% +51.8% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 10 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 3.3% (+1.02 pts in a year) and domestic institutions 5.4% (−0.68 pts); promoters hold 57.1%.",
+     "text": "Foreign institutions 3.3% +1.02 pts in a year Domestic institutions 5.4% −0.68 pts in a year Promoters 57.1% −2.41 pts in a year Over the year, foreign investors added most at Rashi Peripherals (+2.60 pts); cut most at Ivalue Infosolutions (−1.49 pts); domestic institutions added most at Ivalue Infosolutions (+7.89 pts). Company Promoter Change Foreign Change Domestic Change GNG Electronics 71.77% −6.94 pts 5.54% +2.12 pts 5.13% +0.51 pts Rashi Peripherals 63.54% −0.25 pts 3.99% +2.60 pts 11.90% −5.94 pts Moschip Technologies 39.17% −2.48 pts 0.36% −0.45 pts 0.00% 0.00 pts NELCO 50.09% 0.00 pts 4.83% +0.27 pts 0.05% −0.11 pts D-Link (India) 51.02% 0.00 pts 1.43% +0.32 pts 0.01% 0.00 pts Ivalue Infosolutions 32.09% −0.64 pts 2.86% −1.49 pts 19.11% +7.89 pts Control Print 53.22% +0.24 pts 2.81% −0.36 pts 0.01% −0.48 pts TVS Electronics 59.77% −0.14 pts 0.12% +0.09 pts 0.01% −0.01 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 10 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "PLI incentives and the semiconductor mission support local hardware makers and chip designers.",
+     "text": "Rule What it does Source PLI for IT hardware Incentives for local manufacturing. MeitY Import licensing for laptops Rules on imports. DGFT Semiconductor mission Supports chip design and fabs. MeitY"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Thin distributor margins and swings in device demand are the main risks for this group.",
+     "text": "Risk The number that would show it early Margins Distributors Demand Devices Projects Chip design"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 27 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "1 short answers, each taken from a section above.",
+     "text": "What is in IT hardware? Device distributors, refurbishers, chip designers and network providers."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MeitY FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "3 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +37.0%, profit +50.0%. Source: FinLit. Distributors. Rashi +48.8% revenue. Source: FinLit. Valuation. Median P/E 13.0×; median one-year return −9.8%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +37.0%, net profit +50.0% on a year earlier, across 10 companies.",
+     "text": "Revenue ₹7,996 Cr +37.0% YoY Net profit ₹253 Cr +50.0% YoY Profit grew at 5 of 10 Year on year In a loss 3 of 10 Jul–Sep 2026 FinLit quarterly results data. Figures cover 10 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 10 companies side by side. ROE runs from -5.4% to 23.7%, median 8.6%; median P/E 13.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year GNG Electronics 5,404 33.9× 6.61× 21.6× 19.5% 26.9% 0.72 10.4% – +71.3% Rashi Peripherals 4,343 11.9× 2.04× 7.6× 17.2% 23.7% 0.88 2.9% – +112.4% Moschip Technologies 3,161 – 7.87× 186.1× -3.9% -1.2% 0.11 10.2% 41.0% −18.5% NELCO 1,677 417.2× 12.63× 51.7× 3.0% 3.7% 1.88 9.3% 6.3% −4.3% D-Link (India) 1,448 13.0× 3.08× 9.0× 23.7% 31.6% 0.00 8.4% 16.6% −5.7% Ivalue Infosolutions 1,312 12.8× 2.06× 8.6× 16.1% 21.9% 0.12 12.7% – −23.2% Control Print 974 28.6× 2.07× 10.5× 7.2% 14.8% 0.00 18.4% 18.8% −13.9% TVS Electronics 683 – 7.83× 42.2× -5.4% 0.9% 0.62 4.3% 15.2% −16.6% HCL Infosystems 351 – – – – 11.2% – -274.0% -42.8% −20.4% Smartlink Holdings 198 10.9× 0.94× 6.5× 8.6% 11.5% 0.01 4.4% 30.8% +51.8% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 10 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 93% of the group's ₹22,460 Cr of annual revenue, against 82% of its market value. Rashi Peripherals sells the most (70%).",
+     "text": "Rashi Peripherals and iValue lead listed distribution here; GNG leads refurbishing; MosChip leads listed chip design. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Rashi Peripherals 15,827 70.5% 278 1.8% 23.7% – GNG Electronics 1,891 8.4% 132 7.0% 26.9% – D-Link (India) 1,566 7.0% 104 6.6% 31.6% 16.6% Ivalue Infosolutions 1,056 4.7% 98 9.3% 21.9% – Moschip Technologies 585 2.6% 35 6.0% -1.2% 41.0% Control Print 482 2.1% 45 9.3% 14.8% 18.8% TVS Electronics 455 2.0% 1 0.3% 0.9% 15.2% NELCO 307 1.4% 3 1.1% 3.7% 6.3% Smartlink Holdings 269 1.2% 13 4.9% 11.5% 30.8% HCL Infosystems 22 0.1% −33 -152.3% 11.2% -42.8% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 10 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "4 of 9 companies with a figure hold more cash than debt; median debt is 0.12× equity. Most stretched: TVS Electronics, with net debt 2.0× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE GNG Electronics 0.72× 1.7× 26.9% 19.5% Rashi Peripherals 0.88× 1.9× 23.7% 17.2% Moschip Technologies 0.11× 0.0× -1.2% -3.9% NELCO 1.88× 1.4× 3.7% 3.0% D-Link (India) 0.00× Net cash 31.6% 23.7% Ivalue Infosolutions 0.12× Net cash 21.9% 16.1% Control Print 0.00× Net cash 14.8% 7.2% TVS Electronics 0.62× 2.0× 0.9% -5.4% Smartlink Holdings 0.01× Net cash 11.5% 8.6% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 10 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 37%: device demand and local manufacturing drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Devices Distribution Rashi Refurbishing Laptops GNG Chips Design services MosChip"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Rashi Peripherals' profit rose +114.4% (FinLit).",
+     "text": "Company What management said When Rashi Peripherals Revenue +48.8%, profit +114.4% (FinLit). Jul–Sep 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 13.0×, median P/B 3.08×, median EV/EBITDA 10.5×. Lowest P/B: Smartlink Holdings (0.94×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield GNG Electronics 33.9× 6.61× 21.6× 0.00% Rashi Peripherals 11.9× 2.04× 7.6× 0.31% Moschip Technologies – 7.87× 186.1× 0.00% NELCO 417.2× 12.63× 51.7× 0.14% D-Link (India) 13.0× 3.08× 9.0× 6.75% Ivalue Infosolutions 12.8× 2.06× 8.6× 0.00% Control Print 28.6× 2.07× 10.5× 1.64% TVS Electronics – 7.83× 42.2× 0.00% Smartlink Holdings 10.9× 0.94× 6.5× 1.01% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 3.3% (+1.02 pts in a year) and domestic institutions 5.4% (−0.68 pts); promoters hold 57.1%.",
+     "text": "Over the year, foreign investors added most at Rashi Peripherals (+2.60 pts); cut most at Ivalue Infosolutions (−1.49 pts); domestic institutions added most at Ivalue Infosolutions (+7.89 pts). Company Promoter Change Foreign Change Domestic Change GNG Electronics 71.77% −6.94 pts 5.54% +2.12 pts 5.13% +0.51 pts Rashi Peripherals 63.54% −0.25 pts 3.99% +2.60 pts 11.90% −5.94 pts Moschip Technologies 39.17% −2.48 pts 0.36% −0.45 pts 0.00% 0.00 pts NELCO 50.09% 0.00 pts 4.83% +0.27 pts 0.05% −0.11 pts D-Link (India) 51.02% 0.00 pts 1.43% +0.32 pts 0.01% 0.00 pts Ivalue Infosolutions 32.09% −0.64 pts 2.86% −1.49 pts 19.11% +7.89 pts Control Print 53.22% +0.24 pts 2.81% −0.36 pts 0.01% −0.48 pts TVS Electronics 59.77% −0.14 pts 0.12% +0.09 pts 0.01% −0.01 pts HCL Infosystems 62.89% 0.00 pts 0.04% 0.00 pts 0.05% 0.00 pts Smartlink Holdings 72.85% 0.00 pts 0.00% 0.00 pts 0.00% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 82% of the group's ₹19,550 Cr; GNG Electronics alone holds 28%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year GNG Electronics 5,404 27.6% ₹1,891 Cr Rashi Peripherals 4,343 22.2% ₹15,827 Cr Moschip Technologies 3,161 16.2% ₹585 Cr NELCO 1,677 8.6% ₹307 Cr D-Link (India) 1,448 7.4% ₹1,566 Cr Ivalue Infosolutions 1,312 6.7% ₹1,056 Cr Control Print 974 5.0% ₹482 Cr TVS Electronics 683 3.5% ₹455 Cr HCL Infosystems 351 1.8% ₹22 Cr Smartlink Holdings 198 1.0% ₹269 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 10 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −9.3%; over a year −9.8%, against +38.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high GNG Electronics −10.4% −27.2% +71.3% −38.9% Rashi Peripherals −5.7% −15.1% +112.4% −34.9% Moschip Technologies −2.4% −20.7% −18.5% −36.7% NELCO −5.2% −24.3% −4.3% −34.4% D-Link (India) −0.6% −7.7% −5.7% −25.7% Ivalue Infosolutions +12.9% −5.4% −23.2% −25.6% Control Print +3.0% +4.5% −13.9% −17.5% TVS Electronics −5.8% −10.8% −16.6% −33.2% HCL Infosystems +9.0% +7.8% −20.4% −30.6% Smartlink Holdings −3.7% −4.5% +51.8% −25.2% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 10 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "GNG Electronics ₹5,404 Cr Laptop refurbishing (GNG Electronics) Jul–Sep 2026: revenue ₹625 Cr ( +42.0% ), operating profit ₹93 Cr (–), net profit ₹56 Cr ( +72.5% ). P/E 33.9×, ROE 19.5%, debt/equity 0.72, 1 year +71.3% . Open the company report Rashi Peripherals ₹4,343 Cr IT product distribution (Rashi Peripherals) Jul–Sep 2026: revenue ₹6,185 Cr ( +48.8% ), operating profit ₹220 Cr (–), net profit ₹125 Cr ( +114.4% ). P/E 11.9×, ROE 17.2%, debt/equity 0.88, 1 year +112.4% . Open the company report Moschip Technologies ₹3,161 Cr Chip design services Jul–Sep 2026: revenue ₹119 Cr ( −19.0% ), operating profit ₹−20 Cr (–), net profit ₹−30 Cr. P/E –, ROE -3.9%, debt/equity 0.11, 1 year −18.5% . Open the company report NELCO ₹1,677 Cr Satellite communication (Tata group) Jul–Sep 2026: revenue ₹78 Cr ( +5.1% ), operating profit ₹9 Cr (–), net profit ₹2 Cr ( +6.8% ). P/E 417.2×, ROE 3.0%, debt/equity 1.88, 1 year −4.3% . Open the company report D-Link (India) ₹1,448 Cr Networking products Jul–Sep 2026: revenue ₹452 Cr ( +20.1% ), operating profit ₹37 Cr (–), net profit ₹28 Cr ( +11.3% ). P/E 13.0×, ROE 23.7%, debt/equity 0.00, 1 year −5.7% . Open the company report Ivalue Infosolutions ₹1,312 Cr IT security distribution Jul–Sep 2026: revenue ₹192 Cr ( −41.7% ), operating profit ₹28 Cr (–), net profit ₹24 Cr ( −20.4% ). P/E 12.8×, ROE 16.1%, debt/equity 0.12, 1 year −23.2% . Open the company report Control Print ₹974 Cr . Jul–Sep 2026: revenue ₹144 Cr ( +28.8% ), operating profit ₹29 Cr (–), net profit ₹13 Cr ( −29.8% ). P/E 28.6×, ROE 7.2%, debt/equity 0.00, 1 year −13.9% . Open the company report TVS Electronics ₹683 Cr . Jul–Sep 2026: revenue ₹116 Cr ( −8.9% ), operating profit ₹3 Cr (–), net profit ₹−1 Cr. P/E –, ROE -5.4%, debt/equity 0.62, 1 year −16.6% . Open the company report HCL Infosystems ₹351 Cr . Jul–Sep 2026: revenue ₹4 Cr ( −18.5% ), operating profit ₹−11 Cr (–), net profit ₹−15 Cr. P/E –, ROE –, debt/equity –, 1 year −20.4% . Open the company report Smartlink Holdings ₹198 Cr . Jul–Sep 2026: revenue ₹80 Cr ( +14.4% ), operating profit ₹4 Cr (–), net profit ₹4 Cr ( +117.7% ). P/E 10.9×, ROE 8.6%, debt/equity 0.01, 1 year +51.8% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Thin distributor margins and swings in device demand are the main risks for this group.",
+     "text": "Risk Most exposed Why Margins Companies here Distributors Demand Companies here Devices Projects Companies here Chip design"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Distribution grew fast (Rashi revenue +48.8%); chip design is lumpy.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Distribution Devices Margins Revenue Chip design Projects Timing Wins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "1 short answers, each taken from this page.",
+     "text": "What is in IT hardware? Device distributors, refurbishers, chip designers and network providers."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "thin margins Distributors keep a few per cent of sales, so volume and working capital matter more than price."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 10 companies of the 27 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MeitY FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
