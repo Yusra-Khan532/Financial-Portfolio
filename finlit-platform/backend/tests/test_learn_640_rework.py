@@ -43,8 +43,9 @@ def checked(doc_id, view="quick"):
 
 HELD_KEYS = ("money", "ind", "read", "buy")
 # the doc whose team-written Quick view is given held sections: one that is not a deep report, since a deep report's Quick view is composed
-# from its Full report (#1923) and the team's text, held or not, no longer stands in (Private Sector Bank became a deep report in A3 batch 2)
-HELD, HELD_PATH = "A-S-metals-mining", "/learn/sectors/metals-mining"
+# from its Full report (#1923) and the team's text, held or not, no longer stands in (Private Sector Bank became a deep report in A3 batch 2,
+# Metals & Mining in A3 even batch 4, task #857; Forest Materials, rank 204, has no deep report in any open batch)
+HELD, HELD_PATH = "A-S-forest-materials", "/learn/sectors/forest-materials"
 _STORED = content.stored
 
 
@@ -59,7 +60,7 @@ def _stored_with_held(doc_id, view="quick"):
 
 @pytest.fixture
 def held_psb(monkeypatch):
-    """Metals & Mining's Quick view with four sections that fail the checks, everywhere the site builds it (loader, chips)."""
+    """The held doc's (HELD) Quick view with four sections that fail the checks, everywhere the site builds it (loader, chips)."""
     monkeypatch.setattr(content, "stored", _stored_with_held)
     yield set(HELD_KEYS)
 
@@ -382,6 +383,6 @@ async def test_6_the_hub_reads_the_economic_calendar(app):  # noqa: F811
 
 def test_2_finlit_ai_citation_chips_never_point_at_a_held_section(held_psb):
     chips = learn_api.chips({"id": HELD_PATH, "query": "Explain 'How it makes money' in plain words"})
-    assert chips == [{"to": HELD_PATH, "label": "From Metals & Mining"}]
+    assert chips == [{"to": HELD_PATH, "label": "From Forest Materials"}]
     shown = learn_api.chips({"id": HELD_PATH, "query": "Explain 'Latest results season' in plain words"})
     assert shown[0]["to"] == HELD_PATH + "#res"
