@@ -1,0 +1,287 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-products--castings-forgings",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "jsons",
+   "name": "Jsons Foundry Pvt Ltd (JSons Group)",
+   "cin": null,
+   "basic_industry": "Castings & Forgings",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Sangli, Maharashtra group (Jsons Foundry, MFPL and WPPL) making heavy engineering castings in cast iron, stainless steel, nickel alloys and steel for chemicals, turbines, oil and gas and pumps, for India and export.",
+   "aliases": [
+    "JSons Group",
+    "JFPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "sandfits",
+   "name": "Sandfits Foundries Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Castings & Forgings",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Coimbatore maker of grey iron and SG iron castings for vehicles, tractors, earthmoving equipment, textile machinery and heavy engineering, from three units.",
+   "aliases": [
+    "SFPL",
+    "Sandfits"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "jsons",
+   "measure": "revenue",
+   "label": "Total operating income, combined (JFPL, MFPL and WPPL) (₹601.59 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 601.59,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 657.60 601.59 531.99"
+  },
+  {
+   "company": "jsons",
+   "measure": "revenue_prev",
+   "label": "Total operating income, combined (₹657.60 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 657.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 657.60 601.59 531.99"
+  },
+  {
+   "company": "jsons",
+   "measure": "revenue_9m",
+   "label": "Total operating income, combined, Apr-Dec 2025, unaudited (₹531.99 Cr)",
+   "period": "Apr-Dec 2025 (9MFY26)",
+   "period_end": "2025-12-31",
+   "value": 531.99,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 657.60 601.59 531.99"
+  },
+  {
+   "company": "jsons",
+   "measure": "operating_profit",
+   "label": "PBILDT, combined (₹80.67 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 80.67,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PBILDT 79.09 80.67 N.A."
+  },
+  {
+   "company": "jsons",
+   "measure": "operating_margin",
+   "label": "PBILDT margin, combined (13.41%)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 13.41,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 2,
+   "quote": "PBILDT margins of 13.41% in FY25"
+  },
+  {
+   "company": "jsons",
+   "measure": "net_profit",
+   "label": "Profit after tax, combined (₹32.71 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 32.71,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 34.38 32.71 N.A."
+  },
+  {
+   "company": "jsons",
+   "measure": "capacity",
+   "label": "Installed capacity for sand castings at JFPL, Sangli (6,600 tonnes a year)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 6600,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 3,
+   "quote": "installed capacity of 6,600 metric ton per annum (MTPA) for sand castings"
+  },
+  {
+   "company": "jsons",
+   "measure": "capacity_wppl",
+   "label": "Installed capacity of WPPL, steel castings and machining (5,000 tonnes a year)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 3,
+   "quote": "having installed capacity of 5,000 MTPA"
+  },
+  {
+   "company": "sandfits",
+   "measure": "revenue",
+   "label": "Operating income, standalone, provisional (₹402.4 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 402.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139471",
+   "page": 3,
+   "quote": "Operating income 386.5 402.4"
+  },
+  {
+   "company": "sandfits",
+   "measure": "revenue_prev",
+   "label": "Operating income, standalone (₹386.5 Cr)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 386.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139471",
+   "page": 3,
+   "quote": "Operating income 386.5 402.4"
+  },
+  {
+   "company": "sandfits",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, provisional (₹39.8 Cr)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 39.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139471",
+   "page": 3,
+   "quote": "PAT 35.9 39.8"
+  },
+  {
+   "company": "sandfits",
+   "measure": "operating_margin",
+   "label": "OPBDIT over operating income (18.6%)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 18.6,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139471",
+   "page": 3,
+   "quote": "OPBDIT/OI 16.2% 18.6%"
+  },
+  {
+   "company": "sandfits",
+   "measure": "capacity",
+   "label": "Installed production capacity, three units at Coimbatore (60,120 tonnes a year)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 60120,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139471",
+   "page": 3,
+   "quote": "capacity of 60,120 MT per annum"
+  },
+  {
+   "company": "sandfits",
+   "measure": "debt_to_opbdit",
+   "label": "Total debt over OPBDIT (0.9 times)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 0.9,
+   "unit": "times",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139471",
+   "page": 3,
+   "quote": "Total debt/OPBDIT (times) 1.0 0.9"
+  },
+  {
+   "company": "jsons",
+   "measure": "capacity_investment",
+   "label": "Installed capacity for investment castings at JFPL (960 tonnes a year)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 960,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 3,
+   "quote": "960 MTPA for investment"
+  },
+  {
+   "company": "sandfits",
+   "measure": "revenue_growth",
+   "label": "Revenue growth, FY2025 provisional (around 4%)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139471",
+   "page": 2,
+   "quote": "4% YoY in FY2025 (provisional)"
+  },
+  {
+   "company": "jsons",
+   "measure": "operating_margin_prev",
+   "label": "PBILDT margin, combined (12.03%)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 12.03,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 2,
+   "quote": "compared to 12.03% in FY24"
+  },
+  {
+   "company": "jsons",
+   "measure": "wind_capacity",
+   "label": "Wind power capacity owned by the group (11.97 MW)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 11.97,
+   "unit": "MW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130252_Jsons_Foundry_Private_Limited.pdf",
+   "page": 3,
+   "quote": "11.97 MW in Maharashtra and Rajasthan"
+  },
+  {
+   "company": "sandfits",
+   "measure": "wind_capacity",
+   "label": "Captive windmill capacity (6.15 MW)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 6.15,
+   "unit": "MW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139471",
+   "page": 3,
+   "quote": "6.15 MW and 5 MW, respectively"
+  }
+ ]
+}

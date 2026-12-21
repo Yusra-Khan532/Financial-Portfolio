@@ -227,6 +227,110 @@ def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional
             "companies": rows, "rule": "Each figure is the company's own, from the document and page given with it; quote it with its period and source."}
 
 
+def ownership_of(base: str, level: str, name: str, companies: List[Dict[str, Any]], as_of: Optional[str]) -> Dict[str, Any]:
+    """Task #888 (UPGRADE-PLAN.md L1): the group's ownership and pledges (/api/industry-facts/ownership): each company's promoter, FII, DII and
+    retail holdings and promoter pledge in the last two quarters, the counts that rose and fell, the medians; plus, worked out here, the
+    holdings weighted by market value with this fact file's prices (`weighted`), over the companies with both quarters. When FinLit cannot give
+    them, the reason is recorded so the writer says so."""
+    path = f"/api/industry-facts/ownership?level={urllib.parse.quote(level)}&name={urllib.parse.quote(name)}"
+    try:
+        got = get(base, path, tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": f"not available: {path} answered {exc.code}"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    if not got.get("companies"):
+        return {"status": got.get("why") or "no shareholding filings in FinLit's data for this group yet", "source": base + path}
+    return {"status": "ok", "source": base + path, **got, "weighted": weighted_holdings(got, companies, as_of)}
+
+
+def weighted_holdings(got: Dict[str, Any], companies: List[Dict[str, Any]], as_of: Optional[str]) -> Dict[str, Any]:
+    """The group's holdings weighted by each company's market value (this fact file's prices), at both quarters, over the companies with both
+    figures and a market value; the companies left out are counted. Pure: tested."""
+    mcap = {c["symbol"]: c.get("market_cap") for c in companies if c.get("market_cap")}
+    out: Dict[str, Any] = {"basis": f"weighted by market value at the prices of {as_of or 'this fact file'} (the same weights for both quarters), "
+                                    f"over the companies with both quarters' figures", "from": got.get("from"), "to": got.get("to")}
+    for h in ("promoter", "fii", "dii", "public"):
+        num_a = num_b = den = 0.0
+        used = 0
+        for c in got.get("companies") or []:
+            x = (c.get("holders") or {}).get(h) or {}
+            w = mcap.get(c["symbol"])
+            if x.get("from") is None or x.get("to") is None or not w:
+                continue
+            num_a += w * x["from"]
+            num_b += w * x["to"]
+            den += w
+            used += 1
+        out[h] = ({"from": round(num_a / den, 2), "to": round(num_b / den, 2), "change": round((num_b - num_a) / den, 2), "companies": used}
+                  if den else {"why": "no company with both quarters and a market value"})
+    return out
+
+
+def fpi_flows_of(base: str, level: str, name: str, companies: List[Dict[str, Any]], fortnights: int = 6) -> Dict[str, Any]:
+    """Task #888 (UPGRADE-PLAN.md L1), step b: foreign portfolio investors' net buying of the group's sector, from NSDL's fortnightly sector
+    report (/api/flows/sectors). NSDL reports by the exchanges' 22 sectors (NSE's sector names), never by industry: an industry or sub-industry
+    report gets its sector's figures, said as the sector's (`scope`), never as the industry's own. The last `fortnights` reports NSDL posted,
+    each with its net equity investment and the holdings at its end, their sum, and the holdings' change; a fortnight NSDL has not posted keeps
+    its reason. DIIs are not published by sector by anyone, and the block says so. Pure apart from the one GET."""
+    if level in ("macro",):
+        sectors = sorted({c.get("cls_sector") or c.get("nse_sector") for c in companies if c.get("cls_sector") or c.get("nse_sector")})
+    elif level == "sector":
+        sectors = [name]
+    else:
+        seen: Dict[str, int] = {}
+        for c in companies:
+            sec = c.get("cls_sector") or c.get("nse_sector")
+            if sec:
+                seen[sec] = seen.get(sec, 0) + 1
+        sectors = [max(seen, key=lambda k: seen[k])] if seen else []
+    if not sectors:
+        return {"status": "no NSE sector for these companies in the fact file, so no NSDL sector to read"}
+    try:
+        got = get(base, "/api/flows/sectors", tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": f"not available: /api/flows/sectors answered {exc.code}"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    return {"status": "ok", "source": base + "/api/flows/sectors", **fpi_summary(got, sectors, level, name, fortnights)}
+
+
+def fpi_summary(got: Dict[str, Any], sectors: List[str], level: str, name: str, fortnights: int = 6) -> Dict[str, Any]:
+    """The NSDL block of the fact file from /api/flows/sectors' payload. Pure: tested."""
+    ok = [f for f in got.get("fortnights") or [] if f.get("status") == "ok"]
+    ok.sort(key=lambda f: f["end"], reverse=True)
+    last = ok[:fortnights]
+    missing = [{"label": f.get("label"), "reason": f.get("reason")} for f in got.get("fortnights") or []
+               if f.get("status") != "ok" and (not last or f.get("end", "") >= last[-1]["end"])]
+    out: Dict[str, Any] = {"nsdlSource": (got.get("source") or {}).get("url"), "sectors": {}, "missing": missing,
+                           "dii": (got.get("dii") or {}).get("reason"),
+                           "scope": (f"NSDL reports FPI investment by sector only: these are the figures of the {', '.join(sectors)} sector"
+                                     f"{'s' if len(sectors) > 1 else ''}{'' if level in ('macro', 'sector') else ', of which ' + name + ' is a part'}; "
+                                     f"never quote them as {name}'s own."),
+                           "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); "
+                                   "holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."}
+    for sec in sectors:
+        rows = []
+        for f in last:
+            hit = next((x for x in f.get("sectors") or [] if (x.get("sector") or "").lower() == sec.lower()), None)
+            if hit:
+                rows.append({"fortnight": f["label"], "end": f["end"], "equityNetCr": hit.get("equityNetCr"),
+                             "equityHoldingsCr": hit.get("equityHoldingsCr"), "url": f.get("url")})
+        if not rows:
+            out["sectors"][sec] = {"why": f"NSDL's reports name no sector {sec!r}"}
+            continue
+        nets = [r["equityNetCr"] for r in rows if r["equityNetCr"] is not None]
+        first, newest = rows[-1], rows[0]
+        out["sectors"][sec] = {
+            "fortnights": rows, "netCrSum": round(sum(nets), 1) if nets else None,
+            "netCrSumText": inr(sum(nets)) if nets else None, "period": f"{first['fortnight']} to {newest['fortnight']}",
+            "boughtIn": sum(1 for x in nets if x > 0), "soldIn": sum(1 for x in nets if x < 0),
+            "holdingsCrLatest": newest.get("equityHoldingsCr"),
+            "holdingsChangeCr": (round(newest["equityHoldingsCr"] - first["equityHoldingsCr"], 1)
+                                 if newest.get("equityHoldingsCr") is not None and first.get("equityHoldingsCr") is not None else None)}
+    return out
+
+
 def unlisted_of(doc_id: str) -> Dict[str, Any]:
     """Task #792 (plan A12a): the industry's unlisted players from their checked, source-cited file (docs/learn-deep/unlisted/<doc_id>.json),
     each figure with its period, link, page and exact quote; never a price figure. Without a file, the reason, so the report says it."""
@@ -441,10 +545,12 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                               "figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."},
             "measures": measures.of_group(c.get("cls_industry") for c in companies) if g["level"] in ("macro", "sector") else measures.of(industry),
             "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies], g.get("value")),
+            "ownership": ownership_of(base, g["level"], g["value"], companies, as_of),
+            "fpi_flows": fpi_flows_of(base, g["level"], g["value"], companies),
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
-REFRESHABLE = ("kpis",)
+REFRESHABLE = ("kpis", "ownership")
 
 
 def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
@@ -456,6 +562,9 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
     for key in keys:
         if key == "kpis":
             facts["kpis"] = kpis_of(base, facts.get("industry") or g.get("value"), g.get("level") or "industry", symbols, g.get("value"))
+        elif key == "ownership":           # task #888: the group's ownership and pledges, weighted with this file's own prices
+            facts["ownership"] = ownership_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"),
+                                              facts.get("companies") or [], facts.get("as_of"))
         else:
             raise SystemExit(f"--refresh takes {', '.join(REFRESHABLE)}, not {key!r}")
     facts.setdefault("refreshed", {}).update({k: datetime.now(timezone.utc).isoformat(timespec="seconds") for k in keys})

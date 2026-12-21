@@ -410,7 +410,9 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
         await tellme.record_read(conn, ctx.user_id, d["doc_id"], view)
     following = bool(ctx.user_id and await conn.fetchval("SELECT 1 FROM doc_follow WHERE member_id = $1 AND doc_id = $2", ctx.user_id, d["doc_id"]))
-    if view == "full":      # task #890 (A14, step a): a deep report's charts, from the figures FinLit keeps for it, on the sections open to this reader
+    # task #890 (A14, step a): a deep report's charts, from the figures FinLit keeps for it, on the sections open to this reader; its Quick view
+    # carries the Full report's sections (step e, learn/quickview.py), so it carries their charts too
+    if view == "full" or d["doc_id"] in pack.deep_ids():
         from . import charts
         try:
             charts.attach(out["sections"], await charts.for_doc(conn, app, d))
@@ -515,7 +517,8 @@ async def _hub_public(store) -> Dict[str, Any]:
             "moving_plat": {"locked": False, "groups": [{"code": k, "word": live.PULSE_WORD.get(k, k), "industries": v} for k, v in groups.items()]},
             "as_of": as_of, "families": fam, "published": live_n,
             "indices": [{"doc_id": x["doc_id"], "name": x["name"], "to": _published(x)} for x in docs if x["family"] == "C"],
-            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D"]}
+            # published guides only (21 Dec 2026: a written guide kept unpublished, tree.UNPUBLISHED, is not listed without a link)
+            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D" and _published(x)]}
 
 
 async def hub_public(request: Request) -> Dict[str, Any]:
@@ -637,6 +640,31 @@ def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return [h[4] for h in hits][:12]
 
 
+async def _unlisted_results(request: Request, q: str, room: int) -> List[Dict[str, Any]]:
+    """Task #806 (FinLit AI A12b): the unlisted companies whose name or alias matches, each opening its industry doc like a listed company, its
+    line saying it is unlisted (finlit/unlisted/api.py find). `symbol` is only the list's key here ("unlisted:<key>"), never a stock symbol."""
+    if room <= 0:
+        return []
+    from ..unlisted.api import find
+    try:
+        async with request.app.state.store.pool.acquire() as conn:
+            hits = await find(conn, q, room)
+    except Exception:                       # the unlisted table not answering never hides the docs and the listed companies
+        import logging
+        logging.getLogger(__name__).warning("learn search: the unlisted companies could not be read", exc_info=True)
+        return []
+    out: List[Dict[str, Any]] = []
+    for h in hits:
+        near = _nearest(h["docId"])
+        if not near:
+            continue
+        coming = _coming(near)
+        out.append({"kind": "company", "symbol": f"unlisted:{h['key']}", "name": h["name"], "title": h["name"], "to": _hub_to(near),
+                    "coming": coming, "unlisted": True,
+                    "sub": f"Unlisted ({h['ownershipWords']}) · " + (f"its doc, {near['name']}, is coming" if coming else f"opens its doc: {near['name']}")})
+    return out
+
+
 @router.get("/search")
 async def search(request: Request, q: str = ""):
     await _open(request)
@@ -656,6 +684,7 @@ async def search(request: Request, q: str = ""):
                 coming = _coming(near)
                 comps.append({"kind": "company", "symbol": r["symbol"], "name": r["name"], "title": r["name"], "to": _hub_to(near), "coming": coming,
                               "sub": f"Its doc, {near['name']}, is coming" if coming else f"Opens its doc: {near['name']}"})
+        comps += await _unlisted_results(request, q.strip(), 8 - len(comps))
     return _json({"q": q, "results": rank_docs(q, comps)}, headers={"Cache-Control": "private, max-age=60", "Vary": "Cookie"})
 
 

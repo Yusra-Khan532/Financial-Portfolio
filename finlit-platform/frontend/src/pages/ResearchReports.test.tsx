@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ResearchReports, auditLine, symbolsOf } from "./ResearchReports";
 
 const api = vi.hoisted(() => ({ sent: [] as unknown[][], fail: false }));
-const REPORT = { id: 7, title: "Reliance Industries Ltd: research report", kind: "company", text: "## Overview\n- P/E: 41.36x (TTM)", sources: ["get_company_card"], missing: [],
+const REPORT = { id: 7, title: "Reliance Industries Ltd: research report", kind: "company", text: "1. Overview\n- P/E: 41.36x (TTM)\n- Revenue: ₹1,92,113 Cr (Q2 FY27)\n\n2. Quarterly results\n| Period | Q2 FY27 |\n|---|---|\n| Revenue (₹ Cr) | 1,92,113 |", sources: ["get_company_card"], missing: [],
   audit: { figures: 1, found: 1, cut: 0, advice: 0 }, disclaimer: "Information only, not investment advice.", builtWith: "FinLit's data, no outside model" };
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()),
   apiGet: async (p: string) => (p === "/api/research" ? { reports: [{ id: 7, title: REPORT.title, builtAt: "2026-12-18T09:00:00" }] } : REPORT),
@@ -30,6 +30,12 @@ describe("research reports (task #804)", () => {
     expect(api.sent[0]).toEqual(["POST", "/api/research", { kind: "company", symbols: ["RELIANCE"] }]);
     expect(await screen.findByRole("article", { name: REPORT.title })).toBeTruthy();
     expect(screen.getByText(/1 of 1 figures traced/)).toBeTruthy();
+    // the owner's check (21 Dec 2026): numbered sections are drawn as headings, never raw "##" or "1." text
+    const art = screen.getByRole("article", { name: REPORT.title });
+    expect(art.textContent).not.toContain("##");
+    expect(art.textContent).toContain("Overview");
+    expect(art.textContent).toContain("Quarterly results");
+    expect(art.querySelector("table")).toBeTruthy();
     expect(screen.getByText(/not investment advice/)).toBeTruthy();
     api.fail = true;
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Build the report" })); });
