@@ -7,8 +7,8 @@ no call or judgement word, inside its word range. A slot that fails is written o
 empty with its reasons, and the server holds it (the C3 rule). The server checks every slot again with the full check
 (learn/autowrite/handles.Registry.check) and the whole deep report audit before anything is kept.
 
-The model is F6's (world/offload/writer.py on #1818: Qwen3 1.7B, Apache-2.0, the official GGUF pinned by SHA-256, llama.cpp on CPU); step b
-measures it on 10 docs and records the choice.
+The model: Qwen3 4B (Apache-2.0, the official GGUF pinned by revision and SHA-256), chosen by step b's measurement against F6's Qwen3 1.7B;
+llama.cpp on Kaggle's GPU (the main route) or the Actions CPU (the fallback).
 
 Standard library only at import (client.py imports this on every runner). Prints nothing (lint.py): never a brief, a figure or a slot's text in
 a log.
@@ -21,9 +21,18 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 TASK = "deep-writer"
 PROMPT_VERSION = "a3auto-2026-12-20.1"
+# The writer, chosen by step b's measurement (PR #1889, docs/finlit-ai/A3-AUTO.md): Qwen3 4B (Apache-2.0), the Qwen team's own GGUF at a pinned
+# revision, 4-bit (Q4_K_M), checked against its SHA-256 before it is loaded; downloaded by the free machine, never by FinLit's server.
+MODEL: Dict[str, Any] = {
+    "name": "Qwen3-4B Q4_K_M (GGUF)", "licence": "Apache-2.0", "repo": "Qwen/Qwen3-4B-GGUF",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b", "file": "Qwen3-4B-Q4_K_M.gguf",
+    "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5", "bytes": 2497280256,
+}
+MODEL_NAME = f"{MODEL['repo']}@{MODEL['revision'][:12]}/{MODEL['file']}"
 BUDGET_S = 170 * 60          # stop starting new docs after this (the workflow's limit is 200 minutes)
 MAX_TOKENS = {"lead": 120, "short": 420, "long": 1000}     # a handle is about 10 tokens, so 450 words with their handles fit 1,000
 CTX = 4096
+TEMPERATURE, SEED = 0.2, 7       # F6's settings (world/offload/writer.py)
 HANDLE = re.compile(r"\{\{\s*([A-Za-z0-9_.&\-/]+?)\s*(?:\|\s*([a-z]+)\s*)?\}\}")
 FILTERS = {"signed", "fixed", "rose", "up", "grew", "higher", "widened", "gain", "above", "rise"}
 _THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
@@ -383,17 +392,98 @@ def check(text: str, slot: Dict[str, Any]) -> List[str]:
 Writer = Callable[[List[Dict[str, str]], int], Tuple[str, int]]
 
 
+def fetch_model(where: Any = None, opener: Any = None) -> Any:
+    """The pinned model file, downloaded once and checked against its SHA-256 (F6's way, world/offload/writer.fetch_model, for this pin); a
+    download that does not match is removed and refused."""
+    import hashlib
+    import os
+    import urllib.request
+    from pathlib import Path
+    where = Path(where or os.environ.get("OFFLOAD_MODEL_DIR") or Path.home() / ".cache" / "finlit-writer")
+    where.mkdir(parents=True, exist_ok=True)
+    path = where / MODEL["file"]
+
+    def sha(p: Path) -> str:
+        h = hashlib.sha256()
+        with p.open("rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        return h.hexdigest()
+    if path.exists() and path.stat().st_size == MODEL["bytes"] and sha(path) == MODEL["sha256"]:
+        return path
+    url = f"https://huggingface.co/{MODEL['repo']}/resolve/{MODEL['revision']}/{MODEL['file']}"
+    part = path.with_suffix(".part")
+    req = urllib.request.Request(url, headers={"User-Agent": "FinLit-offload/1"})
+    with (opener or urllib.request.urlopen)(req, timeout=120) as r, part.open("wb") as f:     # nosec B310 - a fixed https address
+        while True:
+            block = r.read(1 << 20)
+            if not block:
+                break
+            f.write(block)
+    if part.stat().st_size != MODEL["bytes"] or sha(part) != MODEL["sha256"]:
+        part.unlink()
+        raise ValueError("the model download does not match its pinned checksum")
+    part.replace(path)
+    return path
+
+
+def facts_only(export: Dict[str, Any]) -> Dict[str, Any]:
+    """The server's reduced run: no model on the server, so nothing is written (the docs wait for the next run)."""
+    return {"task": TASK, "promptVersion": PROMPT_VERSION, "asOf": export.get("asOf"), "docs": [], "scope": "reduced"}
+
+
+def run(export: Dict[str, Any], writer: Optional["Writer"] = None, facts_of: Optional[Callable[[str], Dict[str, Any]]] = None,
+        base: str = "https://finlitventures.com") -> Dict[str, Any]:
+    """The runner's whole task (client.COMPUTE): for each doc the export names, its fact file from FinLit's public routes (scripts/
+    deep_report_facts.py, as the A3 sessions build it), the code-filled report and the writer's brief (learn/autowrite), the prose (compute),
+    and back to the server: {doc_id, mode, facts, slots, seconds, tokens} per doc. The backend package is imported here only (a full checkout on
+    this runner); `writer` and `facts_of` are injected by the tests."""
+    import importlib.util
+    import time as _t
+    from pathlib import Path
+    from ...learn.autowrite import brief as B
+    from ...learn.autowrite import handles as H
+    from ...learn.autowrite import sections as S
+    if facts_of is None:
+        spec = importlib.util.spec_from_file_location("deep_report_facts", Path(__file__).resolve().parents[3] / "scripts" / "deep_report_facts.py")
+        drf = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(drf)          # type: ignore[union-attr]
+
+        def facts_of(doc_id: str) -> Dict[str, Any]:
+            return drf.build(doc_id, base, 25)
+    if writer is None:
+        writer = load(fetch_model())
+    out = {"task": TASK, "promptVersion": PROMPT_VERSION, "asOf": export.get("asOf"), "model": MODEL_NAME, "docs": [], "dropped": {}}
+    start = _t.monotonic()
+    for d in export.get("docs") or []:
+        if _t.monotonic() - start > BUDGET_S:
+            out["dropped"]["time"] = out["dropped"].get("time", 0) + 1
+            continue
+        try:
+            facts = facts_of(d["doc_id"])
+        except Exception:                     # noqa: BLE001 - a doc whose facts cannot be read waits for the next run
+            out["dropped"]["facts"] = out["dropped"].get("facts", 0) + 1
+            continue
+        reg = H.Registry(facts)
+        rep = S.skeleton(facts, reg, doc_id=d["doc_id"])
+        got = compute({"docs": [B.doc_brief(rep, reg, facts)]}, writer=writer)
+        r = (got.get("docs") or [{}])[0]
+        out["docs"].append({"doc_id": d["doc_id"], "mode": d.get("mode") or "new", "facts": facts, "slots": r.get("slots") or {},
+                            "held": r.get("held") or {}, "seconds": r.get("seconds") or 0.0, "tokens": r.get("tokens") or 0})
+    return out
+
+
 def load(path: Any, threads: Optional[int] = None) -> Writer:
     """A writer: (messages, max_tokens) -> (text, tokens), on F6's pinned model file with F6's settings (temperature, seed); the answer length
     is the slot's (a 400-word section is longer than F6's short answers)."""
     import os
 
     from llama_cpp import Llama          # only on a runner that writes (runners/writer-requirements.txt)
-    from . import writer as f6
-    llm = Llama(model_path=str(path), n_ctx=CTX, n_threads=threads or max(1, os.cpu_count() or 1), seed=f6.SEED, verbose=False)
+    gpu = int(os.environ.get("OFFLOAD_GPU_LAYERS") or 0)        # Kaggle's GPU: every layer on it (-1); Actions' CPU: 0
+    llm = Llama(model_path=str(path), n_ctx=CTX, n_threads=threads or max(1, os.cpu_count() or 1), seed=SEED, verbose=False, n_gpu_layers=gpu)
 
     def write(messages: List[Dict[str, str]], max_tokens: int) -> Tuple[str, int]:
-        got = llm.create_chat_completion(messages=messages, temperature=f6.TEMPERATURE, top_p=0.8, max_tokens=max_tokens, seed=f6.SEED)
+        got = llm.create_chat_completion(messages=messages, temperature=TEMPERATURE, top_p=0.8, max_tokens=max_tokens, seed=SEED)
         return str(got["choices"][0]["message"].get("content") or ""), int((got.get("usage") or {}).get("completion_tokens") or 0)
     return write
 
@@ -407,9 +497,8 @@ def compute(export: Dict[str, Any], writer: Optional[Writer] = None,
     out: Dict[str, Any] = {"task": TASK, "promptVersion": PROMPT_VERSION, "asOf": export.get("asOf"), "docs": [], "dropped": {}}
     t0 = clock()
     if writer is None:
-        from . import writer as f6           # F6's pinned model (#1818): fetched and checked against its SHA-256, loaded on this machine only
-        writer = load(f6.fetch_model())
-        out["model"] = f6.MODEL_ID
+        writer = load(fetch_model())         # the pinned model, fetched and checked against its SHA-256, loaded on this machine only
+        out["model"] = MODEL_NAME
     else:
         out["model"] = export.get("model") or "injected"
     out["loadSeconds"] = round(clock() - t0, 2)
