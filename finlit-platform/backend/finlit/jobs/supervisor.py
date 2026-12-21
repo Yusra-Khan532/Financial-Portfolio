@@ -347,6 +347,12 @@ class Supervisor:
             # takes the run-alone turn itself, so it is looked at first and starts as soon as the memory frees (or its wait ends). Only the order
             # changes; no job is skipped or weakened, and from the raise's end it falls back by itself (priority_at).
             raised = job.cls == "light" and job.priority_at(now) != job.priority
+            # 21 Dec 2026 (for #881, the coordinator from the live table at 12:05 UTC): results (190 MB, a 2-hour promise in active hours) was 5.5 hours
+            # late. Lighter than the most the container had free with nothing running (226 MB), it waited for 190 MB to be free at the moment it was
+            # looked at, which never came while the server swapped (the gate takes the server's free memory too), while each run-alone job started
+            # after its settle whatever was free. A job whose promise runs in active hours (results, results-light, calendars, market-mood: what
+            # members see through the day) and is past it takes the run-alone turn itself, as a raised job does.
+            raised = raised or (job.sla.kind == "active" and job.name in plan.late_due)
             # Task #899: a job with no time promise that has not completed for NO_PROMISE_DUE_H takes the run-alone turn the same way.
             if (most is None or need <= most) and not raised and not overdue:
                 self._alone_since.pop(job.name, None)
@@ -629,7 +635,10 @@ class Supervisor:
             claim = None
         # for #881: inside market hours a live-price job past its slower interval goes before the claim and the starved jobs (see the note at the top)
         live = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self.market_stale_min(j, states.get(n), now) is not None}
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+        # for #881 (21 Dec 2026): a job whose promise runs in active hours (what members see through the day: results, calendars) and is past it
+        # goes before the run-alone claim and the starved jobs, right after the live prices
+        active_late = {n for n in plan.late_due if self.jobs[n].sla.kind == "active"}
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in active_late, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
