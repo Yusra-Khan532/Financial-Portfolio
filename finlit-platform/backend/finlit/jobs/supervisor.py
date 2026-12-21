@@ -49,6 +49,11 @@ ALONE_NEAR_MB = 50
 ALONE_STEADY_S = 180.0
 ALONE_STEADY_MB = 30
 IDLE_WINDOW_S = 6 * 3600.0
+# 21 Dec 2026 (for #881, the coordinator): the idle readings above lived only in the supervisor's memory, so every restart of the jobs container
+# (23:00, 00:54 and 02:20 UTC that night) wiped them; for a while after each one the most seen free was a few minutes' worth, and 200 MB jobs
+# (world-classify, 210 MB) counted as "runs alone" and held everything behind them. They are kept in Redis now (IDLE_KEY, a server-wide reading,
+# nothing personal, expiring with the window) and read back at the first decision after a start; without Redis the supervisor starts empty, as before.
+IDLE_KEY = "jobs:idle-free"
 # 20 Dec 2026 (the coordinator, from the live /api/jobs/status): on the 2 GB host nearly every job runs alone, and the world jobs, always past
 # their promise, took every run-alone turn: own-embed, doc-kpis, learning-loop, learn-tell-me and connection-map had never been attempted since
 # they merged, and quotes had not run since 18 Dec. A due job that has waited longer than its own rhythm plus STARVE_GRACE_H (since its last
@@ -171,6 +176,7 @@ class Supervisor:
         self.weights_at: Optional[datetime] = None
         self._weights_mono = -1e18
         self._idle_free: List[tuple] = []           # (time, free MB) read while no job of ours was running: the most this container can give
+        self._idle_loaded = False                   # IDLE_KEY read back once after a start (#881)
         self._alone_since: Dict[str, float] = {}
         # 18 Dec 2026 (the owner, through the coordinator: light jobs starved for hours behind run-alone jobs counting down for memory): each job's
         # recent good run time (resources.runtime_s, read with the weights), and the light jobs started in such a wait (_between_ok)
@@ -509,11 +515,14 @@ class Supervisor:
                            and (n in self.running or verdicts[n].due)), None)
         await self.refresh_weights(now)
         snap = self.resources.snapshot()
+        await self._load_idle(now)
         if not self.running:
             self._idle_free.append((now.timestamp(), int(snap.free_mb)))
         else:
             self._last_busy = now.timestamp()          # the last tick a job of ours ran (ALONE_STEADY_S counts from it)
         self._idle_free = [(t, f) for t, f in self._idle_free if t > now.timestamp() - IDLE_WINDOW_S][-500:]
+        if not self.running:
+            await self._save_idle()
         # 11 Dec 2026: the free memory read now does not yet include what a job that started a minute ago will still take: a bulk job loads for
         # a while before it reaches its weight, and a second heavy job started into that gap pushed the container over its limit (SIGKILL). Every
         # running job's weight not yet reached (weight minus its peak so far) is kept free for it, so two heavy jobs never collide.
@@ -575,6 +584,28 @@ class Supervisor:
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
         self._between = {n for n in self._between if n in self.running} | set(plan.between)
         return plan
+
+    async def _load_idle(self, now: datetime) -> None:
+        """Once after a start: the idle readings of the last IDLE_WINDOW_S kept in Redis (IDLE_KEY), before this run's own. Any failure (no Redis,
+        an unreadable value) leaves the list as it is: the supervisor then learns the memory again from nothing, as before (#881)."""
+        if self._idle_loaded:
+            return
+        self._idle_loaded = True
+        try:
+            kept = await self.signals.get_json(IDLE_KEY) or []
+            since = now.timestamp() - IDLE_WINDOW_S
+            old = [(float(t), int(f)) for t, f in kept if since < float(t) <= now.timestamp()]
+        except Exception:                       # nosec B110 - a missing or odd value only means starting empty, as before
+            log.info("jobs: the idle memory readings were not read back from Redis; starting empty", exc_info=True)
+            return
+        if old:
+            self._idle_free = sorted(old + self._idle_free)[-500:]
+
+    async def _save_idle(self) -> None:
+        try:
+            await self.signals.set_json(IDLE_KEY, [[round(t, 1), f] for t, f in self._idle_free], ttl=int(IDLE_WINDOW_S))
+        except Exception:                       # nosec B110 - kept for the next start only; the supervisor carries on without it
+            log.info("jobs: the idle memory readings were not kept in Redis", exc_info=True)
 
     def _memory_steady(self, now: datetime) -> bool:
         """True when no job of ours has run for ALONE_STEADY_S and the free memory read in that time (at least three readings) moved by no more than
