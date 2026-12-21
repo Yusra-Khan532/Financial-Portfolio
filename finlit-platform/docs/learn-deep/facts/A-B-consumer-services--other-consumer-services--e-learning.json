@@ -1,0 +1,1512 @@
+{
+ "doc_id": "A-B-consumer-services--other-consumer-services--e-learning",
+ "industry": "Other Consumer Services",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T08:18:00+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "E-Learning",
+  "column": "basic_industry",
+  "value": "E-Learning",
+  "industry": "Other Consumer Services",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-consumer-services--other-consumer-services--e-learning.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 11,
+  "companies_100cr_plus": 6,
+  "total_value_cr": 43554,
+  "total_value_text": "43,554",
+  "top5_share_pct": 99.4,
+  "top10_share_pct": 100.0,
+  "median_pe": 18.6,
+  "median_pb": 7.2,
+  "median_roe": 25.9,
+  "median_roce": 18.3,
+  "median_operating_margin": 26.2,
+  "median_sales_cagr": 30.0,
+  "median_profit_cagr": 28.2,
+  "median_return_1y": -25.0,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 15.1,
+  "with_pe_ttm": 3,
+  "rose_1y": 1,
+  "fell_1y": 3,
+  "with_return_1y": 4,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 5,
+  "pe_stored_differs": [
+   {
+    "symbol": "VERANDA",
+    "pe_stored": 0.15,
+    "pe_ttm": 2.96,
+    "differs_pct": -94.9
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 4,
+   "revenue": [
+    1260.4,
+    1260.7,
+    1125.6,
+    1276.5,
+    1382.3
+   ],
+   "net_profit": [
+    185.4,
+    117.4,
+    -45.5,
+    -37.0,
+    1246.7
+   ],
+   "revenue_text": [
+    "1,260",
+    "1,261",
+    "1,126",
+    "1,276",
+    "1,382"
+   ],
+   "net_profit_text": [
+    "185",
+    "117",
+    "−46",
+    "−37",
+    "1,247"
+   ],
+   "revenue_yoy_pct": 9.7,
+   "revenue_qoq_pct": 8.3,
+   "net_profit_yoy_pct": 572.4,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    20.2,
+    22.9,
+    8.5,
+    0.8,
+    22.6
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "PWL",
+   "isin": "INE0LP301011",
+   "name": "Physicswallah Ltd",
+   "market_cap": 41896.04,
+   "pe": 447.47,
+   "pb": 8.78,
+   "roe": 2.0,
+   "roce": 4.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 7.69,
+   "return_1y": 8.97,
+   "ret_3m": 6.97,
+   "ret_6m": 17.57,
+   "pct_from_high": 9.47,
+   "sector": "Consumer Services",
+   "market_cap_text": "41,896",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": 93.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 447.46,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 96.2
+  },
+  {
+   "symbol": "JARO",
+   "isin": "INE00YJ01010",
+   "name": "Jaro Institute Of Technology Management & Research Ltd",
+   "market_cap": 877.23,
+   "pe": 15.1,
+   "pb": 2.32,
+   "roe": 14.68,
+   "roce": 18.9,
+   "dividend_yield": 1.27,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 30.02,
+   "profit_cagr": 66.23,
+   "operating_margin": 25.77,
+   "return_1y": -22.77,
+   "ret_3m": -9.56,
+   "ret_6m": -22.41,
+   "pct_from_high": 36.86,
+   "sector": "Consumer Services",
+   "market_cap_text": "877",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": 58.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.11,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "544940",
+   "isin": "INE1W8R01018",
+   "name": "Robokidz Eduventures Ltd",
+   "market_cap": 180.82,
+   "pe": 18.64,
+   "pb": 7.22,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 28.57,
+   "sector": "Consumer Services",
+   "market_cap_text": "181",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "544856",
+   "isin": "INE1LMA01010",
+   "name": "Fusion Klassroom Edutech Ltd",
+   "market_cap": 163.97,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 1.41,
+   "ret_6m": null,
+   "pct_from_high": 21.43,
+   "sector": "Consumer Services",
+   "market_cap_text": "164",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "VERANDA",
+   "isin": "INE0IQ001011",
+   "name": "Veranda Learning Solutions Ltd",
+   "market_cap": 154.41,
+   "pe": 0.15,
+   "pb": 0.32,
+   "roe": 218.28,
+   "roce": 17.75,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 59.15,
+   "profit_cagr": null,
+   "operating_margin": 26.54,
+   "return_1y": -30.05,
+   "ret_3m": -43.29,
+   "ret_6m": -48.13,
+   "pct_from_high": 62.75,
+   "sector": "E-Learning",
+   "market_cap_text": "154",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": 52.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 2.96,
+   "pe_stored_vs_ttm_pct": -94.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "544257",
+   "isin": "INE0Q3401017",
+   "name": "Sodhani Academy Of Fintech Enablers Ltd",
+   "market_cap": 107.07,
+   "pe": 20.13,
+   "pb": 7.48,
+   "roe": 37.13,
+   "roce": 44.75,
+   "dividend_yield": 0.4,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 2.82,
+   "profit_cagr": -9.87,
+   "operating_margin": 82.06,
+   "return_1y": -27.18,
+   "ret_3m": 44.48,
+   "ret_6m": 15.22,
+   "pct_from_high": 24.8,
+   "sector": "Consumer Services",
+   "market_cap_text": "107",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "517063",
+   "isin": "INE919C01019",
+   "name": "Jetking Infotrain Ltd",
+   "market_cap": 63.34,
+   "pe": null,
+   "pb": 1.28,
+   "roe": -5.51,
+   "roce": -4.69,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 22.48,
+   "profit_cagr": null,
+   "operating_margin": -10.16,
+   "return_1y": -29.51,
+   "ret_3m": -16.65,
+   "ret_6m": -5.56,
+   "pct_from_high": 43.85,
+   "sector": "Consumer Services",
+   "market_cap_text": "63",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ADDICTIVE",
+   "isin": "INE0RDH01021",
+   "name": "Addictive Learning Technology Ltd",
+   "market_cap": 62.36,
+   "pe": null,
+   "pb": 0.8,
+   "roe": -2.51,
+   "roce": -2.88,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 31.18,
+   "profit_cagr": null,
+   "operating_margin": -2.92,
+   "return_1y": -63.56,
+   "ret_3m": -9.33,
+   "ret_6m": -13.71,
+   "pct_from_high": 70.59,
+   "sector": "Consumer Services",
+   "market_cap_text": "62",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "GTECJAINX",
+   "isin": "INE586X01012",
+   "name": "G-TEC Jainx Education Ltd",
+   "market_cap": 32.6,
+   "pe": null,
+   "pb": 66.27,
+   "roe": -222.89,
+   "roce": -46.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.97,
+   "sales_cagr": 45.14,
+   "profit_cagr": 30.87,
+   "operating_margin": -15.26,
+   "return_1y": 36.09,
+   "ret_3m": 20.89,
+   "ret_6m": 27.53,
+   "pct_from_high": 19.09,
+   "sector": "Consumer Services",
+   "market_cap_text": "33",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": -1.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "UMESLTD",
+   "isin": "INE240C01028",
+   "name": "Usha Martin Education & Solutions Ltd",
+   "market_cap": 10.93,
+   "pe": 32.31,
+   "pb": 4.42,
+   "roe": 13.59,
+   "roce": 14.97,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 8.32,
+   "profit_cagr": 73.33,
+   "operating_margin": 47.88,
+   "return_1y": -15.66,
+   "ret_3m": -4.33,
+   "ret_6m": -26.96,
+   "pct_from_high": 41.69,
+   "sector": "E-Learning",
+   "market_cap_text": "11",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": 0.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.23,
+   "pe_stored_vs_ttm_pct": 3.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "DHTL",
+   "isin": "INE0OGG01015",
+   "name": "Docmode Health Technologies Ltd",
+   "market_cap": 5.08,
+   "pe": null,
+   "pb": 0.85,
+   "roe": -1.72,
+   "roce": 7.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.9,
+   "sales_cagr": -38.9,
+   "profit_cagr": null,
+   "operating_margin": 3.06,
+   "return_1y": -75.14,
+   "ret_3m": -44.9,
+   "ret_6m": -61.98,
+   "pct_from_high": 78.22,
+   "sector": "Consumer Services",
+   "market_cap_text": "5",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Consumer Services",
+   "nse_industry": "Other Consumer Services",
+   "basic_industry": "E-Learning",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "PWL",
+   "name": "Physicswallah Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1051.2,
+    1082.4,
+    918.8,
+    1054.0,
+    1242.3
+   ],
+   "operating_profit": [
+    181.1,
+    236.4,
+    28.8,
+    -56.9,
+    275.9
+   ],
+   "net_profit": [
+    72.3,
+    100.5,
+    -74.9,
+    -77.6,
+    145.6
+   ],
+   "other_income": [
+    47.2,
+    64.5,
+    64.8,
+    108.9,
+    92.4
+   ],
+   "total_income": [
+    1098.4,
+    1146.9,
+    983.6,
+    1162.8,
+    1334.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.2,
+   "revenue_qoq_pct": 17.9,
+   "net_profit_yoy_pct": 101.3,
+   "op_margin_pct": [
+    17.2,
+    21.8,
+    3.1,
+    -5.4,
+    22.2
+   ],
+   "revenue_text": [
+    "1,051",
+    "1,082",
+    "919",
+    "1,054",
+    "1,242"
+   ],
+   "net_profit_text": [
+    "72",
+    "101",
+    "−75",
+    "−78",
+    "146"
+   ],
+   "other_income_text": [
+    "47",
+    "65",
+    "65",
+    "109",
+    "92"
+   ],
+   "total_income_text": [
+    "1,098",
+    "1,147",
+    "984",
+    "1,163",
+    "1,335"
+   ],
+   "total_income_yoy_pct": 21.5,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3900
+   ],
+   "net_profit_yearly": [
+    -22
+   ],
+   "operating_profit_yearly": [
+    370
+   ],
+   "op_margin_yearly_pct": [
+    9.5
+   ],
+   "ttm_net_profit": 93.63,
+   "pe_ttm": 447.46
+  },
+  {
+   "symbol": "JARO",
+   "name": "Jaro Institute Of Technology Management & Research Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    80.4,
+    60.0,
+    72.8,
+    70.8,
+    87.7
+   ],
+   "operating_profit": [
+    26.5,
+    10.5,
+    21.1,
+    15.2,
+    26.0
+   ],
+   "net_profit": [
+    17.0,
+    7.0,
+    21.3,
+    11.2,
+    18.5
+   ],
+   "other_income": [
+    0.1,
+    1.8,
+    9.1,
+    1.9,
+    2.4
+   ],
+   "total_income": [
+    80.5,
+    61.8,
+    81.8,
+    72.6,
+    90.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.1,
+   "revenue_qoq_pct": 24.0,
+   "net_profit_yoy_pct": 8.9,
+   "op_margin_pct": [
+    33.0,
+    17.5,
+    29.0,
+    21.4,
+    29.6
+   ],
+   "revenue_text": [
+    "80",
+    "60",
+    "73",
+    "71",
+    "88"
+   ],
+   "net_profit_text": [
+    "17",
+    "7",
+    "21",
+    "11",
+    "19"
+   ],
+   "other_income_text": [
+    "0",
+    "2",
+    "9",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "81",
+    "62",
+    "82",
+    "73",
+    "90"
+   ],
+   "total_income_yoy_pct": 12.0,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    125,
+    203,
+    254,
+    274
+   ],
+   "net_profit_yearly": [
+    12,
+    41,
+    52,
+    53
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    72
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    26.3
+   ],
+   "ttm_net_profit": 58.07,
+   "pe_ttm": 15.11
+  },
+  {
+   "symbol": "544940",
+   "name": "Robokidz Eduventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544856",
+   "name": "Fusion Klassroom Edutech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VERANDA",
+   "name": "Veranda Learning Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    126.7,
+    116.8,
+    132.4,
+    149.5,
+    50.6
+   ],
+   "operating_profit": [
+    46.2,
+    42.0,
+    47.0,
+    51.9,
+    10.9
+   ],
+   "net_profit": [
+    95.9,
+    10.4,
+    8.8,
+    29.1,
+    1082.8
+   ],
+   "other_income": [
+    2.1,
+    10.4,
+    7.5,
+    1.9,
+    1.8
+   ],
+   "total_income": [
+    128.8,
+    127.2,
+    139.9,
+    151.5,
+    52.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -60.1,
+   "revenue_qoq_pct": -66.2,
+   "net_profit_yoy_pct": 1029.5,
+   "op_margin_pct": [
+    36.4,
+    36.0,
+    35.5,
+    34.7,
+    21.5
+   ],
+   "revenue_text": [
+    "127",
+    "117",
+    "132",
+    "150",
+    "51"
+   ],
+   "net_profit_text": [
+    "96",
+    "10",
+    "9",
+    "29",
+    "1,083"
+   ],
+   "other_income_text": [
+    "2",
+    "10",
+    "7",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "129",
+    "127",
+    "140",
+    "151",
+    "52"
+   ],
+   "total_income_yoy_pct": -59.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    75,
+    161,
+    362,
+    471,
+    482
+   ],
+   "net_profit_yearly": [
+    -58,
+    -79,
+    -80,
+    -247,
+    106
+   ],
+   "operating_profit_yearly": [
+    -40,
+    -72,
+    54,
+    36,
+    167
+   ],
+   "op_margin_yearly_pct": [
+    -52.8,
+    -44.8,
+    14.9,
+    7.6,
+    34.6
+   ],
+   "revenue_cagr_4y_pct": 59.2,
+   "ttm_net_profit": 52.17,
+   "pe_ttm": 2.96
+  },
+  {
+   "symbol": "544257",
+   "name": "Sodhani Academy Of Fintech Enablers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "517063",
+   "name": "Jetking Infotrain Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ADDICTIVE",
+   "name": "Addictive Learning Technology Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    22.7,
+    25.3
+   ],
+   "operating_profit": [
+    4.8,
+    7.7
+   ],
+   "net_profit": [
+    0.3,
+    2.3
+   ],
+   "other_income": [
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    22.8,
+    25.4
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    34,
+    66,
+    83,
+    76
+   ],
+   "net_profit_yearly": [
+    2,
+    7,
+    11,
+    0
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    18,
+    12
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    22.3,
+    16.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GTECJAINX",
+   "name": "G-TEC Jainx Education Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.1,
+    1.5,
+    1.6,
+    2.2,
+    1.7
+   ],
+   "operating_profit": [
+    0.2,
+    -0.4,
+    -0.7,
+    0.3,
+    -0.2
+   ],
+   "net_profit": [
+    0.2,
+    -0.5,
+    -0.7,
+    0.3,
+    -0.2
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    2.2,
+    1.5,
+    1.6,
+    2.2,
+    1.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -22.0,
+   "revenue_qoq_pct": -25.8,
+   "net_profit_yoy_pct": -250.0,
+   "op_margin_pct": [
+    7.5,
+    -29.3,
+    -43.9,
+    14.7,
+    -13.8
+   ],
+   "revenue_text": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "net_profit_text": [
+    "0",
+    "−1",
+    "−1",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_yoy_pct": -21.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5,
+    8,
+    8,
+    8,
+    8
+   ],
+   "net_profit_yearly": [
+    -4,
+    1,
+    0,
+    -3,
+    -1
+   ],
+   "operating_profit_yearly": [
+    -4,
+    1,
+    0,
+    -3,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -78.0,
+    17.3,
+    4.4,
+    -39.1,
+    -8.5
+   ],
+   "revenue_cagr_4y_pct": 12.0,
+   "ttm_net_profit": -1.12,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "UMESLTD",
+   "name": "Usha Martin Education & Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    0.2,
+    0.3,
+    0.1,
+    0.2
+   ],
+   "operating_profit": [
+    0.0,
+    0.1,
+    0.2,
+    0.0,
+    0.1
+   ],
+   "net_profit": [
+    0.0,
+    0.1,
+    0.2,
+    0.0,
+    0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.1,
+    0.2,
+    0.3,
+    0.1,
+    0.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Jun 2025, Dec 2025, Mar 2026, Jun 2026, Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": 41.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    15.4,
+    45.0,
+    65.6,
+    25.0,
+    29.4
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    12.8,
+    12.1,
+    30.1,
+    1.9,
+    50.0
+   ],
+   "revenue_cagr_4y_pct": 3.1,
+   "ttm_net_profit": 0.35,
+   "pe_ttm": 31.23
+  },
+  {
+   "symbol": "DHTL",
+   "name": "Docmode Health Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    42,
+    26
+   ],
+   "net_profit_yearly": [
+    -2,
+    0
+   ],
+   "operating_profit_yearly": [
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -1.6,
+    -1.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "11 listed companies; FinLit covers 1, worth ₹0.42 lakh Cr. PhysicsWallah's revenue rose 18% in Jul–Sep 2026 and its profit doubled, led by online courses (+26%). The median stock trades at 459.7× earnings and is up 7% in a year.",
+     "text": "Companies 11 1 with full data Total market value ₹42,492 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +101.3% 1 companies, on a year earlier Median P/E i 459.7× Companies with a profit Median 1-year move +6.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit doubled on revenue up 18%: online revenue grew 26% and offline 9%, after a seasonal loss in Apr–Jun.",
+     "text": "4 Nov PhysicsWallah : revenue ₹1,242 Cr (+18.2%); profit ₹144 Cr against ₹70 Cr; online ₹694 Cr (+26.4%); offline ₹541 Cr (+9%). 4 Nov It ran 370 offline centres i at end-September against 314 a year earlier; online NEET enrolments rose over 30%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that teach students online and in classrooms, mostly coaching for entrance exams such as JEE and NEET.",
+     "text": "PhysicsWallah teaches through low-priced online courses and its YouTube channels, and runs offline centres i (Vidyapeeth, Pathshala) in many cities. It is the only company here with FinLit data. NIIT Learning Systems, Aptech and CL Educate, which train professionals or prepare students for tests, have no sub-industry in FinLit. Exam calendars and admission seasons drive the quarters. Who does what Company What it does Physicswallah Online and offline test preparation"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "PhysicsWallah is the only company here with FinLit data, so the table below sets out its figures, with three education companies FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Test preparation Physicswallah ₹0.42 lakh Cr +18.2% ₹146 Cr +101.3% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. PhysicsWallah, Jul–Sep 2026, and similar companies Business or company Jul–Sep 2026 Change Notes Reported Revenue ₹1,242 Cr +18.2% Admission season 4 Nov Online revenue ₹694 Cr +26.4% Online NEET enrolments +30% 4 Nov Offline revenue i ₹541 Cr +9% 370 centres (314 a year earlier) 4 Nov Profit ₹144 Cr Doubled Loss of ₹88 Cr in Apr–Jun 4 Nov NIIT Learning Systems Revenue +11.1% (FinLit) ₹37 Cr, −20.6% (FinLit) Corporate training; no sub-industry in FinLit FinLit Aptech Revenue +9.5% (FinLit) ₹9 Cr, +42.3% (FinLit) Skills and vocational training; no sub-industry in FinLit FinLit CL Educate Revenue +3.2% (FinLit) ₹8 Cr, +61.9% (FinLit) Test preparation; no sub-industry in FinLit FinLit Sources: PhysicsWallah results, 4 Nov 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "PhysicsWallah's online revenue rose 26.4% in Jul–Sep 2026 and its centres grew to 370 from 314.",
+     "text": "Measure Latest Period What it tells you PhysicsWallah revenue ₹1,242 Cr (+18.2%) Jul–Sep 2026 Admission season Online revenue ₹694 Cr (+26.4%) Jul–Sep 2026 Digital demand Offline revenue ₹541 Cr (+9%) Jul–Sep 2026 Classroom demand Offline centres 370 Sep 2026 314 a year earlier Online NEET enrolments +30% Jul–Sep 2026 Medical entrance demand Source: PhysicsWallah results and presentation, 4 Nov 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Coaching companies collect fees upfront and recognise them over the course; online costs little per student, classrooms cost more. Operating margin was 22.2% against 17.2%.",
+     "text": "Online courses. Low prices, very large numbers of students. Offline centres i . Higher fees; new centres take about two years to break even. Seasons. Admissions peak after exam results, so Jul–Sep is strong and Apr–Jun weak. Brand. Free videos bring students to paid courses."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a coaching company",
+     "lead": "Read enrolments, revenue per student and centre economics first; quarters follow the exam calendar.",
+     "text": "Check What it tells you Paid enrolments Demand Revenue per student Pricing Centre count and maturity i Offline growth Deferred revenue Fees collected ahead Marketing cost Customer acquisition Median P/E here is 459.7×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 8.2% below its high and moved +17.4% in three months.",
+     "text": "Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 1 of 1 11 Dec 2026 Median from 52-week high −8.2% Latest price Median 3-month move +17.4% Weekly closes Value-weighted 3 months +17.4% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can offline expansion stay profitable? PhysicsWallah's offline revenue grew 9% as it added 56 centres in a year.",
+     "text": "Supporting Pressuring Online revenue +26% Offline growth only 9% NEET enrolments +30% New centres lose money at first Slower centre openings Rules on coaching centres What would answer it: enrolments and offline margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 18.2% and net profit rose 101.3%. Profit grew at 1 of 1; the median company's sales grew 18.2%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +18.2% ₹1,242 Cr combined Operating profit +52.3% Margin 22.2% (was 17.2%) Net profit +101.3% ₹146 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Physicswallah ₹1,242 Cr +18.2% +52.3% 22.2% ₹146 Cr +101.3% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Physicswallah is the largest at ₹42,492 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Physicswallah Online and offline test preparation 42,492 459.7× 2.0% +18.2% +6.7% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 10.7% (−1.21 pts in a year) and domestic institutions 14.9% (+1.89 pts); promoters hold 71.2%.",
+     "text": "Foreign institutions 10.7% −1.21 pts in a year Domestic institutions 14.9% +1.89 pts in a year Promoters 71.2% −1.13 pts in a year Company Promoter Change Foreign Change Domestic Change Physicswallah 71.17% −1.13 pts 10.68% −1.21 pts 14.89% +1.89 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The Ministry of Education regulates coaching centres; exam agencies set the calendar.",
+     "text": "Rule What it does Source Coaching centres Guidelines for registration and student welfare (2024). Ministry of Education Entrance exams JEE Main and NEET-UG are run by the National Testing Agency under the ministry. Ministry of Education Consumer protection Rules on advertising claims. Ministry of Commerce Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A shift in exam dates, new coaching rules or price cuts by rivals would show first in enrolments.",
+     "text": "Risk The number that would show it early Exam calendar changes Enrolment timing Coaching rules Offline centres Competition Pricing Centre expansion Margins"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 11 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did PhysicsWallah do in Jul–Sep 2026? Revenue +18.2% to ₹1,242 Cr; profit ₹144 Cr against ₹70 Cr; online +26.4%. Why did it lose money in Apr–Jun? Admissions peak after exam results, so Apr–Jun is its weak quarter; it lost ₹88 Cr. How many centres does it run? 370 at end-September 2026, and it plans 25–30 new centres a year for the next two years."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Education : coaching centre guidelines National Testing Agency: JEE Main and NEET-UG schedules PhysicsWallah, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +18.2%, profit +101.3%. Source: FinLit. PhysicsWallah. Profit doubled. Source: PhysicsWallah. Online. Revenue +26.4%. Source: PhysicsWallah. Centres. 370 at end-September. Source: PhysicsWallah. Valuation. Median P/E 459.7×; median one-year return +6.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +18.2%, operating profit +52.3%, net profit +101.3% on a year earlier, across 1 companies; operating margin 22.2% against 17.2%.",
+     "text": "Revenue ₹1,242 Cr +18.2% YoY Operating profit ₹276 Cr +52.3% YoY Operating margin 22.2% was 17.2% Net profit ₹146 Cr +101.3% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +17.9% and operating profit +584.9%. FinLit quarterly results data. Figures cover 1 company of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 459.7×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Physicswallah 42,492 459.7× 8.97× 56.8× 2.0% 4.8% 0.00 9.5% – +6.7% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹3,900 Cr of annual revenue. Physicswallah sells the most (100%).",
+     "text": "PhysicsWallah competes with Allen, Aakash and Unacademy in test preparation; NIIT and Aptech compete in skills training. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Physicswallah 3,900 100.0% −22 -0.6% 4.8% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit doubled: enrolments, online reach, offline centres and exam timing drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Enrolments JEE, NEET NEET online +30% Online Low-price courses +26.4% Offline i Centres 370 Timing Exam results Seasonal quarters"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "PhysicsWallah plans 25–30 new centres a year over the next two years, a slower pace than in FY27.",
+     "text": "Company What management said When PhysicsWallah 370 centres, 56 more than a year earlier; plans 25–30 new centres a year over the next two years. Results, 4 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 459.7×, median P/B 8.97×, median EV/EBITDA 56.8×. Lowest P/B: Physicswallah (8.97×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Physicswallah 459.7× 8.97× 56.8× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 10.7% (−1.21 pts in a year) and domestic institutions 14.9% (+1.89 pts); promoters hold 71.2%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Physicswallah 71.17% −1.13 pts 10.68% −1.21 pts 14.89% +1.89 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Physicswallah holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Physicswallah 42,492 100.0% ₹3,900 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +17.4%; over a year +6.7%, against +6.7% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Physicswallah +16.2% +17.4% +6.7% −8.2% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Physicswallah ₹42,492 Cr Online and offline test preparation Jul–Sep 2026: revenue ₹1,242 Cr ( +18.2% ), operating profit ₹276 Cr ( +52.3% ), net profit ₹146 Cr ( +101.3% ). P/E 459.7×, ROE 2.0%, debt/equity 0.00, 1 year +6.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A shift in exam dates, new coaching rules or price cuts by rivals would show first in enrolments.",
+     "text": "Risk Most exposed Why Exam calendar changes Companies here Enrolment timing Coaching rules Companies here Offline centres Competition Companies here Pricing Centre expansion Companies here Margins"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Online growth is strong; offline growth depends on how new centres mature.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Online Reach Pricing Paid users Offline New centres Break-even time Centre margins New courses Other exams, skills Competition Revenue mix Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; JEE Main in January 2027.",
+     "text": "Expected Jan 2027 JEE Main, first session · National Testing Agency Exam season. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did PhysicsWallah do in Jul–Sep 2026? Revenue +18.2% to ₹1,242 Cr; profit ₹144 Cr against ₹70 Cr; online +26.4%. Why did it lose money in Apr–Jun? Admissions peak after exam results, so Apr–Jun is its weak quarter; it lost ₹88 Cr. How many centres does it run? 370 at end-September 2026, and it plans 25–30 new centres a year for the next two years."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Offline centres Physical classrooms where students attend coaching in person; they cost more to run than online classes but charge higher fees."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Education : coaching centre guidelines National Testing Agency: JEE Main and NEET-UG schedules PhysicsWallah, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

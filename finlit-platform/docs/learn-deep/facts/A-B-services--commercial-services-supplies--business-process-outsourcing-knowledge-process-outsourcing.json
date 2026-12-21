@@ -1,0 +1,2203 @@
+{
+ "doc_id": "A-B-services--commercial-services-supplies--business-process-outsourcing-knowledge-process-outsourcing",
+ "industry": "Commercial Services & Supplies",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T08:17:10+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+  "column": "basic_industry",
+  "value": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+  "industry": "Commercial Services & Supplies",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-services--commercial-services-supplies--business-process-outsourcing-knowledge-process-outsourcing.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 18,
+  "companies_100cr_plus": 7,
+  "total_value_cr": 47910,
+  "total_value_text": "47,910",
+  "top5_share_pct": 93.5,
+  "top10_share_pct": 99.7,
+  "median_pe": 26.2,
+  "median_pb": 5.0,
+  "median_roe": 13.1,
+  "median_roce": 15.6,
+  "median_operating_margin": 15.4,
+  "median_sales_cagr": 16.7,
+  "median_profit_cagr": 15.9,
+  "median_return_1y": -6.5,
+  "median_dividend_yield": 0.3,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 24.4,
+  "with_pe_ttm": 4,
+  "rose_1y": 3,
+  "fell_1y": 3,
+  "with_return_1y": 6,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 6,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 7,
+   "revenue": [
+    3556.6,
+    3765.4,
+    3972.8,
+    4209.8,
+    4367.6
+   ],
+   "net_profit": [
+    392.8,
+    343.2,
+    433.4,
+    366.3,
+    457.7
+   ],
+   "revenue_text": [
+    "3,557",
+    "3,765",
+    "3,973",
+    "4,210",
+    "4,368"
+   ],
+   "net_profit_text": [
+    "393",
+    "343",
+    "433",
+    "366",
+    "458"
+   ],
+   "revenue_yoy_pct": 22.8,
+   "revenue_qoq_pct": 3.7,
+   "net_profit_yoy_pct": 16.5,
+   "net_profit_qoq_pct": 25.0,
+   "op_margin_pct": [
+    19.7,
+    19.8,
+    19.6,
+    18.9,
+    19.3
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "FSL",
+   "isin": "INE684F01012",
+   "name": "Firstsource Solutions Ltd",
+   "market_cap": 20704.11,
+   "pe": 28.44,
+   "pb": 4.22,
+   "roe": 14.85,
+   "roce": 18.54,
+   "dividend_yield": 1.85,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 13.48,
+   "profit_cagr": 13.27,
+   "operating_margin": 12.29,
+   "return_1y": -13.55,
+   "ret_3m": 8.23,
+   "ret_6m": 23.31,
+   "pct_from_high": 17.35,
+   "sector": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "market_cap_text": "20,704",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": 724.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.58,
+   "pe_stored_vs_ttm_pct": -0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 43.2
+  },
+  {
+   "symbol": "ECLERX",
+   "isin": "INE738I01010",
+   "name": "EClerx Services Ltd",
+   "market_cap": 14723.64,
+   "pe": 20.41,
+   "pb": 5.07,
+   "roe": 24.91,
+   "roce": 29.5,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 21.35,
+   "profit_cagr": 20.11,
+   "operating_margin": 21.84,
+   "return_1y": -29.72,
+   "ret_3m": -18.04,
+   "ret_6m": 8.42,
+   "pct_from_high": 37.2,
+   "sector": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "market_cap_text": "14,724",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": 726.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.28,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 30.7
+  },
+  {
+   "symbol": "FUSIONCX",
+   "isin": "INE0N2201019",
+   "name": "Fusion CX Ltd",
+   "market_cap": 4057.94,
+   "pe": 24.04,
+   "pb": 7.24,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.26,
+   "debt_to_equity": null,
+   "sales_cagr": 17.32,
+   "profit_cagr": 61.82,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 10.75,
+   "sector": "Services",
+   "market_cap_text": "4,058",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.5
+  },
+  {
+   "symbol": "RPSGVENT",
+   "isin": "INE425Y01011",
+   "name": "RPSG Ventures Ltd",
+   "market_cap": 2863.48,
+   "pe": 270.8,
+   "pb": 1.04,
+   "roe": 0.39,
+   "roce": 9.65,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.97,
+   "sales_cagr": 15.12,
+   "profit_cagr": 7.59,
+   "operating_margin": 11.03,
+   "return_1y": 14.3,
+   "ret_3m": 3.73,
+   "ret_6m": -3.15,
+   "pct_from_high": 26.55,
+   "sector": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "market_cap_text": "2,863",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.0
+  },
+  {
+   "symbol": "ONEPOINT",
+   "isin": "INE840Y01029",
+   "name": "One Point One Solutions Ltd",
+   "market_cap": 2463.19,
+   "pe": 46.3,
+   "pb": 5.25,
+   "roe": 11.36,
+   "roce": 12.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.46,
+   "sales_cagr": 25.27,
+   "profit_cagr": null,
+   "operating_margin": 18.43,
+   "return_1y": 78.85,
+   "ret_3m": 56.69,
+   "ret_6m": 58.07,
+   "pct_from_high": 4.41,
+   "sector": "Services",
+   "market_cap_text": "2,463",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": 53.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 45.87,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.1
+  },
+  {
+   "symbol": "HGS",
+   "isin": "INE170I01016",
+   "name": "Hinduja Global Solutions Ltd",
+   "market_cap": 1501.67,
+   "pe": null,
+   "pb": 0.18,
+   "roe": -1.39,
+   "roce": 1.06,
+   "dividend_yield": 1.55,
+   "debt_to_equity": 0.17,
+   "sales_cagr": -5.08,
+   "profit_cagr": -37.44,
+   "operating_margin": 2.19,
+   "return_1y": -27.19,
+   "ret_3m": -14.54,
+   "ret_6m": -23.76,
+   "pct_from_high": 32.33,
+   "sector": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "market_cap_text": "1,502",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.1
+  },
+  {
+   "symbol": "ALLDIGI",
+   "isin": "INE835G01018",
+   "name": "Alldigi Tech Ltd",
+   "market_cap": 1255.71,
+   "pe": 13.46,
+   "pb": 5.02,
+   "roe": 37.31,
+   "roce": 29.56,
+   "dividend_yield": 7.28,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 16.69,
+   "profit_cagr": 18.55,
+   "operating_margin": 20.19,
+   "return_1y": 0.64,
+   "ret_3m": 7.43,
+   "ret_6m": 2.96,
+   "pct_from_high": 16.94,
+   "sector": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "market_cap_text": "1,256",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": 94.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.3,
+   "pe_stored_vs_ttm_pct": 1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.6
+  },
+  {
+   "symbol": "544571",
+   "isin": "INE0SLP01017",
+   "name": "Nsb Bpo Solutions Ltd",
+   "market_cap": 71.9,
+   "pe": 5.52,
+   "pb": 0.34,
+   "roe": 6.0,
+   "roce": 7.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 9.59,
+   "return_1y": -64.9,
+   "ret_3m": -44.06,
+   "ret_6m": -48.78,
+   "pct_from_high": 67.86,
+   "sector": "Services",
+   "market_cap_text": "72",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "KANDARP",
+   "isin": "INE0MOT01016",
+   "name": "Kandarp Digi Smart BPO Ltd",
+   "market_cap": 68.6,
+   "pe": 32.14,
+   "pb": 3.17,
+   "roe": 9.87,
+   "roce": 15.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 63.27,
+   "profit_cagr": 16.35,
+   "operating_margin": 8.31,
+   "return_1y": -41.6,
+   "ret_3m": 3.45,
+   "ret_6m": -32.04,
+   "pct_from_high": 54.76,
+   "sector": "Services",
+   "market_cap_text": "69",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "WEWIN",
+   "isin": "INE082W01014",
+   "name": "We Win Ltd",
+   "market_cap": 42.67,
+   "pe": 17.65,
+   "pb": 1.42,
+   "roe": 8.05,
+   "roce": 9.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.52,
+   "sales_cagr": 24.28,
+   "profit_cagr": 23.31,
+   "operating_margin": 3.51,
+   "return_1y": -6.37,
+   "ret_3m": -1.66,
+   "ret_6m": -14.98,
+   "pct_from_high": 44.27,
+   "sector": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "market_cap_text": "43",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": 2.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.54,
+   "pe_stored_vs_ttm_pct": 6.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "CADSYS",
+   "isin": "INE090Y01013",
+   "name": "Cadsys (India) Ltd",
+   "market_cap": 41.81,
+   "pe": 5.41,
+   "pb": 1.2,
+   "roe": -65.69,
+   "roce": 2.44,
+   "dividend_yield": 0.0,
+   "debt_to_equity": -15.14,
+   "sales_cagr": 15.55,
+   "profit_cagr": null,
+   "operating_margin": 17.35,
+   "return_1y": -6.76,
+   "ret_3m": -13.14,
+   "ret_6m": null,
+   "pct_from_high": 42.34,
+   "sector": "Services",
+   "market_cap_text": "42",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "504810",
+   "isin": "INE123E01014",
+   "name": "Informed Technologies India Ltd",
+   "market_cap": 35.44,
+   "pe": null,
+   "pb": 1.35,
+   "roe": -0.92,
+   "roce": 0.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -13.92,
+   "profit_cagr": -33.1,
+   "operating_margin": 5.65,
+   "return_1y": 1.88,
+   "ret_3m": -10.41,
+   "ret_6m": -8.33,
+   "pct_from_high": 21.3,
+   "sector": "Services",
+   "market_cap_text": "35",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": -0.22,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "HRHNEXT",
+   "isin": "INE0R3501012",
+   "name": "HRH Next Services Ltd",
+   "market_cap": 32.35,
+   "pe": 5.92,
+   "pb": 0.73,
+   "roe": 12.39,
+   "roce": 17.47,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 9.97,
+   "profit_cagr": 11.78,
+   "operating_margin": 12.91,
+   "return_1y": -8.75,
+   "ret_3m": -4.11,
+   "ret_6m": -9.43,
+   "pct_from_high": 30.99,
+   "sector": "Services",
+   "market_cap_text": "32",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543352",
+   "isin": "INE0DTJ01015",
+   "name": "Platinumone Business Services Ltd",
+   "market_cap": 22.15,
+   "pe": 4.96,
+   "pb": 1.14,
+   "roe": 22.91,
+   "roce": 28.37,
+   "dividend_yield": 4.29,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 7.71,
+   "profit_cagr": 12.06,
+   "operating_margin": 16.08,
+   "return_1y": -11.39,
+   "ret_3m": null,
+   "ret_6m": 8.11,
+   "pct_from_high": 27.05,
+   "sector": "Services",
+   "market_cap_text": "22",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "PLADAINFO",
+   "isin": "INE0PXD01014",
+   "name": "Plada Infotech Services Ltd",
+   "market_cap": 11.02,
+   "pe": 5.22,
+   "pb": 0.42,
+   "roe": 8.07,
+   "roce": 14.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": 5.09,
+   "profit_cagr": -9.4,
+   "operating_margin": 6.53,
+   "return_1y": -24.41,
+   "ret_3m": 13.22,
+   "ret_6m": 17.35,
+   "pct_from_high": 25.07,
+   "sector": "Services",
+   "market_cap_text": "11",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "530809",
+   "isin": "INE355C01016",
+   "name": "Bnr Udyog Ltd",
+   "market_cap": 9.9,
+   "pe": null,
+   "pb": 1.02,
+   "roe": -3.13,
+   "roce": -6.28,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -3.84,
+   "profit_cagr": null,
+   "operating_margin": -40.8,
+   "return_1y": -21.88,
+   "ret_3m": -18.34,
+   "ret_6m": 4.07,
+   "pct_from_high": 30.15,
+   "sector": "Services",
+   "market_cap_text": "10",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "532139",
+   "isin": "INE634D01038",
+   "name": "G-tech Info-training Ltd",
+   "market_cap": 3.94,
+   "pe": null,
+   "pb": 225.4,
+   "roe": -661.25,
+   "roce": -650.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 24.57,
+   "profit_cagr": null,
+   "operating_margin": -62.92,
+   "return_1y": -4.81,
+   "ret_3m": null,
+   "ret_6m": 18.76,
+   "pct_from_high": 13.44,
+   "sector": "Services",
+   "market_cap_text": "4",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": -0.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "512341",
+   "isin": null,
+   "name": "Ces Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": 8.58,
+   "roce": 10.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 13.41,
+   "profit_cagr": 5.55,
+   "operating_margin": 7.55,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Services",
+   "market_cap_text": null,
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+   "ttm_net_profit": 25.7,
+   "ttm_quarters": [
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "FSL",
+   "name": "Firstsource Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2312.2,
+    2443.1,
+    2583.4,
+    2724.9,
+    2825.6
+   ],
+   "operating_profit": [
+    376.0,
+    402.6,
+    430.4,
+    451.3,
+    470.5
+   ],
+   "net_profit": [
+    179.5,
+    120.3,
+    205.2,
+    165.9,
+    232.8
+   ],
+   "other_income": [
+    -1.3,
+    3.6,
+    -1.7,
+    6.1,
+    -1.8
+   ],
+   "total_income": [
+    2310.9,
+    2446.7,
+    2581.8,
+    2731.0,
+    2823.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.2,
+   "revenue_qoq_pct": 3.7,
+   "net_profit_yoy_pct": 29.7,
+   "op_margin_pct": [
+    16.3,
+    16.5,
+    16.7,
+    16.6,
+    16.7
+   ],
+   "revenue_text": [
+    "2,312",
+    "2,443",
+    "2,583",
+    "2,725",
+    "2,826"
+   ],
+   "net_profit_text": [
+    "180",
+    "120",
+    "205",
+    "166",
+    "233"
+   ],
+   "other_income_text": [
+    "−1",
+    "4",
+    "−2",
+    "6",
+    "−2"
+   ],
+   "total_income_text": [
+    "2,311",
+    "2,447",
+    "2,582",
+    "2,731",
+    "2,824"
+   ],
+   "total_income_yoy_pct": 22.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5921,
+    6022,
+    6336,
+    7980,
+    9556
+   ],
+   "net_profit_yearly": [
+    537,
+    514,
+    515,
+    594,
+    674
+   ],
+   "operating_profit_yearly": [
+    960,
+    826,
+    956,
+    1208,
+    1556
+   ],
+   "op_margin_yearly_pct": [
+    16.2,
+    13.7,
+    15.1,
+    15.1,
+    16.3
+   ],
+   "revenue_cagr_4y_pct": 12.7,
+   "ttm_net_profit": 724.31,
+   "pe_ttm": 28.58
+  },
+  {
+   "symbol": "ECLERX",
+   "name": "EClerx Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1004.9,
+    1070.3,
+    1107.3,
+    1152.4,
+    1188.7
+   ],
+   "operating_profit": [
+    271.1,
+    276.3,
+    283.6,
+    265.2,
+    283.9
+   ],
+   "net_profit": [
+    183.2,
+    192.0,
+    189.4,
+    164.3,
+    180.4
+   ],
+   "other_income": [
+    27.2,
+    30.1,
+    29.8,
+    17.9,
+    24.0
+   ],
+   "total_income": [
+    1032.1,
+    1100.4,
+    1137.0,
+    1170.2,
+    1212.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.3,
+   "revenue_qoq_pct": 3.2,
+   "net_profit_yoy_pct": -1.5,
+   "op_margin_pct": [
+    27.0,
+    25.8,
+    25.6,
+    23.0,
+    23.9
+   ],
+   "revenue_text": [
+    "1,005",
+    "1,070",
+    "1,107",
+    "1,152",
+    "1,189"
+   ],
+   "net_profit_text": [
+    "183",
+    "192",
+    "189",
+    "164",
+    "180"
+   ],
+   "other_income_text": [
+    "27",
+    "30",
+    "30",
+    "18",
+    "24"
+   ],
+   "total_income_text": [
+    "1,032",
+    "1,100",
+    "1,137",
+    "1,170",
+    "1,213"
+   ],
+   "total_income_yoy_pct": 17.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2160,
+    2648,
+    2926,
+    3366,
+    4117
+   ],
+   "net_profit_yearly": [
+    417,
+    489,
+    511,
+    541,
+    706
+   ],
+   "operating_profit_yearly": [
+    661,
+    722,
+    775,
+    808,
+    1051
+   ],
+   "op_margin_yearly_pct": [
+    30.6,
+    27.3,
+    26.5,
+    24.0,
+    25.5
+   ],
+   "revenue_cagr_4y_pct": 17.5,
+   "ttm_net_profit": 726.07,
+   "pe_ttm": 20.28
+  },
+  {
+   "symbol": "FUSIONCX",
+   "name": "Fusion CX Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RPSGVENT",
+   "name": "RPSG Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ONEPOINT",
+   "name": "One Point One Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    70.9,
+    77.3,
+    96.2,
+    158.3,
+    175.0
+   ],
+   "operating_profit": [
+    17.0,
+    18.9,
+    21.7,
+    35.8,
+    42.1
+   ],
+   "net_profit": [
+    9.8,
+    8.6,
+    10.3,
+    16.3,
+    18.4
+   ],
+   "other_income": [
+    4.7,
+    4.0,
+    3.5,
+    3.6,
+    3.3
+   ],
+   "total_income": [
+    75.6,
+    81.3,
+    99.7,
+    161.9,
+    178.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 146.9,
+   "revenue_qoq_pct": 10.5,
+   "net_profit_yoy_pct": 87.3,
+   "op_margin_pct": [
+    24.0,
+    24.4,
+    22.6,
+    22.6,
+    24.0
+   ],
+   "revenue_text": [
+    "71",
+    "77",
+    "96",
+    "158",
+    "175"
+   ],
+   "net_profit_text": [
+    "10",
+    "9",
+    "10",
+    "16",
+    "18"
+   ],
+   "other_income_text": [
+    "5",
+    "4",
+    "4",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "76",
+    "81",
+    "100",
+    "162",
+    "178"
+   ],
+   "total_income_yoy_pct": 135.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    132,
+    140,
+    170,
+    256,
+    313
+   ],
+   "net_profit_yearly": [
+    3,
+    9,
+    21,
+    33,
+    38
+   ],
+   "operating_profit_yearly": [
+    28,
+    33,
+    51,
+    62,
+    73
+   ],
+   "op_margin_yearly_pct": [
+    21.4,
+    23.6,
+    30.3,
+    24.2,
+    23.2
+   ],
+   "revenue_cagr_4y_pct": 24.2,
+   "ttm_net_profit": 53.7,
+   "pe_ttm": 45.87
+  },
+  {
+   "symbol": "HGS",
+   "name": "Hinduja Global Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ALLDIGI",
+   "name": "Alldigi Tech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    147.4,
+    152.7,
+    154.7,
+    150.3,
+    153.3
+   ],
+   "operating_profit": [
+    36.0,
+    45.9,
+    43.7,
+    41.4,
+    46.3
+   ],
+   "net_profit": [
+    17.6,
+    20.8,
+    28.9,
+    18.1,
+    26.6
+   ],
+   "other_income": [
+    1.9,
+    2.3,
+    2.2,
+    3.0,
+    2.3
+   ],
+   "total_income": [
+    149.3,
+    155.0,
+    156.9,
+    153.3,
+    155.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.0,
+   "revenue_qoq_pct": 2.0,
+   "net_profit_yoy_pct": 50.9,
+   "op_margin_pct": [
+    24.4,
+    30.0,
+    28.2,
+    27.5,
+    30.2
+   ],
+   "revenue_text": [
+    "147",
+    "153",
+    "155",
+    "150",
+    "153"
+   ],
+   "net_profit_text": [
+    "18",
+    "21",
+    "29",
+    "18",
+    "27"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "2",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "149",
+    "155",
+    "157",
+    "153",
+    "156"
+   ],
+   "total_income_yoy_pct": 4.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    317,
+    390,
+    469,
+    546,
+    599
+   ],
+   "net_profit_yearly": [
+    36,
+    49,
+    64,
+    83,
+    82
+   ],
+   "operating_profit_yearly": [
+    80,
+    88,
+    116,
+    130,
+    162
+   ],
+   "op_margin_yearly_pct": [
+    25.3,
+    22.6,
+    24.6,
+    23.7,
+    27.1
+   ],
+   "revenue_cagr_4y_pct": 17.2,
+   "ttm_net_profit": 94.42,
+   "pe_ttm": 13.3
+  },
+  {
+   "symbol": "544571",
+   "name": "Nsb Bpo Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KANDARP",
+   "name": "Kandarp Digi Smart BPO Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    24,
+    40
+   ],
+   "net_profit_yearly": [
+    2,
+    2
+   ],
+   "operating_profit_yearly": [
+    4,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    15.2,
+    9.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "WEWIN",
+   "name": "We Win Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    20.8,
+    21.8,
+    30.8,
+    23.6,
+    24.7
+   ],
+   "operating_profit": [
+    0.9,
+    1.9,
+    1.4,
+    1.2,
+    0.7
+   ],
+   "net_profit": [
+    1.8,
+    1.2,
+    0.9,
+    0.5,
+    0.0
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.5,
+    0.2,
+    0.1
+   ],
+   "total_income": [
+    20.9,
+    21.9,
+    31.3,
+    23.7,
+    24.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.1,
+   "revenue_qoq_pct": 5.0,
+   "net_profit_yoy_pct": -100.0,
+   "op_margin_pct": [
+    4.1,
+    8.8,
+    4.7,
+    4.9,
+    2.7
+   ],
+   "revenue_text": [
+    "21",
+    "22",
+    "31",
+    "24",
+    "25"
+   ],
+   "net_profit_text": [
+    "2",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "21",
+    "22",
+    "31",
+    "24",
+    "25"
+   ],
+   "total_income_yoy_pct": 19.0,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    49,
+    65,
+    78,
+    94
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "operating_profit_yearly": [
+    5,
+    6,
+    6,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    9.8,
+    8.7,
+    8.2,
+    6.2
+   ],
+   "ttm_net_profit": 2.58,
+   "pe_ttm": 16.54
+  },
+  {
+   "symbol": "CADSYS",
+   "name": "Cadsys (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    101,
+    117
+   ],
+   "net_profit_yearly": [
+    -37,
+    -18
+   ],
+   "operating_profit_yearly": [
+    -30,
+    -15
+   ],
+   "op_margin_yearly_pct": [
+    -30.1,
+    -12.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "504810",
+   "name": "Informed Technologies India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.4,
+    0.2,
+    0.3,
+    0.3,
+    0.2
+   ],
+   "operating_profit": [
+    -0.3,
+    -0.6,
+    -0.3,
+    -0.4,
+    -0.6
+   ],
+   "net_profit": [
+    0.9,
+    0.3,
+    -1.3,
+    1.2,
+    -0.4
+   ],
+   "other_income": [
+    1.2,
+    1.1,
+    -0.4,
+    1.7,
+    0.2
+   ],
+   "total_income": [
+    1.6,
+    1.3,
+    -0.1,
+    2.0,
+    0.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -55.3,
+   "revenue_qoq_pct": -43.3,
+   "net_profit_yoy_pct": -145.7,
+   "op_margin_pct": [
+    -68.4,
+    -285.7,
+    -134.6,
+    -143.3,
+    -335.3
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "1",
+    "0",
+    "−1",
+    "1",
+    "−0"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "−0",
+    "2",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "1",
+    "−0",
+    "2",
+    "0"
+   ],
+   "total_income_yoy_pct": -76.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "net_profit_yearly": [
+    2,
+    0,
+    3,
+    1,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    -1,
+    -1,
+    -1,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    1.5,
+    -42.4,
+    -41.7,
+    -56.9,
+    -134.7
+   ],
+   "revenue_cagr_4y_pct": -17.7,
+   "ttm_net_profit": -0.22,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "HRHNEXT",
+   "name": "HRH Next Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543352",
+   "name": "Platinumone Business Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PLADAINFO",
+   "name": "Plada Infotech Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "530809",
+   "name": "Bnr Udyog Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "532139",
+   "name": "G-tech Info-training Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.1
+   ],
+   "operating_profit": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.2
+   ],
+   "net_profit": [
+    -0.0,
+    -0.0,
+    0.0,
+    0.0,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 250.0,
+   "revenue_qoq_pct": 133.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -100.0,
+    -150.0,
+    -60.0,
+    -66.7,
+    -271.4
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": 250.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -57.1,
+    25.0,
+    -90.9,
+    -90.0,
+    -91.7
+   ],
+   "revenue_cagr_4y_pct": 14.4,
+   "ttm_net_profit": -0.1,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "512341",
+   "name": "Ces Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2024",
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "revenue": [
+    115.5,
+    141.5,
+    127.3,
+    131.5,
+    131.8
+   ],
+   "operating_profit": [
+    5.9,
+    10.2,
+    11.6,
+    12.3,
+    5.7
+   ],
+   "net_profit": [
+    5.4,
+    6.4,
+    5.7,
+    9.6,
+    4.0
+   ],
+   "other_income": [
+    1.0,
+    0.5,
+    0.6,
+    1.9,
+    0.1
+   ],
+   "total_income": [
+    116.5,
+    142.0,
+    127.9,
+    133.4,
+    131.9
+   ],
+   "latest_quarter": "Mar 2025",
+   "revenue_yoy_pct": 14.1,
+   "revenue_qoq_pct": 0.2,
+   "net_profit_yoy_pct": -25.5,
+   "op_margin_pct": [
+    5.1,
+    7.2,
+    9.1,
+    9.4,
+    4.4
+   ],
+   "revenue_text": [
+    "116",
+    "142",
+    "127",
+    "131",
+    "132"
+   ],
+   "net_profit_text": [
+    "5",
+    "6",
+    "6",
+    "10",
+    "4"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "1",
+    "2",
+    "0"
+   ],
+   "total_income_text": [
+    "116",
+    "142",
+    "128",
+    "133",
+    "132"
+   ],
+   "total_income_yoy_pct": 13.2,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    313,
+    393,
+    426,
+    469,
+    522
+   ],
+   "net_profit_yearly": [
+    26,
+    36,
+    20,
+    26,
+    26
+   ],
+   "operating_profit_yearly": [
+    25,
+    46,
+    27,
+    39,
+    44
+   ],
+   "op_margin_yearly_pct": [
+    7.8,
+    11.6,
+    6.4,
+    8.3,
+    8.4
+   ],
+   "revenue_cagr_4y_pct": 13.6,
+   "ttm_net_profit": 25.7,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "18 listed companies; FinLit covers 2, worth ₹0.35 lakh Cr. Revenue rose 21% and profit 14% in Jul–Sep 2026: Firstsource's profit rose 30% while eClerx's slipped 2%. The median stock trades at 24.4× earnings and is down 21% in a year.",
+     "text": "Companies 18 2 with full data Total market value ₹35,301 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +13.9% 2 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 24.4× Companies with a profit Median 1-year move −21.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 21%: Firstsource grew 22% and raised its guidance, while eClerx grew 18% but its profit slipped.",
+     "text": "29 Oct Firstsource Solutions : revenue ₹2,826 Cr (+22.2%); profit ₹233 Cr (+29.7%); raised the low end of FY27 growth guidance. 28 Oct eClerx Services : revenue ₹1,189 Cr (+18.3%; +10.6% in dollars); profit ₹180 Cr (−1.5%). 30 Nov India's services exports rose 6.7% to $37.5 billion in October 2026. RBI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that run customer service, collections, data and back-office work for banks, insurers, health firms and telecom companies abroad.",
+     "text": "Firstsource handles customer and back-office work mainly for US and UK banks, healthcare payers and telecom firms. eClerx does data, analytics and operations work for financial and technology clients. Both report growth in constant currency i . Hinduja Global Solutions and Alldigi have no sub-industry in FinLit. Who does what Company What it does Firstsource Solutions Customer and back-office services EClerx Services Data, analytics and operations"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Customer and back-office services Firstsource Solutions ₹0.21 lakh Cr +22.2% ₹233 Cr +29.7% Data and analytics operations EClerx Services ₹0.15 lakh Cr +18.3% ₹180 Cr −1.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported Firstsource Solutions ₹2,826 Cr, +22.2% ₹233 Cr, +29.7% EBIT margin 12.5%; 39,937 staff 29 Oct eClerx Services ₹1,189 Cr, +18.3% ₹180 Cr, −1.5% +10.6% in dollars to $127.7 million 28 Oct Hinduja Global Solutions −1.4% (FinLit) Loss ₹3 Cr (FinLit) Customer service outsourcing; no sub-industry in FinLit FinLit Alldigi Tech +4.0% (FinLit) ₹27 Cr, +50.9% (FinLit) Payroll and process services; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists outsourcing firms FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India's services exports rose 9.7% to $256.8 billion in Apr–Oct 2026.",
+     "text": "Measure Latest Period What it tells you Services exports $37.5 billion (+6.7%) Oct 2026 Global demand for Indian services Services exports $39.3 billion (+7.2%) Sep 2026 A month earlier Services exports $256.8 billion (+9.7%) Apr–Oct 2026 Year so far Firstsource revenue ₹2,826 Cr (+22.2%) Jul–Sep 2026 Client demand eClerx revenue in dollars $127.7 million (+10.6%) Jul–Sep 2026 Growth without the rupee effect Sources: RBI , 30 Nov 2026; company results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Outsourcing firms bill clients per person, per transaction or per outcome; staff costs are most of the expense, and a weaker rupee helps. Operating margin was 18.8% against 19.5%.",
+     "text": "Billing. By staff, transactions or results. Staff costs. Most of expenses; attrition raises them. Currency. Revenue is in dollars and pounds; read constant-currency i growth. Automation. AI cuts work per client but can raise margins."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an outsourcing company",
+     "lead": "Read constant-currency i growth, margins, large deal wins and client concentration first.",
+     "text": "Check What it tells you Constant-currency growth i Real demand EBIT margin Pricing and efficiency Large deals Future revenue Top-client share Risk Headcount and attrition Capacity Median P/E here is 24.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 2 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 27.5% below its high and moved −1.9% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 2 11 Dec 2026 Within 10% of 52-week high 0 of 2 11 Dec 2026 Median from 52-week high −27.5% Latest price Median 3-month move −1.9% Weekly closes Value-weighted 3 months +0.8% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will AI cut outsourcing work? Firstsource raised its FY27 guidance, while eClerx's dollar growth was 10.6%.",
+     "text": "Supporting Pressuring Firstsource guidance raised AI automating tasks Services exports +9.7% Client cost cutting Weaker rupee US and UK slowdown What would answer it: Firstsource's deal ramp-ups and eClerx's margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 21.0% and net profit rose 13.9%. Profit grew at 1 of 2; the median company's sales grew 20.2%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +21.0% ₹4,014 Cr combined Operating profit +16.6% Margin 18.8% (was 19.5%) Net profit +13.9% ₹413 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Firstsource Solutions ₹2,826 Cr +22.2% +25.1% 16.6% ₹233 Cr +29.7% EClerx Services ₹1,189 Cr +18.3% +4.7% 23.9% ₹180 Cr −1.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Firstsource Solutions is the largest at ₹20,579 Cr, 58% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Firstsource Solutions Customer and back-office services 20,579 28.4× 14.8% +22.2% −13.2% EClerx Services Data, analytics and operations 14,723 20.5× 24.9% +18.3% −29.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 8.4% (−1.58 pts in a year) and domestic institutions 25.9% (+0.81 pts); promoters hold 54.0%.",
+     "text": "Foreign institutions 8.4% −1.58 pts in a year Domestic institutions 25.9% +0.81 pts in a year Promoters 54.0% +0.30 pts in a year Over the year, cut most at Firstsource Solutions (−1.81 pts); domestic institutions added most at Firstsource Solutions (+2.22 pts). Company Promoter Change Foreign Change Domestic Change Firstsource Solutions 53.66% 0.00 pts 7.44% −1.81 pts 26.84% +2.22 pts EClerx Services 54.53% +0.72 pts 9.68% −1.27 pts 24.55% −1.17 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Services exports are tracked by the RBI; IT and outsourcing policy sits with MeitY.",
+     "text": "Rule What it does Source Services trade Monthly services exports. RBI IT and data policy Data protection rules. MeitY Trade Export promotion. Ministry of Commerce Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Client cuts, AI automation and currency would show first.",
+     "text": "Risk The number that would show it early Client budgets Volumes AI automation Work per client Rupee strength Margins Attrition Costs"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 18 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did outsourcing companies do in Jul–Sep 2026? Revenue +21%, profit +14% (FinLit); Firstsource profit +29.7%, eClerx −1.5%. What is Firstsource's guidance? FY27 constant-currency revenue growth of 10.5–13% and an EBIT margin of 12.25–12.75%. How are India's services exports doing? +9.7% in Apr–Oct 2026, to $256.8 billion (RBI)."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "RBI : services trade, October 2026 MeitY Company results for Jul–Sep 2026: Firstsource Solutions, eClerx Services FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +21.0%, profit +13.9%. Source: FinLit. Firstsource. Profit +29.7%. Source: Firstsource. eClerx. Revenue +10.6% in dollars. Source: eClerx. Exports. Services exports +9.7% in Apr–Oct. Source: RBI. Valuation. Median P/E 24.4×; median one-year return −21.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +21.0%, operating profit +16.6%, net profit +13.9% on a year earlier, across 2 companies; operating margin 18.8% against 19.5%.",
+     "text": "Revenue ₹4,014 Cr +21.0% YoY Operating profit ₹754 Cr +16.6% YoY Operating margin 18.8% was 19.5% Net profit ₹413 Cr +13.9% YoY Profit grew at 1 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +3.5% and operating profit +5.3%. FinLit quarterly results data. Figures cover 2 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 14.8% to 24.9%, median 19.9%; median P/E 24.4×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Firstsource Solutions 20,579 28.4× 4.21× 14.0× 14.8% 18.5% 0.40 16.3% 13.5% −13.2% EClerx Services 14,723 20.5× 5.09× 11.6× 24.9% 29.5% 0.00 25.5% 21.4% −29.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹13,673 Cr of annual revenue. Firstsource Solutions sells the most (70%).",
+     "text": "Firstsource and eClerx compete with Genpact, WNS, Teleperformance, Concentrix and the outsourcing arms of large IT firms. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Firstsource Solutions 9,556 69.9% 674 7.1% 18.5% 13.5% EClerx Services 4,117 30.1% 706 17.2% 29.5% 21.4% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 2 companies with a figure hold more cash than debt; median debt is 0.20× equity. Most stretched: Firstsource Solutions, with net debt 1.1× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Firstsource Solutions 0.40× 1.1× 18.5% 14.8% EClerx Services 0.00× Net cash 29.5% 24.9% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 21%: client demand, large deals, currency and automation drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Clients Banks, health, telecom Deals ramping up Deals Large contracts Firstsource wins Currency Rupee Helps rupee revenue Automation AI Fewer tasks, higher value"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Firstsource raised the low end of its FY27 revenue growth guidance to 10.5–13% in constant currency.",
+     "text": "Company What management said When Firstsource Solutions FY27 constant-currency revenue growth 10.5–13% (from 10–13%); EBIT margin 12.25–12.75%. Results, 29 Oct 2026 eClerx Services Dollar revenue +10.6%; Apr–Sep profit +6.1%. Results, 28 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 24.4×, median P/B 4.65×, median EV/EBITDA 12.8×. Lowest P/B: Firstsource Solutions (4.21×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Firstsource Solutions 28.4× 4.21× 14.0× 1.87% EClerx Services 20.5× 5.09× 11.6× 0.06% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 8.4% (−1.58 pts in a year) and domestic institutions 25.9% (+0.81 pts); promoters hold 54.0%.",
+     "text": "Over the year, cut most at Firstsource Solutions (−1.81 pts); domestic institutions added most at Firstsource Solutions (+2.22 pts). Company Promoter Change Foreign Change Domestic Change Firstsource Solutions 53.66% 0.00 pts 7.44% −1.81 pts 26.84% +2.22 pts EClerx Services 54.53% +0.72 pts 9.68% −1.27 pts 24.55% −1.17 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; Firstsource Solutions holds 58% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Firstsource Solutions 20,579 58.3% ₹9,556 Cr EClerx Services 14,723 41.7% ₹4,117 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −1.9%; over a year −21.4%, against −20.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Firstsource Solutions +0.3% +14.0% −13.2% −17.9% EClerx Services +2.1% −17.7% −29.6% −37.2% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Firstsource Solutions ₹20,579 Cr Customer and back-office services Jul–Sep 2026: revenue ₹2,826 Cr ( +22.2% ), operating profit ₹471 Cr ( +25.1% ), net profit ₹233 Cr ( +29.7% ). P/E 28.4×, ROE 14.8%, debt/equity 0.40, 1 year −13.2% . Open the company report EClerx Services ₹14,723 Cr Data, analytics and operations Jul–Sep 2026: revenue ₹1,189 Cr ( +18.3% ), operating profit ₹284 Cr ( +4.7% ), net profit ₹180 Cr ( −1.5% ). P/E 20.5×, ROE 24.9%, debt/equity 0.00, 1 year −29.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Client cuts, AI automation and currency would show first.",
+     "text": "Risk Most exposed Why Client budgets Companies here Volumes AI automation Companies here Work per client Rupee strength Companies here Margins Attrition Companies here Costs"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Firstsource expects 10.5–13% constant-currency growth in FY27, while AI changes what clients buy.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Customer service Deals AI automation Volumes Data and analytics Tech-led work Pricing Margins Healthcare US payers Contract losses Revenue Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: services trade for November around 31 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 31 Dec 2026 Services trade for November · RBI Services exports. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did outsourcing companies do in Jul–Sep 2026? Revenue +21%, profit +14% (FinLit); Firstsource profit +29.7%, eClerx −1.5%. What is Firstsource's guidance? FY27 constant-currency revenue growth of 10.5–13% and an EBIT margin of 12.25–12.75%. How are India's services exports doing? +9.7% in Apr–Oct 2026, to $256.8 billion (RBI)."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Constant currency Growth measured as if exchange rates had not changed, so currency moves do not flatter or hide it."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 18 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources RBI : services trade, October 2026 MeitY Company results for Jul–Sep 2026: Firstsource Solutions, eClerx Services FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

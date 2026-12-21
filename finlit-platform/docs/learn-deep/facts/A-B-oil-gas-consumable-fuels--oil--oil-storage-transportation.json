@@ -1,0 +1,725 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation",
+ "industry": "Oil",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T08:21:37+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Oil Storage & Transportation",
+  "column": "basic_industry",
+  "value": "Oil Storage & Transportation",
+  "industry": "Oil",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation.json)",
+  "companies": [],
+  "figures": []
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 3,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 35466,
+  "total_value_text": "35,466",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 66.1,
+  "median_pb": 4.4,
+  "median_roe": 8.1,
+  "median_roce": 10.0,
+  "median_operating_margin": 36.2,
+  "median_sales_cagr": 28.7,
+  "median_profit_cagr": 85.5,
+  "median_return_1y": 13.6,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 66.3,
+  "with_pe_ttm": 2,
+  "rose_1y": 2,
+  "fell_1y": 0,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 2,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    286.6,
+    302.8,
+    354.9,
+    351.3,
+    401.9
+   ],
+   "net_profit": [
+    77.5,
+    77.6,
+    83.9,
+    82.7,
+    102.5
+   ],
+   "revenue_text": [
+    "287",
+    "303",
+    "355",
+    "351",
+    "402"
+   ],
+   "net_profit_text": [
+    "78",
+    "78",
+    "84",
+    "83",
+    "102"
+   ],
+   "revenue_yoy_pct": 40.2,
+   "revenue_qoq_pct": 14.4,
+   "net_profit_yoy_pct": 32.3,
+   "net_profit_qoq_pct": 23.9,
+   "op_margin_pct": [
+    55.6,
+    55.4,
+    56.3,
+    58.8,
+    59.1
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "AEGISVOPAK",
+   "isin": "INE0INX01018",
+   "name": "Aegis Vopak Terminals Ltd",
+   "market_cap": 34785.39,
+   "pe": 122.45,
+   "pb": 7.77,
+   "roe": 6.35,
+   "roce": 7.49,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.56,
+   "sales_cagr": 48.62,
+   "profit_cagr": 144.02,
+   "operating_margin": 53.49,
+   "return_1y": 19.84,
+   "ret_3m": -0.83,
+   "ret_6m": 28.49,
+   "pct_from_high": 3.62,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "34,785",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Oil",
+   "nse_industry": "Oil",
+   "basic_industry": "Oil Storage & Transportation",
+   "ttm_net_profit": 282.8,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 123.0,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 98.1
+  },
+  {
+   "symbol": "GANESHBE",
+   "isin": "INE388A01029",
+   "name": "Ganesh Benzoplast Ltd",
+   "market_cap": 620.12,
+   "pe": 9.75,
+   "pb": 0.97,
+   "roe": 9.94,
+   "roce": 12.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 8.76,
+   "profit_cagr": 27.01,
+   "operating_margin": 18.9,
+   "return_1y": 7.35,
+   "ret_3m": -31.54,
+   "ret_6m": -17.47,
+   "pct_from_high": 39.34,
+   "sector": "Oil Storage & Transportation",
+   "market_cap_text": "620",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Oil",
+   "nse_industry": "Oil",
+   "basic_industry": "Oil Storage & Transportation",
+   "ttm_net_profit": 63.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.7,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "544463",
+   "isin": "INE15WN01014",
+   "name": "Repono Ltd",
+   "market_cap": 60.65,
+   "pe": 11.19,
+   "pb": 1.34,
+   "roe": 14.57,
+   "roce": 22.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 102.74,
+   "profit_cagr": 113.02,
+   "operating_margin": 12.51,
+   "return_1y": -17.32,
+   "ret_3m": -22.09,
+   "ret_6m": -27.23,
+   "pct_from_high": 44.86,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "61",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Oil",
+   "nse_industry": "Oil",
+   "basic_industry": "Oil Storage & Transportation",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "AEGISVOPAK",
+   "name": "Aegis Vopak Terminals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    187.6,
+    197.5,
+    243.4,
+    233.8,
+    270.8
+   ],
+   "operating_profit": [
+    137.4,
+    145.9,
+    179.2,
+    179.4,
+    212.4
+   ],
+   "net_profit": [
+    53.9,
+    61.5,
+    68.6,
+    66.1,
+    86.6
+   ],
+   "other_income": [
+    1.4,
+    2.9,
+    4.3,
+    4.4,
+    5.7
+   ],
+   "total_income": [
+    189.1,
+    200.4,
+    247.8,
+    238.1,
+    276.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 44.3,
+   "revenue_qoq_pct": 15.9,
+   "net_profit_yoy_pct": 60.5,
+   "op_margin_pct": [
+    73.3,
+    73.9,
+    73.6,
+    76.8,
+    78.4
+   ],
+   "revenue_text": [
+    "188",
+    "197",
+    "243",
+    "234",
+    "271"
+   ],
+   "net_profit_text": [
+    "54",
+    "62",
+    "69",
+    "66",
+    "87"
+   ],
+   "other_income_text": [
+    "1",
+    "3",
+    "4",
+    "4",
+    "6"
+   ],
+   "total_income_text": [
+    "189",
+    "200",
+    "248",
+    "238",
+    "277"
+   ],
+   "total_income_yoy_pct": 46.2,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    621,
+    923
+   ],
+   "net_profit_yearly": [
+    127,
+    310
+   ],
+   "operating_profit_yearly": [
+    458,
+    686
+   ],
+   "op_margin_yearly_pct": [
+    73.7,
+    74.4
+   ],
+   "ttm_net_profit": 282.8,
+   "pe_ttm": 123.0
+  },
+  {
+   "symbol": "GANESHBE",
+   "name": "Ganesh Benzoplast Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    99.0,
+    105.3,
+    111.5,
+    117.5,
+    131.1
+   ],
+   "operating_profit": [
+    22.0,
+    21.9,
+    20.6,
+    27.0,
+    25.2
+   ],
+   "net_profit": [
+    23.6,
+    16.1,
+    15.3,
+    16.6,
+    15.9
+   ],
+   "other_income": [
+    7.5,
+    7.7,
+    4.9,
+    5.2,
+    4.0
+   ],
+   "total_income": [
+    106.5,
+    113.0,
+    116.4,
+    122.7,
+    135.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 32.4,
+   "revenue_qoq_pct": 11.5,
+   "net_profit_yoy_pct": -32.5,
+   "op_margin_pct": [
+    22.2,
+    20.8,
+    18.4,
+    23.0,
+    19.3
+   ],
+   "revenue_text": [
+    "99",
+    "105",
+    "111",
+    "118",
+    "131"
+   ],
+   "net_profit_text": [
+    "24",
+    "16",
+    "15",
+    "17",
+    "16"
+   ],
+   "other_income_text": [
+    "7",
+    "8",
+    "5",
+    "5",
+    "4"
+   ],
+   "total_income_text": [
+    "106",
+    "113",
+    "116",
+    "123",
+    "135"
+   ],
+   "total_income_yoy_pct": 26.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    358,
+    421,
+    477,
+    374,
+    411
+   ],
+   "net_profit_yearly": [
+    0,
+    55,
+    61,
+    37,
+    73
+   ],
+   "operating_profit_yearly": [
+    61,
+    88,
+    96,
+    108,
+    94
+   ],
+   "op_margin_yearly_pct": [
+    17.1,
+    20.8,
+    20.0,
+    28.9,
+    22.7
+   ],
+   "revenue_cagr_4y_pct": 3.6,
+   "ttm_net_profit": 63.93,
+   "pe_ttm": 9.7
+  },
+  {
+   "symbol": "544463",
+   "name": "Repono Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16,
+    13,
+    65
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    7
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    15.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "3 listed companies; FinLit covers 1, worth ₹0.35 lakh Cr. Aegis Vopak Terminals reported revenue up 16.6% and profit down 2.3% in Jul–Sep 2026, as finance costs rose. The median stock trades at 121.0× earnings and is up 26% in a year.",
+     "text": "Companies 3 1 with full data Total market value ₹34,763 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +60.5% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 121.0× Companies with a profit Median 1-year move +26.0% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 16.6% on the company's basis, but profit slipped 2.3% to ₹86.6 Cr as finance costs rose.",
+     "text": "26 Oct Aegis Vopak Terminals : revenue ₹271 Cr (+16.6%); profit ₹86.6 Cr against ₹88.6 Cr; liquid terminal revenue ₹129 Cr (+21.5%). Nov Diesel use rose 11.7% in October 2026 while LPG fell 12.1%; all petroleum products rose about 2.6%. PPAC"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that store and move oil, gas and liquid chemicals at ports and by pipeline for other companies.",
+     "text": "Aegis Vopak Terminals, a joint venture of Aegis Logistics and Royal Vopak, calls itself India's largest third-party tank storage i owner, with liquid and LPG terminals at major ports. It earns fees for storing customers' products, not from trading them. It is the only company here with FinLit data; its parent Aegis Logistics sits under Trading - Gas. Who does what Company What it does Aegis Vopak Terminals Port tank storage for liquids and LPG"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Aegis Vopak Terminals is the only company here with FinLit data. The table below uses its own reported figures, because FinLit compares its quarter with an older version of the year-ago quarter.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Port tank storage Aegis Vopak Terminals ₹0.35 lakh Cr +44.4% ₹87 Cr +60.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Aegis Vopak Terminals, Jul–Sep 2026, as reported Measure Jul–Sep 2026 Change Notes Reported Revenue ₹271 Cr +16.6% Company's year-ago comparison 26 Oct Profit ₹86.6 Cr −2.3% ₹88.6 Cr a year earlier, as restated 26 Oct Liquid terminal revenue ₹129 Cr +21.5% ₹106 Cr a year earlier 26 Oct FinLit's comparison Revenue +44.4%, profit +60.5% — Against ₹188 Cr and ₹54 Cr first reported in Nov 2025 FinLit Sources: Aegis Vopak Terminals results, 26 Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Diesel use rose 11.7% in October 2026 while LPG use fell 12.1%, as supply from the Gulf stayed tight.",
+     "text": "Measure Latest Period What it tells you Petroleum products consumption about 20 million t (+2.6%) Oct 2026 Fuel demand Diesel consumption 8.51 million t (+11.7%) Oct 2026 Trucks, industry LPG consumption −12.1% Oct 2026 Supply-limited Aegis Vopak revenue ₹271 Cr (+16.6%) Jul–Sep 2026 Storage demand Aegis Vopak profit ₹86.6 Cr (−2.3%) Jul–Sep 2026 Higher finance costs Sources: PPAC , October 2026; Aegis Vopak Terminals."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Tank storage i companies earn fees for leased tank space and for each tonne handled; once tanks are built, extra volume costs little. Operating margin was 78.4% against 73.3%.",
+     "text": "Tank leases. Customers pay for space, often for years. Throughput fees. Charged on each tonne moved through. Utilisation. Full tanks earn most; empty tanks still cost money. Debt. New terminals are funded with borrowing, so interest matters."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a tank storage company",
+     "lead": "Read capacity, utilisation and EBITDA per unit of capacity first; then debt and interest.",
+     "text": "Check What it tells you Capacity Earning base Utilisation Demand EBITDA margin Pricing Finance costs Debt load New terminals Growth Median P/E here is 121.0×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 2.4% below its high and moved +5.3% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 1 of 1 11 Dec 2026 Median from 52-week high −2.4% Latest price Median 3-month move +5.3% Weekly closes Value-weighted 3 months +5.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will new terminals fill up? Aegis Vopak's revenue rose 16.6% but profit fell 2.3% as finance costs rose.",
+     "text": "Supporting Pressuring Liquid terminals +21.5% Higher finance costs Diesel use +11.7% LPG use −12.1% New LPG terminals Gulf supply disruptions What would answer it: utilisation and finance costs in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 44.4% and net profit rose 60.5%. Profit grew at 1 of 1; the median company's sales grew 44.4%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +44.4% ₹271 Cr combined Operating profit +54.5% Margin 78.4% (was 73.3%) Net profit +60.5% ₹87 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Aegis Vopak Terminals ₹271 Cr +44.4% +54.5% 78.4% ₹87 Cr +60.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit compares Aegis Vopak's Jul–Sep 2026 quarter with the year-ago figures first reported in Nov 2025 (revenue ₹188 Cr, profit ₹54 Cr), so it shows revenue +44.4% and profit +60.5%. The company now reports that quarter as ₹88.6 Cr profit and shows revenue +16.6% and profit −2.3%. This page quotes the company's figures."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Aegis Vopak Terminals is the largest at ₹34,763 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Aegis Vopak Terminals Port tank storage for liquids and LPG 34,763 121.0× 6.3% +44.4% +26.0% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 5.1% (−0.98 pts in a year) and domestic institutions 5.3% (+0.23 pts); promoters hold 86.9%.",
+     "text": "Foreign institutions 5.1% −0.98 pts in a year Domestic institutions 5.3% +0.23 pts in a year Promoters 86.9% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Aegis Vopak Terminals 86.94% 0.00 pts 5.09% −0.98 pts 5.27% +0.23 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The petroleum ministry and PNGRB shape fuel supply and infrastructure.",
+     "text": "Rule What it does Source Fuel supply Oil and LPG imports. Ministry of Petroleum Infrastructure Pipelines and terminals. PNGRB Data Monthly consumption. PPAC Ports Port policy. Ministry of Ports, Shipping and Waterways"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Empty tanks, higher interest and supply shocks would show first.",
+     "text": "Risk The number that would show it early Utilisation Revenue Interest rates Profit Supply shocks Volumes Competition at ports Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 3 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Aegis Vopak do in Jul–Sep 2026? Revenue +16.6% to ₹271 Cr; profit −2.3% to ₹86.6 Cr (company figures). Why does FinLit show faster growth? FinLit compares with the year-ago quarter as first reported (₹54 Cr profit); the company now reports ₹88.6 Cr for that quarter. Is Aegis Logistics here? No: FinLit lists the parent under Trading - Gas."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PPAC : consumption, October 2026 PNGRB Aegis Vopak Terminals, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Aegis Vopak. Revenue +16.6%, profit −2.3%. Source: Aegis Vopak Terminals. Diesel. +11.7% in October. Source: PPAC. LPG. −12.1% in October. Source: PPAC. Valuation. Median P/E 121.0×; median one-year return +26.0%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +44.4%, operating profit +54.5%, net profit +60.5% on a year earlier, across 1 companies; operating margin 78.4% against 73.3%.",
+     "text": "Revenue ₹271 Cr +44.4% YoY Operating profit ₹212 Cr +54.5% YoY Operating margin 78.4% was 73.3% Net profit ₹87 Cr +60.5% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +15.9% and operating profit +18.4%. FinLit quarterly results data. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 121.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Aegis Vopak Terminals 34,763 121.0× 7.68× 49.8× 6.3% 7.5% 0.56 74.4% – +26.0% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹923 Cr of annual revenue. Aegis Vopak Terminals sells the most (100%).",
+     "text": "Aegis Vopak competes with IOT Infrastructure, port operators' own tanks, IMC and oil companies' captive terminals. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Aegis Vopak Terminals 923 100.0% 310 33.6% 7.5% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit slipped 2.3%: capacity, utilisation, fuel demand and finance costs drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Capacity New terminals LPG and liquids Utilisation Customer demand Liquids +21.5% Fuel demand Diesel, LPG Mixed Finance costs Debt Higher"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Aegis Vopak gave no numeric guidance with its results.",
+     "text": "Company What management said When Aegis Vopak Terminals Revenue +16.6%, profit −2.3%; no numeric guidance. Results, 26 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 121.0×, median P/B 7.68×, median EV/EBITDA 49.8×. Lowest P/B: Aegis Vopak Terminals (7.68×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Aegis Vopak Terminals 121.0× 7.68× 49.8× 0.06% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 5.1% (−0.98 pts in a year) and domestic institutions 5.3% (+0.23 pts); promoters hold 86.9%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Aegis Vopak Terminals 86.94% 0.00 pts 5.09% −0.98 pts 5.27% +0.23 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Aegis Vopak Terminals holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Aegis Vopak Terminals 34,763 100.0% ₹923 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +5.3%; over a year +26.0%, against +26.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Aegis Vopak Terminals +15.6% +5.3% +26.0% −2.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Aegis Vopak Terminals ₹34,763 Cr Port tank storage for liquids and LPG Jul–Sep 2026: revenue ₹271 Cr ( +44.4% ), operating profit ₹212 Cr ( +54.5% ), net profit ₹87 Cr ( +60.5% ). P/E 121.0×, ROE 6.3%, debt/equity 0.56, 1 year +26.0% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Empty tanks, higher interest and supply shocks would show first.",
+     "text": "Risk Most exposed Why Utilisation Companies here Revenue Interest rates Companies here Profit Supply shocks Companies here Volumes Competition at ports Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Growth comes from new terminals filling up; interest costs weigh on profit.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Liquids Chemicals, fuels Competition Utilisation LPG New terminals Supply shocks Volumes Finance Debt Interest Profit Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: PPAC's November data in mid-December; Oct–Dec results by 14 Feb 2027.",
+     "text": "Mid-Dec 2026 November fuel consumption · PPAC Fuel demand. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Aegis Vopak do in Jul–Sep 2026? Revenue +16.6% to ₹271 Cr; profit −2.3% to ₹86.6 Cr (company figures). Why does FinLit show faster growth? FinLit compares with the year-ago quarter as first reported (₹54 Cr profit); the company now reports ₹88.6 Cr for that quarter. Is Aegis Logistics here? No: FinLit lists the parent under Trading - Gas."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Third-party tank storage Storage tanks at ports leased to oil, gas and chemical companies for a fee, rather than owned by the users themselves."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 3 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources PPAC : consumption, October 2026 PNGRB Aegis Vopak Terminals, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
