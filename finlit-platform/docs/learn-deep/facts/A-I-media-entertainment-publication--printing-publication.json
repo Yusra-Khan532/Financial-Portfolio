@@ -3,7 +3,7 @@
  "industry": "Printing & Publication",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T08:00:49+00:00",
+ "fetched_at": "2026-12-21T16:21:24+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=industry&name=Printing%20%26%20Publication answered 404"
  },
  "unlisted": {
   "doc_id": "A-I-media-entertainment-publication--printing-publication",
@@ -138,7 +141,7 @@
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.0,
   "median_pe_ttm": 7.6,
-  "with_pe_ttm": 1,
+  "with_pe_ttm": 3,
   "rose_1y": 0,
   "fell_1y": 3,
   "with_return_1y": 3,
@@ -153,50 +156,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 2,
+   "companies": 6,
    "revenue": [
-    49.6,
-    99.2,
-    548.0,
-    114.8,
-    48.0
+    353.9,
+    420.1,
+    958.5,
+    506.6,
+    493.3
    ],
    "net_profit": [
-    -52.7,
-    -27.8,
-    169.8,
-    -17.9,
-    -66.0
+    -17.4,
+    8.1,
+    205.6,
+    160.6,
+    -19.3
    ],
    "revenue_text": [
-    "50",
-    "99",
-    "548",
-    "115",
-    "48"
+    "354",
+    "420",
+    "958",
+    "507",
+    "493"
    ],
    "net_profit_text": [
-    "−53",
-    "−28",
-    "170",
-    "−18",
-    "−66"
+    "−17",
+    "8",
+    "206",
+    "161",
+    "−19"
    ],
-   "revenue_yoy_pct": -3.2,
-   "revenue_qoq_pct": -58.2,
+   "revenue_yoy_pct": 39.4,
+   "revenue_qoq_pct": -2.6,
    "net_profit_yoy_pct": null,
-   "net_profit_qoq_pct": null,
+   "net_profit_qoq_pct": -112.0,
    "op_margin_pct": [
-    -121.4,
-    -32.0,
-    44.8,
-    -8.5,
-    -162.3
+    2.3,
+    9.0,
+    34.0,
+    14.2,
+    0.9
    ]
   },
   "quarter_profit_grew": 0,
-  "quarter_profit_fell": 1,
-  "quarter_in_loss": 1
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 3
  },
  "companies": [
   {
@@ -225,10 +228,15 @@
    "cls_industry": "Printing & Publication",
    "nse_industry": "Other Consumer Services",
    "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 185.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.4,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 72.9
   },
@@ -296,10 +304,15 @@
    "cls_industry": "Printing & Publication",
    "nse_industry": "Printing & Publication",
    "basic_industry": "Printing & Publication",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 113.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 3.64,
+   "pe_stored_vs_ttm_pct": 1.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 8.8
   },
@@ -361,7 +374,7 @@
    "nse_sector": "Consumer Discretionary",
    "cls_industry": "Printing & Publication",
    "nse_industry": "Printing & Publication",
-   "basic_industry": null,
+   "basic_industry": "Printing & Publication",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -494,11 +507,16 @@
    "cls_industry": "Printing & Publication",
    "nse_industry": "Printing & Publication",
    "basic_industry": "Printing & Publication",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 2.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.09,
+   "pe_stored_vs_ttm_pct": -4.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.5
   },
   {
@@ -527,8 +545,13 @@
    "cls_industry": "Printing & Publication",
    "nse_industry": "Printing & Publication",
    "basic_industry": "Printing & Publication",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -579,19 +602,126 @@
    "name": "MPS Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    194.4,
+    182.5,
+    205.2,
+    224.2,
+    224.3
+   ],
+   "operating_profit": [
+    60.5,
+    57.6,
+    67.5,
+    77.0,
+    77.0
+   ],
+   "net_profit": [
+    55.4,
+    35.5,
+    47.0,
+    50.4,
+    52.1
+   ],
+   "other_income": [
+    2.3,
+    2.1,
+    6.6,
+    2.9,
+    2.2
+   ],
+   "total_income": [
+    196.7,
+    184.6,
+    211.7,
+    227.2,
+    226.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.4,
+   "revenue_qoq_pct": 0.0,
+   "net_profit_yoy_pct": -6.0,
+   "op_margin_pct": [
+    31.1,
+    31.6,
+    32.9,
+    34.3,
+    34.3
+   ],
+   "revenue_text": [
+    "194",
+    "182",
+    "205",
+    "224",
+    "224"
+   ],
+   "net_profit_text": [
+    "55",
+    "36",
+    "47",
+    "50",
+    "52"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "7",
+    "3",
+    "2"
+   ],
+   "total_income_text": [
+    "197",
+    "185",
+    "212",
+    "227",
+    "227"
+   ],
+   "total_income_yoy_pct": 15.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    449,
+    501,
+    545,
+    727,
+    768
+   ],
+   "net_profit_yearly": [
+    87,
+    109,
+    119,
+    149,
+    173
+   ],
+   "operating_profit_yearly": [
+    126,
+    157,
+    170,
+    211,
+    236
+   ],
+   "op_margin_yearly_pct": [
+    28.1,
+    31.3,
+    31.2,
+    29.0,
+    30.7
+   ],
+   "revenue_cagr_4y_pct": 14.4,
+   "ttm_net_profit": 185.03,
+   "pe_ttm": 18.4
   },
   {
    "symbol": "SCHAND",
@@ -724,19 +854,126 @@
    "name": "Repro India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    107.8,
+    130.3,
+    139.5,
+    139.9,
+    178.6
+   ],
+   "operating_profit": [
+    7.5,
+    10.4,
+    11.2,
+    3.8,
+    4.7
+   ],
+   "net_profit": [
+    -20.1,
+    0.8,
+    -11.3,
+    128.6,
+    -4.8
+   ],
+   "other_income": [
+    0.1,
+    1.1,
+    1.5,
+    1.5,
+    3.6
+   ],
+   "total_income": [
+    107.9,
+    131.4,
+    141.0,
+    141.4,
+    182.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 65.7,
+   "revenue_qoq_pct": 27.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    7.0,
+    8.0,
+    8.1,
+    2.7,
+    2.6
+   ],
+   "revenue_text": [
+    "108",
+    "130",
+    "139",
+    "140",
+    "179"
+   ],
+   "net_profit_text": [
+    "−20",
+    "1",
+    "−11",
+    "129",
+    "−5"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "2",
+    "1",
+    "4"
+   ],
+   "total_income_text": [
+    "108",
+    "131",
+    "141",
+    "141",
+    "182"
+   ],
+   "total_income_yoy_pct": 68.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    287,
+    422,
+    479,
+    466,
+    494
+   ],
+   "net_profit_yearly": [
+    -23,
+    9,
+    12,
+    -2,
+    -33
+   ],
+   "operating_profit_yearly": [
+    12,
+    43,
+    52,
+    32,
+    36
+   ],
+   "op_margin_yearly_pct": [
+    4.3,
+    10.2,
+    10.8,
+    6.8,
+    7.3
+   ],
+   "revenue_cagr_4y_pct": 14.5,
+   "ttm_net_profit": 113.29,
+   "pe_ttm": 3.64
   },
   {
    "symbol": "544667",
@@ -817,9 +1054,24 @@
    "net_profit": [],
    "other_income": [],
    "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15,
+    23,
+    49,
+    67
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    2,
+    8
+   ],
    "operating_profit_yearly": [],
    "op_margin_yearly_pct": null,
    "ttm_net_profit": null,
@@ -836,88 +1088,267 @@
    "net_profit": [],
    "other_income": [],
    "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    40,
+    102,
+    109
+   ],
+   "net_profit_yearly": [
+    10,
+    14,
+    13
+   ],
+   "operating_profit_yearly": [
+    null,
+    21,
+    22
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    20.8,
+    20.0
+   ],
    "ttm_net_profit": null,
    "pe_ttm": null
   },
   {
    "symbol": "530787",
-   "name": "Inland Printers Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "541503",
-   "name": "Unick Fix-a- Form & Printers Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "526841",
    "name": "Shakti Press Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.5,
+    8.1,
+    65.8,
+    27.7,
+    42.4
+   ],
+   "operating_profit": [
+    0.4,
+    1.3,
+    1.5,
+    0.9,
+    0.5
+   ],
+   "net_profit": [
+    0.2,
+    0.5,
+    0.9,
+    0.4,
+    0.2
+   ],
+   "other_income": [
+    0.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    1.8,
+    8.2,
+    65.8,
+    27.7,
+    42.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 2691.4,
+   "revenue_qoq_pct": 53.4,
+   "net_profit_yoy_pct": -5.0,
+   "op_margin_pct": [
+    28.3,
+    16.0,
+    2.3,
+    3.1,
+    1.2
+   ],
+   "revenue_text": [
+    "2",
+    "8",
+    "66",
+    "28",
+    "42"
+   ],
+   "net_profit_text": [
+    "0",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "8",
+    "66",
+    "28",
+    "42"
+   ],
+   "total_income_yoy_pct": 2310.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10,
+    8,
+    12,
+    13,
+    78
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    0,
+    2
+   ],
+   "operating_profit_yearly": [
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    20.4,
+    27.1,
+    19.6,
+    15.8,
+    4.8
+   ],
+   "revenue_cagr_4y_pct": 67.6,
+   "ttm_net_profit": 2.07,
+   "pe_ttm": 12.09
   },
   {
    "symbol": "INFOMEDIA",
    "name": "Infomedia Press Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
    "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
+   "net_profit": [
+    -0.2,
+    -0.9,
+    -0.8,
+    -0.9,
+    -0.8
+   ],
+   "other_income": [
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -98.3,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−1",
+    "−1",
+    "−1",
+    "−1"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -98.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    null,
+    0,
+    null,
+    1
+   ],
+   "net_profit_yearly": [
+    -3,
+    -3,
+    -4,
+    -4,
+    -3
+   ],
    "operating_profit_yearly": [],
    "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "ttm_net_profit": -2.57,
    "pe_ttm": null
   },
   {
