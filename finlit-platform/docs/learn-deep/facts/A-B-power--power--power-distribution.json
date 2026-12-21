@@ -1,0 +1,1632 @@
+{
+ "doc_id": "A-B-power--power--power-distribution",
+ "industry": "Power",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T12:59:41+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Power Distribution",
+  "column": "basic_industry",
+  "value": "Power Distribution",
+  "industry": "Power",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-power--power--power-distribution",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "guvnl",
+    "name": "Gujarat Urja Vikas Nigam Limited",
+    "cin": null,
+    "basic_industry": "Integrated Power Utilities",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Gujarat (100%)",
+    "what": "The Government of Gujarat's holding company for the state's power companies, which buys power from producers and sells it to the state's four distribution companies and other licensees.",
+    "aliases": [
+     "GUVNL",
+     "Gujarat Urja Vikas"
+    ],
+    "site": null
+   },
+   {
+    "key": "pgvcl",
+    "name": "Paschim Gujarat Vij Company Limited",
+    "cin": null,
+    "basic_industry": "Power Distribution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Gujarat Urja Vikas Nigam (wholly owned)",
+    "what": "The distribution licensee for the western region of Gujarat, a wholly owned subsidiary of Gujarat Urja Vikas Nigam.",
+    "aliases": [
+     "PGVCL",
+     "Paschim Gujarat Vij"
+    ],
+    "site": null
+   },
+   {
+    "key": "mgvcl",
+    "name": "Madhya Gujarat Vij Company Limited",
+    "cin": null,
+    "basic_industry": "Power Distribution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Gujarat Urja Vikas Nigam (wholly owned)",
+    "what": "The distribution licensee for the central region of Gujarat, a wholly owned subsidiary of Gujarat Urja Vikas Nigam.",
+    "aliases": [
+     "MGVCL",
+     "Madhya Gujarat Vij"
+    ],
+    "site": null
+   },
+   {
+    "key": "brpl",
+    "name": "BSES Rajdhani Power Limited",
+    "cin": null,
+    "basic_industry": "Power Distribution",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "government"
+    ],
+    "parent": "Reliance Infrastructure (51%) and the Government of Delhi through DPCL (49%)",
+    "what": "The distribution licensee for South and West Delhi, 51% held by Reliance Infrastructure and 49% by the Government of Delhi.",
+    "aliases": [
+     "BRPL",
+     "BSES Rajdhani"
+    ],
+    "site": null
+   },
+   {
+    "key": "bypl",
+    "name": "BSES Yamuna Power Limited",
+    "cin": null,
+    "basic_industry": "Power Distribution",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "government"
+    ],
+    "parent": "Reliance Infrastructure (51%) and the Government of Delhi through DPCL (49%)",
+    "what": "The distribution licensee for Central and East Delhi, 51% held by Reliance Infrastructure and 49% by the Government of Delhi.",
+    "aliases": [
+     "BYPL",
+     "BSES Yamuna"
+    ],
+    "site": null
+   },
+   {
+    "key": "jvvnl",
+    "name": "Jaipur Vidyut Vitran Nigam Limited",
+    "cin": null,
+    "basic_industry": "Power Distribution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Rajasthan",
+    "what": "One of Rajasthan's three state-owned distribution companies, supplying Jaipur and eleven other districts of eastern Rajasthan.",
+    "aliases": [
+     "JVVNL",
+     "Jaipur Discom"
+    ],
+    "site": null
+   },
+   {
+    "key": "jdvvnl",
+    "name": "Jodhpur Vidyut Vitran Nigam Limited",
+    "cin": null,
+    "basic_industry": "Power Distribution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of Rajasthan",
+    "what": "One of Rajasthan's three state-owned distribution companies, supplying the western districts of Rajasthan.",
+    "aliases": [
+     "JdVVNL",
+     "JoVVNL",
+     "Jodhpur Discom"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "guvnl",
+    "measure": "operating_income",
+    "label": "GUVNL group, consolidated: total operating income, FY25 (₹82,749 Cr) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 82749,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 82,554 82,749"
+   },
+   {
+    "company": "guvnl",
+    "measure": "net_profit",
+    "label": "GUVNL group, consolidated: profit after tax, FY25 (₹5,452 Cr) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5452,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 6,225 5,452"
+   },
+   {
+    "company": "guvnl",
+    "measure": "gearing",
+    "label": "GUVNL group: overall gearing, 31 Mar 2025 (0.04×) (read 21 Dec 2026 17:34 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 0.04,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+    "page": 4,
+    "quote": "Overall gearing (x) 0.06 0.04"
+   },
+   {
+    "company": "guvnl",
+    "measure": "atc_loss",
+    "label": "Gujarat's distribution companies: AT&C losses, FY25 (12.7%) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12.7,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+    "page": 1,
+    "quote": "AT&C losses of 12.7% in FY25 against 13.5% in FY24 and"
+   },
+   {
+    "company": "guvnl",
+    "measure": "atc_loss_prev",
+    "label": "Gujarat's distribution companies: AT&C losses, FY24 (13.5%) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 13.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+    "page": 1,
+    "quote": "AT&C losses of 12.7% in FY25 against 13.5% in FY24 and"
+   },
+   {
+    "company": "guvnl",
+    "measure": "atc_loss_fy21",
+    "label": "Gujarat's distribution companies: AT&C losses, FY21 (16.3%) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY21",
+    "period_end": "2021-03-31",
+    "value": 16.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+    "page": 2,
+    "quote": "Overall AT&C for distribution business has improved from 16.3% in FY21 to ~12.7% in FY25"
+   },
+   {
+    "company": "guvnl",
+    "measure": "acs_arr_gap",
+    "label": "GUVNL group: gap between average cost of supply and revenue realised, FY25 (−₹0.48 a unit) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -0.48,
+    "unit": "₹ per unit",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+    "page": 1,
+    "quote": "gap of ₹-0.48 per unit for FY25 (PY: ₹-0.57 per unit)"
+   },
+   {
+    "company": "guvnl",
+    "measure": "subsidy_received",
+    "label": "GUVNL: subsidy received from the Government of Gujarat, FY25 (₹8,955 Cr) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 8955,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+    "page": 3,
+    "quote": "received a total subsidy of ₹9,829 crore in FY24 and ₹8,955 crore in FY25 against the total subsidy requirement for power sales"
+   },
+   {
+    "company": "guvnl",
+    "measure": "capex",
+    "label": "GUVNL group: capital spending, FY25 (about ₹15,129 Cr) (read 21 Dec 2026 17:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 15129,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140342_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+    "page": 3,
+    "quote": "GUVNL incurred a capex of ~₹15,129 crore in FY25 (PY: ~₹11,735 crore) and GoG infused equity of ₹4,063 crore in GUVNL in"
+   },
+   {
+    "company": "pgvcl",
+    "measure": "operating_income",
+    "label": "PGVCL: total operating income, FY25 (₹26,176 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 26176,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 27,203 26,176"
+   },
+   {
+    "company": "pgvcl",
+    "measure": "operating_income_prev",
+    "label": "PGVCL: total operating income, FY24 (₹27,203 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 27203,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 27,203 26,176"
+   },
+   {
+    "company": "pgvcl",
+    "measure": "operating_profit",
+    "label": "PGVCL: profit before interest, lease rentals, depreciation and tax, FY25 (₹2,137 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2137,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 3,052 2,137"
+   },
+   {
+    "company": "pgvcl",
+    "measure": "net_profit",
+    "label": "PGVCL: profit after tax, FY25 (₹1,264 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1264,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 1,834 1,264"
+   },
+   {
+    "company": "pgvcl",
+    "measure": "net_profit_prev",
+    "label": "PGVCL: profit after tax, FY24 (₹1,834 Cr) (read 21 Dec 2026 17:36 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1834,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 1,834 1,264"
+   },
+   {
+    "company": "pgvcl",
+    "measure": "consumers_million",
+    "label": "PGVCL: consumers (7.0 million) (read 21 Dec 2026 17:36 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 7.0,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf",
+    "page": 4,
+    "quote": "7.0 million consumers through 976 sub-stations and 46 division offices throughout its operational areas covering 12 circles."
+   },
+   {
+    "company": "pgvcl",
+    "measure": "substations",
+    "label": "PGVCL: substations (976) (read 21 Dec 2026 17:36 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 976,
+    "unit": "number",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140344_Paschim_Gujarat_Vij_Company_Limited.pdf",
+    "page": 4,
+    "quote": "7.0 million consumers through 976 sub-stations and 46 division offices throughout its operational areas covering 12 circles."
+   },
+   {
+    "company": "mgvcl",
+    "measure": "consumers_million",
+    "label": "MGVCL: consumers (3.59 million) (read 21 Dec 2026 17:38 IST)",
+    "period": "Mar 2025",
+    "period_end": "2025-03-18",
+    "value": 3.59,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120317_Madhya_Gujarat_Vij_Company_Limited.pdf",
+    "page": 5,
+    "quote": "3.59 million consumers through 312 sub-stations and 18 division offices throughout its operational areas covering five circles."
+   },
+   {
+    "company": "mgvcl",
+    "measure": "substations",
+    "label": "MGVCL: substations (312) (read 21 Dec 2026 17:38 IST)",
+    "period": "Mar 2025",
+    "period_end": "2025-03-18",
+    "value": 312,
+    "unit": "number",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120317_Madhya_Gujarat_Vij_Company_Limited.pdf",
+    "page": 5,
+    "quote": "3.59 million consumers through 312 sub-stations and 18 division offices throughout its operational areas covering five circles."
+   },
+   {
+    "company": "brpl",
+    "measure": "operating_income",
+    "label": "BRPL: total operating income, FY25 (₹14,076 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 14076,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 12,740 14,076"
+   },
+   {
+    "company": "brpl",
+    "measure": "operating_income_prev",
+    "label": "BRPL: total operating income, FY24 (₹12,740 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 12740,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 12,740 14,076"
+   },
+   {
+    "company": "brpl",
+    "measure": "net_profit",
+    "label": "BRPL: profit after tax, FY25 (₹6,803 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6803,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 5,
+    "quote": "PAT 845 6,803"
+   },
+   {
+    "company": "brpl",
+    "measure": "net_profit_prev",
+    "label": "BRPL: profit after tax, FY24 (₹845 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 845,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 5,
+    "quote": "PAT 845 6,803"
+   },
+   {
+    "company": "brpl",
+    "measure": "operating_profit",
+    "label": "BRPL: profit before interest, lease rentals, depreciation and tax, FY25 (₹2,053 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2053,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 5,
+    "quote": "PBILDT 794 2,053"
+   },
+   {
+    "company": "brpl",
+    "measure": "atc_loss",
+    "label": "BRPL: AT&C losses, FY25 (6.12%) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6.12,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 1,
+    "quote": "commercial (AT&C) losses of 6.12% in FY25 (PY: 6.61%), which was lower than Delhi Electricity Regulatory Commission (DERC)"
+   },
+   {
+    "company": "brpl",
+    "measure": "acs_arr_gap",
+    "label": "BRPL: cash-adjusted ACS-ARR gap, FY25 (−₹0.88 a unit) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -0.88,
+    "unit": "₹ per unit",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 3,
+    "quote": "The company’s ACS-ARR gap remained negative in FY24 and FY25 at ₹ -0.16 and ₹ -0.88 per unit respectively."
+   },
+   {
+    "company": "brpl",
+    "measure": "regulatory_assets",
+    "label": "BRPL: regulatory assets approved by DERC, 31 Mar 2023 (₹15,164 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "31 Mar 2023",
+    "period_end": "2023-03-31",
+    "value": 15164,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 3,
+    "quote": "Vide its true up order dated December 2025, DERC approved RA of ₹15,164 crore as on March 31, 2023, against ₹13,698 crore"
+   },
+   {
+    "company": "brpl",
+    "measure": "licence_area",
+    "label": "BRPL: licence area (about 750 sq km), formed after Delhi's power sector was privatised and the Delhi Vidyut Board unbundled in July 2002 (read 21 Dec 2026 17:35 IST)",
+    "period": "Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 750,
+    "unit": "sq km",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 4,
+    "quote": "BRPL’s license area spans over an area of ~750 sq. km."
+   },
+   {
+    "company": "brpl",
+    "measure": "regulated_roe",
+    "label": "BRPL: post-tax RoE allowed under DERC's tariff regulations (14%) (read 21 Dec 2026 17:35 IST)",
+    "period": "Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 14,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 4,
+    "quote": "is governed by tariff regulations set by DERC, which ensures recovery of cost and a post-tax RoE of 14%."
+   },
+   {
+    "company": "bypl",
+    "measure": "operating_income",
+    "label": "BYPL: total operating income, FY25 (₹7,612 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7612,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 7,162 7,612 3,738"
+   },
+   {
+    "company": "bypl",
+    "measure": "operating_income_h1",
+    "label": "BYPL: total operating income, Apr–Sep 2025, unaudited (₹3,738 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "Apr–Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 3738,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 7,162 7,612 3,738"
+   },
+   {
+    "company": "bypl",
+    "measure": "net_profit",
+    "label": "BYPL: profit after tax, FY25 (₹2,174 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2174,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 382 2,174 700"
+   },
+   {
+    "company": "bypl",
+    "measure": "net_profit_h1",
+    "label": "BYPL: profit after tax, Apr–Sep 2025, unaudited (₹700 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "Apr–Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 700,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 382 2,174 700"
+   },
+   {
+    "company": "bypl",
+    "measure": "atc_loss",
+    "label": "BYPL: AT&C losses, FY25 (6.02%) (read 21 Dec 2026 17:35 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6.02,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+    "page": 1,
+    "quote": "aggregate technical and commercial (AT&C) losses of 6.02% in FY25 (PY: 6.88%), lower than Delhi Electricity Regulatory"
+   },
+   {
+    "company": "bypl",
+    "measure": "regulatory_assets",
+    "label": "BYPL: regulatory assets recognised by DERC, 31 Mar 2023 (₹9,569 Cr) (read 21 Dec 2026 17:35 IST)",
+    "period": "31 Mar 2023",
+    "period_end": "2023-03-31",
+    "value": 9569,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+    "page": 2,
+    "quote": "In the recent true-up order for FY23 dated December 31, 2025, DERC recognised total regulatory assets of ₹ 9,569 crore as on"
+   },
+   {
+    "company": "bypl",
+    "measure": "customers_million",
+    "label": "BYPL: customers (2.01 million) (read 21 Dec 2026 17:35 IST)",
+    "period": "Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 2.01,
+    "unit": "million",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+    "page": 4,
+    "quote": "electricity to an area spread over 160 sq. Kms with 2.01 million customers across Central and East Delhi. The company’s consumer"
+   },
+   {
+    "company": "bypl",
+    "measure": "licence_area",
+    "label": "BYPL: licence area (160 sq km) (read 21 Dec 2026 17:35 IST)",
+    "period": "Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 160,
+    "unit": "sq km",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+    "page": 4,
+    "quote": "electricity to an area spread over 160 sq. Kms with 2.01 million customers across Central and East Delhi. The company’s consumer"
+   },
+   {
+    "company": "jvvnl",
+    "measure": "operating_income",
+    "label": "JVVNL: total operating income, FY24 (₹28,441.85 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 28441.85,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 24,551.16 28,441.85 14239"
+   },
+   {
+    "company": "jvvnl",
+    "measure": "operating_income_prev",
+    "label": "JVVNL: total operating income, FY23 (₹24,551.16 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 24551.16,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 24,551.16 28,441.85 14239"
+   },
+   {
+    "company": "jvvnl",
+    "measure": "net_profit",
+    "label": "JVVNL: profit after tax, FY24 (a loss of ₹27.13 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -27.13,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 5,
+    "quote": "PAT -221.43 -27.13 -1232"
+   },
+   {
+    "company": "jvvnl",
+    "measure": "net_profit_h1",
+    "label": "JVVNL: profit after tax, Apr–Sep 2024, unaudited (a loss of ₹1,232 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "Apr–Sep 2024",
+    "period_end": "2024-09-30",
+    "value": -1232,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 5,
+    "quote": "PAT -221.43 -27.13 -1232"
+   },
+   {
+    "company": "jvvnl",
+    "measure": "atc_loss",
+    "label": "JVVNL: AT&C losses, FY24 (20.01%), CARE rationale of 28 Jan 2025 (read 21 Dec 2026 17:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 20.01,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 3,
+    "quote": "The AT&C losses stood at 20.01%"
+   },
+   {
+    "company": "jvvnl",
+    "measure": "atc_loss_fy23",
+    "label": "JVVNL: AT&C losses, FY23 (15.96%) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 15.96,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 3,
+    "quote": "in FY2024 as against 15.96% in FY23 and 25.22% in FY21 due to lower billing efficiency and collection performance. AT&C losses"
+   },
+   {
+    "company": "jvvnl",
+    "measure": "subsidy_share",
+    "label": "JVVNL: tariff subsidy as a share of total operating income, FY24 (34%) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 34,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 3,
+    "quote": "for JVVNL has remained high at 34%% in FY24 (PY: 30%)."
+   },
+   {
+    "company": "jdvvnl",
+    "measure": "operating_income",
+    "label": "JdVVNL: total operating income, FY24 (₹25,418.96 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 25418.96,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120104_Jodhpur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 21,160.62 25,418.96 10843"
+   },
+   {
+    "company": "jdvvnl",
+    "measure": "net_profit",
+    "label": "JdVVNL: profit after tax, FY24 (a loss of ₹292.88 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -292.88,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120104_Jodhpur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 5,
+    "quote": "PAT -1,526.13 -292.88 -2288"
+   },
+   {
+    "company": "jdvvnl",
+    "measure": "net_profit_prev",
+    "label": "JdVVNL: profit after tax, FY23 (a loss of ₹1,526.13 Cr) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": -1526.13,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120104_Jodhpur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 5,
+    "quote": "PAT -1,526.13 -292.88 -2288"
+   },
+   {
+    "company": "jdvvnl",
+    "measure": "atc_loss",
+    "label": "JdVVNL: AT&C losses, FY24 (28.80%) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 28.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120104_Jodhpur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 3,
+    "quote": "losses stood at 28.80% in FY2024 as against 20.99% in FY23 and 30.87% in FY21 due to lower billing efficiency and collection"
+   },
+   {
+    "company": "jdvvnl",
+    "measure": "subsidy_share",
+    "label": "JdVVNL: tariff subsidy as a share of total operating income, FY24 (36%) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 36,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120104_Jodhpur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 3,
+    "quote": "for JoVVNL, has increased and remained high at 36%% in FY24 (PY: 45%)."
+   },
+   {
+    "company": "brpl",
+    "measure": "gearing",
+    "label": "BRPL: overall gearing, 31 Mar 2025 (0.06×) (read 21 Dec 2026 17:35 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 0.06,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140213_BSES_Rajdhani_Power_Limited.pdf",
+    "page": 5,
+    "quote": "Overall gearing (times) 0.17 0.06"
+   },
+   {
+    "company": "jvvnl",
+    "measure": "gearing",
+    "label": "JVVNL: overall gearing, 31 Mar 2024 (−2.87×) (read 21 Dec 2026 17:37 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": -2.87,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 5,
+    "quote": "Overall gearing (times) -2.37 -2.87 -3.34"
+   },
+   {
+    "company": "jdvvnl",
+    "measure": "gearing",
+    "label": "JdVVNL: overall gearing, 31 Mar 2024 (−1.90×) (read 21 Dec 2026 17:37 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": -1.9,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120104_Jodhpur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 5,
+    "quote": "Overall gearing (times) -1.55 -1.90 -1.57"
+   },
+   {
+    "company": "jvvnl",
+    "measure": "subsidy_realised",
+    "label": "JVVNL: share of tariff subsidy realised, FY24 (79%) (read 21 Dec 2026 17:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 79,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120126_Jaipur_Vidyut_Vitran_Nigam_Limited.pdf",
+    "page": 3,
+    "quote": "Realisation of subsidy was lower at 79% in FY24 (PY: 97%)."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "discom_atc_loss_fy24",
+    "label": "Distribution utilities' AT&C loss, FY24 provisional (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "value": 16.73,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 39,
+    "quote": "AT&C Losses (%) 21.91 16.23 15.37 16.73"
+   },
+   {
+    "measure": "discom_atc_loss_fy21",
+    "label": "Distribution utilities' AT&C loss, FY21 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY21",
+    "value": 21.91,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 39,
+    "quote": "AT&C Losses (%) 21.91 16.23 15.37 16.73"
+   },
+   {
+    "measure": "discom_debt_fy24",
+    "label": "Distribution utilities' borrowings, FY24 provisional (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "value": 753257,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 39,
+    "quote": "Borrowings / Total Outstanding Debt (Rs. Crore) 5,76,112 6,14,853 6,84,379 7,53,257"
+   },
+   {
+    "measure": "discom_acs_arr_gap_fy24",
+    "label": "Gap between average cost of supply and revenue, FY24 (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY24",
+    "value": 0.21,
+    "unit": "₹ per unit",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 39,
+    "quote": "ACS-ARR Gap (Rs./unit) 0.63 0.10 0.46 0.21"
+   },
+   {
+    "measure": "rdss_gbs",
+    "label": "Revamped Distribution Sector Scheme: estimated central budgetary support (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY22–FY26",
+    "value": 97631,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 34,
+    "quote": "Gross Budgetary Support (GBS) from Central Government of Rs. 97,631 Cr."
+   },
+   {
+    "measure": "rdss_atc_target_low",
+    "label": "RDSS aim for pan-India AT&C losses (12-15%) (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "FY26",
+    "value": 12,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 34,
+    "quote": "levels of 12-15%"
+   },
+   {
+    "measure": "rdss_sanctioned_smart_metering",
+    "label": "RDSS: smart metering works sanctioned (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2024-25",
+    "value": 130671,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 36,
+    "quote": "Grand Total 1,30,671 1,47,635 2,78,306 24,173 94,050 1,18,224"
+   },
+   {
+    "measure": "rdss_sanctioned_loss_reduction",
+    "label": "RDSS: loss reduction works sanctioned (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2024-25",
+    "value": 147635,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 36,
+    "quote": "Grand Total 1,30,671 1,47,635 2,78,306 24,173 94,050 1,18,224"
+   },
+   {
+    "measure": "rdss_sanctioned_total",
+    "label": "RDSS: all works sanctioned (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2024-25",
+    "value": 278306,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 36,
+    "quote": "Grand Total 1,30,671 1,47,635 2,78,306 24,173 94,050 1,18,224"
+   },
+   {
+    "measure": "rdss_sanctioned_gbs_total",
+    "label": "RDSS: central budgetary support sanctioned for those works (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2024-25",
+    "value": 118224,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 36,
+    "quote": "Grand Total 1,30,671 1,47,635 2,78,306 24,173 94,050 1,18,224"
+   },
+   {
+    "measure": "rdss_up_total",
+    "label": "RDSS: works sanctioned for Uttar Pradesh (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2024-25",
+    "value": 40568,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 36,
+    "quote": "Uttar Pradesh 18,956 21,612 40,568"
+   },
+   {
+    "measure": "rdss_maharashtra_total",
+    "label": "RDSS: works sanctioned for Maharashtra (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2024-25",
+    "value": 32424,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 35,
+    "quote": "Maharashtra 15,215 17,209 32,424"
+   },
+   {
+    "measure": "rdss_rajasthan_total",
+    "label": "RDSS: works sanctioned for Rajasthan (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2024-25",
+    "value": 27142,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 36,
+    "quote": "Rajasthan 9,715 17,427 27,142"
+   },
+   {
+    "measure": "rdss_gujarat_total",
+    "label": "RDSS: works sanctioned for Gujarat (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2024-25",
+    "value": 16731,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 35,
+    "quote": "Gujarat 10,642 6,089 16,731"
+   },
+   {
+    "measure": "rdss_delhi_total",
+    "label": "RDSS: works sanctioned for Delhi (Ministry of Power) (read 21 Dec 2026 14:00 IST)",
+    "period": "2024-25",
+    "value": 337,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://powermin.gov.in/static/uploads/2025/06/9e6a198bd548ce7c4defe645921001cd.pdf",
+    "page": 35,
+    "quote": "Delhi 13 324 337"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 2,
+  "companies_100cr_plus": 1,
+  "total_value_cr": 155338,
+  "total_value_text": "1,55,338",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 41.9,
+  "median_pb": 5.0,
+  "median_roe": 11.8,
+  "median_roce": 10.5,
+  "median_operating_margin": 26.2,
+  "median_sales_cagr": 22.7,
+  "median_profit_cagr": 13.3,
+  "median_return_1y": 34.7,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 1.6,
+  "median_pe_ttm": 41.9,
+  "with_pe_ttm": 1,
+  "rose_1y": 1,
+  "fell_1y": 0,
+  "with_return_1y": 1,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    6597.2,
+    6736.5,
+    7454.6,
+    9724.1,
+    10093.2
+   ],
+   "net_profit": [
+    534.2,
+    553.8,
+    683.9,
+    1150.2,
+    1323.9
+   ],
+   "revenue_text": [
+    "6,597",
+    "6,736",
+    "7,455",
+    "9,724",
+    "10,093"
+   ],
+   "net_profit_text": [
+    "534",
+    "554",
+    "684",
+    "1,150",
+    "1,324"
+   ],
+   "revenue_yoy_pct": 53.0,
+   "revenue_qoq_pct": 3.8,
+   "net_profit_yoy_pct": 147.8,
+   "net_profit_qoq_pct": 15.1,
+   "op_margin_pct": [
+    34.7,
+    34.7,
+    28.8,
+    31.0,
+    30.8
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ADANIENSOL",
+   "isin": "INE931S01010",
+   "name": "Adani Energy Solutions Ltd",
+   "market_cap": 155278.53,
+   "pe": 41.88,
+   "pb": 5.05,
+   "roe": 11.85,
+   "roce": 10.48,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.65,
+   "sales_cagr": 22.68,
+   "profit_cagr": 13.27,
+   "operating_margin": 26.18,
+   "return_1y": 34.69,
+   "ret_3m": -8.43,
+   "ret_6m": -13.67,
+   "pct_from_high": 29.03,
+   "sector": "Power Distribution",
+   "market_cap_text": "1,55,279",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Distribution",
+   "ttm_net_profit": 3708.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 41.88,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 100.0
+  },
+  {
+   "symbol": "535719",
+   "isin": "INE989J01017",
+   "name": "Ampvolts Ltd",
+   "market_cap": 59.37,
+   "pe": 14.05,
+   "pb": 1.04,
+   "roe": 7.44,
+   "roce": 10.97,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.9,
+   "sales_cagr": 203.62,
+   "profit_cagr": null,
+   "operating_margin": 18.78,
+   "return_1y": -4.9,
+   "ret_3m": -15.85,
+   "ret_6m": -27.31,
+   "pct_from_high": 51.29,
+   "sector": "Power",
+   "market_cap_text": "59",
+   "cls_macro": "Utilities",
+   "cls_sector": "Power",
+   "nse_sector": "Utilities",
+   "cls_industry": "Power",
+   "nse_industry": "Power",
+   "basic_industry": "Power Distribution",
+   "ttm_net_profit": 3.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.18,
+   "pe_stored_vs_ttm_pct": -7.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ADANIENSOL",
+   "name": "Adani Energy Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6595.8,
+    6729.6,
+    7443.3,
+    9711.1,
+    10075.5
+   ],
+   "operating_profit": [
+    2289.1,
+    2335.7,
+    2145.0,
+    3008.4,
+    3100.7
+   ],
+   "net_profit": [
+    534.0,
+    552.3,
+    683.8,
+    1149.1,
+    1322.8
+   ],
+   "other_income": [
+    171.3,
+    214.8,
+    144.8,
+    141.1,
+    163.8
+   ],
+   "total_income": [
+    6767.1,
+    6944.4,
+    7588.1,
+    9852.2,
+    10239.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 52.8,
+   "revenue_qoq_pct": 3.8,
+   "net_profit_yoy_pct": 147.7,
+   "op_margin_pct": [
+    34.7,
+    34.7,
+    28.8,
+    31.0,
+    30.8
+   ],
+   "revenue_text": [
+    "6,596",
+    "6,730",
+    "7,443",
+    "9,711",
+    "10,076"
+   ],
+   "net_profit_text": [
+    "534",
+    "552",
+    "684",
+    "1,149",
+    "1,323"
+   ],
+   "other_income_text": [
+    "171",
+    "215",
+    "145",
+    "141",
+    "164"
+   ],
+   "total_income_text": [
+    "6,767",
+    "6,944",
+    "7,588",
+    "9,852",
+    "10,239"
+   ],
+   "total_income_yoy_pct": 51.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11258,
+    13293,
+    16607,
+    23767,
+    27588
+   ],
+   "net_profit_yearly": [
+    1205,
+    1256,
+    1137,
+    1060,
+    2283
+   ],
+   "operating_profit_yearly": [
+    4206,
+    4518,
+    6171,
+    8407,
+    9084
+   ],
+   "op_margin_yearly_pct": [
+    37.4,
+    34.0,
+    37.2,
+    35.4,
+    32.9
+   ],
+   "revenue_cagr_4y_pct": 25.1,
+   "ttm_net_profit": 3708.0,
+   "pe_ttm": 41.88
+  },
+  {
+   "symbol": "535719",
+   "name": "Ampvolts Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.4,
+    6.9,
+    11.3,
+    13.0,
+    17.7
+   ],
+   "operating_profit": [
+    0.0,
+    1.8,
+    1.6,
+    3.8,
+    4.3
+   ],
+   "net_profit": [
+    0.2,
+    1.5,
+    0.1,
+    1.1,
+    1.1
+   ],
+   "other_income": [
+    0.6,
+    1.1,
+    1.1,
+    0.3,
+    0.1
+   ],
+   "total_income": [
+    2.0,
+    8.0,
+    12.3,
+    13.3,
+    17.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 1123.4,
+   "revenue_qoq_pct": 36.4,
+   "net_profit_yoy_pct": 447.6,
+   "op_margin_pct": [
+    2.1,
+    26.6,
+    14.5,
+    28.9,
+    24.2
+   ],
+   "revenue_text": [
+    "1",
+    "7",
+    "11",
+    "13",
+    "18"
+   ],
+   "net_profit_text": [
+    "0",
+    "2",
+    "0",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "8",
+    "12",
+    "13",
+    "18"
+   ],
+   "total_income_yoy_pct": 790.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    1,
+    2,
+    21
+   ],
+   "net_profit_yearly": [
+    3,
+    0,
+    -2,
+    0,
+    2
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    -2,
+    -1,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    -88.9,
+    -1266.7,
+    -157.8,
+    -49.5,
+    17.2
+   ],
+   "revenue_cagr_4y_pct": 289.1,
+   "ttm_net_profit": 3.91,
+   "pe_ttm": 15.18
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "2 listed companies; FinLit covers 1, worth ₹1.62 lakh Cr. Adani Energy Solutions' revenue rose 53% and profit +147.7% in Jul–Sep 2026, helped by a deferred tax gain. The median stock trades at 43.5× earnings and is up 39% in a year.",
+     "text": "Companies 2 1 with full data Total market value ₹1.62 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +147.7% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 43.5× Companies with a profit Median 1-year move +39.3% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Adani Energy Solutions' EBITDA rose 67% and profit 145% as transmission, smart meters and energy solutions grew; a deferred tax gain helped profit.",
+     "text": "22 Oct Adani Energy Solutions : revenue ₹10,076 Cr (+52.8%); EBITDA ₹3,548 Cr (+67%); profit ₹1,364 Cr (+145%), of which ₹1,323 Cr to shareholders. 22 Oct Smart meters i : 14.8 million installed; 24.6 million more under way, worth ₹29,519 Cr. Transmission order book about ₹87,000 Cr after winning the Vizag and Satara projects. 22 Oct Mumbai distribution loss i 4.29% in Apr–Sep; units sold at Mundra +26%. 8 Oct More than 7 crore smart meters installed under RDSS, against 20 crore sanctioned. Ministry of Power"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that run local power networks and the services around them; on the stock market here, Adani Energy Solutions.",
+     "text": "Adani Energy Solutions supplies power to Mumbai's suburbs and to Mundra, owns inter-state transmission lines, installs smart meters for state distribution companies, and sells energy solutions such as cooling. Most of India's distribution is run by state-owned companies; Tata Power, Torrent Power and CESC also run city networks but are classed as integrated utilities. Who does what Company What it does Adani Energy Solutions Mumbai distribution, transmission, smart meters (Adani group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Adani Energy Solutions is the only company here with FinLit data, so the table below sets out its main figures for Jul–Sep 2026.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Distribution, transmission and smart meters Adani Energy Solutions ₹1.62 lakh Cr +52.8% ₹1,323 Cr +147.7% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Adani Energy Solutions in numbers Measure Jul–Sep 2026 Change What it shows Reported Revenue ₹10,076 Cr +52.8% All businesses 22 Oct EBITDA ₹3,548 Cr +67% Operating profit 22 Oct Profit ₹1,364 Cr +145% Helped by a deferred tax gain 22 Oct Smart meters installed i 14.8 million Cumulative 24.6 million more under way 22 Oct Transmission network 29,739 ckm At 30 Sep Order book about ₹87,000 Cr 22 Oct Mumbai distribution loss i 4.29% Apr–Sep Network efficiency 22 Oct Source: Adani Energy Solutions results, Jul–Sep 2026, on NSE ."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "More than 7 crore smart meters were installed under RDSS by October 2026, against 20 crore sanctioned; power use rose 11% in November.",
+     "text": "Measure Latest Period What it tells you Smart meters installed under RDSS i More than 7 crore Oct 2026 Against about 20 crore sanctioned AESL meters installed 14.8 million 30 Sep 2026 Its share of the rollout AESL meters under way 24.6 million 30 Sep 2026 Worth ₹29,519 Cr Power use 136.54 BU (+11%) Nov 2026 Demand Mumbai distribution loss i 4.29% Apr–Sep 2026 Efficiency Sources: Ministry of Power , 8 Oct 2026; Ministry of Power ; Adani Energy Solutions, 22 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Distribution companies earn a regulated return set by state commissions; smart-meter contracts and transmission lines earn fixed payments over many years. Operating margin was 30.8% against 34.7%.",
+     "text": "Regulated return. Mumbai tariffs are set by the state electricity regulator. Smart meters i . A monthly fee per meter over the contract. Transmission. Fixed yearly charges on lines. Energy solutions. Cooling and other services for large customers."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a distribution and smart-meter company",
+     "lead": "Read loss levels, installations and the order book, then debt.",
+     "text": "Check What it tells you Distribution loss i Efficiency Meters installed i Execution Order book Pipeline Capital spending and debt Funding One-offs Tax items Median P/E here is 43.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 25.9% below its high and moved −5.0% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −25.9% Latest price Median 3-month move −5.0% Weekly closes Value-weighted 3 months −5.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can smart-meter installation keep pace with orders? Adani Energy Solutions has installed 14.8 million meters and has 24.6 million more under way.",
+     "text": "Supporting Pressuring RDSS meters past 7 crore Installation pace varies by state Transmission order book about ₹87,000 Cr Heavy capital spending Power use +11% Debt and interest rates What would answer it: meter installations and EBITDA in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 52.8% and net profit rose 147.7%. Profit grew at 1 of 1; the median company's sales grew 52.8%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +52.8% ₹10,076 Cr combined Operating profit +35.5% Margin 30.8% (was 34.7%) Net profit +147.7% ₹1,323 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Adani Energy Solutions ₹10,076 Cr +52.8% +35.5% 30.8% ₹1,323 Cr +147.7% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Adani Energy Solutions is the largest at ₹1.62 lakh Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Adani Energy Solutions Mumbai distribution, transmission, smart meters (Adani group 1,62,005 43.5× 11.8% +52.8% +39.3% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.6% (−3.49 pts in a year) and domestic institutions 13.6% (+3.65 pts); promoters hold 73.4%.",
+     "text": "Foreign institutions 9.6% −3.49 pts in a year Domestic institutions 13.6% +3.65 pts in a year Promoters 73.4% +2.20 pts in a year Company Promoter Change Foreign Change Domestic Change Adani Energy Solutions 73.39% +2.20 pts 9.56% −3.49 pts 13.61% +3.65 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The distribution scheme funds meters and grid upgrades; state regulators set tariffs.",
+     "text": "Rule What it does Source RDSS Smart meters and loss reduction, until March 2028. Ministry of Power Mumbai tariffs Set by the state regulator. MERC Meter standards Technical rules for smart meters. CEA Transmission bidding Rules for new inter-state lines. Ministry of Power"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Installation delays, state utilities' payments and debt would show first.",
+     "text": "Risk The number that would show it early Installation pace Meters installed State utility payments Receivables Debt Net debt Tariff orders Regulated return"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 2 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "What does Adani Energy Solutions do? Runs Mumbai suburban and Mundra distribution, owns transmission lines, installs smart meters and sells energy solutions. How many smart meters has India installed? More than 7 crore under RDSS by October 2026, against about 20 crore sanctioned (Ministry of Power). Why did profit rise 145%? EBITDA rose 67%, and a deferred tax gain added to profit."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Power : smart meters, 8 Oct 2026 Ministry of Power : November 2026 demand MERC Adani Energy Solutions, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +52.8%, profit +147.7%. Source: FinLit. Adani Energy Solutions. EBITDA +67%; profit +145%. Source: Adani Energy Solutions. Smart meters. More than 7 crore installed under RDSS. Source: Ministry of Power. Demand. Power use +11% in November. Source: Ministry of Power. Valuation. Median P/E 43.5×; median one-year return +39.3%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +52.8%, operating profit +35.5%, net profit +147.7% on a year earlier, across 1 companies; operating margin 30.8% against 34.7%.",
+     "text": "Revenue ₹10,076 Cr +52.8% YoY Operating profit ₹3,101 Cr +35.5% YoY Operating margin 30.8% was 34.7% Net profit ₹1,323 Cr +147.7% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +3.8% and operating profit +3.1%. FinLit quarterly results data. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 43.5×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Adani Energy Solutions 1,62,005 43.5× 5.12× 18.5× 11.8% 10.5% 1.65 32.9% 22.7% +39.3% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹27,588 Cr of annual revenue. Adani Energy Solutions sells the most (100%).",
+     "text": "Among listed companies, Tata Power, Torrent Power and CESC also run city networks; in smart meters Adani Energy Solutions competes with Genus Power and other service providers; in transmission with Power Grid. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Adani Energy Solutions 27,588 100.0% 2,283 8.3% 10.5% 22.7% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 145%: smart meters, transmission and energy solutions drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Smart meters i RDSS rollout 14.8 million installed Transmission New lines Order book about ₹87,000 Cr Distribution Mumbai and Mundra Mundra units +26% Energy solutions Cooling and services Growing"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Adani Energy Solutions raised ₹3,500 Cr and spent 1.7 times as much on transmission as a year earlier.",
+     "text": "Company What management said When Adani Energy Solutions EBITDA +67%; ₹3,500 Cr raised through a share placement; transmission spending ₹5,542 Cr in Apr–Sep (1.7×). Results, 22 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 43.5×, median P/B 5.12×, median EV/EBITDA 18.5×. Lowest P/B: Adani Energy Solutions (5.12×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Adani Energy Solutions 43.5× 5.12× 18.5× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.6% (−3.49 pts in a year) and domestic institutions 13.6% (+3.65 pts); promoters hold 73.4%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Adani Energy Solutions 73.39% +2.20 pts 9.56% −3.49 pts 13.61% +3.65 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Adani Energy Solutions holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Adani Energy Solutions 1,62,005 100.0% ₹27,588 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −5.0%; over a year +39.3%, against +39.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Adani Energy Solutions −7.7% −5.0% +39.3% −25.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Adani Energy Solutions ₹1,62,005 Cr Mumbai distribution, transmission, smart meters (Adani group) Jul–Sep 2026: revenue ₹10,076 Cr ( +52.8% ), operating profit ₹3,101 Cr ( +35.5% ), net profit ₹1,323 Cr ( +147.7% ). P/E 43.5×, ROE 11.8%, debt/equity 1.65, 1 year +39.3% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Installation delays, state utilities' payments and debt would show first.",
+     "text": "Risk Most exposed Why Installation pace Companies here Meters installed State utility payments Companies here Receivables Debt Companies here Net debt Tariff orders Companies here Regulated return"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Smart-meter and transmission orders give years of work; execution and funding decide the pace.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Smart meters RDSS orders Installation pace Meters installed Transmission Order book Delays Lines commissioned Distribution City demand Tariff orders Losses Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; RDSS progress reported to Parliament and on the scheme portal.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "What does Adani Energy Solutions do? Runs Mumbai suburban and Mundra distribution, owns transmission lines, installs smart meters and sells energy solutions. How many smart meters has India installed? More than 7 crore under RDSS by October 2026, against about 20 crore sanctioned (Ministry of Power). Why did profit rise 145%? EBITDA rose 67%, and a deferred tax gain added to profit."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Smart meter A meter that reports use remotely and can work as prepaid; distribution companies pay installers a monthly fee per meter over many years. Distribution loss Power bought but not billed or paid for, as a share of power input. Lower is better."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Power : smart meters, 8 Oct 2026 Ministry of Power : November 2026 demand MERC Adani Energy Solutions, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
