@@ -3,7 +3,7 @@
  "industry": "Paper, Forest & Jute Products",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:34:08+00:00",
+ "fetched_at": "2026-12-21T13:10:15+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=industry&name=Paper%2C%20Forest%20%26%20Jute%20Products answered 404"
  },
  "unlisted": {
   "doc_id": "A-I-forest-materials--paper-forest-jute-products",
@@ -805,8 +808,8 @@
   "median_return_1y": -14.9,
   "median_dividend_yield": 0.5,
   "median_debt_to_equity": 0.5,
-  "median_pe_ttm": 13.6,
-  "with_pe_ttm": 14,
+  "median_pe_ttm": 13.9,
+  "with_pe_ttm": 15,
   "rose_1y": 7,
   "fell_1y": 20,
   "with_return_1y": 27,
@@ -818,6 +821,12 @@
     "pe_stored": 15.63,
     "pe_ttm": 17.5,
     "differs_pct": -10.7
+   },
+   {
+    "symbol": "PAKKA",
+    "pe_stored": 20.09,
+    "pe_ttm": 24.7,
+    "differs_pct": -18.7
    }
   ],
   "split": {
@@ -830,8 +839,8 @@
      "value_cr": 22633,
      "value_text": "22,633",
      "share_of_value_pct": 92.2,
-     "median_pe_ttm": 13.2,
-     "with_pe_ttm": 11,
+     "median_pe_ttm": 13.6,
+     "with_pe_ttm": 12,
      "symbols": [
       "JKPAPER",
       "WSTCSTPAPR",
@@ -1524,11 +1533,16 @@
    "cls_industry": "Paper, Forest & Jute Products",
    "nse_industry": "Paper, Forest & Jute Products",
    "basic_industry": "Paper & Paper Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 13.93,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 24.7,
+   "pe_stored_vs_ttm_pct": -18.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 1.4
   },
   {
@@ -3974,22 +3988,7 @@
   },
   {
    "symbol": "PDMJEPAPER",
-   "name": "Pudumjee Paper Products Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "EMAMIPAP",
@@ -4497,60 +4496,137 @@
   },
   {
    "symbol": "KUANTUM",
-   "name": "Kuantum Papers Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "526179",
-   "name": "Ludlow Jute & Specialities Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "PAKKA",
    "name": "Pakka Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    82.0,
+    76.3,
+    96.6,
+    101.4,
+    117.2
+   ],
+   "operating_profit": [
+    5.9,
+    1.7,
+    13.9,
+    9.1,
+    15.3
+   ],
+   "net_profit": [
+    -1.5,
+    -2.1,
+    7.1,
+    3.1,
+    5.9
+   ],
+   "other_income": [
+    1.3,
+    3.1,
+    3.2,
+    3.6,
+    2.2
+   ],
+   "total_income": [
+    83.3,
+    79.4,
+    99.8,
+    105.1,
+    119.4
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 43.0,
+   "revenue_qoq_pct": 15.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    7.2,
+    2.3,
+    14.4,
+    8.9,
+    13.1
+   ],
+   "revenue_text": [
+    "82",
+    "76",
+    "97",
+    "101",
+    "117"
+   ],
+   "net_profit_text": [
+    "−2",
+    "−2",
+    "7",
+    "3",
+    "6"
+   ],
+   "other_income_text": [
+    "1",
+    "3",
+    "3",
+    "4",
+    "2"
+   ],
+   "total_income_text": [
+    "83",
+    "79",
+    "100",
+    "105",
+    "119"
+   ],
+   "total_income_yoy_pct": 43.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    291,
+    408,
+    405,
+    406,
+    356
+   ],
+   "net_profit_yearly": [
+    36,
+    46,
+    43,
+    38,
+    6
+   ],
+   "operating_profit_yearly": [
+    63,
+    79,
+    82,
+    60,
+    31
+   ],
+   "op_margin_yearly_pct": [
+    21.5,
+    19.4,
+    20.2,
+    14.7,
+    8.6
+   ],
+   "revenue_cagr_4y_pct": 5.2,
+   "ttm_net_profit": 13.93,
+   "pe_ttm": 24.7
   },
   {
    "symbol": "RUCHIRA",
@@ -5058,22 +5134,7 @@
   },
   {
    "symbol": "STARPAPER",
-   "name": "Star Paper Mills Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "IWP",
@@ -5203,41 +5264,11 @@
   },
   {
    "symbol": "516108",
-   "name": "South India Paper Mills Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "NIKITA",
-   "name": "Nikita GREENTECH Recycling Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "AARADHYA",
@@ -5285,22 +5316,7 @@
   },
   {
    "symbol": "SHREYANIND",
-   "name": "Shreyans Industries Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   }
  ],
  "pack": {

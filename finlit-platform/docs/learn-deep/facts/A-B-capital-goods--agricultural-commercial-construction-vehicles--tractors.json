@@ -3,7 +3,7 @@
  "industry": "Agricultural, Commercial & Construction Vehicles",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:32:14+00:00",
+ "fetched_at": "2026-12-21T13:08:41+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Tractors answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors",

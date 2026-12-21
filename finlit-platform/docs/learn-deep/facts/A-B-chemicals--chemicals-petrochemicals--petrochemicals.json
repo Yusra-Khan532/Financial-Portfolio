@@ -3,7 +3,7 @@
  "industry": "Chemicals & Petrochemicals",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:32:10+00:00",
+ "fetched_at": "2026-12-21T13:08:18+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Petrochemicals answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-chemicals--chemicals-petrochemicals--petrochemicals",
@@ -391,50 +394,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 10,
+   "companies": 11,
    "revenue": [
-    8648.5,
-    8739.4,
-    8831.2,
-    10317.6,
-    11267.6
+    8750.7,
+    8828.7,
+    8905.2,
+    10424.5,
+    11360.9
    ],
    "net_profit": [
-    263.5,
-    175.6,
-    674.2,
-    736.7,
-    1020.5
+    257.7,
+    173.4,
+    662.8,
+    735.0,
+    1019.9
    ],
    "revenue_text": [
-    "8,648",
-    "8,739",
-    "8,831",
-    "10,318",
-    "11,268"
+    "8,751",
+    "8,829",
+    "8,905",
+    "10,424",
+    "11,361"
    ],
    "net_profit_text": [
-    "264",
-    "176",
-    "674",
-    "737",
+    "258",
+    "173",
+    "663",
+    "735",
     "1,020"
    ],
-   "revenue_yoy_pct": 30.3,
-   "revenue_qoq_pct": 9.2,
-   "net_profit_yoy_pct": 287.3,
-   "net_profit_qoq_pct": 38.5,
+   "revenue_yoy_pct": 29.8,
+   "revenue_qoq_pct": 9.0,
+   "net_profit_yoy_pct": 295.8,
+   "net_profit_qoq_pct": 38.8,
    "op_margin_pct": [
-    10.5,
+    10.4,
     8.8,
-    10.0,
-    15.7,
-    11.8
+    9.9,
+    15.6,
+    11.6
    ]
   },
   "quarter_profit_grew": 8,
   "quarter_profit_fell": 1,
-  "quarter_in_loss": 0
+  "quarter_in_loss": 1
  },
  "companies": [
   {
@@ -838,8 +841,13 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Petrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -15.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -2099,40 +2107,132 @@
   },
   {
    "symbol": "NEPTUNE",
-   "name": "Neptune Petrochemicals Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "514165",
    "name": "Indian Acrylics Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    102.2,
+    89.3,
+    74.0,
+    106.9,
+    93.3
+   ],
+   "operating_profit": [
+    1.8,
+    3.4,
+    -6.4,
+    1.3,
+    -4.0
+   ],
+   "net_profit": [
+    -5.8,
+    -2.2,
+    -11.4,
+    -1.7,
+    -0.6
+   ],
+   "other_income": [
+    0.2,
+    1.5,
+    2.1,
+    2.4,
+    0.8
+   ],
+   "total_income": [
+    102.4,
+    90.8,
+    76.1,
+    109.3,
+    94.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -8.7,
+   "revenue_qoq_pct": -12.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    1.7,
+    3.8,
+    -8.6,
+    1.2,
+    -4.3
+   ],
+   "revenue_text": [
+    "102",
+    "89",
+    "74",
+    "107",
+    "93"
+   ],
+   "net_profit_text": [
+    "−6",
+    "−2",
+    "−11",
+    "−2",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "2",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "102",
+    "91",
+    "76",
+    "109",
+    "94"
+   ],
+   "total_income_yoy_pct": -8.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    618,
+    902,
+    546,
+    389,
+    352
+   ],
+   "net_profit_yearly": [
+    -76,
+    19,
+    -54,
+    -31,
+    -24
+   ],
+   "operating_profit_yearly": [
+    -23,
+    65,
+    -15,
+    -4,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -3.7,
+    7.2,
+    -2.7,
+    -1.0,
+    -0.4
+   ],
+   "revenue_cagr_4y_pct": -13.2,
+   "ttm_net_profit": -15.85,
    "pe_ttm": null
   },
   {
@@ -2174,22 +2274,7 @@
   },
   {
    "symbol": "531454",
-   "name": "Polylink Polymers (India) Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   },
   {
    "symbol": "506858",
@@ -2319,22 +2404,7 @@
   },
   {
    "symbol": "530027",
-   "name": "Aadi Industries Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "HTTPError"
   }
  ],
  "pack": {
