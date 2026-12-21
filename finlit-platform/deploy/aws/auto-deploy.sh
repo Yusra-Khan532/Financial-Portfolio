@@ -45,7 +45,8 @@
 #
 # Configuration: $FINLIT_HOME/auto-deploy.conf, lines NAME=value (read, never executed): REPO_URL, REPO_BRANCH, REPO_SUBDIR; for the checks: CI_GATE (on/off,
 # default on), CI_REPO (owner/name, default read from a github.com REPO_URL), CI_REQUIRE (comma-separated workflow names that must have run, default
-# "Platform CI,Security"), CI_IGNORE (default "platform-image"), CI_WAIT_WARN_MIN, AUTO_DEPLOY_LOOKBACK (default 20), CI_ASK_MAX (default 12),
+# "Platform CI,Security"), CI_IGNORE (default "platform-image"), CI_WAIT_WARN_MIN, AUTO_DEPLOY_LOOKBACK (default 20), AUTO_DEPLOY_LOOKBACK_MAX (default 60:
+# how far back it reads when the window does not reach the deployed commit), CI_ASK_MAX (default 12),
 # AUTO_DEPLOY_MIN_GAP_MIN (default 15).
 # A private repository: put a read-only token alone in $FINLIT_HOME/git-token (chmod 600); it is handed to git for this run only, never printed.
 set -uo pipefail
@@ -235,9 +236,9 @@ fi
 # When it cannot be read, the reason is logged (once, until it changes) and the gate decides on the newest commit alone, as before. Until 29 Nov 2026 git's
 # words were thrown away and a broken copy was never repaired, so on the live server the gate saw only the newest commit for hours and said nothing.
 history_note() {   # history_note TEXT: log TEXT once (the same text is not logged again); an empty TEXT forgets it
-  if [ -z "$1" ]; then [ ! -s "$STATE/history_note" ] || { rm -f "$STATE/history_note"; log "the branch's history can be read again"; }; return 0; fi
+  if [ -z "$1" ]; then [ ! -s "$STATE/history_note" ] || { rm -f "$STATE/history_note"; log "the branch's history can be read again" >&2; }; return 0; fi
   [ "$1" != "$(cat "$STATE/history_note" 2>/dev/null)" ] || return 0
-  printf '%s\n' "$1" > "$STATE/history_note"; log "$1"
+  printf '%s\n' "$1" > "$STATE/history_note"; log "$1" >&2   # stderr: it is called inside candidates(), whose output is the commit list
 }
 history_read() {   # history_read CACHE N: fetch the branch's last N commits into CACHE and print them; git's own words go to $STATE/history_err
   { [ -d "$1" ] || git init -q --bare "$1"; } > "$STATE/history_err" 2>&1 || return 1
@@ -274,9 +275,24 @@ candidates() {
       history_note "the branch's history could not be read (git: ${why:-no message}; made again from nothing, git: $(history_why)); deciding on the newest commit alone"
       return 1
     fi
-    log "the history copy could not be read (git: ${why:-no message}): made again from nothing, it reads now"
+    log "the history copy could not be read (git: ${why:-no message}): made again from nothing, it reads now" >&2
   fi
   history_note ""
+  # 20 Dec 2026 (for #898, the coordinator): live stayed on 7e5da3e from about 22:49 UTC with 29 commits above it. The window held the 20 newest, all still
+  # running or red, and the only green ones (26th and 27th from the top) were outside it, so nothing was deployed although green commits existed. When the
+  # window does not reach the deployed commit, the history is read further, up to AUTO_DEPLOY_LOOKBACK_MAX (default 60): the commits are still asked oldest
+  # first, so the older ones nearest the deployed commit (where a green one waits) are asked first, within the same CI_ASK_MAX, and a green one kept
+  # costs nothing. Logged once for each deployed commit.
+  local max; max="$(conf AUTO_DEPLOY_LOOKBACK_MAX 60)"; case "$max" in ''|*[!0-9]*) max=60 ;; esac
+  if [ -n "$deployed" ] && ! grep -qx "$deployed" <<<"$revs" && [ "$(grep -c . <<<"$revs")" -ge "$n" ] && [ "$max" -gt "$n" ] 2>/dev/null; then
+    local more; if more="$(history_read "$cache" "$max")" && [ -n "$more" ]; then
+      revs="$more"
+      if [ "$(cat "$STATE/lookback_note" 2>/dev/null)" != "$deployed" ]; then
+        echo "$deployed" > "$STATE/lookback_note"
+        log "more than AUTO_DEPLOY_LOOKBACK=$n commits are above the deployed one ($deployed): reading up to AUTO_DEPLOY_LOOKBACK_MAX=$max of them, oldest asked first" >&2   # stderr: candidates() prints the commit list
+      fi
+    fi
+  fi
   while read -r c; do
     [ -n "$c" ] || continue
     [ "$c" = "$deployed" ] && break                  # never backwards: stop at the deployed commit

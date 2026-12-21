@@ -3,8 +3,9 @@
     GET /api/alt-data                      every series: its latest month, month-on-month and year-on-year change, the last 13 months; and each
                                            family's state (ok, refused with the reason, ...)
     GET /api/alt-data/series/{key}         one series, up to 60 months, each with its official link and date
-    GET /api/alt-data/industry/{doc_id}    the series that describe one Learn industry (vehicles for autos, mutual fund flows for asset managers,
-                                           UPI for payments and banks)
+    GET /api/alt-data/industry/{doc_id}    the series that describe one Learn document (vehicles for autos, mutual fund flows for asset managers,
+                                           UPI for payments and banks, CEA's power figures for the power sector, industry and sub-industries and
+                                           the Utilities macro sector)
 
 Public: official figures, the same for every visitor (Cache-Control public). Describes what was published; never advises.
 """
@@ -20,7 +21,8 @@ from .series import BY_KEY, for_doc
 router = APIRouter()
 HEADERS = {"Cache-Control": "public, max-age=600"}
 NOTE = ("Official monthly figures, each from its publisher's own release with its link and date: GST collections (the GST Network), "
-        "vehicle registrations (FADA's retail data, compiled from VAHAN), mutual fund flows (AMFI). Each release is checked by its own sums "
+        "vehicle registrations (FADA's retail data, compiled from VAHAN), mutual fund flows (AMFI), power generation, installed capacity and peak "
+        "demand (the Central Electricity Authority). Each release is checked by its own sums "
         "before it is kept. They describe the economy; they are not a recommendation. Information only, not investment advice.")
 
 
@@ -43,8 +45,8 @@ async def one(request: Request, key: str = Path(..., pattern=r"^[a-z0-9_]{2,40}$
 
 
 @router.get("/api/alt-data/industry/{doc_id}")
-async def industry(request: Request, doc_id: str = Path(..., pattern=r"^A-[IB]-[a-z0-9\-]{3,160}$")) -> JSONResponse:
-    """Public. The series that describe one Learn industry or sub-industry (an empty list when none does)."""
+async def industry(request: Request, doc_id: str = Path(..., pattern=r"^A-[IBSM]-[a-z0-9\-]{3,160}$")) -> JSONResponse:
+    """Public. The series that describe one Learn industry, sub-industry, sector or macro sector (an empty list when none does)."""
     async with request.app.state.store.pool.acquire() as conn:
         series = await store.for_industry(conn, doc_id) if for_doc(doc_id) else []
     return JSONResponse({"docId": doc_id, "series": series, "note": NOTE}, headers=HEADERS)

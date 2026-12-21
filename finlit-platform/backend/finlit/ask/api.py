@@ -952,8 +952,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             state["delivered"] = True
             yield sse("replace", {"text": fb["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(fb["tools"])), "pages": fb["pages"],
-                               "engine": "finlit-data", "fallback": rung, "reason": why or "failed", "counted": False,
-                               **({"check": {"style": "v2" if v2 else "v1", "engine": "finlit-data", "model": None, "kind": None, "stop": "fallback",
+                               "engine": ladder.engine_of(rung), "fallback": rung, "reason": why or "failed", "counted": False,
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": ladder.engine_of(rung), "model": None, "kind": None, "stop": "fallback",
                                              "usage": {}, "fallback": rung, "reason": why}} if checking else {})})
             return
         await gw.aclose()
@@ -1151,7 +1151,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         await served(store, "fallback", checking)
         yield sse("text", {"text": (note + "\n\n" if note else "") + fb["text"]})
         yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
-                           "pages": fb["pages"], "engine": "finlit-data", "fallback": fb["rung"], "reason": reason, "counted": False,
+                           "pages": fb["pages"], "engine": ladder.engine_of(fb["rung"]), "fallback": fb["rung"], "reason": reason, "counted": False,
                            **({"upgrade": True} if upgrade else {})})
     return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 

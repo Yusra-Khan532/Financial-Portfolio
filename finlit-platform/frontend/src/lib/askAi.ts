@@ -171,7 +171,10 @@ export const canRetry = (code?: string): boolean => code !== "plan_required";
 export const EMPTY_ANSWER = "FinLit AI could not write this answer just now. Ask again, or ask about one company, one figure or one period.";
 /** Task #771: the line under an answer from FinLit's own data, without a model (ask/ladder.py rungs 3 and 4). Pure: tested. */
 export const fallbackLabel = (f: unknown): string | undefined =>
-  f === "data" ? "From FinLit's data · no written answer" : f === "have" ? "What FinLit has on this · no written answer" : undefined;
+  f === "data" ? "From FinLit's data · no written answer"
+    : f === "have" ? "What FinLit has on this · no written answer"
+    : f === "own" ? "Written by FinLit's own model from FinLit's data · every figure checked"   // task #814 part 2 (F6), served only after its gate
+    : undefined;
 /** The codes of the error events the browser makes itself (task #349): the stream ended with no "done" or "error", or the answer took too long. */
 export const INTERRUPTED = "interrupted", TIMED_OUT = "timeout";
 
