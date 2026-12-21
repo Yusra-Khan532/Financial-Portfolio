@@ -10,6 +10,7 @@ import { useSection, type Events, type Financials, type Ratios, type Table } fro
 import { useBasis, type Basis } from "../lib/basis";
 import { SectionHead, yearGaps } from "./Sections";
 import { PlfSlot } from "./PlFlagsLayer";
+import { staleNote, withheldNotes } from "./sanityNotes789";
 import { TabGroup } from "../components/TabGroup";
 import { badgeOf, insightLine, lastIndex, shortPeriod, yoyChange, type Tone } from "../lib/trendInsight";
 import { IndustryCard, industryKeyLine, useIndustryRead } from "./IndustryCard";
@@ -68,6 +69,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
   const rev = row(q, "revenue"), op = row(q, "operating_profit"), np = row(q, "net_profit"), ep = row(q, "eps");
   const opm = ratio(op, rev), npm = ratio(np, rev);
   const end = q.periodEnds?.[last] ? dateFormat({ day: "numeric", month: "long", year: "numeric" }).format(new Date(q.periodEnds[last])) : q.periods[last];
+  const stale = staleNote(q), held = withheldNotes(q);   // task #789: a stale newest quarter is named with its date, never as the current one
   const tiles = [
     { k: "Revenue", v: rev, fmt: (x: number) => (x < 0 ? MINUS : "") + "₹" + cr(Math.abs(x)) + " Cr", bar: crf, ic: "rupee", c: ONE },
     { k: "Operating profit", v: op, fmt: (x: number) => (x < 0 ? MINUS : "") + "₹" + cr(Math.abs(x)) + " Cr", bar: crf, ic: "growth", c: ONE, sub: opm[last] != null ? `${nf(opm[last] as number, 1)}% margin` : "" },
@@ -88,6 +90,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
           <div className="qt-d"><Delta v={chg(t.v[last], yoy >= 0 ? t.v[yoy] : null)} label="vs year ago" /><Delta v={chg(t.v[last], t.v[last - 1])} label="vs last quarter" /></div>
           <MiniBars labels={q.periods.slice(-8)} series={[{ key: t.k, label: t.k, values: t.v.slice(-8), color: t.c }]} fmt={t.bar} height={116} highlight={7 - (t.v.slice(-8).length < 8 ? 8 - t.v.slice(-8).length : 0)} />
         </div>))}</div>
+      {[stale, ...held].filter(Boolean).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{t}</p>)}
       <IndustryCard read={ind} />
       <div className="card acc acc-key qtab">
         <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Profit and loss for the quarter<ChartHelp id="quarter-table" /></h3><span className="s">₹ Crore · Change shown under each latest figure</span></div>

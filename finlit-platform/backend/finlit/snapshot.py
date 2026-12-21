@@ -24,6 +24,7 @@ from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
 from .normalize.common import parse_date
+from .normalize import sanity   # task #789: unit slips, negative revenue, a stale newest quarter
 from .normalize.glossary import describe
 from .report_format import day_text
 
@@ -201,6 +202,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "sourceDisagreements": bundle.get("_reconcile") or [],
         # Years where consolidated and standalone revenue differ by more than 1% (the worker fetches the other basis when it can)
         "basisGaps": statements.basis_gaps(pl_rows, _rows(bundle.get("pl_annual_standalone"))) if statement == "consolidated" and bundle.get("pl_annual_standalone") else [],
+        # task #789 (data faults): figures shown blank with their reason (a likely unit slip, a revenue below zero; normalize/sanity.py), and a
+        # newest stored quarter three or more quarters behind the results due, with its date (null when current)
+        "withheldFigures": [{"table": t, **e} for t, tbl in (("yearly", pl), ("quarterly", pl_q)) for e in tbl.get("withheld") or []],
+        "staleQuarters": sanity.stale_quarters(pl_q, ((now or datetime.now(timezone.utc)) + timedelta(hours=5, minutes=30)).date()),
     }
     choice = bundle.get("basisChoice")
     if choice:   # consolidated statements were out of date: every figure on the report is from the standalone ones, said in plain words

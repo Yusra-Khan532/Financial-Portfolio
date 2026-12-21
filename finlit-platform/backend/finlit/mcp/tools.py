@@ -173,6 +173,32 @@ async def _stored_only(gw: Gateway, path: str, params: Dict[str, Any]) -> Option
     return body if isinstance(body, dict) else None
 
 
+# Task #789 (data faults, 21 Dec 2026): a likely unit slip or a revenue below zero is served blank with its reason, and a newest stored quarter
+# three or more quarters behind the results due is named with its date (normalize/sanity.py). Runtime notes only: the tool's description and
+# schema are unchanged (hashes pinned in tests/test_ask_sectors.py and test_world_ai_649.py).
+def sanity_notes(pl: Any, n: int) -> List[str]:
+    if not isinstance(pl, dict):
+        return []
+    shown = set(_tail(pl.get("periods"), n) or [])
+    out: List[str] = []
+    lines = []
+    for e in pl.get("withheld") or []:
+        if not isinstance(e, dict) or e.get("period") not in shown:
+            continue
+        rows = e.get("rows")
+        which = "every figure" if not isinstance(rows, list) else ", ".join(str(r).replace("_", " ") for r in rows)
+        lines.append(f"{e['period']}: {which} ({e.get('reason')})")
+    if lines:
+        out.append("These figures are shown as null because they fail a check on the data FinLit received and are being checked against the "
+                   "company's own filing: " + "; ".join(lines) + ". Say so if asked about them, and never work a growth rate, a four-quarter "
+                   "total or a ratio from them, or guess what they should be.")
+    stale = pl.get("stale")
+    if isinstance(stale, dict) and stale.get("reason"):
+        out.append(str(stale["reason"]) + " Name the quarter's date whenever its figures are used, and never call it the current or latest "
+                   "quarter without that date.")
+    return out
+
+
 async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
     sym = clean_symbol(a["symbol"])
     period, n = a["period"], a["limit"]
@@ -191,6 +217,7 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
     eps_extra = eps_reported_view(f, n) if period != "quarterly" else {}
     if eps_extra:
         notes += eps_notes(eps_extra)
+    notes += sanity_notes(block.get("pl"), n)
     last = ((out.get("profitAndLoss") or {}).get("periodEnds") or [None])[-1]
     basis = (f.get("meta") or {}).get("statement")
     routes = [f"/api/stocks/{sym}/financials"]

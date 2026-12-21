@@ -1333,6 +1333,16 @@ class Store:
     # ------------------------------------------------------------ reads (API)
 
     async def get_section(self, symbol: str, statement: str, section: str) -> Optional[Tuple[bytes, str]]:
+        """A stored section as served. Task #789 (data faults): a financials section passes normalize/sanity.py's guard (a likely unit slip or a
+        revenue below zero shown blank with its reason; a stale newest quarter flagged with its date); the stored row and its Redis copy stay as
+        they are, and the etag changes only when something did."""
+        hit = await self._section_stored(symbol, statement, section)
+        if hit is None or section != "financials":
+            return hit
+        from .normalize.sanity import guard_body
+        return guard_body(bytes(hit[0]), hit[1])
+
+    async def _section_stored(self, symbol: str, statement: str, section: str) -> Optional[Tuple[bytes, str]]:
         key = stock_key(symbol, statement)
         try:
             body, etag = await self.redis.hmget(key, [section, f"{section}:etag"])
