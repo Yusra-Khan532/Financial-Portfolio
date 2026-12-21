@@ -1265,6 +1265,7 @@ def build_parser() -> argparse.ArgumentParser:
     rom.add_argument("manifest")
     rom.add_argument("eval")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
+    sub.add_parser("filing-intake", help="for #899 (finlit/filingfeed.py intake): the platform's announcement list of the day into the feed in market hours, metadata and exchange link only")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
     p_la.add_argument("--max-minutes", type=float, default=15.0, help="start no new document after this many minutes")
@@ -2619,6 +2620,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 ev = json.load(f)
             async with store.pool.acquire() as conn:
                 print(json.dumps(await own_model.register(conn, manifest, ev)))
+            return 0
+        if args.cmd == "filing-intake":
+            from . import filingfeed
+            from .mf import record_run
+            try:
+                res = await filingfeed.intake(store, settings)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, {k: v for k, v in res.items() if k != "days"} | {"days": {d: v.get("status") for d, v in res["days"].items()}})
+            print(json.dumps(res, default=str)[:3000])
             return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
