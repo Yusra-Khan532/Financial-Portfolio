@@ -34,6 +34,9 @@ BASIS = ("Shares are of the sum of the segments the company prints, so they add 
 DISCLAIMER = ("Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment "
               "advice.")
 TITLE = {"business": "Revenue by segment", "geography": "Revenue by geography"}
+ANNUAL = "Annual report"
+AR_PAGES = r"geograph|entity[- ]wide"   # the pages of an annual report the geography reader can use (segments.GEO_HEADING needs one of these)
+READERS = {R.RESULTS: (SG.READER, SG.read), ANNUAL: (SG.READER_AR, SG.read_annual)}   # document kind -> (reader version, reader)
 
 
 # ---------------------------------------------------------------------------------------------------- the table (pure)
@@ -60,10 +63,11 @@ def empty_reason(name: str, end: date, today: date, docs: Sequence[Dict[str, Any
 
 
 def _cell(v: Dict[str, Any], name: str) -> Dict[str, Any]:
-    src = src_of({"period_end": v["period_end"], "filed": v["filed"], "link": v["link"], "kind": R.RESULTS, "page": v["page"]}, name)
+    kind = v.get("kind_doc") or R.RESULTS
+    src = src_of({"period_end": v["period_end"], "filed": v["filed"], "link": v["link"], "kind": kind, "page": v["page"]}, name)
     return {"period": v["period"], "share": v["share"], "shareText": f"{v['share']:.1f}%", "revenue": v["revenue"], "unit": v["unit"],
             "revenueCr": v["revenue_cr"], "basis": v["basis"], "totalBasis": v["total_basis"], "checked": True,
-            "document": {"kind": R.RESULTS, "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"]},
+            "document": {"kind": kind, "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"]},
             "quote": v["quote"], "src": src}
 
 
@@ -101,7 +105,10 @@ def mix_table(name: str, values: Sequence[Dict[str, Any]], docs: Sequence[Dict[s
         for (low, end), v in year_rows.items():
             names.setdefault(low, v["segment"])
         latest = qs[0] if any(e == qs[0] for _, e in quarter_rows) else max((e for _, e in quarter_rows), default=None)
-        order = sorted(names, key=lambda low: -(quarter_rows.get((low, latest)) or {}).get("share", -1.0))
+        if quarter_rows:
+            order = sorted(names, key=lambda low: -(quarter_rows.get((low, latest)) or {}).get("share", -1.0))
+        else:                                                                  # by year only: the newest year's shares
+            order = sorted(names, key=lambda low: -(year_rows.get((low, years[0])) or {}).get("share", -1.0))
         seen_q = {e for _, e in quarter_rows}
         segs = []
         for low in order:
@@ -115,12 +122,15 @@ def mix_table(name: str, values: Sequence[Dict[str, Any]], docs: Sequence[Dict[s
                                   "why": f"The {quarter_label(end)} segment table does not name {names[low]}: segments can be added, renamed or merged."})
                 else:
                     cells.append({"period": quarter_label(end), "share": None, **empty_reason(name, end, today, by_q.get(end, []), read)})
+            if not quarter_rows:
+                cells = []                                                     # by year only: the annual report's note, no quarter is printed
             ycells = [(_cell(year_rows[(low, y)], name) if (low, y) in year_rows else
                        {"period": f"FY{y.year % 100:02d}", "share": None, "reason": "segment_not_printed",
                         "why": f"The FY{y.year % 100:02d} segment table does not name {names[low]}."}) for y in years]
             segs.append({"segment": names[low], "quarters": cells, "years": ycells})
-        out[kind] = {"title": TITLE[kind], "quarters": [quarter_label(e) for e in qs], "years": [f"FY{y.year % 100:02d}" for y in years],
-                     "segments": segs, "basis": BASIS}
+        out[kind] = {"title": TITLE[kind], "quarters": [quarter_label(e) for e in qs] if quarter_rows else [],
+                     "years": [f"FY{y.year % 100:02d}" for y in years], "segments": segs, "basis": BASIS,
+                     "from": sorted({(v.get("kind_doc") or R.RESULTS) for v in list(quarter_rows.values()) + list(year_rows.values())})}
     status = {}
     for kind in KINDS:
         if kind in out:
@@ -141,48 +151,58 @@ async def company_mix(conn: Any, symbol: str, today: Optional[date] = None) -> D
     since = today - timedelta(days=3 * 366)
     name = await conn.fetchval("SELECT coalesce(name, symbol) FROM companies WHERE symbol = $1", symbol) or symbol
     values = [dict(r) for r in await conn.fetch(
-        "SELECT kind, segment, period, period_end, annual, revenue, unit, revenue_cr, share, basis, total_basis, link, filed, page, quote "
+        "SELECT kind, segment, period, period_end, annual, revenue, unit, revenue_cr, share, basis, total_basis, link, kind_doc, filed, page, quote "
         "FROM company_segment_values WHERE symbol = $1 AND period_end >= $2", symbol, since)]
     docs = [dict(r) for r in await conn.fetch(
         "SELECT link, kind, title, filed FROM document_pages WHERE symbol = $1 AND kind = $2 AND filed > $3", symbol, R.RESULTS, since)]
     links = [d["link"] for d in docs]
     read = {r["link"]: "rules" for r in await conn.fetch(
-        "SELECT link FROM company_segment_reads WHERE link = ANY($1::text[]) AND status <> 'failed' AND reader = $2", links, SG.READER)}
+        "SELECT link FROM company_segment_reads WHERE link = ANY($1::text[]) AND status <> 'failed' AND reader = ANY($2::text[])", links,
+        [SG.READER, SG.READER_AR])}
     body = mix_table(name, values, docs, read, today)
     return {"symbol": symbol, "name": name, **body, "source": "The company's own quarterly results filings (SEBI Reg 33 segment information), "
             "read by rules, no model.", "disclaimer": DISCLAIMER}
 
 
 PENDING = ("FROM document_pages d LEFT JOIN company_segment_reads r ON r.link = d.link "
-           "WHERE d.kind = $1 AND (r.link IS NULL OR r.reader IS DISTINCT FROM $2)")
+           "WHERE ((d.kind = $1 AND r.reader IS DISTINCT FROM $2) OR (d.kind = $3 AND r.reader IS DISTINCT FROM $4))")
 
 
 async def has_work(store: Any) -> bool:
     async with store.pool.acquire() as conn:
-        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, SG.READER))   # nosec B608 - a constant fragment
+        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, SG.READER, ANNUAL, SG.READER_AR))   # nosec B608 - a constant fragment
 
 
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 300) -> Dict[str, Any]:
     """Read the kept results filings not read yet by this reader version, newest first: their segment revenue kept with page and line, every read
     recorded with what was not read and why. Database only; no network; no model."""
     started = time.monotonic()
-    res: Dict[str, Any] = {"status": "ok", "reader": SG.READER, "read": 0, "withSegments": 0, "rows": 0, "byKind": {}, "dropped": {}}
+    res: Dict[str, Any] = {"status": "ok", "reader": SG.READER, "readerAnnual": SG.READER_AR, "read": 0, "withSegments": 0, "rows": 0, "byKind": {}, "dropped": {}}
     async with store.pool.acquire() as conn:
-        todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $3",   # nosec B608 - constant
-                                R.RESULTS, SG.READER, limit)
+        todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $5",   # nosec B608 - constant
+                                R.RESULTS, SG.READER, ANNUAL, SG.READER_AR, limit)
     res["pending"] = len(todo)
     for t in todo:
         if time.monotonic() - started > max_minutes * 60:
             res["status"] = "partial (time)"
             break
         async with store.pool.acquire() as conn:
-            pages = await conn.fetchval("SELECT pages FROM document_pages WHERE link = $1", t["link"])
-            if isinstance(pages, str):
-                pages = json.loads(pages)
+            if t["kind"] == ANNUAL:          # an annual report runs to hundreds of pages: only those naming a geography note leave the database
+                n = await conn.fetchval("SELECT jsonb_array_length(pages) FROM document_pages WHERE link = $1", t["link"]) or 0
+                pages = [""] * n
+                for r in await conn.fetch("SELECT p.ord::int AS ord, p.value FROM document_pages d, jsonb_array_elements_text(d.pages) "
+                                          "WITH ORDINALITY AS p(value, ord) WHERE d.link = $1 AND p.value ~* $2", t["link"], AR_PAGES):
+                    pages[r["ord"] - 1] = r["value"]
+            else:
+                pages = await conn.fetchval("SELECT pages FROM document_pages WHERE link = $1", t["link"])
+                if isinstance(pages, str):
+                    pages = json.loads(pages)
             try:
-                rows, checks = SG.read(pages or [], t["filed"])
+                reader, fn = READERS[t["kind"]]
+                rows, checks = fn(pages or [], t["filed"])
                 status = "ok" if rows else "none"
             except Exception as exc:   # noqa: BLE001 - one bad file never stops the run; recorded
+                reader = READERS[t["kind"]][0]
                 rows, checks, status = [], {"error": f"{type(exc).__name__}"}, "failed"
             async with conn.transaction():
                 await conn.execute("DELETE FROM company_segment_values WHERE link = $1", t["link"])
@@ -192,11 +212,11 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 300) -> Dict[s
                         "total_basis, link, kind_doc, filed, page, quote, reader) "
                         "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)",
                         t["symbol"], v["kind"], v["segment"], v["period"], v["period_end"], v["annual"], v["revenue"], v["unit"], v["revenue_cr"],
-                        v["share"], v["basis"], v["total_basis"], t["link"], R.RESULTS, t["filed"], v["page"], v["quote"], SG.READER)
+                        v["share"], v["basis"], v["total_basis"], t["link"], t["kind"], t["filed"], v["page"], v["quote"], reader)
                 await conn.execute(
                     "INSERT INTO company_segment_reads (link, symbol, reader, status, checks, made_at) VALUES ($1, $2, $3, $4, $5::jsonb, now()) "
                     "ON CONFLICT (link) DO UPDATE SET reader = $3, status = $4, checks = $5::jsonb, made_at = now()",
-                    t["link"], t["symbol"], SG.READER, status, json.dumps(checks))
+                    t["link"], t["symbol"], reader, status, json.dumps(checks))
         res["read"] += 1
         res["withSegments"] += 1 if rows else 0
         res["rows"] += len(rows)
@@ -222,15 +242,18 @@ def _resp(body: Any, status: int = 200) -> Response:
 async def mix_reader(request: Request) -> Response:
     """What the segment reader has read: filings by outcome, rows kept by kind, companies, the newest period, and the most common reasons a block
     was not read. Counts only; the same for everyone."""
+    out: Dict[str, Any] = {}
     async with request.app.state.store.pool.acquire() as conn:
-        reads = await conn.fetch("SELECT status, count(*) AS n, max(made_at) AS at FROM company_segment_reads WHERE reader = $1 GROUP BY status", SG.READER)
-        vals = await conn.fetch("SELECT kind, count(*) AS n, count(DISTINCT symbol) AS companies, max(period_end) AS newest FROM company_segment_values "
-                                "WHERE reader = $1 GROUP BY kind", SG.READER)
-        drops = await conn.fetch("SELECT key, sum(value::text::int) AS n FROM company_segment_reads, jsonb_each(checks) "
-                                 "WHERE reader = $1 AND jsonb_typeof(value) = 'number' GROUP BY key ORDER BY n DESC LIMIT 20", SG.READER)
-    return _resp({"reader": SG.READER, "files": {r["status"]: r["n"] for r in reads}, "lastRead": max((r["at"] for r in reads), default=None),
-                  "rows": {r["kind"]: {"rows": r["n"], "companies": r["companies"], "newestPeriod": r["newest"]} for r in vals},
-                  "dropped": {r["key"]: int(r["n"]) for r in drops}})
+        for key, rid in (("results", SG.READER), ("annual", SG.READER_AR)):
+            reads = await conn.fetch("SELECT status, count(*) AS n, max(made_at) AS at FROM company_segment_reads WHERE reader = $1 GROUP BY status", rid)
+            vals = await conn.fetch("SELECT kind, count(*) AS n, count(DISTINCT symbol) AS companies, max(period_end) AS newest FROM "
+                                    "company_segment_values WHERE reader = $1 GROUP BY kind", rid)
+            drops = await conn.fetch("SELECT key, sum(value::text::int) AS n FROM company_segment_reads, jsonb_each(checks) "
+                                     "WHERE reader = $1 AND jsonb_typeof(value) = 'number' GROUP BY key ORDER BY n DESC LIMIT 20", rid)
+            out[key] = {"reader": rid, "files": {r["status"]: r["n"] for r in reads}, "lastRead": max((r["at"] for r in reads), default=None),
+                        "rows": {r["kind"]: {"rows": r["n"], "companies": r["companies"], "newestPeriod": r["newest"]} for r in vals},
+                        "dropped": {r["key"]: int(r["n"]) for r in drops}}
+    return _resp({**out["results"], "annual": out["annual"]})          # the results reader's counts at the top (as before), the annual one beside
 
 
 @router.get("/{symbol}")
