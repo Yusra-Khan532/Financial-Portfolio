@@ -60,7 +60,7 @@ def _stored_with_held(doc_id, view="quick"):
 
 @pytest.fixture
 def held_psb(monkeypatch):
-    """Metals & Mining's Quick view with four sections that fail the checks, everywhere the site builds it (loader, chips)."""
+    """The held doc's (HELD) Quick view with four sections that fail the checks, everywhere the site builds it (loader, chips)."""
     monkeypatch.setattr(content, "stored", _stored_with_held)
     yield set(HELD_KEYS)
 
@@ -383,6 +383,6 @@ async def test_6_the_hub_reads_the_economic_calendar(app):  # noqa: F811
 
 def test_2_finlit_ai_citation_chips_never_point_at_a_held_section(held_psb):
     chips = learn_api.chips({"id": HELD_PATH, "query": "Explain 'How it makes money' in plain words"})
-    assert chips == [{"to": HELD_PATH, "label": "From Metals & Mining"}]
+    assert chips == [{"to": HELD_PATH, "label": "From Forest Materials"}]
     shown = learn_api.chips({"id": HELD_PATH, "query": "Explain 'Latest results season' in plain words"})
     assert shown[0]["to"] == HELD_PATH + "#res"
