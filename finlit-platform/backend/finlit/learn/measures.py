@@ -182,6 +182,23 @@ OVERLAP: List[Dict[str, str]] = [
      "source": "Bharti Airtel's Board's Report 2025-26 ('Indus Towers Limited (Subsidiary)'): "
                "https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Boards-Report.pdf (read 20 Dec 2026); FinLit shareholding data "
                "(promoter 51.26%, Sep 2026)"},
+    {"leave_out": "HMVL", "inside": "HTMEDIA",
+     "why": "Hindustan Media Ventures is a subsidiary of HT Media (74.40%, fully consolidated): HT Media's consolidated results and its "
+            "market value include HMVL's.",
+     "source": "ICRA's rationale on Hindustan Media Ventures of 27 Oct 2026 ('HMVL is a 74.4% subsidiary of HTML'; Annexure II: 'Hindustan "
+               "Media Ventures Limited (HMVL) 74.40% Full consolidation'): https://www.icra.in/Rating/GetRationalReportFilePdf?id=146551 "
+               "(read 20 Dec 2026); found by A3 batch 7 (task #855)"},
+    {"leave_out": "NEXTMEDIA", "inside": "HTMEDIA",
+     "why": "Next Mediaworks is a subsidiary of HT Media (51.00%, fully consolidated): HT Media's consolidated results and its market value "
+            "include Next Mediaworks'.",
+     "source": "ICRA's rationale on Hindustan Media Ventures of 27 Oct 2026, Annexure II ('Next Mediaworks Limited (NMW) 51.00% Full "
+               "consolidation'): https://www.icra.in/Rating/GetRationalReportFilePdf?id=146551 (read 20 Dec 2026); found by A3 batch 7 (task #855)"},
+    {"leave_out": "RADIOCITY", "inside": "JAGRAN",
+     "why": "Music Broadcast (Radio City) is a subsidiary of Jagran Prakashan (its promoter holds 74.05%): Jagran's consolidated results and "
+            "its market value include Music Broadcast's.",
+     "source": "CRISIL's rationale on Music Broadcast of 3 Jul 2025 ('linkages with the parent, Jagran Prakashan Ltd'): "
+               "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/MusicBroadcastLimited_July%2003_%202025_RR_371462.html "
+               "(read 20 Dec 2026); FinLit shareholding data (promoter 74.05%, Sep 2026); found by A3 batch 7 (task #855)"},
 ]
 # Not yet listed (their filings to be read first): Orient Cement (promoters 37.4% to 72.7% in 2025), Sanghi Industries, J.B. Chemicals.
 
