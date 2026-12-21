@@ -47,7 +47,7 @@ def build_pdf(a):
 </head>
 <body>
 <div class="toolbar">
-<img src="/assets/img/finlit-logo-dark.png" alt="FinLit Ventures" width="85" height="28">
+<img src="/assets/img/finlit-logo-dark.png" alt="FinLit Ventures" width="95" height="28">
 <a href="/blog/{a['slug']}/">Back to the article</a>
 <a class="dl" href="/assets/pdf/{a['slug']}.pdf" download="FinLit-{a['slug']}.pdf" type="application/pdf">Download PDF</a>
 <span class="pc-count"></span>
@@ -57,7 +57,7 @@ def build_pdf(a):
 
 <template id="tpl-cover"><section class="page">
 <div class="cover">
-<div class="row"><a href="{SITE}/"><img class="logo" src="/assets/img/finlit-logo-dark.png" alt="FinLit Ventures" width="126" height="42"></a>
+<div class="row"><a href="{SITE}/"><img class="logo" src="/assets/img/finlit-logo-dark.png" alt="FinLit Ventures" width="143" height="42"></a>
 <div class="tags"><span class="tag">{E(a['cat'])}</span><span class="tag gold">{hdate(a['date'])}</span></div></div>
 <h1>{E(a['title'])}</h1>
 <p class="dek">{E(a['dek'])}</p>
@@ -69,7 +69,7 @@ def build_pdf(a):
 </section></template>
 
 <template id="tpl-page"><section class="page">
-<header class="ph"><a href="{SITE}/"><img src="/assets/img/finlit-logo-light.png" alt="FinLit Ventures" width="77" height="26"></a><span class="t">{E(short)}</span><a class="open" href="{url}">Read online</a></header>
+<header class="ph"><a href="{SITE}/"><img src="/assets/img/finlit-logo-light.png" alt="FinLit Ventures" width="89" height="26"></a><span class="t">{E(short)}</span><a class="open" href="{url}">Read online</a></header>
 <div class="pc"></div>
 {foot}
 </section></template>
