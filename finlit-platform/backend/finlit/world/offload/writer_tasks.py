@@ -171,7 +171,7 @@ async def summary_own_writer(conn: Any) -> Dict[str, Any]:
 
 
 # ------------------------------------------------------------------------------------------------ the task (added to tasks.TASKS)
-T.TASKS[W.TASK] = T.OffloadTask(
+T.register(T.OffloadTask(
     name=W.TASK, title="FinLit AI's own writer (precomputed answers)",
     what="short answers to the most-asked questions and the head-to-head set, written by a small open model (Qwen3 1.7B, Apache-2.0) on the free "
          "machine's CPU from FinLit's own data packs only, each checked again on the server (every figure traced, advice, judgement, "
@@ -181,4 +181,4 @@ T.TASKS[W.TASK] = T.OffloadTask(
     compute=W.compute, deadline_min=240, fresh_h=30.0, stale_h=54.0, fallback_limit=0,
     fallback_text="the facts-only version of each pack (no model; never counted as the own writer's answers)", part=24, job="own-writer",
     min_coverage=0.0,
-    when="Sent in the NIGHT window (from 23:00 IST) by the own-writer job, after it reads tonight's packs")
+    when="Sent in the NIGHT window (from 23:00 IST) by the own-writer job, after it reads tonight's packs"))

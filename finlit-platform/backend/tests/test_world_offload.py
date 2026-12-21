@@ -635,3 +635,19 @@ async def test_a_dispatched_run_lands_and_the_next_page_load_shows_it(oapp):
     assert r["tasks"]["world-betas"]["why"].startswith("no-key")
     assert (await c.post("/api/world/admin/offload/nope/dispatch")).status_code == 404
     await c.aclose()
+
+
+@pytest.mark.parametrize("first", ["tasks", "analog_tasks", "writer_tasks", "dispatch"])
+def test_offload_task_order_does_not_depend_on_which_module_is_imported_first(first):
+    """analog-stats and own-writer register themselves; importing analog_tasks first used to put own-writer before analog-stats, so
+    /api/jobs/status and the Console listed them in a different order depending on what a process (or an earlier test) had imported."""
+    import subprocess
+    import sys
+    code = (f"import importlib; importlib.import_module('finlit.world.offload.{first}'); "
+            "from finlit.world.offload.tasks import TASKS, ORDER; print(','.join(TASKS)); print(','.join(ORDER))")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120,
+                         cwd=str(Path(__file__).resolve().parents[1]))
+    assert out.returncode == 0, out.stderr[-2000:]
+    got, order = out.stdout.strip().splitlines()
+    assert got.split(",") == ["world-betas", "factor-betas", "analog-stats", "own-writer"]
+    assert got == order
