@@ -7,7 +7,7 @@ Five to seven figures, each with its period and source, from two stores the nigh
     below book value. Prices of the figures' date.
   - `doc_facts` (learn/nightfacts.py): the latest quarter's summed revenue (a bank's: interest earned) and net profit of the largest companies with
     five quarters, each against the same quarter a year earlier.
-A figure a store does not hold is left out; the box needs at least five, else it is not shown (the written Key highlights section stays the
+A figure a store does not hold is left out; while the night's facts are missing, the median 1-year return fills the fifth place; the box needs at least five, else it is not shown (the written Key highlights section stays the
 report's summary). Describes, never advises.
 """
 from __future__ import annotations
@@ -97,6 +97,12 @@ def build(figs: Optional[Dict[str, Any]], facts: Optional[Dict[str, Any]], lende
     below, with_pb = g.get("below_book"), g.get("with_pb")
     if lender and below is not None and with_pb:
         add("book", "Companies trading below their book value", f"{below} of {with_pb}", prices, SRC_VALUE)
+    # launch check, 21 Dec 2026: a report whose nightly facts are not worked out yet has no quarter lines, so a non-lender had 4 figures and no
+    # box; the group's median 1-year share-price return (the same night's figures) fills the fifth place only then
+    med = _n(g.get("median_return_1y"))
+    if len(items) < MIN_ITEMS and med is not None and of:
+        add("median_ret", "Median share-price return over the past year", _signed(med),
+            f"Year to {on}, the {of} companies worth ₹100 Cr or more with a year of prices" if on else "Past year", SRC_VALUE)
     return items[:MAX_ITEMS] if len(items) >= MIN_ITEMS else []
 
 

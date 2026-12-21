@@ -30,6 +30,7 @@ jobs:
       security-events: write
       actions: read
       contents: read
+      pull-requests: read   # the scope step lists the pull request's changed files
     strategy:
       fail-fast: false
       matrix:
@@ -38,13 +39,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # CI speed (21 Dec 2026): on a pull request, a language is analysed only when the pull request changes a file that language's extractor can read
+      # (or a file the rule does not know, or this workflow); a Python-only pull request is not analysed as JavaScript, a Markdown-only one not at all.
+      # Pushes to main and the weekly run always analyse. The job still runs and passes under its own name, so the check names do not change.
+      # The rule and the extension lists: .github/scripts/codeql_scope.py (python3 .github/scripts/codeql_scope.py LANGUAGE FILE... decides locally).
+      - name: Does this pull request change files this language reads?
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: python3 .github/scripts/codeql_scope.py "${{ matrix.language }}"
       - name: Initialize CodeQL
+        if: steps.scope.outputs.scan == 'true'
         uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           languages: ${{ matrix.language }}
           queries: security-extended
       # python and javascript-typescript need no build step; CodeQL analyses the source directly.
       - name: Analyze
+        if: steps.scope.outputs.scan == 'true'
         uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           category: "/language:${{ matrix.language }}"

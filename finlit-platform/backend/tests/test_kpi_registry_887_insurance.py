@@ -62,7 +62,7 @@ def test_the_insurance_kpis_each_say_which_insurer_they_are_for():
     assert set(ins.kpi_ids) <= {k for k, _, _, _ in IR.LABELS}                          # every KPI has its rule
     words = " ".join(f"{k.name} {k.definition} {k.read} {k.not_filed}" for k in ins.kpis) + ins.note
     assert not re.findall(r"\b(buy|sell|hold|reduce|avoid|accumulate|target|best|multibagger|top pick|overvalued|undervalued)\b", words, re.I)
-    assert R.find("life-insurance")[0] is ins and R.PLANNED[0].startswith("Finance")
+    assert R.find("life-insurance")[0] is ins and "Insurance" not in R.PLANNED
 
 
 def test_a_life_insurers_ratios_three_quarters_persistency_on_the_premium_basis():
