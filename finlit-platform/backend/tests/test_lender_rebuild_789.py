@@ -77,13 +77,15 @@ async def test_a_report_the_code_says_to_rebuild_comes_before_a_merely_stale_one
         assert pending.index(low) < pending.index(top)                        # the lender to rebuild first, although ranked last
         held = [s for s in pending if s in (top, low, "RELIANCE")]
         assert held == [low, top]                                             # RELIANCE: fresh, not a lender, not selected
+        never = next(x for x in ranked if x not in (top, low, "RELIANCE"))     # never built nor attempted: first of the rest, after the rebuild
+        assert pending.index(low) < pending.index(never) < pending.index(top)
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", [top, low])
             await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTY50' AND symbol = 'TCS'")
 
 
-async def test_a_company_attempted_last_night_waits_behind_a_page_built_days_ago(store):  # noqa: F811
+async def test_a_company_attempted_last_night_waits_behind_a_page_built_days_ago_and_a_never_attempted_one_goes_first(store):  # noqa: F811
     # C2's rotation (21 Dec 2026): about 20% of the top set had never loaded, some failing every night, and as "never loaded" they went first every
     # night, so the top pages stayed stale up to 243 h. Never loaded goes first only if never attempted; the rest go oldest first by the later of
     # their build and their last attempt. A code-driven rebuild already attempted since its report was built also waits its turn.
@@ -104,7 +106,7 @@ async def test_a_company_attempted_last_night_waits_behind_a_page_built_days_ago
     try:
         pending = await store.pending_symbols()
         assert {old, tried, fresh} <= set(pending)                            # all three still selected
-        assert pending.index(fresh) < pending.index(old) < pending.index(tried)
+        assert pending.index(fresh) < pending.index(old) < pending.index(tried)   # (c) never attempted first; (b) tried last night after 3 days old
         # a lender report to rebuild, already attempted (failed) after it was built: no longer first, it waits behind the 3-day-old page
         lender = json.loads(body)
         lender["iqInputs"]["lender"] = True
