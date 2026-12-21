@@ -5,8 +5,8 @@
 Three checks, each printed with where it failed:
   1. The site's own pre-publish checks on every section (finlit/learn/checks.py: a one-line answer that answers, no advice words, no broker or
      unofficial link for a number, no sample values), after the site's own cleaning (sanitize).
-  2. Depth (docs/learn-deep/STANDARD.md): the required sections, at least MIN_WORDS words of prose, MIN_TABLES tables, and each analysis section at
-     least its minimum words of prose.
+  2. Depth (docs/learn-deep/STANDARD.md): the required sections, at least MIN_WORDS words of prose (THIN_MIN_WORDS for a thin A3-extra doc),
+     MIN_TABLES tables, and each analysis section at least its minimum words of prose.
   3. Numbers: every figure in the report (₹ amounts, percentages, multiples, counts) must appear in the fact file it names, as a value or a display
      text, or in the pack text the fact file carries; a figure found nowhere is an error. Years, quarter and FY labels and section numbers are not
      figures. Rounding is allowed: 12.34 in the facts covers 12.3 and 12.
@@ -44,6 +44,14 @@ MIN_SECTION_WORDS = {"overview": 300, "demand": 300, "money": 300, "quarter": 30
                      "val": 200, "risk": 300, "watch": 150, "cos": 1000}
 MIN_WORDS = 5000
 MIN_TABLES = 8
+# The coordinator's decision of 21 Dec 2026 (A3-extra ranks 228-282, hand-written before launch): a thin A3-extra doc is written at the length its
+# data supports, never padded (STANDARD.md, "nothing is padded to reach a length"). Thin, measured, both at once: an A3-extra doc (no Full report
+# in the team's pack), its group worth under THIN_VALUE_CR in all (the fact file's aggregate.total_value_cr) AND its fact file's own text (the
+# team's pack text it carries) under THIN_FACT_WORDS words. Then the prose minimums scale to THIN_MIN_WORDS (each section's by the same factor);
+# every other check (the sections, MIN_TABLES, the sources, the numbers, the aspects) stays as it is. A full-size A3-extra still needs MIN_WORDS.
+THIN_MIN_WORDS = 2000
+THIN_VALUE_CR = 1000
+THIN_FACT_WORDS = 1000
 BANNED_NAMES = re.compile(r"multibagg|\biris\b(?!\s+business)|research desk", re.I)   # IRIS Business Services is a listed company
 NUM = re.compile(r"(?<![\w.])[−\-+]?(?:₹\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|×|x\b|Cr\b|crore|lakh|bn|billion|mn|million|pp|points?|bps))?")
 LABEL = re.compile(r"^(?:19|20)\d\d$")
@@ -157,18 +165,44 @@ def names_another_site(text: str, facts: Any = None) -> bool:
     return False
 
 
+def fact_words(facts: Any) -> int:
+    """The words of the text a fact file carries (the team's pack text, Quick view and Full report), tags left out."""
+    return len(re.sub(r"<[^>]+>", " ", json.dumps((facts or {}).get("pack") or {}, ensure_ascii=False)).split()) if isinstance(facts, dict) else 0
+
+
+def thin_extra(doc: Dict[str, Any], facts: Any) -> bool:
+    """A thin A3-extra doc (see THIN_MIN_WORDS): no Full report in the team's pack, the group worth under THIN_VALUE_CR, the fact file's text
+    under THIN_FACT_WORDS words. Without a fact file it is never thin."""
+    if not isinstance(facts, dict):
+        return False
+    from finlit.learn import pack
+    if (doc.get("doc_id"), "full") in pack._index():
+        return False
+    value = ((facts.get("aggregate") or {}).get("total_value_cr"))
+    return value is not None and value < THIN_VALUE_CR and fact_words(facts) < THIN_FACT_WORDS
+
+
+def word_minimums(doc: Dict[str, Any], facts: Any = None) -> Tuple[int, Dict[str, int]]:
+    """The report's prose minimums: MIN_WORDS and MIN_SECTION_WORDS, or for a thin A3-extra doc the same scaled to THIN_MIN_WORDS."""
+    if not thin_extra(doc, facts):
+        return MIN_WORDS, MIN_SECTION_WORDS
+    f = THIN_MIN_WORDS / MIN_WORDS
+    return THIN_MIN_WORDS, {k: round(v * f) for k, v in MIN_SECTION_WORDS.items()}
+
+
 def depth(doc: Dict[str, Any], facts: Any = None) -> List[str]:
     out = []
     keys = [s["key"] for s in doc["sections"]]
     out += [f"missing section {k}" for k in REQUIRED if k not in keys]
     total = sum(prose_words(s.get("body_html") or "") for s in doc["sections"])
     tables = sum((s.get("body_html") or "").count("<table") for s in doc["sections"])
-    if total < MIN_WORDS:
-        out.append(f"{total} words of prose (at least {MIN_WORDS})")
+    min_words, min_section = word_minimums(doc, facts)
+    if total < min_words:
+        out.append(f"{total} words of prose (at least {min_words}{', a thin A3-extra doc' if min_words != MIN_WORDS else ''})")
     if tables < MIN_TABLES:
         out.append(f"{tables} tables (at least {MIN_TABLES})")
     for s in doc["sections"]:
-        need = MIN_SECTION_WORDS.get(s["key"])
+        need = min_section.get(s["key"])
         have = prose_words(s.get("body_html") or "")
         if need and have < need:
             out.append(f"{s['key']}: {have} words of prose (at least {need})")
