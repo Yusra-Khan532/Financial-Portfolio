@@ -7,6 +7,7 @@ found is left out (the lead line and tables never).
 from __future__ import annotations
 
 import json
+import logging
 import time
 from datetime import datetime
 
@@ -218,16 +219,24 @@ async def test_an_answer_with_no_figures_has_no_check_but_is_counted(app):
 
 
 @pg
-async def test_with_the_switch_on_a_point_whose_figure_was_not_found_is_left_out(app):
+async def test_with_the_switch_on_a_point_whose_figure_was_not_found_is_left_out(app, caplog):
+    # 21 Dec 2026: this failed once in a full CI shard with no "replace" event at all (the check cut nothing) and passes alone every time. The
+    # two silent paths that give that are the switch read as off (hold_on returns False on a database error) and figure_check()'s except branch
+    # (it logs a warning and returns None). Both are now named when it happens: the switch is checked on before asking, and the warnings are
+    # kept and shown with the assertion. No assertion of the test is changed.
+    caplog.set_level(logging.WARNING)
     await store_prism(app)
     await switch(app, True)
     try:
+        assert await figcheck.hold_on(app.state.store.pool), "the figure-check switch reads off right after switch(app, True)"
         enable(app, FakeClient([{"text": [LEAD, POINTS]}]))
         m = await signed_in(app, "fc3@example.com", plan="gold")
         r, ev = await ask(m, "prism score now?", symbol="RELIANCE")
         assert r.status_code == 200
         rep = [d["text"] for e, d in ev if e == "replace"]
-        assert rep and "37.5%" not in rep[-1] and "Quality part 90" in rep[-1] and rep[-1].startswith("Reliance's FinLit Prism reads 85.4")
+        warned = [f"{x.name}: {x.getMessage()}" for x in caplog.records if x.levelno >= logging.WARNING]
+        assert rep and "37.5%" not in rep[-1] and "Quality part 90" in rep[-1] and rep[-1].startswith("Reliance's FinLit Prism reads 85.4"), \
+            f"no point was cut; warnings logged during the answer: {warned}"
         assert rep[-1].endswith("1 point left out: its figure could not be found in what FinLit read for this answer.")
         fc = ev[-1][1]["figureCheck"]
         assert fc["figures"] == 3 and fc["found"] == 3 and fc["line"] == "All 3 figures found in the data FinLit read for this answer"
