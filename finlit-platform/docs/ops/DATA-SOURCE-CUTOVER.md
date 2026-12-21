@@ -22,7 +22,7 @@ FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`
 | FinLit Data | The platform. Where it has nothing: FinLit's stored copy. |
 | Frozen | FinLit's stored copy (the raw FinEdge capture). Where there is none: the platform. |
 
-**Safety net:** if FinEdge refuses the key on two different requests, every dataset still on FinEdge or Shadow uses the platform, then the stored copy, within a minute in every process.
+**Safety net:** if FinEdge refuses the key on two different requests (401 or 403; since 20 Dec 2026 also 402 Payment Required or 410 Gone, the ways a provider may say its plan has ended), every dataset still on FinEdge or Shadow uses the platform, then the stored copy, within a minute in every process.
 - One admin alert goes out (`finedge:fallback`), and no error page is shown.
 - "FinEdge answers again" in the Console, or a successful canary, steps back.
 - site-api moves to the platform by itself after 3 different refused requests, or at once with `FINEDGE_ROUTE=platform`.
@@ -37,6 +37,7 @@ FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`
 4. **13–14 Dec, second group:** statements, ratios, metrics, price ratios, announcements, transcripts, indices, commodities.
 5. **14 Dec, last:** prices and quote (the most visible).
    - After a day of checks, press the **FinLit Data platform** main switch. It moves every dataset that is ready; tick "include not-ready datasets" only on purpose.
+   - A dataset's own switch to FinLit Data or Frozen asks first when that dataset is not ready ("Announcements is not ready: 0 of 4 clean nights. Switch it to FinLit Data anyway?", Cancel / Switch anyway); the API answers 409 unless `confirmNotReady: true` is sent (task #899). Shadow and FinEdge never ask.
 6. **Before 20 Dec:**
    - copy the FinEdge export (`/data/exports/finedge_capture`) off the server;
    - leave `FINEDGE_API_KEY` in place: the safety net needs it to see the refusal;

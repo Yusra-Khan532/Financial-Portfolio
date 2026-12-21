@@ -1,7 +1,7 @@
 """Task #777 (FinLit AI plan A11, the team's suggestion of 18 Dec 2026: "Try to inbuilt every aspect for each sector, industry, sub industry etc"):
 one aspect map that every deep document, at every level, is built and audited against.
 
-1. ASPECTS: 42 aspects in 9 groups. Each says what it means, where its figures come from (FinLit's data, official data, the companies' own
+1. ASPECTS: 43 aspects in 9 groups. Each says what it means, where its figures come from (FinLit's data, official data, the companies' own
    filings) and the section of the deep report that normally holds it (docs/learn-deep/STANDARD.md).
 2. LEVEL: three aspects that only one level has: how each sector stands (macro), the industries compared (sector), the link up to the parent
    industry (sub-industry); the KPIs from filings belong to industries and sub-industries.
@@ -56,6 +56,9 @@ ASPECTS: Dict[str, Tuple[str, str, str, str, str]] = {
     "share_moves": ("players", "Market-share moves", "who gained or lost share of revenue or value, from FinLit's figures", "results_top, companies", "peer"),
     "deals": ("players", "Deals, mergers, demergers and IPOs", "the dated corporate actions that changed the group", "filings, pack text", "drivers"),
     "ownership": ("players", "Ownership", "promoters, foreign and domestic institutions and funds", "FinLit shareholding data, pack text", "val"),
+    "unlisted": ("players", "Unlisted and foreign-owned players", "the largest unlisted players (private, foreign-owned, government, "
+                 "cooperative, subsidiaries of listed groups, IPO candidates) with their reported figures, period and source; never a price figure",
+                 "docs/learn-deep/unlisted (regulators, industry bodies, offer documents, annual reports, rating rationales)", "peer"),
     "insider": ("players", "Insider and SAST trades", "the exchanges' insider-trading and substantial-acquisition disclosures", "exchange disclosures (plan A10)", "watch"),
     # 7. outside forces
     "policy": ("outside", "Policy and regulation", "the dated rules and who they affect", "official sources", "policy"),
@@ -95,6 +98,11 @@ _LENDING = {"capacity": "a lender has no production capacity; its size is its lo
             "energy_labour": "energy and logistics are not material costs for a lender; staff costs are in its operating costs",
             "value_chain": "a lender has no input-to-customer chain; how it earns is under the business model",
             "trade": "lending is not exported or imported; foreign borrowing is under currency and rates"}
+_INSURANCE = {"capacity": "an insurer has no production capacity; its size is its premium and the solvency capital behind it (in the KPIs)",
+              "inputs": "an insurer buys no raw materials; its main costs are claims and commissions, under margins and the KPIs",
+              "energy_labour": "energy and logistics are not material costs for an insurer; staff costs are in its operating expenses",
+              "value_chain": "an insurer's chain is its distribution, under the business model",
+              "trade": "insurance is not exported or imported as goods; reinsurance placed abroad is under the business model"}
 _SERVICES = {"inputs": "a services business buys no raw materials; its main cost is people (under energy, labour and logistics)",
              "capacity": "a services business has no plant capacity; its capacity is its people (headcount and utilisation in the KPIs)"}
 
@@ -106,7 +114,7 @@ FAMILIES: Dict[str, Dict[str, Any]] = {
     "capital_markets": {"industries": ["Capital Markets"], "kpis": ["average daily turnover", "active clients", "assets under management",
                                                                      "market share"], "na": dict(_SERVICES, trade="market services are not traded abroad as goods")},
     "insurance": {"industries": ["Insurance"], "kpis": ["gross written premium", "value of new business", "VNB margin", "persistency",
-                                                         "combined ratio", "solvency ratio"], "na": dict(_LENDING, value_chain="an insurer's chain is its distribution, under the business model")},
+                                                         "combined ratio", "solvency ratio"], "na": _INSURANCE},
     "fintech": {"industries": ["Financial Technology (Fintech)"], "kpis": ["payment volumes", "users", "take rate"], "na": _SERVICES},
     "it_services": {"industries": ["IT - Software", "IT - Services"], "kpis": ["constant-currency growth", "deal wins (TCV)", "headcount",
                                                                                  "attrition", "utilisation", "revenue by geography"], "na": _SERVICES},
@@ -160,13 +168,27 @@ def family_of(industry: Optional[str]) -> Optional[str]:
     return _FAMILY_OF.get(industry or "")
 
 
-def applicable(level: str, industry: Optional[str]) -> Dict[str, Dict[str, Any]]:
+def _new_for(level: str, industry: Optional[str]) -> Dict[str, Tuple[str, str, str, str, str]]:
+    """The standard-2 aspects (task #871, aspect_meta.NEW_ASPECTS) that apply at this level and to this industry's family."""
+    from .aspect_meta import NEW_ASPECTS, scope
+    fam = family_of(industry) if level in ("industry", "sub") else None
+    out = {}
+    for aid, spec in NEW_ASPECTS.items():
+        levels, families = scope(aid)
+        if level in levels and (families is None or fam in families):
+            out[aid] = spec
+    return out
+
+
+def applicable(level: str, industry: Optional[str], standard: int = 1) -> Dict[str, Dict[str, Any]]:
     """Every aspect a document of this level (and, for an industry or sub-industry, this industry) must account for, with its definition; the
-    family's not-applicable aspects are left out (they appear in `not_applicable`)."""
+    family's not-applicable aspects are left out (they appear in `not_applicable`). Standard 2 (task #871) adds the aspects of the 20 Dec member
+    run that apply here."""
     fam = FAMILIES.get(family_of(industry) or "") if level in ("industry", "sub") else None
     na = (fam or {}).get("na") or {}
     out = {}
-    for aid, (grp, title, what, source, section) in list(ASPECTS.items()) + list((LEVEL_ASPECTS.get(level) or {}).items()):
+    extra = list(_new_for(level, industry).items()) if standard >= 2 else []
+    for aid, (grp, title, what, source, section) in list(ASPECTS.items()) + list((LEVEL_ASPECTS.get(level) or {}).items()) + extra:
         if aid in na:
             continue
         out[aid] = {"group": grp, "title": title, "what": what, "source": source, "section": section}
@@ -189,11 +211,13 @@ def check(doc: Dict[str, Any], level: str, industry: Optional[str]) -> Tuple[Lis
     """The audit's aspect check and the document's coverage. Errors: an applicable aspect not accounted for; a covered aspect whose section is
     missing or does not hold its evidence phrase, or whose evidence sentence has no figure; a no-data or not-applicable aspect without a reason
     (at least 20 characters); an unknown aspect id or status."""
-    want = applicable(level, industry)
+    standard = int(doc.get("standard") or 1)
+    want = applicable(level, industry, standard)
     got = doc.get("aspects") or {}
     secs = {s["key"]: _text((s.get("lead") or "") + " " + (s.get("body_html") or "")) for s in doc.get("sections") or []}
     errors: List[str] = []
-    known = set(ASPECTS) | {a for lv in LEVEL_ASPECTS.values() for a in lv}
+    from .aspect_meta import NEW_ASPECTS
+    known = set(ASPECTS) | {a for lv in LEVEL_ASPECTS.values() for a in lv} | set(NEW_ASPECTS)
     for aid in got:
         if aid not in known:
             errors.append(f"aspects: unknown aspect {aid!r}")
@@ -225,7 +249,8 @@ def check(doc: Dict[str, Any], level: str, industry: Optional[str]) -> Tuple[Lis
     # the coordinator's addition (18 Dec, plan B7: never a dead end): every aspect left out says why IN THE REPORT, in the method section,
     # so the page and FinLit AI can give the reason instead of going quiet: its title and its reason, word for word
     meth = secs.get("meth", "")
-    titles = {**{k: v[1] for k, v in ASPECTS.items()}, **{k: v[1] for k, v in (LEVEL_ASPECTS.get(level) or {}).items()}}   # this level's titles
+    titles = {**{k: v[1] for k, v in ASPECTS.items()}, **{k: v[1] for k, v in (LEVEL_ASPECTS.get(level) or {}).items()},
+              **{k: v[1] for k, v in NEW_ASPECTS.items()}}   # this level's titles
     owed = {aid: (a.get("reason") or "").strip() for aid, a in got.items()
             if isinstance(a, dict) and a.get("status") in ("no_data", "not_applicable") and aid in want}
     owed.update(not_applicable(level, industry))
@@ -236,6 +261,9 @@ def check(doc: Dict[str, Any], level: str, industry: Optional[str]) -> Tuple[Lis
     total = len(want)
     cov = {"applicable": total, "covered": len(covered), "accounted": total - sum(1 for e in errors if "is not accounted" in e),
            "coverage_pct": round(100 * len(covered) / total, 1) if total else None,
+           "standard": standard,
+           # what a standard-1 report still owes of standard 2 (task #871): picked up when it is next rebuilt
+           "owes_standard_2": sorted(a for a in _new_for(level, industry) if a not in got) if standard < 2 else [],
            "no_data": sorted(k for k, v in got.items() if isinstance(v, dict) and v.get("status") == "no_data" and k in want),
            "not_applicable": sorted(set(not_applicable(level, industry)) |
                                     {k for k, v in got.items() if isinstance(v, dict) and v.get("status") == "not_applicable" and k in want})}

@@ -47,7 +47,7 @@ const NAME = (n: string) => T544(({ "Company timeline": "News sentiments", "Conc
 /** Task #484 (team, 1 Dec 2026, after the pack: "remove this calculator from here"): the XIRR calculator is off every menu; search still finds it. */
 /** Task #751 D1 (Chinmay Jain, the change spec: "Remove F&O Academy from the Learn menu"): F&O Academy is off every menu and Learn's line no longer
  *  names F&O lessons; the page keeps its address and search still finds it. */
-const OFF_MENU = new Set(["/xirr-calculator", "/learn/fno-academy"]);
+const OFF_MENU = new Set(["/xirr-calculator", "/learn/fno-academy", "/mcp"]);   // 21 Dec 2026 (the owner): /mcp, Connect AI assistants, is for administrators only
 const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe").replace("Glossary, F&O lessons, bookmarks", "Glossary, bookmarks");
 /** Pages added to the menus after the pack, each by its own task: task #535 (5 Dec 2026) adds the News Journal under News & filings. */
 const ADDED = new Set(["/funds/compare", "/markets/block-bulk-deals", "/news/journal", "/sip-pulse", "/world/sources", "/world/gauges", "/world/markets", "/learn", "/learn#industries", "/learn#economy"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources; task #581: FinLit gauges; task #588: World markets; task #640: the three Learn docs rows
@@ -117,12 +117,13 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     expect(findPages("news sentiments").map((p) => p.to)).toContain("/news");   // its name still finds the page it is part of (lib/nav ALIASES)
   });
   it("51 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added; task #581: FinLit gauges added; task #588: World markets added), 53 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
-    expect(PAGES).toHaveLength(54);   // task #752: News sentiments merged into News & filings; task #640: the three Learn docs rows; task #751: D1 F&O Academy off the menus, B1 Compare funds and E1 Block and Bulk Deals on
+    expect(PAGES).toHaveLength(53);   // 21 Dec 2026: Connect AI assistants (/mcp) off the menus, administrators only   // task #752: News sentiments merged into News & filings; task #640: the three Learn docs rows; task #751: D1 F&O Academy off the menus, B1 Compare funds and E1 Block and Bulk Deals on
     expect(PAGES.some((p) => p.to === "/learn/fno-academy")).toBe(false);
     expect(SEARCHABLE.some((p) => p.to === "/learn/fno-academy")).toBe(true);   // task #751 D1: off the menus, still found by search
     expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Sector and industry docs", "Markets today", "Block and Bulk Deals", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges", "News Journal", "Compare funds", "SIP Pulse", "Sector and economy docs"]);   // task #751: Block and Bulk Deals, Compare funds
     expect(PAGES.some((p) => p.to === "/xirr-calculator")).toBe(false);
-    expect(SEARCHABLE).toHaveLength(57);   // task #752: News sentiments merged into News & filings;   // task #751: Compare funds and Block and Bulk Deals added (F&O Academy stays searchable)
+    expect(SEARCHABLE).toHaveLength(56);   // 21 Dec 2026: /mcp is not found by search either
+    expect(SEARCHABLE.some((p) => p.to === "/mcp") || PAGES.some((p) => p.to === "/mcp")).toBe(false);   // task #752: News sentiments merged into News & filings;   // task #751: Compare funds and Block and Bulk Deals added (F&O Academy stays searchable)
     expect(SUGGESTED_PAGES.map((p) => p.to)).toEqual(["/mf-portfolio", "/research", "/screener", "/results"]);
     // every page of the old menu is still in it (task #499 keeps every page reachable): the recent /xirr-calculator, Sharpe and Sortino too (task #752:
     // /timeline is part of /news now, and its address leads there)

@@ -1,0 +1,345 @@
+{
+ "doc_id": "A-B-textiles--textiles-apparels--other-textile-products",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "vytl",
+   "name": "Vardhman Yarns and Threads Ltd",
+   "cin": null,
+   "basic_industry": "Other Textile Products",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "American & Efird Global (A&E, owned by Elevate Textiles Inc) 89%; Vardhman Textiles 11%",
+   "what": "A maker of sewing, embroidery and industrial threads for clothing, home textiles and leather goods, with five plants in Punjab, Tamil Nadu and Andhra Pradesh.",
+   "aliases": [
+    "Vardhman Yarns and Threads",
+    "VYTL"
+   ],
+   "site": null
+  },
+  {
+   "key": "bhaskarind",
+   "name": "Bhaskar Industries Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Other Textile Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Dainik Bhaskar group (Agarwal family)",
+   "what": "An integrated denim maker in the Dainik Bhaskar group, running spinning, yarn dyeing, weaving and finishing.",
+   "aliases": [
+    "Bhaskar Industries",
+    "BIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "unifytex",
+   "name": "Unify Texturisers Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Other Textile Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Promoted by Mr Mohsin Sattar and family",
+   "what": "A maker of polyester texturised yarn, twisted yarn and dope dyed yarn at Silvassa, Dadra and Nagar Haveli.",
+   "aliases": [
+    "Unify Texturisers",
+    "UTPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "sharadha",
+   "name": "Sharadha Terry Products Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Other Textile Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Promoted by Mr Govindasamy Kannappan",
+   "what": "A Coimbatore maker and exporter of cotton terry towels, yarn, rugs and floor coverings, sold mainly under its Micro Cotton brand to retailers abroad.",
+   "aliases": [
+    "Sharadha Terry Products",
+    "STPPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "vytl",
+   "measure": "revenue",
+   "label": "Operating income (consolidated, CRISIL-adjusted)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1164,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/VardhmanYarnsandThreadsLimited_December%2018_%202024_RR_356653.html",
+   "page": null,
+   "quote": "Operating income Rs crore 1164"
+  },
+  {
+   "company": "vytl",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated, CRISIL-adjusted)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 181,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/VardhmanYarnsandThreadsLimited_December%2018_%202024_RR_356653.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 181"
+  },
+  {
+   "company": "vytl",
+   "measure": "net_margin",
+   "label": "PAT margin",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 15.5,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/VardhmanYarnsandThreadsLimited_December%2018_%202024_RR_356653.html",
+   "page": null,
+   "quote": "PAT margin % 15.5"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 760.98,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 728.35 760.98 501.00"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "operating_profit",
+   "label": "PBILDT (profit before interest, lease rentals, depreciation and tax)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 81.37,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PBILDT 49.53 81.37 55.00"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 31.22,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 1.89 31.22 26.25"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "op_margin",
+   "label": "PBILDT margin",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 10.69,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 1,
+   "quote": "Its profit before interest, leases, depreciation and taxation (PBILDT) margin improved by ~400 bps to 10.69% in FY25"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "capacity",
+   "label": "Denim manufacturing capacity",
+   "period": "as on 31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 38.6,
+   "unit": "million metres a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 2,
+   "quote": "As on March 31, 2025, BIPL had denim manufacturing capacity of ~38.6 million metres per annum (MMPA)"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "export_share",
+   "label": "Share of revenue from exports",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 20,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 2,
+   "quote": "In FY25, it derived ~20% of its revenue from exports"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "capacity_spinning",
+   "label": "Spinning capacity",
+   "period": "as on 31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 13000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 2,
+   "quote": "and spinning capacity of 13,000 metric tons per annum (MTPA)"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "utilisation",
+   "label": "Capacity utilisation, spinning and weaving",
+   "period": "track record to FY25",
+   "period_end": "2025-03-31",
+   "value": 80,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 2,
+   "quote": "It has a track record of healthy capacity utilisation of above 80% for both its spinning and weaving capacities"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "working_capital_days",
+   "label": "Working capital cycle",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 147,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 3,
+   "quote": "working capital cycle of 147 days in FY25 (PY: 137 days)"
+  },
+  {
+   "company": "unifytex",
+   "measure": "revenue_prev",
+   "label": "Operating income, previous year",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 740.63,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/UnifyTexturisersPrivateLimited_February%2012_%202026_RR_387876.html",
+   "page": null,
+   "quote": "Operating income Rs crore 684.96 740.63"
+  },
+  {
+   "company": "bhaskarind",
+   "measure": "export_to_bangladesh",
+   "label": "Bangladesh's share of exports",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 80,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131204_Bhaskar_Industries_Private_Limited.pdf",
+   "page": 2,
+   "quote": "with Bangladesh accounting for ~80% of total export in FY25"
+  },
+  {
+   "company": "unifytex",
+   "measure": "revenue",
+   "label": "Operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 684.96,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/UnifyTexturisersPrivateLimited_February%2012_%202026_RR_387876.html",
+   "page": null,
+   "quote": "Operating income Rs crore 684.96 740.63"
+  },
+  {
+   "company": "unifytex",
+   "measure": "net_profit",
+   "label": "Reported profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 9.19,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/UnifyTexturisersPrivateLimited_February%2012_%202026_RR_387876.html",
+   "page": null,
+   "quote": "Reported profit after tax (PAT) Rs crore 9.19 -2.11"
+  },
+  {
+   "company": "sharadha",
+   "measure": "revenue",
+   "label": "Operating income (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 432.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146970",
+   "page": 4,
+   "quote": "Operating income 360.0 389.8 430.6 359.5 389.7 432.6"
+  },
+  {
+   "company": "sharadha",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 35.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146970",
+   "page": 4,
+   "quote": "PAT 57.2 63.9 35.4 57.1 63.4 35.5"
+  },
+  {
+   "company": "sharadha",
+   "measure": "op_margin",
+   "label": "Operating profit margin (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8.6,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146970",
+   "page": 1,
+   "quote": "its operating profit margin (OPM) moderated to 8.6% in FY2026 from 11.6% in FY2025"
+  },
+  {
+   "company": "sharadha",
+   "measure": "revenue_growth",
+   "label": "Operating income growth (consolidated)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 11,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146970",
+   "page": 1,
+   "quote": "with its operating income increasing by around 11% on a YoY basis"
+  },
+  {
+   "company": "sharadha",
+   "measure": "capacity",
+   "label": "Spinning capacity",
+   "period": "2026",
+   "period_end": "2026-11-18",
+   "value": 70000,
+   "unit": "spindles",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146970",
+   "page": 4,
+   "quote": "installed capacity of over 70,000 spindles and around 160 looms"
+  }
+ ]
+}

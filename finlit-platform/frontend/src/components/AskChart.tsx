@@ -34,7 +34,8 @@ const short = (v: number, unit: string) => {
   return unit.startsWith("₹") ? `${s}₹${n}` : unit.startsWith("%") ? `${s}${n}%` : `${s}${n}`;
 };
 
-export function AskChart({ chart, onLeave }: { chart: Chart; onLeave?: () => void }) {
+// task #890: a deep report draws the same chart; `drawn` replaces the answer's line under it and `xHead` names the table's period column
+export function AskChart({ chart, onLeave, drawn = "Drawn from the figures FinLit read for this answer.", xHead = "Period" }: { chart: Chart; onLeave?: () => void; drawn?: string; xHead?: string }) {
   const [box, width] = useWidth();
   const [hover, setHover] = useState<number | null>(null);
   const W = Math.max(240, width);
@@ -78,7 +79,7 @@ export function AskChart({ chart, onLeave }: { chart: Chart; onLeave?: () => voi
               <text className="achart-tick" x={PAD.left - 6} y={y(t)} dy="0.32em" textAnchor="end">{short(t, chart.unit)}</text>
             </g>
           ))}
-          {chart.x.map((p, i) => (i % labelEvery === 0 || i === n - 1) && (i === n - 1 || n - 1 - i >= labelEvery * 0.8) ? (
+          {chart.x.map((p, i) => (i % labelEvery === 0 || i === n - 1) && (i === n - 1 || n - 1 - i >= labelEvery * (chart.kind === "line" ? 1.4 : 0.8)) ? (
             <text key={p + i} className="achart-tick" x={xAt(i)} y={H - 6} textAnchor={i === 0 && chart.kind === "line" ? "start" : i === n - 1 && chart.kind === "line" ? "end" : "middle"}>{tickText(p)}</text>
           ) : null)}
           {chart.kind === "bar" ? chart.series.map((s, k) => s.values.map((v, i) => {
@@ -119,13 +120,13 @@ export function AskChart({ chart, onLeave }: { chart: Chart; onLeave?: () => voi
         <summary>See the figures</summary>
         <div className="achart-scroll">
           <table>
-            <thead><tr><th scope="col">Period</th>{chart.series.map((s) => <th key={s.name} scope="col">{s.name}</th>)}</tr></thead>
+            <thead><tr><th scope="col">{xHead}</th>{chart.series.map((s) => <th key={s.name} scope="col">{s.name}</th>)}</tr></thead>
             <tbody>{chart.x.map((p, i) => <tr key={p + i}><th scope="row">{p}</th>{chart.series.map((s) => <td key={s.name}>{fmtValue(s.values[i], chart.unit)}</td>)}</tr>)}</tbody>
           </table>
         </div>
       </details>
       <p className="achart-src">
-        Source: {chart.source}{asOf ? `, as of ${asOf}` : ""}. Drawn from the figures FinLit read for this answer.
+        Source: {chart.source}{asOf ? `, as of ${asOf}` : ""}. {drawn}
         {chart.note ? ` ${chart.note}` : ""}
         {chart.link && <> <Link to={chart.link} onClick={onLeave}>Open the company page</Link></>}
       </p>

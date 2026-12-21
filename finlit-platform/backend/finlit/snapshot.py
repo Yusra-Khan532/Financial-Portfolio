@@ -24,9 +24,14 @@ from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
 from .normalize.common import parse_date
+from .normalize import sanity   # task #789: unit slips, negative revenue, a stale newest quarter
 from .normalize.glossary import describe
 from .report_format import day_text
 
+# Task #789 (#1845): a lender's operating profit is struck after its interest cost. Reports built before carry no "lenderOp"; the nightly refresh
+# rebuilds those of lenders that are not banks (NBFCs, financial institutions, housing finance), in its own batches, without a SNAPSHOT_VERSION
+# bump that would rebuild every company (store.pending_symbols).
+LENDER_OP = 1
 SNAPSHOT_VERSION = 6   # 6: weekly candles with open, high and low on 3Y, 5Y and MAX, and the 9-day and 20-day average series on every range (task 64, 12 Nov): reports built before are rebuilt when opened and by the nightly refresh. 5: FinEdge's own market cap (quote, else profile: one on the whole page), P/E, P/B, P/S and P/FCF are shown as sent; ours only as a labelled fallback. 4: since-listing return, profitability ratios filled on the provider's definitions, discontinued-operations profit kept out of P/E, ROE and margins. 3: profit and equity attributable to shareholders, lender handling, calendar return windows, one EV. Older reports are rebuilt first.
 SECTIONS = ("summary", "financials", "ratios", "price", "ownership", "events", "segments", "peers", "stats")
 # Chart ranges are cut at ingest time so the API only ever streams stored bytes.
@@ -104,9 +109,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     # a provisional bar so the header price, chart, returns and technicals all agree with each other.
     provisional = _append_live_bar(history, live, as_of)
     last_day = parse_date(history["t"][-1]) if history["t"] else None
-    technical = indicators.technical_snapshot(history["c"])
-
     actions = events.corporate_actions(bundle.get("dividends"), bundle.get("corporate_actions"))
+    # task #812 follow-up: no average, RSI or 52-week figure across a one-day break nothing explains (blank with its reason, as returns)
+    technical = indicators.technical_snapshot(history["c"], history["t"], actions)
     dividend_yield = returns.dividend_yield_ttm(actions, price, as_of)
     trailing = returns.trailing_returns(history, actions)
     holding = ownership.shareholding(bundle.get("shareholding"))
@@ -137,7 +142,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     fallback_val, fallback_notes = _fallback_valuation(market_cap, pl, pl_q, bs, cf, {k for k, v in provider_val.items() if v is not None})
     computed.update({k: v for k, v in fallback_val.items() if v is not None})
     dividends_fy = events.dividends_by_fiscal_year(actions)
-    fy = (pl.get("periods") or [None])[-1]
+    # task #907: "the latest year" is the newest year that is not blanked as a copy of an earlier one (FY26 equal to FY25 -> FY25), so a margin
+    # worked out from FY25's figures is never labelled FY26
+    fy = statements.last_filled_period(pl) or (pl.get("periods") or [None])[-1]
     computed["dividend_payout"] = _payout(dividends_fy, pl, fy)
     years = computed.get("sales_cagr_years")
     derived_periods = {
@@ -163,8 +170,11 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
                                      provider={**provider_val, "market_cap": market_cap}, provider_periods=provider_periods, fallback_notes=notes_for)
     _fill_profitability(ratio_view, pl, bs, lender)
     _adjust_for_discontinued(ratio_view, pl, pl_q, bs, market_cap)
+    _pe_basis(ratio_view, pl_q, statement)
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
+    ratio_view.pop("_pe_loss", None)
+    sanity.blank_ratio_view(ratio_view, pl)   # task #789: margins and revenue growth of a negative-revenue year: "not meaningful with negative revenue"
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})
@@ -179,13 +189,17 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
                 "ratios_pr", "shareholding")
     quality = {
         "missing": [k for k in expected if not _present(bundle.get(k))],
-        "notes": ([bundle["_history_note"]] if bundle.get("_history_note") else []) + ratio_view.get("notes", []),
+        "notes": ([bundle["_history_note"]] if bundle.get("_history_note") else []) + ratio_view.get("notes", [])
+                 + ([technical["notShown"]["why"]] if technical.get("notShown") else []),     # task #812 follow-up: why an average is blank
         "provisionalLastBar": provisional,
         "removedBadTicks": history["removedBadTicks"],
         "statement": statement,
         "isBank": lender,
         "priceAsOf": history["t"][-1] if history["t"] else None,
-        "fundamentalsAsOf": (pl.get("periods") or [None])[-1],
+        "fundamentalsAsOf": fy,
+        # task #907: periods shown blank because their figures equal an earlier period's (normalize/duplicates.py): each with its reason
+        "duplicatePeriods": [{"table": t, **b} for t, tbl in (("yearly pl", pl), ("yearly bs", bs), ("yearly cf", cf), ("quarterly pl", pl_q))
+                             for b in tbl.get("blanked") or []],
         # Cross-checks of the statements against their own components (empty when everything ties out), see normalize/statements.py
         "plReconcile": statements.reconcile(pl_rows),
         "epsSignRepaired": pl.get("epsSignRepaired") or [],
@@ -194,6 +208,11 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "sourceDisagreements": bundle.get("_reconcile") or [],
         # Years where consolidated and standalone revenue differ by more than 1% (the worker fetches the other basis when it can)
         "basisGaps": statements.basis_gaps(pl_rows, _rows(bundle.get("pl_annual_standalone"))) if statement == "consolidated" and bundle.get("pl_annual_standalone") else [],
+        # task #789 (data faults): figures shown blank with their reason (a likely unit slip), periods noted "negative revenue as reported by the
+        # company" (their ratios blank, normalize/sanity.py), and a newest stored quarter three or more quarters behind the results due (null when current)
+        "withheldFigures": [{"table": t, **e} for t, tbl in (("yearly", pl), ("quarterly", pl_q)) for e in tbl.get("withheld") or []],
+        "flaggedFigures": [{"table": t, **e} for t, tbl in (("yearly", pl), ("quarterly", pl_q)) for e in tbl.get("flagged") or []],
+        "staleQuarters": sanity.stale_quarters(pl_q, ((now or datetime.now(timezone.utc)) + timedelta(hours=5, minutes=30)).date()),
     }
     choice = bundle.get("basisChoice")
     if choice:   # consolidated statements were out of date: every figure on the report is from the standalone ones, said in plain words
@@ -209,13 +228,15 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         logging.getLogger("finlit.snapshot").warning("consolidated vs standalone revenue differ >1%% for %s: %s", symbol, quality["basisGaps"])
 
     meta = {"symbol": symbol, "statement": statement, "generatedAt": generated_at,
-            "version": SNAPSHOT_VERSION, "scoreModel": score["model"]}
+            "version": SNAPSHOT_VERSION, "scoreModel": score["model"], "lenderOp": LENDER_OP}
 
     one_year = market.slice_since(history, f"{(last_day or date.today()).year - 1}-{(last_day or date.today()):%m-%d}")
     spark = market.weekly(one_year)
+    # the quote's own 52-week range when it sends one; else the year's closes, never across a one-day break nothing explains (task #812 follow-up)
+    year_cut = indicators.segment(one_year["t"], one_year["c"], actions)[2] if one_year["c"] else None
     range52 = {
-        "high": live.get("high52") or (max(one_year["c"]) if one_year["c"] else None),
-        "low": live.get("low52") or (min(one_year["c"]) if one_year["c"] else None),
+        "high": live.get("high52") or (max(one_year["c"]) if one_year["c"] and not year_cut else None),
+        "low": live.get("low52") or (min(one_year["c"]) if one_year["c"] and not year_cut else None),
     }
 
     key_metrics = []
@@ -223,7 +244,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         entry = ratio_view["latest"].get(key)
         if entry:
             key_metrics.append({"key": key, "value": entry["value"], "unit": entry.get("unit"),
-                                "label": entry.get("label"), "period": entry.get("period")})
+                                "label": entry.get("label"), "period": entry.get("period"), **({"basis": entry["basis"]} if entry.get("basis") else {})})
 
     if pl_rows and not (pl.get("rows") or {}).get("revenue"):   # the provider has results but none of the lines we know for sales: say so, so the mapping can be added
         quality["notes"] = [*quality.get("notes", []), "Sales could not be read from this company's results format."]
@@ -270,7 +291,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     source = bundle.get("price_source")
     # The chart's own technical block reads the same official closes as its candles (the nightly price_sections job writes it the same way);
     # the report's technical view (summary, score, price section) keeps the live quote as before.
-    chart_technical = indicators.technical_snapshot(official["c"]) if provisional else technical
+    chart_technical = indicators.technical_snapshot(official["c"], official["t"], actions) if provisional else technical
     held = [d for d in (source.get("from"), source.get("to")) if d] if isinstance(source, dict) else []   # the exchange candles held (candles.apply)
     ranges = chart_sections(official, meta, chart_technical, source.get("exchange") if isinstance(source, dict) else None, held if len(held) == 2 else None)
 
@@ -284,7 +305,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "events": events_section,
         "segments": {"meta": meta, **events.segments(bundle.get("segments"))},
         "peers": {"meta": meta, "symbols": peers},
-        "stats": {"meta": meta, **pricestats.build(history)},
+        "stats": {"meta": meta, **_stats(history, actions)},
     }
     summary["dataQuality"]["checks"] = quality_checks.run(sections, today=(now or datetime.now(timezone.utc)).date())
     quality_checks.withhold_unbelievable(summary, summary["dataQuality"]["checks"])      # a figure the checks cannot stand behind is blanked with its reason
@@ -487,10 +508,23 @@ def range_start(label: str, last_day: Optional[date], first_day: Optional[date])
     return last_day - timedelta(days=days) if days and last_day else first_day
 
 
+def _stats(history: dict, actions: List[dict]) -> dict:
+    """The price statistics (CAGR, monthly returns, drawdown, volatility, the day histogram, the yearly box) on the closes after the last one-day
+    break nothing explains, explained splits and bonuses taken out of the earlier prices (task #812 follow-up: a 10-to-1 fall read as a 90% drawdown
+    and a -90% day); `since` and `why` say so when a break cut the history."""
+    start, adj, cut = indicators.segment(history.get("t") or [], history.get("c") or [], actions)
+    out = pricestats.build({**history, "t": (history.get("t") or [])[start:], "c": adj[start:]})
+    if cut:
+        out["since"] = cut["date"].isoformat()
+        out["why"] = (f"From {cut['date'].strftime('%d %b %Y').lstrip('0')} only: the price history jumps from Rs {cut['before']:,.2f} to "
+                      f"Rs {cut['after']:,.2f} that day, and no split or bonus on record matches it.")
+    return out
+
+
 def ema_lines(history: dict) -> Dict[str, Dict[str, Optional[float]]]:
     """{"ema50": {day: value}, ...}: each average worked out once on the whole daily history, read on any range's dates."""
     closes = history.get("c") or []
-    return {f"ema{n}": (dict(zip(history["t"], indicators.ema(closes, n))) if closes else {}) for n in EMA_WINDOWS}
+    return {f"ema{n}": (dict(zip(history["t"], indicators.ema_segments(closes, n, history["t"]))) if closes else {}) for n in EMA_WINDOWS}
 
 
 def chart_body(series: dict, emas: Dict[str, Dict[str, Optional[float]]]) -> dict:
@@ -572,6 +606,29 @@ def fallback_periods(values: Dict[str, Optional[float]], pl: dict, pl_q: dict, b
     return out
 
 
+def _pe_basis(ratio_view: dict, pl_q: dict, statement: str) -> None:
+    """Task #874: every P/E says its basis beside it. FinLit's own (rule fallback or override): "<Consolidated|Standalone>, last 4 quarters,
+    attributable profit" (continuing operations where the override took a one-off out). A four-quarter loss means no P/E at all, never the
+    provider's figure of another date; the provider's figure is kept only where FinLit holds no four quarters, and says so."""
+    latest = ratio_view.get("latest") or {}
+    e = latest.get("pe")
+    ttm, _, _ = _ttm(pl_q, "net_profit")
+    if ttm is not None and ttm <= 0:
+        ratio_view["_pe_loss"] = ttm                    # read by _valuation_blanks: the blank says why
+        if e is not None and e.get("rule") == ratios.RULE_PROVIDER:
+            latest.pop("pe", None)                      # a loss over the last four quarters: no P/E, never the provider's of another date
+        return
+    if e is None:
+        return
+    word = "Consolidated" if statement == "consolidated" else "Standalone"
+    if e.get("rule") == ratios.RULE_PROVIDER:
+        e["basis"] = f"Data provider's figure, {e.get('period') or 'latest'}"
+    elif e.get("period") == "TTM":
+        e["basis"] = f"{word}, last 4 quarters, attributable profit" + (", continuing operations" if "continuing operations" in (e.get("note") or "") else "")
+    else:
+        e["basis"] = f"{word}, latest full year's profit"
+
+
 def _fallback_valuation(market_cap: Optional[float], pl: dict, pl_q: dict, bs: dict, cf: dict, supplied: set):
     """Our own P/E, P/B, P/S and P/FCF, ONLY for the ratios FinEdge did not send (its file holds 0 or nothing). Returns (values, plain-words notes).
     A loss, or no equity, gives no ratio at all (never a negative one)."""
@@ -582,11 +639,18 @@ def _fallback_valuation(market_cap: Optional[float], pl: dict, pl_q: dict, bs: d
 
     def money(v):
         return f"Rs {v:,.0f} Cr"
-    if "pe" not in supplied:
-        profit, label, how = _ttm(pl_q, "net_profit")
-        if profit is None:
-            profit = statements.latest(pl, "net_profit")
-            how = f"the latest full year ({(pl.get('periods') or ['?'])[-1]})"
+    ttm_profit, _, _ = _ttm(pl_q, "net_profit")
+    if ttm_profit is not None:
+        # task #874 (the owner's run of 20 Dec 2026: HDFC Bank's 16.85x matched neither filed basis): one P/E basis everywhere, FinLit's own, the
+        # one its deep reports and screener use: market value over the last four quarters' net profit attributable to shareholders; FinEdge's
+        # P/E of its own date is no longer shown beside it
+        if ttm_profit > 0:
+            values["pe"] = round(market_cap / ttm_profit, 2)
+            notes["pe"] = (f"FinLit's P/E: market cap {money(market_cap)} divided by the last four quarters' net profit attributable to shareholders "
+                           f"({money(ttm_profit)}), the same basis as FinLit's industry reports and screener.")
+    elif "pe" not in supplied:
+        profit = statements.latest(pl, "net_profit")
+        how = f"the latest full year ({(pl.get('periods') or ['?'])[-1]})"
         if profit and profit > 0:
             values["pe"] = round(market_cap / profit, 2)
             notes["pe"] = f"FinEdge sent no P/E; worked out by FinLit as market cap {money(market_cap)} divided by net profit of {how} ({money(profit)})."
@@ -627,6 +691,9 @@ def _valuation_blanks(ratio_view: dict, provider_val: dict, market_cap: Optional
             out[key] = "FinEdge sent no market cap for this company (neither in its live quote nor its profile)."
         elif not market_cap:
             out[key] = f"{label} needs the market cap, which FinEdge did not send."
+        elif key == "pe" and ratio_view.get("_pe_loss") is not None:
+            out[key] = (f"No P/E: the last four quarters' net profit attributable to shareholders is a loss (Rs {ratio_view['_pe_loss']:,.0f} Cr), "
+                        "so earnings give no multiple.")
         elif key in ("pe", "ps", "pfcf", "pb", "ev_ebitda"):
             out[key] = f"FinEdge sent no {label} and it cannot be worked out: the profit, equity, sales, free cash flow or EBITDA it needs is zero, negative or missing."
         else:

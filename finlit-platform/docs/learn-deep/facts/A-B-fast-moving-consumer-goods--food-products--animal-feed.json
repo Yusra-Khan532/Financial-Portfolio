@@ -1,0 +1,1905 @@
+{
+ "doc_id": "A-B-fast-moving-consumer-goods--food-products--animal-feed",
+ "industry": "Food Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:36:22+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Animal Feed",
+  "column": "basic_industry",
+  "value": "Animal Feed",
+  "industry": "Food Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-fast-moving-consumer-goods--food-products--animal-feed",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "deepak",
+    "name": "Deepak Nexgen Feeds Private Limited",
+    "cin": null,
+    "basic_industry": "Animal Feed",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes shrimp feed (brand iFeed) and floating fish feed (brand Kingfish) at its unit in Krishna district, Andhra Pradesh, selling through about 350 distributors.",
+    "aliases": [
+     "Deepak Nexgen Feeds",
+     "Deepak Nexgen"
+    ],
+    "site": null
+   },
+   {
+    "key": "sampoorna",
+    "name": "Sampoorna Feeds Private Limited",
+    "cin": null,
+    "basic_industry": "Animal Feed",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Phagwara (Punjab) based integrated poultry company that makes poultry and cattle feed in 14 plants and sells broiler birds raised through contract farming.",
+    "aliases": [
+     "Sampoorna Feeds",
+     "Sampoorna"
+    ],
+    "site": null
+   },
+   {
+    "key": "japfa",
+    "name": "Japfa Comfeed India Private Limited",
+    "cin": null,
+    "basic_industry": "Animal Feed",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Japfa Group, Singapore (100% step-down subsidiary)",
+    "what": "Makes poultry feed, its largest business, and cattle and aqua feed in seven feed mills, and breeds and sells broiler birds, chicks and chilled chicken, based in Pune.",
+    "aliases": [
+     "Japfa Comfeed India",
+     "Japfa Comfeed",
+     "Japfa"
+    ],
+    "site": null
+   },
+   {
+    "key": "growel",
+    "name": "Growel Feeds Private Limited",
+    "cin": null,
+    "basic_industry": "Animal Feed",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Growel group",
+    "what": "Makes extruded floating fish feed and shrimp feed at Mudinepalli Mandal, Krishna district, Andhra Pradesh, and started pet food in August 2024.",
+    "aliases": [
+     "Growel Feeds",
+     "Growel"
+    ],
+    "site": null
+   },
+   {
+    "key": "cpa",
+    "name": "C.P. Aquaculture (India) Private Limited",
+    "cin": null,
+    "basic_industry": "Animal Feed",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Charoen Pokphand Foods Public Company Limited, Thailand (62.50%); CPF (India) 12.50%; a CP group company of Indonesia 25%",
+    "what": "Makes and sells shrimp feed from a feed mill in Chennai, Tamil Nadu, and runs shrimp hatcheries, most leased to a group company.",
+    "aliases": [
+     "CP Aquaculture",
+     "C.P. Aquaculture",
+     "CP Aqua"
+    ],
+    "site": null
+   },
+   {
+    "key": "anmol",
+    "name": "Anmol Feeds Private Limited",
+    "cin": null,
+    "basic_industry": "Animal Feed",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes poultry, layer, cattle, pig and fish feed in West Bengal, Bihar, Uttar Pradesh and Jammu under the Anmol, Hentech, Nutri Choice, Hentonic and Damona brands.",
+    "aliases": [
+     "Anmol Feeds",
+     "Anmol"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "deepak",
+    "measure": "revenue",
+    "label": "Total operating income (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1869.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1790.27 1,869.80 1422.67"
+   },
+   {
+    "company": "deepak",
+    "measure": "revenue",
+    "label": "Total operating income (standalone)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 1790.27,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1790.27 1,869.80 1422.67"
+   },
+   {
+    "company": "deepak",
+    "measure": "revenue",
+    "label": "Total operating income (standalone), nine months",
+    "period": "9MFY25",
+    "period_end": "2024-12-31",
+    "value": 1422.67,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1790.27 1,869.80 1422.67"
+   },
+   {
+    "company": "deepak",
+    "measure": "operating_profit",
+    "label": "PBILDT (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 139.14,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT 124.86 139.14 146.61"
+   },
+   {
+    "company": "deepak",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 83.49,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 75.43 83.49 97.21"
+   },
+   {
+    "company": "deepak",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone), nine months",
+    "period": "9MFY25",
+    "period_end": "2024-12-31",
+    "value": 97.21,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 75.43 83.49 97.21"
+   },
+   {
+    "company": "deepak",
+    "measure": "sales_volume",
+    "label": "Fish feed and shrimp feed sold",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 311377,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "combined sales quantity of fish feed and shrimp feed grew by 6.37% from 2,92,740 MT in FY23 to 3,11,377 MT in FY24"
+   },
+   {
+    "company": "deepak",
+    "measure": "realisation_per_tonne",
+    "label": "Weighted average sales realisation, fish and shrimp feed",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 59736,
+    "unit": "rupees per tonne",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "fell by 2.52% from ₹61,283/MT to ₹59,736/MT due to the fall in raw material"
+   },
+   {
+    "company": "deepak",
+    "measure": "capacity",
+    "label": "Installed capacity, shrimp feed",
+    "period": "FY25",
+    "period_end": "2025-03-05",
+    "value": 240000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "installed annual capacity of 2,40,000 MTPA for shrimp feed and 2,70,000 MTPA for floating fish feed"
+   },
+   {
+    "company": "deepak",
+    "measure": "capacity",
+    "label": "Installed capacity, floating fish feed",
+    "period": "FY25",
+    "period_end": "2025-03-05",
+    "value": 270000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "installed annual capacity of 2,40,000 MTPA for shrimp feed and 2,70,000 MTPA for floating fish feed"
+   },
+   {
+    "company": "deepak",
+    "measure": "market_share",
+    "label": "Share of the Indian shrimp feed sector, as CARE states it",
+    "period": "FY25",
+    "period_end": "2025-03-05",
+    "value": 13,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 1,
+    "quote": "As DNFPL is a major player in the Indian shrimp feed sector with ~13% market share"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "revenue",
+    "label": "Total operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1637.89,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1,472.94 1,637.89 1,789.71"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "revenue",
+    "label": "Total operating income (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1472.94,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1,472.94 1,637.89 1,789.71"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "revenue",
+    "label": "Total operating income (standalone), eleven months, provisional",
+    "period": "11MFY26",
+    "period_end": "2026-02-28",
+    "value": 1789.71,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 1,472.94 1,637.89 1,789.71"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "operating_profit",
+    "label": "PBILDT (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 81.51,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 52.15 81.51 89.60"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 48.68,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 25.13 48.68 54.71"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone), eleven months, provisional",
+    "period": "11MFY26",
+    "period_end": "2026-02-28",
+    "value": 54.71,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 25.13 48.68 54.71"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "op_margin",
+    "label": "Operating (PBILDT) margin",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4.98,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "SFPL’s operating margins improved to 4.98% in FY25 (5.01% in 11MFY26) compared to 3.54% in FY24"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "capacity",
+    "label": "Installed capacity, 14 plants",
+    "period": "Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 730800,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "with an installed capacity of 7,30,800 metric tonne per annum (MTPA) as on December 31, 2025"
+   },
+   {
+    "company": "japfa",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 958.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/138482",
+    "page": 4,
+    "quote": "Operating income 1,063.4 958.5"
+   },
+   {
+    "company": "japfa",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1063.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/138482",
+    "page": 4,
+    "quote": "Operating income 1,063.4 958.5"
+   },
+   {
+    "company": "japfa",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/138482",
+    "page": 4,
+    "quote": "PAT (8.0) 1.5"
+   },
+   {
+    "company": "japfa",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -8.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/138482",
+    "page": 4,
+    "quote": "PAT (8.0) 1.5"
+   },
+   {
+    "company": "japfa",
+    "measure": "op_margin",
+    "label": "OPBDITA over operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1.4,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/138482",
+    "page": 4,
+    "quote": "OPBDITA/OI 0.2% 1.4%"
+   },
+   {
+    "company": "japfa",
+    "measure": "capacity",
+    "label": "Annual production capacity, seven feed mills",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 521550,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/138482",
+    "page": 3,
+    "quote": "with an annual production capacity of 5,21,550 MT as on March 31, 2025"
+   },
+   {
+    "company": "japfa",
+    "measure": "segment_share",
+    "label": "Poultry feed share of revenue (more than)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 70,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/138482",
+    "page": 1,
+    "quote": "The company’s poultry feed business, which contributes more than 70% to the company’s revenue"
+   },
+   {
+    "company": "growel",
+    "measure": "revenue",
+    "label": "Total operating income (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 866.68,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1063.99 866.68 872.66"
+   },
+   {
+    "company": "growel",
+    "measure": "revenue",
+    "label": "Total operating income (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1063.99,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1063.99 866.68 872.66"
+   },
+   {
+    "company": "growel",
+    "measure": "revenue",
+    "label": "Total operating income (standalone), nine months, unaudited",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 872.66,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1063.99 866.68 872.66"
+   },
+   {
+    "company": "growel",
+    "measure": "operating_profit",
+    "label": "PBILDT (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 41.78,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT* 36.73 41.78 65.94"
+   },
+   {
+    "company": "growel",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 10.33,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 6.54 10.33 NA"
+   },
+   {
+    "company": "growel",
+    "measure": "op_margin",
+    "label": "PBILDT margin",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4.82,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "rising from 3.45% in FY24 to 4.82% in FY25"
+   },
+   {
+    "company": "growel",
+    "measure": "capacity",
+    "label": "Installed capacity, fish feed",
+    "period": "FY26",
+    "period_end": "2026-04-01",
+    "value": 270000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "annual production capacity of ~270,000 tonne of fish feed and 93,000 tonne of shrimp feed"
+   },
+   {
+    "company": "growel",
+    "measure": "capacity",
+    "label": "Installed capacity, shrimp feed",
+    "period": "FY26",
+    "period_end": "2026-04-01",
+    "value": 93000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "annual production capacity of ~270,000 tonne of fish feed and 93,000 tonne of shrimp feed"
+   },
+   {
+    "company": "growel",
+    "measure": "receivable_days",
+    "label": "Average collection period",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 158,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Average collection period increased from 124 days in FY24 to 158 days in FY25"
+   },
+   {
+    "company": "cpa",
+    "measure": "revenue",
+    "label": "Total operating income (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 720.98,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140343_C.P._Aquaculture_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 878.61 720.98 547.03"
+   },
+   {
+    "company": "cpa",
+    "measure": "revenue",
+    "label": "Total operating income (standalone)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 878.61,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140343_C.P._Aquaculture_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 878.61 720.98 547.03"
+   },
+   {
+    "company": "cpa",
+    "measure": "revenue",
+    "label": "Total operating income (standalone), nine months, unaudited",
+    "period": "9MFY25",
+    "period_end": "2024-12-31",
+    "value": 547.03,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140343_C.P._Aquaculture_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 878.61 720.98 547.03"
+   },
+   {
+    "company": "cpa",
+    "measure": "operating_profit",
+    "label": "PBILDT (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 55.14,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140343_C.P._Aquaculture_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT 66.08 55.14 55.17"
+   },
+   {
+    "company": "cpa",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 37.68,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140343_C.P._Aquaculture_(India)_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 37.18 37.68 47.83"
+   },
+   {
+    "company": "cpa",
+    "measure": "op_margin",
+    "label": "PBILDT margin",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 7.65,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140343_C.P._Aquaculture_(India)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "PBILDT margins remained stable at 7.65% in FY24 (PY: 7.53%) and improved to 10.09% in 9MFY25"
+   },
+   {
+    "company": "cpa",
+    "measure": "capacity",
+    "label": "Installed capacity, one aqua feed mill",
+    "period": "FY25",
+    "period_end": "2025-03-13",
+    "value": 150000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140343_C.P._Aquaculture_(India)_Private_Limited.pdf",
+    "page": 2,
+    "quote": "CPA has one aqua feed mill with a total installed capacity of 1,50,000 MTPA"
+   },
+   {
+    "company": "anmol",
+    "measure": "revenue",
+    "label": "Operating income (standalone), provisional",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 443.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/128011",
+    "page": 3,
+    "quote": "Operating income 489.0 474.2 443.5"
+   },
+   {
+    "company": "anmol",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 474.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/128011",
+    "page": 3,
+    "quote": "Operating income 489.0 474.2 443.5"
+   },
+   {
+    "company": "anmol",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 489.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/128011",
+    "page": 3,
+    "quote": "Operating income 489.0 474.2 443.5"
+   },
+   {
+    "company": "anmol",
+    "measure": "net_profit",
+    "label": "Profit after tax (standalone), provisional",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 4.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/128011",
+    "page": 3,
+    "quote": "PAT 6.6 0.7 4.2"
+   },
+   {
+    "company": "anmol",
+    "measure": "op_margin",
+    "label": "OPBDIT over operating income, provisional",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 2.2,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/128011",
+    "page": 3,
+    "quote": "OPBDIT/OI 2.5% 0.6% 2.2%"
+   },
+   {
+    "company": "anmol",
+    "measure": "segment_share",
+    "label": "Poultry feed share of revenue (value)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 62,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/128011",
+    "page": 1,
+    "quote": "around 62% (in value terms) of the company’s revenue was derived from poultry feed in FY2023"
+   },
+   {
+    "company": "anmol",
+    "measure": "dealers",
+    "label": "Dealers in its distribution network (over)",
+    "period": "FY24",
+    "period_end": "2024-06-07",
+    "value": 1600,
+    "unit": "dealers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/128011",
+    "page": 1,
+    "quote": "AFPL has an established distribution network comprising over 1,600 dealers"
+   },
+   {
+    "company": "anmol",
+    "measure": "capacity",
+    "label": "Combined annual production capacity",
+    "period": "FY25",
+    "period_end": "2024-12-06",
+    "value": 276000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/131619",
+    "page": 1,
+    "quote": "with a combined annual production capacity of 2,76,000 metric tonnes (MT)"
+   },
+   {
+    "company": "growel",
+    "measure": "dealer_credit_days",
+    "label": "Credit period to shrimp feed dealers",
+    "period": "FY26",
+    "period_end": "2026-04-01",
+    "value": 120,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The company provides a credit period of 180–240 days to fish feed dealers and 120 days to shrimp feed dealers"
+   },
+   {
+    "company": "growel",
+    "measure": "working_capital_days",
+    "label": "Working capital cycle",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 109,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The company’s working capital cycle elongated to 109 days in FY25 (compared to 78 days in FY24)"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "raw_material_share",
+    "label": "Raw materials share of cost of sales (lower end of the range)",
+    "period": "FY26",
+    "period_end": "2026-04-08",
+    "value": 75,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "which constitute ~75-80% of the cost of sales"
+   },
+   {
+    "company": "sampoorna",
+    "measure": "working_capital_days",
+    "label": "Operating cycle",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 39,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604130452_Sampoorna_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "SFPL’s operating cycle remains comfortable at 39 days, as on March 31, 2025 (PY: 42 days)"
+   },
+   {
+    "company": "japfa",
+    "measure": "raw_material_share",
+    "label": "Raw materials (soya and maize) share of total cost",
+    "period": "FY26",
+    "period_end": "2025-10-23",
+    "value": 70,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/138482",
+    "page": 3,
+    "quote": "accounts for around 70% of its total cost"
+   },
+   {
+    "company": "deepak",
+    "measure": "working_capital_days",
+    "label": "Working capital cycle",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 88,
+    "unit": "days",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 3,
+    "quote": "remained comfortable at 88 days in FY24 (75 days in FY23)"
+   },
+   {
+    "company": "growel",
+    "measure": "revenue_change",
+    "label": "Change in total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -18.54,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604120442_Growel_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The company’s TOI declined by 18.54%, from ₹1,063.99 crore in FY24 to ₹866.68 crore in FY25"
+   },
+   {
+    "company": "deepak",
+    "measure": "op_margin",
+    "label": "PBILDT margin",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 7.44,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120351_Deepak_Nexgen_Feeds_Private_Limited.pdf",
+    "page": 2,
+    "quote": "PBILDT margin improved by 47 bps from 6.97% in FY23 to 7.44% in FY24"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 7,
+  "companies_100cr_plus": 5,
+  "total_value_cr": 23051,
+  "total_value_text": "23,051",
+  "top5_share_pct": 99.5,
+  "top10_share_pct": 100.0,
+  "median_pe": 23.8,
+  "median_pb": 3.2,
+  "median_roe": 13.4,
+  "median_roce": 17.5,
+  "median_operating_margin": 6.5,
+  "median_sales_cagr": 2.5,
+  "median_profit_cagr": 0.0,
+  "median_return_1y": 0.8,
+  "median_dividend_yield": 1.3,
+  "median_debt_to_equity": 0.8,
+  "median_pe_ttm": 23.6,
+  "with_pe_ttm": 2,
+  "rose_1y": 3,
+  "fell_1y": 2,
+  "with_return_1y": 5,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 5,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    4208.8,
+    4160.6,
+    3861.0,
+    4818.6,
+    4812.9
+   ],
+   "net_profit": [
+    246.8,
+    265.8,
+    228.3,
+    238.2,
+    184.7
+   ],
+   "revenue_text": [
+    "4,209",
+    "4,161",
+    "3,861",
+    "4,819",
+    "4,813"
+   ],
+   "net_profit_text": [
+    "247",
+    "266",
+    "228",
+    "238",
+    "185"
+   ],
+   "revenue_yoy_pct": 14.4,
+   "revenue_qoq_pct": -0.1,
+   "net_profit_yoy_pct": -25.2,
+   "net_profit_qoq_pct": -22.5,
+   "op_margin_pct": [
+    9.7,
+    10.1,
+    7.9,
+    7.2,
+    5.8
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "GODREJAGRO",
+   "isin": "INE850D01014",
+   "name": "Godrej Agrovet Ltd",
+   "market_cap": 10919.35,
+   "pe": 23.5,
+   "pb": 5.29,
+   "roe": 22.49,
+   "roce": 24.74,
+   "dividend_yield": 1.94,
+   "debt_to_equity": 0.82,
+   "sales_cagr": 10.3,
+   "profit_cagr": 7.25,
+   "operating_margin": 6.48,
+   "return_1y": 0.76,
+   "ret_3m": -14.22,
+   "ret_6m": -1.51,
+   "pct_from_high": 18.71,
+   "sector": "Animal Feed",
+   "market_cap_text": "10,919",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Animal Feed",
+   "ttm_net_profit": 466.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.39,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 47.4
+  },
+  {
+   "symbol": "AVANTIFEED",
+   "isin": "INE871C01038",
+   "name": "Avanti Feeds Ltd",
+   "market_cap": 10625.11,
+   "pe": 23.78,
+   "pb": 3.25,
+   "roe": 13.45,
+   "roce": 17.52,
+   "dividend_yield": 1.28,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 8.15,
+   "profit_cagr": 10.98,
+   "operating_margin": 10.27,
+   "return_1y": -7.23,
+   "ret_3m": 2.55,
+   "ret_6m": -19.03,
+   "pct_from_high": 51.02,
+   "sector": "Animal Feed",
+   "market_cap_text": "10,625",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Animal Feed",
+   "ttm_net_profit": 446.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.78,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 46.1
+  },
+  {
+   "symbol": "MUKKA",
+   "isin": "INE0CG401037",
+   "name": "Mukka Proteins Ltd",
+   "market_cap": 765.0,
+   "pe": 9.75,
+   "pb": 1.44,
+   "roe": 14.73,
+   "roce": 27.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.56,
+   "sales_cagr": 2.49,
+   "profit_cagr": -13.79,
+   "operating_margin": 8.76,
+   "return_1y": 5.95,
+   "ret_3m": -12.56,
+   "ret_6m": 2.5,
+   "pct_from_high": 23.29,
+   "sector": "Animal Feed",
+   "market_cap_text": "765",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Animal Feed",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.3
+  },
+  {
+   "symbol": "KSE",
+   "isin": "INE953E01022",
+   "name": "KSE Ltd",
+   "market_cap": 447.49,
+   "pe": 41.51,
+   "pb": 1.57,
+   "roe": 3.79,
+   "roce": 6.24,
+   "dividend_yield": 8.94,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 1.72,
+   "profit_cagr": -5.74,
+   "operating_margin": 1.18,
+   "return_1y": -31.1,
+   "ret_3m": -11.24,
+   "ret_6m": -17.17,
+   "pct_from_high": 42.87,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "447",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Animal Feed",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "544106",
+   "isin": "INE0R5Z01015",
+   "name": "Mayank Cattle Food Ltd",
+   "market_cap": 168.49,
+   "pe": 56.03,
+   "pb": 5.22,
+   "roe": 9.32,
+   "roce": 16.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.13,
+   "sales_cagr": 0.0,
+   "profit_cagr": 0.0,
+   "operating_margin": 2.92,
+   "return_1y": 49.95,
+   "ret_3m": 33.45,
+   "ret_6m": 53.66,
+   "pct_from_high": 14.26,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "168",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Animal Feed",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "NARMADA",
+   "isin": "INE117Z01029",
+   "name": "Narmada Agrobase Ltd",
+   "market_cap": 74.89,
+   "pe": 25.22,
+   "pb": 1.28,
+   "roe": 5.13,
+   "roce": 8.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 16.15,
+   "profit_cagr": 81.09,
+   "operating_margin": 5.06,
+   "return_1y": -2.64,
+   "ret_3m": -28.16,
+   "ret_6m": -41.51,
+   "pct_from_high": 56.26,
+   "sector": "Animal Feed",
+   "market_cap_text": "75",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Animal Feed",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "AJOONI",
+   "isin": "INE820Y01021",
+   "name": "Ajooni Biotech Ltd",
+   "market_cap": 50.93,
+   "pe": 14.0,
+   "pb": 0.51,
+   "roe": 3.77,
+   "roce": 6.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 29.01,
+   "profit_cagr": 63.23,
+   "operating_margin": 2.6,
+   "return_1y": -33.33,
+   "ret_3m": -14.63,
+   "ret_6m": -26.89,
+   "pct_from_high": 48.91,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "51",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Food Products",
+   "nse_industry": "Food Products",
+   "basic_industry": "Animal Feed",
+   "ttm_net_profit": 3.54,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.39,
+   "pe_stored_vs_ttm_pct": -2.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.2
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "GODREJAGRO",
+   "name": "Godrej Agrovet Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2567.4,
+    2718.3,
+    2332.7,
+    2855.2,
+    2995.0
+   ],
+   "operating_profit": [
+    213.4,
+    241.6,
+    138.9,
+    240.2,
+    199.7
+   ],
+   "net_profit": [
+    92.6,
+    114.8,
+    102.3,
+    134.5,
+    115.2
+   ],
+   "other_income": [
+    7.8,
+    18.3,
+    67.8,
+    14.8,
+    21.8
+   ],
+   "total_income": [
+    2575.2,
+    2736.7,
+    2400.5,
+    2870.0,
+    3016.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.7,
+   "revenue_qoq_pct": 4.9,
+   "net_profit_yoy_pct": 24.4,
+   "op_margin_pct": [
+    8.3,
+    8.9,
+    6.0,
+    8.4,
+    6.7
+   ],
+   "revenue_text": [
+    "2,567",
+    "2,718",
+    "2,333",
+    "2,855",
+    "2,995"
+   ],
+   "net_profit_text": [
+    "93",
+    "115",
+    "102",
+    "134",
+    "115"
+   ],
+   "other_income_text": [
+    "8",
+    "18",
+    "68",
+    "15",
+    "22"
+   ],
+   "total_income_text": [
+    "2,575",
+    "2,737",
+    "2,400",
+    "2,870",
+    "3,017"
+   ],
+   "total_income_yoy_pct": 17.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8306,
+    9374,
+    9561,
+    9383,
+    10233
+   ],
+   "net_profit_yearly": [
+    403,
+    302,
+    360,
+    430,
+    445
+   ],
+   "operating_profit_yearly": [
+    665,
+    523,
+    701,
+    816,
+    864
+   ],
+   "op_margin_yearly_pct": [
+    8.0,
+    5.6,
+    7.3,
+    8.7,
+    8.4
+   ],
+   "revenue_cagr_4y_pct": 5.4,
+   "ttm_net_profit": 466.81,
+   "pe_ttm": 23.39
+  },
+  {
+   "symbol": "AVANTIFEED",
+   "name": "Avanti Feeds Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1609.7,
+    1383.5,
+    1467.7,
+    1899.9,
+    1752.5
+   ],
+   "operating_profit": [
+    194.3,
+    176.1,
+    164.7,
+    105.9,
+    78.0
+   ],
+   "net_profit": [
+    153.3,
+    149.4,
+    125.1,
+    103.3,
+    69.0
+   ],
+   "other_income": [
+    49.4,
+    63.0,
+    47.5,
+    65.7,
+    50.4
+   ],
+   "total_income": [
+    1659.1,
+    1446.6,
+    1515.2,
+    1965.6,
+    1802.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.9,
+   "revenue_qoq_pct": -7.8,
+   "net_profit_yoy_pct": -55.0,
+   "op_margin_pct": [
+    12.1,
+    12.7,
+    11.2,
+    5.6,
+    4.5
+   ],
+   "revenue_text": [
+    "1,610",
+    "1,384",
+    "1,468",
+    "1,900",
+    "1,753"
+   ],
+   "net_profit_text": [
+    "153",
+    "149",
+    "125",
+    "103",
+    "69"
+   ],
+   "other_income_text": [
+    "49",
+    "63",
+    "47",
+    "66",
+    "50"
+   ],
+   "total_income_text": [
+    "1,659",
+    "1,447",
+    "1,515",
+    "1,966",
+    "1,803"
+   ],
+   "total_income_yoy_pct": 8.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5036,
+    5087,
+    5369,
+    5612,
+    6066
+   ],
+   "net_profit_yearly": [
+    222,
+    279,
+    357,
+    529,
+    606
+   ],
+   "operating_profit_yearly": [
+    322,
+    393,
+    458,
+    633,
+    748
+   ],
+   "op_margin_yearly_pct": [
+    6.4,
+    7.7,
+    8.5,
+    11.3,
+    12.3
+   ],
+   "revenue_cagr_4y_pct": 4.8,
+   "ttm_net_profit": 446.74,
+   "pe_ttm": 23.78
+  },
+  {
+   "symbol": "MUKKA",
+   "name": "Mukka Proteins Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KSE",
+   "name": "KSE Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544106",
+   "name": "Mayank Cattle Food Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NARMADA",
+   "name": "Narmada Agrobase Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AJOONI",
+   "name": "Ajooni Biotech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    31.7,
+    58.8,
+    60.6,
+    63.5,
+    65.4
+   ],
+   "operating_profit": [
+    1.5,
+    3.0,
+    1.0,
+    1.7,
+    2.0
+   ],
+   "net_profit": [
+    0.9,
+    1.6,
+    0.9,
+    0.4,
+    0.5
+   ],
+   "other_income": [
+    0.1,
+    0.3,
+    1.3,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    31.9,
+    59.1,
+    61.9,
+    63.8,
+    65.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 106.0,
+   "revenue_qoq_pct": 3.0,
+   "net_profit_yoy_pct": -45.2,
+   "op_margin_pct": [
+    4.7,
+    5.2,
+    1.6,
+    2.6,
+    3.1
+   ],
+   "revenue_text": [
+    "32",
+    "59",
+    "61",
+    "63",
+    "65"
+   ],
+   "net_profit_text": [
+    "1",
+    "2",
+    "1",
+    "0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "32",
+    "59",
+    "62",
+    "64",
+    "66"
+   ],
+   "total_income_yoy_pct": 106.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    74,
+    74,
+    80,
+    115,
+    182
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    2,
+    3,
+    4
+   ],
+   "operating_profit_yearly": [
+    3,
+    3,
+    2,
+    4,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    4.1,
+    3.7,
+    2.8,
+    3.2,
+    3.4
+   ],
+   "revenue_cagr_4y_pct": 25.3,
+   "ttm_net_profit": 3.54,
+   "pe_ttm": 14.39
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "7 listed companies; FinLit covers 2, worth ₹0.21 lakh Cr. Revenue rose 14% in Jul–Sep 2026 but profit fell 25%: Godrej Agrovet earned 24% more, while Avanti Feeds' profit fell 55%. The median stock trades at 23.3× earnings and is down 3% in a year.",
+     "text": "Companies 7 2 with full data Total market value ₹20,905 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −25.1% 2 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 23.3× Companies with a profit Median 1-year move −3.1% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit fell 25%: Avanti Feeds' shrimp business was squeezed by costs and US duties, while Godrej Agrovet's feed profit rose.",
+     "text": "6 Nov Godrej Agrovet : revenue ₹2,995 Cr (+17%); profit up 22%; animal nutrition revenue +14%, its profit +32%. 10 Nov Avanti Feeds : revenue ₹1,753 Cr (+8.9%); profit to shareholders ₹69 Cr (−55%), including a ₹17 Cr charge for higher US anti-dumping duty. 1 Jun India's seafood exports reached a record ₹73,890 Cr in FY26, led by frozen shrimp. Ministry of Commerce (PIB)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make feed for cattle, poultry, fish and shrimp, and some that farm or process shrimp.",
+     "text": "Godrej Agrovet makes compound feed i for cattle, poultry and fish, and also runs oil palm, crop protection, dairy and food businesses. Avanti Feeds makes shrimp feed and processes shrimp for export. FinLit lists seven companies here; two are large enough for full data. Waterbase, a shrimp feed maker, has no sub-industry in FinLit. Who does what Company What it does Godrej Agrovet Cattle, poultry, fish feed; oil palm Avanti Feeds Shrimp feed and processing"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Cattle, poultry and fish feed Godrej Agrovet ₹0.11 lakh Cr +16.7% ₹115 Cr +24.4% Shrimp feed and processing Avanti Feeds ₹0.10 lakh Cr +8.9% ₹69 Cr −55.0% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported Godrej Agrovet ₹2,995 Cr, +17% ₹115 Cr, +24.4% (FinLit) Cattle feed volumes +8%, layer feed +15%; feed margin 6.7% 6 Nov Avanti Feeds ₹1,753 Cr, +8.9% ₹69 Cr, −55% Shrimp feed ₹1,374 Cr; processed shrimp ₹374 Cr; US duty charge 10 Nov Waterbase +15.8% (FinLit) Loss ₹8 Cr (FinLit) Shrimp feed; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists a feed maker FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India's seafood exports hit a record ₹73,890 Cr in FY26; Godrej Agrovet's cattle feed volumes rose 8% in Jul–Sep 2026.",
+     "text": "Measure Latest Period What it tells you Seafood exports ₹73,890 Cr (record) FY26 Shrimp farming demand Godrej cattle feed volumes +8% Jul–Sep 2026 Dairy demand Godrej layer feed volumes +15% Jul–Sep 2026 Egg demand Avanti shrimp feed revenue ₹1,374 Cr Jul–Sep 2026 Shrimp farming Group revenue (FinLit) +13.7% Jul–Sep 2026 Two companies Sources: Ministry of Commerce (PIB) , 1 Jun 2026; company results; FinLit."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Feed makers earn a margin per tonne of compound feed i over maize, soymeal and fishmeal costs; shrimp processors earn on exports.",
+     "text": "Per tonne. Margins swing with grain and oilcake prices. Branded feed. Premium cattle feed earns more. Shrimp exports. Depend on US and China prices and duties. Volumes. Follow milk, egg and shrimp output."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an animal feed company",
+     "lead": "Read volumes by species, margin per tonne and raw material costs first.",
+     "text": "Check What it tells you Volumes by feed type Demand Margin per tonne Pricing Maize and soymeal prices Costs Export share Duties and prices Segment profit Mix Median P/E here is 23.3×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 2 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 36.1% below its high and moved −11.1% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 2 11 Dec 2026 Within 10% of 52-week high 0 of 2 11 Dec 2026 Median from 52-week high −36.1% Latest price Median 3-month move −11.1% Weekly closes Value-weighted 3 months −11.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will shrimp margins recover? Avanti Feeds' profit fell 55% in Jul–Sep 2026 after higher costs and US duties.",
+     "text": "Supporting Pressuring Record seafood exports in FY26 US anti-dumping duties raised Godrej feed profit +32% Raw material inflation Cattle and layer feed growth Broiler feed de-prioritised What would answer it: Avanti's margins and Godrej's feed volumes in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 13.7% and net profit fell 25.1%. Profit grew at 1 of 2; the median company's sales grew 12.8%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +13.7% ₹4,748 Cr combined Net profit −25.1% ₹184 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Godrej Agrovet ₹2,995 Cr +16.6% – 6.7% ₹115 Cr +24.4% Avanti Feeds ₹1,753 Cr +8.9% – 4.5% ₹69 Cr −55.0% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 7 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Godrej Agrovet is the largest at ₹11,085 Cr, 53% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Godrej Agrovet Cattle, poultry, fish feed 11,085 24.1× 22.5% +16.6% +0.9% Avanti Feeds Shrimp feed and processing 9,820 22.5× 13.4% +8.9% −7.0% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 7 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 6.5% (−0.61 pts in a year) and domestic institutions 6.9% (+2.14 pts); promoters hold 56.2%.",
+     "text": "Foreign institutions 6.5% −0.61 pts in a year Domestic institutions 6.9% +2.14 pts in a year Promoters 56.2% +0.10 pts in a year Over the year, cut most at Avanti Feeds (−0.62 pts); domestic institutions added most at Avanti Feeds (+4.12 pts). Company Promoter Change Foreign Change Domestic Change Godrej Agrovet 67.72% +0.19 pts 6.60% −0.61 pts 5.56% +0.39 pts Avanti Feeds 43.23% 0.00 pts 6.36% −0.62 pts 8.31% +4.12 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Livestock policy, seafood export promotion and US trade duties shape feed demand.",
+     "text": "Rule What it does Source Livestock Animal husbandry schemes. Department of Animal Husbandry Seafood exports Export data and promotion. MPEDA Trade Export data. Ministry of Commerce (PIB) Standards Feed standards. BIS"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Grain prices, shrimp export duties and disease would show first.",
+     "text": "Risk The number that would show it early Maize and soymeal Margins US duties Shrimp exports Animal disease Volumes Weather Crop costs"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 7 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did feed companies do in Jul–Sep 2026? Revenue +14%, profit −25.1% (FinLit); Godrej Agrovet profit up, Avanti −55%. Why did Avanti's profit fall? Higher costs and a ₹17 Cr charge for higher US anti-dumping duty on its shrimp exports. What else does Godrej Agrovet do? Oil palm, crop protection, dairy and branded foods."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Commerce (PIB) : seafood exports, FY26 Department of Animal Husbandry Company results for Jul–Sep 2026: Godrej Agrovet, Avanti Feeds FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +13.7%, profit −25.1%. Source: FinLit. Godrej. Feed profit +32%. Source: Godrej Agrovet. Avanti. Profit −55%. Source: Avanti Feeds. Seafood. Record ₹73,890 Cr exports in FY26. Source: Ministry of Commerce. Valuation. Median P/E 23.3×; median one-year return −3.1%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +13.7%, net profit −25.1% on a year earlier, across 2 companies.",
+     "text": "Revenue ₹4,748 Cr +13.7% YoY Net profit ₹184 Cr −25.1% YoY Profit grew at 1 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 FinLit quarterly results data. Figures cover 2 companies of the 7 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 13.4% to 22.5%, median 18.0%; median P/E 23.3×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Godrej Agrovet 11,085 24.1× 5.43× 13.4× 22.5% 24.7% 0.82 8.4% 10.3% +0.9% Avanti Feeds 9,820 22.5× 3.03× 13.6× 13.4% 17.5% 0.00 12.3% 8.2% −7.0% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 7 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹16,299 Cr of annual revenue. Godrej Agrovet sells the most (63%).",
+     "text": "Godrej Agrovet competes with Cargill, Anmol Feeds and cooperatives; Avanti competes with CP Aqua, Growel and Waterbase. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Godrej Agrovet 10,233 62.8% 445 4.4% 24.7% 10.3% Avanti Feeds 6,066 37.2% 606 10.0% 17.5% 8.2% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 7 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 2 companies with a figure hold more cash than debt; median debt is 0.41× equity. Most stretched: Godrej Agrovet, with net debt 1.4× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Godrej Agrovet 0.82× 1.4× 24.7% 22.5% Avanti Feeds 0.00× Net cash 17.5% 13.4% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 7 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit fell 25%: milk and egg demand, shrimp exports, grain costs and duties drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Dairy Cattle feed +8% volumes Eggs Layer feed +15% volumes Shrimp Exports US duties Costs Grain, oilcake Higher"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Godrej Agrovet plans ₹350–400 Cr of capex in FY27 and is focusing on cattle and layer feed.",
+     "text": "Company What management said When Godrej Agrovet FY27 capex about ₹350–400 Cr; focus on cattle and layer feed, with broiler feed de-prioritised. Results call, 6 Nov 2026 Avanti Feeds ₹17 Cr charge for revised US anti-dumping duty; no numeric guidance. Results, 10 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 23.3×, median P/B 4.23×, median EV/EBITDA 13.5×. Lowest P/B: Avanti Feeds (3.03×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Godrej Agrovet 24.1× 5.43× 13.4× 1.91% Avanti Feeds 22.5× 3.03× 13.6× 1.38% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 6.5% (−0.61 pts in a year) and domestic institutions 6.9% (+2.14 pts); promoters hold 56.2%.",
+     "text": "Over the year, cut most at Avanti Feeds (−0.62 pts); domestic institutions added most at Avanti Feeds (+4.12 pts). Company Promoter Change Foreign Change Domestic Change Godrej Agrovet 67.72% +0.19 pts 6.60% −0.61 pts 5.56% +0.39 pts Avanti Feeds 43.23% 0.00 pts 6.36% −0.62 pts 8.31% +4.12 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; Godrej Agrovet holds 53% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Godrej Agrovet 11,085 53.0% ₹10,233 Cr Avanti Feeds 9,820 47.0% ₹6,066 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 7 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −11.1%; over a year −3.1%, against −2.8% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Godrej Agrovet −5.1% −13.8% +0.9% −17.5% Avanti Feeds +2.3% −8.4% −7.0% −54.7% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Godrej Agrovet ₹11,085 Cr Cattle, poultry, fish feed; oil palm Jul–Sep 2026: revenue ₹2,995 Cr ( +16.6% ), operating profit ₹200 Cr (–), net profit ₹115 Cr ( +24.4% ). P/E 24.1×, ROE 22.5%, debt/equity 0.82, 1 year +0.9% . Open the company report Avanti Feeds ₹9,820 Cr Shrimp feed and processing Jul–Sep 2026: revenue ₹1,753 Cr ( +8.9% ), operating profit ₹78 Cr (–), net profit ₹69 Cr ( −55.0% ). P/E 22.5×, ROE 13.4%, debt/equity 0.00, 1 year −7.0% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Grain prices, shrimp export duties and disease would show first.",
+     "text": "Risk Most exposed Why Maize and soymeal Companies here Margins US duties Companies here Shrimp exports Animal disease Companies here Volumes Weather Companies here Crop costs"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Feed demand is steady; shrimp depends on export markets.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Cattle feed Dairy Grain costs Volumes Poultry feed Eggs Prices Margins Shrimp Exports Duties Realisations Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; trade data for November around 15 Dec.",
+     "text": "Around 15 Dec 2026 Trade data for November · Ministry of Commerce Exports and imports. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did feed companies do in Jul–Sep 2026? Revenue +14%, profit −25.1% (FinLit); Godrej Agrovet profit up, Avanti −55%. Why did Avanti's profit fall? Higher costs and a ₹17 Cr charge for higher US anti-dumping duty on its shrimp exports. What else does Godrej Agrovet do? Oil palm, crop protection, dairy and branded foods."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Compound feed Factory-made feed mixed from grains, oilcakes and minerals in set recipes for cattle, poultry or fish."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 7 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Commerce (PIB) : seafood exports, FY26 Department of Animal Husbandry Company results for Jul–Sep 2026: Godrej Agrovet, Avanti Feeds FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

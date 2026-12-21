@@ -542,6 +542,7 @@ REASONS: Dict[str, str] = {
     "den_zero": "The denominator is zero.",
     "no_prev": "No earlier year to measure growth from.",
     "base_le0": "Growth not defined: the earlier year was zero or negative (a swing from a loss is not growth).",
+    "neg_revenue": "Not meaningful with negative revenue: the company reported a revenue below zero for this year (task #789).",
     "gap": "The two years are not consecutive (period ends not 330-400 days apart).",
     "share_change": "The share count changed by more than 25% (or by more than 5% with a bonus or split): per-share growth is not comparable.",
     "partial": "The dividend year is not complete, or is not the same year as the results.",

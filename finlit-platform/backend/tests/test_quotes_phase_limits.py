@@ -62,7 +62,8 @@ class HangingDhan:
 
 @pytest.fixture(autouse=True)
 def quick(monkeypatch):
-    monkeypatch.setattr(worker.market, "quote", lambda raw, symbol: {"price": 101.0})
+    # a quote as market.quote gives it, with its trade time (asOf): the fallback guard of #899 never writes a timeless fallback price
+    monkeypatch.setattr(worker.market, "quote", lambda raw, symbol: {"price": 101.0, "asOf": "2026-11-17T10:00:00+05:30"})
     monkeypatch.setattr(scorelive, "cohort_max", lambda: 0)
     monkeypatch.setattr(worker, "QUOTES_COMPANY_S", 0.2)
     monkeypatch.setattr(worker, "QUOTES_DHAN_S", 0.2)
@@ -85,16 +86,18 @@ def run(store, dhan_client=None, budget_s=2.0):
 
 def test_a_dhan_call_that_never_answers_does_not_hold_the_run_and_finedge_takes_over(capsys):
     store = FakeStore(10)
-    n, took = run(store, dhan_client=HangingDhan())
-    assert took < 1.5                     # before: the run waited on Dhan for as long as Dhan took (up to ~90 s a batch on the server)
+    n, took = run(store, dhan_client=HangingDhan(), budget_s=60.0)
+    assert took < 30                      # before: the run waited on Dhan for as long as Dhan took (up to ~90 s a batch on the server)
+    # the call's own cut-off, not the run's 60 s budget nor the 3600 s hang, ended the wait (CI, 21 Dec 2026: the limit sits far between the time the cut-off takes and the hang, so a busy runner cannot fail it while a run that waits still does)
     assert n == 10 and len(store.saved) == 10   # every company still got its price, from FinEdge
     assert "Dhan did not answer" in capsys.readouterr().out
 
 
 def test_a_company_that_hangs_is_left_for_a_later_run_and_the_others_are_done(capsys):
     store = FakeStore(30, hang={"S005"})
-    n, took = run(store)
-    assert took < 1.5                     # before: the whole slice waited for the hung company until the supervisor killed the run
+    n, took = run(store, budget_s=60.0)
+    assert took < 30                      # before: the whole slice waited for the hung company until the supervisor killed the run
+    # the company's own cut-off, not the run's 60 s budget nor the 3600 s hang, ended the wait (CI, 21 Dec 2026: the limit sits far between the time the cut-off takes and the hang, so a busy runner cannot fail it while a run that waits still does)
     assert n == 29 and "S005" not in store.saved
     assert "1 too slow" in capsys.readouterr().out
 

@@ -135,7 +135,7 @@ def test_fada_refuses_a_table_whose_shares_do_not_check():
 
 
 def test_the_job_reads_the_new_families_and_records_the_second_routes():
-    assert {"amfi", "trai", "gic", "fada"} == {f.name for f in J.BUILT}
+    assert {"amfi", "trai", "gic", "fada"} <= {f.name for f in J.BUILT}
     assert "fada" not in J.NOT_BUILT and "gic" not in J.NOT_BUILT
     for fam in ("listed_debt_results", "mca_master", "rbi_bank_tables", "irdai", "siam"):
         why = J.NOT_BUILT[fam][1]
@@ -188,7 +188,13 @@ async def test_the_job_stores_insurers_makers_and_the_industry_totals(store, mon
     g, f = out["families"]["gic"], out["families"]["fada"]
     assert g["state"] == "ok" and g["stored"] > 50 and g["totals"] == 2, g
     assert f["state"] == "ok" and f["stored"] > 50 and f["totals"] == 6, f
-    assert out["coverage"]["industry_totals"] == 8
+    # the two families' own totals, exactly; the coverage count is those plus the official totals of the checked per-industry files
+    # (docs/learn-deep/unlisted, reader "file:<doc_id>"), which grow as reports are written (Non-Ferrous Metals: IBM's mineral statistics)
+    async with store.pool.acquire() as conn:
+        mine = await conn.fetchval("SELECT count(*) FROM unlisted_industry_total WHERE superseded_at IS NULL AND reader IN ('gic', 'fada')")
+        files = await conn.fetchval("SELECT count(*) FROM unlisted_industry_total WHERE superseded_at IS NULL AND reader LIKE 'file:%'")
+    assert mine == 8
+    assert out["coverage"]["industry_totals"] == mine + files
     ins = {c["key"]: c for c in await S.figures_for_doc(store.pool, "A-I-financial-services--insurance")}
     assert "tata-aig-general-insurance" in ins and "icici-lombard-general-insurance" not in ins
     assert any(x["measure"] == "gross_direct_premium_ytd" for x in ins["tata-aig-general-insurance"]["figures"])

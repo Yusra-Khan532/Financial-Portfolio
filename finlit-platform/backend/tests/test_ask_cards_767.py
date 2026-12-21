@@ -255,7 +255,7 @@ async def _doc(app):
             "embed_sha, tsv) VALUES ('T767#risk~1', 'T767#risk', 'T767', 'full', 'risk', 1, 'Risks, and who is most exposed', 'paid', $1, "
             "'Zircon prices and power costs would show first.', ARRAY['Risk · Why', 'Zircon price · Margins', 'Power · Costs'], 10, 1, 'x', "
             "to_tsvector('english', 'zircon risk'))", now)
-    cards._LIB.at = 0.0                                                                            # the next ask reads the library afresh
+    cards._LIB.at = float("-inf")   # the next ask reads the library afresh (0.0 did not when the clock since boot is under LIBRARY_SECONDS)
 
 
 async def _drop(app):
@@ -264,7 +264,7 @@ async def _drop(app):
         await conn.execute("DELETE FROM ai_piece WHERE doc_id = 'T767'")
         await conn.execute("DELETE FROM doc_section WHERE doc_id = 'T767'")
         await conn.execute("DELETE FROM doc WHERE doc_id = 'T767'")
-    cards._LIB.at = 0.0
+    cards._LIB.at = float("-inf")
 
 
 @pytest.fixture

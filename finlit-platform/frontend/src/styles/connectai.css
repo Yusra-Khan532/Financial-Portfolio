@@ -18,3 +18,5 @@
 .ca-tools li span { color: var(--muted); font-size: var(--fs-14); }
 .ca-list { color: var(--muted); padding-left: 20px; }
 @media (max-width: 720px) { .ca-steps, .ca-tools { grid-template-columns: minmax(0, 1fr); } .ca-code { flex-direction: column; } .ca-copy { align-self: flex-start; } }
+/* 21 Dec 2026: the administrators-only note at the top of the page */
+.ca-admin-only { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--border-strong); border-left: 3px solid var(--gold); border-radius: var(--r-ctl); background: var(--s2); }

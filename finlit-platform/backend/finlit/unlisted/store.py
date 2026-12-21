@@ -206,6 +206,18 @@ async def sync_companies(pool, companies: Iterable[Dict[str, Any]], basis: str, 
     return n
 
 
+async def set_cins(pool, cins: Dict[str, str]) -> int:
+    """A CIN printed in an official source (an offer document's first page) for a company that has none yet; one already held is never
+    changed here (a per-industry file can correct it)."""
+    n = 0
+    async with pool.acquire() as conn:
+        for key, c in cins.items():
+            if re.fullmatch(r"[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}", c or ""):
+                st = await conn.execute("UPDATE unlisted_company SET cin = $2, updated_at = now() WHERE key = $1 AND cin IS NULL", key, c)
+                n += st.endswith(" 1")
+    return n
+
+
 async def mark_listed(pool) -> Dict[str, List[str]]:
     """Compare every company's name with FinLit's listed universe (companies.name): one that is listed now is marked listed with its symbol and is
     never shown as unlisted; one marked listed that the universe no longer holds goes back to unlisted. Measured each run, never assumed."""
@@ -306,7 +318,7 @@ async def totals_for_doc(pool, doc_id: str) -> List[Dict[str, Any]]:
     async with pool.acquire() as conn:
         rows = await conn.fetch("SELECT DISTINCT ON (measure, source_kind) * FROM unlisted_industry_total WHERE doc_id = $1 AND superseded_at IS NULL "
                                 "ORDER BY measure, source_kind, period_end DESC", doc_id)
-    return [_fig(r) for r in rows]
+    return [figure_json(r) for r in rows]
 
 
 async def record_family(pool, family: str, rhythm: str, state: str, why: Optional[str] = None, *, ok: bool = False, period: Optional[str] = None,
@@ -331,7 +343,7 @@ async def family_state(pool, family: str) -> Optional[Dict[str, Any]]:
 
 
 # ---------- reading ----------
-def _fig(r: Any) -> Dict[str, Any]:
+def figure_json(r: Any) -> Dict[str, Any]:
     return {"measure": r["measure"], "label": r["label"], "period": r["period"], "period_end": r["period_end"].isoformat(), "value": float(r["value"]),
             "unit": r["unit"], "source_kind": r["source_kind"], "source": r["source_name"], "link": r["link"], "page": r["page"], "quote": r["quote"],
             "fetched_at": r["fetched_at"].isoformat()}
@@ -347,7 +359,7 @@ async def figures_for_doc(pool, doc_id: str) -> List[Dict[str, Any]]:
                                 "ORDER BY company, measure, source_kind, period_end DESC", [c["key"] for c in cos])
     by: Dict[str, List[Dict[str, Any]]] = {}
     for f in figs:
-        by.setdefault(f["company"], []).append(_fig(f))
+        by.setdefault(f["company"], []).append(figure_json(f))
     return [{"key": c["key"], "name": c["name"], "cin": c["cin"], "industry": c["industry"], "basic_industry": c["basic_industry"], "doc_id": c["doc_id"],
              "ownership": list(c["ownership"]), "parent": c["parent"], "what": c["what"], "aliases": list(c["aliases"]), "listed": False,
              "basis": c["basis"], "figures": by.get(c["key"], [])} for c in cos]
@@ -371,3 +383,15 @@ async def coverage(pool) -> Dict[str, Any]:
             "families": [{**{k: v for k, v in dict(f).items() if k not in ("last_try", "last_ok")},
                           "last_try": f["last_try"].isoformat() if f["last_try"] else None,
                           "last_ok": f["last_ok"].isoformat() if f["last_ok"] else None} for f in fams]}
+
+
+def coverage_lines(c: Dict[str, Any]) -> List[str]:
+    """The scorecard's and A8's lines for the unlisted companies (from coverage()). Pure: tested."""
+    fams = c.get("families") or []
+    read = [f for f in fams if f.get("state") not in ("not_built",)]
+    fresh = [f for f in read if f.get("state") in ("ok", "partial")]
+    newest = c.get("newest_period_end")
+    return [f"Unlisted companies: {c.get('companies', 0)} in {c.get('documents', 0)} industry documents, {c.get('companies_with_figures', 0)} with "
+            f"reported figures ({c.get('figures', 0)} current figures" + (f", newest period ending {newest}" if newest else "") + ").",
+            f"Unlisted sources: {len(fresh)} of {len(read)} read families answered at their last read; {len(fams) - len(read)} "
+            f"{'family' if len(fams) - len(read) == 1 else 'families'} not built yet (each with its reason, docs/finlit-ai/UNLISTED.md)." if fams else "Unlisted sources: not read yet."]

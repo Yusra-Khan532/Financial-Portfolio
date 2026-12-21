@@ -136,9 +136,10 @@ def port_html(fragment: str) -> str:
     h = re.sub(r'href="/assets/pdf/([a-z0-9-]+)\.pdf"(?! download=)', r'href="/blog/pdf/\1.pdf" download="FinLit-\1.pdf"', h)
     h = re.sub(r'href="/assets/pdf/([a-z0-9-]+)\.pdf"', r'href="/blog/pdf/\1.pdf"', h)   # the handoff's own download name stays
     h = h.replace('href="https://finlitventures.com/', 'href="/')
-    # The print header's logo: the site's own (the final logo rule: finlit-ventures-logo-light, no background, never stretched; 960 x 582).
-    h = h.replace('<img src="/assets/img/finlit-logo-light.png" alt="FinLit Ventures" width="94" height="30">',
-                  '<img src="/brand/finlit-ventures-logo-light.png" alt="FinLit Ventures" width="49" height="30" loading="lazy" decoding="async">')
+    # The print header's logo: the site's own lockup (task #900: finlit-lockup-light.svg, made from the team's logo PNGs; no background, never
+    # stretched: 30 px high, its width from the lockup's 1268 x 372 frame).
+    h = h.replace('<img src="/assets/img/finlit-logo-light.png" alt="FinLit Ventures" width="102" height="30">',
+                  '<img src="/brand/finlit-lockup-light.svg?v=901" alt="FinLit Ventures" width="102" height="30" loading="lazy" decoding="async">')
     # The title takes the site's long-read title class: its size and look still come from .blg .blg-a-head h1 (the handoff's 56px, 36px on a
     # phone); the class keeps the site's phone rule for unclassed titles (luxe.css, 28px !important) off it, and marks it as the page title.
     h = h.replace("<h1>", '<h1 class="ui-title ui-title--read">', 1)

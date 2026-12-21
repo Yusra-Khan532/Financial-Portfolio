@@ -456,12 +456,15 @@ class Company:
         shares = self.shares(i)
         eps = self.eps(i)
         v["revenue"], v["np"], v["ebitda"], v["cfo"], v["fcf"], v["capex"], v["cur_liab"] = rev, np_, op, cfo, fcf, capex, cl
-        v["opm"] = _div(op, self.base(i), 100)
-        v["npm"] = _div(np_, self.base(i), 100)
+        # task #789: revenue (and a lender's total income) is shown as reported, but no margin or growth is worked out from a negative one
+        neg = lambda x: (None, "neg_revenue") if x[0] is not None and x[0] < 0 else x   # noqa: E731
+        base, rev_m = neg(self.base(i)), neg(rev)
+        v["opm"] = _div(op, base, 100)
+        v["npm"] = _div(np_, base, 100)
         fin = self.pl_or_zero("finance_costs", i)
         pbt = self.pl_at("profit_before_tax", i)
         ebit = (pbt[0] + fin[0], None) if pbt[0] is not None and fin[0] is not None else (None, pbt[1] or fin[1])
-        v["ebit_margin"] = _div(ebit, rev, 100)
+        v["ebit_margin"] = _div(ebit, rev_m, 100)
         for mid in HIST_KEYS:
             v[mid] = self.hist(mid, i)
         for mid, src in (("inv_turnover", "inv_days"), ("recv_turnover", "debtor_days")):
@@ -476,7 +479,7 @@ class Company:
         v["cfo_debt"] = (None, "no_debt") if debt[0] == 0 else _div(cfo, debt, zero="no_debt")
         v["cl_tl"] = _div(cl, tl, 100)
         wc = (ca[0] - cl[0], None) if ca[0] is not None and cl[0] is not None else (None, ca[1] or cl[1])
-        v["wc_rev"] = _div(wc, rev, 100)
+        v["wc_rev"] = _div(wc, rev_m, 100)
         v["ca_ta"] = _div(ca, ta, 100)
         np_pos: Val = np_ if np_[0] is None or np_[0] > 0 else (None, "np_le0")
         v["cfo_pat"] = _div(cfo, np_pos, 100)
@@ -496,6 +499,8 @@ class Company:
         v["bvps"] = _div(eq, shares)
         # growth
         v["g_rev"] = self.pl_growth("revenue", i)
+        if v["g_rev"][1] is None and rev_m[1] == "neg_revenue":   # this year's revenue is negative (a negative base already says base_le0)
+            v["g_rev"] = (None, "neg_revenue")
         v["g_np"] = self.pl_growth(self.np_key, i)
         prev_ok = self.prev_reason(i)
         guard = self.share_guard(i) if prev_ok is None else None

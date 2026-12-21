@@ -1,0 +1,544 @@
+{
+ "doc_id": "A-B-telecommunication--telecom-services--telecom-infrastructure",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "sdil",
+   "name": "Summit Digitel Infrastructure Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Infrastructure",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Altius Telecom Infrastructure Trust (an infrastructure investment trust sponsored by the Brookfield group)",
+   "what": "A tower company that owns and runs the mobile towers transferred from Reliance Jio Infocomm, its anchor tenant under a 30-year agreement.",
+   "aliases": [
+    "Summit Digitel",
+    "SDIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "edipl",
+   "name": "Elevar Digitel Infrastructure Private Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Infrastructure",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Altius Telecom Infrastructure Trust",
+   "what": "A tower company, formerly ATC Telecom Infrastructure, bought from American Tower Corporation by Altius Telecom Infrastructure Trust in September 2024.",
+   "aliases": [
+    "Elevar Digitel",
+    "EDIPL",
+    "ATC Telecom Infrastructure"
+   ],
+   "site": null
+  },
+  {
+   "key": "atit",
+   "name": "Altius Telecom Infrastructure Trust",
+   "cin": null,
+   "basic_industry": "Telecom - Infrastructure",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Sponsored by the Brookfield group",
+   "what": "An infrastructure investment trust whose units are listed on BSE (not an equity share in FinLit's table); it owns Summit Digitel, Elevar Digitel and Crest Digitel.",
+   "aliases": [
+    "Altius Telecom",
+    "ATIT",
+    "Data Infrastructure Trust"
+   ],
+   "site": null
+  },
+  {
+   "key": "jdfpl",
+   "name": "Jio Digital Fibre Private Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Infrastructure",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Digital Fibre Infrastructure Trust (51%) and Reliance Industries (48.5%)",
+   "what": "A company that owns the optical fibre transferred from Reliance Jio Infocomm and leases it back to Jio under a 30-year fibre use agreement.",
+   "aliases": [
+    "Jio Digital Fibre",
+    "JDFPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "dfit",
+   "name": "Digital Fibre Infrastructure Trust",
+   "cin": null,
+   "basic_industry": "Telecom - Infrastructure",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Sponsored by Reliance Industrial Investments and Holdings",
+   "what": "An infrastructure investment trust whose units are listed on BSE (not an equity share in FinLit's table); its sole asset is 51% of Jio Digital Fibre.",
+   "aliases": [
+    "Digital Fibre Infrastructure",
+    "DFIT"
+   ],
+   "site": null
+  },
+  {
+   "key": "ascend",
+   "name": "Ascend Telecom Infrastructure Private Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Infrastructure",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Funds managed by Global Infrastructure Partners",
+   "what": "A tower company owned by Global Infrastructure Partners' funds that bought Tower Vision India in June 2023 and is merging it into itself.",
+   "aliases": [
+    "Ascend Telecom",
+    "ATIPL",
+    "Ascend group"
+   ],
+   "site": null
+  },
+  {
+   "key": "tvipl",
+   "name": "Tower Vision India Private Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Infrastructure",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Ascend Telecom Infrastructure Private Limited (93%)",
+   "what": "A tower company with towers in all 22 telecom circles, being amalgamated into its parent Ascend Telecom Infrastructure.",
+   "aliases": [
+    "Tower Vision",
+    "TVIPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "sdil",
+   "measure": "operating_income",
+   "label": "Operating income excluding energy revenue, FY2025 (₹8,603 crore)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 8603,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 3,
+   "quote": "Operating income* 7,966 8,603"
+  },
+  {
+   "company": "sdil",
+   "measure": "operating_income",
+   "label": "Operating income excluding energy revenue, FY2024 (₹7,966 crore)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 7966,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 3,
+   "quote": "Operating income* 7,966 8,603"
+  },
+  {
+   "company": "sdil",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY2025 (loss of ₹2,995 crore)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": -2995,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 3,
+   "quote": "PAT -3,038 -2,995"
+  },
+  {
+   "company": "sdil",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY2024 (loss of ₹3,038 crore)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": -3038,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 3,
+   "quote": "PAT -3,038 -2,995"
+  },
+  {
+   "company": "sdil",
+   "measure": "operating_margin",
+   "label": "Operating profit over operating income, FY2025 (61.0%)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 61.0,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 3,
+   "quote": "OPBDIT/OI (%) 60.4% 61.0%"
+  },
+  {
+   "company": "sdil",
+   "measure": "towers",
+   "label": "Towers, as on 30 Sep 2025 (1,74,451)",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 174451,
+   "unit": "towers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 1,
+   "quote": "As on September 30, 2025, SDIL had 1,74,451 towers, wherein RJIL is the anchor tenant."
+  },
+  {
+   "company": "sdil",
+   "measure": "tenancy_ratio",
+   "label": "Tenancy ratio (1.06x)",
+   "period": "Jan 2026 rationale",
+   "period_end": "2025-09-30",
+   "value": 1.06,
+   "unit": "tenants per tower",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 2,
+   "quote": "translates into a tenancy ratio of 1.06x"
+  },
+  {
+   "company": "sdil",
+   "measure": "external_debt",
+   "label": "External debt, as of 30 Sep 2025 (about ₹29,571 crore)",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 29571,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 1,
+   "quote": "SDIL’s external debt was around Rs. 29,571 crore as of September 30, 2025."
+  },
+  {
+   "company": "edipl",
+   "measure": "towers",
+   "label": "Towers, as on 30 Sep 2025 (76,130)",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 76130,
+   "unit": "towers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 2,
+   "quote": "With the acquisition of EDIPL’s business, having 76,130 towers as on September 30, 2025"
+  },
+  {
+   "company": "edipl",
+   "measure": "tenancy_ratio",
+   "label": "Tenancy ratio of its towers (1.59x)",
+   "period": "Dec 2025 rationale",
+   "period_end": "2025-09-30",
+   "value": 1.59,
+   "unit": "tenants per tower",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 2,
+   "quote": "healthy tenancy of EDIPL’s towers marked by tenancy ratio of 1.59x"
+  },
+  {
+   "company": "atit",
+   "measure": "towers",
+   "label": "Towers across its companies (250,409)",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 250409,
+   "unit": "towers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 1,
+   "quote": "resulting in a portfolio of 250,409 towers across India"
+  },
+  {
+   "company": "atit",
+   "measure": "total_operating_income",
+   "label": "Total operating income, consolidated, FY25 (₹19,454 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 19454,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "Total operating income (TOI) 12,878 19,454 12,110"
+  },
+  {
+   "company": "atit",
+   "measure": "total_operating_income",
+   "label": "Total operating income, consolidated, H1FY26, unaudited (₹12,110 crore)",
+   "period": "Apr–Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 12110,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "Total operating income (TOI) 12,878 19,454 12,110"
+  },
+  {
+   "company": "atit",
+   "measure": "ebitda",
+   "label": "PBILDT, consolidated, FY25 (₹7,987 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7987,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "PBILDT 4,886 7,987 4,947"
+  },
+  {
+   "company": "atit",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, FY25 (₹840 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 840,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "PAT 1,119 840 507"
+  },
+  {
+   "company": "atit",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, H1FY26, unaudited (₹507 crore)",
+   "period": "Apr–Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 507,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "PAT 1,119 840 507"
+  },
+  {
+   "company": "atit",
+   "measure": "external_debt",
+   "label": "External debt, as on 30 Sep 2025 (₹44,380 crore)",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 44380,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 2,
+   "quote": "ATIT had unit capital of ₹32,781 crore and external debt of ₹44,380 crore as on September 30, 2025"
+  },
+  {
+   "company": "jdfpl",
+   "measure": "fibre_pair_km",
+   "label": "Fibre, as on 31 Dec 2025 (30.06 million fibre pair kilometres)",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 30.06,
+   "unit": "million fibre pair km",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140433_Digital_Fibre_Infrastructure_Trust.pdf",
+   "page": 2,
+   "quote": "JDFPL has high-quality infrastructure assets of 30.06 million fibre pair kilometre (FPKM)"
+  },
+  {
+   "company": "dfit",
+   "measure": "total_operating_income",
+   "label": "Total operating income, consolidated, FY25 (₹18,553 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 18553,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140433_Digital_Fibre_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "Total operating income (TOI) 16,729 18,553 13,929"
+  },
+  {
+   "company": "dfit",
+   "measure": "total_operating_income",
+   "label": "Total operating income, consolidated, 9MFY26, unaudited (₹13,929 crore)",
+   "period": "Apr–Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 13929,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140433_Digital_Fibre_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "Total operating income (TOI) 16,729 18,553 13,929"
+  },
+  {
+   "company": "dfit",
+   "measure": "ebitda",
+   "label": "PBILDT, consolidated, FY25 (₹16,615 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 16615,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140433_Digital_Fibre_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "PBILDT 15,000 16,615 12,463"
+  },
+  {
+   "company": "dfit",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, FY25 (loss of ₹332 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -332,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140433_Digital_Fibre_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "PAT/ (Net loss) -808 -332 -275"
+  },
+  {
+   "company": "dfit",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated, 9MFY26, unaudited (loss of ₹275 crore)",
+   "period": "Apr–Dec 2025",
+   "period_end": "2025-12-31",
+   "value": -275,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140433_Digital_Fibre_Infrastructure_Trust.pdf",
+   "page": 3,
+   "quote": "PAT/ (Net loss) -808 -332 -275"
+  },
+  {
+   "company": "ascend",
+   "measure": "towers",
+   "label": "Group towers, as on 31 Dec 2024 (19,249)",
+   "period": "31 Dec 2024",
+   "period_end": "2024-12-31",
+   "value": 19249,
+   "unit": "towers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140339_Tower_Vision_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "As on December 31, 2024, Ascend group’s consolidated tower base stands at 19,249 (compared to 18,114 in the previous year)"
+  },
+  {
+   "company": "ascend",
+   "measure": "tenancies",
+   "label": "Group tenants, as on 31 Dec 2024 (31,287)",
+   "period": "31 Dec 2024",
+   "period_end": "2024-12-31",
+   "value": 31287,
+   "unit": "tenants",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140339_Tower_Vision_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "with 31,287 tenants (compared to 30,121 tenants in the previous year)"
+  },
+  {
+   "company": "ascend",
+   "measure": "tenancy_ratio",
+   "label": "Group tenancy ratio (1.63x)",
+   "period": "Mar 2025 rationale",
+   "period_end": "2024-12-31",
+   "value": 1.63,
+   "unit": "tenants per tower",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140339_Tower_Vision_India_Private_Limited.pdf",
+   "page": 1,
+   "quote": "relatively superior tenancy ratio of 1.63x"
+  },
+  {
+   "company": "ascend",
+   "measure": "total_operating_income",
+   "label": "Group total operating income, consolidated, FY24 (₹2,133 crore)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 2133,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140339_Tower_Vision_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "the consolidated total operating income (TOI) of the Ascend group stands at ₹2,133 crore in FY24"
+  },
+  {
+   "company": "ascend",
+   "measure": "total_operating_income",
+   "label": "Group total operating income, consolidated, 9MFY25 (₹1,834 crore)",
+   "period": "Apr–Dec 2024",
+   "period_end": "2024-12-31",
+   "value": 1834,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140339_Tower_Vision_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "The group reported a consolidated TOI of ₹1,834 crore in 9MFY25"
+  },
+  {
+   "company": "ascend",
+   "measure": "operating_margin",
+   "label": "Group PBILDT margin, 9MFY25 (60.6%)",
+   "period": "Apr–Dec 2024",
+   "period_end": "2024-12-31",
+   "value": 60.6,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140339_Tower_Vision_India_Private_Limited.pdf",
+   "page": 2,
+   "quote": "an improvement in the PBILDT margin to 60.6%"
+  },
+  {
+   "company": "tvipl",
+   "measure": "total_operating_income",
+   "label": "Total operating income, FY24 (₹1,229.90 crore)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1229.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140339_Tower_Vision_India_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 1,142.70 1,229.90"
+  },
+  {
+   "company": "tvipl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24 (₹207.90 crore)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 207.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140339_Tower_Vision_India_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 161.50 207.90"
+  },
+  {
+   "company": "tvipl",
+   "measure": "towers",
+   "label": "Towers, as on 31 Dec 2024 (9,891)",
+   "period": "31 Dec 2024",
+   "period_end": "2024-12-31",
+   "value": 9891,
+   "unit": "towers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503140339_Tower_Vision_India_Private_Limited.pdf",
+   "page": 4,
+   "quote": "with a tower base of 9,891 towers and 16,765 tenants as on December 31, 2024"
+  }
+ ],
+ "totals": []
+}

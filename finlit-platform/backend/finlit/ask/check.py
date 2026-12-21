@@ -38,6 +38,7 @@ from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
 from . import bankcheck, irischeck, qbank, shape
 from .service import ADVICE
+from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.check")
 admin = APIRouter(prefix="/api/admin/ask-check")
@@ -119,6 +120,9 @@ def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Option
     advice = bool(ADVICE.search(text))
     if advice:
         score -= 50; notes.append("reads like advice")
+    from . import notes as working
+    if working.found(text):       # task #866: a working note or planning text in the answer ("search timed out", "One last web search ...")
+        score -= 50; notes.append("holds a working note or planning text")
     low = text.lower()
     missed = [m for m in must if not re.search(m, low, re.I)]
     if missed:
@@ -145,9 +149,20 @@ Give three grades from 1 (poor) to 5 (excellent):
 Reply with only JSON: {{"direct": n, "specific": n, "clear": n, "why": "one short sentence"}}"""
 
 
+
+def qbank_pair(qset: str, qid: str, question: str, answer: str, score: Any, info: Dict[str, Any]) -> None:
+    """Task #782 (plan F1): a check-run answer kept as a training pair. The questions are FinLit's own fixed sets (never a member's); the verdict
+    is the run's own score (passed from 80, failed below 50, unchecked between), with the figure trace when the answer carried one."""
+    if not answer:
+        return
+    from ..ai import pairs
+    s = float(score or 0)
+    pairs.keep("ask-qbank", str(info.get("model") or ""), question, answer, "passed" if s >= 80 else "failed" if s < 50 else "unchecked",
+               {"score": s, "figures": info.get("figures"), "engine": info.get("engine")}, {"set": qset, "qid": qid, "level": info.get("level")})
+
 async def grade(client: anthropic.AsyncAnthropic, model: str, question: str, answer: str) -> Optional[Dict[str, Any]]:
     try:
-        msg = await asyncio.wait_for(client.messages.create(model=model, max_tokens=400, output_config={"effort": "low"},
+        msg = await asyncio.wait_for(ledger.anthropic(client, "answer-check", route="ask:check", model=model, max_tokens=400, output_config={"effort": "low"},
                                                             messages=[{"role": "user", "content": GRADE_PROMPT.format(q=question, a=answer[:4000])}]), 40)
         if msg.stop_reason == "refusal":
             return None
@@ -241,7 +256,10 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"))
                     if qset == "iris":
                         fixed = irischeck.adjust(fixed, got["text"], row)
-                    g = await bankcheck.grade(st, grader, o_model, row, got["text"]) if got["text"] and info.get("engine") != "guard" else None
+                    g = await bankcheck.grade(st, grader, o_model, row, got["text"]) if got["text"] and info.get("engine") != "guard" and any(engines.keys(st).values()) else None
+                    if g is None and got["text"] and info.get("engine") != "guard" and not any(engines.keys(st).values()):
+                        from .graders_local import bank_grade    # plan F3 (NO-API.md row 13): no grader model at all, graded by code
+                        g = bank_grade(row, got["text"], fixed["score"])
                     score = bankcheck.total(fixed["score"], g) if got["text"] else 0.0
                     lab = info.get("bank") or {}
                     extra = {"bank": {k: row.get(k) for k in ("id", "bucket", "intent", "freshness", "persona", "refusal", "risk_level", "entities")},
@@ -255,6 +273,9 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                 else:
                     fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
+                    if g is None and got["text"] and client is None:
+                        from .graders_local import answer_grade  # plan F3 (NO-API.md row 13): no grader model, graded by code
+                        g = answer_grade(question, got["text"])
                     score = total(fixed["score"], g) if got["text"] else 0.0
                     extra = {}
                 scores.append(score)
@@ -267,6 +288,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
                                     "model": info.get("model"), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"])
+                    qbank_pair(qset, qid, question, got["text"], score, info)
                     await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
                     if await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped":
                         break
@@ -327,6 +349,7 @@ async def run_facts(app, run_id: int, style: str, cookie: Tuple[str, str], csrf:
                         run_id, row["id"], row["question"], row["kind"], got["text"], res["score"],
                         json.dumps({"fact": res, "tier": row.get("tier"), "engine": info.get("engine"), "model": info.get("model"), "level": info.get("level")}),
                         seconds, usage.get("input"), usage.get("output"), got["error"])
+                    qbank_pair("indfin", row["id"], row["question"], got["text"], res["score"], info)
                     await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
                     if await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped":
                         break

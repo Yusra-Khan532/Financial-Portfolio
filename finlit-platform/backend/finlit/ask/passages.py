@@ -137,6 +137,28 @@ def as_matrix(rows: Sequence[bytes]) -> np.ndarray:
     return m / n
 
 
+SIM_CHUNK = 2048             # rows turned into float32 at a time by cosine(): 2048 x 1024 x 4 bytes = 8 MB (one passage vector each)
+
+
+def cosine(rows: Sequence[bytes], qv: Any, dims: int = DIMS, chunk: int = SIM_CHUNK) -> np.ndarray:
+    """Cosine of each kept int8 vector with the unit-length question vector `qv`, `chunk` rows at a time. Pure: tested.
+
+    21 Dec 2026: as_matrix(rows) @ qv made the whole float32 matrix and two more of its size (the norm's square, the division): 60,000 passages
+    (DENSE_ROWS) took the website about 469 MB above what it held (measured), inside the app container's 500 MB limit, which the kernel enforces
+    by killing the website (its main process was killed at 466 and 482 MB on 20 Dec, 14:31 and 17:49 UTC; which request ran then was not recorded).
+    The same figures, a chunk at a
+    time: (m / |m|) . q = (m . q) / |m|, so the peak is one chunk (about 8 MB here) whatever the number of rows."""
+    q = np.asarray(qv, dtype=np.float32).reshape(-1)
+    out = np.empty(len(rows), dtype=np.float32)
+    for i in range(0, len(rows), chunk):
+        part = rows[i:i + chunk]
+        m = np.frombuffer(b"".join(part), dtype=np.int8).reshape(len(part), dims).astype(np.float32)
+        n = np.sqrt(np.einsum("ij,ij->i", m, m))
+        n[n == 0] = 1.0
+        out[i:i + len(part)] = (m @ q) / n
+    return out
+
+
 class EmbedError(RuntimeError):
     def __init__(self, status: int, text: str):
         super().__init__(f"embeddings answered {status}: {text[:200]}")
@@ -347,14 +369,25 @@ async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optio
     return [r["link"] for r in rows]
 
 
-def own_query_first() -> bool:
-    """Task #808 (B1b): the question-vector AI mode (task #794, finlit/ai_modes.py) is local or off, or outside AI is off. Before that switch is
-    deployed, never: Perplexity's vector stays whenever its key is set."""
+def _local(feature: str) -> bool:
     try:
         from .. import ai_modes
-    except ImportError:
+    except ImportError:                      # before task #794's switch is deployed: today's behaviour
         return False
-    return not ai_modes.outside("query_vector")
+    return not ai_modes.outside(feature)
+
+
+def own_query_first() -> bool:
+    """Task #808 (B1b): the question-vector AI mode (task #794, finlit/ai_modes.py) is local or off, or outside AI is off; task #809 (F4 part 3):
+    also when the passage-vector mode is, since Perplexity's question vector cannot search passages that only have our vectors. Before that
+    switch is deployed, never: Perplexity's vector stays whenever its key is set."""
+    return _local("query_vector") or _local("passage_vectors")
+
+
+def own_passages_only() -> bool:
+    """Task #809 (F4 part 3, NO-API.md row 5): the passage-vector AI mode is local or off: doc-index no longer sends passages to Perplexity; our own
+    vectors (job own-embed, B1) are the passages' meaning. Perplexity's stored vectors are kept as they are."""
+    return _local("passage_vectors")
 
 
 async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None, kinds: Optional[Sequence[str]] = None, since: Optional[Any] = None,
@@ -393,7 +426,7 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
             flt1, fargs1 = _filters(symbols, kinds, since, 1, until, links)
             rows = await conn.fetch(f"SELECT id, emb FROM doc_passages WHERE emb IS NOT NULL{flt1} ORDER BY filed DESC NULLS LAST LIMIT {DENSE_ROWS}", *fargs1)   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
             if rows:
-                sims = as_matrix([bytes(r["emb"]) for r in rows]) @ qv
+                sims = cosine([bytes(r["emb"]) for r in rows], qv)     # a chunk at a time (21 Dec 2026: the whole matrix took ~469 MB)
                 top = np.argsort(-sims)[:CANDIDATES]
                 dense = [rows[int(i)]["id"] for i in top]
         fused = fuse(kw, dense)
@@ -446,12 +479,21 @@ async def stats(store: Any) -> Dict[str, Any]:
     return {k: int(v or 0) for k, v in dict(r).items()}
 
 
+async def embedding_due(store: Any, key: str) -> bool:
+    """True when (with the key) a passage waits for Perplexity's meaning. Never in the passage-vector local mode (task #809: our vectors come from
+    own-embed, nothing is sent to Perplexity). Database only, milliseconds."""
+    if own_passages_only() or not key:
+        return False
+    async with store.pool.acquire() as conn:
+        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 FROM doc_passages WHERE {PENDING})"))   # nosec B608 - a constant
+
+
 async def has_work(store: Any, key: str) -> bool:
     """True when a kept document has no passages, or (with the key) a passage waits for its meaning. Database only, milliseconds."""
     async with store.pool.acquire() as conn:
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM document_pages WHERE passages_at IS NULL)"):
             return True
-        return bool(key) and bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 FROM doc_passages WHERE {PENDING})"))   # nosec B608 - a constant
+    return await embedding_due(store, key)
 
 
 @_ai_feature("passage_vectors")   # task #794 (F2): its outside AI calls follow this feature's mode
@@ -460,7 +502,12 @@ async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 400)
     started = time.monotonic()
     made = await index_missing(store, limit=limit, deadline=started + max_minutes * 60 * 0.4)
     left = max(1.0, max_minutes - (time.monotonic() - started) / 60)
-    emb = await embed_pending(store, key, max_minutes=left, max_docs=limit)
+    if own_passages_only():
+        # task #809 (F4 part 3): the passage-vector mode is local: the passages are cut (the keyword search's step) and their meaning comes
+        # from FinLit's own vectors (job own-embed); nothing is sent to Perplexity
+        emb: Dict[str, Any] = {"skipped": "the passage-vector AI mode is local: FinLit's own vectors (job own-embed) are the passages' meaning"}
+    else:
+        emb = await embed_pending(store, key, max_minutes=left, max_docs=limit)
     status = "partial" if emb.get("error") else "ok"     # the passages (keyword search) are the essential step; their meaning is the optional one
     return {"status": status, **({"reason": emb["error"]} if emb.get("error") else {}), "indexed": made, "embedded": emb, "totals": await stats(store),
             "seconds": round(time.monotonic() - started, 1)}
@@ -743,7 +790,18 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
         if asked:
             summary[mode] = {"asked": asked, "firstPct": round(100 * sum(v["first"] for v in rows_) / asked, 1),
                              f"within{k}Pct": round(100 * sum(v["within"] for v in rows_) / asked, 1)}
+    learn: Optional[Dict[str, Any]] = None       # task #844 (B2): FinLit Learn's pieces on their own question set, keywords and our vectors
+    try:
+        from ..learn import evaluate as learn_eval
+        left = 300.0 if deadline is None else max(0.0, min(300.0, deadline - time.monotonic()))
+        if left > 30:
+            async with store.pool.acquire() as conn:
+                learn = await learn_eval.measure(conn, enc, max_seconds=left)
+    except Exception as e:      # the Learn part never fails the filings' test
+        log.warning("retrieval test: the Learn pieces could not be measured", exc_info=True)
+        learn = {"error": f"{type(e).__name__}"}
     out: Dict[str, Any] = {"status": "ok" if tested else "partial", "summary": summary, "byKind": res, "questions": len(items), "tested": tested,
+                           **({"learn": learn} if learn is not None else {}),
                            "newQuestions": made, "errors": errors, "coverage": await stats(store), "seconds": round(time.monotonic() - started, 1),
                            "ownCoverage": (await ownvec.stats(store, enc.version)) if enc is not None else {"model": None, "reason": "the embedding model is not in this image"},
                            **({"stopped": stopped} if stopped else {})}
@@ -756,7 +814,10 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
                 out["previous"] = hist[-1]
             if summary:
                 from datetime import datetime, timezone
-                hist = (hist + [{"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tested": tested, "summary": summary}])[-HISTORY_RUNS:]
+                lsum = {w: {k: (learn.get(w) or {}).get(k) for k in ("sharePct", "firstPct", "wordsAvg")} for w in ("keywords", "meaning")
+                        if isinstance(learn, dict) and learn.get(w)}
+                hist = (hist + [{"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tested": tested, "summary": summary,
+                                 **({"learn": lsum} if lsum else {})}])[-HISTORY_RUNS:]
                 await _set_meta(conn, HISTORY_KEY, {"runs": hist})
     except Exception:
         log.warning("retrieval test: the history could not be kept", exc_info=True)

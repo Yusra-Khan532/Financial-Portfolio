@@ -201,7 +201,7 @@ export const AREAS = [
     "mf",
     "Mutual funds & ETFs",
     "Free",
-    "Filter 8,500+ funds and 350+ ETFs by cost, holdings and returns.",
+    "Filter 8,300+ fund plans and 350+ ETFs by cost, holdings and returns.",
     [
      "Mutual fund screener: type, category, fund house, size, cost and risk",
      "Returns and the worst fall for every scheme",
@@ -213,7 +213,7 @@ export const AREAS = [
     false,
     [
      [
-      "8,500+ funds",
+      "8,300+ fund plans",
       "And 350+ ETFs",
       "pie"
      ],
@@ -238,9 +238,9 @@ export const AREAS = [
     "mfs",
     "Mutual Fund Score",
     "MF + ETF",
-    "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 8,500+ funds.",
+    "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 1,200+ funds.",
     [
-     "A 0–100 score for 8,500+ funds, built from NAVs, costs and holdings",
+     "A 0–100 score for 1,200+ funds, built from NAVs, costs and holdings",
      "Four parts: performance, risk, cost and quality",
      "Category leaderboards and ready-made views"
     ],
@@ -251,7 +251,7 @@ export const AREAS = [
     [
      [
       "0–100 score",
-      "For 8,500+ funds",
+      "For 1,200+ funds",
       "gauge"
      ],
      [
@@ -1677,42 +1677,6 @@ export const AREAS = [
       "shield"
      ]
     ]
-   ],
-   [
-    "conn",
-    "Connect AI assistants",
-    "Gold",
-    "Bring FinLit data into the AI assistant you already use.",
-    [
-     "Company and fund data in the assistant you already use",
-     "Read-only: it cannot change an account, a watchlist or a portfolio"
-    ],
-    "From Gold",
-    "/mcp",
-    null,
-    false,
-    [
-     [
-      "Your assistant",
-      "The one you already use",
-      "plug"
-     ],
-     [
-      "Company data",
-      "Right in your chat",
-      "building"
-     ],
-     [
-      "Mutual fund data",
-      "Right in your chat",
-      "pie"
-     ],
-     [
-      "Read-only",
-      "Cannot change anything",
-      "shield"
-     ]
-    ]
    ]
   ]
  }
@@ -1976,8 +1940,8 @@ export const PLANS = {
     },
     {
      "n": "Mutual funds & ETFs",
-     "line": "Filter 8,500+ funds and 350+ ETFs by returns, risk, cost and holdings.",
-     "k": "8,500+ funds and 350+ ETFs · Returns, risk, cost, holdings",
+     "line": "Filter 8,300+ fund plans and 350+ ETFs by returns, risk, cost and holdings.",
+     "k": "8,300+ fund plans and 350+ ETFs · Returns, risk, cost, holdings",
      "added": null,
      "usp": false,
      "v": [
@@ -2020,8 +1984,8 @@ export const PLANS = {
     },
     {
      "n": "Mutual Fund Score",
-     "line": "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 8,500+ funds.",
-     "k": "0–100 score · 4 pillars · 8,500+ funds",
+     "line": "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 1,200+ funds.",
+     "k": "0–100 score · 4 pillars · 1,200+ funds",
      "added": null,
      "usp": true,
      "v": [
@@ -2926,23 +2890,6 @@ export const PLANS = {
      ],
      "ao": "",
      "subs": []
-    },
-    {
-     "n": "Connect AI assistants",
-     "line": "Bring FinLit data into the AI assistant you already use.",
-     "k": "FinLit data · In your AI assistant",
-     "added": null,
-     "usp": false,
-     "v": [
-      "N",
-      "N",
-      "N",
-      "Y",
-      "Y",
-      "N"
-     ],
-     "ao": "",
-     "subs": []
     }
    ]
   }
@@ -3011,7 +2958,6 @@ export const CLIPS = {
  "Insights & blog": "/landing/golive/clips/insights-blog.mp4",
  "Discussion forums": "/landing/golive/clips/discussion-forums.mp4",
  "Browser extension": "/landing/golive/clips/browser-extension.mp4",
- "Connect AI assistants": "/landing/golive/clips/connect-ai-assistants.mp4",
  "Query builder & baskets": "/landing/golive/clips/query-builder.mp4",
  "All my investments": "/landing/golive/clips/all-my-investments.mp4",
  "Equity portfolio": "/landing/golive/clips/equity-portfolio.mp4",

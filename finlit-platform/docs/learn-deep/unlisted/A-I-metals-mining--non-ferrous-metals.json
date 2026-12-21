@@ -1,0 +1,632 @@
+{
+ "doc_id": "A-I-metals-mining--non-ferrous-metals",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "jal",
+   "name": "Jindal Aluminium Limited",
+   "cin": null,
+   "basic_industry": "Aluminium",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Promoted by Mr. Sitaram Jindal",
+   "what": "Makes aluminium extruded profiles used in construction, electrical, automobiles and general engineering, and, since 2012, aluminium rolled products at its rolling mill division at Dabaspet, Bangalore; incorporated in 1968, it also owns wind and solar power projects in Karnataka and Andhra Pradesh and an extrusion plant in Bhiwadi, Rajasthan.",
+   "aliases": [
+    "Jindal Aluminium",
+    "JAL"
+   ],
+   "site": null
+  },
+  {
+   "key": "mpipl",
+   "name": "MMTC - Pamp India Private Limited",
+   "cin": null,
+   "basic_industry": "Precious Metals",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Joint venture of PAMP Ventures SA (72.65%, part of the MKS PAMP Group) and the listed MMTC Limited (26.00%)",
+   "what": "The largest refiner of gold and silver in India, with a refinery in Haryana that can process 300 tonnes of gold and 600 tonnes of silver a year and mint 25 lakh coins a year; the only refiner in India with the London Bullion Market Association's 'Good Delivery' accreditation for gold and silver.",
+   "aliases": [
+    "MMTC-PAMP",
+    "MMTC PAMP",
+    "MMTC - Pamp India",
+    "MPIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "balco",
+   "name": "Bharat Aluminium Company Limited",
+   "cin": null,
+   "basic_industry": "Aluminium",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Vedanta Aluminium Metal Limited (listed), 51.00%",
+   "what": "An aluminium smelter at Korba, 51% held by the listed Vedanta Aluminium Metal, which consolidates it in full; its results are inside Vedanta Aluminium Metal's results and are never added to them.",
+   "aliases": [
+    "BALCO",
+    "Bharat Aluminium"
+   ],
+   "site": null
+  },
+  {
+   "key": "novelis",
+   "name": "Novelis Inc",
+   "cin": null,
+   "basic_industry": "Aluminium",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "foreign_owned"
+   ],
+   "parent": "Hindalco Industries Limited (listed), 100% step-down subsidiary",
+   "what": "Hindalco's 100% step-down subsidiary, acquired in May 2007, which supplies aluminium sheets and foils to the auto and transportation, beverage and food packaging, construction and industrial, and printing industries; mainly a conversion business, its results are inside Hindalco's consolidated results.",
+   "aliases": [
+    "Novelis"
+   ],
+   "site": null
+  },
+  {
+   "key": "uail",
+   "name": "Utkal Alumina International Ltd",
+   "cin": null,
+   "basic_industry": "Aluminium",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Hindalco Industries Limited (listed)",
+   "what": "An alumina company that Crisil Ratings fully consolidates with Hindalco; its results are inside Hindalco's consolidated results.",
+   "aliases": [
+    "Utkal Alumina",
+    "UAIL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "jal",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (Key financial indicators) (read 21 Dec 2026 12:58 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 4738.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=135450",
+   "page": 3,
+   "quote": "Operating income 4,892.5 4,738.3 4,119.9"
+  },
+  {
+   "company": "jal",
+   "measure": "revenue_prev",
+   "label": "Operating income, consolidated, a year earlier (Key financial indicators) (read 21 Dec 2026 12:58 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 4892.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=135450",
+   "page": 3,
+   "quote": "Operating income 4,892.5 4,738.3 4,119.9"
+  },
+  {
+   "company": "jal",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Key financial indicators) (read 21 Dec 2026 12:58 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 325.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=135450",
+   "page": 3,
+   "quote": "PAT 465.5 325.4 458.5"
+  },
+  {
+   "company": "jal",
+   "measure": "net_profit_prev",
+   "label": "Profit after tax, consolidated, a year earlier (Key financial indicators) (read 21 Dec 2026 12:58 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 465.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=135450",
+   "page": 3,
+   "quote": "PAT 465.5 325.4 458.5"
+  },
+  {
+   "company": "jal",
+   "measure": "op_margin",
+   "label": "Operating profit (OPBDIT) as a share of operating income (read 21 Dec 2026 12:58 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 14.0,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=135450",
+   "page": 3,
+   "quote": "OPBDIT/OI 15.8% 14.0% 12.4%"
+  },
+  {
+   "company": "jal",
+   "measure": "capacity_extrusion",
+   "label": "Extrusion capacity in India (about) (read 21 Dec 2026 12:58 IST)",
+   "period": "As on 28 May 2025",
+   "period_end": "2025-05-28",
+   "value": 125000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=135450",
+   "page": 2,
+   "quote": "As the company has a large capacity (~1,25,000 MTPA) in the extrusion segment in India"
+  },
+  {
+   "company": "jal",
+   "measure": "renewable_capacity",
+   "label": "Wind and solar power capacity, Karnataka and Andhra Pradesh (read 21 Dec 2026 12:58 IST)",
+   "period": "As on 28 May 2025",
+   "period_end": "2025-05-28",
+   "value": 80.84,
+   "unit": "MW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=135450",
+   "page": 3,
+   "quote": "with an aggregate capacity of 80.84 MW"
+  },
+  {
+   "company": "jal",
+   "measure": "aluminium_share_of_raw_material",
+   "label": "Aluminium's share of its total raw material costs (about) (read 21 Dec 2026 12:58 IST)",
+   "period": "As on 28 May 2025",
+   "period_end": "2025-05-28",
+   "value": 90,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=135450",
+   "page": 2,
+   "quote": "Aluminium accounts for ~90% of JAL’s total raw material costs."
+  },
+  {
+   "company": "jal",
+   "measure": "capacity_utilisation",
+   "label": "Capacity utilisation, extrusion and rolling mill segments (more than) (read 21 Dec 2026 12:58 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 95,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=135450",
+   "page": 2,
+   "quote": "more than 95% capacity utilisation in both the extrusion and the RMD segments in FY2025"
+  },
+  {
+   "company": "mpipl",
+   "measure": "revenue",
+   "label": "Operating income, consolidated (Key financial indicators, audited) (read 21 Dec 2026 13:00 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 80237.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 4,
+   "quote": "Operating income 37,870.1 37,365.8 80,231.6 37,868.4 37,358.5 80,237.6"
+  },
+  {
+   "company": "mpipl",
+   "measure": "revenue_prev",
+   "label": "Operating income, consolidated, a year earlier (Key financial indicators, audited) (read 21 Dec 2026 13:00 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 37358.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 4,
+   "quote": "Operating income 37,870.1 37,365.8 80,231.6 37,868.4 37,358.5 80,237.6"
+  },
+  {
+   "company": "mpipl",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated (Key financial indicators, audited) (read 21 Dec 2026 13:00 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 667.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 4,
+   "quote": "PAT 476.8 65.8 674.3 464.4 107.2 667.6"
+  },
+  {
+   "company": "mpipl",
+   "measure": "net_profit_prev",
+   "label": "Profit after tax, consolidated, a year earlier (Key financial indicators, audited) (read 21 Dec 2026 13:00 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 107.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 4,
+   "quote": "PAT 476.8 65.8 674.3 464.4 107.2 667.6"
+  },
+  {
+   "company": "mpipl",
+   "measure": "op_margin",
+   "label": "Operating profit margin, consolidated (read 21 Dec 2026 13:00 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 1,
+   "quote": "rose to 1.2% in FY2026 from 0.8% in FY2025"
+  },
+  {
+   "company": "mpipl",
+   "measure": "gold_capacity",
+   "label": "Gold refining capacity (read 21 Dec 2026 13:00 IST)",
+   "period": "As on 28 Jul 2026",
+   "period_end": "2026-07-28",
+   "value": 300,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 4,
+   "quote": "with a capacity to process 300 metric tonnes per year of gold, 600 metric tonnes per year of silver"
+  },
+  {
+   "company": "mpipl",
+   "measure": "silver_capacity",
+   "label": "Silver refining capacity (read 21 Dec 2026 13:00 IST)",
+   "period": "As on 28 Jul 2026",
+   "period_end": "2026-07-28",
+   "value": 600,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 4,
+   "quote": "with a capacity to process 300 metric tonnes per year of gold, 600 metric tonnes per year of silver"
+  },
+  {
+   "company": "mpipl",
+   "measure": "share_of_gold_imports",
+   "label": "Its gold output as a share of all gold imported into India (around) (read 21 Dec 2026 13:00 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 10,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 2,
+   "quote": "accounting for around 10% of total gold imported into the country"
+  },
+  {
+   "company": "mpipl",
+   "measure": "gold_volume_growth",
+   "label": "Growth in gold sales volume on a year earlier (read 21 Dec 2026 13:00 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 40,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 1,
+   "quote": "sales volume of gold and silver increased by 40% and 73%, respectively"
+  },
+  {
+   "company": "mpipl",
+   "measure": "silver_volume_growth",
+   "label": "Growth in silver sales volume on a year earlier (read 21 Dec 2026 13:00 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 73,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 1,
+   "quote": "sales volume of gold and silver increased by 40% and 73%, respectively"
+  },
+  {
+   "company": "mpipl",
+   "measure": "duty_differential",
+   "label": "Import duty differential between refined gold and gold dore, its main source of profit (read 21 Dec 2026 13:00 IST)",
+   "period": "As on 28 Jul 2026",
+   "period_end": "2026-07-28",
+   "value": 65,
+   "unit": "basis points",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144567",
+   "page": 3,
+   "quote": "the duty differential between import of refined gold and gold dore (currently at 65 basis points)"
+  },
+  {
+   "company": "balco",
+   "measure": "smelter_capacity_added",
+   "label": "Smelting capacity added in September 2025 (read 21 Dec 2026 12:59 IST)",
+   "period": "Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 0.435,
+   "unit": "million tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=143278",
+   "page": 2,
+   "quote": "the BALCO smelting capacity has been enhanced by 0.435 million tonnes per annum (mtpa) in September 2025"
+  },
+  {
+   "company": "balco",
+   "measure": "parent_stake",
+   "label": "Vedanta Aluminium Metal's shareholding (read 21 Dec 2026 12:59 IST)",
+   "period": "As on 27 May 2026",
+   "period_end": "2026-05-27",
+   "value": 51.0,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?Id=143278",
+   "page": 8,
+   "quote": "Bharat Aluminium Company Limited 51.00% Full consolidation"
+  },
+  {
+   "company": "novelis",
+   "measure": "acquisition_cost",
+   "label": "Amount Hindalco paid to acquire Novelis in May 2007 (read 21 Dec 2026 13:01 IST)",
+   "period": "May 2007",
+   "period_end": "2007-05-31",
+   "value": 6,
+   "unit": "US$ billion",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HindalcoIndustriesLimited_April%2002_%202026_RR_392071.html",
+   "page": null,
+   "quote": "Novelis, a 100% step-down subsidiary of Hindalco, was acquired in May 2007, for $ 6 billion."
+  },
+  {
+   "company": "novelis",
+   "measure": "plants_aleris",
+   "label": "Plants of Aleris, Novelis' wholly owned subsidiary, across North America, Europe and Asia (read 21 Dec 2026 13:01 IST)",
+   "period": "As on 2 Apr 2026",
+   "period_end": "2026-04-02",
+   "value": 13,
+   "unit": "plants",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HindalcoIndustriesLimited_April%2002_%202026_RR_392071.html",
+   "page": null,
+   "quote": "It manufactures aluminium-rolled products and has 13 plants across North America, Europe and Asia"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "bauxite_production",
+   "label": "Bauxite produced in India (Indian Bureau of Mines, MSMP) (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 25957,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Bauxite at 25957 thousand tonnes during 2025-26 registered an increase of 4.9% only over the previous year."
+  },
+  {
+   "measure": "bauxite_growth",
+   "label": "Growth in bauxite production on the previous year (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 4.9,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Bauxite at 25957 thousand tonnes during 2025-26 registered an increase of 4.9% only over the previous year."
+  },
+  {
+   "measure": "bauxite_private_share",
+   "label": "Private sector's share of bauxite production (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 57,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The share of public sector in the total production was 43% while 57% were contributed by private sector."
+  },
+  {
+   "measure": "bauxite_odisha_share",
+   "label": "Odisha's share of bauxite production (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 71.1,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "Odisha with 71.1% contribution was the leading producer of bauxite"
+  },
+  {
+   "measure": "copper_ore_production",
+   "label": "Copper ore produced in India (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3663,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Copper Ore at 3663 thousand tonnes in 2025-26 registered an increase of 3% as compared to the previous year."
+  },
+  {
+   "measure": "copper_ore_growth",
+   "label": "Growth in copper ore production on the previous year (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Copper Ore at 3663 thousand tonnes in 2025-26 registered an increase of 3% as compared to the previous year."
+  },
+  {
+   "measure": "copper_ore_mines",
+   "label": "Reporting mines of copper ore (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8,
+   "unit": "mines",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "There were 8 reporting mines of Copper Ore in 2025-26."
+  },
+  {
+   "measure": "copper_conc_production",
+   "label": "Copper concentrates produced in India (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 121,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Copper Concentrates at 121 thousand tonnes registered an increase of 15.4% over the previous year."
+  },
+  {
+   "measure": "copper_conc_growth",
+   "label": "Growth in copper concentrate production on the previous year (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 15.4,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Copper Concentrates at 121 thousand tonnes registered an increase of 15.4% over the previous year."
+  },
+  {
+   "measure": "lead_zinc_ore_production",
+   "label": "Lead and zinc ore produced in India (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 16613,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Lead & Zinc Ore at 16613 thousand tonne in 2025-26 increased by 1.7% as compared to that in the previous year."
+  },
+  {
+   "measure": "lead_zinc_ore_growth",
+   "label": "Growth in lead and zinc ore production on the previous year (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1.7,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "The production of Lead & Zinc Ore at 16613 thousand tonne in 2025-26 increased by 1.7% as compared to that in the previous year."
+  },
+  {
+   "measure": "lead_zinc_mines",
+   "label": "Private sector mines reporting lead and zinc ore (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 10,
+   "unit": "mines",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 14,
+   "quote": "increased by 1.7% as compared to that in the previous year. There were 10 mines"
+  },
+  {
+   "measure": "lead_conc_growth",
+   "label": "Change in lead concentrate production on the previous year (a fall) (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": -9.3,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 15,
+   "quote": "During the year, the production of Lead Concentrate declined by 9.3%, whereas the production of Zinc Concentrate registered an increase of 5.0%."
+  },
+  {
+   "measure": "zinc_conc_growth",
+   "label": "Growth in zinc concentrate production on the previous year (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 5.0,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 15,
+   "quote": "During the year, the production of Lead Concentrate declined by 9.3%, whereas the production of Zinc Concentrate registered an increase of 5.0%."
+  },
+  {
+   "measure": "zinc_conc_production",
+   "label": "Zinc concentrate produced in India (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1807163.436,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 24,
+   "quote": "Zinc Conc. t 191193.550 2,76,45,938 152931.676 2,32,80,938 1807163.436 24,98,46,135 1721520.752 10,00,86,962"
+  },
+  {
+   "measure": "zinc_conc_production_prev",
+   "label": "Zinc concentrate produced in India, a year earlier (read 21 Dec 2026 12:58 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1721520.752,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 24,
+   "quote": "Zinc Conc. t 191193.550 2,76,45,938 152931.676 2,32,80,938 1807163.436 24,98,46,135 1721520.752 10,00,86,962"
+  },
+  {
+   "measure": "silver_production",
+   "label": "Silver produced in India (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 632619.816,
+   "unit": "kg",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 24,
+   "quote": "Silver Kg 67973.486 1,61,26,143 55214.526 1,33,27,258 632619.816 9,91,31,614 664507.053 5,46,58,403"
+  },
+  {
+   "measure": "silver_production_prev",
+   "label": "Silver produced in India, a year earlier (read 21 Dec 2026 12:58 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 664507.053,
+   "unit": "kg",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 24,
+   "quote": "Silver Kg 67973.486 1,61,26,143 55214.526 1,33,27,258 632619.816 9,91,31,614 664507.053 5,46,58,403"
+  },
+  {
+   "measure": "mineral_value",
+   "label": "Value of mineral production (excluding atomic, fuel and minor minerals) (read 21 Dec 2026 12:58 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 188927,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 13,
+   "quote": "the total value of mineral production (excluding atomic, fuel and minor minerals) in the country was at Rs 188927 crore indicating an increase of 26.2% over the previous year."
+  }
+ ]
+}

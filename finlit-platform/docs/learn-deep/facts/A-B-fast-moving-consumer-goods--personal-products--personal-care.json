@@ -1,0 +1,3944 @@
+{
+ "doc_id": "A-B-fast-moving-consumer-goods--personal-products--personal-care",
+ "industry": "Personal Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:56:31+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Personal Care",
+  "column": "basic_industry",
+  "value": "Personal Care",
+  "industry": "Personal Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Personal%20Care answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-fast-moving-consumer-goods--personal-products--personal-care",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "cavinkare",
+    "name": "CavinKare",
+    "cin": null,
+    "basic_industry": "Personal Care",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "An FMCG maker incorporated in 1990 by C K Ranganathan; Crisil Ratings says personal care is about 70% of its revenue, with shampoos (Chik, Meera, Nyle), hair wash products, coconut oil, fairness creams (Fairever), deodorants and talcs (Spinz) and hair colour (Indica, Raaga), beside dairy (Cavin), foods, snacks and fruit drinks (Maa).",
+    "aliases": [
+     "CavinKare Private Limited",
+     "CavinKare Pvt Ltd",
+     "CKPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "nobel_hygiene",
+    "name": "Nobel Hygiene",
+    "cin": "U24239MH2001PLC335529",
+    "basic_industry": "Personal Care",
+    "ownership": [
+     "private",
+     "ipo_candidate"
+    ],
+    "parent": null,
+    "what": "A maker of adult and baby absorbent hygiene products (diapers) under the brands Friends, Teddyy, B-Fit, Snuggy and RIO, with wet wipes, bed bath towels and sanitary napkins; promoted by Kamal Kumar Johari and family, it filed a draft red herring prospectus with SEBI dated 20 Aug 2026 (formerly Nobel Hygiene Private Limited).",
+    "aliases": [
+     "Nobel Hygiene Limited",
+     "Nobel Hygiene Private Limited",
+     "NHPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "rsh_global",
+    "name": "RSH Global",
+    "cin": null,
+    "basic_industry": "Personal Care",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A maker of skincare and personal care products, incorporated in 2005 as Ratnasagar Herbals, selling under Joy in India, Karis abroad and Orimii online, with one plant in Kolkata and three in Himachal Pradesh (Crisil Ratings).",
+    "aliases": [
+     "RSH Global Private Limited",
+     "RSH Global Pvt Ltd",
+     "RSHGPL",
+     "Ratnasagar Herbals Pvt Ltd"
+    ],
+    "site": null
+   },
+   {
+    "key": "beauty_garage",
+    "name": "Beauty Garage",
+    "cin": null,
+    "basic_industry": "Personal Care",
+    "ownership": [
+     "private",
+     "ipo_candidate"
+    ],
+    "parent": null,
+    "what": "A premium, salon-grade haircare brand (shampoo, conditioner, styling, scalp care and hair treatments) sold to salons, beauty professionals and retail buyers; the brand began in 2019 and the company was incorporated in 2021; it filed a draft red herring prospectus with SEBI dated 28 Jul 2026.",
+    "aliases": [
+     "Beauty Garage Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "nykaa_kk_beauty",
+    "name": "Nykaa-KK Beauty",
+    "cin": null,
+    "basic_industry": "Personal Care",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "FSN E-Commerce Ventures Ltd (51%), listed; FinLit places it in Retailing, outside this sub-industry",
+    "what": "A maker of high-end make-up under the brand Kay Beauty, incorporated in 2018; FSN E-Commerce Ventures (Nykaa) owns 51% and most of the rest is held by Katrina Kaif (Crisil Ratings).",
+    "aliases": [
+     "Nykaa-KK Beauty Private Limited",
+     "Nykaa-KK",
+     "Kay Beauty"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "cavinkare",
+    "measure": "revenue",
+    "label": "Revenue, consolidated (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1911,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "CKPL’s revenues increased by 10% to Rs.1911 crore in fiscal 2025 from Rs.1766 crore in fiscal 2024"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "revenue",
+    "label": "Revenue, consolidated (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1766,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "CKPL’s revenues increased by 10% to Rs.1911 crore in fiscal 2025 from Rs.1766 crore in fiscal 2024"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 185,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "driven profit after tax of Rs.185 crore during the fiscal 2025"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "op_margin",
+    "label": "Operating margin, consolidated (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 11,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "Operating margin of CKPL on consolidated basis improved to 11% in fiscal 2025 as compared to 7% in fiscal 2024"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "op_margin",
+    "label": "Operating margin, consolidated (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "Operating margin of CKPL on consolidated basis improved to 11% in fiscal 2025 as compared to 7% in fiscal 2024"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "personal_care_share",
+    "label": "Personal care share of revenue, about (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 70,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "PC segment (~70% of revenues) grew by 5%"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "personal_care_growth",
+    "label": "Personal care revenue growth (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "PC segment (~70% of revenues) grew by 5%"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "segment_margin",
+    "label": "Personal care segment operating margin, around (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "as on 17 Oct 2025",
+    "period_end": "2025-10-17",
+    "value": 25,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "The operating profitability of this segment has been strong around 25%"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "advertising_share",
+    "label": "Advertising and sales promotion, share of revenue (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 14,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "increased its advertising and sales promotion expenses from 12% in fiscal 2024 to 14% in fiscal 2025"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "advertising_share",
+    "label": "Advertising and sales promotion, share of revenue (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 12,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "increased its advertising and sales promotion expenses from 12% in fiscal 2024 to 14% in fiscal 2025"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "input_share",
+    "label": "Palm stearin, share of raw material requirement (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "as on 17 Oct 2025",
+    "period_end": "2025-10-17",
+    "value": 60,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "sensitive to the prices of palm stearin, which accounts for 60% of the raw material requirement"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "regional_share",
+    "label": "Four southern states, share of personal care revenue, about (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 70,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "Tamil Nadu, Karnataka, Andhra Pradesh and Telangana, which accounted for ~70% of the PC segment revenue"
+   },
+   {
+    "company": "cavinkare",
+    "measure": "debt",
+    "label": "Overall debt (Crisil Ratings, 17 Oct 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "as on 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 106,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CavinKarePrivateLimited_October%2017_%202025_RR_378437.html",
+    "page": null,
+    "quote": "The company’s overall debt was at Rs.106 crore as of March 31, 2025"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "revenue",
+    "label": "Revenue from operations, restated consolidated (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 8467.5,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 38,
+    "quote": "Revenue from operations (₹ million) 8,467.50 7,391.46 7,285.43"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "revenue",
+    "label": "Revenue from operations, restated consolidated (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 7391.46,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 38,
+    "quote": "Revenue from operations (₹ million) 8,467.50 7,391.46 7,285.43"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "revenue",
+    "label": "Revenue from operations, restated consolidated (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 7285.43,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 38,
+    "quote": "Revenue from operations (₹ million) 8,467.50 7,391.46 7,285.43"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "net_profit",
+    "label": "Restated profit for the year, consolidated (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 189.09,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 38,
+    "quote": "Restated profit/(loss) for the year (₹ million) 189.09 2.28 (390.14)"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "net_profit",
+    "label": "Restated profit for the year, consolidated (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2.28,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 38,
+    "quote": "Restated profit/(loss) for the year (₹ million) 189.09 2.28 (390.14)"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "net_profit",
+    "label": "Restated profit for the year, consolidated (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": -390.14,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 38,
+    "quote": "Restated profit/(loss) for the year (₹ million) 189.09 2.28 (390.14)"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 10.01,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "EBITDA margin (14) % 10.01 8.87 2.87"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "volume_growth",
+    "label": "Volume growth, units of absorbent hygiene products sold (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 18.57,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "Volume growth (3) % 18.57 8.00 10.00"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "adult_share",
+    "label": "Adult absorbent hygiene, share of revenue (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 49.25,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "Adult absorbent hygiene (4) % 49.25 47.77 46.02"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "baby_share",
+    "label": "Baby absorbent hygiene, share of revenue (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 45.32,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "Baby absorbent hygiene (5) % 45.32 47.63 48.73"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "online_share",
+    "label": "Online channel, share of revenue (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 30.68,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "Online channel (8) % 30.68 25.45 16.97"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "online_share",
+    "label": "Online channel, share of revenue (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 16.97,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "Online channel (8) % 30.68 25.45 16.97"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "product_margin",
+    "label": "Product margin (revenue less materials, as a share of revenue) (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 44.43,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "Product margin (12) % 44.43 42.13 39.76"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "working_capital_days",
+    "label": "Trade working capital days (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 22,
+    "unit": "days",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "Trade working capital days (17) days 22 23 28"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "net_debt_to_ebitda",
+    "label": "Net debt, including lease liabilities, to EBITDA (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 1.25,
+    "unit": "times",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "Net debt (including Lease Liabilities)/ Times 1.25 3.16 18.54"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "cash_conversion",
+    "label": "Cash conversion (operating cash flow against EBITDA, as the company defines it) (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 82.41,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 166,
+    "quote": "Cash conversion (19) % 82.41 41.82 262.58"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "teddyy_revenue",
+    "label": "Revenue of the Teddyy brand (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 3355.8,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 28,
+    "quote": "Teddyy 3,355.80 39.63% 2,827.94 38.26% 2,613.48 35.87%"
+   },
+   {
+    "company": "nobel_hygiene",
+    "measure": "friends_revenue",
+    "label": "Revenue of the Friends brand (draft red herring prospectus, 20 Aug 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 3205.05,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787650339639.pdf",
+    "page": 28,
+    "quote": "Friends 3,205.05 37.85% 2,783.14 37.65% 2,726.28 37.42%"
+   },
+   {
+    "company": "rsh_global",
+    "measure": "revenue",
+    "label": "Operating income (Crisil Ratings, 31 Dec 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 698.98,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSHGlobalPrivateLimited_December%2031_%202025_RR_385477.html",
+    "page": null,
+    "quote": "Operating income Rs crore 698.98 557.71"
+   },
+   {
+    "company": "rsh_global",
+    "measure": "revenue",
+    "label": "Operating income (Crisil Ratings, 31 Dec 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 557.71,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSHGlobalPrivateLimited_December%2031_%202025_RR_385477.html",
+    "page": null,
+    "quote": "Operating income Rs crore 698.98 557.71"
+   },
+   {
+    "company": "rsh_global",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (Crisil Ratings, 31 Dec 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 43.82,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSHGlobalPrivateLimited_December%2031_%202025_RR_385477.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 43.82 30.93"
+   },
+   {
+    "company": "rsh_global",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (Crisil Ratings, 31 Dec 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 30.93,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSHGlobalPrivateLimited_December%2031_%202025_RR_385477.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 43.82 30.93"
+   },
+   {
+    "company": "rsh_global",
+    "measure": "input_share",
+    "label": "Crude-oil-linked share of raw material costs, nearly (Crisil Ratings, 31 Dec 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "as on 31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 70,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSHGlobalPrivateLimited_December%2031_%202025_RR_385477.html",
+    "page": null,
+    "quote": "nearly 70% of the raw material costs is linked to crude oil derivatives such as mineral oil and packaging materials"
+   },
+   {
+    "company": "rsh_global",
+    "measure": "capacity",
+    "label": "Installed capacity, four plants (Crisil Ratings, 31 Dec 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "as on 31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 24660,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSHGlobalPrivateLimited_December%2031_%202025_RR_385477.html",
+    "page": null,
+    "quote": "total installed capacity of around 24,660 tonne per annum"
+   },
+   {
+    "company": "rsh_global",
+    "measure": "distributors",
+    "label": "Active distributors (Crisil Ratings, 31 Dec 2025) (read 21 Dec 2026 13:53 IST)",
+    "period": "as on 31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 584,
+    "unit": "distributors",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RSHGlobalPrivateLimited_December%2031_%202025_RR_385477.html",
+    "page": null,
+    "quote": "network of around 584 active distributors"
+   },
+   {
+    "company": "beauty_garage",
+    "measure": "revenue",
+    "label": "Revenue from operations, restated (abridged prospectus with the draft red herring prospectus of 28 Jul 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 969.28,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/BEAUTY%20GARAGE%20LIMITED%20-%20AP_p.pdf",
+    "page": 10,
+    "quote": "Revenue from Operations2 969.28 602.10 510.19"
+   },
+   {
+    "company": "beauty_garage",
+    "measure": "revenue",
+    "label": "Revenue from operations, restated (abridged prospectus with the draft red herring prospectus of 28 Jul 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 602.1,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/BEAUTY%20GARAGE%20LIMITED%20-%20AP_p.pdf",
+    "page": 10,
+    "quote": "Revenue from Operations2 969.28 602.10 510.19"
+   },
+   {
+    "company": "beauty_garage",
+    "measure": "net_profit",
+    "label": "Profit after tax, restated (abridged prospectus with the draft red herring prospectus of 28 Jul 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 316.2,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/BEAUTY%20GARAGE%20LIMITED%20-%20AP_p.pdf",
+    "page": 10,
+    "quote": "Profit/(loss) after tax for the period 316.20 127.12 88.22"
+   },
+   {
+    "company": "beauty_garage",
+    "measure": "net_profit",
+    "label": "Profit after tax, restated (abridged prospectus with the draft red herring prospectus of 28 Jul 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 127.12,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/BEAUTY%20GARAGE%20LIMITED%20-%20AP_p.pdf",
+    "page": 10,
+    "quote": "Profit/(loss) after tax for the period 316.20 127.12 88.22"
+   },
+   {
+    "company": "beauty_garage",
+    "measure": "gross_margin",
+    "label": "Gross profit margin (abridged prospectus with the draft red herring prospectus of 28 Jul 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 73.38,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/BEAUTY%20GARAGE%20LIMITED%20-%20AP_p.pdf",
+    "page": 11,
+    "quote": "Gross Profit Margin (4) % 73.38% 72.89% 70.79%"
+   },
+   {
+    "company": "beauty_garage",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin (abridged prospectus with the draft red herring prospectus of 28 Jul 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 43.33,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/BEAUTY%20GARAGE%20LIMITED%20-%20AP_p.pdf",
+    "page": 11,
+    "quote": "EBITDA margin (7) % 43.33% 33.16% 27.69%"
+   },
+   {
+    "company": "beauty_garage",
+    "measure": "online_share",
+    "label": "Online channels, share of revenue (abridged prospectus with the draft red herring prospectus of 28 Jul 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 17.89,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/BEAUTY%20GARAGE%20LIMITED%20-%20AP_p.pdf",
+    "page": 10,
+    "quote": "Percentage of revenue from % 17.89% 11.62% 7.85% online to total revenue(18)"
+   },
+   {
+    "company": "beauty_garage",
+    "measure": "salons_billed",
+    "label": "Salons billed (offline) (abridged prospectus with the draft red herring prospectus of 28 Jul 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 6847,
+    "unit": "salons",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/BEAUTY%20GARAGE%20LIMITED%20-%20AP_p.pdf",
+    "page": 11,
+    "quote": "No. of Salons Billed (Offline) Number 6,847 6,549 4,594"
+   },
+   {
+    "company": "beauty_garage",
+    "measure": "promotion_share",
+    "label": "Business promotion as a share of sales (abridged prospectus with the draft red herring prospectus of 28 Jul 2026) (read 21 Dec 2026 13:56 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 5.84,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/BEAUTY%20GARAGE%20LIMITED%20-%20AP_p.pdf",
+    "page": 11,
+    "quote": "Business Promotion as % of % 5.84% 5.85% 7.02%"
+   },
+   {
+    "company": "nykaa_kk_beauty",
+    "measure": "revenue",
+    "label": "Operating income, standalone (Crisil Ratings, 7 May 2026) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 131.76,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Nykaa_KKBeautyPrivateLimited_May%2007_%202026_RR_389084.html",
+    "page": null,
+    "quote": "Operating income Rs crore 131.76 88.24"
+   },
+   {
+    "company": "nykaa_kk_beauty",
+    "measure": "revenue",
+    "label": "Operating income, standalone (Crisil Ratings, 7 May 2026) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 88.24,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Nykaa_KKBeautyPrivateLimited_May%2007_%202026_RR_389084.html",
+    "page": null,
+    "quote": "Operating income Rs crore 131.76 88.24"
+   },
+   {
+    "company": "nykaa_kk_beauty",
+    "measure": "net_profit",
+    "label": "Reported profit after tax, standalone (Crisil Ratings, 7 May 2026) (read 21 Dec 2026 13:53 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 10.98,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Nykaa_KKBeautyPrivateLimited_May%2007_%202026_RR_389084.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 10.98 11.31"
+   },
+   {
+    "company": "nykaa_kk_beauty",
+    "measure": "revenue",
+    "label": "Revenue, more than (Crisil Ratings, 7 May 2026) (read 21 Dec 2026 13:53 IST)",
+    "period": "Apr–Dec 2025 (9M FY2026)",
+    "period_end": "2025-12-31",
+    "value": 151,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Nykaa_KKBeautyPrivateLimited_May%2007_%202026_RR_389084.html",
+    "page": null,
+    "quote": "In the first nine months of fiscal 2026, the company has already achieved revenue of more than Rs 151 crore"
+   },
+   {
+    "company": "nykaa_kk_beauty",
+    "measure": "parent_holding",
+    "label": "Share held by FSN E-Commerce Ventures (Crisil Ratings, 7 May 2026) (read 21 Dec 2026 13:53 IST)",
+    "period": "as on 7 May 2026",
+    "period_end": "2026-05-07",
+    "value": 51,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/Nykaa_KKBeautyPrivateLimited_May%2007_%202026_RR_389084.html",
+    "page": null,
+    "quote": "Nykaa-KK is a 51% subsidiary of FSN"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 23,
+  "companies_100cr_plus": 16,
+  "total_value_cr": 357866,
+  "total_value_text": "3,57,866",
+  "top5_share_pct": 80.9,
+  "top10_share_pct": 99.2,
+  "median_pe": 34.3,
+  "median_pb": 8.7,
+  "median_roe": 26.7,
+  "median_roce": 30.4,
+  "median_operating_margin": 20.5,
+  "median_sales_cagr": 7.9,
+  "median_profit_cagr": 8.4,
+  "median_return_1y": -17.9,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 34.8,
+  "with_pe_ttm": 10,
+  "rose_1y": 4,
+  "fell_1y": 9,
+  "with_return_1y": 13,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 14,
+  "pe_stored_differs": [
+   {
+    "symbol": "CUPID",
+    "pe_stored": 342.1,
+    "pe_ttm": 350.45,
+    "differs_pct": -2.4
+   },
+   {
+    "symbol": "HONASA",
+    "pe_stored": 64.29,
+    "pe_ttm": 65.99,
+    "differs_pct": -2.6
+   },
+   {
+    "symbol": "531412",
+    "pe_stored": 68.18,
+    "pe_ttm": 61.27,
+    "differs_pct": 11.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 13,
+   "revenue": [
+    12226.8,
+    13394.8,
+    12344.8,
+    13596.7,
+    14044.9
+   ],
+   "net_profit": [
+    1846.9,
+    2307.2,
+    1827.7,
+    2067.3,
+    2069.4
+   ],
+   "revenue_text": [
+    "12,227",
+    "13,395",
+    "12,345",
+    "13,597",
+    "14,045"
+   ],
+   "net_profit_text": [
+    "1,847",
+    "2,307",
+    "1,828",
+    "2,067",
+    "2,069"
+   ],
+   "revenue_yoy_pct": 14.9,
+   "revenue_qoq_pct": 3.3,
+   "net_profit_yoy_pct": 12.0,
+   "net_profit_qoq_pct": 0.1,
+   "op_margin_pct": [
+    21.1,
+    24.3,
+    21.7,
+    21.4,
+    20.4
+   ]
+  },
+  "quarter_profit_grew": 9,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "GODREJCP",
+   "isin": "INE102D01028",
+   "name": "Godrej Consumer Products Ltd",
+   "market_cap": 91033.21,
+   "pe": 46.07,
+   "pb": 7.22,
+   "roe": 15.67,
+   "roce": 22.4,
+   "dividend_yield": 2.25,
+   "debt_to_equity": 0.37,
+   "sales_cagr": 6.6,
+   "profit_cagr": 1.58,
+   "operating_margin": 19.42,
+   "return_1y": -25.04,
+   "ret_3m": 1.09,
+   "ret_6m": -11.85,
+   "pct_from_high": 30.23,
+   "sector": "Personal Care",
+   "market_cap_text": "91,033",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 1977.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 46.04,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 25.4
+  },
+  {
+   "symbol": "DABUR",
+   "isin": "INE016A01026",
+   "name": "Dabur India Ltd",
+   "market_cap": 68652.14,
+   "pe": 34.4,
+   "pb": 6.06,
+   "roe": 17.62,
+   "roce": 22.32,
+   "dividend_yield": 2.32,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 6.65,
+   "profit_cagr": 2.28,
+   "operating_margin": 18.86,
+   "return_1y": -20.0,
+   "ret_3m": -0.3,
+   "ret_6m": -8.08,
+   "pct_from_high": 27.5,
+   "sector": "Personal Care",
+   "market_cap_text": "68,652",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 2024.95,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 33.9,
+   "pe_stored_vs_ttm_pct": 1.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 19.2
+  },
+  {
+   "symbol": "CUPID",
+   "isin": "INE509F01029",
+   "name": "Cupid Ltd",
+   "market_cap": 59386.94,
+   "pe": 342.1,
+   "pb": 102.88,
+   "roe": 30.11,
+   "roce": 36.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 94.92,
+   "profit_cagr": 164.69,
+   "operating_margin": 37.81,
+   "return_1y": 401.08,
+   "ret_3m": 66.91,
+   "ret_6m": 161.42,
+   "pct_from_high": 7.11,
+   "sector": "Personal Care",
+   "market_cap_text": "59,387",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 169.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 350.45,
+   "pe_stored_vs_ttm_pct": -2.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 16.6
+  },
+  {
+   "symbol": "COLPAL",
+   "isin": "INE259A01022",
+   "name": "Colgate Palmolive (India) Ltd",
+   "market_cap": 45911.18,
+   "pe": 34.25,
+   "pb": 28.83,
+   "roe": 84.19,
+   "roce": 107.44,
+   "dividend_yield": 2.84,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.51,
+   "profit_cagr": 5.06,
+   "operating_margin": 28.72,
+   "return_1y": -17.94,
+   "ret_3m": -10.57,
+   "ret_6m": -15.4,
+   "pct_from_high": 26.64,
+   "sector": "Personal Care",
+   "market_cap_text": "45,911",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 1361.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 33.71,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 12.8
+  },
+  {
+   "symbol": "GILLETTE",
+   "isin": "INE322A01010",
+   "name": "Gillette India Ltd",
+   "market_cap": 24448.69,
+   "pe": 35.63,
+   "pb": 22.69,
+   "roe": 63.69,
+   "roce": 78.89,
+   "dividend_yield": 3.2,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.05,
+   "profit_cagr": 16.09,
+   "operating_margin": 28.79,
+   "return_1y": -6.52,
+   "ret_3m": 5.66,
+   "ret_6m": -4.68,
+   "pct_from_high": 15.88,
+   "sector": "Personal Care",
+   "market_cap_text": "24,449",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 683.52,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 35.77,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.8
+  },
+  {
+   "symbol": "PGHH",
+   "isin": "INE179A01014",
+   "name": "Procter & Gamble Hygiene & Health Care Ltd",
+   "market_cap": 21815.24,
+   "pe": 28.1,
+   "pb": 24.69,
+   "roe": 87.85,
+   "roce": 105.96,
+   "dividend_yield": 4.68,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 3.72,
+   "profit_cagr": 5.61,
+   "operating_margin": 24.74,
+   "return_1y": -48.27,
+   "ret_3m": -10.23,
+   "ret_6m": -25.37,
+   "pct_from_high": 50.22,
+   "sector": "Personal Care",
+   "market_cap_text": "21,815",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 776.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.09,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.1
+  },
+  {
+   "symbol": "HONASA",
+   "isin": "INE0J5401028",
+   "name": "Honasa Consumer Ltd",
+   "market_cap": 18658.37,
+   "pe": 64.29,
+   "pb": 12.22,
+   "roe": 19.03,
+   "roce": 23.91,
+   "dividend_yield": 0.52,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 16.44,
+   "profit_cagr": null,
+   "operating_margin": 13.65,
+   "return_1y": 122.89,
+   "ret_3m": 20.2,
+   "ret_6m": 41.8,
+   "pct_from_high": 1.55,
+   "sector": "Personal Care",
+   "market_cap_text": "18,658",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 282.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 65.99,
+   "pe_stored_vs_ttm_pct": -2.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 5.2
+  },
+  {
+   "symbol": "EMAMILTD",
+   "isin": "INE548C01032",
+   "name": "Emami Ltd",
+   "market_cap": 17894.31,
+   "pe": 24.3,
+   "pb": 6.18,
+   "roe": 25.44,
+   "roce": 26.7,
+   "dividend_yield": 2.69,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 5.58,
+   "profit_cagr": 11.26,
+   "operating_margin": 21.63,
+   "return_1y": -25.48,
+   "ret_3m": 8.83,
+   "ret_6m": 2.49,
+   "pct_from_high": 25.66,
+   "sector": "Personal Care",
+   "market_cap_text": "17,894",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 744.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.05,
+   "pe_stored_vs_ttm_pct": 1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.0
+  },
+  {
+   "symbol": "BAJAJCON",
+   "isin": "INE933K01021",
+   "name": "Bajaj Consumer Care Ltd",
+   "market_cap": 4559.89,
+   "pe": 18.41,
+   "pb": 5.15,
+   "roe": 27.95,
+   "roce": 34.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.79,
+   "profit_cagr": -3.15,
+   "operating_margin": 23.19,
+   "return_1y": 41.94,
+   "ret_3m": -30.95,
+   "ret_6m": -43.01,
+   "pct_from_high": 49.49,
+   "sector": "Personal Care",
+   "market_cap_text": "4,560",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 250.87,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.18,
+   "pe_stored_vs_ttm_pct": 1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "SWARA",
+   "isin": "INE1CDT01026",
+   "name": "Swara Baby Products Ltd",
+   "market_cap": 2503.68,
+   "pe": 26.2,
+   "pb": 4.53,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 25.76,
+   "profit_cagr": 0.86,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 24.22,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "2,504",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "ANONDITA",
+   "isin": "INE0VTV01012",
+   "name": "Anondita Medicare Ltd",
+   "market_cap": 1809.35,
+   "pe": 29.87,
+   "pb": 18.18,
+   "roe": 60.86,
+   "roce": 51.12,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.29,
+   "sales_cagr": 78.17,
+   "profit_cagr": 107.88,
+   "operating_margin": 39.96,
+   "return_1y": 31.38,
+   "ret_3m": -11.96,
+   "ret_6m": -17.7,
+   "pct_from_high": 27.09,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "1,809",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "544755",
+   "isin": "INE2B6701015",
+   "name": "Recode Studios Ltd",
+   "market_cap": 287.45,
+   "pe": 29.08,
+   "pb": 14.37,
+   "roe": 56.06,
+   "roce": 73.11,
+   "dividend_yield": 0.09,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 52.73,
+   "profit_cagr": 153.27,
+   "operating_margin": 18.05,
+   "return_1y": null,
+   "ret_3m": -23.03,
+   "ret_6m": 41.38,
+   "pct_from_high": 43.39,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "287",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "531412",
+   "isin": "INE576N01014",
+   "name": "Radix Industries (India) Ltd",
+   "market_cap": 193.0,
+   "pe": 68.18,
+   "pb": 8.7,
+   "roe": 12.77,
+   "roce": 17.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 12.93,
+   "profit_cagr": 17.87,
+   "operating_margin": 10.17,
+   "return_1y": -24.18,
+   "ret_3m": -2.23,
+   "ret_6m": -24.86,
+   "pct_from_high": 43.2,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "193",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 3.15,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 61.27,
+   "pe_stored_vs_ttm_pct": 11.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "MACOBSTECH",
+   "isin": "INE0R0J01010",
+   "name": "Macobs Technologies Ltd",
+   "market_cap": 189.0,
+   "pe": 44.26,
+   "pb": 4.55,
+   "roe": 6.99,
+   "roce": 8.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 12.26,
+   "return_1y": -8.55,
+   "ret_3m": -1.3,
+   "ret_6m": -16.11,
+   "pct_from_high": 22.51,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "189",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "523120",
+   "isin": "INE628D01014",
+   "name": "Thrive Future Habitats Ltd",
+   "market_cap": 164.85,
+   "pe": null,
+   "pb": 1.77,
+   "roe": -4.25,
+   "roce": -4.44,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -42.48,
+   "profit_cagr": null,
+   "operating_margin": -55.99,
+   "return_1y": -35.63,
+   "ret_3m": -13.58,
+   "ret_6m": -16.09,
+   "pct_from_high": 43.73,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "165",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": -2.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544848",
+   "isin": "INE17DP01015",
+   "name": "H R Hygiene Products Ltd",
+   "market_cap": 138.54,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -10.65,
+   "ret_6m": null,
+   "pct_from_high": 32.97,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "139",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "AAKAAR",
+   "isin": "INE1GYP01013",
+   "name": "Aakaar Medical Technologies Ltd",
+   "market_cap": 80.86,
+   "pe": 8.67,
+   "pb": 2.01,
+   "roe": 23.26,
+   "roce": 34.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 26.77,
+   "profit_cagr": 45.63,
+   "operating_margin": 19.24,
+   "return_1y": -23.73,
+   "ret_3m": -11.55,
+   "ret_6m": -19.65,
+   "pct_from_high": 32.84,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "81",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "JHS",
+   "isin": "INE544H01014",
+   "name": "JHS Svendgaard Laboratories Ltd",
+   "market_cap": 66.52,
+   "pe": null,
+   "pb": 0.37,
+   "roe": -0.67,
+   "roce": -1.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 0.18,
+   "profit_cagr": null,
+   "operating_margin": -1.92,
+   "return_1y": -24.65,
+   "ret_3m": -11.94,
+   "ret_6m": -7.96,
+   "pct_from_high": 44.37,
+   "sector": "Personal Care",
+   "market_cap_text": "67",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": -1.18,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "MEDISTEP",
+   "isin": "INE0UOY01019",
+   "name": "Medistep Healthcare Ltd",
+   "market_cap": 25.15,
+   "pe": 4.37,
+   "pb": 0.77,
+   "roe": 17.64,
+   "roce": 24.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 111.75,
+   "profit_cagr": 144.33,
+   "operating_margin": 11.87,
+   "return_1y": -29.34,
+   "ret_3m": -17.67,
+   "ret_6m": -17.67,
+   "pct_from_high": 38.97,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "25",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "542771",
+   "isin": "INE08JY01013",
+   "name": "Novateor Research Laboratories Ltd",
+   "market_cap": 19.35,
+   "pe": 91.37,
+   "pb": 1.84,
+   "roe": 2.0,
+   "roce": 2.99,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 82.34,
+   "profit_cagr": 53.69,
+   "operating_margin": 9.79,
+   "return_1y": 59.26,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 33.38,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "19",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "507970",
+   "isin": "INE143I01013",
+   "name": "Paramount Cosmetics (India) Ltd",
+   "market_cap": 17.0,
+   "pe": 44.88,
+   "pb": 0.81,
+   "roe": 1.81,
+   "roce": 7.25,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 4.1,
+   "profit_cagr": -31.63,
+   "operating_margin": 9.82,
+   "return_1y": -4.08,
+   "ret_3m": 2.55,
+   "ret_6m": 5.93,
+   "pct_from_high": 20.43,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "17",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": 0.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 45.95,
+   "pe_stored_vs_ttm_pct": -2.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "540108",
+   "isin": null,
+   "name": "Tiaan Consumer Ltd",
+   "market_cap": 6.45,
+   "pe": null,
+   "pb": 147.84,
+   "roe": -2.3,
+   "roce": -0.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 96.05,
+   "sales_cagr": -45.41,
+   "profit_cagr": null,
+   "operating_margin": -0.02,
+   "return_1y": 43.96,
+   "ret_3m": 61.93,
+   "ret_6m": 67.11,
+   "pct_from_high": 29.44,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "6",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543579",
+   "isin": null,
+   "name": "Naturo Indiabull Ltd",
+   "market_cap": 4.45,
+   "pe": null,
+   "pb": 0.12,
+   "roe": -0.81,
+   "roce": -0.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.32,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -60.97,
+   "return_1y": -32.95,
+   "ret_3m": -5.6,
+   "ret_6m": null,
+   "pct_from_high": 39.33,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "4",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Personal Products",
+   "nse_industry": "Personal Products",
+   "basic_industry": "Personal Care",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "GODREJCP",
+   "name": "Godrej Consumer Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3825.1,
+    4099.1,
+    3900.4,
+    4225.5,
+    4413.1
+   ],
+   "operating_profit": [
+    733.3,
+    880.4,
+    841.4,
+    801.3,
+    820.0
+   ],
+   "net_profit": [
+    459.3,
+    497.9,
+    451.8,
+    504.5,
+    522.9
+   ],
+   "other_income": [
+    62.9,
+    55.9,
+    69.4,
+    51.9,
+    50.5
+   ],
+   "total_income": [
+    3887.9,
+    4155.0,
+    3969.9,
+    4277.4,
+    4463.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.4,
+   "revenue_qoq_pct": 4.4,
+   "net_profit_yoy_pct": 13.8,
+   "op_margin_pct": [
+    19.2,
+    21.5,
+    21.6,
+    19.0,
+    18.6
+   ],
+   "revenue_text": [
+    "3,825",
+    "4,099",
+    "3,900",
+    "4,225",
+    "4,413"
+   ],
+   "net_profit_text": [
+    "459",
+    "498",
+    "452",
+    "505",
+    "523"
+   ],
+   "other_income_text": [
+    "63",
+    "56",
+    "69",
+    "52",
+    "51"
+   ],
+   "total_income_text": [
+    "3,888",
+    "4,155",
+    "3,970",
+    "4,277",
+    "4,464"
+   ],
+   "total_income_yoy_pct": 14.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12276,
+    13316,
+    14096,
+    14364,
+    15178
+   ],
+   "net_profit_yearly": [
+    1783,
+    1702,
+    -561,
+    1852,
+    1861
+   ],
+   "operating_profit_yearly": [
+    2395,
+    2430,
+    2943,
+    3003,
+    3156
+   ],
+   "op_margin_yearly_pct": [
+    19.5,
+    18.3,
+    20.9,
+    20.9,
+    20.8
+   ],
+   "revenue_cagr_4y_pct": 5.4,
+   "ttm_net_profit": 1977.12,
+   "pe_ttm": 46.04
+  },
+  {
+   "symbol": "DABUR",
+   "name": "Dabur India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3191.3,
+    3558.7,
+    3038.0,
+    3764.4,
+    3563.1
+   ],
+   "operating_profit": [
+    588.1,
+    734.1,
+    461.8,
+    741.4,
+    632.4
+   ],
+   "net_profit": [
+    452.6,
+    560.0,
+    368.6,
+    590.9,
+    505.5
+   ],
+   "other_income": [
+    140.1,
+    140.6,
+    175.0,
+    172.6,
+    171.9
+   ],
+   "total_income": [
+    3331.4,
+    3699.3,
+    3213.1,
+    3936.9,
+    3735.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.6,
+   "revenue_qoq_pct": -5.3,
+   "net_profit_yoy_pct": 11.7,
+   "op_margin_pct": [
+    18.4,
+    20.6,
+    15.2,
+    19.7,
+    17.7
+   ],
+   "revenue_text": [
+    "3,191",
+    "3,559",
+    "3,038",
+    "3,764",
+    "3,563"
+   ],
+   "net_profit_text": [
+    "453",
+    "560",
+    "369",
+    "591",
+    "506"
+   ],
+   "other_income_text": [
+    "140",
+    "141",
+    "175",
+    "173",
+    "172"
+   ],
+   "total_income_text": [
+    "3,331",
+    "3,699",
+    "3,213",
+    "3,937",
+    "3,735"
+   ],
+   "total_income_yoy_pct": 12.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10889,
+    11530,
+    12404,
+    12563,
+    13193
+   ],
+   "net_profit_yearly": [
+    1739,
+    1707,
+    1843,
+    1768,
+    1895
+   ],
+   "operating_profit_yearly": [
+    2254,
+    2164,
+    2400,
+    2316,
+    2452
+   ],
+   "op_margin_yearly_pct": [
+    20.7,
+    18.8,
+    19.4,
+    18.4,
+    18.6
+   ],
+   "revenue_cagr_4y_pct": 4.9,
+   "ttm_net_profit": 2024.95,
+   "pe_ttm": 33.9
+  },
+  {
+   "symbol": "CUPID",
+   "name": "Cupid Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    84.5,
+    93.5,
+    120.0,
+    154.7,
+    187.9
+   ],
+   "operating_profit": [
+    28.4,
+    34.3,
+    37.5,
+    60.1,
+    54.8
+   ],
+   "net_profit": [
+    23.9,
+    32.8,
+    36.3,
+    44.1,
+    56.2
+   ],
+   "other_income": [
+    5.8,
+    10.9,
+    12.1,
+    2.3,
+    21.1
+   ],
+   "total_income": [
+    90.2,
+    104.4,
+    132.0,
+    157.0,
+    209.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 122.5,
+   "revenue_qoq_pct": 21.4,
+   "net_profit_yoy_pct": 135.1,
+   "op_margin_pct": [
+    33.6,
+    36.7,
+    31.3,
+    38.8,
+    29.2
+   ],
+   "revenue_text": [
+    "84",
+    "94",
+    "120",
+    "155",
+    "188"
+   ],
+   "net_profit_text": [
+    "24",
+    "33",
+    "36",
+    "44",
+    "56"
+   ],
+   "other_income_text": [
+    "6",
+    "11",
+    "12",
+    "2",
+    "21"
+   ],
+   "total_income_text": [
+    "90",
+    "104",
+    "132",
+    "157",
+    "209"
+   ],
+   "total_income_yoy_pct": 131.6,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    184,
+    358
+   ],
+   "net_profit_yearly": [
+    41,
+    108
+   ],
+   "operating_profit_yearly": [
+    42,
+    117
+   ],
+   "op_margin_yearly_pct": [
+    22.7,
+    32.6
+   ],
+   "ttm_net_profit": 169.46,
+   "pe_ttm": 350.45
+  },
+  {
+   "symbol": "COLPAL",
+   "name": "Colgate Palmolive (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1519.5,
+    1486.1,
+    1595.3,
+    1603.3,
+    1705.8
+   ],
+   "operating_profit": [
+    465.4,
+    442.0,
+    509.6,
+    483.0,
+    473.5
+   ],
+   "net_profit": [
+    327.5,
+    323.9,
+    353.3,
+    343.1,
+    341.6
+   ],
+   "other_income": [
+    15.0,
+    39.3,
+    16.9,
+    22.8,
+    21.7
+   ],
+   "total_income": [
+    1534.5,
+    1525.4,
+    1612.2,
+    1626.1,
+    1727.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.3,
+   "revenue_qoq_pct": 6.4,
+   "net_profit_yoy_pct": 4.3,
+   "op_margin_pct": [
+    30.6,
+    29.7,
+    31.9,
+    30.1,
+    27.8
+   ],
+   "revenue_text": [
+    "1,520",
+    "1,486",
+    "1,595",
+    "1,603",
+    "1,706"
+   ],
+   "net_profit_text": [
+    "328",
+    "324",
+    "353",
+    "343",
+    "342"
+   ],
+   "other_income_text": [
+    "15",
+    "39",
+    "17",
+    "23",
+    "22"
+   ],
+   "total_income_text": [
+    "1,535",
+    "1,525",
+    "1,612",
+    "1,626",
+    "1,728"
+   ],
+   "total_income_yoy_pct": 12.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5100,
+    5226,
+    5680,
+    6040,
+    6035
+   ],
+   "net_profit_yearly": [
+    1078,
+    1047,
+    1324,
+    1437,
+    1325
+   ],
+   "operating_profit_yearly": [
+    1566,
+    1547,
+    1901,
+    1958,
+    1870
+   ],
+   "op_margin_yearly_pct": [
+    30.7,
+    29.6,
+    33.5,
+    32.4,
+    31.0
+   ],
+   "revenue_cagr_4y_pct": 4.3,
+   "ttm_net_profit": 1361.83,
+   "pe_ttm": 33.71
+  },
+  {
+   "symbol": "GILLETTE",
+   "name": "Gillette India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    810.8,
+    790.0,
+    792.0,
+    783.0,
+    846.1
+   ],
+   "operating_profit": [
+    207.8,
+    247.8,
+    277.3,
+    227.8,
+    227.4
+   ],
+   "net_profit": [
+    143.7,
+    172.5,
+    192.5,
+    159.4,
+    159.1
+   ],
+   "other_income": [
+    8.7,
+    7.5,
+    5.0,
+    5.2,
+    8.4
+   ],
+   "total_income": [
+    819.5,
+    797.5,
+    797.0,
+    788.2,
+    854.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.4,
+   "revenue_qoq_pct": 8.1,
+   "net_profit_yoy_pct": 10.8,
+   "op_margin_pct": [
+    25.6,
+    31.4,
+    35.0,
+    29.1,
+    26.9
+   ],
+   "revenue_text": [
+    "811",
+    "790",
+    "792",
+    "783",
+    "846"
+   ],
+   "net_profit_text": [
+    "144",
+    "172",
+    "193",
+    "159",
+    "159"
+   ],
+   "other_income_text": [
+    "9",
+    "8",
+    "5",
+    "5",
+    "8"
+   ],
+   "total_income_text": [
+    "820",
+    "798",
+    "797",
+    "788",
+    "854"
+   ],
+   "total_income_yoy_pct": 4.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2256,
+    2477,
+    2633,
+    2235,
+    3100
+   ],
+   "net_profit_yearly": [
+    289,
+    356,
+    412,
+    418,
+    654
+   ],
+   "operating_profit_yearly": [
+    482,
+    539,
+    627,
+    599,
+    943
+   ],
+   "op_margin_yearly_pct": [
+    21.4,
+    21.8,
+    23.8,
+    26.8,
+    30.4
+   ],
+   "revenue_cagr_4y_pct": 8.3,
+   "ttm_net_profit": 683.52,
+   "pe_ttm": 35.77
+  },
+  {
+   "symbol": "PGHH",
+   "name": "Procter & Gamble Hygiene & Health Care Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1150.2,
+    1261.9,
+    941.3,
+    891.5,
+    1145.1
+   ],
+   "operating_profit": [
+    284.8,
+    401.8,
+    218.3,
+    170.1,
+    260.1
+   ],
+   "net_profit": [
+    209.9,
+    301.5,
+    153.1,
+    126.3,
+    195.8
+   ],
+   "other_income": [
+    9.9,
+    12.4,
+    12.5,
+    9.4,
+    17.0
+   ],
+   "total_income": [
+    1160.1,
+    1274.3,
+    953.8,
+    900.9,
+    1162.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -0.4,
+   "revenue_qoq_pct": 28.4,
+   "net_profit_yoy_pct": -6.7,
+   "op_margin_pct": [
+    24.8,
+    31.8,
+    23.2,
+    19.1,
+    22.7
+   ],
+   "revenue_text": [
+    "1,150",
+    "1,262",
+    "941",
+    "891",
+    "1,145"
+   ],
+   "net_profit_text": [
+    "210",
+    "301",
+    "153",
+    "126",
+    "196"
+   ],
+   "other_income_text": [
+    "10",
+    "12",
+    "12",
+    "9",
+    "17"
+   ],
+   "total_income_text": [
+    "1,160",
+    "1,274",
+    "954",
+    "901",
+    "1,162"
+   ],
+   "total_income_yoy_pct": 0.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3901,
+    3918,
+    4206,
+    3374,
+    4290
+   ],
+   "net_profit_yearly": [
+    576,
+    678,
+    675,
+    637,
+    856
+   ],
+   "operating_profit_yearly": [
+    830,
+    869,
+    970,
+    871,
+    1171
+   ],
+   "op_margin_yearly_pct": [
+    21.3,
+    22.2,
+    23.1,
+    25.8,
+    27.3
+   ],
+   "revenue_cagr_4y_pct": 2.4,
+   "ttm_net_profit": 776.7,
+   "pe_ttm": 28.09
+  },
+  {
+   "symbol": "HONASA",
+   "name": "Honasa Consumer Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    538.1,
+    601.5,
+    657.1,
+    756.0,
+    731.2
+   ],
+   "operating_profit": [
+    47.6,
+    65.5,
+    77.2,
+    110.2,
+    92.9
+   ],
+   "net_profit": [
+    39.2,
+    50.2,
+    69.2,
+    90.2,
+    73.1
+   ],
+   "other_income": [
+    20.1,
+    20.7,
+    18.9,
+    22.5,
+    21.8
+   ],
+   "total_income": [
+    558.2,
+    622.2,
+    676.0,
+    778.5,
+    752.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.9,
+   "revenue_qoq_pct": -3.3,
+   "net_profit_yoy_pct": 86.3,
+   "op_margin_pct": [
+    8.9,
+    10.9,
+    11.8,
+    14.6,
+    12.7
+   ],
+   "revenue_text": [
+    "538",
+    "602",
+    "657",
+    "756",
+    "731"
+   ],
+   "net_profit_text": [
+    "39",
+    "50",
+    "69",
+    "90",
+    "73"
+   ],
+   "other_income_text": [
+    "20",
+    "21",
+    "19",
+    "23",
+    "22"
+   ],
+   "total_income_text": [
+    "558",
+    "622",
+    "676",
+    "778",
+    "753"
+   ],
+   "total_income_yoy_pct": 34.9,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1515,
+    1920,
+    2067,
+    2392
+   ],
+   "net_profit_yearly": [
+    -151,
+    112,
+    73,
+    200
+   ],
+   "operating_profit_yearly": [
+    null,
+    137,
+    69,
+    236
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    7.1,
+    3.3,
+    9.9
+   ],
+   "ttm_net_profit": 282.74,
+   "pe_ttm": 65.99
+  },
+  {
+   "symbol": "EMAMILTD",
+   "name": "Emami Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    798.5,
+    1151.8,
+    925.1,
+    1039.2,
+    1087.7
+   ],
+   "operating_profit": [
+    178.5,
+    384.2,
+    186.7,
+    226.2,
+    222.3
+   ],
+   "net_profit": [
+    148.3,
+    319.5,
+    143.2,
+    137.3,
+    144.2
+   ],
+   "other_income": [
+    21.4,
+    19.0,
+    23.2,
+    18.5,
+    22.9
+   ],
+   "total_income": [
+    819.9,
+    1170.8,
+    948.3,
+    1057.7,
+    1110.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 36.2,
+   "revenue_qoq_pct": 4.7,
+   "net_profit_yoy_pct": -2.8,
+   "op_margin_pct": [
+    22.4,
+    33.4,
+    20.2,
+    21.8,
+    20.4
+   ],
+   "revenue_text": [
+    "799",
+    "1,152",
+    "925",
+    "1,039",
+    "1,088"
+   ],
+   "net_profit_text": [
+    "148",
+    "319",
+    "143",
+    "137",
+    "144"
+   ],
+   "other_income_text": [
+    "21",
+    "19",
+    "23",
+    "18",
+    "23"
+   ],
+   "total_income_text": [
+    "820",
+    "1,171",
+    "948",
+    "1,058",
+    "1,111"
+   ],
+   "total_income_yoy_pct": 35.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3192,
+    3406,
+    3578,
+    3809,
+    3780
+   ],
+   "net_profit_yearly": [
+    839,
+    640,
+    724,
+    806,
+    775
+   ],
+   "operating_profit_yearly": [
+    952,
+    863,
+    950,
+    1025,
+    964
+   ],
+   "op_margin_yearly_pct": [
+    29.8,
+    25.3,
+    26.5,
+    26.9,
+    25.5
+   ],
+   "revenue_cagr_4y_pct": 4.3,
+   "ttm_net_profit": 744.17,
+   "pe_ttm": 24.05
+  },
+  {
+   "symbol": "BAJAJCON",
+   "name": "Bajaj Consumer Care Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    265.3,
+    306.1,
+    326.7,
+    341.6,
+    332.8
+   ],
+   "operating_profit": [
+    47.8,
+    56.1,
+    76.5,
+    83.4,
+    82.3
+   ],
+   "net_profit": [
+    42.3,
+    46.4,
+    63.6,
+    70.8,
+    70.2
+   ],
+   "other_income": [
+    7.9,
+    5.3,
+    6.2,
+    8.0,
+    8.6
+   ],
+   "total_income": [
+    273.1,
+    311.4,
+    332.8,
+    349.6,
+    341.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.5,
+   "revenue_qoq_pct": -2.6,
+   "net_profit_yoy_pct": 65.9,
+   "op_margin_pct": [
+    18.0,
+    18.3,
+    23.4,
+    24.4,
+    24.7
+   ],
+   "revenue_text": [
+    "265",
+    "306",
+    "327",
+    "342",
+    "333"
+   ],
+   "net_profit_text": [
+    "42",
+    "46",
+    "64",
+    "71",
+    "70"
+   ],
+   "other_income_text": [
+    "8",
+    "5",
+    "6",
+    "8",
+    "9"
+   ],
+   "total_income_text": [
+    "273",
+    "311",
+    "333",
+    "350",
+    "341"
+   ],
+   "total_income_yoy_pct": 25.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    880,
+    961,
+    984,
+    965,
+    1165
+   ],
+   "net_profit_yearly": [
+    170,
+    139,
+    155,
+    125,
+    190
+   ],
+   "operating_profit_yearly": [
+    174,
+    141,
+    155,
+    127,
+    221
+   ],
+   "op_margin_yearly_pct": [
+    19.8,
+    14.7,
+    15.8,
+    13.2,
+    19.0
+   ],
+   "revenue_cagr_4y_pct": 7.3,
+   "ttm_net_profit": 250.87,
+   "pe_ttm": 18.18
+  },
+  {
+   "symbol": "SWARA",
+   "name": "Swara Baby Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026"
+   ],
+   "revenue": [
+    334.8
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    16.6
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    767,
+    960,
+    1212
+   ],
+   "net_profit_yearly": [
+    94,
+    81,
+    96
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ANONDITA",
+   "name": "Anondita Medicare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    77,
+    137
+   ],
+   "net_profit_yearly": [
+    16,
+    34
+   ],
+   "operating_profit_yearly": [
+    null,
+    51
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    36.9
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544755",
+   "name": "Recode Studios Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025"
+   ],
+   "revenue": [
+    19.8
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    2.4
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    22,
+    37,
+    48,
+    80
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    3,
+    11
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    17
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    20.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531412",
+   "name": "Radix Industries (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12.1,
+    17.5,
+    12.9,
+    3.4,
+    7.1
+   ],
+   "operating_profit": [
+    1.0,
+    1.4,
+    0.6,
+    0.6,
+    0.8
+   ],
+   "net_profit": [
+    0.7,
+    1.4,
+    0.5,
+    0.4,
+    0.9
+   ],
+   "other_income": [
+    0.0,
+    0.5,
+    0.2,
+    0.0,
+    0.5
+   ],
+   "total_income": [
+    12.1,
+    18.0,
+    13.1,
+    3.4,
+    7.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -41.2,
+   "revenue_qoq_pct": 111.0,
+   "net_profit_yoy_pct": 29.6,
+   "op_margin_pct": [
+    8.4,
+    8.3,
+    4.3,
+    16.9,
+    11.8
+   ],
+   "revenue_text": [
+    "12",
+    "17",
+    "13",
+    "3",
+    "7"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "0",
+    "0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "12",
+    "18",
+    "13",
+    "3",
+    "8"
+   ],
+   "total_income_yoy_pct": -37.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    25,
+    26,
+    33,
+    48,
+    51
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "operating_profit_yearly": [
+    2,
+    2,
+    3,
+    4,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    9.6,
+    9.1,
+    10.1,
+    7.9,
+    7.6
+   ],
+   "revenue_cagr_4y_pct": 18.7,
+   "ttm_net_profit": 3.15,
+   "pe_ttm": 61.27
+  },
+  {
+   "symbol": "MACOBSTECH",
+   "name": "Macobs Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    41
+   ],
+   "net_profit_yearly": [
+    3
+   ],
+   "operating_profit_yearly": [
+    3
+   ],
+   "op_margin_yearly_pct": [
+    8.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "523120",
+   "name": "Thrive Future Habitats Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.4,
+    0.1,
+    0.5,
+    0.3,
+    0.4
+   ],
+   "operating_profit": [
+    -0.4,
+    -0.2,
+    -0.9,
+    -1.3,
+    -1.1
+   ],
+   "net_profit": [
+    -0.4,
+    0.3,
+    -0.7,
+    -0.9,
+    -0.9
+   ],
+   "other_income": [
+    0.0,
+    0.8,
+    0.3,
+    0.6,
+    0.6
+   ],
+   "total_income": [
+    0.4,
+    0.8,
+    0.8,
+    0.9,
+    1.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.5,
+   "revenue_qoq_pct": 20.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -102.7,
+    -237.5,
+    -195.8,
+    -380.0,
+    -250.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "−1",
+    "−1",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "0",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "0",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": 168.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13,
+    12,
+    7,
+    2,
+    1
+   ],
+   "net_profit_yearly": [
+    -7,
+    -9,
+    -4,
+    -3,
+    -1
+   ],
+   "operating_profit_yearly": [
+    -6,
+    -9,
+    -8,
+    -1,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -46.2,
+    -70.2,
+    -118.0,
+    -23.4,
+    -142.3
+   ],
+   "revenue_cagr_4y_pct": -45.0,
+   "ttm_net_profit": -2.17,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544848",
+   "name": "H R Hygiene Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AAKAAR",
+   "name": "Aakaar Medical Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    33,
+    46,
+    62,
+    67
+   ],
+   "net_profit_yearly": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    15.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "JHS",
+   "name": "JHS Svendgaard Laboratories Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    22.3,
+    23.3,
+    32.7,
+    30.4,
+    21.8
+   ],
+   "operating_profit": [
+    0.9,
+    1.7,
+    -1.6,
+    2.1,
+    0.5
+   ],
+   "net_profit": [
+    -0.2,
+    0.8,
+    -3.6,
+    1.1,
+    0.5
+   ],
+   "other_income": [
+    1.1,
+    0.6,
+    0.7,
+    0.1,
+    1.2
+   ],
+   "total_income": [
+    23.4,
+    23.9,
+    33.4,
+    30.5,
+    23.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.0,
+   "revenue_qoq_pct": -28.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    4.1,
+    7.2,
+    -5.0,
+    6.8,
+    2.3
+   ],
+   "revenue_text": [
+    "22",
+    "23",
+    "33",
+    "30",
+    "22"
+   ],
+   "net_profit_text": [
+    "−0",
+    "1",
+    "−4",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "23",
+    "24",
+    "33",
+    "30",
+    "23"
+   ],
+   "total_income_yoy_pct": -1.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    86,
+    96,
+    71,
+    92,
+    102
+   ],
+   "net_profit_yearly": [
+    -4,
+    -15,
+    -4,
+    -20,
+    -2
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -9,
+    -1,
+    -4,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    -1.0,
+    -9.5,
+    -1.3,
+    -4.4,
+    2.6
+   ],
+   "revenue_cagr_4y_pct": 4.2,
+   "ttm_net_profit": -1.18,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MEDISTEP",
+   "name": "Medistep Healthcare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2024"
+   ],
+   "revenue": [
+    11.2
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    1.0
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7,
+    32,
+    50,
+    71
+   ],
+   "net_profit_yearly": [
+    0,
+    3,
+    4,
+    6
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    8
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    11.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "542771",
+   "name": "Novateor Research Laboratories Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2020"
+   ],
+   "revenue": [
+    0.4
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    -0.0
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    1,
+    1,
+    3,
+    4
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -25.7,
+    -27.0,
+    -27.3,
+    -4.7,
+    -2.6
+   ],
+   "revenue_cagr_4y_pct": 50.8,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "507970",
+   "name": "Paramount Cosmetics (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    8.7,
+    5.2,
+    2.8,
+    3.4,
+    2.8
+   ],
+   "operating_profit": [
+    0.4,
+    0.2,
+    0.5,
+    -0.3,
+    -0.3
+   ],
+   "net_profit": [
+    0.1,
+    0.0,
+    -0.1,
+    0.1,
+    0.3
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    0.3,
+    0.6,
+    0.8
+   ],
+   "total_income": [
+    8.9,
+    5.5,
+    3.1,
+    4.0,
+    3.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -68.0,
+   "revenue_qoq_pct": -17.3,
+   "net_profit_yoy_pct": 125.0,
+   "op_margin_pct": [
+    4.6,
+    4.0,
+    16.5,
+    -10.4,
+    -11.5
+   ],
+   "revenue_text": [
+    "9",
+    "5",
+    "3",
+    "3",
+    "3"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "−0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "9",
+    "5",
+    "3",
+    "4",
+    "4"
+   ],
+   "total_income_yoy_pct": -60.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    20,
+    27,
+    22,
+    20,
+    21
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    -1,
+    3,
+    0,
+    1,
+    2
+   ],
+   "op_margin_yearly_pct": [
+    -4.6,
+    9.9,
+    2.1,
+    4.8,
+    7.1
+   ],
+   "revenue_cagr_4y_pct": 1.5,
+   "ttm_net_profit": 0.37,
+   "pe_ttm": 45.95
+  },
+  {
+   "symbol": "540108",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "543579",
+   "name": "Naturo Indiabull Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16,
+    42,
+    2,
+    null
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "operating_profit_yearly": [
+    2,
+    1,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    9.8,
+    3.5,
+    -31.2,
+    null
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "22 listed companies, worth ₹3.58 lakh Cr. Revenue rose 15% and profit 12% in Jul–Sep 2026 (10% without Cupid's jump); yet the median stock is down 19% in a year.",
+     "text": "Companies 22 9 with full data Total market value ₹3.58 lakh Cr Largest 5 hold 83% · 11 Dec 2026 Net profit, Jul–Sep 2026 +12.0% 9 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 35.6× Companies with a profit Median 1-year move −19.1% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Volumes recovered at Godrej Consumer; costs rose; online brands grew fast.",
+     "text": "29 Oct Godrej Consumer : India volumes i +7%, sales +13%; profit +14%. Jul–Sep Honasa profit +86.3%; Cupid +135.1%; Colgate +4.3% (FinLit). 30 Nov IIP consumer non-durables +11.4% in October. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make soaps, shampoos, hair oils, toothpaste, shaving products and other personal care goods.",
+     "text": "They earn a high gross margin i on brands and spend heavily on advertising. Costs follow palm oil and crude-linked chemicals. Online brands i compete for younger, urban buyers. Who does what Company What it does Godrej Consumer Products Cinthol, Good Knight, hair colour; Indonesia, Africa Dabur India Dabur Red, Real juice, Vatika, Hajmola Cupid Condoms and personal care Colgate Palmolive (India) Colgate toothpaste Gillette India Shaving products Procter & Gamble Hygiene & Health Care Whisper, Vicks (P&G) Emami Navratna, Boroplus, Zandu Honasa Consumer Mamaearth, The Derma Co (Honasa) Bajaj Consumer Care Almond Drops hair oil"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Personal care is almost all of the value; Godrej Consumer is the largest at 26%.",
+     "text": "By type Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Multinational subsidiaries Colgate Palmolive (India) , Gillette India , Procter & Gamble Hygiene & Health Care ₹0.93 lakh Cr +6.2% ₹697 Cr +2.3% Indian brand houses Godrej Consumer Products , Dabur India , Emami , Bajaj Consumer Care ₹1.85 lakh Cr +16.3% ₹1,243 Cr +12.7% Online-first Honasa Consumer ₹0.17 lakh Cr +35.9% ₹73 Cr +86.3% Cupid Cupid ₹0.63 lakh Cr +122.4% ₹56 Cr +135.1% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Godrej Consumer's India volumes rose 7% in Jul–Sep 2026; consumer non-durables output rose 11.4% in October.",
+     "text": "Measure Latest Period What it tells you Godrej Consumer India volumes i +7% Jul–Sep 2026 Demand IIP consumer non-durables +11.4% Oct 2026 Output CPI 6.09% Oct 2026 Budgets WPI 12.29% Oct 2026 Input costs Sources: Godrej Consumer, 29 Oct 2026; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Brands earn a high gross margin; operating margin was 20.1% against 20.9%.",
+     "text": "Gross margin i . Palm oil and chemicals. Advertising. Large share of sales. Distribution. Shops, modern trade, quick commerce. Volume and price. Both drive sales. Abroad. Godrej in Indonesia and Africa; Dabur overseas."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% in October and WPI 12.29%.",
+     "text": "Indicator Latest Period What it means here Doc CPI 6.09% Oct 2026 Budgets CPI WPI 12.29% Oct 2026 Input costs WPI Monsoon See doc Seasonal Rural demand Monsoon Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a personal care company",
+     "lead": "Read volume growth and gross margin first; Godrej's India volumes rose 7%.",
+     "text": "Check What it tells you Underlying volume growth i Demand Gross margin i Input costs Advertising Brand spend India vs abroad Where growth comes from Median P/E here is 35.6×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "6 of 9 stocks are above their 50-day average and 2 trade within 10% of their 52-week high; the median stock is 25.6% below its high and moved +3.7% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 6 of 9 11 Dec 2026 Within 10% of 52-week high 2 of 9 11 Dec 2026 Median from 52-week high −25.6% Latest price Median 3-month move +3.7% Weekly closes Value-weighted 3 months +13.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will volumes hold as costs rise? Godrej's India volumes rose 7%, but input costs are up and stocks have fallen.",
+     "text": "Supporting Pressuring Godrej India volumes +7% Input costs; WPI 12.29% GST cuts on many products Online competition Non-durables output +11.4% Median stock down What would answer it: volumes and gross margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 9 companies that reported, revenue rose 15.0% and net profit rose 12.0%. Profit grew at 7 of 9; the median company's sales grew 15.4%.",
+     "text": "Companies reported 9 of 9 Jul–Sep 2026 Revenue +15.0% ₹14,013 Cr combined Operating profit +12.2% Margin 20.1% (was 20.9%) Net profit +12.0% ₹2,069 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Godrej Consumer Products ₹4,413 Cr +15.4% +11.8% 18.6% ₹523 Cr +13.8% Dabur India ₹3,563 Cr +11.7% +7.5% 17.8% ₹506 Cr +11.7% Cupid ₹188 Cr +122.5% +92.8% 29.1% ₹56 Cr +135.1% Colgate Palmolive (India) ₹1,706 Cr +12.3% +1.7% 27.8% ₹342 Cr +4.3% Gillette India ₹846 Cr +4.3% +9.4% 26.9% ₹159 Cr +10.8% Procter & Gamble Hygiene & Health Care ₹1,145 Cr −0.4% – 22.7% ₹196 Cr −6.7% Emami ₹1,088 Cr +36.2% +24.5% 20.4% ₹144 Cr −2.8% Honasa Consumer ₹731 Cr +35.9% +95.0% 12.7% ₹73 Cr +86.3% Bajaj Consumer Care ₹333 Cr +25.5% – 24.7% ₹70 Cr +65.9% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 9 companies of the 22 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Godrej Consumer Products is the largest at ₹91,790 Cr, 26% of the group's value; the top five hold 83%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Godrej Consumer Products Cinthol, Good Knight, hair colour 91,790 46.1× 15.7% +15.4% −21.8% Dabur India Dabur Red, Real juice, Vatika, Hajmola 70,391 35.6× 17.6% +11.7% −19.1% Cupid Condoms and personal care 62,843 352.0× 30.1% +122.5% +483.6% Colgate Palmolive (India) Colgate toothpaste 46,654 34.5× 84.2% +12.3% −19.4% Gillette India Shaving products 24,080 35.7× 63.7% +4.3% −8.1% Procter & Gamble Hygiene & Health Care Whisper, Vicks (P&G) 22,531 29.5× 87.8% −0.4% −44.5% Emami Navratna, Boroplus, Zandu 17,897 23.8× 25.4% +36.2% −23.3% Honasa Consumer Mamaearth, The Derma Co (Honasa) 17,247 63.1× 19.0% +35.9% +112.0% Bajaj Consumer Care Almond Drops hair oil 4,789 20.2× 27.9% +25.5% +50.5% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 9 companies of the 22 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.0% (−2.33 pts in a year) and domestic institutions 15.2% (+2.63 pts); promoters hold 56.1%.",
+     "text": "Foreign institutions 9.0% −2.33 pts in a year Domestic institutions 15.2% +2.63 pts in a year Promoters 56.1% +0.43 pts in a year Over the year, foreign investors added most at Bajaj Consumer Care (+6.28 pts); cut most at Godrej Consumer Products (−7.25 pts); domestic institutions added most at Godrej Consumer Products (+7.14 pts). Company Promoter Change Foreign Change Domestic Change Godrej Consumer Products 53.06% 0.00 pts 10.99% −7.25 pts 20.72% +7.14 pts Dabur India 66.25% +0.03 pts 9.61% −1.28 pts 18.35% +0.96 pts Cupid 47.69% +2.14 pts 4.69% +2.11 pts 1.20% +0.86 pts Colgate Palmolive (India) 51.00% 0.00 pts 13.71% −3.45 pts 15.46% +3.23 pts Gillette India 75.00% 0.00 pts 4.01% −1.00 pts 8.76% −0.39 pts Procter & Gamble Hygiene & Health Care 70.64% 0.00 pts 0.62% −0.49 pts 15.04% −1.02 pts Emami 54.84% 0.00 pts 9.02% −1.91 pts 23.58% −1.43 pts Honasa Consumer 35.47% +0.50 pts 14.91% −0.59 pts 23.37% +4.21 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 9 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "GST rates on many personal care goods were cut from 22 Sep 2025; ad and labelling rules apply.",
+     "text": "Rule What it does Source GST rate cuts Lower rates on many personal care goods from 22 Sep 2025. GST Council Advertising codes Limit claims in ads. ASCI Legal metrology Pack size and labelling rules. Department of Consumer Affairs"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Input costs, competition and rural demand would show first.",
+     "text": "Risk The number that would show it early Input costs Gross margin Competition Online brands Rural demand Volumes Currencies Overseas earnings"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 22 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How are volumes? Godrej Consumer's India volumes rose 7% in Jul–Sep 2026. Why are stocks down? The median stock is down 19% in a year as costs rose and valuations were high. What is a D2C brand? One that sells mostly online, such as Mamaearth."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI, IIP for October 2026 Company results for Jul–Sep 2026 (Godrej Consumer 29 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Growth. Revenue +15.0%. Source: FinLit. Godrej volumes. +7% in India. Source: Godrej. Margins. 20.1% against 20.9%. Source: FinLit. Stocks. Median −19%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +15.0%, operating profit +12.2%, net profit +12.0% on a year earlier, across 9 companies; operating margin 20.1% against 20.9%.",
+     "text": "Revenue ₹14,013 Cr +15.0% YoY Operating profit ₹2,523 Cr +12.2% YoY Operating margin 20.1% was 20.9% Net profit ₹2,069 Cr +12.0% YoY Profit grew at 7 of 9 Year on year In a loss 0 of 9 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +1.7% and operating profit −4.8%. FinLit quarterly results data. Figures cover 9 companies of the 22 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 9 companies side by side. ROE runs from 15.7% to 87.8%, median 27.9%; median P/E 35.6×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Godrej Consumer Products 91,790 46.1× 7.22× 28.2× 15.7% 22.4% 0.37 20.8% 6.6% −21.8% Dabur India 70,391 35.6× 6.28× 22.2× 17.6% 22.3% 0.11 18.6% 6.7% −19.1% Cupid 62,843 352.0× 105.85× 269.2× 30.1% 37.0% 0.19 32.6% – +483.6% Colgate Palmolive (India) 46,654 34.5× 29.07× 22.8× 84.2% 107.4% 0.00 31.0% 4.5% −19.4% Gillette India 24,080 35.7× 22.76× 23.7× 63.7% 78.9% 0.00 30.4% 9.1% −8.1% Procter & Gamble Hygiene & Health Care 22,531 29.5× 25.90× 19.9× 87.8% 106.0% 0.00 27.3% 3.7% −44.5% Emami 17,897 23.8× 6.07× 16.3× 25.4% 26.7% 0.06 25.5% 5.6% −23.3% Honasa Consumer 17,247 63.1× 11.99× 40.3× 19.0% 23.9% 0.00 9.9% – +112.0% Bajaj Consumer Care 4,789 20.2× 5.64× 14.6× 27.9% 34.1% 0.00 19.0% 4.8% +50.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 9 companies of the 22 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 86% of the group's ₹49,489 Cr of annual revenue, against 83% of its market value. Godrej Consumer Products sells the most (31%).",
+     "text": "Godrej Consumer, Dabur, Colgate, P&G Hygiene and Emami lead; HUL competes from the Diversified FMCG industry; Honasa leads online-first brands. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Godrej Consumer Products 15,178 30.7% 1,861 12.3% 22.4% 6.6% Dabur India 13,193 26.7% 1,895 14.4% 22.3% 6.7% Colgate Palmolive (India) 6,035 12.2% 1,325 22.0% 107.4% 4.5% Procter & Gamble Hygiene & Health Care 4,290 8.7% 856 20.0% 106.0% 3.7% Emami 3,780 7.6% 775 20.5% 26.7% 5.6% Gillette India 3,100 6.3% 654 21.1% 78.9% 9.1% Honasa Consumer 2,392 4.8% 200 8.4% 23.9% – Bajaj Consumer Care 1,165 2.4% 190 16.3% 34.1% 4.8% Cupid 358 0.7% 108 30.3% 37.0% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 9 companies of the 22 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "7 of 9 companies with a figure hold more cash than debt; median debt is 0.00× equity. Most stretched: Godrej Consumer Products, with net debt 1.0× a year's operating profit.",
+     "text": "Most hold net cash; Godrej carries some debt from overseas acquisitions. Company Debt / equity Net debt / EBITDA ROCE ROE Godrej Consumer Products 0.37× 1.0× 22.4% 15.7% Dabur India 0.11× 0.3× 22.3% 17.6% Cupid 0.19× Net cash 37.0% 30.1% Colgate Palmolive (India) 0.00× Net cash 107.4% 84.2% Gillette India 0.00× Net cash 78.9% 63.7% Procter & Gamble Hygiene & Health Care 0.00× Net cash 106.0% 87.8% Emami 0.06× Net cash 26.7% 25.4% Honasa Consumer 0.00× Net cash 23.9% 19.0% Bajaj Consumer Care 0.00× Net cash 34.1% 27.9% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 9 companies of the 22 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Godrej's India volumes rose 7%: volumes, input costs and channels drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Volumes Sales +7% at Godrej Input costs Margins WPI 12.29% Online New brands Honasa"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Godrej Consumer kept its FY27 guidance.",
+     "text": "Company What management said When Godrej Consumer Sales +19% on underlying volume growth of 8%; India sales +13% with volumes +7%; profit +14% to ₹523 Cr; FY27 guidance kept. Results, 29 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 35.6×, median P/B 11.99×, median EV/EBITDA 22.8×. Lowest P/B: Bajaj Consumer Care (5.64×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Godrej Consumer Products 46.1× 7.22× 28.2× 2.23% Dabur India 35.6× 6.28× 22.2× 2.27% Cupid 352.0× 105.85× 269.2× 0.00% Colgate Palmolive (India) 34.5× 29.07× 22.8× 2.80% Gillette India 35.7× 22.76× 23.7× 3.25% Procter & Gamble Hygiene & Health Care 29.5× 25.90× 19.9× 4.54% Emami 23.8× 6.07× 16.3× 2.68% Honasa Consumer 63.1× 11.99× 40.3× 0.57% Bajaj Consumer Care 20.2× 5.64× 14.6× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.0% (−2.33 pts in a year) and domestic institutions 15.2% (+2.63 pts); promoters hold 56.1%.",
+     "text": "Over the year, foreign investors added most at Bajaj Consumer Care (+6.28 pts); cut most at Godrej Consumer Products (−7.25 pts); domestic institutions added most at Godrej Consumer Products (+7.14 pts). Company Promoter Change Foreign Change Domestic Change Godrej Consumer Products 53.06% 0.00 pts 10.99% −7.25 pts 20.72% +7.14 pts Dabur India 66.25% +0.03 pts 9.61% −1.28 pts 18.35% +0.96 pts Cupid 47.69% +2.14 pts 4.69% +2.11 pts 1.20% +0.86 pts Colgate Palmolive (India) 51.00% 0.00 pts 13.71% −3.45 pts 15.46% +3.23 pts Gillette India 75.00% 0.00 pts 4.01% −1.00 pts 8.76% −0.39 pts Procter & Gamble Hygiene & Health Care 70.64% 0.00 pts 0.62% −0.49 pts 15.04% −1.02 pts Emami 54.84% 0.00 pts 9.02% −1.91 pts 23.58% −1.43 pts Honasa Consumer 35.47% +0.50 pts 14.91% −0.59 pts 23.37% +4.21 pts Bajaj Consumer Care 42.97% +2.02 pts 16.40% +6.28 pts 14.89% −0.37 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 83% of the group's ₹3.58 lakh Cr; Godrej Consumer Products alone holds 26%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Godrej Consumer Products 91,790 25.6% ₹15,178 Cr Dabur India 70,391 19.7% ₹13,193 Cr Cupid 62,843 17.5% ₹358 Cr Colgate Palmolive (India) 46,654 13.0% ₹6,035 Cr Gillette India 24,080 6.7% ₹3,100 Cr Procter & Gamble Hygiene & Health Care 22,531 6.3% ₹4,290 Cr Emami 17,897 5.0% ₹3,780 Cr Honasa Consumer 17,247 4.8% ₹2,392 Cr Bajaj Consumer Care 4,789 1.3% ₹1,165 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 9 companies of the 22 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +3.7%; over a year −19.1%, against +74.5% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Godrej Consumer Products +2.2% +3.7% −21.8% −29.6% Dabur India +6.6% +8.8% −19.1% −25.7% Cupid +29.4% +61.4% +483.6% −1.6% Colgate Palmolive (India) +2.2% −4.9% −19.4% −25.4% Gillette India +0.9% −0.2% −8.1% −17.1% Procter & Gamble Hygiene & Health Care +0.2% −8.8% −44.5% −48.6% Emami −0.9% +12.0% −23.3% −25.6% Honasa Consumer +12.7% +14.7% +112.0% −5.6% Bajaj Consumer Care −5.5% −24.5% +50.5% −47.0% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 9 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Godrej Consumer Products ₹91,790 Cr Cinthol, Good Knight, hair colour; Indonesia, Africa Jul–Sep 2026: revenue ₹4,413 Cr ( +15.4% ), operating profit ₹820 Cr ( +11.8% ), net profit ₹523 Cr ( +13.8% ). P/E 46.1×, ROE 15.7%, debt/equity 0.37, 1 year −21.8% . Open the company report Dabur India ₹70,391 Cr Dabur Red, Real juice, Vatika, Hajmola Jul–Sep 2026: revenue ₹3,563 Cr ( +11.7% ), operating profit ₹632 Cr ( +7.5% ), net profit ₹506 Cr ( +11.7% ). P/E 35.6×, ROE 17.6%, debt/equity 0.11, 1 year −19.1% . Open the company report Cupid ₹62,843 Cr Condoms and personal care Jul–Sep 2026: revenue ₹188 Cr ( +122.5% ), operating profit ₹55 Cr ( +92.8% ), net profit ₹56 Cr ( +135.1% ). P/E 352.0×, ROE 30.1%, debt/equity 0.19, 1 year +483.6% . Open the company report Colgate Palmolive (India) ₹46,654 Cr Colgate toothpaste Jul–Sep 2026: revenue ₹1,706 Cr ( +12.3% ), operating profit ₹473 Cr ( +1.7% ), net profit ₹342 Cr ( +4.3% ). P/E 34.5×, ROE 84.2%, debt/equity 0.00, 1 year −19.4% . Open the company report Gillette India ₹24,080 Cr Shaving products Jul–Sep 2026: revenue ₹846 Cr ( +4.3% ), operating profit ₹227 Cr ( +9.4% ), net profit ₹159 Cr ( +10.8% ). P/E 35.7×, ROE 63.7%, debt/equity 0.00, 1 year −8.1% . Open the company report Procter & Gamble Hygiene & Health Care ₹22,531 Cr Whisper, Vicks (P&G) Jul–Sep 2026: revenue ₹1,145 Cr ( −0.4% ), operating profit ₹260 Cr (–), net profit ₹196 Cr ( −6.7% ). P/E 29.5×, ROE 87.8%, debt/equity 0.00, 1 year −44.5% . Open the company report Emami ₹17,897 Cr Navratna, Boroplus, Zandu Jul–Sep 2026: revenue ₹1,088 Cr ( +36.2% ), operating profit ₹222 Cr ( +24.5% ), net profit ₹144 Cr ( −2.8% ). P/E 23.8×, ROE 25.4%, debt/equity 0.06, 1 year −23.3% . Open the company report Honasa Consumer ₹17,247 Cr Mamaearth, The Derma Co (Honasa) Jul–Sep 2026: revenue ₹731 Cr ( +35.9% ), operating profit ₹93 Cr ( +95.0% ), net profit ₹73 Cr ( +86.3% ). P/E 63.1×, ROE 19.0%, debt/equity 0.00, 1 year +112.0% . Open the company report Bajaj Consumer Care ₹4,789 Cr Almond Drops hair oil Jul–Sep 2026: revenue ₹333 Cr ( +25.5% ), operating profit ₹82 Cr (–), net profit ₹70 Cr ( +65.9% ). P/E 20.2×, ROE 27.9%, debt/equity 0.00, 1 year +50.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "All face input costs; brand houses also online competition.",
+     "text": "Risk Most exposed Why Input costs All Gross margin Online competition Brand houses Share Rural demand Mass brands Volumes"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Volume recovery is the key; costs are the risk.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Brand houses Volumes Costs Volume growth Multinationals Premium Slow growth Sales Online-first Growth Ad spend Profit Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results.",
+     "text": "Jan–Feb 2027 Oct–Dec results · Companies Volumes."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How are volumes? Godrej Consumer's India volumes rose 7% in Jul–Sep 2026. Why are stocks down? The median stock is down 19% in a year as costs rose and valuations were high. What is a D2C brand? One that sells mostly online, such as Mamaearth."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Underlying volume growth Growth in the quantity sold, without price changes or acquisitions. Gross margin Sales minus the cost of materials (palm oil, crude-linked chemicals, packaging), as a share of sales. D2C brands Brands that sell mostly online, directly to consumers, such as Mamaearth (Honasa)."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 9 companies of the 22 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI, IIP for October 2026 Company results for Jul–Sep 2026 (Godrej Consumer 29 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
