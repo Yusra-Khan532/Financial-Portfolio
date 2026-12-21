@@ -121,8 +121,8 @@ describe("task #900: no part of the logo is cut by its frame", () => {
 });
 
 describe("task #900: one place for the lockup's files and shape, used by the header, the phone menu and the footer", () => {
-  it("brandLogo.ts gives the files (with ?v=900, so browsers and Cloudflare fetch the new files at once) and the frame's width : height", () => {
-    expect([LOCKUP_LIGHT, LOCKUP_DARK]).toEqual(["/brand/finlit-lockup-light.svg?v=900", "/brand/finlit-lockup-dark.svg?v=900"]);
+  it("brandLogo.ts gives the files (with ?v=901, a new address: Cloudflare had kept the old light file under ?v=900, asked for before the deploy) and the frame's width : height", () => {
+    expect([LOCKUP_LIGHT, LOCKUP_DARK]).toEqual(["/brand/finlit-lockup-light.svg?v=901", "/brand/finlit-lockup-dark.svg?v=901"]);
     const vb = viewBox(read("public/brand/finlit-lockup-light.svg"));
     expect(LOCKUP_RATIO).toBeCloseTo((vb.x1 - vb.x0) / (vb.y1 - vb.y0), 6);
     expect(lockupWidth(38)).toBe(129.5);

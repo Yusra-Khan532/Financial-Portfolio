@@ -1,0 +1,347 @@
+{
+ "doc_id": "A-S-information-technology",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "ntt_gdc",
+   "name": "NTT Global Data Centers & Cloud Infrastructure India Private Limited",
+   "cin": null,
+   "basic_industry": "IT Enabled Services",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "NTT, Inc. (Japan), through NTT Limited (UK); formerly Netmagic IT Services",
+   "what": "Runs data centres in Mumbai, Navi Mumbai, Noida, Chennai and Bangalore and leases co-location and hosting space to enterprise tenants.",
+   "aliases": [
+    "NTT GDC India",
+    "NTT Global Data Centers India",
+    "Netmagic IT Services"
+   ],
+   "site": null
+  },
+  {
+   "key": "sisl",
+   "name": "Sify Infinit Spaces Limited",
+   "cin": null,
+   "basic_industry": "IT Enabled Services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Sify Technologies Limited (its shares trade on Nasdaq, US)",
+   "what": "The Sify group's data centre company: runs data centres in Mumbai, Chennai, Hyderabad, Delhi, Bengaluru, Kolkata and other cities.",
+   "aliases": [
+    "Sify Infinit Spaces",
+    "SISL"
+   ],
+   "site": null
+  },
+  {
+   "key": "supertron",
+   "name": "Supertron Electronics Private Limited",
+   "cin": null,
+   "basic_industry": "Computers Hardware & Equipments",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Distributes IT hardware such as laptops, desktops, storage and servers from makers including Dell, Acer, Lenovo, Seagate and Samsung through channel partners across India.",
+   "aliases": [
+    "Supertron Electronics",
+    "SEPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "inflow",
+   "name": "Inflow Technologies Private Limited",
+   "cin": null,
+   "basic_industry": "Computers Hardware & Equipments",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Savex Technologies Private Limited (wholly owned)",
+   "what": "Distributes enterprise IT products, such as networking, security and data-storage equipment and software licences, for global technology vendors, with support services.",
+   "aliases": [
+    "Inflow Technologies",
+    "ITPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "ntt_gdc",
+   "measure": "operating_income",
+   "label": "Operating income (ICRA rating rationale of 22 Sep 2026), read 20 Dec 2026 11:26 IST",
+   "period": "FY2026 (Apr 2025-Mar 2026), provisional",
+   "period_end": "2026-03-31",
+   "value": 3740.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145750",
+   "page": 4,
+   "quote": "Operating income (OI) 3275.3 3740.4"
+  },
+  {
+   "company": "ntt_gdc",
+   "measure": "operating_income_prev",
+   "label": "Operating income, previous year (ICRA rating rationale of 22 Sep 2026), read 20 Dec 2026 11:26 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 3275.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145750",
+   "page": 4,
+   "quote": "Operating income (OI) 3275.3 3740.4"
+  },
+  {
+   "company": "ntt_gdc",
+   "measure": "pat",
+   "label": "Profit after tax (ICRA rating rationale of 22 Sep 2026), read 20 Dec 2026 11:26 IST",
+   "period": "FY2026 (Apr 2025-Mar 2026), provisional",
+   "period_end": "2026-03-31",
+   "value": 100.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145750",
+   "page": 4,
+   "quote": "PAT 110.4 100.8"
+  },
+  {
+   "company": "ntt_gdc",
+   "measure": "operating_margin",
+   "label": "Operating profit before depreciation as a share of operating income (OPBDITA/OI) (ICRA rating rationale of 22 Sep 2026), read 20 Dec 2026 11:26 IST",
+   "period": "FY2026 (Apr 2025-Mar 2026), provisional",
+   "period_end": "2026-03-31",
+   "value": 37.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145750",
+   "page": 4,
+   "quote": "OPBDITA/OI 41.1% 37.2%"
+  },
+  {
+   "company": "ntt_gdc",
+   "measure": "designed_capacity",
+   "label": "Designed IT data-centre capacity (17 operational data centres) (ICRA rating rationale of 22 Sep 2026), read 20 Dec 2026 11:26 IST",
+   "period": "Sep 2026 rationale (22 Sep 2026)",
+   "period_end": "2026-09-22",
+   "value": 285,
+   "unit": "megawatts",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145750",
+   "page": 4,
+   "quote": "Bangalore (3) with designed IT DC capacity of around 285 MW"
+  },
+  {
+   "company": "ntt_gdc",
+   "measure": "operating_income_growth",
+   "label": "Growth in operating income on the year before (ICRA rating rationale of 22 Sep 2026), read 20 Dec 2026 11:26 IST",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 14,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145750",
+   "page": 2,
+   "quote": "OI witnessed a robust growth of 14% to ~Rs. 3,740 crore in FY2026 (PY: Rs. 3,275 crore)"
+  },
+  {
+   "company": "ntt_gdc",
+   "measure": "total_debt_to_opbditda",
+   "label": "Total debt to operating profit before depreciation (times), estimate for FY2026 (ICRA rating rationale of 22 Sep 2026), read 20 Dec 2026 11:26 IST",
+   "period": "FY2026 (Apr 2025-Mar 2026), provisional",
+   "period_end": "2026-03-31",
+   "value": 6.8,
+   "unit": "times",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145750",
+   "page": 4,
+   "quote": "Total debt/OPBDITA (times) 5.9 6.8"
+  },
+  {
+   "company": "sisl",
+   "measure": "operating_income",
+   "label": "Operating income, standalone (ICRA rating rationale of 5 Feb 2026), read 20 Dec 2026 11:26 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 1428.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140776",
+   "page": 4,
+   "quote": "Operating income 1,114.2 1,428.4 1,282.8"
+  },
+  {
+   "company": "sisl",
+   "measure": "operating_income_9m",
+   "label": "Operating income, standalone, nine months (provisional) (ICRA rating rationale of 5 Feb 2026), read 20 Dec 2026 11:26 IST",
+   "period": "9M FY2026 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 1282.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140776",
+   "page": 4,
+   "quote": "Operating income 1,114.2 1,428.4 1,282.8"
+  },
+  {
+   "company": "sisl",
+   "measure": "pat",
+   "label": "Profit after tax, standalone (ICRA rating rationale of 5 Feb 2026), read 20 Dec 2026 11:26 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 126.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140776",
+   "page": 4,
+   "quote": "PAT 93.3 126.4 42.2"
+  },
+  {
+   "company": "sisl",
+   "measure": "operating_margin",
+   "label": "OPBDIT as a share of operating income, standalone (ICRA rating rationale of 5 Feb 2026), read 20 Dec 2026 11:26 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 44.4,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140776",
+   "page": 4,
+   "quote": "OPBDIT/OI 41.8% 44.4% 44.6%"
+  },
+  {
+   "company": "sisl",
+   "measure": "installed_capacity",
+   "label": "Installed data-centre capacity (14 data centres) (ICRA rating rationale of 5 Feb 2026), read 20 Dec 2026 11:26 IST",
+   "period": "Jun 2025",
+   "period_end": "2025-06-30",
+   "value": 132,
+   "unit": "megawatts",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140776",
+   "page": 3,
+   "quote": "maintainable DCs with an installed capacity of 132 MW capacity as of June 2025"
+  },
+  {
+   "company": "supertron",
+   "measure": "operating_income",
+   "label": "Operating income, standalone (provisional) (ICRA rating rationale of 30 May 2025), read 20 Dec 2026 11:27 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 6979.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+   "page": 4,
+   "quote": "Operating income 5,181.5 6,730.4 6,979.5 5,188.5 6,749.3"
+  },
+  {
+   "company": "supertron",
+   "measure": "operating_income_prev",
+   "label": "Operating income, standalone, previous year (ICRA rating rationale of 30 May 2025), read 20 Dec 2026 11:27 IST",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 6730.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+   "page": 4,
+   "quote": "Operating income 5,181.5 6,730.4 6,979.5 5,188.5 6,749.3"
+  },
+  {
+   "company": "supertron",
+   "measure": "pat",
+   "label": "Profit after tax, standalone (provisional) (ICRA rating rationale of 30 May 2025), read 20 Dec 2026 11:27 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 89.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+   "page": 4,
+   "quote": "PAT 84.3 97.5 89.5 84.7 98.3"
+  },
+  {
+   "company": "supertron",
+   "measure": "operating_margin",
+   "label": "OPBDIT as a share of operating income, standalone (provisional) (ICRA rating rationale of 30 May 2025), read 20 Dec 2026 11:27 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 2.3,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+   "page": 4,
+   "quote": "OPBDIT/OI 3.0% 2.6% 2.3% 3.0% 2.6%"
+  },
+  {
+   "company": "supertron",
+   "measure": "top_vendors_share",
+   "label": "Share of revenue from the five largest vendors (provisional) (ICRA rating rationale of 30 May 2025), read 20 Dec 2026 11:27 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 74,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/135547",
+   "page": 1,
+   "quote": "five vendors cumulatively contributing around 74% to the top line in FY2025"
+  },
+  {
+   "company": "inflow",
+   "measure": "operating_income",
+   "label": "Operating income, consolidated (provisional) (ICRA rating rationale of 15 Jul 2025), read 20 Dec 2026 11:25 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 5995.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136348",
+   "page": 4,
+   "quote": "Operating income 4146.0 4921.3 5995.9"
+  },
+  {
+   "company": "inflow",
+   "measure": "operating_income_growth",
+   "label": "Growth in operating income on the year before (ICRA rating rationale of 15 Jul 2025), read 20 Dec 2026 11:25 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 22,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136348",
+   "page": 1,
+   "quote": "registering a year-on-year (YoY) growth of 22%"
+  },
+  {
+   "company": "inflow",
+   "measure": "pat",
+   "label": "Profit after tax, consolidated (provisional) (ICRA rating rationale of 15 Jul 2025), read 20 Dec 2026 11:25 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 175.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136348",
+   "page": 4,
+   "quote": "PAT 161.6 159.7 175.5"
+  },
+  {
+   "company": "inflow",
+   "measure": "operating_margin",
+   "label": "OPBDIT as a share of operating income, consolidated (provisional) (ICRA rating rationale of 15 Jul 2025), read 20 Dec 2026 11:25 IST",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 4.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=136348",
+   "page": 4,
+   "quote": "OPBDIT/OI 5.1% 4.4% 4.2%"
+  }
+ ],
+ "totals": []
+}
