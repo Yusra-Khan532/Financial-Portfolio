@@ -554,15 +554,15 @@ def figures_ask(question: str, names: List[Tuple[str, str, bool]], symbols: set)
         return None
     q = f" {C.norm(question.replace('/', ' ').replace('-', ' '))} "
     def where(sym: str) -> int:               # the companies in the order the question names them
-        keys = [k for k, s_, _ in names if s_ == sym] + [a for a, s_ in C.ALIASES.items() if s_ == sym] + [sym.lower()]
+        keys = [k for k, s_, _ in names if s_ == sym] + [a for a, s_ in C.ALIASES.items() if sym in C.alias_symbols(s_)] + [sym.lower()]
         at = [q.find(f" {k} ") for k in keys if f" {k} " in q] + [q.find(f" {k}s ") for k in keys if f" {k}s " in q]
         return min(at) if at else 10 ** 6
     found.sort(key=where)
     for key, sym, _ in names:                       # the companies' own words go first (their names may hold a measure word: "Price")
         if sym in found and f" {key} " in q:
             q = q.replace(f" {key} ", " ")
-    for alias, sym in C.ALIASES.items():
-        if sym in found:
+    for alias, syms in C.ALIASES.items():
+        if any(sym in found for sym in C.alias_symbols(syms)):
             q = q.replace(f" {alias} ", " ")
     for sym in found:
         q = re.sub(rf"\s{re.escape(sym.lower())}s?\s", " ", q)
