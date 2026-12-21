@@ -145,7 +145,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 139 | odd | `A-S-media-entertainment-publication` | Media, Entertainment & Publication | sector | 143 | 1,40,200 || deep |
 | 140 | even | `A-B-oil-gas-consumable-fuels--gas--gas-transmission-marketing` | Gas Transmission/Marketing | sub | 3 | 1,38,017 |  |
 | 141 | odd | `A-B-telecommunication--telecom-services--telecom-infrastructure` | Telecom - Infrastructure | sub | 10 | 1,37,085 || deep |
-| 142 | even | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee` | Tea & Coffee | sub | 27 | 1,33,177 |  |
+| 142 | even | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee` | Tea & Coffee | sub | 27 | 1,33,177 | deep |
 | 143 | odd | `A-B-chemicals--fertilizers-agrochemicals--pesticides-agrochemicals` | Pesticides & Agrochemicals | sub | 34 | 1,32,736 || deep |
 | 144 | even | `A-B-capital-goods--industrial-products--plastic-products-industrial` | Plastic Products - Industrial | sub | 75 | 1,29,286 |  |
 | 145 | odd | `A-B-capital-goods--industrial-products--other-industrial-products` | Other Industrial Products | sub | 56 | 1,26,610 |  |

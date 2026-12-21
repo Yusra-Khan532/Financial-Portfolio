@@ -1,0 +1,3936 @@
+{
+ "doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee",
+ "industry": "Agricultural Food & other Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:39:29+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Tea & Coffee",
+  "column": "basic_industry",
+  "value": "Tea & Coffee",
+  "industry": "Agricultural Food & other Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-fast-moving-consumer-goods--agricultural-food-other-products--tea-coffee",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "appl",
+    "name": "Amalgamated Plantations Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Tea & Coffee",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Tata group: Tata Consumer Products 41.03% (an associate, not a subsidiary) and Tata Investment Corporation 24.61%",
+    "what": "One of the largest producers of orthodox and CTC bulk tea in India, with 25 tea estates in Assam and the Dooars region of West Bengal, set up in 2007 to take over Tata Consumer Products' North Indian plantations (ICRA).",
+    "aliases": [
+     "APPL",
+     "Amalgamated Plantations Private Limited"
+    ],
+    "site": null
+   },
+   {
+    "key": "gtppl",
+    "name": "Gujarat Tea Processors and Packers Ltd",
+    "cin": "U01132GJ1980PLC003946",
+    "basic_industry": "Tea & Coffee",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by the Ahmedabad-based Desai family; the 'Wagh Bakri' brand is owned by The Gujarat Tea Depot Company, a promoter-owned entity (CareEdge)",
+    "what": "Blends, processes and packs tea and sells packet tea under the Wagh Bakri brand; CareEdge calls it the third-largest player in the organised domestic packet tea industry, with three plants near Ahmedabad.",
+    "aliases": [
+     "GTPPL",
+     "Wagh Bakri",
+     "Gujarat Tea Processors And Packers Limited",
+     "Gujarat Tea Processors and Packers Limited"
+    ],
+    "site": "waghbakritea.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "appl",
+    "measure": "revenue",
+    "label": "Operating income, standalone, provisional (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 799.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 4,
+    "quote": "Operating income 790.7 856.4 799.1"
+   },
+   {
+    "company": "appl",
+    "measure": "revenue",
+    "label": "Operating income, standalone (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 856.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 4,
+    "quote": "Operating income 790.7 856.4 799.1"
+   },
+   {
+    "company": "appl",
+    "measure": "revenue",
+    "label": "Operating income, standalone (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 790.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 4,
+    "quote": "Operating income 790.7 856.4 799.1"
+   },
+   {
+    "company": "appl",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone, provisional (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": -102.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 4,
+    "quote": "PAT -109.7 -54.8 -102.1"
+   },
+   {
+    "company": "appl",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": -54.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 4,
+    "quote": "PAT -109.7 -54.8 -102.1"
+   },
+   {
+    "company": "appl",
+    "measure": "op_margin",
+    "label": "Operating profit (OPBDITA) over operating income, provisional (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": -1.9,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 4,
+    "quote": "OPBDITA/OI -6.1% 2.5% -1.9%"
+   },
+   {
+    "company": "appl",
+    "measure": "production",
+    "label": "Total tea production (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 32.7,
+    "unit": "million kg",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 2,
+    "quote": "Its total tea production in FY2026 stood at 32.7 million kg (Mkg)"
+   },
+   {
+    "company": "appl",
+    "measure": "realisation",
+    "label": "Overall weighted average realisation (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 234,
+    "unit": "rupees per kg",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 1,
+    "quote": "The overall realisation declined from Rs. 243/kg in FY2025 to Rs. 234/kg in FY2026"
+   },
+   {
+    "company": "appl",
+    "measure": "realisation",
+    "label": "Overall weighted average realisation (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 243,
+    "unit": "rupees per kg",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 1,
+    "quote": "The overall realisation declined from Rs. 243/kg in FY2025 to Rs. 234/kg in FY2026"
+   },
+   {
+    "company": "appl",
+    "measure": "auction_average",
+    "label": "North Indian auction average (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 210,
+    "unit": "rupees per kg",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 2,
+    "quote": "compared to the North Indian auction average of around Rs. 210/ kg during the same period"
+   },
+   {
+    "company": "appl",
+    "measure": "estates",
+    "label": "Tea estates (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "as of 3 Jul 2026",
+    "period_end": "2026-07-03",
+    "value": 25,
+    "unit": "estates",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 4,
+    "quote": "APPL has 25 tea estates spread across 14,795 hectares in Assam and the Dooars region of West Bengal"
+   },
+   {
+    "company": "appl",
+    "measure": "area",
+    "label": "Area of the tea estates (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "as of 3 Jul 2026",
+    "period_end": "2026-07-03",
+    "value": 14795,
+    "unit": "hectares",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 4,
+    "quote": "APPL has 25 tea estates spread across 14,795 hectares in Assam and the Dooars region of West Bengal"
+   },
+   {
+    "company": "appl",
+    "measure": "labour_cost_share",
+    "label": "Labour-related costs as a share of production cost (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "as of 3 Jul 2026",
+    "period_end": "2026-07-03",
+    "value": 60,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 3,
+    "quote": "labour-related costs, which are independent of the volume of production, accounting for around 60% of the production cost"
+   },
+   {
+    "company": "appl",
+    "measure": "parent_holding",
+    "label": "Tata Consumer Products' equity stake (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "as of 3 Jul 2026",
+    "period_end": "2026-07-03",
+    "value": 41.03,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 1,
+    "quote": "TCPL (41.03% stake in APPL)"
+   },
+   {
+    "company": "appl",
+    "measure": "group_holding",
+    "label": "Tata Investment Corporation's equity stake (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "as of 3 Jul 2026",
+    "period_end": "2026-07-03",
+    "value": 24.61,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "page": 1,
+    "quote": "Tata Investment Corporation Limited (24.61% stake in APPL)"
+   },
+   {
+    "company": "appl",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "measure": "orthodox_share",
+    "label": "Orthodox tea as a share of total production (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 32.4,
+    "unit": "percent",
+    "page": 2,
+    "quote": "the orthodox variety accounted for 32.4% of its total produce in FY2026"
+   },
+   {
+    "company": "appl",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "measure": "bought_leaf_share",
+    "label": "Share of production made from bought leaf (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 26,
+    "unit": "percent",
+    "page": 2,
+    "quote": "out of which around 26% was produced from bought leaves"
+   },
+   {
+    "company": "appl",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144083",
+    "measure": "wage_increase",
+    "label": "Increase in wage rates in Assam in the current fiscal (ICRA, 3 Jul 2026; read 21 Dec 2026 13:09 IST)",
+    "period": "FY2027",
+    "period_end": "2027-03-31",
+    "value": 30,
+    "unit": "rupees per man-day",
+    "page": 1,
+    "quote": "the increase in wage rates in Assam by Rs 30/man-day"
+   },
+   {
+    "company": "gtppl",
+    "measure": "revenue",
+    "label": "Total operating income, standalone, audited (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 2465,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2,295 2,465 637"
+   },
+   {
+    "company": "gtppl",
+    "measure": "revenue",
+    "label": "Total operating income, standalone, audited (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 2295,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2,295 2,465 637"
+   },
+   {
+    "company": "gtppl",
+    "measure": "revenue",
+    "label": "Total operating income, standalone, provisional (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "Apr–Jun 2026 (Q1FY27)",
+    "period_end": "2026-06-30",
+    "value": 637,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2,295 2,465 637"
+   },
+   {
+    "company": "gtppl",
+    "measure": "operating_profit",
+    "label": "PBILDT (profit before interest, lease rentals, depreciation and tax), standalone (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 288,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT 235 288 NA"
+   },
+   {
+    "company": "gtppl",
+    "measure": "operating_profit",
+    "label": "PBILDT, standalone (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 235,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT 235 288 NA"
+   },
+   {
+    "company": "gtppl",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 178,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 151 178 NA"
+   },
+   {
+    "company": "gtppl",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 151,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 151 178 NA"
+   },
+   {
+    "company": "gtppl",
+    "measure": "op_margin",
+    "label": "PBILDT margin (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 11.69,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 2,
+    "quote": "(11.69% in FY26)"
+   },
+   {
+    "company": "gtppl",
+    "measure": "gearing",
+    "label": "Overall gearing (debt to net worth) (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "as on 31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 0.31,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "Overall gearing (times) 0.49 0.31 NA"
+   },
+   {
+    "company": "gtppl",
+    "measure": "volume_growth",
+    "label": "Growth in sales volume (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 6,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 2,
+    "quote": "supported by ~6% growth in sales volume"
+   },
+   {
+    "company": "gtppl",
+    "measure": "export_share",
+    "label": "Exports as a share of sales volume (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 7,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 2,
+    "quote": "exports contributing 7% of sales volume in FY26"
+   },
+   {
+    "company": "gtppl",
+    "measure": "outside_gujarat_share",
+    "label": "Domestic sales outside Gujarat as a share of sales volume (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 44,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 2,
+    "quote": "Domestic sales outside Gujarat accounted for 44% of sales volume in FY26"
+   },
+   {
+    "company": "gtppl",
+    "measure": "brand_share",
+    "label": "Revenue from the Wagh Bakri brand (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 81,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "it derives ~81% of its revenue from"
+   },
+   {
+    "company": "gtppl",
+    "measure": "distributors",
+    "label": "Distributors (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "as of 22 Sep 2026",
+    "period_end": "2026-09-22",
+    "value": 516,
+    "unit": "distributors",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 2,
+    "quote": "around 516 distributors"
+   },
+   {
+    "company": "gtppl",
+    "measure": "capacity",
+    "label": "Aggregate blending capacity at three plants near Ahmedabad (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "as of 22 Sep 2026",
+    "period_end": "2026-09-22",
+    "value": 2.04,
+    "unit": "lakh kg of tea per day per shift",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "aggregate blending capacity of 2.04 lakh kg of tea per day per shift"
+   },
+   {
+    "company": "gtppl",
+    "measure": "cash",
+    "label": "Cash and liquid investments (CareEdge, 22 Sep 2026; read 21 Dec 2026 15:12 IST)",
+    "period": "as on 31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 564,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609120944_Gujarat_Tea_Processors_and_Packers_Limited.pdf",
+    "page": 3,
+    "quote": "healthy cash and liquid investments of ₹564 crore"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 27,
+  "companies_100cr_plus": 15,
+  "total_value_cr": 134209,
+  "total_value_text": "1,34,209",
+  "top5_share_pct": 98.2,
+  "top10_share_pct": 99.2,
+  "median_pe": 22.9,
+  "median_pb": 0.9,
+  "median_roe": 5.2,
+  "median_roce": 6.7,
+  "median_operating_margin": 10.1,
+  "median_sales_cagr": 0.7,
+  "median_profit_cagr": 5.9,
+  "median_return_1y": -8.8,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 27.3,
+  "with_pe_ttm": 9,
+  "rose_1y": 2,
+  "fell_1y": 11,
+  "with_return_1y": 13,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 11,
+  "pe_stored_differs": [
+   {
+    "symbol": "VINCOFE",
+    "pe_stored": 35.62,
+    "pe_ttm": 27.71,
+    "differs_pct": 28.5
+   },
+   {
+    "symbol": "500166",
+    "pe_stored": 6.67,
+    "pe_ttm": 6.81,
+    "differs_pct": -2.1
+   },
+   {
+    "symbol": "NEAGI",
+    "pe_stored": 4.78,
+    "pe_ttm": 4.56,
+    "differs_pct": 4.8
+   },
+   {
+    "symbol": "BNALTD",
+    "pe_stored": 607.69,
+    "pe_ttm": 534.48,
+    "differs_pct": 13.7
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 12,
+   "revenue": [
+    7175.4,
+    7428.2,
+    7236.8,
+    7401.5,
+    8130.0
+   ],
+   "net_profit": [
+    640.1,
+    462.1,
+    341.8,
+    595.0,
+    746.6
+   ],
+   "revenue_text": [
+    "7,175",
+    "7,428",
+    "7,237",
+    "7,402",
+    "8,130"
+   ],
+   "net_profit_text": [
+    "640",
+    "462",
+    "342",
+    "595",
+    "747"
+   ],
+   "revenue_yoy_pct": 13.3,
+   "revenue_qoq_pct": 9.8,
+   "net_profit_yoy_pct": 16.6,
+   "net_profit_qoq_pct": 25.5,
+   "op_margin_pct": [
+    15.0,
+    12.6,
+    10.1,
+    13.5,
+    14.9
+   ]
+  },
+  "quarter_profit_grew": 6,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "TATACONSUM",
+   "isin": "INE192A01025",
+   "name": "Tata Consumer Products Ltd",
+   "market_cap": 115418.25,
+   "pe": 67.9,
+   "pb": 5.22,
+   "roe": 7.69,
+   "roce": 9.15,
+   "dividend_yield": 0.86,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 11.83,
+   "profit_cagr": 12.48,
+   "operating_margin": 11.79,
+   "return_1y": -0.45,
+   "ret_3m": 17.09,
+   "ret_6m": 4.93,
+   "pct_from_high": 9.08,
+   "sector": "Tea & Coffee",
+   "market_cap_text": "1,15,418",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": 1699.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 67.89,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 86.0
+  },
+  {
+   "symbol": "CCL",
+   "isin": "INE421D01022",
+   "name": "CCL Products (India) Ltd",
+   "market_cap": 12585.67,
+   "pe": 27.26,
+   "pb": 4.77,
+   "roe": 17.34,
+   "roce": 20.03,
+   "dividend_yield": 0.61,
+   "debt_to_equity": 0.45,
+   "sales_cagr": 29.11,
+   "profit_cagr": 16.32,
+   "operating_margin": 13.54,
+   "return_1y": -2.82,
+   "ret_3m": -11.99,
+   "ret_6m": -17.12,
+   "pct_from_high": 24.1,
+   "sector": "Tea & Coffee",
+   "market_cap_text": "12,586",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": 461.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.26,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.4
+  },
+  {
+   "symbol": "VINCOFE",
+   "isin": "INE498Q01014",
+   "name": "Vintage Coffee & Beverages Ltd",
+   "market_cap": 2181.8,
+   "pe": 35.62,
+   "pb": 3.83,
+   "roe": 12.68,
+   "roce": 15.47,
+   "dividend_yield": 0.1,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 97.17,
+   "profit_cagr": null,
+   "operating_margin": 18.55,
+   "return_1y": -5.32,
+   "ret_3m": -14.52,
+   "ret_6m": -1.57,
+   "pct_from_high": 22.22,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "2,182",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": 78.74,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 27.71,
+   "pe_stored_vs_ttm_pct": 28.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "ANDREWYU",
+   "isin": "INE449C01025",
+   "name": "Andrew Yule & Company Ltd",
+   "market_cap": 1190.6,
+   "pe": null,
+   "pb": 3.52,
+   "roe": -11.6,
+   "roce": -14.12,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.45,
+   "sales_cagr": -2.23,
+   "profit_cagr": null,
+   "operating_margin": -15.47,
+   "return_1y": null,
+   "ret_3m": -10.01,
+   "ret_6m": null,
+   "pct_from_high": 25.65,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "1,191",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": -38.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "500166",
+   "isin": "INE300A01016",
+   "name": "Goodricke Group Ltd",
+   "market_cap": 451.44,
+   "pe": 6.67,
+   "pb": 1.14,
+   "roe": 17.11,
+   "roce": 16.65,
+   "dividend_yield": 0.96,
+   "debt_to_equity": 0.22,
+   "sales_cagr": -2.11,
+   "profit_cagr": 5.53,
+   "operating_margin": 7.06,
+   "return_1y": 21.59,
+   "ret_3m": -12.35,
+   "ret_6m": 13.82,
+   "pct_from_high": 16.38,
+   "sector": "Tea & Coffee",
+   "market_cap_text": "451",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": 66.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.81,
+   "pe_stored_vs_ttm_pct": -2.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "MCLEODRUSS",
+   "isin": "INE942G01012",
+   "name": "Mcleod Russel India Ltd",
+   "market_cap": 401.63,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -22.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -4.3,
+   "profit_cagr": 18.71,
+   "operating_margin": -5.39,
+   "return_1y": -13.32,
+   "ret_3m": -13.26,
+   "ret_6m": -40.6,
+   "pct_from_high": 50.88,
+   "sector": "Tea & Coffee",
+   "market_cap_text": "402",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": -88.54,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "PKTEA",
+   "isin": "INE431F01018",
+   "name": "The Peria Karamalai Tea & Produce Company Ltd",
+   "market_cap": 236.85,
+   "pe": null,
+   "pb": 0.52,
+   "roe": -0.59,
+   "roce": 0.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": -1.27,
+   "profit_cagr": null,
+   "operating_margin": 7.65,
+   "return_1y": 5.8,
+   "ret_3m": -31.62,
+   "ret_6m": -1.66,
+   "pct_from_high": 34.56,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "237",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "JAYSREETEA",
+   "isin": "INE364A01020",
+   "name": "Jayshree Tea & Industries Ltd",
+   "market_cap": 214.85,
+   "pe": null,
+   "pb": 0.53,
+   "roe": -6.14,
+   "roce": 2.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.05,
+   "sales_cagr": 3.01,
+   "profit_cagr": null,
+   "operating_margin": 1.17,
+   "return_1y": -15.03,
+   "ret_3m": -17.21,
+   "ret_6m": -17.73,
+   "pct_from_high": 34.01,
+   "sector": "Tea & Coffee",
+   "market_cap_text": "215",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": -24.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "UNITEDTEA",
+   "isin": "INE458F01011",
+   "name": "The United Nilgiri Tea Estates Company Ltd",
+   "market_cap": 198.36,
+   "pe": 10.47,
+   "pb": 0.79,
+   "roe": 7.57,
+   "roce": 8.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.68,
+   "profit_cagr": 12.37,
+   "operating_margin": 25.07,
+   "return_1y": -10.05,
+   "ret_3m": -8.09,
+   "ret_6m": -19.06,
+   "pct_from_high": 32.71,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "198",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": 18.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.47,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "NEAGI",
+   "isin": "INE605D01012",
+   "name": "Neelamalai Agro Industries Ltd",
+   "market_cap": 195.96,
+   "pe": 4.78,
+   "pb": 0.58,
+   "roe": 12.09,
+   "roce": 12.49,
+   "dividend_yield": 0.64,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -2.88,
+   "profit_cagr": 4.39,
+   "operating_margin": 152.7,
+   "return_1y": -12.5,
+   "ret_3m": -4.77,
+   "ret_6m": -3.04,
+   "pct_from_high": 14.42,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "196",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": 42.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.56,
+   "pe_stored_vs_ttm_pct": 4.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ROSSELLIND",
+   "isin": "INE847C01020",
+   "name": "Rossell India Ltd",
+   "market_cap": 168.04,
+   "pe": 14.56,
+   "pb": 0.74,
+   "roe": 5.06,
+   "roce": 8.91,
+   "dividend_yield": 0.89,
+   "debt_to_equity": 0.31,
+   "sales_cagr": -6.84,
+   "profit_cagr": -13.58,
+   "operating_margin": 10.14,
+   "return_1y": -18.67,
+   "ret_3m": -18.69,
+   "ret_6m": -16.85,
+   "pct_from_high": 39.67,
+   "sector": "Tea & Coffee",
+   "market_cap_text": "168",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "BNALTD",
+   "isin": "INE489D01011",
+   "name": "B & A Ltd",
+   "market_cap": 155.0,
+   "pe": 607.69,
+   "pb": 1.04,
+   "roe": 0.17,
+   "roce": 6.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.76,
+   "sales_cagr": 2.79,
+   "profit_cagr": null,
+   "operating_margin": 4.47,
+   "return_1y": null,
+   "ret_3m": 36.99,
+   "ret_6m": 48.72,
+   "pct_from_high": 12.28,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "155",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": 0.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 534.48,
+   "pe_stored_vs_ttm_pct": 13.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "532230",
+   "isin": "INE665D01016",
+   "name": "Bengal Tea & Fabrics Ltd",
+   "market_cap": 119.64,
+   "pe": 22.95,
+   "pb": 0.58,
+   "roe": 2.53,
+   "roce": 4.87,
+   "dividend_yield": 1.13,
+   "debt_to_equity": 0.05,
+   "sales_cagr": -9.87,
+   "profit_cagr": 6.22,
+   "operating_margin": 15.98,
+   "return_1y": -5.74,
+   "ret_3m": -3.73,
+   "ret_6m": -8.25,
+   "pct_from_high": 21.39,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "120",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": 5.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.96,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "GANGESSECU",
+   "isin": "INE335W01016",
+   "name": "Ganges Securities Ltd",
+   "market_cap": 112.05,
+   "pe": 28.3,
+   "pb": 0.18,
+   "roe": 0.62,
+   "roce": 0.89,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 0.74,
+   "profit_cagr": -22.78,
+   "operating_margin": 15.52,
+   "return_1y": -20.48,
+   "ret_3m": -1.89,
+   "ret_6m": -7.8,
+   "pct_from_high": 25.23,
+   "sector": "Tea & Coffee",
+   "market_cap_text": "112",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": 3.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.22,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "GROBTEA",
+   "isin": "INE646C01018",
+   "name": "The Grob Tea Company Ltd",
+   "market_cap": 105.17,
+   "pe": 18.4,
+   "pb": 0.98,
+   "roe": 5.32,
+   "roce": 6.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.88,
+   "sales_cagr": 0.73,
+   "profit_cagr": -27.14,
+   "operating_margin": 9.34,
+   "return_1y": -8.75,
+   "ret_3m": -3.28,
+   "ret_6m": 2.4,
+   "pct_from_high": 14.64,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "105",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "TERAI",
+   "isin": "INE390D01011",
+   "name": "Terai Tea Company Ltd",
+   "market_cap": 83.24,
+   "pe": 8.51,
+   "pb": 0.51,
+   "roe": 5.96,
+   "roce": 7.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.21,
+   "sales_cagr": 4.42,
+   "profit_cagr": -7.92,
+   "operating_margin": 14.72,
+   "return_1y": null,
+   "ret_3m": -1.7,
+   "ret_6m": null,
+   "pct_from_high": 31.05,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "83",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "538564",
+   "isin": "INE718P01017",
+   "name": "James Warren Tea Ltd",
+   "market_cap": 79.91,
+   "pe": null,
+   "pb": 0.4,
+   "roe": -1.06,
+   "roce": 0.75,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -2.82,
+   "profit_cagr": -15.57,
+   "operating_margin": 1.59,
+   "return_1y": -33.46,
+   "ret_3m": -5.93,
+   "ret_6m": -11.99,
+   "pct_from_high": 41.62,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "80",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "NORBTEAEXP",
+   "isin": "INE369C01017",
+   "name": "Norben Tea & Exports Ltd",
+   "market_cap": 79.26,
+   "pe": 216.67,
+   "pb": 4.07,
+   "roe": 1.89,
+   "roce": 5.87,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.48,
+   "sales_cagr": 1.58,
+   "profit_cagr": null,
+   "operating_margin": 17.64,
+   "return_1y": -26.35,
+   "ret_3m": -19.45,
+   "ret_6m": -30.49,
+   "pct_from_high": 48.76,
+   "sector": "Tea & Coffee",
+   "market_cap_text": "79",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "VASUPRADA",
+   "isin": "INE574G01013",
+   "name": "Shri Vasuprada Plantations Ltd",
+   "market_cap": 78.84,
+   "pe": 77.58,
+   "pb": 0.62,
+   "roe": 0.8,
+   "roce": 4.28,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.6,
+   "sales_cagr": 6.09,
+   "profit_cagr": -5.73,
+   "operating_margin": 4.68,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 19.34,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "79",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "508494",
+   "isin": null,
+   "name": "Warren Tea Ltd",
+   "market_cap": 57.39,
+   "pe": null,
+   "pb": 0.61,
+   "roe": -2.35,
+   "roce": -3.75,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -56.29,
+   "profit_cagr": null,
+   "operating_margin": -107.74,
+   "return_1y": 6.47,
+   "ret_3m": 3.93,
+   "ret_6m": 8.52,
+   "pct_from_high": 10.07,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "57",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": -2.22,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "KANCOTEA",
+   "isin": "INE398L01017",
+   "name": "Kanco Tea & Industries Ltd",
+   "market_cap": 30.74,
+   "pe": null,
+   "pb": 0.55,
+   "roe": -9.79,
+   "roce": -3.55,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.95,
+   "sales_cagr": -1.63,
+   "profit_cagr": null,
+   "operating_margin": -4.13,
+   "return_1y": null,
+   "ret_3m": 3.18,
+   "ret_6m": null,
+   "pct_from_high": 18.92,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "31",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": -5.18,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526945",
+   "isin": "INE945B01016",
+   "name": "Tyroon Tea Co Ltd",
+   "market_cap": 26.9,
+   "pe": 24.64,
+   "pb": 0.59,
+   "roe": 2.4,
+   "roce": 1.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": -1.57,
+   "profit_cagr": null,
+   "operating_margin": 2.22,
+   "return_1y": -17.9,
+   "ret_3m": -6.89,
+   "ret_6m": -12.09,
+   "pct_from_high": 31.34,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "27",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "542938",
+   "isin": "INE117S01016",
+   "name": "Octavius Plantations Ltd",
+   "market_cap": 12.0,
+   "pe": 8.75,
+   "pb": 0.6,
+   "roe": 6.83,
+   "roce": 18.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.11,
+   "sales_cagr": 13.93,
+   "profit_cagr": -10.11,
+   "operating_margin": 4.25,
+   "return_1y": -14.07,
+   "ret_3m": -12.96,
+   "ret_6m": -13.04,
+   "pct_from_high": 24.34,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "12",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543769",
+   "isin": "INE0KN201016",
+   "name": "Indong Tea Company Ltd",
+   "market_cap": 9.71,
+   "pe": null,
+   "pb": 0.16,
+   "roe": -2.23,
+   "roce": -1.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 3.01,
+   "profit_cagr": null,
+   "operating_margin": -3.93,
+   "return_1y": -50.54,
+   "ret_3m": -25.6,
+   "ret_6m": null,
+   "pct_from_high": 57.08,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "10",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "519353",
+   "isin": "INE856E01019",
+   "name": "Novyra Pharmachem Ltd",
+   "market_cap": 7.15,
+   "pe": null,
+   "pb": 12.56,
+   "roe": -949.71,
+   "roce": -949.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -7.79,
+   "profit_cagr": null,
+   "operating_margin": -88.6,
+   "return_1y": -18.59,
+   "ret_3m": 11.44,
+   "ret_6m": -0.62,
+   "pct_from_high": 0.0,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "7",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": -5.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526568",
+   "isin": null,
+   "name": "Longview Tea Company Ltd",
+   "market_cap": 4.44,
+   "pe": null,
+   "pb": 0.24,
+   "roe": -1.28,
+   "roce": -0.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 34.23,
+   "profit_cagr": 0.61,
+   "operating_margin": -13.29,
+   "return_1y": -70.82,
+   "ret_3m": -24.12,
+   "ret_6m": null,
+   "pct_from_high": 71.76,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "4",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "519191",
+   "isin": "INE601N01010",
+   "name": "Retro Green Revolution Ltd",
+   "market_cap": 4.25,
+   "pe": null,
+   "pb": 0.11,
+   "roe": -0.54,
+   "roce": -0.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -47.94,
+   "profit_cagr": 133.33,
+   "operating_margin": -80.13,
+   "return_1y": -42.16,
+   "ret_3m": -13.01,
+   "ret_6m": -30.52,
+   "pct_from_high": 41.36,
+   "sector": "Fast Moving Consumer Goods",
+   "market_cap_text": "4",
+   "cls_macro": "Fast Moving Consumer Goods",
+   "cls_sector": "Fast Moving Consumer Goods",
+   "nse_sector": "Fast Moving Consumer Goods",
+   "cls_industry": "Agricultural Food & other Products",
+   "nse_industry": "Agricultural Food & other Products",
+   "basic_industry": "Tea & Coffee",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "TATACONSUM",
+   "name": "Tata Consumer Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4965.9,
+    5112.0,
+    5433.6,
+    5348.9,
+    5661.1
+   ],
+   "operating_profit": [
+    671.8,
+    720.7,
+    792.4,
+    724.1,
+    783.2
+   ],
+   "net_profit": [
+    404.5,
+    384.6,
+    419.1,
+    427.0,
+    469.3
+   ],
+   "other_income": [
+    38.0,
+    33.0,
+    52.6,
+    71.9,
+    38.6
+   ],
+   "total_income": [
+    5003.9,
+    5145.0,
+    5486.2,
+    5420.8,
+    5699.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.0,
+   "revenue_qoq_pct": 5.8,
+   "net_profit_yoy_pct": 16.0,
+   "op_margin_pct": [
+    13.5,
+    14.1,
+    14.6,
+    13.5,
+    13.8
+   ],
+   "revenue_text": [
+    "4,966",
+    "5,112",
+    "5,434",
+    "5,349",
+    "5,661"
+   ],
+   "net_profit_text": [
+    "404",
+    "385",
+    "419",
+    "427",
+    "469"
+   ],
+   "other_income_text": [
+    "38",
+    "33",
+    "53",
+    "72",
+    "39"
+   ],
+   "total_income_text": [
+    "5,004",
+    "5,145",
+    "5,486",
+    "5,421",
+    "5,700"
+   ],
+   "total_income_yoy_pct": 13.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12425,
+    13783,
+    15206,
+    17618,
+    20290
+   ],
+   "net_profit_yearly": [
+    936,
+    1204,
+    1150,
+    1278,
+    1542
+   ],
+   "operating_profit_yearly": [
+    1719,
+    1856,
+    2284,
+    2479,
+    2792
+   ],
+   "op_margin_yearly_pct": [
+    13.8,
+    13.5,
+    15.0,
+    14.1,
+    13.8
+   ],
+   "revenue_cagr_4y_pct": 13.0,
+   "ttm_net_profit": 1699.97,
+   "pe_ttm": 67.89
+  },
+  {
+   "symbol": "CCL",
+   "name": "CCL Products (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1126.7,
+    1050.6,
+    1224.4,
+    1200.5,
+    1210.8
+   ],
+   "operating_profit": [
+    197.1,
+    185.0,
+    191.8,
+    193.6,
+    212.1
+   ],
+   "net_profit": [
+    100.9,
+    100.3,
+    114.5,
+    116.9,
+    130.1
+   ],
+   "other_income": [
+    1.5,
+    2.6,
+    1.9,
+    3.1,
+    5.2
+   ],
+   "total_income": [
+    1128.2,
+    1053.2,
+    1226.4,
+    1203.6,
+    1216.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.5,
+   "revenue_qoq_pct": 0.9,
+   "net_profit_yoy_pct": 29.0,
+   "op_margin_pct": [
+    17.5,
+    17.6,
+    15.7,
+    16.1,
+    17.5
+   ],
+   "revenue_text": [
+    "1,127",
+    "1,051",
+    "1,224",
+    "1,200",
+    "1,211"
+   ],
+   "net_profit_text": [
+    "101",
+    "100",
+    "115",
+    "117",
+    "130"
+   ],
+   "other_income_text": [
+    "1",
+    "3",
+    "2",
+    "3",
+    "5"
+   ],
+   "total_income_text": [
+    "1,128",
+    "1,053",
+    "1,226",
+    "1,204",
+    "1,216"
+   ],
+   "total_income_yoy_pct": 7.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1462,
+    2071,
+    2654,
+    3106,
+    4457
+   ],
+   "net_profit_yearly": [
+    204,
+    269,
+    250,
+    310,
+    388
+   ],
+   "operating_profit_yearly": [
+    331,
+    400,
+    445,
+    555,
+    733
+   ],
+   "op_margin_yearly_pct": [
+    22.6,
+    19.3,
+    16.8,
+    17.9,
+    16.4
+   ],
+   "revenue_cagr_4y_pct": 32.1,
+   "ttm_net_profit": 461.76,
+   "pe_ttm": 27.26
+  },
+  {
+   "symbol": "VINCOFE",
+   "name": "Vintage Coffee & Beverages Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    101.6,
+    135.6,
+    150.5,
+    165.3,
+    161.0
+   ],
+   "operating_profit": [
+    18.0,
+    22.3,
+    28.7,
+    30.6,
+    31.6
+   ],
+   "net_profit": [
+    14.2,
+    17.8,
+    19.1,
+    21.0,
+    20.8
+   ],
+   "other_income": [
+    1.0,
+    1.4,
+    1.6,
+    3.8,
+    1.6
+   ],
+   "total_income": [
+    102.6,
+    137.0,
+    152.1,
+    169.1,
+    162.6
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 58.4,
+   "revenue_qoq_pct": -2.6,
+   "net_profit_yoy_pct": 46.1,
+   "op_margin_pct": [
+    17.7,
+    16.5,
+    19.1,
+    18.5,
+    19.6
+   ],
+   "revenue_text": [
+    "102",
+    "136",
+    "151",
+    "165",
+    "161"
+   ],
+   "net_profit_text": [
+    "14",
+    "18",
+    "19",
+    "21",
+    "21"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "4",
+    "2"
+   ],
+   "total_income_text": [
+    "103",
+    "137",
+    "152",
+    "169",
+    "163"
+   ],
+   "total_income_yoy_pct": 58.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    37,
+    63,
+    131,
+    309,
+    553
+   ],
+   "net_profit_yearly": [
+    -12,
+    4,
+    12,
+    40,
+    72
+   ],
+   "operating_profit_yearly": [
+    -4,
+    15,
+    25,
+    53,
+    100
+   ],
+   "op_margin_yearly_pct": [
+    -12.2,
+    24.5,
+    19.2,
+    17.2,
+    18.0
+   ],
+   "revenue_cagr_4y_pct": 97.2,
+   "ttm_net_profit": 78.74,
+   "pe_ttm": 27.71
+  },
+  {
+   "symbol": "ANDREWYU",
+   "name": "Andrew Yule & Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    71.5,
+    74.9,
+    92.7,
+    58.3,
+    97.0
+   ],
+   "operating_profit": [
+    -4.6,
+    -13.8,
+    -48.3,
+    -13.6,
+    -0.6
+   ],
+   "net_profit": [
+    -0.0,
+    -8.8,
+    -30.5,
+    -2.3,
+    3.4
+   ],
+   "other_income": [
+    11.0,
+    9.6,
+    7.2,
+    1.1,
+    11.0
+   ],
+   "total_income": [
+    82.5,
+    84.5,
+    99.9,
+    59.4,
+    108.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.7,
+   "revenue_qoq_pct": 66.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -6.4,
+    -18.4,
+    -52.1,
+    -23.4,
+    -0.6
+   ],
+   "revenue_text": [
+    "72",
+    "75",
+    "93",
+    "58",
+    "97"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−9",
+    "−31",
+    "−2",
+    "3"
+   ],
+   "other_income_text": [
+    "11",
+    "10",
+    "7",
+    "1",
+    "11"
+   ],
+   "total_income_text": [
+    "83",
+    "85",
+    "100",
+    "59",
+    "108"
+   ],
+   "total_income_yoy_pct": 30.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    414,
+    374,
+    310,
+    312,
+    295
+   ],
+   "net_profit_yearly": [
+    -5,
+    13,
+    -47,
+    -3,
+    -19
+   ],
+   "operating_profit_yearly": [
+    -8,
+    -6,
+    -89,
+    -64,
+    -94
+   ],
+   "op_margin_yearly_pct": [
+    -2.0,
+    -1.7,
+    -28.9,
+    -20.4,
+    -31.9
+   ],
+   "revenue_cagr_4y_pct": -8.1,
+   "ttm_net_profit": -38.3,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "500166",
+   "name": "Goodricke Group Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    216.6,
+    306.4,
+    103.8,
+    211.3,
+    255.4
+   ],
+   "operating_profit": [
+    32.8,
+    8.2,
+    -24.6,
+    37.8,
+    44.4
+   ],
+   "net_profit": [
+    43.5,
+    8.0,
+    -29.2,
+    40.9,
+    46.6
+   ],
+   "other_income": [
+    3.8,
+    5.6,
+    1.0,
+    4.5,
+    3.6
+   ],
+   "total_income": [
+    220.4,
+    312.0,
+    104.8,
+    215.8,
+    259.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.0,
+   "revenue_qoq_pct": 20.9,
+   "net_profit_yoy_pct": 7.0,
+   "op_margin_pct": [
+    15.1,
+    2.7,
+    -23.6,
+    17.9,
+    17.4
+   ],
+   "revenue_text": [
+    "217",
+    "306",
+    "104",
+    "211",
+    "255"
+   ],
+   "net_profit_text": [
+    "44",
+    "8",
+    "−29",
+    "41",
+    "47"
+   ],
+   "other_income_text": [
+    "4",
+    "6",
+    "1",
+    "5",
+    "4"
+   ],
+   "total_income_text": [
+    "220",
+    "312",
+    "105",
+    "216",
+    "259"
+   ],
+   "total_income_yoy_pct": 17.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    823,
+    882,
+    824,
+    929,
+    801
+   ],
+   "net_profit_yearly": [
+    5,
+    0,
+    -69,
+    20,
+    26
+   ],
+   "operating_profit_yearly": [
+    26,
+    9,
+    -45,
+    19,
+    19
+   ],
+   "op_margin_yearly_pct": [
+    3.2,
+    1.1,
+    -5.5,
+    2.1,
+    2.4
+   ],
+   "revenue_cagr_4y_pct": -0.7,
+   "ttm_net_profit": 66.27,
+   "pe_ttm": 6.81
+  },
+  {
+   "symbol": "MCLEODRUSS",
+   "name": "Mcleod Russel India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    362.8,
+    445.4,
+    130.3,
+    261.1,
+    443.7
+   ],
+   "operating_profit": [
+    98.5,
+    7.7,
+    -139.3,
+    29.1,
+    83.5
+   ],
+   "net_profit": [
+    29.1,
+    -36.4,
+    -72.7,
+    -13.4,
+    33.9
+   ],
+   "other_income": [
+    0.6,
+    0.1,
+    4.5,
+    2.6,
+    2.7
+   ],
+   "total_income": [
+    363.4,
+    445.6,
+    134.8,
+    263.7,
+    446.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.3,
+   "revenue_qoq_pct": 69.9,
+   "net_profit_yoy_pct": 16.7,
+   "op_margin_pct": [
+    27.1,
+    1.7,
+    -106.9,
+    11.2,
+    18.8
+   ],
+   "revenue_text": [
+    "363",
+    "445",
+    "130",
+    "261",
+    "444"
+   ],
+   "net_profit_text": [
+    "29",
+    "−36",
+    "−73",
+    "−13",
+    "34"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "4",
+    "3",
+    "3"
+   ],
+   "total_income_text": [
+    "363",
+    "446",
+    "135",
+    "264",
+    "446"
+   ],
+   "total_income_yoy_pct": 22.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1356,
+    1370,
+    1136,
+    1185,
+    1154
+   ],
+   "net_profit_yearly": [
+    -181,
+    -1056,
+    -312,
+    -198,
+    -124
+   ],
+   "operating_profit_yearly": [
+    68,
+    93,
+    -108,
+    18,
+    -26
+   ],
+   "op_margin_yearly_pct": [
+    5.0,
+    6.8,
+    -9.5,
+    1.5,
+    -2.2
+   ],
+   "revenue_cagr_4y_pct": -3.9,
+   "ttm_net_profit": -88.54,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PKTEA",
+   "name": "The Peria Karamalai Tea & Produce Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "JAYSREETEA",
+   "name": "Jayshree Tea & Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    267.4,
+    295.2,
+    177.7,
+    206.2,
+    273.1
+   ],
+   "operating_profit": [
+    33.8,
+    11.5,
+    -26.6,
+    5.5,
+    31.2
+   ],
+   "net_profit": [
+    19.6,
+    -1.5,
+    -34.2,
+    -5.9,
+    16.6
+   ],
+   "other_income": [
+    0.4,
+    0.4,
+    6.5,
+    4.5,
+    0.5
+   ],
+   "total_income": [
+    267.8,
+    295.6,
+    184.1,
+    210.7,
+    273.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 2.1,
+   "revenue_qoq_pct": 32.5,
+   "net_profit_yoy_pct": -15.1,
+   "op_margin_pct": [
+    12.6,
+    3.9,
+    -15.0,
+    2.7,
+    11.4
+   ],
+   "revenue_text": [
+    "267",
+    "295",
+    "178",
+    "206",
+    "273"
+   ],
+   "net_profit_text": [
+    "20",
+    "−2",
+    "−34",
+    "−6",
+    "17"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "6",
+    "5",
+    "1"
+   ],
+   "total_income_text": [
+    "268",
+    "296",
+    "184",
+    "211",
+    "274"
+   ],
+   "total_income_yoy_pct": 2.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    726,
+    813,
+    761,
+    858,
+    930
+   ],
+   "net_profit_yearly": [
+    24,
+    -47,
+    13,
+    127,
+    -25
+   ],
+   "operating_profit_yearly": [
+    -2,
+    9,
+    -49,
+    38,
+    18
+   ],
+   "op_margin_yearly_pct": [
+    -0.3,
+    1.1,
+    -6.5,
+    4.4,
+    2.0
+   ],
+   "revenue_cagr_4y_pct": 6.4,
+   "ttm_net_profit": -24.98,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "UNITEDTEA",
+   "name": "The United Nilgiri Tea Estates Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    21.1,
+    23.8,
+    16.3,
+    19.8,
+    22.8
+   ],
+   "operating_profit": [
+    4.5,
+    5.2,
+    3.4,
+    5.1,
+    3.5
+   ],
+   "net_profit": [
+    4.9,
+    5.3,
+    3.7,
+    6.4,
+    3.6
+   ],
+   "other_income": [
+    2.3,
+    2.2,
+    1.8,
+    3.5,
+    1.8
+   ],
+   "total_income": [
+    23.4,
+    26.0,
+    18.1,
+    23.4,
+    24.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.7,
+   "revenue_qoq_pct": 14.8,
+   "net_profit_yoy_pct": -27.5,
+   "op_margin_pct": [
+    21.3,
+    22.0,
+    21.0,
+    25.6,
+    15.5
+   ],
+   "revenue_text": [
+    "21",
+    "24",
+    "16",
+    "20",
+    "23"
+   ],
+   "net_profit_text": [
+    "5",
+    "5",
+    "4",
+    "6",
+    "4"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "2",
+    "4",
+    "2"
+   ],
+   "total_income_text": [
+    "23",
+    "26",
+    "18",
+    "23",
+    "25"
+   ],
+   "total_income_yoy_pct": 5.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    76,
+    84,
+    84,
+    90,
+    83
+   ],
+   "net_profit_yearly": [
+    10,
+    12,
+    16,
+    19,
+    22
+   ],
+   "operating_profit_yearly": [
+    11,
+    14,
+    16,
+    15,
+    20
+   ],
+   "op_margin_yearly_pct": [
+    14.7,
+    16.4,
+    19.6,
+    17.1,
+    23.8
+   ],
+   "revenue_cagr_4y_pct": 2.4,
+   "ttm_net_profit": 18.94,
+   "pe_ttm": 10.47
+  },
+  {
+   "symbol": "NEAGI",
+   "name": "Neelamalai Agro Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4.9,
+    7.2,
+    7.0,
+    6.4,
+    6.7
+   ],
+   "operating_profit": [
+    6.2,
+    8.7,
+    9.6,
+    14.0,
+    12.5
+   ],
+   "net_profit": [
+    5.4,
+    9.4,
+    6.6,
+    15.3,
+    11.6
+   ],
+   "other_income": [
+    0.1,
+    1.4,
+    -2.1,
+    2.2,
+    0.4
+   ],
+   "total_income": [
+    4.9,
+    8.5,
+    4.9,
+    8.6,
+    7.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 37.0,
+   "revenue_qoq_pct": 4.1,
+   "net_profit_yoy_pct": 115.1,
+   "op_margin_pct": [
+    127.5,
+    121.3,
+    138.1,
+    218.3,
+    187.3
+   ],
+   "revenue_text": [
+    "5",
+    "7",
+    "7",
+    "6",
+    "7"
+   ],
+   "net_profit_text": [
+    "5",
+    "9",
+    "7",
+    "15",
+    "12"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "−2",
+    "2",
+    "0"
+   ],
+   "total_income_text": [
+    "5",
+    "9",
+    "5",
+    "9",
+    "7"
+   ],
+   "total_income_yoy_pct": 43.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30,
+    25,
+    25,
+    23,
+    25
+   ],
+   "net_profit_yearly": [
+    33,
+    28,
+    39,
+    23,
+    29
+   ],
+   "operating_profit_yearly": [
+    33,
+    28,
+    20,
+    23,
+    31
+   ],
+   "op_margin_yearly_pct": [
+    111.0,
+    112.0,
+    78.8,
+    98.0,
+    121.7
+   ],
+   "revenue_cagr_4y_pct": -3.7,
+   "ttm_net_profit": 42.94,
+   "pe_ttm": 4.56
+  },
+  {
+   "symbol": "ROSSELLIND",
+   "name": "Rossell India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BNALTD",
+   "name": "B & A Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    102.9,
+    80.9,
+    43.7,
+    71.6,
+    120.1
+   ],
+   "operating_profit": [
+    30.1,
+    -3.0,
+    -15.6,
+    6.4,
+    30.0
+   ],
+   "net_profit": [
+    25.5,
+    -5.8,
+    -20.8,
+    1.9,
+    25.0
+   ],
+   "other_income": [
+    1.1,
+    0.5,
+    2.2,
+    1.2,
+    0.6
+   ],
+   "total_income": [
+    104.0,
+    81.4,
+    45.9,
+    72.8,
+    120.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.7,
+   "revenue_qoq_pct": 67.8,
+   "net_profit_yoy_pct": -1.8,
+   "op_margin_pct": [
+    29.2,
+    -3.7,
+    -35.6,
+    8.9,
+    24.9
+   ],
+   "revenue_text": [
+    "103",
+    "81",
+    "44",
+    "72",
+    "120"
+   ],
+   "net_profit_text": [
+    "25",
+    "−6",
+    "−21",
+    "2",
+    "25"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "104",
+    "81",
+    "46",
+    "73",
+    "121"
+   ],
+   "total_income_yoy_pct": 16.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    290,
+    292,
+    290,
+    264,
+    283
+   ],
+   "net_profit_yearly": [
+    24,
+    11,
+    10,
+    8,
+    -4
+   ],
+   "operating_profit_yearly": [
+    43,
+    23,
+    18,
+    9,
+    11
+   ],
+   "op_margin_yearly_pct": [
+    14.9,
+    7.9,
+    6.0,
+    3.5,
+    4.1
+   ],
+   "revenue_cagr_4y_pct": -0.6,
+   "ttm_net_profit": 0.29,
+   "pe_ttm": 534.48
+  },
+  {
+   "symbol": "532230",
+   "name": "Bengal Tea & Fabrics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    19.6,
+    20.1,
+    3.6,
+    9.2,
+    22.9
+   ],
+   "operating_profit": [
+    4.9,
+    2.6,
+    -5.2,
+    0.5,
+    5.0
+   ],
+   "net_profit": [
+    5.0,
+    4.8,
+    -11.4,
+    8.2,
+    3.6
+   ],
+   "other_income": [
+    1.8,
+    6.4,
+    -7.4,
+    10.7,
+    0.8
+   ],
+   "total_income": [
+    21.4,
+    26.5,
+    -3.8,
+    20.0,
+    23.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.9,
+   "revenue_qoq_pct": 148.3,
+   "net_profit_yoy_pct": -27.9,
+   "op_margin_pct": [
+    25.0,
+    12.8,
+    -143.3,
+    5.4,
+    22.0
+   ],
+   "revenue_text": [
+    "20",
+    "20",
+    "4",
+    "9",
+    "23"
+   ],
+   "net_profit_text": [
+    "5",
+    "5",
+    "−11",
+    "8",
+    "4"
+   ],
+   "other_income_text": [
+    "2",
+    "6",
+    "−7",
+    "11",
+    "1"
+   ],
+   "total_income_text": [
+    "21",
+    "26",
+    "−4",
+    "20",
+    "24"
+   ],
+   "total_income_yoy_pct": 11.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    55,
+    50,
+    56,
+    54,
+    53
+   ],
+   "net_profit_yearly": [
+    18,
+    0,
+    -3,
+    84,
+    4
+   ],
+   "operating_profit_yearly": [
+    10,
+    0,
+    -3,
+    0,
+    2
+   ],
+   "op_margin_yearly_pct": [
+    18.0,
+    0.1,
+    -5.6,
+    -0.2,
+    4.1
+   ],
+   "revenue_cagr_4y_pct": -1.2,
+   "ttm_net_profit": 5.21,
+   "pe_ttm": 22.96
+  },
+  {
+   "symbol": "GANGESSECU",
+   "name": "Ganges Securities Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15.6,
+    11.3,
+    3.1,
+    7.8,
+    16.1
+   ],
+   "operating_profit": [
+    5.0,
+    2.3,
+    -3.5,
+    0.8,
+    6.5
+   ],
+   "net_profit": [
+    2.9,
+    1.5,
+    -2.7,
+    1.2,
+    4.0
+   ],
+   "other_income": [
+    -0.0,
+    0.1,
+    0.1,
+    0.8,
+    -0.1
+   ],
+   "total_income": [
+    15.6,
+    11.4,
+    3.1,
+    8.6,
+    16.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.7,
+   "revenue_qoq_pct": 107.7,
+   "net_profit_yoy_pct": 37.5,
+   "op_margin_pct": [
+    32.2,
+    20.3,
+    -115.3,
+    10.8,
+    40.1
+   ],
+   "revenue_text": [
+    "16",
+    "11",
+    "3",
+    "8",
+    "16"
+   ],
+   "net_profit_text": [
+    "3",
+    "1",
+    "−3",
+    "1",
+    "4"
+   ],
+   "other_income_text": [
+    "−0",
+    "0",
+    "0",
+    "1",
+    "−0"
+   ],
+   "total_income_text": [
+    "16",
+    "11",
+    "3",
+    "9",
+    "16"
+   ],
+   "total_income_yoy_pct": 3.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    36,
+    41,
+    35,
+    38,
+    36
+   ],
+   "net_profit_yearly": [
+    8,
+    10,
+    3,
+    5,
+    3
+   ],
+   "operating_profit_yearly": [
+    10,
+    12,
+    6,
+    7,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    27.1,
+    28.3,
+    16.2,
+    17.9,
+    13.0
+   ],
+   "revenue_cagr_4y_pct": 0.5,
+   "ttm_net_profit": 3.97,
+   "pe_ttm": 28.22
+  },
+  {
+   "symbol": "GROBTEA",
+   "name": "The Grob Tea Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "TERAI",
+   "name": "Terai Tea Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "538564",
+   "name": "James Warren Tea Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NORBTEAEXP",
+   "name": "Norben Tea & Exports Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VASUPRADA",
+   "name": "Shri Vasuprada Plantations Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "508494",
+   "name": "Warren Tea Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.4,
+    0.4,
+    0.6,
+    0.4,
+    0.3
+   ],
+   "operating_profit": [
+    -0.8,
+    -0.8,
+    -0.7,
+    -0.9,
+    -0.8
+   ],
+   "net_profit": [
+    -1.2,
+    0.7,
+    -0.6,
+    -1.2,
+    -1.1
+   ],
+   "other_income": [
+    0.4,
+    0.4,
+    0.6,
+    0.4,
+    0.3
+   ],
+   "total_income": [
+    0.4,
+    0.4,
+    0.6,
+    0.4,
+    0.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -15.0,
+   "revenue_qoq_pct": -15.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -200.0,
+    -213.9,
+    -122.4,
+    -225.0,
+    -220.6
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−1",
+    "1",
+    "−1",
+    "−1",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -15.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    90,
+    58,
+    3,
+    4,
+    2
+   ],
+   "net_profit_yearly": [
+    6,
+    -4,
+    0,
+    2,
+    -2
+   ],
+   "operating_profit_yearly": [
+    -4,
+    -26,
+    -4,
+    -3,
+    -3
+   ],
+   "op_margin_yearly_pct": [
+    -4.4,
+    -44.3,
+    -125.8,
+    -60.5,
+    -186.4
+   ],
+   "revenue_cagr_4y_pct": -63.0,
+   "ttm_net_profit": -2.22,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KANCOTEA",
+   "name": "Kanco Tea & Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    13.1,
+    31.2,
+    28.2,
+    2.7,
+    14.8
+   ],
+   "operating_profit": [
+    3.5,
+    9.5,
+    -1.3,
+    -13.9,
+    4.0
+   ],
+   "net_profit": [
+    2.2,
+    9.8,
+    -3.4,
+    -14.1,
+    2.5
+   ],
+   "other_income": [
+    0.5,
+    0.4,
+    -0.5,
+    1.3,
+    0.6
+   ],
+   "total_income": [
+    13.6,
+    31.6,
+    27.7,
+    4.0,
+    15.4
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 12.5,
+   "revenue_qoq_pct": 440.7,
+   "net_profit_yoy_pct": 12.1,
+   "op_margin_pct": [
+    27.1,
+    30.6,
+    -4.6,
+    -511.0,
+    27.1
+   ],
+   "revenue_text": [
+    "13",
+    "31",
+    "28",
+    "3",
+    "15"
+   ],
+   "net_profit_text": [
+    "2",
+    "10",
+    "−3",
+    "−14",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "−0",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "14",
+    "32",
+    "28",
+    "4",
+    "15"
+   ],
+   "total_income_yoy_pct": 13.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    83,
+    106,
+    77,
+    64,
+    75
+   ],
+   "net_profit_yearly": [
+    4,
+    9,
+    -9,
+    -8,
+    -5
+   ],
+   "operating_profit_yearly": [
+    7,
+    11,
+    -6,
+    -6,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    8.9,
+    10.3,
+    -7.4,
+    -10.0,
+    -2.9
+   ],
+   "revenue_cagr_4y_pct": -2.5,
+   "ttm_net_profit": -5.18,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526945",
+   "name": "Tyroon Tea Co Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "542938",
+   "name": "Octavius Plantations Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543769",
+   "name": "Indong Tea Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2023"
+   ],
+   "revenue": [
+    7.8
+   ],
+   "operating_profit": [
+    -1.5
+   ],
+   "net_profit": [
+    -0.9
+   ],
+   "other_income": [
+    3.0
+   ],
+   "total_income": [
+    10.9
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    21,
+    21,
+    30,
+    23
+   ],
+   "net_profit_yearly": [
+    1,
+    -1,
+    0,
+    -1
+   ],
+   "operating_profit_yearly": [
+    2,
+    -1,
+    3,
+    2
+   ],
+   "op_margin_yearly_pct": [
+    8.5,
+    -5.2,
+    10.0,
+    7.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "519353",
+   "name": "Novyra Pharmachem Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    null,
+    0.1,
+    1.7,
+    4.2
+   ],
+   "operating_profit": [
+    0.0,
+    -0.0,
+    -5.3,
+    -0.0,
+    -0.1
+   ],
+   "net_profit": [
+    0.0,
+    -0.0,
+    -5.3,
+    -0.0,
+    -0.0
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    0.1,
+    1.7,
+    4.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14000.0,
+   "revenue_qoq_pct": 144.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    33.3,
+    null,
+    -5330.0,
+    -1.2,
+    -1.7
+   ],
+   "revenue_text": [
+    "0",
+    null,
+    "0",
+    "2",
+    "4"
+   ],
+   "net_profit_text": [
+    "0",
+    "−0",
+    "−5",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "2",
+    "4"
+   ],
+   "total_income_yoy_pct": 14133.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    null,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    -5
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    -5
+   ],
+   "op_margin_yearly_pct": [
+    -13.3,
+    33.3,
+    null,
+    -160.0,
+    -5410.0
+   ],
+   "revenue_cagr_4y_pct": -9.6,
+   "ttm_net_profit": -5.4,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "26 listed companies; FinLit covers 3, worth ₹1.28 lakh Cr. Revenue rose 14% and profit 19% in Jul–Sep 2026; Tata Consumer's India tea volumes were flat while coffee and foods grew. The median stock trades at 36.7× earnings and is down 3% in a year.",
+     "text": "Companies 26 3 with full data Total market value ₹1.28 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +19.4% 3 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 36.7× Companies with a profit Median 1-year move −2.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 19.4%: Tata Consumer grew through foods and drinks beyond tea, and CCL's profit rose 29%; India tea volumes were flat.",
+     "text": "15 Oct CCL Products : revenue ₹1,211 Cr (+7.5%); EBITDA ₹217 Cr (+9.5%); profit ₹130 Cr (+29%). 26 Oct Tata Consumer Products : revenue ₹5,661 Cr (+14%); profit ₹470 Cr (+16%); India branded volumes +11%; growth businesses i +40%; India tea and coffee volumes flat. Sep India produced 184.22 million kg of tea, 14.7% more than a year earlier. Tea Board Jan–Nov Coffee exports rose 22% to 4.28 lakh tonnes, worth ₹19,339 Cr. Coffee Board"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Tea and coffee brands and processors: Tata Consumer, CCL Products and Vintage Coffee.",
+     "text": "Tata Consumer Products sells Tata Tea, Tetley, Eight O'Clock Coffee and Tata Coffee Grand, plus salt, pulses, ready-to-drink drinks and snacks ( growth businesses i ). CCL Products makes instant coffee in India and Vietnam for global brands and sells its own Continental brand in India. Vintage Coffee & Beverages makes instant coffee for export. Tea and green coffee prices set most costs. Who does what Company What it does Tata Consumer Products Tata Tea, Tetley, Tata Sampann, Himalayan CCL Products (India) Instant coffee maker (Continental) Vintage Coffee & Beverages Instant coffee for export"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Branded tea, coffee and foods Tata Consumer Products ₹1.13 lakh Cr +14.0% ₹469 Cr +16.0% Instant coffee makers CCL Products (India) , Vintage Coffee & Beverages ₹0.15 lakh Cr +11.7% ₹151 Cr +31.1% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit Volumes and mix Reported Tata Consumer Products ₹5,661 Cr, +14% ₹470 Cr, +16% India branded volumes +11%; growth businesses +40% 26 Oct CCL Products ₹1,211 Cr, +7.5% ₹130 Cr, +29% EBITDA ₹217 Cr, +9.5% 15 Oct Vintage Coffee & Beverages +58.5% (FinLit) ₹21 Cr, +46.1% (FinLit) Instant coffee for export FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Tea output rose 14.7% in September 2026, and coffee exports were up 22% in Jan–Nov.",
+     "text": "Measure Latest Period What it tells you Tea production 184.22 million kg (+14.7%) Sep 2026 Supply Coffee exports 4.28 lakh tonnes (+22%) Jan–Nov 2026 Demand for Indian coffee Coffee export value ₹19,339 Cr (about +18%) Jan–Nov 2026 Lower price per tonne Tata Consumer India branded volumes +11% Jul–Sep 2026 Household demand Food inflation (CPI) 8.94% Oct 2026 Household budgets Sources: Tea Board ; Coffee Board ; Tata Consumer Products; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Tea and coffee brands earn a premium over loose tea; instant coffee makers earn a margin per kilogram on contract manufacturing. Operating margin was 14.5% against 14.3%.",
+     "text": "Brands. Tata Tea and Tetley sell above loose tea. Commodity costs. Tea and green coffee prices swing with weather. Instant coffee. CCL is paid per kilogram it processes for global brands. New categories. Tata Consumer's growth businesses i are 38% of its India business."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a tea or coffee company",
+     "lead": "Read volumes, input costs and the share of newer products first.",
+     "text": "Check What it tells you Volume growth Demand Gross margin Tea and coffee costs Growth-business share i Diversification Export volumes (CCL) Instant coffee demand Advertising Brand investment Median P/E here is 36.7×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 3 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 18.5% below its high and moved −9.5% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 3 11 Dec 2026 Within 10% of 52-week high 0 of 3 11 Dec 2026 Median from 52-week high −18.5% Latest price Median 3-month move −9.5% Weekly closes Value-weighted 3 months +8.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can tea companies grow when tea demand is flat? Tata Consumer's India tea and coffee volumes were flat while its growth businesses rose 40%.",
+     "text": "Supporting Pressuring Growth businesses +40% Flat tea volumes Coffee exports +22% Lower coffee price per tonne Tea output +14.7% Competition from loose tea What would answer it: tea volumes and gross margin in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue rose 13.5% and net profit rose 19.4%. Profit grew at 3 of 3; the median company's sales grew 14.0%.",
+     "text": "Companies reported 3 of 3 Jul–Sep 2026 Revenue +13.5% ₹7,033 Cr combined Operating profit +14.5% Margin 14.5% (was 14.3%) Net profit +19.4% ₹620 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Tata Consumer Products ₹5,661 Cr +14.0% +16.6% 13.8% ₹469 Cr +16.0% CCL Products (India) ₹1,211 Cr +7.5% +7.6% 17.5% ₹130 Cr +29.0% Vintage Coffee & Beverages ₹161 Cr +58.5% – 19.6% ₹21 Cr +46.1% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 3 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Tata Consumer Products is the largest at ₹1.13 lakh Cr, 88% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Tata Consumer Products Tata Tea, Tetley, Tata Sampann, Himalayan 1,12,954 66.1× 7.7% +14.0% −2.7% CCL Products (India) Instant coffee maker (Continental) 13,062 28.7× 17.3% +7.5% +1.1% Vintage Coffee & Beverages Instant coffee for export 2,305 36.7× 12.7% +58.5% −5.3% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 3 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 18.7% (−1.87 pts in a year) and domestic institutions 24.7% (+2.80 pts); promoters hold 35.1%.",
+     "text": "Foreign institutions 18.7% −1.87 pts in a year Domestic institutions 24.7% +2.80 pts in a year Promoters 35.1% +0.01 pts in a year Over the year, foreign investors added most at CCL Products (India) (+1.59 pts); cut most at Tata Consumer Products (−2.30 pts); domestic institutions added most at Vintage Coffee & Beverages (+4.43 pts). Company Promoter Change Foreign Change Domestic Change Tata Consumer Products 33.83% −0.01 pts 19.76% −2.30 pts 25.34% +3.14 pts CCL Products (India) 46.16% +0.05 pts 12.12% +1.59 pts 21.41% −0.42 pts Vintage Coffee & Beverages 35.01% +0.93 pts 4.60% −0.68 pts 10.68% +4.43 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The Tea Board and Coffee Board support the crops; food-safety rules apply to brands.",
+     "text": "Rule What it does Source Tea Production data, auctions and schemes. Tea Board Coffee Export data and grower support. Coffee Board Food safety Standards and labels. FSSAI Food prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Commodity prices, weather and weak tea demand would show first.",
+     "text": "Risk The number that would show it early Tea and coffee prices Gross margin Weather Crop output Tea demand Volumes Competition Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 26 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did tea and coffee companies do in Jul–Sep 2026? Revenue +13.5%, profit +19.4% (FinLit); Tata Consumer +16%, CCL +29%. Is tea demand growing? Tata Consumer said India tea and coffee volumes were flat in Jul–Sep 2026; its newer businesses grew 40%. How are coffee exports doing? Up 22% to 4.28 lakh tonnes in Jan–Nov 2026, according to Coffee Board data."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Tea Board : tea production Coffee Board : coffee exports, Jan–Nov 2026 MoSPI : CPI, October 2026 Company results for Jul–Sep 2026: Tata Consumer Products, CCL Products FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +13.5%, profit +19.4%. Source: FinLit. Tata Consumer. Growth businesses +40%. Source: Tata Consumer Products. CCL. Profit +29%. Source: CCL Products. Tea. September output +14.7%. Source: Tea Board. Valuation. Median P/E 36.7×; median one-year return −2.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +13.5%, operating profit +14.5%, net profit +19.4% on a year earlier, across 3 companies; operating margin 14.5% against 14.3%.",
+     "text": "Revenue ₹7,033 Cr +13.5% YoY Operating profit ₹995 Cr +14.5% YoY Operating margin 14.5% was 14.3% Net profit ₹620 Cr +19.4% YoY Profit grew at 3 of 3 Year on year In a loss 0 of 3 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +4.9% and operating profit +8.5%. FinLit quarterly results data. Figures cover 3 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 3 companies side by side. ROE runs from 7.7% to 17.3%, median 12.7%; median P/E 36.7×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Tata Consumer Products 1,12,954 66.1× 5.08× 36.1× 7.7% 9.2% 0.08 13.8% 11.8% −2.7% CCL Products (India) 13,062 28.7× 4.98× 17.8× 17.3% 20.0% 0.45 16.4% 29.1% +1.1% Vintage Coffee & Beverages 2,305 36.7× 4.05× 23.9× 12.7% 15.5% 0.22 18.0% – −5.3% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 3 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹25,301 Cr of annual revenue. Tata Consumer Products sells the most (80%).",
+     "text": "Tata Consumer competes with Hindustan Unilever (Brooke Bond, Bru) and regional brands such as Wagh Bakri in tea and coffee; CCL competes with global instant coffee makers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Tata Consumer Products 20,290 80.2% 1,542 7.6% 9.2% 11.8% CCL Products (India) 4,457 17.6% 388 8.7% 20.0% 29.1% Vintage Coffee & Beverages 553 2.2% 72 13.1% 15.5% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 3 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 3 companies with a figure hold more cash than debt; median debt is 0.22× equity. Most stretched: CCL Products (India), with net debt 1.5× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Tata Consumer Products 0.08× Net cash 9.2% 7.7% CCL Products (India) 0.45× 1.5× 20.0% 17.3% Vintage Coffee & Beverages 0.22× 0.4× 15.5% 12.7% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 3 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 19.4%: brands, new categories, coffee exports and commodity costs drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Brands Tata Tea, Tetley India branded volumes +11% New categories i Sampann, ready-to-drink +40% Coffee exports Instant coffee +22% (Jan–Nov) Costs Tea and coffee prices Tea output +14.7%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "CCL expects about 15% volume growth in FY27; Tata Consumer's newer businesses are 38% of its India sales.",
+     "text": "Company What management said When CCL Products FY27 volume growth of about 15%; domestic branded revenue of ₹550–600 Cr. Results, Oct 2026 Tata Consumer Products Growth businesses +40%, now 38% of the India business; EBITDA +18%. Results, 26 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 36.7×, median P/B 4.98×, median EV/EBITDA 23.9×. Lowest P/B: Vintage Coffee & Beverages (4.05×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Tata Consumer Products 66.1× 5.08× 36.1× 0.85% CCL Products (India) 28.7× 4.98× 17.8× 0.59% Vintage Coffee & Beverages 36.7× 4.05× 23.9× 0.10% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 18.7% (−1.87 pts in a year) and domestic institutions 24.7% (+2.80 pts); promoters hold 35.1%.",
+     "text": "Over the year, foreign investors added most at CCL Products (India) (+1.59 pts); cut most at Tata Consumer Products (−2.30 pts); domestic institutions added most at Vintage Coffee & Beverages (+4.43 pts). Company Promoter Change Foreign Change Domestic Change Tata Consumer Products 33.83% −0.01 pts 19.76% −2.30 pts 25.34% +3.14 pts CCL Products (India) 46.16% +0.05 pts 12.12% +1.59 pts 21.41% −0.42 pts Vintage Coffee & Beverages 35.01% +0.93 pts 4.60% −0.68 pts 10.68% +4.43 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "3 companies; Tata Consumer Products holds 88% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Tata Consumer Products 1,12,954 88.0% ₹20,290 Cr CCL Products (India) 13,062 10.2% ₹4,457 Cr Vintage Coffee & Beverages 2,305 1.8% ₹553 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 3 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −9.5%; over a year −2.7%, against −2.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Tata Consumer Products +4.7% +10.7% −2.7% −11.0% CCL Products (India) −0.8% −9.5% +1.1% −21.2% Vintage Coffee & Beverages −1.2% −13.4% −5.3% −18.5% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 3 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Tata Consumer Products ₹1,12,954 Cr Tata Tea, Tetley, Tata Sampann, Himalayan Jul–Sep 2026: revenue ₹5,661 Cr ( +14.0% ), operating profit ₹783 Cr ( +16.6% ), net profit ₹469 Cr ( +16.0% ). P/E 66.1×, ROE 7.7%, debt/equity 0.08, 1 year −2.7% . Open the company report CCL Products (India) ₹13,062 Cr Instant coffee maker (Continental) Jul–Sep 2026: revenue ₹1,211 Cr ( +7.5% ), operating profit ₹212 Cr ( +7.6% ), net profit ₹130 Cr ( +29.0% ). P/E 28.7×, ROE 17.3%, debt/equity 0.45, 1 year +1.1% . Open the company report Vintage Coffee & Beverages ₹2,305 Cr Instant coffee for export Jul–Sep 2026: revenue ₹161 Cr ( +58.5% ), operating profit ₹32 Cr (–), net profit ₹21 Cr ( +46.1% ). P/E 36.7×, ROE 12.7%, debt/equity 0.22, 1 year −5.3% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Commodity prices, weather and weak tea demand would show first.",
+     "text": "Risk Most exposed Why Tea and coffee prices Companies here Gross margin Weather Companies here Crop output Tea demand Companies here Volumes Competition Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Tea is steady; growth comes from coffee and from foods and drinks beyond tea.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Tea Branded share Flat demand Volumes Coffee Instant and café Coffee prices Exports Foods and drinks Distribution Competition Growth-business share Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: November CPI on Mon 14 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Mon 14 Dec 2026 November CPI · MoSPI Inflation. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did tea and coffee companies do in Jul–Sep 2026? Revenue +13.5%, profit +19.4% (FinLit); Tata Consumer +16%, CCL +29%. Is tea demand growing? Tata Consumer said India tea and coffee volumes were flat in Jul–Sep 2026; its newer businesses grew 40%. How are coffee exports doing? Up 22% to 4.28 lakh tonnes in Jan–Nov 2026, according to Coffee Board data."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Growth businesses Tata Consumer's name for its newer lines: Tata Sampann, ready-to-drink drinks, Capital Foods, Organic India and others."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 3 companies of the 26 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Tea Board : tea production Coffee Board : coffee exports, Jan–Nov 2026 MoSPI : CPI, October 2026 Company results for Jul–Sep 2026: Tata Consumer Products, CCL Products FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
