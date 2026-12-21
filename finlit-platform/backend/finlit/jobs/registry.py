@@ -228,6 +228,27 @@ WEEKDAY_NIGHTS = TimeRule(_weekday_nights, _weekday_nights_next,
                           "and the weekend nights)")
 
 
+# Task #862 (FinLit AI plan A3-auto, the owner's Sunday plan of 20 Dec 2026): the deep reports' writer is sent to the free machine once a week,
+# Saturday 23:00 to Sunday 01:00 IST (the offload dispatcher sends only in the NIGHT window). One GitHub call: a light job, beside the sector
+# job's weekend night (which only long jobs wait for); the reports come back on Sunday, when the market is closed.
+def _saturday_night(t: datetime) -> bool:
+    return (t.weekday() == 5 and (t.hour, t.minute) >= (23, 0)) or (t.weekday() == 6 and t.hour < 1)
+
+
+def _saturday_night_next(t: datetime) -> datetime:
+    if _saturday_night(t):
+        return t
+    for k in range(8):
+        c = (t + timedelta(days=k)).replace(hour=23, minute=0, second=0, microsecond=0)
+        if c >= t and c.weekday() == 5:
+            return c
+    return t + timedelta(days=7)
+
+
+SATURDAY_NIGHT = TimeRule(_saturday_night, _saturday_night_next,
+                          "starts only on Saturday night, 23:00 IST to 01:00 on Sunday (once a week; the reports come back for Sunday)")
+
+
 @dataclass(frozen=True)
 class Job:
     name: str
@@ -389,6 +410,9 @@ LIMIT_POLICY: Dict[str, str] = {
     "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 1 group (US yields from H.15, the Treasury second; the wire groups moved to world-wire with Part 3), about 2 small downloads, an unchanged feed answers 304",
     "world-wire": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 23 official sources, each only when its own interval has passed (5 minutes for the RBI, SEBI, PIB, NSE, the Fed, ECB, BoE, BoJ and SEC, 10 to 60 for the rest; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 8 small feeds (an unchanged one answers 304) plus up to 8 PIB release pages read once each for their time; then linking (at most 400 items against the in-memory dictionary), at most 6 one-line summaries through the AI router (none when no provider is ready) and, once a day, the 180-day prune in batches of 5,000",
     "offload-dispatch": "deadline: no new task after --max-minutes 3 (limit 8); per task a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (world betas of the 100 largest companies: one export of about 25,000 closes and the arithmetic, measured in seconds)",
+    "deep-auto": "deadline: --max-minutes 3 (limit 8): at most one GitHub call (20 s) to send the week's deep-writer task, the expiry of a run past "
+                 "its 6-hour deadline; no model and no report building here (the reports are checked when their results arrive: 0.3 s and 75 MB "
+                 "each, measured 20 Dec 2026)",
     "own-writer": "deadline: no new pack is read after --max-minutes 15 (limit 25), each pack's reads cut at 10 s; then at most one GitHub call (20 s) and, only when the runner did not deliver, the facts-only version (no model: the packs' own lines); the packs are read only in the NIGHT window, once a night; measured before it ships (see the PR)",
     "impact-stats": "deadline: no new task after --max-minutes 3 (limit 8); a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (the 35 sectors and the 100 largest companies over 751 sessions: one export and the arithmetic; measured on 7 Dec 2026 with a production-sized store of 1,200 companies over 1,150 sessions: 7.2 s and a peak of 164 MB for the whole job process); Part 14b adds analog-stats to the same pass, after factor-betas (its reduced run: the 35 sectors over 1,200 calendar days, 280 logged events and 100 placebo draws; the Nifty 500 from the index store, else at most one FinEdge call to make that copy): measured on 10 Dec 2026 on a copy of the same store, both reduced runs in one job process took 9.5 s with a peak of 176 MB (analog-stats alone 5.9 s and 164 MB)",
     "exposure-extract": "deadline: no new report after --max-minutes 10 (limit 15); at most 40 annual reports a run, each one database read of its stored pages (at most 120), the page pre-selection in memory (no model; measured on 16 real reports: under 0.1 s each) and one AI router call of at most 60,000 characters (12 pages), under the router's own time limit and the provider's daily and minute caps; when a cap is reached the run stops and says it waits for the next window, never a failed run",
@@ -1111,6 +1135,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # Task #814 (FinLit AI plan F6): our own writer. Light: no model here (the model runs on GitHub's free machines). In the NIGHT window it
         # reads tonight's packs (the most-asked questions' FinLit data, as the Free plan sees it; no outside AI host), then, like offload-dispatch,
         # sends own-writer to GitHub Actions, expires a run past its deadline and, when the runner did not deliver, stores the facts-only version.
+        # Task #862 (FinLit AI plan A3-auto): the deep reports written by the pipeline. Light: no model here. Weekly, Saturday night: sends the
+        # deep-writer task to the free machine (Kaggle's GPU or GitHub Actions), expires a run past its deadline; the results are checked on arrival.
+        Job("deep-auto", ("deep-auto", "--max-minutes", "3"), cls="light", priority=28, max_runtime_min=8, weight_mb=150, interval_min=7 * 24 * 60,
+            time_rule=SATURDAY_NIGHT, sla=Sla("hours", 8 * 24), catchup=False, max_attempts=3,
+            what="FinLit Learn deep reports written by the pipeline (task #862, A3-auto): each Saturday night sends the week's docs (the "
+                 "rewrites due before 90 days, the queue's next docs, a few shadow docs) to a free machine where our own open model writes the "
+                 "prose around figures code fills from each fact file; every report is checked again and audited here when it comes back, and "
+                 "published only while the switch deep_auto_publish is on (learn/autowrite, world/offload/deep_writer*.py)"),
         Job("own-writer", ("own-writer", "--max-minutes", "15"), cls="light", priority=27, max_runtime_min=25, weight_mb=300, interval_min=30,
             sla=Sla("hours", 30), catchup=False, max_attempts=3, stall_min=12,
             what="FinLit AI's own writer (task #814, plan F6): reads the night's data packs for the most-asked questions and the head-to-head set "

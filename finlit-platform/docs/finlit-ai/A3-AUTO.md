@@ -143,7 +143,55 @@ fairly free. So the job can be done there to update the documents, deep reports.
   running, in batches that resume.
 - **Measured before it ships:** `/api/jobs/status` (memoryGate, jobs, supervisor) is read across Sunday 21 Dec 2026: the jobs container's free
   memory hour by hour and which other jobs run on Sundays (the weekly ones, the backups). The job's weight and batch size are set from those
-  numbers, recorded here and on task #862. Not measured yet (this PR adds no job).
+  numbers, recorded here and on task #862. Measured below.
+
+### Sunday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 10:03 IST, 14 reads)
+| IST | Free memory (MB) | Swap used (MB) | Load (1 min) | Gate's idle free (MB) | Job running |
+|---|---|---|---|---|---|
+| 03:31 | 235 | 1185 | 2.32 | 350 | discovery |
+| 04:01 | 342 | 1410 | 1.97 | 350 | technicals |
+| 04:31 | 278 | 937 | 2.04 | not shown | none |
+| 05:01 | 346 | 1229 | 1.46 | 338 | data-shadow |
+| 05:32 | 162 | 1238 | 0.57 | 338 | none |
+| 06:02 | 369 | 1194 | 0.63 | 338 | none |
+| 06:32 | 228 | 1096 | 3.16 | not shown | none |
+| 07:02 | 174 | 1224 | 1.14 | 214 | portfolios |
+| 07:32 | 274 | 1328 | 0.67 | 214 | portfolios |
+| 08:01 | 185 | 1563 | 3.37 | not shown | filing-day |
+| 08:32 | 230 | 1276 | 2.02 | 191 | ai-h2h-check |
+| 09:03 | 229 | 1128 | 0.37 | not shown | doc-articles |
+| 09:33 | 274 | 1615 | 4.74 | 170 | news-sentiment |
+| 10:03 | 339 | 943 | 0.44 | not shown | none |
+
+- Free memory 162 to 369 MB (median 274); the host's own recent samples went as low as 86 MB (04:01). Swap in use 0.9 to 1.6 GB all morning.
+  The memory gate's cap per job is 800 MB; its idle free fell from 350 MB before dawn to 170 MB by 09:33.
+- Sunday is not idle: the morning ran discovery, technicals, data-shadow, portfolios, filing-day, ai-h2h-check, doc-articles and
+  news-sentiment, one at a time, with gaps between them (04:31, 05:32 to 06:32, 10:03).
+- Not measured: Saturday night 23:00 to 01:00 IST (the job's own window; reads started at 03:31) and Sunday after 10:03 IST. Reads continue
+  through Sunday and are added here and on task #862.
+- **What this sets.** The server never writes prose (the runner does), so the job's server part is one GitHub call on Saturday night and, when
+  the results come back, the checks one report at a time (0.3 s and 75 MB a report, measured 20 Dec), under the lowest free memory seen (162
+  MB at a 30-minute read). The job's weight stays 150 MB (two reports' checks with room) and the batch at most 12 reports a week; reports are
+  checked one by one inside the results write, never side by side. The heavy first runs (embedding many published reports) stay in the
+  Sunday 21:30 to 23:00 IST gap, in batches that resume, because the morning shows other jobs and only short gaps.
+
+## c2: the weekly offload task (task #862, built 20 Dec 2026)
+- `world/offload/deep_writer_tasks.py`: the offload task `deep-writer` (export, validate, write, summary). The export names the week's docs
+  (`plan`: rewrites due first, then the queue, then up to 3 shadow docs; at most 12). The runner (`deep_writer.run`, the client's compute)
+  builds each fact file from FinLit's public routes exactly as the A3 sessions do (`scripts/deep_report_facts.py`), fills the code part, writes
+  the prose and posts back the fact file and the prose. **Why the fact file is built on the runner:** C1's `doc_facts` (#1790) holds the
+  companies, results and sums, not the pack text, other income, margins, five years or measures a report needs; building it on the runner reads
+  the same public routes the sessions read and puts no compute on the 2 GB server. On the server, each fact file is cross-checked with
+  `doc_facts` (the company count, the latest quarter's combined revenue within 1%); one that disagrees is kept held with the reason.
+- Job `deep-auto` (light, weight 150 MB, Saturday night 23:00 to 01:00 IST, `SATURDAY_NIGHT`; the offload dispatcher sends only in the NIGHT
+  window): one GitHub call. Its rhythm (weekly) and SLA (8 days) put it under #1883's starved rule. The results are checked when they arrive
+  (0.3 s and 75 MB a report).
+- `offload-deep-writer.yml` (Actions, the fallback; 355 minutes, under the 6-hour limit) and the model pin in `deep_writer.MODEL` (Qwen3 4B,
+  Q4_K_M, revision bc640142, SHA-256 7485fe6f…fdf5); on Kaggle's GPU `OFFLOAD_GPU_LAYERS=-1` puts every layer on the GPU (the Kaggle notebook
+  of F6 runs `client deep-writer --runner kaggle`; the team sets it up once, as for F6).
+- Hooks for the upgrade layers (UPGRADE-PLAN.md, the coordinator 15:08 UTC): each aspect is its own slot or code block, so a new aspect
+  (#871, #872) or a per-company KPI table (#887) arrives as a new section block, not a rewrite; charts, Key highlights and filing-page links
+  (#890) attach to the code-filled blocks, and figures carry document and page wherever the fact file gives them (the KPI table already does).
 
 ## What step a built (this pull request)
 - `backend/finlit/learn/autowrite/handles.py`: the handle registry (every handle traced to the fact file; a test checks each), the prose check, the renderer with the live marks and the ranking-sentence rule.
