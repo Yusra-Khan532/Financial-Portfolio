@@ -42,6 +42,7 @@ describe("the pure rules (task #771)", () => {
     expect(canRetry("plan_required")).toBe(false);
     expect(fallbackLabel("data")).toBe("From FinLit's data · no written answer");
     expect(fallbackLabel("have")).toBe("What FinLit has on this · no written answer");
+    expect(fallbackLabel("own")).toBe("Written by FinLit's own model from FinLit's data · every figure checked");   // task #814 part 2 (F6)
     expect(fallbackLabel("standin")).toBeUndefined();
   });
 });
