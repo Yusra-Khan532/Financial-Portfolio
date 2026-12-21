@@ -853,6 +853,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "read by rules, no model, for the analytical ratios SEBI's format makes every bank print (capital adequacy, CET1, gross and net "
                  "NPA %, return on assets), three quarters a filing, each value kept with its page and line; newest first; database only; the "
                  "per-company tables at /api/kpi-registry; resumable"),
+        Job("reported-eps", ("reported-eps", "--max-minutes", "8", "--limit", "120", "--batch", "20"), cls="light", priority=64, max_runtime_min=12,
+            weight_mb=170, stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="reported-eps",
+            min_gap_min=30,
+            what="Reported EPS (task #896, docs/finlit-ai/REPORTED-EPS.md): each kept results filing and annual report read by rules, no model, "
+                 "for the EPS the company printed (basic and diluted, consolidated or standalone, with its page), kept only when the filing's own "
+                 "profit and share figures bear it out, beside the provider's figure, never over it; then the stored financials section of each "
+                 "company read gets its epsReported block afresh; newest first, 20 documents at a time; database only; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
