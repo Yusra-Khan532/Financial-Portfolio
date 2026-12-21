@@ -83,7 +83,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 77 | odd | `A-I-services--transport-infrastructure` | Transport Infrastructure | industry | 18 | 6,10,735 | deep |
 | 78 | even | `A-B-chemicals--chemicals-petrochemicals--specialty-chemicals` | Specialty Chemicals | sub | 130 | 5,91,198 | deep |
 | 79 | odd | `A-I-fast-moving-consumer-goods--food-products` | Food Products | industry | 145 | 5,79,707 | deep |
-| 80 | even | `A-B-power--power--integrated-power-utilities` | Integrated Power Utilities | sub | 6 | 5,51,539 |  |
+| 80 | even | `A-B-power--power--integrated-power-utilities` | Integrated Power Utilities | sub | 6 | 5,51,539 | deep |
 | 81 | odd | `A-B-services--transport-infrastructure--port-port-services` | Port & Port services | sub | 5 | 5,08,036 | deep |
 | 82 | even | `A-I-consumer-services--leisure-services` | Leisure Services | industry | 131 | 4,91,275 |  |
 | 83 | odd | `A-B-financial-services--capital-markets--asset-management-company` | Asset Management Company | sub | 11 | 4,87,225 | deep |
