@@ -29,9 +29,550 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-I-textiles--textiles-apparels.json)",
-  "companies": [],
-  "figures": []
+  "doc_id": "A-I-textiles--textiles-apparels",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "wellknown",
+    "name": "Wellknown Polyesters Limited",
+    "cin": null,
+    "basic_industry": "Other Textile Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by Mr Anil Gupta (Mumbai)",
+    "what": "Makes polyester filament yarns (fully drawn, air-textured and draw-textured yarn), polyester staple fibre and industrial yarn from a continuous polymerisation unit in Daman.",
+    "aliases": [
+     "Wellknown Polyesters",
+     "Wellknown"
+    ],
+    "site": null
+   },
+   {
+    "key": "rucod",
+    "name": "Raymond UCO Denim Private Limited",
+    "cin": null,
+    "basic_industry": "Other Textile Products",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "foreign_owned"
+    ],
+    "parent": "Equal joint venture of Raymond Ltd and UCO NV, Belgium",
+    "what": "Makes denim fabric and garments, with denim plants at Yavatmal in Maharashtra and Giurgiu in Romania and a garment unit in Bengaluru.",
+    "aliases": [
+     "Raymond UCO Denim",
+     "Raymond UCO"
+    ],
+    "site": null
+   },
+   {
+    "key": "texport",
+    "name": "Texport Industries Private Limited",
+    "cin": null,
+    "basic_industry": "Garments & Apparels",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Mr Narendra Goenka and family",
+    "what": "A garment export house that sells readymade garments, mainly men's wear, to brands in the US and Europe from factories in Bangalore, Hindupur and Tirupur, with new units at Shiggaon, Kadapa and Siricilla.",
+    "aliases": [
+     "Texport Industries",
+     "Texport"
+    ],
+    "site": null
+   },
+   {
+    "key": "modelama",
+    "name": "Modelama Exports Private Limited",
+    "cin": null,
+    "basic_industry": "Garments & Apparels",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by Mr Lalit Gulati",
+    "what": "Makes and exports readymade woven garments, mainly to the US, from units in Gurugram, Manesar and Delhi, with two units in Indonesia through a subsidiary.",
+    "aliases": [
+     "Modelama Exports",
+     "Modelama"
+    ],
+    "site": null
+   },
+   {
+    "key": "vaibhavlaxmi",
+    "name": "Sharvaay Textiles Private Limited (Vaibhavlaxmi group)",
+    "cin": null,
+    "basic_industry": "Other Textile Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Vaibhavlaxmi group (Ramesh Patel, Niranjan Patel and Ashish Patel)",
+    "what": "A group in Kadi, Gujarat, that spins cotton yarn, makes terry towels (through Sharvaay Textiles, operating since February 2025) and trades cotton bales and yarn; CRISIL rates it on the combined figures of its four companies.",
+    "aliases": [
+     "Vaibhavlaxmi group",
+     "Sharvaay Textiles"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "wellknown",
+    "measure": "revenue",
+    "label": "Revenue (CRISIL-adjusted)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 6388,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "Revenue | Rs crore | 6388 | 5483"
+   },
+   {
+    "company": "wellknown",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 248,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) | Rs crore | 248 | 211"
+   },
+   {
+    "company": "wellknown",
+    "measure": "revenue_9m",
+    "label": "Net sales, nine months to 31 Dec 2025",
+    "period": "9M FY2026",
+    "period_end": "2025-12-31",
+    "value": 5133,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "During the nine months ending December 31, 2025, the company posted net sales of Rs 5,133 crore and Ebitda of Rs 533 crore."
+   },
+   {
+    "company": "wellknown",
+    "measure": "operating_profit_9m",
+    "label": "EBITDA, nine months to 31 Dec 2025",
+    "period": "9M FY2026",
+    "period_end": "2025-12-31",
+    "value": 533,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "In the first nine months of fiscal 2026, the company recorded operating profit of Rs 533 crore, and margin of 10.4%."
+   },
+   {
+    "company": "wellknown",
+    "measure": "op_margin_9m",
+    "label": "Operating margin, nine months to 31 Dec 2025",
+    "period": "9M FY2026",
+    "period_end": "2025-12-31",
+    "value": 10.4,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "In the first nine months of fiscal 2026, the company recorded operating profit of Rs 533 crore, and margin of 10.4%."
+   },
+   {
+    "company": "wellknown",
+    "measure": "op_margin",
+    "label": "Operating margin",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 9.1,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "The operating margin is expected to improve to 10-10.5% in fiscal 2026 from 9.1% in fiscal 2025"
+   },
+   {
+    "company": "wellknown",
+    "measure": "capacity",
+    "label": "Polyester filament yarn capacity",
+    "period": "Feb 2026",
+    "period_end": "2026-02-24",
+    "value": 6.5,
+    "unit": "lakh tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "total existing capacity of 6.5 lakh tonne per annum across PFY along with the CP capacity of 6.84 lakh tonne"
+   },
+   {
+    "company": "wellknown",
+    "measure": "market_share_low",
+    "label": "Share of the polyester yarn industry, lower end (CRISIL's statement)",
+    "period": "Feb 2026",
+    "period_end": "2026-02-24",
+    "value": 12,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "overall market share of 12-13% in the polyester yarn industry"
+   },
+   {
+    "company": "wellknown",
+    "measure": "market_share_high",
+    "label": "Share of the polyester yarn industry, upper end (CRISIL's statement)",
+    "period": "Feb 2026",
+    "period_end": "2026-02-24",
+    "value": 13,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "overall market share of 12-13% in the polyester yarn industry"
+   },
+   {
+    "company": "wellknown",
+    "measure": "capex",
+    "label": "Capital spending on DTY capacity, backward integration and automation, fiscals 2022 to 2025",
+    "period": "FY2022-FY2025",
+    "period_end": "2025-03-31",
+    "value": 1514,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/WellknownPolyestersLimited_February%2024_%202026_RR_390262.html",
+    "page": null,
+    "quote": "along with backward integration and automation over fiscals 2022 to 2025 for Rs 1,514 crore"
+   },
+   {
+    "company": "rucod",
+    "measure": "revenue",
+    "label": "Revenue (consolidated, CRISIL-adjusted)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 1145,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RaymondUCODenimPrivateLimited_August%2028_%202026_RR_404826.html",
+    "page": null,
+    "quote": "Revenue | Rs crore | 1,145 | 930"
+   },
+   {
+    "company": "rucod",
+    "measure": "net_profit",
+    "label": "Adjusted profit after tax",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": -77,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RaymondUCODenimPrivateLimited_August%2028_%202026_RR_404826.html",
+    "page": null,
+    "quote": "Adjusted profit after tax (PAT) | Rs crore | -77 | -80"
+   },
+   {
+    "company": "rucod",
+    "measure": "op_margin",
+    "label": "EBITDA margin",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 1.1,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RaymondUCODenimPrivateLimited_August%2028_%202026_RR_404826.html",
+    "page": null,
+    "quote": "Ebitda margin of around 1.1%in fiscal 2026 (0.3% in fiscal 2025)"
+   },
+   {
+    "company": "rucod",
+    "measure": "export_share",
+    "label": "Exports as a share of sales",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 35,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RaymondUCODenimPrivateLimited_August%2028_%202026_RR_404826.html",
+    "page": null,
+    "quote": "exports contributing around 35% to sales in fiscal 2026 compared with 29% in fiscal 2025"
+   },
+   {
+    "company": "rucod",
+    "measure": "debt",
+    "label": "Total debt",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 380,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RaymondUCODenimPrivateLimited_August%2028_%202026_RR_404826.html",
+    "page": null,
+    "quote": "Total debt declined to around Rs 380 crore as on March 31, 2026, from around Rs 465 crore a year earlier"
+   },
+   {
+    "company": "rucod",
+    "measure": "revenue_q1",
+    "label": "Revenue, Apr-Jun 2026",
+    "period": "Q1 FY2027",
+    "period_end": "2026-06-30",
+    "value": 282,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RaymondUCODenimPrivateLimited_August%2028_%202026_RR_404826.html",
+    "page": null,
+    "quote": "Performance in the first quarter of fiscal 2027 was steady with revenue of around Rs 282 crore and Ebitda of around Rs 3.1 crore"
+   },
+   {
+    "company": "texport",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 908.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 3,
+    "quote": "Operating income (OI) 1,046.0 908.8"
+   },
+   {
+    "company": "texport",
+    "measure": "revenue_prev",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1046.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 3,
+    "quote": "Operating income (OI) 1,046.0 908.8"
+   },
+   {
+    "company": "texport",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": -47.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 3,
+    "quote": "PAT 45.8 -47.0"
+   },
+   {
+    "company": "texport",
+    "measure": "op_margin",
+    "label": "Operating margin (OPBDIT/OI)",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 1.7,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 1,
+    "quote": "TIPL's operating margins moderated to 1.7% in FY2026 from 7.7% in FY2025"
+   },
+   {
+    "company": "texport",
+    "measure": "op_margin_prev",
+    "label": "Operating margin (OPBDIT/OI)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 7.7,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 1,
+    "quote": "TIPL's operating margins moderated to 1.7% in FY2026 from 7.7% in FY2025"
+   },
+   {
+    "company": "texport",
+    "measure": "us_share_of_sales",
+    "label": "Exports to the US as a share of revenue",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 69.3,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 2,
+    "quote": "Exports accounted for 81.5% of total revenue and exports to the US accounted for 69.3% of total revenue in FY2026"
+   },
+   {
+    "company": "texport",
+    "measure": "export_share",
+    "label": "Exports as a share of revenue",
+    "period": "FY2026",
+    "period_end": "2026-03-31",
+    "value": 81.5,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 2,
+    "quote": "Exports accounted for 81.5% of total revenue and exports to the US accounted for 69.3% of total revenue in FY2026"
+   },
+   {
+    "company": "texport",
+    "measure": "revenue_h1",
+    "label": "Operating income, Apr-Sep 2026",
+    "period": "H1 FY2027",
+    "period_end": "2026-09-30",
+    "value": 505.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 1,
+    "quote": "It reported operating income of Rs. 505.0 crore at an operating margin of 6.3% during the period."
+   },
+   {
+    "company": "texport",
+    "measure": "op_margin_h1",
+    "label": "Operating margin, Apr-Sep 2026",
+    "period": "H1 FY2027",
+    "period_end": "2026-09-30",
+    "value": 6.3,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 1,
+    "quote": "It reported operating income of Rs. 505.0 crore at an operating margin of 6.3% during the period."
+   },
+   {
+    "company": "texport",
+    "measure": "capex",
+    "label": "Capital spending on the new subsidiaries' facilities",
+    "period": "FY2025-FY2026",
+    "period_end": "2026-03-31",
+    "value": 250,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147163",
+    "page": 2,
+    "quote": "sizeable capex of around Rs. 250 crore towards these facilities, out of which Rs. 125 crore was debt-funded"
+   },
+   {
+    "company": "modelama",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1220.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ModelamaExportsPrivateLimited_November%2026_%202025_RR_384354.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 1220.4 | 986.7"
+   },
+   {
+    "company": "modelama",
+    "measure": "revenue_prev",
+    "label": "Operating income (consolidated)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 986.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ModelamaExportsPrivateLimited_November%2026_%202025_RR_384354.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 1220.4 | 986.7"
+   },
+   {
+    "company": "modelama",
+    "measure": "net_profit",
+    "label": "Reported profit after tax",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 75.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ModelamaExportsPrivateLimited_November%2026_%202025_RR_384354.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) | Rs crore | 75.5 | 65.1"
+   },
+   {
+    "company": "modelama",
+    "measure": "revenue_h1",
+    "label": "Revenue, Apr-Sep 2025",
+    "period": "H1 FY2026",
+    "period_end": "2025-09-30",
+    "value": 545,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ModelamaExportsPrivateLimited_November%2026_%202025_RR_384354.html",
+    "page": null,
+    "quote": "The company has recorded revenue of Rs 545 crore till September 2025"
+   },
+   {
+    "company": "modelama",
+    "measure": "us_share_of_sales",
+    "label": "US market as a share of revenue",
+    "period": "Nov 2025",
+    "period_end": "2025-11-26",
+    "value": 70,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/ModelamaExportsPrivateLimited_November%2026_%202025_RR_384354.html",
+    "page": null,
+    "quote": "considering that 70% of revenue comes from the US market"
+   },
+   {
+    "company": "vaibhavlaxmi",
+    "measure": "revenue",
+    "label": "Operating income (combined, four group companies)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1638.85,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SharvaayTextilesPrivateLimited_May%2004_%202026_RR_393421.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 1,638.85 | 1,237.70"
+   },
+   {
+    "company": "vaibhavlaxmi",
+    "measure": "revenue_prev",
+    "label": "Operating income (combined, four group companies)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1237.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SharvaayTextilesPrivateLimited_May%2004_%202026_RR_393421.html",
+    "page": null,
+    "quote": "Operating income | Rs crore | 1,638.85 | 1,237.70"
+   },
+   {
+    "company": "vaibhavlaxmi",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (combined)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 22.05,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SharvaayTextilesPrivateLimited_May%2004_%202026_RR_393421.html",
+    "page": null,
+    "quote": "Reported profit after tax | Rs crore | 22.05 | 23.37"
+   },
+   {
+    "company": "vaibhavlaxmi",
+    "measure": "op_margin",
+    "label": "Operating margin (combined)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 5.3,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SharvaayTextilesPrivateLimited_May%2004_%202026_RR_393421.html",
+    "page": null,
+    "quote": "Operating margin is estimated to improve to 5.72% in fiscal 2026, from 5.30% in fiscal 2025"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [
