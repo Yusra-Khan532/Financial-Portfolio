@@ -275,7 +275,7 @@ deep report for one of them also gives the doc its Full report.
 | 257 | auto | `A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity` | Road Assets–Toll, Annuity, Hybrid- Annuity | sub | 7 | 3,093 |  |
 | 258 | auto | `A-B-chemicals--chemicals-petrochemicals--trading-chemicals` | Trading - Chemicals | sub | 14 | 3,088 | deep |
 | 259 | auto | `A-B-automobile-and-auto-components--automobiles--auto-dealer` | Auto Dealer | sub | 7 | 3,071 | deep |
-| 260 | auto | `A-B-financial-services--capital-markets--other-capital-market-related-services` | Other Capital Market related Services | sub | 5 | 2,700 |  |
+| 260 | auto | `A-B-financial-services--capital-markets--other-capital-market-related-services` | Other Capital Market related Services | sub | 5 | 2,700 | deep |
 | 261 | auto | `A-B-fast-moving-consumer-goods--food-products--seafood` | Seafood | sub | 10 | 2,694 |  |
 | 262 | auto | `A-B-consumer-durables--consumer-durables--diversified-consumer-products` | Diversified consumer products | sub | 3 | 2,293 |  |
 | 263 | auto | `A-B-financial-services--insurance--insurance-distributors` | Insurance Distributors | sub | 1 | 1,834 |  |
