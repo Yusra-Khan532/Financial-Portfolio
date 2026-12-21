@@ -899,6 +899,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "results filing read by rules, no model, for the segment revenue table SEBI's Reg 33 makes every company with more than one "
                  "segment print (three quarters and the full year a filing), each row kept with its page and line and only when the segments "
                  "add up to the printed total; newest first; database only; /api/company-mix/<symbol>; resumable"),
+        Job("brsr", ("brsr", "--max-minutes", "10", "--limit", "120"), cls="light", priority=66, max_runtime_min=15, weight_mb=180,
+            stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="brsr", min_gap_min=30,
+            what="A company's ESG figures from the BRSR in its annual report (task #888, docs/finlit-ai/UPGRADE-PLAN.md L1): each kept annual "
+                 "report read by rules, no model, for the BRSR Core rows SEBI's format fixes (total and renewable energy, energy intensity, Scope 1 "
+                 "and 2 emissions, water withdrawn and consumed, employees and the share of women), both years a report prints, each with its page "
+                 "and line, only the pages that look like a BRSR leaving the database; newest first; database only; /api/industry-facts/esg; resumable"),
         Job("reported-eps", ("reported-eps", "--max-minutes", "8", "--limit", "120", "--batch", "20"), cls="light", priority=64, max_runtime_min=12,
             weight_mb=170, stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="reported-eps",
             min_gap_min=30,
