@@ -150,6 +150,18 @@ def test_for_doc_builds_each_chart_on_its_section():
     assert set(got["notes"]) <= {"bs"}                                   # only the KPI trend may explain itself (its filings not read here)
 
 
+def test_a_chart_whose_builder_fails_is_left_out_without_taking_the_others_with_it(monkeypatch):
+    doc_id = "A-I-construction-materials--cement-cement-products"
+    figs = {"as_of": "2026-12-18", "companies": {"ULTRACEMCO": {"share_of_value_pct": 50, "market_cap": 5}, "ACC": {"share_of_value_pct": 50, "market_cap": 5}}}
+
+    def broken(*a, **k):
+        raise ValueError("a store in a shape the builder does not expect")
+    monkeypatch.setattr(charts, "margins_chart", broken)
+    got = asyncio.run(charts.for_doc(FakeConn(facts_of(doc_id), figs), None, {"doc_id": doc_id, "industry": "Cement & Cement Products"}))
+    assert "profit" not in got["by_section"] and "profit" not in got["notes"]                  # the failed one: out, with nothing claimed
+    assert [c["id"] for c in got["by_section"]["quarter"]] == ["quarters"] and got["by_section"]["peer"]   # the others: still drawn
+
+
 def test_for_doc_is_empty_for_a_doc_without_a_deep_report():
     got = asyncio.run(charts.for_doc(FakeConn({}, {}), None, {"doc_id": "A-I-something-else"}))
     assert got == {"by_section": {}, "notes": {}}

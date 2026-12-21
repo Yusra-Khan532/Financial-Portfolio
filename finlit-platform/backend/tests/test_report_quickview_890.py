@@ -82,8 +82,13 @@ async def test_both_views_carry_one_text_and_one_date_and_paid_text_stays_paid(a
     assert qk["quarter"]["lead"] == fk["quarter"]["lead"]
     assert "glance" in qk and "src" in qk                                             # the live blocks stay
     assert 7 <= q["reading"]["minutes"] <= 12
+    # the Quick view's cut sections carry the Full report's charts and their reasons too (the same builder, the same sections)
+    assert [c["id"] for c in qk["quarter"].get("charts") or []] == [c["id"] for c in fk["quarter"].get("charts") or []]
+    assert (qk["profit"].get("chart_notes") or []) == (fk["profit"].get("chart_notes") or [])
+    assert "total income" in qk["profit"]["chart_notes"][0]                         # a bank's margin chart explains itself on the Quick view too
     sk = {s["key"]: s for s in out["sections"]}
     assert sk["quarter"]["locked"] and "body_html" not in sk["quarter"]              # signed out: a paid section stays a stub
+    assert not any(s.get("charts") or s.get("chart_notes") for s in out["sections"] if s.get("locked"))   # and carries no chart
     assert not sk["key"]["locked"]
 
 

@@ -1,0 +1,3015 @@
+{
+ "doc_id": "A-B-healthcare--pharmaceuticals-biotechnology--biotechnology",
+ "industry": "Pharmaceuticals & Biotechnology",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:03:03+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Biotechnology",
+  "column": "basic_industry",
+  "value": "Biotechnology",
+  "industry": "Pharmaceuticals & Biotechnology",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/industry/biotechnology",
+  "registry": [
+   {
+    "id": "us_revenue",
+    "name": "US revenue",
+    "definition": "Revenue from the US (or North America) formulations in the quarter.",
+    "unit": "cr",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "The size of the US generics business.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. A company with no US business has none.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "india_revenue",
+    "name": "India revenue",
+    "definition": "Revenue from India (branded generics or domestic formulations) in the quarter.",
+    "unit": "cr",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "The size of the India business.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "rnd_spend",
+    "name": "R&D spend",
+    "definition": "Research and development expense in the quarter.",
+    "unit": "cr",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript",
+     "Results filing"
+    ],
+    "howRead": "Money spent on new products.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "rnd_pct",
+    "name": "R&D spend, % of revenue",
+    "definition": "Research and development expense as a % of revenue, as the company prints it.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "Research spending against the size of the company.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "anda_filed",
+    "name": "ANDAs filed",
+    "definition": "Abbreviated new drug applications filed with the US FDA, cumulative or in the period as printed.",
+    "unit": "count",
+    "filedIn": [
+     "Investor presentation"
+    ],
+    "howRead": "The pipeline of US generic products.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. Only companies selling generics in the US file ANDAs.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   },
+   {
+    "id": "anda_pending",
+    "name": "ANDAs pending approval",
+    "definition": "ANDAs awaiting US FDA approval at the end of the quarter.",
+    "unit": "count",
+    "filedIn": [
+     "Investor presentation"
+    ],
+    "howRead": "US products still to be approved.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. Only companies selling generics in the US file ANDAs.",
+    "requiredByFormat": false,
+    "appliesTo": []
+   }
+  ],
+  "note": "Pharma companies print their market split and research figures in the presentation; the US filings (ANDAs) are counted by the company, cumulatively or in the period, as it says.",
+  "quarters": [
+   {
+    "quarter": "Q2 FY27",
+    "periodEnd": "2026-09-30"
+   },
+   {
+    "quarter": "Q1 FY27",
+    "periodEnd": "2026-06-30"
+   },
+   {
+    "quarter": "Q4 FY26",
+    "periodEnd": "2026-03-31"
+   },
+   {
+    "quarter": "Q3 FY26",
+    "periodEnd": "2025-12-31"
+   },
+   {
+    "quarter": "Q2 FY26",
+    "periodEnd": "2025-09-30"
+   }
+  ],
+  "measures": [
+   {
+    "measure": "us_revenue",
+    "label": "US revenue",
+    "unit": "cr"
+   },
+   {
+    "measure": "india_revenue",
+    "label": "India revenue",
+    "unit": "cr"
+   },
+   {
+    "measure": "rnd_spend",
+    "label": "R&D spend",
+    "unit": "cr"
+   },
+   {
+    "measure": "rnd_pct",
+    "label": "R&D spend, % of revenue",
+    "unit": "%"
+   },
+   {
+    "measure": "anda_filed",
+    "label": "ANDAs filed",
+    "unit": "count"
+   },
+   {
+    "measure": "anda_pending",
+    "label": "ANDAs pending approval",
+    "unit": "count"
+   }
+  ],
+  "companies": [],
+  "table": [
+   {
+    "symbol": "539206",
+    "name": "Genomic Valley Biotech Ltd",
+    "basicIndustry": "Biotechnology",
+    "kpis": {
+     "us_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Genomic Valley Biotech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "india_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Genomic Valley Biotech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_spend": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Genomic Valley Biotech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_pct": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Genomic Valley Biotech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_filed": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Genomic Valley Biotech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_pending": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Genomic Valley Biotech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "539470",
+    "name": "Shree Ganesh Biotech (India) Ltd",
+    "basicIndustry": "Biotechnology",
+    "kpis": {
+     "us_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Shree Ganesh Biotech (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "india_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Shree Ganesh Biotech (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_spend": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Shree Ganesh Biotech (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_pct": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Shree Ganesh Biotech (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_filed": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Shree Ganesh Biotech (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_pending": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Shree Ganesh Biotech (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ADVENZYMES",
+    "name": "Advanced Enzyme Technologies Ltd",
+    "basicIndustry": "Biotechnology",
+    "kpis": {
+     "us_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 31 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-31",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_31102026153231_IntimationIP.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-18",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_18082026175926_Intimation18082026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "india_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 31 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-31",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_31102026153231_IntimationIP.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-18",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_18082026175926_Intimation18082026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_spend": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 31 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-31",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_31102026124414_Intimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-18",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_18082026175926_Intimation18082026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_pct": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 31 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-31",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_31102026153231_IntimationIP.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-18",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_18082026175926_Intimation18082026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_filed": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 31 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-31",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_31102026153231_IntimationIP.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_pending": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 31 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-31",
+        "link": "https://nsearchives.nseindia.com/corporate/AETL_31102026153231_IntimationIP.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ANTHEM",
+    "name": "Anthem Biosciences Ltd",
+    "basicIndustry": "Biotechnology",
+    "kpis": {
+     "us_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-21",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_21072026192806_Investor_Presentation_Revised_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_22052026154836_EarningsCallTranscriptSigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_05022026133453_Investor_Presentation_06022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "india_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-21",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_21072026192806_Investor_Presentation_Revised_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_22052026154836_EarningsCallTranscriptSigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_05022026133453_Investor_Presentation_06022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_spend": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026175122_Outcome_of_BM_Q2FY27__1_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-21",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_21072026162416_BM_Outcome_Q1_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_22052026154836_EarningsCallTranscriptSigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_05022026131544_Outcome_of_the_BM_05022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_pct": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-21",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_21072026192806_Investor_Presentation_Revised_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_22052026154836_EarningsCallTranscriptSigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_05022026133453_Investor_Presentation_06022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_filed": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-21",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_21072026192806_Investor_Presentation_Revised_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_05022026133453_Investor_Presentation_06022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_pending": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-21",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_21072026192806_Investor_Presentation_Revised_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_05022026133453_Investor_Presentation_06022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ENNATURE",
+    "name": "Ennature Bio Pharma Ltd",
+    "basicIndustry": "Biotechnology",
+    "kpis": {
+     "us_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "US revenue is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Ennature Bio Pharma Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. A company with no US business has none."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "india_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "India revenue is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Ennature Bio Pharma Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_spend": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 12 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-12",
+        "link": "https://nsearchives.nseindia.com/corporate/ENNATURE_12112026134235_Outcome_ResultsEnnature.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_pct": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "R&D spend, % of revenue is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Ennature Bio Pharma Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_filed": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "ANDAs filed is printed in the investor presentation; FinLit keeps only the results filing of Ennature Bio Pharma Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. Only companies selling generics in the US file ANDAs."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_pending": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "ANDAs pending approval is printed in the investor presentation; FinLit keeps only the results filing of Ennature Bio Pharma Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. Only companies selling generics in the US file ANDAs."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "VIVOBIOT",
+    "name": "Vivo Bio Tech Ltd",
+    "basicIndustry": "Biotechnology",
+    "kpis": {
+     "us_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Vivo Bio Tech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "india_revenue": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Vivo Bio Tech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_spend": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Vivo Bio Tech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rnd_pct": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Vivo Bio Tech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_filed": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Vivo Bio Tech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "anda_pending": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Vivo Bio Tech Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "companies": 6,
+   "cells": 180,
+   "filled": 0,
+   "notFilled": 180,
+   "companiesWithAValue": 0,
+   "asOf": "2026-12-21"
+  },
+  "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Biotechnology answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-healthcare--pharmaceuticals-biotechnology--biotechnology",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "serum",
+    "name": "Serum Institute of India Private Limited",
+    "cin": null,
+    "basic_industry": "Biotechnology",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Poonawalla family, through Poonawalla Investments and Industries Private Limited",
+    "what": "The flagship vaccine maker of the Poonawalla group, which its rating agency calls the world's largest vaccine manufacturer by doses produced and sold, supplying more than 160 countries and agencies such as UNICEF and PAHO.",
+    "aliases": [
+     "Serum Institute",
+     "SIIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "bbl",
+    "name": "Biocon Biologics Limited",
+    "cin": null,
+    "basic_industry": "Biotechnology",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Biocon Limited (listed; FinLit places it in the Pharmaceuticals sub-industry)",
+    "what": "Biocon's biosimilars company, which develops, makes and sells biosimilar medicines in India, the US, Europe and emerging markets, directly or through partners.",
+    "aliases": [
+     "Biocon Biologics",
+     "BBL"
+    ],
+    "site": null
+   },
+   {
+    "key": "bel",
+    "name": "Biological E. Limited",
+    "cin": null,
+    "basic_industry": "Biotechnology",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Its promoters and their associate firms (100%)",
+    "what": "A privately held Hyderabad maker of vaccines, sold mostly to institutional buyers abroad, and of pharmaceutical formulations sold in India and regulated markets.",
+    "aliases": [
+     "Biological E",
+     "BEL"
+    ],
+    "site": null
+   },
+   {
+    "key": "bbil",
+    "name": "Bharat Biotech International Limited",
+    "cin": null,
+    "basic_industry": "Biotechnology",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by Dr. Krishna Ella",
+    "what": "A vaccine maker with three vaccine plants, selling rotavirus, typhoid conjugate, oral polio, Japanese encephalitis and rabies vaccines, mostly to government buyers through the Universal Immunization Programme.",
+    "aliases": [
+     "Bharat Biotech",
+     "BBIL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "serum",
+    "measure": "operating_income",
+    "label": "Total operating income (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 9715,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 9549 9715 5670"
+   },
+   {
+    "company": "serum",
+    "measure": "operating_income",
+    "label": "Total operating income (standalone), the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 9549,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 9549 9715 5670"
+   },
+   {
+    "company": "serum",
+    "measure": "operating_income",
+    "label": "Total operating income (standalone, unaudited), first half",
+    "period": "H1 FY2026 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 5670,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 9549 9715 5670"
+   },
+   {
+    "company": "serum",
+    "measure": "pbildt",
+    "label": "PBILDT (profit before interest, lease rentals, depreciation and tax)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 4526,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT 4554 4526 2434"
+   },
+   {
+    "company": "serum",
+    "measure": "pat",
+    "label": "Profit after tax (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 4631,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 4279 4631 -"
+   },
+   {
+    "company": "serum",
+    "measure": "pat",
+    "label": "Profit after tax (standalone), the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 4279,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 4279 4631 -"
+   },
+   {
+    "company": "serum",
+    "measure": "export_share",
+    "label": "Exports, share of revenue",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 82,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, the contribution of export in the company’s overall revenue stood at 82% with the balance 18% contributed by the domestic market."
+   },
+   {
+    "company": "serum",
+    "measure": "operating_income",
+    "label": "Revenue in the Covishield year",
+    "period": "FY2022 (Apr 2021-Mar 2022)",
+    "period_end": "2022-03-31",
+    "value": 25645,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "FY22 was an exceptional year, with record revenue of ₹25,645 crore driven by a surge in Covishield vaccine sales."
+   },
+   {
+    "company": "serum",
+    "measure": "net_worth",
+    "label": "Net worth",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 44918,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "SIIPL had a robust net worth at ₹44,918 crore as on March 31, 2025 (PY: ₹40,990 crore)"
+   },
+   {
+    "company": "bbl",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 9017,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html",
+    "page": null,
+    "quote": "Operating income Rs crore 9,017 8,824"
+   },
+   {
+    "company": "bbl",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated), the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 8824,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html",
+    "page": null,
+    "quote": "Operating income Rs crore 9,017 8,824"
+   },
+   {
+    "company": "bbl",
+    "measure": "pat",
+    "label": "Reported profit after tax (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 890,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html",
+    "page": null,
+    "quote": "Reported profit after tax (RPAT) Rs crore 890 218"
+   },
+   {
+    "company": "bbl",
+    "measure": "pat",
+    "label": "Reported profit after tax (consolidated), the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 218,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html",
+    "page": null,
+    "quote": "Reported profit after tax (RPAT) Rs crore 890 218"
+   },
+   {
+    "company": "bbl",
+    "measure": "operating_income",
+    "label": "Total operating income (consolidated), first half",
+    "period": "H1 FY2026 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 5179,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html",
+    "page": null,
+    "quote": "BBL reported a healthy consolidated performance during the first half of fiscal 2026 with total operating income of Rs 5,179 crore, reflecting on-year growth of 21%."
+   },
+   {
+    "company": "bbl",
+    "measure": "ebitda_margin",
+    "label": "Operating margin (consolidated), first half",
+    "period": "H1 FY2026 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 24.0,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html",
+    "page": null,
+    "quote": "operating margin at 24.0% compared with 21.3% in the first half of fiscal 2025, and 22.0% for full fiscal 2025"
+   },
+   {
+    "company": "bbl",
+    "measure": "us_revenue_share",
+    "label": "US share of consolidated revenue",
+    "period": "as of the rationale of 16 Dec 2025",
+    "period_end": "2025-12-16",
+    "value": 41,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html",
+    "page": null,
+    "quote": "~41% of its consolidated revenue, renders it vulnerable to regulatory changes in the region"
+   },
+   {
+    "company": "bbl",
+    "measure": "total_debt",
+    "label": "Total debt",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 14373,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html",
+    "page": null,
+    "quote": "corrected to Rs 14,373 crore as on September 30, 2025"
+   },
+   {
+    "company": "bel",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 4977.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 4,
+    "quote": "Operating income 2606.0 4977.2 4,976.0"
+   },
+   {
+    "company": "bel",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 4976.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 4,
+    "quote": "Operating income 2606.0 4977.2 4,976.0"
+   },
+   {
+    "company": "bel",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated), two years before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 2606.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 4,
+    "quote": "Operating income 2606.0 4977.2 4,976.0"
+   },
+   {
+    "company": "bel",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 753.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 4,
+    "quote": "PAT 805.4 753.3 NA"
+   },
+   {
+    "company": "bel",
+    "measure": "ebitda_margin",
+    "label": "OPBDIT/OI (consolidated, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 38.4,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 4,
+    "quote": "OPBDIT/OI 31.0% 45.7% 38.4%"
+   },
+   {
+    "company": "bel",
+    "measure": "ebitda_margin",
+    "label": "OPBDIT/OI (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 45.7,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 4,
+    "quote": "OPBDIT/OI 31.0% 45.7% 38.4%"
+   },
+   {
+    "company": "bel",
+    "measure": "order_book",
+    "label": "Order book",
+    "period": "June 2026",
+    "period_end": "2026-06-30",
+    "value": 4400,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 2,
+    "quote": "BEL has a strong order book of around Rs. 4,400 crore in June 2026, which includes orders from UNICEF, PAHO and GoI."
+   },
+   {
+    "company": "bel",
+    "measure": "volume_share",
+    "label": "Share of global vaccine volumes",
+    "period": "CY2024",
+    "period_end": "2024-12-31",
+    "value": 7,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 2,
+    "quote": "BEL is among the top five vaccine manufacturers globally with a volumetric share of 7% in CY2024."
+   },
+   {
+    "company": "bbil",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1584.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 4,
+    "quote": "Operating income (OI) 1,466.5 1,584.3"
+   },
+   {
+    "company": "bbil",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1466.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 4,
+    "quote": "Operating income (OI) 1,466.5 1,584.3"
+   },
+   {
+    "company": "bbil",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 148.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 4,
+    "quote": "PAT 291.4 148.3"
+   },
+   {
+    "company": "bbil",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 291.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 4,
+    "quote": "PAT 291.4 148.3"
+   },
+   {
+    "company": "bbil",
+    "measure": "ebitda_margin",
+    "label": "OPBDIT/OI (consolidated, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 20.4,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 4,
+    "quote": "OPBDIT/OI 25.9% 20.4%"
+   },
+   {
+    "company": "bbil",
+    "measure": "ebitda_margin",
+    "label": "OPBDIT/OI (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 25.9,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 4,
+    "quote": "OPBDIT/OI 25.9% 20.4%"
+   },
+   {
+    "company": "bbil",
+    "measure": "debt_to_opbditda",
+    "label": "Total debt/OPBDIT",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2.6,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 4,
+    "quote": "Total debt/OPBDIT (times) 0.8 2.6"
+   },
+   {
+    "company": "bel",
+    "measure": "who_prequalified_vaccines",
+    "label": "Vaccines pre-qualified for supply to WHO (about)",
+    "period": "as of the rationale of 30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 15,
+    "unit": "count",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 2,
+    "quote": "The company is also pre-qualified for supplying around 15 vaccines to WHO, which includes LPV, MR, TCV, PCV and nOPV2."
+   },
+   {
+    "company": "bel",
+    "measure": "product_share_lpv",
+    "label": "Share of revenue from LPV (liquid pentavalent vaccine), 25-30%",
+    "period": "9M FY2026 (Apr-Dec 2025)",
+    "period_end": "2025-12-31",
+    "value": 25,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 2,
+    "quote": "the contribution of LPV reducing to 25-30% in 9M FY2026 from more than 75% in FY2018"
+   },
+   {
+    "company": "bel",
+    "measure": "capex_plan",
+    "label": "Planned capital spending",
+    "period": "FY2027 (Apr 2026-Mar 2027)",
+    "period_end": "2027-03-31",
+    "value": 550,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 3,
+    "quote": "annual capex requirement of up to Rs. 550 crore in FY2027 and Rs. 350 crore in FY2028"
+   },
+   {
+    "company": "bbil",
+    "measure": "net_worth",
+    "label": "Consolidated net worth after the demerger",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1781.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 1,
+    "quote": "consolidated net worth to Rs. 1,781.2 crore as on March 31, 2026 from Rs. 5,445.8 crore as on March 31, 2025"
+   },
+   {
+    "company": "bbil",
+    "measure": "net_worth",
+    "label": "Consolidated net worth before the demerger",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 5445.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 1,
+    "quote": "consolidated net worth to Rs. 1,781.2 crore as on March 31, 2026 from Rs. 5,445.8 crore as on March 31, 2025"
+   },
+   {
+    "company": "bbil",
+    "measure": "capex_plan",
+    "label": "Capital spending a year (planned)",
+    "period": "medium term, as of the rationale of 30 Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 25,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 3,
+    "quote": "capex is also projected to remain modest at around Rs. 25 crore per annum"
+   },
+   {
+    "company": "serum",
+    "measure": "other_operating_income",
+    "label": "Other operating income (compensation, scheme incentives, exchange gains)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1166,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "FY25 recorded an uptick supported by higher other operating income, which rose to ₹1,166 crore in FY25 from ₹498 crore in FY24."
+   },
+   {
+    "company": "serum",
+    "measure": "other_operating_income",
+    "label": "Other operating income, the year before",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 498,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "FY25 recorded an uptick supported by higher other operating income, which rose to ₹1,166 crore in FY25 from ₹498 crore in FY24."
+   },
+   {
+    "company": "serum",
+    "measure": "ebitda_margin",
+    "label": "PBILDT margin (about)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 47,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, profit before interest, lease rentals, depreciation and taxation (PBILDT) margin stood at ~47% (PY: ~48%), impacted by increased fixed overheads and absence of price hikes."
+   },
+   {
+    "company": "serum",
+    "measure": "cash_accrual",
+    "label": "Cash accrual",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 5128,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "The company has generated strong cash accrual of ₹5,128 crore in FY25."
+   },
+   {
+    "company": "bbl",
+    "measure": "net_rnd_pct",
+    "label": "Net R&D (net of capitalisation), share of revenue",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 7,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html",
+    "page": null,
+    "quote": "Net R&D (net of capitalisation) was 7% of revenue in fiscal 2025"
+   },
+   {
+    "company": "serum",
+    "measure": "overall_gearing",
+    "label": "Overall gearing (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 0.02,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Overall gearing (times) 0.02 0.02 -"
+   },
+   {
+    "company": "bbil",
+    "measure": "external_borrowings",
+    "label": "External borrowings",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 183.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/147326",
+    "page": 1,
+    "quote": "than any material increase in external borrowings, which stood at Rs. 183.6 crore"
+   },
+   {
+    "company": "bel",
+    "measure": "debt_to_opbditda",
+    "label": "Total debt/OPBDIT",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 0.4,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 4,
+    "quote": "Total debt/OPBDIT (times) 2.2 0.4 0.2"
+   },
+   {
+    "company": "bel",
+    "measure": "debt_to_opbditda",
+    "label": "Total debt/OPBDIT (provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 0.2,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144017",
+    "page": 4,
+    "quote": "Total debt/OPBDIT (times) 2.2 0.4 0.2"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 6,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 61816,
+  "total_value_text": "61,816",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 57.9,
+  "median_pb": 10.0,
+  "median_roe": 14.5,
+  "median_roce": 19.6,
+  "median_operating_margin": 34.1,
+  "median_sales_cagr": 8.2,
+  "median_profit_cagr": 2.9,
+  "median_return_1y": 26.6,
+  "median_dividend_yield": 0.3,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 57.5,
+  "with_pe_ttm": 2,
+  "rose_1y": 1,
+  "fell_1y": 1,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 2,
+  "pe_stored_differs": [
+   {
+    "symbol": "ADVENZYMES",
+    "pe_stored": 19.13,
+    "pe_ttm": 19.87,
+    "differs_pct": -3.7
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    747.6,
+    608.5,
+    828.5,
+    622.3,
+    825.7
+   ],
+   "net_profit": [
+    217.6,
+    136.5,
+    227.6,
+    157.2,
+    260.9
+   ],
+   "revenue_text": [
+    "748",
+    "608",
+    "828",
+    "622",
+    "826"
+   ],
+   "net_profit_text": [
+    "218",
+    "136",
+    "228",
+    "157",
+    "261"
+   ],
+   "revenue_yoy_pct": 10.4,
+   "revenue_qoq_pct": 32.7,
+   "net_profit_yoy_pct": 19.9,
+   "net_profit_qoq_pct": 66.0,
+   "op_margin_pct": [
+    37.9,
+    34.9,
+    40.5,
+    33.2,
+    42.4
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ANTHEM",
+   "isin": "INE0CZ201020",
+   "name": "Anthem Biosciences Ltd",
+   "market_cap": 58358.96,
+   "pe": 96.65,
+   "pb": 18.05,
+   "roe": 18.71,
+   "roce": 25.58,
+   "dividend_yield": 0.19,
+   "debt_to_equity": 0.01,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 39.74,
+   "return_1y": 57.55,
+   "ret_3m": 13.51,
+   "ret_6m": 32.05,
+   "pct_from_high": 6.56,
+   "sector": "Healthcare",
+   "market_cap_text": "58,359",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Pharmaceuticals & Biotechnology",
+   "nse_industry": "Pharmaceuticals & Biotechnology",
+   "basic_industry": "Biotechnology",
+   "ttm_net_profit": 613.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 95.05,
+   "pe_stored_vs_ttm_pct": 1.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 94.4
+  },
+  {
+   "symbol": "ADVENZYMES",
+   "isin": "INE837H01020",
+   "name": "Advanced Enzyme Technologies Ltd",
+   "market_cap": 3394.55,
+   "pe": 19.13,
+   "pb": 1.97,
+   "roe": 10.26,
+   "roce": 13.6,
+   "dividend_yield": 0.44,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 8.24,
+   "profit_cagr": 2.91,
+   "operating_margin": 28.39,
+   "return_1y": -4.39,
+   "ret_3m": 0.96,
+   "ret_6m": -22.19,
+   "pct_from_high": 27.25,
+   "sector": "Biotechnology",
+   "market_cap_text": "3,395",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Pharmaceuticals & Biotechnology",
+   "nse_industry": "Pharmaceuticals & Biotechnology",
+   "basic_industry": "Biotechnology",
+   "ttm_net_profit": 170.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.87,
+   "pe_stored_vs_ttm_pct": -3.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 5.5
+  },
+  {
+   "symbol": "VIVOBIOT",
+   "isin": "INE380K01017",
+   "name": "Vivo Bio Tech Ltd",
+   "market_cap": 31.03,
+   "pe": null,
+   "pb": 0.33,
+   "roe": -2.79,
+   "roce": 6.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.85,
+   "sales_cagr": 0.59,
+   "profit_cagr": null,
+   "operating_margin": 17.66,
+   "return_1y": null,
+   "ret_3m": -16.64,
+   "ret_6m": null,
+   "pct_from_high": 59.12,
+   "sector": "Healthcare",
+   "market_cap_text": "31",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Pharmaceuticals & Biotechnology",
+   "nse_industry": "Pharmaceuticals & Biotechnology",
+   "basic_industry": "Biotechnology",
+   "ttm_net_profit": -2.62,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "539470",
+   "isin": "INE051N01026",
+   "name": "Shree Ganesh Biotech (India) Ltd",
+   "market_cap": 16.74,
+   "pe": null,
+   "pb": 0.27,
+   "roe": -0.76,
+   "roce": 0.81,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": -22.0,
+   "profit_cagr": 3.58,
+   "operating_margin": -8.44,
+   "return_1y": -30.65,
+   "ret_3m": -15.69,
+   "ret_6m": -29.51,
+   "pct_from_high": 44.0,
+   "sector": "Healthcare",
+   "market_cap_text": "17",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Pharmaceuticals & Biotechnology",
+   "nse_industry": "Pharmaceuticals & Biotechnology",
+   "basic_industry": "Biotechnology",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539206",
+   "isin": "INE574D01010",
+   "name": "Genomic Valley Biotech Ltd",
+   "market_cap": 14.97,
+   "pe": null,
+   "pb": 3.82,
+   "roe": -0.07,
+   "roce": 0.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 5.15,
+   "profit_cagr": null,
+   "operating_margin": 5.5,
+   "return_1y": 103.57,
+   "ret_3m": 62.79,
+   "ret_6m": 64.98,
+   "pct_from_high": 20.19,
+   "sector": "Healthcare",
+   "market_cap_text": "15",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Pharmaceuticals & Biotechnology",
+   "nse_industry": "Pharmaceuticals & Biotechnology",
+   "basic_industry": "Biotechnology",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "ENNATURE",
+   "isin": "INE2WCT01016",
+   "name": "Ennature Bio Pharma Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 20.62,
+   "sector": "Healthcare",
+   "market_cap_text": null,
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Pharmaceuticals & Biotechnology",
+   "nse_industry": "Pharmaceuticals & Biotechnology",
+   "basic_industry": "Biotechnology",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ANTHEM",
+   "name": "Anthem Biosciences Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    550.0,
+    423.1,
+    610.9,
+    418.2,
+    594.0
+   ],
+   "operating_profit": [
+    217.9,
+    157.2,
+    267.2,
+    150.6,
+    271.5
+   ],
+   "net_profit": [
+    173.4,
+    92.8,
+    189.8,
+    119.9,
+    211.5
+   ],
+   "other_income": [
+    48.2,
+    33.5,
+    51.2,
+    24.9,
+    58.9
+   ],
+   "total_income": [
+    598.3,
+    456.7,
+    662.1,
+    443.1,
+    652.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.0,
+   "revenue_qoq_pct": 42.0,
+   "net_profit_yoy_pct": 21.9,
+   "op_margin_pct": [
+    39.6,
+    37.1,
+    43.7,
+    36.0,
+    45.7
+   ],
+   "revenue_text": [
+    "550",
+    "423",
+    "611",
+    "418",
+    "594"
+   ],
+   "net_profit_text": [
+    "173",
+    "93",
+    "190",
+    "120",
+    "211"
+   ],
+   "other_income_text": [
+    "48",
+    "34",
+    "51",
+    "25",
+    "59"
+   ],
+   "total_income_text": [
+    "598",
+    "457",
+    "662",
+    "443",
+    "653"
+   ],
+   "total_income_yoy_pct": 9.1,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2124
+   ],
+   "net_profit_yearly": [
+    592
+   ],
+   "operating_profit_yearly": [
+    834
+   ],
+   "op_margin_yearly_pct": [
+    39.3
+   ],
+   "ttm_net_profit": 613.98,
+   "pe_ttm": 95.05
+  },
+  {
+   "symbol": "ADVENZYMES",
+   "name": "Advanced Enzyme Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    184.5,
+    171.9,
+    203.4,
+    189.8,
+    214.5
+   ],
+   "operating_profit": [
+    60.0,
+    49.4,
+    63.2,
+    51.0,
+    72.1
+   ],
+   "net_profit": [
+    43.3,
+    42.5,
+    43.0,
+    37.1,
+    48.3
+   ],
+   "other_income": [
+    10.3,
+    8.5,
+    7.2,
+    13.0,
+    8.7
+   ],
+   "total_income": [
+    194.8,
+    180.4,
+    210.6,
+    202.8,
+    223.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.2,
+   "revenue_qoq_pct": 13.0,
+   "net_profit_yoy_pct": 11.5,
+   "op_margin_pct": [
+    32.5,
+    28.7,
+    31.1,
+    26.9,
+    33.6
+   ],
+   "revenue_text": [
+    "185",
+    "172",
+    "203",
+    "190",
+    "215"
+   ],
+   "net_profit_text": [
+    "43",
+    "42",
+    "43",
+    "37",
+    "48"
+   ],
+   "other_income_text": [
+    "10",
+    "8",
+    "7",
+    "13",
+    "9"
+   ],
+   "total_income_text": [
+    "195",
+    "180",
+    "211",
+    "203",
+    "223"
+   ],
+   "total_income_yoy_pct": 14.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    529,
+    541,
+    624,
+    637,
+    746
+   ],
+   "net_profit_yearly": [
+    120,
+    106,
+    133,
+    131,
+    169
+   ],
+   "operating_profit_yearly": [
+    201,
+    156,
+    204,
+    194,
+    229
+   ],
+   "op_margin_yearly_pct": [
+    38.0,
+    28.9,
+    32.8,
+    30.5,
+    30.7
+   ],
+   "revenue_cagr_4y_pct": 8.9,
+   "ttm_net_profit": 170.86,
+   "pe_ttm": 19.87
+  },
+  {
+   "symbol": "VIVOBIOT",
+   "name": "Vivo Bio Tech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    13.1,
+    13.5,
+    14.2,
+    14.3,
+    17.2
+   ],
+   "operating_profit": [
+    5.4,
+    5.5,
+    5.0,
+    5.0,
+    6.1
+   ],
+   "net_profit": [
+    0.9,
+    1.2,
+    -5.2,
+    0.2,
+    1.1
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.0,
+    0.1,
+    1.6
+   ],
+   "total_income": [
+    13.2,
+    13.7,
+    14.2,
+    14.3,
+    18.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 31.1,
+   "revenue_qoq_pct": 20.4,
+   "net_profit_yoy_pct": 26.4,
+   "op_margin_pct": [
+    41.3,
+    40.6,
+    35.6,
+    35.4,
+    35.4
+   ],
+   "revenue_text": [
+    "13",
+    "14",
+    "14",
+    "14",
+    "17"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "−5",
+    "0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "2"
+   ],
+   "total_income_text": [
+    "13",
+    "14",
+    "14",
+    "14",
+    "19"
+   ],
+   "total_income_yoy_pct": 41.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    51,
+    52,
+    45,
+    47,
+    53
+   ],
+   "net_profit_yearly": [
+    2,
+    3,
+    3,
+    7,
+    -2
+   ],
+   "operating_profit_yearly": [
+    16,
+    22,
+    21,
+    21,
+    21
+   ],
+   "op_margin_yearly_pct": [
+    30.8,
+    41.2,
+    46.4,
+    43.9,
+    40.2
+   ],
+   "revenue_cagr_4y_pct": 0.9,
+   "ttm_net_profit": -2.62,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539470",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "539206",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "ENNATURE",
+   "name": "Ennature Bio Pharma Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    54.1,
+    90.4,
+    78.5
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    -1.3,
+    4.7,
+    4.9
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    246
+   ],
+   "net_profit_yearly": [
+    1
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "6 listed companies; FinLit covers 1, worth ₹0.58 lakh Cr. Anthem Biosciences' revenue rose 8% and profit 22% in Jul–Sep 2026, after Apr–Jun deliveries slipped into the quarter. The median stock trades at 93.4× earnings and is up 57% in a year.",
+     "text": "Companies 6 1 with full data Total market value ₹57,632 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +21.9% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 93.4× Companies with a profit Median 1-year move +56.9% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 22% on revenue up 8%: deliveries delayed from Apr–Jun arrived, and the EBITDA margin reached 50.6%.",
+     "text": "3 Nov Anthem Biosciences : revenue ₹594 Cr (+7.9%); EBITDA ₹330 Cr including other income, a 50.6% margin; profit ₹211 Cr (+21.9%). 3 Nov Apr–Sep revenue was 7.2% below a year earlier, because customers moved Apr–Jun deliveries to later quarters. Nov Pharmaceutical exports rose 10.6% to $2.75 billion in October and 5.7% to $18.89 billion in Apr–Oct. Pharmexcil"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that use biology, such as fermentation and enzymes, to make drug ingredients, biologic medicines and industrial products.",
+     "text": "Anthem Biosciences works as a CRDMO i for global drug makers, taking molecules from research to commercial supply, and sells specialty ingredients such as probiotics and enzymes. Biocon and Concord Biotech, often called biotech companies, sit under Pharmaceuticals in FinLit; Advanced Enzyme Technologies has no sub-industry. Customer drug programmes and their delivery schedules drive revenue. Who does what Company What it does Anthem Biosciences Contract drug development and manufacturing"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Anthem Biosciences is the only company here with FinLit data, so the table below sets out its figures, with Advanced Enzyme Technologies, which FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Contract development and manufacturing Anthem Biosciences ₹0.58 lakh Cr +8.0% ₹211 Cr +21.9% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Anthem Biosciences, Jul–Sep 2026 Measure Jul–Sep 2026 Change Notes Reported Revenue from operations ₹594 Cr +7.9% Deliveries moved from Apr–Jun 3 Nov EBITDA (including other income) ₹330 Cr — Margin 50.6% 3 Nov Profit ₹211 Cr +21.9% ₹174 Cr a year earlier 3 Nov Revenue, Apr–Sep — −7.2% Apr–Jun was weak 3 Nov Advanced Enzyme Technologies Revenue +16.2% (FinLit) ₹48 Cr, +11.5% (FinLit) Enzymes and probiotics; no sub-industry in FinLit FinLit Sources: Anthem Biosciences results, 3 Nov 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India's pharmaceutical exports rose 10.6% to $2.75 billion in October 2026 and 5.7% in Apr–Oct.",
+     "text": "Measure Latest Period What it tells you Pharmaceutical exports $2.75 billion (+10.6%) Oct 2026 Global demand for Indian drugs Pharmaceutical exports $18.89 billion (+5.7%) Apr–Oct 2026 Year so far Pharmaceutical exports $8.04 billion (+3.1%) Jul–Sep 2026 The quarter Anthem EBITDA margin 50.6% Jul–Sep 2026 A record, including other income Anthem revenue, Apr–Sep −7.2% Apr–Sep 2026 Lumpy deliveries Sources: Pharmexcil ; Anthem Biosciences, 3 Nov 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "CRDMO i companies earn fees for development work and margins on commercial supply; one approved drug can lift revenue for years. Operating margin was 45.7% against 39.6%.",
+     "text": "Development fees. Paid as a molecule moves through trials. Commercial supply. Larger and steadier once a drug is approved. Lumpy deliveries. Customers can move shipments between quarters. Specialty ingredients. Probiotics and enzymes add steadier sales."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a contract manufacturer",
+     "lead": "Read the project pipeline, half-year revenue and margins without other income first; single quarters swing.",
+     "text": "Check What it tells you Projects by stage Future revenue Commercial share Stability Half-year revenue Smooths deliveries EBITDA without other income Core margin Capex and utilisation Capacity Median P/E here is 93.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 4.9% below its high and moved +6.3% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 1 of 1 11 Dec 2026 Median from 52-week high −4.9% Latest price Median 3-month move +6.3% Weekly closes Value-weighted 3 months +6.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Is the Apr–Jun slip made up? Anthem's Jul–Sep revenue rose 7.9%, but Apr–Sep revenue was still 7.2% lower.",
+     "text": "Supporting Pressuring Delayed deliveries arrived Apr–Sep revenue −7.2% Record 50.6% margin Part of it is other income Pharma exports +5.7% Customer drug trials can fail What would answer it: revenue in Oct–Dec and Jan–Mar against the double-digit target."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 8.0% and net profit rose 21.9%. Profit grew at 1 of 1; the median company's sales grew 8.0%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +8.0% ₹594 Cr combined Operating profit +24.6% Margin 45.7% (was 39.6%) Net profit +21.9% ₹211 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Anthem Biosciences ₹594 Cr +8.0% +24.6% 45.7% ₹211 Cr +21.9% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Anthem Biosciences is the largest at ₹57,632 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Anthem Biosciences Contract drug development and manufacturing 57,632 93.4× 18.7% +8.0% +56.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 3.8% (+2.12 pts in a year) and domestic institutions 12.1% (+4.88 pts); promoters hold 71.4%.",
+     "text": "Foreign institutions 3.8% +2.12 pts in a year Domestic institutions 12.1% +4.88 pts in a year Promoters 71.4% −3.29 pts in a year Company Promoter Change Foreign Change Domestic Change Anthem Biosciences 71.40% −3.29 pts 3.79% +2.12 pts 12.10% +4.88 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Drug regulators approve plants and products; biotech policy supports manufacturing in India.",
+     "text": "Rule What it does Source Drug regulation Licences and inspections for drug plants. CDSCO Biotech policy BioE3 policy for biomanufacturing. Department of Biotechnology Exports Pharma export data. Pharmexcil Trade Export promotion. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Delivery timing, trial failures and customer concentration would show first.",
+     "text": "Risk The number that would show it early Delivery timing Quarterly revenue Trial failures Pipeline Customer concentration Revenue Currency Margins"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 6 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Anthem Biosciences do in Jul–Sep 2026? Revenue +7.9% to ₹594 Cr; profit +21.9% to ₹211 Cr; EBITDA margin 50.6% including other income. Why was Apr–Sep revenue lower? Customers moved Apr–Jun deliveries to later quarters; Apr–Sep revenue was 7.2% below a year earlier. Are Biocon and Concord Biotech here? No: FinLit lists both under Pharmaceuticals."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Pharmexcil : pharmaceutical exports Department of Biotechnology CDSCO Anthem Biosciences, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +8.0%, profit +21.9%. Source: FinLit. Anthem. Profit +21.9%. Source: Anthem Biosciences. Margin. EBITDA margin 50.6% including other income. Source: Anthem Biosciences. Exports. Pharma exports +10.6% in October. Source: Pharmexcil. Valuation. Median P/E 93.4×; median one-year return +56.9%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +8.0%, operating profit +24.6%, net profit +21.9% on a year earlier, across 1 companies; operating margin 45.7% against 39.6%.",
+     "text": "Revenue ₹594 Cr +8.0% YoY Operating profit ₹272 Cr +24.6% YoY Operating margin 45.7% was 39.6% Net profit ₹211 Cr +21.9% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +42.0% and operating profit +80.3%. FinLit quarterly results data. Figures cover 1 company of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 93.4×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Anthem Biosciences 57,632 93.4× 17.44× 58.0× 18.7% 25.6% 0.01 39.2% – +56.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹2,124 Cr of annual revenue. Anthem Biosciences sells the most (100%).",
+     "text": "Anthem competes with Indian CRDMOs i such as Syngene, Divi's, Laurus and Sai Life Sciences, and with Chinese and European contract manufacturers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Anthem Biosciences 2,124 100.0% 592 27.9% 25.6% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 22%: drug pipelines, deliveries, exports and specialty ingredients drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Pipelines Customer trials Projects moving to commercial Deliveries Customer schedules Apr–Jun slip Exports Global drug demand +5.7% Apr–Oct Ingredients Probiotics, enzymes Steadier sales"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Anthem gave no formal FY27 guidance but aims for double-digit revenue growth, with specialty ingredients near 20% of sales.",
+     "text": "Company What management said When Anthem Biosciences Aims for double-digit FY27 revenue growth, catching up in Oct–Mar; specialty ingredients targeted at about 20% of sales. Results, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 93.4×, median P/B 17.44×, median EV/EBITDA 58.0×. Lowest P/B: Anthem Biosciences (17.44×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Anthem Biosciences 93.4× 17.44× 58.0× 0.20% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 3.8% (+2.12 pts in a year) and domestic institutions 12.1% (+4.88 pts); promoters hold 71.4%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Anthem Biosciences 71.40% −3.29 pts 3.79% +2.12 pts 12.10% +4.88 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Anthem Biosciences holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Anthem Biosciences 57,632 100.0% ₹2,124 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +6.3%; over a year +56.9%, against +56.9% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Anthem Biosciences +8.0% +6.3% +56.9% −4.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Anthem Biosciences ₹57,632 Cr Contract drug development and manufacturing Jul–Sep 2026: revenue ₹594 Cr ( +8.0% ), operating profit ₹272 Cr ( +24.6% ), net profit ₹211 Cr ( +21.9% ). P/E 93.4×, ROE 18.7%, debt/equity 0.01, 1 year +56.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Delivery timing, trial failures and customer concentration would show first.",
+     "text": "Risk Most exposed Why Delivery timing Companies here Quarterly revenue Trial failures Companies here Pipeline Customer concentration Companies here Revenue Currency Companies here Margins"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Growth depends on delayed deliveries and late-stage projects turning commercial.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Development New projects Trial outcomes Projects by stage Commercial supply Approvals Customer stocks Revenue Ingredients Probiotics Competition Share of sales Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Anthem Biosciences do in Jul–Sep 2026? Revenue +7.9% to ₹594 Cr; profit +21.9% to ₹211 Cr; EBITDA margin 50.6% including other income. Why was Apr–Sep revenue lower? Customers moved Apr–Jun deliveries to later quarters; Apr–Sep revenue was 7.2% below a year earlier. Are Biocon and Concord Biotech here? No: FinLit lists both under Pharmaceuticals."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "CRDMO Contract research, development and manufacturing: making a drug company's molecules for it, from early research to commercial supply."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Pharmexcil : pharmaceutical exports Department of Biotechnology CDSCO Anthem Biosciences, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
