@@ -307,6 +307,66 @@ def source_label(name: str, args: Dict[str, Any]) -> str:
     return label[:1].upper() + label[1:] if label else "FinLit's data"
 
 
+# ---------------------------------------------------------------------------------------------------------------- the basis of a figure
+# The upgrade plan's target "0 wrong or mixed-basis figures" and task #867 point 5 (HDFC Bank's profit given without saying it was standalone):
+# get_financials says which statements its figures are (statementBasis, and otherBasis when both are stored) and the instructions ask that every
+# profit, EPS and P/E figure name its basis; this checks the written answer does. A line with a profit or EPS figure needs "standalone" or
+# "consolidated", a line with a P/E figure needs its period (TTM, trailing, a year); the line itself, its table's header row or the heading above
+# it may say it, or one line of the answer may say it for all of them ("figures are consolidated").
+PROFIT = re.compile(r"\b(?:net profits?|profits? after tax|pat|net income|eps|earnings per share)\b", re.I)
+PE = re.compile(r"\bp/e\b|\bprice[- ]to[- ]earnings\b|\bpe (?:ratios?|multiples?|of|at)\b|\bpe\s*(?:\(|\d)", re.I)
+STATEMENT = re.compile(r"\b(?:standalone|consolidated)\b", re.I)
+PE_BASIS = re.compile(r"\b(?:ttm|trailing|fy ?\d{2,4}|forward|12[- ]months?|latest (?:year|quarter)|annuali[sz]ed|year[- ]end)\b", re.I)
+ALL_BASIS = re.compile(r"\b(?:all |the |these )?(?:figures|profits?|numbers)(?: [\w ]{0,30})? (?:are|is) (?:the )?(?:standalone|consolidated)\b", re.I)
+BASIS_SAID = "The profit and EPS figures in this answer are {basis}, as FinLit read them."
+_HEAD = re.compile(r"^\s*(?:#{1,6}\s|\*\*[^*]+\*\*\s*:?\s*$|\d{1,2}\.\s+[A-Z][^|]{0,80}$)")
+
+
+def basis_gaps(text: str) -> Dict[str, List[int]]:
+    """The lines whose profit / EPS figure names no statement basis ("profit") and whose P/E figure names no period ("pe"). Pure: tested."""
+    lines = (text or "").split("\n")
+    out: Dict[str, List[int]] = {"profit": [], "pe": []}
+    every = bool(ALL_BASIS.search(text or ""))
+    head = ""          # the heading above, or the table's header row
+    in_table = False
+    for i, line in enumerate(lines):
+        raw = line.strip()
+        is_row = raw.startswith("|")
+        if is_row and not in_table:
+            head, in_table = raw, True
+        elif not is_row:
+            in_table = False
+            if _HEAD.match(line):
+                head = raw
+        if not raw or TABLE_RULE.match(raw) or not FIGURE.search(LINK.sub("", raw)):
+            continue
+        ctx = f"{head} {raw}"
+        if PROFIT.search(raw) and not every and not STATEMENT.search(ctx):
+            out["profit"].append(i)
+        if PE.search(raw) and not PE_BASIS.search(ctx):
+            out["pe"].append(i)
+    return out
+
+
+def read_basis(reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Optional[str]:
+    """The one statement basis of everything this answer read ("standalone" or "consolidated"), or None when it read none, or both (then the
+    answer alone can say which figure is which). Pure: tested."""
+    seen = set()
+    for _, _, res in reads:
+        body = res if isinstance(res, str) else json.dumps(res, default=str) if res is not None else ""
+        seen.update(m.lower() for m in re.findall(r'"statement(?:Basis)?"\s*:\s*"(standalone|consolidated)"', body, re.I))
+        if '"otherBasis"' in body:
+            return None
+    return next(iter(seen)) if len(seen) == 1 else None
+
+
+def say_basis(text: str, gaps: Dict[str, List[int]], basis: Optional[str]) -> Tuple[str, bool]:
+    """With the switch on: when profit or EPS lines name no basis and all FinLit read was one basis, one line saying which. Pure: tested."""
+    if not gaps.get("profit") or basis not in ("standalone", "consolidated"):
+        return text, False
+    return text.rstrip() + "\n\n" + BASIS_SAID.format(basis=basis), True
+
+
 LEFT_OUT = "{n} point{s} left out: {its} figure{fs} could not be found in what FinLit read for this answer."
 
 
@@ -364,7 +424,8 @@ async def count(redis, result: Dict[str, Any], cut_points: int, tz) -> None:
         k = COUNT_KEY.format(day=datetime.now(tz).date().isoformat())
         async with redis.pipeline(transaction=False) as p:
             p.hincrby(k, "answers", 1)
-            for f, v in (("figures", result.get("figures")), ("found", result.get("found")), ("notFound", result.get("notFound")), ("cut", cut_points)):
+            for f, v in (("figures", result.get("figures")), ("found", result.get("found")), ("notFound", result.get("notFound")), ("cut", cut_points),
+                         ("noBasis", result.get("noBasis")), ("basisSaid", 1 if result.get("basisSaid") else 0)):
                 if v:
                     p.hincrby(k, f, int(v))
             p.expire(k, 120 * 86400)
@@ -375,4 +436,5 @@ async def count(redis, result: Dict[str, Any], cut_points: int, tz) -> None:
 
 def public(result: Dict[str, Any]) -> Dict[str, Any]:
     """What the done event carries: the counts, the line and the figures (no line numbers)."""
-    return {"figures": result["figures"], "found": result["found"], "line": summary_line(result), "items": result["items"]}
+    return {"figures": result["figures"], "found": result["found"], "line": summary_line(result), "items": result["items"],
+            **({"noBasis": result["noBasis"]} if result.get("noBasis") else {})}
