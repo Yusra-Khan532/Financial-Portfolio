@@ -1,0 +1,3239 @@
+{
+ "doc_id": "A-B-metals-mining--non-ferrous-metals--aluminium",
+ "industry": "Non - Ferrous Metals",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:02:10+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Aluminium",
+  "column": "basic_industry",
+  "value": "Aluminium",
+  "industry": "Non - Ferrous Metals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Aluminium answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-metals-mining--non-ferrous-metals--aluminium",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "balco",
+    "name": "Bharat Aluminium Company Limited",
+    "cin": null,
+    "basic_industry": "Aluminium",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "government"
+    ],
+    "parent": "Vedanta group (51%); Government of India (49%), per Crisil Ratings' rationale of 4 Oct 2023",
+    "what": "An aluminium company, 51% owned by the Vedanta group, that mines bauxite, smelts aluminium and generates power.",
+    "aliases": [
+     "BALCO"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "balco",
+    "measure": "revenue",
+    "label": "BALCO: revenue, FY23 (₹13,374 Cr), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 13374,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+    "page": null,
+    "quote": "Key Financial Indicators Particulars Unit 2023 2022 Revenue Rs crore 13,374 13,939 Profit A fter T ax (PAT) Rs crore 42 2,736"
+   },
+   {
+    "company": "balco",
+    "measure": "net_profit",
+    "label": "BALCO: profit after tax, FY23 (₹42 Cr), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 42,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+    "page": null,
+    "quote": "Key Financial Indicators Particulars Unit 2023 2022 Revenue Rs crore 13,374 13,939 Profit A fter T ax (PAT) Rs crore 42 2,736"
+   },
+   {
+    "company": "balco",
+    "measure": "revenue_fy22",
+    "label": "BALCO: revenue, FY22 (₹13,939 Cr), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 13939,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+    "page": null,
+    "quote": "Key Financial Indicators Particulars Unit 2023 2022 Revenue Rs crore 13,374 13,939 Profit A fter T ax (PAT) Rs crore 42 2,736"
+   },
+   {
+    "company": "balco",
+    "measure": "net_profit_fy22",
+    "label": "BALCO: profit after tax, FY22 (₹2,736 Cr), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 2736,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+    "page": null,
+    "quote": "Key Financial Indicators Particulars Unit 2023 2022 Revenue Rs crore 13,374 13,939 Profit A fter T ax (PAT) Rs crore 42 2,736"
+   },
+   {
+    "company": "balco",
+    "measure": "smelter_capacity_ktpa",
+    "label": "BALCO: smelter capacity (570 KTPA), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+    "period": "Oct 2023",
+    "period_end": "2023-10-04",
+    "value": 570,
+    "unit": "thousand tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+    "page": null,
+    "quote": "company’s existing smelter capacity of 570 KTPA accounts for 25% of the group’s aluminium smelting capacity."
+   },
+   {
+    "company": "balco",
+    "measure": "vedanta_stake",
+    "label": "BALCO: Vedanta's stake (51%), Crisil Ratings 4 Oct 2023 (read 21 Dec 2026 14:22 IST)",
+    "period": "Oct 2023",
+    "period_end": "2023-10-04",
+    "value": 51,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+    "page": null,
+    "quote": "BALCO is a 51% subsidiary of Vedanta and is involved in the mining of bauxite, smelting of aluminium and generation of power."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "aluminium_production_fy26",
+    "label": "India's primary aluminium production, Apr 2025–Mar 2026 (IBM, MSMP March 2026, table 9) (read 21 Dec 2026 14:21 IST)",
+    "period": "FY26",
+    "value": 4258619,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Aluminium t 366735.000 9,87,55,408 327277.000 8,03,91,123 4258619.000 94,93,03,788 4197021.000 86,43,35,071"
+   },
+   {
+    "measure": "aluminium_production_fy25",
+    "label": "India's primary aluminium production, Apr 2024–Mar 2025 (IBM, MSMP March 2026, table 9) (read 21 Dec 2026 14:21 IST)",
+    "period": "FY25",
+    "value": 4197021,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Aluminium t 366735.000 9,87,55,408 327277.000 8,03,91,123 4258619.000 94,93,03,788 4197021.000 86,43,35,071"
+   },
+   {
+    "measure": "aluminium_production_mar26",
+    "label": "India's aluminium production, March 2026 (IBM) (read 21 Dec 2026 14:21 IST)",
+    "period": "Mar 2026",
+    "value": 366735,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 64,
+    "quote": "Aluminium t 366735.000 9,87,55,408 327277.000 8,03,91,123 4258619.000 94,93,03,788 4197021.000 86,43,35,071"
+   },
+   {
+    "measure": "aluminium_production_may26",
+    "label": "India's aluminium production, May 2026 (IBM, MSMP May 2026, table 9) (read 21 Dec 2026 14:21 IST)",
+    "period": "May 2026",
+    "value": 362998,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Aluminium t 362998.000 10,80,05,102 351713.000 10,14,01,143 714711.000 20,94,06,246 706099.000 13,89,63,073"
+   },
+   {
+    "measure": "aluminium_production_aprmay26",
+    "label": "India's aluminium production, Apr–May 2026 (IBM) (read 21 Dec 2026 14:21 IST)",
+    "period": "Apr–May 2026",
+    "value": 714711,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Aluminium t 362998.000 10,80,05,102 351713.000 10,14,01,143 714711.000 20,94,06,246 706099.000 13,89,63,073"
+   },
+   {
+    "measure": "aluminium_production_aprmay25",
+    "label": "India's aluminium production, Apr–May 2025 (IBM) (read 21 Dec 2026 14:21 IST)",
+    "period": "Apr–May 2025",
+    "value": 706099,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 69,
+    "quote": "Aluminium t 362998.000 10,80,05,102 351713.000 10,14,01,143 714711.000 20,94,06,246 706099.000 13,89,63,073"
+   },
+   {
+    "measure": "lme_aluminium_may26",
+    "label": "Average LME aluminium price in rupees, May 2026 (IBM, table 6(b)) (read 21 Dec 2026 14:21 IST)",
+    "period": "May 2026",
+    "value": 350966,
+    "unit": "₹ per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17870493006a8435547cf57MSMP_MAY_2026_CompF.pdf",
+    "page": 65,
+    "quote": "Aluminium ₹/tonne LME 350966"
+   },
+   {
+    "measure": "lme_aluminium_mar26",
+    "label": "Average LME aluminium price in rupees, March 2026 (IBM, table 6(b)) (read 21 Dec 2026 14:21 IST)",
+    "period": "Mar 2026",
+    "value": 312854,
+    "unit": "₹ per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 60,
+    "quote": "Aluminium ₹/tonne LME 312854"
+   },
+   {
+    "measure": "aluminium_exports_fy25",
+    "label": "Exports of aluminium and alloys including scrap, FY25 provisional (IBM, table 12(b), from DGCIS) (read 21 Dec 2026 14:21 IST)",
+    "period": "FY25",
+    "value": 2234820,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Aluminium and Alloys Incl. Scrap Tonne 2870455 709309716 2761484 633466261 2234820 577383468"
+   },
+   {
+    "measure": "aluminium_exports_fy24",
+    "label": "Exports of aluminium and alloys including scrap, FY24 (IBM, table 12(b), from DGCIS) (read 21 Dec 2026 14:21 IST)",
+    "period": "FY24",
+    "value": 2761484,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Aluminium and Alloys Incl. Scrap Tonne 2870455 709309716 2761484 633466261 2234820 577383468"
+   },
+   {
+    "measure": "aluminium_exports_fy23",
+    "label": "Exports of aluminium and alloys including scrap, FY23 (IBM, table 12(b), from DGCIS) (read 21 Dec 2026 14:21 IST)",
+    "period": "FY23",
+    "value": 2870455,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 71,
+    "quote": "Aluminium and Alloys Incl. Scrap Tonne 2870455 709309716 2761484 633466261 2234820 577383468"
+   },
+   {
+    "measure": "bauxite_production_fy26",
+    "label": "India's bauxite production, FY26 (IBM) (read 21 Dec 2026 14:21 IST)",
+    "period": "FY26",
+    "value": 25957,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 14,
+    "quote": "The production of Bauxite at 25957 thousand tonnes during 2025-26 registered an increase of 4.9% only over the previous year."
+   },
+   {
+    "measure": "bauxite_growth_fy26",
+    "label": "Growth in India's bauxite production, FY26 (IBM) (read 21 Dec 2026 14:21 IST)",
+    "period": "FY26",
+    "value": 4.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 14,
+    "quote": "The production of Bauxite at 25957 thousand tonnes during 2025-26 registered an increase of 4.9% only over the previous year."
+   },
+   {
+    "measure": "bauxite_odisha_share",
+    "label": "Odisha's share of India's bauxite production, FY26 (IBM) (read 21 Dec 2026 14:21 IST)",
+    "period": "FY26",
+    "value": 71.1,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+    "page": 14,
+    "quote": "Odisha with 71.1% contribution was the leading producer of bauxite"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 20,
+  "companies_100cr_plus": 10,
+  "total_value_cr": 403655,
+  "total_value_text": "4,03,655",
+  "top5_share_pct": 99.5,
+  "top10_share_pct": 99.9,
+  "median_pe": 15.9,
+  "median_pb": 2.2,
+  "median_roe": 12.3,
+  "median_roce": 22.1,
+  "median_operating_margin": 7.7,
+  "median_sales_cagr": 15.3,
+  "median_profit_cagr": 32.9,
+  "median_return_1y": 15.0,
+  "median_dividend_yield": 0.1,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 20.0,
+  "with_pe_ttm": 7,
+  "rose_1y": 6,
+  "fell_1y": 2,
+  "with_return_1y": 8,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 9,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 12,
+   "revenue": [
+    71213.4,
+    72165.7,
+    84256.1,
+    91223.4,
+    98334.0
+   ],
+   "net_profit": [
+    6182.0,
+    3666.8,
+    4344.9,
+    9061.2,
+    9405.1
+   ],
+   "revenue_text": [
+    "71,213",
+    "72,166",
+    "84,256",
+    "91,223",
+    "98,334"
+   ],
+   "net_profit_text": [
+    "6,182",
+    "3,667",
+    "4,345",
+    "9,061",
+    "9,405"
+   ],
+   "revenue_yoy_pct": 38.1,
+   "revenue_qoq_pct": 7.8,
+   "net_profit_yoy_pct": 52.1,
+   "net_profit_qoq_pct": 3.8,
+   "op_margin_pct": [
+    15.4,
+    14.2,
+    14.8,
+    18.3,
+    15.5
+   ]
+  },
+  "quarter_profit_grew": 8,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "HINDALCO",
+   "isin": "INE038A01020",
+   "name": "Hindalco Industries Ltd",
+   "market_cap": 207430.24,
+   "pe": 10.84,
+   "pb": 1.3,
+   "roe": 12.02,
+   "roce": 11.54,
+   "dividend_yield": 0.54,
+   "debt_to_equity": 0.69,
+   "sales_cagr": 15.81,
+   "profit_cagr": 30.91,
+   "operating_margin": 11.97,
+   "return_1y": 8.04,
+   "ret_3m": -6.17,
+   "ret_6m": -8.22,
+   "pct_from_high": 21.73,
+   "sector": "Aluminium",
+   "market_cap_text": "2,07,430",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 19191.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.81,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 51.4
+  },
+  {
+   "symbol": "VAML",
+   "isin": "INE1CDF01017",
+   "name": "Vedanta Aluminium Metal Ltd",
+   "market_cap": 135749.11,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 40.62,
+   "dividend_yield": 2.31,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -16.01,
+   "ret_6m": -21.93,
+   "pct_from_high": 35.47,
+   "sector": "Metals & Mining",
+   "market_cap_text": "1,35,749",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 33.6
+  },
+  {
+   "symbol": "NATIONALUM",
+   "isin": "INE139A01034",
+   "name": "National Aluminium Company Ltd",
+   "market_cap": 55346.9,
+   "pe": 7.74,
+   "pb": 2.25,
+   "roe": 28.74,
+   "roce": 36.49,
+   "dividend_yield": 3.98,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.78,
+   "profit_cagr": 34.86,
+   "operating_margin": 45.61,
+   "return_1y": 8.13,
+   "ret_3m": -14.57,
+   "ret_6m": -19.91,
+   "pct_from_high": 32.3,
+   "sector": "Aluminium",
+   "market_cap_text": "55,347",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 7155.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.73,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.7
+  },
+  {
+   "symbol": "ARFIN",
+   "isin": "INE784R01023",
+   "name": "Arfin India Ltd",
+   "market_cap": 2070.23,
+   "pe": 95.38,
+   "pb": 11.73,
+   "roe": 12.31,
+   "roce": 25.29,
+   "dividend_yield": 0.1,
+   "debt_to_equity": 0.62,
+   "sales_cagr": 7.26,
+   "profit_cagr": 37.1,
+   "operating_margin": 5.59,
+   "return_1y": 90.75,
+   "ret_3m": 38.12,
+   "ret_6m": 24.83,
+   "pct_from_high": 1.55,
+   "sector": "Metals & Mining",
+   "market_cap_text": "2,070",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 21.95,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 94.32,
+   "pe_stored_vs_ttm_pct": 1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "MMP",
+   "isin": "INE511Y01018",
+   "name": "MMP Industries Ltd",
+   "market_cap": 1107.42,
+   "pe": 20.01,
+   "pb": 3.0,
+   "roe": 14.77,
+   "roce": 15.69,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.63,
+   "sales_cagr": 28.99,
+   "profit_cagr": 12.19,
+   "operating_margin": 7.25,
+   "return_1y": 74.26,
+   "ret_3m": -10.03,
+   "ret_6m": 59.24,
+   "pct_from_high": 16.16,
+   "sector": "Metals & Mining",
+   "market_cap_text": "1,107",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 55.33,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.01,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "MAANALU",
+   "isin": "INE215I01027",
+   "name": "Maan Aluminium Ltd",
+   "market_cap": 531.1,
+   "pe": 58.05,
+   "pb": 1.97,
+   "roe": 3.28,
+   "roce": 5.5,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.32,
+   "sales_cagr": 14.95,
+   "profit_cagr": -2.52,
+   "operating_margin": 1.74,
+   "return_1y": -46.21,
+   "ret_3m": -15.01,
+   "ret_6m": -29.73,
+   "pct_from_high": 50.54,
+   "sector": "Aluminium",
+   "market_cap_text": "531",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 9.15,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 58.04,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544695",
+   "isin": "INE2B5L01011",
+   "name": "Msafe Equipments Ltd",
+   "market_cap": 432.58,
+   "pe": 15.91,
+   "pb": 3.87,
+   "roe": 22.88,
+   "roce": 30.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 51.59,
+   "profit_cagr": 83.14,
+   "operating_margin": 31.92,
+   "return_1y": null,
+   "ret_3m": -26.25,
+   "ret_6m": 37.38,
+   "pct_from_high": 35.51,
+   "sector": "Metals & Mining",
+   "market_cap_text": "433",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "MANAKALUCO",
+   "isin": "INE859Q01017",
+   "name": "Manaksia Aluminium Company Ltd",
+   "market_cap": 255.91,
+   "pe": 28.15,
+   "pb": 1.67,
+   "roe": 6.27,
+   "roce": 18.84,
+   "dividend_yield": 0.13,
+   "debt_to_equity": 1.96,
+   "sales_cagr": 15.73,
+   "profit_cagr": null,
+   "operating_margin": 7.69,
+   "return_1y": 75.28,
+   "ret_3m": 15.07,
+   "ret_6m": 3.01,
+   "pct_from_high": 42.81,
+   "sector": "Aluminium",
+   "market_cap_text": "256",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 9.09,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.15,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "JAINIK",
+   "isin": "INE0XIL01012",
+   "name": "Jainik Power Cables Ltd",
+   "market_cap": 229.56,
+   "pe": 14.26,
+   "pb": 2.79,
+   "roe": 19.54,
+   "roce": 28.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.24,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 5.74,
+   "return_1y": 21.94,
+   "ret_3m": -19.57,
+   "ret_6m": 15.56,
+   "pct_from_high": 27.6,
+   "sector": "Metals & Mining",
+   "market_cap_text": "230",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "526747",
+   "isin": "INE078D01012",
+   "name": "Pgfoils Ltd",
+   "market_cap": 206.42,
+   "pe": 12.62,
+   "pb": 0.57,
+   "roe": 4.49,
+   "roce": 8.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 4.82,
+   "profit_cagr": null,
+   "operating_margin": 7.87,
+   "return_1y": -2.68,
+   "ret_3m": -18.41,
+   "ret_6m": -14.39,
+   "pct_from_high": 40.48,
+   "sector": "Metals & Mining",
+   "market_cap_text": "206",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 16.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.72,
+   "pe_stored_vs_ttm_pct": -0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "539121",
+   "isin": "INE239L01013",
+   "name": "Palco Metals Ltd",
+   "market_cap": 68.0,
+   "pe": 8.17,
+   "pb": 3.21,
+   "roe": 39.35,
+   "roce": 35.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.94,
+   "sales_cagr": 25.16,
+   "profit_cagr": 44.49,
+   "operating_margin": 4.86,
+   "return_1y": 29.65,
+   "ret_3m": 10.17,
+   "ret_6m": 15.06,
+   "pct_from_high": 35.78,
+   "sector": "Metals & Mining",
+   "market_cap_text": "68",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 7.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.56,
+   "pe_stored_vs_ttm_pct": -4.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "HINDALUMI",
+   "isin": "INE227B01019",
+   "name": "Hind Aluminium Industries Ltd",
+   "market_cap": 53.87,
+   "pe": 7.58,
+   "pb": 0.57,
+   "roe": 7.53,
+   "roce": 1.03,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": -40.38,
+   "profit_cagr": null,
+   "operating_margin": 5.27,
+   "return_1y": 39.51,
+   "ret_3m": null,
+   "ret_6m": -15.94,
+   "pct_from_high": 47.4,
+   "sector": "Metals & Mining",
+   "market_cap_text": "54",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 7.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.45,
+   "pe_stored_vs_ttm_pct": 1.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531869",
+   "isin": "INE433G01020",
+   "name": "Sacheta Metals Ltd",
+   "market_cap": 44.5,
+   "pe": 22.24,
+   "pb": 0.81,
+   "roe": 3.7,
+   "roce": 7.11,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.43,
+   "sales_cagr": 0.32,
+   "profit_cagr": -1.04,
+   "operating_margin": 4.07,
+   "return_1y": -14.99,
+   "ret_3m": -8.95,
+   "ret_6m": -10.13,
+   "pct_from_high": 24.58,
+   "sector": "Metals & Mining",
+   "market_cap_text": "44",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 2.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.25,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "506003",
+   "isin": "INE618D01015",
+   "name": "Sudal Industries Ltd",
+   "market_cap": 33.05,
+   "pe": 26.87,
+   "pb": 1.22,
+   "roe": 4.59,
+   "roce": 23.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.54,
+   "sales_cagr": 17.29,
+   "profit_cagr": -42.02,
+   "operating_margin": 4.4,
+   "return_1y": -43.81,
+   "ret_3m": -8.67,
+   "ret_6m": -1.05,
+   "pct_from_high": 47.28,
+   "sector": "Metals & Mining",
+   "market_cap_text": "33",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 1.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.87,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544805",
+   "isin": "INE0V3T01017",
+   "name": "Jivial Industries Ltd",
+   "market_cap": 32.92,
+   "pe": 6.26,
+   "pb": 2.64,
+   "roe": 30.1,
+   "roce": 35.64,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 28.03,
+   "profit_cagr": 47.44,
+   "operating_margin": 26.56,
+   "return_1y": null,
+   "ret_3m": -9.6,
+   "ret_6m": null,
+   "pct_from_high": 57.17,
+   "sector": "Metals & Mining",
+   "market_cap_text": "33",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544693",
+   "isin": "INE163401016",
+   "name": "Kanishk Aluminium India Ltd",
+   "market_cap": 30.3,
+   "pe": 12.52,
+   "pb": 0.66,
+   "roe": 9.06,
+   "roce": 12.55,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 6.01,
+   "return_1y": null,
+   "ret_3m": 9.16,
+   "ret_6m": -25.44,
+   "pct_from_high": 61.39,
+   "sector": "Metals & Mining",
+   "market_cap_text": "30",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "535279",
+   "isin": "INE583M01012",
+   "name": "Bothra Metals & Alloys Ltd",
+   "market_cap": 14.96,
+   "pe": 13.69,
+   "pb": 0.87,
+   "roe": 6.38,
+   "roce": 9.65,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.81,
+   "sales_cagr": 53.69,
+   "profit_cagr": null,
+   "operating_margin": 2.56,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 23.77,
+   "sector": "Metals & Mining",
+   "market_cap_text": "15",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "513430",
+   "isin": "INE501L01024",
+   "name": "Maitri Enterprises Ltd",
+   "market_cap": 13.64,
+   "pe": 10.73,
+   "pb": 2.42,
+   "roe": 22.56,
+   "roce": 31.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.81,
+   "sales_cagr": 13.99,
+   "profit_cagr": 27.09,
+   "operating_margin": 7.95,
+   "return_1y": -16.22,
+   "ret_3m": -17.33,
+   "ret_6m": null,
+   "pct_from_high": 35.95,
+   "sector": "Metals & Mining",
+   "market_cap_text": "14",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": 1.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.74,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "513309",
+   "isin": null,
+   "name": "Golkonda Aluminium Extrusions Ltd",
+   "market_cap": 3.86,
+   "pe": null,
+   "pb": 0.47,
+   "roe": -2.13,
+   "roce": -1.99,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 71.96,
+   "sales_cagr": -1.31,
+   "profit_cagr": null,
+   "operating_margin": 0.0,
+   "return_1y": -29.91,
+   "ret_3m": -18.23,
+   "ret_6m": -22.97,
+   "pct_from_high": 45.24,
+   "sector": "Metals & Mining",
+   "market_cap_text": "4",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": -0.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "537119",
+   "isin": null,
+   "name": "Tentiwala Metal Products Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": null,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Aluminium",
+   "market_cap_text": null,
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Aluminium",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "HINDALCO",
+   "name": "Hindalco Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    66058.0,
+    66521.0,
+    78133.0,
+    84825.0,
+    91708.0
+   ],
+   "operating_profit": [
+    8966.0,
+    7994.0,
+    10018.0,
+    13932.0,
+    12814.0
+   ],
+   "net_profit": [
+    4741.0,
+    2049.0,
+    2597.0,
+    7013.0,
+    7532.0
+   ],
+   "other_income": [
+    713.0,
+    549.0,
+    1025.0,
+    1057.0,
+    943.0
+   ],
+   "total_income": [
+    66771.0,
+    67070.0,
+    79158.0,
+    85882.0,
+    92651.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 38.8,
+   "revenue_qoq_pct": 8.1,
+   "net_profit_yoy_pct": 58.9,
+   "op_margin_pct": [
+    13.6,
+    12.0,
+    12.8,
+    16.4,
+    14.0
+   ],
+   "revenue_text": [
+    "66,058",
+    "66,521",
+    "78,133",
+    "84,825",
+    "91,708"
+   ],
+   "net_profit_text": [
+    "4,741",
+    "2,049",
+    "2,597",
+    "7,013",
+    "7,532"
+   ],
+   "other_income_text": [
+    "713",
+    "549",
+    "1,025",
+    "1,057",
+    "943"
+   ],
+   "total_income_text": [
+    "66,771",
+    "67,070",
+    "79,158",
+    "85,882",
+    "92,651"
+   ],
+   "total_income_yoy_pct": 38.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    195059,
+    223202,
+    215962,
+    238496,
+    274944
+   ],
+   "net_profit_yearly": [
+    13730,
+    10097,
+    10155,
+    16001,
+    13391
+   ],
+   "operating_profit_yearly": [
+    28347,
+    22666,
+    23872,
+    31805,
+    34884
+   ],
+   "op_margin_yearly_pct": [
+    14.5,
+    10.2,
+    11.1,
+    13.3,
+    12.7
+   ],
+   "revenue_cagr_4y_pct": 9.0,
+   "ttm_net_profit": 19191.0,
+   "pe_ttm": 10.81
+  },
+  {
+   "symbol": "VAML",
+   "name": "Vedanta Aluminium Metal Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    null,
+    15691.9,
+    16081.4
+   ],
+   "operating_profit": [
+    -0.0,
+    7446.1,
+    7179.6
+   ],
+   "net_profit": [
+    -0.0,
+    4641.5,
+    4106.6
+   ],
+   "other_income": [
+    0.0,
+    226.1,
+    219.7
+   ],
+   "total_income": [
+    0.0,
+    15918.0,
+    16301.1
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [],
+   "net_profit_yearly": [
+    0
+   ],
+   "operating_profit_yearly": [
+    0
+   ],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NATIONALUM",
+   "name": "National Aluminium Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4292.3,
+    4730.9,
+    5012.8,
+    5302.4,
+    5419.4
+   ],
+   "operating_profit": [
+    1925.9,
+    2179.3,
+    2349.5,
+    2707.5,
+    2410.6
+   ],
+   "net_profit": [
+    1429.9,
+    1595.2,
+    1722.4,
+    2003.1,
+    1835.0
+   ],
+   "other_income": [
+    151.5,
+    194.1,
+    196.8,
+    173.3,
+    248.1
+   ],
+   "total_income": [
+    4443.8,
+    4925.0,
+    5209.6,
+    5475.7,
+    5667.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.3,
+   "revenue_qoq_pct": 2.2,
+   "net_profit_yoy_pct": 28.3,
+   "op_margin_pct": [
+    44.9,
+    46.1,
+    46.9,
+    51.1,
+    44.5
+   ],
+   "revenue_text": [
+    "4,292",
+    "4,731",
+    "5,013",
+    "5,302",
+    "5,419"
+   ],
+   "net_profit_text": [
+    "1,430",
+    "1,595",
+    "1,722",
+    "2,003",
+    "1,835"
+   ],
+   "other_income_text": [
+    "151",
+    "194",
+    "197",
+    "173",
+    "248"
+   ],
+   "total_income_text": [
+    "4,444",
+    "4,925",
+    "5,210",
+    "5,476",
+    "5,668"
+   ],
+   "total_income_yoy_pct": 27.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14181,
+    14255,
+    13149,
+    16788,
+    17843
+   ],
+   "net_profit_yearly": [
+    2951,
+    1435,
+    1988,
+    5268,
+    5797
+   ],
+   "operating_profit_yearly": [
+    4517,
+    2448,
+    2873,
+    7565,
+    7947
+   ],
+   "op_margin_yearly_pct": [
+    31.9,
+    17.2,
+    21.8,
+    45.1,
+    44.5
+   ],
+   "revenue_cagr_4y_pct": 5.9,
+   "ttm_net_profit": 7155.78,
+   "pe_ttm": 7.73
+  },
+  {
+   "symbol": "ARFIN",
+   "name": "Arfin India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    127.9,
+    188.0,
+    193.2,
+    212.8,
+    283.2
+   ],
+   "operating_profit": [
+    9.3,
+    13.9,
+    16.3,
+    10.2,
+    13.4
+   ],
+   "net_profit": [
+    2.5,
+    5.1,
+    6.8,
+    4.1,
+    6.0
+   ],
+   "other_income": [
+    0.5,
+    0.2,
+    -0.2,
+    0.2,
+    0.1
+   ],
+   "total_income": [
+    128.5,
+    188.1,
+    193.0,
+    213.0,
+    283.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 121.3,
+   "revenue_qoq_pct": 33.1,
+   "net_profit_yoy_pct": 143.7,
+   "op_margin_pct": [
+    7.3,
+    7.4,
+    8.5,
+    4.8,
+    4.7
+   ],
+   "revenue_text": [
+    "128",
+    "188",
+    "193",
+    "213",
+    "283"
+   ],
+   "net_profit_text": [
+    "2",
+    "5",
+    "7",
+    "4",
+    "6"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "−0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "128",
+    "188",
+    "193",
+    "213",
+    "283"
+   ],
+   "total_income_yoy_pct": 120.5,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    537,
+    616,
+    618
+   ],
+   "net_profit_yearly": [
+    8,
+    9,
+    15
+   ],
+   "operating_profit_yearly": [
+    null,
+    36,
+    46
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    5.9,
+    7.5
+   ],
+   "ttm_net_profit": 21.95,
+   "pe_ttm": 94.32
+  },
+  {
+   "symbol": "MMP",
+   "name": "MMP Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    187.7,
+    203.3,
+    249.7,
+    232.6,
+    252.7
+   ],
+   "operating_profit": [
+    12.8,
+    17.7,
+    21.6,
+    20.8,
+    19.1
+   ],
+   "net_profit": [
+    7.0,
+    11.5,
+    18.0,
+    13.7,
+    12.1
+   ],
+   "other_income": [
+    0.5,
+    0.6,
+    -0.1,
+    0.2,
+    0.2
+   ],
+   "total_income": [
+    188.2,
+    203.9,
+    249.6,
+    232.8,
+    252.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.6,
+   "revenue_qoq_pct": 8.6,
+   "net_profit_yoy_pct": 72.8,
+   "op_margin_pct": [
+    6.8,
+    8.7,
+    8.7,
+    8.9,
+    7.6
+   ],
+   "revenue_text": [
+    "188",
+    "203",
+    "250",
+    "233",
+    "253"
+   ],
+   "net_profit_text": [
+    "7",
+    "12",
+    "18",
+    "14",
+    "12"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "−0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "188",
+    "204",
+    "250",
+    "233",
+    "253"
+   ],
+   "total_income_yoy_pct": 34.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    448,
+    538,
+    579,
+    692,
+    824
+   ],
+   "net_profit_yearly": [
+    29,
+    21,
+    32,
+    39,
+    31
+   ],
+   "operating_profit_yearly": [
+    42,
+    35,
+    46,
+    64,
+    65
+   ],
+   "op_margin_yearly_pct": [
+    9.4,
+    6.6,
+    8.0,
+    9.2,
+    7.9
+   ],
+   "revenue_cagr_4y_pct": 16.4,
+   "ttm_net_profit": 55.33,
+   "pe_ttm": 20.01
+  },
+  {
+   "symbol": "MAANALU",
+   "name": "Maan Aluminium Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    191.1,
+    151.9,
+    254.6,
+    231.9,
+    279.5
+   ],
+   "operating_profit": [
+    8.0,
+    5.5,
+    1.6,
+    5.4,
+    2.1
+   ],
+   "net_profit": [
+    5.8,
+    2.8,
+    1.7,
+    3.7,
+    0.9
+   ],
+   "other_income": [
+    3.4,
+    1.6,
+    3.6,
+    1.7,
+    2.3
+   ],
+   "total_income": [
+    194.4,
+    153.5,
+    258.1,
+    233.6,
+    281.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 46.3,
+   "revenue_qoq_pct": 20.5,
+   "net_profit_yoy_pct": -84.6,
+   "op_margin_pct": [
+    4.2,
+    3.7,
+    0.6,
+    2.3,
+    0.7
+   ],
+   "revenue_text": [
+    "191",
+    "152",
+    "255",
+    "232",
+    "279"
+   ],
+   "net_profit_text": [
+    "6",
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "4",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "194",
+    "153",
+    "258",
+    "234",
+    "282"
+   ],
+   "total_income_yoy_pct": 44.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    572,
+    814,
+    953,
+    810,
+    809
+   ],
+   "net_profit_yearly": [
+    22,
+    50,
+    33,
+    16,
+    13
+   ],
+   "operating_profit_yearly": [
+    33,
+    71,
+    45,
+    25,
+    20
+   ],
+   "op_margin_yearly_pct": [
+    5.7,
+    8.8,
+    4.7,
+    3.1,
+    2.5
+   ],
+   "revenue_cagr_4y_pct": 9.0,
+   "ttm_net_profit": 9.15,
+   "pe_ttm": 58.04
+  },
+  {
+   "symbol": "544695",
+   "name": "Msafe Equipments Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    31.8,
+    40.4
+   ],
+   "operating_profit": [
+    12.6,
+    15.6
+   ],
+   "net_profit": [
+    7.3,
+    8.5
+   ],
+   "other_income": [
+    0.7,
+    0.0
+   ],
+   "total_income": [
+    32.5,
+    40.4
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30,
+    48,
+    72,
+    104
+   ],
+   "net_profit_yearly": [
+    4,
+    7,
+    13,
+    22
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    41
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    39.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MANAKALUCO",
+   "name": "Manaksia Aluminium Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    131.2,
+    142.6,
+    155.7,
+    139.6,
+    124.8
+   ],
+   "operating_profit": [
+    10.8,
+    11.9,
+    13.4,
+    13.4,
+    13.7
+   ],
+   "net_profit": [
+    1.1,
+    1.6,
+    3.2,
+    2.9,
+    1.4
+   ],
+   "other_income": [
+    0.1,
+    0.3,
+    0.2,
+    0.5,
+    0.2
+   ],
+   "total_income": [
+    131.4,
+    142.9,
+    155.9,
+    140.0,
+    124.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -4.9,
+   "revenue_qoq_pct": -10.6,
+   "net_profit_yoy_pct": 21.6,
+   "op_margin_pct": [
+    8.2,
+    8.3,
+    8.6,
+    9.6,
+    11.0
+   ],
+   "revenue_text": [
+    "131",
+    "143",
+    "156",
+    "140",
+    "125"
+   ],
+   "net_profit_text": [
+    "1",
+    "2",
+    "3",
+    "3",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "131",
+    "143",
+    "156",
+    "140",
+    "125"
+   ],
+   "total_income_yoy_pct": -4.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    436,
+    466,
+    432,
+    509,
+    564
+   ],
+   "net_profit_yearly": [
+    7,
+    9,
+    5,
+    6,
+    8
+   ],
+   "operating_profit_yearly": [
+    28,
+    32,
+    35,
+    43,
+    47
+   ],
+   "op_margin_yearly_pct": [
+    6.3,
+    6.8,
+    8.0,
+    8.4,
+    8.4
+   ],
+   "revenue_cagr_4y_pct": 6.6,
+   "ttm_net_profit": 9.09,
+   "pe_ttm": 28.15
+  },
+  {
+   "symbol": "JAINIK",
+   "name": "Jainik Power Cables Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    393
+   ],
+   "net_profit_yearly": [
+    14
+   ],
+   "operating_profit_yearly": [
+    20
+   ],
+   "op_margin_yearly_pct": [
+    5.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526747",
+   "name": "Pgfoils Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    73.5,
+    71.9,
+    91.3,
+    125.6,
+    106.3
+   ],
+   "operating_profit": [
+    -4.1,
+    -3.0,
+    7.0,
+    3.2,
+    9.5
+   ],
+   "net_profit": [
+    -8.0,
+    0.2,
+    -9.7,
+    14.3,
+    11.4
+   ],
+   "other_income": [
+    -1.6,
+    6.9,
+    -9.7,
+    18.5,
+    6.4
+   ],
+   "total_income": [
+    71.9,
+    78.7,
+    81.6,
+    144.0,
+    112.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 44.5,
+   "revenue_qoq_pct": -15.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -5.5,
+    -4.2,
+    7.7,
+    2.5,
+    9.0
+   ],
+   "revenue_text": [
+    "74",
+    "72",
+    "91",
+    "126",
+    "106"
+   ],
+   "net_profit_text": [
+    "−8",
+    "0",
+    "−10",
+    "14",
+    "11"
+   ],
+   "other_income_text": [
+    "−2",
+    "7",
+    "−10",
+    "18",
+    "6"
+   ],
+   "total_income_text": [
+    "72",
+    "79",
+    "82",
+    "144",
+    "113"
+   ],
+   "total_income_yoy_pct": 56.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    395,
+    337,
+    317,
+    491,
+    318
+   ],
+   "net_profit_yearly": [
+    47,
+    0,
+    17,
+    24,
+    -8
+   ],
+   "operating_profit_yearly": [
+    44,
+    -7,
+    -21,
+    13,
+    -5
+   ],
+   "op_margin_yearly_pct": [
+    11.2,
+    -2.2,
+    -6.5,
+    2.7,
+    -1.7
+   ],
+   "revenue_cagr_4y_pct": -5.2,
+   "ttm_net_profit": 16.23,
+   "pe_ttm": 12.72
+  },
+  {
+   "symbol": "539121",
+   "name": "Palco Metals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    75.2,
+    82.2,
+    80.8,
+    68.0,
+    58.5
+   ],
+   "operating_profit": [
+    1.2,
+    4.7,
+    5.1,
+    2.6,
+    1.6
+   ],
+   "net_profit": [
+    0.3,
+    2.8,
+    3.0,
+    1.5,
+    0.6
+   ],
+   "other_income": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.5
+   ],
+   "total_income": [
+    75.6,
+    82.5,
+    81.1,
+    68.4,
+    58.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -22.2,
+   "revenue_qoq_pct": -14.0,
+   "net_profit_yoy_pct": 85.3,
+   "op_margin_pct": [
+    1.6,
+    5.8,
+    6.4,
+    3.8,
+    2.7
+   ],
+   "revenue_text": [
+    "75",
+    "82",
+    "81",
+    "68",
+    "58"
+   ],
+   "net_profit_text": [
+    "0",
+    "3",
+    "3",
+    "2",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "76",
+    "83",
+    "81",
+    "68",
+    "59"
+   ],
+   "total_income_yoy_pct": -22.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    174,
+    160,
+    194,
+    246,
+    293
+   ],
+   "net_profit_yearly": [
+    4,
+    2,
+    3,
+    6,
+    6
+   ],
+   "operating_profit_yearly": [
+    7,
+    3,
+    7,
+    12,
+    12
+   ],
+   "op_margin_yearly_pct": [
+    4.3,
+    1.8,
+    3.7,
+    4.8,
+    4.1
+   ],
+   "revenue_cagr_4y_pct": 14.0,
+   "ttm_net_profit": 7.94,
+   "pe_ttm": 8.56
+  },
+  {
+   "symbol": "HINDALUMI",
+   "name": "Hind Aluminium Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.6,
+    2.4,
+    1.2,
+    5.4,
+    7.0
+   ],
+   "operating_profit": [
+    -0.8,
+    -0.8,
+    -1.7,
+    0.7,
+    0.2
+   ],
+   "net_profit": [
+    0.8,
+    -0.0,
+    1.0,
+    1.9,
+    4.3
+   ],
+   "other_income": [
+    -0.6,
+    0.5,
+    1.2,
+    0.5,
+    0.9
+   ],
+   "total_income": [
+    2.1,
+    2.9,
+    2.4,
+    5.8,
+    7.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 166.0,
+   "revenue_qoq_pct": 30.0,
+   "net_profit_yoy_pct": 445.6,
+   "op_margin_pct": [
+    -28.6,
+    -35.7,
+    -144.1,
+    12.7,
+    2.7
+   ],
+   "revenue_text": [
+    "3",
+    "2",
+    "1",
+    "5",
+    "7"
+   ],
+   "net_profit_text": [
+    "1",
+    "−0",
+    "1",
+    "2",
+    "4"
+   ],
+   "other_income_text": [
+    "−1",
+    "1",
+    "1",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "2",
+    "3",
+    "2",
+    "6",
+    "8"
+   ],
+   "total_income_yoy_pct": 279.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    24,
+    3,
+    1,
+    3,
+    7
+   ],
+   "net_profit_yearly": [
+    -1,
+    7,
+    16,
+    7,
+    6
+   ],
+   "operating_profit_yearly": [
+    -2,
+    -16,
+    -5,
+    -2,
+    -4
+   ],
+   "op_margin_yearly_pct": [
+    -9.2,
+    -503.2,
+    -379.7,
+    -63.2,
+    -56.3
+   ],
+   "revenue_cagr_4y_pct": -26.2,
+   "ttm_net_profit": 7.23,
+   "pe_ttm": 7.45
+  },
+  {
+   "symbol": "531869",
+   "name": "Sacheta Metals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    21.1,
+    21.4,
+    20.4,
+    21.8,
+    28.6
+   ],
+   "operating_profit": [
+    1.2,
+    1.2,
+    0.4,
+    1.1,
+    1.2
+   ],
+   "net_profit": [
+    0.5,
+    0.8,
+    0.4,
+    0.4,
+    0.5
+   ],
+   "other_income": [
+    0.3,
+    0.7,
+    0.7,
+    0.0,
+    0.3
+   ],
+   "total_income": [
+    21.4,
+    22.1,
+    21.1,
+    21.8,
+    29.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.7,
+   "revenue_qoq_pct": 31.5,
+   "net_profit_yoy_pct": 0.0,
+   "op_margin_pct": [
+    5.5,
+    5.4,
+    1.9,
+    4.9,
+    4.2
+   ],
+   "revenue_text": [
+    "21",
+    "21",
+    "20",
+    "22",
+    "29"
+   ],
+   "net_profit_text": [
+    "0",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "21",
+    "22",
+    "21",
+    "22",
+    "29"
+   ],
+   "total_income_yoy_pct": 35.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    91,
+    98,
+    75,
+    92,
+    84
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "operating_profit_yearly": [
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    3.8,
+    4.1,
+    5.0,
+    4.4,
+    4.5
+   ],
+   "revenue_cagr_4y_pct": -2.0,
+   "ttm_net_profit": 2.0,
+   "pe_ttm": 22.25
+  },
+  {
+   "symbol": "506003",
+   "name": "Sudal Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    45.0,
+    45.4,
+    49.5,
+    53.1,
+    56.9
+   ],
+   "operating_profit": [
+    2.4,
+    3.2,
+    4.2,
+    6.0,
+    0.6
+   ],
+   "net_profit": [
+    0.7,
+    -2.6,
+    0.6,
+    3.1,
+    0.1
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.2,
+    0.1,
+    0.5
+   ],
+   "total_income": [
+    45.1,
+    45.5,
+    49.7,
+    53.2,
+    57.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.4,
+   "revenue_qoq_pct": 7.0,
+   "net_profit_yoy_pct": -86.2,
+   "op_margin_pct": [
+    5.4,
+    7.1,
+    8.5,
+    11.2,
+    1.0
+   ],
+   "revenue_text": [
+    "45",
+    "45",
+    "49",
+    "53",
+    "57"
+   ],
+   "net_profit_text": [
+    "1",
+    "−3",
+    "1",
+    "3",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "45",
+    "45",
+    "50",
+    "53",
+    "57"
+   ],
+   "total_income_yoy_pct": 27.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    129,
+    160,
+    144,
+    155,
+    182
+   ],
+   "net_profit_yearly": [
+    -10,
+    -33,
+    121,
+    6,
+    -1
+   ],
+   "operating_profit_yearly": [
+    9,
+    -7,
+    7,
+    12,
+    12
+   ],
+   "op_margin_yearly_pct": [
+    7.1,
+    -4.1,
+    5.0,
+    8.1,
+    6.5
+   ],
+   "revenue_cagr_4y_pct": 8.9,
+   "ttm_net_profit": 1.23,
+   "pe_ttm": 26.87
+  },
+  {
+   "symbol": "544805",
+   "name": "Jivial Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8,
+    11,
+    12,
+    18
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    27.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544693",
+   "name": "Kanishk Aluminium India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    79
+   ],
+   "net_profit_yearly": [
+    4
+   ],
+   "operating_profit_yearly": [
+    9
+   ],
+   "op_margin_yearly_pct": [
+    11.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "535279",
+   "name": "Bothra Metals & Alloys Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    31,
+    29,
+    26,
+    27
+   ],
+   "net_profit_yearly": [
+    -1,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -30,
+    2,
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    -478.6,
+    -98.8,
+    5.5,
+    5.0,
+    3.8
+   ],
+   "revenue_cagr_4y_pct": 274.2,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "513430",
+   "name": "Maitri Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7.8,
+    4.7,
+    13.9,
+    5.2,
+    9.1
+   ],
+   "operating_profit": [
+    0.3,
+    0.9,
+    0.8,
+    -0.3,
+    1.3
+   ],
+   "net_profit": [
+    0.4,
+    0.4,
+    0.5,
+    -0.5,
+    0.8
+   ],
+   "other_income": [
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "total_income": [
+    8.1,
+    4.7,
+    13.9,
+    5.2,
+    9.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.8,
+   "revenue_qoq_pct": 75.8,
+   "net_profit_yoy_pct": 104.9,
+   "op_margin_pct": [
+    4.0,
+    19.1,
+    5.8,
+    -5.4,
+    13.8
+   ],
+   "revenue_text": [
+    "8",
+    "5",
+    "14",
+    "5",
+    "9"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "−0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "8",
+    "5",
+    "14",
+    "5",
+    "9"
+   ],
+   "total_income_yoy_pct": 13.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    20,
+    13,
+    19,
+    29,
+    33
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    2,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    1.6,
+    3.8,
+    1.3,
+    7.6,
+    3.9
+   ],
+   "revenue_cagr_4y_pct": 14.0,
+   "ttm_net_profit": 1.27,
+   "pe_ttm": 10.74
+  },
+  {
+   "symbol": "513309",
+   "name": "Golkonda Aluminium Extrusions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.2,
+    0.1,
+    null,
+    0.1,
+    1399.0
+   ],
+   "operating_profit": [
+    0.1,
+    0.0,
+    -0.1,
+    0.1,
+    -0.0
+   ],
+   "net_profit": [
+    0.1,
+    0.0,
+    -0.3,
+    0.1,
+    -0.0
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.2,
+    0.1,
+    0.0,
+    0.1,
+    1399.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 736215.8,
+   "revenue_qoq_pct": 932566.7,
+   "net_profit_yoy_pct": -160.0,
+   "op_margin_pct": [
+    26.3,
+    20.0,
+    null,
+    66.7,
+    -0.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    null,
+    "0",
+    "1,399"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "−0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1,399"
+   ],
+   "total_income_yoy_pct": 736215.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    1,
+    2,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    -1,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -118.6,
+    -42.7,
+    -28.0,
+    7.4,
+    52.3
+   ],
+   "revenue_cagr_4y_pct": 0.6,
+   "ttm_net_profit": -0.17,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "537119",
+   "name": "Tentiwala Metal Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "19 listed companies, worth ₹4.02 lakh Cr. Vedanta Aluminium was demerged from Vedanta in 2026 and has no comparable quarter in FinLit's data, so the totals cover Hindalco and NALCO: revenue +38.1%, profit +51.8% in Jul–Sep 2026.",
+     "text": "Companies 19 3 with full data Total market value ₹4.02 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +51.8% 2 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 9.4× Companies with a profit Median 1-year move +14.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "All three producers reported record quarters: Vedanta Aluminium's profit doubled and Hindalco's rose 59%.",
+     "text": "28 Oct Vedanta Aluminium : revenue ₹22,066 Cr (+41%); profit ₹6,187 Cr (+105%); record output 649 kt (+5%); value-added i output 432 kt (+31%). 6 Nov Hindalco : record revenue ₹91,708 Cr (+39%) and profit ₹7,533 Cr (+59%); net debt 1.80× EBITDA. 2 Nov NALCO : profit ₹1,835 Cr (+28%); revenue ₹5,419 Cr (+26%); domestic metal sales +6.3%. 30 Nov IIP capital goods +22.5% in October; machinery and power equipment use aluminium. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that mine bauxite, refine alumina and smelt aluminium, and make products from it.",
+     "text": "Vedanta Aluminium (Jharsuguda and BALCO) is India's largest producer. Hindalco smelts aluminium in India and owns Novelis, which rolls aluminium sheet in the US and Europe, plus copper. NALCO is state-owned and exports much of its alumina. All three price their metal off LME prices i ; power is the largest cost, which is why they run captive coal plants. Who does what Company What it does Hindalco Industries Aluminium, copper; Novelis (Aditya Birla group) Vedanta Aluminium Metal Aluminium, demerged from Vedanta in 2026 National Aluminium Company Aluminium and alumina; state-owned (NALCO)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Integrated with global rolling Hindalco Industries ₹2.04 lakh Cr +38.8% ₹7,532 Cr +58.9% Primary aluminium Vedanta Aluminium Metal , National Aluminium Company ₹1.98 lakh Cr +26.3% ₹1,835 Cr +28.3% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Producer by producer Company Revenue, Jul–Sep 2026 Profit Output Reported Vedanta Aluminium ₹22,066 Cr, +41% ₹6,187 Cr, +105% Aluminium 649 kt (+5%); alumina 895 kt (+37%) 28 Oct Hindalco ₹91,708 Cr, +39% ₹7,533 Cr, +59% India aluminium shipments 345 kt (341 kt) 6 Nov NALCO ₹5,419 Cr, +26% ₹1,835 Cr, +28% Aluminium 120 kt (119 kt); alumina exports 305 kt (−16.4%) 2 Nov Sources: company results and production releases, Jul–Sep 2026, on NSE . Hindalco's figures include Novelis and copper."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Capital goods output rose 22.5% in October 2026, and Vedanta Aluminium's value-added output reached a record 432 kt.",
+     "text": "Measure Latest Period What it tells you IIP capital goods +22.5% Oct 2026 Machinery uses aluminium WPI inflation 12.29% Oct 2026 Metal prices at home Vedanta Aluminium value-added output i 432 kt (+31%) Jul–Sep 2026 Premium products NALCO domestic metal sales 119 kt (+6.3%) Jul–Sep 2026 Indian demand Sources: MoSPI ; Office of the Economic Adviser ; company releases."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Producers earn the gap between LME prices and their costs, of which power and alumina are the largest. Operating margin was 15.7% against 15.5%.",
+     "text": "LME prices i . Set worldwide in dollars; a weaker rupee raises rupee revenue. Power. Captive coal plants keep costs low; coal prices matter. Value-added products i . Premiums over primary metal. Alumina. Sold abroad by NALCO; used in-house by others."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an aluminium producer",
+     "lead": "Read output, cost per tonne and LME prices; profit is the gap between price and cost.",
+     "text": "Check What it tells you Output Volumes Cost per tonne Power and alumina LME price i Selling price Value-added share i Premiums Net debt Expansion funding Median P/E here is 9.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 3 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 31.6% below its high and moved −8.0% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 3 11 Dec 2026 Within 10% of 52-week high 0 of 3 11 Dec 2026 Median from 52-week high −31.6% Latest price Median 3-month move −8.0% Weekly closes Value-weighted 3 months −9.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can profits hold if world prices soften? Profit rose 51.8% on higher prices and output.",
+     "text": "Supporting Pressuring Record output Softer LME prices noted by Vedanta Aluminium Value-added growth Coal and power costs Lower debt at Vedanta Aluminium NALCO alumina exports down What would answer it: LME prices and cost per tonne in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 38.1% and net profit rose 51.8%. Profit grew at 2 of 2; the median company's sales grew 32.5%.",
+     "text": "Companies reported 2 of 3 Jul–Sep 2026 Revenue +38.1% ₹97,127 Cr combined Operating profit +39.8% Margin 15.7% (was 15.5%) Net profit +51.8% ₹9,367 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Hindalco Industries ₹91,708 Cr +38.8% +42.9% 14.0% ₹7,532 Cr +58.9% National Aluminium Company ₹5,419 Cr +26.3% +25.2% 44.5% ₹1,835 Cr +28.3% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 3 companies of the 19 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Hindalco Industries is the largest at ₹2.04 lakh Cr, 51% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Hindalco Industries Aluminium, copper 2,03,689 10.8× 12.0% +38.8% +12.5% Vedanta Aluminium Metal Aluminium, demerged from Vedanta in 2026 1,43,785 – – – – National Aluminium Company Aluminium and alumina 54,208 7.9× 28.7% +26.3% +16.0% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 3 companies of the 19 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 31.8% (+3.05 pts in a year) and domestic institutions 19.0% (−3.36 pts); promoters hold 38.2%.",
+     "text": "Foreign institutions 31.8% +3.05 pts in a year Domestic institutions 19.0% −3.36 pts in a year Promoters 38.2% +0.02 pts in a year Over the year, foreign investors added most at National Aluminium Company (+5.75 pts). Company Promoter Change Foreign Change Domestic Change Hindalco Industries 34.67% +0.03 pts 34.43% +2.33 pts 20.97% −3.26 pts Vedanta Aluminium Metal 56.38% – 11.04% – 15.34% – National Aluminium Company 51.28% 0.00 pts 21.97% +5.75 pts 11.71% −3.73 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Mining leases, coal supply and trade rules shape aluminium producers.",
+     "text": "Rule What it does Source Bauxite and coal blocks Auctions and mining approvals. Ministry of Mines Industrial output Monthly IIP data. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Lower world prices, higher coal costs and cheap imports would show first.",
+     "text": "Risk The number that would show it early World prices LME Coal and power Cost per tonne Imports Domestic premiums Novelis Hindalco's overseas earnings"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 19 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Who is India's largest aluminium producer? Vedanta Aluminium: record 649 kt in Jul–Sep 2026. Why did profits jump? Higher world prices, record output and value-added products; Vedanta Aluminium's profit +105%. Why does power matter? Smelting uses large amounts of electricity, so captive coal plants set costs."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI : IIP, October 2026 Ministry of Mines Company results for Jul–Sep 2026: Vedanta Aluminium, Hindalco, NALCO FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +38.1%, profit +51.8%. Source: FinLit. Vedanta Aluminium. Profit +105%. Source: Vedanta Aluminium. Hindalco. Record profit ₹7,533 Cr. Source: Hindalco. NALCO. Profit +28%. Source: NALCO. Valuation. Median P/E 9.4×; median one-year return +14.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +38.1%, operating profit +39.8%, net profit +51.8% on a year earlier, across 2 companies; operating margin 15.7% against 15.5%.",
+     "text": "Revenue ₹97,127 Cr +38.1% YoY Operating profit ₹15,225 Cr +39.8% YoY Operating margin 15.7% was 15.5% Net profit ₹9,367 Cr +51.8% YoY Profit grew at 2 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +7.8% and operating profit −8.5%. FinLit quarterly results data. Figures cover 3 companies of the 19 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 3 companies side by side. ROE runs from 12.0% to 28.7%, median 20.4%; median P/E 9.4×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Hindalco Industries 2,03,689 10.8× 1.30× 7.2× 12.0% 11.5% 0.69 12.7% 15.8% +12.5% Vedanta Aluminium Metal 1,43,785 – – – – 40.6% – – – – National Aluminium Company 54,208 7.9× 2.27× 5.2× 28.7% 36.5% 0.00 44.5% 14.8% +16.0% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 3 companies of the 19 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹2.93 lakh Cr of annual revenue. Hindalco Industries sells the most (94%).",
+     "text": "Vedanta Aluminium is the largest producer; Hindalco is second and the only one with large overseas rolling mills; NALCO is the state producer. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Hindalco Industries 2,74,944 93.9% 13,391 4.9% 11.5% 15.8% National Aluminium Company 17,843 6.1% 5,797 32.5% 36.5% 14.8% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 3 companies of the 19 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 2 companies with a figure hold more cash than debt; median debt is 0.34× equity. Most stretched: Hindalco Industries, with net debt 2.4× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Hindalco Industries 0.69× 2.4× 11.5% 12.0% National Aluminium Company 0.00× Net cash 36.5% 28.7% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 3 companies of the 19 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 51.8%: prices, output and value-added products drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far World prices i Revenue Higher than a year earlier Output Record volumes Vedanta Aluminium 649 kt Value-added i Premiums 432 kt (+31%)"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Vedanta Aluminium cut net debt by ₹3,090 Cr in the quarter; BALCO's expansion progressed.",
+     "text": "Company What management said When Vedanta Aluminium EBITDA ₹10,192 Cr (+83%); net debt down ₹3,090 Cr to 0.7× EBITDA; second zone of BALCO's 435 ktpa expansion running. Results, 28 Oct 2026 NALCO Best-ever first half; interim dividend ₹4.50 a share. Results, 2 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 9.4×, median P/B 1.79×, median EV/EBITDA 6.2×. Lowest P/B: Hindalco Industries (1.30×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Hindalco Industries 10.8× 1.30× 7.2× 0.55% National Aluminium Company 7.9× 2.27× 5.2× 4.06% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 31.8% (+3.05 pts in a year) and domestic institutions 19.0% (−3.36 pts); promoters hold 38.2%.",
+     "text": "Over the year, foreign investors added most at National Aluminium Company (+5.75 pts). Company Promoter Change Foreign Change Domestic Change Hindalco Industries 34.67% +0.03 pts 34.43% +2.33 pts 20.97% −3.26 pts Vedanta Aluminium Metal 56.38% – 11.04% – 15.34% – National Aluminium Company 51.28% 0.00 pts 21.97% +5.75 pts 11.71% −3.73 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "3 companies; Hindalco Industries holds 51% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Hindalco Industries 2,03,689 50.7% ₹2,74,944 Cr Vedanta Aluminium Metal 1,43,785 35.8% – National Aluminium Company 54,208 13.5% ₹17,843 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 3 companies of the 19 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −8.0%; over a year +14.2%, against +13.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Hindalco Industries −3.4% −8.0% +12.5% −23.1% Vedanta Aluminium Metal +5.0% −7.8% – −31.6% National Aluminium Company −7.2% −18.3% +16.0% −33.7% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 3 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Hindalco Industries ₹2,03,689 Cr Aluminium, copper; Novelis (Aditya Birla group) Jul–Sep 2026: revenue ₹91,708 Cr ( +38.8% ), operating profit ₹12,814 Cr ( +42.9% ), net profit ₹7,532 Cr ( +58.9% ). P/E 10.8×, ROE 12.0%, debt/equity 0.69, 1 year +12.5% . Open the company report Vedanta Aluminium Metal ₹1,43,785 Cr Aluminium, demerged from Vedanta in 2026 P/E –, ROE –, debt/equity –, 1 year –. Open the company report National Aluminium Company ₹54,208 Cr Aluminium and alumina; state-owned (NALCO) Jul–Sep 2026: revenue ₹5,419 Cr ( +26.3% ), operating profit ₹2,411 Cr ( +25.2% ), net profit ₹1,835 Cr ( +28.3% ). P/E 7.9×, ROE 28.7%, debt/equity 0.00, 1 year +16.0% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Lower world prices, higher coal costs and cheap imports would show first.",
+     "text": "Risk Most exposed Why World prices Companies here LME Coal and power Companies here Cost per tonne Imports Companies here Domestic premiums Novelis Companies here Hindalco's overseas earnings"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Volumes and value-added products look steadiest; profits follow world prices.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Primary metal World prices Price falls LME Value-added Domestic demand Imports Premiums Alumina Export demand Prices Export volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec production updates in early January; results by 14 Feb 2027.",
+     "text": "Early Jan 2027 Oct–Dec production · Vedanta Aluminium, NALCO Volumes. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Who is India's largest aluminium producer? Vedanta Aluminium: record 649 kt in Jul–Sep 2026. Why did profits jump? Higher world prices, record output and value-added products; Vedanta Aluminium's profit +105%. Why does power matter? Smelting uses large amounts of electricity, so captive coal plants set costs."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Value-added products Aluminium made into wire rods, billets, alloys, sheets and foil, which earn a premium over primary metal. LME prices Prices on the London Metal Exchange, in dollars per tonne; Indian producers sell aluminium at these prices."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 3 companies of the 19 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI : IIP, October 2026 Ministry of Mines Company results for Jul–Sep 2026: Vedanta Aluminium, Hindalco, NALCO FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
