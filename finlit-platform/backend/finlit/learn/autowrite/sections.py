@@ -36,6 +36,7 @@ from urllib.parse import urlparse
 
 from .. import aspects as aspects_mod
 from .. import checks, figures, measures
+from ...kpireg import report as kpi_report
 from .handles import Registry, quarter_label, short_name
 
 # key, title (the group's word goes in {w}), short, access, least words of prose (STANDARD.md "Sections"; scripts/deep_report_audit.py)
@@ -434,7 +435,11 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
         blocks.append(Block(html=table(cap, head, rows, wide=True)))
         ev["debt"] = cap
     k = f.get("kpis") or {}
-    if k.get("status") == "ok" and k.get("companies"):
+    kb, kev = _kpi_blocks(f, w)
+    if kb:
+        blocks += kb
+        ev.update(kev)
+    elif k.get("status") == "ok" and k.get("companies"):
         names = {x["symbol"]: short_name(x.get("name") or x["symbol"]) for x in f.get("companies") or []}
         rows = []
         for co in k["companies"]:
@@ -453,6 +458,38 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
             blocks.append(Block(html=table(cap, ["Company", "Measure", "Figure", "Period", "Document"], rows[:40], wide=True)))
             ev["kpis"] = cap
     return blocks, ev
+
+
+TREND_KPIS = 5                   # the five-quarter tables: the KPIs every company must print (a regulator's format) first, at most five
+
+
+def _kpi_blocks(f: Dict[str, Any], w: str) -> Tuple[List[Block], Dict[str, str]]:
+    """The Industry KPI registry's per-company tables (task #887, kpireg/report.py) when the fact file carries the registry's table: every
+    company of the group, one column a KPI for the newest quarter; then, for the KPIs the companies must print (the regulator's format) or else
+    the first ones, each KPI over five quarters. Each figure links to its filing's page; each blank is a dash that says why. Then the writer's
+    reading of the table (k. handles, each figure linked to its filing). Nothing when the fact file has no registry table (the older list is
+    used then)."""
+    k = f.get("kpis") or {}
+    if not k.get("table") or not k.get("quarters"):
+        return [], {}
+    names = {x["symbol"]: short_name(x.get("name") or x["symbol"]) for x in f.get("companies") or []}
+    order = [x["symbol"] for x in sorted(f.get("companies") or [], key=lambda x: -(x.get("market_cap") or 0))]
+    wide = kpi_report.wide_table(k, names, order=order)
+    if not wide:
+        return [], {}
+    blocks = [Block(html=table(*wide, wide=True))]
+    reg = k.get("registry") or []
+    must = [x["id"] for x in reg if x.get("requiredByFormat")]
+    for kid in (must or [x["id"] for x in reg])[:TREND_KPIS]:
+        t = kpi_report.trend_table(k, kid, names, order=order)
+        if t:
+            blocks.append(Block(html=table(*t, wide=True)))
+    cov = k.get("coverage") or {}
+    blocks.append(Block(slot=Slot("bs.kpis", f"Read the {w}'s own measures in the tables above: what each KPI shows (its definition from the "
+                                  "registry), where the companies stand on the newest quarter and how it moved over five quarters, naming the "
+                                  "company for each figure. Say how many cells are filed and why the blanks are blank (not due, not printed, not "
+                                  "read yet), never a blank as zero.", (80, 200), ("k.", "c."), aspects=("kpis",), fallback="")))
+    return blocks, {"kpis": f"{wide[0]} ({cov.get('filled', 0)} of {cov.get('cells', 0)} cells filed)"}
 
 
 def _drivers(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:

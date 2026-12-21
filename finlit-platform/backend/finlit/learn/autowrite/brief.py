@@ -90,6 +90,10 @@ def slot_handles(reg: Registry, slot: Slot, facts: Dict[str, Any]) -> List[Tuple
         add(["q."])
     if sec in ("overview", "key"):
         add(["s."])
+    if slot.id == "bs.kpis":                       # the companies' own KPIs (task #887): each with its company's name
+        k = facts.get("kpis") or {}
+        for co in (k.get("companies") or []) + (k.get("table") or []):      # every company of the table named, so a figure is kept with its own
+            add([f"c.{co.get('symbol')}.name", f"k.{co.get('symbol')}."])
     if sec == "cos" and slot.id.count(".") >= 1 and slot.id != "cos.lead":
         sym = slot.id.split(".", 1)[1]
         add([f"c.{sym}.", f"r.{sym}."])

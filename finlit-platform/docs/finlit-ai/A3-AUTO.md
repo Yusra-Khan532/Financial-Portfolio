@@ -145,6 +145,23 @@ fairly free. So the job can be done there to update the documents, deep reports.
   memory hour by hour and which other jobs run on Sundays (the weekly ones, the backups). The job's weight and batch size are set from those
   numbers, recorded here and on task #862. Not measured yet (this PR adds no job).
 
+## The upgrade layers in the pipeline's reports (UPGRADE-PLAN.md L3 with L1a and L4, 21 Dec 2026)
+- **The Industry KPI registry (L1a, task #887).** When a fact file carries the registry's table (`kpis.table`, built by
+  `scripts/deep_report_facts.py` through `kpireg/report.fact_block`, #1897), the balance-sheet section gets the registry's own tables
+  (`kpireg/report.wide_table` and `trend_table`): every company of the group, one column a KPI for the newest quarter, then each KPI the
+  companies must print by the regulator's format (else the first ones), at most five, over five quarters. Each figure links to its filing on
+  the exchange with its document, page and date; each blank is a dash that says why, never 0.00. This replaces the older list capped at 40
+  rows; a fact file without the table keeps the older list.
+- **One block per aspect.** The KPI aspect is its own block with its own writer slot (`bs.kpis`, aspect `kpis`), so a new industry's KPIs
+  arrive as rows of the same block, never a rewrite.
+- **KPI handles with their sources (L4, task #890).** Each filed KPI is a handle `k.<SYMBOL>.<kpi>`, written as the filing prints it, and every
+  handle with a source is wrapped by `learn/sources.mark`: a link to the document's page (`url#page=N`), else its name and date as text; a
+  source that would mislead (not https, a research site, no day) leaves the figure unmarked. The KPI's source is the registry's document
+  (`handles.kpi_src`), or the fact file's own `src` once the fact builder attaches one to each figure (A13).
+- **The checks.** A KPI is its company's own figure: in a sentence about another company it is held. The attribution check also no longer
+  counts a name inside a handle's id (`{{c.HDFCBANK.pe}}`) as the sentence naming that company; before, another bank's sentence could carry
+  HDFC Bank's figure unheld (a test shows the old code missed it).
+
 ## What step a built (this pull request)
 - `backend/finlit/learn/autowrite/handles.py`: the handle registry (every handle traced to the fact file; a test checks each), the prose check, the renderer with the live marks and the ranking-sentence rule.
 - `backend/finlit/learn/autowrite/sections.py`: the 17 sections as code-filled blocks and prose slots, by level (macro sector, sector, industry,

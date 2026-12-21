@@ -107,7 +107,7 @@ def _handle_keys(slot: Dict[str, Any]) -> Dict[Tuple[str, str], List[Dict[str, A
 
 def _subject(hid: str) -> str:
     p = hid.split(".")
-    return p[1] if p[0] in ("c", "r") and len(p) >= 3 else ""
+    return p[1] if p[0] in ("c", "r", "k") and len(p) >= 3 else ""        # k.: a company's own KPI (task #887)
 
 
 def _names(slot: Dict[str, Any]) -> Dict[str, str]:
@@ -116,7 +116,7 @@ def _names(slot: Dict[str, Any]) -> Dict[str, str]:
 
 
 def _named(sentence: str, names: Dict[str, str]) -> set:
-    low = sentence.lower()
+    low = HANDLE.sub(" ", sentence).lower()          # a name in the words, never inside a handle's id ({{k.HDFCBANK.gnpa}} names no one)
     out = {s for s, nm in names.items() if nm and (nm.lower() in low or (len(nm.split()[0]) >= 4 and nm.split()[0].lower() in low))}
     out |= {_subject(m.group(1)) for m in HANDLE.finditer(sentence) if m.group(1).endswith(".name")}
     return {x for x in out if x}
