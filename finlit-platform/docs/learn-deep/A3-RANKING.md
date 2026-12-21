@@ -214,21 +214,21 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 208 | even | `A-B-forest-materials--paper-forest-jute-products--paper-paper-products` | Paper & Paper Products | sub | 54 | 22,756 |  |
 | 209 | odd | `A-I-information-technology--it-hardware` | IT - Hardware | industry | 28 | 21,984 |  |
 | 210 | even | `A-B-information-technology--it-hardware--computers-hardware-equipments` | Computers Hardware & Equipments | sub | 27 | 21,942 |  |
-| 211 | odd | `A-B-metals-mining--ferrous-metals--sponge-iron` | Sponge Iron | sub | 7 | 20,690 |  |
+| 211 | odd | `A-B-metals-mining--ferrous-metals--sponge-iron` | Sponge Iron | sub | 7 | 20,690 | deep |
 | 212 | even | `A-B-consumer-durables--consumer-durables--furniture-home-furnishing` | Furniture, Home Furnishing | sub | 24 | 20,159 |  |
-| 213 | odd | `A-B-consumer-durables--consumer-durables--houseware` | Houseware | sub | 11 | 18,647 |  |
+| 213 | odd | `A-B-consumer-durables--consumer-durables--houseware` | Houseware | sub | 11 | 18,647 | deep |
 | 214 | even | `A-B-fast-moving-consumer-goods--household-products--stationary` | Stationary | sub | 9 | 18,481 |  |
-| 215 | odd | `A-B-consumer-durables--consumer-durables--plastic-products-consumer` | Plastic Products - Consumer | sub | 14 | 16,253 |  |
+| 215 | odd | `A-B-consumer-durables--consumer-durables--plastic-products-consumer` | Plastic Products - Consumer | sub | 14 | 16,253 | deep |
 | 216 | even | `A-B-media-entertainment-publication--entertainment--digital-entertainment` | Digital Entertainment | sub | 4 | 15,615 |  |
-| 217 | odd | `A-I-construction-materials--other-construction-materials` | Other Construction Materials | industry | 26 | 13,777 |  |
+| 217 | odd | `A-I-construction-materials--other-construction-materials` | Other Construction Materials | industry | 26 | 13,777 | deep |
 | 218 | even | `A-I-media-entertainment-publication--media` | Media | industry | 44 | 13,507 |  |
 | 219 | odd | `A-B-construction-materials--other-construction-materials--other-construction-materials` | Other Construction Materials | sub | 25 | 12,899 |  |
 | 220 | even | `A-B-telecommunication--telecom-services--other-telecom-services` | Other Telecom Services | sub | 9 | 12,732 |  |
-| 221 | odd | `A-B-metals-mining--ferrous-metals--ferro-silica-manganese` | Ferro & Silica Manganese | sub | 13 | 9,224 |  |
+| 221 | odd | `A-B-metals-mining--ferrous-metals--ferro-silica-manganese` | Ferro & Silica Manganese | sub | 13 | 9,224 | deep |
 | 222 | even | `A-B-consumer-services--leisure-services--amusement-parks-other-recreation` | Amusement Parks/ Other Recreation | sub | 9 | 8,143 |  |
-| 223 | odd | `A-B-consumer-durables--consumer-durables--sanitary-ware` | Sanitary Ware | sub | 3 | 8,009 |  |
+| 223 | odd | `A-B-consumer-durables--consumer-durables--sanitary-ware` | Sanitary Ware | sub | 3 | 8,009 | deep |
 | 224 | even | `A-B-consumer-durables--consumer-durables--granites-marbles` | Granites & Marbles | sub | 10 | 6,353 |  |
-| 225 | odd | `A-B-fast-moving-consumer-goods--food-products--meat-products-including-poultry` | Meat Products including Poultry | sub | 6 | 5,462 |  |
+| 225 | odd | `A-B-fast-moving-consumer-goods--food-products--meat-products-including-poultry` | Meat Products including Poultry | sub | 6 | 5,462 | deep |
 | 226 | even | `A-I-media-entertainment-publication--printing-publication` | Printing & Publication | industry | 11 | 4,759 |  |
 | 227 | odd | `A-B-media-entertainment-publication--printing-publication--printing-publication` | Printing & Publication | sub | 9 | 1,185 |  |
 
