@@ -148,3 +148,11 @@ async def test_the_job_reads_a_sector_level_and_a_basic_industry_company_by_rule
     async with store.pool.acquire() as c:
         assert set(await S._symbols(c, "sector:Fast Moving Consumer Goods")) >= {"ZZFMCGA"}
         assert set(await S._symbols(c, "basic_industry:Airline")) >= {"ZZAIRA"}
+
+
+def test_a_times_word_in_a_sentence_or_a_units_word_on_an_amount_line_never_gives_a_value():
+    # A14's cautions: "times" sits in sentences ("three times"); a bare "units" must never give an amount KPI a factor
+    got, checks = _got("capgoods", "Our order book is now three times the revenue of FY26, at a book-to-bill of about 3.4 times.")
+    assert got.get("book_to_bill", {}) in ({}, {"Q2 FY27": 3.4}) and "order_book" not in got
+    got, checks = _got("realty", H + "Collections (units) 1,200 1,350 1,500\n")
+    assert got == {} and checks == {"collections: unit not clear": 3}
