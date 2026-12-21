@@ -937,7 +937,10 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # Part 13 (30 Nov 2026): the nightly shadow comparison for the FinEdge -> FinLit Data platform switch. Quiet unless the platform key is set
         # and a dataset is in shadow mode (Console > Data source); then once a night, 00:00-07:00 IST, ahead of the capture (it asks the platform
         # only, never FinEdge). Resumable: a night it does not finish in one run continues in the next.
-        Job("data-shadow", ("shadow-compare", "--max-minutes", "45"), cls="audit", priority=89, max_runtime_min=55, weight_mb=120, stall_min=25,
+        # task #898 (20 Dec 2026, the 2 GB server): declared 120 MB, measured over its last 20 runs (the gate's whole window) at a peak of 86 MB, so
+        # p95 + 10% is about 95 MB, under the 105 MB the jobs container has had free with no job running. Declared at 95 it runs in the gap instead of
+        # waiting for a run-alone turn; the gate still takes the larger of this and the measured p95 + 10%, so a heavier run raises it by itself.
+        Job("data-shadow", ("shadow-compare", "--max-minutes", "45"), cls="audit", priority=89, max_runtime_min=55, weight_mb=95, stall_min=25,
             resumable=True, probe="data-shadow", min_gap_min=10, sla=Sla("none"),
             what="compares the FinLit Data platform with FinEdge's stored answers for the datasets in shadow mode (Console > Data source)"),
         # Part 13R (1 Dec 2026): the company report PDFs an administrator asked for (Console > Data source > Download PDFs): FinEdge's report, the
