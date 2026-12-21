@@ -17,7 +17,7 @@ def fake_ingest(monkeypatch):
     async def ingest_one(_client, _store, symbol, statement="consolidated", slim=False):
         started.append(symbol)
         if symbol.startswith("SLOW"):
-            await asyncio.sleep(5)
+            await asyncio.sleep(60)
         return {"symbol": symbol, "status": "ok"}
     monkeypatch.setattr(worker, "ingest_one", ingest_one)
     return started
@@ -31,7 +31,7 @@ async def test_no_new_company_starts_after_the_deadline(fake_ingest):
 async def test_a_slow_company_is_cut_off_and_the_others_finish(fake_ingest):
     t0 = time.monotonic()
     out = await worker.ingest_many(None, None, [("SLOW1", "consolidated"), ("FAST", "consolidated")], parallel=2, company_timeout_s=0.2)
-    assert time.monotonic() - t0 < 2
+    assert time.monotonic() - t0 < 30                        # cut at 0.2 s, not after the slow company's 60 s (CI, 21 Dec 2026: the limit sits far between the time the cut-off takes and the hang, so a busy runner cannot fail it while a run that waits still does)
     by = {r["symbol"]: r for r in out}
     assert by["SLOW1"]["status"] == "failed" and "timed out" in by["SLOW1"]["error"] and by["FAST"]["status"] == "ok"
 

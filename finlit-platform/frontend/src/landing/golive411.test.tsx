@@ -48,10 +48,11 @@ const PACK_COMBINED: Record<string, string> = {
   "All my investments": "Y", "Equity portfolio": "50 stocks", "MF portfolio": "30 funds", "ETF portfolio": "Y", "Watchlists": "3 lists", "Alerts": "20 a week",
   "Dashboard": "Full", "Sector Pulse": "N", "Sector Rotation": "N", "Market events & index": "N", "FII & DII flows and India economy": "Y", "Results": "N",
   "Concall monitor": "Y", "IPO": "Y", "News & filings": "Y", "News Journal": "Y",
-  "Glossary & guides": "Y", "Insights & blog": "Y", "Discussion forums": "Y", "FinLit AI": "60 questions a month", "Browser extension": "N", "Connect AI assistants": "N",
+  "Glossary & guides": "Y", "Insights & blog": "Y", "Discussion forums": "Y", "FinLit AI": "60 questions a month", "Browser extension": "N",
+  // 21 Dec 2026 (the owner): Connect AI assistants is for administrators only until its plan is decided, so it is in no plan and off the table
 };
 
-// the totals come from the lists (45 tools, 32 in the combined plan, once SIP Pulse and News Journal were both in): the combined count is the pack's
+// the totals come from the lists (44 tools since Connect AI assistants left on 21 Dec 2026; 45 before, 32 in the combined plan, once SIP Pulse and News Journal were both in): the combined count is the pack's
 // own table counted, the total the tools in the six areas
 const TOTAL = AREAS.reduce((s, a) => s + a.tools.length, 0);
 const CMB_N = Object.values(PACK_COMBINED).filter((v) => v !== "N").length;

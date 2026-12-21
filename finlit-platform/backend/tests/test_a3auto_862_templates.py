@@ -288,3 +288,14 @@ def test_a_long_paragraph_is_split_at_its_sentence_breaks_and_a_handles_dots_nev
     assert split_long("Short one. Another.", 40) == ["Short one. Another."]
     one = "word " * 90 + "end."
     assert split_long(one, 40) == [one]                                 # a single longer sentence stays whole
+
+
+@pytest.mark.parametrize("doc_id", PILOT)
+def test_every_linked_source_in_the_method_carries_the_day_its_page_was_read(doc_id):
+    """Task #872's audit check (#1945): a linked method source with no date fails the report. The pipeline's sources are read by the fact
+    builder on the fact file's day, so each says "page read <that day>"."""
+    f, reg, _rep, doc, _held = _build(doc_id)
+    meth = next(s["body_html"] for s in doc["sections"] if s["key"] == "meth")
+    items = [li for li in re.findall(r"<li>([\s\S]*?)</li>", meth) if 'href="http' in li]
+    assert items and all(f"(page read {reg.day})" in li for li in items)
+    assert reg.day == figures.day(f["as_of"])
