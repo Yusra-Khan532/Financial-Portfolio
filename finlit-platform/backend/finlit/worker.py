@@ -1261,6 +1261,9 @@ def build_parser() -> argparse.ArgumentParser:
     gs = sub.add_parser("gov-schemes", help="FinLit AI plan A6 (task #825; finlit/schemes.py): PIB releases linked to the central schemes they name")
     gs.add_argument("--limit", type=int, default=20000)
     sub.add_parser("ai-cost-rollup", help="FinLit AI plan F0 (task #780; finlit/ai/ledger.py): ai_cost_log summed per day and feature into ai_cost_daily")
+    rom = sub.add_parser("register-own-model", help="FinLit AI plan F7 (task #848; finlit/ai/own_model.py): keep a trained model's manifest and held-out eval; it may serve only the features its eval says go for")
+    rom.add_argument("manifest")
+    rom.add_argument("eval")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
@@ -2606,6 +2609,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             res = await coverage.run(store)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str))
+            return 0
+        if args.cmd == "register-own-model":
+            from .ai import own_model
+            with open(args.manifest, encoding="utf-8") as f:
+                manifest = json.load(f)
+            with open(args.eval, encoding="utf-8") as f:
+                ev = json.load(f)
+            async with store.pool.acquire() as conn:
+                print(json.dumps(await own_model.register(conn, manifest, ev)))
             return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
