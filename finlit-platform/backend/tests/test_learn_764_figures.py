@@ -165,6 +165,9 @@ async def test_the_sync_keeps_the_marks_and_fills_finlit_ais_text_and_a_price_mo
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM doc_figures")
         await conn.execute("DELETE FROM company_classification WHERE industry = 'Banks'")
+        # the figures' date is the day these two companies' prices last traded (listing_quotes.traded_at, task #869): a quote another test left
+        # for them (traded 2026-10-30 in a CI shard) dated the figures 30 Oct; this test sets its own, none, so the date is the scores' date
+        await conn.execute("DELETE FROM listing_quotes WHERE symbol IN ('HDFCBANK', 'ICICIBANK')")
         await _scores(conn, [("HDFCBANK", "HDFC Bank Ltd", 1400000, 17.06, 12.3), ("ICICIBANK", "ICICI Bank Ltd", 900000, 18.4, -4.6)])
     got = await _seed(store)
     assert got["figures"] >= 1 and got["held"] == 0

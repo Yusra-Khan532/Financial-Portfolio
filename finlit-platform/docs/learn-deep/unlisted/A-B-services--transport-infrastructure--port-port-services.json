@@ -1,6 +1,6 @@
 {
  "doc_id": "A-B-services--transport-infrastructure--port-port-services",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
   {
    "key": "jnpa",
@@ -928,7 +928,7 @@
    "value": 1853.1,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144935",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144935",
    "page": 5,
    "quote": "Operating income 1,853.1 911.5"
   },
@@ -941,7 +941,7 @@
    "value": 80.2,
    "unit": "rupees crore",
    "source_kind": "rating_rationale",
-   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144935",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/144935",
    "page": 5,
    "quote": "PAT 80.2 66.5"
   },

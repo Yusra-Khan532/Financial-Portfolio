@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-S-consumer-durables",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "gnb",
@@ -108,6 +108,22 @@
     "what": "A mattress and home furnishing maker selling Duroflex and Sleepyhead mattresses, furniture and pillows; it filed a draft offer document with SEBI in October 2025.",
     "aliases": [
      "Duroflex"
+    ],
+    "site": null
+   },
+   {
+    "key": "joyalukkas",
+    "name": "Joyalukkas India Limited",
+    "cin": null,
+    "basic_industry": "Gems, Jewellery And Watches",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A family-owned jewellery retailer, promoted by Joy Alukkas Varghese, selling mainly 22-carat gold jewellery through its showrooms, most of them in South India.",
+    "aliases": [
+     "Joyalukkas India",
+     "Joyalukkas"
     ],
     "site": null
    }
@@ -294,6 +310,71 @@
     "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761219007321_1021.pdf",
     "page": 21,
     "quote": "Profit / (Loss) for the period / year 56.39 471.63 112.00 (154.74)"
+   },
+   {
+    "company": "joyalukkas",
+    "measure": "revenue",
+    "label": "Operating income (Crisil Ratings-adjusted)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 16903,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+    "page": null,
+    "quote": "Operating income | Rs.Crore | 16,903 | 14,513"
+   },
+   {
+    "company": "joyalukkas",
+    "measure": "revenue",
+    "label": "Operating income (Crisil Ratings-adjusted)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 14513,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+    "page": null,
+    "quote": "Operating income | Rs.Crore | 16,903 | 14,513"
+   },
+   {
+    "company": "joyalukkas",
+    "measure": "net_profit",
+    "label": "Adjusted profit after tax (Crisil Ratings)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1020,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+    "page": null,
+    "quote": "Adjusted profit after tax (PAT) | Rs.Crore | 1,020 | 899"
+   },
+   {
+    "company": "joyalukkas",
+    "measure": "debt",
+    "label": "Debt (Crisil Ratings; gold-on-loan counted as short-term debt)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 1707,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+    "page": null,
+    "quote": "Also, debt increased to Rs 1,707 crore from Rs 1,668 crore to support higher sales and fund inventory in new stores."
+   },
+   {
+    "company": "joyalukkas",
+    "measure": "showrooms",
+    "label": "Showrooms (Crisil Ratings)",
+    "period": "December 2024",
+    "period_end": "2024-12-31",
+    "value": 98,
+    "unit": "showrooms",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+    "page": null,
+    "quote": "The company is a leading retailer of 22-carat jewellery in India, with 98 showrooms as of December 2024."
    }
   ],
   "totals": [],

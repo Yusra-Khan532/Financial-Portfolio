@@ -8739,7 +8739,7 @@
  "pack_source": "the team's pack (finlit/learn/pack.team_doc), never the deep report (task #777)",
  "unlisted": {
   "doc_id": "A-I-information-technology--it-software",
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-20",
   "companies": [
    {
     "key": "ust",
@@ -8756,6 +8756,53 @@
      "UST-India",
      "UST India",
      "US Technology International"
+    ],
+    "site": null
+   },
+   {
+    "key": "sds",
+    "name": "Samsung Data Systems India Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Samsung SDS (Samsung Group, South Korea)",
+    "what": "Provides IT consultancy and services and logistics services, mainly to Samsung Group companies in India.",
+    "aliases": [
+     "Samsung Data Systems India",
+     "SDS India"
+    ],
+    "site": null
+   },
+   {
+    "key": "ascendion",
+    "name": "Ascendion Digital Solutions Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Collabera group",
+    "what": "Moving from IT staffing to IT managed and digital engineering services for enterprise clients.",
+    "aliases": [
+     "Ascendion Digital Solutions",
+     "Ascendion"
+    ],
+    "site": null
+   },
+   {
+    "key": "indium",
+    "name": "Indium Software (India) Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Digital engineering, data and AI, quality engineering and gaming services, mostly for clients in the US.",
+    "aliases": [
+     "Indium Software"
     ],
     "site": null
    },
@@ -8788,6 +8835,22 @@
      "Hinduja Tech"
     ],
     "site": null
+   },
+   {
+    "key": "perfios",
+    "name": "Perfios Software Solutions Private Limited",
+    "cin": null,
+    "basic_industry": "Software Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Software for financial data analysis, used mainly by banks and other lenders.",
+    "aliases": [
+     "Perfios Software Solutions",
+     "Perfios"
+    ],
+    "site": null
    }
   ],
   "figures": [
@@ -8803,6 +8866,123 @@
     "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130459_US_Technology_International_Private_Limited.pdf",
     "page": 2,
     "quote": "The total income for UST-India remains stable at ₹3,866.3 crore in FY24 (refers to April 1 to March 31) compared to ₹3,875.60 crore in FY23."
+   },
+   {
+    "company": "sds",
+    "measure": "revenue",
+    "label": "Revenue (standalone, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2437.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+    "page": 1,
+    "quote": "SDS India has a moderate scale (revenues of Rs. 2,437.9 crore in FY2026, as per provisional figures)"
+   },
+   {
+    "company": "sds",
+    "measure": "it_services_share",
+    "label": "IT consultancy and services as a share of revenue",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 49,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+    "page": 1,
+    "quote": "with revenues derived from both logistics services (~51%) and IT consultancy/services (~49%)"
+   },
+   {
+    "company": "ascendion",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1320,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 1320"
+   },
+   {
+    "company": "ascendion",
+    "measure": "pat",
+    "label": "Reported profit after tax",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 32.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "Reported Profit after tax (PAT) Rs crore 32.7"
+   },
+   {
+    "company": "ascendion",
+    "measure": "revenue_half_year",
+    "label": "Revenue, half year",
+    "period": "H1 FY2026 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 775,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "In the first half of fiscal 2026, the company achieved revenue of Rs 775 crore"
+   },
+   {
+    "company": "ascendion",
+    "measure": "operating_margin_half_year",
+    "label": "Operating margin, half year",
+    "period": "H1 FY2026 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 8.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "Operating margin improved to 8.9% in the first half of fiscal 2026 from less than 1% in the corresponding period of fiscal 2025"
+   },
+   {
+    "company": "indium",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1176.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+    "page": 1,
+    "quote": "consolidated operating income increased by around 70% to Rs. 1,176.5 crore in FY2026 from Rs. 692.4 crore in FY2025"
+   },
+   {
+    "company": "indium",
+    "measure": "operating_margin",
+    "label": "Operating profit margin",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 16.4,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+    "page": 1,
+    "quote": "operating profit margin to 16.4% in FY2026 from 13.2% in FY2025"
+   },
+   {
+    "company": "indium",
+    "measure": "us_revenue_share",
+    "label": "Share of revenue from the US (around)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 83,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+    "page": 1,
+    "quote": "The US market accounted for around 83% of revenues in FY2026"
    },
    {
     "company": "sify",
@@ -8842,6 +9022,32 @@
     "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
     "page": 2,
     "quote": "As on March 31, 2026, Ashok Leyland and HAL collectively held ~80% of HTL’s equity"
+   },
+   {
+    "company": "perfios",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 669.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 2,
+    "quote": "With an operating income of Rs. 669.5 crore in FY2025, Perfios’ scale of operations remains moderate."
+   },
+   {
+    "company": "perfios",
+    "measure": "operating_margin",
+    "label": "Operating profit margin",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 23.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 1,
+    "quote": "In FY2025, Perfios achieved a healthy year-over-growth (YoY) growth of 20% and operating profit margins (OPM) of 23.3% (as against 19% in FY2024)"
    }
   ],
   "status": "ok",

@@ -1,0 +1,9 @@
+/* Task #840 (D7): a kept filing's page with the figure's sentences marked (pages/FilingPage.tsx). Scoped to .fp840; sizes and colours from the
+   design tokens (typescale.css, ui-tokens.css), so both themes follow. */
+.fp840 { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; color: var(--text); }
+.fp840-crumb { font-size: var(--fs-13); color: var(--muted); margin: 0 0 8px; }
+.fp840-note { font-size: var(--fs-14); color: var(--muted); margin: 0 0 16px; }
+.fp840-page { background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-card); padding: 18px 20px;
+  font-size: var(--fs-16); line-height: 1.7; white-space: normal; overflow-wrap: anywhere; }
+.fp840-page mark { background: color-mix(in srgb, var(--gold) 32%, transparent); color: inherit; border-radius: var(--ui-r-mark); padding: 1px 2px; }
+.fp840-nav { display: flex; gap: 16px; margin-top: 14px; font-size: var(--fs-14); }

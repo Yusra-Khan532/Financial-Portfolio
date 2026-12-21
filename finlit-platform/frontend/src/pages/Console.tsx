@@ -30,6 +30,7 @@ import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
 import { KpiCoverage } from "../components/admin/KpiCoverage";   // task #763: industry KPIs from filings
+import { DeepAutoAdmin } from "../components/admin/DeepAutoAdmin";   // task #862: the deep reports the pipeline writes (A3-auto)
 import { AiScorecard } from "../components/admin/AiScorecard";   // task #761: the FinLit AI plan's eight measures
 import { OutsideAiCard } from "../components/admin/OutsideAi";   // task #780 (plan F0): every outside AI call, by feature
 import { LabAccess } from "../components/admin/LabAccess";
@@ -79,7 +80,7 @@ function Features() {
     onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ["admin-features"] }); qc.removeQueries({ queryKey: ["leadership"] }); toast(v.enabled ? "Switched on for everyone." : "Switched off: only administrators see it."); },
     onError: (e) => toast(msg(e)),
   });
-  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", ai_outside: "Outside AI models (off = every AI feature runs locally, no outside AI host is called; per feature: FinLit AI modes below)", broker_link: "Equity portfolio: link a broker to bring in holdings, read-only (Upstox first; needs BROKER_UPSTOX_API_KEY and _SECRET in the server's settings)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)",
+  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", ai_outside: "Outside AI models (off = every AI feature runs locally, no outside AI host is called; per feature: FinLit AI modes below)", broker_link: "Equity portfolio: link a broker to bring in holdings, read-only (Upstox first; needs BROKER_UPSTOX_API_KEY and _SECRET in the server's settings)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)", ask_trace: "FinLit AI: keep what each answer read for 30 days, so it can be replayed on the same data (about 12 KB an answer before sharing; /api/ask/trace/<id>)",
     // task #773 (FinLit AI plan C0): the filing feed's gap fill from NSE's own list, off until the team switches it on (20 Dec 2026)
     // task #793 (FinLit AI plan C5, part 2): BSE's own announcement list for the companies FinLit lists only on BSE
     filing_feed_bse: "Filing feed, BSE-only companies: BSE's own announcement list added where FinLit's feed lacks a filing of a company listed only on BSE",
@@ -143,7 +144,7 @@ export function Console() {
       {tab === "exposure" && <ExposureAdmin />}
       {tab === "whealth" && <WorldHealthAdmin />}
       {tab === "impact" && <ImpactReviewAdmin />}
-      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><OutsideAiCard /><AnswerCheck /><KpiCoverage /></>}
+      {tab === "ai" && <><AiScorecard /><AskEngine /><AskCost /><OutsideAiCard /><AnswerCheck /><KpiCoverage /><DeepAutoAdmin /></>}
       {tab === "aiq" && <AiQuotasAdmin />}
       {tab === "audit" && <Audit />}
     </div>

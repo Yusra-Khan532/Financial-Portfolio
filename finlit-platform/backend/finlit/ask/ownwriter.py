@@ -290,3 +290,73 @@ async def live_ready(pool: Any, today: Optional[date] = None) -> Dict[str, Any]:
     async with pool.acquire() as conn:
         rows = await conn.fetch("SELECT day, overlap, own, outside FROM own_writer_scores WHERE day > $1", today - timedelta(days=READY_DAYS))
     return ready_from([dict(r) for r in rows], today)
+
+
+# ------------------------------------------------------------------------------------------------ 4. the rung (served only after the gate)
+# Task #814 part 2 (NO-API.md F6: "then a rung in the answer ladder (B7) before any outside model"). A member's question is served a kept answer
+# only when all of these hold:
+#   - the gate is open (live_ready: 14 straight days scored, each at least equal to outside mode on at least MIN_OVERLAP questions);
+#   - the question is the answer's own question, word for word once case, spaces and punctuation are set aside (norm_question): never a "near"
+#     question, since a small model's answer to another company or period would read as an answer to this one;
+#   - the answer was kept within SERVE_MAX_AGE_H (its pack was read from FinLit's data that night) and passes the advice check again here.
+# Every kept answer was written from a pack read as the Free plan sees FinLit, so it is the same for every member: no plan's figures leak.
+SERVE_MAX_AGE_H = 36.0          # one night's answers, with room for a late run
+SERVE_CACHE_S = 600.0           # the gate and the kept answers are read from the database at most every 10 minutes per process
+_serve: Dict[str, Any] = {"at": None, "ready": False, "answers": {}}     # at: when last read (time.monotonic()), None = never
+
+
+def norm_question(q: Any) -> str:
+    """A question as compared for serving: lower case, letters and digits only, single spaces. Pure: tested."""
+    import re
+    return " ".join(re.sub(r"[^\w]+", " ", str(q or "").casefold()).split())
+
+
+def reset() -> None:
+    """Read the gate and the kept answers again at the next question (the Console's switches and the tests)."""
+    _serve.update(at=None, ready=False, answers={})
+
+
+async def _serving(pool: Any, now: Optional[float] = None) -> Tuple[bool, Dict[str, Dict[str, Any]]]:
+    now = time.monotonic() if now is None else now
+    if _serve["at"] is not None and now - float(_serve["at"]) <= SERVE_CACHE_S:   # never "fresh" by a zero: monotonic time starts near 0 at boot
+        return bool(_serve["ready"]), dict(_serve["answers"])
+    ready, answers = False, {}
+    try:
+        ready = bool((await live_ready(pool)).get("ready"))
+        if ready:
+            async with pool.acquire() as conn:
+                rows = await conn.fetch("SELECT DISTINCT ON (key) key, question, text, sources, as_of FROM own_answers WHERE status = 'kept' "
+                                        "AND writer = 'model' AND written_at > now() - make_interval(hours => $1) ORDER BY key, written_at DESC",
+                                        float(SERVE_MAX_AGE_H))
+            for r in rows:
+                src = json.loads(r["sources"]) if isinstance(r["sources"], str) else (r["sources"] or [])
+                answers.setdefault(norm_question(r["question"]), {"key": r["key"], "text": str(r["text"]), "sources": [str(s) for s in src],
+                                                                  "asOf": r["as_of"].isoformat() if r["as_of"] else None})
+    except Exception:
+        log.warning("own writer: the kept answers could not be read; the ladder goes on without them", exc_info=True)
+        ready, answers = False, {}
+    _serve.update(at=now, ready=ready, answers=answers)
+    return ready, answers
+
+
+async def answer_for(pool: Any, question: str) -> Optional[Dict[str, Any]]:
+    """The kept own-writer answer to exactly this question, as a member sees it ({"text", "key", "asOf"}), or None (gate closed, no answer to this
+    very question, it reads like advice, or it is only a working note: task #866). Never raises."""
+    if pool is None or not norm_question(question):
+        return None
+    ready, answers = await _serving(pool)
+    got = answers.get(norm_question(question)) if ready else None
+    if not got:
+        return None
+    from ..world.offload.writer_tasks import shown
+    from . import notes
+    from .service import reads_like_advice
+    # task #866 holds here too: a small model's planning line ("Let me check the filing...") is cut, and an answer that is only such a note
+    # is not served (the data rung answers instead)
+    said, _ = notes.cut(got["text"])                   # the model's own words, before its sources are added
+    if not said.strip() or notes.only_note(got["text"]):
+        return None
+    text = shown(said, got["sources"])
+    if reads_like_advice(text):
+        return None
+    return {"text": text, "key": got["key"], "asOf": got["asOf"]}
