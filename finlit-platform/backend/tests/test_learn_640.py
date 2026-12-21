@@ -419,24 +419,27 @@ def test_e1_shows_the_first_sentence_of_the_latest_change_as_plain_text():
 async def test_the_ai_read_names_doc_section_and_date_and_reads_only_what_the_plan_opens(app):  # noqa: F811
     await _seed(app.state.store)
     q = "Explain 'How it makes money' in plain words"
+    # a team-written Quick view: a deep report's Quick view is composed from its Full report (#1923), and Aerospace & Defense became one in A3
+    # batch 5, so the doc here is Metals & Mining (its "How it makes money" is a paid section, as Aerospace & Defense's was)
+    mm, path = "A-S-metals-mining", "/learn/sectors/metals-mining"
     c = await signed_in(app, "ai640@example.com", plan="free")
     try:
-        r = (await c.get("/api/learn/ai", params={"id": "/learn/sectors/capital-goods/aerospace-defense", "q": q})).json()
+        r = (await c.get("/api/learn/ai", params={"id": path, "q": q})).json()
     finally:
         await c.aclose()
-    assert r["found"] and r["doc"] == tree.by_id()[AD]["name"] or r["doc"] == "Aerospace & Defence"
+    assert r["found"] and r["doc"] == tree.by_id()[mm]["name"]
     money = next(s for s in r["sections"] if s["key"] == "money")
     assert money["not_read"] == "locked for this plan" and "text" not in money
     g = await signed_in(app, "ai640g@example.com", plan="gold")
     try:
-        r = (await g.get("/api/learn/ai", params={"id": "/learn/sectors/capital-goods/aerospace-defense", "q": q})).json()
+        r = (await g.get("/api/learn/ai", params={"id": path, "q": q})).json()
     finally:
         await g.aclose()
     money = next(s for s in r["sections"] if s["key"] == "money")
     assert r["sections_picked"] == ["money"] and money["text"] and money["cite"].startswith(f"From {r['doc']} › How it makes money")
-    assert money["link"] == "/learn/sectors/capital-goods/aerospace-defense#money"
+    assert money["link"] == path + "#money"
     async with app.state.store.pool.acquire() as conn:
-        assert await conn.fetchval("SELECT asked_from FROM doc_question_log ORDER BY id DESC LIMIT 1") == f"section:{AD}#money"
+        assert await conn.fetchval("SELECT asked_from FROM doc_question_log ORDER BY id DESC LIMIT 1") == f"section:{mm}#money"
 
 
 @pg
