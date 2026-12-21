@@ -3,7 +3,7 @@
  "industry": "Entertainment",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T07:49:09+00:00",
+ "fetched_at": "2026-12-21T14:12:55+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -27,6 +27,9 @@
  },
  "kpis": {
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Media%20%26%20Entertainment answered 404"
  },
  "unlisted": {
   "doc_id": "A-B-media-entertainment-publication--entertainment--media-entertainment",
@@ -177,14 +180,20 @@
   "median_return_1y": -11.6,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.0,
-  "median_pe_ttm": 42.2,
-  "with_pe_ttm": 5,
+  "median_pe_ttm": 43.9,
+  "with_pe_ttm": 6,
   "rose_1y": 4,
   "fell_1y": 7,
   "with_return_1y": 11,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
   "with_pe": 8,
   "pe_stored_differs": [
+   {
+    "symbol": "BALAJITELE",
+    "pe_stored": 69.05,
+    "pe_ttm": 67.19,
+    "differs_pct": 2.8
+   },
    {
     "symbol": "BASILIC",
     "pe_stored": 9.9,
@@ -200,50 +209,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 8,
+   "companies": 11,
    "revenue": [
-    2153.7,
-    2413.7,
-    2685.7,
-    2433.2,
-    2698.7
+    2345.5,
+    2621.9,
+    2877.0,
+    2788.7,
+    2999.2
    ],
    "net_profit": [
-    102.3,
-    130.5,
-    79.8,
-    23.1,
-    235.7
+    91.7,
+    98.7,
+    73.1,
+    39.1,
+    263.3
    ],
    "revenue_text": [
-    "2,154",
-    "2,414",
-    "2,686",
-    "2,433",
-    "2,699"
+    "2,346",
+    "2,622",
+    "2,877",
+    "2,789",
+    "2,999"
    ],
    "net_profit_text": [
-    "102",
-    "130",
-    "80",
-    "23",
-    "236"
+    "92",
+    "99",
+    "73",
+    "39",
+    "263"
    ],
-   "revenue_yoy_pct": 25.3,
-   "revenue_qoq_pct": 10.9,
-   "net_profit_yoy_pct": 130.4,
-   "net_profit_qoq_pct": 920.3,
+   "revenue_yoy_pct": 27.9,
+   "revenue_qoq_pct": 7.5,
+   "net_profit_yoy_pct": 187.1,
+   "net_profit_qoq_pct": 573.4,
    "op_margin_pct": [
-    16.2,
-    21.9,
-    22.6,
-    19.6,
-    22.7
+    15.0,
+    19.5,
+    20.8,
+    18.4,
+    22.3
    ]
   },
   "quarter_profit_grew": 4,
   "quarter_profit_fell": 1,
-  "quarter_in_loss": 2
+  "quarter_in_loss": 4
  },
  "companies": [
   {
@@ -424,11 +433,16 @@
    "cls_industry": "Entertainment",
    "nse_industry": "Entertainment",
    "basic_industry": "Media & Entertainment",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 16.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 67.19,
+   "pe_stored_vs_ttm_pct": 2.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 2.3
   },
   {
@@ -523,8 +537,13 @@
    "cls_industry": "Entertainment",
    "nse_industry": "Entertainment",
    "basic_industry": "Media & Entertainment",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -9.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1043,8 +1062,13 @@
    "cls_industry": "Entertainment",
    "nse_industry": "Entertainment",
    "basic_industry": "Media & Entertainment",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -1637,19 +1661,126 @@
    "name": "Balaji Telefilms Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    48.8,
+    41.6,
+    47.6,
+    240.3,
+    181.2
+   ],
+   "operating_profit": [
+    -7.0,
+    -31.8,
+    -17.2,
+    25.8,
+    44.0
+   ],
+   "net_profit": [
+    -5.0,
+    -24.4,
+    -14.1,
+    22.4,
+    32.5
+   ],
+   "other_income": [
+    2.6,
+    2.2,
+    1.5,
+    4.1,
+    2.7
+   ],
+   "total_income": [
+    51.5,
+    43.8,
+    49.1,
+    244.4,
+    183.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 271.1,
+   "revenue_qoq_pct": -24.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -14.3,
+    -76.5,
+    -36.1,
+    10.7,
+    24.3
+   ],
+   "revenue_text": [
+    "49",
+    "42",
+    "48",
+    "240",
+    "181"
+   ],
+   "net_profit_text": [
+    "−5",
+    "−24",
+    "−14",
+    "22",
+    "33"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "1",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "51",
+    "44",
+    "49",
+    "244",
+    "184"
+   ],
+   "total_income_yoy_pct": 257.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    337,
+    593,
+    625,
+    453,
+    211
+   ],
+   "net_profit_yearly": [
+    -132,
+    -37,
+    20,
+    87,
+    -49
+   ],
+   "operating_profit_yearly": [
+    -122,
+    -19,
+    46,
+    -14,
+    -66
+   ],
+   "op_margin_yearly_pct": [
+    -36.1,
+    -3.2,
+    7.4,
+    -3.0,
+    -31.2
+   ],
+   "revenue_cagr_4y_pct": -11.1,
+   "ttm_net_profit": 16.41,
+   "pe_ttm": 67.19
   },
   {
    "symbol": "GRETEX",
@@ -1733,18 +1864,125 @@
    "name": "Entertainment Network (India) Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    141.1,
+    165.0,
+    142.1,
+    113.7,
+    116.7
+   ],
+   "operating_profit": [
+    11.4,
+    15.3,
+    10.7,
+    9.0,
+    12.1
+   ],
+   "net_profit": [
+    -4.1,
+    -6.4,
+    8.2,
+    -6.0,
+    -4.8
+   ],
+   "other_income": [
+    6.8,
+    6.7,
+    11.3,
+    8.4,
+    7.6
+   ],
+   "total_income": [
+    147.9,
+    171.6,
+    153.5,
+    122.1,
+    124.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -17.3,
+   "revenue_qoq_pct": 2.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    8.1,
+    9.3,
+    7.5,
+    7.9,
+    10.3
+   ],
+   "revenue_text": [
+    "141",
+    "165",
+    "142",
+    "114",
+    "117"
+   ],
+   "net_profit_text": [
+    "−4",
+    "−6",
+    "8",
+    "−6",
+    "−5"
+   ],
+   "other_income_text": [
+    "7",
+    "7",
+    "11",
+    "8",
+    "8"
+   ],
+   "total_income_text": [
+    "148",
+    "172",
+    "153",
+    "122",
+    "124"
+   ],
+   "total_income_yoy_pct": -16.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    323,
+    440,
+    536,
+    544,
+    565
+   ],
+   "net_profit_yearly": [
+    -36,
+    -11,
+    32,
+    12,
+    -8
+   ],
+   "operating_profit_yearly": [
+    48,
+    71,
+    106,
+    79,
+    45
+   ],
+   "op_margin_yearly_pct": [
+    14.8,
+    16.1,
+    19.8,
+    14.4,
+    8.0
+   ],
+   "revenue_cagr_4y_pct": 15.0,
+   "ttm_net_profit": -9.03,
    "pe_ttm": null
   },
   {
@@ -2170,39 +2408,45 @@
   },
   {
    "symbol": "MAXPOSURE",
-   "name": "Maxposure Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "DIGIKORE",
    "name": "Digikore Studios Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
+   "quarters": [
+    "Jun 2023"
+   ],
+   "revenue": [
+    11.9
+   ],
    "operating_profit": [],
-   "net_profit": [],
+   "net_profit": [
+    2.7
+   ],
    "other_income": [],
    "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    36,
+    66
+   ],
+   "net_profit_yearly": [
+    -7,
+    13
+   ],
+   "operating_profit_yearly": [
+    -5,
+    22
+   ],
+   "op_margin_yearly_pct": [
+    -12.9,
+    33.1
+   ],
    "ttm_net_profit": null,
    "pe_ttm": null
   },
@@ -2217,70 +2461,50 @@
    "net_profit": [],
    "other_income": [],
    "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    47,
+    102,
+    105,
+    72
+   ],
+   "net_profit_yearly": [
+    3,
+    11,
+    12,
+    -1
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    -3
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    -3.5
+   ],
    "ttm_net_profit": null,
    "pe_ttm": null
   },
   {
    "symbol": "CRESTO",
-   "name": "CRESTO Techno Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "IDENTICAL",
-   "name": "Identical Brains Studios Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "512499",
-   "name": "Shalimar Productions Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "539175",
@@ -2410,22 +2634,7 @@
   },
   {
    "symbol": "NEXTMEDIA",
-   "name": "Next Mediaworks Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "INSPIRE",
@@ -2473,40 +2682,132 @@
   },
   {
    "symbol": "RADIOWALLA",
-   "name": "Radiowalla Network Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
   },
   {
    "symbol": "RADAAN",
    "name": "Radaan Mediaworks India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.9,
+    1.6,
+    1.6,
+    1.5,
+    2.6
+   ],
+   "operating_profit": [
+    -2.1,
+    -0.7,
+    -0.4,
+    -0.0,
+    0.3
+   ],
+   "net_profit": [
+    -1.5,
+    -1.0,
+    -0.8,
+    -0.4,
+    -0.1
+   ],
+   "other_income": [
+    1.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    2.9,
+    1.6,
+    1.7,
+    1.5,
+    2.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 37.0,
+   "revenue_qoq_pct": 72.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -112.2,
+    -42.7,
+    -26.1,
+    -0.7,
+    13.5
+   ],
+   "revenue_text": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "3"
+   ],
+   "net_profit_text": [
+    "−2",
+    "−1",
+    "−1",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "3",
+    "2",
+    "2",
+    "2",
+    "3"
+   ],
+   "total_income_yoy_pct": -10.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10,
+    12,
+    21,
+    23,
+    5
+   ],
+   "net_profit_yearly": [
+    -4,
+    -2,
+    0,
+    0,
+    -5
+   ],
+   "operating_profit_yearly": [
+    -3,
+    1,
+    3,
+    3,
+    -4
+   ],
+   "op_margin_yearly_pct": [
+    -34.3,
+    6.1,
+    12.2,
+    12.1,
+    -76.9
+   ],
+   "revenue_cagr_4y_pct": -14.0,
+   "ttm_net_profit": -2.28,
    "pe_ttm": null
   },
   {
